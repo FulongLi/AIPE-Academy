@@ -13,11 +13,14 @@
 <line x1="46" y1="70" x2="386" y2="70" class="zero thin"/>
 <polyline points="46,16.09 216,123.91 386,16.09" class="s4"/>
 <polyline points="46,31.52 386,31.52" class="s1 thick"/>
-<text x="393.76" y="36.5" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="386" cy="31.52" r="5.18" class="s1f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="396.35" y="36.5" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <polyline points="46,81.75 386,81.75" class="s2 thick"/>
-<text x="393.76" y="86.73" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="386" cy="81.75" r="5.18" class="s2f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="396.35" y="86.73" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <polyline points="46,108.48 386,108.48" class="s3 thick"/>
-<text x="393.76" y="113.46" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="386" cy="108.48" r="5.18" class="s3f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="396.35" y="113.46" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <line x1="46" y1="8" x2="46" y2="192" class="grid thin"/>
 <rect x="47" y="158" width="22.33" height="34" rx="4" class="neutral f"/>
 <line x1="70.33" y1="8" x2="70.33" y2="192" class="grid thin"/>

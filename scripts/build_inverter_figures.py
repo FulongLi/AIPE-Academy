@@ -122,6 +122,8 @@ def fig_bridge_state() -> Figure:
         fig.line(load_x + 52, node_y, star_x, node_y, cls)
         fig.node(x, node_y, cls + "f", units(3.4))
         fig.text(x - 8, node_y - 6, "abc"[k], "", "end")
+        fig.text(x + 9, top + 0.2 * (node_y - top), ("S1", "S3", "S5")[k], "s secf")
+        fig.text(x + 9, bottom - 0.08 * (bottom - node_y), ("S4", "S6", "S2")[k], "s secf")
     fig.line(star_x, mid - 22, star_x, mid + 22)
     fig.node(star_x, mid)
     fig.text(star_x + 8, mid + size("text") * 0.35, "n")
@@ -238,7 +240,7 @@ def fig_six_step() -> Figure:
         if k == 2:
             plot.curve([(x, peak * math.cos(2 * PI * x)) for x in CYCLE], "sec dash")
         plot.steps(points, cls + " thick")
-        plot.end(points[-2][1], label)
+        plot.end(points[-2][1], label, dot=cls + "f")
         if k == 2:
             plot.xticks(*DEGREES)
     fig.cursor = size("small") * 0.8
@@ -317,7 +319,7 @@ def fig_carrier_reference() -> Figure:
     top.grid([-1.0, 1.0], ["\u22121", "+1"])
     top.curve(carrier_points(pulses), "s4 thin")
     top.curve(reference, "s1 thick")
-    top.end(m_index, sym("m", "a"))
+    top.end(m_index, sym("m", "a"), dot="s1f")
     bottom = Plot(fig, 46, 128, 340, 92, (0.0, 1.0), (-1.2, 1.2))
     bottom.grid([-1.0, 1.0], [signed(-OP.v_dc / 2), signed(OP.v_dc / 2)])
     bottom.steps(pwm_steps(windows, 1.0, -1.0), "s1")
@@ -498,8 +500,8 @@ def fig_line_unchanged() -> Figure:
     top.grid([-1.0, 1.0], ["\u22121", "+1"])
     top.curve([(x, refs(x, "svm")[0]) for x in CYCLE], "s1 thick")
     top.curve([(x, refs(x, "svm")[1]) for x in CYCLE], "s2 thick")
-    top.end(refs(1.0, "svm")[0], sym("m", "a"))
-    top.end(refs(1.0, "svm")[1], sym("m", "b"))
+    top.end(refs(1.0, "svm")[0], sym("m", "a"), dot="s1f")
+    top.end(refs(1.0, "svm")[1], sym("m", "b"), dot="s2f")
     amplitude = math.sqrt(3.0) * m_index
     bottom = Plot(fig, 46, 132, 340, 92, (0.0, 1.0), (-1.9, 1.9))
     bottom.grid([-amplitude, amplitude], [num(-amplitude, 2), "+" + num(amplitude, 2)])
@@ -560,7 +562,7 @@ def fig_dwell_times() -> Figure:
     edges = {0.0, 1.0}
     for value, cls, name in zip(refs, PHASE, "abc"):
         plot.curve([(0.0, value), (1.0, value)], cls + " thick")
-        plot.end(value, sym("m", name))
+        plot.end(value, sym("m", name), dot=cls + "f")
         edges |= {(1.0 - value) / 4.0, (3.0 + value) / 4.0}
     edges = sorted(edges)
     y = 158.0
@@ -749,13 +751,13 @@ def fig_abc_to_dq() -> Figure:
     top.grid([-20, 20], ["\u221220", "+20"])
     for lag, cls, name in zip(core.PHASE_LAGS, PHASE, "abc"):
         top.curve([(x, peak * math.cos(2 * PI * x - lag - phi)) for x in CYCLE], cls + " thick")
-        top.end(peak * math.cos(-lag - phi), sym("i", name))
+        top.end(peak * math.cos(-lag - phi), sym("i", name), dot=cls + "f")
     bottom = Plot(fig, 46, 136, 300, 96, (0.0, 1.0), (-27.0, 27.0))
     bottom.grid([-20, 20], ["\u221220", "+20"])
     bottom.curve([(0.0, state["i_d"]), (1.0, state["i_d"])], "ink thick")
     bottom.curve([(0.0, state["i_q"]), (1.0, state["i_q"])], "s4 thick")
-    bottom.end(state["i_d"], sym("i", "d", f" = {state['i_d']:.1f}"))
-    bottom.end(state["i_q"], sym("i", "q", f" = {num(state['i_q'])}"))
+    bottom.end(state["i_d"], sym("i", "d", f" = {state['i_d']:.1f}"), dot="inkf")
+    bottom.end(state["i_q"], sym("i", "q", f" = {num(state['i_q'])}"), dot="s4f")
     bottom.xticks(*DEGREES)
     return fig
 
@@ -861,7 +863,7 @@ def fig_step_response() -> Figure:
     top.grid([18.5, 19.5, 20.5], ["18.5", "19.5", "20.5"], zero=False)
     top.reference(step["i_d_final"], T("reference", "给定"))
     top.curve([(t, d) for t, d, *_ in step["trace"]], "s1 thick")
-    top.end(step["trace"][-1][1], sym("i", "d"))
+    top.end(step["trace"][-1][1], sym("i", "d"), dot="s1f")
     bottom = Plot(fig, 46, 164, 340, 80, (0.0, t_end), (-0.27, 0.1))
     bottom.grid([-0.2, 0.0], ["\u22120.2", "0"], zero=False)
     bottom.curve([(t, q_ - target["i_q"]) for t, _, q_, *_ in coupled["trace"]], "sec dash")

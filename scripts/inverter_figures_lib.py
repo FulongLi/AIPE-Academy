@@ -298,9 +298,11 @@ class Plot:
         top, base = self.py(height_value), self.py(0.0)
         self.fig.add(f'<rect x="{n(self.px(x_value) - width / 2)}" y="{n(top)}" width="{n(width)}" height="{n(max(base - top, 0.4))}" class="{cls}" style="stroke:none"/>')
 
-    def end(self, y_value, markup, dy: float = 0.0, cls="s"):
-        """Name a line at its right end."""
-        self.fig.text(self.x + self.w + units(6), self.py(y_value) + size("small") * 0.35 + dy, markup, cls, raw=True)
+    def end(self, y_value, markup, dy: float = 0.0, cls="s", dot: str | None = None):
+        """Name a line at its right end; with ``dot`` (a fill class) the end carries a ringed dot."""
+        if dot:
+            self.fig.dot(self.x + self.w, self.py(y_value), dot)
+        self.fig.text(self.x + self.w + units(8), self.py(y_value) + size("small") * 0.35 + dy, markup, cls, raw=True)
 
     def label(self, x_value, y_value, markup, anchor="start", dx=0.0, dy=0.0, cls="s"):
         self.fig.text(self.px(x_value) + dx, self.py(y_value) + dy, markup, cls, anchor, raw=True)
