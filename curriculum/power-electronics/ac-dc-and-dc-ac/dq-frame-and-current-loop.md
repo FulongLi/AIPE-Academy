@@ -1,7 +1,6 @@
 # The dq frame and the current loop
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 5 of 5 · Level: undergraduate
-> Suggested time: 50 minutes · Lab: `labs/power-electronics/inverter_dq_current_loop.py`
+> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 5 of 5 · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/power-electronics/inverter_dq_current_loop.py`
 
 So far the bridge voltage was set by hand. A real inverter regulates its current, and it does so on two constant quantities instead of three sinusoids.
 

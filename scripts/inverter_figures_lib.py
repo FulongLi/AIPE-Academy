@@ -2,14 +2,16 @@
 
 Every figure is a self-contained vector image: its own card background, no script, no external
 font or file, colours for light and dark set by a style block inside the image, a <title> and a
-<desc> for readers who cannot see it. Text is kept at 12 px or more on a canvas 440 px wide so
-that it stays readable when the image is scaled down to a phone screen.
+<desc> for readers who cannot see it. Figures are laid out on a canvas 440 units wide with text of
+11.5 units or more and shown 600 px wide, so that labels match the body text on a wide screen and
+stay readable when the page scales the image down to a phone.
 """
 from __future__ import annotations
 
 from xml.sax.saxutils import escape
 
-WIDTH = 440
+WIDTH = 440          # drawing units: the viewBox every figure is laid out in
+DISPLAY_WIDTH = 600  # intrinsic width in CSS pixels on a wide screen; pages scale it down on a phone
 FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
 STYLE = """
 .bg{fill:#ffffff;stroke:#d0d7de}
@@ -99,8 +101,9 @@ class Figure:
 
     def render(self) -> str:
         w, h = n(self.width), n(self.height)
+        shown_w, shown_h = n(DISPLAY_WIDTH), n(self.height * DISPLAY_WIDTH / self.width)
         return (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{shown_w}" height="{shown_h}" role="img" '
             f'aria-labelledby="figure-title figure-desc">\n'
             f'<title id="figure-title">{escape(self.title)}</title>\n<desc id="figure-desc">{escape(self.desc)}</desc>\n'
             f'<style>{STYLE}</style>\n'

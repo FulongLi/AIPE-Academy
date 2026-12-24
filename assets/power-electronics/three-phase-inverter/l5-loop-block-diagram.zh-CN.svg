@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="600" height="340.91" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">d 轴电流环</title>
 <desc id="figure-desc">方框图。电流给定减去实测电流后送入 PI 控制器；其输出加上电源电压前馈和交叉耦合补偿；总和经过采样与 PWM 的延迟（约 1.5 个开关周期），驱动被控对象 1/(R + sL)，其输出电流被反馈回来。</desc>
 <style>

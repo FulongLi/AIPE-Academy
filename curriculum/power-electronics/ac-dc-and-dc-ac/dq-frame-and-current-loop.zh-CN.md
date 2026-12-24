@@ -1,7 +1,6 @@
 # dq 坐标系与电流环
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 5 课（共 5 课）· 难度：本科
-> 建议用时：50 分钟 · 实验：`labs/power-electronics/inverter_dq_current_loop.py`
+> 模块：`pe.inverters` · 三相逆变器与调制，第 5 课（共 5 课）· 难度：本科 · 建议用时：50 分钟 · 实验：`labs/power-electronics/inverter_dq_current_loop.py`
 
 到目前为止，桥侧电压都是人为给定的。实际的逆变器要调节自己的电流，而且是在两个恒定量上调节，而不是三条正弦波。
 

@@ -1,7 +1,6 @@
 # What the switches and the DC link carry
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 4 of 5 · Level: undergraduate
-> Suggested time: 45 minutes · Lab: `labs/power-electronics/inverter_currents.py`
+> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 4 of 5 · Level: undergraduate · Suggested time: 45 minutes · Lab: `labs/power-electronics/inverter_currents.py`
 
 A device is not chosen on the output current but on the share of it that the device itself conducts. This lesson finds that share, for the switches, their diodes and the DC-link capacitor.
 

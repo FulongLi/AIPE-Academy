@@ -211,7 +211,8 @@ class FigureTests(unittest.TestCase):
             root = document.documentElement
             self.assertEqual(root.tagName, "svg", path.name)
             self.assertTrue(root.getAttribute("viewBox"), path.name)
-            self.assertLessEqual(float(root.getAttribute("width")), 440.0, path.name)
+            self.assertEqual(root.getAttribute("viewBox").split()[2], "440", path.name)  # laid out for a narrow screen
+            self.assertEqual(root.getAttribute("width"), "600", path.name)
             self.assertTrue(document.getElementsByTagName("title")[0].firstChild.data.strip(), path.name)
             self.assertGreater(len(document.getElementsByTagName("desc")[0].firstChild.data), 30 if ".zh-CN" in path.name else 60, path.name)
             self.assertIn("prefers-color-scheme: dark", content, path.name)

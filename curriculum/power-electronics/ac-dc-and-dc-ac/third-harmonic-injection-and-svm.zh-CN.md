@@ -1,7 +1,6 @@
 # 向同一条直流母线多要一点：三次谐波注入与空间矢量调制
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 3 课（共 5 课）· 难度：本科
-> 建议用时：40 分钟 · 实验：`labs/power-electronics/inverter_zero_sequence.py`
+> 模块：`pe.inverters` · 三相逆变器与调制，第 3 课（共 5 课）· 难度：本科 · 建议用时：40 分钟 · 实验：`labs/power-electronics/inverter_zero_sequence.py`
 
 正弦三角波 PWM 只能用到直流母线能力的 78.5 %。加上一个负载根本看不到的信号，就能把剩下的大部分拿回来。
 

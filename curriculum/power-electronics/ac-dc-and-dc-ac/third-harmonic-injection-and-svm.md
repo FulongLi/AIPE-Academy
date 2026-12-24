@@ -1,7 +1,6 @@
 # More from the same DC bus: third-harmonic injection and space-vector modulation
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 3 of 5 · Level: undergraduate
-> Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_zero_sequence.py`
+> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 3 of 5 · Level: undergraduate · Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_zero_sequence.py`
 
 Sine-triangle PWM stops at 78.5 % of what the DC link could give. A signal that the load never sees recovers most of the rest.
 

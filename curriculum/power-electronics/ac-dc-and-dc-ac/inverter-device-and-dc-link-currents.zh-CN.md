@@ -1,7 +1,6 @@
 # 开关和直流母线承受什么
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 4 课（共 5 课）· 难度：本科
-> 建议用时：45 分钟 · 实验：`labs/power-electronics/inverter_currents.py`
+> 模块：`pe.inverters` · 三相逆变器与调制，第 4 课（共 5 课）· 难度：本科 · 建议用时：45 分钟 · 实验：`labs/power-electronics/inverter_currents.py`
 
 选器件看的不是输出电流，而是输出电流中由这个器件自己导通的那一份。本课把这一份算出来：开关、它的二极管，以及直流母线电容。
 

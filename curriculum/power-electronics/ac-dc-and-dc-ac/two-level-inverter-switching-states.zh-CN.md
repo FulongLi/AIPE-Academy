@@ -1,7 +1,6 @@
 # 从直流到三相交流：两电平逆变桥
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 1 课（共 5 课）· 难度：本科
-> 建议用时：35 分钟 · 实验：`labs/power-electronics/inverter_switching_states.py`
+> 模块：`pe.inverters` · 三相逆变器与调制，第 1 课（共 5 课）· 难度：本科 · 建议用时：35 分钟 · 实验：`labs/power-electronics/inverter_switching_states.py`
 
 六个开关加一个直流电压，就能得到三相交流。本课先不谈调制，只看逆变桥本身能输出什么。
 

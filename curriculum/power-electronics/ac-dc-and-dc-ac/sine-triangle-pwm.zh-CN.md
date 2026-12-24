@@ -1,7 +1,6 @@
 # 正弦三角波 PWM
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 2 课（共 5 课）· 难度：本科
-> 建议用时：40 分钟 · 实验：`labs/power-electronics/inverter_spwm.py`
+> 模块：`pe.inverters` · 三相逆变器与调制，第 2 课（共 5 课）· 难度：本科 · 建议用时：40 分钟 · 实验：`labs/power-electronics/inverter_spwm.py`
 
 逆变桥只能在两个电平之间切换，负载却需要正弦波。把正弦波和三角波作比较，是最简单的办法。
 

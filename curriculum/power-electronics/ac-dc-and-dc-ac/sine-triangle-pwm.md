@@ -1,7 +1,6 @@
 # Sine-triangle PWM
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 2 of 5 · Level: undergraduate
-> Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_spwm.py`
+> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 2 of 5 · Level: undergraduate · Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_spwm.py`
 
 The bridge can only switch between two levels, yet the load should see a sine wave. Comparing a sine with a triangle is the simplest way to get there.
 
