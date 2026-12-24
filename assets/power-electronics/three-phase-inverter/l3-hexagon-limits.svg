@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 332" width="440" height="332" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">How far the voltage vector can reach</title>
+<desc id="figure-desc">The hexagon of the six active vectors with two circles. The inner circle of radius half the DC-link voltage, 400 V, is the limit of sine-triangle PWM. The larger circle that touches the hexagon sides, radius 462 V, is the limit with zero-sequence injection or space-vector modulation. The reference vector of the 10 kW point, 335 V, lies inside both.</desc>
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.ink{stroke:#1f2328}.inkf{fill:#1f2328}
+.mute{stroke:#6e7781}.mutef{fill:#6e7781}
+.grid{stroke:#d8dee4}
+.a{stroke:#c2410c}.af{fill:#c2410c}
+.b{stroke:#0f766e}.bf{fill:#0f766e}
+.c{stroke:#6d28d9}.cf{fill:#6d28d9}
+.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
+.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
+line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{stroke-width:1.2}
+.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#161b22;stroke:#3d444d}
+.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
+.mute{stroke:#9198a1}.mutef{fill:#9198a1}
+.grid{stroke:#30363d}
+.a{stroke:#fb923c}.af{fill:#fb923c}
+.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
+.c{stroke:#a78bfa}.cf{fill:#a78bfa}
+.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
+.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
+}
+</style>
+<rect x="0.5" y="0.5" width="439" height="331" rx="8" class="bg"/>
+<text x="14" y="22" class="inkf t" text-anchor="start">Reach of the voltage vector</text>
+<line x1="92" y1="160" x2="348" y2="160" class="grid thin"/>
+<line x1="220" y1="276" x2="220" y2="44" class="grid thin"/>
+<text x="348" y="175" class="mutef s" text-anchor="end">α</text>
+<text x="226" y="50" class="mutef s" text-anchor="start">β</text>
+<polygon points="324,160 272,69.93 168,69.93 116,160 168,250.07 272,250.07" class="soft"/>
+<polygon points="324.00,160.00 272.00,69.93 168.00,69.93 116.00,160.00 168.00,250.07 272.00,250.07" class="mute thin o"/>
+<circle cx="220.0" cy="160.0" r="90.07" class="softb" style="stroke:none"/>
+<circle cx="220" cy="160" r="90.07" class="b"/>
+<circle cx="220.0" cy="160.0" r="78.00" class="softa" style="stroke:none"/>
+<circle cx="220" cy="160" r="78" class="a"/>
+<line x1="220" y1="160" x2="318" y2="160" class="ink thin"/>
+<polygon points="324,160 318,157.3 318,162.7" class="inkf" style="stroke:none"/>
+<text x="332" y="164" class="inkf s" text-anchor="start">V1 (100)</text>
+<line x1="220" y1="160" x2="269" y2="75.13" class="ink thin"/>
+<polygon points="272,69.93 266.66,73.78 271.34,76.48" class="inkf" style="stroke:none"/>
+<text x="276" y="60.94" class="inkf s" text-anchor="middle">V2 (110)</text>
+<line x1="220" y1="160" x2="171" y2="75.13" class="ink thin"/>
+<polygon points="168,69.93 168.66,76.48 173.34,73.78" class="inkf" style="stroke:none"/>
+<text x="164" y="60.94" class="inkf s" text-anchor="middle">V3 (010)</text>
+<line x1="220" y1="160" x2="122" y2="160" class="ink thin"/>
+<polygon points="116,160 122,162.7 122,157.3" class="inkf" style="stroke:none"/>
+<text x="108" y="164" class="inkf s" text-anchor="end">V4 (011)</text>
+<line x1="220" y1="160" x2="171" y2="244.87" class="ink thin"/>
+<polygon points="168,250.07 173.34,246.22 168.66,243.52" class="inkf" style="stroke:none"/>
+<text x="164" y="267.06" class="inkf s" text-anchor="middle">V5 (001)</text>
+<line x1="220" y1="160" x2="269" y2="244.87" class="ink thin"/>
+<polygon points="272,250.07 271.34,243.52 266.66,246.22" class="inkf" style="stroke:none"/>
+<text x="276" y="267.06" class="inkf s" text-anchor="middle">V6 (101)</text>
+<line x1="220" y1="160" x2="274.76" y2="140.07" class="hl thick"/>
+<polygon points="281.34,137.67 273.68,137.11 275.84,143.03" class="hlf" style="stroke:none"/>
+<text x="277.34" y="130.67" class="hlf s" text-anchor="end">335 V</text>
+<rect x="14" y="306" width="12" height="12" rx="2" class="softa a"/>
+<text x="31" y="316" class="inkf s" text-anchor="start">sine-triangle: 400 V</text>
+<rect x="222" y="306" width="12" height="12" rx="2" class="softb b"/>
+<text x="239" y="316" class="inkf s" text-anchor="start">with injection / SVM: 462 V</text>
+</svg>

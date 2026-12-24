@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 1,
+    "draft": 11,
     "external": 34,
     "outline": 8,
-    "planned": 113
+    "planned": 108
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -589,10 +589,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 1,
+        "draft": 11,
         "external": 29,
         "outline": 5,
-        "planned": 43
+        "planned": 38
       },
       "domain": "power-electronics",
       "modules": [
@@ -1322,75 +1322,243 @@
               "title": "Single-phase half- and full-bridge inverter"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 35,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_switching_states.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "List the eight switching states of a two-level bridge and derive pole, line and phase voltages from them."
+                "List the eight switching states of a two-level bridge and the voltages each one applies",
+                "Tell pole, line and phase voltage apart and convert between them",
+                "State the largest fundamental voltage a given DC link can deliver"
               ],
               "prerequisites": [
                 "three-phase-fundamentals",
-                "switching-cells-and-steady-state-balance"
+                "converters"
               ],
               "slug": "two-level-inverter-switching-states",
-              "title": "From DC to three-phase AC: the two-level bridge"
+              "title": "From DC to three-phase AC: the two-level bridge",
+              "translations": {
+                "zh-CN": "two-level-inverter-switching-states-zh"
+              },
+              "url": "/academy/power-electronics/two-level-inverter-switching-states/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 35,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_switching_states.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "列出两电平逆变桥的八个开关状态，以及每个状态施加的电压",
+                "分清桥臂电压、线电压和相电压，并能互相换算",
+                "说出给定直流母线电压下能得到的最大基波电压"
+              ],
+              "prerequisites": [],
+              "slug": "two-level-inverter-switching-states-zh",
+              "title": "从直流到三相交流：两电平逆变桥",
+              "translations": {
+                "en": "two-level-inverter-switching-states"
+              },
+              "url": "/academy/power-electronics/two-level-inverter-switching-states-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 40,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_spwm.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Relate modulation index to the fundamental output voltage, state the linear range and locate the harmonics."
+                "Find the modulation index an operating point needs and the fundamental voltage it gives",
+                "Say where the linear range ends and what that costs against six-step operation",
+                "Predict at which frequencies the harmonics appear and which of them reach the load"
               ],
               "prerequisites": [
                 "two-level-inverter-switching-states"
               ],
               "slug": "sine-triangle-pwm",
-              "title": "Sine-triangle PWM"
+              "title": "Sine-triangle PWM",
+              "translations": {
+                "zh-CN": "sine-triangle-pwm-zh"
+              },
+              "url": "/academy/power-electronics/sine-triangle-pwm/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 40,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_spwm.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "求出一个工作点所需的调制比，以及它对应的基波电压",
+                "说出线性范围到哪里为止，与六拍运行相比损失多少电压",
+                "预测谐波出现在哪些频率，其中哪些会到达负载"
+              ],
+              "prerequisites": [
+                "two-level-inverter-switching-states-zh"
+              ],
+              "slug": "sine-triangle-pwm-zh",
+              "title": "正弦三角波 PWM",
+              "translations": {
+                "en": "sine-triangle-pwm"
+              },
+              "url": "/academy/power-electronics/sine-triangle-pwm-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 40,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_zero_sequence.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Explain how a common-mode signal extends the linear range by 15 % and how space vectors produce the same result."
+                "Explain why a signal added to all three references changes no line voltage",
+                "State the new linear limit and the DC-link voltage an operating point then needs",
+                "Show that carrier-based injection and space-vector modulation give the same switching pattern"
               ],
               "prerequisites": [
                 "sine-triangle-pwm"
               ],
               "slug": "third-harmonic-injection-and-svm",
-              "title": "Third-harmonic injection and space-vector modulation"
+              "title": "More from the same DC bus: third-harmonic injection and space-vector modulation",
+              "translations": {
+                "zh-CN": "third-harmonic-injection-and-svm-zh"
+              },
+              "url": "/academy/power-electronics/third-harmonic-injection-and-svm/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 40,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_zero_sequence.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "解释为什么同时加到三相调制波上的信号不改变任何线电压",
+                "说出新的线性范围上限，以及此时一个工作点所需的母线电压",
+                "说明载波注入法与空间矢量调制得到的是同一种开关序列"
+              ],
+              "prerequisites": [
+                "sine-triangle-pwm-zh"
+              ],
+              "slug": "third-harmonic-injection-and-svm-zh",
+              "title": "向同一条直流母线多要一点：三次谐波注入与空间矢量调制",
+              "translations": {
+                "en": "third-harmonic-injection-and-svm"
+              },
+              "url": "/academy/power-electronics/third-harmonic-injection-and-svm-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_currents.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute average and RMS device currents and the DC-link ripple current that devices and capacitors are chosen on."
+                "Decide from leg state and current direction whether a switch or a diode conducts",
+                "Compute average and RMS current of switch and diode, and the RMS current of the DC-link capacitor",
+                "Turn these currents into the voltage, current and loss figures a device is selected on"
               ],
               "prerequisites": [
                 "third-harmonic-injection-and-svm"
               ],
               "slug": "inverter-device-and-dc-link-currents",
-              "title": "What the switches and the DC link carry"
+              "title": "What the switches and the DC link carry",
+              "translations": {
+                "zh-CN": "inverter-device-and-dc-link-currents-zh"
+              },
+              "url": "/academy/power-electronics/inverter-device-and-dc-link-currents/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_currents.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "根据桥臂状态和电流方向，判断导通的是开关还是二极管",
+                "计算开关与二极管的平均电流和有效值，以及母线电容电流的有效值",
+                "把这些电流换算成器件选型所依据的电压、电流和损耗数据"
+              ],
+              "prerequisites": [
+                "third-harmonic-injection-and-svm-zh"
+              ],
+              "slug": "inverter-device-and-dc-link-currents-zh",
+              "title": "开关和直流母线承受什么",
+              "translations": {
+                "en": "inverter-device-and-dc-link-currents"
+              },
+              "url": "/academy/power-electronics/inverter-device-and-dc-link-currents-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_dq_current_loop.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Transform three-phase quantities to dq, derive the current plant and design a PI current controller."
+                "Transform three-phase quantities to dq and back, and compute power from them",
+                "Write the current plant per axis and say what the cross-coupling terms are",
+                "Design a PI current controller for a chosen crossover and explain what limits it"
               ],
               "prerequisites": [
                 "inverter-device-and-dc-link-currents"
               ],
               "slug": "dq-frame-and-current-loop",
-              "title": "The dq frame and the current loop"
+              "title": "The dq frame and the current loop",
+              "translations": {
+                "zh-CN": "dq-frame-and-current-loop-zh"
+              },
+              "url": "/academy/power-electronics/dq-frame-and-current-loop/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inverter_dq_current_loop.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把三相量变换到 dq 坐标系再变回来，并用 dq 量计算功率",
+                "写出每个轴的电流被控对象，说清交叉耦合项是什么",
+                "按选定的穿越频率设计 PI 电流控制器，并解释它受什么限制"
+              ],
+              "prerequisites": [
+                "inverter-device-and-dc-link-currents-zh"
+              ],
+              "slug": "dq-frame-and-current-loop-zh",
+              "title": "dq 坐标系与电流环",
+              "translations": {
+                "en": "dq-frame-and-current-loop"
+              },
+              "url": "/academy/power-electronics/dq-frame-and-current-loop-zh/"
             },
             {
               "availability": "external",

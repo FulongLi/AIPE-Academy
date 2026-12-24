@@ -317,6 +317,120 @@
       "url": "/academy/foundations/dc-circuit-fundamentals/"
     },
     {
+      "academic_references": [
+        "mit-6-302-2007",
+        "mit-6-685-2013"
+      ],
+      "concept": "dq-frame-and-current-loop",
+      "covers": [
+        "pe.control",
+        "ps.grid-converters"
+      ],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_dq_current_loop.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Transform three-phase quantities to dq and back, and compute power from them",
+        "Write the current plant per axis and say what the cross-coupling terms are",
+        "Design a PI current controller for a chosen crossover and explain what limits it"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [],
+      "prerequisites": [
+        "inverter-device-and-dc-link-currents"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "d17d44e2d5be360385bfa24f16358cbe29f3f3345966059cad0544dce2f33acf",
+      "slug": "dq-frame-and-current-loop",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md",
+      "status": "draft",
+      "title": "The dq frame and the current loop",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "dq-frame-and-current-loop",
+        "zh-CN": "dq-frame-and-current-loop-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/dq-frame-and-current-loop/"
+    },
+    {
+      "academic_references": [
+        "mit-6-302-2007",
+        "mit-6-685-2013"
+      ],
+      "concept": "dq-frame-and-current-loop",
+      "covers": [
+        "pe.control",
+        "ps.grid-converters"
+      ],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_dq_current_loop.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把三相量变换到 dq 坐标系再变回来，并用 dq 量计算功率",
+        "写出每个轴的电流被控对象，说清交叉耦合项是什么",
+        "按选定的穿越频率设计 PI 电流控制器，并解释它受什么限制"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [],
+      "prerequisites": [
+        "inverter-device-and-dc-link-currents-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "eaa544a3671fde764a366cd8890ef0e191c52430378a686b135da61e2b529b74",
+      "slug": "dq-frame-and-current-loop-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md",
+      "status": "draft",
+      "title": "dq 坐标系与电流环",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dq-frame-and-current-loop",
+        "zh-CN": "dq-frame-and-current-loop-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/dq-frame-and-current-loop-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "dynamics-and-control-stage",
       "covers": [
@@ -442,6 +556,130 @@
       "url": "/academy/foundations/foundations/"
     },
     {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "inverter-device-and-dc-link-currents",
+      "covers": [
+        "pe.losses"
+      ],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_currents.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Decide from leg state and current direction whether a switch or a diode conducts",
+        "Compute average and RMS current of switch and diode, and the RMS current of the DC-link capacitor",
+        "Turn these currents into the voltage, current and loss figures a device is selected on"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "dq-frame-and-current-loop"
+      ],
+      "prerequisites": [
+        "third-harmonic-injection-and-svm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "d9d2c269e0f0f0e83433c739aee5df438afceeb645aa0b086fc535aea9193ca0",
+      "slug": "inverter-device-and-dc-link-currents",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md",
+      "status": "draft",
+      "title": "What the switches and the DC link carry",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        },
+        {
+          "id": "ngspice",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "inverter-device-and-dc-link-currents",
+        "zh-CN": "inverter-device-and-dc-link-currents-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/inverter-device-and-dc-link-currents/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "inverter-device-and-dc-link-currents",
+      "covers": [
+        "pe.losses"
+      ],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_currents.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "根据桥臂状态和电流方向，判断导通的是开关还是二极管",
+        "计算开关与二极管的平均电流和有效值，以及母线电容电流的有效值",
+        "把这些电流换算成器件选型所依据的电压、电流和损耗数据"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "dq-frame-and-current-loop-zh"
+      ],
+      "prerequisites": [
+        "third-harmonic-injection-and-svm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "47e3fd55fea87dd536f7d0d3a18ec07df5d71125544077dbe6ade8a47341a9bb",
+      "slug": "inverter-device-and-dc-link-currents-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md",
+      "status": "draft",
+      "title": "开关和直流母线承受什么",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        },
+        {
+          "id": "ngspice",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "inverter-device-and-dc-link-currents",
+        "zh-CN": "inverter-device-and-dc-link-currents-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/inverter-device-and-dc-link-currents-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "orientation",
       "covers": [],
@@ -561,6 +799,118 @@
     },
     {
       "academic_references": [
+        "mit-6-622-2023",
+        "mit-6-334-2007"
+      ],
+      "concept": "sine-triangle-pwm",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_spwm.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the modulation index an operating point needs and the fundamental voltage it gives",
+        "Say where the linear range ends and what that costs against six-step operation",
+        "Predict at which frequencies the harmonics appear and which of them reach the load"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "third-harmonic-injection-and-svm"
+      ],
+      "prerequisites": [
+        "two-level-inverter-switching-states"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1f507325951a265269c6f163ba63373a16fd7305d7eb0b994710baf8a952cce6",
+      "slug": "sine-triangle-pwm",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.md",
+      "status": "draft",
+      "title": "Sine-triangle PWM",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "sine-triangle-pwm",
+        "zh-CN": "sine-triangle-pwm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/sine-triangle-pwm/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023",
+        "mit-6-334-2007"
+      ],
+      "concept": "sine-triangle-pwm",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_spwm.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "求出一个工作点所需的调制比，以及它对应的基波电压",
+        "说出线性范围到哪里为止，与六拍运行相比损失多少电压",
+        "预测谐波出现在哪些频率，其中哪些会到达负载"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "third-harmonic-injection-and-svm-zh"
+      ],
+      "prerequisites": [
+        "two-level-inverter-switching-states-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "3643ad517eede0ddd8d9721c9b5f7a1dc952ef8ec7f680fff171a7bacefc3a4b",
+      "slug": "sine-triangle-pwm-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md",
+      "status": "draft",
+      "title": "正弦三角波 PWM",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "sine-triangle-pwm",
+        "zh-CN": "sine-triangle-pwm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/sine-triangle-pwm-zh/"
+    },
+    {
+      "academic_references": [
         "mit-2-627-2013",
         "mit-ec-s07-2004",
         "mit-6-012-2005"
@@ -651,6 +1001,106 @@
     },
     {
       "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "zero-sequence-injection-and-svm",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_zero_sequence.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain why a signal added to all three references changes no line voltage",
+        "State the new linear limit and the DC-link voltage an operating point then needs",
+        "Show that carrier-based injection and space-vector modulation give the same switching pattern"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "inverter-device-and-dc-link-currents"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "247ab705d4c94cee5c0846b4d2c4392fb5c3c2b15b6ed1f1968aaba93fbb35a3",
+      "slug": "third-harmonic-injection-and-svm",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md",
+      "status": "draft",
+      "title": "More from the same DC bus: third-harmonic injection and space-vector modulation",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "third-harmonic-injection-and-svm",
+        "zh-CN": "third-harmonic-injection-and-svm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/third-harmonic-injection-and-svm/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "zero-sequence-injection-and-svm",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_zero_sequence.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释为什么同时加到三相调制波上的信号不改变任何线电压",
+        "说出新的线性范围上限，以及此时一个工作点所需的母线电压",
+        "说明载波注入法与空间矢量调制得到的是同一种开关序列"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "inverter-device-and-dc-link-currents-zh"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "590bf826dc8b5febccd3130a3ae130aafaff541fdbc94c733bcac1b597a998b5",
+      "slug": "third-harmonic-injection-and-svm-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md",
+      "status": "draft",
+      "title": "向同一条直流母线多要一点：三次谐波注入与空间矢量调制",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "third-harmonic-injection-and-svm",
+        "zh-CN": "third-harmonic-injection-and-svm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/third-harmonic-injection-and-svm-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-061-2011",
         "mit-6-002-2007"
       ],
@@ -702,6 +1152,107 @@
       },
       "type": "lesson",
       "url": "/academy/power-systems/three-phase-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023",
+        "mit-6-334-2007"
+      ],
+      "concept": "inverter-switching-states",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 35,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_switching_states.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "List the eight switching states of a two-level bridge and the voltages each one applies",
+        "Tell pole, line and phase voltage apart and convert between them",
+        "State the largest fundamental voltage a given DC link can deliver"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "sine-triangle-pwm"
+      ],
+      "prerequisites": [
+        "three-phase-fundamentals",
+        "converters"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "fef24a820d48eadc109ece8990adf442065dcbfb869860f3825abeec46259c61",
+      "slug": "two-level-inverter-switching-states",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md",
+      "status": "draft",
+      "title": "From DC to three-phase AC: the two-level bridge",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "two-level-inverter-switching-states",
+        "zh-CN": "two-level-inverter-switching-states-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/two-level-inverter-switching-states/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023",
+        "mit-6-334-2007"
+      ],
+      "concept": "inverter-switching-states",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 35,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_switching_states.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "列出两电平逆变桥的八个开关状态，以及每个状态施加的电压",
+        "分清桥臂电压、线电压和相电压，并能互相换算",
+        "说出给定直流母线电压下能得到的最大基波电压"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "sine-triangle-pwm-zh"
+      ],
+      "prerequisites": [],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "67eca6b8a37664e0bf0af4d9d9181e768720e77e8e82f2a907225520a6212488",
+      "slug": "two-level-inverter-switching-states-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md",
+      "status": "draft",
+      "title": "从直流到三相交流：两电平逆变桥",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "two-level-inverter-switching-states",
+        "zh-CN": "two-level-inverter-switching-states-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/two-level-inverter-switching-states-zh/"
     }
   ],
   "schema_version": "0.2.0"

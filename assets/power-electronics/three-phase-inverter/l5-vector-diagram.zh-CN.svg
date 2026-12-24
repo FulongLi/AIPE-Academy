@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" width="440" height="330" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">dq 坐标系：d 轴在电压矢量上，q 轴超前 90 度</title>
+<desc id="figure-desc">固定的 αβ 坐标系和转过角度 θ 的 dq 坐标系。电源电压矢量落在 d 轴上；电流矢量滞后 25.8 度，在 d 轴上的投影为 i d = 20.4 A，在 q 轴上的投影为 i q = −9.9 A。</desc>
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.ink{stroke:#1f2328}.inkf{fill:#1f2328}
+.mute{stroke:#6e7781}.mutef{fill:#6e7781}
+.grid{stroke:#d8dee4}
+.a{stroke:#c2410c}.af{fill:#c2410c}
+.b{stroke:#0f766e}.bf{fill:#0f766e}
+.c{stroke:#6d28d9}.cf{fill:#6d28d9}
+.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
+.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
+line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{stroke-width:1.2}
+.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#161b22;stroke:#3d444d}
+.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
+.mute{stroke:#9198a1}.mutef{fill:#9198a1}
+.grid{stroke:#30363d}
+.a{stroke:#fb923c}.af{fill:#fb923c}
+.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
+.c{stroke:#a78bfa}.cf{fill:#a78bfa}
+.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
+.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
+}
+</style>
+<rect x="0.5" y="0.5" width="439" height="329" rx="8" class="bg"/>
+<text x="14" y="22" class="inkf t" text-anchor="start">把电流投影到 d 轴和 q 轴</text>
+<line x1="120" y1="240" x2="376" y2="240" class="mute thin"/>
+<polygon points="382,240 376,237.3 376,242.7" class="mutef" style="stroke:none"/>
+<line x1="150" y1="270" x2="150" y2="68" class="mute thin"/>
+<polygon points="150,62 147.3,68 152.7,68" class="mutef" style="stroke:none"/>
+<text x="386" y="244" class="mutef s" text-anchor="start">α</text>
+<text x="156" y="64" class="mutef s" text-anchor="start">β</text>
+<line x1="150" y1="240" x2="270.79" y2="60.93" class="ink thin"/>
+<polygon points="274.14,55.95 268.55,59.42 273.02,62.44" class="inkf" style="stroke:none"/>
+<line x1="150" y1="240" x2="55.49" y2="176.25" class="ink thin"/>
+<polygon points="50.52,172.9 53.98,178.49 57,174.01" class="inkf" style="stroke:none"/>
+<text x="280.38" y="56.64" class="inkf" text-anchor="start">d</text>
+<text x="41.54" y="169.54" class="inkf" text-anchor="end">q</text>
+<line x1="150" y1="240" x2="255.13" y2="84.14" class="a thick"/>
+<polygon points="259.6,77.51 252.14,82.13 258.11,86.15" class="af" style="stroke:none"/>
+<text x="249.6" y="79.51" class="af s" text-anchor="end">v = 327 V</text>
+<line x1="299.04" y1="153.4" x2="236.75" y2="111.39" class="c dash"/>
+<line x1="150" y1="240" x2="236.75" y2="111.39" class="hl thick"/>
+<line x1="150" y1="240" x2="292.12" y2="157.42" class="b thick"/>
+<polygon points="299.04,153.4 290.31,154.31 293.93,160.53" class="bf" style="stroke:none"/>
+<text x="307.04" y="157.4" class="bf s" text-anchor="start">i = 22.7 A</text>
+<text x="224.75" y="113.39" class="hlf s" text-anchor="end">i<tspan dy="3.5" font-size="9.5">d</tspan><tspan dy="-3.5"> = 20.4 A</tspan></text>
+<text x="277.89" y="130.4" class="cf s" text-anchor="start">i<tspan dy="3.5" font-size="9.5">q</tspan><tspan dy="-3.5"> = −9.9 A</tspan></text>
+<path d="M 184.00 240.00 A 34 34 0 0 0 169.01 211.81" class="mute thin"/>
+<text x="192" y="256" class="mutef s" text-anchor="start">θ = ωt</text>
+<text x="14" y="312" class="mutef s" text-anchor="start">电流滞后电压 φ = 25.8°，所以 i q 为负</text>
+</svg>

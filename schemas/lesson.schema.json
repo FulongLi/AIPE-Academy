@@ -53,8 +53,8 @@
     "type": {"enum": ["stage", "guide", "lesson", "tutorial", "lab"]},
     "status": {"enum": ["outline", "draft", "available"]},
     "format": {
-      "enum": ["legacy", "aipe-lesson-v2"],
-      "description": "aipe-lesson-v2 lessons must contain the thirteen standard sections of templates/lesson-template.md in order; the build checks this."
+      "enum": ["legacy", "aipe-lesson-v2", "aipe-lesson-v3"],
+      "description": "aipe-lesson-v2 lessons must contain the thirteen standard sections of templates/lesson-template.md in order. aipe-lesson-v3 is the picture-first form of templates/lesson-template-visual.md: fixed opening and closing sections, four to six idea sections each built around one figure, five self-check questions and a word limit. The build checks both."
     },
     "source": {"type": "string", "minLength": 1, "description": "Repository-relative Markdown path"},
     "language": {"enum": ["en", "zh-CN"]},

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One carrier period of space-vector modulation</title>
+<desc id="figure-desc">Three constant references cross the triangular carrier at different instants, so the legs switch one after the other. The resulting state sequence is 000, 100, 110, 111, 110, 100, 000: the two active vectors next to the reference vector, with the zero time shared equally between the two zero states.</desc>
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.ink{stroke:#1f2328}.inkf{fill:#1f2328}
+.mute{stroke:#6e7781}.mutef{fill:#6e7781}
+.grid{stroke:#d8dee4}
+.a{stroke:#c2410c}.af{fill:#c2410c}
+.b{stroke:#0f766e}.bf{fill:#0f766e}
+.c{stroke:#6d28d9}.cf{fill:#6d28d9}
+.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
+.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
+line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{stroke-width:1.2}
+.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#161b22;stroke:#3d444d}
+.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
+.mute{stroke:#9198a1}.mutef{fill:#9198a1}
+.grid{stroke:#30363d}
+.a{stroke:#fb923c}.af{fill:#fb923c}
+.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
+.c{stroke:#a78bfa}.cf{fill:#a78bfa}
+.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
+.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
+}
+</style>
+<rect x="0.5" y="0.5" width="439" height="299" rx="8" class="bg"/>
+<text x="14" y="22" class="inkf t" text-anchor="start">Carrier comparison builds the vector sequence</text>
+<line x1="62" y1="156.17" x2="402" y2="156.17" class="grid thin"/>
+<text x="57" y="160.17" class="mutef s" text-anchor="end">−1</text>
+<line x1="62" y1="51.83" x2="402" y2="51.83" class="grid thin"/>
+<text x="57" y="55.83" class="mutef s" text-anchor="end">+1</text>
+<line x1="62" y1="44" x2="62" y2="164" class="mute thin"/>
+<line x1="62" y1="104" x2="402" y2="104" class="mute thin"/>
+<polyline points="62,51.83 232,156.17 402,51.83" class="mute"/>
+<polyline points="62,66.76 402,66.76" class="a thick"/>
+<text x="408" y="70.76" class="af" text-anchor="start">m<tspan dy="3.5" font-size="9.5">a</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<polyline points="62,115.37 402,115.37" class="b thick"/>
+<text x="408" y="119.37" class="bf" text-anchor="start">m<tspan dy="3.5" font-size="9.5">b</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<polyline points="62,141.24 402,141.24" class="c thick"/>
+<text x="408" y="145.24" class="cf" text-anchor="start">m<tspan dy="3.5" font-size="9.5">c</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<rect x="62.75" y="186" width="22.83" height="26" rx="3" class="soft"/>
+<text x="74.17" y="203" class="inkf s" text-anchor="middle">000</text>
+<line x1="62" y1="44" x2="62" y2="212" class="grid thin"/>
+<rect x="87.08" y="186" width="77.7" height="26" rx="3" class="softa"/>
+<text x="125.93" y="203" class="inkf s" text-anchor="middle">100</text>
+<line x1="86.33" y1="44" x2="86.33" y2="212" class="grid thin"/>
+<rect x="166.28" y="186" width="40.64" height="26" rx="3" class="softb"/>
+<text x="186.6" y="203" class="inkf s" text-anchor="middle">110</text>
+<line x1="165.53" y1="44" x2="165.53" y2="212" class="grid thin"/>
+<rect x="208.42" y="186" width="47.16" height="26" rx="3" class="soft"/>
+<text x="232" y="203" class="inkf s" text-anchor="middle">111</text>
+<line x1="207.67" y1="44" x2="207.67" y2="212" class="grid thin"/>
+<rect x="257.08" y="186" width="40.64" height="26" rx="3" class="softb"/>
+<text x="277.4" y="203" class="inkf s" text-anchor="middle">110</text>
+<line x1="256.33" y1="44" x2="256.33" y2="212" class="grid thin"/>
+<rect x="299.22" y="186" width="77.7" height="26" rx="3" class="softa"/>
+<text x="338.07" y="203" class="inkf s" text-anchor="middle">100</text>
+<line x1="298.47" y1="44" x2="298.47" y2="212" class="grid thin"/>
+<rect x="378.42" y="186" width="22.83" height="26" rx="3" class="soft"/>
+<text x="389.83" y="203" class="inkf s" text-anchor="middle">000</text>
+<line x1="377.67" y1="44" x2="377.67" y2="212" class="grid thin"/>
+<text x="14" y="203" class="mutef s" text-anchor="start">state</text>
+<text x="14" y="244" class="mutef s" text-anchor="start">share of the period at 20°:</text>
+<text x="14" y="264" class="inkf s" text-anchor="start">100: 0.466</text>
+<text x="124" y="264" class="inkf s" text-anchor="start">110: 0.248</text>
+<text x="234" y="264" class="inkf s" text-anchor="start">000 + 111: 0.286</text>
+<text x="14" y="284" class="mutef s" text-anchor="start">the same values come from the space-vector triangle</text>
+</svg>

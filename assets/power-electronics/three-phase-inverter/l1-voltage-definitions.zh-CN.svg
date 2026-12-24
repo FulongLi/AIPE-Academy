@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262" width="440" height="262" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">桥臂电压、线电压、相电压各在哪里量</title>
+<desc id="figure-desc">三个桥臂输出 a、b、c 经三相负载接到星点 n；O 是直流母线中点。桥臂电压从 a 量到 O，线电压从 a 量到 b，相电压从 a 量到 n，共模电压从 n 量到 O。</desc>
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.ink{stroke:#1f2328}.inkf{fill:#1f2328}
+.mute{stroke:#6e7781}.mutef{fill:#6e7781}
+.grid{stroke:#d8dee4}
+.a{stroke:#c2410c}.af{fill:#c2410c}
+.b{stroke:#0f766e}.bf{fill:#0f766e}
+.c{stroke:#6d28d9}.cf{fill:#6d28d9}
+.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
+.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
+line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{stroke-width:1.2}
+.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#161b22;stroke:#3d444d}
+.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
+.mute{stroke:#9198a1}.mutef{fill:#9198a1}
+.grid{stroke:#30363d}
+.a{stroke:#fb923c}.af{fill:#fb923c}
+.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
+.c{stroke:#a78bfa}.cf{fill:#a78bfa}
+.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
+.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
+}
+</style>
+<rect x="0.5" y="0.5" width="439" height="261" rx="8" class="bg"/>
+<text x="14" y="22" class="inkf t" text-anchor="start">三种电压，三个参考点</text>
+<circle cx="58" cy="140" r="3.4" class="inkf" style="stroke:none"/>
+<text x="48" y="144" class="inkf" text-anchor="end">O</text>
+<text x="58" y="164" class="mutef s" text-anchor="middle">母线中点</text>
+<circle cx="176" cy="84" r="3.4" class="af" style="stroke:none"/>
+<text x="176" y="75" class="af" text-anchor="middle">a</text>
+<line x1="176" y1="84" x2="262" y2="84" class="a"/>
+<rect x="262" y="78" width="50" height="12" rx="2" class="a o"/>
+<line x1="312" y1="84" x2="372" y2="84" class="a"/>
+<circle cx="176" cy="140" r="3.4" class="bf" style="stroke:none"/>
+<text x="176" y="131" class="bf" text-anchor="middle">b</text>
+<line x1="176" y1="140" x2="262" y2="140" class="b"/>
+<rect x="262" y="134" width="50" height="12" rx="2" class="b o"/>
+<line x1="312" y1="140" x2="372" y2="140" class="b"/>
+<circle cx="176" cy="196" r="3.4" class="cf" style="stroke:none"/>
+<text x="176" y="187" class="cf" text-anchor="middle">c</text>
+<line x1="176" y1="196" x2="262" y2="196" class="c"/>
+<rect x="262" y="190" width="50" height="12" rx="2" class="c o"/>
+<line x1="312" y1="196" x2="372" y2="196" class="c"/>
+<line x1="372" y1="84" x2="372" y2="196" class="ink"/>
+<circle cx="372" cy="140" r="3.4" class="inkf" style="stroke:none"/>
+<text x="381" y="144" class="inkf" text-anchor="start">n</text>
+<text x="287" y="70" class="mutef s" text-anchor="middle">负载</text>
+<line x1="64" y1="135" x2="164.55" y2="88.52" class="hl"/>
+<polygon points="170,86 163.42,86.07 165.69,90.97" class="hlf" style="stroke:none"/>
+<text x="96" y="100" class="hlf" text-anchor="middle">v<tspan dy="3.5" font-size="9.5">aO</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<line x1="204" y1="134" x2="204" y2="97" class="ink"/>
+<polygon points="204,91 201.3,97 206.7,97" class="inkf" style="stroke:none"/>
+<text x="212" y="116" class="inkf" text-anchor="start">v<tspan dy="3.5" font-size="9.5">ab</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<line x1="368" y1="58" x2="188" y2="58" class="a"/>
+<polygon points="182,58 188,60.7 188,55.3" class="af" style="stroke:none"/>
+<line x1="372" y1="84" x2="372" y2="58" class="a dot"/>
+<line x1="176" y1="62" x2="176" y2="58" class="a dot"/>
+<text x="279" y="52" class="af" text-anchor="middle">v<tspan dy="3.5" font-size="9.5">an</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<line x1="58" y1="174" x2="58" y2="225.9" class="mute thin"/>
+<polygon points="58,226 58.05,225.9 57.95,225.9" class="mutef" style="stroke:none"/>
+<line x1="58" y1="226" x2="372" y2="226" class="mute"/>
+<line x1="372" y1="226" x2="372" y2="208" class="mute"/>
+<polygon points="372,202 369.3,208 374.7,208" class="mutef" style="stroke:none"/>
+<text x="215" y="244" class="mutef" text-anchor="middle">v<tspan dy="3.5" font-size="9.5">nO</tspan><tspan dy="-3.5">（共模）</tspan></text>
+</svg>

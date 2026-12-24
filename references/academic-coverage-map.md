@@ -40,14 +40,14 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | DC/DC Conversion | `pe.buck` Buck converter | available | `buck-converter` (draft); `buck-converter-fundamentals` (available); `buck-open-lab` (available) | MIT 6.622 (core); MIT 6.334 (partial); MIT 6.061 (introductory) | `pe.topologies` |
 | DC/DC Conversion | `pe.boost` Boost and buck-boost converters | outline | `converters` (outline) | MIT 6.622 (core); MIT 6.334 (partial); MIT 6.061 (introductory) | `pe.buck` |
 | AC/DC Rectifiers and DC/AC Inverters | `pe.rectifiers` AC/DC rectifiers | outline | `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.topologies`, `f.ac` |
-| AC/DC Rectifiers and DC/AC Inverters | `pe.inverters` DC/AC inverters | outline | `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.topologies`, `f.ac` |
+| AC/DC Rectifiers and DC/AC Inverters | `pe.inverters` DC/AC inverters | draft | `converters` (outline); `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `inverter-device-and-dc-link-currents` (draft); `inverter-device-and-dc-link-currents-zh` (draft); `sine-triangle-pwm` (draft); `sine-triangle-pwm-zh` (draft); `third-harmonic-injection-and-svm` (draft); `third-harmonic-injection-and-svm-zh` (draft); `two-level-inverter-switching-states` (draft); `two-level-inverter-switching-states-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.topologies`, `f.ac` |
 | Isolated and Resonant Converters | `pe.isolated` Isolated converters | outline | `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core) | `pe.topologies`, `pe.magnetics` |
 | Isolated and Resonant Converters | `pe.resonant` Resonant and soft-switched converters | planned | — | MIT 6.334 (core); MIT 6.622 (core) | `pe.isolated`, `f.signals` |
 | Isolated and Resonant Converters | `pe.wireless-power` Wireless power transfer | planned | — | — | `pe.resonant`, `pe.magnetics` |
-| Losses, Efficiency and Thermal Management | `pe.losses` Switching losses and efficiency | outline | `converters` (outline) | MIT 6.334 (partial); MIT 6.622 (partial); MIT 6.002 (introductory); MIT 6.012 (introductory) | `pe.devices`, `pe.topologies` |
+| Losses, Efficiency and Thermal Management | `pe.losses` Switching losses and efficiency | draft | `converters` (outline); `inverter-device-and-dc-link-currents` (draft); `inverter-device-and-dc-link-currents-zh` (draft) | MIT 6.334 (partial); MIT 6.622 (partial); MIT 6.002 (introductory); MIT 6.012 (introductory) | `pe.devices`, `pe.topologies` |
 | Losses, Efficiency and Thermal Management | `pe.thermal` Thermal management | outline | `practical-design` (outline) | MIT 6.334 (partial); MIT 6.622 (partial) | `pe.losses` |
 | Modelling, Control and Simulation | `pe.modelling` Converter modelling | draft | `buck-converter` (draft); `dynamics-and-control` (outline) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.012 (partial); MIT 6.302 (partial) | `pe.topologies`, `f.signals` |
-| Modelling, Control and Simulation | `pe.control` Feedback and digital control | draft | `buck-converter` (draft); `dynamics-and-control` (outline) | MIT 6.302 (core); MIT 6.622 (core); MIT 6.334 (partial); MIT 6.003 (introductory) | `pe.modelling` |
+| Modelling, Control and Simulation | `pe.control` Feedback and digital control | draft | `buck-converter` (draft); `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `dynamics-and-control` (outline) | MIT 6.302 (core); MIT 6.622 (core); MIT 6.334 (partial); MIT 6.003 (introductory) | `pe.modelling` |
 | Modelling, Control and Simulation | `pe.simulation` Simulation | outline | `dynamics-and-control` (outline) | MIT 6.012 (introductory); MIT 6.334 (introductory) | `pe.topologies`, `f.computation` |
 | Magnetics Design | `pe.magnetics` Magnetics design | outline | `practical-design` (outline) | MIT 6.334 (core); MIT 6.622 (core) | `f.magnetism`, `f.ac` |
 | Gate Driving, Protection, EMI and PCB Design | `pe.practical` Practical design | draft | `buck-converter` (draft); `practical-design` (outline) | MIT 6.334 (partial); MIT 6.622 (partial) | `pe.devices`, `pe.topologies` |
@@ -71,7 +71,7 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Power Flow, Faults and Protection | `ps.protection` Protection and relaying | planned | — | MIT 6.691 (partial); MIT 6.061 (introductory) | `ps.faults` |
 | Stability, Dynamics and Grid Control | `ps.stability` Power system stability and dynamics | planned | — | MIT 6.691 (core); MIT 6.685 (introductory) | `ps.power-flow`, `pe.modelling` |
 | Stability, Dynamics and Grid Control | `ps.grid-control` Grid operation and control | planned | — | MIT 6.691 (core); MIT 15.031J (introductory); MIT 22.081J (introductory) | `ps.stability` |
-| Modern and Converter-Dominated Grids | `ps.grid-converters` Grid-connected converters | planned | — | MIT 6.302 (introductory) | `pe.control`, `ps.three-phase` |
+| Modern and Converter-Dominated Grids | `ps.grid-converters` Grid-connected converters | draft | `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft) | MIT 6.302 (introductory) | `pe.control`, `ps.three-phase` |
 | Modern and Converter-Dominated Grids | `ps.converter-dominated` Converter-dominated power systems | planned | — | — | `ps.grid-converters`, `ps.stability` |
 | Modern and Converter-Dominated Grids | `ps.dc-grids` AC and DC power networks | planned | — | MIT 6.061 (introductory) | `ps.grid-converters` |
 | Modern and Converter-Dominated Grids | `ps.microgrids` Microgrids | planned | — | — | `ps.grid-converters`, `ps.power-flow` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 3 |
-| outline | 14 |
-| planned | 46 |
+| draft | 6 |
+| outline | 12 |
+| planned | 45 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

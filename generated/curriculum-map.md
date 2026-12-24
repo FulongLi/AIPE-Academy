@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 0 | 3 | 1 | 16 |
-| Power Electronics | 22 | 2 | 1 | 5 | 29 | 43 |
+| Power Electronics | 22 | 2 | 11 | 5 | 29 | 38 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 22 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 19 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 13 |
-| **All** | 71 | 6 | 1 | 8 | 34 | 113 |
+| **All** | 71 | 6 | 11 | 8 | 34 | 108 |
 
 ## 1. Foundations
 
@@ -245,16 +245,21 @@ Requires: `pe.topologies`, `f.ac`.
 | # | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Single-phase half- and full-bridge inverter | planned | planned | Explain bipolar and unipolar PWM of an H-bridge and compare their output spectra. | `switching-cells-and-steady-state-balance` |
-| 2 | From DC to three-phase AC: the two-level bridge | planned | planned | List the eight switching states of a two-level bridge and derive pole, line and phase voltages from them. | `three-phase-fundamentals`, `switching-cells-and-steady-state-balance` |
-| 3 | Sine-triangle PWM | planned | planned | Relate modulation index to the fundamental output voltage, state the linear range and locate the harmonics. | `two-level-inverter-switching-states` |
-| 4 | Third-harmonic injection and space-vector modulation | planned | planned | Explain how a common-mode signal extends the linear range by 15 % and how space vectors produce the same result. | `sine-triangle-pwm` |
-| 5 | What the switches and the DC link carry | planned | planned | Compute average and RMS device currents and the DC-link ripple current that devices and capacitors are chosen on. | `third-harmonic-injection-and-svm` |
-| 6 | The dq frame and the current loop | planned | planned | Transform three-phase quantities to dq, derive the current plant and design a PI current controller. | `inverter-device-and-dc-link-currents` |
-| 7 | [Three-Phase dq Modelling: Coordinates, Power and Synchronisation](https://aipel.co.uk/resources/blog/three-phase-dq-modelling/) | article | external | Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL. | `dq-frame-and-current-loop` |
-| 8 | [The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control](https://aipel.co.uk/resources/blog/sst-dc-ac-output-stage/) | article | external | Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops. | `three-phase-dq-modelling` |
-| 9 | Dead time and output-voltage distortion | planned | planned | Quantify the voltage error dead time causes and compensate it. | `sine-triangle-pwm` |
-| 10 | Output filters: L, LC and LCL | planned | planned | Size an inverter output filter from ripple and harmonic limits and damp its resonance. | `sine-triangle-pwm` |
-| 11 | Multilevel inverters: NPC, flying capacitor and cascaded H-bridge | planned | planned | Explain how more voltage levels lower device stress and harmonic content and what must be balanced. | `third-harmonic-injection-and-svm` |
+| 2 | From DC to three-phase AC: the two-level bridge (`/academy/power-electronics/two-level-inverter-switching-states/`, en) | lesson | draft | List the eight switching states of a two-level bridge and the voltages each one applies | `three-phase-fundamentals`, `converters` |
+| 3 | 从直流到三相交流：两电平逆变桥 (`/academy/power-electronics/two-level-inverter-switching-states-zh/`, zh-CN) | lesson | draft | 列出两电平逆变桥的八个开关状态，以及每个状态施加的电压 | - |
+| 4 | Sine-triangle PWM (`/academy/power-electronics/sine-triangle-pwm/`, en) | lesson | draft | Find the modulation index an operating point needs and the fundamental voltage it gives | `two-level-inverter-switching-states` |
+| 5 | 正弦三角波 PWM (`/academy/power-electronics/sine-triangle-pwm-zh/`, zh-CN) | lesson | draft | 求出一个工作点所需的调制比，以及它对应的基波电压 | `two-level-inverter-switching-states-zh` |
+| 6 | More from the same DC bus: third-harmonic injection and space-vector modulation (`/academy/power-electronics/third-harmonic-injection-and-svm/`, en) | lesson | draft | Explain why a signal added to all three references changes no line voltage | `sine-triangle-pwm` |
+| 7 | 向同一条直流母线多要一点：三次谐波注入与空间矢量调制 (`/academy/power-electronics/third-harmonic-injection-and-svm-zh/`, zh-CN) | lesson | draft | 解释为什么同时加到三相调制波上的信号不改变任何线电压 | `sine-triangle-pwm-zh` |
+| 8 | What the switches and the DC link carry (`/academy/power-electronics/inverter-device-and-dc-link-currents/`, en) | lesson | draft | Decide from leg state and current direction whether a switch or a diode conducts | `third-harmonic-injection-and-svm` |
+| 9 | 开关和直流母线承受什么 (`/academy/power-electronics/inverter-device-and-dc-link-currents-zh/`, zh-CN) | lesson | draft | 根据桥臂状态和电流方向，判断导通的是开关还是二极管 | `third-harmonic-injection-and-svm-zh` |
+| 10 | The dq frame and the current loop (`/academy/power-electronics/dq-frame-and-current-loop/`, en) | lesson | draft | Transform three-phase quantities to dq and back, and compute power from them | `inverter-device-and-dc-link-currents` |
+| 11 | dq 坐标系与电流环 (`/academy/power-electronics/dq-frame-and-current-loop-zh/`, zh-CN) | lesson | draft | 把三相量变换到 dq 坐标系再变回来，并用 dq 量计算功率 | `inverter-device-and-dc-link-currents-zh` |
+| 12 | [Three-Phase dq Modelling: Coordinates, Power and Synchronisation](https://aipel.co.uk/resources/blog/three-phase-dq-modelling/) | article | external | Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL. | `dq-frame-and-current-loop` |
+| 13 | [The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control](https://aipel.co.uk/resources/blog/sst-dc-ac-output-stage/) | article | external | Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops. | `three-phase-dq-modelling` |
+| 14 | Dead time and output-voltage distortion | planned | planned | Quantify the voltage error dead time causes and compensate it. | `sine-triangle-pwm` |
+| 15 | Output filters: L, LC and LCL | planned | planned | Size an inverter output filter from ripple and harmonic limits and damp its resonance. | `sine-triangle-pwm` |
+| 16 | Multilevel inverters: NPC, flying capacitor and cascaded H-bridge | planned | planned | Explain how more voltage levels lower device stress and harmonic content and what must be balanced. | `third-harmonic-injection-and-svm` |
 
 ### 2.13 Converter modelling (`pe.modelling`)
 

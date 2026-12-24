@@ -273,13 +273,33 @@
             "buck-converter": "draft",
             "buck-converter-fundamentals": "available",
             "buck-open-lab": "available",
-            "converters": "outline"
+            "converters": "outline",
+            "dq-frame-and-current-loop": "draft",
+            "dq-frame-and-current-loop-zh": "draft",
+            "inverter-device-and-dc-link-currents": "draft",
+            "inverter-device-and-dc-link-currents-zh": "draft",
+            "sine-triangle-pwm": "draft",
+            "sine-triangle-pwm-zh": "draft",
+            "third-harmonic-injection-and-svm": "draft",
+            "third-harmonic-injection-and-svm-zh": "draft",
+            "two-level-inverter-switching-states": "draft",
+            "two-level-inverter-switching-states-zh": "draft"
           },
           "lessons": [
             "converters",
             "buck-converter-fundamentals",
             "buck-open-lab",
-            "buck-converter"
+            "buck-converter",
+            "two-level-inverter-switching-states",
+            "two-level-inverter-switching-states-zh",
+            "sine-triangle-pwm",
+            "sine-triangle-pwm-zh",
+            "third-harmonic-injection-and-svm",
+            "third-harmonic-injection-and-svm-zh",
+            "inverter-device-and-dc-link-currents",
+            "inverter-device-and-dc-link-currents-zh",
+            "dq-frame-and-current-loop",
+            "dq-frame-and-current-loop-zh"
           ],
           "modules": [
             "pe.topologies",
@@ -713,7 +733,7 @@
       }
     }
   ],
-  "lesson_count": 15,
+  "lesson_count": 25,
   "modules": [
     {
       "academic_references": [],
@@ -1478,7 +1498,17 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "converters"
+        "converters",
+        "dq-frame-and-current-loop",
+        "dq-frame-and-current-loop-zh",
+        "inverter-device-and-dc-link-currents",
+        "inverter-device-and-dc-link-currents-zh",
+        "sine-triangle-pwm",
+        "sine-triangle-pwm-zh",
+        "third-harmonic-injection-and-svm",
+        "third-harmonic-injection-and-svm-zh",
+        "two-level-inverter-switching-states",
+        "two-level-inverter-switching-states-zh"
       ],
       "related": [
         "ps.grid-converters",
@@ -1488,7 +1518,7 @@
         "pe.topologies",
         "f.ac"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Half- and full-bridge inverters, pulse-width modulation, harmonics and output filters.",
         "zh": "半桥与全桥逆变器、脉宽调制、谐波与输出滤波器。"
@@ -1597,14 +1627,16 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "converters"
+        "converters",
+        "inverter-device-and-dc-link-currents",
+        "inverter-device-and-dc-link-currents-zh"
       ],
       "related": [],
       "requires": [
         "pe.devices",
         "pe.topologies"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Conduction, switching, gate and magnetic losses; efficiency budgets and their measurement.",
         "zh": "导通、开关、驱动与磁性损耗；效率预算及其测量。"
@@ -1721,6 +1753,8 @@
       },
       "lessons": [
         "buck-converter",
+        "dq-frame-and-current-loop",
+        "dq-frame-and-current-loop-zh",
         "dynamics-and-control"
       ],
       "related": [],
@@ -2355,7 +2389,10 @@
       "domain": "power-systems",
       "id": "ps.grid-converters",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "dq-frame-and-current-loop",
+        "dq-frame-and-current-loop-zh"
+      ],
       "related": [
         "pe.inverters"
       ],
@@ -2363,7 +2400,7 @@
         "pe.control",
         "ps.three-phase"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Converters that exchange power with the grid: synchronisation, current control and grid-support functions.",
         "zh": "与电网交换功率的变换器：同步、电流控制与电网支撑功能。"

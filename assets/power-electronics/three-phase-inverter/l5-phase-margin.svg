@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 292" width="440" height="292" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Phase margin against crossover frequency</title>
+<desc id="figure-desc">The phase margin of the sampled current loop falls almost linearly as the crossover frequency is raised: about 63 degrees at one twentieth of the switching frequency, 35 degrees at one tenth, and zero near one sixth, where the loop becomes unstable. The dashed line is the estimate 90 degrees minus the delay of one and a half switching periods.</desc>
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.ink{stroke:#1f2328}.inkf{fill:#1f2328}
+.mute{stroke:#6e7781}.mutef{fill:#6e7781}
+.grid{stroke:#d8dee4}
+.a{stroke:#c2410c}.af{fill:#c2410c}
+.b{stroke:#0f766e}.bf{fill:#0f766e}
+.c{stroke:#6d28d9}.cf{fill:#6d28d9}
+.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
+.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
+line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{stroke-width:1.2}
+.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#161b22;stroke:#3d444d}
+.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
+.mute{stroke:#9198a1}.mutef{fill:#9198a1}
+.grid{stroke:#30363d}
+.a{stroke:#fb923c}.af{fill:#fb923c}
+.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
+.c{stroke:#a78bfa}.cf{fill:#a78bfa}
+.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
+.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
+}
+</style>
+<rect x="0.5" y="0.5" width="439" height="291" rx="8" class="bg"/>
+<text x="14" y="22" class="inkf t" text-anchor="start">Delay sets the limit on bandwidth</text>
+<rect x="62" y="184.43" width="340" height="29.57" rx="0" class="softa"/>
+<line x1="62" y1="184.43" x2="402" y2="184.43" class="grid thin"/>
+<text x="57" y="188.43" class="mutef s" text-anchor="end">0°</text>
+<line x1="62" y1="140.09" x2="402" y2="140.09" class="grid thin"/>
+<text x="57" y="144.09" class="mutef s" text-anchor="end">30°</text>
+<line x1="62" y1="95.74" x2="402" y2="95.74" class="grid thin"/>
+<text x="57" y="99.74" class="mutef s" text-anchor="end">60°</text>
+<line x1="62" y1="51.39" x2="402" y2="51.39" class="grid thin"/>
+<text x="57" y="55.39" class="mutef s" text-anchor="end">90°</text>
+<line x1="62" y1="44" x2="62" y2="214" class="mute thin"/>
+<line x1="62" y1="214" x2="402" y2="214" class="mute thin"/>
+<line x1="62" y1="184.43" x2="402" y2="184.43" class="mute thin"/>
+<polyline points="79,59.37 87.5,63.37 96,67.36 104.5,71.35 113,75.34 121.5,79.33 130,83.32 138.5,87.31 147,91.3 155.5,95.3 164,99.29 172.5,103.28 181,107.27 189.5,111.26 198,115.25 206.5,119.24 215,123.23 223.5,127.23 232,131.22 240.5,135.21 249,139.2 257.5,143.19 266,147.18 274.5,151.17 283,155.17 291.5,159.16 300,163.15 308.5,167.14 317,171.13 325.5,175.12 334,179.11 342.5,183.1 351,187.1 359.5,191.09 368,195.08 376.5,199.07 385,203.06" class="mute dash"/>
+<polyline points="79,59.38 87.5,63.37 96,67.37 104.5,71.38 113,75.38 121.5,79.4 130,83.42 138.5,87.45 147,91.49 155.5,95.53 164,99.59 172.5,103.67 181,107.75 189.5,111.85 198,115.97 206.5,120.1 215,124.26 223.5,128.43 232,132.63 240.5,136.84 249,141.09 257.5,145.35 266,149.65 274.5,153.98 283,158.34 291.5,162.73 300,167.16 308.5,171.62 317,176.13 325.5,180.68 334,185.27 342.5,189.92 351,194.61 359.5,199.37 368,204.18 376.5,209.05 385,213.99" class="hl thick"/>
+<circle cx="147" cy="91.49" r="3.6" class="hlf" style="stroke:none"/>
+<text x="154" y="86.49" class="hlf s" text-anchor="start">63°</text>
+<circle cx="232" cy="132.63" r="3.6" class="hlf" style="stroke:none"/>
+<text x="239" y="127.63" class="hlf s" text-anchor="start">35°</text>
+<text x="232" y="203.22" class="af s" text-anchor="middle">unstable</text>
+<line x1="62" y1="214" x2="62" y2="217" class="mute thin"/>
+<text x="62" y="229" class="mutef s" text-anchor="middle">0</text>
+<line x1="147" y1="214" x2="147" y2="217" class="mute thin"/>
+<text x="147" y="229" class="mutef s" text-anchor="middle">1/20</text>
+<line x1="232" y1="214" x2="232" y2="217" class="mute thin"/>
+<text x="232" y="229" class="mutef s" text-anchor="middle">1/10</text>
+<line x1="317" y1="214" x2="317" y2="217" class="mute thin"/>
+<text x="317" y="229" class="mutef s" text-anchor="middle">3/20</text>
+<line x1="402" y1="214" x2="402" y2="217" class="mute thin"/>
+<text x="402" y="229" class="mutef s" text-anchor="middle">1/5</text>
+<text x="232" y="246" class="mutef s" text-anchor="middle">crossover frequency / switching frequency</text>
+<text x="14" y="37" class="inkf s" text-anchor="start">phase margin</text>
+<line x1="14" y1="268" x2="36" y2="268" class="hl thick"/>
+<text x="42" y="272" class="hlf s" text-anchor="start">sampled loop</text>
+<line x1="150" y1="268" x2="172" y2="268" class="mute dash"/>
+<text x="178" y="272" class="mutef s" text-anchor="start">90° − 360° · f<tspan dy="3.5" font-size="9.5">c</tspan><tspan dy="-3.5"> · 1.5 </tspan>T<tspan dy="3.5" font-size="9.5">sw</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+</svg>

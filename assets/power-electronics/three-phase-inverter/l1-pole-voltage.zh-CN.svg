@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232" width="440" height="232" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一个桥臂只有两种状态</title>
+<desc id="figure-desc">同一个半桥桥臂画了两次：上管闭合时，输出相对中点 O 为正的一半母线电压；下管闭合时为负的一半。</desc>
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.ink{stroke:#1f2328}.inkf{fill:#1f2328}
+.mute{stroke:#6e7781}.mutef{fill:#6e7781}
+.grid{stroke:#d8dee4}
+.a{stroke:#c2410c}.af{fill:#c2410c}
+.b{stroke:#0f766e}.bf{fill:#0f766e}
+.c{stroke:#6d28d9}.cf{fill:#6d28d9}
+.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
+.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
+line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{stroke-width:1.2}
+.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#161b22;stroke:#3d444d}
+.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
+.mute{stroke:#9198a1}.mutef{fill:#9198a1}
+.grid{stroke:#30363d}
+.a{stroke:#fb923c}.af{fill:#fb923c}
+.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
+.c{stroke:#a78bfa}.cf{fill:#a78bfa}
+.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
+.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
+}
+</style>
+<rect x="0.5" y="0.5" width="439" height="231" rx="8" class="bg"/>
+<text x="14" y="22" class="inkf t" text-anchor="start">一个桥臂，两种状态</text>
+<line x1="40" y1="50" x2="128" y2="50" class="ink"/>
+<line x1="40" y1="170" x2="128" y2="170" class="ink"/>
+<line x1="40" y1="50" x2="40" y2="76" class="ink"/>
+<line x1="40" y1="84" x2="40" y2="110" class="ink"/>
+<line x1="31" y1="76" x2="49" y2="76" class="ink"/>
+<line x1="35" y1="84" x2="45" y2="84" class="ink thick"/>
+<line x1="40" y1="110" x2="40" y2="136" class="ink"/>
+<line x1="40" y1="144" x2="40" y2="170" class="ink"/>
+<line x1="31" y1="136" x2="49" y2="136" class="ink"/>
+<line x1="35" y1="144" x2="45" y2="144" class="ink thick"/>
+<circle cx="40" cy="110" r="2.6" class="inkf" style="stroke:none"/>
+<text x="32" y="114" class="inkf" text-anchor="end">O</text>
+<line x1="128" y1="50" x2="128" y2="66.8" class="a"/>
+<line x1="128" y1="93.2" x2="128" y2="110" class="a"/>
+<circle cx="128" cy="66.8" r="2.2" class="af" style="stroke:none"/>
+<circle cx="128" cy="93.2" r="2.2" class="af" style="stroke:none"/>
+<line x1="128" y1="66.8" x2="128" y2="93.2" class="a thick"/>
+<line x1="128" y1="110" x2="128" y2="126.8" class="a"/>
+<line x1="128" y1="153.2" x2="128" y2="170" class="a"/>
+<circle cx="128" cy="126.8" r="2.2" class="af" style="stroke:none"/>
+<circle cx="128" cy="153.2" r="2.2" class="af" style="stroke:none"/>
+<line x1="128" y1="153.2" x2="139.09" y2="128.8" class="a"/>
+<circle cx="128" cy="110" r="3" class="af" style="stroke:none"/>
+<line x1="128" y1="110" x2="168" y2="110" class="a"/>
+<text x="172" y="114" class="af" text-anchor="start">a</text>
+<text x="84" y="194" class="inkf" text-anchor="middle">s<tspan dy="3.5" font-size="9.5">a</tspan><tspan dy="-3.5"> = 1</tspan></text>
+<text x="84" y="216" class="af" text-anchor="middle">v<tspan dy="3.5" font-size="9.5">aO</tspan><tspan dy="-3.5"> = </tspan>+V<tspan dy="3.5" font-size="9.5">dc</tspan><tspan dy="-3.5">/2</tspan></text>
+<line x1="250" y1="50" x2="338" y2="50" class="ink"/>
+<line x1="250" y1="170" x2="338" y2="170" class="ink"/>
+<line x1="250" y1="50" x2="250" y2="76" class="ink"/>
+<line x1="250" y1="84" x2="250" y2="110" class="ink"/>
+<line x1="241" y1="76" x2="259" y2="76" class="ink"/>
+<line x1="245" y1="84" x2="255" y2="84" class="ink thick"/>
+<line x1="250" y1="110" x2="250" y2="136" class="ink"/>
+<line x1="250" y1="144" x2="250" y2="170" class="ink"/>
+<line x1="241" y1="136" x2="259" y2="136" class="ink"/>
+<line x1="245" y1="144" x2="255" y2="144" class="ink thick"/>
+<circle cx="250" cy="110" r="2.6" class="inkf" style="stroke:none"/>
+<text x="242" y="114" class="inkf" text-anchor="end">O</text>
+<line x1="338" y1="50" x2="338" y2="66.8" class="a"/>
+<line x1="338" y1="93.2" x2="338" y2="110" class="a"/>
+<circle cx="338" cy="66.8" r="2.2" class="af" style="stroke:none"/>
+<circle cx="338" cy="93.2" r="2.2" class="af" style="stroke:none"/>
+<line x1="338" y1="93.2" x2="349.09" y2="68.8" class="a"/>
+<line x1="338" y1="110" x2="338" y2="126.8" class="a"/>
+<line x1="338" y1="153.2" x2="338" y2="170" class="a"/>
+<circle cx="338" cy="126.8" r="2.2" class="af" style="stroke:none"/>
+<circle cx="338" cy="153.2" r="2.2" class="af" style="stroke:none"/>
+<line x1="338" y1="126.8" x2="338" y2="153.2" class="a thick"/>
+<circle cx="338" cy="110" r="3" class="af" style="stroke:none"/>
+<line x1="338" y1="110" x2="378" y2="110" class="a"/>
+<text x="382" y="114" class="af" text-anchor="start">a</text>
+<text x="294" y="194" class="inkf" text-anchor="middle">s<tspan dy="3.5" font-size="9.5">a</tspan><tspan dy="-3.5"> = 0</tspan></text>
+<text x="294" y="216" class="af" text-anchor="middle">v<tspan dy="3.5" font-size="9.5">aO</tspan><tspan dy="-3.5"> = </tspan>−V<tspan dy="3.5" font-size="9.5">dc</tspan><tspan dy="-3.5">/2</tspan></text>
+</svg>

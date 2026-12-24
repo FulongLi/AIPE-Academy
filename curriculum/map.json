@@ -195,10 +195,15 @@
           "lessons": [
             "single-phase-inverter-and-pwm",
             "two-level-inverter-switching-states",
+            "two-level-inverter-switching-states-zh",
             "sine-triangle-pwm",
+            "sine-triangle-pwm-zh",
             "third-harmonic-injection-and-svm",
+            "third-harmonic-injection-and-svm-zh",
             "inverter-device-and-dc-link-currents",
+            "inverter-device-and-dc-link-currents-zh",
             "dq-frame-and-current-loop",
+            "dq-frame-and-current-loop-zh",
             "three-phase-dq-modelling",
             "sst-dc-ac-output-stage",
             "dead-time-and-output-distortion",
@@ -1102,62 +1107,6 @@
       "learning_objective": "Explain bipolar and unipolar PWM of an H-bridge and compare their output spectra.",
       "prerequisites": [
         "switching-cells-and-steady-state-balance"
-      ]
-    },
-    {
-      "slug": "two-level-inverter-switching-states",
-      "kind": "planned",
-      "title": "From DC to three-phase AC: the two-level bridge",
-      "module": "pe.inverters",
-      "language": "en",
-      "learning_objective": "List the eight switching states of a two-level bridge and derive pole, line and phase voltages from them.",
-      "prerequisites": [
-        "three-phase-fundamentals",
-        "switching-cells-and-steady-state-balance"
-      ]
-    },
-    {
-      "slug": "sine-triangle-pwm",
-      "kind": "planned",
-      "title": "Sine-triangle PWM",
-      "module": "pe.inverters",
-      "language": "en",
-      "learning_objective": "Relate modulation index to the fundamental output voltage, state the linear range and locate the harmonics.",
-      "prerequisites": [
-        "two-level-inverter-switching-states"
-      ]
-    },
-    {
-      "slug": "third-harmonic-injection-and-svm",
-      "kind": "planned",
-      "title": "Third-harmonic injection and space-vector modulation",
-      "module": "pe.inverters",
-      "language": "en",
-      "learning_objective": "Explain how a common-mode signal extends the linear range by 15 % and how space vectors produce the same result.",
-      "prerequisites": [
-        "sine-triangle-pwm"
-      ]
-    },
-    {
-      "slug": "inverter-device-and-dc-link-currents",
-      "kind": "planned",
-      "title": "What the switches and the DC link carry",
-      "module": "pe.inverters",
-      "language": "en",
-      "learning_objective": "Compute average and RMS device currents and the DC-link ripple current that devices and capacitors are chosen on.",
-      "prerequisites": [
-        "third-harmonic-injection-and-svm"
-      ]
-    },
-    {
-      "slug": "dq-frame-and-current-loop",
-      "kind": "planned",
-      "title": "The dq frame and the current loop",
-      "module": "pe.inverters",
-      "language": "en",
-      "learning_objective": "Transform three-phase quantities to dq, derive the current plant and design a PI current controller.",
-      "prerequisites": [
-        "inverter-device-and-dc-link-currents"
       ]
     },
     {

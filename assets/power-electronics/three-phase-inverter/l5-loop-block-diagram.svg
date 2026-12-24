@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The d-axis current loop</title>
+<desc id="figure-desc">Block diagram. The current reference minus the measured current feeds a PI controller. The source voltage and the cross-coupling term are added to its output. The sum passes the delay of sampling and PWM, about one and a half switching periods, and drives the plant one over R plus s L, whose output is the current that is fed back.</desc>
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.ink{stroke:#1f2328}.inkf{fill:#1f2328}
+.mute{stroke:#6e7781}.mutef{fill:#6e7781}
+.grid{stroke:#d8dee4}
+.a{stroke:#c2410c}.af{fill:#c2410c}
+.b{stroke:#0f766e}.bf{fill:#0f766e}
+.c{stroke:#6d28d9}.cf{fill:#6d28d9}
+.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
+.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
+line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{stroke-width:1.2}
+.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#161b22;stroke:#3d444d}
+.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
+.mute{stroke:#9198a1}.mutef{fill:#9198a1}
+.grid{stroke:#30363d}
+.a{stroke:#fb923c}.af{fill:#fb923c}
+.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
+.c{stroke:#a78bfa}.cf{fill:#a78bfa}
+.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
+.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
+}
+</style>
+<rect x="0.5" y="0.5" width="439" height="249" rx="8" class="bg"/>
+<text x="14" y="22" class="inkf t" text-anchor="start">One axis of the current loop</text>
+<text x="8" y="96" class="inkf" text-anchor="start">i<tspan dy="3.5" font-size="9.5">d</tspan><tspan dy="-3.5">*</tspan></text>
+<line x1="8" y1="104" x2="32" y2="104" class="ink"/>
+<polygon points="38,104 32,101.3 32,106.7" class="inkf" style="stroke:none"/>
+<circle cx="46" cy="104" r="8" class="ink"/>
+<text x="46" y="108" class="inkf s" text-anchor="middle">−</text>
+<line x1="54" y1="104" x2="68" y2="104" class="ink"/>
+<polygon points="74,104 68,101.3 68,106.7" class="inkf" style="stroke:none"/>
+<rect x="74" y="80" width="58" height="48" rx="6" class="softh hl o2"/>
+<text x="103" y="104" class="inkf s" text-anchor="middle">PI</text>
+<text x="103" y="119" class="mutef s" text-anchor="middle">K<tspan dy="3.5" font-size="9.5">p</tspan><tspan dy="-3.5">, </tspan>K<tspan dy="3.5" font-size="9.5">i</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<line x1="132" y1="104" x2="146" y2="104" class="ink"/>
+<polygon points="152,104 146,101.3 146,106.7" class="inkf" style="stroke:none"/>
+<circle cx="160" cy="104" r="8" class="ink"/>
+<text x="160" y="108" class="inkf s" text-anchor="middle">+</text>
+<line x1="160" y1="58" x2="160" y2="90" class="b"/>
+<polygon points="160,96 162.7,90 157.3,90" class="bf" style="stroke:none"/>
+<text x="160" y="52" class="bf s" text-anchor="middle">v<tspan dy="3.5" font-size="9.5">d</tspan><tspan dy="-3.5"> − ωL</tspan>i<tspan dy="3.5" font-size="9.5">q</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<line x1="168" y1="104" x2="182" y2="104" class="ink"/>
+<polygon points="188,104 182,101.3 182,106.7" class="inkf" style="stroke:none"/>
+<rect x="188" y="80" width="78" height="48" rx="6" class="softa a o2"/>
+<text x="227" y="104" class="inkf s" text-anchor="middle">delay</text>
+<text x="227" y="119" class="mutef s" text-anchor="middle">≈ 1.5 T<tspan dy="3.5" font-size="9.5">sw</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<line x1="266" y1="104" x2="280" y2="104" class="ink"/>
+<polygon points="286,104 280,101.3 280,106.7" class="inkf" style="stroke:none"/>
+<rect x="286" y="80" width="84" height="48" rx="6" class="softb b o2"/>
+<text x="328" y="104" class="inkf s" text-anchor="middle">1 / (R + sL)</text>
+<text x="328" y="119" class="mutef s" text-anchor="middle">plant</text>
+<line x1="370" y1="104" x2="420" y2="104" class="ink"/>
+<polygon points="426,104 420,101.3 420,106.7" class="inkf" style="stroke:none"/>
+<text x="424" y="96" class="inkf" text-anchor="end">i<tspan dy="3.5" font-size="9.5">d</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+<circle cx="396" cy="104" r="2.6" class="inkf" style="stroke:none"/>
+<line x1="396" y1="104" x2="396" y2="164" class="ink"/>
+<line x1="396" y1="164" x2="46" y2="164" class="ink"/>
+<line x1="46" y1="164" x2="46" y2="118" class="ink"/>
+<polygon points="46,112 43.3,118 48.7,118" class="inkf" style="stroke:none"/>
+<text x="220" y="182" class="mutef s" text-anchor="middle">sampled once per switching period</text>
+<text x="14" y="222" class="mutef s" text-anchor="start">feed-forward (green): source voltage and coupling, so the PI</text>
+<text x="14" y="238" class="mutef s" text-anchor="start">only has to handle the error; q axis alike, with +ωLi<tspan dy="3.5" font-size="9.5">d</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+</svg>

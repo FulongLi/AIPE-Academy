@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262" width="440" height="262" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一个载波周期：从调制波到占空比</title>
+<desc id="figure-desc">一个三角载波周期，调制波恒为 0.4。调制波高于载波时上管导通，占周期的 70%；桥臂电压在该周期内的平均值为 0.4 倍的半母线电压。</desc>
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.ink{stroke:#1f2328}.inkf{fill:#1f2328}
+.mute{stroke:#6e7781}.mutef{fill:#6e7781}
+.grid{stroke:#d8dee4}
+.a{stroke:#c2410c}.af{fill:#c2410c}
+.b{stroke:#0f766e}.bf{fill:#0f766e}
+.c{stroke:#6d28d9}.cf{fill:#6d28d9}
+.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
+.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
+line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{stroke-width:1.2}
+.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#161b22;stroke:#3d444d}
+.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
+.mute{stroke:#9198a1}.mutef{fill:#9198a1}
+.grid{stroke:#30363d}
+.a{stroke:#fb923c}.af{fill:#fb923c}
+.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
+.c{stroke:#a78bfa}.cf{fill:#a78bfa}
+.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
+.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
+}
+</style>
+<rect x="0.5" y="0.5" width="439" height="261" rx="8" class="bg"/>
+<text x="14" y="22" class="inkf t" text-anchor="start">一个载波周期之内</text>
+<rect x="107" y="44" width="210" height="180" rx="0" class="softa"/>
+<line x1="62" y1="121" x2="362" y2="121" class="grid thin"/>
+<text x="57" y="125" class="mutef s" text-anchor="end">−1</text>
+<line x1="62" y1="51" x2="362" y2="51" class="grid thin"/>
+<text x="57" y="55" class="mutef s" text-anchor="end">+1</text>
+<line x1="62" y1="44" x2="62" y2="128" class="mute thin"/>
+<line x1="62" y1="86" x2="362" y2="86" class="mute thin"/>
+<polyline points="62,51 212,121 362,51" class="mute"/>
+<polyline points="62,72 362,72" class="a thick"/>
+<text x="368" y="76" class="af" text-anchor="start">m = 0.4</text>
+<line x1="62" y1="215.46" x2="362" y2="215.46" class="grid thin"/>
+<text x="57" y="219.46" class="mutef s" text-anchor="end">−V<tspan dy="3.5" font-size="9.5">dc</tspan><tspan dy="-3.5">/2</tspan></text>
+<line x1="62" y1="158.54" x2="362" y2="158.54" class="grid thin"/>
+<text x="57" y="162.54" class="mutef s" text-anchor="end">+V<tspan dy="3.5" font-size="9.5">dc</tspan><tspan dy="-3.5">/2</tspan></text>
+<line x1="62" y1="150" x2="62" y2="224" class="mute thin"/>
+<line x1="62" y1="187" x2="362" y2="187" class="mute thin"/>
+<polyline points="62,215.46 107,215.46 107,158.54 317,158.54 317,215.46 362,215.46" class="a thick"/>
+<polyline points="62,175.62 362,175.62" class="hl dash"/>
+<text x="368" y="179.62" class="hlf s" text-anchor="start">平均值</text>
+<text x="212" y="142" class="inkf s" text-anchor="middle">导通 d = (1 + m)/2 = 0.70</text>
+<line x1="62" y1="238" x2="362" y2="238" class="mute thin"/>
+<text x="212" y="253" class="mutef s" text-anchor="middle">T<tspan dy="3.5" font-size="9.5">sw</tspan><tspan dy="-3.5">&#8203;</tspan></text>
+</svg>
