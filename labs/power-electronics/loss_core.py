@@ -15,8 +15,11 @@ Loss of one switch position, for a sinusoidal phase current of peak I and a junc
     dead time    t_d f_sw ( V_F0 2 I/pi + (r_F - R_on(T)) I^2 / 2 )
                  the body diode instead of the channel during the two dead times of a period
 
-The coefficients e0, e1, e2 are a least-squares fit to the circuit model of device_core.py at six
-currents, at 25 degC and at 150 degC; loss_position.py repeats the fit and compares.
+The coefficients e0, e1, e2 are a least-squares fit to the circuit model of device_core.py, at
+25 degC and at 150 degC, at the nine currents and with the weights of Simpson's rule over a
+quarter of the sine. The fitted curve therefore has the same mean over the sinusoidal current
+as the circuit model, which is the average the lesson on gate driving quotes. loss_position.py
+repeats the fit and compares, also at 1.25 times the rated current, beyond the fitted range.
 
 Cooling, all assumed: junction to case 0.5 K/W (device), case to sink 0.25 K/W (an insulating
 pad), six devices on one heat sink of 1.2 K/W, ambient 40 degC, design limit 150 degC at the
@@ -47,10 +50,16 @@ T_DEAD = 150e-9                         # s, dead time chosen in gate_drive_dead
 POSITIONS = 6
 
 # Switching energy per period of the sized design, E(i) = e0 + e1 i + e2 i^2 in J, A: fitted to the circuit model.
-FIT_CURRENT_SHARES = (0.02, 0.25, 0.5, 0.75, 1.0, 1.25)
+# The fit is made at the currents the phase current passes at nine equally spaced angles of a quarter period, with the
+# weights of Simpson's rule, so that the fitted curve has the same mean over the sine as the circuit model itself:
+# the average loss of the lesson on gate driving and the one of the loss lessons are then one number.
+FIT_INTERVALS = 8
+FIT_CURRENT_SHARES = tuple(max(math.sin(0.5 * math.pi * k / FIT_INTERVALS), 1e-3) for k in range(FIT_INTERVALS + 1))
+FIT_WEIGHTS = tuple(1.0 if k in (0, FIT_INTERVALS) else (4.0 if k % 2 else 2.0) for k in range(FIT_INTERVALS + 1))
+FIT_CHECK_SHARE = 1.25                  # the fit is also compared with the circuit model at the largest load the labs accept
 E_COEFFICIENTS = {
-    25.0: (1.1740e-4, 2.2962e-5, 4.5601e-7),
-    150.0: (1.1623e-4, 2.3786e-5, 4.1218e-7),
+    25.0: (1.0873e-04, 2.3141e-05, 4.8471e-07),
+    150.0: (1.0626e-04, 2.4093e-05, 4.3814e-07),
 }
 
 # Cooling (assumed)
@@ -71,10 +80,11 @@ P_AUXILIARY = 8.0                       # W, control and auxiliary supply
 P_DRIVER_QUIESCENT = 0.11               # W per gate driver (5 mA at 22 V)
 
 
-def fit_quadratic(points: list[tuple[float, float]]) -> tuple[float, float, float]:
-    """Least-squares fit of y = a + b x + c x^2 to the given points (normal equations, Cramer's rule)."""
-    s = [sum(x ** k for x, _ in points) for k in range(5)]
-    b = [sum(y * x ** k for x, y in points) for k in range(3)]
+def fit_quadratic(points: list[tuple[float, float]], weights: list[float] | None = None) -> tuple[float, float, float]:
+    """Weighted least-squares fit of y = a + b x + c x^2 to the given points (normal equations, Cramer's rule)."""
+    weights = [1.0] * len(points) if weights is None else weights
+    s = [sum(w * x ** k for (x, _), w in zip(points, weights)) for k in range(5)]
+    b = [sum(w * y * x ** k for (x, y), w in zip(points, weights)) for k in range(3)]
     a = [[s[0], s[1], s[2]], [s[1], s[2], s[3]], [s[2], s[3], s[4]]]
 
     def det(m):
@@ -91,14 +101,19 @@ def fit_quadratic(points: list[tuple[float, float]]) -> tuple[float, float, floa
     return out[0], out[1], out[2]
 
 
+def switching_energy_at(current: float, t_j: float) -> float:
+    """Switching energy per period of the sized design from the circuit model."""
+    return dev.design_event("on", current, t_j).metrics["e_channel"] + dev.design_event("off", current, t_j).metrics["e_channel"]
+
+
 def switching_energy_points(t_j: float) -> list[tuple[float, float]]:
-    """Switching energy per period of the sized design from the circuit model, at the currents of the fit."""
-    points = []
-    for share in FIT_CURRENT_SHARES:
-        current = share * I_RATED
-        energy = dev.design_event("on", current, t_j).metrics["e_channel"] + dev.design_event("off", current, t_j).metrics["e_channel"]
-        points.append((current, energy))
-    return points
+    """Switching energy per period from the circuit model at the currents of the fit: (current, energy)."""
+    return [(share * I_RATED, switching_energy_at(share * I_RATED, t_j)) for share in FIT_CURRENT_SHARES]
+
+
+def fit_switching_energy(t_j: float) -> tuple[float, float, float]:
+    """The three coefficients at a temperature, fitted anew to the circuit model with the weights of the average."""
+    return fit_quadratic(switching_energy_points(t_j), list(FIT_WEIGHTS))
 
 
 def energy_coefficients(t_j: float) -> tuple[float, float, float]:
@@ -134,31 +149,33 @@ def position_loss(i_peak: float, t_j: float, f_sw: float = F_SW) -> dict:
     return parts
 
 
-def position_power_parts(theta: float, i_peak: float, t_j: float, f_sw: float = F_SW) -> tuple[float, float, float]:
+def position_power_parts(theta: float, i_peak: float, t_j: float, f_sw: float = F_SW, modulation: float | None = None) -> tuple[float, float, float]:
     """Conduction, switching and dead-time loss of the upper position of a leg at the angle theta of the fundamental period.
 
     Each is averaged over a switching period. The phase current is i = I sin(theta). The position is on for the duty
     cycle d = (1 + M sin(theta + phi)) / 2, with M and phi the modulation index and the angle of the bridge voltage
     against the current at the rated point, and carries the current through its channel while on, in either
     direction. Its own switch commutates the current hard while i > 0; while i < 0 its body diode carries the
-    current during the two dead times.
+    current during the two dead times. ``modulation`` replaces the modulation index of the rated point; zero stands
+    for an output voltage of zero, where each position of a leg is on for half of the time.
     """
     i = i_peak * math.sin(theta)
-    duty = 0.5 * (1.0 + OP.modulation_index * math.sin(theta + math.acos(OP.bridge_displacement_factor)))
+    duty = duty_cycle(theta, modulation)
     conduction = duty * MOSFET.r_on(t_j) * i * i
     if i > 0.0:
         return conduction, f_sw * switching_energy(i, t_j), 0.0
     return conduction, 0.0, 2.0 * T_DEAD * f_sw * (MOSFET.diode_v0 * abs(i) + (MOSFET.diode_r - MOSFET.r_on(t_j)) * i * i)
 
 
-def duty_cycle(theta: float) -> float:
-    """Duty cycle of the upper position at the angle theta of the phase current, at the rated point."""
-    return 0.5 * (1.0 + OP.modulation_index * math.sin(theta + math.acos(OP.bridge_displacement_factor)))
+def duty_cycle(theta: float, modulation: float | None = None) -> float:
+    """Duty cycle of the upper position at the angle theta of the phase current; at the rated point unless a modulation index is given."""
+    m = OP.modulation_index if modulation is None else modulation
+    return 0.5 * (1.0 + m * math.sin(theta + math.acos(OP.bridge_displacement_factor)))
 
 
-def position_power(theta: float, i_peak: float, t_j: float, f_sw: float = F_SW) -> float:
+def position_power(theta: float, i_peak: float, t_j: float, f_sw: float = F_SW, modulation: float | None = None) -> float:
     """Loss of the upper position of a leg at the angle theta, averaged over a switching period: the sum of its parts."""
-    return sum(position_power_parts(theta, i_peak, t_j, f_sw))
+    return sum(position_power_parts(theta, i_peak, t_j, f_sw, modulation))
 
 
 def loss_profile(i_peak: float, t_j: float, windows: int = 24, f_sw: float = F_SW) -> list[float]:

@@ -14,7 +14,7 @@ Inputs (SI units)
 
 Assumptions
     See loss_core.py. Steady state, six equal devices on one sink. The loss model is used up
-    to 1.25 times the rated current and up to 175 degC, where its figures were fitted; beyond
+    to 1.25 times the rated current and up to 175 degC, where its figures were checked; beyond
     that it is an extrapolation and the lab says so. The steep device differs from the
     representative one only in the temperature coefficients of its on-resistance (assumed).
 
@@ -60,7 +60,7 @@ def loss(i_peak: float, t_j: float, device=lc.MOSFET) -> float:
             + lc.T_DEAD * lc.F_SW * (device.diode_v0 * 2.0 * i_peak / 3.141592653589793 + (device.diode_r - device.r_on(t_j)) * i_peak * i_peak / 2.0))
 
 
-def iterate(i_peak: float, r_eff: float, t_ambient: float, device, start: float | None = None, limit: int = 200):
+def iterate(i_peak: float, r_eff: float, t_ambient: float, device, start: float | None = None, limit: int = 20000):
     """Fixed-point iteration T <- T_a + R_eff P(T); returns (iterates, converged)."""
     t = t_ambient if start is None else start
     out = [t]
@@ -180,7 +180,7 @@ def analyse(load: float = 1.0, r_sa: float = lc.R_SA, t_ambient: float = lc.T_AM
     def runaway_block(result: dict) -> dict:
         return {"load_at_design_limit": share(result["design"]), "load_at_device_limit": share(result["device"]),
                 "load_beyond_which_no_operating_point_exists": share(result["runaway"]),
-                "note": "Loads above 1.25 lie outside the fitted range of the loss model: an extrapolation."}
+                "note": "Above 1.25 times the rated load the loss model was not checked against the circuit model."}
 
     return {
         "model": MODEL,
@@ -209,13 +209,15 @@ def analyse(load: float = 1.0, r_sa: float = lc.R_SA, t_ambient: float = lc.T_AM
         },
         "runaway": {
             "unstable_point": lc.q(point["unstable"], "degC") if point["unstable"] is not None else None,
+            "unstable_point_searched_up_to": lc.q(T_SEARCH, "degC"),
             "this_device": runaway_block(own), "other_device": runaway_block(other),
             "other_device_is": "representative" if steep else "steep",
         },
         "aipe_thermal": aipe_comparison(i_peak, r_sa, t_ambient, device, t_j),
         "assumptions": [lc.DEVICE_NOTE, lc.COOLING_NOTE, "Six equal devices on one sink; equal current sharing.",
                         "The steep device differs only in the temperature coefficients of its on-resistance."],
-        "limitations": ["Beyond 1.25 times the rated current and above 175 degC the loss model is an extrapolation. " + lc.LIMITATIONS[0]],
+        "limitations": ["Above 1.25 times the rated current or above 175 degC the loss model was not checked against the circuit model. "
+                        + lc.LIMITATIONS[0]],
     }
 
 

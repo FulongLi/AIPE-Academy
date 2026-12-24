@@ -21,8 +21,11 @@ Assumptions
     position's own switch carries the current. Phase-current ripple is neglected.
 
 Outputs (JSON)
-    fit             switching energy at six currents from the circuit model, the fitted
-                    coefficients and how far the stored ones are from them
+    fit             switching energy at nine currents from the circuit model, the fitted
+                    coefficients, how far the stored ones are from them, and the fit
+                    against the circuit model beyond the fitted range
+    with_current_ripple  what the neglected ripple of the phase current would add, from
+                    the switched model of the inverter module
     loss            conduction, switching, dead-time and total loss of the position, cold and
                     at --t-j, with the share of each
     against_temperature, against_frequency
@@ -74,10 +77,15 @@ def fit_section() -> dict:
     rows, worst = {}, 0.0
     for t_j, stored in lc.E_COEFFICIENTS.items():
         points = lc.switching_energy_points(t_j)
-        fresh = lc.fit_quadratic(points)
+        fresh = lc.fit_quadratic(points, list(lc.FIT_WEIGHTS))
+        beyond = lc.FIT_CHECK_SHARE * lc.I_RATED
+        model_beyond = lc.switching_energy_at(beyond, t_j)
+        fit_beyond = fresh[0] + fresh[1] * beyond + fresh[2] * beyond * beyond
+        if abs(fit_beyond / model_beyond - 1.0) > 0.05:
+            raise ValueError("internal check failed: beyond the rated current the fit leaves the circuit model by more than 5 %")
         loss = lambda c: lc.F_SW * (c[0] / 2.0 + c[1] * lc.I_RATED / math.pi + c[2] * lc.I_RATED ** 2 / 4.0)
-        direct = dev.average_switching_energy(dev.R_G_ON_EXT, dev.R_G_OFF_EXT, t_j)["loss"]
-        if abs(loss(stored) - direct) > 0.01 * direct:
+        direct = dev.average_switching_energy(dev.R_G_ON_EXT, dev.R_G_OFF_EXT, t_j, lc.FIT_INTERVALS)["loss"]
+        if abs(loss(stored) - direct) > 0.001 * direct:
             raise ValueError("internal check failed: switching loss from the stored coefficients differs from the circuit model")
         worst = max(worst, abs(loss(stored) / loss(fresh) - 1.0))
         rows[f"{t_j:.0f}C"] = {
@@ -85,7 +93,10 @@ def fit_section() -> dict:
                         "energy_from_fit": lc.q(fresh[0] + fresh[1] * i + fresh[2] * i * i, "J")} for i, e in points],
             "e0": lc.q(fresh[0], "J"), "e1": lc.q(fresh[1], "J/A"), "e2": lc.q(fresh[2], "J/A^2"),
             "stored_e0": lc.q(stored[0], "J"), "stored_e1": lc.q(stored[1], "J/A"), "stored_e2": lc.q(stored[2], "J/A^2"),
+            "switching_frequency": lc.q(lc.F_SW, "Hz"),
             "switching_loss_from_fit": lc.q(loss(fresh), "W"), "switching_loss_averaged_over_circuit_model": lc.q(direct, "W"),
+            "beyond_the_fitted_range": {"current": lc.q(beyond, "A"), "energy_from_circuit_model": lc.q(model_beyond, "J"),
+                                        "energy_from_fit": lc.q(fit_beyond, "J"), "fit_over_model": lc.q(fit_beyond / model_beyond, "1")},
         }
     rows["largest_difference_of_stored_coefficients_in_loss"] = lc.q(worst, "1")
     return rows
@@ -94,6 +105,7 @@ def fit_section() -> dict:
 def aipe_chain(t_j: float) -> dict:
     """The rated operating point through AIPE Electrical Design (stress) and the AIPE Semiconductor Database (loss)."""
     try:
+        import importlib.metadata
         import os
 
         import aipe_devices
@@ -118,12 +130,20 @@ def aipe_chain(t_j: float) -> dict:
                        "switching": lc.q(parts["switching_loss"], "W"), "total": lc.q(parts["total_loss"], "W"),
                        "reverse_recovery": "not evaluated: the record carries no recovery energy" if parts["reverse_recovery_loss"] is None
                        else lc.q(parts["reverse_recovery_loss"], "W"),
-                       "coverage_notes": len(result.coverage)}
+                       "how_the_tool_got_there": {
+                           status: sorted(note.quantity for note in result.coverage if note.status == status)
+                           for status in sorted({note.status for note in result.coverage})}}
+    versions = {name: importlib.metadata.version(name) for name in ("aipe-electrical", "aipe-devices")}
+    if "v" + versions["aipe-devices"] != RECORD_TAG:
+        return {"status": "skipped", "reason": f"aipe_devices {versions['aipe-devices']} is installed; the lesson quotes the record at {RECORD_TAG}"}
     return {
         "status": "executed",
-        "what": "Component Stress of the rated point from aipe_electrical 0.6.0, loss of the bridge switch from aipe_devices",
-        "device_record": RECORD, "part_number": device.part_number if hasattr(device, "part_number") else "C3M0040120K",
-        "database_tag": RECORD_TAG, "record_kind": "manufacturer simulation-model values, not measurements",
+        "what": f"Component Stress of the rated point from aipe_electrical {versions['aipe-electrical']}, loss of the bridge switch "
+                f"from aipe_devices {versions['aipe-devices']}",
+        "device_record": RECORD, "part_number": device.identity.part_number, "database_tag": RECORD_TAG,
+        "record_kind": "computed by the tool from the maker's simulation-model tables: scaled to the gate resistances with the "
+                       "maker's formula and interpolated in current and temperature; not measurements",
+        "stress_of_the_tool": "with current ripple, without dead time",
         "gate_resistance_on": lc.q(dev.R_G_ON_EXT, "Ohm"), "gate_resistance_off": lc.q(dev.R_G_OFF_EXT, "Ohm"),
         "loss": rows,
         "note": "A different device from the representative one of this lab: shown side by side, not as a check of the numbers.",
@@ -135,7 +155,7 @@ def analyse(load: float = 1.0, t_j: float = 150.0, f_sw: float = lc.F_SW, fit: b
     if not 25.0 <= t_j <= lc.MOSFET.t_j_max:
         raise ValueError(f"t_j must lie between 25 and {lc.MOSFET.t_j_max:.0f} degC")
     if load > 1.25:
-        raise ValueError("load above 1.25 lies outside the currents the switching energy was fitted at")
+        raise ValueError("load above 1.25 lies outside the currents the switching energy was checked at")
     i_peak = lc.peak_current(load)
     hot = lc.position_loss(i_peak, t_j, f_sw)
     profile = lc.loss_profile(i_peak, t_j, 48, f_sw)
@@ -149,6 +169,10 @@ def analyse(load: float = 1.0, t_j: float = 150.0, f_sw: float = lc.F_SW, fit: b
     igbt_conduction = (dev.IGBT.v_ce0 * closed["forward_avg"] + dev.IGBT.r_ce * closed["forward_rms"] ** 2
                        + dev.IGBT.diode_v0 * closed["reverse_avg"] + dev.IGBT.diode_r * closed["reverse_rms"] ** 2)
     igbt_switching = (igbt_on + igbt_off) / math.pi * f_sw
+    igbt_alone = dev.IGBT.v_ce0 * closed["forward_avg"] + dev.IGBT.r_ce * closed["forward_rms"] ** 2
+    # The switched model of the inverter module gives the RMS current of a position with its ripple (rated point).
+    with_ripple = lc.core.position_currents(lc.core.solve(lc.OP), phase=0, high_side=True)["position_rms"]
+    ripple_square = with_ripple ** 2 - lc.I_RATED ** 2 / 4.0
     result = {
         "model": MODEL,
         "validation_status": "analytical-example",
@@ -161,15 +185,30 @@ def analyse(load: float = 1.0, t_j: float = 150.0, f_sw: float = lc.F_SW, fit: b
         "loss": {"cold_25C": block(i_peak, 25.0, f_sw), "at_junction_temperature": block(i_peak, t_j, f_sw),
                  "hot_over_cold": lc.q(hot["total"] / lc.position_loss(i_peak, 25.0, f_sw)["total"], "1"),
                  "peak_of_the_loss_over_the_period": lc.q(peak, "W"), "peak_over_mean": lc.q(peak / hot["total"], "1")},
+        "at_very_small_current": {
+            "current": lc.q(lc.FIT_CURRENT_SHARES[0] * lc.I_RATED, "A"),
+            "energy_from_circuit_model": lc.q(lc.switching_energy_at(lc.FIT_CURRENT_SHARES[0] * lc.I_RATED, t_j), "J"),
+            "energy_from_fit": lc.q(e0, "J"),
+            "note": "The fit is made for the average over the sine; below about a fifth of the rated current it lies off the circuit model.",
+        },
         "switching_terms": {"from_e0": lc.q(f_sw * e0 / 2.0, "W"), "from_e1": lc.q(f_sw * e1 * i_peak / math.pi, "W"),
                             "from_e2": lc.q(f_sw * e2 * i_peak * i_peak / 4.0, "W")},
         "against_temperature": [block(i_peak, t, f_sw) for t in (25.0, 75.0, 125.0, 150.0, 175.0)],
         "against_frequency": {
             "rows": [dict(block(i_peak, t_j, f), switching_frequency=lc.q(f, "Hz")) for f in (2e3, 5e3, lc.F_SW, 20e3, 30e3, 50e3)],
             "frequency_where_switching_equals_conduction": lc.q(hot["conduction"] / energy_term, "Hz"),
-            "loss_per_kilohertz": lc.q(1e3 * energy_term, "W"),
+            "loss_per_kilohertz": lc.q(1e3 * (hot["switching"] + hot["dead_time"]) / f_sw, "W"),
+            "note": "Switching and dead-time loss are both proportional to the switching frequency.",
         },
-        "igbt": {"conduction_with_diode": lc.q(igbt_conduction, "W"), "switching": lc.q(igbt_switching, "W"),
+        "with_current_ripple": {
+            "position_rms_current_sinusoidal": lc.q(lc.I_RATED / 2.0, "A"), "position_rms_current_with_ripple": lc.q(with_ripple, "A"),
+            "conduction_25C_with_ripple": lc.q(lc.MOSFET.r_on(25.0) * with_ripple ** 2, "W"),
+            "added_by_ripple_25C": lc.q(lc.MOSFET.r_on(25.0) * ripple_square, "W"),
+            "added_by_ripple_at_junction_temperature": lc.q(lc.MOSFET.r_on(t_j) * ripple_square, "W"),
+            "note": "At the rated point and the design's switching frequency; not included in the loss above.",
+        },
+        "igbt": {"conduction_of_the_igbt": lc.q(igbt_alone, "W"), "conduction_of_the_diode": lc.q(igbt_conduction - igbt_alone, "W"),
+                 "conduction_with_diode": lc.q(igbt_conduction, "W"), "switching": lc.q(igbt_switching, "W"),
                  "total": lc.q(igbt_conduction + igbt_switching, "W"),
                  "ratio_to_mosfet": lc.q((igbt_conduction + igbt_switching) / hot["total"], "1"),
                  "note": "Reference energies scaled in proportion to voltage and current; taken as constant with temperature."},

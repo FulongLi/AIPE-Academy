@@ -12,7 +12,7 @@ Loss leaves the device as heat, and the path it takes decides how hot the juncti
 
 ## The key picture
 
-![Four temperatures along the heat path: junction 120.3, case 115.2, heat sink 112.7 and ambient 40 degrees Celsius, below the design limit of 150 and the device limit of 175 degrees](../../../assets/power-electronics/losses-and-thermal/t3-ladder.svg)
+![Four temperatures along the heat path: junction 120.3, case 115.3, heat sink 112.8 and ambient 40 degrees Celsius, below the design limit of 150 and the device limit of 175 degrees](../../../assets/power-electronics/losses-and-thermal/t3-ladder.svg)
 
 *Figure 1. Temperatures along the heat path of one device at rated power.*
 
@@ -28,11 +28,11 @@ $$
 T_j = T_a + P\,(R_{th(j-c)} + R_{th(c-s)} + R_{th(s-a)})
 $$
 
-Junction to case belongs to the device and stands in its datasheet. Case to sink is the interface, and sink to ambient is the heat sink with its airflow.
+Junction to case belongs to the device and is given in its datasheet. Case to sink is the interface, and sink to ambient is the heat sink with its airflow.
 
 ## Several devices on one sink
 
-![Six devices in a row, each with its own path to one common heat sink at 112.7 degrees, and a single resistance of 1.2 kelvin per watt from the sink to the ambient](../../../assets/power-electronics/losses-and-thermal/t3-shared-sink.svg)
+![Six devices in a row, each with its own path to one common heat sink at 112.8 degrees, and a single resistance of 1.2 kelvin per watt from the sink to the ambient](../../../assets/power-electronics/losses-and-thermal/t3-shared-sink.svg)
 
 *Figure 3. The six devices of the inverter on one heat sink.*
 
@@ -42,7 +42,7 @@ $$
 T_s = T_a + R_{th(s-a)} \sum_k P_k
 $$
 
-Each junction then sits above the sink by its own loss times its own two resistances. Reading the sink resistance against the loss of one device is the usual mistake here: with six equal devices it counts six times.
+Each junction then sits above the sink by its own loss times the sum of its own two resistances. Reading the sink resistance against the loss of one device is the usual mistake here: with six equal devices it counts six times.
 
 ## Choosing the heat sink
 
@@ -50,7 +50,7 @@ Each junction then sits above the sink by its own loss times its own two resista
 
 *Figure 4. Junction temperature against the resistance from sink to ambient.*
 
-The design runs backwards. The junction limit, the ambient temperature and the loss are given, and the unknown is the largest sink resistance that still holds the limit with $$N$$ equal devices:
+The design runs backwards. The junction limit $$T_{j,max}$$ chosen for the design, the ambient temperature and the loss are given. The unknown is the largest sink resistance that still holds the limit with $$N$$ equal devices:
 
 $$
 R_{th(s-a)} \le \frac{T_{j,max} - T_a - P\,(R_{th(j-c)} + R_{th(c-s)})}{N\,P}
@@ -60,7 +60,7 @@ A design limit below the absolute limit of the device leaves room for what the c
 
 ## The interface
 
-![Two stacked bars of the temperature rise: 72.7 kelvin across the heat sink, 2.5 across an insulating pad or 1.0 across grease, and 5.0 from case to junction](../../../assets/power-electronics/losses-and-thermal/t3-interface.svg)
+![Two stacked bars of the temperature rise: 72.8 kelvin across the heat sink, 2.5 across an insulating pad or 1.0 across grease, and 5.1 from case to junction](../../../assets/power-electronics/losses-and-thermal/t3-interface.svg)
 
 *Figure 5. Where the temperature rise occurs, with an insulating pad and with grease alone.*
 
@@ -78,17 +78,17 @@ Every kelvin of ambient temperature appears at the junction, as long as the loss
 
 ## Worked example
 
-Six of the representative devices on one heat sink, each losing 10.10 W, the loss at 150 °C of the lesson on [loss estimation](conduction-and-switching-loss-estimation.md). The thermal resistances and the ambient temperature of 40 °C are **assumed**.
+Six of the representative devices on one heat sink, each losing 10.105 W, the loss at 150 °C of the lesson on [loss estimation](conduction-and-switching-loss-estimation.md). The thermal resistances and the ambient temperature of 40 °C are **assumed**.
 
-1. Heat sink: 40 °C + 1.2 K/W × 60.6 W = 112.7 °C.
-2. Case: 0.25 K/W × 10.10 W = 2.5 K more, 115.2 °C. Junction: 0.5 K/W × 10.10 W = 5.0 K more, 120.3 °C.
-3. Seen from one device: 0.5 + 0.25 + 6 × 1.2 = 7.95 K/W, and 40 °C + 7.95 K/W × 10.10 W = 120.3 °C.
-4. Largest sink resistance for 150 °C: (150 − 40 − 10.10 × 0.75)/(6 × 10.10) = 1.69 K/W. For the device limit of 175 °C: 1.95 K/W. The chosen 1.2 K/W leaves 29.7 K to the design limit.
+1. Heat sink: 40 °C + 1.2 K/W × 60.6 W = 112.8 °C, which is itself a limit for touch and for parts mounted nearby.
+2. Case: 0.25 K/W × 10.105 W = 2.53 K more, 115.3 °C. Junction: 0.5 K/W × 10.105 W = 5.05 K more, 120.3 °C.
+3. Seen from one device: 0.5 + 0.25 + 6 × 1.2 = 7.95 K/W, and 40 °C + 7.95 K/W × 10.105 W = 120.3 °C.
+4. Largest sink resistance for 150 °C: (150 − 40 − 10.105 × 0.75)/(6 × 10.105) = 1.69 K/W. For the device limit of 175 °C, with the loss at 175 °C, 10.85 W: 1.95 K/W. With the chosen 1.2 K/W the junction stays 29.7 K below the design limit.
 5. Grease alone, 0.10 K/W, instead of the pad: the junction is 1.5 K cooler, 118.8 °C.
 6. Ambient: the design limit is reached at 69.7 °C.
-7. A cheaper sink of 1.8 K/W: the junction would reach 156.6 °C, 6.6 K above the design limit.
+7. A cheaper sink of 1.8 K/W: 156.7 °C, 6.7 K above the design limit, and more in reality, because the loss was taken at 150 °C.
 
-Model results with assumed figures, not measurements. Steady state, no heat spreading in the sink and no other heat path. The loss was taken at 150 °C although the junction is cooler, which the lesson on the [electro-thermal loop](electro-thermal-iteration.md) corrects.
+Model results with assumed figures, not measurements. Steady state, no heat spreading in the sink and no other heat path; the temperatures are means over the output period. The loss was taken at 150 °C whatever the junction temperature, which the lesson on the [electro-thermal loop](electro-thermal-iteration.md) corrects.
 
 ## Try it
 
@@ -98,7 +98,7 @@ python labs/power-electronics/thermal_chain.py --r-sa 1.8
 python labs/power-electronics/thermal_chain.py --t-ambient 60 --r-cs 0.1
 ```
 
-The script needs only Python; with the optional AIPE tools installed it also compares its junction temperature with theirs. Predict first: with 1.8 K/W, by how much does the heat-sink temperature rise?
+The script needs only Python; with the optional AIPE tools installed it also compares its junction temperature with theirs. Predict first: with 1.8 K/W, how much hotter is the heat sink than with 1.2 K/W?
 
 ## Check yourself
 
@@ -112,7 +112,7 @@ The script needs only Python; with the optional AIPE tools installed it also com
 
 1. 30 °C + 20 W × 3.0 K/W = 90 °C.
 2. Sink: 30 °C + 2.0 K/W × 80 W = 190 °C. Junction: 20 W × 1.0 K/W more, 210 °C. Far too hot.
-3. (125 − 30 − 20 × 1.0)/(4 × 20) = 0.94 K/W.
+3. (125 − 30 − 20 × 1.0)/(4 × 20) = 0.9375, so 0.93 K/W at most.
 4. It rises by 20 K as well.
 5. The heat sink. It carries 80 W through 2.0 K/W, which is 160 K of the 180 K rise; the device and the interface together account for 20 K.
 

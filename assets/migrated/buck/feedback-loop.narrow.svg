@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 361.58" width="290" height="238.31" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Feedback: compare, correct, actuate, measure</title>
+<desc id="figure-desc">A loop of blocks. The reference and the measured output meet at a summing point, which forms the error. The error passes through the controller, the pulse-width modulator and the power stage to the output voltage. A sensor returns the output to the summing point with a negative sign.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Feedback: compare, correct, actuate,</text>
+<text x="6" y="51.28" class="t">measure</text>
+<text x="6" y="75.48" class="s secf">The voltage loop of the converter as blocks</text>
+<g transform="translate(0 73.59)">
+<line x1="36" y1="24" x2="36" y2="48.38" class="ink"/>
+<polygon points="36,59 40.46,48.38 31.54,48.38" class="inkf" style="stroke:none"/>
+<text x="46" y="38" class="s" text-anchor="start">reference</text>
+<circle cx="36" cy="70" r="11" class="ink"/>
+<text x="36" y="75.84" class="s" text-anchor="middle">+</text>
+<line x1="47" y1="70" x2="53.38" y2="70" class="ink"/>
+<polygon points="64,70 53.38,65.54 53.38,74.46" class="inkf" style="stroke:none"/>
+<rect x="64" y="44" width="100" height="52" rx="6" class="neutral f"/>
+<text x="114" y="64.99" class="" text-anchor="middle">controller</text>
+<text x="114" y="86.69" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
+<line x1="164" y1="70" x2="169.38" y2="70" class="ink"/>
+<polygon points="180,70 169.38,65.54 169.38,74.46" class="inkf" style="stroke:none"/>
+<rect x="180" y="44" width="86" height="52" rx="6" class="neutral f"/>
+<text x="223" y="64.99" class="" text-anchor="middle">PWM</text>
+<text x="223" y="86.69" class="s secf" text-anchor="middle">duty cycle</text>
+<line x1="266" y1="70" x2="271.38" y2="70" class="ink"/>
+<polygon points="282,70 271.38,65.54 271.38,74.46" class="inkf" style="stroke:none"/>
+<rect x="282" y="44" width="110" height="52" rx="6" class="neutral f"/>
+<text x="337" y="64.99" class="" text-anchor="middle">power stage</text>
+<text x="337" y="86.69" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
+<line x1="392" y1="70" x2="423.38" y2="70" class="ink"/>
+<polygon points="434,70 423.38,65.54 423.38,74.46" class="inkf" style="stroke:none"/>
+<text x="434" y="60" class="" text-anchor="end"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">o</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="412" cy="70" r="3.94" class="inkf" style="stroke:none"/>
+<line x1="412" y1="70" x2="412" y2="162" class="ink"/>
+<line x1="412" y1="162" x2="296.62" y2="162" class="ink"/>
+<polygon points="286,162 296.62,166.46 296.62,157.54" class="inkf" style="stroke:none"/>
+<rect x="190" y="136" width="96" height="52" rx="6" class="neutral f"/>
+<text x="238" y="156.99" class="" text-anchor="middle">sensor</text>
+<text x="238" y="178.69" class="s secf" text-anchor="middle">H(s)</text>
+<line x1="190" y1="162" x2="36" y2="162" class="ink"/>
+<line x1="36" y1="162" x2="36" y2="91.62" class="ink"/>
+<polygon points="36,81 31.54,91.62 40.46,91.62" class="inkf" style="stroke:none"/>
+<text x="46" y="100" class="s" text-anchor="start">−</text>
+<text x="46" y="154" class="s secf" text-anchor="start">measured output</text>
+</g>
+<g transform="translate(0 270.7)">
+<text x="6" y="29.21" class="s secf">All gains and signs include scaling. Delay,</text>
+<text x="6" y="53.41" class="s secf">saturation and anti-windup belong to the</text>
+<text x="6" y="77.61" class="s secf">implementation.</text>
+</g>
+</svg>

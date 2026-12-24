@@ -2,7 +2,7 @@
 
 > Module: `pe.thermal` · Thermal management, lesson 2 of 3 · Level: undergraduate · Suggested time: 45 minutes · Lab: `labs/power-electronics/thermal_transient.py`
 
-The chain of resistances gives the mean junction temperature. The junction itself is small and follows the loss within milliseconds, so it swings around that mean and passes it in an overload.
+The chain of resistances gives the mean junction temperature. The junction itself is small and follows the loss within milliseconds, so it swings around that mean, and in an overload it rises well above it.
 
 ## What you will be able to do
 
@@ -12,7 +12,7 @@ The chain of resistances gives the mean junction temperature. The junction itsel
 
 ## The key picture
 
-![Over one 50 Hz period: the loss of one position pulses up to 34 W, and the junction temperature swings between 118.9 and 122.6 degrees Celsius around a mean of 120.3](../../../assets/power-electronics/losses-and-thermal/t4-ripple.svg)
+![Over one 50 Hz period: the loss of one position pulses up to 34 W, and the junction temperature swings between 119.0 and 122.6 degrees Celsius around a mean of 120.3](../../../assets/power-electronics/losses-and-thermal/t4-ripple.svg)
 
 *Figure 1. Loss of one position and its junction temperature over one output period.*
 
@@ -42,7 +42,9 @@ $$
 Z_{th}(t) = \sum_k R_k\left(1 - e^{-t/\tau_k}\right)
 $$
 
-This Foster form is a fit. Its pairs reproduce the junction temperature, but they are not layers of the device, and its inner nodes have no physical temperature. The pad and the heat sink add slower stages of their own.
+This Foster form is a fit. Its pairs reproduce the junction temperature, but they are not layers of the device, and its inner nodes have no physical temperature.
+
+The case with its pad and the heat sink follow here as further, slower pairs. That is an approximation: it lets them warm from the first instant, so a rise over seconds to minutes comes out too fast.
 
 ## Ripple at the output frequency
 
@@ -52,21 +54,21 @@ This Foster form is a fit. Its pairs reproduce the junction temperature, but the
 
 In an inverter the loss of each position pulses once per output period, as in Figure 1. Fast stages of the network follow the pulse and slow ones see only its mean. The lower the output frequency, the more stages follow and the larger the swing.
 
-The swing counts twice. Its peak counts against the temperature limit, and its size, repeated many millions of times, wears out bond wires and solder layers.
+The swing counts twice. Its peak, not the mean, is what the temperature limit applies to. Its size, repeated many millions of times, wears out bond wires and solder layers, the more so the larger it is.
 
 ## Standstill
 
-![Loss of the six devices with the currents frozen at the worst angle: one device loses 33.9 W, the others between 0.9 and 9.9 W, against 10.1 W each when the output rotates](../../../assets/power-electronics/losses-and-thermal/t4-standstill.svg)
+![Loss of the six devices with the currents frozen at the worst angle: one device loses 23.2 W, the others between 3.7 and 14.6 W, against 10.1 W each when the output rotates](../../../assets/power-electronics/losses-and-thermal/t4-standstill.svg)
 
 *Figure 5. Loss of the six devices at standstill, at the angle that loads one device most.*
 
-A drive that holds torque at zero speed freezes the currents. One device then carries its peak loss all the time, and the averaging over the period is gone. The heat sink sees about the same total, so the extra rise falls on the resistances of that one device.
+A drive that holds torque at zero speed freezes the currents, at almost no output voltage. One device then carries the peak current all the time, and the averaging over the period is gone. The heat sink sees about the same total, so the extra rise falls on the resistances of that one device.
 
-Drives are derated at low output frequency for this reason.
+Drives are derated at low output frequency for this reason; here the margin of the design covers it.
 
 ## Overload
 
-![Junction temperature against time during an overload of 125 percent on a logarithmic time axis: 126.1 degrees after 10 seconds, the design limit of 150 degrees after 212 seconds](../../../assets/power-electronics/losses-and-thermal/t4-overload.svg)
+![Mean and peak junction temperature against time during an overload of 125 percent on a logarithmic time axis: the peak is at 129.6 degrees after 10 seconds and reaches the design limit of 150 degrees after 159 seconds](../../../assets/power-electronics/losses-and-thermal/t4-overload.svg)
 
 *Figure 6. Junction temperature after a step from rated load to 125 %.*
 
@@ -76,20 +78,20 @@ $$
 \Delta T_j(t) = \Delta P\,Z_{th(j-a)}(t)
 $$
 
-where the impedance to ambient includes the heat sink, loaded by all its devices. The heat sink, with a time constant of minutes, buys time: an overload that would be too hot for ever can be allowed for seconds.
+where the impedance to ambient includes the heat sink, loaded by all its devices. The heat sink, with a time constant of minutes, buys time: an overload that would be too hot in steady state can be allowed for seconds.
 
 ## Worked example
 
-One position of the 10 kW inverter on the cooling path of the lesson before, with the loss taken at 150 °C. The Foster pairs and the time constants of pad (2 s) and heat sink (150 s) are **assumed**.
+One position of the 10 kW inverter on the cooling path of the lesson before, with the loss taken at 150 °C. The Foster pairs and the time constants of the case-to-sink stage (2 s) and the heat sink (150 s) are **assumed**.
 
-1. Loss over one period, in 48 steps: mean 10.10 W, peak 33.9 W.
+1. Loss over one period, in 144 steps: mean 10.105 W, peak 34.0 W.
 2. Impedance from junction to case: 0.069 K/W after 1 ms, 0.203 K/W after 10 ms, 0.396 K/W after 100 ms, 0.5 K/W in the end.
-3. At 50 Hz the junction swings between 118.9 °C and 122.6 °C, 3.6 K peak to peak, around the mean of 120.3 °C.
-4. At 5 Hz the swing is 8.9 K and the peak 126.1 °C. At 0.5 Hz it is 15.4 K and 130.7 °C.
-5. Standstill: the most loaded device loses 33.9 W, 3.4 times the mean, and the sink carries 61.1 W. Its junction reaches 138.7 °C, 18.4 K above the rotating mean. The design limit would be reached at 106 % load.
-6. Overload of 125 % for 10 s: 4.79 W more per device. The junction has risen by 3.1 K after 1 s and by 5.8 K after 10 s, to 126.1 °C. If the overload lasted it would reach 158.4 °C; it crosses the design limit after 212 s.
+3. At 50 Hz the junction swings between 118.98 °C and 122.62 °C, 3.65 K peak to peak, around the mean of 120.34 °C.
+4. At 5 Hz, with the same loss waveform, the swing is 8.9 K and the peak 126.1 °C. At 0.5 Hz it is 15.4 K and 130.8 °C.
+5. Standstill, with each device of a leg on for half of the time: the most loaded device loses 23.2 W, 2.3 times the mean, and the sink carries 61.1 W. The junction of that device reaches 130.8 °C, 10.5 K above the rotating mean. The design limit would be reached at 112 % load.
+6. Overload of 125 % for 10 s: 4.82 W more per device. The mean junction temperature has risen by 3.1 K after 1 s and by 5.8 K after 10 s, to 126.2 °C; the peak of the ripple lies 3.4 K higher, at 129.6 °C. The peak crosses the design limit after 159 s, the mean after 209 s. If the overload lasted, the mean would reach 158.6 °C, and more with the loss corrected for temperature.
 
-Model results with assumed figures, not measurements. The loss is not corrected for temperature here, and pad and heat sink have one time constant each.
+Model results with assumed figures, not measurements. The loss is not corrected for temperature here.
 
 ## Try it
 

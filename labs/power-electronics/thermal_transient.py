@@ -14,12 +14,14 @@ Inputs (SI units)
     --trace         also print the junction temperature over one period
 
 Assumptions
-    See loss_core.py. The junction-to-case path is a Foster network of four stages, the pad and
-    the heat sink have one time constant each (all assumed). The loss over the period is that
-    of loss_core.position_power at 150 degC, averaged in 48 windows; at other output
-    frequencies the same currents and losses are assumed. The sink carries the six devices,
-    whose losses are shifted in time against each other. At standstill the phase currents are
-    frozen at the angle that loads one device most.
+    See loss_core.py. The junction-to-case path is a Foster network of four stages; the case with
+    its pad and the heat sink follow as two more Foster pairs (all assumed). Chaining them is
+    an approximation that lets pad and sink warm from the first instant. The loss over the
+    period is that of loss_core.position_power at 150 degC, averaged in 144 windows; at other
+    output frequencies the same loss waveform is kept. The sink carries the six devices, whose
+    losses are shifted in time against each other. At standstill the output voltage is zero,
+    each device of a leg is on for half of the time, and the phase currents are frozen at the
+    angle that loads one device most.
 
 Outputs (JSON)
     impedance       thermal impedance against time for junction to case, junction to sink and
@@ -28,8 +30,9 @@ Outputs (JSON)
                     and the same for other output frequencies
     standstill      loss and junction temperature of the most loaded device at 0 Hz, and the
                     current at which it reaches the design limit
-    overload        junction temperature at the end of the overload, the time to the design
-                    limit and the temperature if the overload lasted
+    overload        mean junction temperature at the end of the overload, the peak of the
+                    ripple on top of it, the time to the design limit for both, and the mean
+                    if the overload lasted
     aipe_thermal    comparison of the ripple with AIPE Thermal Design, if installed
 
 Validation performed by the script
@@ -54,7 +57,7 @@ import math
 import loss_core as lc
 
 MODEL = "thermal-transient-v1"
-WINDOWS = 48
+WINDOWS = 144
 SAMPLES = 8          # samples inside each window
 T_LOSS = lc.T_J_DESIGN
 DEVICE_STAGES = lc.FOSTER_JC + ((lc.R_CS, lc.TAU_CS),)
@@ -92,12 +95,20 @@ def junction_over_period(profile: list[float], f_out: float, r_sa: float = lc.R_
             "jc_peak_above_mean": max(jc_only) - sum(jc_only) / len(jc_only), "sink_ripple": max(sink) - min(sink)}
 
 
+STANDSTILL_MODULATION = 0.0   # no output voltage at standstill: each position of a leg is on for half of the time
+
+
+def standstill_powers(angle: float, i_peak: float) -> list[float]:
+    """Loss of the six devices with the currents frozen at an angle: upper and lower device of the legs a, b, c."""
+    offsets = (0.0, -2.0 * math.pi / 3.0, -4.0 * math.pi / 3.0)
+    return [lc.position_power(angle + o + half, i_peak, T_LOSS, modulation=STANDSTILL_MODULATION) for o in offsets for half in (0.0, math.pi)]
+
+
 def standstill(load: float, r_sa: float = lc.R_SA, t_ambient: float = lc.T_AMBIENT) -> dict:
     i_peak = lc.peak_current(load)
     angles = [2.0 * math.pi * k / 720.0 for k in range(720)]
-    worst = max(angles, key=lambda th: lc.position_power(th, i_peak, T_LOSS))
-    offsets = (0.0, -2.0 * math.pi / 3.0, -4.0 * math.pi / 3.0)
-    powers = [lc.position_power(worst + o + half, i_peak, T_LOSS) for o in offsets for half in (0.0, math.pi)]
+    worst = max(angles, key=lambda th: lc.position_power(th, i_peak, T_LOSS, modulation=STANDSTILL_MODULATION))
+    powers = standstill_powers(worst, i_peak)
     hottest, total = max(powers), sum(powers)
     return {"angle": worst, "hottest": hottest, "total": total,
             "junction": t_ambient + total * r_sa + hottest * (lc.R_JC + lc.R_CS)}
@@ -127,7 +138,7 @@ def analyse(f_out: float = lc.OP.f_out, load: float = 1.0, overload: float = 1.2
     f_out, load, overload = lc.positive("f_out", f_out), lc.positive("load", load), lc.positive("overload", overload)
     overload_time = lc.positive("overload_time", overload_time)
     if load > 1.25 or overload > 1.25:
-        raise ValueError("loads above 1.25 lie outside the currents the switching energy was fitted at")
+        raise ValueError("loads above 1.25 lie outside the currents the switching energy was checked at")
     if overload < load:
         raise ValueError("the overload must not be smaller than the load it starts from")
     i_peak = lc.peak_current(load)
@@ -161,6 +172,8 @@ def analyse(f_out: float = lc.OP.f_out, load: float = 1.0, overload: float = 1.2
         return low
 
     extra = lc.position_loss(lc.peak_current(overload), T_LOSS)["total"] - lc.position_loss(i_peak, T_LOSS)["total"]
+    during = junction_over_period(lc.loss_profile(lc.peak_current(overload), T_LOSS, WINDOWS), f_out)
+    swing_up = during["peak"] - during["mean"]      # how far the peak of the ripple lies above the mean during the overload
 
     def overload_junction(t: float) -> float:
         return steady + extra * (lc.foster_impedance(DEVICE_STAGES, t) + lc.POSITIONS * lc.foster_impedance(((lc.R_SA, lc.TAU_SA),), t))
@@ -176,6 +189,16 @@ def analyse(f_out: float = lc.OP.f_out, load: float = 1.0, overload: float = 1.2
             else:
                 high = mid
         time_to_limit = 0.5 * (low + high)
+    peak_to_limit = None
+    if final + swing_up > lc.T_J_DESIGN and steady + swing_up < lc.T_J_DESIGN:
+        low, high = 0.0, 100.0 * lc.TAU_SA
+        for _ in range(80):
+            mid = 0.5 * (low + high)
+            if overload_junction(mid) + swing_up < lc.T_J_DESIGN:
+                low = mid
+            else:
+                high = mid
+        peak_to_limit = 0.5 * (low + high)
     times = (1e-3, 1e-2, 0.1, 1.0, 10.0, 100.0, 1000.0)
     result = {
         "model": MODEL,
@@ -199,6 +222,7 @@ def analyse(f_out: float = lc.OP.f_out, load: float = 1.0, overload: float = 1.2
             "against_output_frequency": rows,
         },
         "standstill": {
+            "duty_cycle": lc.q(0.5 * (1.0 + STANDSTILL_MODULATION), "1"),
             "loss_of_the_most_loaded_device": lc.q(still["hottest"], "W"), "ratio_to_mean_loss": lc.q(still["hottest"] / mean_loss, "1"),
             "loss_on_the_sink": lc.q(still["total"], "W"), "junction": lc.q(still["junction"], "degC"),
             "above_rotating_mean": lc.q(still["junction"] - steady, "K"), "within_design_limit": still["junction"] <= lc.T_J_DESIGN,
@@ -210,10 +234,19 @@ def analyse(f_out: float = lc.OP.f_out, load: float = 1.0, overload: float = 1.2
             "junction_if_it_lasted": lc.q(final, "degC"),
             "time_to_design_limit": lc.q(time_to_limit, "s") if time_to_limit is not None else None,
             "rise_after_one_second": lc.q(overload_junction(1.0) - steady, "K"),
+            "peak_above_mean_during_overload": lc.q(swing_up, "K"),
+            "peak_at_end": lc.q(overload_junction(overload_time) + swing_up, "degC"),
+            "time_until_the_peak_reaches_the_design_limit": lc.q(peak_to_limit, "s") if peak_to_limit is not None else None,
+            "note": "junction_before, junction_at_end and junction_if_it_lasted are means over the output period.",
         },
         "aipe_thermal": aipe_comparison(profile, f_out, own),
-        "assumptions": [lc.DEVICE_NOTE, lc.COOLING_NOTE, "Loss over the period evaluated at 150 degC; the same loss at every output frequency.",
-                        "At standstill the currents are frozen at the angle that loads one device most."],
+        "assumptions": [lc.DEVICE_NOTE, lc.COOLING_NOTE,
+                        "Loss over the period evaluated at 150 degC. The loss waveform of the rated point is kept at every output "
+                        "frequency, to show the effect of the frequency alone; a drive at low speed has a lower voltage.",
+                        "At standstill the output voltage is taken as zero, so each device of a leg is on for half of the time, and "
+                        "the currents are frozen at the angle that loads one device most.",
+                        "Pad and heat sink follow the junction-to-case network as further Foster pairs. That is an approximation: it "
+                        "lets them warm from the first instant, so a rise over seconds to minutes comes out too fast."],
         "limitations": ["No feedback of temperature on loss; one time constant for pad and sink. " + lc.LIMITATIONS[0]],
     }
     if trace:

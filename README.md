@@ -49,6 +49,7 @@ python scripts/build_curriculum_map.py --check           # curriculum map: order
 python scripts/build_inverter_figures.py --check         # figures of the inverter module are current
 python scripts/build_device_figures.py --check           # figures of the device and gate-drive modules are current
 python scripts/build_loss_figures.py --check             # figures of the loss and thermal modules are current
+python scripts/build_buck_figures.py --check             # narrow editions of the Buck tutorial's figures are current
 python -m unittest discover -s tests -v
 ```
 

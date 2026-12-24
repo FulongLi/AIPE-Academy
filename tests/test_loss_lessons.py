@@ -49,23 +49,29 @@ def quoted_numbers() -> dict[str, list[str]]:
     cold, hot = position["loss"]["cold_25C"], position["loss"]["at_junction_temperature"]
     energy, terms, freq, igbt = position["energy_coefficients"], position["switching_terms"], position["against_frequency"], position["igbt"]
     at_20k = next(r for r in freq["rows"] if v(r["switching_frequency"]) == 20e3)
+    ripple_part = position["with_current_ripple"]
     lesson_1 = [
         f(1e3 * lc.MOSFET.r_on(150.0), 1, "mΩ"), f(1e3 * lc.MOSFET.r_on(25.0), 1, "mΩ"), f(I, 2) + "²", f(I * I / 4.0, 1, "A²"),
         f(v(hot["conduction"]), 2, "W"), f(v(cold["conduction"]), 2, "W"),
         f(1e6 * v(energy["e0"]), 1, "μJ"), f(1e6 * v(energy["e1"]), 2, "μJ/A"), f(1e6 * v(energy["e2"]), 3, "μJ/A²"),
         f(1e3 * v(energy["energy_per_period_at_peak_current"]), 3, "mJ"),
         f(v(terms["from_e0"]), 2, "W"), f(v(terms["from_e1"]), 2, "W"), f(v(terms["from_e2"]), 2, "W"), f(v(hot["switching"]), 2, "W"),
-        f(v(hot["dead_time"]), 2, "W"), f(v(hot["total"]), 2, "W"), f(v(cold["total"]), 2, "W"), f(v(position["loss"]["hot_over_cold"]), 2),
+        f(v(hot["dead_time"]), 2, "W"), f(v(hot["total"]), 3, "W"), f(v(cold["total"]), 2, "W"), f(v(position["loss"]["hot_over_cold"]), 2),
         f(100 * v(hot["conduction_share"]), 0, "%"), f(100 * v(hot["switching_share"]), 0, "%"),
         f(v(position["loss"]["peak_of_the_loss_over_the_period"]), 1, "W"), f(v(position["loss"]["peak_over_mean"]), 1),
         f(v(freq["loss_per_kilohertz"]), 2, "W"), f(v(freq["frequency_where_switching_equals_conduction"]) / 1e3, 1, "kHz"),
         f(v(at_20k["total"]), 2, "W"),
-        f(v(igbt["conduction_with_diode"]), 2, "W"), f(v(igbt["switching"]), 2, "W"), f(v(igbt["total"]), 2, "W"), f(v(igbt["ratio_to_mosfet"]), 1),
+        f(1e6 * v(position["at_very_small_current"]["energy_from_circuit_model"]), 0, "μJ"),
+        f(v(ripple_part["added_by_ripple_at_junction_temperature"]), 2, "W"),
+        f(v(ripple_part["position_rms_current_sinusoidal"]), 2, "A"), f(v(ripple_part["position_rms_current_with_ripple"]), 2, "A"),
+        f(v(ripple_part["conduction_25C_with_ripple"]), 1, "W"),
     ]
     budget = budget_lab.analyse()
     b, parts, shape, variants = budget["budget"], budget["budget"]["parts"], budget["shape"], budget["variants"]
     twice, parallel = variants["twice_the_switching_frequency"], variants["two_devices_in_parallel"]
+    light = budget["not_modelled"]["light_load"]
     lesson_2 = [
+        f(v(hot["total"]), 3, "W"), f(v(light["current_that_swings_the_switch_node_within_the_dead_time"]), 1, "A"), f(v(light["difference"]), 1, "W"),
         f(v(b["semiconductors"]), 1, "W"), f(v(parts["semiconductor_conduction"]), 1, "W"), f(v(parts["semiconductor_switching"]), 1, "W"),
         f(v(parts["semiconductor_dead_time"]), 2, "W"), f(v(parts["inductor_winding"]), 1, "W"), f(v(parts["inductor_core"]), 1, "W"),
         f(v(parts["dc_link_capacitor"]), 2, "W"), f(v(parts["gate_drivers"]), 2, "W"), f(v(parts["control_and_auxiliary"]), 1, "W"),
@@ -85,8 +91,9 @@ def quoted_numbers() -> dict[str, list[str]]:
     t, sink, grease = chain["temperatures"], chain["heat_sink"], chain["interface"]
     weak = chain_lab.analyse(r_sa=1.8)
     lesson_3 = [
-        f(v(chain["loss"]["per_device"]), 2, "W"), f(v(chain["loss"]["on_the_sink"]), 1, "W"), f(v(t["sink"]), 1, "°C"),
-        f(v(t["rise_case_to_sink"]), 1, "K"), f(v(t["case"]), 1, "°C"), f(v(t["rise_junction_to_case"]), 1, "K"), f(v(t["junction"]), 1, "°C"),
+        f(v(chain["loss"]["per_device"]), 3, "W"), f(v(sink["loss_at_device_limit"]), 2, "W"),
+        f(v(chain["loss"]["on_the_sink"]), 1, "W"), f(v(t["sink"]), 1, "°C"),
+        f(v(t["rise_case_to_sink"]), 2, "K"), f(v(t["case"]), 1, "°C"), f(v(t["rise_junction_to_case"]), 2, "K"), f(v(t["junction"]), 1, "°C"),
         f(v(chain["junction_to_ambient_per_watt_in_one_device"]), 2, "K/W"),
         f(v(sink["largest_resistance_for_design_limit"]), 2, "K/W"), f(v(sink["largest_resistance_for_device_limit"]), 2, "K/W"),
         f(v(sink["margin_to_design_limit"]), 1, "K"), f(v(grease["junction_lower_by"]), 1, "K"), f(v(grease["junction_with_grease"]), 1, "°C"),
@@ -99,14 +106,17 @@ def quoted_numbers() -> dict[str, list[str]]:
     z = {v(r["time"]): v(r["junction_to_case"]) for r in transient["impedance"]}
     rows = {v(r["output_frequency"]): r for r in ripple["against_output_frequency"]}
     lesson_4 = [
-        f(v(loss["mean"]), 2, "W"), f(v(loss["peak"]), 1, "W"), f(z[1e-3], 3, "K/W"), f(z[1e-2], 3, "K/W"), f(z[0.1], 3, "K/W"),
-        f(v(ripple["minimum"]), 1, "°C"), f(v(ripple["peak"]), 1, "°C"), f(v(ripple["peak_to_peak"]), 1, "K"), f(v(ripple["mean"]), 1, "°C"),
+        f(v(loss["mean"]), 3, "W"), f(v(loss["peak"]), 1, "W"), f(z[1e-3], 3, "K/W"), f(z[1e-2], 3, "K/W"), f(z[0.1], 3, "K/W"),
+        f(v(ripple["minimum"]), 2, "°C"), f(v(ripple["peak"]), 2, "°C"), f(v(ripple["peak_to_peak"]), 2, "K"), f(v(ripple["mean"]), 2, "°C"),
+        f"{loss['windows']} ",
         f(v(rows[5.0]["peak_to_peak"]), 1, "K"), f(v(rows[5.0]["peak"]), 1, "°C"),
         f(v(rows[0.5]["peak_to_peak"]), 1, "K"), f(v(rows[0.5]["peak"]), 1, "°C"),
         f(v(still["loss_of_the_most_loaded_device"]), 1, "W"), f(v(still["ratio_to_mean_loss"]), 1), f(v(still["loss_on_the_sink"]), 1, "W"),
         f(v(still["junction"]), 1, "°C"), f(v(still["above_rotating_mean"]), 1, "K"), f(100 * v(still["load_share_at_design_limit"]), 0, "%"),
         f(v(over["extra_loss_per_device"]), 2, "W"), f(v(over["rise_after_one_second"]), 1, "K"), f(v(over["rise"]), 1, "K"),
         f(v(over["junction_at_end"]), 1, "°C"), f(v(over["junction_if_it_lasted"]), 1, "°C"), f(v(over["time_to_design_limit"]), 0, "s"),
+        f(v(over["peak_above_mean_during_overload"]), 1, "K"), f(v(over["peak_at_end"]), 1, "°C"),
+        f(v(over["time_until_the_peak_reaches_the_design_limit"]), 0, "s"),
     ]
     electro = electro_lab.analyse()
     loop, fixed, run = electro["loop"], electro["against_fixed_loss"], electro["runaway"]
@@ -115,7 +125,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(loop["junction_to_ambient_per_watt"]), 2, "K/W"),
         *[f(value, 1, "°C") for value in v(loop["iterates"])[1:5]],
         f(v(loop["junction_temperature"]), 1, "°C"), f(v(loop["loss_per_device"]), 2, "W"), f(v(loop["loss_rise_per_kelvin"]), 3, "W/K"),
-        f(v(loop["loop_gain"]), 2), f(v(fixed["loss_at_design_limit"]), 2, "W"), f(v(fixed["junction_with_that_loss"]), 1, "°C"),
+        f(v(loop["loop_gain"]), 2), f(v(fixed["loss_at_design_limit"]), 3, "W"), f(v(fixed["junction_with_that_loss"]), 1, "°C"),
         f(v(fixed["pessimism"]), 1, "K"), f(100 * v(fixed["loss_overstated_by"]), 1, "%"), f(v(fixed["junction_with_loss_at_25C"]), 1, "°C"),
         f(v(fixed["junction_with_the_loop_closed"]) - v(fixed["junction_with_loss_at_25C"]), 1, "K"),
         f(100 * v(run["this_device"]["load_at_design_limit"]), 0, "%"), f(100 * v(run["this_device"]["load_at_device_limit"]), 0, "%"),
@@ -164,10 +174,11 @@ class WorkedExampleNumbers(unittest.TestCase):
                                v(shape["load_of_best_efficiency_on_curve"]), delta=0.005)
         for load in (0.1, 0.5, 1.0):
             self.assertLess(budget_lab.budget(load, 150.0, 2 * lc.F_SW, 1)["efficiency"], budget_lab.budget(load, 150.0, lc.F_SW, 1)["efficiency"])
-        one, two = variants["this_design"], variants["two_devices_in_parallel"]
+        one, two = variants["design_of_the_lessons"], variants["two_devices_in_parallel"]
         self.assertLess(v(two["quadratic_loss_at_rated_load"]), v(one["quadratic_loss_at_rated_load"]))
         self.assertGreater(v(two["constant_loss"]), v(one["constant_loss"]))
-        self.assertAlmostEqual(v(two["weighted_efficiency"]), v(one["weighted_efficiency"]), delta=5e-5)
+        self.assertAlmostEqual(v(two["weighted_efficiency"]), v(one["weighted_efficiency"]), delta=2e-4)
+        self.assertGreater(v(two["weighted_efficiency"]), v(one["weighted_efficiency"]))
         half, full = budget_lab.budget(0.5, 150.0, lc.F_SW, 1)["parts"], budget_lab.budget(1.0, 150.0, lc.F_SW, 1)["parts"]
         self.assertEqual({k for k in full if half[k] == full[k]}, {"inductor_core", "gate_drivers", "control_and_auxiliary"})
         # Lesson 3: the hand calculation of the worked example; the sink takes nine tenths of the rise.
@@ -178,15 +189,25 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertLess(lc.foster_impedance(lc.FOSTER_JC, 0.01), 0.5 * lc.R_JC)
         ten, sixty = transient_lab.analyse()["overload"], transient_lab.analyse(overload_time=60.0)["overload"]
         self.assertLess(v(sixty["rise"]), 3.0 * v(ten["rise"]))
-        others = sorted(lc.position_power(transient_lab.standstill(1.0)["angle"] + o + h, I, 150.0)
-                        for o in (0.0, -2 * math.pi / 3, -4 * math.pi / 3) for h in (0.0, math.pi))[:-1]
-        self.assertEqual((f(others[0], 1), f(others[-1], 1)), ("0.9", "9.9"))
+        others = sorted(transient_lab.standstill_powers(transient_lab.standstill(1.0)["angle"], I))[:-1]
+        self.assertEqual((f(others[0], 1), f(others[-1], 1)), ("3.7", "14.6"))
+        # Lesson 4: the peak of the ripple reaches the limit before the mean does; a pulse of power at standstill
+        # leaves the total on the sink about as it is when the output rotates.
+        self.assertLess(v(ten["time_until_the_peak_reaches_the_design_limit"]), v(ten["time_to_design_limit"]))
+        still = transient_lab.analyse()["standstill"]
+        self.assertAlmostEqual(v(still["loss_on_the_sink"]) / (6 * lc.position_loss(I, 150.0)["total"]), 1.0, delta=0.02)
         # Lesson 5: at the limit the fixed loss and the closed loop agree; a hotter ambient raises the loop gain; the
         # third command of "Try it" is refused.
         at_limit = electro_lab.analyse(r_sa=v(chain_lab.analyse()["heat_sink"]["largest_resistance_for_design_limit"]))
         self.assertAlmostEqual(v(at_limit["loop"]["junction_temperature"]), 150.0, delta=0.01)
         self.assertAlmostEqual(v(at_limit["against_fixed_loss"]["pessimism"]), 0.0, delta=0.01)
-        self.assertGreater(v(electro_lab.analyse(t_ambient=60.0)["loop"]["loop_gain"]), v(electro_lab.analyse()["loop"]["loop_gain"]))
+        self.assertGreater(v(electro_lab.analyse(steep=True)["loop"]["loop_gain"]), v(electro_lab.analyse()["loop"]["loop_gain"]))
+        # Lesson 5: the load at the limit needs no iteration: the loss at the limit temperature gives the same load.
+        run = electro_lab.analyse()["runaway"]["this_device"]
+        at_load = lc.peak_current(v(run["load_at_design_limit"]))
+        self.assertAlmostEqual(40.0 + lc.effective_resistance() * electro_lab.loss(at_load, 150.0), 150.0, delta=0.05)
+        # Lesson 3 and 4: a fixed loss at 150 degC understates a result above 150 degC.
+        self.assertGreater(v(electro_lab.analyse(r_sa=1.8)["loop"]["junction_temperature"]), v(chain_lab.analyse(r_sa=1.8)["temperatures"]["junction"]))
         with self.assertRaisesRegex(ValueError, "runs away"):
             electro_lab.analyse(load=1.2, steep=True)
 
@@ -200,7 +221,7 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertAlmostEqual(0.7 * 96.0 + 0.3 * 98.0, 96.6)                                   # lesson 2, question 4
         self.assertAlmostEqual(30.0 + 20.0 * 3.0, 90.0)                                         # lesson 3, question 1
         self.assertAlmostEqual(30.0 + 2.0 * 80.0 + 20.0 * 1.0, 210.0)                           # lesson 3, question 2
-        self.assertEqual(f((125.0 - 30.0 - 20.0) / 80.0, 2), "0.94")                            # lesson 3, question 3
+        self.assertEqual((125.0 - 30.0 - 20.0) / 80.0, 0.9375)                                  # lesson 3, question 3
         self.assertAlmostEqual(80.0 + 200.0 * 0.15, 110.0)                                      # lesson 4, question 1
         self.assertEqual(f(0.4 * (1.0 - math.exp(-1.0)), 2), "0.25")                            # lesson 4, question 2
         self.assertEqual(f(50.0 * (1.0 - math.exp(-0.1)), 1), "4.8")                            # lesson 4, question 5

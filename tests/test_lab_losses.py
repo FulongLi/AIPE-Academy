@@ -59,13 +59,24 @@ class LossModelTests(unittest.TestCase):
     def test_stored_energy_coefficients_are_a_fit_to_the_circuit_model(self):
         for t_j, stored in lc.E_COEFFICIENTS.items():
             points = lc.switching_energy_points(t_j)
-            fresh = lc.fit_quadratic(points)
+            fresh = lc.fit_switching_energy(t_j)
             for a, b in zip(stored, fresh):
-                self.assertAlmostEqual(a / b, 1.0, delta=0.01)
-            for current, energy in points[1:]:
-                self.assertAlmostEqual(lc.switching_energy(current, t_j) / energy, 1.0, delta=0.08)   # the fit follows the model
-            direct = dev.average_switching_energy(dev.R_G_ON_EXT, dev.R_G_OFF_EXT, t_j)["loss"]
-            self.assertAlmostEqual(lc.switching_loss(I, t_j) / direct, 1.0, delta=0.01)
+                self.assertAlmostEqual(a / b, 1.0, delta=1e-3)
+            for current, energy in points[2:]:
+                self.assertAlmostEqual(lc.switching_energy(current, t_j) / energy, 1.0, delta=0.05)   # the fit follows the model
+            self.assertGreater(points[0][1], stored[0])            # at almost no current the model lies above the fit
+            # The fit keeps the mean over the sine: the weighted residuals add up to nothing, so the average loss is that
+            # of the circuit model itself, to the accuracy of the stored digits.
+            direct = dev.average_switching_energy(dev.R_G_ON_EXT, dev.R_G_OFF_EXT, t_j, lc.FIT_INTERVALS)["loss"]
+            self.assertAlmostEqual(lc.switching_loss(I, t_j) / direct, 1.0, delta=2e-4)
+            beyond = lc.FIT_CHECK_SHARE * I
+            self.assertAlmostEqual(lc.switching_energy(beyond, t_j) / lc.switching_energy_at(beyond, t_j), 1.0, delta=0.03)
+
+    def test_weighted_fit(self):
+        points = [(0.0, 1.0), (1.0, 2.0), (2.0, 2.5), (3.0, 5.0)]
+        weights = [1.0, 4.0, 2.0, 1.0]
+        a, b, c = lc.fit_quadratic(points, weights)
+        self.assertAlmostEqual(sum(w * (a + b * x + c * x * x - y) for (x, y), w in zip(points, weights)), 0.0)
 
     def test_fit_quadratic_recovers_a_quadratic(self):
         a, b, c = lc.fit_quadratic([(x, 3.0 - 2.0 * x + 0.5 * x * x) for x in (0.0, 1.0, 2.0, 4.0, 7.0)])
@@ -76,9 +87,9 @@ class LossModelTests(unittest.TestCase):
     def test_rated_values(self):
         hot, cold = lc.position_loss(I, 150.0), lc.position_loss(I, 25.0)
         self.assertAlmostEqual(hot["conduction"], 7.20, places=2)
-        self.assertAlmostEqual(hot["switching"], 2.84, places=2)
-        self.assertAlmostEqual(hot["total"], 10.10, places=2)
-        self.assertAlmostEqual(cold["total"], 8.05, places=2)
+        self.assertAlmostEqual(hot["switching"], 2.848, places=3)
+        self.assertAlmostEqual(hot["total"], 10.105, places=3)
+        self.assertAlmostEqual(cold["total"], 8.057, places=3)
         self.assertAlmostEqual(lc.conduction_loss(I, 150.0), lc.MOSFET.r_on(150.0) * (I / 2.0) ** 2)
 
     def test_loss_profile_keeps_the_mean(self):
@@ -104,10 +115,14 @@ class PositionLabTests(unittest.TestCase):
         result = self.result
         self.assertTrue(no_nan(result))
         hot = result["loss"]["at_junction_temperature"]
-        self.assertAlmostEqual(hot["total"]["value"], 10.10, places=2)
+        self.assertAlmostEqual(hot["total"]["value"], 10.105, places=3)
         self.assertAlmostEqual(hot["conduction_share"]["value"], 0.713, places=3)
         self.assertAlmostEqual(result["loss"]["hot_over_cold"]["value"], 1.254, places=3)
-        self.assertAlmostEqual(result["against_frequency"]["frequency_where_switching_equals_conduction"]["value"] / 1e3, 25.5, delta=0.1)
+        self.assertAlmostEqual(result["against_frequency"]["frequency_where_switching_equals_conduction"]["value"] / 1e3, 25.4, delta=0.1)
+        # Each kilohertz costs the switching and the dead-time loss of one kilohertz.
+        at_20k = next(r for r in result["against_frequency"]["rows"] if r["switching_frequency"]["value"] == 20e3)
+        self.assertAlmostEqual(hot["total"]["value"] + (20.0 - lc.F_SW / 1e3) * result["against_frequency"]["loss_per_kilohertz"]["value"],
+                               at_20k["total"]["value"], places=6)
         self.assertAlmostEqual(result["igbt"]["total"]["value"], 20.94, places=2)
         self.assertLess(result["fit"]["largest_difference_of_stored_coefficients_in_loss"]["value"], 0.005)
 
@@ -168,11 +183,17 @@ class BudgetLabTests(unittest.TestCase):
         self.assertAlmostEqual(budget["total_loss"]["value"], 95.7, places=1)
         self.assertAlmostEqual(budget["efficiency"]["value"], 0.9905, places=4)
         self.assertAlmostEqual(budget["parts"]["semiconductor_conduction"]["value"], 6 * lc.conduction_loss(I, 150.0))
-        self.assertAlmostEqual(budget["parts"]["inductor_winding"]["value"], 3 * 0.02 * ((I / math.sqrt(2)) ** 2 + budget_lab.ripple_rms(lc.F_SW) ** 2))
+        self.assertAlmostEqual(budget["parts"]["inductor_winding"]["value"], 3 * 0.02 * (I / math.sqrt(2)) ** 2)
         shape = result["shape"]
-        self.assertAlmostEqual(shape["load_of_best_efficiency_on_curve"]["value"], 0.597, places=3)
-        self.assertAlmostEqual(shape["best_efficiency_on_curve"]["value"], 0.9915, places=4)
-        self.assertAlmostEqual(result["weighted"]["weighted_efficiency"]["value"], 0.9885, places=4)
+        self.assertAlmostEqual(shape["load_of_best_efficiency_on_curve"]["value"], 0.591, places=3)
+        self.assertAlmostEqual(shape["best_efficiency_on_curve"]["value"], 0.9916, places=4)
+        self.assertAlmostEqual(result["weighted"]["weighted_efficiency"]["value"], 0.9886, places=4)
+        light = result["not_modelled"]["light_load"]
+        self.assertAlmostEqual(light["current_that_swings_the_switch_node_within_the_dead_time"]["value"],
+                               2.0 * lc.MOSFET.q_oss(lc.V_DC) / lc.T_DEAD)
+        self.assertAlmostEqual(light["no_load_switching_loss_if_every_position_switches_hard"]["value"],
+                               6 * lc.F_SW * lc.MOSFET.q_oss(lc.V_DC) * lc.V_DC)
+        self.assertGreater(light["difference"]["value"], 0.0)
         self.assertAlmostEqual(sum(w["weight"]["value"] for w in result["weighted"]["weights"]), 1.0)
 
     def test_the_peak_lies_where_constant_and_quadratic_loss_are_equal(self):
@@ -185,7 +206,9 @@ class BudgetLabTests(unittest.TestCase):
 
     def test_variants(self):
         variants = self.result["variants"]
-        base, fast, two = variants["this_design"], variants["twice_the_switching_frequency"], variants["two_devices_in_parallel"]
+        base, fast, two = variants["design_of_the_lessons"], variants["twice_the_switching_frequency"], variants["two_devices_in_parallel"]
+        # The variants are those of the design of the lessons whatever the command line asks for.
+        self.assertEqual(budget_lab.analyse(f_sw=20100.0, parallel=2)["variants"], variants)
         self.assertLess(fast["efficiency_at_rated_load"]["value"], base["efficiency_at_rated_load"]["value"])
         self.assertGreater(two["efficiency_at_rated_load"]["value"], base["efficiency_at_rated_load"]["value"])
         self.assertGreater(two["load_of_best_efficiency"]["value"], base["load_of_best_efficiency"]["value"])
@@ -216,12 +239,16 @@ class ChainLabTests(unittest.TestCase):
         result = self.result
         self.assertTrue(no_nan(result))
         t = result["temperatures"]
-        self.assertAlmostEqual(t["sink"]["value"], 112.7, places=1)
-        self.assertAlmostEqual(t["junction"]["value"], 120.3, places=1)
+        self.assertAlmostEqual(t["sink"]["value"], 112.76, places=2)
+        self.assertAlmostEqual(t["junction"]["value"], 120.34, places=2)
         self.assertAlmostEqual(t["share_of_the_sink_in_the_rise"]["value"], 0.906, places=3)
         sink = result["heat_sink"]
         self.assertAlmostEqual(sink["largest_resistance_for_design_limit"]["value"], 1.69, places=2)
-        self.assertAlmostEqual(sink["margin_to_design_limit"]["value"], 29.7, places=1)
+        self.assertAlmostEqual(sink["margin_to_design_limit"]["value"], 29.66, places=2)
+        # The device limit is evaluated with the loss at the device limit, not with the one at the design limit.
+        hot = lc.position_loss(I, lc.MOSFET.t_j_max)["total"]
+        self.assertAlmostEqual(sink["loss_at_device_limit"]["value"], hot)
+        self.assertAlmostEqual(sink["largest_resistance_for_device_limit"]["value"], (175.0 - 40.0 - hot * 0.75) / (6 * hot))
         self.assertAlmostEqual(result["ambient"]["highest_ambient_for_design_limit"]["value"], 69.7, places=1)
 
     def test_hand_calculation(self):
@@ -265,13 +292,30 @@ class TransientLabTests(unittest.TestCase):
         result = self.result
         self.assertTrue(no_nan(result))
         ripple = result["ripple"]
-        self.assertAlmostEqual(ripple["mean"]["value"], 120.3, places=1)
-        self.assertAlmostEqual(ripple["peak_to_peak"]["value"], 3.64, places=2)
-        self.assertAlmostEqual(ripple["peak"]["value"], 122.6, places=1)
-        self.assertAlmostEqual(result["standstill"]["junction"]["value"], 138.7, places=1)
-        self.assertAlmostEqual(result["standstill"]["ratio_to_mean_loss"]["value"], 3.36, places=2)
-        self.assertAlmostEqual(result["overload"]["junction_at_end"]["value"], 126.1, places=1)
-        self.assertAlmostEqual(result["overload"]["time_to_design_limit"]["value"], 212.0, delta=1.0)
+        self.assertAlmostEqual(ripple["mean"]["value"], 120.34, places=2)
+        self.assertAlmostEqual(ripple["peak_to_peak"]["value"], 3.65, places=2)
+        self.assertAlmostEqual(ripple["peak"]["value"], 122.62, places=2)
+        self.assertAlmostEqual(result["standstill"]["junction"]["value"], 130.8, places=1)
+        self.assertAlmostEqual(result["standstill"]["ratio_to_mean_loss"]["value"], 2.30, places=2)
+        over = result["overload"]
+        self.assertAlmostEqual(over["junction_at_end"]["value"], 126.18, places=2)
+        self.assertAlmostEqual(over["time_to_design_limit"]["value"], 208.6, delta=0.5)
+        self.assertAlmostEqual(over["peak_at_end"]["value"], over["junction_at_end"]["value"] + over["peak_above_mean_during_overload"]["value"])
+        self.assertLess(over["time_until_the_peak_reaches_the_design_limit"]["value"], over["time_to_design_limit"]["value"])
+
+    def test_more_windows_do_not_change_the_ripple(self):
+        coarse = transient_lab.junction_over_period(lc.loss_profile(I, 150.0, transient_lab.WINDOWS), 0.5)
+        fine_windows = 4 * transient_lab.WINDOWS
+        period = 1.0 / 0.5
+        fine = transient_lab.periodic_response(transient_lab.DEVICE_STAGES, lc.loss_profile(I, 150.0, fine_windows), period)
+        self.assertAlmostEqual(coarse["peak"] - coarse["minimum"], max(fine) - min(fine), delta=0.02)
+
+    def test_standstill_has_no_output_voltage(self):
+        # With a duty cycle of one half the hottest device carries half of R I^2, its full switching loss and no dead-time loss.
+        still = self.result["standstill"]
+        expected = 0.5 * lc.MOSFET.r_on(150.0) * I * I + lc.F_SW * lc.switching_energy(I, 150.0)
+        self.assertAlmostEqual(still["loss_of_the_most_loaded_device"]["value"], expected, places=6)
+        self.assertEqual(still["duty_cycle"]["value"], 0.5)
 
     def test_periodic_response_against_a_long_time_march(self):
         # The closed periodic solution of one RC stage against stepping the same stage through many periods.
@@ -341,13 +385,20 @@ class ElectroLabTests(unittest.TestCase):
         self.assertTrue(no_nan(result))
         loop = result["loop"]
         self.assertAlmostEqual(loop["junction_temperature"]["value"], 113.2, places=1)
-        self.assertAlmostEqual(loop["loss_per_device"]["value"], 9.20, places=2)
+        self.assertAlmostEqual(loop["loss_per_device"]["value"], 9.21, places=2)
         self.assertAlmostEqual(loop["loop_gain"]["value"], 0.167, places=3)
         fixed = result["against_fixed_loss"]
         self.assertAlmostEqual(fixed["pessimism"]["value"], 7.1, places=1)
         runaway = result["runaway"]
-        self.assertAlmostEqual(runaway["this_device"]["load_at_design_limit"]["value"], 1.199, places=3)
-        self.assertAlmostEqual(runaway["other_device"]["load_beyond_which_no_operating_point_exists"]["value"], 1.128, places=3)
+        self.assertAlmostEqual(runaway["this_device"]["load_at_design_limit"]["value"], 1.198, places=3)
+        self.assertAlmostEqual(runaway["other_device"]["load_beyond_which_no_operating_point_exists"]["value"], 1.132, places=3)
+
+    def test_the_last_operating_point_is_where_loss_and_cooling_touch(self):
+        last = self.result["runaway"]["other_device"]["load_beyond_which_no_operating_point_exists"]["value"]
+        r_eff = lc.effective_resistance()
+        gap = lambda load: max((t - 40.0) / r_eff - electro_lab.loss(lc.peak_current(load), t, electro_lab.STEEP) for t in range(41, 600))
+        self.assertGreater(gap(last - 0.002), 0.0)       # just below: the cooling line still lies above the loss somewhere
+        self.assertLess(gap(last + 0.002), 0.0)          # just above: the loss lies above the line everywhere
 
     def test_the_operating_point_solves_the_loop(self):
         loop = self.result["loop"]
@@ -392,6 +443,52 @@ class ElectroLabTests(unittest.TestCase):
     @unittest.skipUnless(HAVE_THERMAL, "aipe_thermal is not installed")
     def test_agrees_with_aipe_thermal(self):
         self.assertLess(abs(self.result["aipe_thermal"]["difference"]["value"]), 1e-3)
+
+
+class OneDesignAcrossModules(unittest.TestCase):
+    """The loss lessons, the inverter module, the device module and the gate-drive module describe one design: the
+    numbers they share are the same numbers."""
+
+    def test_switching_loss_is_the_one_of_the_gate_drive_lesson(self):
+        import gate_drive_sizing as sizing_lab
+
+        sized = sizing_lab.analyse()["sizing"]
+        f2 = lambda value: f"{value:.2f}"
+        f3 = lambda value: f"{value:.3f}"
+        # 2.85 W per position with the sized gate resistors, 1.92 W with the first 10 Ohm.
+        self.assertEqual(f2(sized["average_switching_loss_of_a_position"]["value"]), "2.85")
+        self.assertEqual(f2(lc.switching_loss(I, 25.0)), "2.85")
+        self.assertEqual(f2(lc.switching_loss(I, 150.0)), "2.85")
+        self.assertEqual(f2(sized["average_switching_loss_of_a_position_reference"]["value"]), "1.92")
+        self.assertEqual(f2(dev.average_switching_energy()["loss"]), "1.92")
+        # The energy of one switching period at the peak current: 0.878 mJ from the circuit model in the gate-drive
+        # lesson (25 degC); the fitted curve of the loss lessons passes within one per cent of the circuit model there.
+        self.assertEqual(f3(1e3 * sized["energy_per_period"]["value"]), "0.878")
+        for t_j in (25.0, 150.0):
+            self.assertAlmostEqual(lc.switching_energy(I, t_j) / lc.switching_energy_at(I, t_j), 1.0, delta=0.01)
+        self.assertAlmostEqual(lc.switching_energy_at(I, 25.0), sized["energy_per_period"]["value"], delta=0.002 * sized["energy_per_period"]["value"])
+        # The design itself: gate resistances and dead time.
+        self.assertEqual((dev.R_G_ON_EXT, dev.R_G_OFF_EXT, lc.T_DEAD), (17.3, 17.7, 150e-9))
+
+    def test_conduction_loss_is_the_one_of_the_device_and_inverter_lessons(self):
+        import device_quadrants as quadrants_lab
+        import inverter_currents as currents_lab
+
+        position = quadrants_lab.analyse()["inverter_position"]
+        self.assertAlmostEqual(position["mosfet_loss_hot"]["value"], lc.conduction_loss(I, 150.0), places=9)       # 7.20 W
+        example = currents_lab.analyse(run_ngspice=False)["device_stress"]["conduction_loss_example"]
+        mine = position_lab.analyse(fit=False, chain=False)
+        ripple = mine["with_current_ripple"]
+        # 5.2 W in the inverter lesson: the same resistance and the same current, with the ripple this module leaves out.
+        self.assertAlmostEqual(example["mosfet_position"]["loss"]["value"], ripple["conduction_25C_with_ripple"]["value"], places=9)
+        self.assertAlmostEqual(ripple["conduction_25C_with_ripple"]["value"] - ripple["added_by_ripple_25C"]["value"],
+                               mine["loss"]["cold_25C"]["conduction"]["value"], places=9)
+        self.assertEqual(f"{example['mosfet_position']['loss']['value']:.1f}", "5.2")
+        # 8.83 W and 2.44 W for the IGBT and its diode: the inverter lesson with ripple, this module without.
+        igbt = mine["igbt"]
+        pair = example["igbt_with_diode_position"]
+        self.assertEqual((f"{pair['igbt_loss']['value']:.2f}", f"{pair['diode_loss']['value']:.2f}"), ("8.83", "2.44"))
+        self.assertEqual((f"{igbt['conduction_of_the_igbt']['value']:.2f}", f"{igbt['conduction_of_the_diode']['value']:.2f}"), ("8.83", "2.44"))
 
 
 if __name__ == "__main__":

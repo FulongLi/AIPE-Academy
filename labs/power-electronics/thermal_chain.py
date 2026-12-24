@@ -82,7 +82,7 @@ def analyse(load: float = 1.0, r_sa: float = lc.R_SA, r_cs: float = lc.R_CS, t_a
     load, r_sa = lc.positive("load", load), lc.positive("r_sa", r_sa)
     r_cs, t_ambient, t_loss = lc.non_negative("r_cs", r_cs), lc.finite("t_ambient", t_ambient), lc.finite("t_loss", t_loss)
     if load > 1.25:
-        raise ValueError("load above 1.25 lies outside the currents the switching energy was fitted at")
+        raise ValueError("load above 1.25 lies outside the currents the switching energy was checked at")
     if not 25.0 <= t_loss <= lc.MOSFET.t_j_max:
         raise ValueError(f"t_loss must lie between 25 and {lc.MOSFET.t_j_max:.0f} degC")
     if not -40.0 <= t_ambient < lc.T_J_DESIGN:
@@ -114,6 +114,8 @@ def analyse(load: float = 1.0, r_sa: float = lc.R_SA, r_cs: float = lc.R_CS, t_a
         "heat_sink": {
             "largest_resistance_for_design_limit": lc.q(r_design, "K/W"), "design_limit": lc.q(lc.T_J_DESIGN, "degC"),
             "largest_resistance_for_device_limit": lc.q(r_device, "K/W"), "device_limit": lc.q(lc.MOSFET.t_j_max, "degC"),
+            "loss_at_design_limit": lc.q(lc.position_loss(i_peak, lc.T_J_DESIGN)["total"], "W"), "loss_at_device_limit": lc.q(loss_at_limit, "W"),
+            "note": "Each limit with the loss at that junction temperature.",
             "chosen_resistance": lc.q(r_sa, "K/W"), "margin_to_design_limit": lc.q(lc.T_J_DESIGN - junction, "K"),
             "margin_to_device_limit": lc.q(lc.MOSFET.t_j_max - junction, "K"), "within_design_limit": junction <= lc.T_J_DESIGN,
         },

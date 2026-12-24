@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 268.95" width="290" height="177.26" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The buck converter</title>
+<desc id="figure-desc">A circuit. A source V in with an input capacitor C1 across it. The switch Q1 leads from the positive rail to the switch node. The diode D1 freewheels from the return to the switch node. The inductor L1 leads from the switch node to the output, where the capacitor C2 and the load R1 connect to the return.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The buck converter</text>
+<text x="6" y="49.84" class="s secf">Power stage with input capacitor and load</text>
+<g transform="translate(0 64.86)">
+<line x1="34" y1="44" x2="34" y2="81" class="ink"/>
+<circle cx="34" cy="97" r="16" class="ink"/>
+<line x1="34" y1="113" x2="34" y2="150" class="ink"/>
+<line x1="29" y1="90" x2="39" y2="90" class="ink"/>
+<line x1="34" y1="85" x2="34" y2="95" class="ink"/>
+<line x1="29" y1="105" x2="39" y2="105" class="ink"/>
+<text x="56" y="102.84" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">in</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="34" y1="44" x2="150" y2="44" class="ink"/>
+<line x1="34" y1="150" x2="410" y2="150" class="ink"/>
+<line x1="110" y1="44" x2="110" y2="94" class="ink"/>
+<line x1="110" y1="100" x2="110" y2="150" class="ink"/>
+<line x1="102" y1="94" x2="118" y2="94" class="ink"/>
+<line x1="102" y1="100" x2="118" y2="100" class="ink"/>
+<circle cx="110" cy="44" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="110" cy="150" r="3.94" class="inkf" style="stroke:none"/>
+<text x="122" y="102.84" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<rect x="150" y="30" width="50" height="28" rx="4" class="neutral f"/>
+<text x="175" y="49.84" class="" text-anchor="middle"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="200" y1="44" x2="244" y2="44" class="ink"/>
+<line x1="222" y1="150" x2="222" y2="103" class="ink"/>
+<line x1="222" y1="91" x2="222" y2="44" class="ink"/>
+<polygon points="215,103 229,103 222,91" class="ink o"/>
+<line x1="215" y1="91" x2="229" y2="91" class="ink"/>
+<circle cx="222" cy="150" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="222" cy="44" r="5.16" class="s1f" style="stroke:none"/>
+<text x="234" y="102.84" class="" text-anchor="start"><tspan font-style="italic">D</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<path d="M 244 44 a 8 8 0 0 1 16 0 a 8 8 0 0 1 16 0 a 8 8 0 0 1 16 0 a 8 8 0 0 1 16 0" class="ink"/>
+<text x="276" y="20.98" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="308" y1="44" x2="410" y2="44" class="ink"/>
+<line x1="344" y1="44" x2="344" y2="94" class="ink"/>
+<line x1="344" y1="100" x2="344" y2="150" class="ink"/>
+<line x1="336" y1="94" x2="352" y2="94" class="ink"/>
+<line x1="336" y1="100" x2="352" y2="100" class="ink"/>
+<circle cx="344" cy="44" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="344" cy="150" r="3.94" class="inkf" style="stroke:none"/>
+<text x="356" y="102.84" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="410" y1="44" x2="410" y2="79" class="ink"/>
+<rect x="403" y="79" width="14" height="36" rx="2" class="neutral f"/>
+<line x1="410" y1="115" x2="410" y2="150" class="ink"/>
+<text x="397" y="102.84" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 223.97)">
+<circle cx="13.51" cy="23.87" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="29.21" class="s">switch node</text>
+</g>
+</svg>

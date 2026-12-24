@@ -14,8 +14,8 @@ Assumptions
     See loss_core.py. Semiconductor losses from the position model of loss_position.py, at one
     junction temperature for all loads. Inductor winding 20 mOhm per phase, inductor core loss
     10 W taken as constant, DC-link capacitor 10 mOhm, control and auxiliary supply 8 W, gate
-    drivers 0.11 W each plus the gate charge: all assumed. Phase-current ripple is added to
-    the winding loss. With n devices in parallel a position has R_on / n and the switching
+    drivers 0.11 W each plus the gate charge: all assumed. The phase currents are sinusoidal: their
+    ripple is left out of every part. With n devices in parallel a position has R_on / n and the switching
     energy n E(i / n).
 
 Outputs (JSON)
@@ -25,8 +25,10 @@ Outputs (JSON)
                     efficiency sqrt(a / c) and the best efficiency, against the curve itself
     weighted        the efficiency weighted over six loads as used for photovoltaic inverters
                     ("European efficiency")
-    variants        the curve's peak and the rated efficiency with twice the switching
-                    frequency and with two devices in parallel
+    variants        the curve's peak and the rated efficiency of the design of the lessons,
+                    with twice its switching frequency and with two devices in parallel
+    not_modelled    what the current ripple would add, and below which current both
+                    positions of a leg switch hard, which the model leaves out
 
 Validation performed by the script
     The budget adds up; the peak of the curve lies at sqrt(a / c) within 2 % of rated load,
@@ -80,7 +82,7 @@ def budget(load: float, t_j: float, f_sw: float, parallel: int) -> dict:
         "semiconductor_conduction": lc.POSITIONS * semis["conduction"],
         "semiconductor_switching": lc.POSITIONS * semis["switching"],
         "semiconductor_dead_time": lc.POSITIONS * semis["dead_time"],
-        "inductor_winding": 3.0 * lc.R_INDUCTOR * (closed["phase_rms"] ** 2 + ripple_rms(f_sw) ** 2),
+        "inductor_winding": 3.0 * lc.R_INDUCTOR * closed["phase_rms"] ** 2,
         "inductor_core": lc.P_CORE,
         "dc_link_capacitor": lc.ESR_DC_LINK * closed["capacitor_rms"] ** 2,
         "gate_drivers": lc.POSITIONS * (lc.P_DRIVER_QUIESCENT + parallel * gate_charge),
@@ -138,6 +140,10 @@ def analyse(load: float = 1.0, t_j: float = 150.0, f_sw: float = lc.F_SW, parall
     if abs(s["peak_load"] - s["best_load"]) > 0.02 or abs(s["peak"] - s["best"]) > 2e-4:
         raise ValueError("internal check failed: the fitted loss does not reproduce the peak of the efficiency curve")
     semis = sum(v for k, v in point["parts"].items() if k.startswith("semiconductor"))
+    ripple = ripple_rms(f_sw)
+    node_current = 2.0 * lc.MOSFET.q_oss(lc.V_DC) / lc.T_DEAD
+    hard = lc.POSITIONS * f_sw * lc.MOSFET.q_oss(lc.V_DC) * lc.V_DC
+    modelled = lc.POSITIONS * f_sw * lc.energy_coefficients(t_j)[0] / 2.0
     return {
         "model": MODEL,
         "validation_status": "analytical-example",
@@ -163,10 +169,27 @@ def analyse(load: float = 1.0, t_j: float = 150.0, f_sw: float = lc.F_SW, parall
         "weighted": {"weights": [{"load_share": lc.q(x, "1"), "weight": lc.q(w, "1"),
                                   "efficiency": lc.q(budget(x, t_j, f_sw, parallel)["efficiency"], "1")} for x, w in EUROPEAN_WEIGHTS],
                      "weighted_efficiency": lc.q(weighted(t_j, f_sw, parallel), "1")},
-        "variants": {"this_design": summary(t_j, f_sw, parallel), "twice_the_switching_frequency": summary(t_j, 2.0 * f_sw, parallel),
-                     "two_devices_in_parallel": summary(t_j, f_sw, 2)},
+        # The variants are always those of the design of the lessons, whatever --f-sw and --parallel say.
+        "variants": {"design_of_the_lessons": summary(t_j, lc.F_SW, 1), "twice_the_switching_frequency": summary(t_j, 2.0 * lc.F_SW, 1),
+                     "two_devices_in_parallel": summary(t_j, lc.F_SW, 2)},
+        "not_modelled": {
+            "current_ripple": {"phase_current_ripple_rms": lc.q(ripple, "A"),
+                               "would_add_in_switches_and_windings": lc.q((lc.POSITIONS * lc.MOSFET.r_on(t_j) / 2.0 + 3.0 * lc.R_INDUCTOR) * ripple ** 2, "W")},
+            "light_load": {
+                "current_that_swings_the_switch_node_within_the_dead_time": lc.q(node_current, "A"),
+                "as_share_of_the_rated_peak_current": lc.q(node_current / lc.I_RATED, "1"),
+                "no_load_switching_loss_if_every_position_switches_hard": lc.q(hard, "W"),
+                "no_load_switching_loss_in_this_model": lc.q(modelled, "W"), "difference": lc.q(hard - modelled, "W"),
+                "note": "Below that current the load does not recharge the switch node in the dead time and both positions of a leg "
+                        "switch hard. The model keeps the rule of one hard-switching position per leg, so its constant loss is too "
+                        "small by up to the difference, and the efficiencies at 5 % and 10 % load are too high.",
+            },
+        },
         "assumptions": [lc.DEVICE_NOTE, "One junction temperature for all loads; electro-thermal feedback follows in thermal_electro.py.",
-                        "Winding resistance, core loss, capacitor resistance, driver and auxiliary power are assumed values."],
+                        "Load is varied at the rated voltage and power factor, so the phase current is in proportion to it.",
+                        "Winding resistance (a DC value), core loss, capacitor resistance, the drivers' own consumption and the "
+                        "auxiliary power are assumed values. The same inductor and core loss at every switching frequency.",
+                        "Sinusoidal phase currents: the current ripple is left out of every part."],
         "limitations": ["Core loss and auxiliary power are constants without a model behind them. " + lc.LIMITATIONS[0]],
     }
 

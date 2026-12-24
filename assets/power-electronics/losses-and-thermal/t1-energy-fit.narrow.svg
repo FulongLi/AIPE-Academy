@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 531.99" width="290" height="350.63" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">Switching energy against current is nearly a straight line that does not start at zero</title>
-<desc id="figure-desc">Six points from the circuit model between 0.5 A and 28.4 A and a fitted curve through them. The energy is 116 microjoules at zero current and 868 microjoules at the peak current of 22.7 A.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 532.22" width="290" height="350.78" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Switching energy grows with the current and does not start at zero</title>
+<desc id="figure-desc">Nine points from the circuit model up to the peak current of 22.7 A and a fitted curve close to them. The first point, at almost no current, lies at 130 microjoules, above the curve. The curve starts at 106 microjoules at zero current and reaches 878 microjoules at the peak current. A tenth point at 28.4 A, beyond the fitted range, lies 2 percent below the curve.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">Switching energy against current is</text>
-<text x="6" y="51.28" class="t">nearly a straight line that does not</text>
-<text x="6" y="76.92" class="t">start at zero</text>
-<text x="6" y="101.12" class="s secf">Energy of one turn-on plus one turn-off in</text>
-<text x="6" y="125.32" class="s secf">microjoules against the switched current, at</text>
-<text x="6" y="149.52" class="s secf">800 V and 150 °C</text>
-<g transform="translate(0 164.54)">
+<text x="6" y="25.64" class="t">Switching energy grows with the</text>
+<text x="6" y="51.28" class="t">current and does not start at zero</text>
+<text x="6" y="75.48" class="s secf">Energy of one turn-on plus one turn-off in</text>
+<text x="6" y="99.68" class="s secf">microjoules against the switched current, at</text>
+<text x="6" y="123.88" class="s secf">800 V and 150 °C</text>
+<g transform="translate(0 138.9)">
 <line x1="58" y1="140.8" x2="420" y2="140.8" class="grid thin"/>
 <text x="48.9" y="146.64" class="s secf num" text-anchor="end">250</text>
 <line x1="58" y1="107.6" x2="420" y2="107.6" class="grid thin"/>
@@ -18,25 +17,31 @@
 <line x1="58" y1="41.2" x2="420" y2="41.2" class="grid thin"/>
 <text x="48.9" y="47.04" class="s secf num" text-anchor="end">1000</text>
 <line x1="58" y1="174" x2="420" y2="174" class="zero thin"/>
-<polyline points="58,158.56 61.62,157.61 65.24,156.65 68.86,155.68 72.48,154.7 76.1,153.7 79.72,152.7 83.34,151.69 86.96,150.67 90.58,149.64 94.2,148.6 97.82,147.54 101.44,146.48 105.06,145.41 108.68,144.33 112.3,143.24 115.92,142.14 119.54,141.03 123.16,139.91 126.78,138.78 130.4,137.64 134.02,136.49 137.64,135.33 141.26,134.16 144.88,132.98 148.5,131.79 152.12,130.6 155.74,129.39 159.36,128.17 162.98,126.94 166.6,125.7 170.22,124.45 173.84,123.2 177.46,121.93 181.08,120.65 184.7,119.36 188.32,118.07 191.94,116.76 195.56,115.44 199.18,114.11 202.8,112.78 206.42,111.43 210.04,110.07 213.66,108.71 217.28,107.33 220.9,105.95 224.52,104.55 228.14,103.14 231.76,101.73 235.38,100.3 239,98.87 242.62,97.42 246.24,95.97 249.86,94.5 253.48,93.03 257.1,91.54 260.72,90.05 264.34,88.54 267.96,87.03 271.58,85.51 275.2,83.97 278.82,82.43 282.44,80.87 286.06,79.31 289.68,77.74 293.3,76.15 296.92,74.56 300.54,72.96 304.16,71.35 307.78,69.72 311.4,68.09 315.02,66.45 318.64,64.8 322.26,63.13 325.88,61.46 329.5,59.78 333.12,58.09 336.74,56.39 340.36,54.68 343.98,52.96 347.6,51.23 351.22,49.48 354.84,47.73 358.46,45.97 362.08,44.2 365.7,42.42 369.32,40.63 372.94,38.83 376.56,37.02 380.18,35.2 383.8,33.37 387.42,31.53 391.04,29.69 394.66,27.83 398.28,25.96 401.9,24.08" class="s2 thick"/>
-<circle cx="63.47" cy="155.76" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="126.42" cy="141.19" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="194.84" cy="115.83" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="263.26" cy="87.96" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="58,159.89 61.62,158.92 65.24,157.95 68.86,156.96 72.48,155.97 76.1,154.96 79.72,153.94 83.34,152.91 86.96,151.87 90.58,150.83 94.2,149.77 97.82,148.7 101.44,147.62 105.06,146.53 108.68,145.42 112.3,144.31 115.92,143.19 119.54,142.06 123.16,140.91 126.78,139.76 130.4,138.6 134.02,137.42 137.64,136.24 141.26,135.04 144.88,133.84 148.5,132.62 152.12,131.39 155.74,130.15 159.36,128.91 162.98,127.65 166.6,126.38 170.22,125.1 173.84,123.81 177.46,122.51 181.08,121.2 184.7,119.88 188.32,118.55 191.94,117.2 195.56,115.85 199.18,114.49 202.8,113.12 206.42,111.73 210.04,110.34 213.66,108.93 217.28,107.52 220.9,106.09 224.52,104.65 228.14,103.21 231.76,101.75 235.38,100.28 239,98.8 242.62,97.32 246.24,95.82 249.86,94.31 253.48,92.79 257.1,91.26 260.72,89.71 264.34,88.16 267.96,86.6 271.58,85.03 275.2,83.44 278.82,81.85 282.44,80.25 286.06,78.63 289.68,77.01 293.3,75.37 296.92,73.73 300.54,72.07 304.16,70.4 307.78,68.73 311.4,67.04 315.02,65.34 318.64,63.63 322.26,61.91 325.88,60.18 329.5,58.44 333.12,56.69 336.74,54.93 340.36,53.16 343.98,51.38 347.6,49.58 351.22,47.78 354.84,45.97 358.46,44.14 362.08,42.31 365.7,40.47 369.32,38.61 372.94,36.74 376.56,34.87 380.18,32.98 383.8,31.08 387.42,29.18 391.04,27.26 394.66,25.33 398.28,23.39 401.9,21.44" class="s2 thick"/>
+<circle cx="58.27" cy="156.68" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="111.39" cy="145.9" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="162.73" cy="128.16" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="210.05" cy="109.82" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="251.52" cy="92.89" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="285.55" cy="78.42" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="310.85" cy="67.33" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="326.42" cy="60.35" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <circle cx="331.68" cy="57.97" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="400.1" cy="25.79" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="400.1" cy="25.79" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="58" y="194.86" class="s secf num" text-anchor="middle">0</text>
 <text x="178.67" y="194.86" class="s secf num" text-anchor="middle">10</text>
 <text x="299.33" y="194.86" class="s secf num" text-anchor="middle">20</text>
 <text x="430.01" y="194.86" class="s secf num" text-anchor="end">30 A</text>
 </g>
-<g transform="translate(0 374.35)">
+<g transform="translate(0 348.71)">
 <circle cx="13.51" cy="33.88" r="6.07" class="s1f" style="stroke:none"/>
 <text x="30.12" y="39.22" class="s">circuit model, turn-on + turn-off</text>
 <line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s2 thick"/>
 <text x="48.48" y="65.09" class="s">fit with three coefficients</text>
-<text x="6" y="95.97" class="s secf">Fit: 116 μJ + 23.8 μJ/A · i + 0.41 μJ/A² ·</text>
-<text x="6" y="120.17" class="s secf">i². Representative device with assumed</text>
-<text x="6" y="144.37" class="s secf">figures; model result.</text>
+<circle cx="13.51" cy="85.62" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="90.96" class="s">circuit model beyond the fitted range</text>
+<text x="6" y="121.83" class="s secf">Fit: 106 μJ + 24.1 μJ/A · i + 0.44 μJ/A² ·</text>
+<text x="6" y="146.03" class="s secf">i². Representative device with assumed</text>
+<text x="6" y="170.23" class="s secf">figures; model result.</text>
 </g>
 </svg>
