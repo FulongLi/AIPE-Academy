@@ -164,6 +164,36 @@ class CurriculumMapTests(unittest.TestCase):
             for module in re.findall(r"`([a-z]+\.[a-z-]+)`", line.split("|")[2]):
                 self.assertIn(module, modules)
 
+    def test_a_subject_says_whether_it_is_deferred_and_the_build_holds_it_to_that(self):
+        generated = json.loads((ROOT / "generated/curriculum-map.json").read_text(encoding="utf-8"))
+        plans = {s["domain"]: s["plan"] for s in generated["subjects"]}
+        self.assertEqual(plans, {"foundations": "active", "power-electronics": "active", "power-systems": "partly-deferred",
+                                 "machines-and-drives": "deferred", "renewable-energy": "partly-deferred"})
+        for subject in generated["subjects"]:
+            empty = [m["id"] for m in subject["modules"] if not m["lessons"]]
+            self.assertEqual([m["id"] for m in subject["modules"] if m["deferred"]], empty)
+            self.assertEqual(subject["modules_deferred"], len(empty))
+        rendered = (ROOT / "generated/curriculum-map.md").read_text(encoding="utf-8")
+        self.assertEqual(rendered.count("**Deferred.**"), 1)
+        self.assertEqual(rendered.count("**Partly deferred.**"), 2)
+        self.assertNotIn("### 4.1", rendered)  # a deferred subject is one line, not a row of empty modules
+
+        def claim(data):
+            next(s for s in data["subjects"] if s["domain"] == "machines-and-drives")["plan"] = "active"
+        self.mutate(claim)
+        with self.assertRaisesRegex(ValueError, "states the plan"):
+            curriculum_map.build(self.root)
+
+    def test_stage_outline_pages_list_the_modules_of_their_stage(self):
+        path = next(p for p in curriculum_map.catalogue.load_taxonomy(ROOT)["learning_paths"] if p["id"] == "power-electronics-core")
+        for stage in path["stages"]:
+            if stage["id"] in ("00-orientation", "01-foundations"):
+                continue
+            page = (ROOT / "curriculum" / stage["id"] / "README.md").read_text(encoding="utf-8")
+            self.assertTrue(page.startswith("# " + stage["title"]["en"].replace(" · ", ": ") + "\n"), stage["id"])
+            section = page[page.index("## Modules of this stage"):].split("\n## ", 1)[0]
+            self.assertEqual(re.findall(r"^\d+\. .*\(`(pe\.[a-z-]+)`\)$", section, flags=re.M), stage["modules"], stage["id"])
+
     def test_lesson_before_a_stage_outline_it_needs_is_refused(self):
         def swap(data):
             lessons = next(m for s in data["subjects"] for m in s["modules"] if m["id"] == "pe.buck")["lessons"]

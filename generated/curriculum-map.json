@@ -31,6 +31,7 @@
       "domain": "foundations",
       "modules": [
         {
+          "deferred": false,
           "id": "f.learning-with-ai",
           "lessons": [
             {
@@ -88,6 +89,7 @@
           "track": "learning-methods"
         },
         {
+          "deferred": false,
           "id": "f.quantities",
           "lessons": [
             {
@@ -115,6 +117,7 @@
           "track": "mathematics"
         },
         {
+          "deferred": false,
           "id": "f.dc-circuits",
           "lessons": [
             {
@@ -185,6 +188,7 @@
           "track": "circuits"
         },
         {
+          "deferred": false,
           "id": "f.calculus",
           "lessons": [
             {
@@ -216,6 +220,7 @@
           "track": "mathematics"
         },
         {
+          "deferred": false,
           "id": "f.dynamics",
           "lessons": [
             {
@@ -263,6 +268,7 @@
           "track": "circuits"
         },
         {
+          "deferred": false,
           "id": "f.ac",
           "lessons": [
             {
@@ -309,6 +315,7 @@
           "track": "circuits"
         },
         {
+          "deferred": false,
           "id": "f.computation",
           "lessons": [
             {
@@ -355,6 +362,7 @@
           "track": "computation"
         },
         {
+          "deferred": false,
           "id": "f.electromagnetism",
           "lessons": [
             {
@@ -387,6 +395,7 @@
           "track": "physics"
         },
         {
+          "deferred": false,
           "id": "f.electronics",
           "lessons": [
             {
@@ -419,6 +428,7 @@
           "track": "electronics"
         },
         {
+          "deferred": false,
           "id": "f.magnetism",
           "lessons": [
             {
@@ -452,6 +462,7 @@
           "track": "magnetism-and-measurement"
         },
         {
+          "deferred": false,
           "id": "f.linear-algebra",
           "lessons": [
             {
@@ -483,6 +494,7 @@
           "track": "mathematics"
         },
         {
+          "deferred": false,
           "id": "f.signals",
           "lessons": [
             {
@@ -530,6 +542,7 @@
           "track": "signals-and-control"
         }
       ],
+      "modules_deferred": 0,
       "order": 1,
       "order_rationale": "Units and DC circuits come first because every later number depends on them; rates, areas and the first-order equation come just before the storage elements that need them, then AC and waveforms, computation (so that later lessons can use labs), fields, devices and magnetics, and last the state-space, transfer-function and feedback tools that only the modelling and control lessons need.",
       "overview": [
@@ -570,6 +583,7 @@
           "url": "/academy/foundations/prerequisite-path-zh/"
         }
       ],
+      "plan": "active",
       "title": {
         "en": "Foundations",
         "zh": "基础"
@@ -586,6 +600,7 @@
       "domain": "power-electronics",
       "modules": [
         {
+          "deferred": false,
           "id": "pe.topologies",
           "lessons": [
             {
@@ -633,6 +648,7 @@
           "track": "dc-dc-conversion"
         },
         {
+          "deferred": false,
           "id": "pe.devices",
           "lessons": [
             {
@@ -855,6 +871,7 @@
           "track": "devices-and-components"
         },
         {
+          "deferred": false,
           "id": "pe.passives",
           "lessons": [
             {
@@ -887,6 +904,7 @@
           "track": "devices-and-components"
         },
         {
+          "deferred": false,
           "id": "pe.buck",
           "lessons": [
             {
@@ -1013,6 +1031,7 @@
           "track": "dc-dc-conversion"
         },
         {
+          "deferred": false,
           "id": "pe.boost",
           "lessons": [
             {
@@ -1119,6 +1138,7 @@
           "track": "dc-dc-conversion"
         },
         {
+          "deferred": false,
           "id": "pe.gate-driving",
           "lessons": [
             {
@@ -1280,6 +1300,7 @@
           "track": "practical-design"
         },
         {
+          "deferred": false,
           "id": "pe.emi-pcb",
           "lessons": [
             {
@@ -1339,6 +1360,7 @@
           "track": "practical-design"
         },
         {
+          "deferred": false,
           "id": "pe.magnetics",
           "lessons": [
             {
@@ -1386,6 +1408,7 @@
           "track": "magnetics-design"
         },
         {
+          "deferred": false,
           "id": "pe.simulation",
           "lessons": [
             {
@@ -1418,6 +1441,7 @@
           "track": "modelling-and-control"
         },
         {
+          "deferred": false,
           "id": "pe.rectifiers",
           "lessons": [
             {
@@ -1466,6 +1490,7 @@
           "track": "ac-dc-and-dc-ac"
         },
         {
+          "deferred": false,
           "id": "pe.inverters",
           "lessons": [
             {
@@ -1718,6 +1743,7 @@
           "track": "ac-dc-and-dc-ac"
         },
         {
+          "deferred": false,
           "id": "pe.losses",
           "lessons": [
             {
@@ -1836,6 +1862,7 @@
           "track": "losses-and-thermal"
         },
         {
+          "deferred": false,
           "id": "pe.thermal",
           "lessons": [
             {
@@ -2011,6 +2038,7 @@
           "track": "losses-and-thermal"
         },
         {
+          "deferred": false,
           "id": "pe.modelling",
           "lessons": [
             {
@@ -2101,6 +2129,7 @@
           "track": "modelling-and-control"
         },
         {
+          "deferred": false,
           "id": "pe.control",
           "lessons": [
             {
@@ -2290,6 +2319,7 @@
           "track": "modelling-and-control"
         },
         {
+          "deferred": false,
           "id": "pe.practical",
           "lessons": [
             {
@@ -2396,6 +2426,7 @@
           "track": "practical-design"
         },
         {
+          "deferred": false,
           "id": "pe.isolated",
           "lessons": [
             {
@@ -2583,6 +2614,7 @@
           "track": "isolated-and-resonant"
         },
         {
+          "deferred": false,
           "id": "pe.resonant",
           "lessons": [
             {
@@ -2640,6 +2672,7 @@
           "track": "isolated-and-resonant"
         },
         {
+          "deferred": false,
           "id": "pe.applications",
           "lessons": [
             {
@@ -2690,6 +2723,7 @@
           "track": "systems-integration"
         },
         {
+          "deferred": false,
           "id": "pe.wireless-power",
           "lessons": [
             {
@@ -2783,6 +2817,7 @@
           "track": "isolated-and-resonant"
         },
         {
+          "deferred": false,
           "id": "pe.device-characterisation",
           "lessons": [
             {
@@ -2982,6 +3017,7 @@
           "track": "characterisation-and-reliability"
         },
         {
+          "deferred": false,
           "id": "pe.reliability",
           "lessons": [
             {
@@ -3125,9 +3161,11 @@
           "track": "characterisation-and-reliability"
         }
       ],
+      "modules_deferred": 0,
       "order": 2,
       "order_rationale": "The switching cell with ideal switches comes first, then the devices and components that make it real, then the simplest converters, where steady-state balance is used and reused. Gate driving, layout, magnetics and simulation follow, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter needs the three-phase lesson of Power Systems (`three-phase-fundamentals`), which is taken just before it. Loss analysis and thermal design come right after the inverter, because their lessons are worked on its switch positions, where the loss pulses with the output period. Modelling and control follow; the dq current loop of the inverter closes their lessons, and the website's articles on dq modelling are read after it. Measurement, bring-up and protection come next, with a first converter in hand; isolated and resonant converters need magnetics and control and come after them, and the design review of a whole converter closes the taught course. Wireless power, device characterisation and reliability are reading modules built from the articles of the AIPE website.",
       "overview": [],
+      "plan": "active",
       "title": {
         "en": "Power Electronics",
         "zh": "电力电子"
@@ -3142,6 +3180,7 @@
       "domain": "power-systems",
       "modules": [
         {
+          "deferred": false,
           "id": "ps.three-phase",
           "lessons": [
             {
@@ -3182,6 +3221,7 @@
           "track": "ac-power-networks"
         },
         {
+          "deferred": true,
           "id": "ps.per-unit",
           "lessons": [],
           "requires": [
@@ -3198,6 +3238,7 @@
           "track": "ac-power-networks"
         },
         {
+          "deferred": true,
           "id": "ps.components",
           "lessons": [],
           "requires": [
@@ -3214,6 +3255,7 @@
           "track": "ac-power-networks"
         },
         {
+          "deferred": true,
           "id": "ps.transformers",
           "lessons": [],
           "requires": [
@@ -3232,6 +3274,7 @@
           "track": "machines-and-transformers"
         },
         {
+          "deferred": true,
           "id": "ps.machines",
           "lessons": [],
           "requires": [
@@ -3250,6 +3293,7 @@
           "track": "machines-and-transformers"
         },
         {
+          "deferred": true,
           "id": "ps.power-flow",
           "lessons": [],
           "requires": [
@@ -3269,6 +3313,7 @@
           "track": "network-analysis"
         },
         {
+          "deferred": true,
           "id": "ps.faults",
           "lessons": [],
           "requires": [
@@ -3285,6 +3330,7 @@
           "track": "network-analysis"
         },
         {
+          "deferred": true,
           "id": "ps.protection",
           "lessons": [],
           "requires": [
@@ -3301,6 +3347,7 @@
           "track": "network-analysis"
         },
         {
+          "deferred": true,
           "id": "ps.stability",
           "lessons": [],
           "requires": [
@@ -3318,6 +3365,7 @@
           "track": "dynamics-and-stability"
         },
         {
+          "deferred": true,
           "id": "ps.grid-control",
           "lessons": [],
           "requires": [
@@ -3334,6 +3382,7 @@
           "track": "dynamics-and-stability"
         },
         {
+          "deferred": false,
           "id": "ps.grid-converters",
           "lessons": [
             {
@@ -3434,6 +3483,7 @@
           "track": "modern-grids"
         },
         {
+          "deferred": true,
           "id": "ps.converter-dominated",
           "lessons": [],
           "requires": [
@@ -3451,6 +3501,7 @@
           "track": "modern-grids"
         },
         {
+          "deferred": true,
           "id": "ps.dc-grids",
           "lessons": [],
           "requires": [
@@ -3467,6 +3518,7 @@
           "track": "modern-grids"
         },
         {
+          "deferred": true,
           "id": "ps.microgrids",
           "lessons": [],
           "requires": [
@@ -3484,6 +3536,7 @@
           "track": "modern-grids"
         },
         {
+          "deferred": false,
           "id": "ps.sst",
           "lessons": [
             {
@@ -3579,9 +3632,11 @@
           "track": "modern-grids"
         }
       ],
+      "modules_deferred": 12,
       "order": 3,
       "order_rationale": "Three-phase quantities and per-unit first, because every later calculation is written in them; then the components (lines, transformers, machines) that fill the network model; power flow before faults, since fault analysis reuses the network matrices; protection, stability and frequency control next; converter-connected and converter-dominated grids last, where power electronics and power systems meet.",
       "overview": [],
+      "plan": "partly-deferred",
       "title": {
         "en": "Power Systems",
         "zh": "电力系统"
@@ -3592,6 +3647,7 @@
       "domain": "machines-and-drives",
       "modules": [
         {
+          "deferred": true,
           "id": "md.electromechanics",
           "lessons": [],
           "requires": [
@@ -3608,6 +3664,7 @@
           "track": "machine-fundamentals"
         },
         {
+          "deferred": true,
           "id": "md.transformers",
           "lessons": [],
           "requires": [
@@ -3625,6 +3682,7 @@
           "track": "machine-fundamentals"
         },
         {
+          "deferred": true,
           "id": "md.rotating-fields",
           "lessons": [],
           "requires": [
@@ -3642,6 +3700,7 @@
           "track": "machine-fundamentals"
         },
         {
+          "deferred": true,
           "id": "md.dc-machines",
           "lessons": [],
           "requires": [
@@ -3658,6 +3717,7 @@
           "track": "dc-and-ac-machines"
         },
         {
+          "deferred": true,
           "id": "md.drive-systems",
           "lessons": [],
           "requires": [
@@ -3675,6 +3735,7 @@
           "track": "drives-and-control"
         },
         {
+          "deferred": true,
           "id": "md.induction-machines",
           "lessons": [],
           "requires": [
@@ -3692,6 +3753,7 @@
           "track": "dc-and-ac-machines"
         },
         {
+          "deferred": true,
           "id": "md.scalar-control",
           "lessons": [],
           "requires": [
@@ -3709,6 +3771,7 @@
           "track": "drives-and-control"
         },
         {
+          "deferred": true,
           "id": "md.synchronous-machines",
           "lessons": [],
           "requires": [
@@ -3725,6 +3788,7 @@
           "track": "dc-and-ac-machines"
         },
         {
+          "deferred": true,
           "id": "md.pmsm",
           "lessons": [],
           "requires": [
@@ -3741,6 +3805,7 @@
           "track": "dc-and-ac-machines"
         },
         {
+          "deferred": true,
           "id": "md.machine-dq-models",
           "lessons": [],
           "requires": [
@@ -3759,6 +3824,7 @@
           "track": "drives-and-control"
         },
         {
+          "deferred": true,
           "id": "md.foc",
           "lessons": [],
           "requires": [
@@ -3776,9 +3842,11 @@
           "track": "drives-and-control"
         }
       ],
+      "modules_deferred": 11,
       "order": 4,
       "order_rationale": "Torque and back-EMF from one conductor loop first; the transformer next, because the induction machine is explained as a rotating transformer; then the rotating field. The DC machine comes before AC machines and brings the first complete drive (cascaded current and speed loops) with the simplest plant. Induction machine and volts-per-hertz control follow, then synchronous and permanent-magnet machines, the dq machine model and field-oriented control, which reuses the dq current loop taught with the control of the inverter.",
       "overview": [],
+      "plan": "deferred",
       "title": {
         "en": "Electric Machines and Drives",
         "zh": "电机与驱动"
@@ -3791,6 +3859,7 @@
       "domain": "renewable-energy",
       "modules": [
         {
+          "deferred": true,
           "id": "re.conversion",
           "lessons": [],
           "requires": [
@@ -3808,6 +3877,7 @@
           "track": "energy-conversion"
         },
         {
+          "deferred": false,
           "id": "re.pv",
           "lessons": [
             {
@@ -3850,6 +3920,7 @@
           "track": "solar-photovoltaics"
         },
         {
+          "deferred": true,
           "id": "re.mppt",
           "lessons": [],
           "requires": [
@@ -3867,6 +3938,7 @@
           "track": "solar-photovoltaics"
         },
         {
+          "deferred": true,
           "id": "re.storage",
           "lessons": [],
           "requires": [
@@ -3883,6 +3955,7 @@
           "track": "energy-storage"
         },
         {
+          "deferred": true,
           "id": "re.batteries",
           "lessons": [],
           "requires": [
@@ -3899,6 +3972,7 @@
           "track": "energy-storage"
         },
         {
+          "deferred": true,
           "id": "re.wind",
           "lessons": [],
           "requires": [
@@ -3916,6 +3990,7 @@
           "track": "wind-energy"
         },
         {
+          "deferred": true,
           "id": "re.pv-systems",
           "lessons": [],
           "requires": [
@@ -3934,6 +4009,7 @@
           "track": "solar-photovoltaics"
         },
         {
+          "deferred": true,
           "id": "re.integration",
           "lessons": [],
           "requires": [
@@ -3951,6 +4027,7 @@
           "track": "grid-integration-and-systems"
         },
         {
+          "deferred": true,
           "id": "re.hybrid-systems",
           "lessons": [],
           "requires": [
@@ -3968,6 +4045,7 @@
           "track": "grid-integration-and-systems"
         },
         {
+          "deferred": true,
           "id": "re.energy-management",
           "lessons": [],
           "requires": [
@@ -3985,6 +4063,7 @@
           "track": "grid-integration-and-systems"
         },
         {
+          "deferred": true,
           "id": "re.system-design",
           "lessons": [],
           "requires": [
@@ -4003,9 +4082,11 @@
           "track": "grid-integration-and-systems"
         }
       ],
+      "modules_deferred": 10,
       "order": 5,
       "order_rationale": "Energy and conversion basics, then photovoltaics from cell to maximum power point, storage and wind as the other sources, and only then the system questions that need all of them: PV plants, grid integration, hybrid systems, energy management and system design.",
       "overview": [],
+      "plan": "partly-deferred",
       "title": {
         "en": "Renewable Energy",
         "zh": "可再生能源"

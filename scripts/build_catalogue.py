@@ -72,6 +72,15 @@ VISUAL_WORDS = {"en": (450, 900), "zh-CN": (550, 1500)}  # hard limits; the aim 
 VISUAL_SENTENCES_PER_PARAGRAPH = 3
 VISUAL_QUESTIONS = 5
 VISUAL_EXAMPLE_NUMBERS = 15  # a worked example a reader can hold: the lab prints the rest
+# A fraction or a multiple written in words is a number too ("about a seventh of it", "nine times", "七分之一").
+WORDED_NUMBER = {
+    "en": re.compile(
+        r"\b(?:(?:a|an|one|two|three|four|five|six|seven|eight|nine)\s+(?:and\s+a\s+)?"
+        r"(?:half(?![- ]bridge)|halves|third|thirds|quarter|quarters|fifth|fifths|sixth|sixths|seventh|sevenths|eighth|eighths|ninth|ninths|tenth|tenths)"
+        r"|half(?![- ]bridge)|twice|thrice|doubl\w+|tripl\w+|dozen"
+        r"|(?:two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred)\s+times)\b", re.I),
+    "zh-CN": re.compile(r"[一二两三四五六七八九十百]+分之[一二两三四五六七八九十百]+|[一二两三四五六七八九十百几]+倍|[加翻]倍|一个半(?!桥)|一半|半(?=[伏个周])"),
+}
 EXAMPLE_NUMBER = re.compile(r"(?<![A-Za-z0-9_.,])\d+(?:\.\d+)?(?![A-Za-z0-9_]|[.,]\d)")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 STATUS_RANK = {"available": 3, "draft": 2, "outline": 1}
@@ -252,6 +261,16 @@ def example_numbers(section: str) -> list[str]:
     return found
 
 
+def worded_numbers(section: str, language: str) -> list[str]:
+    """The distinct fractions and multiples a worked example writes in words. They count towards its limit: a
+    quantity the reader needs is given as a number with its unit, and one the reader does not need is left out."""
+    found = []
+    for phrase in WORDED_NUMBER[language].findall(IMAGE.sub(" ", section)):
+        if phrase.lower() not in found:
+            found.append(phrase.lower())
+    return found
+
+
 def count_words(paragraphs: list[str], language: str) -> int:
     text = " ".join(paragraphs)
     if language == "zh-CN":
@@ -302,9 +321,10 @@ def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
     questions, _, answers = body[questions_heading].partition("<details>")
     if len(re.findall(r"^\d+\. ", questions, flags=re.M)) != VISUAL_QUESTIONS or len(re.findall(r"^\d+\. ", answers, flags=re.M)) != VISUAL_QUESTIONS:
         raise ValueError(f"{where} needs {VISUAL_QUESTIONS} self-check questions, each with a worked answer inside <details>")
-    numbers = example_numbers(body[closing[0]])
+    numbers = example_numbers(body[closing[0]]) + worded_numbers(body[closing[0]], language)
     if len(numbers) > VISUAL_EXAMPLE_NUMBERS:
-        raise ValueError(f"{where} has {len(numbers)} numbers in its worked example; {VISUAL_EXAMPLE_NUMBERS} at most, the lab prints the rest: {', '.join(numbers)}")
+        raise ValueError(f"{where} has {len(numbers)} numbers in its worked example, fractions and multiples in words included; "
+                         f"{VISUAL_EXAMPLE_NUMBERS} at most, the lab prints the rest: {', '.join(numbers)}")
     counted = []
     for heading, section_body in sections:
         if heading in (questions_heading, closing[4]):

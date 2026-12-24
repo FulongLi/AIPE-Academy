@@ -90,10 +90,10 @@ The operating point of the inverter lessons, with an **assumed** winding resista
 1. dq values: $$v_d$$ = 326.6 V, $$i_d$$ = 20.41 A, $$i_q$$ = −9.89 A.
 2. Check: $$P = \tfrac32 v_d i_d$$ returns the power of the operating point.
 3. Bridge voltage: $$u_d$$ = 334.8 V and $$u_q$$ = 15.8 V, so $$M$$ = 0.838, as in the lesson on sine-triangle PWM plus the small resistive drop.
-4. Crossover at $$f_{sw}/20$$ = 502.5 Hz: $$K_p = 2\pi f_c L$$ = 7.89 V/A and $$K_i$$ = 63.1 V/(A·s).
-5. Phase margin, estimate: 90° less the phase that a delay of one and a half switching periods costs at the crossover leaves 63.0°. The lab evaluates the sampled loop and finds 62.9°.
+4. Crossover at $$f_{sw}/20$$ = 502.5 Hz: $$K_p = 2\pi f_c L$$ = 7.89 V/A, and $$K_i = 2\pi f_c R$$, which cancels the time constant of the winding.
+5. Phase margin: the delay estimate gives 63.0°, and the sampled loop that the lab evaluates 62.9°.
 
-The simulated step of a tenth of the current overshoots by 2.2 %. At twice that crossover frequency the margin is 35.0° and the overshoot is about half of the step itself. At $$f_{sw}/6$$ the loop is unstable.
+The simulated 10 % step of the current reference overshoots by 2.2 %. At $$f_{sw}/10$$ the margin is 35.0° and the overshoot 49 %. At $$f_{sw}/6$$ the loop is unstable.
 
 Margins of an averaged model: no switching circuit was in the loop and nothing was measured.
 

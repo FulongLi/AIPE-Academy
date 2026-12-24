@@ -83,11 +83,11 @@ This current flows into the control side and can corrupt the gate signal. Isolat
 The upper switch of one half-bridge leg, with the representative MOSFET. All supply, driver and barrier figures are **assumed**, of usual size.
 
 1. Switch node: it swings by the whole DC-link voltage, and the steepest part of an edge reaches 40.2 V/ns in the circuit model.
-2. Bootstrap voltage: 17.2 V after the diode. Charging the gate from zero to that voltage takes 68.0 nC.
-3. Ordinary PWM: over one period of 99.5 μs the driver also draws its quiescent current of 1 mA, so the capacitor loses 167.5 nC. If it may droop by half a volt at most, it needs 0.335 μF; twice that, rounded up to a standard value, is 0.68 μF.
+2. Bootstrap voltage: 17.2 V after the diode.
+3. Ordinary PWM: over one period of 99.5 μs the capacitor supplies the gate charge and the driver's quiescent current of 1 mA, 167.5 nC together. For a droop of 0.5 V at most it needs 0.335 μF; the design takes 0.68 μF.
 4. Recharge takes 10.2 μs, so the upper switch can be on for at most 89.7 % of the period.
-5. Some ways of driving an inverter leg keep the upper switch on for a sixth of the output period, 3.33 ms at 50 Hz. The smallest capacitance is then 6.80 μF, twenty times the smallest value of step 3.
-6. Barrier: at 40.2 V/ns, a coupling capacitance of 10 pF passes 0.402 A. With a factor of two, the isolation needs an immunity of about 80 V/ns.
+5. Some ways of driving an inverter leg keep the upper switch on for 3.33 ms at an output of 50 Hz. The smallest capacitance is then 6.80 μF.
+6. Barrier: at 40.2 V/ns, a coupling capacitance of 10 pF passes 0.402 A. With margin, the isolation needs an immunity of about 80 V/ns.
 
 This device needs a negative gate voltage when off, so one bootstrap capacitor is not enough: the design takes an isolated supply and an isolated driver. Model results and assumed component values, not measurements.
 

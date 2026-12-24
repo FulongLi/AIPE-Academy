@@ -51,6 +51,7 @@
         "type": "object",
         "required": [
           "domain",
+          "plan",
           "order_rationale",
           "overview",
           "modules"
@@ -60,6 +61,10 @@
           "domain": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "plan": {
+            "enum": ["active", "partly-deferred", "deferred"],
+            "description": "active: every module holds a lesson, written, linked or planned. partly-deferred: some modules hold nothing for now. deferred: no module holds anything for now. The build refuses a statement that the modules contradict."
           },
           "order_rationale": {
             "type": "string",

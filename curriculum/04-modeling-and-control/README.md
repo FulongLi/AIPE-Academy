@@ -1,5 +1,14 @@
 # Stage 04: Modeling and Control
 
+## Modules of this stage
+
+In the teaching order of the [curriculum map](../../generated/curriculum-map.md), which is the one order of the course:
+
+1. Converter modelling (`pe.modelling`)
+2. Feedback and digital control (`pe.control`)
+
+Transfer functions and feedback margins are prepared in the Foundations module `f.signals`. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
+
 ## Purpose
 
 This stage explains how converters move from "they convert power" to "they regulate power predictably."

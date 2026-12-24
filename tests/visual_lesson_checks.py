@@ -41,7 +41,8 @@ def numbers_come_from_the_lab(case, text, computed: dict[str, list[str]], given:
                 for number in catalogue.example_numbers(body):
                     case.assertIn(number, known, f"{slug} ({language}), section '{heading}': {number} is neither a lab value nor a given")
             example = dict(sections)[example_heading]
-            case.assertLessEqual(len(catalogue.example_numbers(example)), catalogue.VISUAL_EXAMPLE_NUMBERS, f"{slug} ({language})")
+            held = catalogue.example_numbers(example) + catalogue.worded_numbers(example, language)
+            case.assertLessEqual(len(held), catalogue.VISUAL_EXAMPLE_NUMBERS, f"{slug} ({language}): {held}")
             # In the worked example a lab value stands at least once as the lab prints it, sign and unit included,
             # so that a number cannot pass as another quantity that happens to have the same digits.
             for number in catalogue.example_numbers(example):

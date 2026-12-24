@@ -72,7 +72,7 @@ The remaining time $$d_0$$ goes to the zero vectors. Splitting it equally betwee
 
 ## Worked example
 
-The 10 kW point of lesson 2 needs a bridge phase voltage of 334.7 V peak.
+The operating point of lesson 2 needs a bridge phase voltage of 334.7 V peak.
 
 1. With $$V_{dc}$$ = 800 V, $$M$$ = 0.837 for every scheme. With injection the reference peak is only 0.866 × 0.837 = 0.725.
 2. Smallest DC link for this point: twice the phase-voltage peak, 669.5 V, with sine-triangle PWM, and $$\sqrt 3$$ times that peak, 579.8 V, with injection. Both are taken from the unrounded peak.

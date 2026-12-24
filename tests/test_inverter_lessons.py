@@ -39,7 +39,7 @@ GIVEN = dict(zip(LESSONS, (
     ["0.612", "200"],
     ["1.08", "30", "20", "60", "000", "100", "110", "111", "620"],
     ["16", "0.65", "0.6", "1200", "0.040"],
-    ["90", "1.5", "360", "20", "60"],
+    ["90", "1.5", "360", "20", "60", "10"],
 )))
 
 
@@ -267,9 +267,19 @@ class PictureFirstFormRules(unittest.TestCase):
         example = dict(catalogue.split_sections(self.lesson.read_text(encoding="utf-8")))["Worked example"]
         room = catalogue.VISUAL_EXAMPLE_NUMBERS - len(catalogue.example_numbers(example))
         original = self.lesson.read_text(encoding="utf-8")
-        for added, accepted in ((room, True), (room + 1, False)):
-            extra = " ".join(f"{7000 + k}.5 V" for k in range(added))
-            self.lesson.write_text(original.replace("## Worked example\n", f"## Worked example\n\nAlso {extra}.\n", 1), encoding="utf-8")
+        room -= len(catalogue.worded_numbers(example, "en"))
+        words = ("about a seventh of it", "nine times as much", "two thirds of the rating", "a fifth low", "twice that")
+        for extras, accepted in (
+            ([f"{7000 + k}.5 V" for k in range(room)], True),
+            ([f"{7000 + k}.5 V" for k in range(room + 1)], False),
+            # A number written as a fraction or a multiple counts like any other.
+            (list(words[:room]), True),
+            (list(words[:room + 1]), False),
+            # A name that only looks like one does not.
+            ([f"{7000 + k}.5 V" for k in range(room)] + ["one half-bridge leg"], True),
+        ):
+            self.assertEqual(len(extras), len(set(extras)))
+            self.lesson.write_text(original.replace("## Worked example\n", f"## Worked example\n\nAlso {', '.join(extras)}.\n", 1), encoding="utf-8")
             if accepted:
                 catalogue.build(self.root)
             else:

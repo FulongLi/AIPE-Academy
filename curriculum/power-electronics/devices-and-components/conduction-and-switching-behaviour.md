@@ -86,13 +86,13 @@ Its datasheet therefore states the energies $$E_{on}$$ and $$E_{off}$$ directly,
 
 ## Worked example
 
-The representative MOSFET switching 22.68 A on 800 V, driven up to 18 V through 10 Ω outside and 2 Ω inside the device, 12 Ω in total. All device figures are **assumed**; the plateau of 8.12 V and the charges are those of the lesson before.
+The representative MOSFET switching 22.68 A on 800 V, driven up to 18 V through 12 Ω in total, 2 Ω of it inside the device. All device figures are **assumed**; the plateau of 8.12 V and the charges are those of the lesson before.
 
 1. Gate current at the plateau: (18 − 8.12)/12 = 0.823 A.
 2. Voltage fall at turn-on: $$Q_{GD}/I_G$$ = 29.8 nC/0.823 A = 36.2 ns. With the current rise before it, 9.9 ns in the lab's estimate, voltage and current overlap for 46.1 ns.
 3. Estimated turn-on energy: the overlap triangle $$\tfrac12 V_{dc} I\,t$$ plus $$Q_{oss}V_{dc}$$ gives 548.3 μJ.
-4. The circuit model gives 440.7 μJ at turn-on: the estimate is about a quarter too high.
-5. Turn-off: the circuit model gives 129.3 μJ. The triangle alone, with the turn-off times the lab prints, is three times as high, because it ignores the current the capacitances take.
+4. The circuit model gives 440.7 μJ at turn-on, less than the estimate.
+5. Turn-off: the triangle with the turn-off times the lab prints gives 388.0 μJ, the circuit model 129.3 μJ. The estimate ignores the current the capacitances take.
 6. One switching period costs 569.9 μJ at this current: the two model energies, added before rounding.
 
 The lab also prints the slopes, the peaks of current and voltage, and the switching energies of the representative IGBT scaled to this voltage and current. Model results for devices that describe no product, not measurements; the model has no reverse recovery and no common-source inductance.

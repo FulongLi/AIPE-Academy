@@ -82,14 +82,14 @@ where the impedance to ambient includes the heat sink, loaded by all its devices
 
 ## Worked example
 
-One position of the inverter on the cooling path of the lesson before, with the loss taken at 150 °C. The thermal time constants are **assumed**.
+One position of the inverter on the cooling path of the lesson before, with the loss taken hot. The thermal time constants are **assumed**.
 
 1. Loss over one output period: mean 10.105 W, peak 34.0 W.
-2. Impedance from junction to case: 0.069 K/W after 1 ms, about a seventh of its final value.
+2. Impedance from junction to case: 0.069 K/W after 1 ms, 0.5 K/W in the end.
 3. At 50 Hz the junction swings by 3.65 K peak to peak around its mean of 120.3 °C.
 4. At 5 Hz, with the same loss waveform, the swing is 8.9 K.
 5. Standstill, with each device of a leg on for half of the time: the most loaded device loses 23.2 W and its junction reaches 130.8 °C.
-6. Overload of 125 % for 10 s: the mean junction temperature rises by 5.8 K, and the peak of the ripple reaches 129.6 °C. The peak would cross the design limit only after 159 s.
+6. Overload of 125 % for 10 s: the mean junction temperature rises by 5.8 K, and the peak of the ripple reaches 129.6 °C. The lab prints when the design limit would be crossed.
 
 Model results with assumed figures, not measurements. The loss is not corrected for temperature here, so a lasting overload ends hotter than this model says.
 

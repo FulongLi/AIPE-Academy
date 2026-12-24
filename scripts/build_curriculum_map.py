@@ -166,8 +166,17 @@ def build(root: Path = ROOT) -> dict:
             counts[record["availability"]] = counts.get(record["availability"], 0) + 1
         for key, value in counts.items():
             totals[key] = totals.get(key, 0) + value
+        # What the subject says of itself must be what its modules show: a site can then give one honest line for
+        # a deferred subject instead of a row of empty modules.
+        empty = [record["id"] for record in module_records if not record["lessons"]]
+        shown = "active" if not empty else ("deferred" if len(empty) == len(module_records) else "partly-deferred")
+        if subject["plan"] != shown:
+            raise ValueError(f"Subject {domain['id']} states the plan '{subject['plan']}', and its modules show '{shown}' ({len(empty)} of {len(module_records)} hold nothing)")
+        for record in module_records:
+            record["deferred"] = not record["lessons"]
         subjects.append({
             "domain": domain["id"], "order": domain["order"], "title": domain["title"],
+            "plan": subject["plan"], "modules_deferred": len(empty),
             "order_rationale": subject["order_rationale"], "counts": dict(sorted(counts.items())),
             "overview": overview, "modules": module_records,
         })
@@ -207,7 +216,18 @@ def render_markdown(payload: dict) -> str:
         out += ["", f"## {subject['order']}. {subject['title']['en']}", "", f"Why this order: {subject['order_rationale']}"]
         if subject["overview"]:
             out += ["", "Stage outlines: " + ", ".join(f"`{r['slug']}` ({r['language']})" for r in subject["overview"]) + "."]
+        waiting = [module for module in subject["modules"] if module["deferred"]]
+        if waiting:
+            names = ", ".join(f"{module['title']['en']} (`{module['id']}`)" for module in waiting)
+            if subject["plan"] == "deferred":
+                lead = "**Deferred.** No module of this subject holds a lesson for now; the lessons thought of for it are listed in `docs/roadmap.md`. Its modules: "
+            else:
+                lead = (f"**Partly deferred.** {len(waiting)} of the {len(subject['modules'])} modules of this subject hold no lesson for now; "
+                        "the lessons thought of for them are listed in `docs/roadmap.md`. They are: ")
+            out += ["", lead + names + "."]
         for number, module in enumerate(subject["modules"], 1):
+            if module["deferred"]:
+                continue
             requires = ", ".join(f"`{r}`" for r in module["requires"]) or "none"
             out += ["", f"### {subject['order']}.{number} {module['title']['en']} (`{module['id']}`)", "", f"Requires: {requires}.", ""]
             ready = [l for l in module["lessons"] if l["availability"] in ("available", "draft")]
@@ -215,9 +235,6 @@ def render_markdown(payload: dict) -> str:
             planned = [l for l in module["lessons"] if l["availability"] == "planned"]
             others = [l for l in module["lessons"] if l["availability"] != "planned"]
             written = len({min([l["slug"], *l.get("translations", {}).values()]) for l in ready})  # a lesson and its translation count once
-            if not module["lessons"]:
-                out += ["Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.", ""]
-                continue
             out += [f"**{written} of {written + len(planned)} lessons written** · {len(external)} website articles · {len(planned)} planned", ""]
             if others:
                 out += ["| Lesson | Kind | Availability | After this you can | Needs |", "| --- | --- | --- | --- | --- |"]

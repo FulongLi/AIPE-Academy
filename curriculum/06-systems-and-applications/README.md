@@ -1,5 +1,18 @@
 # Stage 06: Systems and Applications
 
+## Modules of this stage
+
+In the teaching order of the [curriculum map](../../generated/curriculum-map.md), which is the one order of the course:
+
+1. Isolated converters (`pe.isolated`)
+2. Resonant and soft-switched converters (`pe.resonant`)
+3. Systems and applications (`pe.applications`)
+4. Wireless power transfer (`pe.wireless-power`)
+5. Device characterisation (`pe.device-characterisation`)
+6. Reliability and lifetime (`pe.reliability`)
+
+Isolated and resonant converters are taught in this stage, before the applications; the last three modules are reading modules made of articles on the AIPE website. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
+
 ## Purpose
 
 This stage shows how power converters become real products, platforms, and infrastructure.

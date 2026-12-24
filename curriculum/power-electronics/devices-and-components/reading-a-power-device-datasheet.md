@@ -87,10 +87,10 @@ For a design the same relation is read the other way: junction temperature is ca
 The representative MOSFET of this module at 800 V and the peak load current of the lesson before. Its figures are **assumed**.
 
 1. On-resistance: 40 mΩ typical at room temperature becomes 56.0 mΩ at 150 °C. The maximum is 1.3 times the typical value, and a design uses the maximum.
-2. Output capacitance: 106.3 pF at 800 V, more than twenty times less than at zero voltage.
-3. Energy stored at 800 V: $$E_{oss}$$ = 45.3 μJ. Taking the capacitance at 800 V as constant would give a quarter too little.
+2. Output capacitance: 2400 pF at zero voltage falls to 106.3 pF at 800 V.
+3. Energy stored at 800 V: $$E_{oss}$$ = 45.3 μJ, from the integral over the whole curve and not from the capacitance at one voltage.
 4. Gate charge from −4 V to 18 V: $$Q_G$$ = 77.7 nC, of which $$Q_{GD}$$ = 29.8 nC, with the plateau at 8.12 V for this current.
-5. Current rating: the headline figure holds only with the case held at room temperature. With the case at 100 °C the junction limit allows 49.3 A, using the typical resistance; the lab prints the power limit and the resistance that enter the formula.
+5. Current rating: the headline figure holds only with the case held at room temperature. The lab prints the current for a hotter case, with the power limit and the resistance that enter the formula.
 6. In use: the junction lies above the case by the loss times the thermal resistance from junction to case. A loss of 12 W at a case of 100 °C gives 106.0 °C.
 
 Model results for a device that describes no product, not measurements. For a real part, open the maker's own datasheet and read the same figures there, each with its condition.

@@ -80,7 +80,12 @@ numbers; forty turn the example into a table. Keep the numbers that carry the
 argument, aim for 12 to 15, and leave the rest to the lab, which prints them
 all. The build counts every distinct number with a decimal point or at least
 two digits, wherever it stands in the section; list markers and single digits
-are not counted.
+are not counted. A fraction or a multiple written in words ("about a seventh
+of it", "nine times", "七分之一") is counted like a number: the limit is about
+what a reader has to hold, not about digits. Where the reader needs a quantity
+to follow a step, give it as a number with its unit; where they do not, leave
+it out, and do not paraphrase it. If an example cannot be followed within the
+limit, drop a step and let the lab print it.
 
 Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
 

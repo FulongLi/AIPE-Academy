@@ -84,19 +84,19 @@ Whether the change pays depends on where the converter works. The weighted effic
 
 ## Worked example
 
-The inverter at rated power, with the switch loss of the lesson before, taken hot. Winding and capacitor resistance, core loss, driver and auxiliary power are **assumed**; `python labs/power-electronics/loss_budget.py --help` states them.
+The inverter at rated power, with the loss of its switches from the lesson before, taken hot. Winding and capacitor resistance, core loss, driver and auxiliary power are **assumed**; `python labs/power-electronics/loss_budget.py --help` states them.
 
 1. Switches: 6 × 10.105 W = 60.6 W.
-2. The rest: windings, cores, DC-link capacitor, gate drivers and the auxiliary supply. The windings are the largest of them, 15.4 W.
+2. The rest: windings, cores, DC-link capacitor, gate drivers and the auxiliary supply. The lab prints each.
 3. Total: 95.7 W, so the efficiency is $$P_{out}/(P_{out} + P_{loss})$$ = 99.05 %.
 4. Sorted by how each part follows the load: $$a$$ = 22.0 W, $$b$$ = 10.9 W and $$c$$ = 62.8 W at rated power.
 5. Peak: $$\sqrt{a/c}$$ puts it at 59 % load, with 99.16 %. Constant and square-law loss are equal there.
 6. Weighted over six load points: 98.86 %.
-7. Twice the switching frequency: 113.2 W at rated power and 98.88 %. Two devices in parallel: 75.7 W, with the peak at 80 % load.
+7. Twice the switching frequency: 113.2 W at rated power and 98.88 %. Two devices in parallel: 75.7 W.
 
 Model results with assumed figures, not measurements. Every load uses the hot on-resistance, the current ripple is left out, and the same inductor serves both switching frequencies.
 
-The light-load end is the least certain. Below about a tenth of the rated current both positions of a leg switch hard, which the model leaves out, so the efficiencies at the lowest loads are too high.
+The light-load end is the least certain. Below about 2.2 A both positions of a leg switch hard, which the model leaves out, so the efficiencies at the lowest loads are too high.
 
 ## Try it
 

@@ -560,6 +560,8 @@ Requires: `pe.device-characterisation`, `pe.thermal`.
 
 Why this order: Three-phase quantities and per-unit first, because every later calculation is written in them; then the components (lines, transformers, machines) that fill the network model; power flow before faults, since fault analysis reuses the network matrices; protection, stability and frequency control next; converter-connected and converter-dominated grids last, where power electronics and power systems meet.
 
+**Partly deferred.** 12 of the 15 modules of this subject hold no lesson for now; the lessons thought of for them are listed in `docs/roadmap.md`. They are: Per-unit system (`ps.per-unit`), Power system components, transmission and distribution (`ps.components`), Transformers in power networks (`ps.transformers`), Machines in power systems (`ps.machines`), Power flow (`ps.power-flow`), Fault analysis and symmetrical components (`ps.faults`), Protection and relaying (`ps.protection`), Power system stability and dynamics (`ps.stability`), Grid operation and control (`ps.grid-control`), Converter-dominated power systems (`ps.converter-dominated`), AC and DC power networks (`ps.dc-grids`), Microgrids (`ps.microgrids`).
+
 ### 3.1 Three-phase systems (`ps.three-phase`)
 
 Requires: `f.ac`.
@@ -569,69 +571,6 @@ Requires: `f.ac`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Three-phase system fundamentals: balanced operation, power and the per-unit system (`/academy/power-systems/three-phase-fundamentals/`, en) | lesson | available | Explain why balanced three-phase systems deliver constant power and relate phase and line quantities | `dc-circuit-fundamentals` |
-
-### 3.2 Per-unit system (`ps.per-unit`)
-
-Requires: `ps.three-phase`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.3 Power system components, transmission and distribution (`ps.components`)
-
-Requires: `ps.three-phase`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.4 Transformers in power networks (`ps.transformers`)
-
-Requires: `ps.three-phase`, `f.magnetism`, `md.transformers`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.5 Machines in power systems (`ps.machines`)
-
-Requires: `ps.transformers`, `f.magnetism`, `md.synchronous-machines`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.6 Power flow (`ps.power-flow`)
-
-Requires: `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.7 Fault analysis and symmetrical components (`ps.faults`)
-
-Requires: `ps.power-flow`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.8 Protection and relaying (`ps.protection`)
-
-Requires: `ps.faults`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.9 Power system stability and dynamics (`ps.stability`)
-
-Requires: `ps.power-flow`, `pe.modelling`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.10 Grid operation and control (`ps.grid-control`)
-
-Requires: `ps.stability`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
 
 ### 3.11 Grid-connected converters (`ps.grid-converters`)
 
@@ -652,27 +591,6 @@ Requires: `pe.control`, `ps.three-phase`.
 
 </details>
 
-### 3.12 Converter-dominated power systems (`ps.converter-dominated`)
-
-Requires: `ps.grid-converters`, `ps.stability`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.13 AC and DC power networks (`ps.dc-grids`)
-
-Requires: `ps.grid-converters`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 3.14 Microgrids (`ps.microgrids`)
-
-Requires: `ps.grid-converters`, `ps.power-flow`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
 ### 3.15 Solid-state transformers (`ps.sst`)
 
 Requires: `pe.isolated`, `ps.grid-converters`.
@@ -689,93 +607,13 @@ Requires: `pe.isolated`, `ps.grid-converters`.
 
 Why this order: Torque and back-EMF from one conductor loop first; the transformer next, because the induction machine is explained as a rotating transformer; then the rotating field. The DC machine comes before AC machines and brings the first complete drive (cascaded current and speed loops) with the simplest plant. Induction machine and volts-per-hertz control follow, then synchronous and permanent-magnet machines, the dq machine model and field-oriented control, which reuses the dq current loop taught with the control of the inverter.
 
-### 4.1 Electromechanical energy conversion (`md.electromechanics`)
-
-Requires: `f.magnetism`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.2 Transformer principles (`md.transformers`)
-
-Requires: `f.magnetism`, `f.ac`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.3 Windings and rotating fields (`md.rotating-fields`)
-
-Requires: `md.electromechanics`, `ps.three-phase`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.4 DC machines (`md.dc-machines`)
-
-Requires: `md.electromechanics`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.5 Drive systems (`md.drive-systems`)
-
-Requires: `md.dc-machines`, `pe.buck`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.6 Induction machines (`md.induction-machines`)
-
-Requires: `md.rotating-fields`, `md.transformers`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.7 Scalar control of induction machines (`md.scalar-control`)
-
-Requires: `md.induction-machines`, `pe.inverters`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.8 Synchronous machines (`md.synchronous-machines`)
-
-Requires: `md.rotating-fields`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.9 Permanent-magnet synchronous machines (`md.pmsm`)
-
-Requires: `md.synchronous-machines`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.10 dq models of AC machines (`md.machine-dq-models`)
-
-Requires: `md.pmsm`, `md.induction-machines`, `pe.inverters`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 4.11 Field-oriented control (`md.foc`)
-
-Requires: `md.machine-dq-models`, `pe.control`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
+**Deferred.** No module of this subject holds a lesson for now; the lessons thought of for it are listed in `docs/roadmap.md`. Its modules: Electromechanical energy conversion (`md.electromechanics`), Transformer principles (`md.transformers`), Windings and rotating fields (`md.rotating-fields`), DC machines (`md.dc-machines`), Drive systems (`md.drive-systems`), Induction machines (`md.induction-machines`), Scalar control of induction machines (`md.scalar-control`), Synchronous machines (`md.synchronous-machines`), Permanent-magnet synchronous machines (`md.pmsm`), dq models of AC machines (`md.machine-dq-models`), Field-oriented control (`md.foc`).
 
 ## 5. Renewable Energy
 
 Why this order: Energy and conversion basics, then photovoltaics from cell to maximum power point, storage and wind as the other sources, and only then the system questions that need all of them: PV plants, grid integration, hybrid systems, energy management and system design.
 
-### 5.1 Energy conversion fundamentals (`re.conversion`)
-
-Requires: `f.quantities`, `f.calculus`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
+**Partly deferred.** 10 of the 11 modules of this subject hold no lesson for now; the lessons thought of for them are listed in `docs/roadmap.md`. They are: Energy conversion fundamentals (`re.conversion`), Maximum power point tracking (`re.mppt`), Energy storage (`re.storage`), Battery technologies and management (`re.batteries`), Wind energy (`re.wind`), PV systems, inverters and grid interfaces (`re.pv-systems`), Grid integration and stability (`re.integration`), Microgrids and hybrid energy systems (`re.hybrid-systems`), Energy management (`re.energy-management`), Renewable energy system design (`re.system-design`).
 
 ### 5.2 Solar PV fundamentals (`re.pv`)
 
@@ -786,66 +624,3 @@ Requires: `f.electronics`, `f.dc-circuits`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Solar PV fundamentals: from photons to the maximum power point (`/academy/renewable-energy/solar-pv-fundamentals/`, en) | lesson | available | Explain photovoltaic energy conversion and the current-source-plus-diode picture of a solar cell | `dc-circuit-fundamentals`, `buck-converter-fundamentals` |
-
-### 5.3 Maximum power point tracking (`re.mppt`)
-
-Requires: `re.pv`, `pe.buck`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 5.4 Energy storage (`re.storage`)
-
-Requires: `pe.topologies`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 5.5 Battery technologies and management (`re.batteries`)
-
-Requires: `re.storage`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 5.6 Wind energy (`re.wind`)
-
-Requires: `f.magnetism`, `ps.grid-converters`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 5.7 PV systems, inverters and grid interfaces (`re.pv-systems`)
-
-Requires: `re.pv`, `pe.inverters`, `ps.grid-converters`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 5.8 Grid integration and stability (`re.integration`)
-
-Requires: `ps.grid-converters`, `ps.stability`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 5.9 Microgrids and hybrid energy systems (`re.hybrid-systems`)
-
-Requires: `re.integration`, `ps.microgrids`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 5.10 Energy management (`re.energy-management`)
-
-Requires: `re.hybrid-systems`, `f.computation`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-
-
-### 5.11 Renewable energy system design (`re.system-design`)
-
-Requires: `re.pv-systems`, `re.storage`, `re.integration`.
-
-Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.
-

@@ -80,7 +80,7 @@ With the loop closed, each load has its own junction temperature, and the curve 
 
 ## Worked example
 
-Six of the representative devices on the cooling path of the two lessons before, in an ambient of 40 °C. Device and cooling figures are **assumed**.
+Six of the representative devices on the cooling path and in the ambient of the two lessons before. Device and cooling figures are **assumed**.
 
 1. Rise of the junction per watt in each device, all six losing the same: 7.95 K/W, the chain seen from one device.
 2. Starting from the ambient temperature, the first pass gives 104.8 °C and the fourth 113.2 °C. The third is already within one kelvin of the end.

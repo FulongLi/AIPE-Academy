@@ -82,13 +82,13 @@ The example inverter, with 1200 V devices at 10 kHz, lies where IGBTs and silico
 
 ## Worked example
 
-One switch position of a half-bridge leg. It blocks a DC link of 800 V and carries a sinusoidal load current of 22.68 A peak, in both directions. Both devices are representative, with **assumed** figures: a MOSFET with 40 mΩ cold and 56 mΩ at 150 °C, and an IGBT with 1.0 V + 30 mΩ.
+One switch position of a half-bridge leg. It blocks a DC link of 800 V and carries a sinusoidal load current of 22.68 A peak, in both directions. Both devices are representative, with **assumed** figures: a MOSFET with 56 mΩ at 150 °C, and an IGBT with 1.0 V + 30 mΩ.
 
 1. Quadrants: the current has both signs, the blocked voltage one polarity. A transistor with an anti-parallel diode is needed.
-2. Voltage: 800 V is two thirds of the 1200 V rating; the peak at turn-off has to stay below four fifths of it.
-3. Drop at the current peak: MOSFET 0.91 V cold and 1.27 V hot; IGBT 1.68 V.
+2. Voltage: 800 V on a 1200 V device. The peak at turn-off has to stay below 960 V, which is 80 % of the rating.
+3. Drop at the current peak, hot: MOSFET 1.27 V, IGBT 1.68 V.
 4. Crossover, hot: 1.0 V/(56 − 30) mΩ = 38.5 A. The current of this leg stays below it, so the MOSFET drops less all the time.
-5. Average conduction loss, hot, with the MOSFET gated on for both current directions. In an inverter leg its share of on-time swings evenly about one half over the output period, as the inverter module shows, while $$i^2$$ repeats every half period. So the position carries half of the mean square: an RMS current of $$\hat I/2$$ = 11.34 A and a loss of 56 mΩ × 11.34² = 7.20 W.
+5. Average conduction loss, hot, with the MOSFET gated on for both current directions. The position then carries an RMS current of $$\hat I/2$$ = 11.34 A, which the inverter module derives, and loses 56 mΩ × 11.34² = 7.20 W.
 6. The IGBT and its diode share that current by direction, in a split the inverter module works out; with it the lab finds 11.26 W for the two.
 
 These are model results for devices that describe no product, not measurements.

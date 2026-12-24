@@ -41,7 +41,7 @@ GIVEN = dict(zip(LESSONS, (
     ["25", "1.3", "100", "12", "18"],
     ["18", "12", "10"],
     ["10", "90", "20", "22", "12"],
-    ["100", "10", "90", "50"],
+    ["100", "10", "90", "50", "0.5"],
     ["25"],
 )))
 
@@ -173,6 +173,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(M.v_rated, 0, "V"),
     ]
     lesson_2.append(f(M.r_on(dev.T_HOT) / M.r_on(25.0), 1))
+    lesson_4.append(f(0.8 * M.v_rated, 0, "V"))
     lesson_6.append(f(0.8 * M.v_rated, 0, "V"))
     # The switch position every lesson of the two modules works on, and the representative device at both temperatures.
     design = [
