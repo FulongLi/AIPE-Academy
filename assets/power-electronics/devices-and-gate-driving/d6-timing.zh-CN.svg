@@ -7,11 +7,13 @@
 <g transform="translate(0 29.15)">
 <text x="8" y="19.53" class="s" text-anchor="start">退出的沟道导通到 107 ns</text>
 <rect x="8" y="22.83" width="220.83" height="14" rx="2" class="s1f" style="stroke:none"/>
+<line x1="228.83" y1="20.83" x2="228.83" y2="38.83" class="sec dash"/>
 <text x="8" y="52.37" class="s" text-anchor="start">无死区：接替的沟道从 12 ns 起导通，重叠 95 ns</text>
 <rect x="32.62" y="55.67" width="389.38" height="14" rx="2" class="s2f" style="stroke:none"/>
+<line x1="228.83" y1="53.67" x2="228.83" y2="71.67" class="sec dash"/>
 <text x="8" y="85.2" class="s" text-anchor="start">150 ns 死区：接替的沟道从 162 ns 起导通</text>
 <rect x="343.12" y="88.5" width="78.88" height="14" rx="2" class="s3f" style="stroke:none"/>
-<line x1="228.83" y1="6" x2="228.83" y2="108.5" class="sec dash"/>
+<line x1="228.83" y1="86.5" x2="228.83" y2="104.5" class="sec dash"/>
 <line x1="8" y1="108.5" x2="422" y2="108.5" class="zero thin"/>
 <text x="8" y="117.67" class="s secf num" text-anchor="middle">0</text>
 <text x="111.5" y="117.67" class="s secf num" text-anchor="middle">50</text>

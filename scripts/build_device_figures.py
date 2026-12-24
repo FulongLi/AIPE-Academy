@@ -299,8 +299,8 @@ def fig_on_state() -> Figure:
 def fig_voltage_margin() -> Figure:
     peak = dev.simulate("off").metrics["v_ds_peak"]
     rows = [(V_DC, "s1f", T(f"DC link: {V_DC:.0f} V", f"直流母线：{V_DC:.0f} V")),
-            (peak, "s2f", T(f"peak at turn-off: {peak:.0f} V (circuit model)", f"关断时的峰值：{peak:.0f} V（电路模型）")),
-            (0.8 * M.v_rated, "secf", T(f"design limit, 80 % of the rating: {0.8 * M.v_rated:.0f} V", f"设计上限，额定值的 80%：{0.8 * M.v_rated:.0f} V")),
+            (peak, "s1f", T(f"peak at turn-off: {peak:.0f} V (circuit model)", f"关断时的峰值：{peak:.0f} V（电路模型）")),
+            (0.8 * M.v_rated, "s1f", T(f"design limit, 80 % of the rating: {0.8 * M.v_rated:.0f} V", f"设计上限，额定值的 80%：{0.8 * M.v_rated:.0f} V")),
             (M.v_rated, "inkf", T(f"blocking voltage of the device: {M.v_rated:.0f} V", f"器件的阻断电压：{M.v_rated:.0f} V"))]
     fig = Figure(200, T("An 800 V DC link takes a 1200 V device", "800 V 直流母线要用 1200 V 的器件"),
                  T("Voltages across one switch position", "一个开关位置上的各电压"),
@@ -368,7 +368,8 @@ def fig_datasheet_map() -> Figure:
         fig.text(x + 12, y + size("small") * 1.6, group, "s secf")
         fig.text(x + 12, y + size("small") * 1.6 + size("text") * 1.7, figure, "", raw=True)
         pill_y = y + h - size("small") * 2.3
-        fig.rect(x + 8, pill_y, w - 16, size("small") * 1.7, "accent f", 4)
+        fig.rect(x + 8, pill_y, w - 16, size("small") * 1.7, "white f", 4)
+        fig.rect(x + 8, pill_y, w - 16, size("small") * 1.7, "sec o thin", 4)
         fig.text(x + 14, pill_y + size("small") * 1.2, condition, "s")
     return fig
 
@@ -584,7 +585,7 @@ def fig_switching_circuit() -> Figure:
     fig.node(gate_x, y)
     fig.line(gate_x, y, gate_x, node + 8)
     capacitor_h(fig, gate_x, leg, node + 8)
-    fig.text((gate_x + leg) / 2, node + 8 - 12, sym("C", "GD"), "s", "middle", raw=True)
+    fig.text(gate_x - 6, node + 8 + size("small") * 0.35, sym("C", "GD"), "s", "end", raw=True)
     fig.line(gate_x, y, gate_x, bottom - 22)
     capacitor(fig, gate_x, bottom - 30, bottom - 8)
     fig.line(gate_x, bottom - 8, gate_x, bottom)
@@ -745,7 +746,7 @@ def fig_gate_loop() -> Figure:
     fig.node(326, y)
     fig.line(326, y, 326, y - 40)
     capacitor_h(fig, 326, 372, y - 40)
-    fig.text(349, y - 40 - 12, sym("C", "GD"), "s", "middle", raw=True)
+    fig.text(326 - 6, y - 40 + size("small") * 0.35, sym("C", "GD"), "s", "end", raw=True)
     fig.node(372, y - 40)
     capacitor(fig, 326, y + 6, y + 46)
     fig.line(326, y, 326, y + 6)
@@ -810,8 +811,12 @@ def fig_gate_current() -> Figure:
     return fig
 
 
+SWEEP_POINTS = [round(2.0 * (47.0 / 2.0) ** (k / 12.0), 2) for k in range(13)]   # thirteen values, evenly spaced on a logarithmic axis
+
+
 def sweep_rows() -> list[dict]:
-    return sizing_lab.analyse()["sweep"]
+    """The sweep of the sizing lab on a denser row of gate resistances, for smooth curves."""
+    return [sizing_lab.row(r, V_DC, I_L, 25.0, dev.L_LOOP) for r in SWEEP_POINTS]
 
 
 def log_r(value: float) -> float:
@@ -823,7 +828,7 @@ R_TICKS = ([log_r(v) for v in (2, 5, 10, 20, 47)], ["2", "5", "10", "20", "47 \u
 
 def fig_slope_vs_rg() -> Figure:
     result = sizing_lab.analyse()
-    rows, sizing = result["sweep"], result["sizing"]
+    rows, sizing = sweep_rows(), result["sizing"]
     r_on, r_off = sizing["turn_on_resistance"]["value"], sizing["turn_off_resistance"]["value"]
     fig = Figure(240, T("More gate resistance, slower edges: 20 V/ns needs about 17 \u03a9", "栅极电阻越大，边沿越慢：20 V/ns 需要约 17 \u03a9"),
                  T("Voltage slope in volts per nanosecond against external gate resistance (logarithmic)", "电压变化率（V/ns）与外部栅极电阻（对数坐标）"),
@@ -836,14 +841,15 @@ def fig_slope_vs_rg() -> Figure:
     plot.grid([20, 40, 60], ["20", "40", "60"], zero=False)
     plot.xaxis()
     plot.reference(20.0, T("wanted: 20 V/ns", "要求：20 V/ns"))
-    plot.curve([(log_r(r["external_gate_resistance"]["value"]), r["dv_dt_on"]["value"] / 1e9) for r in rows], "s1 thick")
-    plot.curve([(log_r(r["external_gate_resistance"]["value"]), r["dv_dt_off"]["value"] / 1e9) for r in rows], "s2 thick")
+    plot.curve([(log_r(r["r_g"]), r["dv_dt_on"] / 1e9) for r in rows], "s1 thick")
+    plot.curve([(log_r(r["r_g"]), r["dv_dt_off"] / 1e9) for r in rows], "s2 thick")
     plot.marker(log_r(r_on), 20.0, "s1f")
     plot.marker(log_r(r_off), 20.0, "s2f")
     plot.xticks(*R_TICKS)
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("turn-on", "开通")), ("line", "s2", T("turn-off", "关断"))])
-    note_model(fig)
+    note_model(fig, "Below about 9 \u03a9 the turn-on curve reads low: the voltage dip of the fast current rise crosses the 90 % level early.",
+               "约 9 \u03a9 以下开通曲线读数偏低：电流快速上升造成的电压跌落提前越过了 90% 电平。")
     return fig
 
 
@@ -857,10 +863,9 @@ def fig_energy_vs_rg() -> Figure:
     plot = Plot(fig, 40, 8, 340, 190, (log_r(1.7), log_r(55.0)), (0.0, 2.3))
     plot.grid([0.5, 1.0, 1.5, 2.0], ["0.5", "1.0", "1.5", "2.0"], zero=False)
     plot.xaxis()
-    xs = [log_r(r["external_gate_resistance"]["value"]) for r in rows]
-    for key, cls, name in (("energy_per_period", "s1 thick", T("sum", "合计")), ("turn_on_energy", "s2 thick", T("on", "开通")),
-                           ("turn_off_energy", "s3 thick", T("off", "关断"))):
-        values = [1e3 * r[key]["value"] for r in rows]
+    xs = [log_r(r["r_g"]) for r in rows]
+    for key, cls, name in (("sum", "s1 thick", T("sum", "合计")), ("e_on", "s2 thick", T("on", "开通")), ("e_off", "s3 thick", T("off", "关断"))):
+        values = [1e3 * (r["e_on"] + r["e_off"] if key == "sum" else r[key]) for r in rows]
         plot.curve(list(zip(xs, values)), cls)
         plot.label(xs[-1], values[-1], name, dx=units(8), dy=size("small") * 0.35)
     plot.xticks(*R_TICKS)
@@ -889,7 +894,7 @@ def fig_overshoot() -> Figure:
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T(f"5 \u03a9: peak {fast.metrics['v_ds_peak']:.0f} V", f"5 \u03a9：峰值 {fast.metrics['v_ds_peak']:.0f} V")),
                 ("line", "s2", T(f"{r_slow:.1f} \u03a9: peak {slow.metrics['v_ds_peak']:.0f} V", f"{r_slow:.1f} \u03a9：峰值 {slow.metrics['v_ds_peak']:.0f} V"))])
-    note_model(fig, "Loop inductance 20 nH, assumed.", "回路电感 20 nH（假设）。")
+    note_model(fig, "Loop inductance 20 nH and 0.1 \u03a9 in the loop, both assumed; real ringing decays faster.", "回路电感 20 nH、回路电阻 0.1 \u03a9，均为假设；实际振铃衰减得更快。")
     return fig
 
 
@@ -1157,9 +1162,9 @@ def fig_dead_time_timing() -> Figure:
             y += size("small") * 1.3
             fig.text(plot.x, y, line, "s")
         fig.fill_rect(plot.px(start), y + size("small") * 0.45, plot.px(end) - plot.px(start), row_h, cls, 2)
+        fig.line(plot.px(ns(off_time)), y + size("small") * 0.45 - 2.0, plot.px(ns(off_time)), y + size("small") * 0.45 + row_h + 2.0, "sec dash")
         y += size("small") * 0.45 + row_h + 6.0
     plot.h = y - plot.y
-    fig.line(plot.px(ns(off_time)), 6.0, plot.px(ns(off_time)), plot.y + plot.h, "sec dash")
     fig.line(plot.x, plot.y + plot.h, plot.x + plot.w, plot.y + plot.h, "zero thin")
     plot.xticks([0, 50, 100, 150, 200], ["0", "50", "100", "150", "200 ns"])
     fig.cursor = size("small") * 0.8

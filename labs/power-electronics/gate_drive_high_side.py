@@ -87,6 +87,7 @@ def analyse(f_sw: float = dev.F_SW, droop: float = 0.5, clamp_time: float = 1.0 
     f_sw, droop, clamp_time = dev.positive("f_sw", f_sw), dev.positive("droop", droop), dev.positive("clamp_time", clamp_time)
     quiescent = dev.non_negative("quiescent", quiescent)
     edges = [dev.design_event(kind, t_j=t_j) for kind in ("on", "off") for t_j in (25.0, dev.T_HOT)]
+    turn_on = [dev.design_event("on", share * dev.I_LOAD, t_j).metrics["dv_dt"] for share in (1.0, 0.1) for t_j in (25.0, dev.T_HOT)]
     average_slope = max(e.metrics["dv_dt"] for e in edges)
     model_slope = max(dev.steepest_slope(e) for e in edges)
     dv_dt = model_slope if dv_dt is None else dev.positive("dv_dt", dv_dt)
@@ -127,6 +128,7 @@ def analyse(f_sw: float = dev.F_SW, droop: float = 0.5, clamp_time: float = 1.0 
         "switch_node": {"swing": dev.q(dev.V_DC, "V"), "steepest_dv_dt": dev.q(dv_dt, "V/s"),
                         "steepest_dv_dt_from_circuit_model": dev.q(model_slope, "V/s"),
                         "average_dv_dt_10_90_from_circuit_model": dev.q(average_slope, "V/s"),
+                        "turn_on_dv_dt_10_90_lowest": dev.q(min(turn_on), "V/s"), "turn_on_dv_dt_10_90_highest": dev.q(max(turn_on), "V/s"),
                         "gate_resistance_on": dev.q(dev.R_G_ON_EXT, "Ohm"), "gate_resistance_off": dev.q(dev.R_G_OFF_EXT, "Ohm")},
         "bootstrap": {
             "supply_voltage": dev.q(V_SUPPLY, "V"), "bootstrap_voltage": dev.q(v_boot, "V"),

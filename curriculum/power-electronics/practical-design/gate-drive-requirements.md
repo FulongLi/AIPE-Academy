@@ -56,6 +56,8 @@ The wanted slope $$\mathrm{d}v/\mathrm{d}t$$ is a design input. It is limited by
 
 A first value follows from $$t_{fv} \approx Q_{GD}/I_G$$. The final value is found on the circuit, or here on the circuit model, and it holds for one current and one temperature only.
 
+Below about 9 Ω the turn-on curve of Figure 4 reads low. The fast current rise makes the voltage dip through the 90 % level before the real fall begins, which lengthens the measured time.
+
 ## Speed against loss
 
 ![Turn-on energy, turn-off energy and their sum against external gate resistance; the sum rises from 0.24 millijoules at 2 ohms to 2.1 millijoules at 47 ohms](../../../assets/power-electronics/devices-and-gate-driving/d4-energy-vs-rg.svg)
@@ -84,7 +86,7 @@ The representative MOSFET in the 10 kW inverter, driven between −4 V and 18 V,
 2. Peak current with 10 Ω external and 2 Ω internal: 22/12 = 1.83 A. At a plateau of 8.12 V the estimate is 0.82 A at turn-on and 1.01 A at turn-off.
 3. With 10 Ω the circuit model gives 29.1 V/ns at turn-on and 30.4 V/ns at turn-off: too fast. Its gate current while the voltage falls is 0.74 A, less than estimated, because the channel also carries the charging current of the other output capacitance and the plateau lies higher.
 4. First value for 20 V/ns: 800 V in 40 ns needs 29.8 nC/40 ns = 0.74 A, so (18 − 8.12)/0.74 = 13.3 Ω in total, 11.3 Ω external.
-5. The circuit model needs more: 17.3 Ω at turn-on and 17.7 Ω at turn-off. At a tenth of the current the turn-on edge is steeper, 25.6 V/ns, and at 150 °C it is 21.6 V/ns.
+5. The circuit model needs more: 17.3 Ω at turn-on and 17.7 Ω at turn-off. At a tenth of the current the turn-on edge is steeper, 25.6 V/ns, and at 150 °C it is 21.5 V/ns.
 6. Cost: the energy per period at the peak load current rises from 0.570 mJ to 0.878 mJ, a factor of 1.54. Averaged over the sinusoidal current, the switching loss of one position rises from 1.92 W to 2.85 W.
 7. Overshoot with the sized resistor: the peak is 842 V, which leaves 118 V to the 960 V limit.
 
