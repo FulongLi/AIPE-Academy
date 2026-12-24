@@ -1,0 +1,81 @@
+# Lesson title (one line, no front matter)
+
+> Module: `<module-id>` · <module name>, lesson N of M · Level: beginner | undergraduate | graduate · Suggested time: NN minutes · Lab: `labs/<domain>/<script>.py`
+
+Two sentences: the engineering question this lesson answers and why it matters. No equations here.
+
+## What you will be able to do
+
+- one observable ability (compute, decide, predict, explain ...)
+- a second one
+- a third one at most
+
+## The key picture
+
+![What the figure shows, in one or two full sentences, for a reader who cannot see it](../../../assets/<domain>/<module>/<figure>.svg)
+
+*Figure 1. One sentence that says what to look at.*
+
+## First idea (four to six idea sections; the heading names the idea)
+
+![Alternative text](../../../assets/<domain>/<module>/<figure>.svg)
+
+*Figure 2. Caption.*
+
+One idea, built around this one figure. Short paragraphs: three sentences at most. Define every symbol where it first appears. Display mathematics in kramdown/MathJax form:
+
+$$
+d = \frac{1 + m}{2}
+$$
+
+## Second idea
+
+![Alternative text](../../../assets/<domain>/<module>/<figure>.svg)
+
+*Figure 3. Caption.*
+
+...
+
+## Worked example
+
+One example with real numbers and SI units, as numbered steps. Every number is printed by the lab with its default inputs and asserted by a test (`tests/test_<module>_lessons.py` lists the quoted values); never type a result by hand. Mark assumed parameters as assumed. End with one line that says what kind of result this is, for example: "Model results with ideal switches, not measurements."
+
+## Try it
+
+```sh
+python labs/<domain>/<script>.py
+python labs/<domain>/<script>.py --one-parameter changed
+```
+
+What the script needs, what it compares itself with when an AIPE tool or a solver is installed, and that it says which part it skipped when they are not. One prediction to make before running.
+
+## Check yourself
+
+1. Five questions, conceptual and numerical.
+2. ...
+3. ...
+4. ...
+5. ...
+
+<details><summary>Answers</summary>
+
+1. Worked answers, one per question.
+2. ...
+3. ...
+4. ...
+5. ...
+
+</details>
+
+## Where AIPE uses this
+
+The AIPE tool or data set that does this for real, with a link to its documentation at a release tag, and what the lab takes from it. Say plainly when no AIPE tool does it yet.
+
+## Sources
+
+Further reading; nothing below is reproduced here.
+
+- Author, *Title*, edition, publisher, year: which part is relevant.
+- MIT <number> — <official title> (<Term Year>), <official URL from references/mit-ocw-catalogue.json>
+
+This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.

@@ -18,8 +18,10 @@ Outputs (deterministic; committed under generated/ and checked in CI):
 
 The build fails on unresolved ids, cycles, unsafe or missing paths, duplicate
 slugs or concepts per language, mandatory proprietary tools, missing lab
-scripts, lessons that cite a reference without linking its official URL, and
-standard-format lessons that do not carry the thirteen required sections.
+scripts, lessons that cite a reference without linking its official URL,
+standard-format lessons that do not carry the thirteen required sections, and
+picture-first lessons that break their form (sections, one figure per idea
+section, five questions with answers, word and paragraph limits).
 Text hashes use UTF-8 with LF newlines so Windows and Linux checkouts agree.
 Lesson URLs are /academy/<domain>/<slug>/ and never depend on folder layout.
 """
@@ -57,6 +59,19 @@ STANDARD_SECTIONS = (
     "Academic References",
     "Further Learning",
 )
+# The picture-first form (format "aipe-lesson-v3", templates/lesson-template-visual.md): two fixed opening
+# sections, four to six idea sections each built around one figure, five fixed closing sections.
+VISUAL_OPENING = {"en": ("What you will be able to do", "The key picture"), "zh-CN": ("学完能做什么", "核心图")}
+VISUAL_CLOSING = {
+    "en": ("Worked example", "Try it", "Check yourself", "Where AIPE uses this", "Sources"),
+    "zh-CN": ("算例", "动手试试", "自测", "AIPE 中的应用", "参考资料"),
+}
+VISUAL_CAPTION = {"en": "*Figure ", "zh-CN": "*图 "}
+VISUAL_IDEA_SECTIONS = (4, 6)
+VISUAL_WORDS = {"en": (450, 900), "zh-CN": (550, 1500)}  # hard limits; the aim is 600 to 900 English words outside captions, code and questions
+VISUAL_SENTENCES_PER_PARAGRAPH = 3
+VISUAL_QUESTIONS = 5
+IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 STATUS_RANK = {"available": 3, "draft": 2, "outline": 1}
 MODULE_LESS_TYPES = {"stage", "guide"}
 
@@ -193,6 +208,98 @@ def section_headings(text: str) -> list[str]:
     return [m.group(1).strip() for m in re.finditer(r"^## (.+?)\s*$", text, flags=re.M)]
 
 
+def split_sections(text: str) -> list[tuple[str, str]]:
+    """(heading, body) for every level-two section, in order."""
+    parts = re.split(r"^## (.+?)\s*$", text, flags=re.M)
+    return [(parts[k].strip(), parts[k + 1]) for k in range(1, len(parts) - 1, 2)]
+
+
+def visual_prose(body: str, lists: bool = False) -> list[str]:
+    """Prose paragraphs of a section body: no code, display mathematics, figures, captions or quotes.
+    List items are left out unless ``lists`` is set (they count as words, not as paragraphs)."""
+    body = re.sub(r"```.*?```", "", body, flags=re.S)
+    body = re.sub(r"<details>.*?</details>", "", body, flags=re.S)
+    body = re.sub(r"^\$\$\s*$.*?^\$\$\s*$", "", body, flags=re.S | re.M)
+    skip = r"\s*(!\[|\*Figure |\*图 |>)" if lists else r"\s*(!\[|\*Figure |\*图 |>|[-*] |\d+\. )"
+    paragraphs = []
+    for block in re.split(r"\n\s*\n", body):
+        lines = [re.sub(r"^\s*([-*]|\d+\.) ", "", line) for line in block.strip().splitlines() if line.strip() and not re.match(skip, line)]
+        if lines:
+            paragraphs.append(" ".join(lines))
+    return paragraphs
+
+
+def count_sentences(paragraph: str, language: str) -> int:
+    plain = re.sub(r"\$\$.*?\$\$", "x", paragraph)
+    if language == "zh-CN":
+        return len(re.findall(r"[。！？]", plain))
+    return len(re.findall(r"[.!?](?=[\s)\"']|$)", plain))
+
+
+def count_words(paragraphs: list[str], language: str) -> int:
+    text = " ".join(paragraphs)
+    if language == "zh-CN":
+        return len(re.findall(r"[\u4e00-\u9fff]", text))
+    return len(re.sub(r"\$\$.*?\$\$", "x", text).split())
+
+
+def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
+    """The rules of the picture-first lesson form; raises ValueError with the first one broken."""
+    where, language = f"Lesson {row['slug']}", row["language"]
+    if not text.startswith("# "):
+        raise ValueError(f"{where} must start with a level-one title")
+    if text.count("$$") % 2:
+        raise ValueError(f"{where} has an unpaired $$ mathematics delimiter")
+    sections = split_sections(text)
+    headings = [heading for heading, _ in sections]
+    opening, closing = VISUAL_OPENING[language], VISUAL_CLOSING[language]
+    ideas = headings[len(opening):len(headings) - len(closing)]
+    if tuple(headings[:len(opening)]) != opening or tuple(headings[-len(closing):]) != closing:
+        raise ValueError(f"{where} does not follow the picture-first lesson sections; found {headings}")
+    if not VISUAL_IDEA_SECTIONS[0] <= len(ideas) <= VISUAL_IDEA_SECTIONS[1]:
+        raise ValueError(f"{where} needs four to six idea sections, found {len(ideas)}")
+    if not row.get("labs"):
+        raise ValueError(f"{where} needs a lab: every number of its worked example comes from code")
+    body = dict(sections)
+    objectives = [line for line in body[opening[0]].splitlines() if line.startswith("- ")]
+    if not 1 <= len(objectives) <= 3:
+        raise ValueError(f"{where} states {len(objectives)} objectives; three at most")
+    figures = 0
+    for heading in (opening[1], *ideas):
+        images = IMAGE.findall(body[heading])
+        if len(images) != 1:
+            raise ValueError(f"{where} section '{heading}' must be built around exactly one figure, found {len(images)}")
+        if VISUAL_CAPTION[language] not in body[heading]:
+            raise ValueError(f"{where} section '{heading}' has a figure without a caption")
+    for alt, target in IMAGE.findall(text):
+        figures += 1
+        if len(alt.strip()) < 20:
+            raise ValueError(f"{where} has a figure without a descriptive alternative text: {target}")
+        figure = (source.parent / target).resolve()
+        if not figure.is_relative_to((root / "assets").resolve()) or not figure.is_file() or figure.suffix != ".svg":
+            raise ValueError(f"{where} figure is not a vector image under assets/: {target}")
+        if not figure.with_name(figure.stem + ".narrow.svg").is_file():
+            raise ValueError(f"{where} figure has no narrow edition for phones ({figure.stem}.narrow.svg): {target}")
+        if language == "zh-CN" and not figure.name.endswith(".zh-CN.svg"):
+            raise ValueError(f"{where} must use the Chinese edition of the figure: {target}")
+    questions_heading = closing[2]
+    questions, _, answers = body[questions_heading].partition("<details>")
+    if len(re.findall(r"^\d+\. ", questions, flags=re.M)) != VISUAL_QUESTIONS or len(re.findall(r"^\d+\. ", answers, flags=re.M)) != VISUAL_QUESTIONS:
+        raise ValueError(f"{where} needs {VISUAL_QUESTIONS} self-check questions, each with a worked answer inside <details>")
+    counted = []
+    for heading, section_body in sections:
+        if heading in (questions_heading, closing[4]):
+            continue
+        for paragraph in visual_prose(section_body):
+            if count_sentences(paragraph, language) > VISUAL_SENTENCES_PER_PARAGRAPH:
+                raise ValueError(f"{where} section '{heading}' has a paragraph of more than {VISUAL_SENTENCES_PER_PARAGRAPH} sentences: {paragraph[:60]}...")
+        counted += visual_prose(section_body, lists=True)
+    words = count_words(counted, language)
+    low, high = VISUAL_WORDS[language]
+    if not low <= words <= high:
+        raise ValueError(f"{where} has {words} words outside captions, code and questions; the form asks for {low} to {high}")
+
+
 def build(root: Path = ROOT) -> dict:
     root = root.resolve()
     taxonomy = load_taxonomy(root)
@@ -263,6 +370,8 @@ def build(root: Path = ROOT) -> dict:
                 raise ValueError(f"{where} does not follow the standard lesson sections; found {headings}")
             if not text.startswith("# "):
                 raise ValueError(f"{where} must start with a level-one title")
+        if row.get("format") == "aipe-lesson-v3":
+            check_visual_lesson(root, row, source, text)
         concept_languages = concepts.setdefault(row["concept"], {})
         if row["language"] in concept_languages:
             raise ValueError(f"Concept {row['concept']} has two {row['language']} records: {concept_languages[row['language']]} and {slug}")

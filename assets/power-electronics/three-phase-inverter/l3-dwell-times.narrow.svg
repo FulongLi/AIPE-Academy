@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 413.81" width="340" height="319.76" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Carrier comparison produces the space-vector sequence</title>
+<desc id="figure-desc">Three constant references cross the triangular carrier at different instants, so the legs switch one after the other. The resulting state sequence is 000, 100, 110, 111, 110, 100, 000: the two active vectors next to the reference vector, with the zero time shared equally between the two zero states.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
+<text x="6" y="22.71" class="t">Carrier comparison produces the</text>
+<text x="6" y="45.42" class="t">space-vector sequence</text>
+<text x="6" y="66.06" class="s secf">One carrier period at 20° with min-max injection, M =</text>
+<text x="6" y="86.71" class="s secf">0.84: three references, the carrier and the resulting</text>
+<text x="6" y="107.35" class="s secf">states</text>
+<g transform="translate(0 120.16)">
+<line x1="46" y1="123.91" x2="386" y2="123.91" class="grid thin"/>
+<text x="38.24" y="128.9" class="s secf num" text-anchor="end">−1</text>
+<line x1="46" y1="16.09" x2="386" y2="16.09" class="grid thin"/>
+<text x="38.24" y="21.07" class="s secf num" text-anchor="end">+1</text>
+<line x1="46" y1="70" x2="386" y2="70" class="zero thin"/>
+<polyline points="46,16.09 216,123.91 386,16.09" class="s4"/>
+<polyline points="46,31.52 386,31.52" class="s1 thick"/>
+<circle cx="386" cy="31.52" r="5.18" class="s1f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="396.35" y="36.5" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="46,81.75 386,81.75" class="s2 thick"/>
+<circle cx="386" cy="81.75" r="5.18" class="s2f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="396.35" y="86.73" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="46,108.48 386,108.48" class="s3 thick"/>
+<circle cx="386" cy="108.48" r="5.18" class="s3f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="396.35" y="113.46" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="46" y1="8" x2="46" y2="192" class="grid thin"/>
+<rect x="47" y="158" width="22.33" height="34" rx="4" class="neutral f"/>
+<line x1="70.33" y1="8" x2="70.33" y2="192" class="grid thin"/>
+<rect x="71.33" y="158" width="77.2" height="34" rx="4" class="accent f"/>
+<text x="109.93" y="179.98" class="s num" text-anchor="middle">100</text>
+<line x1="149.53" y1="8" x2="149.53" y2="192" class="grid thin"/>
+<rect x="150.53" y="158" width="40.14" height="34" rx="4" class="accent f"/>
+<text x="170.6" y="179.98" class="s num" text-anchor="middle">110</text>
+<line x1="191.67" y1="8" x2="191.67" y2="192" class="grid thin"/>
+<rect x="192.67" y="158" width="46.66" height="34" rx="4" class="neutral f"/>
+<text x="216" y="179.98" class="s num" text-anchor="middle">111</text>
+<line x1="240.33" y1="8" x2="240.33" y2="192" class="grid thin"/>
+<rect x="241.33" y="158" width="40.14" height="34" rx="4" class="accent f"/>
+<text x="261.4" y="179.98" class="s num" text-anchor="middle">110</text>
+<line x1="282.47" y1="8" x2="282.47" y2="192" class="grid thin"/>
+<rect x="283.47" y="158" width="77.2" height="34" rx="4" class="accent f"/>
+<text x="322.07" y="179.98" class="s num" text-anchor="middle">100</text>
+<line x1="361.67" y1="8" x2="361.67" y2="192" class="grid thin"/>
+<rect x="362.67" y="158" width="22.33" height="34" rx="4" class="neutral f"/>
+</g>
+<g transform="translate(0 319.92)">
+<text x="6" y="20.64" class="s secf">States in order: 000, 100, 110, 111, 110, 100, 000.</text>
+<text x="6" y="41.28" class="s secf">Share of the period: 100 has 0.466, 110 has 0.248,</text>
+<text x="6" y="61.92" class="s secf">the two zero states together 0.286; the space-vector</text>
+<text x="6" y="82.56" class="s secf">formulas give the same values.</text>
+</g>
+</svg>

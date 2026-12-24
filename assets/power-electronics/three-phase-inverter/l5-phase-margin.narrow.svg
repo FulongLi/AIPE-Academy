@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 431.9" width="340" height="333.74" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Every step up in crossover frequency costs phase margin</title>
+<desc id="figure-desc">The phase margin of the sampled current loop falls almost linearly as the crossover frequency is raised: about 63 degrees at one twentieth of the switching frequency, 35 degrees at one tenth, and zero near one sixth, where the loop becomes unstable. The dashed line is the estimate 90 degrees minus the delay of one and a half switching periods.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
+<text x="6" y="22.71" class="t">Every step up in crossover frequency costs</text>
+<text x="6" y="45.42" class="t">phase margin</text>
+<text x="6" y="66.06" class="s secf">Phase margin of the sampled current loop in degrees</text>
+<text x="6" y="86.71" class="s secf">against crossover frequency divided by switching</text>
+<text x="6" y="107.35" class="s secf">frequency</text>
+<g transform="translate(0 120.16)">
+<rect x="46" y="176.52" width="380" height="35.48" rx="0" class="neutral" style="stroke:none"/>
+<line x1="46" y1="176.52" x2="426" y2="176.52" class="grid thin"/>
+<text x="38.24" y="181.5" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="123.3" x2="426" y2="123.3" class="grid thin"/>
+<text x="38.24" y="128.29" class="s secf num" text-anchor="end">30</text>
+<line x1="46" y1="70.09" x2="426" y2="70.09" class="grid thin"/>
+<text x="38.24" y="75.07" class="s secf num" text-anchor="end">60</text>
+<line x1="46" y1="16.87" x2="426" y2="16.87" class="grid thin"/>
+<text x="38.24" y="21.85" class="s secf num" text-anchor="end">90</text>
+<line x1="46" y1="176.52" x2="426" y2="176.52" class="zero thin"/>
+<polyline points="65,26.45 74.5,31.24 84,36.03 93.5,40.82 103,45.61 112.5,50.4 122,55.19 131.5,59.98 141,64.77 150.5,69.55 160,74.34 169.5,79.13 179,83.92 188.5,88.71 198,93.5 207.5,98.29 217,103.08 226.5,107.87 236,112.66 245.5,117.45 255,122.24 264.5,127.03 274,131.82 283.5,136.61 293,141.4 302.5,146.19 312,150.98 321.5,155.77 331,160.56 340.5,165.35 350,170.14 359.5,174.93 369,179.71 378.5,184.5 388,189.29 397.5,194.08 407,198.87" class="sec dash"/>
+<polyline points="65,26.45 74.5,31.25 84,36.05 93.5,40.85 103,45.66 112.5,50.48 122,55.3 131.5,60.14 141,64.98 150.5,69.84 160,74.71 169.5,79.6 179,84.5 188.5,89.42 198,94.36 207.5,99.33 217,104.31 226.5,109.32 236,114.35 245.5,119.41 255,124.5 264.5,129.63 274,134.78 283.5,139.97 293,145.2 302.5,150.47 312,155.79 321.5,161.15 331,166.55 340.5,172.01 350,177.53 359.5,183.1 369,188.74 378.5,194.44 388,200.21 397.5,206.06 407,211.99" class="s1 thick"/>
+<circle cx="141" cy="64.98" r="5.18" class="s1f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="150" y="57.98" class="s" text-anchor="start">63°</text>
+<circle cx="236" cy="114.35" r="5.18" class="s1f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="245" y="107.35" class="s" text-anchor="start">35°</text>
+<text x="236" y="199.26" class="s secf" text-anchor="middle">unstable</text>
+<text x="46" y="229.79" class="s secf num" text-anchor="middle">0</text>
+<text x="141" y="229.79" class="s secf num" text-anchor="middle">1/20</text>
+<text x="236" y="229.79" class="s secf num" text-anchor="middle">1/10</text>
+<text x="331" y="229.79" class="s secf num" text-anchor="middle">3/20</text>
+<text x="426" y="229.79" class="s secf num" text-anchor="middle">1/5</text>
+</g>
+<g transform="translate(0 362.93)">
+<line x1="6" y1="28.9" x2="34.47" y2="28.9" class="s1 thick"/>
+<text x="42.24" y="33.45" class="s">sampled loop</text>
+<line x1="6" y1="50.96" x2="34.47" y2="50.96" class="sec dash thick"/>
+<text x="42.24" y="55.52" class="s">estimate: 90° minus the lag of a 1.5-period delay</text>
+</g>
+</svg>

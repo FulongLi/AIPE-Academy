@@ -46,6 +46,33 @@ former `renewables` key and URLs redirect to `renewable-energy`.
 Builds never follow an unpinned branch, and retiring a generated URL requires
 a reviewed redirect; the sync refuses to drop one silently.
 
+## What changes for the website with the curriculum map and the picture-first module
+
+Nothing reaches the website until its own repository re-pins this one and runs
+the sync. The sync of the website at revision
+`FulongLi/Spirit-Connect-AIPE-Labs` read on 2026-12-24 accepts this repository
+as it is (catalogue schema 0.2.0 unchanged; checked by running its
+`make_plan` and a Jekyll build in a scratch copy, not by its CI). The website
+session then has to decide and do the following; none of it is done here:
+
+- **Fifth subject.** `generated/knowledge-graph.json` now has the domain
+  `machines-and-drives` (order 4; `renewable-energy` is 5). `_data/academy.yml`
+  needs a fifth stage, a subject page in both languages and a colour; the
+  website's tests that expect four subjects need the same change.
+- **Ten new lesson pages** under `/academy/power-electronics/` (five English,
+  five `-zh`), to be placed in the Power Electronics stage of
+  `_data/academy.yml`. Their figures arrive as
+  `assets/academy/power-electronics/three-phase-inverter/*.svg`; they are
+  static images that pass the sync's checks.
+- **Curriculum map.** `generated/curriculum-map.json` is new and not read by
+  the sync. It is the data for showing the 34 articles and the planned lessons
+  inside the learning paths; `generated/lessons.json` deliberately still lists
+  only lessons whose source is in this repository.
+- **Showing the map.** Each article record carries its address, its source path in the website repository and the same for its Chinese twin. When the map is rendered, show what exists first: a state line per module (as in `generated/curriculum-map.md`: "N of M lessons written") and the planned lessons folded or in secondary ink.
+- **Figures.** A lesson links `<name>.svg`, the wide edition (720 px). Next to it lies `<name>.narrow.svg` (340 px, larger text, same drawing), which the sync does not copy today because no lesson links it. The sync should copy the narrow twin of every figure it copies and serve it below 600 px, for example by turning the image into `<picture><source media="(max-width: 600px)" srcset="....narrow.svg"><img ...></picture>`. Until then a phone shows the wide edition scaled down, with text of about 6 px. Contract: the narrow file has the name of the wide one with `.narrow` before `.svg` (also for `.zh-CN`); the sync should treat it as optional per figure and fall back to the wide file, although this repository's build requires it for picture-first lessons; both files carry the same `<title>` and `<desc>`, and the Markdown alternative text applies to both. The figures carry their style inside the file (they are images, so `assets/figures.css` cannot reach them); block diagrams are SVG with a narrow edition, not HTML.
+- The lessons are `draft` and their Chinese editions `machine-translation`
+  until the owner has read them.
+
 ## URL contract
 
 - Lesson pages: `/academy/<domain>/<slug>/` (English or Chinese, single-language

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 241.16" width="720" height="394.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">状态 (1, 0, 0)：a 相接正母线，b、c 相接负母线</title>
+<desc id="figure-desc">三个半桥桥臂接在直流母线之间，向星形联结的负载供电。a 相接正母线，b、c 相接负母线。直流母线 800 V 时，线电压 ab 为 800 V，a 相相电压 533 V，b、c 相各为 −267 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">状态 (1, 0, 0)：a 相接正母线，b、c 相接负母线</text>
+<text x="6" y="22.55" class="s secf">两电平逆变桥，直流母线 800 V，星形联结负载，不接中性线</text>
+<g transform="translate(0 19.74)">
+<line x1="44" y1="14" x2="260" y2="14" class="ink"/>
+<line x1="44" y1="192" x2="260" y2="192" class="ink"/>
+<line x1="44" y1="14" x2="44" y2="54.5" class="ink"/>
+<line x1="44" y1="62.5" x2="44" y2="103" class="ink"/>
+<line x1="34" y1="54.5" x2="54" y2="54.5" class="ink"/>
+<line x1="39" y1="62.5" x2="49" y2="62.5" class="ink thick"/>
+<line x1="44" y1="103" x2="44" y2="143.5" class="ink"/>
+<line x1="44" y1="151.5" x2="44" y2="192" class="ink"/>
+<line x1="34" y1="143.5" x2="54" y2="143.5" class="ink"/>
+<line x1="39" y1="151.5" x2="49" y2="151.5" class="ink thick"/>
+<circle cx="44" cy="103" r="1.59" class="inkf" style="stroke:none"/>
+<text x="35" y="105.78" class="" text-anchor="end">O</text>
+<text x="270" y="19" class="secf" text-anchor="start">+</text>
+<text x="270" y="197" class="secf" text-anchor="start">−</text>
+<line x1="140" y1="14" x2="140" y2="32.76" class="s1"/>
+<line x1="140" y1="62.24" x2="140" y2="81" class="s1"/>
+<line x1="140" y1="32.76" x2="140" y2="62.24" class="s1 thick"/>
+<circle cx="140" cy="32.76" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="140" cy="62.24" r="1.59" class="s1f" style="stroke:none"/>
+<line x1="140" y1="81" x2="140" y2="112.08" class="ink"/>
+<line x1="140" y1="160.92" x2="140" y2="192" class="ink"/>
+<line x1="140" y1="160.92" x2="160.51" y2="114.08" class="ink"/>
+<circle cx="140" cy="112.08" r="1.59" class="inkf" style="stroke:none"/>
+<circle cx="140" cy="160.92" r="1.59" class="inkf" style="stroke:none"/>
+<line x1="140" y1="81" x2="312" y2="81" class="s1"/>
+<rect x="312" y="74" width="52" height="14" rx="3" class="neutral f"/>
+<line x1="364" y1="81" x2="410" y2="81" class="s1"/>
+<circle cx="140" cy="81" r="2.08" class="s1f" style="stroke:none"/>
+<text x="132" y="75" class="" text-anchor="end">a</text>
+<text x="149" y="27.4" class="s secf" text-anchor="start">S1</text>
+<text x="149" y="183.12" class="s secf" text-anchor="start">S4</text>
+<line x1="200" y1="14" x2="200" y2="38.92" class="ink"/>
+<line x1="200" y1="78.08" x2="200" y2="103" class="ink"/>
+<line x1="200" y1="78.08" x2="216.45" y2="40.92" class="ink"/>
+<circle cx="200" cy="38.92" r="1.59" class="inkf" style="stroke:none"/>
+<circle cx="200" cy="78.08" r="1.59" class="inkf" style="stroke:none"/>
+<line x1="200" y1="103" x2="200" y2="127.92" class="s2"/>
+<line x1="200" y1="167.08" x2="200" y2="192" class="s2"/>
+<line x1="200" y1="127.92" x2="200" y2="167.08" class="s2 thick"/>
+<circle cx="200" cy="127.92" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="200" cy="167.08" r="1.59" class="s2f" style="stroke:none"/>
+<line x1="200" y1="103" x2="312" y2="103" class="s2"/>
+<rect x="312" y="96" width="52" height="14" rx="3" class="neutral f"/>
+<line x1="364" y1="103" x2="410" y2="103" class="s2"/>
+<circle cx="200" cy="103" r="2.08" class="s2f" style="stroke:none"/>
+<text x="192" y="97" class="" text-anchor="end">b</text>
+<text x="209" y="31.8" class="s secf" text-anchor="start">S3</text>
+<text x="209" y="184.88" class="s secf" text-anchor="start">S6</text>
+<line x1="260" y1="14" x2="260" y2="45.08" class="ink"/>
+<line x1="260" y1="93.92" x2="260" y2="125" class="ink"/>
+<line x1="260" y1="93.92" x2="280.51" y2="47.08" class="ink"/>
+<circle cx="260" cy="45.08" r="1.59" class="inkf" style="stroke:none"/>
+<circle cx="260" cy="93.92" r="1.59" class="inkf" style="stroke:none"/>
+<line x1="260" y1="125" x2="260" y2="143.76" class="s3"/>
+<line x1="260" y1="173.24" x2="260" y2="192" class="s3"/>
+<line x1="260" y1="143.76" x2="260" y2="173.24" class="s3 thick"/>
+<circle cx="260" cy="143.76" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="260" cy="173.24" r="1.59" class="s3f" style="stroke:none"/>
+<line x1="260" y1="125" x2="312" y2="125" class="s3"/>
+<rect x="312" y="118" width="52" height="14" rx="3" class="neutral f"/>
+<line x1="364" y1="125" x2="410" y2="125" class="s3"/>
+<circle cx="260" cy="125" r="2.08" class="s3f" style="stroke:none"/>
+<text x="252" y="119" class="" text-anchor="end">c</text>
+<text x="269" y="36.2" class="s secf" text-anchor="start">S5</text>
+<text x="269" y="186.64" class="s secf" text-anchor="start">S2</text>
+<line x1="410" y1="81" x2="410" y2="125" class="ink"/>
+<circle cx="410" cy="103" r="1.59" class="inkf" style="stroke:none"/>
+<text x="418" y="105.78" class="" text-anchor="start">n</text>
+<text x="338" y="67" class="s secf" text-anchor="middle">负载</text>
+</g>
+<g transform="translate(0 223.19)">
+<circle cx="9.3" cy="9.02" r="2.44" class="inkf" style="stroke:none"/>
+<text x="16.27" y="11.37" class="s"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ab</tspan><tspan dy="-0.21em"> = +800 V</tspan></text>
+<circle cx="82.85" cy="9.02" r="2.44" class="inkf" style="stroke:none"/>
+<text x="89.81" y="11.37" class="s"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">bc</tspan><tspan dy="-0.21em"> = 0 V</tspan></text>
+<circle cx="144.07" cy="9.02" r="2.44" class="s1f" style="stroke:none"/>
+<text x="151.04" y="11.37" class="s"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">an</tspan><tspan dy="-0.21em"> = +533 V</tspan></text>
+<circle cx="217.62" cy="9.02" r="2.44" class="s2f" style="stroke:none"/>
+<text x="224.59" y="11.37" class="s"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">bn</tspan><tspan dy="-0.21em"> = </tspan><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">cn</tspan><tspan dy="-0.21em"> = −267 V</tspan></text>
+</g>
+</svg>

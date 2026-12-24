@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 382.47" width="340" height="295.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">开关还是二极管：由电流方向决定</title>
+<desc id="figure-desc">同一个桥臂的四种情况，上下位置各有一个开关和一个反并联二极管。电流流出桥臂时：桥臂为高由上管 S1 导通，为低由下二极管 D2 导通；电流流入桥臂时：桥臂为高由上二极管 D1 导通，为低由下管 S2 导通。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
+<text x="6" y="22.71" class="t">开关还是二极管：由电流方向决定</text>
+<text x="6" y="43.35" class="s secf">同一个桥臂的四种情况；导通的器件用底色标出</text>
+<g transform="translate(0 54.74)">
+<line x1="42" y1="30" x2="142" y2="30" class="ink"/>
+<line x1="42" y1="140" x2="142" y2="140" class="ink"/>
+<text x="36" y="35" class="secf" text-anchor="end">+</text>
+<text x="36" y="145" class="secf" text-anchor="end">−</text>
+<line x1="66" y1="30" x2="66" y2="42" class="s1 thick"/>
+<line x1="66" y1="73" x2="66" y2="85" class="s1 thick"/>
+<rect x="47" y="42" width="38" height="31" rx="5" class="accent f"/>
+<text x="66" y="62.71" class="" text-anchor="middle">S1</text>
+<line x1="118" y1="30" x2="118" y2="42" class="ink"/>
+<line x1="118" y1="73" x2="118" y2="85" class="ink"/>
+<rect x="99" y="42" width="38" height="31" rx="5" class="neutral f"/>
+<text x="118" y="62.71" class="" text-anchor="middle">D1</text>
+<line x1="66" y1="85" x2="66" y2="97" class="ink"/>
+<line x1="66" y1="128" x2="66" y2="140" class="ink"/>
+<rect x="47" y="97" width="38" height="31" rx="5" class="neutral f"/>
+<text x="66" y="117.71" class="" text-anchor="middle">S2</text>
+<line x1="118" y1="85" x2="118" y2="97" class="ink"/>
+<line x1="118" y1="128" x2="118" y2="140" class="ink"/>
+<rect x="99" y="97" width="38" height="31" rx="5" class="neutral f"/>
+<text x="118" y="117.71" class="" text-anchor="middle">D2</text>
+<line x1="66" y1="85" x2="118" y2="85" class="ink"/>
+<circle cx="92" cy="85" r="4.4" class="s1f" style="stroke:none"/>
+<line x1="92" y1="85" x2="160.94" y2="85" class="s1"/>
+<polygon points="170,85 160.94,81.2 160.94,88.8" class="s1f" style="stroke:none"/>
+<text x="152" y="76" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> &gt; 0</tspan></text>
+<text x="32" y="20" class="s" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> = 1: </tspan>S1 导通</text>
+<line x1="262" y1="30" x2="362" y2="30" class="ink"/>
+<line x1="262" y1="140" x2="362" y2="140" class="ink"/>
+<text x="256" y="35" class="secf" text-anchor="end">+</text>
+<text x="256" y="145" class="secf" text-anchor="end">−</text>
+<line x1="286" y1="30" x2="286" y2="42" class="ink"/>
+<line x1="286" y1="73" x2="286" y2="85" class="ink"/>
+<rect x="267" y="42" width="38" height="31" rx="5" class="neutral f"/>
+<text x="286" y="62.71" class="" text-anchor="middle">S1</text>
+<line x1="338" y1="30" x2="338" y2="42" class="ink"/>
+<line x1="338" y1="73" x2="338" y2="85" class="ink"/>
+<rect x="319" y="42" width="38" height="31" rx="5" class="neutral f"/>
+<text x="338" y="62.71" class="" text-anchor="middle">D1</text>
+<line x1="286" y1="85" x2="286" y2="97" class="ink"/>
+<line x1="286" y1="128" x2="286" y2="140" class="ink"/>
+<rect x="267" y="97" width="38" height="31" rx="5" class="neutral f"/>
+<text x="286" y="117.71" class="" text-anchor="middle">S2</text>
+<line x1="338" y1="85" x2="338" y2="97" class="s1 thick"/>
+<line x1="338" y1="128" x2="338" y2="140" class="s1 thick"/>
+<rect x="319" y="97" width="38" height="31" rx="5" class="accent f"/>
+<text x="338" y="117.71" class="" text-anchor="middle">D2</text>
+<line x1="286" y1="85" x2="338" y2="85" class="ink"/>
+<circle cx="312" cy="85" r="4.4" class="s1f" style="stroke:none"/>
+<line x1="312" y1="85" x2="380.94" y2="85" class="s1"/>
+<polygon points="390,85 380.94,81.2 380.94,88.8" class="s1f" style="stroke:none"/>
+<text x="372" y="76" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> &gt; 0</tspan></text>
+<text x="252" y="20" class="s" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> = 0: </tspan>D2 导通</text>
+<line x1="42" y1="192" x2="142" y2="192" class="ink"/>
+<line x1="42" y1="302" x2="142" y2="302" class="ink"/>
+<text x="36" y="197" class="secf" text-anchor="end">+</text>
+<text x="36" y="307" class="secf" text-anchor="end">−</text>
+<line x1="66" y1="192" x2="66" y2="204" class="ink"/>
+<line x1="66" y1="235" x2="66" y2="247" class="ink"/>
+<rect x="47" y="204" width="38" height="31" rx="5" class="neutral f"/>
+<text x="66" y="224.71" class="" text-anchor="middle">S1</text>
+<line x1="118" y1="192" x2="118" y2="204" class="s1 thick"/>
+<line x1="118" y1="235" x2="118" y2="247" class="s1 thick"/>
+<rect x="99" y="204" width="38" height="31" rx="5" class="accent f"/>
+<text x="118" y="224.71" class="" text-anchor="middle">D1</text>
+<line x1="66" y1="247" x2="66" y2="259" class="ink"/>
+<line x1="66" y1="290" x2="66" y2="302" class="ink"/>
+<rect x="47" y="259" width="38" height="31" rx="5" class="neutral f"/>
+<text x="66" y="279.71" class="" text-anchor="middle">S2</text>
+<line x1="118" y1="247" x2="118" y2="259" class="ink"/>
+<line x1="118" y1="290" x2="118" y2="302" class="ink"/>
+<rect x="99" y="259" width="38" height="31" rx="5" class="neutral f"/>
+<text x="118" y="279.71" class="" text-anchor="middle">D2</text>
+<line x1="66" y1="247" x2="118" y2="247" class="ink"/>
+<circle cx="92" cy="247" r="4.4" class="s1f" style="stroke:none"/>
+<line x1="170" y1="247" x2="110.06" y2="247" class="s1"/>
+<polygon points="101,247 110.06,250.8 110.06,243.2" class="s1f" style="stroke:none"/>
+<text x="152" y="238" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> &lt; 0</tspan></text>
+<text x="32" y="182" class="s" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> = 1: </tspan>D1 导通</text>
+<line x1="262" y1="192" x2="362" y2="192" class="ink"/>
+<line x1="262" y1="302" x2="362" y2="302" class="ink"/>
+<text x="256" y="197" class="secf" text-anchor="end">+</text>
+<text x="256" y="307" class="secf" text-anchor="end">−</text>
+<line x1="286" y1="192" x2="286" y2="204" class="ink"/>
+<line x1="286" y1="235" x2="286" y2="247" class="ink"/>
+<rect x="267" y="204" width="38" height="31" rx="5" class="neutral f"/>
+<text x="286" y="224.71" class="" text-anchor="middle">S1</text>
+<line x1="338" y1="192" x2="338" y2="204" class="ink"/>
+<line x1="338" y1="235" x2="338" y2="247" class="ink"/>
+<rect x="319" y="204" width="38" height="31" rx="5" class="neutral f"/>
+<text x="338" y="224.71" class="" text-anchor="middle">D1</text>
+<line x1="286" y1="247" x2="286" y2="259" class="s1 thick"/>
+<line x1="286" y1="290" x2="286" y2="302" class="s1 thick"/>
+<rect x="267" y="259" width="38" height="31" rx="5" class="accent f"/>
+<text x="286" y="279.71" class="" text-anchor="middle">S2</text>
+<line x1="338" y1="247" x2="338" y2="259" class="ink"/>
+<line x1="338" y1="290" x2="338" y2="302" class="ink"/>
+<rect x="319" y="259" width="38" height="31" rx="5" class="neutral f"/>
+<text x="338" y="279.71" class="" text-anchor="middle">D2</text>
+<line x1="286" y1="247" x2="338" y2="247" class="ink"/>
+<circle cx="312" cy="247" r="4.4" class="s1f" style="stroke:none"/>
+<line x1="390" y1="247" x2="330.06" y2="247" class="s1"/>
+<polygon points="321,247 330.06,250.8 330.06,243.2" class="s1f" style="stroke:none"/>
+<text x="372" y="238" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> &lt; 0</tspan></text>
+<text x="252" y="182" class="s" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> = 0: </tspan>S2 导通</text>
+</g>
+<g transform="translate(0 374.71)">
+
+</g>
+</svg>

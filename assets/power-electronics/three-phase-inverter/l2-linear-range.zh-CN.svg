@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 259.27" width="720" height="424.27" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">基波随 M 成正比上升，直到 M = 1</title>
+<desc id="figure-desc">基波线电压有效值随调制比线性上升，到 M = 1 时为 490 V（母线 800 V）。M 超过 1 后调制器饱和。六拍运行为 624 V。10 kW 工作点位于 M = 0.84、410 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">基波随 M 成正比上升，直到 M = 1</text>
+<text x="6" y="22.55" class="s secf">基波线电压有效值（伏）与调制比的关系，直流母线 800 V</text>
+<g transform="translate(0 27.99)">
+<rect x="338.31" y="8" width="87.69" height="204" rx="0" class="neutral" style="stroke:none"/>
+<line x1="46" y1="153.71" x2="426" y2="153.71" class="grid thin"/>
+<text x="42.33" y="156.28" class="s secf num" text-anchor="end">200</text>
+<line x1="46" y1="95.43" x2="426" y2="95.43" class="grid thin"/>
+<text x="42.33" y="98" class="s secf num" text-anchor="end">400</text>
+<line x1="46" y1="37.14" x2="426" y2="37.14" class="grid thin"/>
+<text x="42.33" y="39.71" class="s secf num" text-anchor="end">600</text>
+<line x1="46" y1="212" x2="426" y2="212" class="zero thin"/>
+<line x1="46" y1="30.22" x2="426" y2="30.22" class="sec dash"/>
+<text x="48.44" y="26.92" class="s secf" text-anchor="start">六拍 624</text>
+<polyline points="46,212 338.31,69.23" class="s1 thick"/>
+<circle cx="338.31" cy="69.23" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="329.31" y="62.23" class="s" text-anchor="end">490</text>
+<circle cx="290.62" cy="92.52" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="280.62" y="73.19" class="s" text-anchor="end">10 kW 工作点：M = 0.84，410 V</text>
+<text x="382.15" y="177.03" class="s secf" text-anchor="middle">非线</text>
+<text x="382.15" y="185.83" class="s secf" text-anchor="middle">性区</text>
+<text x="46" y="221.17" class="s secf num" text-anchor="middle">0</text>
+<text x="192.15" y="221.17" class="s secf num" text-anchor="middle">0.5</text>
+<text x="338.31" y="221.17" class="s secf num" text-anchor="middle">M = 1</text>
+</g>
+<g transform="translate(0 255.61)">
+
+</g>
+</svg>

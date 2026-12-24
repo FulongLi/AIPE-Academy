@@ -55,7 +55,8 @@
         "modelling-and-control",
         "magnetics-design",
         "practical-design",
-        "systems-integration"
+        "systems-integration",
+        "characterisation-and-reliability"
       ]
     },
     {
@@ -80,10 +81,29 @@
       ]
     },
     {
+      "color": "#d9705a",
+      "id": "machines-and-drives",
+      "legacy_stages": [],
+      "order": 4,
+      "summary": {
+        "en": "Electromechanical energy conversion, transformers, DC, induction and synchronous machines, and the converter-fed drives that control them, up to field-oriented control.",
+        "zh": "机电能量转换、变压器、直流电机、感应电机与同步电机，以及由变换器供电的驱动系统，直至磁场定向控制。"
+      },
+      "title": {
+        "en": "Electric Machines and Drives",
+        "zh": "电机与驱动"
+      },
+      "tracks": [
+        "machine-fundamentals",
+        "dc-and-ac-machines",
+        "drives-and-control"
+      ]
+    },
+    {
       "color": "#3fb58e",
       "id": "renewable-energy",
       "legacy_stages": [],
-      "order": 4,
+      "order": 5,
       "summary": {
         "en": "Solar photovoltaics, wind, energy storage, energy conversion, and the grid integration of renewable generation through power electronics and power systems.",
         "zh": "光伏、风能、储能、能量转换，以及通过电力电子与电力系统实现可再生能源并网。"
@@ -253,13 +273,33 @@
             "buck-converter": "draft",
             "buck-converter-fundamentals": "available",
             "buck-open-lab": "available",
-            "converters": "outline"
+            "converters": "outline",
+            "dq-frame-and-current-loop": "draft",
+            "dq-frame-and-current-loop-zh": "draft",
+            "inverter-device-and-dc-link-currents": "draft",
+            "inverter-device-and-dc-link-currents-zh": "draft",
+            "sine-triangle-pwm": "draft",
+            "sine-triangle-pwm-zh": "draft",
+            "third-harmonic-injection-and-svm": "draft",
+            "third-harmonic-injection-and-svm-zh": "draft",
+            "two-level-inverter-switching-states": "draft",
+            "two-level-inverter-switching-states-zh": "draft"
           },
           "lessons": [
             "converters",
             "buck-converter-fundamentals",
             "buck-open-lab",
-            "buck-converter"
+            "buck-converter",
+            "two-level-inverter-switching-states",
+            "two-level-inverter-switching-states-zh",
+            "sine-triangle-pwm",
+            "sine-triangle-pwm-zh",
+            "third-harmonic-injection-and-svm",
+            "third-harmonic-injection-and-svm-zh",
+            "inverter-device-and-dc-link-currents",
+            "inverter-device-and-dc-link-currents-zh",
+            "dq-frame-and-current-loop",
+            "dq-frame-and-current-loop-zh"
           ],
           "modules": [
             "pe.topologies",
@@ -632,9 +672,68 @@
         "en": "Renewable energy: from the solar cell to the grid",
         "zh": "可再生能源：从太阳能电池到电网"
       }
+    },
+    {
+      "domain": "machines-and-drives",
+      "gates": {},
+      "id": "machines-and-drives-intro",
+      "stages": [
+        {
+          "id": "fundamentals",
+          "lesson_status": {},
+          "lessons": [],
+          "modules": [
+            "md.electromechanics",
+            "md.transformers",
+            "md.rotating-fields"
+          ],
+          "title": {
+            "en": "Fundamentals",
+            "zh": "基础"
+          }
+        },
+        {
+          "id": "machines",
+          "lesson_status": {},
+          "lessons": [],
+          "modules": [
+            "md.dc-machines",
+            "md.induction-machines",
+            "md.synchronous-machines",
+            "md.pmsm"
+          ],
+          "title": {
+            "en": "Machines",
+            "zh": "电机"
+          }
+        },
+        {
+          "id": "drives",
+          "lesson_status": {},
+          "lessons": [],
+          "modules": [
+            "md.drive-systems",
+            "md.scalar-control",
+            "md.machine-dq-models",
+            "md.foc"
+          ],
+          "title": {
+            "en": "Drives",
+            "zh": "驱动"
+          }
+        }
+      ],
+      "summary": {
+        "en": "From electromechanical conversion through the main machine types to field-oriented control.",
+        "zh": "从机电能量转换出发，经过主要电机类型，到磁场定向控制。"
+      },
+      "title": {
+        "en": "Machines and drives introduction",
+        "zh": "电机与驱动入门"
+      }
     }
   ],
-  "lesson_count": 15,
+  "lesson_count": 25,
   "modules": [
     {
       "academic_references": [],
@@ -1399,7 +1498,17 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "converters"
+        "converters",
+        "dq-frame-and-current-loop",
+        "dq-frame-and-current-loop-zh",
+        "inverter-device-and-dc-link-currents",
+        "inverter-device-and-dc-link-currents-zh",
+        "sine-triangle-pwm",
+        "sine-triangle-pwm-zh",
+        "third-harmonic-injection-and-svm",
+        "third-harmonic-injection-and-svm-zh",
+        "two-level-inverter-switching-states",
+        "two-level-inverter-switching-states-zh"
       ],
       "related": [
         "ps.grid-converters",
@@ -1409,7 +1518,7 @@
         "pe.topologies",
         "f.ac"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Half- and full-bridge inverters, pulse-width modulation, harmonics and output filters.",
         "zh": "半桥与全桥逆变器、脉宽调制、谐波与输出滤波器。"
@@ -1518,14 +1627,16 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "converters"
+        "converters",
+        "inverter-device-and-dc-link-currents",
+        "inverter-device-and-dc-link-currents-zh"
       ],
       "related": [],
       "requires": [
         "pe.devices",
         "pe.topologies"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Conduction, switching, gate and magnetic losses; efficiency budgets and their measurement.",
         "zh": "导通、开关、驱动与磁性损耗；效率预算及其测量。"
@@ -1642,6 +1753,8 @@
       },
       "lessons": [
         "buck-converter",
+        "dq-frame-and-current-loop",
+        "dq-frame-and-current-loop-zh",
         "dynamics-and-control"
       ],
       "related": [],
@@ -2041,16 +2154,17 @@
       ],
       "requires": [
         "ps.three-phase",
-        "f.magnetism"
+        "f.magnetism",
+        "md.transformers"
       ],
       "status": "planned",
       "summary": {
-        "en": "Ideal and real transformer models, equivalent circuits, three-phase connections.",
-        "zh": "理想与实际变压器模型、等效电路、三相接法。"
+        "en": "Power transformers as network components: three-phase connections and vector groups, per-unit equivalent circuits, tap changers.",
+        "zh": "作为网络元件的电力变压器：三相接法与联结组别、标幺值等效电路、分接开关。"
       },
       "title": {
-        "en": "Transformers",
-        "zh": "变压器"
+        "en": "Transformers in power networks",
+        "zh": "电力网络中的变压器"
       },
       "track": "machines-and-transformers"
     },
@@ -2086,16 +2200,17 @@
       ],
       "requires": [
         "ps.transformers",
-        "f.magnetism"
+        "f.magnetism",
+        "md.synchronous-machines"
       ],
       "status": "planned",
       "summary": {
-        "en": "Electromechanical energy conversion, synchronous and induction machines, machine models for system studies.",
-        "zh": "机电能量转换、同步电机与感应电机、用于系统研究的电机模型。"
+        "en": "Synchronous generators and induction machines as seen by the network: machine models for power-flow, fault and stability studies.",
+        "zh": "从电网角度看同步发电机与感应电机：用于潮流、故障与稳定性研究的电机模型。"
       },
       "title": {
-        "en": "Electric machines",
-        "zh": "电机"
+        "en": "Machines in power systems",
+        "zh": "电力系统中的电机"
       },
       "track": "machines-and-transformers"
     },
@@ -2274,7 +2389,10 @@
       "domain": "power-systems",
       "id": "ps.grid-converters",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "dq-frame-and-current-loop",
+        "dq-frame-and-current-loop-zh"
+      ],
       "related": [
         "pe.inverters"
       ],
@@ -2282,7 +2400,7 @@
         "pe.control",
         "ps.three-phase"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Converters that exchange power with the grid: synchronisation, current control and grid-support functions.",
         "zh": "与电网交换功率的变换器：同步、电流控制与电网支撑功能。"
@@ -2807,6 +2925,311 @@
         "zh": "可再生能源系统设计"
       },
       "track": "grid-integration-and-systems"
+    },
+    {
+      "academic_references": [],
+      "domain": "power-electronics",
+      "id": "pe.wireless-power",
+      "lessons": [],
+      "related": [],
+      "requires": [
+        "pe.resonant",
+        "pe.magnetics"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Loosely coupled coils, compensation networks, the kQ efficiency limit and application constraints from phones to vehicles.",
+        "zh": "松耦合线圈、补偿网络、kQ 效率上限，以及从手机到电动汽车的应用约束。"
+      },
+      "title": {
+        "en": "Wireless power transfer",
+        "zh": "无线电能传输"
+      },
+      "track": "isolated-and-resonant"
+    },
+    {
+      "academic_references": [],
+      "domain": "power-electronics",
+      "id": "pe.device-characterisation",
+      "lessons": [],
+      "related": [
+        "pe.thermal",
+        "pe.gate-driving"
+      ],
+      "requires": [
+        "pe.devices",
+        "pe.losses"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Static, dynamic and thermal measurements that turn a power device into a usable model: on-state and blocking curves, charge and capacitance, double-pulse switching energy, junction temperature and thermal impedance.",
+        "zh": "把功率器件变成可用模型的静态、动态与热学测量：导通与阻断特性、电荷与电容、双脉冲开关能量、结温与热阻抗。"
+      },
+      "title": {
+        "en": "Device characterisation",
+        "zh": "器件表征"
+      },
+      "track": "characterisation-and-reliability"
+    },
+    {
+      "academic_references": [],
+      "domain": "power-electronics",
+      "id": "pe.reliability",
+      "lessons": [],
+      "related": [],
+      "requires": [
+        "pe.device-characterisation",
+        "pe.thermal"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Failure mechanisms, bias, humidity, power- and temperature-cycling tests, robustness limits and mission-profile lifetime estimation.",
+        "zh": "失效机理、偏置与湿度试验、功率循环与温度循环、鲁棒性边界，以及基于任务剖面的寿命估计。"
+      },
+      "title": {
+        "en": "Reliability and lifetime",
+        "zh": "可靠性与寿命"
+      },
+      "track": "characterisation-and-reliability"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.electromechanics",
+      "lessons": [],
+      "related": [
+        "f.electromagnetism"
+      ],
+      "requires": [
+        "f.magnetism"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Force and torque from magnetic fields, back-EMF, energy and co-energy, losses and efficiency of an electromechanical converter.",
+        "zh": "磁场产生的力与转矩、反电动势、能量与磁共能，机电变换的损耗与效率。"
+      },
+      "title": {
+        "en": "Electromechanical energy conversion",
+        "zh": "机电能量转换"
+      },
+      "track": "machine-fundamentals"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.transformers",
+      "lessons": [],
+      "related": [
+        "ps.transformers",
+        "pe.magnetics"
+      ],
+      "requires": [
+        "f.magnetism",
+        "f.ac"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Ideal transformer, magnetising and leakage inductance, equivalent circuit, open- and short-circuit tests, losses and regulation.",
+        "zh": "理想变压器、励磁电感与漏感、等效电路、空载与短路试验、损耗与电压调整率。"
+      },
+      "title": {
+        "en": "Transformer principles",
+        "zh": "变压器原理"
+      },
+      "track": "machine-fundamentals"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.rotating-fields",
+      "lessons": [],
+      "related": [],
+      "requires": [
+        "md.electromechanics",
+        "ps.three-phase"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Distributed windings, MMF waves, the rotating field of a three-phase winding, pole pairs and synchronous speed.",
+        "zh": "分布绕组、磁动势波、三相绕组的旋转磁场、极对数与同步转速。"
+      },
+      "title": {
+        "en": "Windings and rotating fields",
+        "zh": "绕组与旋转磁场"
+      },
+      "track": "machine-fundamentals"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.dc-machines",
+      "lessons": [],
+      "related": [],
+      "requires": [
+        "md.electromechanics"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Commutator machine, torque and back-EMF constants, separately excited and series behaviour, torque-speed curves.",
+        "zh": "换向器电机、转矩常数与反电动势常数、他励与串励特性、转矩-转速曲线。"
+      },
+      "title": {
+        "en": "DC machines",
+        "zh": "直流电机"
+      },
+      "track": "dc-and-ac-machines"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.induction-machines",
+      "lessons": [],
+      "related": [],
+      "requires": [
+        "md.rotating-fields",
+        "md.transformers"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Slip, the per-phase equivalent circuit, torque-speed curve, starting, efficiency and parameter tests.",
+        "zh": "转差率、单相等效电路、转矩-转速曲线、起动、效率与参数试验。"
+      },
+      "title": {
+        "en": "Induction machines",
+        "zh": "感应电机"
+      },
+      "track": "dc-and-ac-machines"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.synchronous-machines",
+      "lessons": [],
+      "related": [
+        "ps.machines"
+      ],
+      "requires": [
+        "md.rotating-fields"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Round-rotor and salient-pole machines, the phasor diagram, power angle, excitation and reactive power.",
+        "zh": "隐极与凸极电机、相量图、功角、励磁与无功功率。"
+      },
+      "title": {
+        "en": "Synchronous machines",
+        "zh": "同步电机"
+      },
+      "track": "dc-and-ac-machines"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.pmsm",
+      "lessons": [],
+      "related": [],
+      "requires": [
+        "md.synchronous-machines"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Surface and interior magnet rotors, flux linkage and back-EMF, torque production, voltage and current limits, field weakening.",
+        "zh": "表贴式与内置式转子、磁链与反电动势、转矩的产生、电压与电流极限、弱磁。"
+      },
+      "title": {
+        "en": "Permanent-magnet synchronous machines",
+        "zh": "永磁同步电机"
+      },
+      "track": "dc-and-ac-machines"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.drive-systems",
+      "lessons": [],
+      "related": [
+        "pe.control"
+      ],
+      "requires": [
+        "md.dc-machines",
+        "pe.buck"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Load torque and inertia, four-quadrant operation, the converter-fed DC drive with cascaded current and speed loops.",
+        "zh": "负载转矩与转动惯量、四象限运行、带电流环与转速环级联控制的变换器供电直流驱动。"
+      },
+      "title": {
+        "en": "Drive systems",
+        "zh": "驱动系统"
+      },
+      "track": "drives-and-control"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.scalar-control",
+      "lessons": [],
+      "related": [],
+      "requires": [
+        "md.induction-machines",
+        "pe.inverters"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Constant volts-per-hertz operation, slip compensation, limits of open-loop control.",
+        "zh": "恒压频比运行、转差补偿、开环控制的局限。"
+      },
+      "title": {
+        "en": "Scalar control of induction machines",
+        "zh": "感应电机标量控制"
+      },
+      "track": "drives-and-control"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.machine-dq-models",
+      "lessons": [],
+      "related": [],
+      "requires": [
+        "md.pmsm",
+        "md.induction-machines",
+        "pe.inverters"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Space vectors, Clarke and Park transforms applied to machines, the dq voltage and torque equations of PMSM and induction machines.",
+        "zh": "空间矢量、应用于电机的 Clarke 与 Park 变换、永磁同步电机与感应电机的 dq 电压方程与转矩方程。"
+      },
+      "title": {
+        "en": "dq models of AC machines",
+        "zh": "交流电机的 dq 模型"
+      },
+      "track": "drives-and-control"
+    },
+    {
+      "academic_references": [],
+      "domain": "machines-and-drives",
+      "id": "md.foc",
+      "lessons": [],
+      "related": [
+        "md.scalar-control"
+      ],
+      "requires": [
+        "md.machine-dq-models",
+        "pe.control"
+      ],
+      "status": "planned",
+      "summary": {
+        "en": "Rotor-flux orientation, decoupled current control, speed loop, MTPA and field weakening, position sensing and estimation.",
+        "zh": "转子磁场定向、解耦电流控制、转速环、MTPA 与弱磁、位置检测与估计。"
+      },
+      "title": {
+        "en": "Field-oriented control",
+        "zh": "磁场定向控制"
+      },
+      "track": "drives-and-control"
     }
   ],
   "schema_version": "0.2.0",
@@ -3000,7 +3423,8 @@
       "id": "isolated-and-resonant",
       "modules": [
         "pe.isolated",
-        "pe.resonant"
+        "pe.resonant",
+        "pe.wireless-power"
       ],
       "order": 4,
       "summary": {
@@ -3271,6 +3695,79 @@
       "title": {
         "en": "Grid Integration and Energy Systems",
         "zh": "并网与能源系统"
+      }
+    },
+    {
+      "domain": "machines-and-drives",
+      "id": "machine-fundamentals",
+      "modules": [
+        "md.electromechanics",
+        "md.transformers",
+        "md.rotating-fields"
+      ],
+      "order": 1,
+      "summary": {
+        "en": "Force and torque from magnetic fields, transformer principles, windings and rotating fields.",
+        "zh": "磁场产生的力与转矩、变压器原理、绕组与旋转磁场。"
+      },
+      "title": {
+        "en": "Machine Fundamentals",
+        "zh": "电机基础"
+      }
+    },
+    {
+      "domain": "machines-and-drives",
+      "id": "dc-and-ac-machines",
+      "modules": [
+        "md.dc-machines",
+        "md.induction-machines",
+        "md.synchronous-machines",
+        "md.pmsm"
+      ],
+      "order": 2,
+      "summary": {
+        "en": "DC, induction, synchronous and permanent-magnet machines: construction, equivalent circuits and torque-speed behaviour.",
+        "zh": "直流电机、感应电机、同步电机与永磁电机：结构、等效电路与转矩-转速特性。"
+      },
+      "title": {
+        "en": "DC and AC Machines",
+        "zh": "直流与交流电机"
+      }
+    },
+    {
+      "domain": "machines-and-drives",
+      "id": "drives-and-control",
+      "modules": [
+        "md.drive-systems",
+        "md.scalar-control",
+        "md.machine-dq-models",
+        "md.foc"
+      ],
+      "order": 3,
+      "summary": {
+        "en": "Drive systems, dq machine models, scalar control and field-oriented control.",
+        "zh": "驱动系统、电机 dq 模型、标量控制与磁场定向控制。"
+      },
+      "title": {
+        "en": "Drives and Control",
+        "zh": "驱动与控制"
+      }
+    },
+    {
+      "domain": "power-electronics",
+      "id": "characterisation-and-reliability",
+      "modules": [
+        "pe.device-characterisation",
+        "pe.reliability"
+      ],
+      "order": 10,
+      "summary": {
+        "en": "Electrical and thermal measurement of power devices, robustness, accelerated ageing and lifetime estimation.",
+        "zh": "功率器件的电学与热学测量、鲁棒性、加速老化与寿命估计。"
+      },
+      "title": {
+        "en": "Device Characterisation and Reliability",
+        "zh": "器件表征与可靠性"
       }
     }
   ]

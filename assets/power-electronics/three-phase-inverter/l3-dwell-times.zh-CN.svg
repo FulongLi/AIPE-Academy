@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250.43" width="720" height="409.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">载波比较得到的正是空间矢量序列</title>
+<desc id="figure-desc">三条恒定的调制波在不同时刻与三角载波相交，三个桥臂依次动作。得到的状态序列为 000、100、110、111、110、100、000：即参考矢量相邻的两个有效矢量，零矢量时间在两个零状态之间平分。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">载波比较得到的正是空间矢量序列</text>
+<text x="6" y="22.55" class="s secf">M = 0.84、20° 处采用 min-max 注入的一个载波周期：三条调制波、载波和得到的状态</text>
+<g transform="translate(0 27.99)">
+<line x1="46" y1="123.91" x2="386" y2="123.91" class="grid thin"/>
+<text x="42.33" y="126.48" class="s secf num" text-anchor="end">−1</text>
+<line x1="46" y1="16.09" x2="386" y2="16.09" class="grid thin"/>
+<text x="42.33" y="18.65" class="s secf num" text-anchor="end">+1</text>
+<line x1="46" y1="70" x2="386" y2="70" class="zero thin"/>
+<polyline points="46,16.09 216,123.91 386,16.09" class="s4"/>
+<polyline points="46,31.52 386,31.52" class="s1 thick"/>
+<circle cx="386" cy="31.52" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="390.89" y="34.09" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="46,81.75 386,81.75" class="s2 thick"/>
+<circle cx="386" cy="81.75" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="390.89" y="84.32" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="46,108.48 386,108.48" class="s3 thick"/>
+<circle cx="386" cy="108.48" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="390.89" y="111.05" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="46" y1="8" x2="46" y2="192" class="grid thin"/>
+<rect x="47" y="158" width="22.33" height="34" rx="4" class="neutral f"/>
+<text x="58.17" y="177.57" class="s num" text-anchor="middle">000</text>
+<line x1="70.33" y1="8" x2="70.33" y2="192" class="grid thin"/>
+<rect x="71.33" y="158" width="77.2" height="34" rx="4" class="accent f"/>
+<text x="109.93" y="177.57" class="s num" text-anchor="middle">100</text>
+<line x1="149.53" y1="8" x2="149.53" y2="192" class="grid thin"/>
+<rect x="150.53" y="158" width="40.14" height="34" rx="4" class="accent f"/>
+<text x="170.6" y="177.57" class="s num" text-anchor="middle">110</text>
+<line x1="191.67" y1="8" x2="191.67" y2="192" class="grid thin"/>
+<rect x="192.67" y="158" width="46.66" height="34" rx="4" class="neutral f"/>
+<text x="216" y="177.57" class="s num" text-anchor="middle">111</text>
+<line x1="240.33" y1="8" x2="240.33" y2="192" class="grid thin"/>
+<rect x="241.33" y="158" width="40.14" height="34" rx="4" class="accent f"/>
+<text x="261.4" y="177.57" class="s num" text-anchor="middle">110</text>
+<line x1="282.47" y1="8" x2="282.47" y2="192" class="grid thin"/>
+<rect x="283.47" y="158" width="77.2" height="34" rx="4" class="accent f"/>
+<text x="322.07" y="177.57" class="s num" text-anchor="middle">100</text>
+<line x1="361.67" y1="8" x2="361.67" y2="192" class="grid thin"/>
+<rect x="362.67" y="158" width="22.33" height="34" rx="4" class="neutral f"/>
+<text x="373.83" y="177.57" class="s num" text-anchor="middle">000</text>
+</g>
+<g transform="translate(0 223.66)">
+<text x="6" y="10.63" class="s secf">状态依次为 000、100、110、111、110、100、000。占周期的比例：100 为 0.466，110 为 0.248，两个零状态合计 0.286；</text>
+<text x="6" y="21.27" class="s secf">空间矢量公式给出同样的数值。</text>
+</g>
+</svg>

@@ -2909,7 +2909,10 @@
         "Problem Sets",
         "Exams"
       ],
-      "lessons": [],
+      "lessons": [
+        "dq-frame-and-current-loop",
+        "dq-frame-and-current-loop-zh"
+      ],
       "level": [
         "Graduate"
       ],
@@ -3089,7 +3092,11 @@
       ],
       "lessons": [
         "buck-converter",
-        "buck-converter-fundamentals"
+        "buck-converter-fundamentals",
+        "sine-triangle-pwm",
+        "sine-triangle-pwm-zh",
+        "two-level-inverter-switching-states",
+        "two-level-inverter-switching-states-zh"
       ],
       "level": [
         "Graduate"
@@ -3476,7 +3483,15 @@
       "lessons": [
         "buck-converter",
         "buck-converter-fundamentals",
-        "buck-open-lab"
+        "buck-open-lab",
+        "inverter-device-and-dc-link-currents",
+        "inverter-device-and-dc-link-currents-zh",
+        "sine-triangle-pwm",
+        "sine-triangle-pwm-zh",
+        "third-harmonic-injection-and-svm",
+        "third-harmonic-injection-and-svm-zh",
+        "two-level-inverter-switching-states",
+        "two-level-inverter-switching-states-zh"
       ],
       "level": [
         "Graduate"
@@ -3817,7 +3832,10 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "dq-frame-and-current-loop",
+        "dq-frame-and-current-loop-zh"
+      ],
       "level": [
         "Graduate"
       ],

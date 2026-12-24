@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 366.49" width="340" height="283.19" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">谐波集中在开关频率附近，远离基波</title>
+<desc id="figure-desc">每周期 201 个载波周期时，线电压各次谐波的柱状图。除 410 V 的基波外，低次没有谐波。边带成组出现在 201 次附近（199、203 次）和 402 次附近（401、403 次）。201 次的载波分量及其偏移为 3 的倍数的边带（399、405 次）只存在于桥臂电压中（灰色），在线电压中相互抵消。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
+<text x="6" y="22.71" class="t">谐波集中在开关频率附近，远离基波</text>
+<text x="6" y="43.35" class="s secf">各次谐波有效值（伏）与谐波次数（50 Hz 的倍数），每周期 201</text>
+<text x="6" y="63.99" class="s secf">个载波周期</text>
+<g transform="translate(0 76.81)">
+<line x1="46" y1="167.65" x2="426" y2="167.65" class="grid thin"/>
+<text x="38.24" y="172.63" class="s secf num" text-anchor="end">100</text>
+<line x1="46" y1="123.3" x2="426" y2="123.3" class="grid thin"/>
+<text x="38.24" y="128.29" class="s secf num" text-anchor="end">200</text>
+<line x1="46" y1="78.96" x2="426" y2="78.96" class="grid thin"/>
+<text x="38.24" y="83.94" class="s secf num" text-anchor="end">300</text>
+<line x1="46" y1="34.61" x2="426" y2="34.61" class="grid thin"/>
+<text x="38.24" y="39.59" class="s secf num" text-anchor="end">400</text>
+<line x1="46" y1="212" x2="426" y2="212" class="zero thin"/>
+<rect x="225.64" y="114.18" width="1.55" height="97.82" class="secf" style="stroke:none"/>
+<rect x="398.21" y="192.78" width="1.55" height="19.22" class="secf" style="stroke:none"/>
+<rect x="403.43" y="192.78" width="1.55" height="19.22" class="secf" style="stroke:none"/>
+<rect x="50.16" y="30.18" width="3.88" height="181.82" class="s1f" style="stroke:none"/>
+<rect x="222.15" y="210.03" width="1.55" height="1.97" class="s1f" style="stroke:none"/>
+<rect x="223.89" y="160.4" width="1.55" height="51.6" class="s1f" style="stroke:none"/>
+<rect x="227.38" y="160.4" width="1.55" height="51.6" class="s1f" style="stroke:none"/>
+<rect x="229.12" y="210.03" width="1.55" height="1.97" class="s1f" style="stroke:none"/>
+<rect x="396.46" y="208.63" width="1.55" height="3.37" class="s1f" style="stroke:none"/>
+<rect x="399.95" y="148.02" width="1.55" height="63.98" class="s1f" style="stroke:none"/>
+<rect x="401.69" y="148.02" width="1.55" height="63.98" class="s1f" style="stroke:none"/>
+<rect x="405.18" y="208.63" width="1.55" height="3.37" class="s1f" style="stroke:none"/>
+<text x="60.1" y="26.18" class="s" text-anchor="start">基波 410</text>
+<text x="226.41" y="92.26" class="s" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em"> ± 2</tspan><tspan font-style="italic">f</tspan></text>
+<text x="391.14" y="125.52" class="s" text-anchor="middle"><tspan font-style="italic">2f</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em"> ± </tspan><tspan font-style="italic">f</tspan></text>
+<text x="52.1" y="229.79" class="s secf num" text-anchor="middle">1</text>
+<text x="138.39" y="229.79" class="s secf num" text-anchor="middle">100</text>
+<text x="226.41" y="229.79" class="s secf num" text-anchor="middle">201</text>
+<text x="312.7" y="229.79" class="s secf num" text-anchor="middle">300</text>
+<text x="401.6" y="229.79" class="s secf num" text-anchor="middle">402</text>
+</g>
+<g transform="translate(0 319.57)">
+<rect x="6" y="22.49" width="12.81" height="12.81" rx="2.59" class="s1f f"/>
+<text x="26.58" y="33.45" class="s">线电压</text>
+<rect x="83.28" y="22.49" width="12.81" height="12.81" rx="2.59" class="secf f"/>
+<text x="103.86" y="33.45" class="s">仅桥臂电压有：桥臂间抵消</text>
+</g>
+</svg>

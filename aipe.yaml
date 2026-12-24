@@ -9,7 +9,7 @@
     "power-systems",
     "renewable-energy"
   ],
-  "description": "Original, AI-native Power and Energy Engineering curriculum in four domains (Foundations, Power Electronics, Power Systems, Renewable Energy) with reproducible Python labs, a verified MIT OpenCourseWare academic baseline, and a shared Codex skill / Claude Code plugin.",
+  "description": "Original, AI-native Power and Energy Engineering curriculum in five domains (Foundations, Power Electronics, Power Systems, Electric Machines and Drives, Renewable Energy) with a curriculum map, reproducible Python labs, a verified MIT OpenCourseWare academic baseline, and a shared Codex skill / Claude Code plugin.",
   "status": "active",
   "maturity": "prototype",
   "repository": "https://github.com/FulongLi/AIPE-Academy",
@@ -111,10 +111,13 @@
       "tests/test_lab_three_phase.py",
       "tests/test_lab_pv_model.py",
       "tests/test_academy_cli.py",
-      "tests/test_plugin_packaging.py"
+      "tests/test_plugin_packaging.py",
+      "tests/test_curriculum_map.py",
+      "tests/test_lab_inverter.py",
+      "tests/test_inverter_lessons.py"
     ],
     "limitations": [
-      "Most modules remain outlines or planned; one complete reference lesson exists per domain.",
+      "Most modules remain outlines or planned; one complete reference lesson exists in each of the four original domains, the inverter module is a draft, and Electric Machines and Drives has no lesson yet.",
       "Labs are ideal analytical or numerical teaching models, not hardware validation.",
       "The MIT OpenCourseWare baseline is a scope reference; AIPE Academy is not affiliated with or endorsed by MIT."
     ]

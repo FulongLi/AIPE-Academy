@@ -1,4 +1,4 @@
-"""Knowledge architecture tests: four domains, tracks, modules, cross-domain edges, cycles and learning paths."""
+"""Knowledge architecture tests: five domains, tracks, modules, cross-domain edges, cycles and learning paths."""
 import importlib.util
 import json
 from pathlib import Path
@@ -11,14 +11,14 @@ spec = importlib.util.spec_from_file_location("catalogue", ROOT / "scripts/build
 catalogue = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(catalogue)
 
-DOMAINS = ["foundations", "power-electronics", "power-systems", "renewable-energy"]
+DOMAINS = ["foundations", "power-electronics", "power-systems", "machines-and-drives", "renewable-energy"]
 
 
 class TaxonomyTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        for path in ("schemas", "curriculum", "references", "labs"):
+        for path in ("schemas", "curriculum", "references", "labs", "assets"):
             shutil.copytree(ROOT / path, self.root / path)
         self.path = self.root / "curriculum/taxonomy.json"
 
@@ -30,7 +30,7 @@ class TaxonomyTests(unittest.TestCase):
         fn(taxonomy)
         self.path.write_text(json.dumps(taxonomy), encoding="utf-8")
 
-    def test_four_canonical_domains_in_order(self):
+    def test_canonical_domains_in_order(self):
         taxonomy = catalogue.load_taxonomy(ROOT)
         self.assertEqual([d["id"] for d in sorted(taxonomy["domains"], key=lambda d: d["order"])], DOMAINS)
         for domain in taxonomy["domains"]:
@@ -81,7 +81,8 @@ class TaxonomyTests(unittest.TestCase):
             else:
                 self.assertEqual(module["status"], "planned")
         available = {m["domain"] for m in graph["modules"] if m["status"] == "available"}
-        self.assertEqual(available, set(DOMAINS))
+        # Electric Machines and Drives is mapped (curriculum/map.json) but has no lesson in this repository yet.
+        self.assertEqual(available, set(DOMAINS) - {"machines-and-drives"})
 
     def test_module_prerequisite_cycle_rejected(self):
         self.mutate(lambda t: next(m for m in t["modules"] if m["id"] == "f.quantities")["requires"].append("pe.control"))

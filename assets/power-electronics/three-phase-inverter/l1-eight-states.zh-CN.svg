@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196.86" width="720" height="322.13" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">三个桥臂各两个位置，共八个状态</title>
+<desc id="figure-desc">每个开关状态 V0–V7 占一列，每个桥臂占一行；实心方块表示该桥臂接正母线。每列下方给出 800 V 母线时的线电压 ab 和 a 相相电压。V0 与 V7 输出为零。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">三个桥臂各两个位置，共八个状态</text>
+<text x="6" y="22.55" class="s secf">实心：桥臂接正母线。电压单位为伏，直流母线 800 V</text>
+<g transform="translate(0 20.74)">
+<text x="8" y="41" class="" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="8" y="71" class="" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="8" y="101" class="" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="8" y="138" class="" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ab</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="8" y="166" class="" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">an</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="76" y="18" class="s secf" text-anchor="middle">V0</text>
+<rect x="66" y="26" width="20" height="20" rx="3" class="neutral f"/>
+<rect x="66" y="56" width="20" height="20" rx="3" class="neutral f"/>
+<rect x="66" y="86" width="20" height="20" rx="3" class="neutral f"/>
+<text x="76" y="138" class="s num secf" text-anchor="middle">0</text>
+<text x="76" y="166" class="s num secf" text-anchor="middle">0</text>
+<text x="122" y="18" class="s secf" text-anchor="middle">V1</text>
+<rect x="112" y="26" width="20" height="20" rx="3" class="s1f" style="stroke:none"/>
+<rect x="112" y="56" width="20" height="20" rx="3" class="neutral f"/>
+<rect x="112" y="86" width="20" height="20" rx="3" class="neutral f"/>
+<text x="122" y="138" class="s num" text-anchor="middle">+800</text>
+<text x="122" y="166" class="s num" text-anchor="middle">+533</text>
+<text x="168" y="18" class="s secf" text-anchor="middle">V2</text>
+<rect x="158" y="26" width="20" height="20" rx="3" class="s1f" style="stroke:none"/>
+<rect x="158" y="56" width="20" height="20" rx="3" class="s2f" style="stroke:none"/>
+<rect x="158" y="86" width="20" height="20" rx="3" class="neutral f"/>
+<text x="168" y="138" class="s num" text-anchor="middle">0</text>
+<text x="168" y="166" class="s num" text-anchor="middle">+267</text>
+<text x="214" y="18" class="s secf" text-anchor="middle">V3</text>
+<rect x="204" y="26" width="20" height="20" rx="3" class="neutral f"/>
+<rect x="204" y="56" width="20" height="20" rx="3" class="s2f" style="stroke:none"/>
+<rect x="204" y="86" width="20" height="20" rx="3" class="neutral f"/>
+<text x="214" y="138" class="s num" text-anchor="middle">−800</text>
+<text x="214" y="166" class="s num" text-anchor="middle">−267</text>
+<text x="260" y="18" class="s secf" text-anchor="middle">V4</text>
+<rect x="250" y="26" width="20" height="20" rx="3" class="neutral f"/>
+<rect x="250" y="56" width="20" height="20" rx="3" class="s2f" style="stroke:none"/>
+<rect x="250" y="86" width="20" height="20" rx="3" class="s3f" style="stroke:none"/>
+<text x="260" y="138" class="s num" text-anchor="middle">−800</text>
+<text x="260" y="166" class="s num" text-anchor="middle">−533</text>
+<text x="306" y="18" class="s secf" text-anchor="middle">V5</text>
+<rect x="296" y="26" width="20" height="20" rx="3" class="neutral f"/>
+<rect x="296" y="56" width="20" height="20" rx="3" class="neutral f"/>
+<rect x="296" y="86" width="20" height="20" rx="3" class="s3f" style="stroke:none"/>
+<text x="306" y="138" class="s num" text-anchor="middle">0</text>
+<text x="306" y="166" class="s num" text-anchor="middle">−267</text>
+<text x="352" y="18" class="s secf" text-anchor="middle">V6</text>
+<rect x="342" y="26" width="20" height="20" rx="3" class="s1f" style="stroke:none"/>
+<rect x="342" y="56" width="20" height="20" rx="3" class="neutral f"/>
+<rect x="342" y="86" width="20" height="20" rx="3" class="s3f" style="stroke:none"/>
+<text x="352" y="138" class="s num" text-anchor="middle">+800</text>
+<text x="352" y="166" class="s num" text-anchor="middle">+267</text>
+<text x="398" y="18" class="s secf" text-anchor="middle">V7</text>
+<rect x="388" y="26" width="20" height="20" rx="3" class="s1f" style="stroke:none"/>
+<rect x="388" y="56" width="20" height="20" rx="3" class="s2f" style="stroke:none"/>
+<rect x="388" y="86" width="20" height="20" rx="3" class="s3f" style="stroke:none"/>
+<text x="398" y="138" class="s num secf" text-anchor="middle">0</text>
+<text x="398" y="166" class="s num secf" text-anchor="middle">0</text>
+</g>
+<g transform="translate(0 193.19)">
+
+</g>
+</svg>

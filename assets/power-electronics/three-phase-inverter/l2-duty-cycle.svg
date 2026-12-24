@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 255.27" width="720" height="417.72" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A reference of 0.4 keeps the upper switch on for 70 % of the period</title>
+<desc id="figure-desc">One period of the triangular carrier with a constant reference of 0.4. The upper switch is on while the reference is above the carrier, which is 70 percent of the period. The pole voltage averaged over the period is 0.4 times half the DC-link voltage.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A reference of 0.4 keeps the upper switch on for 70 % of the period</text>
+<text x="6" y="22.55" class="s secf">One carrier period. Top: carrier and reference. Bottom: pole voltage and its average</text>
+<g transform="translate(0 27.99)">
+<rect x="103" y="8" width="210" height="88" class="accent" style="stroke:none"/>
+<rect x="103" y="128" width="210" height="80" class="accent" style="stroke:none"/>
+<line x1="58" y1="88.67" x2="358" y2="88.67" class="grid thin"/>
+<text x="54.33" y="91.23" class="s secf num" text-anchor="end">−1</text>
+<line x1="58" y1="15.33" x2="358" y2="15.33" class="grid thin"/>
+<text x="54.33" y="17.9" class="s secf num" text-anchor="end">+1</text>
+<line x1="58" y1="52" x2="358" y2="52" class="zero thin"/>
+<polyline points="58,15.33 208,88.67 358,15.33" class="s4"/>
+<polyline points="58,37.33 358,37.33" class="s1 thick"/>
+<text x="362.89" y="39.9" class="s" text-anchor="start"><tspan font-style="italic">m</tspan> = 0.4</text>
+<line x1="58" y1="198.77" x2="358" y2="198.77" class="grid thin"/>
+<line x1="58" y1="137.23" x2="358" y2="137.23" class="grid thin"/>
+<line x1="58" y1="168" x2="358" y2="168" class="zero thin"/>
+<text x="52" y="142.23" class="s secf" text-anchor="end"><tspan font-style="italic">+V</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">/2</tspan></text>
+<text x="52" y="203.77" class="s secf" text-anchor="end"><tspan font-style="italic">−V</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">/2</tspan></text>
+<polyline points="58,198.77 103,198.77 103,137.23 313,137.23 313,198.77 358,198.77" class="s1 thick"/>
+<polyline points="58,155.69 358,155.69" class="sec dash"/>
+<text x="362.89" y="158.26" class="s" text-anchor="start">average</text>
+<text x="208" y="116" class="" text-anchor="middle"><tspan font-style="italic">d</tspan> = (1 + m)/2 = 0.70</text>
+<text x="58" y="217.17" class="s secf num" text-anchor="middle">0</text>
+<text x="358" y="217.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 251.61)">
+
+</g>
+</svg>

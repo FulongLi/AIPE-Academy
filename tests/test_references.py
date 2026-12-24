@@ -27,7 +27,7 @@ class ReferenceTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        for path in ("schemas", "curriculum", "references", "labs"):
+        for path in ("schemas", "curriculum", "references", "labs", "assets"):
             shutil.copytree(ROOT / path, self.root / path)
         self.path = self.root / "references/mit-ocw-catalogue.json"
 
