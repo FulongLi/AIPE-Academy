@@ -33,8 +33,8 @@ import inverter_dq_current_loop as dq_lab  # noqa: E402
 import inverter_spwm as spwm_lab  # noqa: E402
 import inverter_switching_states as states_lab  # noqa: E402
 import inverter_zero_sequence as zero_lab  # noqa: E402
-import inverter_figures_lib as lib  # noqa: E402
-from inverter_figures_lib import Figure, Plot, size, sym, units  # noqa: E402
+import figure_style as lib  # noqa: E402
+from figure_style import Figure, Plot, size, sym, units  # noqa: E402
 
 OUT = "assets/power-electronics/three-phase-inverter"
 OP = core.OperatingPoint()

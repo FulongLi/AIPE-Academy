@@ -34,7 +34,7 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 
 | Track | Module | AIPE status | AIPE lessons | MIT courses covering it | Prerequisite modules |
 | --- | --- | --- | --- | --- | --- |
-| Devices and Components | `pe.devices` Power semiconductor devices | outline | `components` (outline) | MIT 6.012 (partial); MIT 6.334 (partial); MIT 6.002 (introductory); MIT 6.622 (introductory) | `f.electronics` |
+| Devices and Components | `pe.devices` Power semiconductor devices | draft | `components` (outline); `conduction-and-switching-behaviour` (draft); `conduction-and-switching-behaviour-zh` (draft); `reading-a-power-device-datasheet` (draft); `reading-a-power-device-datasheet-zh` (draft); `the-ideal-switch-and-real-devices` (draft); `the-ideal-switch-and-real-devices-zh` (draft) | MIT 6.012 (partial); MIT 6.334 (partial); MIT 6.002 (introductory); MIT 6.622 (introductory) | `f.electronics` |
 | Devices and Components | `pe.passives` Passive and magnetic components | outline | `components` (outline) | MIT 6.622 (partial); MIT 6.334 (introductory) | `f.dynamics`, `f.ac` |
 | DC/DC Conversion | `pe.topologies` Converter fundamentals and topologies | available | `buck-converter-fundamentals` (available); `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.devices`, `f.ac` |
 | DC/DC Conversion | `pe.buck` Buck converter | available | `buck-converter` (draft); `buck-converter-fundamentals` (available); `buck-open-lab` (available) | MIT 6.622 (core); MIT 6.334 (partial); MIT 6.061 (introductory) | `pe.topologies` |
@@ -44,14 +44,14 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Isolated and Resonant Converters | `pe.isolated` Isolated converters | outline | `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core) | `pe.topologies`, `pe.magnetics` |
 | Isolated and Resonant Converters | `pe.resonant` Resonant and soft-switched converters | planned | — | MIT 6.334 (core); MIT 6.622 (core) | `pe.isolated`, `f.signals` |
 | Isolated and Resonant Converters | `pe.wireless-power` Wireless power transfer | planned | — | — | `pe.resonant`, `pe.magnetics` |
-| Losses, Efficiency and Thermal Management | `pe.losses` Switching losses and efficiency | draft | `converters` (outline); `inverter-device-and-dc-link-currents` (draft); `inverter-device-and-dc-link-currents-zh` (draft) | MIT 6.334 (partial); MIT 6.622 (partial); MIT 6.002 (introductory); MIT 6.012 (introductory) | `pe.devices`, `pe.topologies` |
-| Losses, Efficiency and Thermal Management | `pe.thermal` Thermal management | outline | `practical-design` (outline) | MIT 6.334 (partial); MIT 6.622 (partial) | `pe.losses` |
+| Losses, Efficiency and Thermal Management | `pe.losses` Switching losses and efficiency | draft | `conduction-and-switching-behaviour` (draft); `conduction-and-switching-behaviour-zh` (draft); `converters` (outline); `inverter-device-and-dc-link-currents` (draft); `inverter-device-and-dc-link-currents-zh` (draft) | MIT 6.334 (partial); MIT 6.622 (partial); MIT 6.002 (introductory); MIT 6.012 (introductory) | `pe.devices`, `pe.topologies` |
+| Losses, Efficiency and Thermal Management | `pe.thermal` Thermal management | draft | `practical-design` (outline); `reading-a-power-device-datasheet` (draft); `reading-a-power-device-datasheet-zh` (draft) | MIT 6.334 (partial); MIT 6.622 (partial) | `pe.losses` |
 | Modelling, Control and Simulation | `pe.modelling` Converter modelling | draft | `buck-converter` (draft); `dynamics-and-control` (outline) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.012 (partial); MIT 6.302 (partial) | `pe.topologies`, `f.signals` |
 | Modelling, Control and Simulation | `pe.control` Feedback and digital control | draft | `buck-converter` (draft); `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `dynamics-and-control` (outline) | MIT 6.302 (core); MIT 6.622 (core); MIT 6.334 (partial); MIT 6.003 (introductory) | `pe.modelling` |
 | Modelling, Control and Simulation | `pe.simulation` Simulation | outline | `dynamics-and-control` (outline) | MIT 6.012 (introductory); MIT 6.334 (introductory) | `pe.topologies`, `f.computation` |
 | Magnetics Design | `pe.magnetics` Magnetics design | outline | `practical-design` (outline) | MIT 6.334 (core); MIT 6.622 (core) | `f.magnetism`, `f.ac` |
 | Gate Driving, Protection, EMI and PCB Design | `pe.practical` Practical design | draft | `buck-converter` (draft); `practical-design` (outline) | MIT 6.334 (partial); MIT 6.622 (partial) | `pe.devices`, `pe.topologies` |
-| Gate Driving, Protection, EMI and PCB Design | `pe.gate-driving` Gate driving and protection | outline | `practical-design` (outline) | MIT 6.334 (introductory); MIT 6.622 (introductory) | `pe.devices` |
+| Gate Driving, Protection, EMI and PCB Design | `pe.gate-driving` Gate driving and protection | draft | `dead-time-miller-turn-on-and-protection` (draft); `dead-time-miller-turn-on-and-protection-zh` (draft); `gate-drive-requirements` (draft); `gate-drive-requirements-zh` (draft); `high-side-driving-and-isolation` (draft); `high-side-driving-and-isolation-zh` (draft); `practical-design` (outline) | MIT 6.334 (introductory); MIT 6.622 (introductory) | `pe.devices` |
 | Gate Driving, Protection, EMI and PCB Design | `pe.emi-pcb` EMI and PCB design | outline | `practical-design` (outline) | MIT 6.622 (core); MIT 6.334 (partial) | `pe.practical` |
 | Converter Systems and Applications | `pe.applications` Systems and applications | outline | `systems-applications` (outline) | MIT 6.061 (introductory); MIT 6.334 (introductory); MIT 6.622 (introductory); MIT 6.685 (introductory) | `pe.control`, `pe.practical` |
 | Device Characterisation and Reliability | `pe.device-characterisation` Device characterisation | planned | — | — | `pe.devices`, `pe.losses` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 6 |
-| outline | 12 |
+| draft | 9 |
+| outline | 9 |
 | planned | 45 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

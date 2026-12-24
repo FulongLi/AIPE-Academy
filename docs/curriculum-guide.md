@@ -83,7 +83,7 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
 - Figures are drawn by a script in `scripts/` (standard library, deterministic)
   and committed with it: original drawings only, nothing traced or redrawn from
   a book, paper, datasheet or website, no generated artwork, no maker logos.
-  Follow the AIPE figure style (`scripts/inverter_figures_lib.py`): light only,
+  Follow the AIPE figure style (`scripts/figure_style.py`): light only,
   no frame or background, ink and secondary ink for all text, series colours in
   fixed order (phase a blue, b orange, c green in every figure, violet for a
   fourth quantity), dashed secondary ink for reference lines, one accent for the

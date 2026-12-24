@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 286.34" width="720" height="468.56" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The longer the upper switch stays on, the larger the capacitor: bootstrap has an end</title>
+<desc id="figure-desc">The smallest bootstrap capacitance against the time the upper switch stays on without a recharge, on logarithmic axes. One switching period of 100 microseconds needs 0.34 microfarads. A clamp of 3.3 milliseconds, one sixth of a 50 Hz period, needs 6.8 microfarads. A full 20 millisecond period needs 40 microfarads.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The longer the upper switch stays on, the larger the capacitor: bootstrap has an</text>
+<text x="6" y="23.83" class="t">end</text>
+<text x="6" y="34.47" class="s secf">Smallest bootstrap capacitance in microfarads against the on-time without recharge; logarithmic axes;</text>
+<text x="6" y="45.1" class="s secf">0.5 V droop</text>
+<g transform="translate(0 50.73)">
+<line x1="66" y1="198" x2="382" y2="198" class="grid thin"/>
+<text x="62.33" y="200.57" class="s secf num" text-anchor="end"></text>
+<line x1="66" y1="134.67" x2="382" y2="134.67" class="grid thin"/>
+<text x="62.33" y="137.23" class="s secf num" text-anchor="end">1 μF</text>
+<line x1="66" y1="71.33" x2="382" y2="71.33" class="grid thin"/>
+<text x="62.33" y="73.9" class="s secf num" text-anchor="end">10 μF</text>
+<line x1="66" y1="8" x2="382" y2="8" class="grid thin"/>
+<text x="62.33" y="10.57" class="s secf num" text-anchor="end">100 μF</text>
+<polyline points="66,174.35 71.27,173.05 76.53,171.68 81.8,170.23 87.07,168.7 92.33,167.09 97.6,165.41 102.87,163.64 108.13,161.8 113.4,159.89 118.67,157.9 123.93,155.85 129.2,153.73 134.47,151.55 139.73,149.31 145,147.01 150.27,144.66 155.53,142.26 160.8,139.81 166.07,137.31 171.33,134.78 176.6,132.21 181.87,129.61 187.13,126.97 192.4,124.31 197.67,121.61 202.93,118.9 208.2,116.16 213.47,113.4 218.73,110.62 224,107.82 229.27,105.01 234.53,102.18 239.8,99.35 245.07,96.5 250.33,93.64 255.6,90.77 260.87,87.89 266.13,85 271.4,82.11 276.67,79.21 281.93,76.3 287.2,73.4 292.47,70.48 297.73,67.56 303,64.64 308.27,61.71 313.53,58.79 318.8,55.85 324.07,52.92 329.33,49.98 334.6,47.05 339.87,44.11 345.13,41.17 350.4,38.22 355.67,35.28 360.93,32.33 366.2,29.39 371.47,26.44 376.73,23.49 382,20.54" class="s1 thick"/>
+<circle cx="99.61" cy="164.74" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="105.11" y="172.07" class="s" text-anchor="start">0.34 μF</text>
+<circle cx="271.72" cy="81.93" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="277.22" y="89.26" class="s" text-anchor="start">6.8 μF</text>
+<circle cx="359.54" cy="33.11" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="365.04" y="40.44" class="s" text-anchor="start">40 μF</text>
+<text x="99.86" y="207.17" class="s secf num" text-anchor="middle">100 μs</text>
+<text x="212.71" y="207.17" class="s secf num" text-anchor="middle">1 ms</text>
+<text x="325.57" y="207.17" class="s secf num" text-anchor="middle">10 ms</text>
+</g>
+<g transform="translate(0 264.34)">
+<text x="6" y="16.5" class="s secf">Quiescent current of the driver 1 mA, assumed.</text>
+</g>
+</svg>

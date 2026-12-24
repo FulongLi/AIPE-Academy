@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 259.61" width="720" height="424.81" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">栅极电荷曲线有一段平台：漏极电压就在这一段变化</title>
+<desc id="figure-desc">栅极电压随送入栅极的电荷的变化。先用 23 nC 从 −4 V 升到 8.1 V 的平台；在平台上再送入 30 nC，此间漏极电压变化；最后再用 25 nC 升到 18 V。总计 78 nC。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">栅极电荷曲线有一段平台：漏极电压就在这一段变化</text>
+<text x="6" y="22.55" class="s secf">栅极电压（伏）与栅极电荷（nC），条件为 800 V、22.7 A</text>
+<g transform="translate(0 27.99)">
+<rect x="142.01" y="8" width="130.73" height="186" class="accent" style="stroke:none"/>
+<line x1="40" y1="156.04" x2="400" y2="156.04" class="grid thin"/>
+<text x="36.33" y="158.61" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="118.08" x2="400" y2="118.08" class="grid thin"/>
+<text x="36.33" y="120.65" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="80.12" x2="400" y2="80.12" class="grid thin"/>
+<text x="36.33" y="82.69" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="42.16" x2="400" y2="42.16" class="grid thin"/>
+<text x="36.33" y="44.73" class="s secf num" text-anchor="end">15</text>
+<line x1="40" y1="156.04" x2="400" y2="156.04" class="zero thin"/>
+<polyline points="40,186.41 142.01,94.36 272.74,94.36 381.13,19.39" class="s1 thick"/>
+<circle cx="40" cy="186.41" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="142.01" cy="94.36" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="272.74" cy="94.36" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="381.13" cy="19.39" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="91.01" y="190.33" class="s" text-anchor="middle"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">GS</tspan><tspan dy="-0.21em"> 23</tspan></text>
+<text x="207.38" y="190.33" class="s" text-anchor="middle"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">GD</tspan><tspan dy="-0.21em"> 30</tspan></text>
+<text x="207.38" y="89.96" class="s" text-anchor="middle">平台 8.1 V</text>
+<text x="40" y="203.17" class="s secf num" text-anchor="middle">0</text>
+<text x="142.01" y="203.17" class="s secf num" text-anchor="middle">23</text>
+<text x="272.74" y="203.17" class="s secf num" text-anchor="middle">53</text>
+<text x="381.13" y="203.17" class="s secf num" text-anchor="middle">78 nC</text>
+</g>
+<g transform="translate(0 237.61)">
+<text x="6" y="16.5" class="s secf">代表性器件，参数为假设值；模型计算结果。</text>
+</g>
+</svg>

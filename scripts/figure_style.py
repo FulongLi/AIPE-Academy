@@ -137,7 +137,6 @@ class Figure:
         self.below: list[str] = []
         self.cursor = 0.0  # height used below the drawing area
         self.bottom = 0.0  # lowest point drawn so far: the drawing area is fitted to its content
-
         self.first = None  # highest point drawn so far
 
     def see(self, *ys: float) -> None:

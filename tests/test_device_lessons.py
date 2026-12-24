@@ -1,0 +1,241 @@
+"""The module "Power devices and gate driving": every number quoted in a worked example is computed by its lab, the
+statements the lessons make about those numbers hold, the English and Chinese editions are in step, and the figures
+are current, safe to serve and referenced."""
+import math
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "labs/power-electronics"))
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import device_core as dev  # noqa: E402
+import device_datasheet as datasheet_lab  # noqa: E402
+import device_quadrants as quadrants_lab  # noqa: E402
+import device_switching as switching_lab  # noqa: E402
+import gate_drive_dead_time as dead_time_lab  # noqa: E402
+import gate_drive_high_side as high_side_lab  # noqa: E402
+import gate_drive_sizing as sizing_lab  # noqa: E402
+import build_device_figures as figures  # noqa: E402
+import visual_lesson_checks as checks  # noqa: E402
+
+f = checks.f
+FOLDERS = {
+    "the-ideal-switch-and-real-devices": "devices-and-components",
+    "reading-a-power-device-datasheet": "devices-and-components",
+    "conduction-and-switching-behaviour": "devices-and-components",
+    "gate-drive-requirements": "practical-design",
+    "high-side-driving-and-isolation": "practical-design",
+    "dead-time-miller-turn-on-and-protection": "practical-design",
+}
+LESSONS = tuple(FOLDERS)
+MODULES = {"devices-and-components": "pe.devices", "practical-design": "pe.gate-driving"}
+M = dev.MOSFET
+
+
+def text(slug: str, language: str = "en") -> str:
+    name = f"{slug}{'.zh-CN' if language == 'zh-CN' else ''}.md"
+    return (ROOT / "curriculum/power-electronics" / FOLDERS[slug] / name).read_text(encoding="utf-8")
+
+
+def v(quantity: dict) -> float:
+    return quantity["value"]
+
+
+def quoted_numbers() -> dict[str, list[str]]:
+    """For each lesson: the strings its text must contain, formatted from what the labs compute now."""
+    quadrants = quadrants_lab.analyse()
+    cold, hot, position = quadrants["on_state"]["cold_25C"], quadrants["on_state"]["hot"], quadrants["inverter_position"]
+    peak = dev.simulate("off").metrics["v_ds_peak"]
+    lesson_1 = [
+        f(v(cold["mosfet_drop"]), 2, "V"), f(v(hot["mosfet_drop"]), 2, "V"), f(v(cold["igbt_drop"]), 2, "V"),
+        f(v(cold["crossover_current"]), 1, "A"), f(v(hot["crossover_current"]), 1, "A"),
+        f(v(position["position_current_rms"]), 2, "A"), f(v(position["position_current_rms"]), 2) + "²",
+        f(v(position["mosfet_loss_hot"]), 2, "W"), f(v(position["igbt_loss"]), 2, "W"), f(v(position["diode_loss"]), 2, "W"),
+        f(v(position["igbt_with_diode_loss"]), 2, "W"),
+        f(100 * v(quadrants["inverter_position_requirement"]["voltage_utilisation_of_1200V_device"]), 0, "%"),
+        f(peak, 0, "V"), f(0.8 * M.v_rated, 0, "V"),
+    ]
+    sheet = datasheet_lab.analyse()
+    hot_row = next(r for r in sheet["on_resistance"] if v(r["junction_temperature"]) == 150.0)
+    caps = {v(r["drain_source_voltage"]): r for r in sheet["capacitances"]}
+    charge, gate, rating = sheet["output_charge"], sheet["gate_charge"], sheet["current_rating"]
+    lesson_2 = [
+        f(1e3 * v(hot_row["typical"]), 1, "mΩ"), f(1e3 * v(hot_row["maximum"]), 1, "mΩ"),
+        f(1e12 * v(caps[0.0]["c_oss"]), 0, "pF"), f(1e12 * v(caps[800.0]["c_oss"]), 1, "pF"),
+        f(1e9 * v(charge["q_oss"]), 1, "nC"), f(1e6 * v(charge["e_oss"]), 1, "μJ"),
+        f(1e12 * v(charge["charge_equivalent_capacitance"]), 1, "pF"), f(1e12 * v(charge["energy_equivalent_capacitance"]), 1, "pF"),
+        f(1e6 * v(charge["energy_if_c_oss_at_voltage_were_constant"]), 1, "μJ"),
+        f(1e9 * v(gate["q_gs"]), 1, "nC"), f(1e9 * v(gate["q_gd"]), 1, "nC"), f(1e9 * v(gate["q_g"]), 1, "nC"),
+        f(v(gate["plateau_voltage"]), 2, "V"),
+        f(v(rating["headline_at_25C_case"]["power_limit"]), 0, "W"), f(v(rating["headline_at_25C_case"]["continuous_current"]), 1, "A"),
+        f(v(rating["at_case_temperature"]["power_limit"]), 0, "W"), f(v(rating["at_case_temperature"]["continuous_current"]), 1, "A"),
+        f(v(sheet["in_use"]["junction_temperature"]), 1, "°C"),
+    ]
+    switching = switching_lab.analyse()
+    estimate, model, average, igbt = switching["estimate"], switching["circuit_model"], switching["inverter_average"], switching["igbt"]
+    on, off = estimate["turn_on"], estimate["turn_off"]
+    lesson_3 = [
+        f(v(switching["gate_charge"]["plateau_voltage"]), 2, "V"), f(v(estimate["gate_current_at_plateau_on"]), 2, "A"),
+        f(1e9 * v(on["delay"]), 1, "ns"), f(1e9 * v(on["current_rise"]), 1, "ns"), f(1e9 * v(on["voltage_fall"]), 1, "ns"),
+        f(1e9 * (v(on["current_rise"]) + v(on["voltage_fall"])), 1, "ns"),
+        f(1e9 * v(switching["gate_charge"]["q_gd"]), 1, "nC"), f(1e6 * v(on["overlap_energy"]), 1, "μJ"),
+        f(1e9 * v(switching["capacitive"]["q_oss"]), 1, "nC"), f(1e6 * v(switching["capacitive"]["turn_on_loss_of_a_leg"]), 1, "μJ"),
+        f(1e6 * v(on["energy_with_capacitive_part"]), 1, "μJ"),
+        f(1e6 * v(model["turn_on"]["energy_dissipated_in_channel"]), 1, "μJ"), f(v(model["turn_on"]["drain_current_peak"]), 1, "A"),
+        f(1e6 * v(off["overlap_energy"]), 1, "μJ"), f(1e6 * v(model["turn_off"]["energy_dissipated_in_channel"]), 1, "μJ"),
+        f(v(model["turn_off"]["drain_voltage_peak"]), 0, "V"), f(1e6 * v(model["energy_per_switching_period"]), 1, "μJ"),
+        f(v(average["mosfet_switching_loss"]), 2, "W"), f(1e3 * v(igbt["energy_per_switching_period"]), 2, "mJ"),
+        f(v(igbt["ratio_to_mosfet"]), 1), f(v(average["igbt_switching_loss"]), 2, "W"),
+        f(v(model["turn_on"]["dv_dt"]) / 1e9, 1, "V/ns"), f(v(model["turn_off"]["dv_dt"]) / 1e9, 1, "V/ns"),
+    ]
+    sizing = sizing_lab.analyse()
+    power, current, sized, overshoot = sizing["drive_power"], sizing["peak_current"], sizing["sizing"], sizing["overshoot"]
+    lesson_4 = [
+        f(1e9 * v(power["gate_charge"]), 1, "nC"), f(1e6 * v(power["energy_per_period"]), 2, "μJ"), f(1e3 * v(power["power"]), 1, "mW"),
+        f(1e3 * v(power["average_supply_current"]), 2, "mA"), f(v(current["peak_gate_current"]), 2, "A"),
+        f(v(current["gate_current_at_plateau_on"]), 2, "A"), f(v(current["gate_current_at_plateau_off"]), 2, "A"),
+        f(v(model["turn_on"]["dv_dt"]) / 1e9, 1, "V/ns"), f(v(model["turn_off"]["dv_dt"]) / 1e9, 1, "V/ns"),
+        f(v(sized["turn_on_resistance"]), 1, "Ω"), f(v(sized["turn_off_resistance"]), 1, "Ω"),
+        f(1e3 * v(sized["energy_per_period_reference"]), 3, "mJ"), f(1e3 * v(sized["energy_per_period"]), 3, "mJ"),
+        f(v(sized["energy_ratio_to_reference"]), 2), f(v(sized["loss_at_this_current"]), 2, "W"),
+        f(v(sized["loss_at_this_current_reference"]), 2, "W"), f(v(overshoot["turn_off_peak_voltage_sized"]), 0, "V"),
+        f(v(overshoot["margin_to_design_limit"]), 0, "V"),
+    ]
+    high = high_side_lab.analyse()
+    boot, pwm, clamp, isolated = high["bootstrap"], high["bootstrap"]["ordinary_pwm"], high["bootstrap"]["with_clamp"], high["isolated"]
+    lesson_5 = [
+        f(v(high["switch_node"]["dv_dt"]) / 1e9, 1, "V/ns"), f(v(boot["bootstrap_voltage"]), 1, "V"),
+        f(1e9 * v(boot["gate_charge_0V_to_bootstrap_voltage"]), 1, "nC"), f(1e6 * v(pwm["on_time"]), 1, "μs"),
+        f(1e9 * (v(pwm["charge_per_period"]) - v(boot["gate_charge_0V_to_bootstrap_voltage"])), 1, "nC"),
+        f(1e9 * v(pwm["charge_per_period"]), 1, "nC"), f(1e6 * v(pwm["smallest_capacitance"]), 3, "μF"),
+        f(1e6 * v(pwm["chosen_capacitance"]), 2, "μF"), f(1e6 * v(pwm["recharge_time_3_tau"]), 1, "μs"),
+        f(100 * v(pwm["largest_duty_cycle_of_upper_switch"]), 1, "%"), f(1e3 * v(clamp["on_time"]), 2, "ms"),
+        f(1e6 * v(clamp["charge"]), 2, "μC"), f(1e6 * v(clamp["smallest_capacitance"]), 2, "μF"),
+        f(1e3 * v(isolated["gate_power"]), 1, "mW"), f(v(isolated["supply_power"]), 3, "W"),
+        f(v(isolated["common_mode_current_signal_isolator"]), 3, "A"), f(v(isolated["common_mode_current_supply"]), 3, "A"),
+        f(v(isolated["immunity_needed_with_factor_two"]) / 1e9, 1, "V/ns"),
+    ]
+    dead = dead_time_lab.analyse()
+    timing, cost, long, short = dead["timing"], dead["cost"]["chosen"], dead["cost"]["two_microseconds"], dead["short_circuit"]
+    cases = {(v(c["off_resistance_external"]), v(c["off_voltage"])): c for c in dead["induced_gate_voltage"]}
+    lesson_6 = [
+        f(1e9 * max(v(c["outgoing_channel_off_after"]) for c in timing["cases"]), 1, "ns"),
+        f(1e9 * min(v(c["incoming_gate_at_threshold_after"]) for c in timing["cases"]), 1, "ns"),
+        f(1e9 * v(timing["overlap_without_dead_time"]), 1, "ns"), f(1e9 * v(timing["smallest_safe_dead_time"]), 1, "ns"),
+        f(v(cost["average_voltage_error_per_period"]), 3, "V"), f(v(cost["fundamental_voltage_error_peak"]), 2, "V"),
+        f(100 * v(cost["fundamental_error_over_bridge_voltage"]), 2, "%"), f(100 * v(long["fundamental_error_over_bridge_voltage"]), 1, "%"),
+        f(v(long["fifth_harmonic_current_peak"]), 2, "A"), f(100 * v(long["fifth_harmonic_current_over_fundamental"]), 1, "%"),
+        f(v(cases[(10.0, -4.0)]["threshold_when_hot"]), 2, "V"), f(v(cases[(10.0, -4.0)]["peak_gate_voltage"]), 2, "V"),
+        f(v(cases[(10.0, -4.0)]["channel_current_at_the_peak"]), 2, "A"), f(v(cases[(10.0, 0.0)]["peak_gate_voltage"]), 2, "V"),
+        f(v(cases[(2.2, -4.0)]["peak_gate_voltage"]), 2, "V"),
+        f(v(short["short_circuit_current_25C"]), 1, "A"), f(v(short["ratio_to_load_current"]), 1),
+        f(v(short["power_in_the_device"]) / 1e3, 1, "kW"), f(v(short["energy_at_withstand_time"]), 3, "J"),
+        f(v(short["normal_turn_off"]["current_slope"]) / 1e9, 1, "A/ns"), f(v(short["normal_turn_off"]["overshoot"]), 0, "V"),
+        f(v(short["normal_turn_off"]["peak_voltage"]), 0, "V"), f(v(short["soft_turn_off"]["allowed_current_slope"]) / 1e9, 1, "A/ns"),
+        f(v(short["soft_turn_off"]["total_gate_resistance"]), 1, "Ω"),
+        f(1e9 * v(short["soft_turn_off"]["time_until_channel_is_off"]), 0, "ns"), f(1e6 * v(short["time_from_fault_to_off"]), 2, "μs"),
+        f(100 * v(short["share_of_withstand_time"]), 0, "%"),
+    ]
+    return dict(zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5, lesson_6)))
+
+
+class WorkedExampleNumbers(unittest.TestCase):
+    def test_every_quoted_number_is_what_the_lab_computes(self):
+        for slug, strings in quoted_numbers().items():
+            for language in ("en", "zh-CN"):
+                body = text(slug, language)
+                for string in strings:
+                    self.assertIn(string, body, f"{slug} ({language}) does not quote the lab value {string!r}")
+
+    def test_statements_about_the_numbers_hold(self):
+        # Lesson 1: on at 22.7 A and 0.9 V is 21 W; full current at full voltage is 18 kW.
+        self.assertAlmostEqual(dev.I_LOAD ** 2 * M.r_on(), 21.0, delta=0.5)
+        self.assertAlmostEqual(dev.V_DC * dev.I_LOAD / 1e3, 18.0, delta=0.2)
+        # Lesson 2: hot resistance 1.4 times; a constant capacitance gives a quarter too little energy; at half the
+        # voltage the energy is more than a quarter; a higher drain voltage lengthens the plateau and leaves Q_GS.
+        self.assertAlmostEqual(M.r_on(150.0) / M.r_on(25.0), 1.4)
+        self.assertAlmostEqual(0.5 * M.c_oss(800.0) * 800.0 ** 2 / M.e_oss(800.0), 0.75, delta=0.02)
+        self.assertGreater(M.e_oss(400.0), M.e_oss(800.0) / 4.0)
+        low, high = dev.gate_charge(v_dc=400.0), dev.gate_charge(v_dc=800.0)
+        self.assertGreater(high["q_gd"], 1.2 * low["q_gd"])
+        self.assertAlmostEqual(high["q_gs"] / low["q_gs"], 1.0, delta=0.05)
+        self.assertGreater(dev.gate_charge(current=40.0)["plateau"], high["plateau"])
+        # Lesson 3: the estimate is close at turn-on and three times too high at turn-off; at 5 A turn-on costs more.
+        comparison = switching_lab.analyse(average=False)["comparison"]
+        self.assertAlmostEqual(comparison["turn_on_model_over_estimate"]["value"], 0.8, delta=0.05)
+        self.assertAlmostEqual(1.0 / comparison["turn_off_model_over_estimate"]["value"], 3.0, delta=0.1)
+        small = dev.switching_summary(M, dev.V_DC, 5.0)
+        self.assertGreater(small["on"]["e_channel"], 10.0 * small["off"]["e_channel"])
+        # Lesson 5: the clamp needs twenty times the capacitance; at 100 kHz the smallest capacitance falls.
+        boot = high_side_lab.analyse()["bootstrap"]
+        self.assertAlmostEqual(boot["with_clamp"]["ratio_to_ordinary_pwm"]["value"], 20.0, delta=0.5)
+        self.assertLess(high_side_lab.analyse(f_sw=100e3)["bootstrap"]["ordinary_pwm"]["smallest_capacitance"]["value"],
+                        boot["ordinary_pwm"]["smallest_capacitance"]["value"])
+        # Lesson 6: the fault current is eight times the load current; 50 ns of dead time is refused.
+        self.assertAlmostEqual(M.saturation_current(M.v_gs_on) / dev.I_LOAD, 8.0, delta=0.2)
+        with self.assertRaises(ValueError):
+            dead_time_lab.analyse(dead_time=50e-9)
+
+    def test_self_check_answers(self):
+        self.assertAlmostEqual(0.9 / (0.025 - 0.015), 90.0)                       # lesson 1, question 3
+        self.assertLess(0.8 * 650.0, 660.0)                                       # lesson 1, question 4
+        self.assertLess(M.r_on(150.0) / 2.0, dev.IGBT.r_ce)                       # lesson 1, question 5
+        self.assertAlmostEqual(0.030 * 1.6 * 20.0 ** 2, 19.2)                     # lesson 2, question 1
+        self.assertAlmostEqual((150.0 - 90.0) / 0.8, 75.0)                        # lesson 2, question 3
+        self.assertAlmostEqual(40e-9 / ((15.0 - 6.0) / 9.0) * 1e9, 40.0)          # lesson 3, question 2
+        self.assertAlmostEqual(100e-9 * 400.0 * 100e3, 4.0)                       # lesson 3, question 3
+        self.assertAlmostEqual(120e-9 * 20.0 * 40e3 * 1e3, 96.0)                  # lesson 4, question 1
+        self.assertAlmostEqual(30e-9 / 40e-9, 0.75)                               # lesson 4, question 4
+        self.assertAlmostEqual(30e-9 * 2e9, 60.0)                                 # lesson 4, question 5
+        self.assertAlmostEqual((50e-9 + 0.5e-3 * 200e-6) / 0.3 * 1e6, 0.5)        # lesson 5, question 2
+        self.assertAlmostEqual(5e-12 * 50e9, 0.25)                                # lesson 5, question 4
+        self.assertAlmostEqual(600.0 * 1e-6 * 20e3, 12.0)                         # lesson 6, question 2
+        self.assertAlmostEqual(150.0 / 25e-9 / 1e9, 6.0)                          # lesson 6, question 5
+        self.assertEqual(math.isfinite(quadrants_lab.analyse(current=60.0)["on_state"]["hot"]["igbt_drop"]["value"]), True)
+
+
+class EditionsInStep(unittest.TestCase):
+    def test_english_and_chinese_have_the_same_structure_and_numbers(self):
+        checks.editions_in_step(self, text, LESSONS, least_delimiters=10)
+
+    def test_figures_follow_the_language(self):
+        checks.figures_follow_the_language(self, text, LESSONS)
+
+
+class FigureTests(unittest.TestCase):
+    def test_committed_figures_are_what_the_script_draws(self):
+        checks.committed_figures_are_drawn_by(self, figures, "scripts/build_device_figures.py")
+
+    def test_every_figure_is_used_and_every_use_exists(self):
+        checks.every_figure_is_used(self, text, LESSONS, figures.OUT)
+
+    def test_figures_are_static_accessible_vector_images(self):
+        checks.figures_are_static_accessible_vector_images(self, figures.OUT)
+
+
+class Registration(unittest.TestCase):
+    def test_the_lessons_are_registered_in_the_picture_first_form(self):
+        lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
+        for slug in LESSONS:
+            for suffix, language in (("", "en"), ("-zh", "zh-CN")):
+                row = lessons[slug + suffix]
+                self.assertEqual((row["format"], row["language"], row["module"]), ("aipe-lesson-v3", language, MODULES[FOLDERS[slug]]))
+                self.assertTrue(row["labs"])
+                self.assertEqual(row["status"], "draft")
+                self.assertEqual(row["translations"], {"en": slug, "zh-CN": slug + "-zh"})
+            self.assertEqual(lessons[slug + "-zh"]["translation_status"], "machine-translation")
+            self.assertEqual(lessons[slug]["sources_verification"], "not-verified-online")
+
+    def test_every_lesson_says_what_kind_of_result_it_gives(self):
+        for slug in LESSONS:
+            self.assertIn("not measurements", text(slug), slug)
+            self.assertIn("**assumed**", text(slug), slug)
+            self.assertIn("不是测量值", text(slug, "zh-CN"), slug)
+            self.assertIn("**假设值**", text(slug, "zh-CN"), slug)
+
+
+if __name__ == "__main__":
+    unittest.main()

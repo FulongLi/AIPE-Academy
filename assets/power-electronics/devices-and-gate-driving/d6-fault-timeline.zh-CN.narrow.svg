@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 229.53" width="340" height="177.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">从故障到关断 0.53 μs，而器件能承受 3 μs</title>
+<desc id="figure-desc">0～3 μs 的时间条。消隐 0.30 μs、滤波 0.10 μs、驱动延迟 0.05 μs、软关断 0.08 μs，合计 0.53 μs；器件可承受短路 3 μs。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
+<text x="6" y="22.71" class="t">从故障到关断 0.53 μs，而器件能承受 3 μs</text>
+<text x="6" y="43.35" class="s secf">短路开始后的时间（微秒）</text>
+<g transform="translate(0 56.16)">
+<rect x="8" y="14" width="388.13" height="22" rx="3" class="neutral f"/>
+<rect x="8" y="14" width="38.81" height="22" rx="0" class="secf" style="stroke:none"/>
+<rect x="46.81" y="14" width="12.94" height="22" rx="0" class="s1f" style="stroke:none"/>
+<rect x="59.75" y="14" width="6.47" height="22" rx="0" class="s3f" style="stroke:none"/>
+<rect x="66.22" y="14" width="10.16" height="22" rx="0" class="s2f" style="stroke:none"/>
+<text x="388.36" y="29.98" class="s secf" text-anchor="end">短路耐受时间</text>
+<text x="8" y="65.79" class="s secf num" text-anchor="middle">0</text>
+<text x="76.38" y="65.79" class="s secf num" text-anchor="middle">0.53</text>
+<text x="137.38" y="65.79" class="s secf num" text-anchor="middle">1</text>
+<text x="266.75" y="65.79" class="s secf num" text-anchor="middle">2</text>
+<text x="396.13" y="65.79" class="s secf num" text-anchor="middle">3 μs</text>
+</g>
+<g transform="translate(0 134.93)">
+<rect x="6" y="23.92" width="12.81" height="12.81" rx="2.59" class="secf f"/>
+<text x="26.58" y="34.88" class="s">消隐 0.30 μs</text>
+<rect x="132.82" y="23.92" width="12.81" height="12.81" rx="2.59" class="s1f f"/>
+<text x="153.4" y="34.88" class="s">滤波 0.10 μs</text>
+<rect x="259.64" y="23.92" width="12.81" height="12.81" rx="2.59" class="s3f f"/>
+<text x="280.22" y="34.88" class="s">驱动延迟 0.05 μs</text>
+<rect x="6" y="45.98" width="12.81" height="12.81" rx="2.59" class="s2f f"/>
+<text x="26.58" y="56.94" class="s">软关断 0.08 μs</text>
+<text x="6" y="83.28" class="s secf">检测各环节的时间和耐受时间均为假设值。</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 271.91" width="720" height="444.94" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两次补充之间，电容要付出栅极电荷并给驱动器供电</title>
+<desc id="figure-desc">三个开关周期内的自举电压。上管每次开通时电压下跳 0.10 V（栅极电荷除以电容），随后因驱动器的静态电流而缓慢下降，下管导通时在 10 μs 内恢复。电压始终保持在 17.2 V 以下不到四分之一伏的范围内。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">两次补充之间，电容要付出栅极电荷并给驱动器供电</text>
+<text x="6" y="22.55" class="s secf">三个开关周期内的自举电压（伏），电容 0.68 μF，上管在 90% 的周期内导通</text>
+<g transform="translate(0 27.99)">
+<line x1="60" y1="171.56" x2="392" y2="171.56" class="grid thin"/>
+<text x="56.33" y="174.12" class="s secf num" text-anchor="end">16.9</text>
+<line x1="60" y1="130.67" x2="392" y2="130.67" class="grid thin"/>
+<text x="56.33" y="133.23" class="s secf num" text-anchor="end">17.0</text>
+<line x1="60" y1="89.78" x2="392" y2="89.78" class="grid thin"/>
+<text x="56.33" y="92.34" class="s secf num" text-anchor="end">17.1</text>
+<line x1="60" y1="48.89" x2="392" y2="48.89" class="grid thin"/>
+<text x="56.33" y="51.46" class="s secf num" text-anchor="end">17.2 V</text>
+<rect x="159.32" y="8" width="11.34" height="184" class="accent" style="stroke:none"/>
+<rect x="269.99" y="8" width="11.34" height="184" class="accent" style="stroke:none"/>
+<rect x="380.66" y="8" width="11.34" height="184" class="accent" style="stroke:none"/>
+<polyline points="60,48.89 60,89.8 159.32,143.5 159.89,130.32 160.46,118.98 161.02,109.21 161.59,100.81 162.16,93.58 162.73,87.35 163.29,82 163.86,77.38 164.43,73.42 164.99,70 165.56,67.06 166.13,64.53 166.7,62.35 167.26,60.47 167.83,58.86 168.4,57.47 168.97,56.28 169.53,55.25 170.1,54.36 170.67,53.6 170.67,53.6 170.67,94.51 269.99,148.21 270.56,135.03 271.12,123.69 271.69,113.92 272.26,105.52 272.83,98.29 273.39,92.06 273.96,86.71 274.53,82.09 275.09,78.13 275.66,74.71 276.23,71.77 276.8,69.24 277.36,67.06 277.93,65.18 278.5,63.57 279.06,62.18 279.63,60.99 280.2,59.96 280.77,59.07 281.33,58.31 281.33,58.31 281.33,99.22 380.66,152.92 381.22,139.74 381.79,128.4 382.36,118.63 382.92,110.23 383.49,103 384.06,96.77 384.63,91.42 385.19,86.81 385.76,82.84 386.33,79.42 386.9,76.48 387.46,73.95 388.03,71.77 388.6,69.89 389.16,68.28 389.73,66.89 390.3,65.7 390.87,64.67 391.43,63.78 392,63.02" class="s1 thick"/>
+<text x="60" y="201.17" class="s secf num" text-anchor="middle">0</text>
+<text x="170.67" y="201.17" class="s secf num" text-anchor="middle">100</text>
+<text x="281.33" y="201.17" class="s secf num" text-anchor="middle">199</text>
+<text x="392" y="201.17" class="s secf num" text-anchor="middle">299 μs</text>
+</g>
+<g transform="translate(0 235.61)">
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="16.27" y="17.23" class="s">下管导通：补充电荷</text>
+<text x="6" y="30.8" class="s secf">驱动电源 18 V、二极管压降 0.8 V、静态电流 1 mA，均为假设值。</text>
+</g>
+</svg>

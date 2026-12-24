@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 394.28" width="340" height="304.67" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In a short circuit the device itself limits the current, at the full voltage</title>
+<desc id="figure-desc">The current of the device against its voltage on a logarithmic voltage axis. Up to about 7 V the current follows the on-resistance; above that it is limited to 185 A. The normal operating point is at 0.9 V and 22.7 A. In a short circuit the device carries 185 A at 800 V, which is 148 kW. A detection threshold of 9 V lies between the two.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
+<text x="6" y="22.71" class="t">In a short circuit the device itself limits</text>
+<text x="6" y="45.42" class="t">the current, at the full voltage</text>
+<text x="6" y="66.06" class="s secf">Drain current in amperes against drain voltage</text>
+<text x="6" y="86.71" class="s secf">(logarithmic) with the gate at 18 V</text>
+<g transform="translate(0 99.52)">
+<line x1="54" y1="155.35" x2="390" y2="155.35" class="grid thin"/>
+<text x="46.24" y="160.33" class="s secf num" text-anchor="end">50</text>
+<line x1="54" y1="110.7" x2="390" y2="110.7" class="grid thin"/>
+<text x="46.24" y="115.68" class="s secf num" text-anchor="end">100</text>
+<line x1="54" y1="66.05" x2="390" y2="66.05" class="grid thin"/>
+<text x="46.24" y="71.03" class="s secf num" text-anchor="end">150</text>
+<line x1="54" y1="21.4" x2="390" y2="21.4" class="grid thin"/>
+<text x="46.24" y="26.38" class="s secf num" text-anchor="end">200 A</text>
+<line x1="54" y1="200" x2="390" y2="200" class="zero thin"/>
+<polyline points="54,197.77 55.68,197.66 57.36,197.55 59.04,197.44 60.72,197.32 62.4,197.19 64.08,197.06 65.76,196.92 67.44,196.77 69.12,196.62 70.8,196.46 72.48,196.29 74.16,196.12 75.84,195.94 77.52,195.75 79.2,195.55 80.88,195.34 82.56,195.12 84.24,194.89 85.92,194.64 87.6,194.39 89.28,194.13 90.96,193.85 92.64,193.56 94.32,193.26 96,192.94 97.68,192.61 99.36,192.26 101.04,191.89 102.72,191.51 104.4,191.11 106.08,190.69 107.76,190.25 109.44,189.8 111.12,189.31 112.8,188.81 114.48,188.28 116.16,187.73 117.84,187.15 119.52,186.55 121.2,185.91 122.88,185.25 124.56,184.55 126.24,183.83 127.92,183.06 129.6,182.27 131.28,181.43 132.96,180.56 134.64,179.64 136.32,178.68 138,177.67 139.68,176.62 141.36,175.52 143.04,174.37 144.72,173.16 146.4,171.89 148.08,170.57 149.76,169.18 151.44,167.73 153.12,166.21 154.8,164.62 156.48,162.95 158.16,161.2 159.84,159.37 161.52,157.46 163.2,155.45 164.88,153.36 166.56,151.16 168.24,148.86 169.92,146.44 171.6,143.92 173.28,141.28 174.96,138.51 176.64,135.61 178.32,132.58 180,129.4 181.68,126.07 183.36,122.59 185.04,118.94 186.72,115.12 188.4,111.12 190.08,106.93 191.76,102.55 193.44,97.95 195.12,93.14 196.8,88.11 198.48,82.83 200.16,77.31 201.84,71.53 203.52,65.48 205.2,59.14 206.88,52.5 208.56,45.54 210.24,38.27 211.92,34.94 213.6,34.94 215.28,34.94 216.96,34.94 218.64,34.94 220.32,34.94 222,34.94 223.68,34.94 225.36,34.94 227.04,34.94 228.72,34.94 230.4,34.94 232.08,34.94 233.76,34.94 235.44,34.94 237.12,34.94 238.8,34.94 240.48,34.94 242.16,34.94 243.84,34.94 245.52,34.94 247.2,34.94 248.88,34.94 250.56,34.94 252.24,34.94 253.92,34.94 255.6,34.94 257.28,34.94 258.96,34.94 260.64,34.94 262.32,34.94 264,34.94 265.68,34.94 267.36,34.94 269.04,34.94 270.72,34.94 272.4,34.94 274.08,34.94 275.76,34.94 277.44,34.94 279.12,34.94 280.8,34.94 282.48,34.94 284.16,34.94 285.84,34.94 287.52,34.94 289.2,34.94 290.88,34.94 292.56,34.94 294.24,34.94 295.92,34.94 297.6,34.94 299.28,34.94 300.96,34.94 302.64,34.94 304.32,34.94 306,34.94 307.68,34.94 309.36,34.94 311.04,34.94 312.72,34.94 314.4,34.94 316.08,34.94 317.76,34.94 319.44,34.94 321.12,34.94 322.8,34.94 324.48,34.94 326.16,34.94 327.84,34.94 329.52,34.94 331.2,34.94 332.88,34.94 334.56,34.94 336.24,34.94 337.92,34.94 339.6,34.94 341.28,34.94 342.96,34.94 344.64,34.94 346.32,34.94 348,34.94 349.68,34.94 351.36,34.94 353.04,34.94 354.72,34.94 356.4,34.94 358.08,34.94 359.76,34.94 361.44,34.94 363.12,34.94 364.8,34.94 366.48,34.94 368.16,34.94 369.84,34.94 371.52,34.94 373.2,34.94 374.88,34.94 376.56,34.94 378.24,34.94 379.92,34.94 381.6,34.94 383.28,34.94 384.96,34.94 386.64,34.94 388.32,34.94 390,34.94" class="s1 thick"/>
+<line x1="218.16" y1="8" x2="218.16" y2="200" class="sec dash"/>
+<text x="210.39" y="23.66" class="s secf" text-anchor="end">detection 9 V</text>
+<circle cx="134.45" cy="179.75" r="5.18" class="inkf" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="146.09" y="195.4" class="s" text-anchor="start">normal</text>
+<circle cx="381.86" cy="34.94" r="5.18" class="s2f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="376.68" y="57.72" class="s" text-anchor="end">short circuit: 148 kW</text>
+<text x="54" y="217.79" class="s secf num" text-anchor="middle">0.1 V</text>
+<text x="138" y="217.79" class="s secf num" text-anchor="middle">1 V</text>
+<text x="222" y="217.79" class="s secf num" text-anchor="middle">10 V</text>
+<text x="306" y="217.79" class="s secf num" text-anchor="middle">100 V</text>
+<text x="390" y="217.79" class="s secf num" text-anchor="middle">1 kV</text>
+</g>
+<g transform="translate(0 330.29)">
+<text x="6" y="32.03" class="s secf">Representative device with assumed figures; model</text>
+<text x="6" y="52.67" class="s secf">result.</text>
+</g>
+</svg>

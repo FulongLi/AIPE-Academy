@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 420.04" width="340" height="324.57" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">More gate resistance, slower edges: 20 V/ns needs about 17 Ω</title>
+<desc id="figure-desc">The slope of the drain voltage against external gate resistance from 2 to 47 ohms, for turn-on and turn-off. Both fall from about 60 volts per nanosecond at 2 ohms to about 8 at 47 ohms. A slope of 20 volts per nanosecond is met with 17.3 ohms at turn-on and 17.7 ohms at turn-off.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
+<text x="6" y="22.71" class="t">More gate resistance, slower edges: 20 V/ns</text>
+<text x="6" y="45.42" class="t">needs about 17 Ω</text>
+<text x="6" y="66.06" class="s secf">Voltage slope in volts per nanosecond against</text>
+<text x="6" y="86.71" class="s secf">external gate resistance (logarithmic)</text>
+<g transform="translate(0 99.52)">
+<line x1="40" y1="140.42" x2="390" y2="140.42" class="grid thin"/>
+<text x="32.24" y="145.41" class="s secf num" text-anchor="end">20</text>
+<line x1="40" y1="82.85" x2="390" y2="82.85" class="grid thin"/>
+<text x="32.24" y="87.83" class="s secf num" text-anchor="end">40</text>
+<line x1="40" y1="25.27" x2="390" y2="25.27" class="grid thin"/>
+<text x="32.24" y="30.26" class="s secf num" text-anchor="end">60</text>
+<line x1="40" y1="198" x2="390" y2="198" class="zero thin"/>
+<line x1="40" y1="140.42" x2="390" y2="140.42" class="sec dash"/>
+<text x="45.18" y="134.02" class="s secf" text-anchor="start">wanted: 20 V/ns</text>
+<polyline points="56.36,34.31 148.6,101.35 218.38,114.29 288.16,147.36 338.58,166.18 374.18,175.4" class="s1 thick"/>
+<polyline points="56.36,22.41 148.6,67.82 218.38,110.54 288.16,145.74 338.58,163.63 374.18,172.86" class="s2 thick"/>
+<circle cx="273.28" cy="140.42" r="5.18" class="s1f" style="stroke:#ffffff;stroke-width:2.59"/>
+<circle cx="275.78" cy="140.42" r="5.18" class="s2f" style="stroke:#ffffff;stroke-width:2.59"/>
+<text x="56.36" y="215.79" class="s secf num" text-anchor="middle">2</text>
+<text x="148.6" y="215.79" class="s secf num" text-anchor="middle">5</text>
+<text x="218.38" y="215.79" class="s secf num" text-anchor="middle">10</text>
+<text x="288.16" y="215.79" class="s secf num" text-anchor="middle">20</text>
+<text x="374.18" y="215.79" class="s secf num" text-anchor="middle">47 Ω</text>
+</g>
+<g transform="translate(0 328.29)">
+<line x1="6" y1="28.9" x2="34.47" y2="28.9" class="s1 thick"/>
+<text x="42.24" y="33.45" class="s">turn-on</text>
+<line x1="112.04" y1="28.9" x2="140.51" y2="28.9" class="s2 thick"/>
+<text x="148.27" y="33.45" class="s">turn-off</text>
+<text x="6" y="59.79" class="s secf">Representative device with assumed figures; model</text>
+<text x="6" y="80.43" class="s secf">result.</text>
+</g>
+</svg>
