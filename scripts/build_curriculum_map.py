@@ -141,7 +141,7 @@ def build(root: Path = ROOT) -> dict:
             "learning_objectives": [entry["learning_objective"]], "prerequisites": entry["prerequisites"],
             "covers": entry.get("covers", []),
         }
-        for key in ("url", "translations", "estimated_time", "note"):
+        for key in ("url", "source_path", "objective_basis", "translations", "estimated_time", "note"):
             if key in entry:
                 record[key] = entry[key]
         return record
@@ -210,19 +210,24 @@ def render_markdown(payload: dict) -> str:
         for number, module in enumerate(subject["modules"], 1):
             requires = ", ".join(f"`{r}`" for r in module["requires"]) or "none"
             out += ["", f"### {subject['order']}.{number} {module['title']['en']} (`{module['id']}`)", "", f"Requires: {requires}.", ""]
-            if not module["lessons"]:
-                out.append("No lesson placed yet.")
-                continue
-            out += ["| # | Lesson | Kind | Availability | After this you can | Needs |", "| --- | --- | --- | --- | --- | --- |"]
-            for index, lesson in enumerate(module["lessons"], 1):
+            ready = [l for l in module["lessons"] if l["availability"] in ("available", "draft")]
+            external = [l for l in module["lessons"] if l["availability"] == "external"]
+            planned = [l for l in module["lessons"] if l["availability"] == "planned"]
+            others = [l for l in module["lessons"] if l["availability"] != "planned"]
+            written = len({min([l["slug"], *l.get("translations", {}).values()]) for l in ready})  # a lesson and its translation count once
+            out += [f"**{written} of {written + len(planned)} lessons written** · {len(external)} website articles · {len(planned)} planned", ""]
+            if others:
+                out += ["| Lesson | Kind | Availability | After this you can | Needs |", "| --- | --- | --- | --- | --- |"]
+            for lesson in others:
                 title = lesson["title"].replace("|", "\\|")
-                if lesson["availability"] == "external":
-                    title = f"[{title}]({lesson['url']})"
-                elif lesson["availability"] != "planned":
-                    title = f"{title} (`{lesson['url']}`, {lesson['language']})"
+                title = f"[{title}]({lesson['url']})" if lesson["availability"] == "external" else f"{title} (`{lesson['url']}`, {lesson['language']})"
                 objective = lesson["learning_objectives"][0].replace("|", "\\|")
                 needs = ", ".join(f"`{p}`" for p in lesson["prerequisites"]) or "-"
-                out.append(f"| {index} | {title} | {lesson['kind']} | {lesson['availability']} | {objective} | {needs} |")
+                out.append(f"| {title} | {lesson['kind']} | {lesson['availability']} | {objective} | {needs} |")
+            if planned:
+                out += ["", f"<details><summary>Planned, not written: {len(planned)}</summary>", ""]
+                out += [f"- {lesson['title']}: {lesson['learning_objectives'][0]}" for lesson in planned]
+                out += ["", "</details>"]
     return "\n".join(out) + "\n"
 
 

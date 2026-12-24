@@ -68,6 +68,8 @@ session then has to decide and do the following; none of it is done here:
   the sync. It is the data for showing the 34 articles and the planned lessons
   inside the learning paths; `generated/lessons.json` deliberately still lists
   only lessons whose source is in this repository.
+- **Showing the map.** Each article record carries its address, its source path in the website repository and the same for its Chinese twin. When the map is rendered, show what exists first: a state line per module (as in `generated/curriculum-map.md`: "N of M lessons written") and the planned lessons folded or in secondary ink.
+- **Figures.** They are self-contained SVG files referenced as Markdown images, so the shared `assets/figures.css` cannot style them and one file serves wide and narrow screens. Emitting a wide and a narrow variant, or HTML block diagrams, needs the sync to accept `<picture>` or inline markup in lesson sources; that is an open decision.
 - The lessons are `draft` and their Chinese editions `machine-translation`
   until the owner has read them.
 

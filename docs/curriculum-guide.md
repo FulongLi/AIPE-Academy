@@ -31,7 +31,7 @@ Conventions:
 
 - British English; 2,000–3,500 words of prose plus equations and code.
 - Mathematics in kramdown/MathJax form: `$$ … $$` for display and inline.
-- No images, Liquid tags or mermaid inside lessons (the website renders them
+- In this standard format (not a rule of the repository; see 2a): no images, Liquid tags or mermaid inside lessons (the website renders them
   with kramdown); text diagrams go in fenced code blocks.
 - Relative repository links: labs as `../../../labs/<domain>/<file>.py`,
   other lessons by repository path. The website rewrites lesson links to site
@@ -84,8 +84,10 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
   and committed with it: original drawings only, nothing traced or redrawn from
   a book, paper, datasheet or website, no generated artwork, no maker logos.
   Lay them out 440 units wide with text of 11.5 units or more so that they
-  stay readable on a phone, give them their own card background and colours for
-  light and dark, a `<title>` and a `<desc>`, and no script or external file.
+  stay readable on a phone, give them their own card background and the colours
+  of the AIPE figure style (light only; phase a blue, b orange, c green in every
+  figure; text never in a series colour), a `<title>` and a `<desc>`, and no
+  script or external file.
 - Where an AIPE tool does the calculation, the lab compares itself with that
   tool installed from its release tag (`requirements-labs.txt`) and reports the
   differences; without the tool or without ngspice it says which part it

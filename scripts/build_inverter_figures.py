@@ -886,7 +886,7 @@ def fig_loop_block_diagram() -> Figure:
     fig.line(396, y + 60, 46, y + 60)
     fig.arrow(46, y + 60, 46, y + 8)
     fig.text(220, y + 78, T("sampled once per switching period", "每个开关周期采样一次"), "mutef s", "middle")
-    fig.text(14, 222, T("feed-forward (green): source voltage and coupling, so the PI", "前馈（绿色）：电源电压与耦合项，"), "mutef s")
+    fig.text(14, 222, T("feed-forward from above: source voltage and coupling, so the PI", "上方的前馈：电源电压与耦合项，"), "mutef s")
     fig.text(14, 238, T("only has to handle the error; q axis alike, with +\u03c9L", "PI 只需处理误差；q 轴相同，耦合项为 +\u03c9L") + sym("i", "d"), "mutef s", raw=True)
     return fig
 

@@ -1,7 +1,8 @@
 """Small SVG drawing helpers for the lesson figures (standard library only).
 
 Every figure is a self-contained vector image: its own card background, no script, no external
-font or file, colours for light and dark set by a style block inside the image, a <title> and a
+font or file, the colours of the AIPE figure style (light only; series colours in fixed order:
+blue, orange, green, violet; text never in a series colour) in a style block inside the image, a <title> and a
 <desc> for readers who cannot see it. Figures are laid out on a canvas 440 units wide with text of
 11.5 units or more and shown 600 px wide, so that labels match the body text on a wide screen and
 stay readable when the page scales the image down to a phone.
@@ -12,33 +13,23 @@ from xml.sax.saxutils import escape
 
 WIDTH = 440          # drawing units: the viewBox every figure is laid out in
 DISPLAY_WIDTH = 600  # intrinsic width in CSS pixels on a wide screen; pages scale it down on a phone
-FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
+FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
 STYLE = """
-.bg{fill:#ffffff;stroke:#d0d7de}
-.ink{stroke:#1f2328}.inkf{fill:#1f2328}
-.mute{stroke:#6e7781}.mutef{fill:#6e7781}
-.grid{stroke:#d8dee4}
-.a{stroke:#c2410c}.af{fill:#c2410c}
-.b{stroke:#0f766e}.bf{fill:#0f766e}
-.c{stroke:#6d28d9}.cf{fill:#6d28d9}
-.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
-.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
+.bg{fill:#ffffff;stroke:rgba(36,28,16,.09)}
+.ink{stroke:#241c10}.inkf{fill:#241c10}
+.mute{stroke:#6b6355}.mutef{fill:#6b6355}
+.grid{stroke:rgba(36,28,16,.09)}
+.a{stroke:#1f6f9c}.af{fill:#1f6f9c}
+.b{stroke:#c8641e}.bf{fill:#c8641e}
+.c{stroke:#2e9463}.cf{fill:#2e9463}
+.hl{stroke:#8a5fb5}.hlf{fill:#8a5fb5}
+.soft{fill:#faf8f3}.softa{fill:rgba(31,111,156,.10)}.softb{fill:rgba(200,100,30,.10)}.softh{fill:#fdf3cd}
 text{font-family:FONT;font-size:12.5px;stroke:none}
+text.af,text.bf,text.cf,text.hlf{fill:#241c10}
 .t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
 line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .o2{stroke-width:1.2}
-.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
-@media (prefers-color-scheme: dark){
-.bg{fill:#161b22;stroke:#3d444d}
-.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
-.mute{stroke:#9198a1}.mutef{fill:#9198a1}
-.grid{stroke:#30363d}
-.a{stroke:#fb923c}.af{fill:#fb923c}
-.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
-.c{stroke:#a78bfa}.cf{fill:#a78bfa}
-.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
-.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
-}
+.thin{stroke-width:1}.thick{stroke-width:2}.dash{stroke-dasharray:6 4}.dot{stroke-dasharray:1.5 3.5}
 """.replace("FONT", FONT)
 
 
@@ -107,7 +98,7 @@ class Figure:
             f'aria-labelledby="figure-title figure-desc">\n'
             f'<title id="figure-title">{escape(self.title)}</title>\n<desc id="figure-desc">{escape(self.desc)}</desc>\n'
             f'<style>{STYLE}</style>\n'
-            f'<rect x="0.5" y="0.5" width="{n(self.width - 1)}" height="{n(self.height - 1)}" rx="8" class="bg"/>\n'
+            f'<rect x="0.5" y="0.5" width="{n(self.width - 1)}" height="{n(self.height - 1)}" rx="14" class="bg"/>\n'
             + "\n".join(self.items) + "\n</svg>\n"
         )
 

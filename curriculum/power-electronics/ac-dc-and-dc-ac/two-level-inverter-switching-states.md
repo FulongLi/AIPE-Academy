@@ -126,7 +126,7 @@ The script prints the state table and the six-step figures above as JSON and nee
 
 ## Where AIPE uses this
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) models this bridge as its three-phase inverter unit: the same switch states $$s \in \{0, 1\}$$ and the same expression for the phase voltage drive its switched model and its generated ngspice circuit. The next lessons use that package to check their numbers.
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) models this bridge as its three-phase inverter unit: the same switch states $$s \in \{0, 1\}$$ and the same expression for the phase voltage drive its switched model and its generated ngspice circuit. The next lessons use that package to check their numbers. It implements sine-triangle PWM only: the injection and space-vector modulation of lesson 3 are not in the AIPE tool today.
 
 ## Sources
 

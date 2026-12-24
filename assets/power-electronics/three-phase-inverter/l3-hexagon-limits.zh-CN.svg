@@ -2,33 +2,23 @@
 <title id="figure-title">电压矢量能到多远</title>
 <desc id="figure-desc">六个有效矢量构成的六边形和两个圆。内圆半径为母线电压的一半（400 V），是 SPWM 的极限；与六边形各边相切的外圆半径 462 V，是零序注入或空间矢量调制的极限。10 kW 工作点的参考矢量长 335 V，在两个圆之内。</desc>
 <style>
-.bg{fill:#ffffff;stroke:#d0d7de}
-.ink{stroke:#1f2328}.inkf{fill:#1f2328}
-.mute{stroke:#6e7781}.mutef{fill:#6e7781}
-.grid{stroke:#d8dee4}
-.a{stroke:#c2410c}.af{fill:#c2410c}
-.b{stroke:#0f766e}.bf{fill:#0f766e}
-.c{stroke:#6d28d9}.cf{fill:#6d28d9}
-.hl{stroke:#1d4ed8}.hlf{fill:#1d4ed8}
-.soft{fill:#eaeef2}.softa{fill:#fde8d8}.softb{fill:#d5f0ec}.softh{fill:#dbe7ff}
-text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+.bg{fill:#ffffff;stroke:rgba(36,28,16,.09)}
+.ink{stroke:#241c10}.inkf{fill:#241c10}
+.mute{stroke:#6b6355}.mutef{fill:#6b6355}
+.grid{stroke:rgba(36,28,16,.09)}
+.a{stroke:#1f6f9c}.af{fill:#1f6f9c}
+.b{stroke:#c8641e}.bf{fill:#c8641e}
+.c{stroke:#2e9463}.cf{fill:#2e9463}
+.hl{stroke:#8a5fb5}.hlf{fill:#8a5fb5}
+.soft{fill:#faf8f3}.softa{fill:rgba(31,111,156,.10)}.softb{fill:rgba(200,100,30,.10)}.softh{fill:#fdf3cd}
+text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
+text.af,text.bf,text.cf,text.hlf{fill:#241c10}
 .t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
 line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .o2{stroke-width:1.2}
-.thin{stroke-width:1}.thick{stroke-width:2.2}.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:1.5 3.5}
-@media (prefers-color-scheme: dark){
-.bg{fill:#161b22;stroke:#3d444d}
-.ink{stroke:#e6edf3}.inkf{fill:#e6edf3}
-.mute{stroke:#9198a1}.mutef{fill:#9198a1}
-.grid{stroke:#30363d}
-.a{stroke:#fb923c}.af{fill:#fb923c}
-.b{stroke:#2dd4bf}.bf{fill:#2dd4bf}
-.c{stroke:#a78bfa}.cf{fill:#a78bfa}
-.hl{stroke:#79b8ff}.hlf{fill:#79b8ff}
-.soft{fill:#262c36}.softa{fill:#4a2a16}.softb{fill:#123b37}.softh{fill:#1b2f55}
-}
+.thin{stroke-width:1}.thick{stroke-width:2}.dash{stroke-dasharray:6 4}.dot{stroke-dasharray:1.5 3.5}
 </style>
-<rect x="0.5" y="0.5" width="439" height="331" rx="8" class="bg"/>
+<rect x="0.5" y="0.5" width="439" height="331" rx="14" class="bg"/>
 <text x="14" y="22" class="inkf t" text-anchor="start">电压矢量的可达范围</text>
 <line x1="92" y1="160" x2="348" y2="160" class="grid thin"/>
 <line x1="220" y1="276" x2="220" y2="44" class="grid thin"/>

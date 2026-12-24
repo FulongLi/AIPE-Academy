@@ -216,7 +216,8 @@ class FigureTests(unittest.TestCase):
             self.assertEqual(root.getAttribute("width"), "600", path.name)
             self.assertTrue(document.getElementsByTagName("title")[0].firstChild.data.strip(), path.name)
             self.assertGreater(len(document.getElementsByTagName("desc")[0].firstChild.data), 30 if ".zh-CN" in path.name else 60, path.name)
-            self.assertIn("prefers-color-scheme: dark", content, path.name)
+            self.assertIn("#1f6f9c", content, path.name)  # the shared AIPE figure palette, light only
+            self.assertNotIn("prefers-color-scheme", content, path.name)
             # What the website refuses in an imported image, and anything fetched from elsewhere.
             self.assertIsNone(re.search(r"<\s*(?:script|foreignObject|image|use)\b|\bon\w+\s*=|(?:href|src)\s*=", content, re.I), path.name)
             self.assertNotIn("{{", content, path.name)

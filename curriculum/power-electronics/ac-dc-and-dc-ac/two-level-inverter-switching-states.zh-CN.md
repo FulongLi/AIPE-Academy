@@ -126,7 +126,7 @@ python labs/power-electronics/inverter_switching_states.py --v-dc 600
 
 ## AIPE 中的应用
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) 的三相逆变器单元建模的就是这个逆变桥：同样的开关状态 $$s \in \{0, 1\}$$、同样的相电压表达式，驱动着它的开关模型和它生成的 ngspice 电路。后面几课会用这个软件包来核对数值。
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) 的三相逆变器单元建模的就是这个逆变桥：同样的开关状态 $$s \in \{0, 1\}$$、同样的相电压表达式，驱动着它的开关模型和它生成的 ngspice 电路。后面几课会用这个软件包来核对数值。它只实现了 SPWM：第 3 课的零序注入和空间矢量调制，目前不在 AIPE 工具之内。
 
 ## 参考资料
 

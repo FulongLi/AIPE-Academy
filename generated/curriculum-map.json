@@ -59,13 +59,16 @@
                 "Give an AI coding agent the AIPE index so that it designs converters with real component data instead of guessed values."
               ],
               "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "orientation"
               ],
               "slug": "one-link-for-your-ai-agent",
+              "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
               "title": "One link to bring power electronics into your AI agent",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-07-16-one-link-for-your-ai-agent.md",
                   "title": "用一条链接把电力电子资源接入你的 AI Agent",
                   "url": "https://aipel.co.uk/zh/resources/blog/one-link-for-your-ai-agent/"
                 }
@@ -847,13 +850,16 @@
                 "Follow a buck converter from the first switching cycle through modelling, loop design and simulation to a prototype."
               ],
               "note": "The same tutorial is mirrored in this repository as the catalogue record 'buck-converter'; this entry records its address on the website.",
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "buck-converter-fundamentals"
               ],
               "slug": "buck-converter-from-zero-to-everything",
+              "source_path": "_posts/2026-09-11-buck-converter-from-zero-to-everything.md",
               "title": "Buck Converter: From Zero to Everything",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-11-buck-converter-from-zero-to-everything.md",
                   "title": "Buck 降压变换器：从零开始的完整指南",
                   "url": "https://aipel.co.uk/zh/resources/blog/buck-converter-from-zero-to-everything/"
                 }
@@ -900,13 +906,16 @@
               "learning_objectives": [
                 "Design a boost converter from requirement to component values and explain why its control is harder than the buck's."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "buck-converter-fundamentals"
               ],
               "slug": "boost-converter-from-zero-to-everything",
+              "source_path": "_posts/2026-09-10-boost-converter-from-zero-to-everything.md",
               "title": "Boost Converter: From Zero to Everything",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-boost-converter-from-zero-to-everything.md",
                   "title": "Boost 升压变换器：从零开始的完整指南",
                   "url": "https://aipel.co.uk/zh/resources/blog/boost-converter-from-zero-to-everything/"
                 }
@@ -922,13 +931,16 @@
               "learning_objectives": [
                 "Compare the inverting and four-switch buck-boost converters and quantify the device stress paid for stepping both ways."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "boost-converter-from-zero-to-everything"
               ],
               "slug": "buck-boost-converter-from-zero-to-everything",
+              "source_path": "_posts/2026-09-11-buck-boost-converter-from-zero-to-everything.md",
               "title": "Buck–Boost Converter: From Zero to Everything",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-11-buck-boost-converter-from-zero-to-everything.md",
                   "title": "Buck–Boost 变换器：从零开始的完整指南",
                   "url": "https://aipel.co.uk/zh/resources/blog/buck-boost-converter-from-zero-to-everything/"
                 }
@@ -944,13 +956,16 @@
               "learning_objectives": [
                 "Choose between Cuk, SEPIC and Zeta converters from their port-current waveforms and capacitive energy transfer."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "buck-boost-converter-from-zero-to-everything"
               ],
               "slug": "cuk-sepic-zeta-converters",
+              "source_path": "_posts/2026-09-11-cuk-sepic-zeta-converters.md",
               "title": "Ćuk, SEPIC and Zeta: The Fourth-Order Family",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-11-cuk-sepic-zeta-converters.md",
                   "title": "Ćuk、SEPIC 与 Zeta：四阶升降压拓扑家族",
                   "url": "https://aipel.co.uk/zh/resources/blog/cuk-sepic-zeta-converters/"
                 }
@@ -1569,13 +1584,16 @@
               "learning_objectives": [
                 "Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL."
               ],
+              "objective_basis": "full-read",
               "prerequisites": [
                 "dq-frame-and-current-loop"
               ],
               "slug": "three-phase-dq-modelling",
+              "source_path": "_posts/2026-09-10-three-phase-dq-modelling.md",
               "title": "Three-Phase dq Modelling: Coordinates, Power and Synchronisation",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-three-phase-dq-modelling.md",
                   "title": "三相 dq 建模：坐标、功率与同步",
                   "url": "https://aipel.co.uk/zh/resources/blog/three-phase-dq-modelling/"
                 }
@@ -1593,13 +1611,16 @@
               "learning_objectives": [
                 "Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops."
               ],
+              "objective_basis": "partial-read",
               "prerequisites": [
                 "three-phase-dq-modelling"
               ],
               "slug": "sst-dc-ac-output-stage",
+              "source_path": "_posts/2026-09-10-sst-dc-ac-output-stage.md",
               "title": "The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-sst-dc-ac-output-stage.md",
                   "title": "固态变压器的 DC–AC 输出级：从电压合成到闭环控制",
                   "url": "https://aipel.co.uk/zh/resources/blog/sst-dc-ac-output-stage/"
                 }
@@ -1693,13 +1714,16 @@
               "learning_objectives": [
                 "Derive a boost converter's averaged equations, operating point, transfer functions and right-half-plane zero from first principles."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "boost-converter-from-zero-to-everything"
               ],
               "slug": "small-signal-modelling-boost-converter",
+              "source_path": "_posts/2026-09-10-small-signal-modelling-boost-converter.md",
               "title": "Small-Signal Modelling from First Principles: A Boost Converter Walkthrough",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-small-signal-modelling-boost-converter.md",
                   "title": "从第一性原理建立小信号模型：Boost 变换器推导",
                   "url": "https://aipel.co.uk/zh/resources/blog/small-signal-modelling-boost-converter/"
                 }
@@ -1808,13 +1832,16 @@
               "learning_objectives": [
                 "Size a flyback's coupled inductor and clamp and choose between CCM and DCM operation."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "buck-boost-converter-from-zero-to-everything"
               ],
               "slug": "flyback-converter-from-zero-to-everything",
+              "source_path": "_posts/2026-09-11-flyback-converter-from-zero-to-everything.md",
               "title": "Flyback Converter: From Zero to Everything",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-11-flyback-converter-from-zero-to-everything.md",
                   "title": "反激变换器：从零开始的完整指南",
                   "url": "https://aipel.co.uk/zh/resources/blog/flyback-converter-from-zero-to-everything/"
                 }
@@ -1830,13 +1857,16 @@
               "learning_objectives": [
                 "Explain transformer reset in a forward converter and where its duty-cycle limit comes from."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "flyback-converter-from-zero-to-everything"
               ],
               "slug": "forward-converter-from-zero-to-everything",
+              "source_path": "_posts/2026-09-11-forward-converter-from-zero-to-everything.md",
               "title": "Forward Converter: From Zero to Everything",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-11-forward-converter-from-zero-to-everything.md",
                   "title": "正激变换器：从零开始的完整指南",
                   "url": "https://aipel.co.uk/zh/resources/blog/forward-converter-from-zero-to-everything/"
                 }
@@ -1852,13 +1882,16 @@
               "learning_objectives": [
                 "Compare push-pull, half-bridge and full-bridge converters by switch stress and core use, and explain flux walking."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "forward-converter-from-zero-to-everything"
               ],
               "slug": "push-pull-half-bridge-full-bridge",
+              "source_path": "_posts/2026-09-11-push-pull-half-bridge-full-bridge.md",
               "title": "Push–Pull, Half-Bridge and Full-Bridge Converters",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-11-push-pull-half-bridge-full-bridge.md",
                   "title": "推挽、半桥与全桥隔离变换器",
                   "url": "https://aipel.co.uk/zh/resources/blog/push-pull-half-bridge-full-bridge/"
                 }
@@ -1874,13 +1907,16 @@
               "learning_objectives": [
                 "Derive the phase-shift power transfer of a dual active bridge and its soft-switching range, and design a voltage loop."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "push-pull-half-bridge-full-bridge"
               ],
               "slug": "dab-converter-from-principles-to-control",
+              "source_path": "_posts/2026-09-10-dab-converter-from-principles-to-control.md",
               "title": "The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-dab-converter-from-principles-to-control.md",
                   "title": "DAB 隔离级：从开关波形到闭环控制",
                   "url": "https://aipel.co.uk/zh/resources/blog/dab-converter-from-principles-to-control/"
                 }
@@ -1898,14 +1934,17 @@
               "learning_objectives": [
                 "Derive DAB current waveforms, RMS current and the low-frequency control plant step by step."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "dab-converter-from-principles-to-control",
                 "small-signal-modelling-boost-converter"
               ],
               "slug": "dab-power-transfer-and-small-signal-model",
+              "source_path": "_posts/2026-09-10-dab-power-transfer-and-small-signal-model.md",
               "title": "DAB Power Transfer and Small-Signal Modelling: A Step-by-Step Derivation",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-dab-power-transfer-and-small-signal-model.md",
                   "title": "DAB 功率传输与小信号建模：逐步推导",
                   "url": "https://aipel.co.uk/zh/resources/blog/dab-power-transfer-and-small-signal-model/"
                 }
@@ -1923,13 +1962,16 @@
               "learning_objectives": [
                 "Turn DAB waveforms into transformer turns, magnetising and leakage inductance, loss and insulation requirements."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "dab-converter-from-principles-to-control"
               ],
               "slug": "sst-high-frequency-transformer-design",
+              "source_path": "_posts/2026-09-10-sst-high-frequency-transformer-design.md",
               "title": "The SST High-Frequency Transformer: From Volt-Seconds to a Testable Design",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-sst-high-frequency-transformer-design.md",
                   "title": "固态变压器高频变压器设计：从伏秒到可测试方案",
                   "url": "https://aipel.co.uk/zh/resources/blog/sst-high-frequency-transformer-design/"
                 }
@@ -1977,13 +2019,16 @@
               "learning_objectives": [
                 "Read an LLC gain curve, keep the tank in its inductive region and design it for zero-voltage switching."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "push-pull-half-bridge-full-bridge"
               ],
               "slug": "llc-resonant-converter",
+              "source_path": "_posts/2026-09-11-llc-resonant-converter.md",
               "title": "LLC Resonant Converter: From Zero to Everything",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-11-llc-resonant-converter.md",
                   "title": "LLC 谐振变换器：从增益曲线到软开关",
                   "url": "https://aipel.co.uk/zh/resources/blog/llc-resonant-converter/"
                 }
@@ -2031,13 +2076,16 @@
               "learning_objectives": [
                 "Relate coupling coefficient, series compensation and the kQ product to the efficiency of an inductive charger."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "llc-resonant-converter"
               ],
               "slug": "wireless-charging-phones-inductive-basics",
+              "source_path": "_posts/2026-09-13-wireless-charging-phones-inductive-basics.md",
               "title": "Wireless Charging for Phones: Coupling, Compensation and the kQ Limit",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-13-wireless-charging-phones-inductive-basics.md",
                   "title": "手机无线充电：耦合、补偿与 kQ 极限",
                   "url": "https://aipel.co.uk/zh/resources/blog/wireless-charging-phones-inductive-basics/"
                 }
@@ -2053,13 +2101,16 @@
               "learning_objectives": [
                 "Explain what changes at kilowatts across a 150 mm gap: 85 kHz operation, double-sided LCC compensation, misalignment and field limits."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "wireless-charging-phones-inductive-basics"
               ],
               "slug": "wireless-charging-electric-vehicles",
+              "source_path": "_posts/2026-09-13-wireless-charging-electric-vehicles.md",
               "title": "Wireless Charging for Electric Vehicles: Kilowatts Across a 150 mm Gap",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-13-wireless-charging-electric-vehicles.md",
                   "title": "电动汽车无线充电：跨越 150 mm 气隙传输千瓦级功率",
                   "url": "https://aipel.co.uk/zh/resources/blog/wireless-charging-electric-vehicles/"
                 }
@@ -2075,13 +2126,16 @@
               "learning_objectives": [
                 "Explain how seawater loss sets the frequency ceiling of a subsea inductive link and what the mechanics constrain."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "wireless-charging-phones-inductive-basics"
               ],
               "slug": "underwater-wireless-power-transfer",
+              "source_path": "_posts/2026-09-13-underwater-wireless-power-transfer.md",
               "title": "Underwater Wireless Power Transfer: Charging Through a Conducting Medium",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-13-underwater-wireless-power-transfer.md",
                   "title": "水下无线电能传输：穿过导电介质充电",
                   "url": "https://aipel.co.uk/zh/resources/blog/underwater-wireless-power-transfer/"
                 }
@@ -2224,13 +2278,16 @@
               "learning_objectives": [
                 "Map the electrical, thermal and reliability measurements of a power device and tell characterisation from qualification and life prediction."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "components"
               ],
               "slug": "power-semiconductor-characterisation-guide",
+              "source_path": "_posts/2026-09-10-power-semiconductor-characterisation-guide.md",
               "title": "Power Semiconductor Characterisation: Electrical, Thermal and Reliability Testing",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-power-semiconductor-characterisation-guide.md",
                   "title": "功率半导体表征：电气、热与可靠性测试指南",
                   "url": "https://aipel.co.uk/zh/resources/blog/power-semiconductor-characterisation-guide/"
                 }
@@ -2246,13 +2303,16 @@
               "learning_objectives": [
                 "Measure on-resistance, output and transfer curves, threshold, leakage and blocking with controlled temperature and an uncertainty budget."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "power-semiconductor-characterisation-guide"
               ],
               "slug": "static-electrical-characterisation",
+              "source_path": "_posts/2026-09-10-static-electrical-characterisation.md",
               "title": "Static Electrical Characterisation: From Terminal Measurements to a Device Model",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-static-electrical-characterisation.md",
                   "title": "静态电气表征：从端口测量到器件模型",
                   "url": "https://aipel.co.uk/zh/resources/blog/static-electrical-characterisation/"
                 }
@@ -2268,13 +2328,16 @@
               "learning_objectives": [
                 "Distinguish small-signal capacitance from switching charge and measure gate charge and dynamic on-resistance."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "static-electrical-characterisation"
               ],
               "slug": "gate-charge-capacitance-dynamic-resistance",
+              "source_path": "_posts/2026-09-10-gate-charge-capacitance-dynamic-resistance.md",
               "title": "Gate Charge, Nonlinear Capacitance and Dynamic On-Resistance",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-gate-charge-capacitance-dynamic-resistance.md",
                   "title": "栅极电荷、非线性电容与动态导通电阻",
                   "url": "https://aipel.co.uk/zh/resources/blog/gate-charge-capacitance-dynamic-resistance/"
                 }
@@ -2290,13 +2353,16 @@
               "learning_objectives": [
                 "Design a double-pulse test and extract switching energy and reverse recovery without probe artefacts."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "gate-charge-capacitance-dynamic-resistance"
               ],
               "slug": "double-pulse-testing",
+              "source_path": "_posts/2026-09-10-double-pulse-testing.md",
               "title": "Double-Pulse Testing: Switching Physics, Measurement and Loss Extraction",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-double-pulse-testing.md",
                   "title": "双脉冲测试：开关物理、测量与损耗提取",
                   "url": "https://aipel.co.uk/zh/resources/blog/double-pulse-testing/"
                 }
@@ -2314,13 +2380,16 @@
               "learning_objectives": [
                 "Calibrate a temperature-sensitive electrical parameter and state what a junction-temperature reading represents."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "static-electrical-characterisation"
               ],
               "slug": "junction-temperature-measurement",
+              "source_path": "_posts/2026-09-10-junction-temperature-measurement.md",
               "title": "Measuring Junction Temperature: Calibration, TSEPs and Measurement Delay",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-junction-temperature-measurement.md",
                   "title": "结温测量：校准、电敏参数与测量延时",
                   "url": "https://aipel.co.uk/zh/resources/blog/junction-temperature-measurement/"
                 }
@@ -2338,13 +2407,16 @@
               "learning_objectives": [
                 "Measure junction-to-case and junction-to-ambient thermal resistance with defined heat path and uncertainty."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "junction-temperature-measurement"
               ],
               "slug": "steady-state-thermal-resistance",
+              "source_path": "_posts/2026-09-10-steady-state-thermal-resistance.md",
               "title": "Thermal Resistance Measurements: Define the Heat Path Before Dividing Temperature by Power",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-steady-state-thermal-resistance.md",
                   "title": "稳态热阻测量：相除之前先定义热流路径",
                   "url": "https://aipel.co.uk/zh/resources/blog/steady-state-thermal-resistance/"
                 }
@@ -2362,13 +2434,16 @@
               "learning_objectives": [
                 "Obtain a thermal impedance curve from heating or cooling and fit a Foster or Cauer model within its limits."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "steady-state-thermal-resistance"
               ],
               "slug": "transient-thermal-impedance",
+              "source_path": "_posts/2026-09-10-transient-thermal-impedance.md",
               "title": "Transient Thermal Impedance: From Heating Curves to Validated RC Models",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-transient-thermal-impedance.md",
                   "title": "瞬态热阻抗：从温升曲线到验证过的 RC 模型",
                   "url": "https://aipel.co.uk/zh/resources/blog/transient-thermal-impedance/"
                 }
@@ -2402,13 +2477,16 @@
               "learning_objectives": [
                 "Read safe operating area as a conditional boundary and account for the energy of avalanche and short-circuit events."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "double-pulse-testing"
               ],
               "slug": "semiconductor-robustness-testing",
+              "source_path": "_posts/2026-09-10-semiconductor-robustness-testing.md",
               "title": "Power Semiconductor Robustness: SOA, Avalanche and Short-Circuit Testing",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-semiconductor-robustness-testing.md",
                   "title": "功率半导体鲁棒性：SOA、雪崩与短路测试",
                   "url": "https://aipel.co.uk/zh/resources/blog/semiconductor-robustness-testing/"
                 }
@@ -2424,13 +2502,16 @@
               "learning_objectives": [
                 "Choose HTRB, HTGB or humidity stress from the failure mechanism and separate damage from recoverable drift."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "static-electrical-characterisation"
               ],
               "slug": "bias-humidity-reliability-testing",
+              "source_path": "_posts/2026-09-10-bias-humidity-reliability-testing.md",
               "title": "Bias and Humidity Reliability Tests: HTRB, HTGB and Moisture Stress",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-bias-humidity-reliability-testing.md",
                   "title": "偏压与湿热可靠性测试：HTRB、HTGB 和湿气应力",
                   "url": "https://aipel.co.uk/zh/resources/blog/bias-humidity-reliability-testing/"
                 }
@@ -2446,13 +2527,16 @@
               "learning_objectives": [
                 "Design a power-cycling test, track the real junction stress and identify package degradation."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "transient-thermal-impedance"
               ],
               "slug": "power-cycling-reliability",
+              "source_path": "_posts/2026-09-10-power-cycling-reliability.md",
               "title": "Power Cycling Reliability: Controlled Self-Heating and Degradation Evidence",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-power-cycling-reliability.md",
                   "title": "功率循环可靠性：受控自热与退化证据",
                   "url": "https://aipel.co.uk/zh/resources/blog/power-cycling-reliability/"
                 }
@@ -2468,13 +2552,16 @@
               "learning_objectives": [
                 "Distinguish passive temperature cycling from power cycling and connect package strain to a stress programme."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "power-cycling-reliability"
               ],
               "slug": "temperature-cycling-reliability",
+              "source_path": "_posts/2026-09-10-temperature-cycling-reliability.md",
               "title": "Temperature Cycling Reliability: Package Strain, Dwell and Failure Analysis",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-temperature-cycling-reliability.md",
                   "title": "温度循环可靠性：封装应变、停留与失效分析",
                   "url": "https://aipel.co.uk/zh/resources/blog/temperature-cycling-reliability/"
                 }
@@ -2490,13 +2577,16 @@
               "learning_objectives": [
                 "Go from a mission profile through loss and thermal models to a lifetime estimate with Weibull statistics and stated uncertainty."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "power-cycling-reliability"
               ],
               "slug": "mission-profile-lifetime-estimation",
+              "source_path": "_posts/2026-09-10-mission-profile-lifetime-estimation.md",
               "title": "From Mission Profile to Lifetime: Damage Models, Weibull Statistics and Uncertainty",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-mission-profile-lifetime-estimation.md",
                   "title": "从任务剖面到寿命：损伤模型、Weibull 统计与不确定度",
                   "url": "https://aipel.co.uk/zh/resources/blog/mission-profile-lifetime-estimation/"
                 }
@@ -2712,6 +2802,7 @@
               "learning_objectives": [
                 "Predict phase shift and zero-sequence behaviour from a transformer's vector group."
               ],
+              "note": "Transformer principles (equivalent circuit, tests, losses) are taught once, in md.transformers of Electric Machines and Drives; this module only adds what the network needs.",
               "prerequisites": [
                 "per-unit-system"
               ],
@@ -2745,6 +2836,7 @@
               "learning_objectives": [
                 "Use the round-rotor model to find the power angle, excitation and reactive capability of a generator."
               ],
+              "note": "Machine principles are taught once, in md.synchronous-machines of Electric Machines and Drives; this module only adds the machine as a network element.",
               "prerequisites": [
                 "three-phase-transformer-connections"
               ],
@@ -3011,13 +3103,16 @@
                 "Derive the input-current plant of an active front end, regulate DC-link energy and balance cascaded H-bridge cells."
               ],
               "note": "Assumes the dq transform taught in the power-electronics lesson 'dq-frame-and-current-loop'.",
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "three-phase-fundamentals"
               ],
               "slug": "sst-ac-dc-front-end",
+              "source_path": "_posts/2026-09-10-sst-ac-dc-front-end.md",
               "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-sst-ac-dc-front-end.md",
                   "title": "固态变压器的 AC–DC 前端：电路、建模与控制",
                   "url": "https://aipel.co.uk/zh/resources/blog/sst-ac-dc-front-end/"
                 }
@@ -3204,13 +3299,16 @@
               "learning_objectives": [
                 "Explain what a solid-state transformer adds to a transformer's function and how the application fixes its architecture."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "three-phase-fundamentals"
               ],
               "slug": "introducing-the-basics-of-solid-state-transformer",
+              "source_path": "_posts/2026-06-08-introducing-the-basics-of-solid-state-transformer.md",
               "title": "Solid-State Transformers: Principles, Applications and Design Choices",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-06-08-introducing-the-basics-of-solid-state-transformer.md",
                   "title": "固态变压器：原理、应用与架构选择",
                   "url": "https://aipel.co.uk/zh/resources/blog/introducing-the-basics-of-solid-state-transformer/"
                 }
@@ -3226,13 +3324,16 @@
               "learning_objectives": [
                 "Describe the three-stage SST architecture, its energy flow and the control responsibility of each stage."
               ],
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "introducing-the-basics-of-solid-state-transformer"
               ],
               "slug": "three-stage-solid-state-transformer",
+              "source_path": "_posts/2026-09-10-three-stage-solid-state-transformer.md",
               "title": "Three-Stage Solid-State Transformers: From Principles to a Complete System",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-three-stage-solid-state-transformer.md",
                   "title": "三级固态变压器：从基本原理到完整系统",
                   "url": "https://aipel.co.uk/zh/resources/blog/three-stage-solid-state-transformer/"
                 }
@@ -3249,14 +3350,17 @@
                 "Connect the SST stages through energy control, module sharing, start-up states and a staged validation plan."
               ],
               "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
+              "objective_basis": "headings-and-description",
               "prerequisites": [
                 "three-stage-solid-state-transformer",
                 "sst-ac-dc-front-end"
               ],
               "slug": "modular-sst-system-integration",
+              "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
               "title": "Building a Modular SST: Energy, Sharing and System Integration",
               "translations": {
                 "zh-CN": {
+                  "source_path": "_posts/zh/2026-09-10-modular-sst-system-integration.md",
                   "title": "构建模块化 SST：能量、均流与系统集成",
                   "url": "https://aipel.co.uk/zh/resources/blog/modular-sst-system-integration/"
                 }
