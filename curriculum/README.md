@@ -1,27 +1,35 @@
 # Curriculum
 
-AIPE Academy organises knowledge in four domains, each a tree of tracks and
+AIPE Academy organises knowledge in five domains, each a tree of tracks and
 modules ([taxonomy.json](taxonomy.json)), and attaches lessons, labs,
 tutorials, guides and stage outlines to modules through
 [catalogue.json](catalogue.json). Learning paths are a separate dimension: a
 recommended order through the modules, with readiness gates.
 
+The [curriculum map](../generated/curriculum-map.md) (source: [map.json](map.json))
+gives the teaching order of the modules of every subject and of the lessons
+inside each module. It also places the technical articles of the AIPE website
+as external lessons and lists the lessons that are planned but not written.
+
 For a guided first session, use [Start here](../START-HERE.md); AI tutors
 follow the [shared skill](../skills/aipe-academy/SKILL.md) and the
 [tutor workflow](../prompts/tutor-guide.md).
 
-## Four domains
+## Five domains
 
 | Domain | Folder(s) | Complete reference lesson |
 | --- | --- | --- |
 | Foundations | `00-orientation/`, `01-foundations/` (v0.1), `foundations/` (v0.2) | [DC circuit fundamentals](foundations/circuits/dc-circuit-fundamentals.md); Chinese first lesson and prerequisite path in `01-foundations/` |
 | Power Electronics | `02-components/` … `06-systems-and-applications/` (v0.1 stages), `power-electronics/` (v0.2) | [Buck converter fundamentals](power-electronics/dc-dc-conversion/buck-converter-fundamentals.md), then the [open Buck lab](03-converters/buck-open-lab.md) and the [Buck design tutorial](03-converters/buck-converter.md) |
+| Power Electronics, picture-first module | `power-electronics/ac-dc-and-dc-ac/` | Three-phase inverter and modulation, five lessons in English and Chinese (draft), starting with [the two-level bridge](power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md) |
 | Power Systems | `power-systems/` | [Three-phase system fundamentals](power-systems/ac-power-networks/three-phase-fundamentals.md) |
+| Electric Machines and Drives | none yet | mapped and planned in [map.json](map.json); no lesson in this repository yet |
 | Renewable Energy | `renewable-energy/` | [Solar PV fundamentals](renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) |
 
 Lesson URLs on the website are `/academy/<domain>/<slug>/` and never depend on
 these folders, so v0.1 files stay where they are. New lessons go into
 `<domain>/<track>/` and follow [templates/lesson-template.md](../templates/lesson-template.md)
+or the picture-first [templates/lesson-template-visual.md](../templates/lesson-template-visual.md)
 (see [docs/curriculum-guide.md](../docs/curriculum-guide.md)).
 
 ## The power-electronics learning path (seven stages, preserved)

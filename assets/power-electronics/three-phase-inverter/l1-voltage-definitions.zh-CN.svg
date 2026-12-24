@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262" width="600" height="357.27" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">桥臂电压、线电压、相电压各在哪里量</title>
-<desc id="figure-desc">三个桥臂输出 a、b、c 经三相负载接到星点 n；O 是直流母线中点。桥臂电压从 a 量到 O，线电压从 a 量到 b，相电压从 a 量到 n，共模电压从 n 量到 O。</desc>
+<desc id="figure-desc">三个桥臂输出 a、b、c 经三相负载接到中性点 n；O 是直流母线中点。桥臂电压从 a 量到 O，线电压从 a 量到 b，相电压从 a 量到 n，共模电压从 n 量到 O。</desc>
 <style>
 .bg{fill:#ffffff;stroke:#d0d7de}
 .ink{stroke:#1f2328}.inkf{fill:#1f2328}
@@ -61,7 +61,7 @@ line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;str
 <line x1="368" y1="58" x2="188" y2="58" class="a"/>
 <polygon points="182,58 188,60.7 188,55.3" class="af" style="stroke:none"/>
 <line x1="372" y1="84" x2="372" y2="58" class="a dot"/>
-<line x1="176" y1="62" x2="176" y2="58" class="a dot"/>
+<line x1="176" y1="60" x2="176" y2="58" class="a dot"/>
 <text x="279" y="52" class="af" text-anchor="middle">v<tspan dy="3.5" font-size="9.5">an</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 <line x1="58" y1="174" x2="58" y2="225.9" class="mute thin"/>
 <polygon points="58,226 58.05,225.9 57.95,225.9" class="mutef" style="stroke:none"/>

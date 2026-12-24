@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262" width="600" height="357.27" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">两电平桥处于开关状态 (1, 0, 0)</title>
-<desc id="figure-desc">三个半桥桥臂接在直流母线之间，向星形负载供电。a 相接正母线，b、c 相接负母线。直流母线 800 V 时，线电压 ab 为 800 V，a 相相电压 533 V，b、c 相各为 −267 V。</desc>
+<desc id="figure-desc">三个半桥桥臂接在直流母线之间，向星形联结的负载供电。a 相接正母线，b、c 相接负母线。直流母线 800 V 时，线电压 ab 为 800 V，a 相相电压 533 V，b、c 相各为 −267 V。</desc>
 <style>
 .bg{fill:#ffffff;stroke:#d0d7de}
 .ink{stroke:#1f2328}.inkf{fill:#1f2328}
@@ -29,7 +29,7 @@ line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;str
 }
 </style>
 <rect x="0.5" y="0.5" width="439" height="261" rx="8" class="bg"/>
-<text x="14" y="22" class="inkf t" text-anchor="start">状态 (1, 0, 0)：a 接 +，b、c 接 N</text>
+<text x="14" y="22" class="inkf t" text-anchor="start">状态 (1, 0, 0)：a 接 +，b、c 接 −</text>
 <line x1="56" y1="52" x2="260" y2="52" class="ink"/>
 <line x1="56" y1="176" x2="260" y2="176" class="ink"/>
 <line x1="56" y1="52" x2="56" y2="79" class="ink"/>
@@ -45,7 +45,7 @@ line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;str
 <text x="71" y="87" class="mutef s" text-anchor="start">V<tspan dy="3.5" font-size="9.5">dc</tspan><tspan dy="-3.5">/2</tspan></text>
 <text x="71" y="149" class="mutef s" text-anchor="start">V<tspan dy="3.5" font-size="9.5">dc</tspan><tspan dy="-3.5">/2</tspan></text>
 <text x="268" y="56" class="mutef" text-anchor="start">+</text>
-<text x="268" y="180" class="mutef" text-anchor="start">N</text>
+<text x="268" y="180" class="mutef" text-anchor="start">−</text>
 <line x1="150" y1="52" x2="150" y2="65.44" class="ink"/>
 <line x1="150" y1="86.56" x2="150" y2="100" class="ink"/>
 <circle cx="150" cy="65.44" r="2.2" class="inkf" style="stroke:none"/>

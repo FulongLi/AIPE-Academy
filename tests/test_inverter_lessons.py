@@ -98,8 +98,8 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(closed["dc_link_capacitor_current_rms"]["value"] / (op.current_peak / math.sqrt(2.0)), 2),
         f(position["forward_current_rms"]["value"], 2, "A"), f(model["dc_link_capacitor_current_rms"]["value"], 2, "A"),
         f(stress["peak_current"]["value"], 1, "A"), f(position["position_current_rms"]["value"], 2) + "²",
-        f(loss["mosfet_position"]["loss"]["value"], 1, "W"), f(loss["igbt_with_diode_position"]["igbt_loss"]["value"], 1, "W"),
-        f(loss["igbt_with_diode_position"]["diode_loss"]["value"], 1, "W"), f(loss["igbt_with_diode_position"]["loss"]["value"], 1, "W"),
+        f(loss["mosfet_position"]["loss"]["value"], 1, "W"), f(loss["igbt_with_diode_position"]["igbt_loss"]["value"], 2, "W"),
+        f(loss["igbt_with_diode_position"]["diode_loss"]["value"], 2, "W"), f(loss["igbt_with_diode_position"]["loss"]["value"], 1, "W"),
     ]
     dq = dq_lab.analyse(op)
     state, margins, step = dq["steady_state"], dq["margins"], dq["step_response"]
@@ -116,6 +116,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(step["i_q_peak_deviation_without_decoupling"]["value"], 2, "A"), f(tenth["phase_margin"]["value"], 1) + "°",
         f(100 * tenth["step_overshoot"]["value"], 0, "%"), f(1000 * step["rise_time_10_90"]["value"], 1, "ms"),
         f(dq["transform"]["power_invariant_convention_for_comparison"]["v_d"]["value"], 0, "V"),
+        f(step["bridge_voltage_peak"]["value"], 0, "V"), f(1000 * op.l_phase / 0.02, 0, "ms"),
     ]
     return dict(zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5)))
 
@@ -131,7 +132,7 @@ class WorkedExampleNumbers(unittest.TestCase):
     def test_statements_about_agreement_hold(self):
         op = core.OperatingPoint()
         currents = currents_lab.analyse(op, run_ngspice=False)
-        # Lesson 4 says: "The closed forms are within 0.2 %."
+        # Lesson 4 says: "The closed forms are within about 0.2 %."
         self.assertLess(max(abs(v["value"]) for v in currents["difference_closed_form_vs_switched_model"].values()), 0.0021)
         # Lesson 5 says: unstable at f_sw / 6, usable at f_sw / 20.
         sweep = {row["crossover_target"]: row for row in dq_lab.analyse(op)["bandwidth_sweep"]}

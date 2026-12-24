@@ -49,6 +49,72 @@ Existing v0.1 material (stage outlines, the Chinese first lesson, the migrated
 buck tutorial) keeps `format: legacy`; improve it in place or write a new
 standard lesson next to it rather than deleting it.
 
+## 2a. The picture-first lesson format (`format: aipe-lesson-v3`)
+
+People read pictures faster than text. A picture-first lesson is led by its
+figures and keeps the text short. Copy `templates/lesson-template-visual.md`;
+the module "Three-phase inverter and modulation"
+(`curriculum/power-electronics/ac-dc-and-dc-ac/`) is the worked model. The
+rule "no images" of the standard format does not apply here.
+
+Sections, in this order (Chinese headings in brackets):
+
+1. `What you will be able to do` (学完能做什么): three lines at most.
+2. `The key picture` (核心图): one figure.
+3. Four to six idea sections with free headings, each built around exactly one
+   figure with alternative text and a caption line (`*Figure N. ...*`, `*图 N　...*`).
+4. `Worked example` (算例), `Try it` (动手试试), `Check yourself` (自测: five
+   questions, five worked answers inside `<details>`), `Where AIPE uses this`
+   (AIPE 中的应用), `Sources` (参考资料).
+
+Rules the build enforces (`scripts/build_catalogue.py`): the sections above;
+one figure per idea section, a vector image under `assets/`, the Chinese
+edition of the figure in a Chinese lesson; five questions with answers; at most
+three sentences per paragraph; 450 to 900 English words (550 to 1500 Chinese
+characters) outside captions, code, mathematics blocks and questions, the aim
+being 600 to 900; a lab; paired `$$` delimiters.
+
+Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
+
+- Every number of the worked example is formatted from what the lab computes
+  now and must appear in both language editions. Never type a result by hand.
+- Both editions have the same sections, figures, display equations, commands
+  and numbers.
+- Figures are drawn by a script in `scripts/` (standard library, deterministic)
+  and committed with it: original drawings only, nothing traced or redrawn from
+  a book, paper, datasheet or website, no generated artwork, no maker logos.
+  Lay them out 440 units wide with text of 11.5 units or more so that they
+  stay readable on a phone, give them their own card background and colours for
+  light and dark, a `<title>` and a `<desc>`, and no script or external file.
+- Where an AIPE tool does the calculation, the lab compares itself with that
+  tool installed from its release tag (`requirements-labs.txt`) and reports the
+  differences; without the tool or without ngspice it says which part it
+  skipped. Claim only what the tool's documentation at that tag says.
+
+Before a module is shown, a reader who did not write it re-derives every
+formula and recomputes every number from the lesson text alone and looks for
+what would mislead a good student: sign conventions, line-to-line against
+phase, peak against RMS, the definition of every index, the factors 2/3,
+sqrt(2) and sqrt(3). Record what was found and what was changed in the pull
+request.
+
+A Chinese edition written with machine help and not yet read by a person is
+recorded as `translation_status: machine-translation`, and a lesson its owner
+has not yet approved as `status: draft`.
+
+## 2b. The curriculum map
+
+`curriculum/map.json` gives, for every subject, the teaching order of its
+modules with the reason for that order and, inside each module, the order of
+its lessons. A lesson there is a catalogue record or one of two kinds of map
+entry: `article` (a technical article on the AIPE website: address, one-line
+learning objective, prerequisites; linked, never copied) or `planned` (not
+written yet; no address, never shown as available). Run
+`python scripts/build_curriculum_map.py`; it refuses a module placed before a
+requirement of the same subject, a lesson placed before its prerequisite, and
+anything missing or placed twice. When a planned lesson is written, add its
+catalogue record and replace the map entry by the catalogue slug.
+
 ## 3. The catalogue record
 
 Add one object to `curriculum/catalogue.json` (schema: `schemas/lesson.schema.json`).
@@ -62,7 +128,7 @@ Add one object to `curriculum/catalogue.json` (schema: `schemas/lesson.schema.js
 | `language` | `en` or `zh-CN`; `translation_status` is `original`, `reviewed-translation` or `machine-translation` |
 | `type` | `lesson`, `tutorial`, `lab`, `guide` or `stage` |
 | `status` | `outline` (planned coverage), `draft` (complete enough to study with care), `available` (ready) |
-| `format` | `aipe-lesson-v2` or `legacy` |
+| `format` | `aipe-lesson-v2`, `aipe-lesson-v3` (picture-first) or `legacy` |
 | `prerequisites`, `next` | lesson slugs, cross-domain allowed, acyclic |
 | `labs` | lab scripts the lesson uses (`labs/**/*.py`, must exist) |
 | `academic_references` | ids from `references/mit-ocw-catalogue.json` |

@@ -52,7 +52,7 @@ The relation is linear only while the reference stays inside the carrier, $$M \l
 
 The switching adds harmonics, but not near the fundamental. They sit in groups around multiples of the switching frequency: at $$f_{sw} \pm 2f$$, at $$2f_{sw} \pm f$$, and so on.
 
-The component exactly at $$f_{sw}$$ is the largest one in the pole voltage. It is identical in all three legs because they share one carrier, so it cancels in the line voltage and never drives a current.
+The component exactly at $$f_{sw}$$ is the largest harmonic in the pole voltage. It is identical in all three legs because they share one carrier, so it cancels in the line voltage. The same holds for sidebands offset by a multiple of $$3f$$, such as $$2f_{sw} \pm 3f$$; without a neutral connection none of them drives a current.
 
 ## Why the current is smooth
 
@@ -60,22 +60,22 @@ The component exactly at $$f_{sw}$$ is the largest one in the pole voltage. It i
 
 *Figure 5. Phase current at the worked-example point.*
 
-The line voltage is still a train of pulses with a distortion of 87 %. The load inductance decides what becomes of it: its impedance $$2\pi f L$$ is about 200 times larger at the switching frequency than at 50 Hz.
+The line voltage is still a train of pulses; here its total harmonic distortion is 87 % of the fundamental. The load inductance decides what becomes of it: its impedance $$2\pi f L$$ is about 200 times larger at the switching frequency than at 50 Hz.
 
 The ripple current is therefore small and falls with $$1/(L\,f_{sw})$$. This is the trade the designer makes: a higher switching frequency or a larger inductor for less ripple.
 
 ## Worked example
 
-A bridge with $$V_{dc}$$ = 800 V feeds 10 kW at power factor 0.9 lagging into a 400 V, 50 Hz three-phase source through 2.5 mH per phase. Switching frequency 10.05 kHz (201 pulses).
+A bridge with $$V_{dc}$$ = 800 V feeds 10 kW at power factor 0.9 lagging into a 400 V, 50 Hz three-phase source through 2.5 mH per phase. Switching frequency 10.05 kHz, which is 201 carrier periods per fundamental period. The current is counted out of the bridge and lags the source voltage.
 
 1. Source phase voltage, peak: $$E = \sqrt 2 \times 400/\sqrt 3$$ = 326.6 V.
 2. Phase current, peak, from $$P = \tfrac32 E\,\hat I\cos\varphi$$: $$\hat I$$ = 22.68 A (16.04 A RMS).
 3. Inductor: $$\omega L$$ = 0.785 Ω, so its voltage is 17.8 V peak, 90° ahead of the current.
 4. Bridge voltage, as a phasor sum: $$\hat U = |E + j\omega L\,\hat I\,e^{-j\varphi}|$$ = 334.7 V, leading the source by 2.75°.
 5. Modulation index: $$M$$ = 334.7/400 = 0.837. Neglecting the inductor would give 0.816.
-6. Margin: at $$M = 1$$ this DC link reaches 489.9 V line-to-line.
+6. Margin: at $$M = 1$$ this DC link reaches a fundamental of 489.9 V line-to-line RMS.
 
-The lab generates the switching instants and reads back a fundamental of 334.7 V. The largest line-voltage harmonics are 116.4 V RMS at orders 199 and 203 and 144.3 V at 401 and 403. The current ripple is 0.74 A RMS, 4.6 % of the fundamental.
+The lab generates the switching instants and reads back a phase fundamental of 334.7 V peak. The largest line-voltage harmonics are 144.3 V RMS at orders 401 and 403 and 116.4 V RMS at 199 and 203. The current ripple is 0.74 A RMS, 4.6 % of the fundamental.
 
 Model results with ideal switches and no dead time, not measurements.
 
@@ -99,7 +99,7 @@ Standard-library Python. If AIPE Electrical Design is installed, the script also
 
 <details><summary>Answers</summary>
 
-1. 0.612 × 0.9 × 600 = 331 V.
+1. 0.6124 × 0.9 × 600 = 331 V.
 2. $$d$$ = (1 + 0.5)/2 = 0.75; average 0.5 × 400 = +200 V.
 3. Around the switching frequency at 10.05 kHz ± 100 Hz (9.95 and 10.15 kHz), and around twice the switching frequency at 20.1 kHz ± 50 Hz.
 4. It has the same magnitude and phase in all three legs. It is a common-mode voltage: it cancels in the line voltages, and without a neutral connection it cannot drive a current.
@@ -109,7 +109,7 @@ Standard-library Python. If AIPE Electrical Design is installed, the script also
 
 ## Where AIPE uses this
 
-The three-phase inverter unit of [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) does exactly this calculation: from DC-link voltage, source voltage, power, power factor and inductance it finds the modulation index, refuses $$M > 1$$ and solves the switched circuit. Its 10 kW reference point is the worked example above, and its command `aipe-electrical inverter-sim crosscheck --point 10kw` runs the same circuit in ngspice.
+The three-phase inverter unit of [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) does exactly this calculation: from DC-link voltage, source voltage, power, power factor and inductance it finds the modulation index, refuses $$M > 1$$ and solves the switched circuit. Its 10 kW reference point is the worked example above, and its command `aipe-electrical inverter-sim crosscheck --point 10kw --out DIR` runs the same circuit in ngspice.
 
 ## Sources
 

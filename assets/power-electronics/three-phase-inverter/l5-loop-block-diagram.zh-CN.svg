@@ -34,7 +34,8 @@ line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;str
 <line x1="8" y1="104" x2="32" y2="104" class="ink"/>
 <polygon points="38,104 32,101.3 32,106.7" class="inkf" style="stroke:none"/>
 <circle cx="46" cy="104" r="8" class="ink"/>
-<text x="46" y="108" class="inkf s" text-anchor="middle">−</text>
+<text x="32" y="99" class="mutef s" text-anchor="middle">+</text>
+<text x="56" y="124" class="mutef s" text-anchor="middle">−</text>
 <line x1="54" y1="104" x2="68" y2="104" class="ink"/>
 <polygon points="74,104 68,101.3 68,106.7" class="inkf" style="stroke:none"/>
 <rect x="74" y="80" width="58" height="48" rx="6" class="softh hl o2"/>

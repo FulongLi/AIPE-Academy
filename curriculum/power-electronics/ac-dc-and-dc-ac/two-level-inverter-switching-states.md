@@ -22,7 +22,7 @@ Six switches and a DC voltage are enough to make three-phase AC. This lesson sho
 
 *Figure 2. The pole voltage of a leg, measured against the DC-link midpoint O.*
 
-The two switches of a leg are never on together, so one number describes the leg: $$s_a = 1$$ when the upper switch is on, $$s_a = 0$$ when the lower one is. The output against the midpoint O is the **pole voltage**:
+The two switches of a leg are never on together and, apart from a short dead time ignored here, one of them is always on. So one number describes the leg: $$s_a = 1$$ when the upper switch is on, $$s_a = 0$$ when the lower one is. The output against the midpoint O is the **pole voltage**:
 
 $$
 v_{aO} = (2 s_a - 1)\,\frac{V_{dc}}{2}
@@ -56,7 +56,9 @@ $$
 v_{an} = \frac{V_{dc}}{3}\,(2 s_a - s_b - s_c)
 $$
 
-The line voltage has three levels (0 and $$\pm V_{dc}$$) and the phase voltage five (0, $$\pm V_{dc}/3$$, $$\pm 2V_{dc}/3$$). The star point itself moves against O by $$v_{nO} = (v_{aO} + v_{bO} + v_{cO})/3$$. This common-mode voltage does not reach the load, which is what lesson 3 exploits.
+The line voltage has three levels (0 and $$\pm V_{dc}$$) and the phase voltage five (0, $$\pm V_{dc}/3$$, $$\pm 2V_{dc}/3$$; 0 only in the zero states).
+
+The star point itself moves against O by $$v_{nO} = (v_{aO} + v_{bO} + v_{cO})/3$$. This common-mode voltage does not appear across the load phases, only between the star point and the DC link. Lesson 3 exploits that.
 
 ## Six-step operation sets the ceiling
 
@@ -64,13 +66,13 @@ The line voltage has three levels (0 and $$\pm V_{dc}$$) and the phase voltage f
 
 *Figure 5. Stepping through the six active states once per period, 60° each.*
 
-If each leg simply switches once per period, the phase voltage is a six-step staircase. Its fundamental is the largest any modulation can obtain from this DC link:
+If each switch simply turns on once per period, for 180°, the phase voltage is a six-step staircase. Its fundamental is the largest that any modulation can obtain from this DC link for a balanced three-phase output:
 
 $$
 \hat V_{an,1} = \frac{2}{\pi}\,V_{dc}, \qquad V_{ll,1} = \frac{\sqrt 6}{\pi}\,V_{dc} \;\;\text{(RMS)}
 $$
 
-The price is low-order harmonics: orders 5, 7, 11, 13 appear with 1/5, 1/7, 1/11, 1/13 of the fundamental. Pulse-width modulation, the next lesson, gives up some voltage to move the harmonics far away from the fundamental.
+Note the mix: the first is a phase peak value, the second a line RMS value. The price is low-order harmonics: every order 6k ± 1 (5, 7, 11, 13, …) appears with 1/5, 1/7, 1/11, 1/13, … of the fundamental. Pulse-width modulation, the next lesson, gives up some voltage to move the harmonics far away from the fundamental.
 
 ## The same states as vectors
 
@@ -78,7 +80,7 @@ The price is low-order harmonics: orders 5, 7, 11, 13 appear with 1/5, 1/7, 1/11
 
 *Figure 6. The eight states in the $$\alpha\beta$$ plane (amplitude-invariant scaling).*
 
-Three voltages that add up to zero carry two independent values, so they fit in a plane. With $$v_\alpha = (2v_a - v_b - v_c)/3$$ and $$v_\beta = (v_b - v_c)/\sqrt 3$$ each active state becomes a vector of length $$2V_{dc}/3$$.
+Three voltages that add up to zero carry two independent values, so they fit in a plane. With $$v_\alpha = (2v_a - v_b - v_c)/3$$ and $$v_\beta = (v_b - v_c)/\sqrt 3$$, applied to pole or phase voltages alike, each active state becomes a vector of length $$2V_{dc}/3$$.
 
 Six-step operation jumps from corner to corner of this hexagon. The picture returns in lesson 3.
 
@@ -91,7 +93,7 @@ DC link $$V_{dc}$$ = 800 V, state V2 = (1, 1, 0).
 3. Phase voltages: $$v_{an} = v_{bn}$$ = 800 × (2 − 1 − 0)/3 = +267 V and $$v_{cn}$$ = 800 × (0 − 1 − 1)/3 = −533 V.
 4. Common-mode voltage: $$v_{nO}$$ = (400 + 400 − 400)/3 = +133 V. Check: $$v_{an} + v_{nO}$$ = 267 + 133 = 400 V = $$v_{aO}$$.
 
-In six-step operation this DC link gives a phase fundamental of 509.3 V peak and a line fundamental of 623.8 V RMS. The line voltage has 653.2 V RMS in total, so its harmonic distortion is 31.1 %; the fifth harmonic alone is 124.8 V RMS.
+In six-step operation this DC link gives a phase fundamental of 509.3 V peak and a line fundamental of 623.8 V RMS. The line voltage has 653.2 V RMS in total, so its total harmonic distortion (harmonics relative to the fundamental) is 31.1 %; the fifth harmonic alone is 124.8 V RMS.
 
 These are results of an ideal-switch model, not measurements.
 
@@ -110,7 +112,7 @@ The script prints the state table and the six-step figures above as JSON and nee
 2. A leg is at $$s_a = 1$$. Can you tell $$v_{an}$$ without knowing the other two legs?
 3. In state (1, 0, 0) with $$V_{dc}$$ = 600 V, what are $$v_{an}$$ and $$v_{bn}$$?
 4. Why is there no third harmonic in the phase voltage of six-step operation, although the pole voltage is a square wave?
-5. A 400 V (line-to-line RMS) motor is fed in six-step operation. What is the smallest DC-link voltage?
+5. A 400 V (line-to-line RMS) motor is fed in six-step operation. What DC-link voltage is needed?
 
 <details><summary>Answers</summary>
 

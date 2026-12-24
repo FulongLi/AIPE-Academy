@@ -32,7 +32,7 @@ While $$i_a < 0$$ it alternates between the lower switch S2 and the upper diode 
 
 *Figure 3. Device currents relative to the peak phase current $$\hat I$$.*
 
-Integrating $$d \cdot i_a$$ over the half period with positive current gives the switch; the other half gives the diode:
+Averaging $$d \cdot i_a$$, and $$d \cdot i_a^2$$ for the RMS value, over the half period with positive current gives the switch; the other half gives the diode:
 
 $$
 I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right), \qquad
@@ -41,7 +41,7 @@ $$
 
 For the diode the sign in front of $$M\cos\varphi$$ is negative. Here $$\varphi$$ is the angle between the current and the fundamental voltage **at the bridge terminals**, not at the source behind the inductor.
 
-The whole position always carries $$\hat I/2$$ RMS; $$M\cos\varphi$$ only decides how switch and diode share it. In rectifier operation the product is negative and the diode takes the larger part.
+The whole position always carries $$\hat I/2$$ RMS; $$M\cos\varphi$$ only decides how switch and diode share it. In rectifier operation the product is negative and the diode takes the larger part. The formulas assume sinusoidal references; with the injection of lesson 3 the split changes only in the third digit.
 
 ## The DC link sees pulses
 
@@ -69,7 +69,9 @@ $$
 I_{C,rms} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
 $$
 
-with $$I_{rms}$$ the phase RMS current. It never exceeds about 0.65 $$I_{rms}$$ and is largest near $$M$$ = 0.6, not at full voltage. It does not depend on the switching frequency; the frequency only sets the capacitance needed for a given voltage ripple.
+with $$I_{rms}$$ the phase RMS current. It never exceeds about 0.65 $$I_{rms}$$. At unity displacement factor the maximum lies near $$M$$ = 0.6, not at full voltage; at lower displacement factor it moves to higher $$M$$.
+
+With the ripple of the phase currents neglected it does not depend on the switching frequency. The frequency only sets the capacitance needed for a given voltage ripple.
 
 ## Worked example
 
@@ -80,13 +82,15 @@ The 10 kW point: $$\hat I$$ = 22.68 A, $$M$$ = 0.837, power factor 0.9 at the so
 3. Diode: $$I_{D,avg}$$ = 1.53 A and $$I_{D,rms}$$ = 4.92 A.
 4. DC link: $$I_{dc}$$ = 10 000/800 = 12.5 A; capacitor $$I_{C,rms}$$ = 9.28 A, which is 0.58 of the phase RMS current.
 
-The switched model, which includes the ripple, gives 5.69 A, 10.23 A, 1.53 A, 4.92 A and 9.30 A. The closed forms are within 0.2 %. An executed ngspice run of the same circuit gives a capacitor current of 9.30 A and agrees with the switched model within 0.2 % on every compared quantity.
+The switched model, which includes the ripple, gives 5.69 A, 10.23 A, 1.53 A, 4.92 A and 9.30 A. The closed forms are within about 0.2 %.
+
+An executed ngspice run of the same circuit gives a capacitor current of 9.30 A. It agrees within 0.2 % on every compared quantity: phase, position and DC-link currents.
 
 What the device is chosen on:
 
 - Voltage: each position blocks the full $$V_{dc}$$ = 800 V, plus switching overshoot. This is why 1200 V devices are usual on an 800 V link.
 - Peak current: 23.8 A with ripple.
-- Conduction loss, with **assumed** parameters for illustration. A MOSFET position with 40 mΩ conducts in both directions: 0.040 × 11.35² = 5.2 W. An IGBT with diode, assuming 1.0 V + 30 mΩ and 1.2 V + 25 mΩ: 8.8 W + 2.4 W = 11.3 W.
+- Conduction loss, with **assumed** parameters for illustration. A MOSFET position with 40 mΩ, gated on for both current directions, carries the position RMS current of 11.35 A with ripple: 0.040 × 11.35² = 5.2 W. An IGBT with diode, assuming 1.0 V + 30 mΩ and 1.2 V + 25 mΩ: 8.83 W + 2.44 W = 11.3 W.
 
 Switching loss comes on top and is not covered here. These are model results, not measurements, and the device parameters describe no product.
 
@@ -115,7 +119,7 @@ Otherwise it reports which part was skipped and why. Predict first: at power fac
 1. The upper diode D1: the current flows from the phase into the positive rail.
 2. $$I_{S,avg}$$ = 30 × (0.159 + 0.0625) = 6.65 A. $$I_{S,rms}$$ = 30 × √(0.125 + 0.0531) = 12.7 A.
 3. They exchange roles: the diode now carries 5.69 A average and 10.22 A RMS, the switch 1.53 A and 4.92 A.
-4. Good when the inductor voltage is small against the source voltage, as here (0.878 against 0.9). Poor with a large filter reactance or at low power factor, where the bridge angle differs clearly.
+4. Good when the inductor voltage is small against the source voltage, as here (0.878 against 0.9). Poor with a large filter reactance, or at low power factor, where the cosine is more sensitive to the same small angle shift.
 5. Nothing, to first order: the closed form contains no frequency. Only the voltage ripple on a given capacitor falls.
 
 </details>

@@ -11,11 +11,14 @@ reproducible calculations and simulations.
 
 ## Features
 
-- Four-domain knowledge architecture (Domain → Track → Module → Lesson → Lab; 57 modules) with
-  cross-domain prerequisites and learning paths, including the seven-stage power-electronics path with
-  G1/G2/G3 gates
-- One complete thirteen-section reference lesson with a Python lab per domain; the catalogue says which
-  other modules are outlines or planned
+- Five-subject knowledge architecture (Domain → Track → Module → Lesson → Lab; 71 modules): Foundations,
+  Power Electronics, Power Systems, Electric Machines and Drives, Renewable Energy, with cross-domain
+  prerequisites and learning paths, including the seven-stage power-electronics path with G1/G2/G3 gates
+- A [curriculum map](generated/curriculum-map.md) that puts every module and lesson in teaching order,
+  places the technical articles of the AIPE website in the learning path and lists what is still planned
+- One complete thirteen-section reference lesson with a Python lab in each of the four original domains,
+  and a picture-first module, "Three-phase inverter and modulation" (five lessons, English and Chinese,
+  draft); the catalogue and the map say which other modules are outlines or planned
 - Reproducible standard-library Python labs: JSON output with units, stated assumptions, invalid inputs
   rejected
 - Verified MIT OpenCourseWare baseline (22 courses) mapped to modules; metadata and links only
@@ -40,6 +43,8 @@ python -m pip install -r requirements-dev.txt
 python labs/power-electronics/buck_switching.py          # time-domain buck simulation, CCM/DCM detection
 python skills/aipe-academy/scripts/academy.py status     # companion command used by both agent integrations
 python scripts/build_catalogue.py --check                # taxonomy, catalogue, references, generated outputs
+python scripts/build_curriculum_map.py --check           # curriculum map: order, articles, planned lessons
+python scripts/build_inverter_figures.py --check         # figures of the inverter module are current
 python -m unittest discover -s tests -v
 ```
 

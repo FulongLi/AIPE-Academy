@@ -34,7 +34,9 @@ $$
 P = \tfrac32\,(v_d i_d + v_q i_q), \qquad Q = \tfrac32\,(v_q i_d - v_d i_q)
 $$
 
-So $$i_d$$ sets the active and $$i_q$$ the reactive power. The factor 3/2 belongs to this amplitude-invariant scaling. The power-invariant scaling has no such factor and gives values $$\sqrt{3/2}$$ times larger; the two must never be mixed.
+With the current counted out of the bridge, these are the powers delivered to the source; $$Q$$ is positive when the current lags. So $$i_d$$ sets the active and $$i_q$$ the reactive power.
+
+The factor 3/2 belongs to this amplitude-invariant scaling. The power-invariant scaling has no such factor and gives values $$\sqrt{3/2}$$ times larger; the two must never be mixed.
 
 ## The plant and the loop
 
@@ -63,9 +65,9 @@ places its zero on the plant pole. The loop gain becomes $$\omega_c/s$$: crossov
 
 *Figure 4. A 10 % step with the crossover at a twentieth of the switching frequency.*
 
-Seen at the sampling instants, the current answers two periods late: one period of computation, and one for the applied voltage to build up current. Then it rises in about 0.3 ms.
+The new voltage is applied one period after the step, and the controller sees the first changed current sample one period later still. Then it rises in about 0.3 ms.
 
-The q axis is barely disturbed, because the feed-forward removes the coupling. Without it the PI must reject the coupling itself, and its integral action needs about $$L/R$$ to do so.
+The q axis is barely disturbed, because the feed-forward removes the coupling. Without it the PI must reject the coupling itself. Because its zero sits on the plant pole, that error decays only with $$L/R$$ = 125 ms, far beyond the 3 ms shown.
 
 ## What limits the bandwidth
 
@@ -79,7 +81,7 @@ $$
 \text{PM} \approx 90^\circ - 360^\circ \cdot f_c \cdot 1.5\,T_{sw}
 $$
 
-The delay, not the inductor, limits the bandwidth. A crossover of $$f_{sw}/20$$ to $$f_{sw}/10$$ is the usual range. The other limit is voltage: the controller can only ask for what the modulator of lessons 2 and 3 can deliver.
+The delay, not the inductor, limits the bandwidth. A crossover near $$f_{sw}/20$$ leaves about 60° of margin; $$f_{sw}/10$$ is the aggressive end. The other limit is voltage: the controller can only ask for what the modulator of lessons 2 and 3 can deliver.
 
 ## Worked example
 
@@ -91,7 +93,9 @@ The 10 kW point with an **assumed** winding resistance of 20 mΩ per phase.
 4. Crossover at $$f_{sw}/20$$ = 502.5 Hz: $$K_p$$ = 2π × 502.5 × 0.0025 = 7.89 V/A and $$K_i$$ = 63.1 V/(A·s).
 5. Phase margin, estimate: 90° − 360° × 502.5 × 1.5/10 050 = 63.0°.
 
-The lab evaluates the sampled loop: crossover 504.8 Hz, phase margin 62.9°, gain margin 10.1 dB. The simulated 10 % step overshoots by 2.2 % and settles within 0.80 ms; the q axis moves by 0.07 A with decoupling and 0.21 A without.
+The lab evaluates the sampled loop: crossover 504.8 Hz, phase margin 62.9°, gain margin 10.1 dB.
+
+The simulated 10 % step overshoots by 2.2 % and settles within 0.80 ms; the q axis moves by 0.07 A with decoupling and 0.21 A without. The step needs at most 351 V, inside the 400 V limit of lesson 2.
 
 At $$f_{sw}/10$$ the margin is 35.0° and the overshoot 49 %. At $$f_{sw}/6$$ the loop is unstable.
 
@@ -121,7 +125,7 @@ Standard-library Python. With AIPE Electrical Design installed the script compar
 2. $$P$$ = 1.5 × 326.6 × 10 = 4.90 kW. $$Q$$ = −1.5 × 326.6 × 5 = −2.45 kvar. Positive $$i_q$$ means the current leads.
 3. From differentiating in a rotating frame. No component is added; in the stationary frame the same inductor shows no such term.
 4. $$\omega_c$$ = 2π × 1000 = 6283 rad/s. $$K_p$$ = 6.28 V/A, $$K_i$$ = 62.8 V/(A·s). PM ≈ 90° − 360° × 1000 × 1.5/20 000 = 63°.
-5. The crossover doubles to $$f_{sw}/10$$ and the margin falls from about 63° to about 36°.
+5. The crossover doubles to $$f_{sw}/10$$ and the margin falls from about 63° to about 36° by the estimate (35° in the sampled loop).
 
 </details>
 

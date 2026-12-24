@@ -46,7 +46,7 @@ line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;str
 <polygon points="259.6,77.51 252.14,82.13 258.11,86.15" class="af" style="stroke:none"/>
 <text x="249.6" y="79.51" class="af s" text-anchor="end">v = 327 V</text>
 <line x1="299.04" y1="153.4" x2="236.75" y2="111.39" class="c dash"/>
-<line x1="150" y1="240" x2="236.75" y2="111.39" class="hl thick"/>
+<line x1="152.9" y1="241.96" x2="239.65" y2="113.34" class="hl thick"/>
 <line x1="150" y1="240" x2="292.12" y2="157.42" class="b thick"/>
 <polygon points="299.04,153.4 290.31,154.31 293.93,160.53" class="bf" style="stroke:none"/>
 <text x="307.04" y="157.4" class="bf s" text-anchor="start">i = 22.7 A</text>
@@ -54,5 +54,5 @@ line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;str
 <text x="277.89" y="130.4" class="cf s" text-anchor="start">i<tspan dy="3.5" font-size="9.5">q</tspan><tspan dy="-3.5"> = −9.9 A</tspan></text>
 <path d="M 184.00 240.00 A 34 34 0 0 0 169.01 211.81" class="mute thin"/>
 <text x="192" y="256" class="mutef s" text-anchor="start">θ = ωt</text>
-<text x="14" y="312" class="mutef s" text-anchor="start">the current lags the voltage by φ = 25.8°, so i q is negative</text>
+<text x="14" y="312" class="mutef s" text-anchor="start">the current lags the voltage by φ = 25.8°, so i<tspan dy="3.5" font-size="9.5">q</tspan><tspan dy="-3.5"> is negative</tspan></text>
 </svg>

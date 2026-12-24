@@ -248,7 +248,7 @@ Requires: `pe.topologies`, `f.ac`.
 | 2 | From DC to three-phase AC: the two-level bridge (`/academy/power-electronics/two-level-inverter-switching-states/`, en) | lesson | draft | List the eight switching states of a two-level bridge and the voltages each one applies | `three-phase-fundamentals`, `converters` |
 | 3 | 从直流到三相交流：两电平逆变桥 (`/academy/power-electronics/two-level-inverter-switching-states-zh/`, zh-CN) | lesson | draft | 列出两电平逆变桥的八个开关状态，以及每个状态施加的电压 | - |
 | 4 | Sine-triangle PWM (`/academy/power-electronics/sine-triangle-pwm/`, en) | lesson | draft | Find the modulation index an operating point needs and the fundamental voltage it gives | `two-level-inverter-switching-states` |
-| 5 | 正弦三角波 PWM (`/academy/power-electronics/sine-triangle-pwm-zh/`, zh-CN) | lesson | draft | 求出一个工作点所需的调制比，以及它对应的基波电压 | `two-level-inverter-switching-states-zh` |
+| 5 | 正弦脉宽调制（SPWM） (`/academy/power-electronics/sine-triangle-pwm-zh/`, zh-CN) | lesson | draft | 求出一个工作点所需的调制比，以及它对应的基波电压 | `two-level-inverter-switching-states-zh` |
 | 6 | More from the same DC bus: third-harmonic injection and space-vector modulation (`/academy/power-electronics/third-harmonic-injection-and-svm/`, en) | lesson | draft | Explain why a signal added to all three references changes no line voltage | `sine-triangle-pwm` |
 | 7 | 向同一条直流母线多要一点：三次谐波注入与空间矢量调制 (`/academy/power-electronics/third-harmonic-injection-and-svm-zh/`, zh-CN) | lesson | draft | 解释为什么同时加到三相调制波上的信号不改变任何线电压 | `sine-triangle-pwm-zh` |
 | 8 | What the switches and the DC link carry (`/academy/power-electronics/inverter-device-and-dc-link-currents/`, en) | lesson | draft | Decide from leg state and current direction whether a switch or a diode conducts | `third-harmonic-injection-and-svm` |

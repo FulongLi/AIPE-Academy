@@ -46,6 +46,31 @@ former `renewables` key and URLs redirect to `renewable-energy`.
 Builds never follow an unpinned branch, and retiring a generated URL requires
 a reviewed redirect; the sync refuses to drop one silently.
 
+## What changes for the website with the curriculum map and the picture-first module
+
+Nothing reaches the website until its own repository re-pins this one and runs
+the sync. The sync of the website at revision
+`FulongLi/Spirit-Connect-AIPE-Labs` read on 2026-12-24 accepts this repository
+as it is (catalogue schema 0.2.0 unchanged; checked by running its
+`make_plan` and a Jekyll build in a scratch copy, not by its CI). The website
+session then has to decide and do the following; none of it is done here:
+
+- **Fifth subject.** `generated/knowledge-graph.json` now has the domain
+  `machines-and-drives` (order 4; `renewable-energy` is 5). `_data/academy.yml`
+  needs a fifth stage, a subject page in both languages and a colour; the
+  website's tests that expect four subjects need the same change.
+- **Ten new lesson pages** under `/academy/power-electronics/` (five English,
+  five `-zh`), to be placed in the Power Electronics stage of
+  `_data/academy.yml`. Their figures arrive as
+  `assets/academy/power-electronics/three-phase-inverter/*.svg`; they are
+  static images that pass the sync's checks.
+- **Curriculum map.** `generated/curriculum-map.json` is new and not read by
+  the sync. It is the data for showing the 34 articles and the planned lessons
+  inside the learning paths; `generated/lessons.json` deliberately still lists
+  only lessons whose source is in this repository.
+- The lessons are `draft` and their Chinese editions `machine-translation`
+  until the owner has read them.
+
 ## URL contract
 
 - Lesson pages: `/academy/<domain>/<slug>/` (English or Chinese, single-language

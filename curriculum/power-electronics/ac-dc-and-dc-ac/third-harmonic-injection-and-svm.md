@@ -2,7 +2,7 @@
 
 > Module: `pe.inverters` · Three-phase inverter and modulation, lesson 3 of 5 · Level: undergraduate · Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_zero_sequence.py`
 
-Sine-triangle PWM stops at 78.5 % of what the DC link could give. A signal that the load never sees recovers most of the rest.
+Sine-triangle PWM stops at 78.5 % of the six-step fundamental. A signal that the load never sees recovers more than half of the rest.
 
 ## What you will be able to do
 
@@ -28,17 +28,17 @@ Every line voltage is a difference of two pole voltages, so $$z$$ drops out. The
 
 ## Two common choices
 
-![The injected signal over one period: a sinusoid at three times the fundamental frequency and a triangular wave at three times the fundamental frequency](../../../assets/power-electronics/three-phase-inverter/l3-zero-sequence.svg)
+![The injected signal over one period: a sinusoid at three times the fundamental frequency and a nearly triangular wave at three times the fundamental frequency](../../../assets/power-electronics/three-phase-inverter/l3-zero-sequence.svg)
 
 *Figure 3. Third-harmonic injection and the min-max signal, for $$M$$ = 1.*
 
-A useful $$z$$ pulls the peaks of all three references down. It must therefore repeat three times per period:
+A useful $$z$$ pulls the peaks of all three references down. The symmetric signals used here therefore repeat three times per period:
 
 $$
 z_{thi} = -\frac{M}{6}\cos 3\theta, \qquad z_{mm} = -\frac{\max(m_a, m_b, m_c) + \min(m_a, m_b, m_c)}{2}
 $$
 
-Both lower the peak of the reference from $$M$$ to $$\tfrac{\sqrt 3}{2}M$$. The reference then stays inside the carrier up to
+Both lower the peak of the reference from $$M$$ to $$\tfrac{\sqrt 3}{2}M$$, now at ±30° instead of 0°. The reference then stays inside the carrier up to
 
 $$
 M_{max} = \frac{2}{\sqrt 3} \approx 1.155, \qquad V_{ll,1,max} = \frac{V_{dc}}{\sqrt 2}
@@ -62,7 +62,7 @@ A circle fits inside the hexagon up to the radius $$V_{dc}/\sqrt 3$$, which is t
 
 *Figure 5. One carrier period at $$\theta$$ = 20° with min-max injection.*
 
-Space-vector modulation builds the wanted vector from the two active vectors next to it. For the angle $$\gamma$$ inside a 60° sector their shares of the carrier period are
+Space-vector modulation builds the wanted vector from the two active vectors next to it. Let $$\gamma$$ be the angle from the first of the two, in the direction of rotation; between 0° and 60° these are 100 and 110. Their shares $$d_1$$ and $$d_2$$ of the carrier period are
 
 $$
 d_1 = \frac{\sqrt 3}{2}M\sin(60^\circ - \gamma), \qquad d_2 = \frac{\sqrt 3}{2}M\sin\gamma, \qquad d_0 = 1 - d_1 - d_2
@@ -78,11 +78,11 @@ The 10 kW point of lesson 2 needs a bridge phase voltage of 334.7 V peak.
 2. Smallest DC link for this point: 2 × 334.7 = 669.5 V with sine-triangle PWM, and $$\sqrt 3$$ × 334.7 = 579.8 V with injection.
 3. Suppose the DC link sags to 620 V. Then $$M$$ = 334.7/310 = 1.080. Sine-triangle PWM is out of its linear range. With injection the reference peak is 0.935 and the point is still reached.
 4. Line-voltage limit at 800 V: 489.9 V without and 565.7 V with injection.
-5. Dwell times at $$\gamma$$ = 20°: $$d_1$$ = 0.466, $$d_2$$ = 0.248, $$d_0$$ = 0.286. The carrier comparison gives the same three values.
+5. Dwell times at 800 V and $$\gamma$$ = 20°: $$d_1$$ = 0.466, $$d_2$$ = 0.248, $$d_0$$ = 0.286. The carrier comparison gives the same three values.
 
 The lab also solves the switched circuit for the three schemes. The line-voltage fundamental is the same, 410.0 V.
 
-The pole voltage carries a third harmonic of 55.8 V (injection) or 69.2 V (min-max) that is absent from the line voltage. The current ripple falls from 0.74 A RMS to 0.66 A and 0.65 A.
+The pole voltage carries a third harmonic of 55.8 V peak (injection) or 69.2 V peak (min-max) that is absent from the line voltage. At this operating point the current ripple falls from 0.74 A RMS to 0.66 A and 0.65 A.
 
 Model results with ideal switches, not measurements.
 
@@ -108,7 +108,7 @@ Standard-library Python. AIPE Electrical Design v0.6.0 has no modulator with inj
 1. The peaks to be lowered follow each other every 60°, alternately positive and negative (a+, c−, b+, a−, c+, b−). The signal must be negative at each positive peak and positive at each negative one, so it repeats every 120°: orders 3, 9, 15, ….
 2. Without: 0.612 × 700 = 429 V. With: 700/√2 = 495 V.
 3. It is the same in all three legs, so it appears between the star point and the DC-link midpoint, not across the load phases.
-4. If the star point were connected to the DC-link midpoint, or through any other zero-sequence path such as a parasitic capacitance to earth.
+4. If the star point were connected to the DC-link midpoint (a four-wire system), or if another zero-sequence path exists, for example two inverters in parallel on the same DC link and the same AC bus.
 5. $$d_1 = d_2$$ = 0.866 × sin 30° = 0.433 and $$d_0$$ = 0.134.
 
 </details>

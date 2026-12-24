@@ -347,7 +347,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "a1b43c814b393df702c43e738523b6a76c943eccab8137531f1493c4ee5fef70",
+      "sha256": "0a38c4559e81dee4a14df3f0f7d217b6beef0115f5f33c68da3a1e5ebbd7a9f0",
       "slug": "dq-frame-and-current-loop",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md",
       "status": "draft",
@@ -404,7 +404,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "7170b5a6e83b9d4526d2638216cdc868bc38d2954f87474a5d2b939cc3dac2ce",
+      "sha256": "45a0ddfd82e8d0e161809d7467afe7979080f5563646425e457c1d779d4ef9ec",
       "slug": "dq-frame-and-current-loop-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md",
       "status": "draft",
@@ -586,7 +586,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "77fe76b9b9bb35206f1d00f237b2b811555d76106b773dd4d08d7267fd474159",
+      "sha256": "82ceb34ac083af2c77ee99076f695af6611f1af0e2f90ec0052d7e40ff78c0ab",
       "slug": "inverter-device-and-dc-link-currents",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md",
       "status": "draft",
@@ -648,7 +648,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "34ba4355f46eb6f70a23508bcfbdf849beeb83448d9cba98bccbf8d28085a884",
+      "sha256": "878ac8ecaafb31ef679f3048248e17379849ba8b8d7c9d35b506973fab855c84",
       "slug": "inverter-device-and-dc-link-currents-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md",
       "status": "draft",
@@ -827,7 +827,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "f16191e0d5eff349071013282cdcd62b665e2784683e5bcb5d808c44e60173d3",
+      "sha256": "fa9931f22dcb160b5fff653ca4058c29cd103c63deb3ac5aa838d8addff972a6",
       "slug": "sine-triangle-pwm",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.md",
       "status": "draft",
@@ -869,7 +869,7 @@
       "language": "zh-CN",
       "learning_objectives": [
         "求出一个工作点所需的调制比，以及它对应的基波电压",
-        "说出线性范围到哪里为止，与六拍运行相比损失多少电压",
+        "说出线性调制区到哪里为止，与六拍运行相比损失多少电压",
         "预测谐波出现在哪些频率，其中哪些会到达负载"
       ],
       "level": "undergraduate",
@@ -883,11 +883,11 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "394817ad7a11a0082896723163a82bd016524df93b37766250578b3f8b1bbe49",
+      "sha256": "8650f99d984fac300a0bd3b2b32b3d3984af11b229fa3fcd53f5b0e04d81e996",
       "slug": "sine-triangle-pwm-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md",
       "status": "draft",
-      "title": "正弦三角波 PWM",
+      "title": "正弦脉宽调制（SPWM）",
       "tools": [
         {
           "id": "python",
@@ -1028,7 +1028,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "6098b3accd9322345c40e937e4ea3d24a9d70ab6940b875ed2b7da71a806a65f",
+      "sha256": "ff849b41889ffdb2a6d270337d7193411732dea0b64a73257d80d614e0dc0e75",
       "slug": "third-harmonic-injection-and-svm",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md",
       "status": "draft",
@@ -1064,8 +1064,8 @@
       "language": "zh-CN",
       "learning_objectives": [
         "解释为什么同时加到三相调制波上的信号不改变任何线电压",
-        "说出新的线性范围上限，以及此时一个工作点所需的母线电压",
-        "说明载波注入法与空间矢量调制得到的是同一种开关序列"
+        "说出新的线性调制区上限，以及此时一个工作点所需的母线电压",
+        "说明基于载波的零序注入法与空间矢量调制（SVPWM）得到的是同一种开关序列"
       ],
       "level": "undergraduate",
       "module": "pe.inverters",
@@ -1078,7 +1078,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "1ff46652f1d547c82c7ea5ba86e0dc8c1b3b39e4cd85012369500fefb09e0dce",
+      "sha256": "91de954425f160d2dc9f81311700ce1be28c9ab83f60d247405eca23afecc6af",
       "slug": "third-harmonic-injection-and-svm-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md",
       "status": "draft",
@@ -1184,7 +1184,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "7d4a08bc76e116e210811c46de0934e4ba62f1d4c1ec8ec8884da244c834374c",
+      "sha256": "b6b28b11eb0f07610372fea03e0e0b3845d8f21df208d5d8620b8413717c18d3",
       "slug": "two-level-inverter-switching-states",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md",
       "status": "draft",
@@ -1233,7 +1233,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "780014b848cc0a4bb01a8ad10a8c08afbb674a4a73cea9271cb35cc2c051ade9",
+      "sha256": "3c459481189a849ebf8e2c58c08fadc54f3dfe4b83de431231d2fa48a9b67f94",
       "slug": "two-level-inverter-switching-states-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md",
       "status": "draft",

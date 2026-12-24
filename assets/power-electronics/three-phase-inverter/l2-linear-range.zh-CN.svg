@@ -30,26 +30,26 @@ line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;str
 </style>
 <rect x="0.5" y="0.5" width="439" height="285" rx="8" class="bg"/>
 <text x="14" y="22" class="inkf t" text-anchor="start">M = 1 以内是线性的</text>
-<rect x="323.54" y="40" width="78.46" height="190" rx="0" class="soft"/>
-<line x1="62" y1="175.71" x2="402" y2="175.71" class="grid thin"/>
-<text x="57" y="179.71" class="mutef s" text-anchor="end">200 V</text>
-<line x1="62" y1="121.43" x2="402" y2="121.43" class="grid thin"/>
-<text x="57" y="125.43" class="mutef s" text-anchor="end">400 V</text>
-<line x1="62" y1="67.14" x2="402" y2="67.14" class="grid thin"/>
-<text x="57" y="71.14" class="mutef s" text-anchor="end">600 V</text>
-<line x1="62" y1="40" x2="62" y2="230" class="mute thin"/>
+<rect x="323.54" y="48" width="78.46" height="182" rx="0" class="soft"/>
+<line x1="62" y1="178" x2="402" y2="178" class="grid thin"/>
+<text x="57" y="182" class="mutef s" text-anchor="end">200 V</text>
+<line x1="62" y1="126" x2="402" y2="126" class="grid thin"/>
+<text x="57" y="130" class="mutef s" text-anchor="end">400 V</text>
+<line x1="62" y1="74" x2="402" y2="74" class="grid thin"/>
+<text x="57" y="78" class="mutef s" text-anchor="end">600 V</text>
+<line x1="62" y1="48" x2="62" y2="230" class="mute thin"/>
 <line x1="62" y1="230" x2="402" y2="230" class="mute thin"/>
 <line x1="62" y1="230" x2="402" y2="230" class="mute thin"/>
-<polyline points="62,60.69 402,60.69" class="mute dash"/>
-<text x="67.23" y="55.69" class="mutef s" text-anchor="start">六拍：624 V</text>
-<polyline points="62,230 323.54,97.03" class="a thick"/>
-<circle cx="323.54" cy="97.03" r="3.4" class="af" style="stroke:none"/>
-<text x="316.54" y="92.03" class="af s" text-anchor="end">490 V</text>
-<circle cx="280.87" cy="118.72" r="3.6" class="hlf" style="stroke:none"/>
-<text x="72.46" y="88.86" class="hlf s" text-anchor="start">10 kW 工作点：M = 0.84，410 V</text>
-<line x1="192.77" y1="92.93" x2="276.87" y2="114.72" class="hl thin"/>
-<text x="362.77" y="205.57" class="mutef s" text-anchor="middle">非线性</text>
-<text x="362.77" y="219.57" class="mutef s" text-anchor="middle">区</text>
+<polyline points="62,67.82 402,67.82" class="mute dash"/>
+<text x="67.23" y="62.82" class="mutef s" text-anchor="start">六拍：624 V</text>
+<polyline points="62,230 323.54,102.63" class="a thick"/>
+<circle cx="323.54" cy="102.63" r="3.4" class="af" style="stroke:none"/>
+<text x="316.54" y="97.63" class="af s" text-anchor="end">490 V</text>
+<circle cx="280.87" cy="123.41" r="3.6" class="hlf" style="stroke:none"/>
+<text x="72.46" y="94.8" class="hlf s" text-anchor="start">10 kW 工作点：M = 0.84，410 V</text>
+<line x1="192.77" y1="98.7" x2="276.87" y2="119.41" class="hl thin"/>
+<text x="362.77" y="206.6" class="mutef s" text-anchor="middle">非线性</text>
+<text x="362.77" y="220.6" class="mutef s" text-anchor="middle">区</text>
 <line x1="62" y1="230" x2="62" y2="233" class="mute thin"/>
 <text x="62" y="245" class="mutef s" text-anchor="middle">0</text>
 <line x1="127.38" y1="230" x2="127.38" y2="233" class="mute thin"/>
@@ -63,5 +63,5 @@ line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;str
 <line x1="388.92" y1="230" x2="388.92" y2="233" class="mute thin"/>
 <text x="388.92" y="245" class="mutef s" text-anchor="middle">1.25</text>
 <text x="232" y="268" class="mutef s" text-anchor="middle">调制比 M</text>
-<text x="14" y="34" class="inkf s" text-anchor="start">V<tspan dy="3.5" font-size="9.5">ll,1</tspan><tspan dy="-3.5">（有效值）</tspan></text>
+<text x="14" y="39" class="inkf s" text-anchor="start">V<tspan dy="3.5" font-size="9.5">ll,1</tspan><tspan dy="-3.5">（有效值）</tspan></text>
 </svg>

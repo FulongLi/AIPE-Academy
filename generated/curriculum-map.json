@@ -1403,14 +1403,14 @@
               "language": "zh-CN",
               "learning_objectives": [
                 "求出一个工作点所需的调制比，以及它对应的基波电压",
-                "说出线性范围到哪里为止，与六拍运行相比损失多少电压",
+                "说出线性调制区到哪里为止，与六拍运行相比损失多少电压",
                 "预测谐波出现在哪些频率，其中哪些会到达负载"
               ],
               "prerequisites": [
                 "two-level-inverter-switching-states-zh"
               ],
               "slug": "sine-triangle-pwm-zh",
-              "title": "正弦三角波 PWM",
+              "title": "正弦脉宽调制（SPWM）",
               "translations": {
                 "en": "sine-triangle-pwm"
               },
@@ -1451,8 +1451,8 @@
               "language": "zh-CN",
               "learning_objectives": [
                 "解释为什么同时加到三相调制波上的信号不改变任何线电压",
-                "说出新的线性范围上限，以及此时一个工作点所需的母线电压",
-                "说明载波注入法与空间矢量调制得到的是同一种开关序列"
+                "说出新的线性调制区上限，以及此时一个工作点所需的母线电压",
+                "说明基于载波的零序注入法与空间矢量调制（SVPWM）得到的是同一种开关序列"
               ],
               "prerequisites": [
                 "sine-triangle-pwm-zh"

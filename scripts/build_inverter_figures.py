@@ -87,7 +87,7 @@ def bridge(fig: Figure, state: tuple[int, int, int], y_top: float = 52.0, y_bott
     fig.text(left + 15, (y_top + mid) / 2 + 4, sym("V", "dc", "/2"), "mutef s", raw=True)
     fig.text(left + 15, (mid + y_bottom) / 2 + 4, sym("V", "dc", "/2"), "mutef s", raw=True)
     fig.text(legs[2] + 8, y_top + 4, "+", "mutef")
-    fig.text(legs[2] + 8, y_bottom + 4, "N", "mutef")
+    fig.text(legs[2] + 8, y_bottom + 4, "\u2212", "mutef")
     nodes = {}
     star_x = load_x + 86.0
     for k, (x, colour) in enumerate(zip(legs, colours)):
@@ -116,9 +116,9 @@ def fig_bridge_state() -> Figure:
                  T("Three half-bridge legs between the DC rails feed a star-connected load. Leg a is connected to the positive rail, "
                    "legs b and c to the negative rail. With an 800 V DC link the line voltage a to b is 800 V, the phase voltage of a "
                    "is 533 V and those of b and c are minus 267 V.",
-                   "三个半桥桥臂接在直流母线之间，向星形负载供电。a 相接正母线，b、c 相接负母线。直流母线 800 V 时，线电压 ab 为 800 V，"
+                   "三个半桥桥臂接在直流母线之间，向星形联结的负载供电。a 相接正母线，b、c 相接负母线。直流母线 800 V 时，线电压 ab 为 800 V，"
                    "a 相相电压 533 V，b、c 相各为 −267 V。"))
-    fig.heading(T("State (1, 0, 0): a to +, b and c to N", "状态 (1, 0, 0)：a 接 +，b、c 接 N"))
+    fig.heading(T("State (1, 0, 0): a to +, b and c to \u2212", "状态 (1, 0, 0)：a 接 +，b、c 接 \u2212"))
     bridge(fig, state)
     y = 214
     fig.text(14, y, sym("V", "dc", f" = {OP.v_dc:.0f} V"), "mutef", raw=True)
@@ -163,7 +163,7 @@ def fig_voltage_definitions() -> Figure:
                  T("The three leg outputs a, b and c connect through the three load phases to the star point n; O is the DC-link "
                    "midpoint. The pole voltage is measured from a to O, the line voltage from a to b, the phase voltage from a to n, "
                    "and the common-mode voltage from n to O.",
-                   "三个桥臂输出 a、b、c 经三相负载接到星点 n；O 是直流母线中点。桥臂电压从 a 量到 O，线电压从 a 量到 b，相电压从 a 量到 n，"
+                   "三个桥臂输出 a、b、c 经三相负载接到中性点 n；O 是直流母线中点。桥臂电压从 a 量到 O，线电压从 a 量到 b，相电压从 a 量到 n，"
                    "共模电压从 n 量到 O。"))
     fig.heading(T("Three voltages, three reference points", "三种电压，三个参考点"))
     ox, oy, nx = 58.0, 140.0, 372.0
@@ -187,7 +187,7 @@ def fig_voltage_definitions() -> Figure:
     fig.text(212, 116, sym("v", "ab"), "inkf", raw=True)
     fig.arrow(nx - 4, 58, 182, 58, "a", "af")
     fig.line(nx, ys[0], nx, 58, "a dot")
-    fig.line(176, ys[0] - 22, 176, 58, "a dot")
+    fig.line(176, ys[0] - 24, 176, 58, "a dot")
     fig.text(279, 52, sym("v", "an"), "af", "middle", raw=True)
     fig.arrow(ox, oy + 34, ox, 226, "mute thin", "mutef", 0.1)
     fig.line(ox, 226, nx, 226, "mute")
@@ -273,14 +273,14 @@ def fig_hexagon(with_circles: bool = False) -> Figure:
         desc = T("The hexagon of the six active vectors with two circles. The inner circle of radius half the DC-link voltage, 400 V, "
                  "is the limit of sine-triangle PWM. The larger circle that touches the hexagon sides, radius 462 V, is the limit "
                  "with zero-sequence injection or space-vector modulation. The reference vector of the 10 kW point, 335 V, lies inside both.",
-                 "六个有效矢量构成的六边形和两个圆。内圆半径为母线电压的一半（400 V），是正弦三角波 PWM 的极限；与六边形各边相切的外圆半径 462 V，"
+                 "六个有效矢量构成的六边形和两个圆。内圆半径为母线电压的一半（400 V），是 SPWM 的极限；与六边形各边相切的外圆半径 462 V，"
                  "是零序注入或空间矢量调制的极限。10 kW 工作点的参考矢量长 335 V，在两个圆之内。")
     fig = Figure(332, title, desc)
     fig.heading(T("Reach of the voltage vector", "电压矢量的可达范围") if with_circles else T("Six active vectors and two zero vectors", "六个有效矢量与两个零矢量"))
     cx, cy, scale = 220.0, 160.0, 104.0 / (2.0 * v_dc / 3.0)
     fig.line(cx - 128, cy, cx + 128, cy, "grid thin")
     fig.line(cx, cy + 116, cx, cy - 116, "grid thin")
-    fig.text(cx + 128, cy + 15, "\u03b1", "mutef s", "end")
+    fig.text(cx + 130, cy + 22, "\u03b1", "mutef s", "end")
     fig.text(cx + 6, cy - 110, "\u03b2", "mutef s")
     corners = []
     for state in states_lab.SIX_STEP_SEQUENCE:
@@ -308,7 +308,7 @@ def fig_hexagon(with_circles: bool = False) -> Figure:
         fig.text(tip[0] - 4, tip[1] - 7, f"{abs(u):.0f} V", "hlf s", "end")
         y = 316
         fig.add(f'<rect x="14" y="{y - 10}" width="12" height="12" rx="2" class="softa a"/>')
-        fig.text(31, y, T(f"sine-triangle: {v_dc / 2:.0f} V", f"正弦三角波：{v_dc / 2:.0f} V"), "inkf s")
+        fig.text(31, y, T(f"sine-triangle: {v_dc / 2:.0f} V", f"SPWM：{v_dc / 2:.0f} V"), "inkf s")
         fig.add(f'<rect x="222" y="{y - 10}" width="12" height="12" rx="2" class="softb b"/>')
         fig.text(239, y, T(f"with injection / SVM: {v_dc / math.sqrt(3):.0f} V", f"零序注入 / SVM：{v_dc / math.sqrt(3):.0f} V"), "inkf s")
     else:
@@ -339,7 +339,7 @@ def pwm_steps(windows: list[tuple[float, float]], high: float, low: float) -> li
 def fig_carrier_reference() -> Figure:
     pulses, m_index = 9, OP.modulation_index
     windows = core.gate_windows(m_index, 0.0, pulses, 0)
-    fig = Figure(300, T("Sine-triangle PWM: reference, carrier and pole voltage", "正弦三角波 PWM：调制波、载波与桥臂电压"),
+    fig = Figure(300, T("Sine-triangle PWM: reference, carrier and pole voltage", "SPWM：调制波、载波与桥臂电压"),
                  T("Top: a sinusoidal reference of amplitude 0.84 and a triangular carrier with nine periods per fundamental period. "
                    "Bottom: the pole voltage of leg a, plus 400 V while the reference is above the carrier and minus 400 V otherwise. "
                    "Its local average follows the reference, shown dashed.",
@@ -357,7 +357,7 @@ def fig_carrier_reference() -> Figure:
     bottom.axes()
     bottom.steps(pwm_steps(windows, 1.0, -1.0), "a")
     bottom.curve([(x / 360.0, m_index * math.cos(2 * PI * x / 360.0)) for x in range(361)], "hl dash")
-    fig.text(62, 159, sym("v", "aO"), "af", raw=True)
+    fig.text(62, 159, sym("v", "aO") + T(" and its local average (dashed)", " 及其局部平均值（虚线）"), "af", raw=True)
     bottom.xticks([0, 0.25, 0.5, 0.75, 1.0], ["0" + DEG, "90" + DEG, "180" + DEG, "270" + DEG, "360" + DEG])
     fig.text(14, 290, T(f"M = {m_index:.2f}; 9 carrier periods per cycle here, 201 in the example",
                         f"M = {m_index:.2f}；图中每周期 9 个载波周期，算例为 201 个"), "mutef s")
@@ -405,7 +405,7 @@ def fig_linear_range() -> Figure:
                    "基波线电压有效值随调制比线性上升，到 M = 1 时为 490 V（母线 800 V）。M 超过 1 后调制器饱和。六拍运行为 624 V。"
                    "10 kW 工作点位于 M = 0.84、410 V。"))
     fig.heading(T("Linear up to M = 1", "M = 1 以内是线性的"))
-    plot = Plot(fig, 62, 40, 340, 190, (0.0, 1.3), (0.0, 700.0))
+    plot = Plot(fig, 62, 48, 340, 182, (0.0, 1.3), (0.0, 700.0))
     fig.rect(plot.px(1.0), plot.y, plot.px(1.3) - plot.px(1.0), plot.h, "soft")
     plot.hgrid([200, 400, 600], ["200 V", "400 V", "600 V"])
     plot.axes(box=True)
@@ -422,19 +422,19 @@ def fig_linear_range() -> Figure:
     plot.label(1.15, 90, T("linear", "区"), "mutef s", "middle", dy=14, raw=False)
     plot.xticks([0, 0.25, 0.5, 0.75, 1.0, 1.25], ["0", "0.25", "0.5", "0.75", "1", "1.25"])
     fig.text(232, 268, T("modulation index M", "调制比 M"), "mutef s", "middle")
-    fig.text(14, 34, sym("V", "ll,1", T(" (RMS)", "（有效值）")), "inkf s", raw=True)
+    fig.text(14, 39, sym("V", "ll,1", T(" (RMS)", "（有效值）")), "inkf s", raw=True)
     return fig
 
 
 def fig_spectrum() -> Figure:
     rows = spwm_lab.harmonic_spectrum(OP)
-    fig = Figure(292, T("Where the harmonics of sine-triangle PWM are", "正弦三角波 PWM 的谐波在哪里"),
+    fig = Figure(292, T("Where the harmonics of sine-triangle PWM are", "SPWM 的谐波在哪里"),
                  T("Bar chart of the line-voltage harmonics against harmonic order for 201 carrier periods per cycle. Apart from the "
                    "fundamental of 410 V there is nothing at low orders. Groups of sidebands appear around order 201, at 199 and 203, "
-                   "and around order 402, at 401 and 403. The harmonics exactly at the carrier multiples exist in the pole voltage, "
-                   "shown grey, but cancel in the line voltage.",
+                   "and around order 402, at 401 and 403. The carrier component at order 201 "
+                   "and its sidebands offset by multiples of three, orders 399 and 405, exist in the pole voltage, shown grey, but cancel in the line voltage.",
                    "每周期 201 个载波周期时，线电压各次谐波的柱状图。除 410 V 的基波外，低次没有谐波。边带成组出现在 201 次附近（199、203 次）"
-                   "和 402 次附近（401、403 次）。恰好位于载波整数倍的谐波只存在于桥臂电压中（灰色），在线电压中相互抵消。"))
+                   "和 402 次附近（401、403 次）。201 次的载波分量及其偏移为 3 的倍数的边带（399、405 次）只存在于桥臂电压中（灰色），在线电压中相互抵消。"))
     fig.heading(T("Harmonics move up to the carrier frequency", "谐波被推到载波频率附近"))
     plot = Plot(fig, 62, 44, 356, 180, (0.0, 430.0), (0.0, 440.0))
     plot.hgrid([100, 200, 300, 400], ["100 V", "200 V", "300 V", "400 V"])
@@ -442,26 +442,26 @@ def fig_spectrum() -> Figure:
     for row in rows:
         pole_rms = row["pole_peak"] / math.sqrt(2.0)
         if row["order"] > 1 and pole_rms > 3.0 and row["line_rms"] < 1.0:
-            plot.bar(row["order"], pole_rms, 4.0, "mutef")
+            plot.bar(row["order"], pole_rms, 1.3, "mutef")
     for row in rows:
         if row["line_rms"] > 3.0:
-            plot.bar(row["order"], row["line_rms"], 4.0, "af" if row["order"] == 1 else "hlf")
-    plot.label(1, rows[0]["line_rms"], T(f"fundamental {rows[0]['line_rms']:.0f} V", f"基波 {rows[0]['line_rms']:.0f} V"), "af s", dx=6, dy=4, raw=False)
+            plot.bar(row["order"], row["line_rms"], 3.0 if row["order"] == 1 else 1.3, "af" if row["order"] == 1 else "hlf")
+    plot.label(1, rows[0]["line_rms"], T(f"fundamental {rows[0]['line_rms']:.0f} V", f"基波 {rows[0]['line_rms']:.0f} V"), "af s", dx=6, dy=-4, raw=False)
     plot.label(201, 250, sym("f", "sw", " \u00b1 2f"), "hlf s", "middle")
     plot.label(402, 250, sym("2f", "sw", " \u00b1 f"), "hlf s", "middle")
     plot.xticks([1, 100, 201, 300, 402], ["1", "100", "201", "300", "402"])
-    fig.text(240, 256, T("harmonic order (multiples of 50 Hz)", "谐波次数（50 Hz 的倍数）"), "mutef s", "middle")
+    fig.text(240, 256, T("harmonic order (multiples of 50 Hz); bars in V RMS", "谐波次数（50 Hz 的倍数）；柱高为有效值"), "mutef s", "middle")
     fig.add('<rect x="14" y="268" width="10" height="10" class="hlf" style="stroke:none"/>')
-    fig.text(29, 277, T("line voltage (RMS)", "线电压（有效值）"), "inkf s")
+    fig.text(29, 277, T("line voltage", "线电压"), "inkf s")
     fig.add('<rect x="182" y="268" width="10" height="10" class="mutef" style="stroke:none"/>')
-    fig.text(197, 277, T("pole voltage only: cancels between legs", "仅桥臂电压有：桥臂间抵消"), "inkf s")
+    fig.text(197, 277, T("pole voltage only: cancels", "仅桥臂电压有：相间抵消"), "inkf s")
     return fig
 
 
 def fig_current_ripple() -> Figure:
     solution = core.solve(OP)
     metrics = core.phase_current_metrics(solution)
-    fig = Figure(262, T("Phase current with switching ripple", "带开关纹波的相电流"),
+    fig = Figure(280, T("Phase current with switching ripple", "带开关纹波的相电流"),
                  T("The phase current of the 10 kW point over one period: a 22.7 A peak sinusoid with a small switching ripple on top. "
                    "The ripple is 0.74 A RMS, 4.6 percent of the fundamental.",
                    "10 kW 工作点一个周期内的相电流：峰值 22.7 A 的正弦波叠加很小的开关纹波。纹波有效值 0.74 A，为基波的 4.6%。"))
@@ -477,6 +477,7 @@ def fig_current_ripple() -> Figure:
                         f"({metrics['fundamental_rms']:.1f} A RMS)",
                         f"纹波有效值 {metrics['ripple_rms']:.2f} A，为基波（{metrics['fundamental_rms']:.1f} A）的 "
                         f"{100 * metrics['ripple_rms'] / metrics['fundamental_rms']:.1f}%"), "mutef s")
+    fig.text(14, 262, T(f"0{DEG} = peak of the source phase voltage", f"0{DEG} = 电源相电压的峰值"), "mutef s")
     return fig
 
 
@@ -593,7 +594,7 @@ def fig_dwell_times() -> Figure:
         fig.text(plot.px(mid), y + 17, "".join(map(str, state)), "inkf s", "middle")
         fig.line(plot.px(x0), plot.y, plot.px(x0), y + 26, "grid thin")
     fig.text(14, y + 17, T("state", "状态"), "mutef s")
-    fig.text(14, 244, T(f"share of the period at 20{DEG}:", f"20{DEG} 处各矢量占周期的比例："), "mutef s")
+    fig.text(14, 244, T(f"share of the period at 20{DEG} for M = {m_index:.2f}:", f"M = {m_index:.2f}、20{DEG} 处各矢量占周期的比例："), "mutef s")
     fig.text(14, 264, f"100: {vector['d1']:.3f}", "inkf s")
     fig.text(124, 264, f"110: {vector['d2']:.3f}", "inkf s")
     fig.text(234, 264, f"000 + 111: {vector['d0']:.3f}", "inkf s")
@@ -609,7 +610,7 @@ def half_bridge(fig: Figure, x: float, top: float, bottom: float, active: str, c
     fig.line(x - 46, top, x + 46, top)
     fig.line(x - 46, bottom, x + 46, bottom)
     fig.text(x - 50, top + 4, "+", "mutef", "end")
-    fig.text(x - 50, bottom + 4, "N", "mutef", "end")
+    fig.text(x - 50, bottom + 4, "\u2212", "mutef", "end")
     for position, (y0, y1) in (("1", (top, mid)), ("2", (mid, bottom))):
         for kind, dx in (("S", -22.0), ("D", 22.0)):
             name = kind + position
@@ -667,7 +668,7 @@ def fig_who_conducts() -> Figure:
     plot.curve([(x, max(y, 0.0)) for x, y in share], "a thick")
     plot.curve([(x, min(y, 0.0)) for x, y in share], "b thick")
     plot.xticks([0, 0.25, 0.5, 0.75, 1.0], ["0" + DEG, "90" + DEG, "180" + DEG, "270" + DEG, "360" + DEG])
-    plot.label(0.57, -24.5, sym("i", "a"), "mutef s", "middle")
+    plot.label(0.17, 21.5, sym("i", "a"), "mutef s")
     fig.add('<rect x="14" y="246" width="12" height="12" rx="2" class="softa a"/>')
     fig.text(31, 256, T(f"upper switch: average {position['forward_avg']:.1f} A, RMS {position['forward_rms']:.1f} A",
                         f"上管：平均 {position['forward_avg']:.1f} A，有效值 {position['forward_rms']:.1f} A"), "inkf s")
@@ -831,7 +832,8 @@ def fig_vector_diagram() -> Figure:
     tip = (cx + i_scale * (state["i_d"] * unit_d[0] + state["i_q"] * unit_q[0]), cy + i_scale * (state["i_d"] * unit_d[1] + state["i_q"] * unit_q[1]))
     foot = (cx + i_scale * state["i_d"] * unit_d[0], cy + i_scale * state["i_d"] * unit_d[1])
     fig.line(tip[0], tip[1], foot[0], foot[1], "c dash")
-    fig.line(cx, cy, foot[0], foot[1], "hl thick")
+    shift = (3.5 * unit_q[0], 3.5 * unit_q[1])  # drawn beside the voltage vector, not on top of it
+    fig.line(cx - shift[0], cy - shift[1], foot[0] - shift[0], foot[1] - shift[1], "hl thick")
     fig.arrow(cx, cy, tip[0], tip[1], "b thick", "bf", 8)
     fig.text(tip[0] + 8, tip[1] + 4, sym("i", "", f" = {OP.current_peak:.1f} A"), "bf s", raw=True)
     fig.text(foot[0] - 12, foot[1] + 2, sym("i", "d", f" = {state['i_d']:.1f} A"), "hlf s", "end", raw=True)
@@ -840,8 +842,8 @@ def fig_vector_diagram() -> Figure:
     arc_end = (cx + radius * math.cos(theta), cy - radius * math.sin(theta))
     fig.add(f'<path d="M {cx + radius:.2f} {cy:.2f} A {radius:.0f} {radius:.0f} 0 0 0 {arc_end[0]:.2f} {arc_end[1]:.2f}" class="mute thin"/>')
     fig.text(cx + radius + 8, cy + 16, "\u03b8 = \u03c9t", "mutef s")
-    fig.text(14, 312, T(f"the current lags the voltage by \u03c6 = {math.degrees(OP.phi):.1f}{DEG}, so i q is negative",
-                        f"电流滞后电压 \u03c6 = {math.degrees(OP.phi):.1f}{DEG}，所以 i q 为负"), "mutef s")
+    fig.text(14, 312, T(f"the current lags the voltage by \u03c6 = {math.degrees(OP.phi):.1f}{DEG}, so ",
+                        f"电流滞后电压 \u03c6 = {math.degrees(OP.phi):.1f}{DEG}，所以 ") + sym("i", "q", T(" is negative", " 为负")), "mutef s", raw=True)
     return fig
 
 
@@ -864,7 +866,8 @@ def fig_loop_block_diagram() -> Figure:
     fig.text(8, y - 8, sym("i", "d", "*"), "inkf", raw=True)
     fig.arrow(8, y, 38, y)
     fig.circle(46, y, 8, "ink")
-    fig.text(46, y + 4, "\u2212", "inkf s", "middle")
+    fig.text(32, y - 5, "+", "mutef s", "middle")
+    fig.text(56, y + 20, "\u2212", "mutef s", "middle")
     fig.arrow(54, y, 74, y)
     box(74, 58, "PI", sym("K", "p", ", ") + sym("K", "i"))
     fig.arrow(132, y, 152, y)
@@ -894,7 +897,7 @@ def fig_step_response() -> Figure:
     step = dq_lab.simulate_step(OP, R_PHASE, kp, ki, 0.1, periods=30)
     coupled = dq_lab.simulate_step(OP, R_PHASE, kp, ki, 0.1, decoupling=False, periods=30)
     target = dq_lab.steady_state(OP, R_PHASE)
-    fig = Figure(316, T("Step of the d-axis current reference", "d 轴电流给定阶跃"),
+    fig = Figure(332, T("Step of the d-axis current reference", "d 轴电流给定阶跃"),
                  T("Simulated response to a 10 percent step of the d-axis current reference, from 18.4 A to 20.4 A, with a crossover "
                    "at one twentieth of the switching frequency. The current starts to move after two sampling periods, reaches the "
                    "reference in about 0.5 ms and overshoots by 2 percent. The q-axis current is disturbed by less than 0.1 A with "
@@ -920,8 +923,8 @@ def fig_step_response() -> Figure:
     bottom.xticks(ticks, ["0", "1 ms", "2 ms", "3 ms"])
     fig.line(14, 296, 36, 296, "c thick")
     fig.text(42, 300, T("with decoupling", "有解耦"), "cf s")
-    fig.line(160, 296, 182, 296, "mute dash")
-    fig.text(188, 300, T("without decoupling", "无解耦"), "mutef s")
+    fig.line(14, 314, 36, 314, "mute dash")
+    fig.text(42, 318, T("without decoupling: decays with L/R = 125 ms", "无解耦：按 L/R = 125 ms 衰减"), "mutef s")
     return fig
 
 

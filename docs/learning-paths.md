@@ -1,14 +1,15 @@
 # Curriculum overview and learning paths
 
-## Four knowledge domains
+## Five knowledge domains
 
-The canonical hierarchy is **Domain → Track → Module → Lesson → Lab** ([curriculum/taxonomy.json](../curriculum/taxonomy.json), 57 modules). Prerequisites cross domains: the Buck converter builds on DC circuits and energy storage, power flow on AC circuits and complex power, solar inverters on power electronics and power systems.
+The canonical hierarchy is **Domain → Track → Module → Lesson → Lab** ([curriculum/taxonomy.json](../curriculum/taxonomy.json), 71 modules; teaching order and planned lessons in the [curriculum map](../generated/curriculum-map.md)). Prerequisites cross domains: the Buck converter builds on DC circuits and energy storage, power flow on AC circuits and complex power, solar inverters on power electronics and power systems.
 
 | Domain | Tracks | Complete reference lesson (v0.2) | Lab |
 | --- | --- | --- | --- |
 | **Foundations** | learning with AI, mathematics, physics, circuits, electronics, signals and control, computation, magnetism and measurement (F00–F09 preserved) | [DC circuit fundamentals](../curriculum/foundations/circuits/dc-circuit-fundamentals.md) · Chinese: [第一节](../curriculum/01-foundations/first-lesson.zh-CN.md) | `labs/foundations/dc_circuits.py` |
 | **Power Electronics** | devices and components, DC/DC conversion, AC/DC and DC/AC, isolated and resonant, losses and thermal, modelling and control, magnetics design, practical design, systems | [Buck converter fundamentals](../curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) → [open Buck lab](../curriculum/03-converters/buck-open-lab.md) → [Buck design tutorial](../curriculum/03-converters/buck-converter.md) | `labs/buck_open.py`, `labs/power-electronics/buck_switching.py` |
 | **Power Systems** | AC power networks, transformers and machines, power flow / faults / protection, stability and grid control, modern converter-dominated grids | [Three-phase system fundamentals](../curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | `labs/power-systems/three_phase.py` |
+| **Electric Machines and Drives** | machine fundamentals, DC and AC machines, drives and control | none yet: mapped and planned only | none yet |
 | **Renewable Energy** | solar photovoltaics, wind, energy storage, energy conversion, grid integration and systems | [Solar PV fundamentals](../curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | `labs/renewable-energy/pv_model.py` |
 
 Every complete lesson follows the same thirteen-section format ([template](../templates/lesson-template.md)): learning objectives, prerequisites, physical intuition, principles, derivations, worked examples, a numerical or simulation lab, parameter exploration, misconceptions, AI tutor exercises, knowledge assessment, academic references and further learning. Most other modules are outlines or planned; the catalogue says which ([generated/lessons.json](../generated/lessons.json), [generated/knowledge-graph.json](../generated/knowledge-graph.json)).
