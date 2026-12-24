@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 334.36" width="290" height="220.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Four pairs of resistance and time constant describe the device</title>
+<desc id="figure-desc">A chain of four blocks, each a resistance with a heat capacity across it. Block 1: 0.04 kelvin per watt, 0.4 milliseconds. Block 2: 0.12 kelvin per watt, 4 milliseconds. Block 3: 0.22 kelvin per watt, 40 milliseconds. Block 4: 0.12 kelvin per watt, 300 milliseconds. The resistances add up to 0.5 kelvin per watt.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Four pairs of resistance and time</text>
+<text x="6" y="51.28" class="t">constant describe the device</text>
+<text x="6" y="75.48" class="s secf">The path from junction to case as a chain;</text>
+<text x="6" y="99.68" class="s secf">each pair settles with its own time constant</text>
+<g transform="translate(0 106.77)">
+<line x1="14" y1="20" x2="426" y2="20" class="ink"/>
+<rect x="52" y="14" width="36" height="12" rx="2" class="neutral f"/>
+<line x1="38" y1="20" x2="38" y2="48" class="ink"/>
+<line x1="102" y1="20" x2="102" y2="48" class="ink"/>
+<line x1="38" y1="48" x2="67" y2="48" class="ink"/>
+<line x1="73" y1="48" x2="102" y2="48" class="ink"/>
+<line x1="67" y1="41" x2="67" y2="55" class="ink"/>
+<line x1="73" y1="41" x2="73" y2="55" class="ink"/>
+<circle cx="38" cy="20" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="102" cy="20" r="3.94" class="inkf" style="stroke:none"/>
+<text x="70" y="76.7" class="s" text-anchor="middle">0.04 K/W</text>
+<text x="70" y="97.56" class="s secf" text-anchor="middle">0.4 ms</text>
+<rect x="152" y="14" width="36" height="12" rx="2" class="neutral f"/>
+<line x1="138" y1="20" x2="138" y2="48" class="ink"/>
+<line x1="202" y1="20" x2="202" y2="48" class="ink"/>
+<line x1="138" y1="48" x2="167" y2="48" class="ink"/>
+<line x1="173" y1="48" x2="202" y2="48" class="ink"/>
+<line x1="167" y1="41" x2="167" y2="55" class="ink"/>
+<line x1="173" y1="41" x2="173" y2="55" class="ink"/>
+<circle cx="138" cy="20" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="202" cy="20" r="3.94" class="inkf" style="stroke:none"/>
+<text x="170" y="76.7" class="s" text-anchor="middle">0.12 K/W</text>
+<text x="170" y="97.56" class="s secf" text-anchor="middle">4 ms</text>
+<rect x="252" y="14" width="36" height="12" rx="2" class="neutral f"/>
+<line x1="238" y1="20" x2="238" y2="48" class="ink"/>
+<line x1="302" y1="20" x2="302" y2="48" class="ink"/>
+<line x1="238" y1="48" x2="267" y2="48" class="ink"/>
+<line x1="273" y1="48" x2="302" y2="48" class="ink"/>
+<line x1="267" y1="41" x2="267" y2="55" class="ink"/>
+<line x1="273" y1="41" x2="273" y2="55" class="ink"/>
+<circle cx="238" cy="20" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="302" cy="20" r="3.94" class="inkf" style="stroke:none"/>
+<text x="270" y="76.7" class="s" text-anchor="middle">0.22 K/W</text>
+<text x="270" y="97.56" class="s secf" text-anchor="middle">40 ms</text>
+<rect x="352" y="14" width="36" height="12" rx="2" class="neutral f"/>
+<line x1="338" y1="20" x2="338" y2="48" class="ink"/>
+<line x1="402" y1="20" x2="402" y2="48" class="ink"/>
+<line x1="338" y1="48" x2="367" y2="48" class="ink"/>
+<line x1="373" y1="48" x2="402" y2="48" class="ink"/>
+<line x1="367" y1="41" x2="367" y2="55" class="ink"/>
+<line x1="373" y1="41" x2="373" y2="55" class="ink"/>
+<circle cx="338" cy="20" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="402" cy="20" r="3.94" class="inkf" style="stroke:none"/>
+<text x="370" y="76.7" class="s" text-anchor="middle">0.12 K/W</text>
+<text x="370" y="97.56" class="s secf" text-anchor="middle">300 ms</text>
+</g>
+<g transform="translate(0 219.28)">
+<text x="6" y="29.21" class="s secf">Junction at the left, case at the right. The</text>
+<text x="6" y="53.41" class="s secf">pad follows with 0.25 K/W and 2 s, the heat</text>
+<text x="6" y="77.61" class="s secf">sink with 1.2 K/W and 150 s. All values</text>
+<text x="6" y="101.81" class="s secf">assumed.</text>
+</g>
+</svg>

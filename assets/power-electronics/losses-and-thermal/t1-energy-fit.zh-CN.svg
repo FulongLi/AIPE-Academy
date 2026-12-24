@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 253.91" width="720" height="415.49" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">开关能量与电流近似成直线，但不从零开始</title>
+<desc id="figure-desc">电路模型在 0.5 A 到 28.4 A 之间给出的六个点，以及穿过它们的拟合曲线。电流为零时能量为 116 μJ，在峰值电流 22.7 A 处为 868 μJ。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">开关能量与电流近似成直线，但不从零开始</text>
+<text x="6" y="22.55" class="s secf">一次开通加一次关断的能量（μJ）与被开关的电流，800 V、150 °C</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="140.8" x2="420" y2="140.8" class="grid thin"/>
+<text x="36.33" y="143.37" class="s secf num" text-anchor="end">250</text>
+<line x1="40" y1="107.6" x2="420" y2="107.6" class="grid thin"/>
+<text x="36.33" y="110.17" class="s secf num" text-anchor="end">500</text>
+<line x1="40" y1="74.4" x2="420" y2="74.4" class="grid thin"/>
+<text x="36.33" y="76.97" class="s secf num" text-anchor="end">750</text>
+<line x1="40" y1="41.2" x2="420" y2="41.2" class="grid thin"/>
+<text x="36.33" y="43.77" class="s secf num" text-anchor="end">1000</text>
+<line x1="40" y1="174" x2="420" y2="174" class="zero thin"/>
+<polyline points="40,158.56 43.8,157.61 47.6,156.65 51.4,155.68 55.2,154.7 59,153.7 62.8,152.7 66.6,151.69 70.4,150.67 74.2,149.64 78,148.6 81.8,147.54 85.6,146.48 89.4,145.41 93.2,144.33 97,143.24 100.8,142.14 104.6,141.03 108.4,139.91 112.2,138.78 116,137.64 119.8,136.49 123.6,135.33 127.4,134.16 131.2,132.98 135,131.79 138.8,130.6 142.6,129.39 146.4,128.17 150.2,126.94 154,125.7 157.8,124.45 161.6,123.2 165.4,121.93 169.2,120.65 173,119.36 176.8,118.07 180.6,116.76 184.4,115.44 188.2,114.11 192,112.78 195.8,111.43 199.6,110.07 203.4,108.71 207.2,107.33 211,105.95 214.8,104.55 218.6,103.14 222.4,101.73 226.2,100.3 230,98.87 233.8,97.42 237.6,95.97 241.4,94.5 245.2,93.03 249,91.54 252.8,90.05 256.6,88.54 260.4,87.03 264.2,85.51 268,83.97 271.8,82.43 275.6,80.87 279.4,79.31 283.2,77.74 287,76.15 290.8,74.56 294.6,72.96 298.4,71.35 302.2,69.72 306,68.09 309.8,66.45 313.6,64.8 317.4,63.13 321.2,61.46 325,59.78 328.8,58.09 332.6,56.39 336.4,54.68 340.2,52.96 344,51.23 347.8,49.48 351.6,47.73 355.4,45.97 359.2,44.2 363,42.42 366.8,40.63 370.6,38.83 374.4,37.02 378.2,35.2 382,33.37 385.8,31.53 389.6,29.69 393.4,27.83 397.2,25.96 401,24.08" class="s2 thick"/>
+<circle cx="45.75" cy="155.76" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="111.82" cy="141.19" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="183.64" cy="115.83" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="255.46" cy="87.96" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="327.29" cy="57.97" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="399.11" cy="25.79" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="183.17" class="s secf num" text-anchor="middle">0</text>
+<text x="166.67" y="183.17" class="s secf num" text-anchor="middle">10</text>
+<text x="293.33" y="183.17" class="s secf num" text-anchor="middle">20</text>
+<text x="420" y="183.17" class="s secf num" text-anchor="middle">30 A</text>
+</g>
+<g transform="translate(0 217.61)">
+<circle cx="9.3" cy="14.89" r="2.44" class="s1f" style="stroke:none"/>
+<text x="16.27" y="17.23" class="s">电路模型，开通 + 关断</text>
+<line x1="108.59" y1="14.89" x2="122.03" y2="14.89" class="s2 thick"/>
+<text x="125.7" y="17.23" class="s">三个系数的拟合</text>
+<text x="6" y="30.8" class="s secf">拟合：116 μJ + 23.8 μJ/A · i + 0.41 μJ/A² · i²。代表性器件，参数为假设值；模型计算结果。</text>
+</g>
+</svg>

@@ -267,7 +267,7 @@ def _crossing(time, values, level: float, rising: bool, start: int = 0) -> float
     return math.nan
 
 
-@functools.lru_cache(maxsize=64)
+@functools.lru_cache(maxsize=512)
 def simulate(kind: str, device: Mosfet = MOSFET, v_dc: float = V_DC, current: float = I_LOAD, r_g_ext: float = R_G_EXT,
              t_j: float = 25.0, l_loop: float = L_LOOP, r_loop: float = R_LOOP, v_off: float | None = None,
              duration: float | None = None, dt: float = 40e-12, keep: int = 3) -> Event:

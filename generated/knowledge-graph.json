@@ -285,11 +285,15 @@
             "buck-converter": "draft",
             "buck-converter-fundamentals": "available",
             "buck-open-lab": "available",
+            "conduction-and-switching-loss-estimation": "draft",
+            "conduction-and-switching-loss-estimation-zh": "draft",
             "converters": "outline",
             "dq-frame-and-current-loop": "draft",
             "dq-frame-and-current-loop-zh": "draft",
             "inverter-device-and-dc-link-currents": "draft",
             "inverter-device-and-dc-link-currents-zh": "draft",
+            "loss-breakdown-and-efficiency-curves": "draft",
+            "loss-breakdown-and-efficiency-curves-zh": "draft",
             "sine-triangle-pwm": "draft",
             "sine-triangle-pwm-zh": "draft",
             "third-harmonic-injection-and-svm": "draft",
@@ -311,7 +315,11 @@
             "inverter-device-and-dc-link-currents",
             "inverter-device-and-dc-link-currents-zh",
             "dq-frame-and-current-loop",
-            "dq-frame-and-current-loop-zh"
+            "dq-frame-and-current-loop-zh",
+            "conduction-and-switching-loss-estimation",
+            "conduction-and-switching-loss-estimation-zh",
+            "loss-breakdown-and-efficiency-curves",
+            "loss-breakdown-and-efficiency-curves-zh"
           ],
           "modules": [
             "pe.topologies",
@@ -352,11 +360,17 @@
           "lesson_status": {
             "dead-time-miller-turn-on-and-protection": "draft",
             "dead-time-miller-turn-on-and-protection-zh": "draft",
+            "electro-thermal-iteration": "draft",
+            "electro-thermal-iteration-zh": "draft",
             "gate-drive-requirements": "draft",
             "gate-drive-requirements-zh": "draft",
             "high-side-driving-and-isolation": "draft",
             "high-side-driving-and-isolation-zh": "draft",
-            "practical-design": "outline"
+            "practical-design": "outline",
+            "thermal-networks-and-heatsink-selection": "draft",
+            "thermal-networks-and-heatsink-selection-zh": "draft",
+            "transient-thermal-design": "draft",
+            "transient-thermal-design-zh": "draft"
           },
           "lessons": [
             "practical-design",
@@ -365,7 +379,13 @@
             "high-side-driving-and-isolation",
             "high-side-driving-and-isolation-zh",
             "dead-time-miller-turn-on-and-protection",
-            "dead-time-miller-turn-on-and-protection-zh"
+            "dead-time-miller-turn-on-and-protection-zh",
+            "thermal-networks-and-heatsink-selection",
+            "thermal-networks-and-heatsink-selection-zh",
+            "transient-thermal-design",
+            "transient-thermal-design-zh",
+            "electro-thermal-iteration",
+            "electro-thermal-iteration-zh"
           ],
           "modules": [
             "pe.magnetics",
@@ -757,7 +777,7 @@
       }
     }
   ],
-  "lesson_count": 37,
+  "lesson_count": 47,
   "modules": [
     {
       "academic_references": [],
@@ -1659,9 +1679,13 @@
       "lessons": [
         "conduction-and-switching-behaviour",
         "conduction-and-switching-behaviour-zh",
+        "conduction-and-switching-loss-estimation",
+        "conduction-and-switching-loss-estimation-zh",
         "converters",
         "inverter-device-and-dc-link-currents",
-        "inverter-device-and-dc-link-currents-zh"
+        "inverter-device-and-dc-link-currents-zh",
+        "loss-breakdown-and-efficiency-curves",
+        "loss-breakdown-and-efficiency-curves-zh"
       ],
       "related": [],
       "requires": [
@@ -1696,9 +1720,15 @@
         "stage": "05-practical-design"
       },
       "lessons": [
+        "electro-thermal-iteration",
+        "electro-thermal-iteration-zh",
         "practical-design",
         "reading-a-power-device-datasheet",
-        "reading-a-power-device-datasheet-zh"
+        "reading-a-power-device-datasheet-zh",
+        "thermal-networks-and-heatsink-selection",
+        "thermal-networks-and-heatsink-selection-zh",
+        "transient-thermal-design",
+        "transient-thermal-design-zh"
       ],
       "related": [
         "pe.practical"

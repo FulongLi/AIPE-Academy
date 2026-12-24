@@ -69,6 +69,12 @@ session then has to decide and do the following; none of it is done here:
   `/academy/power-electronics/`. Their figures arrive as
   `assets/academy/power-electronics/devices-and-gate-driving/*.svg`, in the same
   style and with the same narrow twins as those of the inverter module.
+- **Ten more lesson pages** from the modules `pe.losses` and `pe.thermal`
+  (five English, five `-zh`), also under `/academy/power-electronics/`. Their
+  figures arrive as `assets/academy/power-electronics/losses-and-thermal/*.svg`,
+  again with narrow twins. In `curriculum/map.json` these two modules now come
+  directly after the inverter module, because their lessons are worked on its
+  switch positions.
 - **Curriculum map.** `generated/curriculum-map.json` is new and not read by
   the sync. It is the data for showing the 34 articles and the planned lessons
   inside the learning paths; `generated/lessons.json` deliberately still lists

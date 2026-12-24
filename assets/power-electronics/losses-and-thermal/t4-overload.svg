@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 263.91" width="720" height="431.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">An overload of 125 % is harmless for 10 s and reaches the limit after 212 s</title>
+<desc id="figure-desc">The junction temperature starts at 120.3 degrees, has risen by 3.1 kelvin after one second and stands at 126.1 degrees after 10 seconds. It crosses the design limit of 150 degrees after 212 seconds and would settle at 158.4 degrees.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">An overload of 125 % is harmless for 10 s and reaches the limit after 212 s</text>
+<text x="6" y="22.55" class="s secf">Junction temperature in degrees Celsius against the time since the overload began (logarithmic)</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="166.4" x2="420" y2="166.4" class="grid thin"/>
+<text x="36.33" y="168.97" class="s secf num" text-anchor="end">120</text>
+<line x1="40" y1="131.2" x2="420" y2="131.2" class="grid thin"/>
+<text x="36.33" y="133.77" class="s secf num" text-anchor="end">130</text>
+<line x1="40" y1="96" x2="420" y2="96" class="grid thin"/>
+<text x="36.33" y="98.57" class="s secf num" text-anchor="end">140</text>
+<line x1="40" y1="60.8" x2="420" y2="60.8" class="grid thin"/>
+<text x="36.33" y="63.37" class="s secf num" text-anchor="end">150</text>
+<line x1="40" y1="25.6" x2="420" y2="25.6" class="grid thin"/>
+<text x="36.33" y="28.17" class="s secf num" text-anchor="end">160 °C</text>
+<line x1="40" y1="184" x2="420" y2="184" class="zero thin"/>
+<line x1="40" y1="60.8" x2="420" y2="60.8" class="sec dash"/>
+<text x="42.44" y="57.5" class="s secf" text-anchor="start">design limit</text>
+<polyline points="40,161.93 41.52,161.87 43.04,161.81 44.56,161.76 46.08,161.7 47.6,161.64 49.12,161.59 50.64,161.53 52.16,161.47 53.68,161.41 55.2,161.35 56.72,161.29 58.24,161.23 59.76,161.17 61.28,161.11 62.8,161.05 64.32,160.98 65.84,160.92 67.36,160.85 68.88,160.78 70.4,160.72 71.92,160.65 73.44,160.58 74.96,160.5 76.48,160.43 78,160.36 79.52,160.28 81.04,160.21 82.56,160.13 84.08,160.05 85.6,159.97 87.12,159.89 88.64,159.81 90.16,159.73 91.68,159.65 93.2,159.57 94.72,159.49 96.24,159.41 97.76,159.33 99.28,159.25 100.8,159.17 102.32,159.09 103.84,159.01 105.36,158.93 106.88,158.85 108.4,158.78 109.92,158.7 111.44,158.63 112.96,158.55 114.48,158.48 116,158.41 117.52,158.34 119.04,158.27 120.56,158.21 122.08,158.14 123.6,158.07 125.12,158.01 126.64,157.94 128.16,157.88 129.68,157.82 131.2,157.76 132.72,157.7 134.24,157.63 135.76,157.57 137.28,157.51 138.8,157.45 140.32,157.38 141.84,157.32 143.36,157.26 144.88,157.19 146.4,157.12 147.92,157.06 149.44,156.99 150.96,156.92 152.48,156.85 154,156.78 155.52,156.7 157.04,156.63 158.56,156.55 160.08,156.48 161.6,156.4 163.12,156.32 164.64,156.23 166.16,156.15 167.68,156.07 169.2,155.98 170.72,155.9 172.24,155.81 173.76,155.72 175.28,155.63 176.8,155.54 178.32,155.45 179.84,155.35 181.36,155.26 182.88,155.16 184.4,155.06 185.92,154.96 187.44,154.86 188.96,154.76 190.48,154.65 192,154.55 193.52,154.44 195.04,154.33 196.56,154.22 198.08,154.1 199.6,153.99 201.12,153.87 202.64,153.75 204.16,153.62 205.68,153.5 207.2,153.37 208.72,153.24 210.24,153.1 211.76,152.96 213.28,152.82 214.8,152.68 216.32,152.53 217.84,152.38 219.36,152.23 220.88,152.07 222.4,151.91 223.92,151.75 225.44,151.58 226.96,151.41 228.48,151.24 230,151.06 231.52,150.88 233.04,150.69 234.56,150.51 236.08,150.32 237.6,150.12 239.12,149.92 240.64,149.72 242.16,149.51 243.68,149.3 245.2,149.08 246.72,148.85 248.24,148.63 249.76,148.39 251.28,148.15 252.8,147.9 254.32,147.65 255.84,147.38 257.36,147.11 258.88,146.83 260.4,146.54 261.92,146.24 263.44,145.93 264.96,145.6 266.48,145.27 268,144.92 269.52,144.56 271.04,144.18 272.56,143.79 274.08,143.38 275.6,142.95 277.12,142.51 278.64,142.05 280.16,141.57 281.68,141.07 283.2,140.55 284.72,140 286.24,139.44 287.76,138.85 289.28,138.24 290.8,137.6 292.32,136.93 293.84,136.24 295.36,135.52 296.88,134.77 298.4,134 299.92,133.19 301.44,132.35 302.96,131.48 304.48,130.57 306,129.64 307.52,128.66 309.04,127.66 310.56,126.61 312.08,125.53 313.6,124.41 315.12,123.25 316.64,122.06 318.16,120.82 319.68,119.54 321.2,118.22 322.72,116.87 324.24,115.47 325.76,114.02 327.28,112.54 328.8,111.02 330.32,109.45 331.84,107.84 333.36,106.2 334.88,104.51 336.4,102.79 337.92,101.02 339.44,99.22 340.96,97.39 342.48,95.52 344,93.62 345.52,91.69 347.04,89.74 348.56,87.76 350.08,85.75 351.6,83.73 353.12,81.7 354.64,79.65 356.16,77.6 357.68,75.54 359.2,73.49 360.72,71.43 362.24,69.39 363.76,67.37 365.28,65.36 366.8,63.38 368.32,61.43 369.84,59.51 371.36,57.63 372.88,55.8 374.4,54.02 375.92,52.29 377.44,50.62 378.96,49.02 380.48,47.48 382,46.01 383.52,44.62 385.04,43.3 386.56,42.05 388.08,40.89 389.6,39.81 391.12,38.8 392.64,37.88 394.16,37.03 395.68,36.26 397.2,35.56 398.72,34.93 400.24,34.37 401.76,33.88 403.28,33.45 404.8,33.07 406.32,32.74 407.84,32.47 409.36,32.23 410.88,32.03 412.4,31.87 413.92,31.73 415.44,31.62 416.96,31.54 418.48,31.47 420,31.41" class="s1 thick"/>
+<circle cx="268" cy="144.92" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="368.81" cy="60.8" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="193.17" class="s secf num" text-anchor="middle">10 ms</text>
+<text x="116" y="193.17" class="s secf num" text-anchor="middle">0.1 s</text>
+<text x="192" y="193.17" class="s secf num" text-anchor="middle">1 s</text>
+<text x="268" y="193.17" class="s secf num" text-anchor="middle">10 s</text>
+<text x="344" y="193.17" class="s secf num" text-anchor="middle">100 s</text>
+</g>
+<g transform="translate(0 227.61)">
+<circle cx="9.3" cy="14.89" r="2.44" class="s1f" style="stroke:none"/>
+<text x="16.27" y="17.23" class="s">after 10 s: 126.1 °C</text>
+<circle cx="115.7" cy="14.89" r="2.44" class="inkf" style="stroke:none"/>
+<text x="122.67" y="17.23" class="s">limit after 212 s</text>
+<text x="6" y="30.8" class="s secf">Loss taken at 150 °C. Device and cooling path with assumed figures; model result.</text>
+</g>
+</svg>

@@ -100,7 +100,7 @@
     },
     {
       "domain": "power-electronics",
-      "order_rationale": "The switch and the passive parts come first, then the simplest converters, where steady-state balance is learned once and reused. Losses, simulation, gate driving, magnetics and thermal design follow directly, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter module ends with the dq current loop, which opens modelling and control. Isolated, resonant and wireless converters come after magnetics and control because they need both. Layout and EMI, device characterisation and reliability close the subject: they are learned best with a converter in mind.",
+      "order_rationale": "The switch and the passive parts come first, then the simplest converters, where steady-state balance is learned once and reused. Simulation, gate driving and magnetics follow directly, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter module ends with the dq current loop, which opens modelling and control. Loss analysis and thermal design come right after the inverter, because their lessons are worked on its switch positions, where the loss pulses with the output period. Isolated, resonant and wireless converters come after magnetics and control because they need both. Layout and EMI, device characterisation and reliability close the subject: they are learned best with a converter in mind.",
       "overview": [],
       "modules": [
         {
@@ -112,7 +112,9 @@
             "reading-a-power-device-datasheet",
             "reading-a-power-device-datasheet-zh",
             "conduction-and-switching-behaviour",
-            "conduction-and-switching-behaviour-zh"
+            "conduction-and-switching-behaviour-zh",
+            "mosfet-and-igbt-structure",
+            "safe-operating-area"
           ]
         },
         {
@@ -149,13 +151,6 @@
           ]
         },
         {
-          "id": "pe.losses",
-          "lessons": [
-            "conduction-and-switching-loss-estimation",
-            "loss-breakdown-and-efficiency-curves"
-          ]
-        },
-        {
           "id": "pe.simulation",
           "lessons": [
             "switching-simulation-with-ngspice",
@@ -179,14 +174,6 @@
             "inductor-design-step-by-step",
             "core-loss-and-winding-loss",
             "transformer-design-for-converters"
-          ]
-        },
-        {
-          "id": "pe.thermal",
-          "lessons": [
-            "thermal-networks-and-heatsink-selection",
-            "transient-thermal-design",
-            "electro-thermal-iteration"
           ]
         },
         {
@@ -215,6 +202,26 @@
             "dead-time-and-output-distortion",
             "output-filters-l-lc-lcl",
             "multilevel-inverters"
+          ]
+        },
+        {
+          "id": "pe.losses",
+          "lessons": [
+            "conduction-and-switching-loss-estimation",
+            "conduction-and-switching-loss-estimation-zh",
+            "loss-breakdown-and-efficiency-curves",
+            "loss-breakdown-and-efficiency-curves-zh"
+          ]
+        },
+        {
+          "id": "pe.thermal",
+          "lessons": [
+            "thermal-networks-and-heatsink-selection",
+            "thermal-networks-and-heatsink-selection-zh",
+            "transient-thermal-design",
+            "transient-thermal-design-zh",
+            "electro-thermal-iteration",
+            "electro-thermal-iteration-zh"
           ]
         },
         {
@@ -775,6 +782,28 @@
       ]
     },
     {
+      "slug": "mosfet-and-igbt-structure",
+      "kind": "planned",
+      "title": "Inside a power MOSFET and an IGBT",
+      "module": "pe.devices",
+      "language": "en",
+      "learning_objective": "Relate on-resistance, blocking voltage, capacitances and the body diode of a power MOSFET, and the tail current of an IGBT, to the structure of the device.",
+      "prerequisites": [
+        "the-ideal-switch-and-real-devices"
+      ]
+    },
+    {
+      "slug": "safe-operating-area",
+      "kind": "planned",
+      "title": "Safe operating area",
+      "module": "pe.devices",
+      "language": "en",
+      "learning_objective": "Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it.",
+      "prerequisites": [
+        "conduction-and-switching-behaviour"
+      ]
+    },
+    {
       "slug": "capacitors-in-power-converters",
       "kind": "planned",
       "title": "Capacitors in power converters",
@@ -919,29 +948,6 @@
       ]
     },
     {
-      "slug": "conduction-and-switching-loss-estimation",
-      "kind": "planned",
-      "title": "Conduction and switching loss estimation",
-      "module": "pe.losses",
-      "language": "en",
-      "learning_objective": "Estimate device losses of a buck converter from datasheet figures and find the efficiency-optimal switching frequency.",
-      "prerequisites": [
-        "conduction-and-switching-behaviour",
-        "buck-converter-fundamentals"
-      ]
-    },
-    {
-      "slug": "loss-breakdown-and-efficiency-curves",
-      "kind": "planned",
-      "title": "Loss breakdown and efficiency curves",
-      "module": "pe.losses",
-      "language": "en",
-      "learning_objective": "Build a loss budget over load and explain the shape of an efficiency curve.",
-      "prerequisites": [
-        "conduction-and-switching-loss-estimation"
-      ]
-    },
-    {
       "slug": "switching-simulation-with-ngspice",
       "kind": "planned",
       "title": "Switching simulation with ngspice",
@@ -995,39 +1001,6 @@
       "learning_objective": "Design a high-frequency transformer from volt-seconds, window area and leakage requirements.",
       "prerequisites": [
         "core-loss-and-winding-loss"
-      ]
-    },
-    {
-      "slug": "thermal-networks-and-heatsink-selection",
-      "kind": "planned",
-      "title": "Thermal networks and heatsink selection",
-      "module": "pe.thermal",
-      "language": "en",
-      "learning_objective": "Compute junction temperature from a thermal resistance chain and select a heatsink for a loss budget.",
-      "prerequisites": [
-        "conduction-and-switching-loss-estimation"
-      ]
-    },
-    {
-      "slug": "transient-thermal-design",
-      "kind": "planned",
-      "title": "Transient thermal design",
-      "module": "pe.thermal",
-      "language": "en",
-      "learning_objective": "Predict junction temperature under pulsed and cyclic load with a thermal impedance model.",
-      "prerequisites": [
-        "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
-      "slug": "electro-thermal-iteration",
-      "kind": "planned",
-      "title": "Electro-thermal iteration",
-      "module": "pe.thermal",
-      "language": "en",
-      "learning_objective": "Close the loop between temperature-dependent losses and junction temperature and detect thermal runaway.",
-      "prerequisites": [
-        "transient-thermal-design"
       ]
     },
     {

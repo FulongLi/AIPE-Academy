@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 568.09" width="290" height="374.42" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The loop closed tells how far the load may go: 120 % for this device</title>
+<desc id="figure-desc">Two curves that bend upwards. The representative device reaches the design limit of 150 degrees at 120 percent load and the device limit of 175 degrees at 129 percent. The device with the steeper on-resistance reaches them at 103 and 108 percent, and has no operating point beyond 113 percent.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The loop closed tells how far the load</text>
+<text x="6" y="51.28" class="t">may go: 120 % for this device</text>
+<text x="6" y="75.48" class="s secf">Junction temperature in degrees Celsius</text>
+<text x="6" y="99.68" class="s secf">against load, loop closed, for two devices on</text>
+<text x="6" y="123.88" class="s secf">the same cooling path</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="165.14" x2="420" y2="165.14" class="grid thin"/>
+<text x="48.9" y="170.98" class="s secf num" text-anchor="end">75</text>
+<line x1="58" y1="133.71" x2="420" y2="133.71" class="grid thin"/>
+<text x="48.9" y="139.56" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="102.29" x2="420" y2="102.29" class="grid thin"/>
+<text x="48.9" y="108.13" class="s secf num" text-anchor="end">125</text>
+<line x1="58" y1="70.86" x2="420" y2="70.86" class="grid thin"/>
+<text x="48.9" y="76.7" class="s secf num" text-anchor="end">150</text>
+<line x1="58" y1="39.43" x2="420" y2="39.43" class="grid thin"/>
+<text x="48.9" y="45.27" class="s secf num" text-anchor="end">175</text>
+<line x1="58" y1="8" x2="420" y2="8" class="grid thin"/>
+<text x="48.9" y="13.84" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="184" x2="420" y2="184" class="zero thin"/>
+<line x1="58" y1="39.43" x2="420" y2="39.43" class="sec dash"/>
+<text x="64.07" y="31.92" class="s secf" text-anchor="start">device limit</text>
+<line x1="58" y1="70.86" x2="420" y2="70.86" class="sec dash"/>
+<text x="64.07" y="63.35" class="s secf" text-anchor="start">design limit</text>
+<polyline points="58,167.27 62.53,166.11 67.05,164.93 71.58,163.72 76.1,162.48 80.63,161.21 85.15,159.91 89.67,158.58 94.2,157.22 98.72,155.83 103.25,154.4 107.78,152.94 112.3,151.44 116.83,149.9 121.35,148.33 125.88,146.71 130.4,145.05 134.93,143.34 139.45,141.59 143.98,139.79 148.5,137.94 153.02,136.03 157.55,134.07 162.07,132.04 166.6,129.96 171.12,127.81 175.65,125.59 180.18,123.29 184.7,120.92 189.22,118.46 193.75,115.91 198.28,113.26 202.8,110.51 207.32,107.64 211.85,104.66 216.38,101.54 220.9,98.27 225.43,94.85 229.95,91.25 234.48,87.46 239,83.44 243.53,79.19 248.05,74.65 252.58,69.78 257.1,64.54 261.63,58.86 266.15,52.64 270.68,45.76 275.2,38.04 279.72,29.19 284.25,18.76 288.03,8" class="s2 thick"/>
+<polyline points="58,170.7 62.53,169.74 67.05,168.77 71.58,167.79 76.1,166.78 80.63,165.76 85.15,164.73 89.67,163.68 94.2,162.61 98.72,161.52 103.25,160.41 107.78,159.29 112.3,158.15 116.83,156.99 121.35,155.81 125.88,154.61 130.4,153.4 134.93,152.16 139.45,150.9 143.98,149.63 148.5,148.33 153.02,147.01 157.55,145.67 162.07,144.31 166.6,142.92 171.12,141.51 175.65,140.08 180.18,138.62 184.7,137.14 189.22,135.63 193.75,134.1 198.28,132.54 202.8,130.95 207.32,129.34 211.85,127.7 216.38,126.02 220.9,124.32 225.43,122.58 229.95,120.81 234.48,119.01 239,117.17 243.53,115.3 248.05,113.39 252.58,111.44 257.1,109.45 261.63,107.42 266.15,105.35 270.68,103.23 275.2,101.06 279.72,98.85 284.25,96.59 288.77,94.27 293.3,91.9 297.82,89.47 302.35,86.98 306.88,84.43 311.4,81.8 315.93,79.11 320.45,76.34 324.98,73.5 329.5,70.57 334.03,67.55 338.55,64.43 343.08,61.21 347.6,57.88 352.13,54.44 356.65,50.87 361.18,47.16 365.7,43.3 370.23,39.27 374.75,35.06 379.28,30.65 383.8,26.01 388.33,21.13 392.85,15.97 397.38,10.49 399.3,8" class="s1 thick"/>
+<circle cx="251.6" cy="70.86" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="329.06" cy="70.86" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="204.86" class="s secf num" text-anchor="middle">60</text>
+<text x="148.5" y="204.86" class="s secf num" text-anchor="middle">80</text>
+<text x="239" y="204.86" class="s secf num" text-anchor="middle">100</text>
+<text x="329.5" y="204.86" class="s secf num" text-anchor="middle">120</text>
+<text x="430.01" y="204.86" class="s secf num" text-anchor="end">140 %</text>
+</g>
+<g transform="translate(0 358.71)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">representative device: 150 °C at 120 %</text>
+<text x="48.48" y="65.09" class="s">load</text>
+<line x1="6" y1="85.62" x2="39.38" y2="85.62" class="s2 thick"/>
+<text x="48.48" y="90.96" class="s">steeper on-resistance: 150 °C at 103 %</text>
+<text x="48.48" y="116.83" class="s">load</text>
+<text x="6" y="147.7" class="s secf">Above 125 % load the loss model is</text>
+<text x="6" y="171.9" class="s secf">extrapolated. Device and cooling path with</text>
+<text x="6" y="196.1" class="s secf">assumed figures; model result.</text>
+</g>
+</svg>

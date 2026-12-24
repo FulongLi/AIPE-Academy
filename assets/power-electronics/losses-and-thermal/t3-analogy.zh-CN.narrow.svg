@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 235.09" width="290" height="154.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">散热路径可以当作电路来读：热流流过热阻</title>
+<desc id="figure-desc">画成电路的一条链路：源把损耗注入结点，随后依次串联三个热阻——结到壳 0.50 K/W、壳到散热器 0.25 K/W、散热器到环境 1.2 K/W，右端由环境温度闭合。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">散热路径可以当作电路来读：热流流过热阻</text>
+<text x="6" y="49.84" class="s secf">一只器件单独用一个散热器；损耗是源，环境是参考点</text>
+<g transform="translate(0 56.97)">
+<line x1="30" y1="44" x2="60" y2="44" class="ink"/>
+<line x1="60" y1="44" x2="98" y2="44" class="ink"/>
+<line x1="132" y1="44" x2="170" y2="44" class="ink"/>
+<rect x="98" y="38" width="34" height="12" rx="2" class="neutral f"/>
+<line x1="170" y1="44" x2="208" y2="44" class="ink"/>
+<line x1="242" y1="44" x2="280" y2="44" class="ink"/>
+<rect x="208" y="38" width="34" height="12" rx="2" class="neutral f"/>
+<line x1="280" y1="44" x2="318" y2="44" class="ink"/>
+<line x1="352" y1="44" x2="390" y2="44" class="ink"/>
+<rect x="318" y="38" width="34" height="12" rx="2" class="neutral f"/>
+<line x1="30" y1="104" x2="390" y2="104" class="ink"/>
+<line x1="30" y1="104" x2="30" y2="85" class="ink"/>
+<line x1="30" y1="63" x2="30" y2="44" class="ink"/>
+<circle cx="30" cy="74" r="11" class="s1"/>
+<line x1="30" y1="80" x2="30" y2="76.1" class="s1"/>
+<polygon points="30,67 26.18,76.1 33.82,76.1" class="s1f" style="stroke:none"/>
+<line x1="390" y1="44" x2="390" y2="70" class="ink"/>
+<line x1="390" y1="78" x2="390" y2="104" class="ink"/>
+<line x1="380" y1="70" x2="400" y2="70" class="ink"/>
+<line x1="385" y1="78" x2="395" y2="78" class="ink thick"/>
+<circle cx="60" cy="44" r="3.94" class="inkf" style="stroke:none"/>
+<text x="60" y="28.98" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">j</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="170" cy="44" r="3.94" class="inkf" style="stroke:none"/>
+<text x="170" y="28.98" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="280" cy="44" r="3.94" class="inkf" style="stroke:none"/>
+<text x="280" y="28.98" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="390" y="28.98" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="115" y="70.86" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">jc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="115" y="91.72" class="s secf" text-anchor="middle">0.50 K/W</text>
+<text x="225" y="70.86" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">cs</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="225" y="91.72" class="s secf" text-anchor="middle">0.25 K/W</text>
+<text x="335" y="70.86" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">sa</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="335" y="91.72" class="s secf" text-anchor="middle">1.2 K/W</text>
+<text x="46" y="79.84" class="" text-anchor="start"><tspan font-style="italic">P</tspan></text>
+</g>
+<g transform="translate(0 170.08)">
+<text x="6" y="27.54" class="s secf">以瓦计的热流相当于电流，温度相当于电压，K/W 相当于</text>
+<text x="6" y="51.74" class="s secf">欧姆。</text>
+</g>
+</svg>
