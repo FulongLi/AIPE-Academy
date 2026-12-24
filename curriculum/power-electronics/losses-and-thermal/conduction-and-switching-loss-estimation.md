@@ -80,16 +80,16 @@ Conduction loss does not depend on the switching frequency; switching loss and d
 
 ## Worked example
 
-One position of the 10 kW inverter: 800 V, 22.68 A peak, 10.05 kHz, gate resistances of 17.3 Ω and 17.7 Ω, 150 ns dead time. The device figures are **assumed**.
+One position of the inverter: 22.68 A peak, switched at 10.05 kHz with the gate resistances and the dead time of the gate-drive lessons. The device figures are **assumed**, and all are taken at 150 °C unless stated.
 
-1. Conduction at 150 °C: 56.0 mΩ × 22.68²/4 = 56.0 mΩ × 128.6 A² = 7.20 W. At 25 °C, with 40.0 mΩ: 5.14 W. The lesson on device currents counts the current ripple as well, 11.35 A in the position instead of 11.34 A, and finds 5.2 W.
-2. Switching energy at 150 °C, from a fit to the circuit model at nine currents of the sine: $$e_0$$ = 106.3 μJ, $$e_1$$ = 24.09 μJ/A, $$e_2$$ = 0.438 μJ/A². At the peak current that is 0.878 mJ per switching period. The fit is made for the average; at almost no current the circuit model gives 130 μJ, more than $$e_0$$.
-3. Switching loss: 10.05 kHz × (106.3/2 + 24.09 × 22.68/π + 0.438 × 128.6) μJ = 0.53 W + 1.75 W + 0.57 W = 2.85 W, the value the lesson on [gate driving](../practical-design/gate-drive-requirements.md) found by averaging the circuit model.
-4. During the dead time the body diode (3.0 V + 30 mΩ) conducts in place of the channel. That adds $$t_d f_{sw}\,(V_{F0}\,2\hat{I}/\pi + (r_F - R_{DS(on)})\,\hat{I}^2/2)$$ = 0.06 W. Total at 150 °C: 10.105 W. At 25 °C: 8.06 W, a factor of 1.25 less.
-5. Shares at 150 °C: 71 % conduction, 28 % switching. Just before the current peak the position loses 34.0 W, 3.4 times its mean.
-6. Each kilohertz of switching frequency adds 0.29 W, dead time included. Switching loss equals conduction loss at 25.4 kHz; at 20 kHz the position would lose 12.98 W.
+1. Conduction: $$R_{DS(on)}\,\hat{I}^2/4$$ = 56.0 mΩ × 128.6 A² = 7.20 W.
+2. Switching energy, from a fit to the circuit model at currents along the sine: $$e_0$$ = 106.3 μJ, $$e_1$$ = 24.09 μJ/A, $$e_2$$ = 0.438 μJ/A².
+3. Switching loss: $$f_{sw}\,(e_0/2 + e_1\hat{I}/\pi + e_2\hat{I}^2/4)$$ = 2.85 W. The fit is made for this average; at small currents it lies off the circuit model.
+4. During the dead time the body diode conducts in place of the channel, which adds $$t_d f_{sw}\,(V_{F0}\,2\hat{I}/\pi + (r_F - R_{DS(on)})\,\hat{I}^2/2)$$ = 0.06 W. Total: 10.105 W.
+5. At 25 °C the same steps give 8.06 W.
+6. Each kilohertz of switching frequency adds 0.29 W, dead time included.
 
-Model results for a device that describes no product, not measurements. The model has no reverse recovery, its switching energy holds at 800 V only, and the current ripple, which would add 0.02 W, is left out.
+Model results for a device that describes no product, not measurements. The model has no reverse recovery, its switching energy holds at the DC-link voltage of the design only, and the current ripple is left out; the lab prints what the ripple would add.
 
 ## Try it
 
@@ -135,4 +135,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous module: [Dead time, Miller turn-on and protection](../practical-design/dead-time-miller-turn-on-and-protection.md). Next: [Loss budget and the efficiency curve](loss-breakdown-and-efficiency-curves.md).
+Previous module: [What the switches and the DC link carry](../ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md). Next: [Loss budget and the efficiency curve](loss-breakdown-and-efficiency-curves.md).

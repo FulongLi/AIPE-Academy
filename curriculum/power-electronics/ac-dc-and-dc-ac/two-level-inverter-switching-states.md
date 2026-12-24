@@ -1,6 +1,6 @@
 # From DC to three-phase AC: the two-level bridge
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 1 of 5 · Level: undergraduate · Suggested time: 35 minutes · Lab: `labs/power-electronics/inverter_switching_states.py`
+> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 1 of 4 · Level: undergraduate · Suggested time: 35 minutes · Lab: `labs/power-electronics/inverter_switching_states.py`
 
 Six switches and a DC voltage are enough to make three-phase AC. This lesson shows what the bridge can produce before any modulation is added.
 
@@ -139,4 +139,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Next: [Sine-triangle PWM](sine-triangle-pwm.md).
+Previous written lesson: [Dead time, Miller turn-on and protection](../practical-design/dead-time-miller-turn-on-and-protection.md). Next: [Sine-triangle PWM](sine-triangle-pwm.md).

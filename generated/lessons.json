@@ -92,7 +92,7 @@
       "next": [
         "buck-open-lab",
         "buck-converter",
-        "dynamics-and-control"
+        "gate-drive-requirements"
       ],
       "prerequisites": [
         "dc-circuit-fundamentals",
@@ -235,7 +235,7 @@
       "level": "undergraduate",
       "module": "pe.devices",
       "next": [
-        "gate-drive-requirements"
+        "buck-converter-fundamentals"
       ],
       "prerequisites": [
         "reading-a-power-device-datasheet"
@@ -243,7 +243,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "3cb15674d0ecb67d53b957108c51c30c8dd95a9edcaa97f39df53d6a6d870dc4",
+      "sha256": "a62a7b868a4ebacf993a3d0e622f0ab30030b82e43c9e79c1a8174e7642b4af0",
       "slug": "conduction-and-switching-behaviour",
       "source": "curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.md",
       "sources_verification": "not-verified-online",
@@ -301,7 +301,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "223eaac32e8f89eced5ba9c03df292ff669afd4b7f6b2565f4b18f417d69194d",
+      "sha256": "97c91dff2518903ee4c658c9db2ef2ad36cef7d3d22bb591ffd7d62d9fea7995",
       "slug": "conduction-and-switching-behaviour-zh",
       "source": "curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -358,7 +358,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "716b267d9e9daa4af0bd3a880cf7aab95de36f14d95238a79f54eaf810a32f6d",
+      "sha256": "1fa2b6e2743d9e2d12e2405e4e31b7526c75d2a6efacee726d8e4e08e9222952",
       "slug": "conduction-and-switching-loss-estimation",
       "source": "curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.md",
       "sources_verification": "not-verified-online",
@@ -420,7 +420,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "b348971d3cd6960fcc41b7a5cf3a39d57a54e489dd70074ad55cdd67c1017570",
+      "sha256": "ba848eb36cdbb2ac692974be7137bfaddc2e054d82cb4ec3614ce59314d8576c",
       "slug": "conduction-and-switching-loss-estimation-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -456,6 +456,7 @@
       "academic_references": [],
       "concept": "converters-stage",
       "covers": [
+        "pe.topologies",
         "pe.boost",
         "pe.rectifiers",
         "pe.inverters",
@@ -471,7 +472,7 @@
         "Identify the stage's knowledge requirements and evidence of readiness"
       ],
       "level": "undergraduate",
-      "module": "pe.topologies",
+      "module": "pe.buck",
       "next": [
         "buck-converter-fundamentals",
         "buck-converter",
@@ -577,7 +578,7 @@
       "level": "undergraduate",
       "module": "pe.gate-driving",
       "next": [
-        "conduction-and-switching-loss-estimation"
+        "two-level-inverter-switching-states"
       ],
       "prerequisites": [
         "high-side-driving-and-isolation"
@@ -585,7 +586,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "aca463e3fe35650e4318b70a62fd3aca4b2039a3f6d1818bd8f2a7381254344f",
+      "sha256": "2dbc1f9781c78c7080017c14b90ca7d3cf784444d34d7e228a3425c832aaee9a",
       "slug": "dead-time-miller-turn-on-and-protection",
       "source": "curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.md",
       "sources_verification": "not-verified-online",
@@ -628,7 +629,7 @@
       "level": "undergraduate",
       "module": "pe.gate-driving",
       "next": [
-        "conduction-and-switching-loss-estimation-zh"
+        "two-level-inverter-switching-states-zh"
       ],
       "prerequisites": [
         "high-side-driving-and-isolation-zh"
@@ -636,7 +637,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "29c154ef91cab09850760f9aacf8f5fb537ca513fa3218fdb89bd7f8b5cb5cb9",
+      "sha256": "eb623ce06c3b8b470bc387780a0529d17ca8a131e64924b40fa2d471def29aad",
       "slug": "dead-time-miller-turn-on-and-protection-zh",
       "source": "curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -665,7 +666,7 @@
       ],
       "concept": "dq-frame-and-current-loop",
       "covers": [
-        "pe.control",
+        "pe.inverters",
         "ps.grid-converters"
       ],
       "domain": "power-electronics",
@@ -681,7 +682,7 @@
         "Design a PI current controller for a chosen crossover and explain what limits it"
       ],
       "level": "undergraduate",
-      "module": "pe.inverters",
+      "module": "pe.control",
       "next": [],
       "prerequisites": [
         "inverter-device-and-dc-link-currents"
@@ -689,7 +690,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "ee6dafe3b840bd9a11caeee50318ff5c4acdda476ecba55ea1f56371650a841e",
+      "sha256": "4bef8f19b7397454560820550fa49a5b97a8ef0ddbb178557f3c43843cddfec0",
       "slug": "dq-frame-and-current-loop",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md",
       "sources_verification": "not-verified-online",
@@ -707,7 +708,7 @@
           "optional": true
         }
       ],
-      "track": "ac-dc-and-dc-ac",
+      "track": "modelling-and-control",
       "translation_status": "original",
       "translations": {
         "en": "dq-frame-and-current-loop",
@@ -723,7 +724,7 @@
       ],
       "concept": "dq-frame-and-current-loop",
       "covers": [
-        "pe.control",
+        "pe.inverters",
         "ps.grid-converters"
       ],
       "domain": "power-electronics",
@@ -739,7 +740,7 @@
         "按选定的穿越频率设计 PI 电流控制器，并解释它受什么限制"
       ],
       "level": "undergraduate",
-      "module": "pe.inverters",
+      "module": "pe.control",
       "next": [],
       "prerequisites": [
         "inverter-device-and-dc-link-currents-zh"
@@ -747,7 +748,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "797b0aaf5dfb63c1086f436e60e51dba97ff4fa5b4eb8f2cdebaf9a5f88402ce",
+      "sha256": "33728737396f0157fae919260b9c7411a11e4e7ec1fbfa84eba82991002022a4",
       "slug": "dq-frame-and-current-loop-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -765,7 +766,7 @@
           "optional": true
         }
       ],
-      "track": "ac-dc-and-dc-ac",
+      "track": "modelling-and-control",
       "translation_status": "machine-translation",
       "translations": {
         "en": "dq-frame-and-current-loop",
@@ -835,14 +836,16 @@
       ],
       "level": "undergraduate",
       "module": "pe.thermal",
-      "next": [],
+      "next": [
+        "dq-frame-and-current-loop"
+      ],
       "prerequisites": [
         "transient-thermal-design"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "7578602495a6cbf5a4e88d3e39505fa776e8ab80f47d00cd93d21eb8b7bb4813",
+      "sha256": "a58c9c782a8d13f842ddfb6f39c20bfa4570f4cc862921f340b4ed5578a0550e",
       "slug": "electro-thermal-iteration",
       "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.md",
       "sources_verification": "not-verified-online",
@@ -889,14 +892,16 @@
       ],
       "level": "undergraduate",
       "module": "pe.thermal",
-      "next": [],
+      "next": [
+        "dq-frame-and-current-loop-zh"
+      ],
       "prerequisites": [
         "transient-thermal-design-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "39ee31e74c60b182f995c7f483290d2d6b82ef9beec01f906bb2c73ad30ad67a",
+      "sha256": "555a5804d05b042d5e6a93f8cf64cb52d9e7721ca1a5e0fc65424b5f60f82cd9",
       "slug": "electro-thermal-iteration-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1036,7 +1041,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "55c1a30a293cbab73218281507bfc0ab964c45cd8dbc68e250b76569faf439b5",
+      "sha256": "d39b2038c90dbafcc14dc52d3185ad409c6d97d2687951b97e768546991e6e19",
       "slug": "gate-drive-requirements",
       "source": "curriculum/power-electronics/practical-design/gate-drive-requirements.md",
       "sources_verification": "not-verified-online",
@@ -1087,7 +1092,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "1dfac8fac83967de8db11c705884552467b65150e5740b8147c1dee2002d5eb4",
+      "sha256": "dae1b6fc7ce948a79cd9d4a508b9ff846c0e6c8b1864afb0e2171443d1394bed",
       "slug": "gate-drive-requirements-zh",
       "source": "curriculum/power-electronics/practical-design/gate-drive-requirements.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1138,7 +1143,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "8f3f5ec3b28761147f9da944734c4558161856866442f04234e8e0d58f36c9d5",
+      "sha256": "26a70a07c503a9bcac1b0c3fe23b9d6128402b681f3a61b274119788ecaa7be1",
       "slug": "high-side-driving-and-isolation",
       "source": "curriculum/power-electronics/practical-design/high-side-driving-and-isolation.md",
       "sources_verification": "not-verified-online",
@@ -1189,7 +1194,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "30bea0822d218c30494e2f179dcf0e4dc1dc13546afe10ce01b5c5d958ae525e",
+      "sha256": "da68599886a8ea9af257c04e8511bf61b082815f6947a3089a488fc1f014135d",
       "slug": "high-side-driving-and-isolation-zh",
       "source": "curriculum/power-electronics/practical-design/high-side-driving-and-isolation.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1234,7 +1239,7 @@
       "level": "undergraduate",
       "module": "pe.inverters",
       "next": [
-        "dq-frame-and-current-loop"
+        "conduction-and-switching-loss-estimation"
       ],
       "prerequisites": [
         "third-harmonic-injection-and-svm"
@@ -1242,7 +1247,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "e2049029f46f96a3e08babec150b0a9f5ef4a0edd6f2547e00f2ec6826c0d0fd",
+      "sha256": "d3e52b717a82d1b1aab49c309b548b9cfab985dcf0734c3563b22ba658602612",
       "slug": "inverter-device-and-dc-link-currents",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md",
       "sources_verification": "not-verified-online",
@@ -1297,7 +1302,7 @@
       "level": "undergraduate",
       "module": "pe.inverters",
       "next": [
-        "dq-frame-and-current-loop-zh"
+        "conduction-and-switching-loss-estimation-zh"
       ],
       "prerequisites": [
         "third-harmonic-injection-and-svm-zh"
@@ -1305,7 +1310,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "eb00815954e1b035dfda6e1a339f921c6848c3751f1ba9f88497815070ad7bda",
+      "sha256": "fdc862d85f656e0d4ce2ed79db36111920113d7e998490582805bc3d2ca1a469",
       "slug": "inverter-device-and-dc-link-currents-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1366,7 +1371,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "8d719cd84e11b72f96fdbfec45a4c9f3eb3c6a667f1b21d886313beec29c8947",
+      "sha256": "a23459b578595d2b6447d42734c21bcf191535bd98f79300d5ea8bb81f0ba785",
       "slug": "loss-breakdown-and-efficiency-curves",
       "source": "curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.md",
       "sources_verification": "not-verified-online",
@@ -1417,7 +1422,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "fa1801d9ea3159b9cdb5692b954da05f7c7b73bf492547729220f572cd81c04a",
+      "sha256": "ae70796b115985a7ce46374a8ba12a632b26a64ea52c42fa5a9c666f40c25bc7",
       "slug": "loss-breakdown-and-efficiency-curves-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1588,7 +1593,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "a73709f0fa59c5afe344e231afc5340d9bb2c6e7dbc7722e01facfe8e23c18d6",
+      "sha256": "1dfa4acba4372599868edd59ae023077f6ed4e6a4f0ccfcf8836b04e9fd2b3bf",
       "slug": "reading-a-power-device-datasheet",
       "source": "curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.md",
       "sources_verification": "not-verified-online",
@@ -1641,7 +1646,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "765d8b1175f38a36643ef4753c77d6818cc1d5958cf5d8fd6e80524d938646a1",
+      "sha256": "3daef5d7297510291268023705d0d3d4e0606826594ad656a000914d259fb03a",
       "slug": "reading-a-power-device-datasheet-zh",
       "source": "curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1693,7 +1698,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "6405bb724f3503f245bd9948d06be0c40df8cb14dff54a2332af5488c0931831",
+      "sha256": "b76dfa3d3287953121ef2d79b1c2be976a976a173bf91e36fc942f9e8c1c4a71",
       "slug": "sine-triangle-pwm",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.md",
       "sources_verification": "not-verified-online",
@@ -1750,7 +1755,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "b632680fe0ee9b274623b13d99e38188fdd6480140a1de51e3494188a7320857",
+      "sha256": "c051012c53041ba41d0a00e04f84fdada5ca6ad310d79707fc643a2361a9a477",
       "slug": "sine-triangle-pwm-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1896,7 +1901,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "ae2b2fe1f166aa09d8e007ada906e5302d1c0d43af6450c825d13dba5ed11dad",
+      "sha256": "a3ed050f7e57e98a7da1b90d74ab9fba9d71258cf061247936028074cbf7bfa4",
       "slug": "the-ideal-switch-and-real-devices",
       "source": "curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md",
       "sources_verification": "not-verified-online",
@@ -1947,7 +1952,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "1aa3c29c907ad9e23aba43e67889136fc7723859cd15f62034eb338d98502d4c",
+      "sha256": "a37e3735bb391a07e6554f71aabd3fc36e1ff5a921bb3132fb075b999995a1f8",
       "slug": "the-ideal-switch-and-real-devices-zh",
       "source": "curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1998,7 +2003,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "f42588bdeb982350f5d8c7826b8cb9d0fa792aee0840eace6b7a69aa6574f660",
+      "sha256": "c2127ebca0f38ac737e823c7be9c4994b85e5c072d3930ac5c6b6338097d9029",
       "slug": "thermal-networks-and-heatsink-selection",
       "source": "curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.md",
       "sources_verification": "not-verified-online",
@@ -2054,7 +2059,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "0df9cd3d6366ae0eb0bcc26cc8b87a54e049b40d12dfa0df90731f751a4acb0f",
+      "sha256": "555e1be058130121222a0bd12a3bece7656aa8edffda8dedf3e2df70a30f11fa",
       "slug": "thermal-networks-and-heatsink-selection-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2110,7 +2115,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "2c792f08afc58480bc5a6657c91598ccf3dcf19c117dac8340763e432ff15c78",
+      "sha256": "cb098eb23f1b2cabffd232671baf17f1e865f2ff593e9d0b02d747d2f17153ad",
       "slug": "third-harmonic-injection-and-svm",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md",
       "sources_verification": "not-verified-online",
@@ -2161,7 +2166,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "93f9b53de35267c90df421e601ff0bf055f97088f42b47c6f12f8ac48d40653d",
+      "sha256": "79f3cbffb793ad39d07cf3495ddd386c4ae0aa32b9c1828ff5920b13cd12727e",
       "slug": "third-harmonic-injection-and-svm-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2266,7 +2271,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "805691c0fc7f72c4ce3bb8ad3cd5ff71b63a6c6af58fac8bad1b1612ceb5e183",
+      "sha256": "d3bc1b1ff054633204d96c4595d46f6c5aab8d156034ededd030743fb9b537e2",
       "slug": "transient-thermal-design",
       "source": "curriculum/power-electronics/losses-and-thermal/transient-thermal-design.md",
       "sources_verification": "not-verified-online",
@@ -2322,7 +2327,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "bb327ae0db65f3943ea4ccaa6baaad5f86736397a6f587b53911bb2bfdfc1783",
+      "sha256": "40e50448fff9b0f01a3abac297797037990fc8840769a6925d7bb9395bd0dd34",
       "slug": "transient-thermal-design-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/transient-thermal-design.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2380,7 +2385,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "4c62718a80212d8f58cdc0da50d68643e09b077109afc8eaea6b69d8badd38b2",
+      "sha256": "d02d1096de5bf2761bb9e5fe9767d6834a9d092c03ff3c644de028f91a75a7c2",
       "slug": "two-level-inverter-switching-states",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md",
       "sources_verification": "not-verified-online",
@@ -2430,7 +2435,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "e68882c94b160b8b7c6ca381d0df3df82c0a8cd605b0be68106f1ecf56539512",
+      "sha256": "9e988b2b58ff335780af831665175e0db0687dccf85bf073355bf14d811f688a",
       "slug": "two-level-inverter-switching-states-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md",
       "sources_verification": "not-verified-online",

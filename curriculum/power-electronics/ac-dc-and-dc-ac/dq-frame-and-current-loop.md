@@ -1,8 +1,8 @@
 # The dq frame and the current loop
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 5 of 5 · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/power-electronics/inverter_dq_current_loop.py`
+> Module: `pe.control` · Feedback and digital control, on the inverter of *Three-phase inverter and modulation* · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/power-electronics/inverter_dq_current_loop.py`
 
-So far the bridge voltage was set by hand. A real inverter regulates its current, and it does so on two constant quantities instead of three sinusoids.
+In the inverter module the bridge voltage was set by hand. A real inverter regulates its current, and it does so on two constant quantities instead of three sinusoids.
 
 ## What you will be able to do
 
@@ -22,7 +22,7 @@ So far the bridge voltage was set by hand. A real inverter regulates its current
 
 *Figure 2. The dq frame rotates with the source voltage vector.*
 
-Lesson 1 placed three quantities that add up to zero in a plane, with $$x_\alpha = (2x_a - x_b - x_c)/3$$ and $$x_\beta = (x_b - x_c)/\sqrt 3$$. A balanced set of peak value $$X$$ is then a vector of length $$X$$ rotating at $$\omega$$. Now look at it from axes that rotate with it, at the angle $$\theta = \omega t$$:
+The first lesson on the inverter placed three quantities that add up to zero in a plane, with $$x_\alpha = (2x_a - x_b - x_c)/3$$ and $$x_\beta = (x_b - x_c)/\sqrt 3$$. A balanced set of peak value $$X$$ is then a vector of length $$X$$ rotating at $$\omega$$. Now look at it from axes that rotate with it, at the angle $$\theta = \omega t$$:
 
 $$
 x_d = x_\alpha\cos\theta + x_\beta\sin\theta, \qquad x_q = -x_\alpha\sin\theta + x_\beta\cos\theta
@@ -81,23 +81,19 @@ $$
 \text{PM} \approx 90^\circ - 360^\circ \cdot f_c \cdot 1.5\,T_{sw}
 $$
 
-The delay, not the inductor, limits the bandwidth. A crossover near $$f_{sw}/20$$ leaves about 60° of margin; $$f_{sw}/10$$ is the aggressive end. The other limit is voltage: the controller can only ask for what the modulator of lessons 2 and 3 can deliver.
+The delay, not the inductor, limits the bandwidth. A crossover near $$f_{sw}/20$$ leaves about 60° of margin; $$f_{sw}/10$$ is the aggressive end. The other limit is voltage: the controller can only ask for what the modulator of the inverter lessons can deliver.
 
 ## Worked example
 
-The 10 kW point with an **assumed** winding resistance of 20 mΩ per phase.
+The operating point of the inverter lessons, with an **assumed** winding resistance of 20 mΩ per phase.
 
-1. dq values: $$v_d$$ = 326.6 V, $$i_d$$ = 22.68 × 0.9 = 20.41 A, $$i_q$$ = −9.89 A.
-2. Check: $$P$$ = 1.5 × 326.6 × 20.41 = 10.0 kW and $$Q$$ = 4.84 kvar.
-3. Bridge voltage: $$u_d$$ = 326.6 + 0.02 × 20.41 + 0.785 × 9.89 = 334.8 V and $$u_q$$ = 15.8 V. Magnitude 335.1 V, so $$M$$ = 0.838, as in lesson 2 plus the small resistive drop.
-4. Crossover at $$f_{sw}/20$$ = 502.5 Hz: $$K_p$$ = 2π × 502.5 × 0.0025 = 7.89 V/A and $$K_i$$ = 63.1 V/(A·s).
-5. Phase margin, estimate: 90° − 360° × 502.5 × 1.5/10 050 = 63.0°.
+1. dq values: $$v_d$$ = 326.6 V, $$i_d$$ = 20.41 A, $$i_q$$ = −9.89 A.
+2. Check: $$P = \tfrac32 v_d i_d$$ returns the power of the operating point.
+3. Bridge voltage: $$u_d$$ = 334.8 V and $$u_q$$ = 15.8 V, so $$M$$ = 0.838, as in the lesson on sine-triangle PWM plus the small resistive drop.
+4. Crossover at $$f_{sw}/20$$ = 502.5 Hz: $$K_p = 2\pi f_c L$$ = 7.89 V/A and $$K_i$$ = 63.1 V/(A·s).
+5. Phase margin, estimate: 90° less the phase that a delay of one and a half switching periods costs at the crossover, 63.0°. The lab evaluates the sampled loop and finds 62.9°.
 
-The lab evaluates the sampled loop: crossover 504.8 Hz, phase margin 62.9°, gain margin 10.1 dB.
-
-The simulated 10 % step overshoots by 2.2 % and settles within 0.80 ms; the q axis moves by 0.07 A with decoupling and 0.21 A without. The step needs at most 351 V, inside the 400 V limit of lesson 2.
-
-At $$f_{sw}/10$$ the margin is 35.0° and the overshoot 49 %. At $$f_{sw}/6$$ the loop is unstable.
+The simulated step of a tenth of the current overshoots by 2.2 %. At twice that crossover frequency the margin is 35.0° and the step overshoots by about half. At $$f_{sw}/6$$ the loop is unstable.
 
 Margins of an averaged model: no switching circuit was in the loop and nothing was measured.
 
@@ -144,4 +140,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [What the switches and the DC link carry](inverter-device-and-dc-link-currents.md).
+The operating point comes from [Sine-triangle PWM](sine-triangle-pwm.md). Previous written lesson: [Electro-thermal iteration](../losses-and-thermal/electro-thermal-iteration.md).

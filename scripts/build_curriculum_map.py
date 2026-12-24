@@ -215,6 +215,9 @@ def render_markdown(payload: dict) -> str:
             planned = [l for l in module["lessons"] if l["availability"] == "planned"]
             others = [l for l in module["lessons"] if l["availability"] != "planned"]
             written = len({min([l["slug"], *l.get("translations", {}).values()]) for l in ready})  # a lesson and its translation count once
+            if not module["lessons"]:
+                out += ["Nothing is placed here for now. Lessons thought of for this module are listed in `docs/roadmap.md`.", ""]
+                continue
             out += [f"**{written} of {written + len(planned)} lessons written** · {len(external)} website articles · {len(planned)} planned", ""]
             if others:
                 out += ["| Lesson | Kind | Availability | After this you can | Needs |", "| --- | --- | --- | --- | --- |"]

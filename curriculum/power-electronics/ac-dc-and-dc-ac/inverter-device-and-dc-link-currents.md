@@ -1,6 +1,6 @@
 # What the switches and the DC link carry
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 4 of 5 · Level: undergraduate · Suggested time: 45 minutes · Lab: `labs/power-electronics/inverter_currents.py`
+> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 4 of 4 · Level: undergraduate · Suggested time: 45 minutes · Lab: `labs/power-electronics/inverter_currents.py`
 
 A device is not chosen on the output current but on the share of it that the device itself conducts. This lesson finds that share, for the switches, their diodes and the DC-link capacitor.
 
@@ -75,24 +75,22 @@ With the ripple of the phase currents neglected it does not depend on the switch
 
 ## Worked example
 
-The 10 kW point: $$\hat I$$ = 22.68 A, $$M$$ = 0.837, power factor 0.9 at the source.
+The operating point of the lessons before: $$\hat I$$ = 22.68 A and $$M$$ = 0.837.
 
-1. At the bridge the displacement factor is 0.878, because the bridge voltage leads the source by 2.75°. So $$M\cos\varphi$$ = 0.735.
-2. Switch: $$I_{S,avg}$$ = 22.68 × (0.159 + 0.092) = 5.69 A and $$I_{S,rms}$$ = 10.22 A.
+1. At the bridge the displacement factor is $$E\cos\varphi/\hat U$$ = 0.878, because the inductor takes no active power. It is a little below the value at the source. So $$M\cos\varphi$$ = 0.735.
+2. Switch: $$I_{S,avg}$$ = 5.69 A and $$I_{S,rms}$$ = 10.22 A.
 3. Diode: $$I_{D,avg}$$ = 1.53 A and $$I_{D,rms}$$ = 4.92 A.
-4. DC link: $$I_{dc}$$ = 10 000/800 = 12.5 A; capacitor $$I_{C,rms}$$ = 9.28 A, which is 0.58 of the phase RMS current.
+4. DC link: $$I_{dc} = P/V_{dc}$$ = 12.5 A; capacitor $$I_{C,rms}$$ = 9.28 A.
 
-The switched model, which includes the ripple, gives 5.69 A, 10.23 A, 1.53 A, 4.92 A and 9.30 A. The closed forms are within about 0.2 %.
-
-An executed ngspice run of the same circuit gives a capacitor current of 9.30 A. It agrees within 0.2 % on every compared quantity: phase, position and DC-link currents.
+The switched model, which includes the ripple, agrees with these closed forms to a fraction of a percent; the lab prints both. An executed ngspice run of the same circuit confirms the switched model on every quantity it compares: phase, position and DC-link currents.
 
 What the device is chosen on:
 
-- Voltage: each position blocks the full $$V_{dc}$$ = 800 V, plus switching overshoot. This is why 1200 V devices are usual on an 800 V link.
+- Voltage: each position blocks the full DC-link voltage plus switching overshoot. This is why 1200 V devices are usual on this link.
 - Peak current: 23.8 A with ripple.
-- Conduction loss, with **assumed** parameters for illustration. A MOSFET position with 40 mΩ, gated on for both current directions, carries the position RMS current of 11.35 A with ripple: 0.040 × 11.35² = 5.2 W. An IGBT with diode, assuming 1.0 V + 30 mΩ and 1.2 V + 25 mΩ: 8.83 W + 2.44 W = 11.3 W.
+- Conduction loss, with the MOSFET gated on for both current directions and an **assumed** on-resistance of 0.040 Ω, the cold value of the device lessons. The position RMS current with ripple is 11.35 A, so 0.040 × 11.35² = 5.2 W.
 
-Switching loss comes on top and is not covered here. These are model results, not measurements, and the device parameters describe no product.
+Switching loss comes on top and is not covered here. These are model results, not measurements, and the device parameter describes no product.
 
 ## Try it
 
@@ -138,4 +136,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Third-harmonic injection and space-vector modulation](third-harmonic-injection-and-svm.md). Next: [The dq frame and the current loop](dq-frame-and-current-loop.md).
+Previous: [Third-harmonic injection and space-vector modulation](third-harmonic-injection-and-svm.md). Next module: [Estimating conduction and switching loss](../losses-and-thermal/conduction-and-switching-loss-estimation.md).

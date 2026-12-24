@@ -32,6 +32,16 @@ FOLDER = ROOT / "curriculum/power-electronics/ac-dc-and-dc-ac"
 LESSONS = ("two-level-inverter-switching-states", "sine-triangle-pwm", "third-harmonic-injection-and-svm",
            "inverter-device-and-dc-link-currents", "dq-frame-and-current-loop")
 
+# What a lesson states and does not compute: angles, harmonic orders, round figures, device classes and the assumed
+# parameters it names. Everything else a lesson teaches with must be a value of quoted_numbers().
+GIVEN = dict(zip(LESSONS, (
+    ["60", "180", "11", "13"],
+    ["0.612", "200"],
+    ["1.08", "30", "20", "60", "000", "100", "110", "111", "620"],
+    ["16", "0.65", "0.6", "1200", "0.040"],
+    ["90", "1.5", "360", "20", "60"],
+)))
+
 
 def text(slug: str, language: str = "en") -> str:
     return (FOLDER / f"{slug}{'.zh-CN' if language == 'zh-CN' else ''}.md").read_text(encoding="utf-8")
@@ -41,7 +51,8 @@ f = checks.f
 
 
 def quoted_numbers() -> dict[str, list[str]]:
-    """For each lesson: the strings its text must contain, formatted from what the labs compute now."""
+    """For each lesson: what its labs compute now, formatted as the lessons print it. A lesson quotes some of these
+    and its lab prints them all; no other computed number may appear in the lesson."""
     op = core.OperatingPoint()
     states = states_lab.analyse(800.0)
     v2 = next(s for s in states["states"] if s["name"] == "V2")
@@ -113,16 +124,19 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(dq["transform"]["power_invariant_convention_for_comparison"]["v_d"]["value"], 0, "V"),
         f(step["bridge_voltage_peak"]["value"], 0, "V"), f(1000 * op.l_phase / 0.02, 0, "ms"),
     ]
-    return dict(zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5)))
+    lesson_5.append(f(op.f_sw / 20.0, 1, "Hz"))
+    # The operating point every lesson of the module starts from.
+    design = [
+        f(op.v_dc, 0, "V"), f(op.v_dc / 2.0, 0, "V"), f(op.v_ll_rms, 0, "V"), f(op.f_out, 0, "Hz"), str(op.pulses),
+        f(op.power / 1000.0, 0, "kW"), f(op.power_factor, 1), f(1000 * op.l_phase, 1, "mH"), f(op.f_sw / 1000.0, 2, "kHz"),
+        f(op.current_peak, 2, "A"), f(point["bridge_phase_voltage_peak"]["value"], 1, "V"), f(point["modulation_index"]["value"], 3),
+    ]
+    return {slug: numbers + design for slug, numbers in zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5))}
 
 
 class WorkedExampleNumbers(unittest.TestCase):
-    def test_every_quoted_number_is_what_the_lab_computes(self):
-        for slug, strings in quoted_numbers().items():
-            for language in ("en", "zh-CN"):
-                body = text(slug, language)
-                for string in strings:
-                    self.assertIn(string, body, f"{slug} ({language}) does not quote the lab value {string!r}")
+    def test_every_number_taught_is_what_the_lab_computes(self):
+        checks.numbers_come_from_the_lab(self, text, quoted_numbers(), GIVEN)
 
     def test_statements_about_agreement_hold(self):
         op = core.OperatingPoint()
@@ -198,7 +212,9 @@ class PictureFirstFormRules(unittest.TestCase):
         for slug in LESSONS:
             for suffix, language in (("", "en"), ("-zh", "zh-CN")):
                 row = lessons[slug + suffix]
-                self.assertEqual((row["format"], row["language"], row["module"]), ("aipe-lesson-v3", language, "pe.inverters"))
+                # The lesson on the current loop is taught with the control module, after the inverter is built.
+                module = "pe.control" if slug == "dq-frame-and-current-loop" else "pe.inverters"
+                self.assertEqual((row["format"], row["language"], row["module"]), ("aipe-lesson-v3", language, module))
                 self.assertTrue(row["labs"])
                 self.assertEqual(row["translations"], {"en": slug, "zh-CN": slug + "-zh"})
             self.assertEqual(lessons[slug + "-zh"]["translation_status"], "machine-translation")
@@ -245,6 +261,19 @@ class PictureFirstFormRules(unittest.TestCase):
         filler = "\n\n".join("These words only make the lesson longer than its form allows. " * 3 for _ in range(12))
         self.rewrite(lambda t: t.replace("## Worked example\n", "## Worked example\n\n" + filler + "\n", 1))
         self.refused("words outside captions")
+
+    def test_too_many_numbers_in_the_worked_example_are_refused(self):
+        # The limit itself: one number more than allowed is refused, the allowed count passes.
+        example = dict(catalogue.split_sections(self.lesson.read_text(encoding="utf-8")))["Worked example"]
+        room = catalogue.VISUAL_EXAMPLE_NUMBERS - len(catalogue.example_numbers(example))
+        original = self.lesson.read_text(encoding="utf-8")
+        for added, accepted in ((room, True), (room + 1, False)):
+            extra = " ".join(f"{7000 + k}.5 V" for k in range(added))
+            self.lesson.write_text(original.replace("## Worked example\n", f"## Worked example\n\nAlso {extra}.\n", 1), encoding="utf-8")
+            if accepted:
+                catalogue.build(self.root)
+            else:
+                self.refused("numbers in its worked example")
 
     def test_chinese_lesson_must_use_chinese_figures(self):
         path = self.lesson.with_name("sine-triangle-pwm.zh-CN.md")

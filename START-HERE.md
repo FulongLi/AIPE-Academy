@@ -20,14 +20,15 @@
 4. 每节有解释、练习、可复现的 Python 实验和自测；每个阶段有小项目与掌握检查（G1/G2/G3）。
 5. 有本地工作区时，把进度和作业保存在自己的 `learning/` 文件夹（不会被提交）；只有聊天时，给你可复制的进度摘要。
 
-## 四个知识领域与入口课程
+## 知识领域与入口课程
 
 | 领域 | 入口课程（英文，含 Python 实验） | 中文内容 |
 |---|---|---|
 | 基础 Foundations | [DC circuit fundamentals](curriculum/foundations/circuits/dc-circuit-fundamentals.md) | [第一节：一个简单电路用了多少电？](curriculum/01-foundations/first-lesson.zh-CN.md)、[先修路线](curriculum/01-foundations/prerequisite-path.zh-CN.md) |
-| 电力电子 Power Electronics | [Buck converter fundamentals](curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) → [开放 Buck 实验](curriculum/03-converters/buck-open-lab.md) → [Buck 设计教程](curriculum/03-converters/buck-converter.md) | 规划中 |
-| 电力系统 Power Systems | [Three-phase system fundamentals](curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | 规划中 |
-| 可再生能源 Renewable Energy | [Solar PV fundamentals](curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | 规划中 |
+| 电力电子 Power Electronics | [Buck converter fundamentals](curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) → [开放 Buck 实验](curriculum/03-converters/buck-open-lab.md) → [Buck 设计教程](curriculum/03-converters/buck-converter.md) | 十六节图解课（中英文对照，草稿），从[理想开关与逼近它的实际器件](curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md)开始；顺序见[课程地图](generated/curriculum-map.md) |
+| 电力系统 Power Systems | [Three-phase system fundamentals](curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | 暂无；并网变换器几课在规划中，其余见[路线图](docs/roadmap.md) |
+| 电机与驱动 Electric Machines and Drives | 暂无课程 | 暂无；设想中的课程见[路线图](docs/roadmap.md) |
+| 可再生能源 Renewable Energy | [Solar PV fundamentals](curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | 暂无；设想中的课程见[路线图](docs/roadmap.md) |
 
 数学按需要穿插学习：做电阻电路时先用代数，研究充放电时再补微积分，进入反馈控制时再补变换与系统理论。完整目录见[课程总览](curriculum/README.md)与[知识体系](curriculum/taxonomy.json)；学术范围参考见 [MIT OpenCourseWare 基准](references/mit-ocw-baseline.md)（外部资源，AIPE Academy 与 MIT 无隶属关系）。
 
@@ -51,4 +52,4 @@ You do not need to write prompts or buy a textbook first. Pick one:
 
 You can also name a topic directly ("Explain the operation of a Buck converter", "Run a simple three-phase power calculation", "Help me understand how solar panels generate electricity") or say "Continue my previous learning session".
 
-The tutor asks one short question at a time, places you with a small task, teaches intuition before equations, runs reproducible Python labs with you, checks understanding progressively and keeps your progress in a local `learning/` folder that is never committed. The four domains and their entry lessons are listed in the table above; most other modules are outlines or planned, and the tutor says so. Installation details: [docs/plugin-installation.md](docs/plugin-installation.md).
+The tutor asks one short question at a time, places you with a small task, teaches intuition before equations, runs reproducible Python labs with you, checks understanding progressively and keeps your progress in a local `learning/` folder that is never committed. The domains and their entry lessons are listed in the table above; most other modules are outlines or planned, and the tutor says so. Installation details: [docs/plugin-installation.md](docs/plugin-installation.md).

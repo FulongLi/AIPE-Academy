@@ -27,7 +27,7 @@ flowchart LR
 | --- | --- | --- |
 | **Academic domain** | Which discipline does this belong to? | `taxonomy.domains`: `foundations`, `power-electronics`, `power-systems`, `renewable-energy` |
 | **Knowledge taxonomy** | What is the concept and what does it depend on? | `taxonomy.tracks` and `taxonomy.modules` (ids such as `pe.buck`), with `requires` (prerequisite edges, acyclic, cross-domain allowed) and `related` |
-| **Learning progression** | In what order should a learner meet it? | `taxonomy.learning_paths`: the preserved seven-stage power-electronics path with the G1/G2/G3 gates, plus entry paths for the other domains |
+| **Learning progression** | In what order should a learner meet it? | `curriculum/map.json` holds the one teaching order; `taxonomy.learning_paths` groups it: the preserved seven-stage power-electronics path with the G1/G2/G3 gates, whose stages are consecutive pieces of the map order, plus entry paths for the other domains |
 
 A learner can browse the taxonomy or follow a path; the website and the agents
 present both. Stages are never domains.

@@ -86,17 +86,16 @@ Its datasheet therefore states the energies $$E_{on}$$ and $$E_{off}$$ directly,
 
 ## Worked example
 
-The representative MOSFET at 800 V and 22.68 A, driven from −4 V to 18 V through 10 Ω plus 2 Ω inside the device. All device figures are **assumed**.
+The representative MOSFET switching 22.68 A on 800 V, driven up to 18 V through 10 Ω outside and 2 Ω inside the device, 12 Ω in total. All device figures are **assumed**; the plateau of 8.12 V and the charges are those of the lesson before.
 
-1. Plateau: 8.12 V, and $$Q_{GD}$$ = 29.8 nC and $$Q_{oss}$$ = 162.6 nC, as the lesson before found. Gate current at the plateau: (18 − 8.12)/12 = 0.823 A.
-2. Estimated times at turn-on. The gate charges with the time constant 12 Ω × 1.92 nF = 23.0 ns, which gives a delay of 8.5 ns to the threshold and a current rise of 9.9 ns to the plateau. The voltage fall takes 29.8 nC/0.823 A = 36.2 ns.
-3. Estimated turn-on energy: ½ × 800 × 22.68 × 46.1 ns = 418.2 μJ, plus $$Q_{oss}V_{dc}$$ = 130.0 μJ. From the unrounded values the sum is 548.3 μJ.
-4. The circuit model gives 440.7 μJ at turn-on. The current peaks at 38.7 A; the 16.0 A above the load current charge the upper output capacitance.
-5. Turn-off: a voltage rise of 29.5 ns and a current fall of 13.3 ns give an estimate of 388.0 μJ. The circuit model gives 129.3 μJ, with a voltage peak of 855 V.
-6. One switching period costs 569.9 μJ at this current. A position switches hard during one half of the fundamental period only; averaged over the sinusoidal current, it loses 1.92 W at 10.05 kHz.
-7. The representative IGBT, with 2.4 mJ and 1.6 mJ at 600 V and 40 A, scales to 3.02 mJ per period here, 5.3 times as much, and to 9.67 W.
+1. Gate current at the plateau: (18 − 8.12)/12 = 0.823 A.
+2. Voltage fall at turn-on: $$Q_{GD}/I_G$$ = 29.8 nC/0.823 A = 36.2 ns. With the current rise of 9.9 ns before it, voltage and current overlap for 46.1 ns.
+3. Estimated turn-on energy: the overlap triangle $$\tfrac12 V_{dc} I\,t$$ plus $$Q_{oss}V_{dc}$$ gives 548.3 μJ.
+4. The circuit model gives 440.7 μJ at turn-on: the estimate is about a quarter too high.
+5. Turn-off: the circuit model gives 129.3 μJ. The same estimate is three times too high, because it ignores the current the capacitances take.
+6. One switching period costs 569.9 μJ at this current, the sum before rounding.
 
-The voltage slope in the model is 29.1 V/ns at turn-on and 30.4 V/ns at turn-off. Model results for devices that describe no product, not measurements; the model has no reverse recovery and no common-source inductance.
+The lab also prints the slopes, the peaks of current and voltage, and the switching energies of the representative IGBT scaled to this voltage and current. Model results for devices that describe no product, not measurements; the model has no reverse recovery and no common-source inductance.
 
 ## Try it
 
@@ -107,6 +106,8 @@ python labs/power-electronics/device_switching.py --current 5 --no-average
 ```
 
 The script needs only Python and checks its energy balance. With AIPE Electrical Design installed it compares the overlap formula with that package, and says so when it skips this. Predict first: at 5 A, which edge costs more?
+
+`--r-g` sets the resistance outside the device. `--no-average` leaves out the average over a sinusoidal load current, which the lesson on loss estimation explains.
 
 ## Check yourself
 
@@ -143,4 +144,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Reading a power-device datasheet](reading-a-power-device-datasheet.md). Next module: [What a gate driver must do](../practical-design/gate-drive-requirements.md).
+Previous: [Reading a power-device datasheet](reading-a-power-device-datasheet.md). Next in the course: [Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md). This device is driven in [What a gate driver must do](../practical-design/gate-drive-requirements.md).

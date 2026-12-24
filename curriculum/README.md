@@ -21,11 +21,11 @@ follow the [shared skill](../skills/aipe-academy/SKILL.md) and the
 | --- | --- | --- |
 | Foundations | `00-orientation/`, `01-foundations/` (v0.1), `foundations/` (v0.2) | [DC circuit fundamentals](foundations/circuits/dc-circuit-fundamentals.md); Chinese first lesson and prerequisite path in `01-foundations/` |
 | Power Electronics | `02-components/` … `06-systems-and-applications/` (v0.1 stages), `power-electronics/` (v0.2) | [Buck converter fundamentals](power-electronics/dc-dc-conversion/buck-converter-fundamentals.md), then the [open Buck lab](03-converters/buck-open-lab.md) and the [Buck design tutorial](03-converters/buck-converter.md) |
-| Power Electronics, picture-first module | `power-electronics/ac-dc-and-dc-ac/` | Three-phase inverter and modulation, five lessons in English and Chinese (draft), starting with [the two-level bridge](power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md) |
+| Power Electronics, picture-first module | `power-electronics/ac-dc-and-dc-ac/` | Three-phase inverter and modulation, four lessons in English and Chinese (draft), starting with [the two-level bridge](power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md); the lesson on [the dq frame and the current loop](power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) in the same folder belongs to Feedback and digital control |
 | Power Electronics, picture-first modules | `power-electronics/devices-and-components/`, `power-electronics/practical-design/` | Power semiconductor devices and Gate driving and protection, three lessons each in English and Chinese (draft), starting with [the ideal switch](power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md) |
 | Power Electronics, picture-first modules | `power-electronics/losses-and-thermal/` | Switching losses and efficiency (two lessons) and Thermal management (three lessons) in English and Chinese (draft), starting with [estimating conduction and switching loss](power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.md) |
 | Power Systems | `power-systems/` | [Three-phase system fundamentals](power-systems/ac-power-networks/three-phase-fundamentals.md) |
-| Electric Machines and Drives | none yet | mapped and planned in [map.json](map.json); no lesson in this repository yet |
+| Electric Machines and Drives | none yet | modules mapped in [map.json](map.json); no lesson in this repository yet, lessons thought of are in the [roadmap](../docs/roadmap.md) |
 | Renewable Energy | `renewable-energy/` | [Solar PV fundamentals](renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) |
 
 Lesson URLs on the website are `/academy/<domain>/<slug>/` and never depend on
@@ -37,15 +37,20 @@ or the picture-first [templates/lesson-template-visual.md](../templates/lesson-t
 ## The power-electronics learning path (seven stages, preserved)
 
 This track was the first domain inside AIPE Academy and remains its most
-developed learning path (`power-electronics-core` in taxonomy.json):
+developed learning path (`power-electronics-core` in taxonomy.json). There is
+one teaching order, that of the [curriculum map](../generated/curriculum-map.md):
+the stages below group its modules in that order. The folders of v0.1 keep
+their names and their outlines, which were written for the earlier grouping;
+where a folder and the map differ, the map decides. Lessons that were thought of but are
+not planned for now are kept in [docs/roadmap.md](../docs/roadmap.md).
 
 1. [Orientation](00-orientation/README.md): understand what power electronics is and why it matters.
 2. [Foundations](01-foundations/README.md): build the electrical, mathematical and measurement intuition needed for the field (F00–F09), introduced as tasks require them.
-3. [Components](02-components/README.md): learn the real parts that make power converters possible.
-4. [Converters](03-converters/README.md): study the core switching topologies and their steady-state behaviour (readiness check G1).
+3. [Switching cell and components](02-components/README.md): the cell every converter is built from, and the real parts that make it possible.
+4. [Converters and what it takes to build them](03-converters/README.md): buck and boost in steady state, then gate driving, layout, magnetics, the three-phase inverter, losses and heat (readiness check G1).
 5. [Modeling and Control](04-modeling-and-control/README.md): learn how converters behave dynamically and how to regulate them (G2).
-6. [Practical Design](05-practical-design/README.md): connect theory to magnetics, layout, EMI, thermal design, protection and safety.
-7. [Systems and Applications](06-systems-and-applications/README.md): understand how converters become products and infrastructure (G3).
+6. [Practical Design](05-practical-design/README.md): bring-up, measurement, protection and safety, with a first converter in hand.
+7. [Systems and Applications](06-systems-and-applications/README.md): isolated and resonant converters, and how converters become products and infrastructure (G3).
 
 A later Research phase will build on demonstrated design skills through
 literature study, reproduction and original investigation; it remains a

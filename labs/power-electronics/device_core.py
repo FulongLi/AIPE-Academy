@@ -175,7 +175,7 @@ class Igbt:
 MOSFET = Mosfet()
 IGBT = Igbt()
 
-# The operating point of the inverter module that this module continues.
+# The operating point of the inverter that the device, gate-drive, loss and thermal lessons share (inverter_core).
 INVERTER = core.OperatingPoint()
 V_DC = INVERTER.v_dc
 I_LOAD = INVERTER.current_peak          # 22.68 A, the peak of the phase current

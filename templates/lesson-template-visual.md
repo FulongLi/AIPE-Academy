@@ -38,7 +38,7 @@ $$
 
 ## Worked example
 
-One example with real numbers and SI units, as numbered steps. Every number is printed by the lab with its default inputs and asserted by a test (`tests/test_<module>_lessons.py` lists the quoted values); never type a result by hand. Mark assumed parameters as assumed. End with one line that says what kind of result this is, for example: "Model results with ideal switches, not measurements."
+One example with real numbers and SI units, as numbered steps. Keep it to the numbers that carry the argument: 12 to 15, and never more than 15 (the build counts them); the lab prints the rest. Every number is printed by the lab with its default inputs and known to a test (`tests/test_<module>_lessons.py` formats the lab values and lists the givens); never type a result by hand. Mark assumed parameters as assumed. End with one line that says what kind of result this is, for example: "Model results with ideal switches, not measurements."
 
 ## Try it
 

@@ -80,13 +80,11 @@ Every kelvin of ambient temperature appears at the junction, as long as the loss
 
 Six of the representative devices on one heat sink, each losing 10.105 W, the loss at 150 °C of the lesson on [loss estimation](conduction-and-switching-loss-estimation.md). The thermal resistances and the ambient temperature of 40 °C are **assumed**.
 
-1. Heat sink: 40 °C + 1.2 K/W × 60.6 W = 112.8 °C, which is itself a limit for touch and for parts mounted nearby.
-2. Case: 0.25 K/W × 10.105 W = 2.53 K more, 115.3 °C. Junction: 0.5 K/W × 10.105 W = 5.05 K more, 120.3 °C.
-3. Seen from one device: 0.5 + 0.25 + 6 × 1.2 = 7.95 K/W, and 40 °C + 7.95 K/W × 10.105 W = 120.3 °C.
-4. Largest sink resistance for 150 °C: (150 − 40 − 10.105 × 0.75)/(6 × 10.105) = 1.69 K/W. For the device limit of 175 °C, with the loss at 175 °C, 10.85 W: 1.95 K/W. With the chosen 1.2 K/W the junction stays 29.7 K below the design limit.
-5. Grease alone, 0.10 K/W, instead of the pad: the junction is 1.5 K cooler, 118.8 °C.
-6. Ambient: the design limit is reached at 69.7 °C.
-7. A cheaper sink of 1.8 K/W: 156.7 °C, 6.7 K above the design limit, and more in reality, because the loss was taken at 150 °C.
+1. Heat sink, which carries the loss of all six: 40 °C + 1.2 K/W × 6 × 10.105 W = 112.8 °C, which is itself a limit for touch and for parts mounted nearby.
+2. Case: the pad of 0.25 K/W carries the loss of one device only, which gives 115.3 °C. Junction: 0.5 K/W inside the device, again with the loss of one, gives 120.3 °C.
+3. Seen from one device: 0.5 + 0.25 + 6 × 1.2 = 7.95 K/W. The sink counts six times, because all six devices heat it.
+4. Largest sink resistance for a design limit of 150 °C: 1.69 K/W. With the chosen 1.2 K/W the junction stays 29.7 K below the limit.
+5. A cheaper sink of 1.8 K/W: 156.7 °C, above the design limit, and more in reality, because the loss was taken at 150 °C.
 
 Model results with assumed figures, not measurements. Steady state, no heat spreading in the sink and no other heat path; the temperatures are means over the output period. The loss was taken at 150 °C whatever the junction temperature, which the lesson on the [electro-thermal loop](electro-thermal-iteration.md) corrects.
 

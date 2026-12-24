@@ -235,14 +235,15 @@
           "modules": [
             "f.quantities",
             "f.dc-circuits",
-            "f.computation",
             "f.calculus",
             "f.dynamics",
             "f.ac",
+            "f.computation",
+            "f.electromagnetism",
             "f.electronics",
-            "f.signals",
             "f.magnetism",
-            "f.linear-algebra"
+            "f.linear-algebra",
+            "f.signals"
           ],
           "title": {
             "en": "Stage 01 · Foundations F00–F09",
@@ -270,12 +271,13 @@
             "conduction-and-switching-behaviour-zh"
           ],
           "modules": [
+            "pe.topologies",
             "pe.devices",
             "pe.passives"
           ],
           "title": {
-            "en": "Stage 02 · Components",
-            "zh": "阶段 02 · 元器件"
+            "en": "Stage 02 · Switching cell and components",
+            "zh": "阶段 02 · 开关单元与元器件"
           }
         },
         {
@@ -288,16 +290,26 @@
             "conduction-and-switching-loss-estimation": "draft",
             "conduction-and-switching-loss-estimation-zh": "draft",
             "converters": "outline",
-            "dq-frame-and-current-loop": "draft",
-            "dq-frame-and-current-loop-zh": "draft",
+            "dead-time-miller-turn-on-and-protection": "draft",
+            "dead-time-miller-turn-on-and-protection-zh": "draft",
+            "electro-thermal-iteration": "draft",
+            "electro-thermal-iteration-zh": "draft",
+            "gate-drive-requirements": "draft",
+            "gate-drive-requirements-zh": "draft",
+            "high-side-driving-and-isolation": "draft",
+            "high-side-driving-and-isolation-zh": "draft",
             "inverter-device-and-dc-link-currents": "draft",
             "inverter-device-and-dc-link-currents-zh": "draft",
             "loss-breakdown-and-efficiency-curves": "draft",
             "loss-breakdown-and-efficiency-curves-zh": "draft",
             "sine-triangle-pwm": "draft",
             "sine-triangle-pwm-zh": "draft",
+            "thermal-networks-and-heatsink-selection": "draft",
+            "thermal-networks-and-heatsink-selection-zh": "draft",
             "third-harmonic-injection-and-svm": "draft",
             "third-harmonic-injection-and-svm-zh": "draft",
+            "transient-thermal-design": "draft",
+            "transient-thermal-design-zh": "draft",
             "two-level-inverter-switching-states": "draft",
             "two-level-inverter-switching-states-zh": "draft"
           },
@@ -306,6 +318,12 @@
             "buck-converter-fundamentals",
             "buck-open-lab",
             "buck-converter",
+            "gate-drive-requirements",
+            "gate-drive-requirements-zh",
+            "high-side-driving-and-isolation",
+            "high-side-driving-and-isolation-zh",
+            "dead-time-miller-turn-on-and-protection",
+            "dead-time-miller-turn-on-and-protection-zh",
             "two-level-inverter-switching-states",
             "two-level-inverter-switching-states-zh",
             "sine-triangle-pwm",
@@ -314,37 +332,46 @@
             "third-harmonic-injection-and-svm-zh",
             "inverter-device-and-dc-link-currents",
             "inverter-device-and-dc-link-currents-zh",
-            "dq-frame-and-current-loop",
-            "dq-frame-and-current-loop-zh",
             "conduction-and-switching-loss-estimation",
             "conduction-and-switching-loss-estimation-zh",
             "loss-breakdown-and-efficiency-curves",
-            "loss-breakdown-and-efficiency-curves-zh"
+            "loss-breakdown-and-efficiency-curves-zh",
+            "thermal-networks-and-heatsink-selection",
+            "thermal-networks-and-heatsink-selection-zh",
+            "transient-thermal-design",
+            "transient-thermal-design-zh",
+            "electro-thermal-iteration",
+            "electro-thermal-iteration-zh"
           ],
           "modules": [
-            "pe.topologies",
             "pe.buck",
             "pe.boost",
+            "pe.gate-driving",
+            "pe.emi-pcb",
+            "pe.magnetics",
+            "pe.simulation",
             "pe.rectifiers",
             "pe.inverters",
-            "pe.isolated",
-            "pe.resonant",
             "pe.losses",
-            "pe.simulation"
+            "pe.thermal"
           ],
           "title": {
-            "en": "Stage 03 · Converters",
-            "zh": "阶段 03 · 变换器"
+            "en": "Stage 03 · Converters and what it takes to build them",
+            "zh": "阶段 03 · 变换器及其实现"
           }
         },
         {
           "gate": "G2",
           "id": "04-modeling-and-control",
           "lesson_status": {
+            "dq-frame-and-current-loop": "draft",
+            "dq-frame-and-current-loop-zh": "draft",
             "dynamics-and-control": "outline"
           },
           "lessons": [
-            "dynamics-and-control"
+            "dynamics-and-control",
+            "dq-frame-and-current-loop",
+            "dq-frame-and-current-loop-zh"
           ],
           "modules": [
             "pe.modelling",
@@ -358,41 +385,13 @@
         {
           "id": "05-practical-design",
           "lesson_status": {
-            "dead-time-miller-turn-on-and-protection": "draft",
-            "dead-time-miller-turn-on-and-protection-zh": "draft",
-            "electro-thermal-iteration": "draft",
-            "electro-thermal-iteration-zh": "draft",
-            "gate-drive-requirements": "draft",
-            "gate-drive-requirements-zh": "draft",
-            "high-side-driving-and-isolation": "draft",
-            "high-side-driving-and-isolation-zh": "draft",
-            "practical-design": "outline",
-            "thermal-networks-and-heatsink-selection": "draft",
-            "thermal-networks-and-heatsink-selection-zh": "draft",
-            "transient-thermal-design": "draft",
-            "transient-thermal-design-zh": "draft"
+            "practical-design": "outline"
           },
           "lessons": [
-            "practical-design",
-            "gate-drive-requirements",
-            "gate-drive-requirements-zh",
-            "high-side-driving-and-isolation",
-            "high-side-driving-and-isolation-zh",
-            "dead-time-miller-turn-on-and-protection",
-            "dead-time-miller-turn-on-and-protection-zh",
-            "thermal-networks-and-heatsink-selection",
-            "thermal-networks-and-heatsink-selection-zh",
-            "transient-thermal-design",
-            "transient-thermal-design-zh",
-            "electro-thermal-iteration",
-            "electro-thermal-iteration-zh"
+            "practical-design"
           ],
           "modules": [
-            "pe.magnetics",
-            "pe.thermal",
-            "pe.practical",
-            "pe.gate-driving",
-            "pe.emi-pcb"
+            "pe.practical"
           ],
           "title": {
             "en": "Stage 05 · Practical Design",
@@ -409,7 +408,12 @@
             "systems-applications"
           ],
           "modules": [
-            "pe.applications"
+            "pe.isolated",
+            "pe.resonant",
+            "pe.applications",
+            "pe.wireless-power",
+            "pe.device-characterisation",
+            "pe.reliability"
           ],
           "title": {
             "en": "Stage 06 · Systems and Applications",
@@ -418,8 +422,8 @@
         }
       ],
       "summary": {
-        "en": "The original AIPE Academy progression from orientation to systems, with the G1/G2/G3 readiness checks. Stages are a recommended order through the taxonomy, not additional domains.",
-        "zh": "AIPE Academy 最初的学习递进，从领域入门到系统应用，含 G1/G2/G3 准备度检查。阶段是穿越知识体系的推荐顺序，不是额外的领域。"
+        "en": "The original AIPE Academy progression from orientation to systems, with the G1/G2/G3 readiness checks. The stages group the modules in the teaching order of the curriculum map (curriculum/map.json), which is the one order of the power-electronics course; they are not additional domains.",
+        "zh": "AIPE Academy 最初的学习递进，从领域入门到系统应用，含 G1/G2/G3 准备度检查。各阶段按课程地图（curriculum/map.json）的教学顺序对模块分组，课程地图是电力电子课程唯一的顺序；阶段不是额外的领域。"
       },
       "title": {
         "en": "Power electronics: the seven-stage path",
@@ -1314,7 +1318,8 @@
         "pe.losses"
       ],
       "requires": [
-        "f.electronics"
+        "f.electronics",
+        "pe.topologies"
       ],
       "status": "draft",
       "summary": {
@@ -1390,7 +1395,7 @@
       ],
       "related": [],
       "requires": [
-        "pe.devices",
+        "f.dynamics",
         "f.ac"
       ],
       "status": "available",
@@ -1427,7 +1432,8 @@
       "lessons": [
         "buck-converter",
         "buck-converter-fundamentals",
-        "buck-open-lab"
+        "buck-open-lab",
+        "converters"
       ],
       "parent": "pe.topologies",
       "related": [
@@ -1566,7 +1572,8 @@
       ],
       "requires": [
         "pe.topologies",
-        "f.ac"
+        "f.ac",
+        "ps.three-phase"
       ],
       "status": "draft",
       "summary": {
@@ -1690,7 +1697,9 @@
       "related": [],
       "requires": [
         "pe.devices",
-        "pe.topologies"
+        "pe.topologies",
+        "pe.gate-driving",
+        "pe.inverters"
       ],
       "status": "draft",
       "summary": {
@@ -2012,7 +2021,7 @@
       "parent": "pe.practical",
       "related": [],
       "requires": [
-        "pe.practical"
+        "pe.gate-driving"
       ],
       "status": "outline",
       "summary": {
@@ -3443,7 +3452,7 @@
         "pe.devices",
         "pe.passives"
       ],
-      "order": 1,
+      "order": 2,
       "summary": {
         "en": "Power semiconductors and the passive and magnetic components converters are built from.",
         "zh": "功率半导体，以及构成变换器的无源与磁性元件。"
@@ -3461,7 +3470,7 @@
         "pe.buck",
         "pe.boost"
       ],
-      "order": 2,
+      "order": 1,
       "summary": {
         "en": "Steady-state converter analysis: buck, boost and buck-boost families.",
         "zh": "稳态变换器分析：Buck、Boost 与 Buck-Boost 族。"
@@ -3478,7 +3487,7 @@
         "pe.rectifiers",
         "pe.inverters"
       ],
-      "order": 3,
+      "order": 6,
       "summary": {
         "en": "Rectification, power factor correction, inverters and pulse-width modulation.",
         "zh": "整流、功率因数校正、逆变器与脉宽调制。"
@@ -3496,7 +3505,7 @@
         "pe.resonant",
         "pe.wireless-power"
       ],
-      "order": 4,
+      "order": 8,
       "summary": {
         "en": "Transformer-isolated topologies and resonant, soft-switched conversion.",
         "zh": "变压器隔离拓扑与谐振软开关变换。"
@@ -3513,7 +3522,7 @@
         "pe.losses",
         "pe.thermal"
       ],
-      "order": 5,
+      "order": 7,
       "summary": {
         "en": "Conduction and switching losses, efficiency budgets and thermal design.",
         "zh": "导通与开关损耗、效率预算与热设计。"
@@ -3531,7 +3540,7 @@
         "pe.control",
         "pe.simulation"
       ],
-      "order": 6,
+      "order": 5,
       "summary": {
         "en": "Averaged and small-signal models, feedback and digital control, simulation practice.",
         "zh": "平均与小信号模型、反馈与数字控制、仿真实践。"
@@ -3547,7 +3556,7 @@
       "modules": [
         "pe.magnetics"
       ],
-      "order": 7,
+      "order": 4,
       "summary": {
         "en": "Inductor and transformer design for switching converters.",
         "zh": "面向开关变换器的电感与变压器设计。"
@@ -3565,7 +3574,7 @@
         "pe.gate-driving",
         "pe.emi-pcb"
       ],
-      "order": 8,
+      "order": 3,
       "summary": {
         "en": "The constraints of real hardware: driving, protection, layout and electromagnetic compatibility.",
         "zh": "真实硬件的约束：驱动、保护、布局与电磁兼容。"

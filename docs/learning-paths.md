@@ -9,7 +9,7 @@ The canonical hierarchy is **Domain → Track → Module → Lesson → Lab** ([
 | **Foundations** | learning with AI, mathematics, physics, circuits, electronics, signals and control, computation, magnetism and measurement (F00–F09 preserved) | [DC circuit fundamentals](../curriculum/foundations/circuits/dc-circuit-fundamentals.md) · Chinese: [第一节](../curriculum/01-foundations/first-lesson.zh-CN.md) | `labs/foundations/dc_circuits.py` |
 | **Power Electronics** | devices and components, DC/DC conversion, AC/DC and DC/AC, isolated and resonant, losses and thermal, modelling and control, magnetics design, practical design, systems | [Buck converter fundamentals](../curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) → [open Buck lab](../curriculum/03-converters/buck-open-lab.md) → [Buck design tutorial](../curriculum/03-converters/buck-converter.md) | `labs/buck_open.py`, `labs/power-electronics/buck_switching.py` |
 | **Power Systems** | AC power networks, transformers and machines, power flow / faults / protection, stability and grid control, modern converter-dominated grids | [Three-phase system fundamentals](../curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | `labs/power-systems/three_phase.py` |
-| **Electric Machines and Drives** | machine fundamentals, DC and AC machines, drives and control | none yet: mapped and planned only | none yet |
+| **Electric Machines and Drives** | machine fundamentals, DC and AC machines, drives and control | none yet: modules mapped, lessons kept in the [roadmap](roadmap.md) | none yet |
 | **Renewable Energy** | solar photovoltaics, wind, energy storage, energy conversion, grid integration and systems | [Solar PV fundamentals](../curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | `labs/renewable-energy/pv_model.py` |
 
 Every complete lesson follows the same thirteen-section format ([template](../templates/lesson-template.md)): learning objectives, prerequisites, physical intuition, principles, derivations, worked examples, a numerical or simulation lab, parameter exploration, misconceptions, AI tutor exercises, knowledge assessment, academic references and further learning. Most other modules are outlines or planned; the catalogue says which ([generated/lessons.json](../generated/lessons.json), [generated/knowledge-graph.json](../generated/knowledge-graph.json)).
@@ -32,7 +32,7 @@ Twenty-two MIT OCW courses were reviewed as the scope-and-depth baseline (verifi
 
 ## Learning paths
 
-Domains and modules describe *what* exists; learning paths describe *in what order* to study. The original seven-stage power-electronics path (Orientation → Foundations → Components → Converters → Modelling and Control → Practical Design → Systems) with its G1/G2/G3 readiness checks is preserved as `power-electronics-core`, and entry paths exist for the other three domains ([curriculum/taxonomy.json](../curriculum/taxonomy.json), `learning_paths`). The diagrams below show the power-electronics path and the Foundations dependencies.
+Domains and modules describe *what* exists; learning paths describe *in what order* to study. The original seven-stage power-electronics path (Orientation → Foundations → Components → Converters → Modelling and Control → Practical Design → Systems) with its G1/G2/G3 readiness checks is preserved as `power-electronics-core`; its stages group the modules in the order of the [curriculum map](../generated/curriculum-map.md), which is the one teaching order, and entry paths exist for the other domains ([curriculum/taxonomy.json](../curriculum/taxonomy.json), `learning_paths`). The diagrams below show the power-electronics path and the Foundations dependencies.
 
 ### 1. The power-electronics path: from orientation to research
 
@@ -40,17 +40,17 @@ Domains and modules describe *what* exists; learning paths describe *in what ord
 flowchart TD
     START["Start: goals and background"] --> S00["Stage 00 · Orientation and learning methods"]
     S00 --> BASE["Stage 01 · Foundations F00–F09<br/>Build skills as needed"]
-    BASE -->|"DC circuits and energy storage"| S02["Stage 02 · Components<br/>Start with diodes and switch models"]
+    BASE -->|"DC circuits and energy storage"| S02["Stage 02 · Switching cell and components<br/>The cell, the devices, the passives"]
     S02 --> G1["G1 · Converter readiness check<br/>Circuits, storage, waveforms, switches and simulation"]
     BASE -->|"Required foundations detailed below"| G1
-    G1 --> S03["Stage 03 · Converters<br/>Buck / boost, steady state, ripple and losses"]
+    G1 --> S03["Stage 03 · Converters and what it takes to build them<br/>Buck and boost, gate driving, layout, magnetics, the inverter, losses and heat"]
     S03 --> G2["G2 · Dynamics and control readiness check"]
     BASE -->|"Full F05 + F07 + introductory F09"| G2
     G2 --> S04["Stage 04 · Modeling and Control<br/>Small signals, feedback and stability"]
-    S04 --> S05["Stage 05 · Practical Design<br/>Magnetics, driving, heat, layout and protection"]
-    BASE -->|"F08 magnetics and measurement"| S05
+    S04 --> S05["Stage 05 · Practical Design<br/>Bring-up, measurement, protection and safety"]
+    BASE -->|"F08 magnetics"| S03
     S02 -.->|"Deepen device constraints during design"| S05
-    S05 --> S06["Stage 06 · Systems and Applications<br/>Complete a project with verification records"]
+    S05 --> S06["Stage 06 · Systems and Applications<br/>Isolated and resonant converters, a design review, reading modules"]
     S06 --> R1["Research Preparation · Read papers and reproduce results"]
     BASE -.->|"Extend F09 numerical methods and statistics as needed"| R1
     R1 --> R2["Research Practice · Ask questions, compare, validate and report"]

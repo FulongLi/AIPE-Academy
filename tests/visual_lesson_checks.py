@@ -21,6 +21,40 @@ def f(value: float, digits: int, unit: str = "", sign: bool = False) -> str:
     return body.replace("-", MINUS) + (f" {unit}" if unit else "")
 
 
+def numbers_come_from_the_lab(case, text, computed: dict[str, list[str]], given: dict[str, list[str]], least: int = 6) -> None:
+    """Every number a lesson teaches with is one its labs compute now, or a stated given of the design.
+
+    `computed` holds, for each lesson, strings formatted by the test from what the labs return; `given` holds the
+    inputs and round figures a lesson states and does not compute. From the objectives to the end of the worked
+    example, captions included, no other number may appear, so a value that the lab no longer computes cannot stay in
+    the text. In the worked example each lab value also stands at least once with its sign and unit. (An alternative text describes its figure in round numbers and is not read here; the figure itself is
+    drawn from the lab.) A worked example holds at most the number of values the form allows and quotes
+    several lab values with their units, and what one edition quotes the other quotes too."""
+    for slug, strings in computed.items():
+        known = {number for string in strings for number in catalogue.EXAMPLE_NUMBER.findall(string)} | set(given[slug])
+        quoted = {}
+        for language in ("en", "zh-CN"):
+            sections = catalogue.split_sections(text(slug, language))
+            headings = [heading for heading, _ in sections]
+            example_heading = catalogue.VISUAL_CLOSING[language][0]
+            for heading, body in sections[:headings.index(example_heading) + 1]:
+                for number in catalogue.example_numbers(body):
+                    case.assertIn(number, known, f"{slug} ({language}), section '{heading}': {number} is neither a lab value nor a given")
+            example = dict(sections)[example_heading]
+            case.assertLessEqual(len(catalogue.example_numbers(example)), catalogue.VISUAL_EXAMPLE_NUMBERS, f"{slug} ({language})")
+            # In the worked example a lab value stands at least once as the lab prints it, sign and unit included,
+            # so that a number cannot pass as another quantity that happens to have the same digits.
+            for number in catalogue.example_numbers(example):
+                if number not in given[slug]:
+                    printed = [string for string in strings if number in catalogue.EXAMPLE_NUMBER.findall(string)]
+                    case.assertTrue(any(string in example for string in printed),
+                                    f"{slug} ({language}): {number} stands in the worked example without the unit of any of {printed}")
+            case.assertGreaterEqual(sum(string in example for string in strings), least, f"{slug} ({language}): the worked example quotes too few lab values")
+            prose = catalogue.IMAGE.sub(" ", text(slug, language))
+            quoted[language] = [string for string in strings if string in prose]
+        case.assertEqual(quoted["en"], quoted["zh-CN"], f"{slug}: the editions quote different lab values")
+
+
 def editions_in_step(case, text, lessons, least_delimiters: int = 20) -> None:
     """English and Chinese have the same sections, figures, display equations, commands and numbers."""
     for slug in lessons:

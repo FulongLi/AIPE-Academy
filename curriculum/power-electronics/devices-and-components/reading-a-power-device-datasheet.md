@@ -84,14 +84,14 @@ For a design the same relation is read the other way: junction temperature is ca
 
 ## Worked example
 
-The representative MOSFET in the 10 kW inverter, at 800 V and 22.68 A. Its figures are **assumed**.
+The representative MOSFET of this module at 800 V and the peak load current of the lesson before. Its figures are **assumed**.
 
-1. On-resistance: 40 mΩ typical at 25 °C becomes 56.0 mΩ at 150 °C. With a maximum 1.3 times the typical value, the design figure is 72.8 mΩ.
-2. Output capacitance: 2400 pF at 0 V falls to 106.3 pF at 800 V.
-3. Charge and energy at 800 V: $$Q_{oss}$$ = 162.6 nC and $$E_{oss}$$ = 45.3 μJ. The equivalent capacitances are 203.2 pF for charge and 141.5 pF for energy. Taking 106.3 pF as constant would give 34.0 μJ, a quarter too little.
-4. Gate charge from −4 V to 18 V: $$Q_{GS}$$ = 23.2 nC, $$Q_{GD}$$ = 29.8 nC and $$Q_G$$ = 77.7 nC, with the plateau at 8.12 V.
-5. Current rating: with 0.5 K/W and a limit of 175 °C, the device may dissipate 300 W at a case of 25 °C, which is 69.7 A with the typical resistance. At a case of 100 °C it is 150 W and 49.3 A; with the maximum resistance both currents are lower.
-6. In use: an assumed loss of 12 W at a case of 100 °C puts the junction at 106.0 °C.
+1. On-resistance: 40 mΩ typical at room temperature becomes 56.0 mΩ at 150 °C. The maximum is 1.3 times the typical value, and a design uses the maximum.
+2. Output capacitance: 106.3 pF at 800 V, more than twenty times less than at zero voltage.
+3. Energy stored at 800 V: $$E_{oss}$$ = 45.3 μJ. Taking the capacitance at 800 V as constant would give a quarter too little.
+4. Gate charge from −4 V to 18 V: $$Q_G$$ = 77.7 nC, of which $$Q_{GD}$$ = 29.8 nC, with the plateau at 8.12 V for this current.
+5. Current rating: the headline figure holds only with the case held at room temperature. With the case at 100 °C the junction limit allows 49.3 A; the lab shows the steps.
+6. In use: the junction lies above the case by the loss times the thermal resistance from junction to case. A loss of 12 W at a case of 100 °C gives 106.0 °C.
 
 Model results for a device that describes no product, not measurements. For a real part, open the maker's own datasheet and read the same figures there, each with its condition.
 

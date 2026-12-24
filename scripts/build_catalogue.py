@@ -71,6 +71,8 @@ VISUAL_IDEA_SECTIONS = (4, 6)
 VISUAL_WORDS = {"en": (450, 900), "zh-CN": (550, 1500)}  # hard limits; the aim is 600 to 900 English words outside captions, code and questions
 VISUAL_SENTENCES_PER_PARAGRAPH = 3
 VISUAL_QUESTIONS = 5
+VISUAL_EXAMPLE_NUMBERS = 15  # a worked example a reader can hold: the lab prints the rest
+EXAMPLE_NUMBER = re.compile(r"(?<![A-Za-z0-9_.,])\d+(?:\.\d+)?(?![A-Za-z0-9_]|[.,]\d)")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 STATUS_RANK = {"available": 3, "draft": 2, "outline": 1}
 MODULE_LESS_TYPES = {"stage", "guide"}
@@ -236,6 +238,20 @@ def count_sentences(paragraph: str, language: str) -> int:
     return len(re.findall(r"[.!?](?=[\s)\"']|$)", plain))
 
 
+def example_numbers(section: str) -> list[str]:
+    """The distinct numbers a worked example asks its reader to hold, in the order they appear: every number with
+    a decimal point or at least two digits. List markers, figure links and inline code are not part of the count,
+    a thousands space is closed, and a single digit (six switches, step 2) is counted as a word."""
+    text = IMAGE.sub(" ", re.sub(r"`[^`]*`", " ", section))
+    text = re.sub(r"^\d+\. ", "", text, flags=re.M)
+    text = re.sub(r"(?<=\d)[ \u2009\u202f](?=\d{3}(?!\d))", "", text)
+    found = []
+    for number in EXAMPLE_NUMBER.findall(text):
+        if ("." in number or len(number) > 1) and number not in found:
+            found.append(number)
+    return found
+
+
 def count_words(paragraphs: list[str], language: str) -> int:
     text = " ".join(paragraphs)
     if language == "zh-CN":
@@ -286,6 +302,9 @@ def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
     questions, _, answers = body[questions_heading].partition("<details>")
     if len(re.findall(r"^\d+\. ", questions, flags=re.M)) != VISUAL_QUESTIONS or len(re.findall(r"^\d+\. ", answers, flags=re.M)) != VISUAL_QUESTIONS:
         raise ValueError(f"{where} needs {VISUAL_QUESTIONS} self-check questions, each with a worked answer inside <details>")
+    numbers = example_numbers(body[closing[0]])
+    if len(numbers) > VISUAL_EXAMPLE_NUMBERS:
+        raise ValueError(f"{where} has {len(numbers)} numbers in its worked example; {VISUAL_EXAMPLE_NUMBERS} at most, the lab prints the rest: {', '.join(numbers)}")
     counted = []
     for heading, section_body in sections:
         if heading in (questions_heading, closing[4]):

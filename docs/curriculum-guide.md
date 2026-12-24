@@ -72,12 +72,25 @@ one figure per idea section, a vector image under `assets/`, the Chinese
 edition of the figure in a Chinese lesson; five questions with answers; at most
 three sentences per paragraph; 450 to 900 English words (550 to 1500 Chinese
 characters) outside captions, code, mathematics blocks and questions, the aim
-being 600 to 900; a lab; paired `$$` delimiters.
+being 600 to 900; a lab; paired `$$` delimiters; at most 15 numbers in the
+worked example.
+
+The worked example is short on purpose. A reader can follow about a dozen
+numbers; forty turn the example into a table. Keep the numbers that carry the
+argument, aim for 12 to 15, and leave the rest to the lab, which prints them
+all. The build counts every distinct number with a decimal point or at least
+two digits, wherever it stands in the section; list markers and single digits
+are not counted.
 
 Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
 
-- Every number of the worked example is formatted from what the lab computes
-  now and must appear in both language editions. Never type a result by hand.
+- From the objectives to the end of the worked example, captions included,
+  every number is either formatted by the test from what the lab computes now,
+  or a stated given of the design that the test lists (`GIVEN`: an angle, a
+  round figure, an assumed parameter). Nothing else may appear, so a value the
+  lab no longer computes cannot stay in the text. Never type a result by hand.
+- The worked example quotes several lab values with their units, and what one
+  language edition quotes the other quotes too.
 - Both editions have the same sections, figures, display equations, commands
   and numbers.
 - Figures are drawn by a script in `scripts/` (standard library, deterministic)
