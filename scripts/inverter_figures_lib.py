@@ -136,30 +136,44 @@ class Figure:
         self.items: list[str] = []
         self.below: list[str] = []
         self.cursor = 0.0  # height used below the drawing area
+        self.bottom = 0.0  # lowest point drawn so far: the drawing area is fitted to its content
+
+        self.first = None  # highest point drawn so far
+
+    def see(self, *ys: float) -> None:
+        self.bottom = max(self.bottom, *ys)
+        self.first = min(ys) if self.first is None else min(self.first, *ys)
 
     # ---- primitives (coordinates in the drawing area)
     def add(self, markup: str) -> None:
         self.items.append(markup)
 
     def line(self, x1, y1, x2, y2, cls="ink"):
+        self.see(y1, y2)
         self.add(f'<line x1="{n(x1)}" y1="{n(y1)}" x2="{n(x2)}" y2="{n(y2)}" class="{cls}"/>')
 
     def polyline(self, points, cls="ink"):
+        self.see(*(y for _, y in points))
         self.add(f'<polyline points="{" ".join(f"{n(x)},{n(y)}" for x, y in points)}" class="{cls}"/>')
 
     def polygon(self, points, cls="neutral f"):
+        self.see(*(y for _, y in points))
         self.add(f'<polygon points="{" ".join(f"{n(x)},{n(y)}" for x, y in points)}" class="{cls}"/>')
 
     def rect(self, x, y, w, h, cls="neutral f", rx=0.0):
+        self.see(y + h, y)
         self.add(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{n(rx)}" class="{cls}"/>')
 
     def fill_rect(self, x, y, w, h, cls="t1", rx=0.0):
+        self.see(y + h, y)
         self.add(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{n(rx)}" class="{cls}" style="stroke:none"/>')
 
     def circle(self, x, y, r, cls="ink"):
+        self.see(y + r, y - r)
         self.add(f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(r)}" class="{cls}"/>')
 
     def disc(self, x, y, r, cls="t1"):
+        self.see(y + r, y - r)
         self.add(f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(r)}" class="{cls}" style="stroke:none"/>')
 
     def dot(self, x, y, cls="inkf", r=None):
@@ -173,6 +187,7 @@ class Figure:
         self.add(f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(r)}" class="{cls}" style="stroke:none"/>')
 
     def text(self, x, y, content, cls="", anchor="start", raw=False):
+        self.see(y + size("text") * 0.35, y - size("text") * 0.9)
         body = content if raw else escape(content)
         self.add(f'<text x="{n(x)}" y="{n(y)}" class="{cls}" text-anchor="{anchor}">{body}</text>')
 
@@ -225,15 +240,18 @@ class Figure:
             y += size("small") * 1.45
             head.append(f'<text x="6" y="{n(y)}" class="s secf">{escape(line)}</text>')
         top = y + size("small") * 0.9
-        total = top + self.height + self.cursor + 6.0
+        # The declared height is an upper bound used while drawing; the canvas is fitted to what was drawn.
+        lift = max((self.first or 0.0) - units(4), 0.0)
+        drawn = (min(self.height, self.bottom + units(6)) if self.bottom else self.height) - lift
+        total = top + drawn + self.cursor + units(6)
         shown_w = EDITIONS[EDITION]["display"]
         return (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(WIDTH)} {n(total)}" width="{n(shown_w)}" '
             f'height="{n(total * shown_w / WIDTH)}" role="img" aria-labelledby="figure-title figure-desc">\n'
             f'<title id="figure-title">{escape(self.title)}</title>\n<desc id="figure-desc">{escape(self.desc)}</desc>\n'
             f'<style>{style()}</style>\n' + "\n".join(head) + "\n"
-            f'<g transform="translate(0 {n(top)})">\n' + "\n".join(self.items) + "\n</g>\n"
-            f'<g transform="translate(0 {n(top + self.height)})">\n' + "\n".join(self.below) + "\n</g>\n</svg>\n"
+            f'<g transform="translate(0 {n(top - lift)})">\n' + "\n".join(self.items) + "\n</g>\n"
+            f'<g transform="translate(0 {n(top + drawn)})">\n' + "\n".join(self.below) + "\n</g>\n</svg>\n"
         )
 
 
@@ -242,6 +260,7 @@ class Plot:
 
     def __init__(self, fig: Figure, x: float, y: float, w: float, h: float, xr: tuple[float, float], yr: tuple[float, float]):
         self.fig, self.x, self.y, self.w, self.h, self.xr, self.yr = fig, x, y, w, h, xr, yr
+        fig.see(y + h, y - size("small") * 0.6)
 
     def px(self, value: float) -> float:
         return self.x + self.w * (value - self.xr[0]) / (self.xr[1] - self.xr[0])

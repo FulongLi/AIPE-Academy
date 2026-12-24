@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 374.81" width="340" height="289.62" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 364.91" width="340" height="281.97" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">d 轴落在电压矢量上；电流向 d、q 两轴投影</title>
 <desc id="figure-desc">固定的 αβ 坐标系和转过角度 θ 的 dq 坐标系。电源电压矢量落在 d 轴上；电流矢量滞后 25.8 度，在 d 轴上的投影为 i d = 20.4 A，在 q 轴上的投影为 i q = −9.9 A。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
 <text x="6" y="22.71" class="t">d 轴落在电压矢量上；电流向 d、q 两轴投影</text>
 <text x="6" y="43.35" class="s secf">10 kW 工作点的电压矢量与电流矢量（比例不同）；电流滞后</text>
 <text x="6" y="63.99" class="s secf">25.8°，所以 q 轴分量为负</text>
-<g transform="translate(0 76.81)">
+<g transform="translate(0 65.38)">
 <line x1="100" y1="262" x2="370.94" y2="262" class="sec thin"/>
 <polygon points="380,262 370.94,258.2 370.94,265.8" class="secf" style="stroke:none"/>
 <line x1="130" y1="284" x2="130" y2="35.06" class="sec thin"/>
@@ -31,7 +31,7 @@
 <path d="M 174.00 262.00 A 44 44 0 0 0 154.60 225.52" class="sec thin"/>
 <text x="182" y="254" class="s secf" text-anchor="start">θ = ωt</text>
 </g>
-<g transform="translate(0 368.81)">
+<g transform="translate(0 357.14)">
 
 </g>
 </svg>

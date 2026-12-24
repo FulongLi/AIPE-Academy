@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 274.88" width="720" height="449.81" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 261.06" width="720" height="427.19" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Carrier comparison produces the space-vector sequence</title>
 <desc id="figure-desc">Three constant references cross the triangular carrier at different instants, so the legs switch one after the other. The resulting state sequence is 000, 100, 110, 111, 110, 100, 000: the two active vectors next to the reference vector, with the zero time shared equally between the two zero states.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">Carrier comparison produces the space-vector sequence</text>
 <text x="6" y="22.55" class="s secf">One carrier period at 20° with min-max injection, M = 0.84: three references, the carrier and the</text>
 <text x="6" y="33.18" class="s secf">resulting states</text>
-<g transform="translate(0 39.78)">
+<g transform="translate(0 38.63)">
 <line x1="46" y1="123.91" x2="386" y2="123.91" class="grid thin"/>
 <text x="42.33" y="126.48" class="s secf num" text-anchor="end">−1</text>
 <line x1="46" y1="16.09" x2="386" y2="16.09" class="grid thin"/>
@@ -43,7 +43,7 @@
 <rect x="362.67" y="158" width="22.33" height="34" rx="4" class="neutral f"/>
 <text x="373.83" y="177.57" class="s num" text-anchor="middle">000</text>
 </g>
-<g transform="translate(0 245.78)">
+<g transform="translate(0 234.29)">
 <text x="6" y="10.63" class="s secf">States in order: 000, 100, 110, 111, 110, 100, 000. Share of the period: 100 has 0.466, 110 has 0.248,</text>
 <text x="6" y="21.27" class="s secf">the two zero states together 0.286; the space-vector formulas give the same values.</text>
 </g>

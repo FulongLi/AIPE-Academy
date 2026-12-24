@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 257.45" width="720" height="421.28" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 241.16" width="720" height="394.62" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">State (1, 0, 0): leg a to the positive rail, b and c to the negative</title>
 <desc id="figure-desc">Three half-bridge legs between the DC rails feed a star-connected load. Leg a is connected to the positive rail, legs b and c to the negative rail. With an 800 V DC link the line voltage a to b is 800 V, the phase voltage of a is 533 V and those of b and c are minus 267 V.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">State (1, 0, 0): leg a to the positive rail, b and c to the negative</text>
 <text x="6" y="22.55" class="s secf">Two-level bridge, DC link 800 V, star-connected load without neutral</text>
-<g transform="translate(0 29.15)">
+<g transform="translate(0 19.74)">
 <line x1="44" y1="14" x2="260" y2="14" class="ink"/>
 <line x1="44" y1="192" x2="260" y2="192" class="ink"/>
 <line x1="44" y1="14" x2="44" y2="54.5" class="ink"/>
@@ -75,7 +75,7 @@
 <text x="418" y="105.78" class="" text-anchor="start">n</text>
 <text x="338" y="67" class="s secf" text-anchor="middle">load</text>
 </g>
-<g transform="translate(0 237.15)">
+<g transform="translate(0 223.19)">
 <circle cx="9.3" cy="9.02" r="2.44" class="inkf" style="stroke:none"/>
 <text x="16.27" y="11.37" class="s"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ab</tspan><tspan dy="-0.21em"> = +800 V</tspan></text>
 <circle cx="82.85" cy="9.02" r="2.44" class="inkf" style="stroke:none"/>

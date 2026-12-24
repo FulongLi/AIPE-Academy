@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 363.38" width="340" height="280.79" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 359.91" width="340" height="278.11" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">直流母线看到的是脉冲，除平均值外都由电容提供</title>
 <desc id="figure-desc">随着桥臂动作，逆变桥输入电流在零、某一相电流、两相电流之和之间跳变。其平均值 12.5 A 由电源提供；其余部分有效值 9.3 A，以开关频率交变，流过直流母线电容。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
@@ -22,7 +22,7 @@
 <text x="305.5" y="221.79" class="s secf num" text-anchor="middle"><tspan font-style="italic">3T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="392" y="221.79" class="s secf num" text-anchor="middle"><tspan font-style="italic">4T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 </g>
-<g transform="translate(0 296.16)">
+<g transform="translate(0 290.93)">
 <line x1="6" y1="28.9" x2="34.47" y2="28.9" class="sec dash thick"/>
 <text x="42.24" y="33.45" class="s">平均值 12.5 A，由电源提供</text>
 <rect x="6" y="44.56" width="12.81" height="12.81" rx="2.59" class="t1 s1 f"/>
