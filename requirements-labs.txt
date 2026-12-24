@@ -1,3 +1,7 @@
-# Cross-checks of the inverter labs against AIPE-Electrical-Design at its release tag.
+# Cross-checks of the labs against AIPE tools at their release tags.
+# The inverter labs against AIPE-Electrical-Design:
 # Optional: the labs run without it and say which part they skipped. ngspice itself is a system package.
 aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0
+# The loss and thermal labs against the AIPE Semiconductor Database and AIPE Thermal Design at their release tags.
+aipe-devices @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.6.0
+aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2

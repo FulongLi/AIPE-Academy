@@ -11,22 +11,26 @@
 <rect x="6" y="4" width="206" height="114.14" rx="6" class="neutral f"/>
 <text x="18" y="30.7" class="s secf" text-anchor="start">limits</text>
 <text x="18" y="59.08" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">DSS</tspan><tspan dy="-0.21em"> = 1200 V</tspan></text>
-<rect x="14" y="79.75" width="190" height="28.37" rx="4" class="accent f"/>
+<rect x="14" y="79.75" width="190" height="28.37" rx="4" class="white f"/>
+<rect x="14" y="79.75" width="190" height="28.37" rx="4" class="sec o thin"/>
 <text x="20" y="99.78" class="s" text-anchor="start">never to be exceeded</text>
 <rect x="228" y="4" width="206" height="114.14" rx="6" class="neutral f"/>
 <text x="240" y="30.7" class="s secf" text-anchor="start">on-state</text>
 <text x="240" y="59.08" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">DS(on)</tspan><tspan dy="-0.21em"> = 40 mΩ</tspan></text>
-<rect x="236" y="79.75" width="190" height="28.37" rx="4" class="accent f"/>
+<rect x="236" y="79.75" width="190" height="28.37" rx="4" class="white f"/>
+<rect x="236" y="79.75" width="190" height="28.37" rx="4" class="sec o thin"/>
 <text x="242" y="99.78" class="s" text-anchor="start">at 18 V gate, 25 °C</text>
 <rect x="6" y="130.14" width="206" height="114.14" rx="6" class="neutral f"/>
 <text x="18" y="156.84" class="s secf" text-anchor="start">switching</text>
 <text x="18" y="185.21" class="" text-anchor="start"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">G</tspan><tspan dy="-0.21em"> = 78 nC</tspan></text>
-<rect x="14" y="205.89" width="190" height="28.37" rx="4" class="accent f"/>
+<rect x="14" y="205.89" width="190" height="28.37" rx="4" class="white f"/>
+<rect x="14" y="205.89" width="190" height="28.37" rx="4" class="sec o thin"/>
 <text x="20" y="225.92" class="s" text-anchor="start">at 800 V, 22.7 A</text>
 <rect x="228" y="130.14" width="206" height="114.14" rx="6" class="neutral f"/>
 <text x="240" y="156.84" class="s secf" text-anchor="start">thermal</text>
 <text x="240" y="185.21" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">th(j-c)</tspan><tspan dy="-0.21em"> = 0.5 K/W</tspan></text>
-<rect x="236" y="205.89" width="190" height="28.37" rx="4" class="accent f"/>
+<rect x="236" y="205.89" width="190" height="28.37" rx="4" class="white f"/>
+<rect x="236" y="205.89" width="190" height="28.37" rx="4" class="sec o thin"/>
 <text x="242" y="225.92" class="s" text-anchor="start">junction to case</text>
 </g>
 <g transform="translate(0 392.28)">

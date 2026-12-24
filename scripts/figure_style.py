@@ -19,6 +19,7 @@ external file; a <title> and a <desc> for readers who cannot see the image.
 from __future__ import annotations
 
 import math
+import re
 from xml.sax.saxutils import escape
 
 WIDTH = 440.0
@@ -80,6 +81,24 @@ def text_width(content: str, kind: str = "text") -> float:
     return sum(1.0 if ord(ch) > 0x2E7F else 0.56 for ch in plain_length(content)) * em
 
 
+NO_LINE_START = set("\uff0c\u3002\uff1b\uff1a\u3001\uff01\uff1f\uff09\u300b\u201d\u2019\uff05%")
+NUMBER = re.compile(r"^[\d.,\u2212+\u00d7/-]*\d$")
+UNIT = re.compile(r"^[A-Za-z\u00b0\u03bc\u03a9%][A-Za-z\u00b0\u03bc\u03a9/%\u00b2]{0,4}[.,;:)]?$")
+
+
+def keep_together(tokens: list[str]) -> list[str]:
+    """Join what must not be parted by a line break: a number and its unit, and a mark that may not begin a line."""
+    out: list[str] = []
+    for token in tokens:
+        if out and token[0] in NO_LINE_START:
+            out[-1] += token
+        elif len(out) >= 2 and out[-1] == " " and NUMBER.match(out[-2].lstrip("(\uff08")) and UNIT.match(token):
+            out[-2:] = [out[-2] + " " + token]
+        else:
+            out.append(token)
+    return out
+
+
 def wrap(content: str, kind: str, width: float) -> list[str]:
     """Break plain text into lines no wider than width; Chinese breaks between characters."""
     tokens, word = [], ""
@@ -98,6 +117,7 @@ def wrap(content: str, kind: str, width: float) -> list[str]:
             word += ch
     if word:
         tokens.append(word)
+    tokens = keep_together(tokens)
     lines, line = [], ""
     for token in tokens:
         if line and text_width((line + token).rstrip(), kind) > width:

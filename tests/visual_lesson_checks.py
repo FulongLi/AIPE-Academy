@@ -28,7 +28,8 @@ def editions_in_step(case, text, lessons, least_delimiters: int = 20) -> None:
         for edition in (en, zh):
             case.assertGreater(edition.count("$$"), least_delimiters, f"{slug}: the mathematics delimiters are missing")
             case.assertEqual(edition.count("$$") % 2, 0, slug)
-            case.assertIsNone(re.search(r"\d{4,}[A-Za-z\\]", edition), f"{slug}: a number runs into a symbol")
+            # A part number such as C3M0040120K is a name, not a number: digits that follow a letter are left alone.
+            case.assertIsNone(re.search(r"(?<![A-Za-z0-9])\d{4,}[A-Za-z\\]", edition), f"{slug}: a number runs into a symbol")
         case.assertEqual(en.count("$$"), zh.count("$$"), slug)
         sections_en, sections_zh = catalogue.split_sections(en), catalogue.split_sections(zh)
         case.assertEqual(len(sections_en), len(sections_zh), slug)

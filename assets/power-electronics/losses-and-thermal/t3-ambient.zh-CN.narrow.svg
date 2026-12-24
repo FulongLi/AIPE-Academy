@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 433.75" width="290" height="285.88" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">环境温度每升高 1 K，结温也升高 1 K：环境 69.7 °C 时到达上限</title>
+<desc id="figure-desc">一条斜率为 1 的直线，比环境温度高 80.3 K。环境 40 °C 时结温为 120.3 °C；环境 69.7 °C 时到达 150 °C 的设计上限。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">环境温度每升高 1 K，结温也升高 1 K：环境</text>
+<text x="6" y="51.28" class="t">69.7 °C 时到达上限</text>
+<text x="6" y="75.48" class="s secf">额定功率下结温随环境温度的变化（单位均为 °C）</text>
+<g transform="translate(0 90.5)">
+<line x1="58" y1="153.25" x2="420" y2="153.25" class="grid thin"/>
+<text x="48.9" y="159.09" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="101.38" x2="420" y2="101.38" class="grid thin"/>
+<text x="48.9" y="107.22" class="s secf num" text-anchor="end">125</text>
+<line x1="58" y1="49.5" x2="420" y2="49.5" class="grid thin"/>
+<text x="48.9" y="55.34" class="s secf num" text-anchor="end">150</text>
+<line x1="58" y1="174" x2="420" y2="174" class="zero thin"/>
+<line x1="58" y1="49.5" x2="420" y2="49.5" class="sec dash"/>
+<text x="64.07" y="41.99" class="s secf" text-anchor="start">设计上限</text>
+<polyline points="58,152.55 420,28.05" class="s1 thick"/>
+<circle cx="357.64" cy="49.5" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="178.67" cy="111.05" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="194.86" class="s secf num" text-anchor="middle">20</text>
+<text x="178.67" y="194.86" class="s secf num" text-anchor="middle">40</text>
+<text x="299.33" y="194.86" class="s secf num" text-anchor="middle">60</text>
+<text x="430.01" y="194.86" class="s secf num" text-anchor="end">80 °C</text>
+</g>
+<g transform="translate(0 300.31)">
+<circle cx="13.51" cy="33.88" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="39.22" class="s">设计环境温度 40 °C：结温 120.3 °C</text>
+<circle cx="13.51" cy="59.75" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="65.09" class="s">环境 69.7 °C 时到达上限</text>
+<text x="6" y="95.97" class="s secf">损耗按 150 °C 取值。器件和散热路径的参数均为假设</text>
+<text x="6" y="120.17" class="s secf">值；模型计算结果。</text>
+</g>
+</svg>

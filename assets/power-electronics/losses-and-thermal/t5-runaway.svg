@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262.81" width="720" height="430.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">If the loss rises faster than the cooling, no operating point is left</title>
+<desc id="figure-desc">The straight line of the cooling path and three loss curves that bend upwards. At 100 percent load the loss curve crosses the cooling line at 140 degrees Celsius. At 113 percent load it only touches the line, far above the device limit of 175 degrees. At 125 percent load it lies above the line everywhere: the temperature would keep rising.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">If the loss rises faster than the cooling, no operating point is left</text>
+<text x="6" y="22.55" class="s secf">Power in watts against junction temperature, for a device whose on-resistance doubles by 150 °C</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="144" x2="420" y2="144" class="grid thin"/>
+<text x="36.33" y="146.57" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="104" x2="420" y2="104" class="grid thin"/>
+<text x="36.33" y="106.57" class="s secf num" text-anchor="end">20</text>
+<line x1="40" y1="64" x2="420" y2="64" class="grid thin"/>
+<text x="36.33" y="66.57" class="s secf num" text-anchor="end">30</text>
+<line x1="40" y1="24" x2="420" y2="24" class="grid thin"/>
+<text x="36.33" y="26.57" class="s secf num" text-anchor="end">40 W</text>
+<line x1="40" y1="184" x2="420" y2="184" class="zero thin"/>
+<line x1="211" y1="8" x2="211" y2="184" class="sec dash"/>
+<polyline points="40,184 46.33,181.48 52.67,178.97 59,176.45 65.33,173.94 71.67,171.42 78,168.91 84.33,166.39 90.67,163.87 97,161.36 103.33,158.84 109.67,156.33 116,153.81 122.33,151.3 128.67,148.78 135,146.26 141.33,143.75 147.67,141.23 154,138.72 160.33,136.2 166.67,133.69 173,131.17 179.33,128.65 185.67,126.14 192,123.62 198.33,121.11 204.67,118.59 211,116.08 217.33,113.56 223.67,111.04 230,108.53 236.33,106.01 242.67,103.5 249,100.98 255.33,98.47 261.67,95.95 268,93.43 274.33,90.92 280.67,88.4 287,85.89 293.33,83.37 299.67,80.86 306,78.34 312.33,75.82 318.67,73.31 325,70.79 331.33,68.28 337.67,65.76 344,63.25 350.33,60.73 356.67,58.21 363,55.7 369.33,53.18 375.67,50.67 382,48.15 388.33,45.64 394.67,43.12 401,40.6 407.33,38.09 413.67,35.57 420,33.06" class="s1 thick"/>
+<polyline points="40,150.39 46.33,149.87 52.67,149.31 59,148.72 65.33,148.1 71.67,147.44 78,146.75 84.33,146.03 90.67,145.28 97,144.49 103.33,143.67 109.67,142.82 116,141.93 122.33,141.01 128.67,140.06 135,139.08 141.33,138.06 147.67,137.01 154,135.93 160.33,134.81 166.67,133.67 173,132.48 179.33,131.27 185.67,130.02 192,128.74 198.33,127.43 204.67,126.09 211,124.71 217.33,123.3 223.67,121.85 230,120.38 236.33,118.87 242.67,117.32 249,115.75 255.33,114.14 261.67,112.5 268,110.83 274.33,109.12 280.67,107.38 287,105.61 293.33,103.8 299.67,101.96 306,100.09 312.33,98.19 318.67,96.25 325,94.28 331.33,92.28 337.67,90.25 344,88.18 350.33,86.08 356.67,83.94 363,81.78 369.33,79.58 375.67,77.35 382,75.08 388.33,72.78 394.67,70.45 401,68.09 407.33,65.69 413.67,63.27 420,60.8" class="s3"/>
+<polyline points="40,142.62 46.33,141.95 52.67,141.23 59,140.48 65.33,139.68 71.67,138.84 78,137.96 84.33,137.04 90.67,136.07 97,135.07 103.33,134.02 109.67,132.93 116,131.79 122.33,130.62 128.67,129.4 135,128.14 141.33,126.84 147.67,125.5 154,124.11 160.33,122.68 166.67,121.21 173,119.7 179.33,118.15 185.67,116.55 192,114.92 198.33,113.24 204.67,111.51 211,109.75 217.33,107.94 223.67,106.09 230,104.2 236.33,102.27 242.67,100.29 249,98.28 255.33,96.22 261.67,94.11 268,91.97 274.33,89.78 280.67,87.56 287,85.29 293.33,82.97 299.67,80.62 306,78.22 312.33,75.79 318.67,73.31 325,70.78 331.33,68.22 337.67,65.61 344,62.96 350.33,60.27 356.67,57.54 363,54.77 369.33,51.95 375.67,49.09 382,46.19 388.33,43.25 394.67,40.27 401,37.24 407.33,34.17 413.67,31.06 420,27.91" class="s2"/>
+<polyline points="40,134.91 46.33,134.09 52.67,133.22 59,132.3 65.33,131.33 71.67,130.31 78,129.23 84.33,128.11 90.67,126.93 97,125.71 103.33,124.43 109.67,123.1 116,121.71 122.33,120.28 128.67,118.8 135,117.26 141.33,115.68 147.67,114.04 154,112.35 160.33,110.61 166.67,108.82 173,106.97 179.33,105.08 185.67,103.13 192,101.14 198.33,99.09 204.67,96.99 211,94.84 217.33,92.63 223.67,90.38 230,88.07 236.33,85.71 242.67,83.3 249,80.84 255.33,78.32 261.67,75.76 268,73.14 274.33,70.48 280.67,67.76 287,64.99 293.33,62.17 299.67,59.3 306,56.37 312.33,53.4 318.67,50.37 325,47.3 331.33,44.17 337.67,40.99 344,37.76 350.33,34.48 356.67,31.14 363,27.76 369.33,24.32 375.67,20.83 382,17.29 388.33,13.7 394.67,10.06" class="s4"/>
+<text x="40" y="193.17" class="s secf num" text-anchor="middle">40</text>
+<text x="116" y="193.17" class="s secf num" text-anchor="middle">100</text>
+<text x="211" y="193.17" class="s secf num" text-anchor="middle">175</text>
+<text x="306" y="193.17" class="s secf num" text-anchor="middle">250</text>
+<text x="420" y="193.17" class="s secf num" text-anchor="middle">340 °C</text>
+</g>
+<g transform="translate(0 227.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">cooling path</text>
+<line x1="86.39" y1="14.89" x2="99.84" y2="14.89" class="s3 thick"/>
+<text x="103.5" y="17.23" class="s">100 % load</text>
+<line x1="158.57" y1="14.89" x2="172.01" y2="14.89" class="s2 thick"/>
+<text x="175.68" y="17.23" class="s">113 % load: the lines only touch</text>
+<line x1="6" y1="26.25" x2="19.44" y2="26.25" class="s4 thick"/>
+<text x="23.11" y="28.6" class="s">125 % load: no operating point</text>
+<line x1="160.31" y1="26.25" x2="173.76" y2="26.25" class="sec dash thick"/>
+<text x="177.42" y="28.6" class="s">device limit 175 °C: beyond it the model is only a sketch</text>
+</g>
+</svg>

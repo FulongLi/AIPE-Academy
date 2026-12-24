@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 270.1" width="290" height="178.02" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">温升的 91% 落在散热器上</title>
+<desc id="figure-desc">两根堆叠条。用绝缘垫时：散热器上 72.8 K，绝缘垫上 2.5 K，壳到结 5.1 K。只涂导热硅脂时中间一段缩小到 1.0 K，结温降低 1.5 K。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">温升的 91% 落在散热器上</text>
+<text x="6" y="49.84" class="s secf">从环境到结的温升按各段划分（K）</text>
+<g transform="translate(0 64.86)">
+<text x="8" y="20.69" class="s" text-anchor="start">绝缘垫，0.25 K/W：共 80.3 K</text>
+<rect x="8" y="28.2" width="354.37" height="14" rx="0" class="s1f" style="stroke:none"/>
+<rect x="362.37" y="28.2" width="12.3" height="14" rx="0" class="s2f" style="stroke:none"/>
+<rect x="374.67" y="28.2" width="24.61" height="14" rx="0" class="s3f" style="stroke:none"/>
+<text x="8" y="73.72" class="s" text-anchor="start">只涂硅脂，0.10 K/W：共 78.8 K</text>
+<rect x="8" y="81.23" width="354.37" height="14" rx="0" class="s1f" style="stroke:none"/>
+<rect x="362.37" y="81.23" width="4.92" height="14" rx="0" class="s2f" style="stroke:none"/>
+<rect x="367.29" y="81.23" width="24.61" height="14" rx="0" class="s3f" style="stroke:none"/>
+</g>
+<g transform="translate(0 169.2)">
+<rect x="6" y="18.02" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="30.88" class="s">散热器到环境 72.8 K</text>
+<rect x="6" y="43.89" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="56.74" class="s">壳到散热器 2.5 K 或 1.0 K</text>
+<rect x="265.76" y="43.89" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="289.89" y="56.74" class="s">结到壳 5.1 K</text>
+<text x="6" y="87.62" class="s secf">器件和散热路径的参数均为假设值；模型计算结果。</text>
+</g>
+</svg>

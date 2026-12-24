@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 325.5" width="290" height="214.53" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">按六个负载点加权，效率为 98.86%</title>
+<desc id="figure-desc">欧洲效率加权的六个负载点。5% 负载：权重 0.03，效率 95.66%。10% 负载：权重 0.06，效率 97.69%。20% 负载：权重 0.13，效率 98.68%。30% 负载：权重 0.10，效率 98.98%。50% 负载：权重 0.48，效率 99.14%。100% 负载：权重 0.20，效率 99.05%。加权和为 98.86%。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">按六个负载点加权，效率为 98.86%</text>
+<text x="6" y="49.84" class="s secf">各负载点的权重；柱上方为该点的效率（%）</text>
+<g transform="translate(0 64.86)">
+<line x1="58" y1="144.91" x2="420" y2="144.91" class="grid thin"/>
+<text x="48.9" y="150.75" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="115.82" x2="420" y2="115.82" class="grid thin"/>
+<text x="48.9" y="121.66" class="s secf num" text-anchor="end">0.2</text>
+<line x1="58" y1="86.73" x2="420" y2="86.73" class="grid thin"/>
+<text x="48.9" y="92.57" class="s secf num" text-anchor="end">0.3</text>
+<line x1="58" y1="57.64" x2="420" y2="57.64" class="grid thin"/>
+<text x="48.9" y="63.48" class="s secf num" text-anchor="end">0.4</text>
+<line x1="58" y1="28.55" x2="420" y2="28.55" class="grid thin"/>
+<text x="48.9" y="34.39" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="174" x2="420" y2="174" class="zero thin"/>
+<rect x="73.17" y="165.27" width="30" height="8.73" class="s1f" style="stroke:none"/>
+<text x="88.17" y="159.2" class="s" text-anchor="middle">95.66</text>
+<rect x="133.5" y="156.55" width="30" height="17.45" class="s1f" style="stroke:none"/>
+<text x="148.5" y="150.48" class="s" text-anchor="middle">97.69</text>
+<rect x="193.83" y="136.18" width="30" height="37.82" class="s1f" style="stroke:none"/>
+<text x="208.83" y="130.11" class="s" text-anchor="middle">98.68</text>
+<rect x="254.17" y="144.91" width="30" height="29.09" class="s1f" style="stroke:none"/>
+<text x="269.17" y="138.84" class="s" text-anchor="middle">98.98</text>
+<rect x="314.5" y="34.36" width="30" height="139.64" class="s1f" style="stroke:none"/>
+<text x="329.5" y="28.29" class="s" text-anchor="middle">99.14</text>
+<rect x="374.83" y="115.82" width="30" height="58.18" class="s1f" style="stroke:none"/>
+<text x="389.83" y="109.75" class="s" text-anchor="middle">99.05</text>
+<text x="88.17" y="194.86" class="s secf num" text-anchor="middle">5</text>
+<text x="148.5" y="194.86" class="s secf num" text-anchor="middle">10</text>
+<text x="208.83" y="194.86" class="s secf num" text-anchor="middle">20</text>
+<text x="269.17" y="194.86" class="s secf num" text-anchor="middle">30</text>
+<text x="329.5" y="194.86" class="s secf num" text-anchor="middle">50</text>
+<text x="389.83" y="194.86" class="s secf num" text-anchor="middle">100 %</text>
+</g>
+<g transform="translate(0 274.67)">
+<text x="6" y="37.55" class="s secf">光伏逆变器“欧洲效率”的权重；一半的权重落在半载上。</text>
+</g>
+</svg>

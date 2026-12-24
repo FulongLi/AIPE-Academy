@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 253.91" width="720" height="415.49" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">绕回路三圈，温度就收敛到 1 K 以内</title>
+<desc id="figure-desc">用线连起来的点：40.0、104.8、111.9、113.0、113.2、113.2、113.2 °C，逐步逼近 113.2 °C。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">绕回路三圈，温度就收敛到 1 K 以内</text>
+<text x="6" y="22.55" class="s secf">从环境温度出发，每一圈之后的结温（°C）</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="156.53" x2="420" y2="156.53" class="grid thin"/>
+<text x="36.33" y="159.09" class="s secf num" text-anchor="end">40</text>
+<line x1="40" y1="121.58" x2="420" y2="121.58" class="grid thin"/>
+<text x="36.33" y="124.15" class="s secf num" text-anchor="end">60</text>
+<line x1="40" y1="86.63" x2="420" y2="86.63" class="grid thin"/>
+<text x="36.33" y="89.2" class="s secf num" text-anchor="end">80</text>
+<line x1="40" y1="51.68" x2="420" y2="51.68" class="grid thin"/>
+<text x="36.33" y="54.25" class="s secf num" text-anchor="end">100</text>
+<line x1="40" y1="16.74" x2="420" y2="16.74" class="grid thin"/>
+<text x="36.33" y="19.3" class="s secf num" text-anchor="end">120 °C</text>
+<line x1="40" y1="174" x2="420" y2="174" class="zero thin"/>
+<line x1="40" y1="28.59" x2="420" y2="28.59" class="sec dash"/>
+<polyline points="57.27,156.53 114.85,43.25 172.42,30.95 230,28.98 287.58,28.66 345.15,28.6 402.73,28.59" class="s1"/>
+<circle cx="57.27" cy="156.53" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="114.85" cy="43.25" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="172.42" cy="30.95" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="230" cy="28.98" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="287.58" cy="28.66" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="345.15" cy="28.6" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="402.73" cy="28.59" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="57.27" y="183.17" class="s secf num" text-anchor="middle">0</text>
+<text x="114.85" y="183.17" class="s secf num" text-anchor="middle">1</text>
+<text x="172.42" y="183.17" class="s secf num" text-anchor="middle">2</text>
+<text x="230" y="183.17" class="s secf num" text-anchor="middle">3</text>
+<text x="287.58" y="183.17" class="s secf num" text-anchor="middle">4</text>
+<text x="345.15" y="183.17" class="s secf num" text-anchor="middle">5</text>
+<text x="402.73" y="183.17" class="s secf num" text-anchor="middle">6</text>
+</g>
+<g transform="translate(0 217.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="sec dash thick"/>
+<text x="23.11" y="17.23" class="s">稳定在 113.2 °C</text>
+<text x="6" y="30.8" class="s secf">模型计算结果。第 0～4 圈依次为 40.0、104.8、111.9、113.0、113.2 °C。</text>
+</g>
+</svg>

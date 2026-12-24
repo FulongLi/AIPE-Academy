@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 456.08" width="290" height="300.6" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 504.48" width="290" height="332.5" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">More gate resistance, slower edges: 20 V/ns needs about 17 Ω</title>
 <desc id="figure-desc">The slope of the drain voltage against external gate resistance from 2 to 47 ohms, for turn-on and turn-off. Both fall from about 60 volts per nanosecond at 2 ohms to about 8 at 47 ohms. A slope of 20 volts per nanosecond is met with 17.3 ohms at turn-on and 17.7 ohms at turn-off.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">More gate resistance, slower edges: 20</text>
-<text x="6" y="51.28" class="t">V/ns needs about 17 Ω</text>
+<text x="6" y="25.64" class="t">More gate resistance, slower edges:</text>
+<text x="6" y="51.28" class="t">20 V/ns needs about 17 Ω</text>
 <text x="6" y="75.48" class="s secf">Voltage slope in volts per nanosecond against</text>
 <text x="6" y="99.68" class="s secf">external gate resistance (logarithmic)</text>
 <g transform="translate(0 114.7)">
@@ -16,8 +16,8 @@
 <line x1="58" y1="198" x2="390" y2="198" class="zero thin"/>
 <line x1="58" y1="140.42" x2="390" y2="140.42" class="sec dash"/>
 <text x="64.07" y="132.91" class="s secf" text-anchor="start">wanted: 20 V/ns</text>
-<polyline points="73.52,34.54 161.02,101.12 227.21,114.33 293.4,147.36 341.22,166.18 374.99,175.4" class="s1 thick"/>
-<polyline points="73.52,22.41 161.02,67.82 227.21,110.54 293.4,145.74 341.22,163.63 374.99,172.86" class="s2 thick"/>
+<polyline points="73.52,34.54 98.57,49.08 123.63,68.18 148.81,93.31 174.03,107.71 199.1,117.47 224.3,113.45 249.35,124 274.51,137.92 299.64,150.24 324.74,160.52 349.87,168.83 374.99,175.4" class="s1 thick"/>
+<polyline points="73.52,22.41 98.57,32.71 123.63,45.38 148.81,60.12 174.03,76.3 199.1,92.88 224.3,108.76 249.35,123.65 274.51,137.03 299.64,148.4 324.74,158.15 349.87,166.24 374.99,172.86" class="s2 thick"/>
 <circle cx="279.39" cy="140.42" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <circle cx="281.65" cy="140.42" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="73.52" y="218.86" class="s secf num" text-anchor="middle">2</text>
@@ -31,7 +31,9 @@
 <text x="48.48" y="39.22" class="s">turn-on</text>
 <line x1="127.91" y1="33.88" x2="161.29" y2="33.88" class="s2 thick"/>
 <text x="170.39" y="39.22" class="s">turn-off</text>
-<text x="6" y="70.1" class="s secf">Representative device with assumed figures;</text>
-<text x="6" y="94.3" class="s secf">model result.</text>
+<text x="6" y="70.1" class="s secf">Below about 9 Ω the turn-on curve reads low:</text>
+<text x="6" y="94.3" class="s secf">the voltage dip of the fast current rise</text>
+<text x="6" y="118.5" class="s secf">crosses the 90 % level early. Representative</text>
+<text x="6" y="142.7" class="s secf">device with assumed figures; model result.</text>
 </g>
 </svg>

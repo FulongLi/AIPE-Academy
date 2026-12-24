@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 0 | 3 | 1 | 16 |
-| Power Electronics | 22 | 2 | 23 | 5 | 29 | 32 |
+| Power Electronics | 22 | 2 | 33 | 5 | 29 | 29 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 22 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 19 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 13 |
-| **All** | 71 | 6 | 23 | 8 | 34 | 102 |
+| **All** | 71 | 6 | 33 | 8 | 34 | 99 |
 
 ## 1. Foundations
 
@@ -186,13 +186,13 @@ Requires: `f.dynamics`, `f.ac`.
 
 ## 2. Power Electronics
 
-Why this order: The switch and the passive parts come first, then the simplest converters, where steady-state balance is learned once and reused. Losses, simulation, gate driving, magnetics and thermal design follow directly, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter module ends with the dq current loop, which opens modelling and control. Isolated, resonant and wireless converters come after magnetics and control because they need both. Layout and EMI, device characterisation and reliability close the subject: they are learned best with a converter in mind.
+Why this order: The switch and the passive parts come first, then the simplest converters, where steady-state balance is learned once and reused. Simulation, gate driving and magnetics follow directly, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter module ends with the dq current loop, which opens modelling and control. Loss analysis and thermal design come right after the inverter, because their lessons are worked on its switch positions, where the loss pulses with the output period. Isolated, resonant and wireless converters come after magnetics and control because they need both. Layout and EMI, device characterisation and reliability close the subject: they are learned best with a converter in mind.
 
 ### 2.1 Power semiconductor devices (`pe.devices`)
 
 Requires: `f.electronics`.
 
-**3 of 3 lessons written** · 0 website articles · 0 planned
+**3 of 5 lessons written** · 0 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -203,6 +203,13 @@ Requires: `f.electronics`.
 | 读懂功率器件的数据手册 (`/academy/power-electronics/reading-a-power-device-datasheet-zh/`, zh-CN) | lesson | draft | 找到 MOSFET 的通态、电容、电荷和热参数，以及它们各自的测试条件 | `the-ideal-switch-and-real-devices-zh` |
 | Conduction and switching behaviour of MOSFETs and IGBTs (`/academy/power-electronics/conduction-and-switching-behaviour/`, en) | lesson | draft | Explain the order of events in a hard-switched turn-on and turn-off from the gate charge and the load current | `reading-a-power-device-datasheet` |
 | MOSFET 与 IGBT 的导通和开关行为 (`/academy/power-electronics/conduction-and-switching-behaviour-zh/`, zh-CN) | lesson | draft | 根据栅极电荷和负载电流，解释硬开关开通和关断过程中各事件的先后顺序 | `reading-a-power-device-datasheet-zh` |
+
+<details><summary>Planned, not written: 2</summary>
+
+- Inside a power MOSFET and an IGBT: Relate on-resistance, blocking voltage, capacitances and the body diode of a power MOSFET, and the tail current of an IGBT, to the structure of the device.
+- Safe operating area: Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it.
+
+</details>
 
 ### 2.2 Passive and magnetic components (`pe.passives`)
 
@@ -271,21 +278,7 @@ Requires: `pe.buck`.
 
 </details>
 
-### 2.6 Switching losses and efficiency (`pe.losses`)
-
-Requires: `pe.devices`, `pe.topologies`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Conduction and switching loss estimation: Estimate device losses of a buck converter from datasheet figures and find the efficiency-optimal switching frequency.
-- Loss breakdown and efficiency curves: Build a loss budget over load and explain the shape of an efficiency curve.
-
-</details>
-
-### 2.7 Simulation (`pe.simulation`)
+### 2.6 Simulation (`pe.simulation`)
 
 Requires: `pe.topologies`, `f.computation`.
 
@@ -299,7 +292,7 @@ Requires: `pe.topologies`, `f.computation`.
 
 </details>
 
-### 2.8 Gate driving and protection (`pe.gate-driving`)
+### 2.7 Gate driving and protection (`pe.gate-driving`)
 
 Requires: `pe.devices`.
 
@@ -314,7 +307,7 @@ Requires: `pe.devices`.
 | Dead time, Miller turn-on and protection (`/academy/power-electronics/dead-time-miller-turn-on-and-protection/`, en) | lesson | draft | Set a dead time from the switching delays and state what it costs in voltage and distortion | `high-side-driving-and-isolation` |
 | 死区、米勒误导通与保护 (`/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/`, zh-CN) | lesson | draft | 根据开关延迟设定死区时间，并说明它在电压和畸变上的代价 | `high-side-driving-and-isolation-zh` |
 
-### 2.9 Magnetics design (`pe.magnetics`)
+### 2.8 Magnetics design (`pe.magnetics`)
 
 Requires: `f.magnetism`, `f.ac`.
 
@@ -329,22 +322,7 @@ Requires: `f.magnetism`, `f.ac`.
 
 </details>
 
-### 2.10 Thermal management (`pe.thermal`)
-
-Requires: `pe.losses`.
-
-**0 of 3 lessons written** · 0 website articles · 3 planned
-
-
-<details><summary>Planned, not written: 3</summary>
-
-- Thermal networks and heatsink selection: Compute junction temperature from a thermal resistance chain and select a heatsink for a loss budget.
-- Transient thermal design: Predict junction temperature under pulsed and cyclic load with a thermal impedance model.
-- Electro-thermal iteration: Close the loop between temperature-dependent losses and junction temperature and detect thermal runaway.
-
-</details>
-
-### 2.11 AC/DC rectifiers (`pe.rectifiers`)
+### 2.9 AC/DC rectifiers (`pe.rectifiers`)
 
 Requires: `pe.topologies`, `f.ac`.
 
@@ -358,7 +336,7 @@ Requires: `pe.topologies`, `f.ac`.
 
 </details>
 
-### 2.12 DC/AC inverters (`pe.inverters`)
+### 2.10 DC/AC inverters (`pe.inverters`)
 
 Requires: `pe.topologies`, `f.ac`.
 
@@ -387,6 +365,34 @@ Requires: `pe.topologies`, `f.ac`.
 - Multilevel inverters: NPC, flying capacitor and cascaded H-bridge: Explain how more voltage levels lower device stress and harmonic content and what must be balanced.
 
 </details>
+
+### 2.11 Switching losses and efficiency (`pe.losses`)
+
+Requires: `pe.devices`, `pe.topologies`.
+
+**2 of 2 lessons written** · 0 website articles · 0 planned
+
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Estimating conduction and switching loss (`/academy/power-electronics/conduction-and-switching-loss-estimation/`, en) | lesson | draft | Compute the conduction loss of a switch position from the phase current and the on-resistance at temperature | `conduction-and-switching-behaviour`, `inverter-device-and-dc-link-currents` |
+| 导通损耗与开关损耗的估算 (`/academy/power-electronics/conduction-and-switching-loss-estimation-zh/`, zh-CN) | lesson | draft | 由相电流和工作温度下的导通电阻计算一个开关位置的导通损耗 | `conduction-and-switching-behaviour-zh`, `inverter-device-and-dc-link-currents-zh` |
+| Loss budget and the efficiency curve (`/academy/power-electronics/loss-breakdown-and-efficiency-curves/`, en) | lesson | draft | Build the loss budget of a converter part by part | `conduction-and-switching-loss-estimation` |
+| 损耗预算与效率曲线 (`/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/`, zh-CN) | lesson | draft | 逐项建立一台变换器的损耗预算 | `conduction-and-switching-loss-estimation-zh` |
+
+### 2.12 Thermal management (`pe.thermal`)
+
+Requires: `pe.losses`.
+
+**3 of 3 lessons written** · 0 website articles · 0 planned
+
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Thermal networks and heat-sink selection (`/academy/power-electronics/thermal-networks-and-heatsink-selection/`, en) | lesson | draft | Compute junction, case and sink temperature from a chain of thermal resistances | `conduction-and-switching-loss-estimation` |
+| 热网络与散热器选型 (`/academy/power-electronics/thermal-networks-and-heatsink-selection-zh/`, zh-CN) | lesson | draft | 由一串热阻计算结温、壳温和散热器温度 | `conduction-and-switching-loss-estimation-zh` |
+| Transient thermal design (`/academy/power-electronics/transient-thermal-design/`, en) | lesson | draft | Read a thermal impedance curve and a Foster network | `thermal-networks-and-heatsink-selection` |
+| 瞬态热设计 (`/academy/power-electronics/transient-thermal-design-zh/`, zh-CN) | lesson | draft | 读懂热阻抗曲线和 Foster 网络 | `thermal-networks-and-heatsink-selection-zh` |
+| Electro-thermal iteration (`/academy/power-electronics/electro-thermal-iteration/`, en) | lesson | draft | Find the operating point where loss and cooling agree, by iteration | `transient-thermal-design` |
+| 电热迭代 (`/academy/power-electronics/electro-thermal-iteration-zh/`, zh-CN) | lesson | draft | 用迭代求出损耗与散热相一致的工作点 | `transient-thermal-design-zh` |
 
 ### 2.13 Converter modelling (`pe.modelling`)
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 504.48" width="290" height="332.5" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 528.68" width="290" height="348.45" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The loop inductance adds an overshoot to every turn-off</title>
 <desc id="figure-desc">The drain voltage at turn-off for 5 ohms and for 17.7 ohms of external gate resistance. With 5 ohms it rises earlier and peaks at 862 V; with 17.7 ohms it peaks at 842 V. Both stay below the design limit of 960 V.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -30,8 +30,9 @@
 <text x="48.48" y="39.22" class="s">5 Ω: peak 862 V</text>
 <line x1="202.68" y1="33.88" x2="236.06" y2="33.88" class="s2 thick"/>
 <text x="245.16" y="39.22" class="s">17.7 Ω: peak 842 V</text>
-<text x="6" y="70.1" class="s secf">Loop inductance 20 nH, assumed.</text>
-<text x="6" y="94.3" class="s secf">Representative device with assumed figures;</text>
-<text x="6" y="118.5" class="s secf">model result.</text>
+<text x="6" y="70.1" class="s secf">Loop inductance 20 nH and 0.1 Ω in the loop,</text>
+<text x="6" y="94.3" class="s secf">both assumed; real ringing decays faster.</text>
+<text x="6" y="118.5" class="s secf">Representative device with assumed figures;</text>
+<text x="6" y="142.7" class="s secf">model result.</text>
 </g>
 </svg>

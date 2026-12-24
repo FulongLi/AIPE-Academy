@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 257.91" width="720" height="422.03" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">零速时有一只器件一直承受 23 W</title>
+<desc id="figure-desc">六根柱。a+ 23.2 W、a− 14.6 W、b+ 3.7 W、b− 8.0 W、c+ 3.7 W、c− 8.0 W。虚线是正常旋转时每只器件的平均损耗 10.1 W。最热的结温达到 130.8 °C。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">零速时有一只器件一直承受 23 W</text>
+<text x="6" y="22.55" class="s secf">电流停在最不利角度时六只器件的损耗（瓦）；+ 为桥臂上管，− 为下管</text>
+<g transform="translate(0 21.99)">
+<line x1="40" y1="121.04" x2="420" y2="121.04" class="grid thin"/>
+<text x="36.33" y="123.6" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="58.07" x2="420" y2="58.07" class="grid thin"/>
+<text x="36.33" y="60.64" class="s secf num" text-anchor="end">20 W</text>
+<line x1="40" y1="184" x2="420" y2="184" class="zero thin"/>
+<line x1="40" y1="120.37" x2="420" y2="120.37" class="sec dash"/>
+<rect x="56.67" y="37.75" width="30" height="146.25" class="s2f" style="stroke:none"/>
+<rect x="61.62" y="27.36" width="20.09" height="9.17" rx="0" class="white" style="stroke:none"/>
+<text x="71.67" y="35.31" class="s" text-anchor="middle">23.2</text>
+<rect x="120" y="92.27" width="30" height="91.73" class="s1f" style="stroke:none"/>
+<rect x="124.95" y="81.89" width="20.09" height="9.17" rx="0" class="white" style="stroke:none"/>
+<text x="135" y="89.83" class="s" text-anchor="middle">14.6</text>
+<rect x="183.33" y="160.75" width="30" height="23.25" class="s1f" style="stroke:none"/>
+<rect x="190.34" y="150.36" width="15.99" height="9.17" rx="0" class="white" style="stroke:none"/>
+<text x="198.33" y="158.3" class="s" text-anchor="middle">3.7</text>
+<rect x="246.67" y="133.75" width="30" height="50.25" class="s1f" style="stroke:none"/>
+<rect x="253.67" y="123.36" width="15.99" height="9.17" rx="0" class="white" style="stroke:none"/>
+<text x="261.67" y="131.31" class="s" text-anchor="middle">8.0</text>
+<rect x="310" y="160.75" width="30" height="23.25" class="s1f" style="stroke:none"/>
+<rect x="317.01" y="150.36" width="15.99" height="9.17" rx="0" class="white" style="stroke:none"/>
+<text x="325" y="158.3" class="s" text-anchor="middle">3.7</text>
+<rect x="373.33" y="133.75" width="30" height="50.25" class="s1f" style="stroke:none"/>
+<rect x="380.34" y="123.36" width="15.99" height="9.17" rx="0" class="white" style="stroke:none"/>
+<text x="388.33" y="131.31" class="s" text-anchor="middle">8.0</text>
+<text x="71.67" y="193.17" class="s secf num" text-anchor="middle">a+</text>
+<text x="135" y="193.17" class="s secf num" text-anchor="middle">a−</text>
+<text x="198.33" y="193.17" class="s secf num" text-anchor="middle">b+</text>
+<text x="261.67" y="193.17" class="s secf num" text-anchor="middle">b−</text>
+<text x="325" y="193.17" class="s secf num" text-anchor="middle">c+</text>
+<text x="388.33" y="193.17" class="s secf num" text-anchor="middle">c−</text>
+</g>
+<g transform="translate(0 221.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="sec dash thick"/>
+<text x="23.11" y="17.23" class="s">正常旋转时：每只 10.1 W</text>
+<rect x="124.52" y="11.59" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="134.79" y="17.23" class="s">最热的结：130.8 °C</text>
+<text x="6" y="30.8" class="s secf">输出电压为零：桥臂的两只器件各导通一半时间。器件和散热路径的参数均为假设值；模型计算结果。</text>
+</g>
+</svg>

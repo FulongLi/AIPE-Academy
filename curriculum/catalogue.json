@@ -1542,7 +1542,9 @@
       "Check whether the switch that is off stays off while the other one turns on, and choose the remedy",
       "Budget the detection and turn-off of a short circuit against the withstand time of the device"
     ],
-    "next": [],
+    "next": [
+      "conduction-and-switching-loss-estimation"
+    ],
     "references": [
       "references/mit-ocw-catalogue.json"
     ],
@@ -1584,7 +1586,9 @@
       "检查另一个开关开通时，处于关断状态的开关能否保持关断，并选择对策",
       "对照器件的短路耐受时间，安排短路检测与关断的时间预算"
     ],
-    "next": [],
+    "next": [
+      "conduction-and-switching-loss-estimation-zh"
+    ],
     "references": [
       "references/mit-ocw-catalogue.json"
     ],
@@ -1600,6 +1604,494 @@
         "id": "python",
         "licence_class": "open_source",
         "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Estimating conduction and switching loss",
+    "slug": "conduction-and-switching-loss-estimation",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.losses",
+    "concept": "conduction-and-switching-loss-estimation",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.md",
+    "language": "en",
+    "prerequisites": [
+      "conduction-and-switching-behaviour",
+      "inverter-device-and-dc-link-currents"
+    ],
+    "learning_objectives": [
+      "Compute the conduction loss of a switch position from the phase current and the on-resistance at temperature",
+      "Average a switching energy that depends on the current over a sinusoidal period",
+      "Say how the loss moves with junction temperature and with switching frequency"
+    ],
+    "next": [
+      "loss-breakdown-and-efficiency-curves"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/loss_position.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-electrical",
+        "licence_class": "open_source",
+        "optional": true
+      },
+      {
+        "id": "aipe-devices",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "导通损耗与开关损耗的估算",
+    "slug": "conduction-and-switching-loss-estimation-zh",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.losses",
+    "concept": "conduction-and-switching-loss-estimation",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "conduction-and-switching-behaviour-zh",
+      "inverter-device-and-dc-link-currents-zh"
+    ],
+    "learning_objectives": [
+      "由相电流和工作温度下的导通电阻计算一个开关位置的导通损耗",
+      "把随电流变化的开关能量在一个正弦周期内取平均",
+      "说明损耗随结温和开关频率如何变化"
+    ],
+    "next": [
+      "loss-breakdown-and-efficiency-curves-zh"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/loss_position.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-electrical",
+        "licence_class": "open_source",
+        "optional": true
+      },
+      {
+        "id": "aipe-devices",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Loss budget and the efficiency curve",
+    "slug": "loss-breakdown-and-efficiency-curves",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.losses",
+    "concept": "loss-breakdown-and-efficiency-curves",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.md",
+    "language": "en",
+    "prerequisites": [
+      "conduction-and-switching-loss-estimation"
+    ],
+    "learning_objectives": [
+      "Build the loss budget of a converter part by part",
+      "Sort losses into constant, proportional and square-law parts and find the load of best efficiency",
+      "Compute a weighted efficiency and say what a design change does to it"
+    ],
+    "next": [
+      "thermal-networks-and-heatsink-selection"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/loss_budget.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "损耗预算与效率曲线",
+    "slug": "loss-breakdown-and-efficiency-curves-zh",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.losses",
+    "concept": "loss-breakdown-and-efficiency-curves",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "conduction-and-switching-loss-estimation-zh"
+    ],
+    "learning_objectives": [
+      "逐项建立一台变换器的损耗预算",
+      "把损耗分成恒定、比例和平方三部分，并求出效率最高的负载点",
+      "计算加权效率，并说明一项设计改动对它的影响"
+    ],
+    "next": [
+      "thermal-networks-and-heatsink-selection-zh"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/loss_budget.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Thermal networks and heat-sink selection",
+    "slug": "thermal-networks-and-heatsink-selection",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "thermal-networks-and-heatsink-selection",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.md",
+    "language": "en",
+    "prerequisites": [
+      "conduction-and-switching-loss-estimation"
+    ],
+    "learning_objectives": [
+      "Compute junction, case and sink temperature from a chain of thermal resistances",
+      "Account for several devices that share one heat sink",
+      "Choose the largest heat-sink resistance that keeps the junction within its limit"
+    ],
+    "next": [
+      "transient-thermal-design"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/thermal_chain.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-thermal",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "热网络与散热器选型",
+    "slug": "thermal-networks-and-heatsink-selection-zh",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "thermal-networks-and-heatsink-selection",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "conduction-and-switching-loss-estimation-zh"
+    ],
+    "learning_objectives": [
+      "由一串热阻计算结温、壳温和散热器温度",
+      "正确处理多只器件共用一个散热器的情况",
+      "选出能把结温保持在上限以内的最大散热器热阻"
+    ],
+    "next": [
+      "transient-thermal-design-zh"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/thermal_chain.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-thermal",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Transient thermal design",
+    "slug": "transient-thermal-design",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "transient-thermal-design",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/transient-thermal-design.md",
+    "language": "en",
+    "prerequisites": [
+      "thermal-networks-and-heatsink-selection"
+    ],
+    "learning_objectives": [
+      "Read a thermal impedance curve and a Foster network",
+      "Estimate the swing of the junction temperature under a periodic loss",
+      "Check an overload and a standstill against the junction limit"
+    ],
+    "next": [
+      "electro-thermal-iteration"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/thermal_transient.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-thermal",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "瞬态热设计",
+    "slug": "transient-thermal-design-zh",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "transient-thermal-design",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/transient-thermal-design.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "thermal-networks-and-heatsink-selection-zh"
+    ],
+    "learning_objectives": [
+      "读懂热阻抗曲线和 Foster 网络",
+      "估算周期性损耗下结温的波动",
+      "对照结温上限校核过载和零速工况"
+    ],
+    "next": [
+      "electro-thermal-iteration-zh"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/thermal_transient.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-thermal",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Electro-thermal iteration",
+    "slug": "electro-thermal-iteration",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "electro-thermal-iteration",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.md",
+    "language": "en",
+    "prerequisites": [
+      "transient-thermal-design"
+    ],
+    "learning_objectives": [
+      "Find the operating point where loss and cooling agree, by iteration",
+      "Say when a loss taken at a fixed temperature is good enough, and which way it errs",
+      "Recognise the condition for thermal runaway"
+    ],
+    "next": [],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/thermal_electro.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-thermal",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电热迭代",
+    "slug": "electro-thermal-iteration-zh",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "electro-thermal-iteration",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "transient-thermal-design-zh"
+    ],
+    "learning_objectives": [
+      "用迭代求出损耗与散热相一致的工作点",
+      "说明按固定温度取损耗在什么情况下够用，以及它偏向哪一边",
+      "认出热失控的条件"
+    ],
+    "next": [],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/thermal_electro.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-thermal",
+        "licence_class": "open_source",
+        "optional": true
       }
     ],
     "sources_verification": "not-verified-online"

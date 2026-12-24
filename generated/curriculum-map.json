@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 23,
+    "draft": 33,
     "external": 34,
     "outline": 8,
-    "planned": 102
+    "planned": 99
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -592,10 +592,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 23,
+        "draft": 33,
         "external": 29,
         "outline": 5,
-        "planned": 32
+        "planned": 29
       },
       "domain": "power-electronics",
       "modules": [
@@ -763,6 +763,34 @@
                 "en": "conduction-and-switching-behaviour"
               },
               "url": "/academy/power-electronics/conduction-and-switching-behaviour-zh/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Relate on-resistance, blocking voltage, capacitances and the body diode of a power MOSFET, and the tail current of an IGBT, to the structure of the device."
+              ],
+              "prerequisites": [
+                "the-ideal-switch-and-real-devices"
+              ],
+              "slug": "mosfet-and-igbt-structure",
+              "title": "Inside a power MOSFET and an IGBT"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it."
+              ],
+              "prerequisites": [
+                "conduction-and-switching-behaviour"
+              ],
+              "slug": "safe-operating-area",
+              "title": "Safe operating area"
             }
           ],
           "requires": [
@@ -1103,53 +1131,6 @@
           "track": "dc-dc-conversion"
         },
         {
-          "id": "pe.losses",
-          "lessons": [
-            {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
-              "language": "en",
-              "learning_objectives": [
-                "Estimate device losses of a buck converter from datasheet figures and find the efficiency-optimal switching frequency."
-              ],
-              "prerequisites": [
-                "conduction-and-switching-behaviour",
-                "buck-converter-fundamentals"
-              ],
-              "slug": "conduction-and-switching-loss-estimation",
-              "title": "Conduction and switching loss estimation"
-            },
-            {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
-              "language": "en",
-              "learning_objectives": [
-                "Build a loss budget over load and explain the shape of an efficiency curve."
-              ],
-              "prerequisites": [
-                "conduction-and-switching-loss-estimation"
-              ],
-              "slug": "loss-breakdown-and-efficiency-curves",
-              "title": "Loss breakdown and efficiency curves"
-            }
-          ],
-          "requires": [
-            "pe.devices",
-            "pe.topologies"
-          ],
-          "summary": {
-            "en": "Conduction, switching, gate and magnetic losses; efficiency budgets and their measurement.",
-            "zh": "导通、开关、驱动与磁性损耗；效率预算及其测量。"
-          },
-          "title": {
-            "en": "Switching losses and efficiency",
-            "zh": "开关损耗与效率"
-          },
-          "track": "losses-and-thermal"
-        },
-        {
           "id": "pe.simulation",
           "lessons": [
             {
@@ -1416,65 +1397,6 @@
             "zh": "磁性元件设计"
           },
           "track": "magnetics-design"
-        },
-        {
-          "id": "pe.thermal",
-          "lessons": [
-            {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
-              "language": "en",
-              "learning_objectives": [
-                "Compute junction temperature from a thermal resistance chain and select a heatsink for a loss budget."
-              ],
-              "prerequisites": [
-                "conduction-and-switching-loss-estimation"
-              ],
-              "slug": "thermal-networks-and-heatsink-selection",
-              "title": "Thermal networks and heatsink selection"
-            },
-            {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
-              "language": "en",
-              "learning_objectives": [
-                "Predict junction temperature under pulsed and cyclic load with a thermal impedance model."
-              ],
-              "prerequisites": [
-                "thermal-networks-and-heatsink-selection"
-              ],
-              "slug": "transient-thermal-design",
-              "title": "Transient thermal design"
-            },
-            {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
-              "language": "en",
-              "learning_objectives": [
-                "Close the loop between temperature-dependent losses and junction temperature and detect thermal runaway."
-              ],
-              "prerequisites": [
-                "transient-thermal-design"
-              ],
-              "slug": "electro-thermal-iteration",
-              "title": "Electro-thermal iteration"
-            }
-          ],
-          "requires": [
-            "pe.losses"
-          ],
-          "summary": {
-            "en": "Thermal resistance, junction temperature, heatsinks and cooling.",
-            "zh": "热阻、结温、散热器与冷却。"
-          },
-          "title": {
-            "en": "Thermal management",
-            "zh": "热管理"
-          },
-          "track": "losses-and-thermal"
         },
         {
           "id": "pe.rectifiers",
@@ -1887,6 +1809,283 @@
             "zh": "DC/AC 逆变器"
           },
           "track": "ac-dc-and-dc-ac"
+        },
+        {
+          "id": "pe.losses",
+          "lessons": [
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/loss_position.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Compute the conduction loss of a switch position from the phase current and the on-resistance at temperature",
+                "Average a switching energy that depends on the current over a sinusoidal period",
+                "Say how the loss moves with junction temperature and with switching frequency"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-behaviour",
+                "inverter-device-and-dc-link-currents"
+              ],
+              "slug": "conduction-and-switching-loss-estimation",
+              "title": "Estimating conduction and switching loss",
+              "translations": {
+                "zh-CN": "conduction-and-switching-loss-estimation-zh"
+              },
+              "url": "/academy/power-electronics/conduction-and-switching-loss-estimation/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/loss_position.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由相电流和工作温度下的导通电阻计算一个开关位置的导通损耗",
+                "把随电流变化的开关能量在一个正弦周期内取平均",
+                "说明损耗随结温和开关频率如何变化"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-behaviour-zh",
+                "inverter-device-and-dc-link-currents-zh"
+              ],
+              "slug": "conduction-and-switching-loss-estimation-zh",
+              "title": "导通损耗与开关损耗的估算",
+              "translations": {
+                "en": "conduction-and-switching-loss-estimation"
+              },
+              "url": "/academy/power-electronics/conduction-and-switching-loss-estimation-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/loss_budget.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Build the loss budget of a converter part by part",
+                "Sort losses into constant, proportional and square-law parts and find the load of best efficiency",
+                "Compute a weighted efficiency and say what a design change does to it"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-loss-estimation"
+              ],
+              "slug": "loss-breakdown-and-efficiency-curves",
+              "title": "Loss budget and the efficiency curve",
+              "translations": {
+                "zh-CN": "loss-breakdown-and-efficiency-curves-zh"
+              },
+              "url": "/academy/power-electronics/loss-breakdown-and-efficiency-curves/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/loss_budget.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "逐项建立一台变换器的损耗预算",
+                "把损耗分成恒定、比例和平方三部分，并求出效率最高的负载点",
+                "计算加权效率，并说明一项设计改动对它的影响"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-loss-estimation-zh"
+              ],
+              "slug": "loss-breakdown-and-efficiency-curves-zh",
+              "title": "损耗预算与效率曲线",
+              "translations": {
+                "en": "loss-breakdown-and-efficiency-curves"
+              },
+              "url": "/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/"
+            }
+          ],
+          "requires": [
+            "pe.devices",
+            "pe.topologies"
+          ],
+          "summary": {
+            "en": "Conduction, switching, gate and magnetic losses; efficiency budgets and their measurement.",
+            "zh": "导通、开关、驱动与磁性损耗；效率预算及其测量。"
+          },
+          "title": {
+            "en": "Switching losses and efficiency",
+            "zh": "开关损耗与效率"
+          },
+          "track": "losses-and-thermal"
+        },
+        {
+          "id": "pe.thermal",
+          "lessons": [
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/thermal_chain.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Compute junction, case and sink temperature from a chain of thermal resistances",
+                "Account for several devices that share one heat sink",
+                "Choose the largest heat-sink resistance that keeps the junction within its limit"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-loss-estimation"
+              ],
+              "slug": "thermal-networks-and-heatsink-selection",
+              "title": "Thermal networks and heat-sink selection",
+              "translations": {
+                "zh-CN": "thermal-networks-and-heatsink-selection-zh"
+              },
+              "url": "/academy/power-electronics/thermal-networks-and-heatsink-selection/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/thermal_chain.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由一串热阻计算结温、壳温和散热器温度",
+                "正确处理多只器件共用一个散热器的情况",
+                "选出能把结温保持在上限以内的最大散热器热阻"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-loss-estimation-zh"
+              ],
+              "slug": "thermal-networks-and-heatsink-selection-zh",
+              "title": "热网络与散热器选型",
+              "translations": {
+                "en": "thermal-networks-and-heatsink-selection"
+              },
+              "url": "/academy/power-electronics/thermal-networks-and-heatsink-selection-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/thermal_transient.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Read a thermal impedance curve and a Foster network",
+                "Estimate the swing of the junction temperature under a periodic loss",
+                "Check an overload and a standstill against the junction limit"
+              ],
+              "prerequisites": [
+                "thermal-networks-and-heatsink-selection"
+              ],
+              "slug": "transient-thermal-design",
+              "title": "Transient thermal design",
+              "translations": {
+                "zh-CN": "transient-thermal-design-zh"
+              },
+              "url": "/academy/power-electronics/transient-thermal-design/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/thermal_transient.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "读懂热阻抗曲线和 Foster 网络",
+                "估算周期性损耗下结温的波动",
+                "对照结温上限校核过载和零速工况"
+              ],
+              "prerequisites": [
+                "thermal-networks-and-heatsink-selection-zh"
+              ],
+              "slug": "transient-thermal-design-zh",
+              "title": "瞬态热设计",
+              "translations": {
+                "en": "transient-thermal-design"
+              },
+              "url": "/academy/power-electronics/transient-thermal-design-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/thermal_electro.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Find the operating point where loss and cooling agree, by iteration",
+                "Say when a loss taken at a fixed temperature is good enough, and which way it errs",
+                "Recognise the condition for thermal runaway"
+              ],
+              "prerequisites": [
+                "transient-thermal-design"
+              ],
+              "slug": "electro-thermal-iteration",
+              "title": "Electro-thermal iteration",
+              "translations": {
+                "zh-CN": "electro-thermal-iteration-zh"
+              },
+              "url": "/academy/power-electronics/electro-thermal-iteration/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/thermal_electro.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "用迭代求出损耗与散热相一致的工作点",
+                "说明按固定温度取损耗在什么情况下够用，以及它偏向哪一边",
+                "认出热失控的条件"
+              ],
+              "prerequisites": [
+                "transient-thermal-design-zh"
+              ],
+              "slug": "electro-thermal-iteration-zh",
+              "title": "电热迭代",
+              "translations": {
+                "en": "electro-thermal-iteration"
+              },
+              "url": "/academy/power-electronics/electro-thermal-iteration-zh/"
+            }
+          ],
+          "requires": [
+            "pe.losses"
+          ],
+          "summary": {
+            "en": "Thermal resistance, junction temperature, heatsinks and cooling.",
+            "zh": "热阻、结温、散热器与冷却。"
+          },
+          "title": {
+            "en": "Thermal management",
+            "zh": "热管理"
+          },
+          "track": "losses-and-thermal"
         },
         {
           "id": "pe.modelling",
@@ -2864,7 +3063,7 @@
         }
       ],
       "order": 2,
-      "order_rationale": "The switch and the passive parts come first, then the simplest converters, where steady-state balance is learned once and reused. Losses, simulation, gate driving, magnetics and thermal design follow directly, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter module ends with the dq current loop, which opens modelling and control. Isolated, resonant and wireless converters come after magnetics and control because they need both. Layout and EMI, device characterisation and reliability close the subject: they are learned best with a converter in mind.",
+      "order_rationale": "The switch and the passive parts come first, then the simplest converters, where steady-state balance is learned once and reused. Simulation, gate driving and magnetics follow directly, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter module ends with the dq current loop, which opens modelling and control. Loss analysis and thermal design come right after the inverter, because their lessons are worked on its switch positions, where the loss pulses with the output period. Isolated, resonant and wireless converters come after magnetics and control because they need both. Layout and EMI, device characterisation and reliability close the subject: they are learned best with a converter in mind.",
       "overview": [],
       "title": {
         "en": "Power Electronics",

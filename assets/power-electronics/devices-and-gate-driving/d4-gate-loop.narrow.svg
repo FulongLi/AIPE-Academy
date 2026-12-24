@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 389" width="290" height="256.39" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 383.98" width="290" height="253.08" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">A gate driver moves charge: into the gate to turn on, out of it to turn off</title>
 <desc id="figure-desc">A circuit diagram. A driver switches its output between plus 18 V and minus 4 V. The output reaches the gate through two branches: a turn-on resistor in series with a diode, and a turn-off resistor in series with a diode in the other direction. Inside the device are the internal gate resistance and the gate capacitances. For the example the charge is 78 nanocoulombs, the peak current 1.8 A and the drive power 17 milliwatts.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -6,7 +6,7 @@
 <text x="6" y="51.28" class="t">gate to turn on, out of it to turn off</text>
 <text x="6" y="75.48" class="s secf">The gate loop with separate resistors for</text>
 <text x="6" y="99.68" class="s secf">turn-on and turn-off</text>
-<g transform="translate(0 101.79)">
+<g transform="translate(0 96.77)">
 <rect x="6" y="46" width="92" height="80" rx="6" class="neutral f"/>
 <text x="52" y="70.14" class="" text-anchor="middle">driver</text>
 <text x="52" y="91.84" class="s secf" text-anchor="middle">+18 V</text>
@@ -49,7 +49,7 @@
 <line x1="352" y1="46" x2="372" y2="46" class="ink"/>
 <line x1="346" y1="38" x2="346" y2="54" class="ink"/>
 <line x1="352" y1="38" x2="352" y2="54" class="ink"/>
-<text x="349" y="34" class="s" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">GD</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="320" y="51.84" class="s" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">GD</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <circle cx="372" cy="46" r="3.94" class="inkf" style="stroke:none"/>
 <line x1="326" y1="92" x2="326" y2="109" class="ink"/>
 <line x1="326" y1="115" x2="326" y2="132" class="ink"/>
@@ -63,12 +63,12 @@
 <rect x="236" y="24" width="160" height="124" rx="8" class="sec o dash"/>
 <text x="316" y="168.03" class="s secf" text-anchor="middle">inside the device</text>
 </g>
-<g transform="translate(0 284.77)">
+<g transform="translate(0 279.74)">
 <line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
 <text x="48.48" y="35.88" class="s">turn-on path</text>
 <line x1="174.64" y1="30.54" x2="208.02" y2="30.54" class="s2 thick"/>
 <text x="217.12" y="35.88" class="s">turn-off path</text>
-<text x="6" y="66.76" class="s secf">Example: gate charge 78 nC, peak current 1.8</text>
-<text x="6" y="90.96" class="s secf">A with 10 Ω, drive power 17 mW at 10 kHz.</text>
+<text x="6" y="66.76" class="s secf">Example: gate charge 78 nC, peak current</text>
+<text x="6" y="90.96" class="s secf">1.8 A with 10 Ω, drive power 17 mW at 10 kHz.</text>
 </g>
 </svg>

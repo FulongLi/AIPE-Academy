@@ -11,13 +11,15 @@
 <g transform="translate(0 164.54)">
 <text x="8" y="31.7" class="s" text-anchor="start">outgoing channel conducts until 107 ns</text>
 <rect x="8" y="39.21" width="220.83" height="14" rx="2" class="s1f" style="stroke:none"/>
+<line x1="228.83" y1="37.21" x2="228.83" y2="55.21" class="sec dash"/>
 <text x="8" y="80.9" class="s" text-anchor="start">no dead time: incoming channel from 12 ns,</text>
 <text x="8" y="102.6" class="s" text-anchor="start">overlap 95 ns</text>
 <rect x="32.62" y="110.11" width="389.38" height="14" rx="2" class="s2f" style="stroke:none"/>
-<text x="8" y="151.81" class="s" text-anchor="start">150 ns dead time: incoming channel from 162</text>
-<text x="8" y="173.5" class="s" text-anchor="start">ns</text>
+<line x1="228.83" y1="108.11" x2="228.83" y2="126.11" class="sec dash"/>
+<text x="8" y="151.81" class="s" text-anchor="start">150 ns dead time: incoming channel from</text>
+<text x="8" y="173.5" class="s" text-anchor="start">162 ns</text>
 <rect x="343.12" y="181.01" width="78.88" height="14" rx="2" class="s3f" style="stroke:none"/>
-<line x1="228.83" y1="6" x2="228.83" y2="201.01" class="sec dash"/>
+<line x1="228.83" y1="179.01" x2="228.83" y2="197.01" class="sec dash"/>
 <line x1="8" y1="201.01" x2="422" y2="201.01" class="zero thin"/>
 <text x="8" y="221.88" class="s secf num" text-anchor="middle">0</text>
 <text x="111.5" y="221.88" class="s secf num" text-anchor="middle">50</text>

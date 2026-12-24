@@ -18,7 +18,8 @@ reproducible calculations and simulations.
   places the technical articles of the AIPE website in the learning path and lists what is still planned
 - One complete thirteen-section reference lesson with a Python lab in each of the four original domains,
   and picture-first modules in English and Chinese (draft): "Three-phase inverter and modulation" (five
-  lessons), "Power semiconductor devices" and "Gate driving and protection" (three lessons each); the
+  lessons), "Power semiconductor devices" and "Gate driving and protection" (three lessons each),
+  "Switching losses and efficiency" (two) and "Thermal management" (three); the
   catalogue and the map say which other modules are outlines or planned
 - Reproducible standard-library Python labs: JSON output with units, stated assumptions, invalid inputs
   rejected
@@ -47,6 +48,8 @@ python scripts/build_catalogue.py --check                # taxonomy, catalogue, 
 python scripts/build_curriculum_map.py --check           # curriculum map: order, articles, planned lessons
 python scripts/build_inverter_figures.py --check         # figures of the inverter module are current
 python scripts/build_device_figures.py --check           # figures of the device and gate-drive modules are current
+python scripts/build_loss_figures.py --check             # figures of the loss and thermal modules are current
+python scripts/build_buck_figures.py --check             # narrow editions of the Buck tutorial's figures are current
 python -m unittest discover -s tests -v
 ```
 

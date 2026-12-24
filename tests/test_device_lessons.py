@@ -116,7 +116,8 @@ def quoted_numbers() -> dict[str, list[str]]:
     boot, pwm, clamp, isolated = high["bootstrap"], high["bootstrap"]["ordinary_pwm"], high["bootstrap"]["with_clamp"], high["isolated"]
     lesson_5 = [
         f(v(high["switch_node"]["steepest_dv_dt"]) / 1e9, 1, "V/ns"),
-        f(v(high["switch_node"]["average_dv_dt_10_90_from_circuit_model"]) / 1e9, 1, "V/ns"),
+        f(v(high["switch_node"]["turn_on_dv_dt_10_90_lowest"]) / 1e9, 1, "V/ns"),
+        f(v(high["switch_node"]["turn_on_dv_dt_10_90_highest"]) / 1e9, 1, "V/ns"),
         f(v(high["switch_node"]["gate_resistance_on"]), 1, "Ω"), f(v(high["switch_node"]["gate_resistance_off"]), 1, "Ω"),
         f(v(boot["bootstrap_voltage"]), 1, "V"),
         f(1e9 * v(boot["gate_charge_0V_to_bootstrap_voltage"]), 1, "nC"), f(1e6 * v(pwm["on_time"]), 1, "μs"),
@@ -127,7 +128,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(1e6 * v(clamp["charge"]), 2, "μC"), f(1e6 * v(clamp["smallest_capacitance"]), 2, "μF"),
         f(1e3 * v(isolated["gate_power"]), 1, "mW"), f(v(isolated["supply_power"]), 3, "W"),
         f(v(isolated["common_mode_current_signal_isolator"]), 3, "A"), f(v(isolated["common_mode_current_supply"]), 3, "A"),
-        f(v(isolated["immunity_needed_with_factor_two"]) / 1e9, 1, "V/ns"),
+        f(v(isolated["immunity_needed_with_factor_two"]) / 1e9, 0, "V/ns"),
     ]
     dead = dead_time_lab.analyse()
     timing, cost, long, short = dead["timing"], dead["cost"]["chosen"], dead["cost"]["two_microseconds"], dead["short_circuit"]

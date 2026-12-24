@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 253.91" width="720" height="415.49" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The slower the output, the larger the swing: 3.6 K at 50 Hz, 8.9 K at 5 Hz</title>
+<desc id="figure-desc">One curve that falls with rising output frequency: 15.4 kelvin at 0.5 Hz, 8.9 at 5 Hz, 3.6 at 50 Hz and 1.8 at 200 Hz.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The slower the output, the larger the swing: 3.6 K at 50 Hz, 8.9 K at 5 Hz</text>
+<text x="6" y="22.55" class="s secf">Peak-to-peak junction temperature in kelvin against output frequency (logarithmic), same loss</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="127.89" x2="420" y2="127.89" class="grid thin"/>
+<text x="36.33" y="130.46" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="81.78" x2="420" y2="81.78" class="grid thin"/>
+<text x="36.33" y="84.34" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="35.67" x2="420" y2="35.67" class="grid thin"/>
+<text x="36.33" y="38.23" class="s secf num" text-anchor="end">15 K</text>
+<line x1="40" y1="174" x2="420" y2="174" class="zero thin"/>
+<polyline points="40,31.95 49.74,35.52 59.49,39.11 69.23,42.77 78.97,46.42 88.72,50.18 98.46,54.06 108.21,58.07 117.95,62.1 127.69,66.24 137.44,70.49 147.18,74.77 156.92,79.07 166.67,83.41 176.41,87.77 186.15,92.09 195.9,96.32 205.64,100.41 215.38,104.31 225.13,108 234.87,111.5 244.62,114.83 254.36,118.03 264.1,121.05 273.85,123.99 283.59,126.88 293.33,129.67 303.08,132.44 312.82,135.16 322.56,137.82 332.31,140.42 342.05,142.93 351.79,145.31 361.54,147.54 371.28,149.6 381.03,151.49 390.77,153.23 400.51,154.83 410.26,156.31 420,157.69" class="s1 thick"/>
+<circle cx="186.04" cy="92.04" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="332.08" cy="140.36" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="183.17" class="s secf num" text-anchor="middle">0.5</text>
+<text x="186.04" y="183.17" class="s secf num" text-anchor="middle">5</text>
+<text x="332.08" y="183.17" class="s secf num" text-anchor="middle">50</text>
+<text x="420" y="183.17" class="s secf num" text-anchor="middle">200 Hz</text>
+</g>
+<g transform="translate(0 217.61)">
+<circle cx="9.3" cy="14.89" r="2.44" class="s1f" style="stroke:none"/>
+<text x="16.27" y="17.23" class="s">50 Hz: 3.6 K</text>
+<circle cx="82.85" cy="14.89" r="2.44" class="inkf" style="stroke:none"/>
+<text x="89.81" y="17.23" class="s">5 Hz: 8.9 K</text>
+<text x="6" y="30.8" class="s secf">Device and cooling path with assumed figures; model result.</text>
+</g>
+</svg>

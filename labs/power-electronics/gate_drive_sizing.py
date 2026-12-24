@@ -124,9 +124,11 @@ def analyse(dv_dt: float = 20e9, f_sw: float = dev.F_SW, v_dc: float = dev.V_DC,
     falling = [i for i, v, d in zip(event.i_gate, event.v_ds, event.i_drain) if d >= current and v > 0.05 * v_dc]
     model_gate_current = sum(falling) / len(falling)
     # The sizing holds at the stated current and temperature; the turn-on edge is steeper at low current and when hot.
-    low_current = dev.simulate("on", device, v_dc, 0.1 * current, r_on, t_j, l_loop).metrics["dv_dt"]
-    hot = dev.simulate("on", device, v_dc, current, r_on, dev.T_HOT, l_loop).metrics["dv_dt"]
     standard = v_dc == dev.V_DC and l_loop == dev.L_LOOP and current == dev.I_LOAD
+    design = standard and t_j == 25.0 and dv_dt == 20e9
+    r_check = dev.R_G_ON_EXT if design else r_on      # the rounded value the later labs build on
+    low_current = dev.simulate("on", device, v_dc, 0.1 * current, r_check, t_j, l_loop).metrics["dv_dt"]
+    hot = dev.simulate("on", device, v_dc, current, r_check, dev.T_HOT, l_loop).metrics["dv_dt"]
     average = {name: dev.average_switching_energy(a, b, t_j)["mean"] * f_sw
                for name, (a, b) in (("first", (dev.R_G_EXT, dev.R_G_EXT)), ("sized", (r_on, r_off)))} if standard else None
     if standard and t_j == 25.0 and dv_dt == 20e9 and (abs(r_on - dev.R_G_ON_EXT) > 0.1 or abs(r_off - dev.R_G_OFF_EXT) > 0.1):

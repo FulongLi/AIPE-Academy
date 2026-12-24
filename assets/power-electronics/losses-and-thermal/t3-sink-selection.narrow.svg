@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 467.95" width="290" height="308.42" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The junction limit fixes the largest heat-sink resistance: 1.69 K/W</title>
+<desc id="figure-desc">A straight line: the junction temperature rises with the heat-sink resistance. It reaches the design limit of 150 degrees at 1.69 kelvin per watt. The chosen sink of 1.2 kelvin per watt gives 120.3 degrees. The device limit of 175 degrees is drawn for reference.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The junction limit fixes the largest</text>
+<text x="6" y="51.28" class="t">heat-sink resistance: 1.69 K/W</text>
+<text x="6" y="75.48" class="s secf">Mean junction temperature in degrees Celsius</text>
+<text x="6" y="99.68" class="s secf">against the resistance from sink to ambient</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="163.69" x2="420" y2="163.69" class="grid thin"/>
+<text x="48.9" y="169.53" class="s secf num" text-anchor="end">75</text>
+<line x1="58" y1="129.85" x2="420" y2="129.85" class="grid thin"/>
+<text x="48.9" y="135.69" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="96" x2="420" y2="96" class="grid thin"/>
+<text x="48.9" y="101.84" class="s secf num" text-anchor="end">125</text>
+<line x1="58" y1="62.15" x2="420" y2="62.15" class="grid thin"/>
+<text x="48.9" y="68" class="s secf num" text-anchor="end">150</text>
+<line x1="58" y1="28.31" x2="420" y2="28.31" class="grid thin"/>
+<text x="48.9" y="34.15" class="s secf num" text-anchor="end">175</text>
+<line x1="58" y1="184" x2="420" y2="184" class="zero thin"/>
+<line x1="58" y1="28.31" x2="420" y2="28.31" class="sec dash"/>
+<text x="64.07" y="20.8" class="s secf" text-anchor="start">device limit</text>
+<line x1="58" y1="62.15" x2="420" y2="62.15" class="sec dash"/>
+<text x="64.07" y="54.64" class="s secf" text-anchor="start">design limit</text>
+<polyline points="58,167.98 420,20.23" class="s1 thick"/>
+<circle cx="317.28" cy="62.15" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="218.89" cy="102.31" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="78.11" y="204.86" class="s secf num" text-anchor="middle">0.5</text>
+<text x="178.67" y="204.86" class="s secf num" text-anchor="middle">1.0</text>
+<text x="279.22" y="204.86" class="s secf num" text-anchor="middle">1.5</text>
+<text x="379.78" y="204.86" class="s secf num" text-anchor="middle">2.0 K/W</text>
+</g>
+<g transform="translate(0 334.51)">
+<circle cx="13.51" cy="33.88" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="39.22" class="s">chosen: 1.2 K/W, 120.3 °C</text>
+<circle cx="13.51" cy="59.75" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="65.09" class="s">largest allowed: 1.69 K/W</text>
+<text x="6" y="95.97" class="s secf">Loss taken at 150 °C. Device and cooling path</text>
+<text x="6" y="120.17" class="s secf">with assumed figures; model result.</text>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 285.36" width="720" height="466.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The temperature rises faster than the load: the limit is met at 120 %</title>
+<desc id="figure-desc">Two curves that bend upwards. The representative device reaches the design limit of 150 degrees at 120 percent load and the device limit of 175 degrees at 129 percent. The device with the steeper on-resistance reaches them at 103 and 108 percent, and has no operating point beyond 113 percent.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The temperature rises faster than the load: the limit is met at 120 %</text>
+<text x="6" y="22.55" class="s secf">Junction temperature in degrees Celsius against load, loop closed, for two devices on the same cooling</text>
+<text x="6" y="33.18" class="s secf">path</text>
+<g transform="translate(0 38.81)">
+<line x1="40" y1="165.14" x2="420" y2="165.14" class="grid thin"/>
+<text x="36.33" y="167.71" class="s secf num" text-anchor="end">75</text>
+<line x1="40" y1="133.71" x2="420" y2="133.71" class="grid thin"/>
+<text x="36.33" y="136.28" class="s secf num" text-anchor="end">100</text>
+<line x1="40" y1="102.29" x2="420" y2="102.29" class="grid thin"/>
+<text x="36.33" y="104.85" class="s secf num" text-anchor="end">125</text>
+<line x1="40" y1="70.86" x2="420" y2="70.86" class="grid thin"/>
+<text x="36.33" y="73.42" class="s secf num" text-anchor="end">150</text>
+<line x1="40" y1="39.43" x2="420" y2="39.43" class="grid thin"/>
+<text x="36.33" y="42" class="s secf num" text-anchor="end">175</text>
+<line x1="40" y1="8" x2="420" y2="8" class="grid thin"/>
+<text x="36.33" y="10.57" class="s secf num" text-anchor="end">200 °C</text>
+<line x1="40" y1="184" x2="420" y2="184" class="zero thin"/>
+<line x1="40" y1="39.43" x2="420" y2="39.43" class="sec dash"/>
+<text x="42.44" y="36.13" class="s secf" text-anchor="start">device limit</text>
+<line x1="40" y1="70.86" x2="420" y2="70.86" class="sec dash"/>
+<text x="42.44" y="67.56" class="s secf" text-anchor="start">design limit</text>
+<polyline points="40,167.53 44.75,166.37 49.5,165.18 54.25,163.96 59,162.72 63.75,161.44 68.5,160.14 73.25,158.8 78,157.44 82.75,156.04 87.5,154.6 92.25,153.13 97,151.63 101.75,150.09 106.5,148.5 111.25,146.88 116,145.21 120.75,143.5 125.5,141.74 130.25,139.93 135,138.07 139.75,136.15 144.5,134.18 149.25,132.15 154,130.06 158.75,127.9 163.5,125.67 168.25,123.36 173,120.98 177.75,118.51 182.5,115.94 187.25,113.29 192,110.52 196.75,107.65 201.5,104.65 206.25,101.51 211,98.24 215.75,94.8 220.5,91.18 225.25,87.37 230,83.34 234.75,79.06 239.5,74.49 244.25,69.61 249,64.34 253.75,58.63 258.5,52.37 263.25,45.45 268,37.67 272.75,28.75 277.5,18.22 281.22,8" class="s2 thick"/>
+<polyline points="40,170.94 44.75,169.98 49.5,169 54.25,168.01 59,167 63.75,165.98 68.5,164.93 73.25,163.88 78,162.8 82.75,161.71 87.5,160.59 92.25,159.46 97,158.32 101.75,157.15 106.5,155.97 111.25,154.76 116,153.54 120.75,152.29 125.5,151.03 130.25,149.75 135,148.44 139.75,147.11 144.5,145.77 149.25,144.39 154,143 158.75,141.58 163.5,140.14 168.25,138.68 173,137.19 177.75,135.67 182.5,134.13 187.25,132.56 192,130.96 196.75,129.34 201.5,127.69 206.25,126 211,124.29 215.75,122.54 220.5,120.76 225.25,118.95 230,117.1 234.75,115.21 239.5,113.29 244.25,111.33 249,109.33 253.75,107.29 258.5,105.2 263.25,103.07 268,100.9 272.75,98.67 277.5,96.39 282.25,94.06 287,91.67 291.75,89.23 296.5,86.72 301.25,84.15 306,81.51 310.75,78.8 315.5,76.02 320.25,73.15 325,70.2 329.75,67.16 334.5,64.02 339.25,60.78 344,57.43 348.75,53.96 353.5,50.36 358.25,46.62 363,42.73 367.75,38.68 372.5,34.43 377.25,29.98 382,25.3 386.75,20.37 391.5,15.16 396.25,9.62 397.55,8" class="s1 thick"/>
+<circle cx="243.07" cy="70.86" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="323.96" cy="70.86" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="193.17" class="s secf num" text-anchor="middle">60</text>
+<text x="135" y="193.17" class="s secf num" text-anchor="middle">80</text>
+<text x="230" y="193.17" class="s secf num" text-anchor="middle">100</text>
+<text x="325" y="193.17" class="s secf num" text-anchor="middle">120</text>
+<text x="420" y="193.17" class="s secf num" text-anchor="middle">140 %</text>
+</g>
+<g transform="translate(0 238.42)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">representative device: 150 °C at 120 % load</text>
+<line x1="213.7" y1="14.89" x2="227.14" y2="14.89" class="s2 thick"/>
+<text x="230.81" y="17.23" class="s">steeper on-resistance: 150 °C at 103 % load</text>
+<text x="6" y="30.8" class="s secf">Above 125 % load the loss model was not checked. Device and cooling path with assumed figures; model</text>
+<text x="6" y="41.43" class="s secf">result.</text>
+</g>
+</svg>

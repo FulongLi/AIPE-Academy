@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 263.91" width="720" height="431.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The operating point is where loss and cooling agree: 113.2 °C and 9.21 W</title>
+<desc id="figure-desc">Two lines. The loss of the device rises gently with junction temperature, from 8.2 W at 40 degrees to 10.9 W at 175 degrees. The heat the cooling path removes rises steeply, from zero at the ambient temperature of 40 degrees. They cross at 113.2 degrees and 9.21 W.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The operating point is where loss and cooling agree: 113.2 °C and 9.21 W</text>
+<text x="6" y="22.55" class="s secf">Power in watts against junction temperature in degrees Celsius, one device at rated current</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="135.11" x2="420" y2="135.11" class="grid thin"/>
+<text x="36.33" y="137.68" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="86.22" x2="420" y2="86.22" class="grid thin"/>
+<text x="36.33" y="88.79" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="37.33" x2="420" y2="37.33" class="grid thin"/>
+<text x="36.33" y="39.9" class="s secf num" text-anchor="end">15 W</text>
+<line x1="40" y1="184" x2="420" y2="184" class="zero thin"/>
+<polyline points="40,184 47.04,180.93 54.07,177.85 61.11,174.78 68.15,171.7 75.19,168.63 82.22,165.55 89.26,162.48 96.3,159.4 103.33,156.33 110.37,153.25 117.41,150.18 124.44,147.1 131.48,144.03 138.52,140.95 145.56,137.88 152.59,134.8 159.63,131.73 166.67,128.65 173.7,125.58 180.74,122.5 187.78,119.43 194.81,116.35 201.85,113.28 208.89,110.21 215.93,107.13 222.96,104.06 230,100.98 237.04,97.91 244.07,94.83 251.11,91.76 258.15,88.68 265.19,85.61 272.22,82.53 279.26,79.46 286.3,76.38 293.33,73.31 300.37,70.23 307.41,67.16 314.44,64.08 321.48,61.01 328.52,57.93 335.56,54.86 342.59,51.78 349.63,48.71 356.67,45.64 363.7,42.56 370.74,39.49 377.78,36.41 384.81,33.34 391.85,30.26 398.89,27.19 405.93,24.11 412.96,21.04 420,17.96" class="s1 thick"/>
+<polyline points="40,104.27 47.04,104.07 54.07,103.87 61.11,103.65 68.15,103.42 75.19,103.18 82.22,102.93 89.26,102.66 96.3,102.39 103.33,102.11 110.37,101.81 117.41,101.5 124.44,101.19 131.48,100.86 138.52,100.52 145.56,100.17 152.59,99.81 159.63,99.43 166.67,99.05 173.7,98.65 180.74,98.25 187.78,97.83 194.81,97.4 201.85,96.96 208.89,96.51 215.93,96.05 222.96,95.58 230,95.1 237.04,94.6 244.07,94.1 251.11,93.58 258.15,93.05 265.19,92.51 272.22,91.97 279.26,91.41 286.3,90.83 293.33,90.25 300.37,89.66 307.41,89.05 314.44,88.44 321.48,87.81 328.52,87.17 335.56,86.52 342.59,85.86 349.63,85.19 356.67,84.51 363.7,83.82 370.74,83.12 377.78,82.4 384.81,81.67 391.85,80.94 398.89,80.19 405.93,79.43 412.96,78.66 420,77.88" class="s2 thick"/>
+<circle cx="246.09" cy="93.95" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="193.17" class="s secf num" text-anchor="middle">40</text>
+<text x="138.52" y="193.17" class="s secf num" text-anchor="middle">75</text>
+<text x="237.04" y="193.17" class="s secf num" text-anchor="middle">110</text>
+<text x="335.56" y="193.17" class="s secf num" text-anchor="middle">145</text>
+<text x="420" y="193.17" class="s secf num" text-anchor="middle">175 °C</text>
+</g>
+<g transform="translate(0 227.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s2 thick"/>
+<text x="23.11" y="17.23" class="s">loss of the device</text>
+<line x1="111.03" y1="14.89" x2="124.48" y2="14.89" class="s1 thick"/>
+<text x="128.14" y="17.23" class="s">heat removed by the cooling path</text>
+<circle cx="276.86" cy="14.89" r="2.44" class="inkf" style="stroke:none"/>
+<text x="283.82" y="17.23" class="s">operating point</text>
+<text x="6" y="30.8" class="s secf">Device and cooling path with assumed figures; model result.</text>
+</g>
+</svg>

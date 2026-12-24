@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 526.08" width="290" height="346.73" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">额定功率下共损耗 95.7 W，其中六个开关器件占 60.6 W</title>
+<desc id="figure-desc">八根水平条，由大到小：开关器件·导通 43.2 W、开关器件·开关 17.1 W、电感·绕组 15.4 W、电感·磁芯 10.0 W、控制与辅助电源 8.0 W、直流母线电容 0.9 W、栅极驱动 0.8 W、开关器件·死区 0.3 W。合计 95.7 W，效率 99.05%。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">额定功率下共损耗 95.7 W，其中六个开关器件</text>
+<text x="6" y="51.28" class="t">占 60.6 W</text>
+<text x="6" y="75.48" class="s secf">10 kW 逆变器各部分的损耗，额定功率、结温 150 °C</text>
+<g transform="translate(0 90.5)">
+<text x="8" y="20.69" class="s" text-anchor="start">开关器件·导通：43.2 W</text>
+<rect x="8" y="28.2" width="420" height="8" rx="2" class="s1f" style="stroke:none"/>
+<text x="8" y="65.72" class="s" text-anchor="start">开关器件·开关：17.1 W</text>
+<rect x="8" y="73.23" width="166.11" height="8" rx="2" class="s1f" style="stroke:none"/>
+<text x="8" y="110.76" class="s" text-anchor="start">电感·绕组：15.4 W</text>
+<rect x="8" y="118.27" width="150" height="8" rx="2" class="s2f" style="stroke:none"/>
+<text x="8" y="155.79" class="s" text-anchor="start">电感·磁芯：10.0 W</text>
+<rect x="8" y="163.3" width="97.2" height="8" rx="2" class="s2f" style="stroke:none"/>
+<text x="8" y="200.83" class="s" text-anchor="start">控制与辅助电源：8.0 W</text>
+<rect x="8" y="208.34" width="77.76" height="8" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="245.86" class="s" text-anchor="start">直流母线电容：0.86 W</text>
+<rect x="8" y="253.37" width="8.37" height="8" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="290.9" class="s" text-anchor="start">栅极驱动：0.76 W</text>
+<rect x="8" y="298.41" width="7.42" height="8" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="335.93" class="s" text-anchor="start">开关器件·死区：0.33 W</text>
+<rect x="8" y="343.44" width="3.22" height="8" rx="2" class="s1f" style="stroke:none"/>
+</g>
+<g transform="translate(0 451.05)">
+<rect x="6" y="18.02" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="30.88" class="s">开关器件</text>
+<rect x="110.88" y="18.02" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="135.01" y="30.88" class="s">磁性元件</text>
+<rect x="215.77" y="18.02" width="15.02" height="15.02" rx="3.03" class="secf f"/>
+<text x="239.89" y="30.88" class="s">其余部分</text>
+<text x="6" y="61.75" class="s secf">磁芯损耗和辅助电源功率为假设的常数。模型计算结果。</text>
+</g>
+</svg>
