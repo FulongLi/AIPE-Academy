@@ -82,10 +82,10 @@ Turn-on and turn-off rarely want the same resistance. Two resistors with a diode
 
 The representative MOSFET switching the peak load current of the device lessons on 800 V, with a gate swing of 22 V. Its figures are **assumed**, and so is the wanted slope of 20 V/ns.
 
-1. Drive power: 77.7 nC × 22 V × 10.05 kHz = 17.2 mW.
+1. Drive power at the inverter's switching frequency of 10.05 kHz, which the inverter module explains: 77.7 nC × 22 V × 10.05 kHz = 17.2 mW.
 2. Peak gate current: the swing of 22 V across 10 Ω outside and 2 Ω inside the device gives 1.83 A.
 3. With that resistance the circuit model gives 29.1 V/ns at turn-on: too fast.
-4. First value for 20 V/ns: the voltage must take 40 ns, so the plateau current has to move $$Q_{GD}$$ in that time. With the plateau and the charge of the device lessons, that needs 11.3 Ω outside the device.
+4. First value for 20 V/ns: the voltage must take 40 ns, so the plateau current has to move $$Q_{GD}$$ in that time. With the plateau and the charge of the device lessons and the positive drive voltage, the gate loop may have $$(V_{drive} - V_{plateau})/I_G$$ in total; less the resistance inside the device, that leaves 11.3 Ω outside.
 5. The circuit model needs more: 17.3 Ω at turn-on and 17.7 Ω at turn-off, both outside the device.
 6. Cost: the energy per switching period at this current rises from 0.570 mJ to 0.878 mJ.
 
@@ -133,4 +133,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous module: [Conduction and switching behaviour of MOSFETs and IGBTs](../devices-and-components/conduction-and-switching-behaviour.md). Next: [High-side driving, bootstrap and isolation](high-side-driving-and-isolation.md).
+Previous written lesson: [Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md). The device driven here is that of [Conduction and switching behaviour of MOSFETs and IGBTs](../devices-and-components/conduction-and-switching-behaviour.md). Next: [High-side driving, bootstrap and isolation](high-side-driving-and-isolation.md).

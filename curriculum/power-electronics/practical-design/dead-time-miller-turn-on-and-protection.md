@@ -82,12 +82,12 @@ The fault current must then be turned off more slowly than a normal one, because
 
 One half-bridge leg with the representative MOSFET and the gate resistances sized two lessons ago. Device figures and all detection times are **assumed**.
 
-1. Timing, worst case over temperature and current: the outgoing channel conducts for up to 106.7 ns, while the incoming gate reaches threshold after about a tenth of that time. The two would overlap for 94.8 ns.
+1. Timing, worst case over temperature and current: the outgoing channel conducts for up to 106.7 ns, while the incoming gate reaches threshold after about a ninth of that time. The two would overlap for 94.8 ns.
 2. With 25 ns of driver mismatch the smallest safe dead time is 119.8 ns. The design takes 150 ns.
 3. Cost: 800 V × 150 ns × 10.05 kHz = 1.206 V of average output voltage, lost or gained with the sign of the current.
 4. Induced gate voltage when hot, where the threshold is 2.05 V. Held off at −4 V through the turn-off resistor, the gate peaks at 3.27 V and the switch conducts for a moment. With a clamp it peaks at −1.29 V and stays off.
 5. Short circuit, hot: the channel limits at 203.5 A, nine times the peak load current.
-6. A normal turn-off of that current would reach 1097 V across the device, above the design limit of 960 V, so the driver turns off softly. Detection and soft turn-off take 0.54 μs of the 3 μs the device withstands.
+6. A normal turn-off of that current would reach 1097 V across the device, above the design limit of 960 V, four fifths of the rating, so the driver turns off softly. Detection and soft turn-off take 0.54 μs of the 3 μs the device withstands.
 
 The sized turn-off resistance alone fails step 4, so the design adds an active clamp and keeps the negative gate voltage. Model results, not measurements; the model has no common-source inductance, which adds to the induced gate voltage.
 

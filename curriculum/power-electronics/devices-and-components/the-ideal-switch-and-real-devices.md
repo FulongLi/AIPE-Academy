@@ -88,8 +88,8 @@ One switch position of a half-bridge leg. It blocks a DC link of 800 V and carri
 2. Voltage: 800 V is two thirds of the 1200 V rating; the peak at turn-off has to stay below four fifths of it.
 3. Drop at the current peak: MOSFET 0.91 V cold and 1.27 V hot; IGBT 1.68 V.
 4. Crossover, hot: 1.0 V/(56 − 30) mΩ = 38.5 A. The current of this leg stays below it, so the MOSFET drops less all the time.
-5. Average conduction loss, hot. The MOSFET is gated on for both current directions, for half of the time on average. Its on-time swings evenly about one half while $$i^2$$ repeats every half period, so the position carries half of the mean square: an RMS current of $$\hat I/2$$ = 11.34 A and a loss of 56 mΩ × 11.34² = 7.20 W.
-6. The IGBT and its diode share that current by direction. The split depends on how the leg is controlled, which the inverter module works out; with it the lab finds 11.26 W together.
+5. Average conduction loss, hot, with the MOSFET gated on for both current directions. In an inverter leg its share of on-time swings evenly about one half over the output period, as the inverter module shows, while $$i^2$$ repeats every half period. So the position carries half of the mean square: an RMS current of $$\hat I/2$$ = 11.34 A and a loss of 56 mΩ × 11.34² = 7.20 W.
+6. The IGBT and its diode share that current by direction, in a split the inverter module works out; with it the lab finds 11.26 W for the two.
 
 These are model results for devices that describe no product, not measurements.
 

@@ -72,7 +72,7 @@ A bridge with $$V_{dc}$$ = 800 V feeds 10 kW at power factor 0.9 lagging into a 
 2. Phase current, peak, from $$P = \tfrac32 E\,\hat I\cos\varphi$$: $$\hat I$$ = 22.68 A.
 3. Inductor: its voltage $$\omega L\,\hat I$$ is 17.8 V peak, a quarter of the fundamental period ahead of the current.
 4. Bridge voltage, as a phasor sum: $$\hat U = \lvert E + j\omega L\,\hat I\,e^{-j\varphi}\rvert$$ = 334.7 V.
-5. Modulation index: $$M$$ = 334.7/400 = 0.837.
+5. Modulation index: $$M = \hat U/(V_{dc}/2)$$ = 334.7/400 = 0.837; the divisor is half the DC link, not the source voltage.
 6. Margin: at $$M = 1$$ this DC link reaches a fundamental of 489.9 V line-to-line RMS.
 
 The lab generates the switching instants and reads back the same phase fundamental. It also prints the harmonic groups around the carrier frequency and its multiples, and the current ripple, 0.74 A RMS.

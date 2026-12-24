@@ -80,7 +80,7 @@ Every kelvin of ambient temperature appears at the junction, as long as the loss
 
 Six of the representative devices on one heat sink, each losing 10.105 W, the loss at 150 °C of the lesson on [loss estimation](conduction-and-switching-loss-estimation.md). The thermal resistances and the ambient temperature of 40 °C are **assumed**.
 
-1. Heat sink, which carries the loss of all six: 40 °C + 1.2 K/W × 6 × 10.105 W = 112.8 °C, which is itself a limit for touch and for parts mounted nearby.
+1. Heat sink, carrying the loss of all six: 40 °C + 1.2 K/W × 6 × 10.105 W = 112.8 °C. A sink this hot is a concern in itself, for touch and for parts mounted nearby.
 2. Case: the pad of 0.25 K/W carries the loss of one device only, which gives 115.3 °C. Junction: 0.5 K/W inside the device, again with the loss of one, gives 120.3 °C.
 3. Seen from one device: 0.5 + 0.25 + 6 × 1.2 = 7.95 K/W. The sink counts six times, because all six devices heat it.
 4. Largest sink resistance for a design limit of 150 °C: 1.69 K/W. With the chosen 1.2 K/W the junction stays 29.7 K below the limit.

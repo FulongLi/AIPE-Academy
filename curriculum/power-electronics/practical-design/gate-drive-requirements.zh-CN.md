@@ -82,10 +82,10 @@ $$
 
 代表性 MOSFET 在 800 V 下通断器件几课中的负载电流峰值，栅压摆幅 22 V。器件参数为**假设值**，要求的变化率 20 V/ns 也是假设值。
 
-1. 驱动功率：77.7 nC × 22 V × 10.05 kHz = 17.2 mW。
+1. 驱动功率，取逆变器的开关频率 10.05 kHz（逆变器模块会说明这个取值）：77.7 nC × 22 V × 10.05 kHz = 17.2 mW。
 2. 栅极峰值电流：22 V 的摆幅加在外部 10 Ω 和器件内部 2 Ω 上，得 1.83 A。
 3. 用这个电阻，电路模型给出的开通变化率为 29.1 V/ns：太快。
-4. 20 V/ns 的初值：电压变化须用 40 ns，平台电流要在这段时间内移走 $$Q_{GD}$$。按器件几课的平台电压和电荷量，外部电阻需要 11.3 Ω。
+4. 按 20 V/ns 估算的初值：电压变化须用 40 ns，平台电流要在这段时间内移走 $$Q_{GD}$$。按器件几课的平台电压和电荷量以及正驱动电压，栅极回路总电阻为 $$(V_{drive} - V_{plateau})/I_G$$；减去器件内部电阻，外部电阻需要 11.3 Ω。
 5. 电路模型需要更大的电阻：开通 17.3 Ω，关断 17.7 Ω，都指外部电阻。
 6. 代价：这个电流下每个开关周期的能量从 0.570 mJ 增加到 0.878 mJ。
 
@@ -133,4 +133,4 @@ python labs/power-electronics/gate_drive_sizing.py --f-sw 50000
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一模块：[MOSFET 与 IGBT 的导通和开关行为](../devices-and-components/conduction-and-switching-behaviour.zh-CN.md)。下一课：[上管驱动、自举与隔离](high-side-driving-and-isolation.zh-CN.md)。
+上一节已写成的课：[Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md)（仅有英文版）。这里驱动的器件见 [MOSFET 与 IGBT 的导通和开关行为](../devices-and-components/conduction-and-switching-behaviour.zh-CN.md)。下一课：[上管驱动、自举与隔离](high-side-driving-and-isolation.zh-CN.md)。

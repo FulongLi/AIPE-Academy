@@ -84,8 +84,8 @@ One position of the inverter: 22.68 A peak, switched at 10.05 kHz with the gate 
 
 1. Conduction: $$R_{DS(on)}\,\hat{I}^2/4$$ = 56.0 mΩ × 128.6 A² = 7.20 W.
 2. Switching energy, from a fit to the circuit model at currents along the sine: $$e_0$$ = 106.3 μJ, $$e_1$$ = 24.09 μJ/A, $$e_2$$ = 0.438 μJ/A².
-3. Switching loss: $$f_{sw}\,(e_0/2 + e_1\hat{I}/\pi + e_2\hat{I}^2/4)$$ = 2.85 W. The fit is made for this average; at small currents it lies off the circuit model.
-4. During the dead time the body diode conducts in place of the channel, which adds $$t_d f_{sw}\,(V_{F0}\,2\hat{I}/\pi + (r_F - R_{DS(on)})\,\hat{I}^2/2)$$ = 0.06 W. Total: 10.105 W.
+3. Switching loss: $$f_{sw}\,(e_0/2 + e_1\hat{I}/\pi + e_2\hat{I}^2/4)$$ = 2.85 W. The fit is made for this average; at small currents it departs from the circuit model and reads up to a fifth low.
+4. During the dead time the body diode conducts in place of the channel. Its knee voltage $$V_{F0}$$ is 3 V and its slope resistance $$r_F$$ equals the slope of the IGBT in the device lessons; both are set in `labs/power-electronics/device_core.py`. This adds $$t_d f_{sw}\,(V_{F0}\,2\hat{I}/\pi + (r_F - R_{DS(on)})\,\hat{I}^2/2)$$ = 0.06 W. Total, added before rounding: 10.105 W.
 5. At 25 °C the same steps give 8.06 W.
 6. Each kilohertz of switching frequency adds 0.29 W, dead time included.
 

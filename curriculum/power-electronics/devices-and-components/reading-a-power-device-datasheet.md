@@ -90,7 +90,7 @@ The representative MOSFET of this module at 800 V and the peak load current of t
 2. Output capacitance: 106.3 pF at 800 V, more than twenty times less than at zero voltage.
 3. Energy stored at 800 V: $$E_{oss}$$ = 45.3 μJ. Taking the capacitance at 800 V as constant would give a quarter too little.
 4. Gate charge from −4 V to 18 V: $$Q_G$$ = 77.7 nC, of which $$Q_{GD}$$ = 29.8 nC, with the plateau at 8.12 V for this current.
-5. Current rating: the headline figure holds only with the case held at room temperature. With the case at 100 °C the junction limit allows 49.3 A; the lab shows the steps.
+5. Current rating: the headline figure holds only with the case held at room temperature. With the case at 100 °C the junction limit allows 49.3 A, using the typical resistance; the lab prints the power limit and the resistance that enter the formula.
 6. In use: the junction lies above the case by the loss times the thermal resistance from junction to case. A loss of 12 W at a case of 100 °C gives 106.0 °C.
 
 Model results for a device that describes no product, not measurements. For a real part, open the maker's own datasheet and read the same figures there, each with its condition.

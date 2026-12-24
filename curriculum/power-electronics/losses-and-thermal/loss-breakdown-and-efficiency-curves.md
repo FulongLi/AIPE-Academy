@@ -89,7 +89,7 @@ The inverter at rated power, with the switch loss of the lesson before, taken ho
 1. Switches: 6 × 10.105 W = 60.6 W.
 2. The rest: windings, cores, DC-link capacitor, gate drivers and the auxiliary supply. The windings are the largest of them, 15.4 W.
 3. Total: 95.7 W, so the efficiency is $$P_{out}/(P_{out} + P_{loss})$$ = 99.05 %.
-4. Sorted by load: $$a$$ = 22.0 W, $$b$$ = 10.9 W and $$c$$ = 62.8 W at rated power.
+4. Sorted by how each part follows the load: $$a$$ = 22.0 W, $$b$$ = 10.9 W and $$c$$ = 62.8 W at rated power.
 5. Peak: $$\sqrt{a/c}$$ puts it at 59 % load, with 99.16 %. Constant and square-law loss are equal there.
 6. Weighted over six load points: 98.86 %.
 7. Twice the switching frequency: 113.2 W at rated power and 98.88 %. Two devices in parallel: 75.7 W, with the peak at 80 % load.

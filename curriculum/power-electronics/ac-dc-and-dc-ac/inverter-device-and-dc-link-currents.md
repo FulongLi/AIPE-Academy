@@ -77,12 +77,12 @@ With the ripple of the phase currents neglected it does not depend on the switch
 
 The operating point of the lessons before: $$\hat I$$ = 22.68 A and $$M$$ = 0.837.
 
-1. At the bridge the displacement factor is $$E\cos\varphi/\hat U$$ = 0.878, because the inductor takes no active power. It is a little below the value at the source. So $$M\cos\varphi$$ = 0.735.
+1. At the bridge the displacement factor is the source power factor times $$E/\hat U$$, 0.878: the inductor takes no active power, so both ends carry the same power at the same current. It is a little below the value at the source. With the angle at the bridge, $$M\cos\varphi$$ = 0.735.
 2. Switch: $$I_{S,avg}$$ = 5.69 A and $$I_{S,rms}$$ = 10.22 A.
 3. Diode: $$I_{D,avg}$$ = 1.53 A and $$I_{D,rms}$$ = 4.92 A.
 4. DC link: $$I_{dc} = P/V_{dc}$$ = 12.5 A; capacitor $$I_{C,rms}$$ = 9.28 A.
 
-The switched model, which includes the ripple, agrees with these closed forms to a fraction of a percent; the lab prints both. An executed ngspice run of the same circuit confirms the switched model on every quantity it compares: phase, position and DC-link currents.
+The switched model, which includes the ripple, agrees with these closed forms to a fraction of a percent; the lab prints both. Where ngspice is installed, the lab also runs the same circuit there; that run confirms the switched model on every quantity it compares: phase, position and DC-link currents.
 
 What the device is chosen on:
 

@@ -89,10 +89,10 @@ IGBT 的开关过程顺序相同，但多出两点。关断时它的电流有拖
 代表性 MOSFET 在 800 V 下开关 22.68 A，栅压驱动到 18 V，外部电阻 10 Ω、器件内部 2 Ω，栅极回路共 12 Ω。所有器件参数均为**假设值**；8.12 V 的平台电压和各电荷量取自上一课。
 
 1. 平台处的栅极电流：(18 − 8.12)/12 = 0.823 A。
-2. 开通时的电压下降时间：$$Q_{GD}/I_G$$ = 29.8 nC/0.823 A = 36.2 ns。加上此前 9.9 ns 的电流上升，电压与电流的重叠时间为 46.1 ns。
+2. 开通时的电压下降时间：$$Q_{GD}/I_G$$ = 29.8 nC/0.823 A = 36.2 ns。加上此前的电流上升时间（实验脚本估算为 9.9 ns），电压与电流的重叠时间为 46.1 ns。
 3. 开通能量的估算：重叠三角形 $$\tfrac12 V_{dc} I\,t$$ 加上 $$Q_{oss}V_{dc}$$，共 548.3 μJ。
 4. 电路模型得到的开通能量为 440.7 μJ：估算值高了约四分之一。
-5. 关断：电路模型为 129.3 μJ。同样的估算是它的三倍，因为估算忽略了电容分走的电流。
+5. 关断：电路模型为 129.3 μJ。只用重叠三角形、代入实验脚本给出的关断时间，估算值是它的三倍，因为估算忽略了电容分走的电流。
 6. 在这个电流下，一个开关周期消耗 569.9 μJ（按未舍入的数值相加）。
 
 实验脚本还给出电压和电流的变化率、电流和电压的峰值，以及把代表性 IGBT 的开关能量换算到这个电压和电流的结果。以上是模型计算结果，不是测量值，所用器件不对应任何产品；模型不含反向恢复，也不含共源电感。
@@ -144,4 +144,4 @@ AIPE 网站上的[《双脉冲测试》](https://aipel.co.uk/zh/resources/blog/d
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[读懂功率器件的数据手册](reading-a-power-device-datasheet.zh-CN.md)。课程的下一节是 [Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md)（英文）。这只器件的驱动见[栅极驱动必须做到什么](../practical-design/gate-drive-requirements.zh-CN.md)。
+上一课：[读懂功率器件的数据手册](reading-a-power-device-datasheet.zh-CN.md)。下一节已写成的课：[Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md)（仅有英文版）。这只器件的驱动见[栅极驱动必须做到什么](../practical-design/gate-drive-requirements.zh-CN.md)。
