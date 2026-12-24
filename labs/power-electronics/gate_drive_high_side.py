@@ -11,8 +11,8 @@ Inputs (SI units)
     --clamp-time    longest time the upper switch stays on without a recharge, in s
                     (default 1/300: a 60 degree clamp at 50 Hz, as discontinuous modulation gives)
     --quiescent     current the high-side driver draws while on, in A (default 1e-3, assumed)
-    --dv-dt         slope of the switch node in V/s (default: from the circuit model with the
-                    reference gate resistance)
+    --dv-dt         steepest slope of the switch node in V/s (default: from the circuit model
+                    with the gate resistances of the design, the larger of the two edges)
 
 Assumptions
     Bootstrap: the driver supply is 18 V, the bootstrap diode drops 0.8 V and has 5 Ohm in
@@ -65,6 +65,9 @@ def next_e6(value: float) -> float:
 
 def choose(needs_negative_off_voltage: bool, longest_on_time: float, f_sw: float, capacitance_for_longest_on_time: float) -> dict:
     reasons, bootstrap = [], True
+    if not math.isfinite(longest_on_time):
+        return {"solution": "isolated supply and isolated driver",
+                "reasons": ["the upper switch can stay on without limit, so a bootstrap capacitor is never recharged"]}
     if needs_negative_off_voltage:
         bootstrap = False
         reasons.append("the gate needs a negative off-state voltage, which one bootstrap capacitor does not give")
@@ -83,7 +86,9 @@ def analyse(f_sw: float = dev.F_SW, droop: float = 0.5, clamp_time: float = 1.0 
     device = dev.MOSFET
     f_sw, droop, clamp_time = dev.positive("f_sw", f_sw), dev.positive("droop", droop), dev.positive("clamp_time", clamp_time)
     quiescent = dev.non_negative("quiescent", quiescent)
-    model_slope = dev.simulate("on").metrics["dv_dt"]
+    edges = [dev.design_event(kind, t_j=t_j) for kind in ("on", "off") for t_j in (25.0, dev.T_HOT)]
+    average_slope = max(e.metrics["dv_dt"] for e in edges)
+    model_slope = max(dev.steepest_slope(e) for e in edges)
     dv_dt = model_slope if dv_dt is None else dev.positive("dv_dt", dv_dt)
     v_boot = V_SUPPLY - V_BOOT_DIODE
     if v_boot - droop <= V_UVLO:
@@ -103,6 +108,9 @@ def analyse(f_sw: float = dev.F_SW, droop: float = 0.5, clamp_time: float = 1.0 
             raise ValueError("internal check failed: bootstrap capacitance does not match its charge")
     c_chosen = next_e6(2.0 * c_pwm)
     recharge = 3.0 * R_BOOT * c_chosen
+    if recharge >= period:
+        raise ValueError(f"recharging {c_chosen * 1e6:.2f} uF through {R_BOOT:.0f} Ohm takes {recharge * 1e6:.1f} us, longer than the switching "
+                         f"period of {period * 1e6:.1f} us: allow more droop or use an isolated supply")
     c_chosen_clamp = next_e6(2.0 * c_clamp)
     recharge_clamp = 3.0 * R_BOOT * c_chosen_clamp
 
@@ -115,10 +123,11 @@ def analyse(f_sw: float = dev.F_SW, droop: float = 0.5, clamp_time: float = 1.0 
         "validation_status": "analytical-example",
         "inputs": {"switching_frequency": dev.q(f_sw, "Hz"), "allowed_droop": dev.q(droop, "V"),
                    "longest_on_time_without_recharge": dev.q(clamp_time, "s"), "driver_quiescent_current": dev.q(quiescent, "A"),
-                   "switch_node_dv_dt": dev.q(dv_dt, "V/s")},
-        "switch_node": {"swing": dev.q(dev.V_DC, "V"), "dv_dt": dev.q(dv_dt, "V/s"),
-                        "dv_dt_from_circuit_model": dev.q(model_slope, "V/s"),
-                        "transition_time": dev.q(dev.V_DC / dv_dt, "s")},
+                   "switch_node_steepest_dv_dt": dev.q(dv_dt, "V/s")},
+        "switch_node": {"swing": dev.q(dev.V_DC, "V"), "steepest_dv_dt": dev.q(dv_dt, "V/s"),
+                        "steepest_dv_dt_from_circuit_model": dev.q(model_slope, "V/s"),
+                        "average_dv_dt_10_90_from_circuit_model": dev.q(average_slope, "V/s"),
+                        "gate_resistance_on": dev.q(dev.R_G_ON_EXT, "Ohm"), "gate_resistance_off": dev.q(dev.R_G_OFF_EXT, "Ohm")},
         "bootstrap": {
             "supply_voltage": dev.q(V_SUPPLY, "V"), "bootstrap_voltage": dev.q(v_boot, "V"),
             "lowest_voltage_with_droop": dev.q(v_boot - droop, "V"), "under_voltage_lockout": dev.q(V_UVLO, "V"),
@@ -152,6 +161,7 @@ def analyse(f_sw: float = dev.F_SW, droop: float = 0.5, clamp_time: float = 1.0 
             "this_design": choose(True, clamp_time, f_sw, c_clamp),
             "this_design_if_unipolar_and_without_clamp": choose(False, period, f_sw, c_pwm),
             "this_design_if_unipolar_with_clamp": choose(False, clamp_time, f_sw, c_clamp),
+            "a_leg_that_can_stay_on_indefinitely": choose(False, math.inf, f_sw, math.inf),
         },
         "assumptions": [dev.DEVICE_NOTE,
                         "Driver supply, diode drop, series resistance, lockout threshold, quiescent currents and barrier capacitances are assumed values of usual size.",

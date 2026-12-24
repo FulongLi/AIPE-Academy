@@ -14,7 +14,7 @@ Every converter is drawn with switches, and every switch has to be built from re
 
 ![Five small current-voltage planes: a diode, a transistor, a transistor with anti-parallel diode, a reverse-blocking switch and a bidirectional switch, each marked with the current directions it carries and the voltage polarities it blocks](../../../assets/power-electronics/devices-and-gate-driving/d1-arrangements.svg)
 
-*Figure 1. Five arrangements of devices. Blue: current carried while on. Orange: voltage blocked while off.*
+*Figure 1. Five arrangements of devices. Blue: current carried while on. Orange: voltage blocked while off. Directions are those of a transistor in the same position.*
 
 ## Two states and nothing in between
 
@@ -24,7 +24,7 @@ Every converter is drawn with switches, and every switch has to be built from re
 
 An ideal switch is either on, with current and no voltage, or off, with voltage and no current. In both states the power $$p = v\,i$$ is zero. That is why a converter built from switches can be efficient at all.
 
-A real device comes close. The example of this module is one switch position of a 10 kW three-phase inverter: an 800 V DC link, a phase current of 22.7 A peak, 10 kHz.
+A real device comes close. The example of this module is one switch position of a 10 kW three-phase inverter: an 800 V DC link, a phase current of 22.7 A peak, a switching frequency of 10 kHz.
 
 When on, its switch carries 22.7 A at 0.9 V: 21 W. Carrying the same current at the full 800 V would be 18 kW. The device passes through that region only for some tens of nanoseconds in each switching event, which is the subject of lesson 3.
 
@@ -38,7 +38,7 @@ Look at a position in its two states. While on it carries the current the circui
 
 Each combination of a current direction and a voltage polarity is one quadrant of Figure 2. The switch of a buck converter needs one quadrant, and so does its freewheeling position, which needs no gate either: a diode.
 
-Each position of an inverter leg carries the phase current in both directions but always blocks the same polarity. That takes two quadrants: a transistor with an anti-parallel diode, which is what a MOSFET with its body diode already is.
+Each position of an inverter leg carries the phase current in both directions but always blocks the same polarity. That takes two quadrants: a transistor with a diode across it that conducts the other way, an anti-parallel diode. A MOSFET contains one in its structure, the body diode.
 
 ## A resistance or a knee
 
@@ -78,7 +78,7 @@ A common practice is to keep the peak below about 80 % of the rating. For an 800
 
 Silicon MOSFETs serve low voltages at high frequency, and their resistance grows steeply with rated voltage. Silicon IGBTs carry high current at high voltage but switch slowly. Silicon-carbide MOSFETs bring MOSFET behaviour to the voltages of IGBTs, and gallium-nitride transistors push the frequency up at 650 V and below.
 
-An 800 V, 10 kHz inverter lies where IGBTs and silicon-carbide MOSFETs overlap. The choice between them is made on losses and cost, not on feasibility.
+The example inverter, with 1200 V devices at 10 kHz, lies where IGBTs and silicon-carbide MOSFETs overlap. The choice between them is made on losses and cost, not on feasibility.
 
 ## Worked example
 
@@ -88,7 +88,7 @@ One position of the 10 kW inverter: peak phase current $$\hat I$$ = 22.68 A, DC 
 2. Voltage: 800 V of 1200 V is 67 %. The turn-off peak of 855 V found in lesson 3 stays below 80 %, which is 960 V.
 3. Drop at the current peak: MOSFET 0.91 V cold and 1.27 V hot; IGBT 1.68 V.
 4. Crossover: 1.0/(0.040 − 0.030) = 100.0 A cold and 1.0/(0.056 − 0.030) = 38.5 A hot. The inverter stays below both.
-5. Average conduction loss, with the position carrying 11.34 A RMS: the hot MOSFET 0.056 × 11.34² = 7.20 W; the IGBT 8.83 W and its diode 2.44 W, together 11.26 W.
+5. Average conduction loss. The position carries 11.34 A RMS; the MOSFET is gated on for both current directions and loses 0.056 × 11.34² = 7.20 W when hot. The IGBT carries 5.69 A average and 10.22 A RMS, its diode 1.53 A and 4.92 A, as the inverter module finds. With $$P = V_0 I_{avg} + r I_{rms}^2$$ that is 8.83 W and 2.44 W, together 11.26 W.
 
 These are model results for devices that describe no product, not measurements.
 
@@ -113,7 +113,7 @@ The script needs only Python. Predict first: at 60 A and 150 °C, which of the t
 <details><summary>Answers</summary>
 
 1. Two quadrants. A transistor in series with a diode, or a reverse-blocking device.
-2. In the buck converter the current through that position never reverses, and it conducts whenever the switch is off, so no gate is needed. In the inverter leg the current has both directions and the position must stay off against it for part of the time, so it must be controlled.
+2. In the buck converter the current through that position never reverses, and it conducts whenever the switch is off, so no gate is needed. In the inverter leg the current has both directions, so when the position conducts must be decided by a gate signal and not by the direction of the current.
 3. 0.9/(0.025 − 0.015) = 90 A.
 4. No. The peak of 660 V is above the rating itself; 80 % of 650 V is only 520 V. A higher voltage class is needed.
 5. The resistance halves to 28 mΩ when hot, which is below the 30 mΩ slope of the IGBT. The lines no longer cross: the paralleled MOSFETs drop less at every current.
@@ -122,7 +122,9 @@ The script needs only Python. Predict first: at 60 A and 150 °C, which of the t
 
 ## Where AIPE uses this
 
-No AIPE tool chooses a device class yet. [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) supplies the input to that choice: for every switch position, the voltage it blocks and the average, RMS and peak current it carries. On the AIPE website, [Static Electrical Characterisation](https://aipel.co.uk/resources/blog/static-electrical-characterisation/) describes how the on-state and blocking curves of a real device are measured.
+The [AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/tree/v3.6.0) screens devices for a switch position: from the electrical stress of the position and its device records it computes the loss, with the number of parallel devices as a search variable. This module does not use its records; it works with a representative device instead.
+
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) supplies the stress: for every switch position, the voltage it blocks and the average, RMS and peak current it carries. On the AIPE website, [Static Electrical Characterisation](https://aipel.co.uk/resources/blog/static-electrical-characterisation/) describes how the on-state and blocking curves of a real device are measured.
 
 ## Sources
 

@@ -18,7 +18,7 @@ A logic signal cannot switch a power device: the gate needs charge, delivered qu
 
 ## The gate is a capacitor
 
-![Gate-drive power against switching frequency on logarithmic axes: a straight line through 17 milliwatts at 10 kHz and 172 milliwatts at 100 kHz](../../../assets/power-electronics/devices-and-gate-driving/d4-drive-power.svg)
+![Gate-drive power against switching frequency on logarithmic axes: a straight line through 17 milliwatts at 10 kHz and 171 milliwatts at 100 kHz](../../../assets/power-electronics/devices-and-gate-driving/d4-drive-power.svg)
 
 *Figure 2. Drive power of the representative MOSFET against switching frequency.*
 
@@ -48,13 +48,13 @@ The average supply current is tiny, $$Q_G f_{sw}$$, so the peaks come from a cap
 
 ![Voltage slope against external gate resistance for turn-on and turn-off, falling from about 60 volts per nanosecond at 2 ohms to about 8 at 47 ohms, with the wanted 20 volts per nanosecond marked](../../../assets/power-electronics/devices-and-gate-driving/d4-slope-vs-rg.svg)
 
-*Figure 4. Slope of the drain voltage against external gate resistance.*
+*Figure 4. Slope of the drain voltage (10 % to 90 %) against external gate resistance.*
 
-Lesson 3 showed that the drain voltage moves while the gate sits on its plateau, at the rate at which the gate current charges $$C_{GD}$$. More gate resistance means less plateau current and a slower edge.
+The lesson on [switching behaviour](../devices-and-components/conduction-and-switching-behaviour.md) showed that the drain voltage moves while the gate sits on its plateau, the Miller plateau, at the rate at which the gate current charges $$C_{GD}$$. More gate resistance means less plateau current and a slower edge.
 
 The wanted slope $$\mathrm{d}v/\mathrm{d}t$$ is a design input. It is limited by the insulation of a motor winding, by interference, and by what the isolation of the gate driver itself tolerates, which is the subject of the next lesson.
 
-A first value follows from $$t_{fv} \approx Q_{GD}/I_G$$. The final value is found on the circuit, or here on the circuit model.
+A first value follows from $$t_{fv} \approx Q_{GD}/I_G$$. The final value is found on the circuit, or here on the circuit model, and it holds for one current and one temperature only.
 
 ## Speed against loss
 
@@ -62,9 +62,9 @@ A first value follows from $$t_{fv} \approx Q_{GD}/I_G$$. The final value is fou
 
 *Figure 5. Switching energy against external gate resistance.*
 
-The same resistor sets the switching loss. A slower edge keeps voltage and current together for longer, and the energy of each event grows nearly in proportion.
+The same resistor sets the switching loss. A slower edge keeps voltage and current together for longer. The overlap part of the turn-on energy grows in proportion to the gate resistance; the turn-off energy starts near zero and grows faster.
 
-Choosing the gate resistance is therefore a trade: a slope the system tolerates, at the lowest loss that allows. The capacitive part $$Q_{oss}V_{dc}$$ of lesson 3 stays whatever is chosen.
+Choosing the gate resistance is therefore a trade: a slope the system tolerates, at the lowest loss that allows. The capacitive part $$Q_{oss}V_{dc}$$ stays whatever is chosen.
 
 ## Overshoot and two resistors
 
@@ -72,20 +72,21 @@ Choosing the gate resistance is therefore a trade: a slope the system tolerates,
 
 *Figure 6. Turn-off with 5 Ω and with the resistance sized for 20 V/ns.*
 
-At turn-off the current leaves the loop inductance $$L_\sigma$$ of the commutation path, which adds $$L_\sigma\,\mathrm{d}i/\mathrm{d}t$$ to the drain voltage. The peak must stay below the limit of lesson 1. A short loop does more for this than a large resistor.
+At turn-off the current leaves the loop inductance $$L_\sigma$$ of the commutation path, which adds $$L_\sigma\,\mathrm{d}i/\mathrm{d}t$$ to the drain voltage. The peak must stay below the voltage limit of the device. A short loop does more for this than a large resistor.
 
-Turn-on and turn-off rarely want the same resistance. Two resistors with a diode each, as in Figure 1, set them independently. Lesson 6 adds a second reason for a small turn-off resistance.
+Turn-on and turn-off rarely want the same resistance. Two resistors with a diode each, as in Figure 1, set them independently. The last lesson of this module finds that the switch that is off wants a small resistance at its gate, which conflicts with a slope limit and is solved there by a clamp.
 
 ## Worked example
 
 The representative MOSFET in the 10 kW inverter, driven between −4 V and 18 V, at 800 V and 22.68 A. Its figures are **assumed**, and so is the wanted slope of 20 V/ns.
 
 1. Drive power: 77.7 nC × 22 V = 1.71 μJ per period, times 10.05 kHz: 17.2 mW. The average supply current is 0.78 mA.
-2. Peak current with 10 Ω external and 2 Ω internal: 22/12 = 1.83 A. At the plateau it is 0.82 A at turn-on and 1.01 A at turn-off.
-3. With 10 Ω the circuit model gives 29.1 V/ns at turn-on and 30.4 V/ns at turn-off: too fast.
-4. For 20 V/ns the model needs 17.3 Ω at turn-on and 17.7 Ω at turn-off.
-5. Cost: the energy per period at the peak current rises from 0.570 mJ to 0.877 mJ, a factor of 1.54. At that current this is 8.82 W instead of 5.73 W.
-6. Overshoot with the sized resistor: the peak is 842 V, which leaves 118 V to the 960 V limit.
+2. Peak current with 10 Ω external and 2 Ω internal: 22/12 = 1.83 A. At a plateau of 8.12 V the estimate is 0.82 A at turn-on and 1.01 A at turn-off.
+3. With 10 Ω the circuit model gives 29.1 V/ns at turn-on and 30.4 V/ns at turn-off: too fast. Its gate current while the voltage falls is 0.74 A, less than estimated, because the channel also carries the charging current of the other output capacitance and the plateau lies higher.
+4. First value for 20 V/ns: 800 V in 40 ns needs 29.8 nC/40 ns = 0.74 A, so (18 − 8.12)/0.74 = 13.3 Ω in total, 11.3 Ω external.
+5. The circuit model needs more: 17.3 Ω at turn-on and 17.7 Ω at turn-off. At a tenth of the current the turn-on edge is steeper, 25.6 V/ns, and at 150 °C it is 21.6 V/ns.
+6. Cost: the energy per period at the peak load current rises from 0.570 mJ to 0.878 mJ, a factor of 1.54. Averaged over the sinusoidal current, the switching loss of one position rises from 1.92 W to 2.85 W.
+7. Overshoot with the sized resistor: the peak is 842 V, which leaves 118 V to the 960 V limit.
 
 Model results for a device that describes no product, not measurements. The model has no common-source inductance, which in practice slows the edges further.
 
@@ -97,7 +98,7 @@ python labs/power-electronics/gate_drive_sizing.py --dv-dt 10e9
 python labs/power-electronics/gate_drive_sizing.py --f-sw 50000
 ```
 
-The script needs only Python and confirms each sized resistance by running the circuit model with it. Predict first: at 50 kHz, which results change and which stay?
+The script needs only Python and confirms each sized resistance by running the circuit model with it. It takes a few seconds. Predict first: at 50 kHz, which results change and which stay?
 
 ## Check yourself
 

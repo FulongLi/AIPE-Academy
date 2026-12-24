@@ -111,8 +111,9 @@ class Mosfet:
         return 0.5 * self.k * over * over if over > 0.0 else 0.0
 
     def channel(self, v_gs: float, v_ds: float, t_j: float = 25.0) -> float:
-        """Channel current: the smaller of the gate-set current and the on-resistance line."""
-        return min(self.saturation_current(v_gs, t_j), v_ds / self.r_on(t_j))
+        """Channel current: the smaller of the gate-set current and the on-resistance line, in either direction."""
+        limit = self.saturation_current(v_gs, t_j)
+        return max(-limit, min(limit, v_ds / self.r_on(t_j)))
 
     def plateau(self, current: float, t_j: float = 25.0) -> float:
         """Gate voltage at which the channel just carries the given current."""
@@ -182,7 +183,10 @@ F_SW = INVERTER.f_sw                    # 10.05 kHz
 T_HOT = 150.0                           # degC, junction temperature used for "hot" figures
 L_LOOP = 20e-9                          # H, commutation loop inductance, assumed
 R_LOOP = 0.1                            # Ohm, loop resistance, assumed
-R_G_EXT = 10.0                          # Ohm, external gate resistance of the reference design
+R_G_EXT = 10.0                          # Ohm, external gate resistance of the first attempt (lessons 3 and 4)
+# The design the later labs build on: gate resistances sized in gate_drive_sizing.py for 20 V/ns, rounded.
+R_G_ON_EXT = 17.3                       # Ohm, turn-on
+R_G_OFF_EXT = 17.7                      # Ohm, turn-off
 
 
 # ----------------------------------------------------------------------------- gate charge
@@ -307,7 +311,7 @@ def simulate(kind: str, device: Mosfet = MOSFET, v_dc: float = V_DC, current: fl
         return ((i_g * d + c_gd * node) / det, (a * node + c_gd * i_g) / det, d_is, d_top)
 
     if kind == "on":
-        state = (off, v_dc, -current, 0.0)
+        state = (off, v_dc + r_loop * current, -current, 0.0)   # the diode carries the load current through the loop
     else:
         v_on_state = current * r_on
         state = (on, v_on_state, 0.0, v_dc - v_on_state)
@@ -365,6 +369,38 @@ def simulate(kind: str, device: Mosfet = MOSFET, v_dc: float = V_DC, current: fl
     if abs(balance) > 0.01 * max(e_channel, 1e-9) + 1e-9:
         raise ValueError(f"internal check failed: energy balance of the {kind} event is off by {balance:.3e} J")
     return Event(kind, time, v_gs_t, v_ds_t, i_d_t, tuple(i_ch_t), tuple(i_g_t), tuple(v_top_t), metrics)
+
+
+def design_event(kind: str, current: float = I_LOAD, t_j: float = 25.0) -> Event:
+    """A turn-on or turn-off with the sized gate resistances of the design."""
+    return simulate(kind, MOSFET, V_DC, current, R_G_ON_EXT if kind == "on" else R_G_OFF_EXT, t_j)
+
+
+def steepest_slope(event: Event) -> float:
+    """Largest rate of change of the drain voltage during an event, in V/s (a 10 to 90 % slope is an average)."""
+    best = 0.0
+    for k in range(1, len(event.time)):
+        best = max(best, abs(event.v_ds[k] - event.v_ds[k - 1]) / (event.time[k] - event.time[k - 1]))
+    return best
+
+
+def average_switching_energy(r_on_ext: float = R_G_EXT, r_off_ext: float = R_G_EXT, t_j: float = 25.0, intervals: int = 4) -> dict:
+    """Switching energy of one position averaged over the sinusoidal phase current of the inverter.
+
+    A position switches hard only while its own switch carries the current, half of the fundamental
+    period; Simpson's rule over a quarter period with the given number of intervals.
+    """
+    energies = []
+    for k in range(intervals + 1):
+        current = max(I_LOAD * math.sin(0.5 * math.pi * k / intervals), 1e-3 * I_LOAD)
+        on = simulate("on", MOSFET, V_DC, current, r_on_ext, t_j).metrics["e_channel"]
+        off = simulate("off", MOSFET, V_DC, current, r_off_ext, t_j).metrics["e_channel"]
+        energies.append(on + off)
+    h = 0.5 * math.pi / intervals
+    weights = [1 if k in (0, intervals) else (4 if k % 2 else 2) for k in range(intervals + 1)]
+    quarter = h / 3.0 * sum(w * e for w, e in zip(weights, energies))
+    mean = 2.0 * quarter / (2.0 * math.pi)
+    return {"at_peak_current": energies[-1], "near_zero_current": energies[0], "mean": mean, "loss": mean * F_SW}
 
 
 def switching_summary(device: Mosfet = MOSFET, v_dc: float = V_DC, current: float = I_LOAD, r_g_ext: float = R_G_EXT,

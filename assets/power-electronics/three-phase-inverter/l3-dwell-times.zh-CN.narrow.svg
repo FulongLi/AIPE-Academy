@@ -1,49 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 349.82" width="340" height="270.31" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 376.04" width="290" height="247.85" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">载波比较得到的正是空间矢量序列</title>
 <desc id="figure-desc">三条恒定的调制波在不同时刻与三角载波相交，三个桥臂依次动作。得到的状态序列为 000、100、110、111、110、100、000：即参考矢量相邻的两个有效矢量，零矢量时间在两个零状态之间平分。</desc>
-<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
-<text x="6" y="22.71" class="t">载波比较得到的正是空间矢量序列</text>
-<text x="6" y="43.35" class="s secf">M = 0.84、20° 处采用 min-max 注入的一个载波周期：三条调制</text>
-<text x="6" y="63.99" class="s secf">波、载波和得到的状态</text>
-<g transform="translate(0 76.81)">
-<line x1="46" y1="123.91" x2="386" y2="123.91" class="grid thin"/>
-<text x="38.24" y="128.9" class="s secf num" text-anchor="end">−1</text>
-<line x1="46" y1="16.09" x2="386" y2="16.09" class="grid thin"/>
-<text x="38.24" y="21.07" class="s secf num" text-anchor="end">+1</text>
-<line x1="46" y1="70" x2="386" y2="70" class="zero thin"/>
-<polyline points="46,16.09 216,123.91 386,16.09" class="s4"/>
-<polyline points="46,31.52 386,31.52" class="s1 thick"/>
-<circle cx="386" cy="31.52" r="5.18" class="s1f" style="stroke:#ffffff;stroke-width:2.59"/>
-<text x="396.35" y="36.5" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<polyline points="46,81.75 386,81.75" class="s2 thick"/>
-<circle cx="386" cy="81.75" r="5.18" class="s2f" style="stroke:#ffffff;stroke-width:2.59"/>
-<text x="396.35" y="86.73" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<polyline points="46,108.48 386,108.48" class="s3 thick"/>
-<circle cx="386" cy="108.48" r="5.18" class="s3f" style="stroke:#ffffff;stroke-width:2.59"/>
-<text x="396.35" y="113.46" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="46" y1="8" x2="46" y2="192" class="grid thin"/>
-<rect x="47" y="158" width="22.33" height="34" rx="4" class="neutral f"/>
-<line x1="70.33" y1="8" x2="70.33" y2="192" class="grid thin"/>
-<rect x="71.33" y="158" width="77.2" height="34" rx="4" class="accent f"/>
-<text x="109.93" y="179.98" class="s num" text-anchor="middle">100</text>
-<line x1="149.53" y1="8" x2="149.53" y2="192" class="grid thin"/>
-<rect x="150.53" y="158" width="40.14" height="34" rx="4" class="accent f"/>
-<text x="170.6" y="179.98" class="s num" text-anchor="middle">110</text>
-<line x1="191.67" y1="8" x2="191.67" y2="192" class="grid thin"/>
-<rect x="192.67" y="158" width="46.66" height="34" rx="4" class="neutral f"/>
-<text x="216" y="179.98" class="s num" text-anchor="middle">111</text>
-<line x1="240.33" y1="8" x2="240.33" y2="192" class="grid thin"/>
-<rect x="241.33" y="158" width="40.14" height="34" rx="4" class="accent f"/>
-<text x="261.4" y="179.98" class="s num" text-anchor="middle">110</text>
-<line x1="282.47" y1="8" x2="282.47" y2="192" class="grid thin"/>
-<rect x="283.47" y="158" width="77.2" height="34" rx="4" class="accent f"/>
-<text x="322.07" y="179.98" class="s num" text-anchor="middle">100</text>
-<line x1="361.67" y1="8" x2="361.67" y2="192" class="grid thin"/>
-<rect x="362.67" y="158" width="22.33" height="34" rx="4" class="neutral f"/>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">载波比较得到的正是空间矢量序列</text>
+<text x="6" y="49.84" class="s secf">M = 0.84、20° 处采用 min-max 注入的一个载波周期</text>
+<text x="6" y="74.04" class="s secf">：三条调制波、载波和得到的状态</text>
+<g transform="translate(0 89.06)">
+<line x1="58" y1="123.91" x2="386" y2="123.91" class="grid thin"/>
+<text x="48.9" y="129.75" class="s secf num" text-anchor="end">−1</text>
+<line x1="58" y1="16.09" x2="386" y2="16.09" class="grid thin"/>
+<text x="48.9" y="21.93" class="s secf num" text-anchor="end">+1</text>
+<line x1="58" y1="70" x2="386" y2="70" class="zero thin"/>
+<polyline points="58,16.09 222,123.91 386,16.09" class="s4"/>
+<polyline points="58,31.52 386,31.52" class="s1 thick"/>
+<circle cx="386" cy="31.52" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="398.14" y="37.36" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="58,81.75 386,81.75" class="s2 thick"/>
+<circle cx="386" cy="81.75" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="398.14" y="87.59" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="58,108.48 386,108.48" class="s3 thick"/>
+<circle cx="386" cy="108.48" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="398.14" y="114.32" class="s" text-anchor="start"><tspan font-style="italic">m</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="58" y1="8" x2="58" y2="192" class="grid thin"/>
+<rect x="59" y="158" width="21.47" height="34" rx="4" class="neutral f"/>
+<line x1="81.47" y1="8" x2="81.47" y2="192" class="grid thin"/>
+<rect x="82.47" y="158" width="74.4" height="34" rx="4" class="accent f"/>
+<text x="119.67" y="180.84" class="s num" text-anchor="middle">100</text>
+<line x1="157.87" y1="8" x2="157.87" y2="192" class="grid thin"/>
+<rect x="158.87" y="158" width="38.65" height="34" rx="4" class="accent f"/>
+<text x="178.2" y="180.84" class="s num" text-anchor="middle">110</text>
+<line x1="198.53" y1="8" x2="198.53" y2="192" class="grid thin"/>
+<rect x="199.53" y="158" width="44.95" height="34" rx="4" class="neutral f"/>
+<text x="222" y="180.84" class="s num" text-anchor="middle">111</text>
+<line x1="245.47" y1="8" x2="245.47" y2="192" class="grid thin"/>
+<rect x="246.47" y="158" width="38.65" height="34" rx="4" class="accent f"/>
+<text x="265.8" y="180.84" class="s num" text-anchor="middle">110</text>
+<line x1="286.13" y1="8" x2="286.13" y2="192" class="grid thin"/>
+<rect x="287.13" y="158" width="74.4" height="34" rx="4" class="accent f"/>
+<text x="324.33" y="180.84" class="s num" text-anchor="middle">100</text>
+<line x1="362.53" y1="8" x2="362.53" y2="192" class="grid thin"/>
+<rect x="363.53" y="158" width="21.47" height="34" rx="4" class="neutral f"/>
 </g>
-<g transform="translate(0 276.57)">
-<text x="6" y="20.64" class="s secf">状态依次为 000、100、110、111、110、100、000。占周期的比</text>
-<text x="6" y="41.28" class="s secf">例：100 为 0.466，110 为 0.248，两个零状态合计 0.286；空</text>
-<text x="6" y="61.92" class="s secf">间矢量公式给出同样的数值。</text>
+<g transform="translate(0 290.17)">
+<text x="6" y="24.2" class="s secf">状态依次为 000、100、110、111、110、100、000。占</text>
+<text x="6" y="48.4" class="s secf">周期的比例：100 为 0.466，110 为 0.248，两个零状</text>
+<text x="6" y="72.6" class="s secf">态合计 0.286；空间矢量公式给出同样的数值。</text>
 </g>
 </svg>

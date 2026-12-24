@@ -72,22 +72,16 @@ def event_block(metrics: dict) -> dict:
 
 def inverter_average(v_dc: float, r_g: float, t_j: float, l_loop: float) -> dict:
     """Average switching loss of one position: hard-switched while its switch carries the current, half of the period."""
-    peak, energies = dev.I_LOAD, []
-    for k in range(AVERAGE_NODES + 1):
-        current = max(peak * math.sin(0.5 * math.pi * k / AVERAGE_NODES), 1e-3 * peak)
-        summary = dev.switching_summary(dev.MOSFET, v_dc, current, r_g, t_j, l_loop)
-        energies.append(summary["e_total"])
-    h = 0.5 * math.pi / AVERAGE_NODES
-    weights = [1 if k in (0, AVERAGE_NODES) else (4 if k % 2 else 2) for k in range(AVERAGE_NODES + 1)]
-    quarter = h / 3.0 * sum(w * e for w, e in zip(weights, energies))   # integral over 0..pi/2
-    mean_energy = 2.0 * quarter / (2.0 * math.pi)                        # 0..pi is twice that; the other half period is soft
-    igbt_on, igbt_off = dev.IGBT.switching_energy(v_dc, peak)
+    if v_dc != dev.V_DC or l_loop != dev.L_LOOP:
+        raise ValueError("the average over the inverter current is defined for the 800 V DC link and the default loop inductance; use --no-average")
+    average = dev.average_switching_energy(r_g, r_g, t_j, AVERAGE_NODES)
+    igbt_on, igbt_off = dev.IGBT.switching_energy(v_dc, dev.I_LOAD)
     return {
         "switching_frequency": dev.q(dev.F_SW, "Hz"),
-        "energy_per_period_at_peak_current": dev.q(energies[-1], "J"),
-        "energy_per_period_near_zero_current": dev.q(energies[0], "J"),
-        "mean_energy_per_switching_period": dev.q(mean_energy, "J"),
-        "mosfet_switching_loss": dev.q(mean_energy * dev.F_SW, "W"),
+        "energy_per_period_at_peak_current": dev.q(average["at_peak_current"], "J"),
+        "energy_per_period_near_zero_current": dev.q(average["near_zero_current"], "J"),
+        "mean_energy_per_switching_period": dev.q(average["mean"], "J"),
+        "mosfet_switching_loss": dev.q(average["loss"], "W"),
         # Energy in proportion to current averages to 1/pi of its value at the peak.
         "igbt_switching_loss": dev.q((igbt_on + igbt_off) / math.pi * dev.F_SW, "W"),
     }
@@ -121,6 +115,7 @@ def analyse(v_dc: float = dev.V_DC, current: float = dev.I_LOAD, r_g: float = de
     if abs(quiet - q_oss * v_dc) > 0.02 * q_oss * v_dc:
         raise ValueError("internal check failed: turn-on loss at zero current differs from Q_oss V_dc")
     e_on, e_off = on.metrics["e_channel"], off.metrics["e_channel"]
+    reach = next(k for k, i in enumerate(on.i_drain) if i >= current)
     igbt_on, igbt_off = dev.IGBT.switching_energy(v_dc, current)
     result = {
         "model": MODEL,
@@ -135,6 +130,8 @@ def analyse(v_dc: float = dev.V_DC, current: float = dev.I_LOAD, r_g: float = de
             "gate_resistance_total": dev.q(estimate["gate_resistance_total"], "Ohm"),
             "gate_current_at_plateau_on": dev.q(estimate["gate_current_on"], "A"),
             "gate_current_at_plateau_off": dev.q(estimate["gate_current_off"], "A"),
+            "gate_time_constant": dev.q(estimate["gate_resistance_total"] * device.c_iss(v_dc), "s"),
+            "input_capacitance": dev.q(device.c_iss(v_dc), "F"),
             "turn_on": {"delay": dev.q(estimate["t_delay_on"], "s"), "current_rise": dev.q(estimate["t_current_rise"], "s"),
                         "voltage_fall": dev.q(estimate["t_voltage_fall"], "s"), "dv_dt": dev.q(estimate["dv_dt_on"], "V/s"),
                         "overlap_energy": dev.q(estimate["e_on_overlap"], "J"),
@@ -144,6 +141,8 @@ def analyse(v_dc: float = dev.V_DC, current: float = dev.I_LOAD, r_g: float = de
                          "overlap_energy": dev.q(estimate["e_off_overlap"], "J")},
         },
         "circuit_model": {"turn_on": event_block(on.metrics), "turn_off": event_block(off.metrics),
+                          "turn_on_drain_voltage_when_current_reaches_load": dev.q(on.v_ds[reach], "V"),
+                          "turn_on_current_above_load_at_peak": dev.q(on.metrics["i_drain_peak"] - current, "A"),
                           "energy_per_switching_period": dev.q(e_on + e_off, "J"),
                           "loss_at_this_current": dev.q((e_on + e_off) * dev.F_SW, "W")},
         "comparison": {

@@ -277,7 +277,7 @@ class SwitchingLabTests(unittest.TestCase):
         self.assertNotIn("inverter_average", result)
         traces = result["traces"]["turn_on"]
         self.assertEqual(len(traces["time"]["value"]), len(traces["v_ds"]["value"]))
-        self.assertAlmostEqual(traces["v_ds"]["value"][0], 800.0)
+        self.assertAlmostEqual(traces["v_ds"]["value"][0], 800.0 + dev.R_LOOP * dev.I_LOAD)   # the diode current flows through the loop
         self.assertAlmostEqual(traces["i_drain"]["value"][0], 0.0, places=6)
         failed = run_cli("device_switching.py", "--current", "500")
         self.assertEqual(failed.returncode, 2)
@@ -313,6 +313,14 @@ class SizingLabTests(unittest.TestCase):
         self.assertAlmostEqual(sizing["dv_dt_off"]["value"] / 20e9, 1.0, delta=0.002)
         self.assertAlmostEqual(sizing["energy_ratio_to_reference"]["value"], 1.54, delta=0.01)
         self.assertGreater(result["overshoot"]["margin_to_design_limit"]["value"], 0.0)
+        first = sizing["first_value_from_gate_charge"]
+        self.assertAlmostEqual(first["total_gate_resistance"]["value"], (18.0 - M.plateau(dev.I_LOAD)) / (dev.gate_charge()["q_gd"] / 40e-9))
+        self.assertLess(first["total_gate_resistance"]["value"], sizing["turn_on_resistance"]["value"] + M.r_g_int)
+        self.assertGreater(sizing["turn_on_dv_dt_at_a_tenth_of_the_current"]["value"], sizing["dv_dt_on"]["value"])
+        self.assertAlmostEqual(sizing["average_switching_loss_of_a_position_reference"]["value"], 1.92, delta=0.01)
+        self.assertAlmostEqual(sizing["average_switching_loss_of_a_position"]["value"], 2.85, delta=0.01)
+        self.assertLess(result["peak_current"]["gate_current_while_voltage_falls_from_model"]["value"],
+                        result["peak_current"]["gate_current_at_plateau_on"]["value"])
 
     def test_sweep_is_monotonic(self):
         sweep = self.result["sweep"]
@@ -352,7 +360,11 @@ class HighSideLabTests(unittest.TestCase):
         self.assertAlmostEqual(boot["ordinary_pwm"]["largest_duty_cycle_of_upper_switch"]["value"], 0.897, places=3)
         isolated = result["isolated"]
         self.assertAlmostEqual(isolated["supply_power"]["value"], 0.127, places=3)
-        self.assertAlmostEqual(isolated["common_mode_current_supply"]["value"], 0.29, places=2)
+        self.assertAlmostEqual(isolated["common_mode_current_supply"]["value"], 0.40, places=2)
+        node = result["switch_node"]
+        self.assertGreater(node["steepest_dv_dt"]["value"], 1.5 * node["average_dv_dt_10_90_from_circuit_model"]["value"])
+        self.assertAlmostEqual(node["average_dv_dt_10_90_from_circuit_model"]["value"] / 20e9, 1.0, delta=0.1)
+        self.assertEqual(result["choice"]["a_leg_that_can_stay_on_indefinitely"]["solution"], "isolated supply and isolated driver")
         self.assertEqual(result["choice"]["this_design"]["solution"], "isolated supply and isolated driver")
         self.assertEqual(result["choice"]["this_design_if_unipolar_and_without_clamp"]["solution"], "bootstrap")
 
@@ -375,8 +387,10 @@ class HighSideLabTests(unittest.TestCase):
     def test_invalid_input_and_cli(self):
         with self.assertRaisesRegex(ValueError, "under-voltage lockout"):
             high_side_lab.analyse(droop=5.0)
-        done = run_cli("gate_drive_high_side.py", "--f-sw", "100000", "--droop", "0.3")
+        done = run_cli("gate_drive_high_side.py", "--f-sw", "50000")
         self.assertEqual(done.returncode, 0, done.stderr)
+        with self.assertRaisesRegex(ValueError, "longer than the switching period"):
+            high_side_lab.analyse(f_sw=100e3, droop=0.3)
         self.assertEqual(run_cli("gate_drive_high_side.py", "--droop", "-1").returncode, 2)
 
 
@@ -388,47 +402,73 @@ class DeadTimeLabTests(unittest.TestCase):
     def test_default_values(self):
         result = self.result
         self.assertTrue(no_nan(result))
-        self.assertAlmostEqual(result["timing"]["smallest_safe_dead_time"]["value"] * 1e9, 83.4, delta=0.3)
+        self.assertAlmostEqual(result["timing"]["smallest_safe_dead_time"]["value"] * 1e9, 119.8, delta=0.3)
+        self.assertAlmostEqual(result["timing"]["chosen_dead_time"]["value"], 150e-9)
         cost, long = result["cost"]["chosen"], result["cost"]["two_microseconds"]
-        self.assertAlmostEqual(cost["average_voltage_error_per_period"]["value"], 0.804)
+        self.assertAlmostEqual(cost["average_voltage_error_per_period"]["value"], 1.206)
         self.assertAlmostEqual(long["fundamental_error_over_bridge_voltage"]["value"], 0.0612, places=4)
         self.assertAlmostEqual(long["fifth_harmonic_current_peak"]["value"], 1.043, places=3)
-        self.assertAlmostEqual(long["average_voltage_error_per_period"]["value"] / cost["average_voltage_error_per_period"]["value"], 20.0)
+        self.assertAlmostEqual(long["average_voltage_error_per_period"]["value"] / cost["average_voltage_error_per_period"]["value"], 2e-6 / 150e-9)
         short = result["short_circuit"]
         self.assertAlmostEqual(short["short_circuit_current_25C"]["value"], 184.8, places=1)
-        self.assertTrue(short["normal_turn_off"]["exceeds_blocking_voltage"])
-        self.assertAlmostEqual(short["soft_turn_off"]["total_gate_resistance"]["value"], 34.9, places=1)
+        self.assertAlmostEqual(short["short_circuit_current_hot"]["value"], 203.5, places=1)
+        self.assertTrue(short["normal_turn_off"]["exceeds_design_limit"])
+        self.assertFalse(short["normal_turn_off"]["exceeds_blocking_voltage"])
+        self.assertAlmostEqual(short["soft_turn_off"]["total_gate_resistance"]["value"], 36.6, places=1)
         self.assertLess(short["share_of_withstand_time"]["value"], 0.25)
 
+    def test_the_timing_uses_the_sized_gate_resistances(self):
+        # Slower edges than with the first 10 Ohm: the outgoing channel conducts longer, so more dead time is needed.
+        first = dead_time_lab.channel_off_time(dev.simulate("off", t_j=dev.T_HOT), dev.I_LOAD)
+        sized = dead_time_lab.channel_off_time(dev.design_event("off", t_j=dev.T_HOT), dev.I_LOAD)
+        self.assertGreater(sized, 1.4 * first)
+        self.assertAlmostEqual(max(c["outgoing_channel_off_after"]["value"] for c in self.result["timing"]["cases"]), sized)
+
     def test_induced_gate_voltage_cases(self):
+        r_off = dev.R_G_OFF_EXT
         cases = {(c["off_resistance_external"]["value"], c["off_voltage"]["value"]): c for c in self.result["induced_gate_voltage"]}
-        self.assertFalse(cases[(10.0, -4.0)]["stays_off"])
-        self.assertTrue(cases[(2.2, -4.0)]["stays_off"])
+        self.assertFalse(cases[(r_off, -4.0)]["stays_off"])
+        self.assertFalse(cases[(r_off, 0.0)]["stays_off"])
         self.assertTrue(cases[(0.0, -4.0)]["stays_off"])
         self.assertFalse(cases[(0.0, 0.0)]["stays_off"])
-        self.assertAlmostEqual(cases[(10.0, -4.0)]["peak_gate_voltage"]["value"], 3.26, delta=0.02)
+        self.assertAlmostEqual(cases[(r_off, -4.0)]["peak_gate_voltage"]["value"], 3.27, delta=0.02)
+        self.assertGreater(cases[(r_off, 0.0)]["channel_current_at_the_peak"]["value"], dev.I_LOAD)
         # Less resistance and a lower off level both lower the peak.
-        self.assertLess(cases[(2.2, 0.0)]["peak_gate_voltage"]["value"], cases[(10.0, 0.0)]["peak_gate_voltage"]["value"])
-        self.assertLess(cases[(10.0, -4.0)]["peak_gate_voltage"]["value"], cases[(10.0, 0.0)]["peak_gate_voltage"]["value"])
+        self.assertLess(cases[(0.0, 0.0)]["peak_gate_voltage"]["value"], cases[(r_off, 0.0)]["peak_gate_voltage"]["value"])
+        self.assertLess(cases[(r_off, -4.0)]["peak_gate_voltage"]["value"], cases[(r_off, 0.0)]["peak_gate_voltage"]["value"])
+        # A second integration with a different method (explicit Euler, finer step) gives the same trace.
+        event = dev.design_event("on", dev.I_LOAD, dev.T_HOT)
+        r_g, v_gs, peak = r_off + M.r_g_int, -4.0, -4.0
+        for k in range(1, len(event.time)):
+            dt = event.time[k] - event.time[k - 1]
+            slope = (event.v_top[k] - event.v_top[k - 1]) / dt
+            for j in range(100):
+                v_ds = event.v_top[k - 1] + slope * (j + 0.5) * dt / 100
+                c_gd = M.c_gd(v_ds - v_gs)
+                v_gs += dt / 100 * ((-4.0 - v_gs) / r_g + c_gd * slope) / (M.c_gs + c_gd)
+                peak = max(peak, v_gs)
+        self.assertAlmostEqual(peak, cases[(r_off, -4.0)]["peak_gate_voltage"]["value"], delta=0.01)
 
     def test_soft_turn_off_keeps_the_voltage_at_the_limit(self):
         short = self.result["short_circuit"]["soft_turn_off"]
         self.assertAlmostEqual(800.0 + dev.L_LOOP * short["allowed_current_slope"]["value"], 960.0)
         r_total = short["total_gate_resistance"]["value"]
-        slope = M.k * (18.0 - 2.8) * 22.0 / (r_total * M.c_iss(800.0))
-        self.assertAlmostEqual(slope, short["allowed_current_slope"]["value"], delta=1.0)
+        slope = M.k * (18.0 - M.v_th(dev.T_HOT)) * 22.0 / (r_total * M.c_iss(800.0))
+        self.assertAlmostEqual(slope / short["allowed_current_slope"]["value"], 1.0, places=9)
 
     def test_unsafe_settings_are_refused_and_cli(self):
         with self.assertRaisesRegex(ValueError, "both channels of the leg would conduct together"):
-            dead_time_lab.analyse(dead_time=50e-9)
+            dead_time_lab.analyse(dead_time=100e-9)
         with self.assertRaisesRegex(ValueError, "every turn-on would be taken for a fault"):
             dead_time_lab.analyse(blanking=30e-9)
+        with self.assertRaisesRegex(ValueError, "would not survive a short circuit"):
+            dead_time_lab.analyse(blanking=2.9e-6)
         with self.assertRaisesRegex(ValueError, "tenth of the switching period"):
             dead_time_lab.analyse(dead_time=20e-6)
         done = run_cli("gate_drive_dead_time.py", "--dead-time", "2e-6")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertAlmostEqual(json.loads(done.stdout)["cost"]["chosen"]["average_voltage_error_per_period"]["value"], 16.08)
-        failed = run_cli("gate_drive_dead_time.py", "--dead-time", "10e-9")
+        failed = run_cli("gate_drive_dead_time.py", "--blanking", "3e-6")
         self.assertEqual(failed.returncode, 2)
         self.assertIn("error:", failed.stderr)
 

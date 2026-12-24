@@ -78,7 +78,7 @@ def quoted_numbers() -> dict[str, list[str]]:
     estimate, model, average, igbt = switching["estimate"], switching["circuit_model"], switching["inverter_average"], switching["igbt"]
     on, off = estimate["turn_on"], estimate["turn_off"]
     lesson_3 = [
-        f(v(switching["gate_charge"]["plateau_voltage"]), 2, "V"), f(v(estimate["gate_current_at_plateau_on"]), 2, "A"),
+        f(v(switching["gate_charge"]["plateau_voltage"]), 2, "V"),
         f(1e9 * v(on["delay"]), 1, "ns"), f(1e9 * v(on["current_rise"]), 1, "ns"), f(1e9 * v(on["voltage_fall"]), 1, "ns"),
         f(1e9 * (v(on["current_rise"]) + v(on["voltage_fall"])), 1, "ns"),
         f(1e9 * v(switching["gate_charge"]["q_gd"]), 1, "nC"), f(1e6 * v(on["overlap_energy"]), 1, "μJ"),
@@ -90,9 +90,13 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(average["mosfet_switching_loss"]), 2, "W"), f(1e3 * v(igbt["energy_per_switching_period"]), 2, "mJ"),
         f(v(igbt["ratio_to_mosfet"]), 1), f(v(average["igbt_switching_loss"]), 2, "W"),
         f(v(model["turn_on"]["dv_dt"]) / 1e9, 1, "V/ns"), f(v(model["turn_off"]["dv_dt"]) / 1e9, 1, "V/ns"),
+        f(v(estimate["gate_current_at_plateau_on"]), 3, "A"), f(1e9 * v(estimate["gate_time_constant"]), 1, "ns"),
+        f(1e9 * v(estimate["input_capacitance"]), 2, "nF"), f(v(model["turn_on_current_above_load_at_peak"]), 1, "A"),
+        f(1e9 * v(off["voltage_rise"]), 1, "ns"), f(1e9 * v(off["current_fall"]), 1, "ns"),
     ]
     sizing = sizing_lab.analyse()
     power, current, sized, overshoot = sizing["drive_power"], sizing["peak_current"], sizing["sizing"], sizing["overshoot"]
+    first = sized["first_value_from_gate_charge"]
     lesson_4 = [
         f(1e9 * v(power["gate_charge"]), 1, "nC"), f(1e6 * v(power["energy_per_period"]), 2, "μJ"), f(1e3 * v(power["power"]), 1, "mW"),
         f(1e3 * v(power["average_supply_current"]), 2, "mA"), f(v(current["peak_gate_current"]), 2, "A"),
@@ -100,14 +104,21 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(model["turn_on"]["dv_dt"]) / 1e9, 1, "V/ns"), f(v(model["turn_off"]["dv_dt"]) / 1e9, 1, "V/ns"),
         f(v(sized["turn_on_resistance"]), 1, "Ω"), f(v(sized["turn_off_resistance"]), 1, "Ω"),
         f(1e3 * v(sized["energy_per_period_reference"]), 3, "mJ"), f(1e3 * v(sized["energy_per_period"]), 3, "mJ"),
-        f(v(sized["energy_ratio_to_reference"]), 2), f(v(sized["loss_at_this_current"]), 2, "W"),
-        f(v(sized["loss_at_this_current_reference"]), 2, "W"), f(v(overshoot["turn_off_peak_voltage_sized"]), 0, "V"),
+        f(v(sized["energy_ratio_to_reference"]), 2), f(v(sized["average_switching_loss_of_a_position"]), 2, "W"),
+        f(v(sized["average_switching_loss_of_a_position_reference"]), 2, "W"), f(v(overshoot["turn_off_peak_voltage_sized"]), 0, "V"),
         f(v(overshoot["margin_to_design_limit"]), 0, "V"),
+        f(v(current["gate_current_while_voltage_falls_from_model"]), 2, "A"), f(1e9 * v(first["voltage_transition_time"]), 0, "ns"),
+        f(v(first["plateau_gate_current"]), 2, "A"), f(v(first["total_gate_resistance"]), 1, "Ω"),
+        f(v(first["external_gate_resistance"]), 1, "Ω"), f(v(sized["turn_on_dv_dt_at_a_tenth_of_the_current"]) / 1e9, 1, "V/ns"),
+        f(v(sized["turn_on_dv_dt_hot"]) / 1e9, 1, "V/ns"),
     ]
     high = high_side_lab.analyse()
     boot, pwm, clamp, isolated = high["bootstrap"], high["bootstrap"]["ordinary_pwm"], high["bootstrap"]["with_clamp"], high["isolated"]
     lesson_5 = [
-        f(v(high["switch_node"]["dv_dt"]) / 1e9, 1, "V/ns"), f(v(boot["bootstrap_voltage"]), 1, "V"),
+        f(v(high["switch_node"]["steepest_dv_dt"]) / 1e9, 1, "V/ns"),
+        f(v(high["switch_node"]["average_dv_dt_10_90_from_circuit_model"]) / 1e9, 1, "V/ns"),
+        f(v(high["switch_node"]["gate_resistance_on"]), 1, "Ω"), f(v(high["switch_node"]["gate_resistance_off"]), 1, "Ω"),
+        f(v(boot["bootstrap_voltage"]), 1, "V"),
         f(1e9 * v(boot["gate_charge_0V_to_bootstrap_voltage"]), 1, "nC"), f(1e6 * v(pwm["on_time"]), 1, "μs"),
         f(1e9 * (v(pwm["charge_per_period"]) - v(boot["gate_charge_0V_to_bootstrap_voltage"])), 1, "nC"),
         f(1e9 * v(pwm["charge_per_period"]), 1, "nC"), f(1e6 * v(pwm["smallest_capacitance"]), 3, "μF"),
@@ -121,18 +132,23 @@ def quoted_numbers() -> dict[str, list[str]]:
     dead = dead_time_lab.analyse()
     timing, cost, long, short = dead["timing"], dead["cost"]["chosen"], dead["cost"]["two_microseconds"], dead["short_circuit"]
     cases = {(v(c["off_resistance_external"]), v(c["off_voltage"])): c for c in dead["induced_gate_voltage"]}
+    r_off = dev.R_G_OFF_EXT
     lesson_6 = [
         f(1e9 * max(v(c["outgoing_channel_off_after"]) for c in timing["cases"]), 1, "ns"),
         f(1e9 * min(v(c["incoming_gate_at_threshold_after"]) for c in timing["cases"]), 1, "ns"),
         f(1e9 * v(timing["overlap_without_dead_time"]), 1, "ns"), f(1e9 * v(timing["smallest_safe_dead_time"]), 1, "ns"),
+        f(1e9 * v(timing["chosen_dead_time"]), 0, "ns"),
         f(v(cost["average_voltage_error_per_period"]), 3, "V"), f(v(cost["fundamental_voltage_error_peak"]), 2, "V"),
         f(100 * v(cost["fundamental_error_over_bridge_voltage"]), 2, "%"), f(100 * v(long["fundamental_error_over_bridge_voltage"]), 1, "%"),
         f(v(long["fifth_harmonic_current_peak"]), 2, "A"), f(100 * v(long["fifth_harmonic_current_over_fundamental"]), 1, "%"),
-        f(v(cases[(10.0, -4.0)]["threshold_when_hot"]), 2, "V"), f(v(cases[(10.0, -4.0)]["peak_gate_voltage"]), 2, "V"),
-        f(v(cases[(10.0, -4.0)]["channel_current_at_the_peak"]), 2, "A"), f(v(cases[(10.0, 0.0)]["peak_gate_voltage"]), 2, "V"),
-        f(v(cases[(2.2, -4.0)]["peak_gate_voltage"]), 2, "V"),
-        f(v(short["short_circuit_current_25C"]), 1, "A"), f(v(short["ratio_to_load_current"]), 1),
+        f(v(cases[(r_off, -4.0)]["threshold_when_hot"]), 2, "V"), f(v(cases[(r_off, -4.0)]["peak_gate_voltage"]), 2, "V"),
+        f(v(cases[(r_off, -4.0)]["channel_current_at_the_peak"]), 2, "A"), f(v(cases[(r_off, 0.0)]["peak_gate_voltage"]), 2, "V"),
+        f(v(cases[(r_off, 0.0)]["channel_current_at_the_peak"]), 1, "A"),
+        f(v(cases[(0.0, -4.0)]["peak_gate_voltage"]), 2, "V"), f(v(cases[(0.0, 0.0)]["peak_gate_voltage"]), 2, "V"),
+        f(dev.R_G_ON_EXT, 1, "Ω"), f(r_off, 1, "Ω"),
+        f(v(short["short_circuit_current_hot"]), 1, "A"), f(v(short["ratio_to_load_current"]), 1),
         f(v(short["power_in_the_device"]) / 1e3, 1, "kW"), f(v(short["energy_at_withstand_time"]), 3, "J"),
+        f(v(short["normal_turn_off"]["total_gate_resistance"]), 1, "Ω"),
         f(v(short["normal_turn_off"]["current_slope"]) / 1e9, 1, "A/ns"), f(v(short["normal_turn_off"]["overshoot"]), 0, "V"),
         f(v(short["normal_turn_off"]["peak_voltage"]), 0, "V"), f(v(short["soft_turn_off"]["allowed_current_slope"]) / 1e9, 1, "A/ns"),
         f(v(short["soft_turn_off"]["total_gate_resistance"]), 1, "Ω"),
@@ -169,15 +185,26 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertAlmostEqual(1.0 / comparison["turn_off_model_over_estimate"]["value"], 3.0, delta=0.1)
         small = dev.switching_summary(M, dev.V_DC, 5.0)
         self.assertGreater(small["on"]["e_channel"], 10.0 * small["off"]["e_channel"])
-        # Lesson 5: the clamp needs twenty times the capacitance; at 100 kHz the smallest capacitance falls.
+        # Lesson 2, answer 4: the plateau charge at 400 V and at 800 V.
+        self.assertEqual((f(1e9 * low["q_gd"], 1), f(1e9 * high["q_gd"], 1)), ("22.0", "29.8"))
+        # Lesson 4: the first attempt is too fast for 20 V/ns; the design in device_core is what the lab sizes.
+        sized = sizing_lab.analyse()["sizing"]
+        self.assertAlmostEqual(sized["turn_on_resistance"]["value"], dev.R_G_ON_EXT, delta=0.05)
+        self.assertAlmostEqual(sized["turn_off_resistance"]["value"], dev.R_G_OFF_EXT, delta=0.05)
+        self.assertGreater(dev.simulate("on").metrics["dv_dt"], 20e9)
+        # Lesson 5: the clamp needs twenty times the capacitance; at 50 kHz the smallest capacitance falls.
         boot = high_side_lab.analyse()["bootstrap"]
         self.assertAlmostEqual(boot["with_clamp"]["ratio_to_ordinary_pwm"]["value"], 20.0, delta=0.5)
-        self.assertLess(high_side_lab.analyse(f_sw=100e3)["bootstrap"]["ordinary_pwm"]["smallest_capacitance"]["value"],
+        self.assertLess(high_side_lab.analyse(f_sw=50e3)["bootstrap"]["ordinary_pwm"]["smallest_capacitance"]["value"],
                         boot["ordinary_pwm"]["smallest_capacitance"]["value"])
-        # Lesson 6: the fault current is eight times the load current; 50 ns of dead time is refused.
-        self.assertAlmostEqual(M.saturation_current(M.v_gs_on) / dev.I_LOAD, 8.0, delta=0.2)
-        with self.assertRaises(ValueError):
-            dead_time_lab.analyse(dead_time=50e-9)
+        # Lesson 6: the hot fault current is nine times the load current; the third command of "Try it" is refused;
+        # the sized turn-off resistance alone does not keep the off switch off, the clamp with -4 V does.
+        self.assertAlmostEqual(M.saturation_current(M.v_gs_on, dev.T_HOT) / dev.I_LOAD, 9.0, delta=0.1)
+        with self.assertRaisesRegex(ValueError, "would not survive"):
+            dead_time_lab.analyse(blanking=3e-6)
+        cases = {(c["off_resistance_external"]["value"], c["off_voltage"]["value"]): c["stays_off"]
+                 for c in dead_time_lab.analyse()["induced_gate_voltage"]}
+        self.assertEqual(cases, {(dev.R_G_OFF_EXT, -4.0): False, (dev.R_G_OFF_EXT, 0.0): False, (0.0, -4.0): True, (0.0, 0.0): False})
 
     def test_self_check_answers(self):
         self.assertAlmostEqual(0.9 / (0.025 - 0.015), 90.0)                       # lesson 1, question 3

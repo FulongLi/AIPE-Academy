@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 350.05" width="340" height="270.49" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 415.7" width="290" height="273.99" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The fundamental rises in proportion to M, up to M = 1</title>
 <desc id="figure-desc">The fundamental line-to-line RMS voltage rises in proportion to the modulation index up to M = 1, where it reaches 490 V for an 800 V DC link. Beyond M = 1 the modulator saturates. Six-step operation gives 624 V. The 10 kW point sits at M = 0.84 and 410 V.</desc>
-<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
-<text x="6" y="22.71" class="t">The fundamental rises in proportion to M,</text>
-<text x="6" y="45.42" class="t">up to M = 1</text>
-<text x="6" y="66.06" class="s secf">Fundamental line-to-line voltage in volts RMS against</text>
-<text x="6" y="86.71" class="s secf">modulation index, DC link 800 V</text>
-<g transform="translate(0 99.52)">
-<rect x="338.31" y="8" width="87.69" height="204" rx="0" class="neutral" style="stroke:none"/>
-<line x1="46" y1="153.71" x2="426" y2="153.71" class="grid thin"/>
-<text x="38.24" y="158.7" class="s secf num" text-anchor="end">200</text>
-<line x1="46" y1="95.43" x2="426" y2="95.43" class="grid thin"/>
-<text x="38.24" y="100.41" class="s secf num" text-anchor="end">400</text>
-<line x1="46" y1="37.14" x2="426" y2="37.14" class="grid thin"/>
-<text x="38.24" y="42.13" class="s secf num" text-anchor="end">600</text>
-<line x1="46" y1="212" x2="426" y2="212" class="zero thin"/>
-<line x1="46" y1="30.22" x2="426" y2="30.22" class="sec dash"/>
-<text x="51.18" y="23.81" class="s secf" text-anchor="start">six-step 624</text>
-<polyline points="46,212 338.31,69.23" class="s1 thick"/>
-<circle cx="338.31" cy="69.23" r="5.18" class="s1f" style="stroke:#ffffff;stroke-width:2.59"/>
-<text x="329.31" y="62.23" class="s" text-anchor="end">490</text>
-<circle cx="290.62" cy="92.52" r="5.18" class="s1f" style="stroke:#ffffff;stroke-width:2.59"/>
-<text x="280.62" y="66.28" class="s" text-anchor="end">10 kW point: M = 0.84, 410 V</text>
-<text x="382.15" y="177.03" class="s secf" text-anchor="middle">not</text>
-<text x="382.15" y="194.11" class="s secf" text-anchor="middle">linear</text>
-<text x="46" y="229.79" class="s secf num" text-anchor="middle">0</text>
-<text x="192.15" y="229.79" class="s secf num" text-anchor="middle">0.5</text>
-<text x="338.31" y="229.79" class="s secf num" text-anchor="middle">M = 1</text>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The fundamental rises in proportion to</text>
+<text x="6" y="51.28" class="t">M, up to M = 1</text>
+<text x="6" y="75.48" class="s secf">Fundamental line-to-line voltage in volts RMS</text>
+<text x="6" y="99.68" class="s secf">against modulation index, DC link 800 V</text>
+<g transform="translate(0 114.7)">
+<rect x="341.08" y="8" width="84.92" height="204" rx="0" class="neutral" style="stroke:none"/>
+<line x1="58" y1="153.71" x2="426" y2="153.71" class="grid thin"/>
+<text x="48.9" y="159.56" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="95.43" x2="426" y2="95.43" class="grid thin"/>
+<text x="48.9" y="101.27" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="37.14" x2="426" y2="37.14" class="grid thin"/>
+<text x="48.9" y="42.98" class="s secf num" text-anchor="end">600</text>
+<line x1="58" y1="212" x2="426" y2="212" class="zero thin"/>
+<line x1="58" y1="30.22" x2="426" y2="30.22" class="sec dash"/>
+<text x="64.07" y="22.71" class="s secf" text-anchor="start">six-step 624</text>
+<polyline points="58,212 341.08,69.23" class="s1 thick"/>
+<circle cx="341.08" cy="69.23" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="332.08" y="62.23" class="s" text-anchor="end">490</text>
+<circle cx="294.9" cy="92.52" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="383.54" y="177.03" class="s secf" text-anchor="middle">not</text>
+<text x="383.54" y="197.06" class="s secf" text-anchor="middle">linear</text>
+<text x="58" y="232.86" class="s secf num" text-anchor="middle">0</text>
+<text x="199.54" y="232.86" class="s secf num" text-anchor="middle">0.5</text>
+<text x="341.08" y="232.86" class="s secf num" text-anchor="middle">M = 1</text>
 </g>
-<g transform="translate(0 342.29)">
-
+<g transform="translate(0 360.7)">
+<circle cx="13.51" cy="33.88" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="39.22" class="s">10 kW point: M = 0.84, 410 V</text>
 </g>
 </svg>

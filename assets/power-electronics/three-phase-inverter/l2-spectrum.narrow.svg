@@ -1,46 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 411.26" width="340" height="317.79" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 467.58" width="290" height="308.18" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The harmonics sit around the switching frequency, far from the fundamental</title>
 <desc id="figure-desc">Bar chart of the line-voltage harmonics against harmonic order for 201 carrier periods per cycle. Apart from the fundamental of 410 V there is nothing at low orders. Groups of sidebands appear around order 201, at 199 and 203, and around order 402, at 401 and 403. The carrier component at order 201 and its sidebands offset by multiples of three, orders 399 and 405, exist in the pole voltage, shown grey, but cancel in the line voltage.</desc>
-<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
-<text x="6" y="22.71" class="t">The harmonics sit around the switching</text>
-<text x="6" y="45.42" class="t">frequency, far from the fundamental</text>
-<text x="6" y="66.06" class="s secf">Harmonics in volts RMS against harmonic order</text>
-<text x="6" y="86.71" class="s secf">(multiples of 50 Hz), 201 carrier periods per cycle</text>
-<g transform="translate(0 99.52)">
-<line x1="46" y1="167.65" x2="426" y2="167.65" class="grid thin"/>
-<text x="38.24" y="172.63" class="s secf num" text-anchor="end">100</text>
-<line x1="46" y1="123.3" x2="426" y2="123.3" class="grid thin"/>
-<text x="38.24" y="128.29" class="s secf num" text-anchor="end">200</text>
-<line x1="46" y1="78.96" x2="426" y2="78.96" class="grid thin"/>
-<text x="38.24" y="83.94" class="s secf num" text-anchor="end">300</text>
-<line x1="46" y1="34.61" x2="426" y2="34.61" class="grid thin"/>
-<text x="38.24" y="39.59" class="s secf num" text-anchor="end">400</text>
-<line x1="46" y1="212" x2="426" y2="212" class="zero thin"/>
-<rect x="225.64" y="114.18" width="1.55" height="97.82" class="secf" style="stroke:none"/>
-<rect x="398.21" y="192.78" width="1.55" height="19.22" class="secf" style="stroke:none"/>
-<rect x="403.43" y="192.78" width="1.55" height="19.22" class="secf" style="stroke:none"/>
-<rect x="50.16" y="30.18" width="3.88" height="181.82" class="s1f" style="stroke:none"/>
-<rect x="222.15" y="210.03" width="1.55" height="1.97" class="s1f" style="stroke:none"/>
-<rect x="223.89" y="160.4" width="1.55" height="51.6" class="s1f" style="stroke:none"/>
-<rect x="227.38" y="160.4" width="1.55" height="51.6" class="s1f" style="stroke:none"/>
-<rect x="229.12" y="210.03" width="1.55" height="1.97" class="s1f" style="stroke:none"/>
-<rect x="396.46" y="208.63" width="1.55" height="3.37" class="s1f" style="stroke:none"/>
-<rect x="399.95" y="148.02" width="1.55" height="63.98" class="s1f" style="stroke:none"/>
-<rect x="401.69" y="148.02" width="1.55" height="63.98" class="s1f" style="stroke:none"/>
-<rect x="405.18" y="208.63" width="1.55" height="3.37" class="s1f" style="stroke:none"/>
-<text x="60.1" y="26.18" class="s" text-anchor="start">fundamental 410</text>
-<text x="226.41" y="92.26" class="s" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em"> ± 2</tspan><tspan font-style="italic">f</tspan></text>
-<text x="391.14" y="125.52" class="s" text-anchor="middle"><tspan font-style="italic">2f</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em"> ± </tspan><tspan font-style="italic">f</tspan></text>
-<text x="52.1" y="229.79" class="s secf num" text-anchor="middle">1</text>
-<text x="138.39" y="229.79" class="s secf num" text-anchor="middle">100</text>
-<text x="226.41" y="229.79" class="s secf num" text-anchor="middle">201</text>
-<text x="312.7" y="229.79" class="s secf num" text-anchor="middle">300</text>
-<text x="401.6" y="229.79" class="s secf num" text-anchor="middle">402</text>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The harmonics sit around the switching</text>
+<text x="6" y="51.28" class="t">frequency, far from the fundamental</text>
+<text x="6" y="75.48" class="s secf">Harmonics in volts RMS against harmonic order</text>
+<text x="6" y="99.68" class="s secf">(multiples of 50 Hz), 201 carrier periods per</text>
+<text x="6" y="123.88" class="s secf">cycle</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="167.65" x2="426" y2="167.65" class="grid thin"/>
+<text x="48.9" y="173.49" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="123.3" x2="426" y2="123.3" class="grid thin"/>
+<text x="48.9" y="129.15" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="78.96" x2="426" y2="78.96" class="grid thin"/>
+<text x="48.9" y="84.8" class="s secf num" text-anchor="end">300</text>
+<line x1="58" y1="34.61" x2="426" y2="34.61" class="grid thin"/>
+<text x="48.9" y="40.45" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="212" x2="426" y2="212" class="zero thin"/>
+<rect x="231.81" y="114.18" width="1.82" height="97.82" class="secf" style="stroke:none"/>
+<rect x="398.92" y="192.78" width="1.82" height="19.22" class="secf" style="stroke:none"/>
+<rect x="403.99" y="192.78" width="1.82" height="19.22" class="secf" style="stroke:none"/>
+<rect x="61.63" y="30.18" width="4.55" height="181.82" class="s1f" style="stroke:none"/>
+<rect x="228.43" y="210.03" width="1.82" height="1.97" class="s1f" style="stroke:none"/>
+<rect x="230.12" y="160.4" width="1.82" height="51.6" class="s1f" style="stroke:none"/>
+<rect x="233.49" y="160.4" width="1.82" height="51.6" class="s1f" style="stroke:none"/>
+<rect x="235.18" y="210.03" width="1.82" height="1.97" class="s1f" style="stroke:none"/>
+<rect x="397.24" y="208.63" width="1.82" height="3.37" class="s1f" style="stroke:none"/>
+<rect x="400.61" y="148.02" width="1.82" height="63.98" class="s1f" style="stroke:none"/>
+<rect x="402.3" y="148.02" width="1.82" height="63.98" class="s1f" style="stroke:none"/>
+<rect x="405.68" y="208.63" width="1.82" height="3.37" class="s1f" style="stroke:none"/>
+<text x="71.91" y="26.18" class="s" text-anchor="start">fundamental 410</text>
+<text x="232.72" y="92.26" class="s" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em"> ± 2</tspan><tspan font-style="italic">f</tspan></text>
+<text x="392.24" y="125.52" class="s" text-anchor="middle"><tspan font-style="italic">2f</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em"> ± </tspan><tspan font-style="italic">f</tspan></text>
+<text x="63.91" y="232.86" class="s secf num" text-anchor="middle">1</text>
+<text x="147.47" y="232.86" class="s secf num" text-anchor="middle">100</text>
+<text x="232.72" y="232.86" class="s secf num" text-anchor="middle">201</text>
+<text x="316.28" y="232.86" class="s secf num" text-anchor="middle">300</text>
+<text x="402.37" y="232.86" class="s secf num" text-anchor="middle">402</text>
 </g>
-<g transform="translate(0 342.29)">
-<rect x="6" y="22.49" width="12.81" height="12.81" rx="2.59" class="s1f f"/>
-<text x="26.58" y="33.45" class="s">line voltage</text>
-<rect x="6" y="44.56" width="12.81" height="12.81" rx="2.59" class="secf f"/>
-<text x="26.58" y="55.52" class="s">pole voltage only: cancels between legs</text>
+<g transform="translate(0 386.71)">
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="39.22" class="s">line voltage</text>
+<rect x="6" y="52.24" width="15.02" height="15.02" rx="3.03" class="secf f"/>
+<text x="30.12" y="65.09" class="s">pole voltage only: cancels between legs</text>
 </g>
 </svg>

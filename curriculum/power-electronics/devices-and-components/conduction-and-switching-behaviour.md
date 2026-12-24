@@ -22,9 +22,9 @@ Between its two states a switch carries current and voltage together, for some t
 
 *Figure 2. The circuit of every hard-switched edge in a leg.*
 
-The load is inductive, so its current $$I_L$$ does not change during an edge. While the MOSFET is off, that current freewheels through the upper position. The MOSFET can take it over only by first carrying all of it.
+The load is inductive, so its current $$I_L$$ does not change during an edge. While the MOSFET is off, that current freewheels through the upper position. The upper position stops conducting only once the MOSFET carries all of it.
 
-The gate is a capacitor fed through the gate resistance $$R_G$$. The gate voltage sets how much current the channel can carry: nothing below the threshold $$V_{th}$$, and more the higher it rises.
+The gate is a capacitor fed through the gate resistance $$R_G$$. The gate voltage sets how much current the channel can carry: nothing below the threshold $$V_{th}$$, more above it.
 
 ## Current first, then voltage
 
@@ -32,15 +32,15 @@ The gate is a capacitor fed through the gate resistance $$R_G$$. The gate voltag
 
 *Figure 3. Both edges in the current-voltage plane of lesson 1.*
 
-Turn-on has three steps, numbered in Figure 1. First the gate charges to the threshold and nothing else happens. Then the channel current rises with the gate voltage, but the upper diode still conducts, so the drain voltage stays at $$V_{dc}$$.
+Turn-on has three steps, numbered in Figure 1. First the gate charges to the threshold and nothing else happens. Then the channel current rises with the gate voltage, but the upper diode still conducts, so the drain voltage stays near $$V_{dc}$$.
 
-Only when the channel carries the whole load current can the voltage fall. The falling drain voltage pulls charge out of the gate through $$C_{GD}$$, and this takes all the gate current: the gate voltage stays at its plateau. The gate current at the plateau therefore sets the voltage fall time:
+Only when the channel carries the whole load current can the voltage fall. The falling drain voltage pulls charge out of the gate through $$C_{GD}$$, and this takes all the gate current: the gate voltage stays at its plateau, the Miller plateau. The gate current at the plateau therefore sets the voltage fall time:
 
 $$
 I_{G} = \frac{V_{drive} - V_{plateau}}{R_G}, \qquad t_{fv} \approx \frac{Q_{GD}}{I_G}
 $$
 
-In Figure 3 this is a path up the right-hand side and then across: full voltage and full current together.
+In Figure 3 this is the path far from both axes.
 
 ## Turn-off, with help from the capacitances
 
@@ -48,7 +48,7 @@ In Figure 3 this is a path up the right-hand side and then across: full voltage 
 
 *Figure 4. Turn-off at the same operating point.*
 
-Turn-off runs in the opposite order: the voltage rises first, then the current falls. But now the rising voltage has to charge the output capacitances at the switch node, and the load current does part of that work.
+Turn-off runs in the opposite order: the voltage rises first, then the current falls. The rising voltage has to charge the output capacitances at the switch node, and the load current does part of that.
 
 The current that charges the capacitances does not flow through the channel. The channel therefore dissipates less than the terminal waveforms suggest. At low load current the channel can be off before the voltage has moved much, and the turn-off is nearly lossless.
 
@@ -72,15 +72,15 @@ $$
 
 where $$Q_{oss}$$ is the output charge of one device at $$V_{dc}$$. It is the same at any speed and at any current.
 
-Figure 5 compares the estimate with the circuit model. At turn-on the two are close. At turn-off the estimate is three times too high, because it ignores the current the capacitances take.
+Figure 5 compares the estimate with the circuit model. At turn-on the estimate is about a quarter too high. At turn-off it is three times too high, because it ignores the current the capacitances take.
 
 ## MOSFET and IGBT
 
-![Switching energy per period against load current: the MOSFET starts at 0.13 millijoules at zero current, the IGBT line is five times higher at the current of the example](../../../assets/power-electronics/devices-and-gate-driving/d3-energy-vs-current.svg)
+![Switching energy per period against load current: the MOSFET starts at 0.13 millijoules at zero current, the IGBT line is about five times as high at the current of the example](../../../assets/power-electronics/devices-and-gate-driving/d3-energy-vs-current.svg)
 
 *Figure 6. Switching energy per period against load current, at 800 V.*
 
-An IGBT switches by the same sequence, with two additions. At turn-off its current has a tail, because stored charge has to recombine. At turn-on it also takes the recovery charge of the diode opposite.
+An IGBT switches by the same sequence, with two additions. At turn-off its current has a tail while stored charge recombines. At turn-on it also takes the recovery charge of the diode opposite.
 
 Its datasheet therefore states the energies $$E_{on}$$ and $$E_{off}$$ directly, at a reference voltage and current. To first order they scale in proportion to both. The switching loss is the energy per period times the switching frequency.
 
@@ -88,12 +88,12 @@ Its datasheet therefore states the energies $$E_{on}$$ and $$E_{off}$$ directly,
 
 The representative MOSFET at 800 V and 22.68 A, driven from −4 V to 18 V through 10 Ω plus 2 Ω inside the device. All device figures are **assumed**.
 
-1. Plateau: 8.12 V. Gate current there: (18 − 8.12)/12 = 0.82 A.
-2. Estimated times at turn-on: delay 8.5 ns, current rise 9.9 ns, voltage fall 29.8 nC/0.82 A = 36.2 ns.
-3. Estimated turn-on energy: ½ × 800 × 22.68 × 46.1 ns = 418.2 μJ, plus $$Q_{oss}V_{dc}$$ = 162.6 nC × 800 V = 130.0 μJ: 548.3 μJ.
-4. The circuit model gives 440.7 μJ at turn-on, with the current peaking at 38.7 A.
-5. Turn-off: the estimate is 388.0 μJ, the circuit model gives 129.3 μJ, with a voltage peak of 855 V.
-6. One switching period costs 569.9 μJ at this current. Averaged over the sinusoidal current of the inverter, one position loses 1.92 W at 10.05 kHz.
+1. Plateau: 8.12 V, and $$Q_{GD}$$ = 29.8 nC and $$Q_{oss}$$ = 162.6 nC, as the lesson before found. Gate current at the plateau: (18 − 8.12)/12 = 0.823 A.
+2. Estimated times at turn-on. The gate charges with the time constant 12 Ω × 1.92 nF = 23.0 ns, which gives a delay of 8.5 ns to the threshold and a current rise of 9.9 ns to the plateau. The voltage fall takes 29.8 nC/0.823 A = 36.2 ns.
+3. Estimated turn-on energy: ½ × 800 × 22.68 × 46.1 ns = 418.2 μJ, plus $$Q_{oss}V_{dc}$$ = 130.0 μJ. From the unrounded values the sum is 548.3 μJ.
+4. The circuit model gives 440.7 μJ at turn-on. The current peaks at 38.7 A; the 16.0 A above the load current charge the upper output capacitance.
+5. Turn-off: a voltage rise of 29.5 ns and a current fall of 13.3 ns give an estimate of 388.0 μJ. The circuit model gives 129.3 μJ, with a voltage peak of 855 V.
+6. One switching period costs 569.9 μJ at this current. A position switches hard during one half of the fundamental period only; averaged over the sinusoidal current, it loses 1.92 W at 10.05 kHz.
 7. The representative IGBT, with 2.4 mJ and 1.6 mJ at 600 V and 40 A, scales to 3.02 mJ per period here, 5.3 times as much, and to 9.67 W.
 
 The voltage slope in the model is 29.1 V/ns at turn-on and 30.4 V/ns at turn-off. Model results for devices that describe no product, not measurements; the model has no reverse recovery and no common-source inductance.
@@ -106,7 +106,7 @@ python labs/power-electronics/device_switching.py --r-g 20
 python labs/power-electronics/device_switching.py --current 5 --no-average
 ```
 
-The script needs only Python and checks the energy balance of each event. With AIPE Electrical Design installed it compares the overlap formula with that package; otherwise it reports that this part was skipped. Predict first: at 5 A, which edge costs more?
+The script needs only Python and checks its energy balance. With AIPE Electrical Design installed it compares the overlap formula with that package, and says so when it skips this. Predict first: at 5 A, which edge costs more?
 
 ## Check yourself
 
@@ -128,7 +128,9 @@ The script needs only Python and checks the energy balance of each event. With A
 
 ## Where AIPE uses this
 
-AIPE Electrical Design contains a first-order loss function for a buck stage, [`aipe_electrical.analysis.losses`](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/src/aipe_electrical/analysis/losses.py), which uses the straight-line overlap formula of this lesson; the lab compares its own overlap value with it. No AIPE tool computes switching waveforms from device capacitances yet. On the AIPE website, [Double-Pulse Testing](https://aipel.co.uk/resources/blog/double-pulse-testing/) describes how these energies are measured.
+AIPE Electrical Design contains a first-order loss function for a buck stage, [`aipe_electrical.analysis.losses`](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/src/aipe_electrical/analysis/losses.py), which uses the overlap formula of this lesson; the lab compares its own value with it. The [AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/tree/v3.6.0) evaluates the conduction and switching loss of a switch position from its device records and reports as a gap whatever the records cannot support. No AIPE tool computes switching waveforms from device capacitances, as this lab does.
+
+[Double-Pulse Testing](https://aipel.co.uk/resources/blog/double-pulse-testing/) on the AIPE website describes how these energies are measured.
 
 ## Sources
 

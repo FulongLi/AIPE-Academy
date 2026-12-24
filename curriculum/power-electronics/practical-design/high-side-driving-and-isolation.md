@@ -48,7 +48,7 @@ The capacitor also needs time to recharge, a few time constants of the bootstrap
 
 *Figure 4. Smallest bootstrap capacitance against the time without recharge.*
 
-Bootstrap works as long as the lower switch turns on regularly. It fails where the upper switch stays on: at 100 % duty cycle, at standstill of a drive, or during the clamped intervals of discontinuous modulation.
+Bootstrap works as long as the lower switch turns on regularly. It fails where the upper switch stays on without limit: at 100 % duty cycle, or in a drive that holds one switch on at standstill. Where it stays on for a known time, as in modulation schemes that hold a leg at one rail for part of the fundamental period, the capacitor has to grow with that time.
 
 It also gives one voltage only. A gate that needs a negative off-state voltage needs more than one diode and one capacitor.
 
@@ -62,7 +62,7 @@ At low voltage with ordinary PWM, bootstrap is the cheapest solution and the usu
 
 The general solution gives the upper driver its own small isolated supply, with a positive and a negative output, and sends the gate signal across an isolation barrier. On-time and duty cycle are then unlimited.
 
-The supply has to deliver the drive power of lesson 4 plus the quiescent power of the driver. That is a fraction of a watt per switch.
+The supply has to deliver the drive power found in the lesson before, plus the quiescent power of the driver. That is a fraction of a watt per switch.
 
 ## What crosses the barrier
 
@@ -70,25 +70,25 @@ The supply has to deliver the drive power of lesson 4 plus the quiescent power o
 
 *Figure 6. Common-mode current through the barrier capacitance.*
 
-The barrier is not perfect: both the signal isolator and the supply transformer have a small capacitance $$C_{iso}$$ across it. Each jump of the switch node drives a current through it:
+The barrier is not perfect: both the signal isolator and the supply transformer have a small capacitance $$C_{iso}$$ across it. Each jump of the switch node drives a current through it, called common-mode current because it flows in all conductors that cross the barrier alike:
 
 $$
 i_{cm} = C_{iso}\,\frac{\mathrm{d}v_{sw}}{\mathrm{d}t}
 $$
 
-This current flows into the control side and can corrupt the gate signal. Isolators therefore state a common-mode transient immunity, the slope up to which they pass the signal correctly. It must exceed the slope of the switch node with margin, and it is one reason not to switch faster than needed.
+This current flows into the control side and can corrupt the gate signal. Isolators therefore state a common-mode transient immunity, the slope up to which they pass the signal correctly. It must exceed the steepest slope of the switch node, which is higher than the 10 % to 90 % average, with margin.
 
 ## Worked example
 
 The upper switch of one leg of the 10 kW inverter, with the representative MOSFET. All supply, driver and barrier figures are **assumed**, of usual size.
 
-1. Switch node: 800 V at 29.1 V/ns, the turn-on slope of lesson 3.
+1. Switch node: 800 V. With the gate resistances sized in the lesson before, 17.3 Ω and 17.7 Ω, the edges average 20 V/ns by design, up to 21.5 V/ns when hot. The steepest part of an edge reaches 40.2 V/ns in the circuit model.
 2. Bootstrap voltage: an 18 V supply less 0.8 V of diode drop gives 17.2 V. The gate charge from 0 V to 17.2 V is 68.0 nC.
 3. Ordinary PWM: over one period of 99.5 μs the driver draws 1 mA, so the capacitor loses 68.0 nC + 99.5 nC = 167.5 nC. For 0.5 V this needs 0.335 μF; twice that, rounded up to a standard value, is 0.68 μF.
 4. Recharge through 5 Ω takes 3 × 5 Ω × 0.68 μF = 10.2 μs. The upper switch can be on for at most 89.7 % of the period.
 5. With a 60° clamp at 50 Hz the upper switch stays on for 3.33 ms. The charge is then 3.40 μC and the smallest capacitance 6.80 μF, twenty times more.
 6. Isolated supply: 17.2 mW of drive power plus 5 mA × 22 V of quiescent power is 0.127 W.
-7. Barrier: 2 pF passes 0.058 A and 10 pF passes 0.291 A at 29.1 V/ns. With a factor of two, the isolation needs an immunity of 58.2 V/ns.
+7. Barrier: at 40.2 V/ns, 2 pF passes 0.080 A and 10 pF passes 0.402 A. With a factor of two, the isolation needs an immunity of 80.5 V/ns.
 
 This device needs −4 V when off, so one bootstrap capacitor is not enough: the design takes an isolated supply and an isolated driver. Model results and assumed component values, not measurements.
 
@@ -97,10 +97,10 @@ This device needs −4 V when off, so one bootstrap capacitor is not enough: the
 ```sh
 python labs/power-electronics/gate_drive_high_side.py
 python labs/power-electronics/gate_drive_high_side.py --clamp-time 0.02
-python labs/power-electronics/gate_drive_high_side.py --f-sw 100000 --droop 0.3
+python labs/power-electronics/gate_drive_high_side.py --f-sw 50000
 ```
 
-The script needs only Python. Predict first: at 100 kHz, does the smallest bootstrap capacitance rise or fall?
+The script needs only Python. Predict first: at 50 kHz, does the smallest bootstrap capacitance rise or fall?
 
 ## Check yourself
 
@@ -114,7 +114,7 @@ The script needs only Python. Predict first: at 100 kHz, does the smallest boots
 
 1. Its reference is the switch node, which is at the positive rail while the upper switch is on. A supply referred to the negative rail would then be several hundred volts below where it is needed.
 2. Charge 50 nC + 0.5 mA × 200 μs = 150 nC, and 150 nC/0.3 V = 0.5 μF.
-3. It cannot work: the capacitor is never recharged and the driver locks out once the voltage has fallen to its under-voltage threshold. An isolated supply is needed, or a charge pump that keeps the capacitor topped up.
+3. It cannot work: the capacitor is never recharged, and once its voltage has fallen to the under-voltage threshold the driver switches its output off. An isolated supply is needed, or a charge pump that keeps the capacitor topped up.
 4. 5 pF × 50 V/ns = 0.25 A.
 5. The common-mode current grows in proportion to the slope, and the isolator passes the signal correctly only up to its rated slope.
 
@@ -124,7 +124,7 @@ The script needs only Python. Predict first: at 100 kHz, does the smallest boots
 
 No AIPE tool designs a high-side supply yet; this lab is the only place in the AIPE repositories where it is done.
 
-The longest on-time it needs comes from the modulation. Discontinuous modulation, which holds each leg at a rail for 60° at a time, is a further choice of the common signal introduced in the lesson on [third-harmonic injection and space-vector modulation](../ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md); that lesson does not cover it. [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) computes the gate signals of sine-triangle modulation, where every leg switches in every carrier period.
+The longest on-time it needs comes from the modulation. Discontinuous modulation, which holds each leg at a rail for 60° at a time and so switches less often, is a further choice of the common signal introduced in the lesson on [third-harmonic injection and space-vector modulation](../ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md); that lesson does not cover it. [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) computes the gate signals of sine-triangle modulation, where every leg switches in every carrier period.
 
 ## Sources
 

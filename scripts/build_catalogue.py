@@ -324,6 +324,11 @@ def build(root: Path = ROOT) -> dict:
         if source.suffix != ".md":
             raise ValueError("Lesson sources must be Markdown")
         text = read_text(source)
+        # The website's Markdown engine reads a line with a bare "|" as a table row, also inside mathematics.
+        if text.count("$$") % 2 == 0:
+            for formula in text.split("$$")[1::2]:
+                if "|" in formula:
+                    raise ValueError(f"Lesson {row['slug']} has a bare | inside mathematics ({formula.strip()[:40]}): write \\lvert ... \\rvert")
         if text.startswith("---"):
             raise ValueError(f"{where} source must not carry YAML front matter; metadata lives in the catalogue")
         if "{%" in text or "{{" in text:

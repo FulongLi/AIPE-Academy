@@ -7,13 +7,14 @@ Purpose
     turn it off without exceeding the blocking voltage.
 
 Inputs (SI units)
-    --dead-time     dead time in s (default 100e-9)
+    --dead-time     dead time in s (default 150e-9)
     --mismatch      spread of driver propagation delays in s (default 25e-9, assumed)
     --blanking      time the short-circuit detection ignores after turn-on, in s (default 300e-9)
     --t-hot         hot junction temperature in degC (default 150)
 
 Assumptions
-    See device_core.py. The dead-time voltage error assumes that the current keeps its sign and
+    See device_core.py. The gate resistances are those of the design sized in
+    gate_drive_sizing.py: 17.3 Ohm for turn-on and 17.7 Ohm for turn-off. The dead-time voltage error assumes that the current keeps its sign and
     is large enough to move the switch node within the dead time. The induced gate voltage is
     computed for the switch that is off, with the voltage across it taken from the circuit
     model of the other switch turning on. Detection threshold, filter and driver delay are
@@ -41,7 +42,7 @@ Limits
 Reproduce
     python labs/power-electronics/gate_drive_dead_time.py
     python labs/power-electronics/gate_drive_dead_time.py --dead-time 2e-6
-    python labs/power-electronics/gate_drive_dead_time.py --blanking 1e-6
+    python labs/power-electronics/gate_drive_dead_time.py --blanking 3e-6
 """
 from __future__ import annotations
 
@@ -78,8 +79,7 @@ def timing(t_hot: float, mismatch: float) -> dict:
     for t_j in (25.0, t_hot):
         for share in (1.0, 0.1):
             current = share * dev.I_LOAD
-            off = dev.simulate("off", device, dev.V_DC, current, dev.R_G_EXT, t_j)
-            on = dev.simulate("on", device, dev.V_DC, current, dev.R_G_EXT, t_j)
+            off, on = dev.design_event("off", current, t_j), dev.design_event("on", current, t_j)
             rows.append({"t_j": t_j, "current": current, "channel_off": channel_off_time(off, current),
                          "threshold_on": threshold_time(on, device.v_th(t_j))})
     worst = max(r["channel_off"] for r in rows) - min(r["threshold_on"] for r in rows)
@@ -112,7 +112,7 @@ def cost(dead_time: float, t_hot: float) -> dict:
 def induced_gate_trace(r_off_ext: float, v_off: float, t_j: float) -> tuple[list[float], list[float], float]:
     """Gate voltage against time of the switch that is off, and the steepest slope of the voltage across it."""
     device = dev.MOSFET
-    aggressor = dev.simulate("on", device, dev.V_DC, dev.I_LOAD, dev.R_G_EXT, t_j)
+    aggressor = dev.design_event("on", dev.I_LOAD, t_j)
     r_g = r_off_ext + device.r_g_int
     time, v_top = aggressor.time, aggressor.v_top
     v_gs, steepest, trace = v_off, 0.0, [v_off]
@@ -143,7 +143,7 @@ def induced_gate_voltage(r_off_ext: float, v_off: float, t_j: float) -> dict:
     device = dev.MOSFET
     _, trace, steepest = induced_gate_trace(r_off_ext, v_off, t_j)
     peak = max(trace)
-    v_top_peak = max(dev.simulate("on", device, dev.V_DC, dev.I_LOAD, dev.R_G_EXT, t_j).v_top)
+    v_top_peak = max(dev.design_event("on", dev.I_LOAD, t_j).v_top)
     # No more charge can reach the gate than the gate-drain capacitance passes over the whole voltage swing.
     bound = v_off + (device.q_gd(v_top_peak - v_off) - device.q_gd(-v_off)) / device.c_gs
     if peak > bound + 1e-6:
@@ -162,10 +162,11 @@ def induced_gate_voltage(r_off_ext: float, v_off: float, t_j: float) -> dict:
 def short_circuit(blanking: float, t_hot: float) -> dict:
     device = dev.MOSFET
     on, off, v_dc = device.v_gs_on, device.v_gs_off, dev.V_DC
-    current = device.saturation_current(on, 25.0)
-    current_hot = device.saturation_current(on, t_hot)
+    current_cold = device.saturation_current(on, 25.0)
+    current = device.saturation_current(on, t_hot)      # the larger one: the threshold falls with temperature
+    threshold = device.v_th(t_hot)
     # Normal turn-on: the drain voltage must be below the detection threshold before the blanking time ends.
-    normal = dev.simulate("on", device, v_dc, dev.I_LOAD, dev.R_G_EXT, t_hot)
+    normal = dev.design_event("on", dev.I_LOAD, t_hot)
     below = next(t for t, v in zip(normal.time, normal.v_ds) if v < V_DESAT)
     if blanking <= below:
         raise ValueError(f"a blanking time of {blanking * 1e9:.0f} ns ends before the drain voltage has fallen in a normal turn-on "
@@ -176,17 +177,20 @@ def short_circuit(blanking: float, t_hot: float) -> dict:
     def fall(r_total: float) -> tuple[float, float]:
         """Steepest fall of a gate-set current and the time until the gate reaches threshold."""
         tau = r_total * c_iss
-        return device.k * (on - device.v_th(25.0)) * (on - off) / tau, tau * math.log((on - off) / (device.v_th(25.0) - off))
+        return device.k * (on - threshold) * (on - off) / tau, tau * math.log((on - off) / (threshold - off))
 
-    di_dt_normal, _ = fall(dev.R_G_EXT + device.r_g_int)
+    di_dt_normal, _ = fall(dev.R_G_OFF_EXT + device.r_g_int)
     di_dt_allowed = (limit - v_dc) / dev.L_LOOP
-    r_soft_total = device.k * (on - device.v_th(25.0)) * (on - off) / (di_dt_allowed * c_iss)
+    r_soft_total = device.k * (on - threshold) * (on - off) / (di_dt_allowed * c_iss)
     _, t_soft = fall(r_soft_total)
     reaction = blanking + T_FILTER + T_DRIVER
     total = reaction + t_soft
     withstand = device.short_circuit_withstand
+    if total >= withstand:
+        raise ValueError(f"from fault to off takes {total * 1e6:.2f} us, not less than the withstand time of {withstand * 1e6:.0f} us: "
+                         "the device would not survive a short circuit")
     return {
-        "short_circuit_current_25C": dev.q(current, "A"), "short_circuit_current_hot": dev.q(current_hot, "A"),
+        "short_circuit_current_25C": dev.q(current_cold, "A"), "short_circuit_current_hot": dev.q(current, "A"),
         "ratio_to_load_current": dev.q(current / dev.I_LOAD, "1"),
         "power_in_the_device": dev.q(v_dc * current, "W"),
         "withstand_time": dev.q(withstand, "s"), "energy_at_withstand_time": dev.q(v_dc * current * withstand, "J"),
@@ -195,9 +199,11 @@ def short_circuit(blanking: float, t_hot: float) -> dict:
         "drain_voltage_below_threshold_after": dev.q(below, "s"),
         "blanking_time": dev.q(blanking, "s"), "filter_time": dev.q(T_FILTER, "s"), "driver_delay": dev.q(T_DRIVER, "s"),
         "reaction_time": dev.q(reaction, "s"),
-        "normal_turn_off": {"current_slope": dev.q(di_dt_normal, "A/s"),
+        "normal_turn_off": {"total_gate_resistance": dev.q(dev.R_G_OFF_EXT + device.r_g_int, "Ohm"),
+                            "current_slope": dev.q(di_dt_normal, "A/s"),
                             "overshoot": dev.q(dev.L_LOOP * di_dt_normal, "V"),
                             "peak_voltage": dev.q(v_dc + dev.L_LOOP * di_dt_normal, "V"),
+                            "exceeds_design_limit": v_dc + dev.L_LOOP * di_dt_normal > limit,
                             "exceeds_blocking_voltage": v_dc + dev.L_LOOP * di_dt_normal > device.v_rated},
         "soft_turn_off": {"voltage_limit": dev.q(limit, "V"), "allowed_current_slope": dev.q(di_dt_allowed, "A/s"),
                           "total_gate_resistance": dev.q(r_soft_total, "Ohm"),
@@ -208,7 +214,7 @@ def short_circuit(blanking: float, t_hot: float) -> dict:
     }
 
 
-def analyse(dead_time: float = 100e-9, mismatch: float = 25e-9, blanking: float = 300e-9, t_hot: float = dev.T_HOT) -> dict:
+def analyse(dead_time: float = 150e-9, mismatch: float = 25e-9, blanking: float = 300e-9, t_hot: float = dev.T_HOT) -> dict:
     dead_time, blanking = dev.positive("dead_time", dead_time), dev.positive("blanking", blanking)
     mismatch, t_hot = dev.non_negative("mismatch", mismatch), dev.finite("t_hot", t_hot)
     if not 25.0 <= t_hot <= dev.MOSFET.t_j_max:
@@ -220,8 +226,7 @@ def analyse(dead_time: float = 100e-9, mismatch: float = 25e-9, blanking: float 
         raise ValueError(f"a dead time of {dead_time * 1e9:.0f} ns is below the smallest safe value of {times['minimum'] * 1e9:.0f} ns: "
                          "both channels of the leg would conduct together")
     # External off-state resistance and off-state voltage; 0 Ohm stands for an active clamp at the gate pins.
-    cases = [(dev.R_G_EXT, dev.MOSFET.v_gs_off), (dev.R_G_EXT, 0.0), (2.2, dev.MOSFET.v_gs_off), (2.2, 0.0),
-             (0.0, dev.MOSFET.v_gs_off), (0.0, 0.0)]
+    cases = [(dev.R_G_OFF_EXT, dev.MOSFET.v_gs_off), (dev.R_G_OFF_EXT, 0.0), (0.0, dev.MOSFET.v_gs_off), (0.0, 0.0)]
     return {
         "model": MODEL,
         "validation_status": "analytical-example",
@@ -242,7 +247,8 @@ def analyse(dead_time: float = 100e-9, mismatch: float = 25e-9, blanking: float 
         "assumptions": [dev.DEVICE_NOTE,
                         "Dead-time voltage error: the current keeps its sign and moves the switch node within the dead time.",
                         "Detection threshold, filter time, driver delay, delay mismatch and the withstand time are assumed values.",
-                        "Soft turn-off: the current follows the gate voltage; the voltage limit is 80 % of the blocking voltage."],
+                        "Soft turn-off: the current follows the gate voltage; the voltage limit is 80 % of the blocking voltage.",
+                        "Gate resistances of the design: 17.3 Ohm for turn-on, 17.7 Ohm for turn-off; 0 Ohm external stands for an active clamp."],
         "limitations": ["No common-source inductance, which adds to the induced gate voltage; no heating during the short circuit. "
                         + dev.COMMON_LIMITATIONS[0]],
     }
@@ -250,7 +256,7 @@ def analyse(dead_time: float = 100e-9, mismatch: float = 25e-9, blanking: float 
 
 def main() -> dict:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--dead-time", type=float, default=100e-9, help="dead time in s (default: %(default)s)")
+    parser.add_argument("--dead-time", type=float, default=150e-9, help="dead time in s (default: %(default)s)")
     parser.add_argument("--mismatch", type=float, default=25e-9, help="driver delay mismatch in s (default: %(default)s)")
     parser.add_argument("--blanking", type=float, default=300e-9, help="blanking time in s (default: %(default)s)")
     parser.add_argument("--t-hot", type=float, default=dev.T_HOT, help="hot junction temperature in degC (default: %(default)s)")

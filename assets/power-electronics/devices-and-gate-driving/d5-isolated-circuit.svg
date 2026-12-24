@@ -7,20 +7,20 @@
 <text x="6" y="34.47" class="s secf">Signal and power cross an isolation barrier; the driver side rides on the switch node</text>
 <g transform="translate(0 39.51)">
 <rect x="186" y="4" width="28" height="172" rx="6" class="accent f"/>
-<rect x="30" y="22" width="120" height="50" rx="6" class="neutral f"/>
-<text x="90" y="45.01" class="" text-anchor="middle">isolated supply</text>
-<text x="90" y="54.55" class="s secf" text-anchor="middle">primary</text>
+<rect x="8" y="22" width="150" height="50" rx="6" class="neutral f"/>
+<text x="83" y="45.01" class="" text-anchor="middle">isolated supply</text>
+<text x="83" y="54.55" class="s secf" text-anchor="middle">primary</text>
 <rect x="250" y="22" width="130" height="50" rx="6" class="neutral f"/>
 <text x="315" y="45.01" class="" text-anchor="middle">secondary</text>
 <text x="315" y="54.55" class="s secf" text-anchor="middle">+18 V / −4 V</text>
-<line x1="150" y1="47" x2="250" y2="47" class="sec"/>
-<rect x="30" y="108" width="120" height="50" rx="6" class="neutral f"/>
-<text x="90" y="131.01" class="" text-anchor="middle">controller</text>
-<text x="90" y="140.55" class="s secf" text-anchor="middle">PWM</text>
+<line x1="158" y1="47" x2="250" y2="47" class="sec"/>
+<rect x="8" y="108" width="150" height="50" rx="6" class="neutral f"/>
+<text x="83" y="131.01" class="" text-anchor="middle">controller</text>
+<text x="83" y="140.55" class="s secf" text-anchor="middle">PWM</text>
 <rect x="250" y="108" width="130" height="50" rx="6" class="neutral f"/>
 <text x="315" y="131.01" class="" text-anchor="middle">driver</text>
 <text x="315" y="140.55" class="s secf" text-anchor="middle">to the gate</text>
-<line x1="150" y1="133" x2="245.72" y2="133" class="sec"/>
+<line x1="158" y1="133" x2="245.72" y2="133" class="sec"/>
 <polygon points="250,133 245.72,131.2 245.72,134.8" class="secf" style="stroke:none"/>
 <line x1="315" y1="72" x2="315" y2="108" class="sec"/>
 <line x1="90" y1="72" x2="90" y2="108" class="sec"/>
@@ -39,6 +39,6 @@
 <rect x="6" y="13.05" width="6.6" height="6.6" rx="1.22" class="accent f"/>
 <text x="16.27" y="18.7" class="s">isolation barrier</text>
 <line x1="100.08" y1="16.35" x2="113.52" y2="16.35" class="s1 thick"/>
-<text x="117.19" y="18.7" class="s"><tspan font-style="italic">i</tspan> = <tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">iso</tspan><tspan dy="-0.21em"> · d</tspan><tspan font-style="italic">v</tspan>/d<tspan font-style="italic">t</tspan>: current through the barrier capacitance</text>
+<text x="117.19" y="18.7" class="s"><tspan font-style="italic">i</tspan> = <tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">iso</tspan><tspan dy="-0.21em"> · d</tspan><tspan font-style="italic">v</tspan>/d<tspan font-style="italic">t</tspan>: barrier current</text>
 </g>
 </svg>

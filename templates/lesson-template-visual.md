@@ -22,7 +22,7 @@ Two sentences: the engineering question this lesson answers and why it matters. 
 
 *Figure 2. Caption.*
 
-One idea, built around this one figure. Short paragraphs: three sentences at most. Define every symbol where it first appears. Display mathematics in kramdown/MathJax form:
+One idea, built around this one figure. Short paragraphs: three sentences at most. Define every symbol where it first appears. Display mathematics in kramdown/MathJax form, with `\lvert x \rvert` for an absolute value (a bare `|` inside mathematics is refused, because the website would read the line as a table row):
 
 $$
 d = \frac{1 + m}{2}

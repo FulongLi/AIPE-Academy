@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 425.83" width="340" height="329.05" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 445.75" width="290" height="293.79" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Switch or diode: the direction of the current decides</title>
 <desc id="figure-desc">Four drawings of one leg with a switch and an anti-parallel diode in each position. With current flowing out of the leg, the upper switch S1 conducts while the leg is high and the lower diode D2 while it is low. With current flowing into the leg, the upper diode D1 conducts while the leg is high and the lower switch S2 while it is low.</desc>
-<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
-<text x="6" y="22.71" class="t">Switch or diode: the direction of the</text>
-<text x="6" y="45.42" class="t">current decides</text>
-<text x="6" y="66.06" class="s secf">One leg in its four cases; the conducting device is</text>
-<text x="6" y="86.71" class="s secf">highlighted</text>
-<g transform="translate(0 98.09)">
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Switch or diode: the direction of the</text>
+<text x="6" y="51.28" class="t">current decides</text>
+<text x="6" y="75.48" class="s secf">One leg in its four cases; the conducting</text>
+<text x="6" y="99.68" class="s secf">device is highlighted</text>
+<g transform="translate(0 114.7)">
 <line x1="42" y1="30" x2="142" y2="30" class="ink"/>
 <line x1="42" y1="140" x2="142" y2="140" class="ink"/>
 <text x="36" y="35" class="secf" text-anchor="end">+</text>
@@ -14,23 +14,23 @@
 <line x1="66" y1="30" x2="66" y2="42" class="s1 thick"/>
 <line x1="66" y1="73" x2="66" y2="85" class="s1 thick"/>
 <rect x="47" y="42" width="38" height="31" rx="5" class="accent f"/>
-<text x="66" y="62.71" class="" text-anchor="middle">S1</text>
+<text x="66" y="63.34" class="" text-anchor="middle">S1</text>
 <line x1="118" y1="30" x2="118" y2="42" class="ink"/>
 <line x1="118" y1="73" x2="118" y2="85" class="ink"/>
 <rect x="99" y="42" width="38" height="31" rx="5" class="neutral f"/>
-<text x="118" y="62.71" class="" text-anchor="middle">D1</text>
+<text x="118" y="63.34" class="" text-anchor="middle">D1</text>
 <line x1="66" y1="85" x2="66" y2="97" class="ink"/>
 <line x1="66" y1="128" x2="66" y2="140" class="ink"/>
 <rect x="47" y="97" width="38" height="31" rx="5" class="neutral f"/>
-<text x="66" y="117.71" class="" text-anchor="middle">S2</text>
+<text x="66" y="118.34" class="" text-anchor="middle">S2</text>
 <line x1="118" y1="85" x2="118" y2="97" class="ink"/>
 <line x1="118" y1="128" x2="118" y2="140" class="ink"/>
 <rect x="99" y="97" width="38" height="31" rx="5" class="neutral f"/>
-<text x="118" y="117.71" class="" text-anchor="middle">D2</text>
+<text x="118" y="118.34" class="" text-anchor="middle">D2</text>
 <line x1="66" y1="85" x2="118" y2="85" class="ink"/>
-<circle cx="92" cy="85" r="4.4" class="s1f" style="stroke:none"/>
-<line x1="92" y1="85" x2="160.94" y2="85" class="s1"/>
-<polygon points="170,85 160.94,81.2 160.94,88.8" class="s1f" style="stroke:none"/>
+<circle cx="92" cy="85" r="5.16" class="s1f" style="stroke:none"/>
+<line x1="92" y1="85" x2="159.38" y2="85" class="s1"/>
+<polygon points="170,85 159.38,80.54 159.38,89.46" class="s1f" style="stroke:none"/>
 <text x="152" y="76" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> &gt; 0</tspan></text>
 <text x="32" y="20" class="s" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> = 1: </tspan>S1 conducts</text>
 <line x1="262" y1="30" x2="362" y2="30" class="ink"/>
@@ -40,23 +40,23 @@
 <line x1="286" y1="30" x2="286" y2="42" class="ink"/>
 <line x1="286" y1="73" x2="286" y2="85" class="ink"/>
 <rect x="267" y="42" width="38" height="31" rx="5" class="neutral f"/>
-<text x="286" y="62.71" class="" text-anchor="middle">S1</text>
+<text x="286" y="63.34" class="" text-anchor="middle">S1</text>
 <line x1="338" y1="30" x2="338" y2="42" class="ink"/>
 <line x1="338" y1="73" x2="338" y2="85" class="ink"/>
 <rect x="319" y="42" width="38" height="31" rx="5" class="neutral f"/>
-<text x="338" y="62.71" class="" text-anchor="middle">D1</text>
+<text x="338" y="63.34" class="" text-anchor="middle">D1</text>
 <line x1="286" y1="85" x2="286" y2="97" class="ink"/>
 <line x1="286" y1="128" x2="286" y2="140" class="ink"/>
 <rect x="267" y="97" width="38" height="31" rx="5" class="neutral f"/>
-<text x="286" y="117.71" class="" text-anchor="middle">S2</text>
+<text x="286" y="118.34" class="" text-anchor="middle">S2</text>
 <line x1="338" y1="85" x2="338" y2="97" class="s1 thick"/>
 <line x1="338" y1="128" x2="338" y2="140" class="s1 thick"/>
 <rect x="319" y="97" width="38" height="31" rx="5" class="accent f"/>
-<text x="338" y="117.71" class="" text-anchor="middle">D2</text>
+<text x="338" y="118.34" class="" text-anchor="middle">D2</text>
 <line x1="286" y1="85" x2="338" y2="85" class="ink"/>
-<circle cx="312" cy="85" r="4.4" class="s1f" style="stroke:none"/>
-<line x1="312" y1="85" x2="380.94" y2="85" class="s1"/>
-<polygon points="390,85 380.94,81.2 380.94,88.8" class="s1f" style="stroke:none"/>
+<circle cx="312" cy="85" r="5.16" class="s1f" style="stroke:none"/>
+<line x1="312" y1="85" x2="379.38" y2="85" class="s1"/>
+<polygon points="390,85 379.38,80.54 379.38,89.46" class="s1f" style="stroke:none"/>
 <text x="372" y="76" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> &gt; 0</tspan></text>
 <text x="252" y="20" class="s" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> = 0: </tspan>D2 conducts</text>
 <line x1="42" y1="192" x2="142" y2="192" class="ink"/>
@@ -66,23 +66,23 @@
 <line x1="66" y1="192" x2="66" y2="204" class="ink"/>
 <line x1="66" y1="235" x2="66" y2="247" class="ink"/>
 <rect x="47" y="204" width="38" height="31" rx="5" class="neutral f"/>
-<text x="66" y="224.71" class="" text-anchor="middle">S1</text>
+<text x="66" y="225.34" class="" text-anchor="middle">S1</text>
 <line x1="118" y1="192" x2="118" y2="204" class="s1 thick"/>
 <line x1="118" y1="235" x2="118" y2="247" class="s1 thick"/>
 <rect x="99" y="204" width="38" height="31" rx="5" class="accent f"/>
-<text x="118" y="224.71" class="" text-anchor="middle">D1</text>
+<text x="118" y="225.34" class="" text-anchor="middle">D1</text>
 <line x1="66" y1="247" x2="66" y2="259" class="ink"/>
 <line x1="66" y1="290" x2="66" y2="302" class="ink"/>
 <rect x="47" y="259" width="38" height="31" rx="5" class="neutral f"/>
-<text x="66" y="279.71" class="" text-anchor="middle">S2</text>
+<text x="66" y="280.34" class="" text-anchor="middle">S2</text>
 <line x1="118" y1="247" x2="118" y2="259" class="ink"/>
 <line x1="118" y1="290" x2="118" y2="302" class="ink"/>
 <rect x="99" y="259" width="38" height="31" rx="5" class="neutral f"/>
-<text x="118" y="279.71" class="" text-anchor="middle">D2</text>
+<text x="118" y="280.34" class="" text-anchor="middle">D2</text>
 <line x1="66" y1="247" x2="118" y2="247" class="ink"/>
-<circle cx="92" cy="247" r="4.4" class="s1f" style="stroke:none"/>
-<line x1="170" y1="247" x2="110.06" y2="247" class="s1"/>
-<polygon points="101,247 110.06,250.8 110.06,243.2" class="s1f" style="stroke:none"/>
+<circle cx="92" cy="247" r="5.16" class="s1f" style="stroke:none"/>
+<line x1="170" y1="247" x2="111.62" y2="247" class="s1"/>
+<polygon points="101,247 111.62,251.46 111.62,242.54" class="s1f" style="stroke:none"/>
 <text x="152" y="238" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> &lt; 0</tspan></text>
 <text x="32" y="182" class="s" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> = 1: </tspan>D1 conducts</text>
 <line x1="262" y1="192" x2="362" y2="192" class="ink"/>
@@ -92,27 +92,27 @@
 <line x1="286" y1="192" x2="286" y2="204" class="ink"/>
 <line x1="286" y1="235" x2="286" y2="247" class="ink"/>
 <rect x="267" y="204" width="38" height="31" rx="5" class="neutral f"/>
-<text x="286" y="224.71" class="" text-anchor="middle">S1</text>
+<text x="286" y="225.34" class="" text-anchor="middle">S1</text>
 <line x1="338" y1="192" x2="338" y2="204" class="ink"/>
 <line x1="338" y1="235" x2="338" y2="247" class="ink"/>
 <rect x="319" y="204" width="38" height="31" rx="5" class="neutral f"/>
-<text x="338" y="224.71" class="" text-anchor="middle">D1</text>
+<text x="338" y="225.34" class="" text-anchor="middle">D1</text>
 <line x1="286" y1="247" x2="286" y2="259" class="s1 thick"/>
 <line x1="286" y1="290" x2="286" y2="302" class="s1 thick"/>
 <rect x="267" y="259" width="38" height="31" rx="5" class="accent f"/>
-<text x="286" y="279.71" class="" text-anchor="middle">S2</text>
+<text x="286" y="280.34" class="" text-anchor="middle">S2</text>
 <line x1="338" y1="247" x2="338" y2="259" class="ink"/>
 <line x1="338" y1="290" x2="338" y2="302" class="ink"/>
 <rect x="319" y="259" width="38" height="31" rx="5" class="neutral f"/>
-<text x="338" y="279.71" class="" text-anchor="middle">D2</text>
+<text x="338" y="280.34" class="" text-anchor="middle">D2</text>
 <line x1="286" y1="247" x2="338" y2="247" class="ink"/>
-<circle cx="312" cy="247" r="4.4" class="s1f" style="stroke:none"/>
-<line x1="390" y1="247" x2="330.06" y2="247" class="s1"/>
-<polygon points="321,247 330.06,250.8 330.06,243.2" class="s1f" style="stroke:none"/>
+<circle cx="312" cy="247" r="5.16" class="s1f" style="stroke:none"/>
+<line x1="390" y1="247" x2="331.62" y2="247" class="s1"/>
+<polygon points="321,247 331.62,251.46 331.62,242.54" class="s1f" style="stroke:none"/>
 <text x="372" y="238" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> &lt; 0</tspan></text>
 <text x="252" y="182" class="s" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em"> = 0: </tspan>S2 conducts</text>
 </g>
-<g transform="translate(0 418.06)">
+<g transform="translate(0 436.65)">
 
 </g>
 </svg>

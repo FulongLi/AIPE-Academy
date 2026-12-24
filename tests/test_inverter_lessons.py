@@ -255,6 +255,10 @@ class PictureFirstFormRules(unittest.TestCase):
         (self.root / "assets/power-electronics/three-phase-inverter/l2-spectrum.narrow.svg").unlink()
         self.refused("narrow edition")
 
+    def test_bare_bar_inside_mathematics_is_refused(self):
+        self.rewrite(lambda t: t.replace("\\lvert E", "|E", 1))
+        self.refused("bare \\| inside mathematics")
+
     def test_lesson_without_a_lab_is_refused(self):
         path = self.root / "curriculum/catalogue.json"
         rows = json.loads(path.read_text(encoding="utf-8"))

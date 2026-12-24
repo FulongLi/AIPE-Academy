@@ -172,30 +172,36 @@ def quadrant_icon(fig: Figure, cx: float, cy: float, r: float, carries: set, blo
 
 
 def icon_grid(fig: Figure, items: list[tuple[set, set, str, str]]) -> None:
-    """Five icons in a row of three and a row of two, each with a name and a secondary line."""
-    r, row_h = 30.0, 118.0
-    for k, (carries, blocks, name, second) in enumerate(items):
-        row, column = divmod(k, 3)
-        cx = (74.0 + 146.0 * column) if row == 0 else (147.0 + 146.0 * column)
-        cy = 36.0 + row_h * row
-        quadrant_icon(fig, cx, cy, r, carries, blocks)
-        y = cy + r + size("text") * 1.3
-        for line in lib.wrap(name, "text", 138.0):
-            fig.text(cx, y, line, "", "middle")
-            y += size("text") * 1.25
-        for line in lib.wrap(second, "small", 138.0) if second else []:
-            fig.text(cx, y, line, "s secf", "middle")
-            y += size("small") * 1.25
+    """Icons with a name and a secondary line each: three to a row in the wide edition, two in the narrow one."""
+    columns = 2 if lib.EDITION == "narrow" else 3
+    r, cell = 30.0, 432.0 / columns
+    top = 6.0
+    for start in range(0, len(items), columns):
+        row = items[start:start + columns]
+        offset = (columns - len(row)) * cell / 2.0   # a short last row is centred
+        lowest = top
+        for k, (carries, blocks, name, second) in enumerate(row):
+            cx, cy = 4.0 + offset + cell * (k + 0.5), top + r
+            quadrant_icon(fig, cx, cy, r, carries, blocks)
+            y = cy + r + size("text") * 1.3
+            for line in lib.wrap(name, "text", cell - 8.0):
+                fig.text(cx, y, line, "", "middle")
+                y += size("text") * 1.25
+            for line in lib.wrap(second, "small", cell - 8.0) if second else []:
+                fig.text(cx, y, line, "s secf", "middle")
+                y += size("small") * 1.25
+            lowest = max(lowest, y)
+        top = lowest + size("small") * 0.6
 
 
 def icon_legend(fig: Figure) -> None:
     fig.cursor = size("small") * 0.4
     fig.legend([("line", "s1", T("carries current while on", "导通时承载的电流方向")),
-                ("line", "s2", T("blocks voltage while off", "关断时承受的电压极性"))])
+                ("line", "s2", T("blocks voltage while off", "关断时阻断的电压极性"))])
 
 
 def fig_arrangements() -> Figure:
-    fig = Figure(250, T("A device is described by the current it carries and the voltage it blocks", "一个器件由它能承载的电流方向和能阻断的电压极性来描述"),
+    fig = Figure(520, T("A device is described by the current it carries and the voltage it blocks", "一个器件由它能承载的电流方向和能阻断的电压极性来描述"),
                  T("Five arrangements in the current-voltage plane of a switch position", "五种器件组合在开关位置电流-电压平面上的表示"),
                  T("Five small current-voltage planes. A diode carries current in one direction and blocks one voltage polarity, "
                    "without control. A transistor carries one current direction and blocks one polarity. A transistor with an "
@@ -236,7 +242,7 @@ def fig_ideal_switch() -> Figure:
     fig.dot(x0 + w, y0 + h, "s2f")
     fig.text(x0 + w, y0 + h + size("small") * 1.35, T(f"off: {V_DC:.0f} V, 0 A", f"关断：{V_DC:.0f} V，0 A"), "s", "end")
     fig.dot(x0 + w, y0 + 12, "inkf")
-    fig.text(x0 + w - 8, y0 + 12 + size("small") * 1.5, T(f"{V_DC:.0f} V \u00d7 {I_L:.1f} A = {V_DC * I_L / 1000:.0f} kW", f"{V_DC:.0f} V \u00d7 {I_L:.1f} A = {V_DC * I_L / 1000:.0f} kW"), "s", "end")
+    fig.text(x0 + w - 8, y0 + 12 + size("small") * 2.2, T(f"{V_DC:.0f} V \u00d7 {I_L:.1f} A = {V_DC * I_L / 1000:.0f} kW", f"{V_DC:.0f} V \u00d7 {I_L:.1f} A = {V_DC * I_L / 1000:.0f} kW"), "s", "end")
     fig.text(x0 + w / 2, y0 + h / 2 + size("small") * 0.9, T("only while switching", "只在开关过程中经过"), "s secf", "middle")
     fig.cursor = size("small") * 1.2
     fig.legend([("line", "s1", T("on", "导通")), ("line", "s2", T("off", "关断")), ("box", "t2 s2", T("voltage and current at once: loss", "电压与电流同时存在：损耗"))])
@@ -244,7 +250,7 @@ def fig_ideal_switch() -> Figure:
 
 
 def fig_positions() -> Figure:
-    fig = Figure(250, T("Each position of a converter asks for certain quadrants", "变换器的每个开关位置都要求特定的象限"),
+    fig = Figure(520, T("Each position of a converter asks for certain quadrants", "变换器的每个开关位置都要求特定的象限"),
                  T("What the position must carry and block, and the smallest arrangement that does it", "各位置须承载的电流、须阻断的电压，以及满足要求的最简组合"),
                  T("Five positions in the current-voltage plane. The switch of a buck converter carries one current direction and "
                    "blocks one polarity: a transistor. Its freewheeling position: a diode. Each position of an inverter leg carries "
@@ -265,7 +271,7 @@ def fig_on_state() -> Figure:
     igbt = dev.IGBT
     hot = quadrants_lab.on_state(I_L, dev.T_HOT)["hot"]
     crossover = hot["crossover_current"]["value"]
-    fig = Figure(246, T("A MOSFET is a resistance, an IGBT has a knee: below 38 A the MOSFET drops less", "MOSFET 是电阻，IGBT 有拐点电压：38 A 以下 MOSFET 压降更低"),
+    fig = Figure(246, T("A MOSFET is a resistance, an IGBT has a knee: below 38 A the MOSFET drops less", "MOSFET 是电阻，IGBT 有门槛电压：38 A 以下 MOSFET 压降更低"),
                  T("On-state voltage in volts against current in amperes", "通态压降（伏）与电流（安）"),
                  T("On-state voltage against current. The MOSFET lines start at zero and rise with 40 milliohms when cold and 56 "
                    "milliohms at 150 degrees. The IGBT line starts at 1.0 V and rises with 30 milliohms. At the 22.7 A of the example "
@@ -293,14 +299,14 @@ def fig_on_state() -> Figure:
 def fig_voltage_margin() -> Figure:
     peak = dev.simulate("off").metrics["v_ds_peak"]
     rows = [(V_DC, "s1f", T(f"DC link: {V_DC:.0f} V", f"直流母线：{V_DC:.0f} V")),
-            (peak, "s2f", T(f"peak at turn-off: {peak:.0f} V (model, lesson 3)", f"关断时的峰值：{peak:.0f} V（模型，第 3 课）")),
+            (peak, "s2f", T(f"peak at turn-off: {peak:.0f} V (circuit model)", f"关断时的峰值：{peak:.0f} V（电路模型）")),
             (0.8 * M.v_rated, "secf", T(f"design limit, 80 % of the rating: {0.8 * M.v_rated:.0f} V", f"设计上限，额定值的 80%：{0.8 * M.v_rated:.0f} V")),
             (M.v_rated, "inkf", T(f"blocking voltage of the device: {M.v_rated:.0f} V", f"器件的阻断电压：{M.v_rated:.0f} V"))]
     fig = Figure(200, T("An 800 V DC link takes a 1200 V device", "800 V 直流母线要用 1200 V 的器件"),
                  T("Voltages across one switch position", "一个开关位置上的各电压"),
                  T("Four horizontal bars. The DC link is 800 V. The switching overshoot raises the peak to 855 V. A design limit of 80 "
                    "percent of the rating is 960 V. The blocking voltage of the device is 1200 V.",
-                   "四条水平柱。直流母线 800 V；开关过冲使峰值达到 855 V；按额定值 80% 取的设计上限为 960 V；器件的阻断电压为 1200 V。"))
+                   "四根水平条。直流母线 800 V；开关过冲使峰值达到 855 V；按额定值 80% 取的设计上限为 960 V；器件的阻断电压为 1200 V。"))
     scale = 420.0 / M.v_rated
     step = size("small") * 1.5 + 22.0
     for k, (value, cls, label) in enumerate(rows):
@@ -316,10 +322,10 @@ def fig_device_classes() -> Figure:
                    "阻断电压与开关频率；对数坐标；表示商用器件主要分布的范围，并非极限"),
                  T("Four rectangles on logarithmic axes of switching frequency and blocking voltage. Silicon MOSFETs: 20 V to 900 V, "
                    "20 kHz to 1 MHz. Silicon IGBTs: 600 V to 6.5 kV, 1 kHz to 30 kHz. Silicon-carbide MOSFETs: 650 V to 3.3 kV, 10 kHz "
-                   "to 300 kHz. Gallium-nitride transistors: 40 V to 650 V, 100 kHz to 5 MHz. The 10 kW inverter at 800 V and 10 kHz "
+                   "to 300 kHz. Gallium-nitride transistors: 40 V to 650 V, 100 kHz to 5 MHz. The 10 kW inverter, with 1200 V devices at 10 kHz, "
                    "lies where IGBTs and silicon-carbide MOSFETs overlap.",
                    "对数坐标上的四个矩形，横轴为开关频率，纵轴为阻断电压。硅 MOSFET：20 V～900 V，20 kHz～1 MHz；硅 IGBT：600 V～6.5 kV，1 kHz～30 kHz；"
-                   "碳化硅 MOSFET：650 V～3.3 kV，10 kHz～300 kHz；氮化镓晶体管：40 V～650 V，100 kHz～5 MHz。800 V、10 kHz 的 10 kW 逆变器位于 IGBT 与碳化硅 MOSFET 重叠的区域。"))
+                   "碳化硅 MOSFET：650 V～3.3 kV，10 kHz～300 kHz；氮化镓晶体管：40 V～650 V，100 kHz～5 MHz。10 kW 逆变器使用 1200 V 器件、开关频率 10 kHz，位于 IGBT 与碳化硅 MOSFET 重叠的区域。"))
     plot = Plot(fig, 46, 8, 372, 200, (3.0, 7.0), (1.0, 4.0))
     for k, label in zip((1, 2, 3, 4), ("", "100 V", "1 kV", "10 kV")):
         fig.line(plot.x, plot.py(k), plot.x + plot.w, plot.py(k), "grid thin")
@@ -330,11 +336,11 @@ def fig_device_classes() -> Figure:
         (v0, v1), (f0, f1) = row["voltage"], row["frequency"]
         x0, x1, y0, y1 = plot.px(math.log10(f0)), plot.px(math.log10(f1)), plot.py(math.log10(v1)), plot.py(math.log10(v0))
         fig.rect(x0, y0, x1 - x0, y1 - y0, cls + " o thick", 5)
-    plot.marker(math.log10(dev.F_SW), math.log10(V_DC), "inkf")
+    plot.marker(math.log10(dev.F_SW), math.log10(M.v_rated), "inkf")
     plot.xticks([3, 4, 5, 6, 7], ["1 kHz", "10 kHz", "100 kHz", "1 MHz", "10 MHz"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", cls, T(*names[row["class"]])) for row, cls in zip(quadrants_lab.DEVICE_CLASSES, ("s1", "s2", "s3", "s4"))]
-               + [("dot", "inkf", T("the 10 kW inverter: 800 V, 10 kHz", "10 kW 逆变器：800 V，10 kHz"))])
+               + [("dot", "inkf", T("the 10 kW inverter: 1200 V devices, 10 kHz", "10 kW 逆变器：1200 V 器件，10 kHz"))])
     return fig
 
 
@@ -344,13 +350,13 @@ def fig_datasheet_map() -> Figure:
     charge = dev.gate_charge()
     fig = Figure(260, T("Every datasheet figure holds only under its condition", "数据手册上的每个数值只在其测试条件下成立"),
                  T("Four groups of figures of the representative device, each with the condition it is stated for", "代表性器件的四组数据及各自的测试条件"),
-                 T("Four boxes. Limits: 1200 V and 175 degrees junction temperature, never to be exceeded. On-state: 40 milliohms at "
+                 T("Four boxes. Limits: a blocking voltage of 1200 V, never to be exceeded. On-state: 40 milliohms at "
                    "18 V gate voltage and 25 degrees. Switching: 78 nanocoulombs of gate charge at 800 V and 22.7 A. Thermal: 0.5 kelvin "
                    "per watt from junction to case.",
-                   "四个方框。极限值：1200 V、结温 175 °C，任何时候不得超过；通态：40 mΩ，条件为栅压 18 V、25 °C；开关：栅极电荷 78 nC，条件为 800 V、22.7 A；"
+                   "四个方框。极限值：阻断电压 1200 V，任何时候不得超过；通态：40 mΩ，条件为栅压 18 V、25 °C；开关：栅极电荷 78 nC，条件为 800 V、22.7 A；"
                    "热：结到壳 0.5 K/W。"))
     cells = [
-        (T("limits", "极限值"), sym("V", "DSS", f" = {M.v_rated:.0f} V, ") + sym("T", "j", f" \u2264 {M.t_j_max:.0f} \u00b0C"), T("never exceeded", "任何时候不得超过")),
+        (T("limits", "极限值"), sym("V", "DSS", f" = {M.v_rated:.0f} V"), T("never to be exceeded", "任何时候不得超过")),
         (T("on-state", "通态"), sym("R", "DS(on)", f" = {M.r_on_25 * 1e3:.0f} m\u03a9"), T(f"at {M.v_gs_on:.0f} V gate, 25 \u00b0C", f"栅压 {M.v_gs_on:.0f} V，25 \u00b0C")),
         (T("switching", "开关"), sym("Q", "G", f" = {charge['q_g'] * 1e9:.0f} nC"), T(f"at {V_DC:.0f} V, {I_L:.1f} A", f"{V_DC:.0f} V，{I_L:.1f} A")),
         (T("thermal", "热"), sym("R", "th(j-c)", f" = {M.r_th_jc:.1f} K/W"), T("junction to case", "结到壳")),
@@ -432,7 +438,7 @@ def fig_charge_energy() -> Figure:
     left.label(800, 1e9 * q800, f"{1e9 * q800:.0f} nC", dx=units(8), dy=size("small") * 0.35)
     left.label(800, 1e9 * c800 * 800, f"{1e9 * c800 * 800:.0f}", dx=units(8), dy=size("small") * 0.35, cls="s secf")
     left.xticks([0, 400, 800], ["0", "400", "800 V"])
-    right = Plot(fig, 258, 8, 128, 180, (0.0, 800.0), (0.0, 50.0))
+    right = Plot(fig, 250, 8, 118, 180, (0.0, 800.0), (0.0, 50.0))
     right.grid([10, 20, 30, 40], ["10", "20", "30", "40"], zero=False)
     right.xaxis()
     right.curve([(v, 1e6 * M.e_oss(v)) for v in vs], "s2 thick")
@@ -599,10 +605,10 @@ def fig_locus() -> Figure:
     on, off = dev.simulate("on"), dev.simulate("off")
     fig = Figure(246, T("Each edge crosses the plane far from the axes", "每个边沿都远离坐标轴穿过平面"),
                  T("Drain current in amperes against drain voltage in volts during turn-on and turn-off", "开通与关断过程中的漏极电流（安）与漏极电压（伏）"),
-                 T("The path of drain current against drain voltage. At turn-on the current rises to 39 A at nearly the full 800 V "
-                   "before the voltage falls. At turn-off the voltage rises first, to a peak of 855 V, and the current falls along "
-                   "the way, so this path stays lower.",
-                   "漏极电流相对漏极电压的轨迹。开通时，电流先在接近 800 V 的满电压下升到 39 A，然后电压才下降；关断时电压先上升，峰值 855 V，电流在此过程中下降，因此轨迹较低。"))
+                 T("The path of drain current against drain voltage. At turn-on the current rises to the load current while the voltage "
+                   "is still above 700 V, and peaks at 39 A as the voltage starts to fall. At turn-off the voltage rises first, to a "
+                   "peak of 855 V, and the current falls along the way, so this path stays lower.",
+                   "漏极电流相对漏极电压的轨迹。开通时，电流升到负载电流时电压仍在 700 V 以上，电压开始下降时电流达到 39 A 的峰值；关断时电压先上升，峰值 855 V，电流在此过程中下降，因此轨迹较低。"))
     plot = Plot(fig, 40, 8, 360, 192, (0.0, 900.0), (-5.0, 44.0))
     plot.grid([0, 10, 20, 30, 40], ["0", "10", "20", "30", "40 A"])
     plot.curve(list(zip(on.v_ds, on.i_drain)), "s1 thick")
@@ -646,7 +652,7 @@ def fig_turn_off() -> Figure:
 def fig_energies() -> Figure:
     estimate = dev.switching_estimate()
     on, off = dev.simulate("on").metrics, dev.simulate("off").metrics
-    fig = Figure(240, T("The textbook estimate is fair at turn-on and three times too high at turn-off", "教科书式估算在开通时还算接近，在关断时高出三倍"),
+    fig = Figure(240, T("The textbook estimate is a quarter too high at turn-on and three times too high at turn-off", "教科书式估算在开通时偏高约四分之一，在关断时是模型结果的三倍"),
                  T("Energy lost in the channel per event, in microjoules", "每次开关动作中沟道损耗的能量（μJ）"),
                  T("Bars of switching energy. Turn-on: the estimate is 418 microjoules of overlap plus 130 for the output capacitances, "
                    "548 in total; the circuit model gives 441. Turn-off: the estimate is 388, the circuit model 129.",
@@ -675,7 +681,7 @@ def fig_energy_vs_current() -> Figure:
     currents = [0.02, 2.5, 5.0, 10.0, 15.0, I_L, 30.0, 40.0]
     energies = [1e3 * dev.switching_summary(M, V_DC, i)["e_total"] for i in currents]
     igbt = lambda i: 1e3 * sum(dev.IGBT.switching_energy(V_DC, i))
-    fig = Figure(246, T("The MOSFET loses 0.13 mJ even at no current; the IGBT loses five times more at full current", "MOSFET 在零电流时也损耗 0.13 mJ；满电流时 IGBT 的损耗是它的五倍"),
+    fig = Figure(246, T("The MOSFET loses 0.13 mJ even at no current; the IGBT loses five times more at full current", "MOSFET 在零电流时也损耗 0.13 mJ；满电流时 IGBT 的损耗约为它的五倍"),
                  T("Switching energy per period (turn-on plus turn-off) in millijoules against load current, at 800 V", "800 V 下每个开关周期的开关能量（开通加关断，mJ）与负载电流"),
                  T("Switching energy per period against load current. The MOSFET curve starts at 0.13 millijoules at zero current, which "
                    "is the charge of the output capacitances times the voltage, and reaches 0.57 at 22.7 A. The IGBT line starts at "
@@ -721,7 +727,7 @@ def fig_gate_loop() -> Figure:
                    "电路图。驱动器的输出在 +18 V 与 −4 V 之间切换，经两条支路到达栅极：开通电阻串一个二极管，关断电阻串一个反向的二极管。"
                    "器件内部有内部栅极电阻和栅极电容。本例中栅极电荷 78 nC，峰值电流 1.8 A，驱动功率 17 mW。"))
     y, up, down = 86.0, 56.0, 116.0
-    box(fig, 6, y - 40, 92, 80, [T("driver", "驱动器"), f"+{M.v_gs_on:.0f} V / {MINUS}{abs(M.v_gs_off):.0f} V"], raw=False)
+    box(fig, 6, y - 40, 92, 80, [T("driver", "驱动器"), f"+{M.v_gs_on:.0f} V", f"{MINUS}{abs(M.v_gs_off):.0f} V"], raw=False)
     fig.line(98, y, 116, y)
     fig.line(116, up, 116, down)
     diode_h(fig, 116, 156, up, "s1")
@@ -763,14 +769,14 @@ def fig_drive_power() -> Figure:
     fig = Figure(240, T("Drive power is charge times voltage swing times frequency", "驱动功率等于电荷乘电压摆幅再乘频率"),
                  T("Gate-drive power in milliwatts against switching frequency; logarithmic axes", "栅极驱动功率（毫瓦）与开关频率；对数坐标"),
                  T("A straight line on logarithmic axes: the gate-drive power rises in proportion to the switching frequency, from 17 "
-                   "milliwatts at 10 kHz to 172 milliwatts at 100 kHz.",
-                   "对数坐标上的一条直线：栅极驱动功率与开关频率成正比，从 10 kHz 的 17 mW 上升到 100 kHz 的 172 mW。"))
+                   "milliwatts at 10 kHz to 171 milliwatts at 100 kHz.",
+                   "对数坐标上的一条直线：栅极驱动功率与开关频率成正比，从 10 kHz 的 17 mW 上升到 100 kHz 的 171 mW。"))
     plot = Plot(fig, 66, 8, 326, 190, (3.0, 6.0), (0.0, 3.5))
-    for k, label in zip((0, 1, 2, 3), ("", "10 mW", "100 mW", "1 W")):
+    for k, label in zip((0, 1, 2, 3), ("", "10 mW", "0.1 W", "1 W")):
         fig.line(plot.x, plot.py(k), plot.x + plot.w, plot.py(k), "grid thin")
         fig.text(plot.x - units(6), plot.py(k) + size("small") * 0.35, label, "s secf num", "end")
     plot.curve([(3.0, math.log10(power(1e3))), (6.0, math.log10(power(1e6)))], "s1 thick")
-    for f in (dev.F_SW, 10 * dev.F_SW):
+    for f in (10e3, 100e3):
         plot.marker(math.log10(f), math.log10(power(f)), "s1f")
         plot.label(math.log10(f), math.log10(power(f)), f"{power(f):.0f} mW", dx=units(9), dy=size("small") * 0.9)
     plot.xticks([3, 4, 5, 6], ["1 kHz", "10 kHz", "100 kHz", "1 MHz"])
@@ -797,9 +803,9 @@ def fig_gate_current() -> Figure:
     plot.curve(window(on, t_end, on.i_gate), "s1 thick")
     plot.marker(0.0, peak, "s1f")
     plot.label(0.0, peak, f"{peak:.2f} A", dx=units(9), dy=size("small") * 0.35)
-    plot.label(ns((t2 + t3) / 2), 2.0, T("drain voltage falls", "漏极电压下降"), "middle", dy=size("small") * 1.2, cls="s secf")
     plot.xticks([0, 30, 60, 90], ["0", "30", "60", "90 ns"])
     fig.cursor = size("small") * 0.8
+    fig.legend([("box", "accent", T("the drain voltage falls", "漏极电压下降的时段"))])
     note_model(fig)
     return fig
 
@@ -1035,22 +1041,22 @@ def fig_capacitance_vs_on_time() -> Figure:
 
 
 def fig_isolated_circuit() -> Figure:
-    fig = Figure(214, T("An isolated driver has its own supply; what crosses the barrier is a small capacitance", "隔离驱动有自己的电源；跨过隔离带的只是一个很小的电容"),
-                 T("Signal and power cross an isolation barrier; the driver side rides on the switch node", "信号和电能都跨过隔离带；驱动侧随开关节点浮动"),
+    fig = Figure(214, T("An isolated driver has its own supply; what crosses the barrier is a small capacitance", "隔离驱动有自己的电源；跨过隔离栅的只是一个很小的电容"),
+                 T("Signal and power cross an isolation barrier; the driver side rides on the switch node", "信号和电能都跨过隔离栅；驱动侧随开关节点浮动"),
                  T("A block diagram. On the left, at control potential, are the controller and the primary of an isolated supply. On "
                    "the right, referred to the switch node, are the supply output with plus 18 V and minus 4 V, and the driver that "
                    "feeds the gate. Between the two sides is the isolation barrier. Its stray capacitance carries a current "
                    "whenever the switch node jumps.",
                    "方框图。左侧处于控制电位，有控制器和隔离电源的原边；右侧以开关节点为参考，有输出 +18 V 和 −4 V 的电源副边，以及给栅极供电的驱动器。"
-                   "两侧之间是隔离带。每当开关节点跳变，隔离带的寄生电容中就流过电流。"))
+                   "两侧之间是隔离栅。每当开关节点跳变，隔离栅的寄生电容中就流过电流。"))
     barrier = 200.0
     fig.rect(barrier - 14, 4, 28, 172, "accent f", 6)
-    box(fig, 30, 22, 120, 50, [T("isolated supply", "隔离电源"), T("primary", "原边")], raw=False)
+    box(fig, 8, 22, 150, 50, [T("isolated supply", "隔离电源"), T("primary", "原边")], raw=False)
     box(fig, 250, 22, 130, 50, [T("secondary", "副边"), f"+{M.v_gs_on:.0f} V / {MINUS}{abs(M.v_gs_off):.0f} V"], raw=False)
-    fig.line(150, 47, 250, 47, "sec")
-    box(fig, 30, 108, 120, 50, [T("controller", "控制器"), "PWM"], raw=False)
+    fig.line(158, 47, 250, 47, "sec")
+    box(fig, 8, 108, 150, 50, [T("controller", "控制器"), "PWM"], raw=False)
     box(fig, 250, 108, 130, 50, [T("driver", "驱动器"), T("to the gate", "接栅极")], raw=False)
-    fig.arrow(150, 133, 250, 133, "sec", "secf")
+    fig.arrow(158, 133, 250, 133, "sec", "secf")
     fig.line(315, 72, 315, 108, "sec")
     fig.line(90, 72, 90, 108, "sec")
     capacitor_h(fig, barrier - 26, barrier + 26, 90, "s1")
@@ -1061,18 +1067,20 @@ def fig_isolated_circuit() -> Figure:
     fig.text(90, 176 + size("small") * 1.2, T("control potential", "控制电位"), "s secf", "middle")
     fig.text(315, 176 + size("small") * 1.2, T("on the switch node", "随开关节点浮动"), "s secf", "middle")
     fig.cursor = size("small") * 1.0
-    fig.legend([("box", "accent", T("isolation barrier", "隔离带")), ("line", "s1", sym("i", "", " = ") + sym("C", "iso", " \u00b7 d") + sym("v", "", "/d") + sym("t") + T(": current through the barrier capacitance", "：流过隔离电容的电流"))])
+    fig.legend([("box", "accent", T("isolation barrier", "隔离栅")), ("line", "s1", sym("i", "", " = ") + sym("C", "iso", " \u00b7 d") + sym("v", "", "/d") + sym("t") + T(": barrier current", "：隔离栅电流"))])
     return fig
 
 
 def fig_common_mode_current() -> Figure:
-    isolated = high_side_lab.analyse()["isolated"]
-    slope = high_side_lab.analyse()["switch_node"]["dv_dt"]["value"] / 1e9
-    fig = Figure(240, T("At 29 V/ns even 10 pF pass 0.29 A across the barrier", "29 V/ns 时，仅 10 pF 就让 0.29 A 流过隔离带"),
-                 T("Current through the barrier capacitance in amperes against the slope of the switch node in volts per nanosecond", "流过隔离电容的电流（安）与开关节点的电压变化率（V/ns）"),
-                 T("Two straight lines: the current through a barrier capacitance of 2 picofarads and of 10 picofarads against the "
-                   "voltage slope. At the 29 volts per nanosecond of the example they carry 0.06 A and 0.29 A.",
-                   "两条直线：隔离电容为 2 pF 和 10 pF 时，流过它的电流随电压变化率的变化。在本例的 29 V/ns 下分别为 0.06 A 和 0.29 A。"))
+    result = high_side_lab.analyse()
+    isolated = result["isolated"]
+    slope = result["switch_node"]["steepest_dv_dt"]["value"] / 1e9
+    i_signal, i_supply = isolated["common_mode_current_signal_isolator"]["value"], isolated["common_mode_current_supply"]["value"]
+    fig = Figure(240, T(f"At {slope:.0f} V/ns even 10 pF pass {i_supply:.1f} A across the barrier", f"{slope:.0f} V/ns 时，仅 10 pF 就让 {i_supply:.1f} A 流过隔离栅"),
+                 T("Current through the barrier capacitance in amperes against the slope of the switch node in volts per nanosecond", "流过隔离栅电容的电流（安）与开关节点的电压变化率（V/ns）"),
+                 T(f"Two straight lines: the current through a barrier capacitance of 2 picofarads and of 10 picofarads against the "
+                   f"voltage slope. At the steepest slope of the example, {slope:.0f} volts per nanosecond, they carry {i_signal:.2f} A and {i_supply:.2f} A.",
+                   f"两条直线：隔离栅电容为 2 pF 和 10 pF 时，流过它的电流随电压变化率的变化。在本例最陡的变化率 {slope:.0f} V/ns 下，分别为 {i_signal:.2f} A 和 {i_supply:.2f} A。"))
     plot = Plot(fig, 40, 8, 340, 190, (0.0, 100.0), (0.0, 1.05))
     plot.grid([0.25, 0.5, 0.75, 1.0], ["0.25", "0.5", "0.75", "1.0"], zero=False)
     plot.xaxis()
@@ -1081,10 +1089,10 @@ def fig_common_mode_current() -> Figure:
         plot.curve([(0, 0), (100, c * 100e9)], cls + " thick")
         plot.marker(slope, c * slope * 1e9, cls + "f")
         plot.label(100, c * 100e9, name, dx=units(8), dy=size("small") * 0.35)
-    plot.xticks([0, slope, 50, 100], ["0", f"{slope:.0f}", "50", "100 V/ns"])
+    plot.xticks([0, slope, 75, 100], ["0", f"{slope:.0f}", "75", "100 V/ns"])
     fig.cursor = size("small") * 0.8
-    fig.note(T(f"Supply {isolated['common_mode_current_supply']['value']:.2f} A, signal isolator {isolated['common_mode_current_signal_isolator']['value']:.2f} A at the slope of the example. Barrier capacitances assumed.",
-               f"在本例的变化率下：电源 {isolated['common_mode_current_supply']['value']:.2f} A，信号隔离器 {isolated['common_mode_current_signal_isolator']['value']:.2f} A。隔离电容为假设值。"))
+    fig.note(T(f"Supply {i_supply:.2f} A, signal isolator {i_signal:.2f} A at the steepest slope of the example. Barrier capacitances assumed.",
+               f"在本例最陡的变化率下：电源 {i_supply:.2f} A，信号隔离器 {i_signal:.2f} A。隔离栅电容为假设值。"))
     return fig
 
 
@@ -1127,28 +1135,33 @@ def fig_dead_time_timing() -> Figure:
     off_time = max(c["outgoing_channel_off_after"]["value"] for c in result["cases"])
     on_delay = min(c["incoming_gate_at_threshold_after"]["value"] for c in result["cases"])
     dead, minimum = result["chosen_dead_time"]["value"], result["smallest_safe_dead_time"]["value"]
-    fig = Figure(206, T("The outgoing channel needs 66 ns to stop; the incoming one must not start before", "退出的沟道要 66 ns 才关断；接替的沟道不能在此之前导通"),
+    fig = Figure(206, T(f"The outgoing channel needs {ns(off_time):.0f} ns to stop; the incoming one must not start before", f"退出的沟道要 {ns(off_time):.0f} ns 才关断；接替的沟道不能在此之前导通"),
                  T("Time in nanoseconds after the turn-off command of the outgoing switch; worst case of cold and hot", "以退出开关的关断指令为起点的时间（纳秒）；取冷态与热态中的最坏情况"),
-                 T("A timeline. The channel of the outgoing switch conducts until 66 nanoseconds after its turn-off command. Without "
-                   "dead time the incoming gate would reach its threshold after 7 nanoseconds, and both channels would conduct together "
-                   "for 58 nanoseconds. With 100 nanoseconds of dead time the incoming gate reaches threshold at 107 nanoseconds.",
-                   "时间轴。退出开关的沟道在其关断指令之后 66 ns 才停止导通。若没有死区，接替开关的栅压 7 ns 后就达到阈值，两个沟道将同时导通 58 ns；加入 100 ns 死区后，接替开关在 107 ns 才达到阈值。"))
-    plot = Plot(fig, 8, 6, 414, 20, (0.0, 140.0), (0.0, 3.0))
+                 T(f"A timeline. The channel of the outgoing switch conducts until {ns(off_time):.0f} nanoseconds after its turn-off command. "
+                   f"Without dead time the incoming gate would reach its threshold after {ns(on_delay):.0f} nanoseconds, and both channels would "
+                   f"conduct together for {ns(off_time - on_delay):.0f} nanoseconds. With {ns(dead):.0f} nanoseconds of dead time the incoming gate "
+                   f"reaches threshold at {ns(dead + on_delay):.0f} nanoseconds.",
+                   f"时间轴。退出开关的沟道在其关断指令之后 {ns(off_time):.0f} ns 才停止导通。若没有死区，接替开关的栅压 {ns(on_delay):.0f} ns 后就达到阈值，"
+                   f"两个沟道将同时导通 {ns(off_time - on_delay):.0f} ns；加入 {ns(dead):.0f} ns 死区后，接替开关在 {ns(dead + on_delay):.0f} ns 才达到阈值。"))
+    span = 200.0
+    plot = Plot(fig, 8, 6, 414, 20, (0.0, span), (0.0, 3.0))
     row_h = 14.0
     labels = [(T(f"outgoing channel conducts until {ns(off_time):.0f} ns", f"退出的沟道导通到 {ns(off_time):.0f} ns"), 0.0, ns(off_time), "s1f"),
               (T(f"no dead time: incoming channel from {ns(on_delay):.0f} ns, overlap {ns(off_time - on_delay):.0f} ns",
-                 f"无死区：接替的沟道从 {ns(on_delay):.0f} ns 起导通，重叠 {ns(off_time - on_delay):.0f} ns"), ns(on_delay), 140.0, "s2f"),
+                 f"无死区：接替的沟道从 {ns(on_delay):.0f} ns 起导通，重叠 {ns(off_time - on_delay):.0f} ns"), ns(on_delay), span, "s2f"),
               (T(f"{ns(dead):.0f} ns dead time: incoming channel from {ns(dead + on_delay):.0f} ns", f"{ns(dead):.0f} ns 死区：接替的沟道从 {ns(dead + on_delay):.0f} ns 起导通"),
-               ns(dead + on_delay), 140.0, "s3f")]
-    step = size("small") * 1.5 + row_h + 8.0
-    for k, (label, start, end, cls) in enumerate(labels):
-        y = plot.y + 4.0 + k * step
-        fig.text(plot.x, y + size("small"), label, "s")
-        fig.fill_rect(plot.px(start), y + size("small") * 1.45, plot.px(end) - plot.px(start), row_h, cls, 2)
-    plot.y, plot.h = plot.y, 4.0 + 3 * step
+               ns(dead + on_delay), span, "s3f")]
+    y = plot.y + 4.0
+    for label, start, end, cls in labels:
+        for line in lib.wrap(label, "small", plot.w):
+            y += size("small") * 1.3
+            fig.text(plot.x, y, line, "s")
+        fig.fill_rect(plot.px(start), y + size("small") * 0.45, plot.px(end) - plot.px(start), row_h, cls, 2)
+        y += size("small") * 0.45 + row_h + 6.0
+    plot.h = y - plot.y
     fig.line(plot.px(ns(off_time)), 6.0, plot.px(ns(off_time)), plot.y + plot.h, "sec dash")
     fig.line(plot.x, plot.y + plot.h, plot.x + plot.w, plot.y + plot.h, "zero thin")
-    plot.xticks([0, 50, 100, 140], ["0", "50", "100", "140 ns"])
+    plot.xticks([0, 50, 100, 150, 200], ["0", "50", "100", "150", "200 ns"])
     fig.cursor = size("small") * 0.8
     fig.note(T(f"Smallest safe dead time with {ns(minimum - (off_time - on_delay)):.0f} ns of driver mismatch: {ns(minimum):.0f} ns. Model result.",
                f"计入 {ns(minimum - (off_time - on_delay)):.0f} ns 的驱动延迟偏差后，最小安全死区为 {ns(minimum):.0f} ns。模型计算结果。"))
@@ -1158,12 +1171,12 @@ def fig_dead_time_timing() -> Figure:
 def fig_voltage_error() -> Figure:
     cost = lambda t: dead_time_lab.cost(t, dev.T_HOT)
     us = [0.02 * k for k in range(1, 101)]
-    fig = Figure(240, T("Dead time takes voltage away and adds low harmonics, in proportion to its length", "死区吃掉一部分电压并带来低次谐波，两者都与死区长度成正比"),
+    fig = Figure(240, T("Dead time shifts the voltage and adds low harmonics, in proportion to its length", "死区使电压产生偏差并带来低次谐波，两者都与死区长度成正比"),
                  T("Percent of the fundamental against dead time in microseconds, for the 10 kW inverter at 10 kHz", "占基波的百分比与死区时间（微秒），10 kHz 的 10 kW 逆变器"),
-                 T("Two straight lines against dead time up to 2 microseconds. The loss of fundamental voltage reaches 6.1 percent of "
+                 T("Two straight lines against dead time up to 2 microseconds. The fundamental voltage error reaches 6.1 percent of "
                    "the bridge voltage at 2 microseconds; the fifth-harmonic current reaches 4.6 percent of the fundamental current. "
-                   "At 100 nanoseconds both are about 0.3 and 0.2 percent.",
-                   "两条随死区时间（至 2 μs）变化的直线。2 μs 时基波电压损失达到桥侧电压的 6.1%，5 次谐波电流达到基波电流的 4.6%；100 ns 时两者分别约为 0.3% 和 0.2%。"))
+                   "At 150 nanoseconds they are about 0.5 and 0.3 percent.",
+                   "两条随死区时间（至 2 μs）变化的直线。2 μs 时基波电压误差达到桥侧电压的 6.1%，5 次谐波电流达到基波电流的 4.6%；150 ns 时两者分别约为 0.5% 和 0.3%。"))
     plot = Plot(fig, 40, 8, 340, 190, (0.0, 2.0), (0.0, 7.0))
     plot.grid([2, 4, 6], ["2", "4", "6 %"], zero=False)
     plot.xaxis()
@@ -1171,34 +1184,39 @@ def fig_voltage_error() -> Figure:
                            ("fifth_harmonic_current_over_fundamental", "s2", T("5th current", "5 次电流"))):
         values = [100 * cost(t * 1e-6)[key]["value"] for t in us]
         plot.curve(list(zip(us, values)), cls + " thick")
-        for t in (0.1, 2.0):
+        for t in (0.15, 2.0):
             plot.marker(t, 100 * cost(t * 1e-6)[key]["value"], cls + "f")
     plot.xticks([0, 0.5, 1.0, 1.5, 2.0], ["0", "0.5", "1.0", "1.5", "2.0 \u03bcs"])
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("loss of fundamental voltage", "基波电压损失")), ("line", "s2", T("fifth-harmonic current", "5 次谐波电流"))])
+    fig.legend([("line", "s1", T("fundamental voltage error", "基波电压误差")), ("line", "s2", T("fifth-harmonic current", "5 次谐波电流"))])
     fig.note(T("Ideal case: the current keeps its sign and moves the switch node within the dead time.", "理想情况：电流不变号，并能在死区内把开关节点拉到另一侧母线。"))
     return fig
 
 
 def fig_induced_gate() -> Figure:
     hot = dev.T_HOT
-    cases = [(10.0, 0.0, "s2"), (10.0, M.v_gs_off, "s1"), (2.2, M.v_gs_off, "s3")]
-    t_end = 70e-9
+    r_off = dev.R_G_OFF_EXT
+    cases = [(r_off, 0.0, "s2", T(f"{r_off:g} \u03a9 to 0 V", f"{r_off:g} \u03a9 接 0 V")),
+             (r_off, M.v_gs_off, "s1", T(f"{r_off:g} \u03a9 to {num(M.v_gs_off, 0)} V", f"{r_off:g} \u03a9 接 {num(M.v_gs_off, 0)} V")),
+             (0.0, M.v_gs_off, "s3", T(f"clamp, {num(M.v_gs_off, 0)} V", f"钳位，{num(M.v_gs_off, 0)} V"))]
+    t_end = 110e-9
+    peaks = [max(dead_time_lab.induced_gate_trace(r, v, hot)[1]) for r, v, _, _ in cases]
     fig = Figure(246, T("The rising drain voltage lifts the gate of the switch that is off", "上升的漏极电压会把处于关断状态的开关的栅压抬起来"),
                  T("Gate voltage in volts of the off switch against time in nanoseconds, while the other switch of the leg turns on; 150 \u00b0C", "桥臂另一个开关开通时，关断开关的栅极电压（伏）随时间（纳秒）的变化；150 \u00b0C"),
-                 T("Three traces of the gate voltage of the switch that is off. Held at 0 V through 10 ohms it rises to 7.6 V, far above "
-                   "the threshold of 2.05 V: the switch turns on. Held at minus 4 V through 10 ohms it still reaches 3.3 V. Held at "
-                   "minus 4 V through 2.2 ohms it peaks at 1.3 V and stays off.",
-                   "关断开关栅压的三条波形。经 10 \u03a9 保持在 0 V 时，栅压升到 7.6 V，远高于 2.05 V 的阈值：开关误导通；经 10 \u03a9 保持在 −4 V 时仍达到 3.3 V；经 2.2 \u03a9 保持在 −4 V 时峰值为 1.3 V，保持关断。"))
+                 T(f"Three traces of the gate voltage of the switch that is off. Held at 0 V through {r_off:g} ohms it rises to {peaks[0]:.1f} V, "
+                   f"far above the threshold of {M.v_th(hot):.2f} V: the switch turns on. Held at minus 4 V through {r_off:g} ohms it still reaches "
+                   f"{peaks[1]:.1f} V. With an active clamp at the gate and minus 4 V it peaks at {num(peaks[2], 1)} V and stays off.",
+                   f"关断开关栅压的三条波形。经 {r_off:g} \u03a9 保持在 0 V 时，栅压升到 {peaks[0]:.1f} V，远高于 {M.v_th(hot):.2f} V 的阈值：开关误导通；"
+                   f"经 {r_off:g} \u03a9 保持在 −4 V 时仍达到 {peaks[1]:.1f} V；栅极加有源钳位并保持 −4 V 时，峰值为 {num(peaks[2], 1)} V，保持关断。"))
     plot = Plot(fig, 40, 8, 318, 196, (0.0, ns(t_end)), (-5.0, 9.0))
     plot.grid([-4, 0, 4, 8], [f"{MINUS}4", "0", "4", "8 V"])
     plot.reference(M.v_th(hot))
     entries = []
-    for r_off, v_off, cls in cases:
-        time, trace, _ = dead_time_lab.induced_gate_trace(r_off, v_off, hot)
-        plot.curve([(ns(t), v) for t, v in zip(time, trace) if t <= t_end], cls + " thick")
-        entries.append(("line", cls, T(f"{r_off:g} \u03a9 to {num(v_off, 0)} V: peak {num(max(trace), 1)} V", f"{r_off:g} \u03a9 接 {num(v_off, 0)} V：峰值 {num(max(trace), 1)} V")))
-    plot.xticks([0, 20, 40, 60], ["0", "20", "40", "60 ns"])
+    for (r, v_off, cls, name), peak in zip(cases, peaks):
+        time, trace, _ = dead_time_lab.induced_gate_trace(r, v_off, hot)
+        plot.curve([(ns(t), y) for t, y in zip(time, trace) if t <= t_end], cls + " thick")
+        entries.append(("line", cls, name + T(f": peak {num(peak, 1)} V", f"：峰值 {num(peak, 1)} V")))
+    plot.xticks([0, 50, 100], ["0", "50", "100 ns"])
     fig.cursor = size("small") * 0.8
     fig.legend(entries + [("dash", "sec", T(f"threshold when hot: {M.v_th(hot):.2f} V", f"热态阈值：{M.v_th(hot):.2f} V"))])
     note_model(fig)
@@ -1207,28 +1225,30 @@ def fig_induced_gate() -> Figure:
 
 def fig_short_circuit() -> Figure:
     short = dead_time_lab.analyse()["short_circuit"]
-    i_sc = short["short_circuit_current_25C"]["value"]
-    r_on = M.r_on(25.0)
+    i_sc = short["short_circuit_current_hot"]["value"]
+    r_on = M.r_on(dev.T_HOT)
     fig = Figure(246, T("In a short circuit the device itself limits the current, at the full voltage", "短路时由器件自身限流，而且承受全部电压"),
-                 T(f"Drain current in amperes against drain voltage (logarithmic) with the gate at {M.v_gs_on:.0f} V", f"栅压 {M.v_gs_on:.0f} V 时的漏极电流（安）与漏极电压（对数坐标）"),
-                 T("The current of the device against its voltage on a logarithmic voltage axis. Up to about 7 V the current follows "
-                   "the on-resistance; above that it is limited to 185 A. The normal operating point is at 0.9 V and 22.7 A. In a "
-                   "short circuit the device carries 185 A at 800 V, which is 148 kW. A detection threshold of 9 V lies between the two.",
-                   "对数电压轴上器件电流与电压的关系。约 7 V 以下电流沿导通电阻直线变化，再往上被限制在 185 A。正常工作点为 0.9 V、22.7 A；短路时器件在 800 V 下承载 185 A，即 148 kW。9 V 的检测阈值位于两者之间。"))
-    plot = Plot(fig, 54, 8, 336, 192, (-1.0, 3.0), (0.0, 215.0))
+                 T(f"Drain current in amperes against drain voltage (logarithmic) with the gate at {M.v_gs_on:.0f} V, at 150 \u00b0C", f"栅压 {M.v_gs_on:.0f} V、150 \u00b0C 时的漏极电流（安）与漏极电压（对数坐标）"),
+                 T(f"The current of the hot device against its voltage on a logarithmic voltage axis. Up to about {i_sc * r_on:.0f} V the "
+                   f"current follows the on-resistance; above that it is limited to {i_sc:.0f} A. The normal operating point is at "
+                   f"{I_L * r_on:.1f} V and {I_L:.1f} A. In a short circuit the device carries {i_sc:.0f} A at 800 V, which is "
+                   f"{V_DC * i_sc / 1000:.0f} kW. A detection threshold of 9 V lies between the two.",
+                   f"对数电压轴上热态器件电流与电压的关系。约 {i_sc * r_on:.0f} V 以下电流沿导通电阻直线变化，再往上被限制在 {i_sc:.0f} A。"
+                   f"正常工作点为 {I_L * r_on:.1f} V、{I_L:.1f} A；短路时器件在 800 V 下承载 {i_sc:.0f} A，即 {V_DC * i_sc / 1000:.0f} kW。9 V 的检测阈值位于两者之间。"))
+    plot = Plot(fig, 54, 8, 336, 192, (-1.0, 3.0), (0.0, 235.0))
     plot.grid([50, 100, 150, 200], ["50", "100", "150", "200 A"], zero=False)
     plot.xaxis()
     vs = [10.0 ** (-1.0 + 4.0 * k / 200.0) for k in range(201)]
     plot.curve([(math.log10(v), min(i_sc, v / r_on)) for v in vs], "s1 thick")
     threshold = short["detection_threshold"]["value"]
     fig.line(plot.px(math.log10(threshold)), plot.y, plot.px(math.log10(threshold)), plot.y + plot.h, "sec dash")
-    plot.label(math.log10(threshold), 215.0, T(f"detection {threshold:.0f} V", f"检测阈值 {threshold:.0f} V"), "end", dx=-units(6), dy=size("small") * 1.1, cls="s secf")
+    plot.label(math.log10(threshold), 235.0, T(f"detection {threshold:.0f} V", f"检测阈值 {threshold:.0f} V"), "end", dx=-units(6), dy=size("small") * 1.1, cls="s secf")
     plot.marker(math.log10(I_L * r_on), I_L, "inkf")
-    plot.label(math.log10(I_L * r_on), I_L, T("normal", "正常"), dx=units(9), dy=size("small") * 1.1)
     plot.marker(math.log10(V_DC), i_sc, "s2f")
-    plot.label(math.log10(V_DC), i_sc, T(f"short circuit: {V_DC * i_sc / 1000:.0f} kW", f"短路：{V_DC * i_sc / 1000:.0f} kW"), "end", dx=-units(4), dy=size("small") * 1.6)
     plot.xticks([-1, 0, 1, 2, 3], ["0.1 V", "1 V", "10 V", "100 V", "1 kV"])
     fig.cursor = size("small") * 0.8
+    fig.legend([("dot", "inkf", T(f"normal: {I_L:.1f} A at {I_L * r_on:.1f} V", f"正常：{I_L * r_on:.1f} V、{I_L:.1f} A")),
+                ("dot", "s2f", T(f"short circuit: {i_sc:.0f} A at {V_DC:.0f} V, {V_DC * i_sc / 1000:.0f} kW", f"短路：{V_DC:.0f} V、{i_sc:.0f} A，{V_DC * i_sc / 1000:.0f} kW"))])
     note_model(fig)
     return fig
 
@@ -1239,11 +1259,13 @@ def fig_fault_timeline() -> Figure:
              (short["driver_delay"]["value"], "s3f", T("driver delay", "驱动延迟")),
              (short["soft_turn_off"]["time_until_channel_is_off"]["value"], "s2f", T("soft turn-off", "软关断"))]
     total, withstand = short["time_from_fault_to_off"]["value"], short["withstand_time"]["value"]
-    fig = Figure(120, T("From fault to off in 0.53 \u03bcs, against 3 \u03bcs the device withstands", "从故障到关断 0.53 \u03bcs，而器件能承受 3 \u03bcs"),
+    fig = Figure(120, T(f"From fault to off in {total * 1e6:.2f} \u03bcs, against 3 \u03bcs the device withstands", f"从故障到关断 {total * 1e6:.2f} \u03bcs，而器件能承受 3 \u03bcs"),
                  T("Time in microseconds after the short circuit begins", "短路开始后的时间（微秒）"),
-                 T("A time bar from 0 to 3 microseconds. Blanking takes 0.30 microseconds, the filter 0.10, the driver delay 0.05 and "
-                   "the soft turn-off 0.08, 0.53 in total. The device withstands a short circuit for 3 microseconds.",
-                   "0～3 μs 的时间条。消隐 0.30 μs、滤波 0.10 μs、驱动延迟 0.05 μs、软关断 0.08 μs，合计 0.53 μs；器件可承受短路 3 μs。"))
+                 T(f"A time bar from 0 to 3 microseconds. Blanking takes {parts[0][0] * 1e6:.2f} microseconds, the filter {parts[1][0] * 1e6:.2f}, "
+                   f"the driver delay {parts[2][0] * 1e6:.2f} and the soft turn-off {parts[3][0] * 1e6:.2f}, {total * 1e6:.2f} in total. "
+                   "The device withstands a short circuit for 3 microseconds.",
+                   f"0～3 μs 的时间条。消隐 {parts[0][0] * 1e6:.2f} μs、滤波 {parts[1][0] * 1e6:.2f} μs、驱动延迟 {parts[2][0] * 1e6:.2f} μs、"
+                   f"软关断 {parts[3][0] * 1e6:.2f} μs，合计 {total * 1e6:.2f} μs；器件可承受短路 3 μs。"))
     plot = Plot(fig, 8, 8, 414, 40, (0.0, 3.2e-6), (0.0, 1.0))
     fig.rect(plot.px(0.0), plot.y + 6, plot.px(withstand) - plot.px(0.0), 22, "neutral f", 3)
     start = 0.0

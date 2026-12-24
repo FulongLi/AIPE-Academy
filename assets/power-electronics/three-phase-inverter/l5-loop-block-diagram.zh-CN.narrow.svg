@@ -1,50 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260.22" width="340" height="201.08" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 279.28" width="290" height="184.07" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">电流环的一个轴：限制它的是延迟</title>
 <desc id="figure-desc">方框图。电流给定减去实测电流后送入 PI 控制器；其输出加上电源电压前馈和交叉耦合补偿；总和经过采样与 PWM 的延迟（约 1.5 个开关周期），驱动被控对象 1/(R + sL)，其输出电流被反馈回来。</desc>
-<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
-<text x="6" y="22.71" class="t">电流环的一个轴：限制它的是延迟</text>
-<text x="6" y="43.35" class="s secf">d 轴。前馈抵消电源电压和耦合项，PI 只需处理误差；q 轴相同，</text>
-<text x="6" y="63.99" class="s secf">耦合项为 +ωL·id</text>
-<g transform="translate(0 65.38)">
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电流环的一个轴：限制它的是延迟</text>
+<text x="6" y="49.84" class="s secf">d 轴。前馈抵消电源电压和耦合项，PI 只需处理误差；q</text>
+<text x="6" y="74.04" class="s secf">轴相同，耦合项为 +ωL·id</text>
+<g transform="translate(0 80.15)">
 <text x="2" y="74" class="" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*</tspan></text>
-<line x1="2" y1="84" x2="22.94" y2="84" class="sec"/>
-<polygon points="32,84 22.94,80.2 22.94,87.8" class="secf" style="stroke:none"/>
+<line x1="2" y1="84" x2="21.38" y2="84" class="sec"/>
+<polygon points="32,84 21.38,79.54 21.38,88.46" class="secf" style="stroke:none"/>
 <circle cx="41" cy="84" r="9" class="sec"/>
 <text x="27" y="78" class="s secf" text-anchor="middle">+</text>
 <text x="53" y="108" class="s secf" text-anchor="middle">−</text>
-<line x1="50" y1="84" x2="54.94" y2="84" class="sec"/>
-<polygon points="64,84 54.94,80.2 54.94,87.8" class="secf" style="stroke:none"/>
+<line x1="50" y1="84" x2="53.38" y2="84" class="sec"/>
+<polygon points="64,84 53.38,79.54 53.38,88.46" class="secf" style="stroke:none"/>
 <rect x="64" y="57" width="58" height="54" rx="7" class="neutral f"/>
 <text x="93" y="82" class="" text-anchor="middle">PI</text>
-<text x="93" y="101.79" class="s secf" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">, </tspan><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="122" y1="84" x2="128.94" y2="84" class="sec"/>
-<polygon points="138,84 128.94,80.2 128.94,87.8" class="secf" style="stroke:none"/>
+<text x="93" y="104.86" class="s secf" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">, </tspan><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="122" y1="84" x2="127.38" y2="84" class="sec"/>
+<polygon points="138,84 127.38,79.54 127.38,88.46" class="secf" style="stroke:none"/>
 <circle cx="147" cy="84" r="9" class="sec"/>
-<text x="147" y="88.98" class="s secf" text-anchor="middle">+</text>
-<line x1="147" y1="36" x2="147" y2="65.94" class="sec"/>
-<polygon points="147,75 150.8,65.94 143.2,65.94" class="secf" style="stroke:none"/>
+<text x="147" y="89.84" class="s secf" text-anchor="middle">+</text>
+<line x1="147" y1="36" x2="147" y2="64.38" class="sec"/>
+<polygon points="147,75 151.46,64.38 142.54,64.38" class="secf" style="stroke:none"/>
 <text x="147" y="30" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em"> − ωL</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="156" y1="84" x2="160.94" y2="84" class="sec"/>
-<polygon points="170,84 160.94,80.2 160.94,87.8" class="secf" style="stroke:none"/>
+<line x1="156" y1="84" x2="159.38" y2="84" class="sec"/>
+<polygon points="170,84 159.38,79.54 159.38,88.46" class="secf" style="stroke:none"/>
 <rect x="170" y="57" width="96" height="54" rx="7" class="accent f"/>
 <text x="218" y="82" class="" text-anchor="middle">延迟</text>
-<text x="218" y="101.79" class="s secf" text-anchor="middle"><tspan font-style="italic">≈ 1.5 T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="266" y1="84" x2="272.94" y2="84" class="sec"/>
-<polygon points="282,84 272.94,80.2 272.94,87.8" class="secf" style="stroke:none"/>
+<text x="218" y="104.86" class="s secf" text-anchor="middle"><tspan font-style="italic">≈ 1.5 T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="266" y1="84" x2="271.38" y2="84" class="sec"/>
+<polygon points="282,84 271.38,79.54 271.38,88.46" class="secf" style="stroke:none"/>
 <rect x="282" y="57" width="102" height="54" rx="7" class="neutral f"/>
 <text x="333" y="82" class="" text-anchor="middle">1/(R + sL)</text>
-<text x="333" y="101.79" class="s secf" text-anchor="middle">被控对象</text>
-<line x1="384" y1="84" x2="414.94" y2="84" class="sec"/>
-<polygon points="424,84 414.94,80.2 414.94,87.8" class="secf" style="stroke:none"/>
+<text x="333" y="104.86" class="s secf" text-anchor="middle">被控对象</text>
+<line x1="384" y1="84" x2="413.38" y2="84" class="sec"/>
+<polygon points="424,84 413.38,79.54 413.38,88.46" class="secf" style="stroke:none"/>
 <text x="426" y="74" class="" text-anchor="end"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<circle cx="402" cy="84" r="3.36" class="secf" style="stroke:none"/>
+<circle cx="402" cy="84" r="3.94" class="secf" style="stroke:none"/>
 <line x1="402" y1="84" x2="402" y2="146" class="sec"/>
 <line x1="402" y1="146" x2="41" y2="146" class="sec"/>
-<line x1="41" y1="146" x2="41" y2="102.06" class="sec"/>
-<polygon points="41,93 37.2,102.06 44.8,102.06" class="secf" style="stroke:none"/>
-<text x="220" y="164.51" class="s secf" text-anchor="middle">每个开关周期采样一次</text>
+<line x1="41" y1="146" x2="41" y2="103.62" class="sec"/>
+<polygon points="41,93 36.54,103.62 45.46,103.62" class="secf" style="stroke:none"/>
+<text x="220" y="167.7" class="s secf" text-anchor="middle">每个开关周期采样一次</text>
 </g>
-<g transform="translate(0 235.38)">
+<g transform="translate(0 250.15)">
 
 </g>
 </svg>

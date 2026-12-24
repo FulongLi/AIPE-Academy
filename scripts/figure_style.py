@@ -3,7 +3,7 @@
 Every figure is drawn once, on a canvas 440 units wide, and emitted twice:
 
     <name>.svg          wide, shown 720 px wide on a desktop page
-    <name>.narrow.svg   narrow, shown 340 px wide on a phone
+    <name>.narrow.svg   narrow, shown about 290 px wide in the lesson column of a 390 px phone
 
 The geometry is the same; text size and line weight are set per edition so that text is
 between 11 and 15 px and lines about 2 px at the width the edition is shown at. Titles, notes
@@ -26,7 +26,7 @@ FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingF
 # Sizes in CSS pixels at the width the edition is shown at.
 EDITIONS = {
     "wide": {"display": 720.0, "text": 13.0, "small": 12.0, "title": 15.0, "line": 2.0, "mid": 1.5, "thin": 1.0},
-    "narrow": {"display": 340.0, "text": 11.5, "small": 11.0, "title": 13.5, "line": 1.8, "mid": 1.4, "thin": 1.0},
+    "narrow": {"display": 290.0, "text": 11.0, "small": 11.0, "title": 13.0, "line": 1.7, "mid": 1.3, "thin": 1.0},
 }
 EDITION = "wide"
 
@@ -218,6 +218,14 @@ class Figure:
                 self.below.append(f'<circle cx="{n(x + swatch / 2)}" cy="{n(mid)}" r="{n(units(4))}" class="{cls}" style="stroke:none"/>')
             else:
                 self.below.append(f'<line x1="{n(x)}" y1="{n(mid)}" x2="{n(x + swatch)}" y2="{n(mid)}" class="{cls}{" dash" if kind == "dash" else ""} thick"/>')
+            room = WIDTH - 4.0 - (x + swatch + units(6))
+            if text_width(markup, "small") > room and "<" not in markup:  # one entry wider than the canvas: wrap it
+                for k, line in enumerate(wrap(markup, "small", room)):
+                    if k:
+                        y += line_height
+                    self.below.append(f'<text x="{n(x + swatch + units(6))}" y="{n(y)}" class="s">{escape(line)}</text>')
+                x = WIDTH
+                continue
             self.below.append(f'<text x="{n(x + swatch + units(6))}" y="{n(y)}" class="s">{markup}</text>')
             x += width + gap
         self.cursor = y + size("small") * 0.4
@@ -258,6 +266,11 @@ class Plot:
     """A rectangular plotting area inside the drawing area of a figure."""
 
     def __init__(self, fig: Figure, x: float, y: float, w: float, h: float, xr: tuple[float, float], yr: tuple[float, float]):
+        # In the narrow edition the text is larger against the canvas: a plot that carries tick labels at its left
+        # (one drawn at least 30 units in) gets room for five characters there, at the cost of its own width.
+        room = 58.0
+        if EDITION == "narrow" and 30.0 <= x < room:
+            x, w = room, w - (room - x)
         self.fig, self.x, self.y, self.w, self.h, self.xr, self.yr = fig, x, y, w, h, xr, yr
         fig.see(y + h, y - size("small") * 0.6)
 
@@ -272,8 +285,11 @@ class Plot:
         for k, value in enumerate(values):
             self.fig.line(self.x, self.py(value), self.x + self.w, self.py(value), "grid thin")
             label = None if labels is None else labels[k]
-            if label is not None:
-                self.fig.text(self.x - units(6), self.py(value) + size("small") * 0.35, label, "s secf num", "end")
+            if label:
+                if text_width(label, "small") + units(6) <= self.x:
+                    self.fig.text(self.x - units(6), self.py(value) + size("small") * 0.35, label, "s secf num", "end")
+                else:  # no room in the margin (narrow edition): the label sits on its line, inside the plot
+                    self.fig.text(self.x + units(1), self.py(value) - units(3), label, "s secf num")
         if zero and self.yr[0] <= 0.0 <= self.yr[1]:
             self.fig.line(self.x, self.py(0.0), self.x + self.w, self.py(0.0), "zero thin")
 

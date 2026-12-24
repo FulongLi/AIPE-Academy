@@ -34,7 +34,9 @@ Validation performed by the script
 
 Limits
     A model result, not a measurement. Without common-source inductance the model overstates
-    how fast the current can change at low gate resistance.
+    how fast the current can change at low gate resistance. Slopes are 10 to 90 % values; the
+    resistances are sized at the given current and temperature, and the lab reports how the
+    turn-on slope differs at a tenth of the current and when hot.
 
 Reproduce
     python labs/power-electronics/gate_drive_sizing.py
@@ -114,6 +116,21 @@ def analyse(dv_dt: float = 20e9, f_sw: float = dev.F_SW, v_dc: float = dev.V_DC,
         if abs(metrics["dv_dt"] - dv_dt) > 0.03 * dv_dt:
             raise ValueError(f"internal check failed: the sized turn-{name} resistance misses the wanted slope")
     estimate = dev.switching_estimate(device, v_dc, current, dev.R_G_EXT, t_j)
+    # First value from the gate charge alone: the plateau current that moves Q_GD in the wanted time.
+    first_gate_current = charge["q_gd"] * dv_dt / v_dc
+    first_total = (device.v_gs_on - charge["plateau"]) / first_gate_current
+    # Gate current of the circuit model while the drain voltage falls (first attempt, turn-on).
+    event = dev.simulate("on", device, v_dc, current, dev.R_G_EXT, t_j, l_loop)
+    falling = [i for i, v, d in zip(event.i_gate, event.v_ds, event.i_drain) if d >= current and v > 0.05 * v_dc]
+    model_gate_current = sum(falling) / len(falling)
+    # The sizing holds at the stated current and temperature; the turn-on edge is steeper at low current and when hot.
+    low_current = dev.simulate("on", device, v_dc, 0.1 * current, r_on, t_j, l_loop).metrics["dv_dt"]
+    hot = dev.simulate("on", device, v_dc, current, r_on, dev.T_HOT, l_loop).metrics["dv_dt"]
+    standard = v_dc == dev.V_DC and l_loop == dev.L_LOOP and current == dev.I_LOAD
+    average = {name: dev.average_switching_energy(a, b, t_j)["mean"] * f_sw
+               for name, (a, b) in (("first", (dev.R_G_EXT, dev.R_G_EXT)), ("sized", (r_on, r_off)))} if standard else None
+    if standard and t_j == 25.0 and dv_dt == 20e9 and (abs(r_on - dev.R_G_ON_EXT) > 0.1 or abs(r_off - dev.R_G_OFF_EXT) > 0.1):
+        raise ValueError("internal check failed: the design resistances in device_core.py are not what this lab sizes")
     e_reference, e_sized = reference["e_on"] + reference["e_off"], on["e_channel"] + off["e_channel"]
     limit = 0.8 * device.v_rated
     return {
@@ -135,6 +152,7 @@ def analyse(dv_dt: float = 20e9, f_sw: float = dev.F_SW, v_dc: float = dev.V_DC,
             "peak_gate_current": dev.q(swing / r_total, "A"),
             "gate_current_at_plateau_on": dev.q(estimate["gate_current_on"], "A"),
             "gate_current_at_plateau_off": dev.q(estimate["gate_current_off"], "A"),
+            "gate_current_while_voltage_falls_from_model": dev.q(model_gate_current, "A"),
         },
         "sweep": [{"external_gate_resistance": dev.q(r["r_g"], "Ohm"), "dv_dt_on": dev.q(r["dv_dt_on"], "V/s"),
                    "dv_dt_off": dev.q(r["dv_dt_off"], "V/s"), "di_dt_on": dev.q(r["di_dt_on"], "A/s"),
@@ -142,6 +160,10 @@ def analyse(dv_dt: float = 20e9, f_sw: float = dev.F_SW, v_dc: float = dev.V_DC,
                    "energy_per_period": dev.q(r["e_on"] + r["e_off"], "J"),
                    "turn_off_peak_voltage": dev.q(r["v_peak"], "V"), "turn_on_peak_current": dev.q(r["i_peak"], "A")} for r in sweep],
         "sizing": {
+            "first_value_from_gate_charge": {
+                "voltage_transition_time": dev.q(v_dc / dv_dt, "s"), "plateau_gate_current": dev.q(first_gate_current, "A"),
+                "total_gate_resistance": dev.q(first_total, "Ohm"), "external_gate_resistance": dev.q(first_total - device.r_g_int, "Ohm"),
+            },
             "turn_on_resistance": dev.q(r_on, "Ohm"), "turn_off_resistance": dev.q(r_off, "Ohm"),
             "dv_dt_on": dev.q(on["dv_dt"], "V/s"), "dv_dt_off": dev.q(off["dv_dt"], "V/s"),
             "peak_source_current": dev.q(swing / (r_on + device.r_g_int), "A"),
@@ -150,6 +172,10 @@ def analyse(dv_dt: float = 20e9, f_sw: float = dev.F_SW, v_dc: float = dev.V_DC,
             "energy_per_period": dev.q(e_sized, "J"), "energy_per_period_reference": dev.q(e_reference, "J"),
             "energy_ratio_to_reference": dev.q(e_sized / e_reference, "1"),
             "loss_at_this_current": dev.q(e_sized * f_sw, "W"), "loss_at_this_current_reference": dev.q(e_reference * f_sw, "W"),
+            "turn_on_dv_dt_at_a_tenth_of_the_current": dev.q(low_current, "V/s"),
+            "turn_on_dv_dt_hot": dev.q(hot, "V/s"),
+            "average_switching_loss_of_a_position": dev.q(average["sized"], "W") if average else None,
+            "average_switching_loss_of_a_position_reference": dev.q(average["first"], "W") if average else None,
         },
         "overshoot": {
             "turn_off_peak_voltage_reference": dev.q(reference["v_peak"], "V"), "turn_off_peak_voltage_sized": dev.q(off["v_ds_peak"], "V"),

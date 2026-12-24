@@ -22,9 +22,9 @@ A datasheet states dozens of figures, and each one is true only under the condit
 
 *Figure 2. On-resistance of the representative device against junction temperature.*
 
-The headline $$R_{DS(on)}$$ is a typical value at 25 °C and at the full gate voltage. A device at work is hot, and the resistance of the example is then 1.4 times higher. Silicon MOSFETs rise more, often to twice the value.
+The headline $$R_{DS(on)}$$ is a typical value at 25 °C and at the full gate voltage. A device at work is hot, and the resistance of the example is then 1.4 times as high. Silicon MOSFETs rise more, often to twice the value.
 
-Typical also means that half of the parts are worse. A design uses the maximum, and where the datasheet gives a maximum only at 25 °C, it is scaled with the same curve.
+Typical also means that roughly half of the parts are worse. A design uses the maximum, and where the datasheet gives a maximum only at 25 °C, it is scaled with the same curve.
 
 ## Capacitances that shrink
 
@@ -62,7 +62,7 @@ Datasheets often state them directly, or as two equivalent capacitances: $$C_{o(
 
 The gate-charge curve shows the gate voltage while a constant current charges the gate. It has three parts. $$Q_{GS}$$ brings the gate to the plateau voltage, at which the channel carries the load current.
 
-On the plateau the gate voltage stands still while $$Q_{GD}$$ flows into $$C_{GD}$$ and the drain voltage changes. After that the gate rises to its final value. The total $$Q_G$$ is what the gate driver must deliver each time; lesson 4 builds on it.
+On the plateau the gate voltage stands still while $$Q_{GD}$$ flows into $$C_{GD}$$ and the drain voltage changes. After that the gate rises to its final value. The total $$Q_G$$ is what the gate driver must deliver each time; the lesson on [what a gate driver must do](../practical-design/gate-drive-requirements.md) builds on it.
 
 The curve depends on its conditions. A higher drain voltage lengthens the plateau, and a higher current raises it.
 
@@ -72,13 +72,13 @@ The curve depends on its conditions. A higher drain voltage lengthens the platea
 
 *Figure 6. Continuous current rating against case temperature.*
 
-The continuous current on the first page is not a property of the silicon alone. It is the current whose loss heats the junction to its limit while the case is held at 25 °C:
+The continuous current on the first page is not a property of the chip alone. It is the current whose loss heats the junction to its limit while the case is held at 25 °C:
 
 $$
 I_D = \sqrt{\frac{T_{j,max} - T_c}{R_{th(j\text{-}c)}\,R_{DS(on)}(T_{j,max})}}
 $$
 
-No heatsink holds a case at 25 °C. The rating at a realistic case temperature is much lower, and the usable current also has to leave room for switching loss.
+Here $$R_{th(j\text{-}c)}$$ is the thermal resistance from junction to case, $$T_c$$ the case temperature and $$T_{j,max}$$ the junction limit. No heatsink holds a case at 25 °C, so the rating at a realistic case temperature is much lower. The usable current also has to leave room for switching loss.
 
 For a design the same relation is read the other way: junction temperature is case temperature plus loss times $$R_{th(j\text{-}c)}$$.
 
@@ -90,10 +90,10 @@ The representative MOSFET in the 10 kW inverter, at 800 V and 22.68 A. Its figur
 2. Output capacitance: 2400 pF at 0 V falls to 106.3 pF at 800 V.
 3. Charge and energy at 800 V: $$Q_{oss}$$ = 162.6 nC and $$E_{oss}$$ = 45.3 μJ. The equivalent capacitances are 203.2 pF for charge and 141.5 pF for energy. Taking 106.3 pF as constant would give 34.0 μJ, a quarter too little.
 4. Gate charge from −4 V to 18 V: $$Q_{GS}$$ = 23.2 nC, $$Q_{GD}$$ = 29.8 nC and $$Q_G$$ = 77.7 nC, with the plateau at 8.12 V.
-5. Current rating: with 0.5 K/W and a limit of 175 °C, the junction may dissipate 300 W at a case of 25 °C, which is 69.7 A. At a case of 100 °C it is 150 W and 49.3 A.
-6. In use: a loss of 12 W at a case of 100 °C puts the junction at 106.0 °C.
+5. Current rating: with 0.5 K/W and a limit of 175 °C, the device may dissipate 300 W at a case of 25 °C, which is 69.7 A with the typical resistance. At a case of 100 °C it is 150 W and 49.3 A; with the maximum resistance both currents are lower.
+6. In use: an assumed loss of 12 W at a case of 100 °C puts the junction at 106.0 °C.
 
-Model results for a device that describes no product, not measurements.
+Model results for a device that describes no product, not measurements. For a real part, open the maker's own datasheet and read the same figures there, each with its condition.
 
 ## Try it
 
@@ -118,14 +118,16 @@ The script needs only Python. Predict first: at 400 V instead of 800 V, is $$E_{
 1. 30 mΩ × 1.6 = 48 mΩ, and 0.048 × 20² = 19.2 W.
 2. Charge weights all voltages equally, energy weights the high voltages, where the capacitance is small. The energy-related average is therefore the smaller one.
 3. (150 − 90)/0.8 = 75 W.
-4. $$Q_{GD}$$: the gate-drain capacitance has to be charged through twice the voltage swing. $$Q_{GS}$$ hardly changes.
+4. $$Q_{GD}$$: the gate-drain capacitance has to be charged through twice the voltage swing. It grows far less than twofold, here from 22.0 nC to 29.8 nC, because the capacitance is small at high voltage. $$Q_{GS}$$ hardly changes.
 5. The figure assumes a case at 25 °C, which no heatsink provides, and it uses the whole temperature budget for conduction loss, leaving nothing for switching loss.
 
 </details>
 
 ## Where AIPE uses this
 
-No AIPE tool reads a datasheet yet. On the AIPE website, [Gate Charge, Nonlinear Capacitance and Dynamic On-Resistance](https://aipel.co.uk/resources/blog/gate-charge-capacitance-dynamic-resistance/) and [Thermal Resistance Measurements](https://aipel.co.uk/resources/blog/steady-state-thermal-resistance/) describe how these figures are measured, and why a measured value depends on its conditions. The loss that enters the thermal step comes from the currents that [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) computes for each position.
+The [AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/tree/v3.6.0) keeps device records the way this lesson asks a reader to take them: every value with its unit, its operating conditions, its source and its rights status. Its command `aipe-devices devices --query` followed by a part number prints one record.
+
+On the AIPE website, [Gate Charge, Nonlinear Capacitance and Dynamic On-Resistance](https://aipel.co.uk/resources/blog/gate-charge-capacitance-dynamic-resistance/) and [Thermal Resistance Measurements](https://aipel.co.uk/resources/blog/steady-state-thermal-resistance/) describe how these figures are measured, and why a measured value depends on its conditions. The loss that enters the thermal step comes from the currents that [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) computes for each position.
 
 ## Sources
 

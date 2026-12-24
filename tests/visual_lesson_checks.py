@@ -79,7 +79,7 @@ def figures_are_static_accessible_vector_images(case, out: str) -> None:
         case.assertEqual(root.getAttribute("viewBox").split()[2], "440", path.name)
         narrow = path.name.endswith(".narrow.svg")
         shown = float(root.getAttribute("width"))
-        case.assertEqual(shown, 340.0 if narrow else 720.0, path.name)
+        case.assertEqual(shown, 290.0 if narrow else 720.0, path.name)
         # Text between 11 and 15 px at the width the edition is shown at.
         for size in re.findall(r"font-size:([0-9.]+)px", content):
             case.assertTrue(10.95 <= float(size) * shown / 440.0 <= 15.05, f"{path.name}: text of {float(size) * shown / 440.0:.1f} px")
