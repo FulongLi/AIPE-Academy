@@ -252,10 +252,22 @@
         {
           "id": "02-components",
           "lesson_status": {
-            "components": "outline"
+            "components": "outline",
+            "conduction-and-switching-behaviour": "draft",
+            "conduction-and-switching-behaviour-zh": "draft",
+            "reading-a-power-device-datasheet": "draft",
+            "reading-a-power-device-datasheet-zh": "draft",
+            "the-ideal-switch-and-real-devices": "draft",
+            "the-ideal-switch-and-real-devices-zh": "draft"
           },
           "lessons": [
-            "components"
+            "components",
+            "the-ideal-switch-and-real-devices",
+            "the-ideal-switch-and-real-devices-zh",
+            "reading-a-power-device-datasheet",
+            "reading-a-power-device-datasheet-zh",
+            "conduction-and-switching-behaviour",
+            "conduction-and-switching-behaviour-zh"
           ],
           "modules": [
             "pe.devices",
@@ -338,10 +350,22 @@
         {
           "id": "05-practical-design",
           "lesson_status": {
+            "dead-time-miller-turn-on-and-protection": "draft",
+            "dead-time-miller-turn-on-and-protection-zh": "draft",
+            "gate-drive-requirements": "draft",
+            "gate-drive-requirements-zh": "draft",
+            "high-side-driving-and-isolation": "draft",
+            "high-side-driving-and-isolation-zh": "draft",
             "practical-design": "outline"
           },
           "lessons": [
-            "practical-design"
+            "practical-design",
+            "gate-drive-requirements",
+            "gate-drive-requirements-zh",
+            "high-side-driving-and-isolation",
+            "high-side-driving-and-isolation-zh",
+            "dead-time-miller-turn-on-and-protection",
+            "dead-time-miller-turn-on-and-protection-zh"
           ],
           "modules": [
             "pe.magnetics",
@@ -733,7 +757,7 @@
       }
     }
   ],
-  "lesson_count": 25,
+  "lesson_count": 37,
   "modules": [
     {
       "academic_references": [],
@@ -1258,7 +1282,13 @@
         "stage": "02-components"
       },
       "lessons": [
-        "components"
+        "components",
+        "conduction-and-switching-behaviour",
+        "conduction-and-switching-behaviour-zh",
+        "reading-a-power-device-datasheet",
+        "reading-a-power-device-datasheet-zh",
+        "the-ideal-switch-and-real-devices",
+        "the-ideal-switch-and-real-devices-zh"
       ],
       "related": [
         "pe.losses"
@@ -1266,7 +1296,7 @@
       "requires": [
         "f.electronics"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Diodes, MOSFETs, IGBTs, SiC and GaN as switches; datasheets, parasitics and conduction loss.",
         "zh": "作为开关的二极管、MOSFET、IGBT、SiC 与 GaN 器件；数据手册、寄生参数与导通损耗。"
@@ -1627,6 +1657,8 @@
         "stage": "03-converters"
       },
       "lessons": [
+        "conduction-and-switching-behaviour",
+        "conduction-and-switching-behaviour-zh",
         "converters",
         "inverter-device-and-dc-link-currents",
         "inverter-device-and-dc-link-currents-zh"
@@ -1664,7 +1696,9 @@
         "stage": "05-practical-design"
       },
       "lessons": [
-        "practical-design"
+        "practical-design",
+        "reading-a-power-device-datasheet",
+        "reading-a-power-device-datasheet-zh"
       ],
       "related": [
         "pe.practical"
@@ -1672,7 +1706,7 @@
       "requires": [
         "pe.losses"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Thermal resistance, junction temperature, heatsinks and cooling.",
         "zh": "热阻、结温、散热器与冷却。"
@@ -1902,6 +1936,12 @@
         "stage": "05-practical-design"
       },
       "lessons": [
+        "dead-time-miller-turn-on-and-protection",
+        "dead-time-miller-turn-on-and-protection-zh",
+        "gate-drive-requirements",
+        "gate-drive-requirements-zh",
+        "high-side-driving-and-isolation",
+        "high-side-driving-and-isolation-zh",
         "practical-design"
       ],
       "parent": "pe.practical",
@@ -1909,7 +1949,7 @@
       "requires": [
         "pe.devices"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Gate drivers, dead time, bootstrap supplies, isolation, overcurrent and overvoltage protection.",
         "zh": "栅极驱动器、死区、自举电源、隔离、过流与过压保护。"

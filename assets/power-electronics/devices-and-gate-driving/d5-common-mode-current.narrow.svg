@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 471.94" width="290" height="311.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">At 40 V/ns even 10 pF pass 0.4 A across the barrier</title>
+<desc id="figure-desc">Two straight lines: the current through a barrier capacitance of 2 picofarads and of 10 picofarads against the voltage slope. At the steepest slope of the example, 40 volts per nanosecond, they carry 0.08 A and 0.40 A.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">At 40 V/ns even 10 pF pass 0.4 A</text>
+<text x="6" y="51.28" class="t">across the barrier</text>
+<text x="6" y="75.48" class="s secf">Current through the barrier capacitance in</text>
+<text x="6" y="99.68" class="s secf">amperes against the slope of the switch node</text>
+<text x="6" y="123.88" class="s secf">in volts per nanosecond</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="152.76" x2="380" y2="152.76" class="grid thin"/>
+<text x="48.9" y="158.6" class="s secf num" text-anchor="end">0.25</text>
+<line x1="58" y1="107.52" x2="380" y2="107.52" class="grid thin"/>
+<text x="48.9" y="113.37" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="62.29" x2="380" y2="62.29" class="grid thin"/>
+<text x="48.9" y="68.13" class="s secf num" text-anchor="end">0.75</text>
+<line x1="58" y1="17.05" x2="380" y2="17.05" class="grid thin"/>
+<text x="48.9" y="22.89" class="s secf num" text-anchor="end">1.0</text>
+<line x1="58" y1="198" x2="380" y2="198" class="zero thin"/>
+<line x1="187.53" y1="8" x2="187.53" y2="198" class="sec dash"/>
+<polyline points="58,198 380,17.05" class="s1 thick"/>
+<circle cx="187.53" cy="125.21" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="392.14" y="22.89" class="s" text-anchor="start">10 pF</text>
+<polyline points="58,198 380,161.81" class="s2 thick"/>
+<circle cx="187.53" cy="183.44" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="392.14" y="167.65" class="s" text-anchor="start">2 pF</text>
+<text x="58" y="218.86" class="s secf num" text-anchor="middle">0</text>
+<text x="187.53" y="218.86" class="s secf num" text-anchor="middle">40</text>
+<text x="299.5" y="218.86" class="s secf num" text-anchor="middle">75</text>
+<text x="380" y="218.86" class="s secf num" text-anchor="middle">100 V/ns</text>
+</g>
+<g transform="translate(0 372.71)">
+<text x="6" y="37.55" class="s secf">Supply 0.40 A, signal isolator 0.08 A at the</text>
+<text x="6" y="61.75" class="s secf">steepest slope of the example. Barrier</text>
+<text x="6" y="85.95" class="s secf">capacitances assumed.</text>
+</g>
+</svg>

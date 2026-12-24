@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 237.27" width="720" height="388.27" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">上管栅极的参考点是一个跳变 800 V 的节点</title>
+<desc id="figure-desc">两个开关周期内的两条矩形波形。开关节点在 0 V 与 800 V 之间跳变；上管栅极电压以该节点为参考，只在 −4 V 与 +18 V 之间变化，因此它的驱动器和电源都随着 800 V 的跳变一起浮动。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">上管栅极的参考点是一个跳变 800 V 的节点</text>
+<text x="6" y="22.55" class="s secf">两个开关周期：开关节点相对负母线的电压，以及上管栅极相对开关节点的电压</text>
+<g transform="translate(0 23.99)">
+<line x1="52" y1="83.63" x2="392" y2="83.63" class="grid thin"/>
+<text x="48.33" y="86.2" class="s secf num" text-anchor="end">0</text>
+<line x1="52" y1="19.96" x2="392" y2="19.96" class="grid thin"/>
+<text x="48.33" y="22.53" class="s secf num" text-anchor="end">800 V</text>
+<line x1="52" y1="83.63" x2="392" y2="83.63" class="zero thin"/>
+<polyline points="52,83.63 120,83.63 120,19.96 222,19.96 222,83.63 290,83.63 290,19.96 392,19.96" class="s1 thick"/>
+<text x="396.89" y="86.2" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="52" y1="183.6" x2="392" y2="183.6" class="grid thin"/>
+<text x="48.33" y="186.17" class="s secf num" text-anchor="end">−4</text>
+<line x1="52" y1="173.2" x2="392" y2="173.2" class="grid thin"/>
+<line x1="52" y1="126.4" x2="392" y2="126.4" class="grid thin"/>
+<text x="48.33" y="128.97" class="s secf num" text-anchor="end">18 V</text>
+<line x1="52" y1="173.2" x2="392" y2="173.2" class="zero thin"/>
+<polyline points="52,183.6 120,183.6 120,126.4 222,126.4 222,183.6 290,183.6 290,126.4 392,126.4" class="s2 thick"/>
+<text x="396.89" y="186.17" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">GS</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="52" y="203.17" class="s secf num" text-anchor="middle">0</text>
+<text x="222" y="203.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="392" y="203.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">2T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 233.61)">
+
+</g>
+</svg>

@@ -71,7 +71,7 @@ A bridge with $$V_{dc}$$ = 800 V feeds 10 kW at power factor 0.9 lagging into a 
 1. Source phase voltage, peak: $$E = \sqrt 2 \times 400/\sqrt 3$$ = 326.6 V.
 2. Phase current, peak, from $$P = \tfrac32 E\,\hat I\cos\varphi$$: $$\hat I$$ = 22.68 A (16.04 A RMS).
 3. Inductor: $$\omega L$$ = 0.785 Ω, so its voltage is 17.8 V peak, 90° ahead of the current.
-4. Bridge voltage, as a phasor sum: $$\hat U = |E + j\omega L\,\hat I\,e^{-j\varphi}|$$ = 334.7 V, leading the source by 2.75°.
+4. Bridge voltage, as a phasor sum: $$\hat U = \lvert E + j\omega L\,\hat I\,e^{-j\varphi}\rvert$$ = 334.7 V, leading the source by 2.75°.
 5. Modulation index: $$M$$ = 334.7/400 = 0.837. Neglecting the inductor would give 0.816.
 6. Margin: at $$M = 1$$ this DC link reaches a fundamental of 489.9 V line-to-line RMS.
 

@@ -64,12 +64,19 @@ session then has to decide and do the following; none of it is done here:
   `_data/academy.yml`. Their figures arrive as
   `assets/academy/power-electronics/three-phase-inverter/*.svg`; they are
   static images that pass the sync's checks.
+- **Twelve more lesson pages** from the modules `pe.devices` and
+  `pe.gate-driving` (six English, six `-zh`), also under
+  `/academy/power-electronics/`. Their figures arrive as
+  `assets/academy/power-electronics/devices-and-gate-driving/*.svg`, in the same
+  style and with the same narrow twins as those of the inverter module.
 - **Curriculum map.** `generated/curriculum-map.json` is new and not read by
   the sync. It is the data for showing the 34 articles and the planned lessons
   inside the learning paths; `generated/lessons.json` deliberately still lists
   only lessons whose source is in this repository.
 - **Showing the map.** Each article record carries its address, its source path in the website repository and the same for its Chinese twin. When the map is rendered, show what exists first: a state line per module (as in `generated/curriculum-map.md`: "N of M lessons written") and the planned lessons folded or in secondary ink.
-- **Figures.** A lesson links `<name>.svg`, the wide edition (720 px). Next to it lies `<name>.narrow.svg` (340 px, larger text, same drawing), which the sync does not copy today because no lesson links it. The sync should copy the narrow twin of every figure it copies and serve it below 600 px, for example by turning the image into `<picture><source media="(max-width: 600px)" srcset="....narrow.svg"><img ...></picture>`. Until then a phone shows the wide edition scaled down, with text of about 6 px. Contract: the narrow file has the name of the wide one with `.narrow` before `.svg` (also for `.zh-CN`); the sync should treat it as optional per figure and fall back to the wide file, although this repository's build requires it for picture-first lessons; both files carry the same `<title>` and `<desc>`, and the Markdown alternative text applies to both. The figures carry their style inside the file (they are images, so `assets/figures.css` cannot reach them); block diagrams are SVG with a narrow edition, not HTML.
+- **Figures.** A lesson links `<name>.svg`, the wide edition (720 px). Next to it lies `<name>.narrow.svg` (sized for the 290 px the lesson column measures on a 390 px phone, with text of 11 to 13 px there; same drawing), which the sync does not copy today because no lesson links it. The sync should copy the narrow twin of every figure it copies and serve it below 600 px, for example by turning the image into `<picture><source media="(max-width: 600px)" srcset="....narrow.svg"><img ...></picture>`. Until then a phone shows the wide edition scaled down, with text of about 6 px. Contract: the narrow file has the name of the wide one with `.narrow` before `.svg` (also for `.zh-CN`); the sync should treat it as optional per figure and fall back to the wide file, although this repository's build requires it for picture-first lessons; both files carry the same `<title>` and `<desc>`, and the Markdown alternative text applies to both. The figures carry their style inside the file (they are images, so `assets/figures.css` cannot reach them); block diagrams are SVG with a narrow edition, not HTML.
+- **Answers.** The self-check answers of a picture-first lesson sit in a `<details>` element. Its content is Markdown (a numbered list with inline mathematics, a blank line after the summary line and before the closing tag, no nested HTML) and must be rendered as Markdown, which kramdown does not do inside an HTML block by itself.
+- **Mathematics.** No lesson source has a bare `|` inside `$$ ... $$`: kramdown would read the line as a table row. Absolute values are written `\lvert ... \rvert`; `scripts/build_catalogue.py` refuses a source that breaks this.
 - The lessons are `draft` and their Chinese editions `machine-translation`
   until the owner has read them.
 

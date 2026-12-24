@@ -1,39 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 408.26" width="340" height="315.47" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 431.1" width="290" height="284.13" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The d axis lies on the voltage vector; the current is projected on d and q</title>
 <desc id="figure-desc">A fixed alpha-beta frame and a dq frame rotated by the angle theta. The source voltage vector lies on the d axis. The current vector lags it by 25.8 degrees; its projection on d is i d, 20.4 A, and its projection on q is i q, minus 9.9 A.</desc>
-<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:14.88px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:17.47px;font-weight:600}.s{font-size:14.24px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.81;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.81}.thin{stroke-width:1.29}.thick{stroke-width:2.33}.dash{stroke-dasharray:7.76 5.18}.dot{stroke-dasharray:1.94 5.18}</style>
-<text x="6" y="22.71" class="t">The d axis lies on the voltage vector; the</text>
-<text x="6" y="45.42" class="t">current is projected on d and q</text>
-<text x="6" y="66.06" class="s secf">Voltage and current vectors of the 10 kW point (not</text>
-<text x="6" y="86.71" class="s secf">to the same scale); the current lags by 25.8°, so its</text>
-<text x="6" y="107.35" class="s secf">q component is negative</text>
-<g transform="translate(0 108.73)">
-<line x1="100" y1="262" x2="370.94" y2="262" class="sec thin"/>
-<polygon points="380,262 370.94,258.2 370.94,265.8" class="secf" style="stroke:none"/>
-<line x1="130" y1="284" x2="130" y2="35.06" class="sec thin"/>
-<polygon points="130,26 126.2,35.06 133.8,35.06" class="secf" style="stroke:none"/>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The d axis lies on the voltage vector;</text>
+<text x="6" y="51.28" class="t">the current is projected on d and q</text>
+<text x="6" y="75.48" class="s secf">Voltage and current vectors of the 10 kW</text>
+<text x="6" y="99.68" class="s secf">point (not to the same scale); the current</text>
+<text x="6" y="123.88" class="s secf">lags by 25.8°, so its q component is negative</text>
+<g transform="translate(0 129.99)">
+<line x1="100" y1="262" x2="369.38" y2="262" class="sec thin"/>
+<polygon points="380,262 369.38,257.54 369.38,266.46" class="secf" style="stroke:none"/>
+<line x1="130" y1="284" x2="130" y2="36.62" class="sec thin"/>
+<polygon points="130,26 125.54,36.62 134.46,36.62" class="secf" style="stroke:none"/>
 <text x="386" y="267" class="s secf" text-anchor="start">α</text>
 <text x="138" y="30" class="s secf" text-anchor="start">β</text>
-<line x1="130" y1="262" x2="271.44" y2="52.3" class="sec thin"/>
-<polygon points="276.51,44.79 268.29,50.17 274.6,54.43" class="secf" style="stroke:none"/>
-<line x1="130" y1="262" x2="38.03" y2="199.96" class="sec thin"/>
-<polygon points="30.52,194.9 35.9,203.12 40.15,196.81" class="secf" style="stroke:none"/>
+<line x1="130" y1="262" x2="270.57" y2="53.6" class="sec thin"/>
+<polygon points="276.51,44.79 266.87,51.1 274.27,56.09" class="secf" style="stroke:none"/>
+<line x1="130" y1="262" x2="39.32" y2="200.84" class="sec thin"/>
+<polygon points="30.52,194.9 36.83,204.53 41.81,197.14" class="secf" style="stroke:none"/>
 <text x="284.51" y="50.79" class="" text-anchor="start">d</text>
 <text x="24.52" y="190.9" class="" text-anchor="end">q</text>
-<line x1="130" y1="262" x2="249.86" y2="84.29" class="s1 thick"/>
-<polygon points="256.38,74.64 245.81,81.56 253.92,87.03" class="s1f" style="stroke:none"/>
+<line x1="130" y1="262" x2="248.74" y2="85.96" class="s1 thick"/>
+<polygon points="256.38,74.64 243.99,82.75 253.5,89.17" class="s1f" style="stroke:none"/>
 <text x="244.38" y="78.64" class="s" text-anchor="end"><tspan font-style="italic">v</tspan> = 327 V</text>
 <line x1="294.73" y1="166.29" x2="225.88" y2="119.85" class="sec dash"/>
-<line x1="130" y1="262" x2="284.66" y2="172.14" class="s2 thick"/>
-<polygon points="294.73,166.29 282.2,167.91 287.12,176.37" class="s2f" style="stroke:none"/>
-<circle cx="225.88" cy="119.85" r="5.18" class="s2f" style="stroke:#ffffff;stroke-width:2.59"/>
+<line x1="130" y1="262" x2="282.92" y2="173.15" class="s2 thick"/>
+<polygon points="294.73,166.29 280.04,168.19 285.8,178.11" class="s2f" style="stroke:none"/>
+<circle cx="225.88" cy="119.85" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="303.73" y="171.29" class="s" text-anchor="start"><tspan font-style="italic">i</tspan> = 22.7 A</text>
 <text x="213.88" y="123.85" class="s" text-anchor="end"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em"> = 20.4 A</tspan></text>
 <text x="272.3" y="139.07" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em"> = −9.9 A</tspan></text>
 <path d="M 174.00 262.00 A 44 44 0 0 0 154.60 225.52" class="sec thin"/>
 <text x="182" y="254" class="s secf" text-anchor="start">θ = ωt</text>
 </g>
-<g transform="translate(0 400.49)">
+<g transform="translate(0 421.99)">
 
 </g>
 </svg>

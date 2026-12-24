@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 531.79" width="290" height="350.5" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Dead time shifts the voltage and adds low harmonics, in proportion to its length</title>
+<desc id="figure-desc">Two straight lines against dead time up to 2 microseconds. The fundamental voltage error reaches 6.1 percent of the bridge voltage at 2 microseconds; the fifth-harmonic current reaches 4.6 percent of the fundamental current. At 150 nanoseconds they are about 0.5 and 0.3 percent.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Dead time shifts the voltage and adds</text>
+<text x="6" y="51.28" class="t">low harmonics, in proportion to its</text>
+<text x="6" y="76.92" class="t">length</text>
+<text x="6" y="101.12" class="s secf">Percent of the fundamental against dead time</text>
+<text x="6" y="125.32" class="s secf">in microseconds, for the 10 kW inverter at 10</text>
+<text x="6" y="149.52" class="s secf">kHz</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="143.71" x2="380" y2="143.71" class="grid thin"/>
+<text x="48.9" y="149.56" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="89.43" x2="380" y2="89.43" class="grid thin"/>
+<text x="48.9" y="95.27" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="35.14" x2="380" y2="35.14" class="grid thin"/>
+<text x="48.9" y="40.98" class="s secf num" text-anchor="end">6 %</text>
+<line x1="58" y1="198" x2="380" y2="198" class="zero thin"/>
+<polyline points="61.22,196.34 64.44,194.68 67.66,193.02 70.88,191.36 74.1,189.7 77.32,188.04 80.54,186.38 83.76,184.72 86.98,183.06 90.2,181.4 93.42,179.74 96.64,178.08 99.86,176.42 103.08,174.76 106.3,173.1 109.52,171.44 112.74,169.78 115.96,168.12 119.18,166.46 122.4,164.8 125.62,163.14 128.84,161.48 132.06,159.82 135.28,158.16 138.5,156.5 141.72,154.84 144.94,153.18 148.16,151.52 151.38,149.86 154.6,148.2 157.82,146.54 161.04,144.88 164.26,143.22 167.48,141.56 170.7,139.9 173.92,138.24 177.14,136.58 180.36,134.92 183.58,133.26 186.8,131.6 190.02,129.94 193.24,128.28 196.46,126.62 199.68,124.96 202.9,123.3 206.12,121.64 209.34,119.98 212.56,118.32 215.78,116.66 219,114.99 222.22,113.33 225.44,111.67 228.66,110.01 231.88,108.35 235.1,106.69 238.32,105.03 241.54,103.37 244.76,101.71 247.98,100.05 251.2,98.39 254.42,96.73 257.64,95.07 260.86,93.41 264.08,91.75 267.3,90.09 270.52,88.43 273.74,86.77 276.96,85.11 280.18,83.45 283.4,81.79 286.62,80.13 289.84,78.47 293.06,76.81 296.28,75.15 299.5,73.49 302.72,71.83 305.94,70.17 309.16,68.51 312.38,66.85 315.6,65.19 318.82,63.53 322.04,61.87 325.26,60.21 328.48,58.55 331.7,56.89 334.92,55.23 338.14,53.57 341.36,51.91 344.58,50.25 347.8,48.59 351.02,46.93 354.24,45.27 357.46,43.61 360.68,41.95 363.9,40.29 367.12,38.63 370.34,36.97 373.56,35.31 376.78,33.65 380,31.99" class="s1 thick"/>
+<circle cx="82.15" cy="185.55" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="380" cy="31.99" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="61.22,196.75 64.44,195.5 67.66,194.26 70.88,193.01 74.1,191.76 77.32,190.51 80.54,189.26 83.76,188.02 86.98,186.77 90.2,185.52 93.42,184.27 96.64,183.03 99.86,181.78 103.08,180.53 106.3,179.28 109.52,178.03 112.74,176.79 115.96,175.54 119.18,174.29 122.4,173.04 125.62,171.79 128.84,170.55 132.06,169.3 135.28,168.05 138.5,166.8 141.72,165.56 144.94,164.31 148.16,163.06 151.38,161.81 154.6,160.56 157.82,159.32 161.04,158.07 164.26,156.82 167.48,155.57 170.7,154.32 173.92,153.08 177.14,151.83 180.36,150.58 183.58,149.33 186.8,148.09 190.02,146.84 193.24,145.59 196.46,144.34 199.68,143.09 202.9,141.85 206.12,140.6 209.34,139.35 212.56,138.1 215.78,136.85 219,135.61 222.22,134.36 225.44,133.11 228.66,131.86 231.88,130.61 235.1,129.37 238.32,128.12 241.54,126.87 244.76,125.62 247.98,124.38 251.2,123.13 254.42,121.88 257.64,120.63 260.86,119.38 264.08,118.14 267.3,116.89 270.52,115.64 273.74,114.39 276.96,113.14 280.18,111.9 283.4,110.65 286.62,109.4 289.84,108.15 293.06,106.91 296.28,105.66 299.5,104.41 302.72,103.16 305.94,101.91 309.16,100.67 312.38,99.42 315.6,98.17 318.82,96.92 322.04,95.67 325.26,94.43 328.48,93.18 331.7,91.93 334.92,90.68 338.14,89.44 341.36,88.19 344.58,86.94 347.8,85.69 351.02,84.44 354.24,83.2 357.46,81.95 360.68,80.7 363.9,79.45 367.12,78.2 370.34,76.96 373.56,75.71 376.78,74.46 380,73.21" class="s2 thick"/>
+<circle cx="82.15" cy="188.64" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="380" cy="73.21" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="218.86" class="s secf num" text-anchor="middle">0</text>
+<text x="138.5" y="218.86" class="s secf num" text-anchor="middle">0.5</text>
+<text x="219" y="218.86" class="s secf num" text-anchor="middle">1.0</text>
+<text x="299.5" y="218.86" class="s secf num" text-anchor="middle">1.5</text>
+<text x="380" y="218.86" class="s secf num" text-anchor="middle">2.0 μs</text>
+</g>
+<g transform="translate(0 398.35)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">fundamental voltage error</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s2 thick"/>
+<text x="48.48" y="65.09" class="s">fifth-harmonic current</text>
+<text x="6" y="95.97" class="s secf">Ideal case: the current keeps its sign and</text>
+<text x="6" y="120.17" class="s secf">moves the switch node within the dead time.</text>
+</g>
+</svg>

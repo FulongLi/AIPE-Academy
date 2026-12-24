@@ -213,6 +213,122 @@
       "url": "/academy/power-electronics/components/"
     },
     {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "conduction-and-switching-behaviour",
+      "covers": [
+        "pe.losses"
+      ],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_switching.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain the order of events in a hard-switched turn-on and turn-off from the gate charge and the load current",
+        "Estimate the switching times and energies from datasheet figures, and say where the estimate is wrong",
+        "Account for the energy of the output capacitances, which no gate drive removes"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "gate-drive-requirements"
+      ],
+      "prerequisites": [
+        "reading-a-power-device-datasheet"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "3cb15674d0ecb67d53b957108c51c30c8dd95a9edcaa97f39df53d6a6d870dc4",
+      "slug": "conduction-and-switching-behaviour",
+      "source": "curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Conduction and switching behaviour of MOSFETs and IGBTs",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "conduction-and-switching-behaviour",
+        "zh-CN": "conduction-and-switching-behaviour-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/conduction-and-switching-behaviour/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "conduction-and-switching-behaviour",
+      "covers": [
+        "pe.losses"
+      ],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_switching.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "根据栅极电荷和负载电流，解释硬开关开通和关断过程中各事件的先后顺序",
+        "用数据手册的数值估算开关时间和开关能量，并指出估算错在哪里",
+        "算清输出电容的能量，这部分损耗靠任何栅极驱动都消除不了"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "gate-drive-requirements-zh"
+      ],
+      "prerequisites": [
+        "reading-a-power-device-datasheet-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "223eaac32e8f89eced5ba9c03df292ff669afd4b7f6b2565f4b18f417d69194d",
+      "slug": "conduction-and-switching-behaviour-zh",
+      "source": "curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "MOSFET 与 IGBT 的导通和开关行为",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "conduction-and-switching-behaviour",
+        "zh-CN": "conduction-and-switching-behaviour-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/conduction-and-switching-behaviour-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "converters-stage",
       "covers": [
@@ -315,6 +431,104 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/dc-circuit-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "dead-time-miller-turn-on-and-protection",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/gate_drive_dead_time.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Set a dead time from the switching delays and state what it costs in voltage and distortion",
+        "Check whether the switch that is off stays off while the other one turns on, and choose the remedy",
+        "Budget the detection and turn-off of a short circuit against the withstand time of the device"
+      ],
+      "level": "undergraduate",
+      "module": "pe.gate-driving",
+      "next": [],
+      "prerequisites": [
+        "high-side-driving-and-isolation"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "aca463e3fe35650e4318b70a62fd3aca4b2039a3f6d1818bd8f2a7381254344f",
+      "slug": "dead-time-miller-turn-on-and-protection",
+      "source": "curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Dead time, Miller turn-on and protection",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "dead-time-miller-turn-on-and-protection",
+        "zh-CN": "dead-time-miller-turn-on-and-protection-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/dead-time-miller-turn-on-and-protection/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "dead-time-miller-turn-on-and-protection",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/gate_drive_dead_time.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "根据开关延迟设定死区时间，并说明它在电压和畸变上的代价",
+        "检查另一个开关开通时，处于关断状态的开关能否保持关断，并选择对策",
+        "对照器件的短路耐受时间，安排短路检测与关断的时间预算"
+      ],
+      "level": "undergraduate",
+      "module": "pe.gate-driving",
+      "next": [],
+      "prerequisites": [
+        "high-side-driving-and-isolation-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "29c154ef91cab09850760f9aacf8f5fb537ca513fa3218fdb89bd7f8b5cb5cb9",
+      "slug": "dead-time-miller-turn-on-and-protection-zh",
+      "source": "curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "死区、米勒误导通与保护",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dead-time-miller-turn-on-and-protection",
+        "zh-CN": "dead-time-miller-turn-on-and-protection-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/"
     },
     {
       "academic_references": [
@@ -556,6 +770,210 @@
       },
       "type": "stage",
       "url": "/academy/foundations/foundations/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "gate-drive-requirements",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/gate_drive_sizing.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the drive power and the peak gate current from the gate charge",
+        "Choose gate resistances for a wanted voltage slope, separately for turn-on and turn-off",
+        "State what a slower edge costs in switching loss and what it gains in overshoot"
+      ],
+      "level": "undergraduate",
+      "module": "pe.gate-driving",
+      "next": [
+        "high-side-driving-and-isolation"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "01d718cfb6a98b8fbf9343f981c1489116aca5052bba3815505f6fc0d1265c24",
+      "slug": "gate-drive-requirements",
+      "source": "curriculum/power-electronics/practical-design/gate-drive-requirements.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "What a gate driver must do",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "gate-drive-requirements",
+        "zh-CN": "gate-drive-requirements-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/gate-drive-requirements/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "gate-drive-requirements",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/gate_drive_sizing.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由栅极电荷计算驱动功率和栅极峰值电流",
+        "按要求的电压变化率分别选择开通和关断的栅极电阻",
+        "说明边沿放慢后开关损耗付出多少代价，过冲又得到多少好处"
+      ],
+      "level": "undergraduate",
+      "module": "pe.gate-driving",
+      "next": [
+        "high-side-driving-and-isolation-zh"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ed4ca2748b1134b4bbb70b3238efc1eaf227b6cceb79ef61270353f24a244955",
+      "slug": "gate-drive-requirements-zh",
+      "source": "curriculum/power-electronics/practical-design/gate-drive-requirements.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "栅极驱动必须做到什么",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "gate-drive-requirements",
+        "zh-CN": "gate-drive-requirements-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/gate-drive-requirements-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "high-side-driving-and-isolation",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/gate_drive_high_side.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain why the high-side driver needs a floating supply",
+        "Size a bootstrap capacitor and find the limits it puts on duty cycle and on-time",
+        "Choose between bootstrap and an isolated supply, and state the common-mode immunity the isolation needs"
+      ],
+      "level": "undergraduate",
+      "module": "pe.gate-driving",
+      "next": [
+        "dead-time-miller-turn-on-and-protection"
+      ],
+      "prerequisites": [
+        "gate-drive-requirements"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "bc1113794ecad6e645e1b24e4e964aa8382117807e7d2063df373b58be198a84",
+      "slug": "high-side-driving-and-isolation",
+      "source": "curriculum/power-electronics/practical-design/high-side-driving-and-isolation.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "High-side driving, bootstrap and isolation",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "high-side-driving-and-isolation",
+        "zh-CN": "high-side-driving-and-isolation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/high-side-driving-and-isolation/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "high-side-driving-and-isolation",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/gate_drive_high_side.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释上管驱动器为什么需要浮动电源",
+        "确定自举电容的大小，并找出它对占空比和导通时间的限制",
+        "在自举与隔离电源之间做出选择，并给出隔离所需的共模抗扰度"
+      ],
+      "level": "undergraduate",
+      "module": "pe.gate-driving",
+      "next": [
+        "dead-time-miller-turn-on-and-protection-zh"
+      ],
+      "prerequisites": [
+        "gate-drive-requirements-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "0ce9cd30c2fb5d0acea62f4ff02c491c6b4f8078fb367171344cad41d5a748f5",
+      "slug": "high-side-driving-and-isolation-zh",
+      "source": "curriculum/power-electronics/practical-design/high-side-driving-and-isolation.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "上管驱动、自举与隔离",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "high-side-driving-and-isolation",
+        "zh-CN": "high-side-driving-and-isolation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/high-side-driving-and-isolation-zh/"
     },
     {
       "academic_references": [
@@ -803,6 +1221,112 @@
     },
     {
       "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "reading-a-power-device-datasheet",
+      "covers": [
+        "pe.thermal"
+      ],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_datasheet.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the on-state, capacitance, charge and thermal figures of a MOSFET together with their conditions",
+        "Convert them to your own conditions: resistance when hot, charge and energy at your voltage",
+        "Tell what the headline current rating means, and compute the junction temperature at a given loss"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "conduction-and-switching-behaviour"
+      ],
+      "prerequisites": [
+        "the-ideal-switch-and-real-devices"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "a73709f0fa59c5afe344e231afc5340d9bb2c6e7dbc7722e01facfe8e23c18d6",
+      "slug": "reading-a-power-device-datasheet",
+      "source": "curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Reading a power-device datasheet",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "reading-a-power-device-datasheet",
+        "zh-CN": "reading-a-power-device-datasheet-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/reading-a-power-device-datasheet/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "reading-a-power-device-datasheet",
+      "covers": [
+        "pe.thermal"
+      ],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_datasheet.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "找到 MOSFET 的通态、电容、电荷和热参数，以及它们各自的测试条件",
+        "把这些数值换算到自己的工况：热态电阻，以及自己电压下的电荷和能量",
+        "说清标称电流额定值的含义，并计算给定损耗下的结温"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "conduction-and-switching-behaviour-zh"
+      ],
+      "prerequisites": [
+        "the-ideal-switch-and-real-devices-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "765d8b1175f38a36643ef4753c77d6818cc1d5958cf5d8fd6e80524d938646a1",
+      "slug": "reading-a-power-device-datasheet-zh",
+      "source": "curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "读懂功率器件的数据手册",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "reading-a-power-device-datasheet",
+        "zh-CN": "reading-a-power-device-datasheet-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/reading-a-power-device-datasheet-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-622-2023",
         "mit-6-334-2007"
       ],
@@ -831,7 +1355,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "186f234760d3bd9252d93df0b754013058174c6d67ea668b85c4051ee8a9fc79",
+      "sha256": "6405bb724f3503f245bd9948d06be0c40df8cb14dff54a2332af5488c0931831",
       "slug": "sine-triangle-pwm",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.md",
       "sources_verification": "not-verified-online",
@@ -888,7 +1412,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "cc14b15cc3fd10ba29ee625531616dcd6e7116af0557bf7b508bce6833170251",
+      "sha256": "b632680fe0ee9b274623b13d99e38188fdd6480140a1de51e3494188a7320857",
       "slug": "sine-triangle-pwm-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1004,6 +1528,108 @@
       },
       "type": "stage",
       "url": "/academy/power-electronics/systems-applications/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "the-ideal-switch-and-real-devices",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_quadrants.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read off a circuit which current directions a switch position carries and which voltage polarities it blocks",
+        "Choose the device arrangement that covers those quadrants",
+        "Compare the on-state loss of a MOSFET and an IGBT and choose the blocking voltage with margin"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "reading-a-power-device-datasheet"
+      ],
+      "prerequisites": [
+        "components"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ae2b2fe1f166aa09d8e007ada906e5302d1c0d43af6450c825d13dba5ed11dad",
+      "slug": "the-ideal-switch-and-real-devices",
+      "source": "curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The ideal switch and the devices that approximate it",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "the-ideal-switch-and-real-devices",
+        "zh-CN": "the-ideal-switch-and-real-devices-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/the-ideal-switch-and-real-devices/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "the-ideal-switch-and-real-devices",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_quadrants.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "从电路中看出一个开关位置要承载哪些方向的电流、阻断哪些极性的电压",
+        "选出能覆盖这些象限的器件组合",
+        "比较 MOSFET 与 IGBT 的通态损耗，并留有裕量地选定阻断电压"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "reading-a-power-device-datasheet-zh"
+      ],
+      "prerequisites": [
+        "components"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1aa3c29c907ad9e23aba43e67889136fc7723859cd15f62034eb338d98502d4c",
+      "slug": "the-ideal-switch-and-real-devices-zh",
+      "source": "curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "理想开关与逼近它的实际器件",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "the-ideal-switch-and-real-devices",
+        "zh-CN": "the-ideal-switch-and-real-devices-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/the-ideal-switch-and-real-devices-zh/"
     },
     {
       "academic_references": [
@@ -1140,7 +1766,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "3a5ac0ce8b06da1a43e47911f2e1d22232e1722ec201db3948c87195f7d9b27a",
+      "sha256": "0abda21ff2c2bce11e1578eebed4f2cdfff04431bb06acc9a7425f5dafad3814",
       "slug": "three-phase-fundamentals",
       "source": "curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md",
       "status": "available",

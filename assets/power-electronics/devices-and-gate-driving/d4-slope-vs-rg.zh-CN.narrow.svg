@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 407.68" width="290" height="268.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">栅极电阻越大，边沿越慢：20 V/ns 需要约 17 Ω</title>
+<desc id="figure-desc">漏极电压变化率随外部栅极电阻（2～47 Ω）的变化，分开通与关断两条曲线。两者都从 2 Ω 时的约 60 V/ns 降到 47 Ω 时的约 8 V/ns。要得到 20 V/ns，开通需 17.3 Ω，关断需 17.7 Ω。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">栅极电阻越大，边沿越慢：20 V/ns 需要约 17</text>
+<text x="6" y="51.28" class="t">Ω</text>
+<text x="6" y="75.48" class="s secf">电压变化率（V/ns）与外部栅极电阻（对数坐标）</text>
+<g transform="translate(0 90.5)">
+<line x1="58" y1="140.42" x2="390" y2="140.42" class="grid thin"/>
+<text x="48.9" y="146.27" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="82.85" x2="390" y2="82.85" class="grid thin"/>
+<text x="48.9" y="88.69" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="25.27" x2="390" y2="25.27" class="grid thin"/>
+<text x="48.9" y="31.11" class="s secf num" text-anchor="end">60</text>
+<line x1="58" y1="198" x2="390" y2="198" class="zero thin"/>
+<line x1="58" y1="140.42" x2="390" y2="140.42" class="sec dash"/>
+<text x="64.07" y="132.91" class="s secf" text-anchor="start">要求：20 V/ns</text>
+<polyline points="73.52,34.54 161.02,101.12 227.21,114.33 293.4,147.36 341.22,166.18 374.99,175.4" class="s1 thick"/>
+<polyline points="73.52,22.41 161.02,67.82 227.21,110.54 293.4,145.74 341.22,163.63 374.99,172.86" class="s2 thick"/>
+<circle cx="279.39" cy="140.42" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="281.65" cy="140.42" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="73.52" y="218.86" class="s secf num" text-anchor="middle">2</text>
+<text x="161.02" y="218.86" class="s secf num" text-anchor="middle">5</text>
+<text x="227.21" y="218.86" class="s secf num" text-anchor="middle">10</text>
+<text x="293.4" y="218.86" class="s secf num" text-anchor="middle">20</text>
+<text x="374.99" y="218.86" class="s secf num" text-anchor="middle">47 Ω</text>
+</g>
+<g transform="translate(0 324.31)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">开通</text>
+<line x1="95.86" y1="33.88" x2="129.24" y2="33.88" class="s2 thick"/>
+<text x="138.34" y="39.22" class="s">关断</text>
+<text x="6" y="70.1" class="s secf">代表性器件，参数为假设值；模型计算结果。</text>
+</g>
+</svg>

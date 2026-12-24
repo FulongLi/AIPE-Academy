@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 0 | 3 | 1 | 16 |
-| Power Electronics | 22 | 2 | 11 | 5 | 29 | 38 |
+| Power Electronics | 22 | 2 | 23 | 5 | 29 | 32 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 22 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 19 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 13 |
-| **All** | 71 | 6 | 11 | 8 | 34 | 108 |
+| **All** | 71 | 6 | 23 | 8 | 34 | 102 |
 
 ## 1. Foundations
 
@@ -192,19 +192,17 @@ Why this order: The switch and the passive parts come first, then the simplest c
 
 Requires: `f.electronics`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Devices and switching models (`/academy/power-electronics/components/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `foundations` |
-
-<details><summary>Planned, not written: 3</summary>
-
-- The ideal switch and the devices that approximate it: Place diode, MOSFET, IGBT, SiC and GaN devices on the voltage-current quadrant map and say which converter cell each can realise.
-- Reading a power-device datasheet: Extract on-state, blocking, charge and thermal figures from a datasheet with their test conditions.
-- Conduction and switching behaviour of MOSFETs and IGBTs: Explain a hard-switched turn-on and turn-off from the device capacitances and the load current.
-
-</details>
+| The ideal switch and the devices that approximate it (`/academy/power-electronics/the-ideal-switch-and-real-devices/`, en) | lesson | draft | Read off a circuit which current directions a switch position carries and which voltage polarities it blocks | `components` |
+| 理想开关与逼近它的实际器件 (`/academy/power-electronics/the-ideal-switch-and-real-devices-zh/`, zh-CN) | lesson | draft | 从电路中看出一个开关位置要承载哪些方向的电流、阻断哪些极性的电压 | `components` |
+| Reading a power-device datasheet (`/academy/power-electronics/reading-a-power-device-datasheet/`, en) | lesson | draft | Find the on-state, capacitance, charge and thermal figures of a MOSFET together with their conditions | `the-ideal-switch-and-real-devices` |
+| 读懂功率器件的数据手册 (`/academy/power-electronics/reading-a-power-device-datasheet-zh/`, zh-CN) | lesson | draft | 找到 MOSFET 的通态、电容、电荷和热参数，以及它们各自的测试条件 | `the-ideal-switch-and-real-devices-zh` |
+| Conduction and switching behaviour of MOSFETs and IGBTs (`/academy/power-electronics/conduction-and-switching-behaviour/`, en) | lesson | draft | Explain the order of events in a hard-switched turn-on and turn-off from the gate charge and the load current | `reading-a-power-device-datasheet` |
+| MOSFET 与 IGBT 的导通和开关行为 (`/academy/power-electronics/conduction-and-switching-behaviour-zh/`, zh-CN) | lesson | draft | 根据栅极电荷和负载电流，解释硬开关开通和关断过程中各事件的先后顺序 | `reading-a-power-device-datasheet-zh` |
 
 ### 2.2 Passive and magnetic components (`pe.passives`)
 
@@ -305,16 +303,16 @@ Requires: `pe.topologies`, `f.computation`.
 
 Requires: `pe.devices`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 3</summary>
-
-- What a gate driver must do: Size gate resistance and driver current from gate charge and the wanted switching speed.
-- High-side driving, bootstrap and isolation: Choose between bootstrap, isolated supply and isolated driver from duty-cycle range and dv/dt.
-- Dead time, Miller turn-on and protection: Set dead time, prevent parasitic turn-on and specify desaturation or over-current protection.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| What a gate driver must do (`/academy/power-electronics/gate-drive-requirements/`, en) | lesson | draft | Compute the drive power and the peak gate current from the gate charge | `conduction-and-switching-behaviour` |
+| 栅极驱动必须做到什么 (`/academy/power-electronics/gate-drive-requirements-zh/`, zh-CN) | lesson | draft | 由栅极电荷计算驱动功率和栅极峰值电流 | `conduction-and-switching-behaviour-zh` |
+| High-side driving, bootstrap and isolation (`/academy/power-electronics/high-side-driving-and-isolation/`, en) | lesson | draft | Explain why the high-side driver needs a floating supply | `gate-drive-requirements` |
+| 上管驱动、自举与隔离 (`/academy/power-electronics/high-side-driving-and-isolation-zh/`, zh-CN) | lesson | draft | 解释上管驱动器为什么需要浮动电源 | `gate-drive-requirements-zh` |
+| Dead time, Miller turn-on and protection (`/academy/power-electronics/dead-time-miller-turn-on-and-protection/`, en) | lesson | draft | Set a dead time from the switching delays and state what it costs in voltage and distortion | `high-side-driving-and-isolation` |
+| 死区、米勒误导通与保护 (`/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/`, zh-CN) | lesson | draft | 根据开关延迟设定死区时间，并说明它在电压和畸变上的代价 | `high-side-driving-and-isolation-zh` |
 
 ### 2.9 Magnetics design (`pe.magnetics`)
 

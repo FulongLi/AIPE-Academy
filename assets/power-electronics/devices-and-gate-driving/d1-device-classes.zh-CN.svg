@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 275.62" width="720" height="451.02" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每类器件都有各自的电压与频率范围</title>
+<desc id="figure-desc">对数坐标上的四个矩形，横轴为开关频率，纵轴为阻断电压。硅 MOSFET：20 V～900 V，20 kHz～1 MHz；硅 IGBT：600 V～6.5 kV，1 kHz～30 kHz；碳化硅 MOSFET：650 V～3.3 kV，10 kHz～300 kHz；氮化镓晶体管：40 V～650 V，100 kHz～5 MHz。10 kW 逆变器使用 1200 V 器件、开关频率 10 kHz，位于 IGBT 与碳化硅 MOSFET 重叠的区域。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">每类器件都有各自的电压与频率范围</text>
+<text x="6" y="22.55" class="s secf">阻断电压与开关频率；对数坐标；表示商用器件主要分布的范围，并非极限</text>
+<g transform="translate(0 28.18)">
+<line x1="46" y1="208" x2="418" y2="208" class="grid thin"/>
+<text x="42.33" y="210.57" class="s secf num" text-anchor="end"></text>
+<line x1="46" y1="141.33" x2="418" y2="141.33" class="grid thin"/>
+<text x="42.33" y="143.9" class="s secf num" text-anchor="end">100 V</text>
+<line x1="46" y1="74.67" x2="418" y2="74.67" class="grid thin"/>
+<text x="42.33" y="77.23" class="s secf num" text-anchor="end">1 kV</text>
+<line x1="46" y1="8" x2="418" y2="8" class="grid thin"/>
+<text x="42.33" y="10.57" class="s secf num" text-anchor="end">10 kV</text>
+<rect x="167" y="77.72" width="158" height="110.21" rx="5" class="s1 o thick"/>
+<rect x="46" y="20.47" width="137.37" height="68.98" rx="5" class="s2 o thick"/>
+<rect x="139" y="40.1" width="137.37" height="47.04" rx="5" class="s3 o thick"/>
+<rect x="232" y="87.14" width="158" height="80.72" rx="5" class="s4 o thick"/>
+<circle cx="139.2" cy="69.39" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="46" y="217.17" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="139" y="217.17" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="232" y="217.17" class="s secf num" text-anchor="middle">100 kHz</text>
+<text x="325" y="217.17" class="s secf num" text-anchor="middle">1 MHz</text>
+<text x="418" y="217.17" class="s secf num" text-anchor="middle">10 MHz</text>
+</g>
+<g transform="translate(0 251.79)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">硅 MOSFET</text>
+<line x1="73.19" y1="14.89" x2="86.64" y2="14.89" class="s2 thick"/>
+<text x="90.3" y="17.23" class="s">硅 IGBT</text>
+<line x1="132.17" y1="14.89" x2="145.61" y2="14.89" class="s3 thick"/>
+<text x="149.28" y="17.23" class="s">SiC MOSFET</text>
+<line x1="204.35" y1="14.89" x2="217.79" y2="14.89" class="s4 thick"/>
+<text x="221.46" y="17.23" class="s">GaN</text>
+<circle cx="251.08" cy="14.89" r="2.44" class="inkf" style="stroke:none"/>
+<text x="258.04" y="17.23" class="s">10 kW 逆变器：1200 V 器件，10 kHz</text>
+</g>
+</svg>

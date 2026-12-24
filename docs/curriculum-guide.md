@@ -83,13 +83,13 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
 - Figures are drawn by a script in `scripts/` (standard library, deterministic)
   and committed with it: original drawings only, nothing traced or redrawn from
   a book, paper, datasheet or website, no generated artwork, no maker logos.
-  Follow the AIPE figure style (`scripts/inverter_figures_lib.py`): light only,
+  Follow the AIPE figure style (`scripts/figure_style.py`): light only,
   no frame or background, ink and secondary ink for all text, series colours in
   fixed order (phase a blue, b orange, c green in every figure, violet for a
   fourth quantity), dashed secondary ink for reference lines, one accent for the
   element the figure is about, a title that states the finding and a subtitle
   that says what is plotted and in which units. Emit each figure twice,
-  `<name>.svg` (shown 720 px wide) and `<name>.narrow.svg` (340 px), with text
+  `<name>.svg` (shown 720 px wide) and `<name>.narrow.svg` (about 290 px, the lesson column of a 390 px phone), with text
   between 11 and 15 px at those widths; the lesson links `<name>.svg`. Give each
   a `<title>` and a `<desc>`, and no script or external file.
 - Where an AIPE tool does the calculation, the lab compares itself with that

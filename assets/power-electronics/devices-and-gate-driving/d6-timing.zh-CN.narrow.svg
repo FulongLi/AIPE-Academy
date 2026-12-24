@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 383.16" width="290" height="252.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">退出的沟道要 107 ns 才关断；接替的沟道不能在此之前导通</title>
+<desc id="figure-desc">时间轴。退出开关的沟道在其关断指令之后 107 ns 才停止导通。若没有死区，接替开关的栅压 12 ns 后就达到阈值，两个沟道将同时导通 95 ns；加入 150 ns 死区后，接替开关在 162 ns 才达到阈值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">退出的沟道要 107 ns 才关断；接替的沟道不能</text>
+<text x="6" y="51.28" class="t">在此之前导通</text>
+<text x="6" y="75.48" class="s secf">以退出开关的关断指令为起点的时间（纳秒）；取冷态与</text>
+<text x="6" y="99.68" class="s secf">热态中的最坏情况</text>
+<g transform="translate(0 114.7)">
+<text x="8" y="31.7" class="s" text-anchor="start">退出的沟道导通到 107 ns</text>
+<rect x="8" y="39.21" width="220.83" height="14" rx="2" class="s1f" style="stroke:none"/>
+<text x="8" y="80.9" class="s" text-anchor="start">无死区：接替的沟道从 12 ns 起导通，重叠 95 ns</text>
+<rect x="32.62" y="88.41" width="389.38" height="14" rx="2" class="s2f" style="stroke:none"/>
+<text x="8" y="130.11" class="s" text-anchor="start">150 ns 死区：接替的沟道从 162 ns 起导通</text>
+<rect x="343.12" y="137.62" width="78.88" height="14" rx="2" class="s3f" style="stroke:none"/>
+<line x1="228.83" y1="6" x2="228.83" y2="157.62" class="sec dash"/>
+<line x1="8" y1="157.62" x2="422" y2="157.62" class="zero thin"/>
+<text x="8" y="178.48" class="s secf num" text-anchor="middle">0</text>
+<text x="111.5" y="178.48" class="s secf num" text-anchor="middle">50</text>
+<text x="215" y="178.48" class="s secf num" text-anchor="middle">100</text>
+<text x="318.5" y="178.48" class="s secf num" text-anchor="middle">150</text>
+<text x="432.01" y="178.48" class="s secf num" text-anchor="end">200 ns</text>
+</g>
+<g transform="translate(0 308.13)">
+<text x="6" y="37.55" class="s secf">计入 25 ns 的驱动延迟偏差后，最小安全死区为 120</text>
+<text x="6" y="61.75" class="s secf">ns。模型计算结果。</text>
+</g>
+</svg>

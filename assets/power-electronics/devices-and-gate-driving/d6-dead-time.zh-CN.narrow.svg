@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 416.34" width="290" height="274.41" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">死区内两个开关都关断，输出电压由电流方向决定</title>
+<desc id="figure-desc">一个开关周期内的三行波形。上、下管的栅极指令从不重叠，中间隔着两段死区。死区内，若电流流出桥臂，输出位于负母线，正脉冲因此缩短一个死区；若电流流入桥臂，输出位于正母线，脉冲因此加长。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">死区内两个开关都关断，输出电压由电流方向决</text>
+<text x="6" y="51.28" class="t">定</text>
+<text x="6" y="75.48" class="s secf">一个桥臂的一个开关周期：栅极指令与输出电压（死区画</text>
+<text x="6" y="99.68" class="s secf">得远比实际长）</text>
+<g transform="translate(0 114.7)">
+<rect x="146.5" y="14" width="19.8" height="44" class="accent" style="stroke:none"/>
+<rect x="311.5" y="14" width="19.8" height="44" class="accent" style="stroke:none"/>
+<polyline points="64,50.9 166.3,50.9 166.3,22.52 311.5,22.52 311.5,50.9 394,50.9 394,50.9 394,50.9" class="s1 thick"/>
+<text x="51.86" y="42.55" class="s" text-anchor="end">上管</text>
+<rect x="146.5" y="78" width="19.8" height="44" class="accent" style="stroke:none"/>
+<rect x="311.5" y="78" width="19.8" height="44" class="accent" style="stroke:none"/>
+<polyline points="64,86.52 146.5,86.52 146.5,114.9 331.3,114.9 331.3,86.52 394,86.52 394,86.52 394,86.52" class="s2 thick"/>
+<text x="51.86" y="106.55" class="s" text-anchor="end">下管</text>
+<rect x="146.5" y="148" width="19.8" height="62" class="accent" style="stroke:none"/>
+<rect x="311.5" y="148" width="19.8" height="62" class="accent" style="stroke:none"/>
+<polyline points="64,200 166.3,200 166.3,160 311.5,160 311.5,200 394,200 394,200 394,200" class="s3 thick"/>
+<polyline points="64,200 146.5,200 146.5,160 331.3,160 331.3,200 394,200 394,200 394,200" class="s3 thick dash"/>
+<text x="51.86" y="185.84" class="s" text-anchor="end">输出</text>
+</g>
+<g transform="translate(0 333.81)">
+<rect x="6" y="28.04" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="40.89" class="s">死区</text>
+<line x1="77.5" y1="35.55" x2="110.88" y2="35.55" class="s3 thick"/>
+<text x="119.99" y="40.89" class="s">输出，电流流出桥臂</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s3 dash thick"/>
+<text x="48.48" y="66.76" class="s">输出，电流流入桥臂</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 169.01" width="720" height="276.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Every datasheet figure holds only under its condition</title>
+<desc id="figure-desc">Four boxes. Limits: a blocking voltage of 1200 V, never to be exceeded. On-state: 40 milliohms at 18 V gate voltage and 25 degrees. Switching: 78 nanocoulombs of gate charge at 800 V and 22.7 A. Thermal: 0.5 kelvin per watt from junction to case.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Every datasheet figure holds only under its condition</text>
+<text x="6" y="22.55" class="s secf">Four groups of figures of the representative device, each with the condition it is stated for</text>
+<g transform="translate(0 27.59)">
+<rect x="6" y="4" width="206" height="59.04" rx="6" class="neutral f"/>
+<text x="18" y="15.73" class="s secf" text-anchor="start">limits</text>
+<text x="18" y="29.24" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">DSS</tspan><tspan dy="-0.21em"> = 1200 V</tspan></text>
+<rect x="14" y="46.17" width="190" height="12.47" rx="4" class="accent f"/>
+<text x="20" y="54.97" class="s" text-anchor="start">never to be exceeded</text>
+<rect x="228" y="4" width="206" height="59.04" rx="6" class="neutral f"/>
+<text x="240" y="15.73" class="s secf" text-anchor="start">on-state</text>
+<text x="240" y="29.24" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">DS(on)</tspan><tspan dy="-0.21em"> = 40 mΩ</tspan></text>
+<rect x="236" y="46.17" width="190" height="12.47" rx="4" class="accent f"/>
+<text x="242" y="54.97" class="s" text-anchor="start">at 18 V gate, 25 °C</text>
+<rect x="6" y="75.04" width="206" height="59.04" rx="6" class="neutral f"/>
+<text x="18" y="86.77" class="s secf" text-anchor="start">switching</text>
+<text x="18" y="100.28" class="" text-anchor="start"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">G</tspan><tspan dy="-0.21em"> = 78 nC</tspan></text>
+<rect x="14" y="117.21" width="190" height="12.47" rx="4" class="accent f"/>
+<text x="20" y="126.01" class="s" text-anchor="start">at 800 V, 22.7 A</text>
+<rect x="228" y="75.04" width="206" height="59.04" rx="6" class="neutral f"/>
+<text x="240" y="86.77" class="s secf" text-anchor="start">thermal</text>
+<text x="240" y="100.28" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">th(j-c)</tspan><tspan dy="-0.21em"> = 0.5 K/W</tspan></text>
+<rect x="236" y="117.21" width="190" height="12.47" rx="4" class="accent f"/>
+<text x="242" y="126.01" class="s" text-anchor="start">junction to case</text>
+</g>
+<g transform="translate(0 165.34)">
+
+</g>
+</svg>

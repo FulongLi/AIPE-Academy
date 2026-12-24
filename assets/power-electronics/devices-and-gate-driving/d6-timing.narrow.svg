@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 445.57" width="290" height="293.67" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The outgoing channel needs 107 ns to stop; the incoming one must not start before</title>
+<desc id="figure-desc">A timeline. The channel of the outgoing switch conducts until 107 nanoseconds after its turn-off command. Without dead time the incoming gate would reach its threshold after 12 nanoseconds, and both channels would conduct together for 95 nanoseconds. With 150 nanoseconds of dead time the incoming gate reaches threshold at 162 nanoseconds.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The outgoing channel needs 107 ns to</text>
+<text x="6" y="51.28" class="t">stop; the incoming one must not start</text>
+<text x="6" y="76.92" class="t">before</text>
+<text x="6" y="101.12" class="s secf">Time in nanoseconds after the turn-off</text>
+<text x="6" y="125.32" class="s secf">command of the outgoing switch; worst case of</text>
+<text x="6" y="149.52" class="s secf">cold and hot</text>
+<g transform="translate(0 164.54)">
+<text x="8" y="31.7" class="s" text-anchor="start">outgoing channel conducts until 107 ns</text>
+<rect x="8" y="39.21" width="220.83" height="14" rx="2" class="s1f" style="stroke:none"/>
+<text x="8" y="80.9" class="s" text-anchor="start">no dead time: incoming channel from 12 ns,</text>
+<text x="8" y="102.6" class="s" text-anchor="start">overlap 95 ns</text>
+<rect x="32.62" y="110.11" width="389.38" height="14" rx="2" class="s2f" style="stroke:none"/>
+<text x="8" y="151.81" class="s" text-anchor="start">150 ns dead time: incoming channel from 162</text>
+<text x="8" y="173.5" class="s" text-anchor="start">ns</text>
+<rect x="343.12" y="181.01" width="78.88" height="14" rx="2" class="s3f" style="stroke:none"/>
+<line x1="228.83" y1="6" x2="228.83" y2="201.01" class="sec dash"/>
+<line x1="8" y1="201.01" x2="422" y2="201.01" class="zero thin"/>
+<text x="8" y="221.88" class="s secf num" text-anchor="middle">0</text>
+<text x="111.5" y="221.88" class="s secf num" text-anchor="middle">50</text>
+<text x="215" y="221.88" class="s secf num" text-anchor="middle">100</text>
+<text x="318.5" y="221.88" class="s secf num" text-anchor="middle">150</text>
+<text x="432.01" y="221.88" class="s secf num" text-anchor="end">200 ns</text>
+</g>
+<g transform="translate(0 370.54)">
+<text x="6" y="37.55" class="s secf">Smallest safe dead time with 25 ns of driver</text>
+<text x="6" y="61.75" class="s secf">mismatch: 120 ns. Model result.</text>
+</g>
+</svg>

@@ -17,8 +17,9 @@ reproducible calculations and simulations.
 - A [curriculum map](generated/curriculum-map.md) that puts every module and lesson in teaching order,
   places the technical articles of the AIPE website in the learning path and lists what is still planned
 - One complete thirteen-section reference lesson with a Python lab in each of the four original domains,
-  and a picture-first module, "Three-phase inverter and modulation" (five lessons, English and Chinese,
-  draft); the catalogue and the map say which other modules are outlines or planned
+  and picture-first modules in English and Chinese (draft): "Three-phase inverter and modulation" (five
+  lessons), "Power semiconductor devices" and "Gate driving and protection" (three lessons each); the
+  catalogue and the map say which other modules are outlines or planned
 - Reproducible standard-library Python labs: JSON output with units, stated assumptions, invalid inputs
   rejected
 - Verified MIT OpenCourseWare baseline (22 courses) mapped to modules; metadata and links only
@@ -45,6 +46,7 @@ python skills/aipe-academy/scripts/academy.py status     # companion command use
 python scripts/build_catalogue.py --check                # taxonomy, catalogue, references, generated outputs
 python scripts/build_curriculum_map.py --check           # curriculum map: order, articles, planned lessons
 python scripts/build_inverter_figures.py --check         # figures of the inverter module are current
+python scripts/build_device_figures.py --check           # figures of the device and gate-drive modules are current
 python -m unittest discover -s tests -v
 ```
 

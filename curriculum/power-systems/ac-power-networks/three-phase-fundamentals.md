@@ -46,7 +46,7 @@ Wye (star)                            Delta (mesh)
 
 ## Fundamental Principles
 
-**Phasor recap.** A steady sinusoid $$v(t) = \sqrt{2}\,V\cos(\omega t + \theta)$$ with RMS value $$V$$ (V), angular frequency $$\omega = 2\pi f$$ (rad/s) at supply frequency $$f$$ (Hz) and angle $$\theta$$ (degrees here) is represented by the phasor $$\mathbf{V} = V\angle\theta$$. An impedance $$\mathbf{Z} = R + jX$$ (Ω), with resistance $$R$$ (Ω) and reactance $$X$$ (Ω), gives $$\mathbf{I} = \mathbf{V}/\mathbf{Z}$$: the magnitude is divided by $$|\mathbf{Z}| = \sqrt{R^2 + X^2}$$ and the impedance angle $$\varphi = \operatorname{atan2}(X, R)$$, equal to $$\arctan(X/R)$$ for $$R > 0$$ and to $$\pm 90^\circ$$ for $$R = 0$$, is subtracted. The lab does this algebra with Python's `cmath` and accepts only $$R \geq 0$$, a passive load.
+**Phasor recap.** A steady sinusoid $$v(t) = \sqrt{2}\,V\cos(\omega t + \theta)$$ with RMS value $$V$$ (V), angular frequency $$\omega = 2\pi f$$ (rad/s) at supply frequency $$f$$ (Hz) and angle $$\theta$$ (degrees here) is represented by the phasor $$\mathbf{V} = V\angle\theta$$. An impedance $$\mathbf{Z} = R + jX$$ (Ω), with resistance $$R$$ (Ω) and reactance $$X$$ (Ω), gives $$\mathbf{I} = \mathbf{V}/\mathbf{Z}$$: the magnitude is divided by $$\lvert \mathbf{Z}\rvert = \sqrt{R^2 + X^2}$$ and the impedance angle $$\varphi = \operatorname{atan2}(X, R)$$, equal to $$\arctan(X/R)$$ for $$R > 0$$ and to $$\pm 90^\circ$$ for $$R = 0$$, is subtracted. The lab does this algebra with Python's `cmath` and accepts only $$R \geq 0$$, a passive load.
 
 **Balanced source.** Three line-to-neutral voltages of equal RMS magnitude $$V_\mathrm{ph}$$ (V), displaced by 120°:
 
@@ -66,7 +66,7 @@ $$
 \mathbf{S} = \mathbf{V}\,\mathbf{I}^{*} = P + jQ,
 $$
 
-where $$\mathbf{I}^{*}$$ is the complex conjugate. $$P$$ (W) is the real power, the average rate of energy conversion; $$Q$$ (var, volt-ampere reactive) is the reactive power; the apparent power $$S = |\mathbf{S}| = VI$$ (VA) sizes conductors and transformers. The power factor is $$\mathrm{pf} = P/S = \cos\varphi$$, with $$\varphi$$ the angle between voltage and current. In this load convention $$Q > 0$$ means an inductive load whose current lags the voltage, a *lagging* power factor; $$Q < 0$$ means a capacitive load and a *leading* power factor.
+where $$\mathbf{I}^{*}$$ is the complex conjugate. $$P$$ (W) is the real power, the average rate of energy conversion; $$Q$$ (var, volt-ampere reactive) is the reactive power; the apparent power $$S = \lvert \mathbf{S}\rvert = VI$$ (VA) sizes conductors and transformers. The power factor is $$\mathrm{pf} = P/S = \cos\varphi$$, with $$\varphi$$ the angle between voltage and current. In this load convention $$Q > 0$$ means an inductive load whose current lags the voltage, a *lagging* power factor; $$Q < 0$$ means a capacitive load and a *leading* power factor.
 
 **Three-phase power.** Each phase of a balanced system carries the same complex power, so
 
@@ -203,12 +203,12 @@ All numbers are the lab's default output, rounded for reading: analytical result
 A 400 V (line-to-line), 50 Hz supply feeds a wye load of $$\mathbf{Z} = 10 + j5\ \Omega$$ per phase.
 
 1. Phase voltage: $$V_\mathrm{ph} = 400/\sqrt{3} = 230.94\ \mathrm{V}$$.
-2. Impedance: $$|\mathbf{Z}| = \sqrt{10^2 + 5^2} = 11.180\ \Omega$$, $$\varphi = \arctan(5/10) = 26.565^\circ$$.
+2. Impedance: $$\lvert \mathbf{Z}\rvert = \sqrt{10^2 + 5^2} = 11.180\ \Omega$$, $$\varphi = \arctan(5/10) = 26.565^\circ$$.
 3. Current: $$I_\mathrm{ph} = I_L = 230.94/11.180 = 20.656\ \mathrm{A}$$, lagging by 26.565°; $$\mathbf{I}_b$$ and $$\mathbf{I}_c$$ follow 120° behind and ahead, and $$\mathbf{V}_{ab} = 400\angle 30^\circ$$ V.
 4. Per phase: $$P = I^2 R = 20.656^2\times 10 = 4266.67\ \mathrm{W}$$, $$Q = I^2 X = 2133.33\ \mathrm{var}$$, $$S = 4770.28\ \mathrm{VA}$$.
 5. Totals: $$P_{3\phi} = 12\,800\ \mathrm{W}$$, $$Q_{3\phi} = 6400\ \mathrm{var}$$, $$S_{3\phi} = 14\,310.84\ \mathrm{VA}$$; power factor $$12\,800/14\,310.84 = 0.8944$$ lagging.
 
-Sanity checks: $$\sqrt{3}\times 400\times 20.656 = 14\,310.8\ \mathrm{VA}$$ agrees with $$3V_\mathrm{ph}I_\mathrm{ph}$$, and $$P_{3\phi} = 3V_\mathrm{ph}^2 R/|\mathbf{Z}|^2 = 3\times 53\,333\times 10/125 = 12\,800\ \mathrm{W}$$ exactly.
+Sanity checks: $$\sqrt{3}\times 400\times 20.656 = 14\,310.8\ \mathrm{VA}$$ agrees with $$3V_\mathrm{ph}I_\mathrm{ph}$$, and $$P_{3\phi} = 3V_\mathrm{ph}^2 R/\lvert \mathbf{Z}\rvert^2 = 3\times 53\,333\times 10/125 = 12\,800\ \mathrm{W}$$ exactly.
 
 ### Example 2: the same impedance in delta, and its wye equivalent
 
@@ -233,7 +233,7 @@ Each wye capacitor carries $$730.95/230.94 = 3.165\ \mathrm{A}$$. The apparent p
 ### Example 5: per-unit on a 100 kVA, 11 kV base
 
 With $$S_\mathrm{base} = 100\ \mathrm{kVA}$$ and $$V_\mathrm{base} = 11\ \mathrm{kV}$$: $$Z_\mathrm{base} = 11\,000^2/100\,000 = 1210\ \Omega$$, $$I_\mathrm{base} = 100\,000/(\sqrt{3}\times 11\,000) = 5.249\ \mathrm{A}$$, $$V_\mathrm{ph,base} = 6350.85\ \mathrm{V}$$.
-Now place the load of Example 1 on the 400 V side of an ideal 11 kV/400 V transformer (ratio 27.5). On the 400 V base ($$Z_\mathrm{base} = 400^2/100\,000 = 1.6\ \Omega$$), $$\mathbf{Z}_\mathrm{pu} = (10 + j5)/1.6 = 6.25 + j3.125$$ pu. Referred to the 11 kV side the ohmic impedance is $$27.5^2\times(10 + j5) = 7562.5 + j3781.25\ \Omega$$, which on the 1210 Ω base is again $$6.25 + j3.125$$ pu. The load's complex power is $$(12\,800 + j6400)/100\,000 = 0.128 + j0.064$$ pu and its current $$20.656/144.34 = 0.1431$$ pu on the 400 V side ($$I_\mathrm{base} = 144.34\ \mathrm{A}$$) and $$0.7511/5.249 = 0.1431$$ pu on the 11 kV side. Check: at 1.0 pu voltage, $$\mathbf{S}_\mathrm{pu} = 1/\mathbf{Z}_\mathrm{pu}^{*} = 1/(6.25 - j3.125) = 0.128 + j0.064$$ pu and $$|\mathbf{I}_\mathrm{pu}| = |\mathbf{S}_\mathrm{pu}| = 0.1431$$, with no $$\sqrt{3}$$ anywhere.
+Now place the load of Example 1 on the 400 V side of an ideal 11 kV/400 V transformer (ratio 27.5). On the 400 V base ($$Z_\mathrm{base} = 400^2/100\,000 = 1.6\ \Omega$$), $$\mathbf{Z}_\mathrm{pu} = (10 + j5)/1.6 = 6.25 + j3.125$$ pu. Referred to the 11 kV side the ohmic impedance is $$27.5^2\times(10 + j5) = 7562.5 + j3781.25\ \Omega$$, which on the 1210 Ω base is again $$6.25 + j3.125$$ pu. The load's complex power is $$(12\,800 + j6400)/100\,000 = 0.128 + j0.064$$ pu and its current $$20.656/144.34 = 0.1431$$ pu on the 400 V side ($$I_\mathrm{base} = 144.34\ \mathrm{A}$$) and $$0.7511/5.249 = 0.1431$$ pu on the 11 kV side. Check: at 1.0 pu voltage, $$\mathbf{S}_\mathrm{pu} = 1/\mathbf{Z}_\mathrm{pu}^{*} = 1/(6.25 - j3.125) = 0.128 + j0.064$$ pu and $$\lvert \mathbf{I}_\mathrm{pu}\rvert = \lvert \mathbf{S}_\mathrm{pu}\rvert = 0.1431$$, with no $$\sqrt{3}$$ anywhere.
 
 ## Numerical or Simulation Lab
 
@@ -285,7 +285,7 @@ Validation status: every section except `instantaneous_power` is an analytical e
 
 Change one input at a time; write your prediction down before running the command.
 
-1. **Remove the reactance** (`--reactance 0`). Predict the power factor, $$Q$$, the current and whether the phase power ever goes negative. Result: pf = 1 (unity), $$Q = 0$$, $$I = 23.094\ \mathrm{A}$$, $$P = 16\,000\ \mathrm{W}$$, phase-a minimum 0 W, correction `not-applicable`. The current rises because $$|\mathbf{Z}|$$ fell from 11.18 Ω to 10 Ω.
+1. **Remove the reactance** (`--reactance 0`). Predict the power factor, $$Q$$, the current and whether the phase power ever goes negative. Result: pf = 1 (unity), $$Q = 0$$, $$I = 23.094\ \mathrm{A}$$, $$P = 16\,000\ \mathrm{W}$$, phase-a minimum 0 W, correction `not-applicable`. The current rises because $$\lvert \mathbf{Z}\rvert$$ fell from 11.18 Ω to 10 Ω.
 2. **Make the load capacitive** (`--reactance -5`). Predict the sign of $$Q$$ and the current angle. Result: $$Q = -6400\ \mathrm{var}$$, leading, $$\mathbf{I}_a$$ at +26.565°, the same magnitudes as the default; correction not applicable because capacitors would make a leading load worse.
 3. **Double the voltage** (`--v-line 800`). Predict how $$P$$, $$I$$, $$Q_C$$ and $$C_Y$$ change. Result: $$P = 51\,200\ \mathrm{W}$$ (four times), $$I = 41.312\ \mathrm{A}$$ (twice), $$Q_C = 8771.37\ \mathrm{var}$$ (four times), but $$C_Y = 43.6\ \mu\mathrm{F}$$ unchanged: the reactive power to be supplied and the reactive power a fixed capacitor supplies both grow with $$V^2$$.
 4. **Change the frequency** (`--frequency 60`). Result: $$P$$, $$Q$$ and the currents are unchanged and $$C_Y$$ falls to 36.35 µF, the ratio 50/60. A model limit: the lab takes the reactance as given, whereas a real coil of inductance $$L$$ (H) has $$X = \omega L$$, which would rise by 20 % at 60 Hz.
@@ -324,7 +324,7 @@ Questions 1 and 2 are conceptual; 3 to 6 are numerical. To record this module as
 
 1. Constant total instantaneous power (smooth torque, no 100 Hz pulsation) and conductor economy (three conductors replace six because the balanced line currents sum to zero).
 2. For equal line currents $$\mathbf{Z}_\Delta = 3\mathbf{Z}_Y$$. The delta elements each carry $$I_L/\sqrt{3}$$ while the wye elements carry $$I_L$$, so the wye elements carry the larger current and see the smaller voltage.
-3. $$|\mathbf{Z}| = 10\ \Omega$$, $$\varphi = 36.87^\circ$$, $$V_\mathrm{ph} = 230.94\ \mathrm{V}$$, $$I_L = 23.094\ \mathrm{A}$$; $$P = 3\times 23.094^2\times 8 = 12\,800\ \mathrm{W}$$, $$Q = 9600\ \mathrm{var}$$, $$S = 16\,000\ \mathrm{VA}$$; pf = 0.80 lagging. Check with `--resistance 8 --reactance 6`.
+3. $$\lvert \mathbf{Z}\rvert = 10\ \Omega$$, $$\varphi = 36.87^\circ$$, $$V_\mathrm{ph} = 230.94\ \mathrm{V}$$, $$I_L = 23.094\ \mathrm{A}$$; $$P = 3\times 23.094^2\times 8 = 12\,800\ \mathrm{W}$$, $$Q = 9600\ \mathrm{var}$$, $$S = 16\,000\ \mathrm{VA}$$; pf = 0.80 lagging. Check with `--resistance 8 --reactance 6`.
 4. $$Q_1 = 9600\ \mathrm{var}$$; $$Q_2 = 12\,800\times\tan(\arccos 0.95) = 4207.16\ \mathrm{var}$$; $$Q_C = 5392.84\ \mathrm{var}$$; $$C_Y = 5392.84/(314.16\times 400^2) = 107.3\ \mu\mathrm{F}$$ per phase; line current after correction $$13\,473.68/(\sqrt{3}\times 400) = 19.448\ \mathrm{A}$$, down from 23.094 A.
 5. Wye equivalent $$\mathbf{Z}_Y = 10 + j5\ \Omega$$, the default example: $$I_L = 20.656\ \mathrm{A}$$ and $$P = 12\,800\ \mathrm{W}$$.
 6. Own bases $$Z_\mathrm{base,HV} = 11\,000^2/200\,000 = 605\ \Omega$$ and $$Z_\mathrm{base,LV} = 400^2/200\,000 = 0.8\ \Omega$$, so $$30.25\ \Omega$$ from the 11 kV side and $$0.04\ \Omega$$ from the 400 V side (ratio $$27.5^2 = 756.25$$, as it must be). On a 100 kVA system base: $$0.05\times 100/200 = 0.025$$ pu.

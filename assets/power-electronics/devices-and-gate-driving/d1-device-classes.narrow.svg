@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 489.45" width="290" height="322.59" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Each device class has its region of voltage and frequency</title>
+<desc id="figure-desc">Four rectangles on logarithmic axes of switching frequency and blocking voltage. Silicon MOSFETs: 20 V to 900 V, 20 kHz to 1 MHz. Silicon IGBTs: 600 V to 6.5 kV, 1 kHz to 30 kHz. Silicon-carbide MOSFETs: 650 V to 3.3 kV, 10 kHz to 300 kHz. Gallium-nitride transistors: 40 V to 650 V, 100 kHz to 5 MHz. The 10 kW inverter, with 1200 V devices at 10 kHz, lies where IGBTs and silicon-carbide MOSFETs overlap.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Each device class has its region of</text>
+<text x="6" y="51.28" class="t">voltage and frequency</text>
+<text x="6" y="75.48" class="s secf">Blocking voltage against switching frequency;</text>
+<text x="6" y="99.68" class="s secf">logarithmic axes; where commercial devices</text>
+<text x="6" y="123.88" class="s secf">are mostly found, not limits</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="208" x2="418" y2="208" class="grid thin"/>
+<text x="48.9" y="213.84" class="s secf num" text-anchor="end"></text>
+<line x1="58" y1="141.33" x2="418" y2="141.33" class="grid thin"/>
+<text x="48.9" y="147.17" class="s secf num" text-anchor="end">100 V</text>
+<line x1="58" y1="74.67" x2="418" y2="74.67" class="grid thin"/>
+<text x="48.9" y="80.51" class="s secf num" text-anchor="end">1 kV</text>
+<line x1="58" y1="8" x2="418" y2="8" class="grid thin"/>
+<text x="48.9" y="13.84" class="s secf num" text-anchor="end">10 kV</text>
+<rect x="175.09" y="77.72" width="152.91" height="110.21" rx="5" class="s1 o thick"/>
+<rect x="58" y="20.47" width="132.94" height="68.98" rx="5" class="s2 o thick"/>
+<rect x="148" y="40.1" width="132.94" height="47.04" rx="5" class="s3 o thick"/>
+<rect x="238" y="87.14" width="152.91" height="80.72" rx="5" class="s4 o thick"/>
+<circle cx="148.19" cy="69.39" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="228.86" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="148" y="228.86" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="238" y="228.86" class="s secf num" text-anchor="middle">100 kHz</text>
+<text x="328" y="228.86" class="s secf num" text-anchor="middle">1 MHz</text>
+<text x="428.01" y="228.86" class="s secf num" text-anchor="end">10 MHz</text>
+</g>
+<g transform="translate(0 382.71)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">Si MOSFET</text>
+<line x1="146.6" y1="33.88" x2="179.98" y2="33.88" class="s2 thick"/>
+<text x="189.08" y="39.22" class="s">Si IGBT</text>
+<line x1="268.5" y1="33.88" x2="301.88" y2="33.88" class="s3 thick"/>
+<text x="310.99" y="39.22" class="s">SiC MOSFET</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s4 thick"/>
+<text x="48.48" y="65.09" class="s">GaN</text>
+<circle cx="13.51" cy="85.62" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="90.96" class="s">the 10 kW inverter: 1200 V devices, 10 kHz</text>
+</g>
+</svg>

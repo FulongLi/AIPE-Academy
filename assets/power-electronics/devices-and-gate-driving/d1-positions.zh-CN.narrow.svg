@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 553.63" width="290" height="364.89" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">变换器的每个开关位置都要求特定的象限</title>
+<desc id="figure-desc">五个开关位置在电流-电压平面上的要求。Buck 的开关管承载一个方向的电流、阻断一种极性：用晶体管；其续流位置：用二极管。逆变器桥臂的每个位置承载两个方向的电流、阻断一种极性：用晶体管加反并联二极管。电流源型桥臂需要逆阻型开关；接在两个交流节点之间的开关需要双向开关。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">变换器的每个开关位置都要求特定的象限</text>
+<text x="6" y="49.84" class="s secf">各位置须承载的电流、须阻断的电压，以及满足要求的最</text>
+<text x="6" y="74.04" class="s secf">简组合</text>
+<g transform="translate(0 89.06)">
+<line x1="82" y1="36" x2="142" y2="36" class="zero thin"/>
+<line x1="112" y1="6" x2="112" y2="66" class="zero thin"/>
+<line x1="112" y1="36" x2="112" y2="9.6" class="s1 thick"/>
+<line x1="112" y1="36" x2="138.4" y2="36" class="s2 thick"/>
+<circle cx="112" cy="36" r="3.64" class="inkf" style="stroke:none"/>
+<text x="145" y="41.84" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="116" y="11.01" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="112" y="87.7" class="" text-anchor="middle">Buck：开关管</text>
+<text x="112" y="108.56" class="s secf" text-anchor="middle">→ 晶体管</text>
+<line x1="298" y1="36" x2="358" y2="36" class="zero thin"/>
+<line x1="328" y1="6" x2="328" y2="66" class="zero thin"/>
+<line x1="328" y1="36" x2="328" y2="62.4" class="s1 thick"/>
+<line x1="328" y1="36" x2="354.4" y2="36" class="s2 thick"/>
+<circle cx="328" cy="36" r="3.64" class="inkf" style="stroke:none"/>
+<text x="361" y="41.84" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="332" y="11.01" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="328" y="87.7" class="" text-anchor="middle">Buck：续流位置</text>
+<text x="328" y="108.56" class="s secf" text-anchor="middle">→ 二极管</text>
+<line x1="82" y1="169.43" x2="142" y2="169.43" class="zero thin"/>
+<line x1="112" y1="139.43" x2="112" y2="199.43" class="zero thin"/>
+<line x1="112" y1="169.43" x2="112" y2="143.03" class="s1 thick"/>
+<line x1="112" y1="169.43" x2="112" y2="195.83" class="s1 thick"/>
+<line x1="112" y1="169.43" x2="138.4" y2="169.43" class="s2 thick"/>
+<circle cx="112" cy="169.43" r="3.64" class="inkf" style="stroke:none"/>
+<text x="145" y="175.28" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="116" y="144.44" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="112" y="221.13" class="" text-anchor="middle">逆变器桥臂</text>
+<text x="112" y="241.99" class="s secf" text-anchor="middle">→ 晶体管 + 反并联二极管</text>
+<line x1="298" y1="169.43" x2="358" y2="169.43" class="zero thin"/>
+<line x1="328" y1="139.43" x2="328" y2="199.43" class="zero thin"/>
+<line x1="328" y1="169.43" x2="328" y2="143.03" class="s1 thick"/>
+<line x1="328" y1="169.43" x2="354.4" y2="169.43" class="s2 thick"/>
+<line x1="328" y1="169.43" x2="301.6" y2="169.43" class="s2 thick"/>
+<circle cx="328" cy="169.43" r="3.64" class="inkf" style="stroke:none"/>
+<text x="361" y="175.28" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="332" y="144.44" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="328" y="221.13" class="" text-anchor="middle">电流源型桥臂</text>
+<text x="328" y="241.99" class="s secf" text-anchor="middle">→ 逆阻型开关</text>
+<line x1="190" y1="302.87" x2="250" y2="302.87" class="zero thin"/>
+<line x1="220" y1="272.87" x2="220" y2="332.87" class="zero thin"/>
+<line x1="220" y1="302.87" x2="220" y2="276.47" class="s1 thick"/>
+<line x1="220" y1="302.87" x2="220" y2="329.27" class="s1 thick"/>
+<line x1="220" y1="302.87" x2="246.4" y2="302.87" class="s2 thick"/>
+<line x1="220" y1="302.87" x2="193.6" y2="302.87" class="s2 thick"/>
+<circle cx="220" cy="302.87" r="3.64" class="inkf" style="stroke:none"/>
+<text x="253" y="308.71" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="224" y="277.88" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="220" y="354.57" class="" text-anchor="middle">交流开关</text>
+<text x="220" y="375.43" class="s secf" text-anchor="middle">→ 双向开关</text>
+</g>
+<g transform="translate(0 479.43)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">导通时承载的电流方向</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s2 thick"/>
+<text x="48.48" y="58.41" class="s">关断时阻断的电压极性</text>
+</g>
+</svg>

@@ -33,8 +33,8 @@ import inverter_dq_current_loop as dq_lab  # noqa: E402
 import inverter_spwm as spwm_lab  # noqa: E402
 import inverter_switching_states as states_lab  # noqa: E402
 import inverter_zero_sequence as zero_lab  # noqa: E402
-import inverter_figures_lib as lib  # noqa: E402
-from inverter_figures_lib import Figure, Plot, size, sym, units  # noqa: E402
+import figure_style as lib  # noqa: E402
+from figure_style import Figure, Plot, size, sym, units  # noqa: E402
 
 OUT = "assets/power-electronics/three-phase-inverter"
 OP = core.OperatingPoint()
@@ -157,28 +157,33 @@ def fig_pole_voltage() -> Figure:
 
 def fig_eight_states() -> Figure:
     table = states_lab.state_table(OP.v_dc)
-    fig = Figure(196, T("Three legs with two positions each give eight states", "三个桥臂各两个位置，共八个状态"),
+    fig = Figure(400, T("Three legs with two positions each give eight states", "三个桥臂各两个位置，共八个状态"),
                  T(f"Filled: leg connected to the positive rail. Voltages in volts for a {OP.v_dc:.0f} V DC link", f"实心：桥臂接正母线。电压单位为伏，直流母线 {OP.v_dc:.0f} V"),
                  T("A grid with one column per switching state V0 to V7 and one row per leg; a filled square means the leg is "
                    "connected to the positive rail. Below each column: the line voltage a to b and the phase voltage of a for an "
                    "800 V DC link. V0 and V7 give zero output.",
                    "每个开关状态 V0–V7 占一列，每个桥臂占一行；实心方块表示该桥臂接正母线。每列下方给出 800 V 母线时的线电压 ab 和 a 相相电压。"
                    "V0 与 V7 输出为零。"))
-    x0, dx, y0, dy, box = 66.0, 46.0, 26.0, 30.0, 20.0
-    for r, leg in enumerate("abc"):
-        fig.text(8, y0 + r * dy + 15, sym("s", leg), "", raw=True)
-    fig.text(8, y0 + 3 * dy + 22, sym("v", "ab"), "", raw=True)
-    fig.text(8, y0 + 3 * dy + 50, sym("v", "an"), "", raw=True)
+    # The wide edition shows the eight states in one row; the narrow one in two rows of four, so the numbers keep apart.
+    per_row = 4 if lib.EDITION == "narrow" else 8
+    x0, dx, y0, dy, box = 66.0, 46.0 * 8 / per_row, 26.0, 30.0, 20.0
+    block = 3 * dy + 94.0
     for k, row in enumerate(table):
-        cx = x0 + k * dx
-        fig.text(cx + box / 2, y0 - 8, row["name"], "s secf", "middle")
+        top = y0 + (k // per_row) * block
+        if k % per_row == 0:
+            for r, leg in enumerate("abc"):
+                fig.text(8, top + r * dy + 15, sym("s", leg), "", raw=True)
+            fig.text(8, top + 3 * dy + 22, sym("v", "ab"), "", raw=True)
+            fig.text(8, top + 3 * dy + 50, sym("v", "an"), "", raw=True)
+        cx = x0 + (k % per_row) * dx
+        fig.text(cx + box / 2, top - 8, row["name"], "s secf", "middle")
         for r, leg in enumerate("abc"):
             if row["state"][leg]:
-                fig.fill_rect(cx, y0 + r * dy, box, box, PHASE[r] + "f", 3)
+                fig.fill_rect(cx, top + r * dy, box, box, PHASE[r] + "f", 3)
             else:
-                fig.rect(cx, y0 + r * dy, box, box, "neutral f", 3)
+                fig.rect(cx, top + r * dy, box, box, "neutral f", 3)
         for j, value in enumerate((row["line_voltages"]["ab"]["value"], row["phase_voltages_vs_n"]["a"]["value"])):
-            fig.text(cx + box / 2, y0 + 3 * dy + 22 + 28 * j, signed(value), "s num" + (" secf" if row["kind"] == "zero" else ""), "middle")
+            fig.text(cx + box / 2, top + 3 * dy + 22 + 28 * j, signed(value), "s num" + (" secf" if row["kind"] == "zero" else ""), "middle")
     return fig
 
 
@@ -381,10 +386,11 @@ def fig_linear_range() -> Figure:
     plot.marker(1.0, gain, "s1f")
     plot.label(1.0, gain, f"{gain:.0f}", "end", dx=-9, dy=-7)
     plot.marker(m_op, gain * m_op, "s1f")
-    plot.label(m_op, gain * m_op, T(f"10 kW point: M = {m_op:.2f}, {gain * m_op:.0f} V", f"10 kW 工作点：M = {m_op:.2f}，{gain * m_op:.0f} V"), "end", dx=-10, dy=-12 - size("small"))
     plot.label(1.15, 120, T("not", "非线"), "middle", cls="s secf")
     plot.label(1.15, 120, T("linear", "性区"), "middle", dy=size("small") * 1.2, cls="s secf")
     plot.xticks([0, 0.5, 1.0], ["0", "0.5", "M = 1"])
+    fig.cursor = size("small") * 0.8
+    fig.legend([("dot", "s1f", T(f"10 kW point: M = {m_op:.2f}, {gain * m_op:.0f} V", f"10 kW 工作点：M = {m_op:.2f}，{gain * m_op:.0f} V"))])
     return fig
 
 

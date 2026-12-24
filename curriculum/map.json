@@ -108,8 +108,11 @@
           "lessons": [
             "components",
             "the-ideal-switch-and-real-devices",
+            "the-ideal-switch-and-real-devices-zh",
             "reading-a-power-device-datasheet",
-            "conduction-and-switching-behaviour"
+            "reading-a-power-device-datasheet-zh",
+            "conduction-and-switching-behaviour",
+            "conduction-and-switching-behaviour-zh"
           ]
         },
         {
@@ -163,8 +166,11 @@
           "id": "pe.gate-driving",
           "lessons": [
             "gate-drive-requirements",
+            "gate-drive-requirements-zh",
             "high-side-driving-and-isolation",
-            "dead-time-miller-turn-on-and-protection"
+            "high-side-driving-and-isolation-zh",
+            "dead-time-miller-turn-on-and-protection",
+            "dead-time-miller-turn-on-and-protection-zh"
           ]
         },
         {
@@ -769,39 +775,6 @@
       ]
     },
     {
-      "slug": "the-ideal-switch-and-real-devices",
-      "kind": "planned",
-      "title": "The ideal switch and the devices that approximate it",
-      "module": "pe.devices",
-      "language": "en",
-      "learning_objective": "Place diode, MOSFET, IGBT, SiC and GaN devices on the voltage-current quadrant map and say which converter cell each can realise.",
-      "prerequisites": [
-        "components"
-      ]
-    },
-    {
-      "slug": "reading-a-power-device-datasheet",
-      "kind": "planned",
-      "title": "Reading a power-device datasheet",
-      "module": "pe.devices",
-      "language": "en",
-      "learning_objective": "Extract on-state, blocking, charge and thermal figures from a datasheet with their test conditions.",
-      "prerequisites": [
-        "the-ideal-switch-and-real-devices"
-      ]
-    },
-    {
-      "slug": "conduction-and-switching-behaviour",
-      "kind": "planned",
-      "title": "Conduction and switching behaviour of MOSFETs and IGBTs",
-      "module": "pe.devices",
-      "language": "en",
-      "learning_objective": "Explain a hard-switched turn-on and turn-off from the device capacitances and the load current.",
-      "prerequisites": [
-        "reading-a-power-device-datasheet"
-      ]
-    },
-    {
       "slug": "capacitors-in-power-converters",
       "kind": "planned",
       "title": "Capacitors in power converters",
@@ -988,39 +961,6 @@
       "learning_objective": "Say which question needs a switched model and which an averaged one, and cross-check the two.",
       "prerequisites": [
         "switching-simulation-with-ngspice"
-      ]
-    },
-    {
-      "slug": "gate-drive-requirements",
-      "kind": "planned",
-      "title": "What a gate driver must do",
-      "module": "pe.gate-driving",
-      "language": "en",
-      "learning_objective": "Size gate resistance and driver current from gate charge and the wanted switching speed.",
-      "prerequisites": [
-        "conduction-and-switching-behaviour"
-      ]
-    },
-    {
-      "slug": "high-side-driving-and-isolation",
-      "kind": "planned",
-      "title": "High-side driving, bootstrap and isolation",
-      "module": "pe.gate-driving",
-      "language": "en",
-      "learning_objective": "Choose between bootstrap, isolated supply and isolated driver from duty-cycle range and dv/dt.",
-      "prerequisites": [
-        "gate-drive-requirements"
-      ]
-    },
-    {
-      "slug": "dead-time-miller-turn-on-and-protection",
-      "kind": "planned",
-      "title": "Dead time, Miller turn-on and protection",
-      "module": "pe.gate-driving",
-      "language": "en",
-      "learning_objective": "Set dead time, prevent parasitic turn-on and specify desaturation or over-current protection.",
-      "prerequisites": [
-        "high-side-driving-and-isolation"
       ]
     },
     {

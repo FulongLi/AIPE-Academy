@@ -2,7 +2,6 @@
 its lab, the English and Chinese editions are in step, the figures are current, safe to serve and referenced, and
 the build refuses lessons that break the picture-first form."""
 import dataclasses
-import importlib.util
 import json
 import math
 from pathlib import Path
@@ -11,7 +10,6 @@ import shutil
 import sys
 import tempfile
 import unittest
-import xml.dom.minidom
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "labs/power-electronics"))
@@ -25,24 +23,21 @@ import inverter_switching_states as states_lab  # noqa: E402
 import inverter_zero_sequence as zero_lab  # noqa: E402
 import build_inverter_figures as figures  # noqa: E402
 
-spec = importlib.util.spec_from_file_location("catalogue", ROOT / "scripts/build_catalogue.py")
-catalogue = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(catalogue)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import visual_lesson_checks as checks  # noqa: E402
+
+catalogue = checks.catalogue
 
 FOLDER = ROOT / "curriculum/power-electronics/ac-dc-and-dc-ac"
 LESSONS = ("two-level-inverter-switching-states", "sine-triangle-pwm", "third-harmonic-injection-and-svm",
            "inverter-device-and-dc-link-currents", "dq-frame-and-current-loop")
-MINUS = "\u2212"
 
 
 def text(slug: str, language: str = "en") -> str:
     return (FOLDER / f"{slug}{'.zh-CN' if language == 'zh-CN' else ''}.md").read_text(encoding="utf-8")
 
 
-def f(value: float, digits: int, unit: str = "", sign: bool = False) -> str:
-    """A number as the lessons print it: fixed decimals, a real minus sign, a space before the unit."""
-    body = f"{value:+.{digits}f}" if sign else f"{value:.{digits}f}"
-    return body.replace("-", MINUS) + (f" {unit}" if unit else "")
+f = checks.f
 
 
 def quoted_numbers() -> dict[str, list[str]]:
@@ -162,75 +157,21 @@ class WorkedExampleNumbers(unittest.TestCase):
 
 class EditionsInStep(unittest.TestCase):
     def test_english_and_chinese_have_the_same_structure_and_numbers(self):
-        for slug in LESSONS:
-            en, zh = text(slug), text(slug, "zh-CN")
-            for edition in (en, zh):
-                self.assertGreater(edition.count("$$"), 20, f"{slug}: the mathematics delimiters are missing")
-                self.assertEqual(edition.count("$$") % 2, 0, slug)
-                self.assertIsNone(re.search(r"\d{4,}[A-Za-z\\]", edition), f"{slug}: a number runs into a symbol")
-            self.assertEqual(en.count("$$"), zh.count("$$"), slug)
-            sections_en, sections_zh = catalogue.split_sections(en), catalogue.split_sections(zh)
-            self.assertEqual(len(sections_en), len(sections_zh), slug)
-            self.assertEqual(len(catalogue.IMAGE.findall(en)), len(catalogue.IMAGE.findall(zh)), slug)
-            display = r"^\$\$\s*$.*?^\$\$\s*$"
-            maths_en = [re.sub(r"\\text\{[^}]*\}", "", m) for m in re.findall(display, en, flags=re.S | re.M)]
-            maths_zh = [re.sub(r"\\text\{[^}]*\}", "", m) for m in re.findall(display, zh, flags=re.S | re.M)]
-            self.assertEqual(maths_en, maths_zh, f"{slug}: display equations differ between the editions")
-            self.assertEqual(re.findall(r"```sh\n(.*?)```", en, flags=re.S), re.findall(r"```sh\n(.*?)```", zh, flags=re.S), slug)
-            number = r"\d+\.\d+|\d{2,}"  # single digits may be written as words in one language
-            for (heading_en, body_en), (_, body_zh) in zip(sections_en[:-1], sections_zh[:-1]):
-                strip = lambda body: re.sub(r"!\[[^\]]*\]\([^)]*\)", "", body)
-                self.assertEqual(sorted(re.findall(number, strip(body_en))), sorted(re.findall(number, strip(body_zh))),
-                                 f"{slug}: numbers differ in section '{heading_en}'")
+        checks.editions_in_step(self, text, LESSONS)
 
     def test_figures_follow_the_language(self):
-        for slug in LESSONS:
-            names_en = [Path(target).name for _, target in catalogue.IMAGE.findall(text(slug))]
-            names_zh = [Path(target).name for _, target in catalogue.IMAGE.findall(text(slug, "zh-CN"))]
-            self.assertEqual([n.replace(".svg", ".zh-CN.svg") for n in names_en], names_zh, slug)
+        checks.figures_follow_the_language(self, text, LESSONS)
 
 
 class FigureTests(unittest.TestCase):
     def test_committed_figures_are_what_the_script_draws(self):
-        outputs = figures.build()
-        for relative, content in outputs.items():
-            self.assertEqual((ROOT / relative).read_text(encoding="utf-8"), content, f"{relative} is stale: run scripts/build_inverter_figures.py")
-        committed = {p.name for p in (ROOT / figures.OUT).glob("*.svg")}
-        self.assertEqual(committed, {Path(r).name for r in outputs})
+        checks.committed_figures_are_drawn_by(self, figures, "scripts/build_inverter_figures.py")
 
     def test_every_figure_is_used_and_every_use_exists(self):
-        used = set()
-        for slug in LESSONS:
-            for language in ("en", "zh-CN"):
-                used |= {Path(target).name for _, target in catalogue.IMAGE.findall(text(slug, language))}
-        # Each figure a lesson links has a narrow twin for phones; nothing else is committed.
-        self.assertEqual(used | {name[:-4] + ".narrow.svg" for name in used}, {p.name for p in (ROOT / figures.OUT).glob("*.svg")})
+        checks.every_figure_is_used(self, text, LESSONS, figures.OUT)
 
     def test_figures_are_static_accessible_vector_images(self):
-        for path in sorted((ROOT / figures.OUT).glob("*.svg")):
-            content = path.read_text(encoding="utf-8")
-            document = xml.dom.minidom.parseString(content)
-            root = document.documentElement
-            self.assertEqual(root.tagName, "svg", path.name)
-            self.assertTrue(root.getAttribute("viewBox"), path.name)
-            self.assertEqual(root.getAttribute("viewBox").split()[2], "440", path.name)
-            narrow = path.name.endswith(".narrow.svg")
-            shown = float(root.getAttribute("width"))
-            self.assertEqual(shown, 340.0 if narrow else 720.0, path.name)
-            # Text between 11 and 15 px at the width the edition is shown at.
-            for size in re.findall(r"font-size:([0-9.]+)px", content):
-                self.assertTrue(10.95 <= float(size) * shown / 440.0 <= 15.05, f"{path.name}: text of {float(size) * shown / 440.0:.1f} px")
-            self.assertNotIn('class="bg"', content, path.name)  # no frame and no background: the page supplies the card
-            self.assertTrue(document.getElementsByTagName("title")[0].firstChild.data.strip(), path.name)
-            self.assertGreater(len(document.getElementsByTagName("desc")[0].firstChild.data), 30 if ".zh-CN" in path.name else 60, path.name)
-            self.assertIn("#1f6f9c", content, path.name)  # the shared AIPE figure palette, light only
-            self.assertNotIn("prefers-color-scheme", content, path.name)
-            # What the website refuses in an imported image, and anything fetched from elsewhere.
-            self.assertIsNone(re.search(r"<\s*(?:script|foreignObject|image|use)\b|\bon\w+\s*=|(?:href|src)\s*=", content, re.I), path.name)
-            self.assertNotIn("{{", content, path.name)
-            self.assertNotIn("{%", content, path.name)
-            if path.name.endswith(".zh-CN.svg"):
-                self.assertRegex(document.getElementsByTagName("title")[0].firstChild.data, r"[\u4e00-\u9fff]", path.name)
+        checks.figures_are_static_accessible_vector_images(self, figures.OUT)
 
 
 class PictureFirstFormRules(unittest.TestCase):
@@ -313,6 +254,10 @@ class PictureFirstFormRules(unittest.TestCase):
     def test_figure_without_a_narrow_edition_is_refused(self):
         (self.root / "assets/power-electronics/three-phase-inverter/l2-spectrum.narrow.svg").unlink()
         self.refused("narrow edition")
+
+    def test_bare_bar_inside_mathematics_is_refused(self):
+        self.rewrite(lambda t: t.replace("\\lvert E", "|E", 1))
+        self.refused("bare \\| inside mathematics")
 
     def test_lesson_without_a_lab_is_refused(self):
         path = self.root / "curriculum/catalogue.json"

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 359.81" width="290" height="237.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">隔离驱动有自己的电源；跨过隔离栅的只是一个很小的电容</title>
+<desc id="figure-desc">方框图。左侧处于控制电位，有控制器和隔离电源的原边；右侧以开关节点为参考，有输出 +18 V 和 −4 V 的电源副边，以及给栅极供电的驱动器。两侧之间是隔离栅。每当开关节点跳变，隔离栅的寄生电容中就流过电流。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">隔离驱动有自己的电源；跨过隔离栅的只是一个</text>
+<text x="6" y="51.28" class="t">很小的电容</text>
+<text x="6" y="75.48" class="s secf">信号和电能都跨过隔离栅；驱动侧随开关节点浮动</text>
+<g transform="translate(0 90.5)">
+<rect x="186" y="4" width="28" height="172" rx="6" class="accent f"/>
+<rect x="8" y="22" width="150" height="50" rx="6" class="neutral f"/>
+<text x="83" y="41.99" class="" text-anchor="middle">隔离电源</text>
+<text x="83" y="63.69" class="s secf" text-anchor="middle">原边</text>
+<rect x="250" y="22" width="130" height="50" rx="6" class="neutral f"/>
+<text x="315" y="41.99" class="" text-anchor="middle">副边</text>
+<text x="315" y="63.69" class="s secf" text-anchor="middle">+18 V / −4 V</text>
+<line x1="158" y1="47" x2="250" y2="47" class="sec"/>
+<rect x="8" y="108" width="150" height="50" rx="6" class="neutral f"/>
+<text x="83" y="127.99" class="" text-anchor="middle">控制器</text>
+<text x="83" y="149.69" class="s secf" text-anchor="middle">PWM</text>
+<rect x="250" y="108" width="130" height="50" rx="6" class="neutral f"/>
+<text x="315" y="127.99" class="" text-anchor="middle">驱动器</text>
+<text x="315" y="149.69" class="s secf" text-anchor="middle">接栅极</text>
+<line x1="158" y1="133" x2="239.38" y2="133" class="sec"/>
+<polygon points="250,133 239.38,128.54 239.38,137.46" class="secf" style="stroke:none"/>
+<line x1="315" y1="72" x2="315" y2="108" class="sec"/>
+<line x1="90" y1="72" x2="90" y2="108" class="sec"/>
+<line x1="174" y1="90" x2="197" y2="90" class="s1"/>
+<line x1="203" y1="90" x2="226" y2="90" class="s1"/>
+<line x1="197" y1="82" x2="197" y2="98" class="s1"/>
+<line x1="203" y1="82" x2="203" y2="98" class="s1"/>
+<line x1="90" y1="90" x2="174" y2="90" class="s1"/>
+<line x1="226" y1="90" x2="315" y2="90" class="s1"/>
+<circle cx="90" cy="90" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="315" cy="90" r="3.94" class="s1f" style="stroke:none"/>
+<text x="90" y="196.03" class="s secf" text-anchor="middle">控制电位</text>
+<text x="315" y="196.03" class="s secf" text-anchor="middle">随开关节点浮动</text>
+</g>
+<g transform="translate(0 301.48)">
+<rect x="6" y="29.71" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="42.56" class="s">隔离栅</text>
+<line x1="94.19" y1="37.22" x2="127.57" y2="37.22" class="s1 thick"/>
+<text x="136.68" y="42.56" class="s"><tspan font-style="italic">i</tspan> = <tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">iso</tspan><tspan dy="-0.21em"> · d</tspan><tspan font-style="italic">v</tspan>/d<tspan font-style="italic">t</tspan>：隔离栅电流</text>
+</g>
+</svg>

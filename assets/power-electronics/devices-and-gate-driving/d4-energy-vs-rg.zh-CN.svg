@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 263.61" width="720" height="431.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">边沿越慢，开关能量越大</title>
+<desc id="figure-desc">开通能量、关断能量及其总和随外部栅极电阻的变化。总和从 2 Ω 的 0.24 mJ 经 10 Ω 的 0.57 mJ 上升到 47 Ω 的 2.1 mJ。电阻小时几乎全是开通能量。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">边沿越慢，开关能量越大</text>
+<text x="6" y="22.55" class="s secf">开关能量（mJ）与外部栅极电阻（对数坐标），条件为 800 V、22.7 A</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="156.7" x2="380" y2="156.7" class="grid thin"/>
+<text x="36.33" y="159.26" class="s secf num" text-anchor="end">0.5</text>
+<line x1="40" y1="115.39" x2="380" y2="115.39" class="grid thin"/>
+<text x="36.33" y="117.96" class="s secf num" text-anchor="end">1.0</text>
+<line x1="40" y1="74.09" x2="380" y2="74.09" class="grid thin"/>
+<text x="36.33" y="76.65" class="s secf num" text-anchor="end">1.5</text>
+<line x1="40" y1="32.78" x2="380" y2="32.78" class="grid thin"/>
+<text x="36.33" y="35.35" class="s secf num" text-anchor="end">2.0</text>
+<line x1="40" y1="198" x2="380" y2="198" class="zero thin"/>
+<polyline points="55.89,177.92 145.5,168.18 213.29,150.92 281.07,116.81 330.04,72.49 364.63,24.78" class="s1 thick"/>
+<text x="369.52" y="27.35" class="s" text-anchor="start">合计</text>
+<polyline points="55.89,178.6 145.5,171.94 213.29,161.6 281.07,142.42 330.04,118.17 364.63,92.31" class="s2 thick"/>
+<text x="369.52" y="94.88" class="s" text-anchor="start">开通</text>
+<polyline points="55.89,197.32 145.5,194.23 213.29,187.32 281.07,172.39 330.04,152.33 364.63,130.47" class="s3 thick"/>
+<text x="369.52" y="133.04" class="s" text-anchor="start">关断</text>
+<text x="55.89" y="207.17" class="s secf num" text-anchor="middle">2</text>
+<text x="145.5" y="207.17" class="s secf num" text-anchor="middle">5</text>
+<text x="213.29" y="207.17" class="s secf num" text-anchor="middle">10</text>
+<text x="281.07" y="207.17" class="s secf num" text-anchor="middle">20</text>
+<text x="364.63" y="207.17" class="s secf num" text-anchor="middle">47 Ω</text>
+</g>
+<g transform="translate(0 241.61)">
+<text x="6" y="16.5" class="s secf">代表性器件，参数为假设值；模型计算结果。</text>
+</g>
+</svg>
