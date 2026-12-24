@@ -29,17 +29,19 @@ def run(*args, record=None, cwd=ROOT, expect=0):
 class DiscoveryTests(unittest.TestCase):
     def test_status_describes_the_checkout(self):
         status, _ = run("status")
-        self.assertEqual(status["domains"], ["foundations", "power-electronics", "power-systems", "renewable-energy"])
+        self.assertEqual(status["domains"], ["foundations", "power-electronics", "power-systems", "machines-and-drives", "renewable-energy"])
         self.assertGreaterEqual(status["lessons_by_status"]["available"], 5)
         self.assertEqual(status["academic_references"], 22)
 
     def test_domains_and_entry_lessons(self):
         domains, _ = run("domains")
-        self.assertEqual([d["id"] for d in domains], ["foundations", "power-electronics", "power-systems", "renewable-energy"])
+        self.assertEqual([d["id"] for d in domains], ["foundations", "power-electronics", "power-systems", "machines-and-drives", "renewable-energy"])
         for domain in domains:
-            self.assertTrue(domain["entry_lessons"], domain["id"])
+            if domain["id"] != "machines-and-drives":  # mapped, no lesson in the repository yet
+                self.assertTrue(domain["entry_lessons"], domain["id"])
         zh, _ = run("--language", "zh", "domains")
-        self.assertEqual(zh[3]["title"], "可再生能源")
+        self.assertEqual(zh[3]["title"], "电机与驱动")
+        self.assertEqual(zh[4]["title"], "可再生能源")
 
     def test_lesson_selection_and_filters(self):
         lessons, _ = run("lessons", "--domain", "foundations", "--lang", "zh-CN")

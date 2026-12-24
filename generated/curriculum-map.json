@@ -1,0 +1,4028 @@
+{
+  "article_source": {
+    "note": "Titles, addresses and Chinese counterparts were read from _posts/ and _posts/zh/ at this revision. Learning objectives and prerequisites are AIPE Academy's placement of each article, not text of the article.",
+    "read_on": "2026-12-24",
+    "repository": "FulongLi/Spirit-Connect-AIPE-Labs",
+    "revision": "b44cac45a62e90f2740e1227cc5888975ff368f3"
+  },
+  "availability_legend": {
+    "available": "a lesson in this repository, ready to study",
+    "draft": "a lesson in this repository, complete enough to study with care",
+    "external": "a technical article on the AIPE website, linked from the map",
+    "outline": "a stage or guide outline in this repository; not a lesson",
+    "planned": "does not exist yet"
+  },
+  "counts": {
+    "available": 6,
+    "draft": 1,
+    "external": 34,
+    "outline": 8,
+    "planned": 113
+  },
+  "schema_version": "0.1.0",
+  "subjects": [
+    {
+      "counts": {
+        "available": 2,
+        "external": 1,
+        "outline": 3,
+        "planned": 16
+      },
+      "domain": "foundations",
+      "modules": [
+        {
+          "id": "f.learning-with-ai",
+          "lessons": [
+            {
+              "availability": "outline",
+              "estimated_time": 30,
+              "format": "legacy",
+              "kind": "stage",
+              "labs": [],
+              "language": "en",
+              "learning_objectives": [
+                "Identify the stage's knowledge requirements and evidence of readiness"
+              ],
+              "prerequisites": [],
+              "slug": "orientation",
+              "title": "Orientation and learning methods",
+              "translations": {},
+              "url": "/academy/foundations/orientation/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Give an AI coding agent the AIPE index so that it designs converters with real component data instead of guessed values."
+              ],
+              "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
+              "prerequisites": [
+                "orientation"
+              ],
+              "slug": "one-link-for-your-ai-agent",
+              "title": "One link to bring power electronics into your AI agent",
+              "translations": {
+                "zh-CN": {
+                  "title": "用一条链接把电力电子资源接入你的 AI Agent",
+                  "url": "https://aipel.co.uk/zh/resources/blog/one-link-for-your-ai-agent/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/one-link-for-your-ai-agent/"
+            }
+          ],
+          "requires": [],
+          "summary": {
+            "en": "Orientation to the field and the learning method: ask in ordinary language, predict, verify, record evidence of understanding.",
+            "zh": "领域入门与学习方法：用普通语言提问、预测、验证，并记录理解的证据。"
+          },
+          "title": {
+            "en": "Learning with AI",
+            "zh": "与 AI 一起学习"
+          },
+          "track": "learning-methods"
+        },
+        {
+          "id": "f.quantities",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Carry SI units and prefixes through a calculation and judge whether a result has a plausible order of magnitude."
+              ],
+              "prerequisites": [],
+              "slug": "quantities-units-and-estimation",
+              "title": "Quantities, units and engineering estimation"
+            }
+          ],
+          "requires": [],
+          "summary": {
+            "en": "Ratios, scientific notation, unit conversion and simple equations: the arithmetic every engineering estimate rests on.",
+            "zh": "比例、科学计数法、单位换算与简单方程：一切工程估算所依赖的基本运算。"
+          },
+          "title": {
+            "en": "Quantities, units and algebra",
+            "zh": "数量、单位与代数"
+          },
+          "track": "mathematics"
+        },
+        {
+          "id": "f.dc-circuits",
+          "lessons": [
+            {
+              "availability": "available",
+              "estimated_time": 30,
+              "format": "legacy",
+              "kind": "lesson",
+              "labs": [],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "区分电压、电流、功率和能量",
+                "计算理想电阻电路并解释单位"
+              ],
+              "prerequisites": [],
+              "slug": "first-circuit-zh",
+              "title": "一个简单电路用了多少电？",
+              "translations": {},
+              "url": "/academy/foundations/first-circuit-zh/"
+            },
+            {
+              "availability": "available",
+              "estimated_time": 90,
+              "format": "aipe-lesson-v2",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/dc_circuits.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh",
+                "Apply Ohm's law, KCL and KVL to series, parallel and loaded-divider circuits",
+                "Verify hand calculations with a reproducible Python lab and interpret model limits"
+              ],
+              "prerequisites": [
+                "orientation"
+              ],
+              "slug": "dc-circuit-fundamentals",
+              "title": "DC circuit fundamentals: voltage, current, power and the circuit laws",
+              "translations": {},
+              "url": "/academy/foundations/dc-circuit-fundamentals/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis."
+              ],
+              "prerequisites": [
+                "dc-circuit-fundamentals"
+              ],
+              "slug": "circuit-analysis-methods",
+              "title": "Node, mesh and equivalent-circuit methods"
+            }
+          ],
+          "requires": [
+            "f.quantities"
+          ],
+          "summary": {
+            "en": "Voltage, current, power and energy; Ohm's law, KCL, KVL, series and parallel networks and equivalent circuits.",
+            "zh": "电压、电流、功率与能量；欧姆定律、KCL、KVL、串并联网络与等效电路。"
+          },
+          "title": {
+            "en": "DC circuits",
+            "zh": "直流电路"
+          },
+          "track": "circuits"
+        },
+        {
+          "id": "f.calculus",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Read derivative and integral as slope and area of a waveform and solve a first-order linear differential equation."
+              ],
+              "prerequisites": [
+                "quantities-units-and-estimation"
+              ],
+              "slug": "rates-areas-and-first-order-equations",
+              "title": "Rates, areas and first-order differential equations"
+            }
+          ],
+          "requires": [
+            "f.quantities"
+          ],
+          "summary": {
+            "en": "Slopes, areas, exponentials and first-order differential equations, introduced through charging and discharging circuits.",
+            "zh": "斜率、面积、指数函数与一阶微分方程，通过充放电电路引入。"
+          },
+          "title": {
+            "en": "Calculus and differential equations",
+            "zh": "微积分与微分方程"
+          },
+          "track": "mathematics"
+        },
+        {
+          "id": "f.dynamics",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Predict the step response of RC and RL circuits and state what volt-second and charge balance mean."
+              ],
+              "prerequisites": [
+                "dc-circuit-fundamentals",
+                "rates-areas-and-first-order-equations"
+              ],
+              "slug": "capacitors-inductors-and-rc-rl-transients",
+              "title": "Capacitors, inductors and RC/RL transients"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Find natural frequency, damping and quality factor of a second-order circuit from its component values."
+              ],
+              "prerequisites": [
+                "capacitors-inductors-and-rc-rl-transients"
+              ],
+              "slug": "rlc-circuits-and-resonance",
+              "title": "RLC circuits and resonance"
+            }
+          ],
+          "requires": [
+            "f.dc-circuits",
+            "f.calculus"
+          ],
+          "summary": {
+            "en": "Capacitors and inductors, first-order differential equations, RC and RL responses and time constants.",
+            "zh": "电容与电感、一阶微分方程、RC 与 RL 响应以及时间常数。"
+          },
+          "title": {
+            "en": "Energy storage dynamics",
+            "zh": "储能元件动态"
+          },
+          "track": "circuits"
+        },
+        {
+          "id": "f.ac",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute average and RMS values of switching waveforms and read a Fourier spectrum."
+              ],
+              "prerequisites": [
+                "capacitors-inductors-and-rc-rl-transients"
+              ],
+              "slug": "periodic-waveforms-average-rms-and-harmonics",
+              "title": "Periodic waveforms: average, RMS and harmonics"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Solve a sinusoidal steady-state circuit with phasors and separate active, reactive and apparent power."
+              ],
+              "prerequisites": [
+                "periodic-waveforms-average-rms-and-harmonics"
+              ],
+              "slug": "phasors-impedance-and-ac-power",
+              "title": "Phasors, impedance and AC power"
+            }
+          ],
+          "requires": [
+            "f.quantities",
+            "f.dynamics"
+          ],
+          "summary": {
+            "en": "Period, frequency, duty cycle, average and RMS values; complex numbers, phasors and impedance.",
+            "zh": "周期、频率、占空比、平均值与有效值；复数、相量与阻抗。"
+          },
+          "title": {
+            "en": "Waveforms and AC",
+            "zh": "周期波形与交流"
+          },
+          "track": "circuits"
+        },
+        {
+          "id": "f.computation",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Write a short, checked Python calculation with units, assertions and a plot."
+              ],
+              "prerequisites": [
+                "dc-circuit-fundamentals"
+              ],
+              "slug": "python-for-engineering-calculations",
+              "title": "Python for engineering calculations"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Integrate a circuit's differential equations with a fixed step and recognise step-size error."
+              ],
+              "prerequisites": [
+                "python-for-engineering-calculations"
+              ],
+              "slug": "numerical-integration-of-circuit-equations",
+              "title": "Numerical integration of circuit equations"
+            }
+          ],
+          "requires": [
+            "f.quantities",
+            "f.dynamics"
+          ],
+          "summary": {
+            "en": "Scripts, plots and simulation models; numerical integration, step sizes and numerical error.",
+            "zh": "脚本、绘图与仿真模型；数值积分、仿真步长与数值误差。"
+          },
+          "title": {
+            "en": "Computation and numerics",
+            "zh": "计算与数值方法"
+          },
+          "track": "computation"
+        },
+        {
+          "id": "f.electromagnetism",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Relate voltage to changing flux linkage and current to magnetic field with Faraday's and Ampere's laws."
+              ],
+              "prerequisites": [
+                "rates-areas-and-first-order-equations"
+              ],
+              "slug": "fields-flux-and-induction",
+              "title": "Electric and magnetic fields, flux and induction"
+            }
+          ],
+          "requires": [
+            "f.quantities",
+            "f.calculus"
+          ],
+          "summary": {
+            "en": "Charge, electric field and potential, current, magnetic fields, Faraday's law and energy stored in fields.",
+            "zh": "电荷、电场与电势、电流、磁场、法拉第定律以及场中储存的能量。"
+          },
+          "title": {
+            "en": "Electricity and magnetism",
+            "zh": "电磁学"
+          },
+          "track": "physics"
+        },
+        {
+          "id": "f.electronics",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop."
+              ],
+              "prerequisites": [
+                "capacitors-inductors-and-rc-rl-transients"
+              ],
+              "slug": "diodes-and-transistors-as-switches",
+              "title": "Diodes and transistors as switches"
+            }
+          ],
+          "requires": [
+            "f.dc-circuits",
+            "f.dynamics"
+          ],
+          "summary": {
+            "en": "Simplified models of diodes and MOSFETs, operating points, losses and ratings.",
+            "zh": "二极管与 MOSFET 的简化模型、工作点、损耗与额定值。"
+          },
+          "title": {
+            "en": "Basic electronic devices",
+            "zh": "基础电子器件"
+          },
+          "track": "electronics"
+        },
+        {
+          "id": "f.magnetism",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute inductance and peak flux density of a gapped core from a reluctance model."
+              ],
+              "prerequisites": [
+                "fields-flux-and-induction",
+                "diodes-and-transistors-as-switches"
+              ],
+              "slug": "magnetic-circuits-and-inductance",
+              "title": "Magnetic circuits, inductance and saturation"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Choose probe, bandwidth and reference point for a switching measurement and state its uncertainty."
+              ],
+              "prerequisites": [
+                "magnetic-circuits-and-inductance"
+              ],
+              "slug": "measuring-voltage-current-and-power",
+              "title": "Measuring voltage, current and power"
+            }
+          ],
+          "requires": [
+            "f.dynamics",
+            "f.electronics"
+          ],
+          "summary": {
+            "en": "Flux, induction, magnetic circuits and saturation; measurement range, sampling, reference points and error.",
+            "zh": "磁通、感应、磁路与饱和；测量量程、采样、参考点与误差。"
+          },
+          "title": {
+            "en": "Magnetism and measurement",
+            "zh": "磁学与工程测量"
+          },
+          "track": "magnetism-and-measurement"
+        },
+        {
+          "id": "f.linear-algebra",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Write a circuit as a state-space model and read its eigenvalues as time constants."
+              ],
+              "prerequisites": [
+                "rlc-circuits-and-resonance"
+              ],
+              "slug": "vectors-matrices-and-state-space",
+              "title": "Vectors, matrices and state space"
+            }
+          ],
+          "requires": [
+            "f.quantities"
+          ],
+          "summary": {
+            "en": "Systems of linear equations, matrices and state-space descriptions, introduced when node equations and dynamic models need them.",
+            "zh": "线性方程组、矩阵与状态空间描述，在节点方程与动态模型需要时引入。"
+          },
+          "title": {
+            "en": "Linear algebra and state space",
+            "zh": "线性代数与状态空间"
+          },
+          "track": "mathematics"
+        },
+        {
+          "id": "f.signals",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Derive a transfer function with the Laplace variable and sketch its magnitude and phase."
+              ],
+              "prerequisites": [
+                "phasors-impedance-and-ac-power",
+                "rlc-circuits-and-resonance"
+              ],
+              "slug": "transfer-functions-and-bode-plots",
+              "title": "Transfer functions and Bode plots"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Read phase and gain margin from a loop gain and connect them to step response."
+              ],
+              "prerequisites": [
+                "transfer-functions-and-bode-plots"
+              ],
+              "slug": "feedback-loop-gain-and-stability-margins",
+              "title": "Feedback, loop gain and stability margins"
+            }
+          ],
+          "requires": [
+            "f.dynamics",
+            "f.ac"
+          ],
+          "summary": {
+            "en": "Linear time-invariant systems, step and frequency response, Laplace transforms, poles, Bode plots and negative feedback.",
+            "zh": "线性时不变系统、阶跃与频率响应、拉普拉斯变换、极点、Bode 图与负反馈。"
+          },
+          "title": {
+            "en": "Signals and feedback",
+            "zh": "信号、系统与反馈"
+          },
+          "track": "signals-and-control"
+        }
+      ],
+      "order": 1,
+      "order_rationale": "Units and DC circuits come first because every later number depends on them; calculus is introduced just before the storage elements that need it, then AC and waveforms, computation (so that later lessons can use labs), fields, devices and magnetics, and last the linear-systems and feedback tools that only control lessons need.",
+      "overview": [
+        {
+          "availability": "outline",
+          "estimated_time": 30,
+          "format": "legacy",
+          "kind": "stage",
+          "labs": [],
+          "language": "en",
+          "learning_objectives": [
+            "Identify the stage's knowledge requirements and evidence of readiness"
+          ],
+          "prerequisites": [
+            "orientation"
+          ],
+          "slug": "foundations",
+          "title": "Foundations readiness map",
+          "translations": {},
+          "url": "/academy/foundations/foundations/"
+        },
+        {
+          "availability": "outline",
+          "estimated_time": 30,
+          "format": "legacy",
+          "kind": "guide",
+          "labs": [],
+          "language": "zh-CN",
+          "learning_objectives": [
+            "Identify the stage's knowledge requirements and evidence of readiness"
+          ],
+          "prerequisites": [
+            "orientation"
+          ],
+          "slug": "prerequisite-path-zh",
+          "title": "电力电子之前：先修课程路线",
+          "translations": {},
+          "url": "/academy/foundations/prerequisite-path-zh/"
+        }
+      ],
+      "title": {
+        "en": "Foundations",
+        "zh": "基础"
+      }
+    },
+    {
+      "counts": {
+        "available": 2,
+        "draft": 1,
+        "external": 29,
+        "outline": 5,
+        "planned": 43
+      },
+      "domain": "power-electronics",
+      "modules": [
+        {
+          "id": "pe.devices",
+          "lessons": [
+            {
+              "availability": "outline",
+              "estimated_time": 30,
+              "format": "legacy",
+              "kind": "stage",
+              "labs": [],
+              "language": "en",
+              "learning_objectives": [
+                "Identify the stage's knowledge requirements and evidence of readiness"
+              ],
+              "prerequisites": [
+                "foundations"
+              ],
+              "slug": "components",
+              "title": "Devices and switching models",
+              "translations": {},
+              "url": "/academy/power-electronics/components/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Place diode, MOSFET, IGBT, SiC and GaN devices on the voltage-current quadrant map and say which converter cell each can realise."
+              ],
+              "prerequisites": [
+                "components"
+              ],
+              "slug": "the-ideal-switch-and-real-devices",
+              "title": "The ideal switch and the devices that approximate it"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Extract on-state, blocking, charge and thermal figures from a datasheet with their test conditions."
+              ],
+              "prerequisites": [
+                "the-ideal-switch-and-real-devices"
+              ],
+              "slug": "reading-a-power-device-datasheet",
+              "title": "Reading a power-device datasheet"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain a hard-switched turn-on and turn-off from the device capacitances and the load current."
+              ],
+              "prerequisites": [
+                "reading-a-power-device-datasheet"
+              ],
+              "slug": "conduction-and-switching-behaviour",
+              "title": "Conduction and switching behaviour of MOSFETs and IGBTs"
+            }
+          ],
+          "requires": [
+            "f.electronics"
+          ],
+          "summary": {
+            "en": "Diodes, MOSFETs, IGBTs, SiC and GaN as switches; datasheets, parasitics and conduction loss.",
+            "zh": "作为开关的二极管、MOSFET、IGBT、SiC 与 GaN 器件；数据手册、寄生参数与导通损耗。"
+          },
+          "title": {
+            "en": "Power semiconductor devices",
+            "zh": "功率半导体器件"
+          },
+          "track": "devices-and-components"
+        },
+        {
+          "id": "pe.passives",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Select a capacitor from ripple current, ESR, voltage derating and lifetime."
+              ],
+              "prerequisites": [
+                "components"
+              ],
+              "slug": "capacitors-in-power-converters",
+              "title": "Capacitors in power converters"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Specify an inductor by inductance, peak and RMS current and read saturation and core-loss data."
+              ],
+              "prerequisites": [
+                "capacitors-in-power-converters"
+              ],
+              "slug": "inductors-and-transformers-as-components",
+              "title": "Inductors and transformers as components"
+            }
+          ],
+          "requires": [
+            "f.dynamics",
+            "f.ac"
+          ],
+          "summary": {
+            "en": "Capacitors and inductors as real components: ESR, ESL, ripple-current ratings, saturation and tolerance.",
+            "zh": "作为真实元件的电容与电感：ESR、ESL、纹波电流额定值、饱和与公差。"
+          },
+          "title": {
+            "en": "Passive and magnetic components",
+            "zh": "无源与磁性元件"
+          },
+          "track": "devices-and-components"
+        },
+        {
+          "id": "pe.topologies",
+          "lessons": [
+            {
+              "availability": "outline",
+              "estimated_time": 30,
+              "format": "legacy",
+              "kind": "stage",
+              "labs": [],
+              "language": "en",
+              "learning_objectives": [
+                "Identify the stage's knowledge requirements and evidence of readiness"
+              ],
+              "prerequisites": [
+                "components"
+              ],
+              "slug": "converters",
+              "title": "Steady-state converters",
+              "translations": {},
+              "url": "/academy/power-electronics/converters/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Derive the conversion ratio of any PWM cell from inductor volt-second and capacitor charge balance."
+              ],
+              "prerequisites": [
+                "converters"
+              ],
+              "slug": "switching-cells-and-steady-state-balance",
+              "title": "Switching cells, volt-second and charge balance"
+            }
+          ],
+          "requires": [
+            "pe.devices",
+            "f.ac"
+          ],
+          "summary": {
+            "en": "Switching converters in steady state: volt-second and charge balance, conversion ratios, ripple, CCM and DCM.",
+            "zh": "稳态下的开关变换器：伏秒平衡与电荷平衡、变比、纹波、CCM 与 DCM。"
+          },
+          "title": {
+            "en": "Converter fundamentals and topologies",
+            "zh": "变换器基础与拓扑"
+          },
+          "track": "dc-dc-conversion"
+        },
+        {
+          "id": "pe.buck",
+          "lessons": [
+            {
+              "availability": "available",
+              "estimated_time": 120,
+              "format": "aipe-lesson-v2",
+              "kind": "lesson",
+              "labs": [
+                "labs/buck_open.py",
+                "labs/power-electronics/buck_switching.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Explain buck operation from the two switch states and their current paths",
+                "Derive the conversion ratio from volt-second balance and the inductor ripple from the on-interval",
+                "Identify the CCM/DCM boundary and compare analytical predictions with a switching simulation",
+                "State the limits of the ideal model and what losses, ESR and startup change"
+              ],
+              "prerequisites": [
+                "dc-circuit-fundamentals",
+                "converters"
+              ],
+              "slug": "buck-converter-fundamentals",
+              "title": "Buck converter fundamentals: from switch states to ripple and conduction modes",
+              "translations": {},
+              "url": "/academy/power-electronics/buck-converter-fundamentals/"
+            },
+            {
+              "availability": "available",
+              "estimated_time": 45,
+              "format": "legacy",
+              "kind": "lab",
+              "labs": [
+                "labs/buck_open.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Derive volt-second balance and ripple in SI units",
+                "Detect failure of a continuous conduction assumption"
+              ],
+              "prerequisites": [
+                "converters"
+              ],
+              "slug": "buck-open-lab",
+              "title": "Predict and check an ideal buck converter",
+              "translations": {},
+              "url": "/academy/power-electronics/buck-open-lab/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 120,
+              "format": "legacy",
+              "kind": "tutorial",
+              "labs": [],
+              "language": "en",
+              "learning_objectives": [
+                "Explain buck energy transfer and continuous conduction assumptions",
+                "Connect averaged models to control and physical implementation limits"
+              ],
+              "prerequisites": [
+                "converters"
+              ],
+              "slug": "buck-converter",
+              "title": "Buck converter: from principles to design",
+              "translations": {},
+              "url": "/academy/power-electronics/buck-converter/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 25,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Follow a buck converter from the first switching cycle through modelling, loop design and simulation to a prototype."
+              ],
+              "note": "The same tutorial is mirrored in this repository as the catalogue record 'buck-converter'; this entry records its address on the website.",
+              "prerequisites": [
+                "buck-converter-fundamentals"
+              ],
+              "slug": "buck-converter-from-zero-to-everything",
+              "title": "Buck Converter: From Zero to Everything",
+              "translations": {
+                "zh-CN": {
+                  "title": "Buck 降压变换器：从零开始的完整指南",
+                  "url": "https://aipel.co.uk/zh/resources/blog/buck-converter-from-zero-to-everything/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/buck-converter-from-zero-to-everything/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Find the CCM/DCM boundary and the DCM conversion ratio and explain why the plant changes."
+              ],
+              "prerequisites": [
+                "buck-converter-fundamentals"
+              ],
+              "slug": "buck-discontinuous-conduction",
+              "title": "Buck converter in discontinuous conduction"
+            }
+          ],
+          "requires": [
+            "pe.topologies"
+          ],
+          "summary": {
+            "en": "The step-down converter worked from switch states to duty ratio, inductor ripple, conduction modes and component choice.",
+            "zh": "从开关状态出发分析降压变换器，直至占空比、电感纹波、导通模式与元件选择。"
+          },
+          "title": {
+            "en": "Buck converter",
+            "zh": "Buck 变换器"
+          },
+          "track": "dc-dc-conversion"
+        },
+        {
+          "id": "pe.boost",
+          "lessons": [
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 20,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Design a boost converter from requirement to component values and explain why its control is harder than the buck's."
+              ],
+              "prerequisites": [
+                "buck-converter-fundamentals"
+              ],
+              "slug": "boost-converter-from-zero-to-everything",
+              "title": "Boost Converter: From Zero to Everything",
+              "translations": {
+                "zh-CN": {
+                  "title": "Boost 升压变换器：从零开始的完整指南",
+                  "url": "https://aipel.co.uk/zh/resources/blog/boost-converter-from-zero-to-everything/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/boost-converter-from-zero-to-everything/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 20,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Compare the inverting and four-switch buck-boost converters and quantify the device stress paid for stepping both ways."
+              ],
+              "prerequisites": [
+                "boost-converter-from-zero-to-everything"
+              ],
+              "slug": "buck-boost-converter-from-zero-to-everything",
+              "title": "Buck–Boost Converter: From Zero to Everything",
+              "translations": {
+                "zh-CN": {
+                  "title": "Buck–Boost 变换器：从零开始的完整指南",
+                  "url": "https://aipel.co.uk/zh/resources/blog/buck-boost-converter-from-zero-to-everything/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/buck-boost-converter-from-zero-to-everything/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 15,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Choose between Cuk, SEPIC and Zeta converters from their port-current waveforms and capacitive energy transfer."
+              ],
+              "prerequisites": [
+                "buck-boost-converter-from-zero-to-everything"
+              ],
+              "slug": "cuk-sepic-zeta-converters",
+              "title": "Ćuk, SEPIC and Zeta: The Fourth-Order Family",
+              "translations": {
+                "zh-CN": {
+                  "title": "Ćuk、SEPIC 与 Zeta：四阶升降压拓扑家族",
+                  "url": "https://aipel.co.uk/zh/resources/blog/cuk-sepic-zeta-converters/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/cuk-sepic-zeta-converters/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Reproduce the boost conversion ratio, ripple and CCM/DCM boundary with a Python switching simulation."
+              ],
+              "prerequisites": [
+                "boost-converter-from-zero-to-everything"
+              ],
+              "slug": "boost-converter-lab",
+              "title": "Boost converter switching lab"
+            }
+          ],
+          "requires": [
+            "pe.buck"
+          ],
+          "summary": {
+            "en": "Step-up and inverting converters, their conversion ratios, stresses and the right-half-plane zero.",
+            "zh": "升压与反相变换器，它们的变比、应力以及右半平面零点。"
+          },
+          "title": {
+            "en": "Boost and buck-boost converters",
+            "zh": "Boost 与 Buck-Boost 变换器"
+          },
+          "track": "dc-dc-conversion"
+        },
+        {
+          "id": "pe.losses",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Estimate device losses of a buck converter from datasheet figures and find the efficiency-optimal switching frequency."
+              ],
+              "prerequisites": [
+                "conduction-and-switching-behaviour",
+                "buck-converter-fundamentals"
+              ],
+              "slug": "conduction-and-switching-loss-estimation",
+              "title": "Conduction and switching loss estimation"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Build a loss budget over load and explain the shape of an efficiency curve."
+              ],
+              "prerequisites": [
+                "conduction-and-switching-loss-estimation"
+              ],
+              "slug": "loss-breakdown-and-efficiency-curves",
+              "title": "Loss breakdown and efficiency curves"
+            }
+          ],
+          "requires": [
+            "pe.devices",
+            "pe.topologies"
+          ],
+          "summary": {
+            "en": "Conduction, switching, gate and magnetic losses; efficiency budgets and their measurement.",
+            "zh": "导通、开关、驱动与磁性损耗；效率预算及其测量。"
+          },
+          "title": {
+            "en": "Switching losses and efficiency",
+            "zh": "开关损耗与效率"
+          },
+          "track": "losses-and-thermal"
+        },
+        {
+          "id": "pe.simulation",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Run an open-loop converter netlist, check steady state and compare it with the analytical model."
+              ],
+              "prerequisites": [
+                "buck-open-lab"
+              ],
+              "slug": "switching-simulation-with-ngspice",
+              "title": "Switching simulation with ngspice"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Say which question needs a switched model and which an averaged one, and cross-check the two."
+              ],
+              "prerequisites": [
+                "switching-simulation-with-ngspice"
+              ],
+              "slug": "averaged-versus-switched-models",
+              "title": "Averaged versus switched models"
+            }
+          ],
+          "requires": [
+            "pe.topologies",
+            "f.computation"
+          ],
+          "summary": {
+            "en": "Switching and averaged simulation with open tools, and checking a simulation result against hand analysis.",
+            "zh": "使用开源工具进行开关模型与平均模型仿真，并用手算结果核对仿真。"
+          },
+          "title": {
+            "en": "Simulation",
+            "zh": "仿真"
+          },
+          "track": "modelling-and-control"
+        },
+        {
+          "id": "pe.gate-driving",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Size gate resistance and driver current from gate charge and the wanted switching speed."
+              ],
+              "prerequisites": [
+                "conduction-and-switching-behaviour"
+              ],
+              "slug": "gate-drive-requirements",
+              "title": "What a gate driver must do"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Choose between bootstrap, isolated supply and isolated driver from duty-cycle range and dv/dt."
+              ],
+              "prerequisites": [
+                "gate-drive-requirements"
+              ],
+              "slug": "high-side-driving-and-isolation",
+              "title": "High-side driving, bootstrap and isolation"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Set dead time, prevent parasitic turn-on and specify desaturation or over-current protection."
+              ],
+              "prerequisites": [
+                "high-side-driving-and-isolation"
+              ],
+              "slug": "dead-time-miller-turn-on-and-protection",
+              "title": "Dead time, Miller turn-on and protection"
+            }
+          ],
+          "requires": [
+            "pe.devices"
+          ],
+          "summary": {
+            "en": "Gate drivers, dead time, bootstrap supplies, isolation, overcurrent and overvoltage protection.",
+            "zh": "栅极驱动器、死区、自举电源、隔离、过流与过压保护。"
+          },
+          "title": {
+            "en": "Gate driving and protection",
+            "zh": "栅极驱动与保护"
+          },
+          "track": "practical-design"
+        },
+        {
+          "id": "pe.magnetics",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Turn inductance, peak current and ripple into core, air gap, turns and wire, and check saturation and temperature rise."
+              ],
+              "prerequisites": [
+                "magnetic-circuits-and-inductance",
+                "inductors-and-transformers-as-components"
+              ],
+              "slug": "inductor-design-step-by-step",
+              "title": "Inductor design step by step"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Estimate core loss with a Steinmetz model and winding loss with skin and proximity effect."
+              ],
+              "prerequisites": [
+                "inductor-design-step-by-step"
+              ],
+              "slug": "core-loss-and-winding-loss",
+              "title": "Core loss and winding loss"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Design a high-frequency transformer from volt-seconds, window area and leakage requirements."
+              ],
+              "prerequisites": [
+                "core-loss-and-winding-loss"
+              ],
+              "slug": "transformer-design-for-converters",
+              "title": "Transformer design for converters"
+            }
+          ],
+          "requires": [
+            "f.magnetism",
+            "f.ac"
+          ],
+          "summary": {
+            "en": "Inductor and transformer design: saturation, core loss, copper loss and leakage.",
+            "zh": "电感与变压器设计：饱和、磁芯损耗、铜损与漏感。"
+          },
+          "title": {
+            "en": "Magnetics design",
+            "zh": "磁性元件设计"
+          },
+          "track": "magnetics-design"
+        },
+        {
+          "id": "pe.thermal",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute junction temperature from a thermal resistance chain and select a heatsink for a loss budget."
+              ],
+              "prerequisites": [
+                "conduction-and-switching-loss-estimation"
+              ],
+              "slug": "thermal-networks-and-heatsink-selection",
+              "title": "Thermal networks and heatsink selection"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Predict junction temperature under pulsed and cyclic load with a thermal impedance model."
+              ],
+              "prerequisites": [
+                "thermal-networks-and-heatsink-selection"
+              ],
+              "slug": "transient-thermal-design",
+              "title": "Transient thermal design"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Close the loop between temperature-dependent losses and junction temperature and detect thermal runaway."
+              ],
+              "prerequisites": [
+                "transient-thermal-design"
+              ],
+              "slug": "electro-thermal-iteration",
+              "title": "Electro-thermal iteration"
+            }
+          ],
+          "requires": [
+            "pe.losses"
+          ],
+          "summary": {
+            "en": "Thermal resistance, junction temperature, heatsinks and cooling.",
+            "zh": "热阻、结温、散热器与冷却。"
+          },
+          "title": {
+            "en": "Thermal management",
+            "zh": "热管理"
+          },
+          "track": "losses-and-thermal"
+        },
+        {
+          "id": "pe.rectifiers",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Predict DC voltage, ripple and input-current harmonics of diode bridges with capacitive and inductive load."
+              ],
+              "prerequisites": [
+                "periodic-waveforms-average-rms-and-harmonics",
+                "switching-cells-and-steady-state-balance"
+              ],
+              "slug": "diode-rectifiers-single-and-three-phase",
+              "title": "Diode rectifiers, single- and three-phase"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain how a boost stage shapes the input current and what limits its power factor."
+              ],
+              "prerequisites": [
+                "diode-rectifiers-single-and-three-phase"
+              ],
+              "slug": "power-factor-correction-boost-rectifier",
+              "title": "Power factor correction with a boost rectifier"
+            }
+          ],
+          "requires": [
+            "pe.topologies",
+            "f.ac"
+          ],
+          "summary": {
+            "en": "Diode and controlled rectifiers, harmonics, power factor and power factor correction.",
+            "zh": "二极管整流与可控整流、谐波、功率因数与功率因数校正。"
+          },
+          "title": {
+            "en": "AC/DC rectifiers",
+            "zh": "AC/DC 整流器"
+          },
+          "track": "ac-dc-and-dc-ac"
+        },
+        {
+          "id": "pe.inverters",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain bipolar and unipolar PWM of an H-bridge and compare their output spectra."
+              ],
+              "prerequisites": [
+                "switching-cells-and-steady-state-balance"
+              ],
+              "slug": "single-phase-inverter-and-pwm",
+              "title": "Single-phase half- and full-bridge inverter"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "List the eight switching states of a two-level bridge and derive pole, line and phase voltages from them."
+              ],
+              "prerequisites": [
+                "three-phase-fundamentals",
+                "switching-cells-and-steady-state-balance"
+              ],
+              "slug": "two-level-inverter-switching-states",
+              "title": "From DC to three-phase AC: the two-level bridge"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Relate modulation index to the fundamental output voltage, state the linear range and locate the harmonics."
+              ],
+              "prerequisites": [
+                "two-level-inverter-switching-states"
+              ],
+              "slug": "sine-triangle-pwm",
+              "title": "Sine-triangle PWM"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain how a common-mode signal extends the linear range by 15 % and how space vectors produce the same result."
+              ],
+              "prerequisites": [
+                "sine-triangle-pwm"
+              ],
+              "slug": "third-harmonic-injection-and-svm",
+              "title": "Third-harmonic injection and space-vector modulation"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute average and RMS device currents and the DC-link ripple current that devices and capacitors are chosen on."
+              ],
+              "prerequisites": [
+                "third-harmonic-injection-and-svm"
+              ],
+              "slug": "inverter-device-and-dc-link-currents",
+              "title": "What the switches and the DC link carry"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Transform three-phase quantities to dq, derive the current plant and design a PI current controller."
+              ],
+              "prerequisites": [
+                "inverter-device-and-dc-link-currents"
+              ],
+              "slug": "dq-frame-and-current-loop",
+              "title": "The dq frame and the current loop"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL."
+              ],
+              "prerequisites": [
+                "dq-frame-and-current-loop"
+              ],
+              "slug": "three-phase-dq-modelling",
+              "title": "Three-Phase dq Modelling: Coordinates, Power and Synchronisation",
+              "translations": {
+                "zh-CN": {
+                  "title": "三相 dq 建模：坐标、功率与同步",
+                  "url": "https://aipel.co.uk/zh/resources/blog/three-phase-dq-modelling/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/three-phase-dq-modelling/"
+            },
+            {
+              "availability": "external",
+              "covers": [
+                "ps.grid-converters"
+              ],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops."
+              ],
+              "prerequisites": [
+                "three-phase-dq-modelling"
+              ],
+              "slug": "sst-dc-ac-output-stage",
+              "title": "The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control",
+              "translations": {
+                "zh-CN": {
+                  "title": "固态变压器的 DC–AC 输出级：从电压合成到闭环控制",
+                  "url": "https://aipel.co.uk/zh/resources/blog/sst-dc-ac-output-stage/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/sst-dc-ac-output-stage/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Quantify the voltage error dead time causes and compensate it."
+              ],
+              "prerequisites": [
+                "sine-triangle-pwm"
+              ],
+              "slug": "dead-time-and-output-distortion",
+              "title": "Dead time and output-voltage distortion"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Size an inverter output filter from ripple and harmonic limits and damp its resonance."
+              ],
+              "prerequisites": [
+                "sine-triangle-pwm"
+              ],
+              "slug": "output-filters-l-lc-lcl",
+              "title": "Output filters: L, LC and LCL"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain how more voltage levels lower device stress and harmonic content and what must be balanced."
+              ],
+              "prerequisites": [
+                "third-harmonic-injection-and-svm"
+              ],
+              "slug": "multilevel-inverters",
+              "title": "Multilevel inverters: NPC, flying capacitor and cascaded H-bridge"
+            }
+          ],
+          "requires": [
+            "pe.topologies",
+            "f.ac"
+          ],
+          "summary": {
+            "en": "Half- and full-bridge inverters, pulse-width modulation, harmonics and output filters.",
+            "zh": "半桥与全桥逆变器、脉宽调制、谐波与输出滤波器。"
+          },
+          "title": {
+            "en": "DC/AC inverters",
+            "zh": "DC/AC 逆变器"
+          },
+          "track": "ac-dc-and-dc-ac"
+        },
+        {
+          "id": "pe.modelling",
+          "lessons": [
+            {
+              "availability": "outline",
+              "estimated_time": 30,
+              "format": "legacy",
+              "kind": "stage",
+              "labs": [],
+              "language": "en",
+              "learning_objectives": [
+                "Identify the stage's knowledge requirements and evidence of readiness"
+              ],
+              "prerequisites": [
+                "converters"
+              ],
+              "slug": "dynamics-and-control",
+              "title": "Dynamics, transfer functions and control",
+              "translations": {},
+              "url": "/academy/power-electronics/dynamics-and-control/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 15,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Derive a boost converter's averaged equations, operating point, transfer functions and right-half-plane zero from first principles."
+              ],
+              "prerequisites": [
+                "boost-converter-from-zero-to-everything"
+              ],
+              "slug": "small-signal-modelling-boost-converter",
+              "title": "Small-Signal Modelling from First Principles: A Boost Converter Walkthrough",
+              "translations": {
+                "zh-CN": {
+                  "title": "从第一性原理建立小信号模型：Boost 变换器推导",
+                  "url": "https://aipel.co.uk/zh/resources/blog/small-signal-modelling-boost-converter/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/small-signal-modelling-boost-converter/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Derive the control-to-output transfer function of a buck converter and validate it against a switched simulation."
+              ],
+              "prerequisites": [
+                "buck-converter-fundamentals",
+                "transfer-functions-and-bode-plots"
+              ],
+              "slug": "averaging-and-the-buck-small-signal-model",
+              "title": "Averaging and the small-signal model of the buck converter"
+            }
+          ],
+          "requires": [
+            "pe.topologies",
+            "f.signals"
+          ],
+          "summary": {
+            "en": "Averaged and small-signal models, linearisation around an operating point, and converter transfer functions.",
+            "zh": "平均模型与小信号模型、围绕工作点的线性化，以及变换器传递函数。"
+          },
+          "title": {
+            "en": "Converter modelling",
+            "zh": "变换器建模"
+          },
+          "track": "modelling-and-control"
+        },
+        {
+          "id": "pe.control",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Design a type-2 or type-3 compensator for a wanted crossover frequency and phase margin."
+              ],
+              "prerequisites": [
+                "averaging-and-the-buck-small-signal-model",
+                "feedback-loop-gain-and-stability-margins"
+              ],
+              "slug": "voltage-mode-control-and-compensator-design",
+              "title": "Voltage-mode control and compensator design"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain peak and average current-mode control, slope compensation and the resulting plant."
+              ],
+              "prerequisites": [
+                "voltage-mode-control-and-compensator-design"
+              ],
+              "slug": "current-mode-control",
+              "title": "Current-mode control"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Account for sampling and computation delay in the loop and implement a discrete PI or 2P2Z compensator."
+              ],
+              "prerequisites": [
+                "current-mode-control"
+              ],
+              "slug": "digital-control-sampling-and-delay",
+              "title": "Digital control: sampling, delay and discrete compensators"
+            }
+          ],
+          "requires": [
+            "pe.modelling"
+          ],
+          "summary": {
+            "en": "Loop design, compensation, phase and gain margins, voltage- and current-mode control, digital implementation.",
+            "zh": "环路设计、补偿、相位与增益裕度、电压型与电流型控制、数字实现。"
+          },
+          "title": {
+            "en": "Feedback and digital control",
+            "zh": "反馈与数字控制"
+          },
+          "track": "modelling-and-control"
+        },
+        {
+          "id": "pe.isolated",
+          "lessons": [
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 15,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Size a flyback's coupled inductor and clamp and choose between CCM and DCM operation."
+              ],
+              "prerequisites": [
+                "buck-boost-converter-from-zero-to-everything"
+              ],
+              "slug": "flyback-converter-from-zero-to-everything",
+              "title": "Flyback Converter: From Zero to Everything",
+              "translations": {
+                "zh-CN": {
+                  "title": "反激变换器：从零开始的完整指南",
+                  "url": "https://aipel.co.uk/zh/resources/blog/flyback-converter-from-zero-to-everything/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/flyback-converter-from-zero-to-everything/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Explain transformer reset in a forward converter and where its duty-cycle limit comes from."
+              ],
+              "prerequisites": [
+                "flyback-converter-from-zero-to-everything"
+              ],
+              "slug": "forward-converter-from-zero-to-everything",
+              "title": "Forward Converter: From Zero to Everything",
+              "translations": {
+                "zh-CN": {
+                  "title": "正激变换器：从零开始的完整指南",
+                  "url": "https://aipel.co.uk/zh/resources/blog/forward-converter-from-zero-to-everything/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/forward-converter-from-zero-to-everything/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 15,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Compare push-pull, half-bridge and full-bridge converters by switch stress and core use, and explain flux walking."
+              ],
+              "prerequisites": [
+                "forward-converter-from-zero-to-everything"
+              ],
+              "slug": "push-pull-half-bridge-full-bridge",
+              "title": "Push–Pull, Half-Bridge and Full-Bridge Converters",
+              "translations": {
+                "zh-CN": {
+                  "title": "推挽、半桥与全桥隔离变换器",
+                  "url": "https://aipel.co.uk/zh/resources/blog/push-pull-half-bridge-full-bridge/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/push-pull-half-bridge-full-bridge/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Derive the phase-shift power transfer of a dual active bridge and its soft-switching range, and design a voltage loop."
+              ],
+              "prerequisites": [
+                "push-pull-half-bridge-full-bridge"
+              ],
+              "slug": "dab-converter-from-principles-to-control",
+              "title": "The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control",
+              "translations": {
+                "zh-CN": {
+                  "title": "DAB 隔离级：从开关波形到闭环控制",
+                  "url": "https://aipel.co.uk/zh/resources/blog/dab-converter-from-principles-to-control/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/dab-converter-from-principles-to-control/"
+            },
+            {
+              "availability": "external",
+              "covers": [
+                "pe.modelling"
+              ],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Derive DAB current waveforms, RMS current and the low-frequency control plant step by step."
+              ],
+              "prerequisites": [
+                "dab-converter-from-principles-to-control",
+                "small-signal-modelling-boost-converter"
+              ],
+              "slug": "dab-power-transfer-and-small-signal-model",
+              "title": "DAB Power Transfer and Small-Signal Modelling: A Step-by-Step Derivation",
+              "translations": {
+                "zh-CN": {
+                  "title": "DAB 功率传输与小信号建模：逐步推导",
+                  "url": "https://aipel.co.uk/zh/resources/blog/dab-power-transfer-and-small-signal-model/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/dab-power-transfer-and-small-signal-model/"
+            },
+            {
+              "availability": "external",
+              "covers": [
+                "pe.magnetics"
+              ],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Turn DAB waveforms into transformer turns, magnetising and leakage inductance, loss and insulation requirements."
+              ],
+              "prerequisites": [
+                "dab-converter-from-principles-to-control"
+              ],
+              "slug": "sst-high-frequency-transformer-design",
+              "title": "The SST High-Frequency Transformer: From Volt-Seconds to a Testable Design",
+              "translations": {
+                "zh-CN": {
+                  "title": "固态变压器高频变压器设计：从伏秒到可测试方案",
+                  "url": "https://aipel.co.uk/zh/resources/blog/sst-high-frequency-transformer-design/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/sst-high-frequency-transformer-design/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute the operating point and current stresses of a DAB with AIPE Electrical Design and cross-check them against an ngspice run."
+              ],
+              "prerequisites": [
+                "dab-power-transfer-and-small-signal-model"
+              ],
+              "slug": "dab-analysis-lab",
+              "title": "Dual-active-bridge analysis lab"
+            }
+          ],
+          "requires": [
+            "pe.topologies",
+            "pe.magnetics"
+          ],
+          "summary": {
+            "en": "Transformer-based converters such as flyback, forward, bridge and dual-active-bridge stages.",
+            "zh": "基于变压器的变换器，例如反激、正激、桥式与双有源桥。"
+          },
+          "title": {
+            "en": "Isolated converters",
+            "zh": "隔离型变换器"
+          },
+          "track": "isolated-and-resonant"
+        },
+        {
+          "id": "pe.resonant",
+          "lessons": [
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 15,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Read an LLC gain curve, keep the tank in its inductive region and design it for zero-voltage switching."
+              ],
+              "prerequisites": [
+                "push-pull-half-bridge-full-bridge"
+              ],
+              "slug": "llc-resonant-converter",
+              "title": "LLC Resonant Converter: From Zero to Everything",
+              "translations": {
+                "zh-CN": {
+                  "title": "LLC 谐振变换器：从增益曲线到软开关",
+                  "url": "https://aipel.co.uk/zh/resources/blog/llc-resonant-converter/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/llc-resonant-converter/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "State the energy condition for zero-voltage switching and check it for a half-bridge leg."
+              ],
+              "prerequisites": [
+                "conduction-and-switching-loss-estimation"
+              ],
+              "slug": "soft-switching-zvs-and-zcs",
+              "title": "Soft switching: ZVS and ZCS"
+            }
+          ],
+          "requires": [
+            "pe.isolated",
+            "f.signals"
+          ],
+          "summary": {
+            "en": "Resonant tanks, LLC stages, zero-voltage and zero-current switching.",
+            "zh": "谐振腔、LLC 变换器、零电压与零电流开关。"
+          },
+          "title": {
+            "en": "Resonant and soft-switched converters",
+            "zh": "谐振与软开关变换器"
+          },
+          "track": "isolated-and-resonant"
+        },
+        {
+          "id": "pe.wireless-power",
+          "lessons": [
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Relate coupling coefficient, series compensation and the kQ product to the efficiency of an inductive charger."
+              ],
+              "prerequisites": [
+                "llc-resonant-converter"
+              ],
+              "slug": "wireless-charging-phones-inductive-basics",
+              "title": "Wireless Charging for Phones: Coupling, Compensation and the kQ Limit",
+              "translations": {
+                "zh-CN": {
+                  "title": "手机无线充电：耦合、补偿与 kQ 极限",
+                  "url": "https://aipel.co.uk/zh/resources/blog/wireless-charging-phones-inductive-basics/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/wireless-charging-phones-inductive-basics/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Explain what changes at kilowatts across a 150 mm gap: 85 kHz operation, double-sided LCC compensation, misalignment and field limits."
+              ],
+              "prerequisites": [
+                "wireless-charging-phones-inductive-basics"
+              ],
+              "slug": "wireless-charging-electric-vehicles",
+              "title": "Wireless Charging for Electric Vehicles: Kilowatts Across a 150 mm Gap",
+              "translations": {
+                "zh-CN": {
+                  "title": "电动汽车无线充电：跨越 150 mm 气隙传输千瓦级功率",
+                  "url": "https://aipel.co.uk/zh/resources/blog/wireless-charging-electric-vehicles/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/wireless-charging-electric-vehicles/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Explain how seawater loss sets the frequency ceiling of a subsea inductive link and what the mechanics constrain."
+              ],
+              "prerequisites": [
+                "wireless-charging-phones-inductive-basics"
+              ],
+              "slug": "underwater-wireless-power-transfer",
+              "title": "Underwater Wireless Power Transfer: Charging Through a Conducting Medium",
+              "translations": {
+                "zh-CN": {
+                  "title": "水下无线电能传输：穿过导电介质充电",
+                  "url": "https://aipel.co.uk/zh/resources/blog/underwater-wireless-power-transfer/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/underwater-wireless-power-transfer/"
+            }
+          ],
+          "requires": [
+            "pe.resonant",
+            "pe.magnetics"
+          ],
+          "summary": {
+            "en": "Loosely coupled coils, compensation networks, the kQ efficiency limit and application constraints from phones to vehicles.",
+            "zh": "松耦合线圈、补偿网络、kQ 效率上限，以及从手机到电动汽车的应用约束。"
+          },
+          "title": {
+            "en": "Wireless power transfer",
+            "zh": "无线电能传输"
+          },
+          "track": "isolated-and-resonant"
+        },
+        {
+          "id": "pe.practical",
+          "lessons": [
+            {
+              "availability": "outline",
+              "estimated_time": 30,
+              "format": "legacy",
+              "kind": "stage",
+              "labs": [],
+              "language": "en",
+              "learning_objectives": [
+                "Identify the stage's knowledge requirements and evidence of readiness"
+              ],
+              "prerequisites": [
+                "dynamics-and-control"
+              ],
+              "slug": "practical-design",
+              "title": "Magnetics and practical design",
+              "translations": {},
+              "url": "/academy/power-electronics/practical-design/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Plan the staged power-up of a converter prototype with defined observations and stop conditions."
+              ],
+              "prerequisites": [
+                "practical-design"
+              ],
+              "slug": "from-schematic-to-prototype",
+              "title": "From schematic to prototype: a bring-up plan"
+            }
+          ],
+          "requires": [
+            "pe.devices",
+            "pe.topologies"
+          ],
+          "summary": {
+            "en": "Gate driving, PCB layout, EMI, thermal design, protection and safety: the constraints of real hardware.",
+            "zh": "栅极驱动、PCB 布局、EMI、热设计、保护与安全：真实硬件中的工程约束。"
+          },
+          "title": {
+            "en": "Practical design",
+            "zh": "工程实践设计"
+          },
+          "track": "practical-design"
+        },
+        {
+          "id": "pe.emi-pcb",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Identify the commutation loop of a converter and lay it out for minimum inductance."
+              ],
+              "prerequisites": [
+                "conduction-and-switching-behaviour"
+              ],
+              "slug": "switching-loops-and-pcb-layout",
+              "title": "Switching loops and PCB layout"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Separate differential- and common-mode noise and size a filter that does not destabilise the converter."
+              ],
+              "prerequisites": [
+                "switching-loops-and-pcb-layout"
+              ],
+              "slug": "conducted-emi-and-filter-design",
+              "title": "Conducted EMI and input-filter design"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain common-mode current paths and measure switching waveforms without creating them."
+              ],
+              "prerequisites": [
+                "conducted-emi-and-filter-design"
+              ],
+              "slug": "grounding-shielding-and-measurement",
+              "title": "Grounding, shielding and measurement practice"
+            }
+          ],
+          "requires": [
+            "pe.practical"
+          ],
+          "summary": {
+            "en": "Commutation loops, parasitic inductance, layout, filters and electromagnetic compatibility.",
+            "zh": "换流回路、寄生电感、布局、滤波器与电磁兼容。"
+          },
+          "title": {
+            "en": "EMI and PCB design",
+            "zh": "EMI 与 PCB 设计"
+          },
+          "track": "practical-design"
+        },
+        {
+          "id": "pe.device-characterisation",
+          "lessons": [
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Map the electrical, thermal and reliability measurements of a power device and tell characterisation from qualification and life prediction."
+              ],
+              "prerequisites": [
+                "components"
+              ],
+              "slug": "power-semiconductor-characterisation-guide",
+              "title": "Power Semiconductor Characterisation: Electrical, Thermal and Reliability Testing",
+              "translations": {
+                "zh-CN": {
+                  "title": "功率半导体表征：电气、热与可靠性测试指南",
+                  "url": "https://aipel.co.uk/zh/resources/blog/power-semiconductor-characterisation-guide/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/power-semiconductor-characterisation-guide/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Measure on-resistance, output and transfer curves, threshold, leakage and blocking with controlled temperature and an uncertainty budget."
+              ],
+              "prerequisites": [
+                "power-semiconductor-characterisation-guide"
+              ],
+              "slug": "static-electrical-characterisation",
+              "title": "Static Electrical Characterisation: From Terminal Measurements to a Device Model",
+              "translations": {
+                "zh-CN": {
+                  "title": "静态电气表征：从端口测量到器件模型",
+                  "url": "https://aipel.co.uk/zh/resources/blog/static-electrical-characterisation/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/static-electrical-characterisation/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Distinguish small-signal capacitance from switching charge and measure gate charge and dynamic on-resistance."
+              ],
+              "prerequisites": [
+                "static-electrical-characterisation"
+              ],
+              "slug": "gate-charge-capacitance-dynamic-resistance",
+              "title": "Gate Charge, Nonlinear Capacitance and Dynamic On-Resistance",
+              "translations": {
+                "zh-CN": {
+                  "title": "栅极电荷、非线性电容与动态导通电阻",
+                  "url": "https://aipel.co.uk/zh/resources/blog/gate-charge-capacitance-dynamic-resistance/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/gate-charge-capacitance-dynamic-resistance/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Design a double-pulse test and extract switching energy and reverse recovery without probe artefacts."
+              ],
+              "prerequisites": [
+                "gate-charge-capacitance-dynamic-resistance"
+              ],
+              "slug": "double-pulse-testing",
+              "title": "Double-Pulse Testing: Switching Physics, Measurement and Loss Extraction",
+              "translations": {
+                "zh-CN": {
+                  "title": "双脉冲测试：开关物理、测量与损耗提取",
+                  "url": "https://aipel.co.uk/zh/resources/blog/double-pulse-testing/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/double-pulse-testing/"
+            },
+            {
+              "availability": "external",
+              "covers": [
+                "pe.thermal"
+              ],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Calibrate a temperature-sensitive electrical parameter and state what a junction-temperature reading represents."
+              ],
+              "prerequisites": [
+                "static-electrical-characterisation"
+              ],
+              "slug": "junction-temperature-measurement",
+              "title": "Measuring Junction Temperature: Calibration, TSEPs and Measurement Delay",
+              "translations": {
+                "zh-CN": {
+                  "title": "结温测量：校准、电敏参数与测量延时",
+                  "url": "https://aipel.co.uk/zh/resources/blog/junction-temperature-measurement/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/junction-temperature-measurement/"
+            },
+            {
+              "availability": "external",
+              "covers": [
+                "pe.thermal"
+              ],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Measure junction-to-case and junction-to-ambient thermal resistance with defined heat path and uncertainty."
+              ],
+              "prerequisites": [
+                "junction-temperature-measurement"
+              ],
+              "slug": "steady-state-thermal-resistance",
+              "title": "Thermal Resistance Measurements: Define the Heat Path Before Dividing Temperature by Power",
+              "translations": {
+                "zh-CN": {
+                  "title": "稳态热阻测量：相除之前先定义热流路径",
+                  "url": "https://aipel.co.uk/zh/resources/blog/steady-state-thermal-resistance/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/steady-state-thermal-resistance/"
+            },
+            {
+              "availability": "external",
+              "covers": [
+                "pe.thermal"
+              ],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Obtain a thermal impedance curve from heating or cooling and fit a Foster or Cauer model within its limits."
+              ],
+              "prerequisites": [
+                "steady-state-thermal-resistance"
+              ],
+              "slug": "transient-thermal-impedance",
+              "title": "Transient Thermal Impedance: From Heating Curves to Validated RC Models",
+              "translations": {
+                "zh-CN": {
+                  "title": "瞬态热阻抗：从温升曲线到验证过的 RC 模型",
+                  "url": "https://aipel.co.uk/zh/resources/blog/transient-thermal-impedance/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/transient-thermal-impedance/"
+            }
+          ],
+          "requires": [
+            "pe.devices",
+            "pe.losses"
+          ],
+          "summary": {
+            "en": "Static, dynamic and thermal measurements that turn a power device into a usable model: on-state and blocking curves, charge and capacitance, double-pulse switching energy, junction temperature and thermal impedance.",
+            "zh": "把功率器件变成可用模型的静态、动态与热学测量：导通与阻断特性、电荷与电容、双脉冲开关能量、结温与热阻抗。"
+          },
+          "title": {
+            "en": "Device characterisation",
+            "zh": "器件表征"
+          },
+          "track": "characterisation-and-reliability"
+        },
+        {
+          "id": "pe.reliability",
+          "lessons": [
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Read safe operating area as a conditional boundary and account for the energy of avalanche and short-circuit events."
+              ],
+              "prerequisites": [
+                "double-pulse-testing"
+              ],
+              "slug": "semiconductor-robustness-testing",
+              "title": "Power Semiconductor Robustness: SOA, Avalanche and Short-Circuit Testing",
+              "translations": {
+                "zh-CN": {
+                  "title": "功率半导体鲁棒性：SOA、雪崩与短路测试",
+                  "url": "https://aipel.co.uk/zh/resources/blog/semiconductor-robustness-testing/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/semiconductor-robustness-testing/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Choose HTRB, HTGB or humidity stress from the failure mechanism and separate damage from recoverable drift."
+              ],
+              "prerequisites": [
+                "static-electrical-characterisation"
+              ],
+              "slug": "bias-humidity-reliability-testing",
+              "title": "Bias and Humidity Reliability Tests: HTRB, HTGB and Moisture Stress",
+              "translations": {
+                "zh-CN": {
+                  "title": "偏压与湿热可靠性测试：HTRB、HTGB 和湿气应力",
+                  "url": "https://aipel.co.uk/zh/resources/blog/bias-humidity-reliability-testing/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/bias-humidity-reliability-testing/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Design a power-cycling test, track the real junction stress and identify package degradation."
+              ],
+              "prerequisites": [
+                "transient-thermal-impedance"
+              ],
+              "slug": "power-cycling-reliability",
+              "title": "Power Cycling Reliability: Controlled Self-Heating and Degradation Evidence",
+              "translations": {
+                "zh-CN": {
+                  "title": "功率循环可靠性：受控自热与退化证据",
+                  "url": "https://aipel.co.uk/zh/resources/blog/power-cycling-reliability/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/power-cycling-reliability/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Distinguish passive temperature cycling from power cycling and connect package strain to a stress programme."
+              ],
+              "prerequisites": [
+                "power-cycling-reliability"
+              ],
+              "slug": "temperature-cycling-reliability",
+              "title": "Temperature Cycling Reliability: Package Strain, Dwell and Failure Analysis",
+              "translations": {
+                "zh-CN": {
+                  "title": "温度循环可靠性：封装应变、停留与失效分析",
+                  "url": "https://aipel.co.uk/zh/resources/blog/temperature-cycling-reliability/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/temperature-cycling-reliability/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Go from a mission profile through loss and thermal models to a lifetime estimate with Weibull statistics and stated uncertainty."
+              ],
+              "prerequisites": [
+                "power-cycling-reliability"
+              ],
+              "slug": "mission-profile-lifetime-estimation",
+              "title": "From Mission Profile to Lifetime: Damage Models, Weibull Statistics and Uncertainty",
+              "translations": {
+                "zh-CN": {
+                  "title": "从任务剖面到寿命：损伤模型、Weibull 统计与不确定度",
+                  "url": "https://aipel.co.uk/zh/resources/blog/mission-profile-lifetime-estimation/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/mission-profile-lifetime-estimation/"
+            }
+          ],
+          "requires": [
+            "pe.device-characterisation",
+            "pe.thermal"
+          ],
+          "summary": {
+            "en": "Failure mechanisms, bias, humidity, power- and temperature-cycling tests, robustness limits and mission-profile lifetime estimation.",
+            "zh": "失效机理、偏置与湿度试验、功率循环与温度循环、鲁棒性边界，以及基于任务剖面的寿命估计。"
+          },
+          "title": {
+            "en": "Reliability and lifetime",
+            "zh": "可靠性与寿命"
+          },
+          "track": "characterisation-and-reliability"
+        },
+        {
+          "id": "pe.applications",
+          "lessons": [
+            {
+              "availability": "outline",
+              "estimated_time": 30,
+              "format": "legacy",
+              "kind": "stage",
+              "labs": [],
+              "language": "en",
+              "learning_objectives": [
+                "Identify the stage's knowledge requirements and evidence of readiness"
+              ],
+              "prerequisites": [
+                "practical-design"
+              ],
+              "slug": "systems-applications",
+              "title": "Systems and applications",
+              "translations": {},
+              "url": "/academy/power-electronics/systems-applications/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Turn an application requirement into a converter specification and review a design against it."
+              ],
+              "prerequisites": [
+                "systems-applications"
+              ],
+              "slug": "converter-specification-to-design-review",
+              "title": "From specification to design review"
+            }
+          ],
+          "requires": [
+            "pe.control",
+            "pe.practical"
+          ],
+          "summary": {
+            "en": "How converters become products: chargers, server supplies, EV drives, solar inverters, requirements and trade-offs.",
+            "zh": "变换器如何成为产品：充电器、服务器电源、电动汽车驱动、光伏逆变器，以及需求与权衡。"
+          },
+          "title": {
+            "en": "Systems and applications",
+            "zh": "系统与应用"
+          },
+          "track": "systems-integration"
+        }
+      ],
+      "order": 2,
+      "order_rationale": "The switch and the passive parts come first, then the simplest converters, where steady-state balance is learned once and reused. Losses, simulation, gate driving, magnetics and thermal design follow directly, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter module ends with the dq current loop, which opens modelling and control. Isolated, resonant and wireless converters come after magnetics and control because they need both. Layout and EMI, device characterisation and reliability close the subject: they are learned best with a converter in mind.",
+      "overview": [],
+      "title": {
+        "en": "Power Electronics",
+        "zh": "电力电子"
+      }
+    },
+    {
+      "counts": {
+        "available": 1,
+        "external": 4,
+        "planned": 22
+      },
+      "domain": "power-systems",
+      "modules": [
+        {
+          "id": "ps.three-phase",
+          "lessons": [
+            {
+              "availability": "available",
+              "estimated_time": 120,
+              "format": "aipe-lesson-v2",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/three_phase.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Explain why balanced three-phase systems deliver constant power and relate phase and line quantities",
+                "Compute real, reactive, apparent power and power factor for balanced wye and delta loads",
+                "Convert network quantities to per-unit values and explain why the per-unit system simplifies analysis",
+                "Reproduce every result with an open Python lab and recognise the limits of the balanced model"
+              ],
+              "prerequisites": [
+                "dc-circuit-fundamentals"
+              ],
+              "slug": "three-phase-fundamentals",
+              "title": "Three-phase system fundamentals: balanced operation, power and the per-unit system",
+              "translations": {},
+              "url": "/academy/power-systems/three-phase-fundamentals/"
+            }
+          ],
+          "requires": [
+            "f.ac"
+          ],
+          "summary": {
+            "en": "Balanced three-phase circuits, phase and line quantities, real, reactive and apparent power, power factor.",
+            "zh": "对称三相电路、相量与线量、有功、无功与视在功率、功率因数。"
+          },
+          "title": {
+            "en": "Three-phase systems",
+            "zh": "三相系统"
+          },
+          "track": "ac-power-networks"
+        },
+        {
+          "id": "ps.per-unit",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Convert a network with several voltage levels to per-unit on a common base and back."
+              ],
+              "prerequisites": [
+                "three-phase-fundamentals"
+              ],
+              "slug": "per-unit-system",
+              "title": "The per-unit system"
+            }
+          ],
+          "requires": [
+            "ps.three-phase"
+          ],
+          "summary": {
+            "en": "Base quantities, per-unit impedances and how they simplify multi-voltage networks.",
+            "zh": "基准值、标幺阻抗，以及它们如何简化多电压等级网络。"
+          },
+          "title": {
+            "en": "Per-unit system",
+            "zh": "标幺值系统"
+          },
+          "track": "ac-power-networks"
+        },
+        {
+          "id": "ps.components",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute series impedance and shunt admittance of a line and choose the short, medium or long line model."
+              ],
+              "prerequisites": [
+                "per-unit-system"
+              ],
+              "slug": "lines-and-cables",
+              "title": "Transmission lines and cables"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Represent loads and generators as PQ, PV and slack buses."
+              ],
+              "prerequisites": [
+                "lines-and-cables"
+              ],
+              "slug": "loads-and-generators-as-network-elements",
+              "title": "Loads and generators as network elements"
+            }
+          ],
+          "requires": [
+            "ps.three-phase"
+          ],
+          "summary": {
+            "en": "Lines, cables, buses and loads; transmission and distribution structure and line models.",
+            "zh": "线路、电缆、母线与负荷；输配电结构与线路模型。"
+          },
+          "title": {
+            "en": "Power system components, transmission and distribution",
+            "zh": "电力系统元件、输电与配电"
+          },
+          "track": "ac-power-networks"
+        },
+        {
+          "id": "ps.transformers",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Predict phase shift and zero-sequence behaviour from a transformer's vector group."
+              ],
+              "prerequisites": [
+                "per-unit-system"
+              ],
+              "slug": "three-phase-transformer-connections",
+              "title": "Three-phase transformer connections and vector groups"
+            }
+          ],
+          "requires": [
+            "ps.three-phase",
+            "f.magnetism",
+            "md.transformers"
+          ],
+          "summary": {
+            "en": "Power transformers as network components: three-phase connections and vector groups, per-unit equivalent circuits, tap changers.",
+            "zh": "作为网络元件的电力变压器：三相接法与联结组别、标幺值等效电路、分接开关。"
+          },
+          "title": {
+            "en": "Transformers in power networks",
+            "zh": "电力网络中的变压器"
+          },
+          "track": "machines-and-transformers"
+        },
+        {
+          "id": "ps.machines",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Use the round-rotor model to find the power angle, excitation and reactive capability of a generator."
+              ],
+              "prerequisites": [
+                "three-phase-transformer-connections"
+              ],
+              "slug": "synchronous-generator-in-the-network",
+              "title": "The synchronous generator in the network"
+            }
+          ],
+          "requires": [
+            "ps.transformers",
+            "f.magnetism",
+            "md.synchronous-machines"
+          ],
+          "summary": {
+            "en": "Synchronous generators and induction machines as seen by the network: machine models for power-flow, fault and stability studies.",
+            "zh": "从电网角度看同步发电机与感应电机：用于潮流、故障与稳定性研究的电机模型。"
+          },
+          "title": {
+            "en": "Machines in power systems",
+            "zh": "电力系统中的电机"
+          },
+          "track": "machines-and-transformers"
+        },
+        {
+          "id": "ps.power-flow",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Build Ybus for a small network and write the power-flow equations."
+              ],
+              "prerequisites": [
+                "lines-and-cables",
+                "loads-and-generators-as-network-elements"
+              ],
+              "slug": "power-flow-problem-and-bus-admittance",
+              "title": "The power-flow problem and the bus admittance matrix"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Solve a three-bus power flow in Python and interpret voltages, flows and losses."
+              ],
+              "prerequisites": [
+                "power-flow-problem-and-bus-admittance"
+              ],
+              "slug": "newton-raphson-power-flow",
+              "title": "Newton-Raphson power flow"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Approximate active power flows linearly and state when the approximation fails."
+              ],
+              "prerequisites": [
+                "newton-raphson-power-flow"
+              ],
+              "slug": "dc-power-flow-and-sensitivities",
+              "title": "DC power flow and sensitivities"
+            }
+          ],
+          "requires": [
+            "ps.three-phase",
+            "ps.per-unit",
+            "f.computation",
+            "f.linear-algebra"
+          ],
+          "summary": {
+            "en": "Network models and the power-flow problem: bus voltages, line flows and losses in a grid.",
+            "zh": "电网模型与潮流问题：母线电压、线路潮流与网络损耗。"
+          },
+          "title": {
+            "en": "Power flow",
+            "zh": "潮流计算"
+          },
+          "track": "network-analysis"
+        },
+        {
+          "id": "ps.faults",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute three-phase fault current and short-circuit ratio at a bus from a Thevenin equivalent."
+              ],
+              "prerequisites": [
+                "newton-raphson-power-flow"
+              ],
+              "slug": "symmetrical-fault-currents",
+              "title": "Symmetrical faults and short-circuit level"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Decompose an unbalanced set into positive, negative and zero sequence and build the sequence networks."
+              ],
+              "prerequisites": [
+                "symmetrical-fault-currents"
+              ],
+              "slug": "symmetrical-components",
+              "title": "Symmetrical components"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute line-to-ground, line-to-line and double-line-to-ground fault currents from connected sequence networks."
+              ],
+              "prerequisites": [
+                "symmetrical-components"
+              ],
+              "slug": "unbalanced-faults",
+              "title": "Unbalanced faults"
+            }
+          ],
+          "requires": [
+            "ps.power-flow"
+          ],
+          "summary": {
+            "en": "Balanced and unbalanced faults, sequence networks and fault currents.",
+            "zh": "对称与不对称故障、序网络与故障电流。"
+          },
+          "title": {
+            "en": "Fault analysis and symmetrical components",
+            "zh": "故障分析与对称分量"
+          },
+          "track": "network-analysis"
+        },
+        {
+          "id": "ps.protection",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Grade inverse-time overcurrent relays on a radial feeder."
+              ],
+              "prerequisites": [
+                "unbalanced-faults"
+              ],
+              "slug": "overcurrent-protection-and-coordination",
+              "title": "Overcurrent protection and coordination"
+            }
+          ],
+          "requires": [
+            "ps.faults"
+          ],
+          "summary": {
+            "en": "Protection principles, relays, coordination and the challenges of converter-fed faults.",
+            "zh": "保护原理、继电器、配合，以及变换器馈电故障带来的挑战。"
+          },
+          "title": {
+            "en": "Protection and relaying",
+            "zh": "保护与继电"
+          },
+          "track": "network-analysis"
+        },
+        {
+          "id": "ps.stability",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Find the critical clearing angle of a single machine against an infinite bus."
+              ],
+              "prerequisites": [
+                "synchronous-generator-in-the-network",
+                "newton-raphson-power-flow"
+              ],
+              "slug": "swing-equation-and-equal-area-criterion",
+              "title": "The swing equation and the equal-area criterion"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Read a PV curve and the eigenvalues of a linearised system."
+              ],
+              "prerequisites": [
+                "swing-equation-and-equal-area-criterion"
+              ],
+              "slug": "voltage-and-small-signal-stability",
+              "title": "Voltage stability and small-signal stability"
+            }
+          ],
+          "requires": [
+            "ps.power-flow",
+            "pe.modelling"
+          ],
+          "summary": {
+            "en": "Rotor-angle, frequency and voltage stability; small-signal stability of grids with many converters.",
+            "zh": "功角、频率与电压稳定性；含大量变换器的电网小信号稳定性。"
+          },
+          "title": {
+            "en": "Power system stability and dynamics",
+            "zh": "电力系统稳定性与动态"
+          },
+          "track": "dynamics-and-stability"
+        },
+        {
+          "id": "ps.grid-control",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain primary, secondary and tertiary frequency control and compute load sharing from droop settings."
+              ],
+              "prerequisites": [
+                "swing-equation-and-equal-area-criterion"
+              ],
+              "slug": "frequency-control-and-droop",
+              "title": "Frequency control and droop"
+            }
+          ],
+          "requires": [
+            "ps.stability"
+          ],
+          "summary": {
+            "en": "Frequency and voltage control, reserves, dispatch and the operation of interconnected systems.",
+            "zh": "频率与电压控制、备用、调度以及互联系统的运行。"
+          },
+          "title": {
+            "en": "Grid operation and control",
+            "zh": "电网运行与控制"
+          },
+          "track": "dynamics-and-stability"
+        },
+        {
+          "id": "ps.grid-converters",
+          "lessons": [
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Derive the input-current plant of an active front end, regulate DC-link energy and balance cascaded H-bridge cells."
+              ],
+              "note": "Assumes the dq transform taught in the power-electronics lesson 'dq-frame-and-current-loop'.",
+              "prerequisites": [
+                "three-phase-fundamentals"
+              ],
+              "slug": "sst-ac-dc-front-end",
+              "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
+              "translations": {
+                "zh-CN": {
+                  "title": "固态变压器的 AC–DC 前端：电路、建模与控制",
+                  "url": "https://aipel.co.uk/zh/resources/blog/sst-ac-dc-front-end/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/sst-ac-dc-front-end/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain how a PLL-synchronised current-controlled converter injects active and reactive power."
+              ],
+              "prerequisites": [
+                "three-phase-fundamentals"
+              ],
+              "slug": "grid-following-converter-and-pll",
+              "title": "The grid-following converter and its PLL"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "State what a grid code asks of a converter during normal operation and faults."
+              ],
+              "prerequisites": [
+                "grid-following-converter-and-pll"
+              ],
+              "slug": "grid-codes-and-fault-ride-through",
+              "title": "Grid codes, reactive support and fault ride-through"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Relate grid impedance and short-circuit ratio to the stability of a grid-following converter."
+              ],
+              "prerequisites": [
+                "grid-codes-and-fault-ride-through"
+              ],
+              "slug": "weak-grids-and-short-circuit-ratio",
+              "title": "Weak grids and short-circuit ratio"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Contrast grid-forming with grid-following control and explain droop and virtual inertia."
+              ],
+              "prerequisites": [
+                "weak-grids-and-short-circuit-ratio"
+              ],
+              "slug": "grid-forming-converters",
+              "title": "Grid-forming converters"
+            }
+          ],
+          "requires": [
+            "pe.control",
+            "ps.three-phase"
+          ],
+          "summary": {
+            "en": "Converters that exchange power with the grid: synchronisation, current control and grid-support functions.",
+            "zh": "与电网交换功率的变换器：同步、电流控制与电网支撑功能。"
+          },
+          "title": {
+            "en": "Grid-connected converters",
+            "zh": "并网变换器"
+          },
+          "track": "modern-grids"
+        },
+        {
+          "id": "ps.converter-dominated",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain how replacing synchronous machines with converters changes frequency dynamics and fault currents."
+              ],
+              "prerequisites": [
+                "grid-forming-converters",
+                "voltage-and-small-signal-stability"
+              ],
+              "slug": "low-inertia-systems",
+              "title": "Low-inertia power systems"
+            }
+          ],
+          "requires": [
+            "ps.grid-converters",
+            "ps.stability"
+          ],
+          "summary": {
+            "en": "Inverter-dominated grids, grid-forming converters, converter interaction and stability.",
+            "zh": "逆变器主导电网、构网型变换器、变换器交互与稳定性。"
+          },
+          "title": {
+            "en": "Converter-dominated power systems",
+            "zh": "变换器主导的电力系统"
+          },
+          "track": "modern-grids"
+        },
+        {
+          "id": "ps.dc-grids",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compare LCC and VSC HVDC and explain voltage control in a DC network."
+              ],
+              "prerequisites": [
+                "grid-following-converter-and-pll"
+              ],
+              "slug": "hvdc-and-dc-distribution",
+              "title": "HVDC and DC distribution"
+            }
+          ],
+          "requires": [
+            "ps.grid-converters"
+          ],
+          "summary": {
+            "en": "DC distribution, DC grids and the comparison of AC and DC networks.",
+            "zh": "直流配电、直流电网，以及交直流网络的比较。"
+          },
+          "title": {
+            "en": "AC and DC power networks",
+            "zh": "交流与直流电力网络"
+          },
+          "track": "modern-grids"
+        },
+        {
+          "id": "ps.microgrids",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Describe AC, DC and hybrid microgrids and share load between converters by droop."
+              ],
+              "prerequisites": [
+                "grid-forming-converters",
+                "newton-raphson-power-flow"
+              ],
+              "slug": "microgrid-structure-and-droop-control",
+              "title": "Microgrid structure and droop control"
+            }
+          ],
+          "requires": [
+            "ps.grid-converters",
+            "ps.power-flow"
+          ],
+          "summary": {
+            "en": "DC, AC and hybrid microgrids: droop control, power sharing and energy management.",
+            "zh": "直流、交流与交直流混合微电网：下垂控制、功率分配与能量管理。"
+          },
+          "title": {
+            "en": "Microgrids",
+            "zh": "微电网"
+          },
+          "track": "modern-grids"
+        },
+        {
+          "id": "ps.sst",
+          "lessons": [
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Explain what a solid-state transformer adds to a transformer's function and how the application fixes its architecture."
+              ],
+              "prerequisites": [
+                "three-phase-fundamentals"
+              ],
+              "slug": "introducing-the-basics-of-solid-state-transformer",
+              "title": "Solid-State Transformers: Principles, Applications and Design Choices",
+              "translations": {
+                "zh-CN": {
+                  "title": "固态变压器：原理、应用与架构选择",
+                  "url": "https://aipel.co.uk/zh/resources/blog/introducing-the-basics-of-solid-state-transformer/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/introducing-the-basics-of-solid-state-transformer/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Describe the three-stage SST architecture, its energy flow and the control responsibility of each stage."
+              ],
+              "prerequisites": [
+                "introducing-the-basics-of-solid-state-transformer"
+              ],
+              "slug": "three-stage-solid-state-transformer",
+              "title": "Three-Stage Solid-State Transformers: From Principles to a Complete System",
+              "translations": {
+                "zh-CN": {
+                  "title": "三级固态变压器：从基本原理到完整系统",
+                  "url": "https://aipel.co.uk/zh/resources/blog/three-stage-solid-state-transformer/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/three-stage-solid-state-transformer/"
+            },
+            {
+              "availability": "external",
+              "covers": [],
+              "estimated_time": 10,
+              "kind": "article",
+              "language": "en",
+              "learning_objectives": [
+                "Connect the SST stages through energy control, module sharing, start-up states and a staged validation plan."
+              ],
+              "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
+              "prerequisites": [
+                "three-stage-solid-state-transformer",
+                "sst-ac-dc-front-end"
+              ],
+              "slug": "modular-sst-system-integration",
+              "title": "Building a Modular SST: Energy, Sharing and System Integration",
+              "translations": {
+                "zh-CN": {
+                  "title": "构建模块化 SST：能量、均流与系统集成",
+                  "url": "https://aipel.co.uk/zh/resources/blog/modular-sst-system-integration/"
+                }
+              },
+              "url": "https://aipel.co.uk/resources/blog/modular-sst-system-integration/"
+            }
+          ],
+          "requires": [
+            "pe.isolated",
+            "ps.grid-converters"
+          ],
+          "summary": {
+            "en": "Multi-stage power-electronic transformers that interface medium-voltage grids, DC links and loads.",
+            "zh": "连接中压电网、直流母线与负载的多级电力电子变压器。"
+          },
+          "title": {
+            "en": "Solid-state transformers",
+            "zh": "固态变压器"
+          },
+          "track": "modern-grids"
+        }
+      ],
+      "order": 3,
+      "order_rationale": "Three-phase quantities and per-unit first, because every later calculation is written in them; then the components (lines, transformers, machines) that fill the network model; power flow before faults, since fault analysis reuses the network matrices; protection, stability and frequency control next; converter-connected and converter-dominated grids last, where power electronics and power systems meet.",
+      "overview": [],
+      "title": {
+        "en": "Power Systems",
+        "zh": "电力系统"
+      }
+    },
+    {
+      "counts": {
+        "planned": 19
+      },
+      "domain": "machines-and-drives",
+      "modules": [
+        {
+          "id": "md.electromechanics",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Derive torque and induced voltage of a simple machine from flux linkage and show that electrical and mechanical power balance."
+              ],
+              "prerequisites": [
+                "magnetic-circuits-and-inductance"
+              ],
+              "slug": "force-torque-and-back-emf",
+              "title": "Force, torque and back-EMF"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Separate copper, iron and mechanical losses and read a machine nameplate."
+              ],
+              "prerequisites": [
+                "force-torque-and-back-emf"
+              ],
+              "slug": "losses-efficiency-and-ratings-of-machines",
+              "title": "Losses, efficiency and ratings of machines"
+            }
+          ],
+          "requires": [
+            "f.magnetism"
+          ],
+          "summary": {
+            "en": "Force and torque from magnetic fields, back-EMF, energy and co-energy, losses and efficiency of an electromechanical converter.",
+            "zh": "磁场产生的力与转矩、反电动势、能量与磁共能，机电变换的损耗与效率。"
+          },
+          "title": {
+            "en": "Electromechanical energy conversion",
+            "zh": "机电能量转换"
+          },
+          "track": "machine-fundamentals"
+        },
+        {
+          "id": "md.transformers",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Build the transformer equivalent circuit with magnetising and leakage inductance and refer quantities between windings."
+              ],
+              "prerequisites": [
+                "magnetic-circuits-and-inductance",
+                "phasors-impedance-and-ac-power"
+              ],
+              "slug": "ideal-and-real-transformer",
+              "title": "The ideal and the real transformer"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Obtain equivalent-circuit parameters from open- and short-circuit tests and compute efficiency and voltage regulation."
+              ],
+              "prerequisites": [
+                "ideal-and-real-transformer"
+              ],
+              "slug": "transformer-tests-losses-and-regulation",
+              "title": "Transformer tests, losses and regulation"
+            }
+          ],
+          "requires": [
+            "f.magnetism",
+            "f.ac"
+          ],
+          "summary": {
+            "en": "Ideal transformer, magnetising and leakage inductance, equivalent circuit, open- and short-circuit tests, losses and regulation.",
+            "zh": "理想变压器、励磁电感与漏感、等效电路、空载与短路试验、损耗与电压调整率。"
+          },
+          "title": {
+            "en": "Transformer principles",
+            "zh": "变压器原理"
+          },
+          "track": "machine-fundamentals"
+        },
+        {
+          "id": "md.rotating-fields",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Show that three windings 120 degrees apart carrying balanced currents produce a field rotating at synchronous speed."
+              ],
+              "prerequisites": [
+                "force-torque-and-back-emf",
+                "three-phase-fundamentals"
+              ],
+              "slug": "windings-mmf-and-the-rotating-field",
+              "title": "Windings, MMF and the rotating field"
+            }
+          ],
+          "requires": [
+            "md.electromechanics",
+            "ps.three-phase"
+          ],
+          "summary": {
+            "en": "Distributed windings, MMF waves, the rotating field of a three-phase winding, pole pairs and synchronous speed.",
+            "zh": "分布绕组、磁动势波、三相绕组的旋转磁场、极对数与同步转速。"
+          },
+          "title": {
+            "en": "Windings and rotating fields",
+            "zh": "绕组与旋转磁场"
+          },
+          "track": "machine-fundamentals"
+        },
+        {
+          "id": "md.dc-machines",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Use the armature circuit and the machine constant to predict speed, torque and current at a load."
+              ],
+              "prerequisites": [
+                "force-torque-and-back-emf"
+              ],
+              "slug": "dc-machine-model-and-torque-speed-curve",
+              "title": "DC machine: model and torque-speed curve"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Simulate start-up and load steps of a separately excited DC machine in Python."
+              ],
+              "prerequisites": [
+                "dc-machine-model-and-torque-speed-curve"
+              ],
+              "slug": "dc-machine-lab",
+              "title": "DC machine simulation lab"
+            }
+          ],
+          "requires": [
+            "md.electromechanics"
+          ],
+          "summary": {
+            "en": "Commutator machine, torque and back-EMF constants, separately excited and series behaviour, torque-speed curves.",
+            "zh": "换向器电机、转矩常数与反电动势常数、他励与串励特性、转矩-转速曲线。"
+          },
+          "title": {
+            "en": "DC machines",
+            "zh": "直流电机"
+          },
+          "track": "dc-and-ac-machines"
+        },
+        {
+          "id": "md.drive-systems",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Write the equation of motion of a drive and identify motoring and braking quadrants."
+              ],
+              "prerequisites": [
+                "dc-machine-model-and-torque-speed-curve"
+              ],
+              "slug": "mechanical-load-and-four-quadrant-operation",
+              "title": "Mechanical load, inertia and four-quadrant operation"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Design the inner current loop and the outer speed loop of a chopper-fed DC drive."
+              ],
+              "prerequisites": [
+                "mechanical-load-and-four-quadrant-operation",
+                "buck-converter-fundamentals"
+              ],
+              "slug": "dc-drive-with-cascaded-control",
+              "title": "The DC drive with cascaded current and speed control"
+            }
+          ],
+          "requires": [
+            "md.dc-machines",
+            "pe.buck"
+          ],
+          "summary": {
+            "en": "Load torque and inertia, four-quadrant operation, the converter-fed DC drive with cascaded current and speed loops.",
+            "zh": "负载转矩与转动惯量、四象限运行、带电流环与转速环级联控制的变换器供电直流驱动。"
+          },
+          "title": {
+            "en": "Drive systems",
+            "zh": "驱动系统"
+          },
+          "track": "drives-and-control"
+        },
+        {
+          "id": "md.induction-machines",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit."
+              ],
+              "prerequisites": [
+                "windings-mmf-and-the-rotating-field",
+                "ideal-and-real-transformer"
+              ],
+              "slug": "induction-machine-slip-and-equivalent-circuit",
+              "title": "Induction machine: slip and the equivalent circuit"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Sketch the torque-speed curve from machine parameters and obtain them from no-load and locked-rotor tests."
+              ],
+              "prerequisites": [
+                "induction-machine-slip-and-equivalent-circuit"
+              ],
+              "slug": "induction-machine-torque-speed-and-starting",
+              "title": "Torque-speed curve, starting and parameter tests"
+            }
+          ],
+          "requires": [
+            "md.rotating-fields",
+            "md.transformers"
+          ],
+          "summary": {
+            "en": "Slip, the per-phase equivalent circuit, torque-speed curve, starting, efficiency and parameter tests.",
+            "zh": "转差率、单相等效电路、转矩-转速曲线、起动、效率与参数试验。"
+          },
+          "title": {
+            "en": "Induction machines",
+            "zh": "感应电机"
+          },
+          "track": "dc-and-ac-machines"
+        },
+        {
+          "id": "md.scalar-control",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain why voltage is scaled with frequency and what limits open-loop scalar control."
+              ],
+              "prerequisites": [
+                "induction-machine-torque-speed-and-starting",
+                "sine-triangle-pwm"
+              ],
+              "slug": "volts-per-hertz-control",
+              "title": "Volts-per-hertz control"
+            }
+          ],
+          "requires": [
+            "md.induction-machines",
+            "pe.inverters"
+          ],
+          "summary": {
+            "en": "Constant volts-per-hertz operation, slip compensation, limits of open-loop control.",
+            "zh": "恒压频比运行、转差补偿、开环控制的局限。"
+          },
+          "title": {
+            "en": "Scalar control of induction machines",
+            "zh": "感应电机标量控制"
+          },
+          "track": "drives-and-control"
+        },
+        {
+          "id": "md.synchronous-machines",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Draw the phasor diagram of a round-rotor machine and relate power to the load angle."
+              ],
+              "prerequisites": [
+                "windings-mmf-and-the-rotating-field"
+              ],
+              "slug": "synchronous-machine-phasor-diagram-and-power-angle",
+              "title": "Synchronous machine: phasor diagram and power angle"
+            }
+          ],
+          "requires": [
+            "md.rotating-fields"
+          ],
+          "summary": {
+            "en": "Round-rotor and salient-pole machines, the phasor diagram, power angle, excitation and reactive power.",
+            "zh": "隐极与凸极电机、相量图、功角、励磁与无功功率。"
+          },
+          "title": {
+            "en": "Synchronous machines",
+            "zh": "同步电机"
+          },
+          "track": "dc-and-ac-machines"
+        },
+        {
+          "id": "md.pmsm",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant."
+              ],
+              "prerequisites": [
+                "synchronous-machine-phasor-diagram-and-power-angle"
+              ],
+              "slug": "pmsm-construction-flux-and-back-emf",
+              "title": "PMSM: construction, flux linkage and back-EMF"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Draw the current and voltage limits in the dq plane and find the base speed."
+              ],
+              "prerequisites": [
+                "pmsm-construction-flux-and-back-emf"
+              ],
+              "slug": "pmsm-operating-limits-and-field-weakening",
+              "title": "PMSM operating limits and field weakening"
+            }
+          ],
+          "requires": [
+            "md.synchronous-machines"
+          ],
+          "summary": {
+            "en": "Surface and interior magnet rotors, flux linkage and back-EMF, torque production, voltage and current limits, field weakening.",
+            "zh": "表贴式与内置式转子、磁链与反电动势、转矩的产生、电压与电流极限、弱磁。"
+          },
+          "title": {
+            "en": "Permanent-magnet synchronous machines",
+            "zh": "永磁同步电机"
+          },
+          "track": "dc-and-ac-machines"
+        },
+        {
+          "id": "md.machine-dq-models",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Write the dq voltage and torque equations of a PMSM and an induction machine with a stated transform convention."
+              ],
+              "prerequisites": [
+                "pmsm-construction-flux-and-back-emf",
+                "induction-machine-slip-and-equivalent-circuit",
+                "dq-frame-and-current-loop"
+              ],
+              "slug": "space-vectors-and-machine-dq-equations",
+              "title": "Space vectors and the dq equations of AC machines"
+            }
+          ],
+          "requires": [
+            "md.pmsm",
+            "md.induction-machines",
+            "pe.inverters"
+          ],
+          "summary": {
+            "en": "Space vectors, Clarke and Park transforms applied to machines, the dq voltage and torque equations of PMSM and induction machines.",
+            "zh": "空间矢量、应用于电机的 Clarke 与 Park 变换、永磁同步电机与感应电机的 dq 电压方程与转矩方程。"
+          },
+          "title": {
+            "en": "dq models of AC machines",
+            "zh": "交流电机的 dq 模型"
+          },
+          "track": "drives-and-control"
+        },
+        {
+          "id": "md.foc",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Design decoupled dq current loops and a speed loop for a PMSM and simulate a speed reversal."
+              ],
+              "prerequisites": [
+                "space-vectors-and-machine-dq-equations"
+              ],
+              "slug": "field-oriented-control-of-pmsm",
+              "title": "Field-oriented control of a PMSM"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain rotor-flux orientation, slip estimation and the difference between direct and indirect FOC."
+              ],
+              "prerequisites": [
+                "field-oriented-control-of-pmsm"
+              ],
+              "slug": "field-oriented-control-of-induction-machines",
+              "title": "Field-oriented control of induction machines"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Choose dq current references for maximum torque per ampere and above base speed, and outline back-EMF position estimation."
+              ],
+              "prerequisites": [
+                "field-oriented-control-of-pmsm",
+                "pmsm-operating-limits-and-field-weakening"
+              ],
+              "slug": "mtpa-field-weakening-and-sensorless-estimation",
+              "title": "MTPA, field weakening and position estimation"
+            }
+          ],
+          "requires": [
+            "md.machine-dq-models",
+            "pe.control"
+          ],
+          "summary": {
+            "en": "Rotor-flux orientation, decoupled current control, speed loop, MTPA and field weakening, position sensing and estimation.",
+            "zh": "转子磁场定向、解耦电流控制、转速环、MTPA 与弱磁、位置检测与估计。"
+          },
+          "title": {
+            "en": "Field-oriented control",
+            "zh": "磁场定向控制"
+          },
+          "track": "drives-and-control"
+        }
+      ],
+      "order": 4,
+      "order_rationale": "Torque and back-EMF from one conductor loop first; the transformer next, because the induction machine is explained as a rotating transformer; then the rotating field. The DC machine comes before AC machines and brings the first complete drive (cascaded current and speed loops) with the simplest plant. Induction machine and volts-per-hertz control follow, then synchronous and permanent-magnet machines, the dq machine model and field-oriented control, which reuses the dq current loop of the inverter module.",
+      "overview": [],
+      "title": {
+        "en": "Electric Machines and Drives",
+        "zh": "电机与驱动"
+      }
+    },
+    {
+      "counts": {
+        "available": 1,
+        "planned": 13
+      },
+      "domain": "renewable-energy",
+      "modules": [
+        {
+          "id": "re.conversion",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compare energy sources by power density, capacity factor and conversion efficiency."
+              ],
+              "prerequisites": [],
+              "slug": "energy-power-and-conversion-efficiency",
+              "title": "Energy, power and conversion efficiency"
+            }
+          ],
+          "requires": [
+            "f.quantities",
+            "f.calculus"
+          ],
+          "summary": {
+            "en": "Energy, power and efficiency across physical conversion processes; the resources and limits of renewable energy.",
+            "zh": "各类物理转换过程中的能量、功率与效率；可再生能源的资源与极限。"
+          },
+          "title": {
+            "en": "Energy conversion fundamentals",
+            "zh": "能量转换基础"
+          },
+          "track": "energy-conversion"
+        },
+        {
+          "id": "re.pv",
+          "lessons": [
+            {
+              "availability": "available",
+              "estimated_time": 120,
+              "format": "aipe-lesson-v2",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/pv_model.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Explain photovoltaic energy conversion and the current-source-plus-diode picture of a solar cell",
+                "Read an I-V curve: short-circuit current, open-circuit voltage, fill factor and the maximum power point",
+                "Predict and simulate the effect of irradiance and temperature with a single-diode model",
+                "Explain why a converter and an MPPT algorithm are needed and demonstrate perturb-and-observe"
+              ],
+              "prerequisites": [
+                "dc-circuit-fundamentals",
+                "buck-converter-fundamentals"
+              ],
+              "slug": "solar-pv-fundamentals",
+              "title": "Solar PV fundamentals: from photons to the maximum power point",
+              "translations": {},
+              "url": "/academy/renewable-energy/solar-pv-fundamentals/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Predict the I-V curve of a shaded string with bypass diodes."
+              ],
+              "prerequisites": [
+                "solar-pv-fundamentals"
+              ],
+              "slug": "pv-modules-strings-and-partial-shading",
+              "title": "PV modules, strings and partial shading"
+            }
+          ],
+          "requires": [
+            "f.electronics",
+            "f.dc-circuits"
+          ],
+          "summary": {
+            "en": "Photovoltaic energy conversion, the I-V characteristic, the maximum power point, and irradiance and temperature effects.",
+            "zh": "光伏能量转换、I-V 特性、最大功率点，以及辐照度与温度的影响。"
+          },
+          "title": {
+            "en": "Solar PV fundamentals",
+            "zh": "光伏基础"
+          },
+          "track": "solar-photovoltaics"
+        },
+        {
+          "id": "re.mppt",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Implement perturb-and-observe and incremental-conductance tracking on a converter-fed PV model."
+              ],
+              "prerequisites": [
+                "solar-pv-fundamentals",
+                "buck-converter-fundamentals"
+              ],
+              "slug": "maximum-power-point-tracking",
+              "title": "Maximum power point tracking"
+            }
+          ],
+          "requires": [
+            "re.pv",
+            "pe.buck"
+          ],
+          "summary": {
+            "en": "Why PV needs a converter, perturb-and-observe and other MPPT algorithms, and their limits.",
+            "zh": "光伏为何需要变换器、扰动观察法及其他 MPPT 算法，以及它们的局限。"
+          },
+          "title": {
+            "en": "Maximum power point tracking",
+            "zh": "最大功率点跟踪"
+          },
+          "track": "solar-photovoltaics"
+        },
+        {
+          "id": "re.storage",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Size storage by energy, power and cycle count for a given duty."
+              ],
+              "prerequisites": [
+                "energy-power-and-conversion-efficiency"
+              ],
+              "slug": "storage-technologies-and-sizing",
+              "title": "Storage technologies and sizing"
+            }
+          ],
+          "requires": [
+            "pe.topologies"
+          ],
+          "summary": {
+            "en": "Storage technologies and their roles, energy and power ratings, round-trip efficiency, and bidirectional converter interfaces.",
+            "zh": "储能技术及其作用、能量与功率额定值、循环效率，以及双向变换器接口。"
+          },
+          "title": {
+            "en": "Energy storage",
+            "zh": "储能"
+          },
+          "track": "energy-storage"
+        },
+        {
+          "id": "re.batteries",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Fit an equivalent-circuit battery model and estimate state of charge."
+              ],
+              "prerequisites": [
+                "storage-technologies-and-sizing"
+              ],
+              "slug": "battery-models-and-state-of-charge",
+              "title": "Battery models and state of charge"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain cell balancing, protection limits and constant-current constant-voltage charging."
+              ],
+              "prerequisites": [
+                "battery-models-and-state-of-charge"
+              ],
+              "slug": "battery-management-and-charging",
+              "title": "Battery management and charging"
+            }
+          ],
+          "requires": [
+            "re.storage"
+          ],
+          "summary": {
+            "en": "Electrochemical cells, battery chemistries, state of charge, ageing and battery management systems.",
+            "zh": "电化学电池、电池体系、荷电状态、老化与电池管理系统。"
+          },
+          "title": {
+            "en": "Battery technologies and management",
+            "zh": "电池技术与管理"
+          },
+          "track": "energy-storage"
+        },
+        {
+          "id": "re.wind",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute captured power from wind speed and power coefficient and explain pitch and speed control regions."
+              ],
+              "prerequisites": [
+                "energy-power-and-conversion-efficiency"
+              ],
+              "slug": "wind-turbine-power-and-control-regions",
+              "title": "Wind turbine power curve and control regions"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compare doubly-fed and full-converter wind turbines."
+              ],
+              "prerequisites": [
+                "wind-turbine-power-and-control-regions"
+              ],
+              "slug": "wind-generator-and-converter-concepts",
+              "title": "Wind generator and converter concepts"
+            }
+          ],
+          "requires": [
+            "f.magnetism",
+            "ps.grid-converters"
+          ],
+          "summary": {
+            "en": "Wind resource and power in the wind, turbine aerodynamics, generators and the back-to-back converters that connect them to the grid.",
+            "zh": "风资源与风能、风机空气动力学、发电机及其连接电网的背靠背变换器。"
+          },
+          "title": {
+            "en": "Wind energy",
+            "zh": "风力发电"
+          },
+          "track": "wind-energy"
+        },
+        {
+          "id": "re.pv-systems",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compare string, central and module-level conversion and state what the grid-side inverter controls."
+              ],
+              "prerequisites": [
+                "maximum-power-point-tracking",
+                "sine-triangle-pwm"
+              ],
+              "slug": "pv-inverter-architectures",
+              "title": "PV inverter architectures"
+            }
+          ],
+          "requires": [
+            "re.pv",
+            "pe.inverters",
+            "ps.grid-converters"
+          ],
+          "summary": {
+            "en": "Arrays, string and central inverters, grid-connected and off-grid PV systems.",
+            "zh": "阵列、组串式与集中式逆变器、并网与离网光伏系统。"
+          },
+          "title": {
+            "en": "PV systems, inverters and grid interfaces",
+            "zh": "光伏系统、逆变器与并网接口"
+          },
+          "track": "solar-photovoltaics"
+        },
+        {
+          "id": "re.integration",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Estimate the voltage rise a PV plant causes on a feeder and how reactive power limits it."
+              ],
+              "prerequisites": [
+                "pv-inverter-architectures"
+              ],
+              "slug": "hosting-capacity-and-voltage-rise",
+              "title": "Hosting capacity and voltage rise"
+            }
+          ],
+          "requires": [
+            "ps.grid-converters",
+            "ps.stability"
+          ],
+          "summary": {
+            "en": "Connecting variable renewable generation and storage to the grid: grid codes, hosting capacity and stability.",
+            "zh": "把波动性可再生能源与储能接入电网：并网规范、承载能力与稳定性。"
+          },
+          "title": {
+            "en": "Grid integration and stability",
+            "zh": "并网集成与稳定性"
+          },
+          "track": "grid-integration-and-systems"
+        },
+        {
+          "id": "re.hybrid-systems",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Simulate the power balance of a PV-battery system over a day."
+              ],
+              "prerequisites": [
+                "hosting-capacity-and-voltage-rise",
+                "battery-models-and-state-of-charge"
+              ],
+              "slug": "pv-storage-hybrid-system",
+              "title": "A PV-storage hybrid system"
+            }
+          ],
+          "requires": [
+            "re.integration",
+            "ps.microgrids"
+          ],
+          "summary": {
+            "en": "Combining solar, wind, storage and conventional sources in microgrids and hybrid systems.",
+            "zh": "在微电网与混合系统中组合光伏、风电、储能与常规电源。"
+          },
+          "title": {
+            "en": "Microgrids and hybrid energy systems",
+            "zh": "微电网与混合能源系统"
+          },
+          "track": "grid-integration-and-systems"
+        },
+        {
+          "id": "re.energy-management",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Schedule storage against a tariff with a rule and with a small optimisation."
+              ],
+              "prerequisites": [
+                "pv-storage-hybrid-system"
+              ],
+              "slug": "rule-based-and-optimal-dispatch",
+              "title": "Rule-based and optimal dispatch"
+            }
+          ],
+          "requires": [
+            "re.hybrid-systems",
+            "f.computation"
+          ],
+          "summary": {
+            "en": "Forecasting, scheduling and control of energy flows in renewable and storage systems.",
+            "zh": "可再生能源与储能系统中能量流的预测、调度与控制。"
+          },
+          "title": {
+            "en": "Energy management",
+            "zh": "能量管理"
+          },
+          "track": "grid-integration-and-systems"
+        },
+        {
+          "id": "re.system-design",
+          "lessons": [
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Size PV, storage and converter ratings for a site from load and resource data."
+              ],
+              "prerequisites": [
+                "rule-based-and-optimal-dispatch"
+              ],
+              "slug": "renewable-system-design-study",
+              "title": "A renewable system design study"
+            }
+          ],
+          "requires": [
+            "re.pv-systems",
+            "re.storage",
+            "re.integration"
+          ],
+          "summary": {
+            "en": "Sizing, component selection, economics and verification of a renewable energy system.",
+            "zh": "可再生能源系统的容量配置、元件选型、经济性与验证。"
+          },
+          "title": {
+            "en": "Renewable energy system design",
+            "zh": "可再生能源系统设计"
+          },
+          "track": "grid-integration-and-systems"
+        }
+      ],
+      "order": 5,
+      "order_rationale": "Energy and conversion basics, then photovoltaics from cell to maximum power point, storage and wind as the other sources, and only then the system questions that need all of them: PV plants, grid integration, hybrid systems, energy management and system design.",
+      "overview": [],
+      "title": {
+        "en": "Renewable Energy",
+        "zh": "可再生能源"
+      }
+    }
+  ]
+}
