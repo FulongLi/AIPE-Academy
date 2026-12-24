@@ -278,6 +278,8 @@ def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
         figure = (source.parent / target).resolve()
         if not figure.is_relative_to((root / "assets").resolve()) or not figure.is_file() or figure.suffix != ".svg":
             raise ValueError(f"{where} figure is not a vector image under assets/: {target}")
+        if not figure.with_name(figure.stem + ".narrow.svg").is_file():
+            raise ValueError(f"{where} figure has no narrow edition for phones ({figure.stem}.narrow.svg): {target}")
         if language == "zh-CN" and not figure.name.endswith(".zh-CN.svg"):
             raise ValueError(f"{where} must use the Chinese edition of the figure: {target}")
     questions_heading = closing[2]

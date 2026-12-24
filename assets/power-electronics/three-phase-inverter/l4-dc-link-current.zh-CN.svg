@@ -1,48 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" width="600" height="381.82" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">四个载波周期内从直流母线取出的电流</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 295.32" width="720" height="483.25" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">直流母线看到的是脉冲，除平均值外都由电容提供</title>
 <desc id="figure-desc">随着桥臂动作，逆变桥输入电流在零、某一相电流、两相电流之和之间跳变。其平均值 12.5 A 由电源提供；其余部分有效值 9.3 A，以开关频率交变，流过直流母线电容。</desc>
-<style>
-.bg{fill:#ffffff;stroke:rgba(36,28,16,.09)}
-.ink{stroke:#241c10}.inkf{fill:#241c10}
-.mute{stroke:#6b6355}.mutef{fill:#6b6355}
-.grid{stroke:rgba(36,28,16,.09)}
-.a{stroke:#1f6f9c}.af{fill:#1f6f9c}
-.b{stroke:#c8641e}.bf{fill:#c8641e}
-.c{stroke:#2e9463}.cf{fill:#2e9463}
-.hl{stroke:#8a5fb5}.hlf{fill:#8a5fb5}
-.soft{fill:#faf8f3}.softa{fill:rgba(31,111,156,.10)}.softb{fill:rgba(200,100,30,.10)}.softh{fill:#fdf3cd}
-text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:12.5px;stroke:none}
-text.af,text.bf,text.cf,text.hlf{fill:#241c10}
-.t{font-size:13.5px;font-weight:600}.s{font-size:11.5px}
-line,polyline,path,circle,.o{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.o2{stroke-width:1.2}
-.thin{stroke-width:1}.thick{stroke-width:2}.dash{stroke-dasharray:6 4}.dot{stroke-dasharray:1.5 3.5}
-</style>
-<rect x="0.5" y="0.5" width="439" height="279" rx="14" class="bg"/>
-<text x="14" y="22" class="inkf t" text-anchor="start">直流母线看到的是脉冲，不是平稳电流</text>
-<line x1="62" y1="192.97" x2="418" y2="192.97" class="grid thin"/>
-<text x="57" y="196.97" class="mutef s" text-anchor="end">0</text>
-<line x1="62" y1="137.79" x2="418" y2="137.79" class="grid thin"/>
-<text x="57" y="141.79" class="mutef s" text-anchor="end">10 A</text>
-<line x1="62" y1="82.62" x2="418" y2="82.62" class="grid thin"/>
-<text x="57" y="86.62" class="mutef s" text-anchor="end">20 A</text>
-<line x1="62" y1="44" x2="62" y2="204" class="mute thin"/>
-<polygon points="62,124 62,192.97 65.65,192.97 65.65,83.29 92.6,69.55 92.6,178.67 94.5,176.95 94.5,192.97 118.37,192.97 118.37,186.83 120.57,184.85 120.57,89.39 147.31,75.74 147.31,192.97 154.69,192.97 154.69,81.68 181.08,68.2 181.08,175.58 183.98,173.01 183.98,192.97 206.89,192.97 206.89,182.98 210.09,180.17 210.09,87.54 236.26,74.16 236.26,192.97 243.75,192.97 243.75,80.18 269.55,66.97 269.55,172.48 273.46,169.1 273.46,192.97 295.43,192.97 295.43,179.13 299.63,175.53 299.63,85.8 325.19,72.69 325.19,192.97 332.82,192.97 332.82,78.81 358.01,65.86 358.01,169.37 362.92,165.24 362.92,192.97 383.98,192.97 383.98,175.28 389.18,170.93 389.18,84.17 414.1,71.32 414.1,192.97 414.1,124" class="softh" style="stroke:none"/>
-<polyline points="62,192.97 65.65,192.97 65.65,83.29 92.6,69.55 92.6,178.67 94.5,176.95 94.5,192.97 118.37,192.97 118.37,186.83 120.57,184.85 120.57,89.39 147.31,75.74 147.31,192.97 154.69,192.97 154.69,81.68 181.08,68.2 181.08,175.58 183.98,173.01 183.98,192.97 206.89,192.97 206.89,182.98 210.09,180.17 210.09,87.54 236.26,74.16 236.26,192.97 243.75,192.97 243.75,80.18 269.55,66.97 269.55,172.48 273.46,169.1 273.46,192.97 295.43,192.97 295.43,179.13 299.63,175.53 299.63,85.8 325.19,72.69 325.19,192.97 332.82,192.97 332.82,78.81 358.01,65.86 358.01,169.37 362.92,165.24 362.92,192.97 383.98,192.97 383.98,175.28 389.18,170.93 389.18,84.17 414.1,71.32 414.1,192.97" class="ink"/>
-<polyline points="62,124 418,124" class="hl dash"/>
-<line x1="62" y1="204" x2="62" y2="207" class="mute thin"/>
-<text x="62" y="219" class="mutef s" text-anchor="middle">0</text>
-<line x1="151" y1="204" x2="151" y2="207" class="mute thin"/>
-<text x="151" y="219" class="mutef s" text-anchor="middle">T<tspan dy="3.5" font-size="9.5">sw</tspan><tspan dy="-3.5">&#8203;</tspan></text>
-<line x1="240" y1="204" x2="240" y2="207" class="mute thin"/>
-<text x="240" y="219" class="mutef s" text-anchor="middle">2T<tspan dy="3.5" font-size="9.5">sw</tspan><tspan dy="-3.5">&#8203;</tspan></text>
-<line x1="329" y1="204" x2="329" y2="207" class="mute thin"/>
-<text x="329" y="219" class="mutef s" text-anchor="middle">3T<tspan dy="3.5" font-size="9.5">sw</tspan><tspan dy="-3.5">&#8203;</tspan></text>
-<line x1="418" y1="204" x2="418" y2="207" class="mute thin"/>
-<text x="418" y="219" class="mutef s" text-anchor="middle">4T<tspan dy="3.5" font-size="9.5">sw</tspan><tspan dy="-3.5">&#8203;</tspan></text>
-<text x="62" y="37" class="inkf" text-anchor="start">i<tspan dy="3.5" font-size="9.5">dc</tspan><tspan dy="-3.5">&#8203;</tspan></text>
-<line x1="14" y1="244" x2="36" y2="244" class="hl dash"/>
-<text x="42" y="248" class="hlf s" text-anchor="start">平均值 12.5 A：由电源提供</text>
-<rect x="14" y="258" width="12" height="12" rx="2" class="softh hl"/>
-<text x="31" y="268" class="inkf s" text-anchor="start">差值部分，全周期有效值 9.3 A：流过电容</text>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">直流母线看到的是脉冲，除平均值外都由电容提供</text>
+<text x="6" y="22.55" class="s secf">四个载波周期内从直流母线取出的电流（安）</text>
+<g transform="translate(0 29.15)">
+<polygon points="46,109.27 46,190.93 49.55,190.93 49.55,61.06 75.74,44.79 75.74,174.01 77.59,171.97 77.59,190.93 100.79,190.93 100.79,183.66 102.92,181.33 102.92,68.28 128.92,52.11 128.92,190.93 136.09,190.93 136.09,59.15 161.73,43.19 161.73,170.34 164.56,167.3 164.56,190.93 186.82,190.93 186.82,179.11 189.94,175.78 189.94,66.09 215.36,50.25 215.36,190.93 222.64,190.93 222.64,57.38 247.72,41.74 247.72,166.67 251.52,162.68 251.52,190.93 272.87,190.93 272.87,174.55 276.96,170.28 276.96,64.04 301.79,48.51 301.79,190.93 309.21,190.93 309.21,55.76 333.7,40.42 333.7,162.99 338.47,158.1 338.47,190.93 358.93,190.93 358.93,169.99 363.99,164.83 363.99,62.11 388.21,46.88 388.21,190.93 388.21,109.27" class="t1" style="stroke:none"/>
+<line x1="46" y1="190.93" x2="392" y2="190.93" class="grid thin"/>
+<text x="42.33" y="193.5" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="125.6" x2="392" y2="125.6" class="grid thin"/>
+<text x="42.33" y="128.17" class="s secf num" text-anchor="end">10</text>
+<line x1="46" y1="60.27" x2="392" y2="60.27" class="grid thin"/>
+<text x="42.33" y="62.83" class="s secf num" text-anchor="end">20</text>
+<line x1="46" y1="190.93" x2="392" y2="190.93" class="zero thin"/>
+<polyline points="46,190.93 49.55,190.93 49.55,61.06 75.74,44.79 75.74,174.01 77.59,171.97 77.59,190.93 100.79,190.93 100.79,183.66 102.92,181.33 102.92,68.28 128.92,52.11 128.92,190.93 136.09,190.93 136.09,59.15 161.73,43.19 161.73,170.34 164.56,167.3 164.56,190.93 186.82,190.93 186.82,179.11 189.94,175.78 189.94,66.09 215.36,50.25 215.36,190.93 222.64,190.93 222.64,57.38 247.72,41.74 247.72,166.67 251.52,162.68 251.52,190.93 272.87,190.93 272.87,174.55 276.96,170.28 276.96,64.04 301.79,48.51 301.79,190.93 309.21,190.93 309.21,55.76 333.7,40.42 333.7,162.99 338.47,158.1 338.47,190.93 358.93,190.93 358.93,169.99 363.99,164.83 363.99,62.11 388.21,46.88 388.21,190.93" class="s1"/>
+<line x1="46" y1="109.27" x2="392" y2="109.27" class="sec dash"/>
+<text x="395.67" y="193.5" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="46" y="213.17" class="s secf num" text-anchor="middle">0</text>
+<text x="132.5" y="213.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="219" y="213.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">2T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="305.5" y="213.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">3T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="392" y="213.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">4T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 269.15)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="sec dash thick"/>
+<text x="23.11" y="17.23" class="s">平均值 12.5 A，由电源提供</text>
+<rect x="131.86" y="11.59" width="6.6" height="6.6" rx="1.22" class="t1 s1 f"/>
+<text x="142.12" y="17.23" class="s">其余部分，全周期有效值 9.3 A，流过电容</text>
+</g>
 </svg>

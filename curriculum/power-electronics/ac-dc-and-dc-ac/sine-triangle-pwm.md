@@ -113,7 +113,7 @@ The three-phase inverter unit of [AIPE Electrical Design](https://github.com/AIP
 
 ## Sources
 
-Further reading; nothing below is reproduced here.
+Further reading; nothing below is reproduced here. The bibliographic details have not yet been verified online.
 
 - D. G. Holmes and T. A. Lipo, *Pulse Width Modulation for Power Converters: Principles and Practice*, Wiley-IEEE Press, 2003: the harmonic analysis of naturally sampled PWM.
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003.

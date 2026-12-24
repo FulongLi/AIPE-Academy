@@ -130,7 +130,7 @@ These currents are what [AIPE Electrical Design](https://github.com/AIPE-Labs/AI
 
 ## Sources
 
-Further reading; nothing below is reproduced here.
+Further reading; nothing below is reproduced here. The bibliographic details have not yet been verified online.
 
 - J. W. Kolar and S. D. Round, "Analytical calculation of the RMS current stress on the DC-link capacitor of voltage-PWM converter systems", *IEE Proceedings - Electric Power Applications*, vol. 153, no. 4, 2006: the capacitor formula.
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003.

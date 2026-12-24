@@ -133,7 +133,7 @@ python labs/power-electronics/inverter_dq_current_loop.py --trace
 
 ## 参考资料
 
-延伸阅读；本课没有转载以下任何内容。
+延伸阅读；本课没有转载以下任何内容。书目信息（卷、期、年份）尚未联网核对。
 
 - S. Buso, P. Mattavelli, *Digital Control in Power Electronics*, 第 2 版, Morgan & Claypool, 2015：采样、延迟与电流控制。
 - R. Teodorescu, M. Liserre, P. Rodríguez, *Grid Converters for Photovoltaic and Wind Power Systems*, Wiley-IEEE Press, 2011。

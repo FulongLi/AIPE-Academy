@@ -119,7 +119,7 @@ python labs/power-electronics/inverter_zero_sequence.py --sag-v-dc 570
 
 ## 参考资料
 
-延伸阅读；本课没有转载以下任何内容。
+延伸阅读；本课没有转载以下任何内容。书目信息（卷、期、年份）尚未联网核对。
 
 - H. W. van der Broeck, H.-C. Skudelny, G. V. Stanke, "Analysis and realization of a pulsewidth modulator based on voltage space vectors", *IEEE Transactions on Industry Applications*, vol. 24, no. 1, 1988。
 - J. A. Houldsworth, D. A. Grant, "The use of harmonic distortion to increase the output voltage of a three-phase PWM inverter", *IEEE Transactions on Industry Applications*, vol. IA-20, no. 5, 1984。

@@ -130,7 +130,7 @@ The script prints the state table and the six-step figures above as JSON and nee
 
 ## Sources
 
-Further reading; nothing below is reproduced here.
+Further reading; nothing below is reproduced here. The bibliographic details have not yet been verified online.
 
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the chapter on switch-mode DC-AC inverters.
 - D. G. Holmes and T. A. Lipo, *Pulse Width Modulation for Power Converters: Principles and Practice*, Wiley-IEEE Press, 2003.

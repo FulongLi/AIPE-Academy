@@ -119,7 +119,7 @@ Standard-library Python. AIPE Electrical Design v0.6.0 has no modulator with inj
 
 ## Sources
 
-Further reading; nothing below is reproduced here.
+Further reading; nothing below is reproduced here. The bibliographic details have not yet been verified online.
 
 - H. W. van der Broeck, H.-C. Skudelny and G. V. Stanke, "Analysis and realization of a pulsewidth modulator based on voltage space vectors", *IEEE Transactions on Industry Applications*, vol. 24, no. 1, 1988.
 - J. A. Houldsworth and D. A. Grant, "The use of harmonic distortion to increase the output voltage of a three-phase PWM inverter", *IEEE Transactions on Industry Applications*, vol. IA-20, no. 5, 1984.

@@ -74,6 +74,10 @@
       "items": {"type": "string", "pattern": "^labs/[A-Za-z0-9_./-]+\\.py$"},
       "description": "Repository-relative Python lab scripts this lesson uses"
     },
+    "sources_verification": {
+      "enum": ["not-verified-online", "verified-online"],
+      "description": "Whether the bibliographic details of the lesson's sources (authors, title, volume, issue, year) were checked against the publisher's record. A lesson should not leave draft with not-verified-online."
+    },
     "estimated_time": {"type": "integer", "minimum": 1},
     "tools": {
       "type": "array",

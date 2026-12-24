@@ -115,7 +115,7 @@ python labs/power-electronics/inverter_spwm.py --pulses 99
 
 ## 参考资料
 
-延伸阅读；本课没有转载以下任何内容。
+延伸阅读；本课没有转载以下任何内容。书目信息（卷、期、年份）尚未联网核对。
 
 - D. G. Holmes, T. A. Lipo, *Pulse Width Modulation for Power Converters: Principles and Practice*, Wiley-IEEE Press, 2003：自然采样 PWM 的谐波分析。
 - N. Mohan, T. M. Undeland, W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 第 3 版, Wiley, 2003。

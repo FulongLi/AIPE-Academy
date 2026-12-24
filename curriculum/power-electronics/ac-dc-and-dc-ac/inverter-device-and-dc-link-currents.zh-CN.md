@@ -128,7 +128,7 @@ python labs/power-electronics/inverter_currents.py --no-ngspice --scheme svm
 
 ## 参考资料
 
-延伸阅读；本课没有转载以下任何内容。
+延伸阅读；本课没有转载以下任何内容。书目信息（卷、期、年份）尚未联网核对。
 
 - J. W. Kolar, S. D. Round, "Analytical calculation of the RMS current stress on the DC-link capacitor of voltage-PWM converter systems", *IEE Proceedings - Electric Power Applications*, vol. 153, no. 4, 2006：电容电流公式。
 - N. Mohan, T. M. Undeland, W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 第 3 版, Wiley, 2003。

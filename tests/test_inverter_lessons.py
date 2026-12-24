@@ -203,7 +203,8 @@ class FigureTests(unittest.TestCase):
         for slug in LESSONS:
             for language in ("en", "zh-CN"):
                 used |= {Path(target).name for _, target in catalogue.IMAGE.findall(text(slug, language))}
-        self.assertEqual(used, {p.name for p in (ROOT / figures.OUT).glob("*.svg")})
+        # Each figure a lesson links has a narrow twin for phones; nothing else is committed.
+        self.assertEqual(used | {name[:-4] + ".narrow.svg" for name in used}, {p.name for p in (ROOT / figures.OUT).glob("*.svg")})
 
     def test_figures_are_static_accessible_vector_images(self):
         for path in sorted((ROOT / figures.OUT).glob("*.svg")):
@@ -212,8 +213,14 @@ class FigureTests(unittest.TestCase):
             root = document.documentElement
             self.assertEqual(root.tagName, "svg", path.name)
             self.assertTrue(root.getAttribute("viewBox"), path.name)
-            self.assertEqual(root.getAttribute("viewBox").split()[2], "440", path.name)  # laid out for a narrow screen
-            self.assertEqual(root.getAttribute("width"), "600", path.name)
+            self.assertEqual(root.getAttribute("viewBox").split()[2], "440", path.name)
+            narrow = path.name.endswith(".narrow.svg")
+            shown = float(root.getAttribute("width"))
+            self.assertEqual(shown, 340.0 if narrow else 720.0, path.name)
+            # Text between 11 and 15 px at the width the edition is shown at.
+            for size in re.findall(r"font-size:([0-9.]+)px", content):
+                self.assertTrue(10.95 <= float(size) * shown / 440.0 <= 15.05, f"{path.name}: text of {float(size) * shown / 440.0:.1f} px")
+            self.assertNotIn('class="bg"', content, path.name)  # no frame and no background: the page supplies the card
             self.assertTrue(document.getElementsByTagName("title")[0].firstChild.data.strip(), path.name)
             self.assertGreater(len(document.getElementsByTagName("desc")[0].firstChild.data), 30 if ".zh-CN" in path.name else 60, path.name)
             self.assertIn("#1f6f9c", content, path.name)  # the shared AIPE figure palette, light only
@@ -222,8 +229,6 @@ class FigureTests(unittest.TestCase):
             self.assertIsNone(re.search(r"<\s*(?:script|foreignObject|image|use)\b|\bon\w+\s*=|(?:href|src)\s*=", content, re.I), path.name)
             self.assertNotIn("{{", content, path.name)
             self.assertNotIn("{%", content, path.name)
-            for size in re.findall(r'font-size="([0-9.]+)"', content):
-                self.assertGreaterEqual(float(size), 9.5, path.name)
             if path.name.endswith(".zh-CN.svg"):
                 self.assertRegex(document.getElementsByTagName("title")[0].firstChild.data, r"[\u4e00-\u9fff]", path.name)
 
@@ -256,6 +261,7 @@ class PictureFirstFormRules(unittest.TestCase):
                 self.assertTrue(row["labs"])
                 self.assertEqual(row["translations"], {"en": slug, "zh-CN": slug + "-zh"})
             self.assertEqual(lessons[slug + "-zh"]["translation_status"], "machine-translation")
+            self.assertEqual(lessons[slug]["sources_verification"], "not-verified-online")
 
     def test_section_without_a_figure_is_refused(self):
         self.rewrite(lambda t: re.sub(r"!\[[^\]]*\]\([^)]*l2-duty-cycle\.svg\)\n", "", t))
@@ -303,6 +309,10 @@ class PictureFirstFormRules(unittest.TestCase):
         path = self.lesson.with_name("sine-triangle-pwm.zh-CN.md")
         self.rewrite(lambda t: t.replace("l2-spectrum.zh-CN.svg", "l2-spectrum.svg"), path)
         self.refused("Chinese edition of the figure")
+
+    def test_figure_without_a_narrow_edition_is_refused(self):
+        (self.root / "assets/power-electronics/three-phase-inverter/l2-spectrum.narrow.svg").unlink()
+        self.refused("narrow edition")
 
     def test_lesson_without_a_lab_is_refused(self):
         path = self.root / "curriculum/catalogue.json"

@@ -130,7 +130,7 @@ python labs/power-electronics/inverter_switching_states.py --v-dc 600
 
 ## 参考资料
 
-延伸阅读；本课没有转载以下任何内容。
+延伸阅读；本课没有转载以下任何内容。书目信息（卷、期、年份）尚未联网核对。
 
 - N. Mohan, T. M. Undeland, W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 第 3 版, Wiley, 2003：开关型 DC-AC 逆变器一章。
 - D. G. Holmes, T. A. Lipo, *Pulse Width Modulation for Power Converters: Principles and Practice*, Wiley-IEEE Press, 2003。

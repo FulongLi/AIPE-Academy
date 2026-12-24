@@ -135,7 +135,7 @@ The control baseline of [AIPE Electrical Design](https://github.com/AIPE-Labs/AI
 
 ## Sources
 
-Further reading; nothing below is reproduced here.
+Further reading; nothing below is reproduced here. The bibliographic details have not yet been verified online.
 
 - S. Buso and P. Mattavelli, *Digital Control in Power Electronics*, 2nd edition, Morgan & Claypool, 2015: sampling, delay and current control.
 - R. Teodorescu, M. Liserre and P. Rodríguez, *Grid Converters for Photovoltaic and Wind Power Systems*, Wiley-IEEE Press, 2011.

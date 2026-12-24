@@ -83,11 +83,15 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
 - Figures are drawn by a script in `scripts/` (standard library, deterministic)
   and committed with it: original drawings only, nothing traced or redrawn from
   a book, paper, datasheet or website, no generated artwork, no maker logos.
-  Lay them out 440 units wide with text of 11.5 units or more so that they
-  stay readable on a phone, give them their own card background and the colours
-  of the AIPE figure style (light only; phase a blue, b orange, c green in every
-  figure; text never in a series colour), a `<title>` and a `<desc>`, and no
-  script or external file.
+  Follow the AIPE figure style (`scripts/inverter_figures_lib.py`): light only,
+  no frame or background, ink and secondary ink for all text, series colours in
+  fixed order (phase a blue, b orange, c green in every figure, violet for a
+  fourth quantity), dashed secondary ink for reference lines, one accent for the
+  element the figure is about, a title that states the finding and a subtitle
+  that says what is plotted and in which units. Emit each figure twice,
+  `<name>.svg` (shown 720 px wide) and `<name>.narrow.svg` (340 px), with text
+  between 11 and 15 px at those widths; the lesson links `<name>.svg`. Give each
+  a `<title>` and a `<desc>`, and no script or external file.
 - Where an AIPE tool does the calculation, the lab compares itself with that
   tool installed from its release tag (`requirements-labs.txt`) and reports the
   differences; without the tool or without ngspice it says which part it
