@@ -978,7 +978,7 @@ def fig_iteration() -> Figure:
 def fig_pessimism() -> Figure:
     a = electro()["against_fixed_loss"]
     cold, closed, hot = v(a["junction_with_loss_at_25C"]), v(a["junction_with_the_loop_closed"]), v(a["junction_with_that_loss"])
-    rows = [(cold, "secf", T(f"loss taken at 25 \u00b0C: {cold:.1f} \u00b0C, too low by {closed - cold:.1f} K", f"损耗按 25 \u00b0C 取值：{cold:.1f} \u00b0C，偏低 {closed - cold:.1f} K")),
+    rows = [(cold, "secf", T(f"loss taken at 25 \u00b0C: {cold:.1f} \u00b0C, too low by about {closed - cold:.0f} K", f"损耗按 25 \u00b0C 取值：{cold:.1f} \u00b0C，偏低约 {closed - cold:.0f} K")),
             (closed, "s1f", T(f"loop closed: {closed:.1f} \u00b0C", f"闭合回路：{closed:.1f} \u00b0C")),
             (hot, "secf", T(f"loss taken at 150 \u00b0C: {hot:.1f} \u00b0C, too high by {hot - closed:.1f} K", f"损耗按 150 \u00b0C 取值：{hot:.1f} \u00b0C，偏高 {hot - closed:.1f} K"))]
     fig = Figure(180, T(f"A fixed hot loss is safe but {v(a['pessimism']):.1f} K too pessimistic", f"按热态取固定损耗偏于安全，但结温高估 {v(a['pessimism']):.1f} K"),

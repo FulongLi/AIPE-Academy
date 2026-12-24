@@ -80,17 +80,16 @@ Turn-on and turn-off rarely want the same resistance. Two resistors with a diode
 
 ## Worked example
 
-The representative MOSFET in the 10 kW inverter, driven between −4 V and 18 V, at 800 V and 22.68 A. Its figures are **assumed**, and so is the wanted slope of 20 V/ns.
+The representative MOSFET switching the peak load current of the device lessons on 800 V, with a gate swing of 22 V. Its figures are **assumed**, and so is the wanted slope of 20 V/ns.
 
-1. Drive power: 77.7 nC × 22 V = 1.71 μJ per period, times 10.05 kHz: 17.2 mW. The average supply current is 0.78 mA.
-2. Peak current with 10 Ω external and 2 Ω internal: 22/12 = 1.83 A. At a plateau of 8.12 V the estimate is 0.82 A at turn-on and 1.01 A at turn-off.
-3. With 10 Ω the circuit model gives 29.1 V/ns at turn-on and 30.4 V/ns at turn-off: too fast. Its gate current while the voltage falls is 0.74 A, less than estimated, because the channel also carries the charging current of the other output capacitance and the plateau lies higher.
-4. First value for 20 V/ns: 800 V in 40 ns needs 29.8 nC/40 ns = 0.74 A, so (18 − 8.12)/0.74 = 13.3 Ω in total, 11.3 Ω external.
-5. The circuit model needs more: 17.3 Ω at turn-on and 17.7 Ω at turn-off. At a tenth of the current the turn-on edge is steeper, 25.6 V/ns, and at 150 °C it is 21.5 V/ns.
-6. Cost: the energy per period at the peak load current rises from 0.570 mJ to 0.878 mJ, a factor of 1.54. Averaged over the sinusoidal current, the switching loss of one position rises from 1.92 W to 2.85 W.
-7. Overshoot with the sized resistor: the peak is 842 V, which leaves 118 V to the 960 V limit.
+1. Drive power at the inverter's switching frequency of 10.05 kHz, which the inverter module explains: 77.7 nC × 22 V × 10.05 kHz = 17.2 mW.
+2. Peak gate current: the swing of 22 V across 10 Ω outside and 2 Ω inside the device gives 1.83 A.
+3. With that resistance the circuit model gives 29.1 V/ns at turn-on: too fast.
+4. Sized on the circuit model for 20 V/ns: 17.3 Ω at turn-on and 17.7 Ω at turn-off, both outside the device. The estimate from the gate charge alone, which the lab prints as well, comes out too small.
+5. Cost: the energy per switching period at this current rises from 0.570 mJ to 0.878 mJ.
+6. Overshoot with the sized resistors: the voltage peaks at 842 V, below the design limit of 960 V.
 
-Model results for a device that describes no product, not measurements. The model has no common-source inductance, which in practice slows the edges further.
+The lab also prints the slopes at light load and when hot. Model results for a device that describes no product, not measurements. The model has no common-source inductance, which in practice slows the edges further.
 
 ## Try it
 
@@ -134,4 +133,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous module: [Conduction and switching behaviour of MOSFETs and IGBTs](../devices-and-components/conduction-and-switching-behaviour.md). Next: [High-side driving, bootstrap and isolation](high-side-driving-and-isolation.md).
+Previous written lesson: [Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md). The device driven here is that of [Conduction and switching behaviour of MOSFETs and IGBTs](../devices-and-components/conduction-and-switching-behaviour.md). Next: [High-side driving, bootstrap and isolation](high-side-driving-and-isolation.md).

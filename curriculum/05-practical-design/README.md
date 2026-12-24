@@ -1,5 +1,13 @@
 # Stage 05: Practical Design
 
+## Modules of this stage
+
+In the teaching order of the [curriculum map](../../generated/curriculum-map.md), which is the one order of the course:
+
+1. Practical design (`pe.practical`)
+
+Magnetics, gate driving, layout, EMI and thermal design, which the topic list below also names, are taught in stage 03; this stage keeps bring-up, measurement, protection and safety. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
+
 ## Purpose
 
 This stage connects textbook-style converter knowledge to real engineering constraints.

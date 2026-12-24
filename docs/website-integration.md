@@ -90,6 +90,20 @@ session then has to decide and do the following; none of it is done here:
 - The lessons are `draft` and their Chinese editions `machine-translation`
   until the owner has read them.
 
+## What changes for the website with the curriculum structure revision
+
+No lesson was added or removed, and no URL, source path or id of a domain, track or module changed. What a refresh will see:
+
+- **One lesson changed module.** `dq-frame-and-current-loop` and its `-zh` twin now belong to module `pe.control`, track `modelling-and-control` (they were in `pe.inverters`, track `ac-dc-and-dc-ac`). A page that lists lessons by module or track shows them in the new place. The stage outline `converters` is now attached to `pe.buck` (it was on `pe.topologies`).
+- **Teaching order.** The order of the power-electronics modules in `generated/curriculum-map.json` changed. In `generated/knowledge-graph.json` the stages of the seven-stage path changed with it: their modules, the order of their lesson lists, the titles of stages 02 and 03, and stage 06 now also holds the three reading modules. Every module of Foundations and Power Electronics is in exactly one stage, and the stages are consecutive pieces of the map order.
+- **Tracks.** The `order` of a power-electronics track is now the place where the map first reaches one of its modules. A track is not a consecutive piece of the map, so listing by track and then by module does not give the teaching order; use the map or the stages for that.
+- **Graph edges.** `requires` changed on five modules: `pe.topologies`, `pe.devices`, `pe.emi-pcb`, `pe.losses`, `pe.inverters` (which now also requires `ps.three-phase`).
+- **Planned lessons.** The map holds 53 planned entries, where there were 99. Fifty-seven were taken out and are listed in `docs/roadmap.md`, with the lesson that replaces them or as deferred; eleven were added. What stays planned is the power-electronics course, the Foundations it needs, and four lessons on grid-connected converters.
+- **Deferred subjects.** Each subject of `generated/curriculum-map.json` now carries `plan`: `active`, `partly-deferred` or `deferred`, and `modules_deferred`, the number of its modules that hold nothing; each module carries `deferred` (true when it holds no lesson of any kind). Electric Machines and Drives is `deferred` (all eleven modules), Power Systems and Renewable Energy are `partly-deferred` (twelve of fifteen and ten of eleven). The build refuses a `plan` that the modules contradict. Show a deferred subject as one line, and the deferred modules of a partly deferred subject as one line under it, as `generated/curriculum-map.md` does; do not show a row of empty modules. `generated/knowledge-graph.json` still gives these modules the status `planned`, which there means "no lesson attached".
+- **Articles and planned lessons that moved.** In the map, the articles `three-phase-dq-modelling` and `sst-dc-ac-output-stage` are now placed in `pe.control`, and the planned `transformer-design-for-converters` in `pe.isolated`.
+- **Lesson records.** `next` changed on eight records and `sha256` on the 32 picture-first lesson files, whose worked examples are shorter (15 numbers at most) and whose navigation lines at the foot follow the new order. The five stage outline pages `components`, `converters`, `dynamics-and-control`, `practical-design` and `systems-applications` changed too: the first two have a new level-one title, and each now opens with the modules of its stage.
+- **Figures.** The four files `t5-pessimism*.svg` changed in one label. No other figure changed, and nothing changes in how a page is rendered.
+
 ## URL contract
 
 - Lesson pages: `/academy/<domain>/<slug>/` (English or Chinese, single-language

@@ -1,4 +1,21 @@
-# Stage 03: Converters
+# Stage 03: Converters and what it takes to build them
+
+## Modules of this stage
+
+In the teaching order of the [curriculum map](../../generated/curriculum-map.md), which is the one order of the course:
+
+1. Buck converter (`pe.buck`)
+2. Boost and buck-boost converters (`pe.boost`)
+3. Gate driving and protection (`pe.gate-driving`)
+4. EMI and PCB design (`pe.emi-pcb`)
+5. Magnetics design (`pe.magnetics`)
+6. Simulation (`pe.simulation`)
+7. AC/DC rectifiers (`pe.rectifiers`)
+8. DC/AC inverters (`pe.inverters`)
+9. Switching losses and efficiency (`pe.losses`)
+10. Thermal management (`pe.thermal`)
+
+Isolated and resonant topologies, which the topic list below also names, are taught in stage 06, after magnetics and control. Gate driving, layout, magnetics, loss and thermal design are taught here, on the converters that need them. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
 
 ## Purpose
 

@@ -1,4 +1,14 @@
-# Stage 02: Components
+# Stage 02: Switching cell and components
+
+## Modules of this stage
+
+In the teaching order of the [curriculum map](../../generated/curriculum-map.md), which is the one order of the course:
+
+1. Converter fundamentals and topologies (`pe.topologies`)
+2. Power semiconductor devices (`pe.devices`)
+3. Passive and magnetic components (`pe.passives`)
+
+Gate drivers, layout and thermal limits, which the topic list below also names, are taught in stage 03, after the first converters. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
 
 ## Purpose
 

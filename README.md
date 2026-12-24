@@ -15,10 +15,11 @@ reproducible calculations and simulations.
   Power Electronics, Power Systems, Electric Machines and Drives, Renewable Energy, with cross-domain
   prerequisites and learning paths, including the seven-stage power-electronics path with G1/G2/G3 gates
 - A [curriculum map](generated/curriculum-map.md) that puts every module and lesson in teaching order,
-  places the technical articles of the AIPE website in the learning path and lists what is still planned
+  places the technical articles of the AIPE website in the learning path and lists what is planned next;
+  lessons thought of for later are kept in the [roadmap](docs/roadmap.md)
 - One complete thirteen-section reference lesson with a Python lab in each of the four original domains,
-  and picture-first modules in English and Chinese (draft): "Three-phase inverter and modulation" (five
-  lessons), "Power semiconductor devices" and "Gate driving and protection" (three lessons each),
+  and picture-first modules in English and Chinese (draft): "Three-phase inverter and modulation" (four
+  lessons) with the current-loop lesson of "Feedback and digital control", "Power semiconductor devices" and "Gate driving and protection" (three lessons each),
   "Switching losses and efficiency" (two) and "Thermal management" (three); the
   catalogue and the map say which other modules are outlines or planned
 - Reproducible standard-library Python labs: JSON output with units, stated assumptions, invalid inputs

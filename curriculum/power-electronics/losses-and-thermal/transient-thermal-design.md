@@ -82,16 +82,16 @@ where the impedance to ambient includes the heat sink, loaded by all its devices
 
 ## Worked example
 
-One position of the 10 kW inverter on the cooling path of the lesson before, with the loss taken at 150 °C. The Foster pairs and the time constants of the case-to-sink stage (2 s) and the heat sink (150 s) are **assumed**.
+One position of the inverter on the cooling path of the lesson before, with the loss taken hot. The thermal time constants are **assumed**.
 
-1. Loss over one period, in 144 steps: mean 10.105 W, peak 34.0 W.
-2. Impedance from junction to case: 0.069 K/W after 1 ms, 0.203 K/W after 10 ms, 0.396 K/W after 100 ms, 0.5 K/W in the end.
-3. At 50 Hz the junction swings between 118.98 °C and 122.62 °C, 3.65 K peak to peak, around the mean of 120.34 °C.
-4. At 5 Hz, with the same loss waveform, the swing is 8.9 K and the peak 126.1 °C. At 0.5 Hz it is 15.4 K and 130.8 °C.
-5. Standstill, with each device of a leg on for half of the time: the most loaded device loses 23.2 W, 2.3 times the mean, and the sink carries 61.1 W. The junction of that device reaches 130.8 °C, 10.5 K above the rotating mean. The design limit would be reached at 112 % load.
-6. Overload of 125 % for 10 s: 4.82 W more per device. The mean junction temperature has risen by 3.1 K after 1 s and by 5.8 K after 10 s, to 126.2 °C; the peak of the ripple lies 3.4 K higher, at 129.6 °C. The peak crosses the design limit after 159 s, the mean after 209 s. If the overload lasted, the mean would reach 158.6 °C, and more with the loss corrected for temperature.
+1. Loss over one output period: mean 10.105 W, peak 34.0 W.
+2. Impedance from junction to case: 0.069 K/W after 1 ms, 0.5 K/W in the end.
+3. At 50 Hz the junction swings by 3.65 K peak to peak around its mean of 120.3 °C.
+4. At 5 Hz, with the same loss waveform, the swing is 8.9 K.
+5. Standstill, with each device of a leg on for half of the time: the most loaded device loses 23.2 W and its junction reaches 130.8 °C.
+6. Overload of 125 % for 10 s: the mean junction temperature rises by 5.8 K, and the peak of the ripple reaches 129.6 °C. The lab prints when the design limit would be crossed.
 
-Model results with assumed figures, not measurements. The loss is not corrected for temperature here.
+Model results with assumed figures, not measurements. The loss is not corrected for temperature here, so a lasting overload ends hotter than this model says.
 
 ## Try it
 

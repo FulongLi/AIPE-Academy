@@ -1,6 +1,6 @@
 # 从直流到三相交流：两电平逆变桥
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 1 课（共 5 课）· 难度：本科 · 建议用时：35 分钟 · 实验：`labs/power-electronics/inverter_switching_states.py`
+> 模块：`pe.inverters` · 三相逆变器与调制，第 1 课（共 4 课）· 难度：本科 · 建议用时：35 分钟 · 实验：`labs/power-electronics/inverter_switching_states.py`
 
 六个开关加一个直流电压，就能得到三相交流。本课先不谈调制，只看逆变桥本身能输出什么。
 
@@ -139,4 +139,4 @@ python labs/power-electronics/inverter_switching_states.py --v-dc 600
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-下一课：[正弦脉宽调制（SPWM）](sine-triangle-pwm.zh-CN.md)。
+上一节已写成的课：[死区、米勒误导通与保护](../practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md)。下一课：[正弦脉宽调制（SPWM）](sine-triangle-pwm.zh-CN.md)。

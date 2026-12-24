@@ -8,16 +8,16 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 0 | 3 | 1 | 16 |
-| Power Electronics | 22 | 2 | 33 | 5 | 29 | 29 |
-| Power Systems | 15 | 1 | 0 | 0 | 4 | 22 |
-| Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 19 |
-| Renewable Energy | 11 | 1 | 0 | 0 | 0 | 13 |
-| **All** | 71 | 6 | 33 | 8 | 34 | 99 |
+| Foundations | 12 | 2 | 0 | 3 | 1 | 15 |
+| Power Electronics | 22 | 2 | 33 | 5 | 29 | 34 |
+| Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
+| Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
+| Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
+| **All** | 71 | 6 | 33 | 8 | 34 | 53 |
 
 ## 1. Foundations
 
-Why this order: Units and DC circuits come first because every later number depends on them; calculus is introduced just before the storage elements that need it, then AC and waveforms, computation (so that later lessons can use labs), fields, devices and magnetics, and last the linear-systems and feedback tools that only control lessons need.
+Why this order: Units and DC circuits come first because every later number depends on them; rates, areas and the first-order equation come just before the storage elements that need them, then AC and waveforms, computation (so that later lessons can use labs), fields, devices and magnetics, and last the state-space, transfer-function and feedback tools that only the modelling and control lessons need.
 
 Stage outlines: `foundations` (en), `prerequisite-path-zh` (zh-CN).
 
@@ -147,13 +147,12 @@ Requires: `f.dc-circuits`, `f.dynamics`.
 
 Requires: `f.dynamics`, `f.electronics`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**0 of 1 lessons written** · 0 website articles · 1 planned
 
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Magnetic circuits, inductance and saturation: Compute inductance and peak flux density of a gapped core from a reluctance model.
-- Measuring voltage, current and power: Choose probe, bandwidth and reference point for a switching measurement and state its uncertainty.
+- Magnetic circuits, inductance and saturation: Compute inductance and peak flux density of a gapped core from a reluctance model and say what saturation does to an inductor.
 
 </details>
 
@@ -186,13 +185,27 @@ Requires: `f.dynamics`, `f.ac`.
 
 ## 2. Power Electronics
 
-Why this order: The switch and the passive parts come first, then the simplest converters, where steady-state balance is learned once and reused. Simulation, gate driving and magnetics follow directly, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter module ends with the dq current loop, which opens modelling and control. Loss analysis and thermal design come right after the inverter, because their lessons are worked on its switch positions, where the loss pulses with the output period. Isolated, resonant and wireless converters come after magnetics and control because they need both. Layout and EMI, device characterisation and reliability close the subject: they are learned best with a converter in mind.
+Why this order: The switching cell with ideal switches comes first, then the devices and components that make it real, then the simplest converters, where steady-state balance is used and reused. Gate driving, layout, magnetics and simulation follow, because they turn a conversion ratio into a buildable stage and need no control theory. Rectifiers and the three-phase inverter extend the same cell to AC; the inverter needs the three-phase lesson of Power Systems (`three-phase-fundamentals`), which is taken just before it. Loss analysis and thermal design come right after the inverter, because their lessons are worked on its switch positions, where the loss pulses with the output period. Modelling and control follow; the dq current loop of the inverter closes their lessons, and the website's articles on dq modelling are read after it. Measurement, bring-up and protection come next, with a first converter in hand; isolated and resonant converters need magnetics and control and come after them, and the design review of a whole converter closes the taught course. Wireless power, device characterisation and reliability are reading modules built from the articles of the AIPE website.
 
-### 2.1 Power semiconductor devices (`pe.devices`)
+### 2.1 Converter fundamentals and topologies (`pe.topologies`)
 
-Requires: `f.electronics`.
+Requires: `f.dynamics`, `f.ac`.
 
-**3 of 5 lessons written** · 0 website articles · 2 planned
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- The switching cell: buck, boost and the half-bridge: Use volt-second and charge balance on the two-switch cell to find the conversion ratio and the current of each switch position for both directions of power flow.
+- The steady-state equivalent circuit: conversion ratio with losses: Replace a converter in steady state by a DC equivalent circuit with an ideal conversion ratio and its loss elements, and read conversion ratio and efficiency off it.
+
+</details>
+
+### 2.2 Power semiconductor devices (`pe.devices`)
+
+Requires: `f.electronics`, `pe.topologies`.
+
+**3 of 6 lessons written** · 0 website articles · 3 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -204,40 +217,24 @@ Requires: `f.electronics`.
 | Conduction and switching behaviour of MOSFETs and IGBTs (`/academy/power-electronics/conduction-and-switching-behaviour/`, en) | lesson | draft | Explain the order of events in a hard-switched turn-on and turn-off from the gate charge and the load current | `reading-a-power-device-datasheet` |
 | MOSFET 与 IGBT 的导通和开关行为 (`/academy/power-electronics/conduction-and-switching-behaviour-zh/`, zh-CN) | lesson | draft | 根据栅极电荷和负载电流，解释硬开关开通和关断过程中各事件的先后顺序 | `reading-a-power-device-datasheet-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 3</summary>
 
+- Power diodes and reverse recovery: Estimate from the recovery charge the extra turn-on loss and current peak in the opposite switch, and compare a PiN diode, a Schottky diode and a body diode.
 - Inside a power MOSFET and an IGBT: Relate on-resistance, blocking voltage, capacitances and the body diode of a power MOSFET, and the tail current of an IGBT, to the structure of the device.
 - Safe operating area: Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it.
 
 </details>
 
-### 2.2 Passive and magnetic components (`pe.passives`)
+### 2.3 Passive and magnetic components (`pe.passives`)
 
 Requires: `f.dynamics`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Capacitors in power converters: Select a capacitor from ripple current, ESR, voltage derating and lifetime.
-- Inductors and transformers as components: Specify an inductor by inductance, peak and RMS current and read saturation and core-loss data.
-
-</details>
-
-### 2.3 Converter fundamentals and topologies (`pe.topologies`)
-
-Requires: `pe.devices`, `f.ac`.
-
 **0 of 1 lessons written** · 0 website articles · 1 planned
 
-| Lesson | Kind | Availability | After this you can | Needs |
-| --- | --- | --- | --- | --- |
-| Steady-state converters (`/academy/power-electronics/converters/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `components` |
 
 <details><summary>Planned, not written: 1</summary>
 
-- Switching cells, volt-second and charge balance: Derive the conversion ratio of any PWM cell from inductor volt-second and capacitor charge balance.
+- Capacitors in power converters: Select a capacitor from ripple current, ESR, voltage derating and lifetime, as an output filter and as a DC link.
 
 </details>
 
@@ -245,20 +242,15 @@ Requires: `pe.devices`, `f.ac`.
 
 Requires: `pe.topologies`.
 
-**3 of 4 lessons written** · 1 website articles · 1 planned
+**3 of 3 lessons written** · 1 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| Steady-state converters (`/academy/power-electronics/converters/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `components` |
 | Buck converter fundamentals: from switch states to ripple and conduction modes (`/academy/power-electronics/buck-converter-fundamentals/`, en) | lesson | available | Explain buck operation from the two switch states and their current paths | `dc-circuit-fundamentals`, `converters` |
 | Predict and check an ideal buck converter (`/academy/power-electronics/buck-open-lab/`, en) | lab | available | Derive volt-second balance and ripple in SI units | `converters` |
 | Buck converter: from principles to design (`/academy/power-electronics/buck-converter/`, en) | tutorial | draft | Explain buck energy transfer and continuous conduction assumptions | `converters` |
 | [Buck Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/buck-converter-from-zero-to-everything/) | article | external | Follow a buck converter from the first switching cycle through modelling, loop design and simulation to a prototype. | `buck-converter-fundamentals` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Buck converter in discontinuous conduction: Find the CCM/DCM boundary and the DCM conversion ratio and explain why the plant changes.
-
-</details>
 
 ### 2.5 Boost and buck-boost converters (`pe.boost`)
 
@@ -274,25 +266,11 @@ Requires: `pe.buck`.
 
 <details><summary>Planned, not written: 1</summary>
 
-- Boost converter switching lab: Reproduce the boost conversion ratio, ripple and CCM/DCM boundary with a Python switching simulation.
+- Boost converter fundamentals: Derive the conversion ratio, the ripples and the device stresses of the boost converter and say why its output current is pulsed.
 
 </details>
 
-### 2.6 Simulation (`pe.simulation`)
-
-Requires: `pe.topologies`, `f.computation`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Switching simulation with ngspice: Run an open-loop converter netlist, check steady state and compare it with the analytical model.
-- Averaged versus switched models: Say which question needs a switched model and which an averaged one, and cross-check the two.
-
-</details>
-
-### 2.7 Gate driving and protection (`pe.gate-driving`)
+### 2.6 Gate driving and protection (`pe.gate-driving`)
 
 Requires: `pe.devices`.
 
@@ -307,22 +285,49 @@ Requires: `pe.devices`.
 | Dead time, Miller turn-on and protection (`/academy/power-electronics/dead-time-miller-turn-on-and-protection/`, en) | lesson | draft | Set a dead time from the switching delays and state what it costs in voltage and distortion | `high-side-driving-and-isolation` |
 | 死区、米勒误导通与保护 (`/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/`, zh-CN) | lesson | draft | 根据开关延迟设定死区时间，并说明它在电压和畸变上的代价 | `high-side-driving-and-isolation-zh` |
 
-### 2.8 Magnetics design (`pe.magnetics`)
+### 2.7 EMI and PCB design (`pe.emi-pcb`)
 
-Requires: `f.magnetism`, `f.ac`.
+Requires: `pe.gate-driving`.
 
 **0 of 3 lessons written** · 0 website articles · 3 planned
 
 
 <details><summary>Planned, not written: 3</summary>
 
-- Inductor design step by step: Turn inductance, peak current and ripple into core, air gap, turns and wire, and check saturation and temperature rise.
-- Core loss and winding loss: Estimate core loss with a Steinmetz model and winding loss with skin and proximity effect.
-- Transformer design for converters: Design a high-frequency transformer from volt-seconds, window area and leakage requirements.
+- Switching loops and PCB layout: Identify the commutation loop of a converter and lay it out for minimum inductance.
+- Conducted EMI and filter design: Separate differential- and common-mode noise and size a filter for a conducted-emission limit.
+- Grounding and shielding: Trace common-mode current paths and choose grounding and shielding that keep them out of the signal circuits.
 
 </details>
 
-### 2.9 AC/DC rectifiers (`pe.rectifiers`)
+### 2.8 Magnetics design (`pe.magnetics`)
+
+Requires: `f.magnetism`, `f.ac`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- Inductor design step by step: Turn inductance, peak current and ripple into core, air gap, turns and wire, and check saturation and temperature rise.
+- Core loss and winding loss: Estimate core loss with a Steinmetz model and winding loss with skin and proximity effect.
+
+</details>
+
+### 2.9 Simulation (`pe.simulation`)
+
+Requires: `pe.topologies`, `f.computation`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Switching simulation with ngspice: Run an open-loop converter netlist, check steady state and compare it with the analytical model.
+
+</details>
+
+### 2.10 AC/DC rectifiers (`pe.rectifiers`)
 
 Requires: `pe.topologies`, `f.ac`.
 
@@ -336,11 +341,11 @@ Requires: `pe.topologies`, `f.ac`.
 
 </details>
 
-### 2.10 DC/AC inverters (`pe.inverters`)
+### 2.11 DC/AC inverters (`pe.inverters`)
 
-Requires: `pe.topologies`, `f.ac`.
+Requires: `pe.topologies`, `f.ac`, `ps.three-phase`.
 
-**5 of 9 lessons written** · 2 website articles · 4 planned
+**4 of 7 lessons written** · 0 website articles · 3 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -352,23 +357,18 @@ Requires: `pe.topologies`, `f.ac`.
 | 向同一条直流母线多要一点：三次谐波注入与空间矢量调制 (`/academy/power-electronics/third-harmonic-injection-and-svm-zh/`, zh-CN) | lesson | draft | 解释为什么同时加到三相调制波上的信号不改变任何线电压 | `sine-triangle-pwm-zh` |
 | What the switches and the DC link carry (`/academy/power-electronics/inverter-device-and-dc-link-currents/`, en) | lesson | draft | Decide from leg state and current direction whether a switch or a diode conducts | `third-harmonic-injection-and-svm` |
 | 开关和直流母线承受什么 (`/academy/power-electronics/inverter-device-and-dc-link-currents-zh/`, zh-CN) | lesson | draft | 根据桥臂状态和电流方向，判断导通的是开关还是二极管 | `third-harmonic-injection-and-svm-zh` |
-| The dq frame and the current loop (`/academy/power-electronics/dq-frame-and-current-loop/`, en) | lesson | draft | Transform three-phase quantities to dq and back, and compute power from them | `inverter-device-and-dc-link-currents` |
-| dq 坐标系与电流环 (`/academy/power-electronics/dq-frame-and-current-loop-zh/`, zh-CN) | lesson | draft | 把三相量变换到 dq 坐标系再变回来，并用 dq 量计算功率 | `inverter-device-and-dc-link-currents-zh` |
-| [Three-Phase dq Modelling: Coordinates, Power and Synchronisation](https://aipel.co.uk/resources/blog/three-phase-dq-modelling/) | article | external | Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL. | `dq-frame-and-current-loop` |
-| [The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control](https://aipel.co.uk/resources/blog/sst-dc-ac-output-stage/) | article | external | Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops. | `three-phase-dq-modelling` |
 
-<details><summary>Planned, not written: 4</summary>
+<details><summary>Planned, not written: 3</summary>
 
 - Single-phase half- and full-bridge inverter: Explain bipolar and unipolar PWM of an H-bridge and compare their output spectra.
-- Dead time and output-voltage distortion: Quantify the voltage error dead time causes and compensate it.
 - Output filters: L, LC and LCL: Size an inverter output filter from ripple and harmonic limits and damp its resonance.
 - Multilevel inverters: NPC, flying capacitor and cascaded H-bridge: Explain how more voltage levels lower device stress and harmonic content and what must be balanced.
 
 </details>
 
-### 2.11 Switching losses and efficiency (`pe.losses`)
+### 2.12 Switching losses and efficiency (`pe.losses`)
 
-Requires: `pe.devices`, `pe.topologies`.
+Requires: `pe.devices`, `pe.topologies`, `pe.gate-driving`, `pe.inverters`.
 
 **2 of 2 lessons written** · 0 website articles · 0 planned
 
@@ -379,11 +379,11 @@ Requires: `pe.devices`, `pe.topologies`.
 | Loss budget and the efficiency curve (`/academy/power-electronics/loss-breakdown-and-efficiency-curves/`, en) | lesson | draft | Build the loss budget of a converter part by part | `conduction-and-switching-loss-estimation` |
 | 损耗预算与效率曲线 (`/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/`, zh-CN) | lesson | draft | 逐项建立一台变换器的损耗预算 | `conduction-and-switching-loss-estimation-zh` |
 
-### 2.12 Thermal management (`pe.thermal`)
+### 2.13 Thermal management (`pe.thermal`)
 
 Requires: `pe.losses`.
 
-**3 of 3 lessons written** · 0 website articles · 0 planned
+**3 of 4 lessons written** · 0 website articles · 1 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -394,39 +394,74 @@ Requires: `pe.losses`.
 | Electro-thermal iteration (`/academy/power-electronics/electro-thermal-iteration/`, en) | lesson | draft | Find the operating point where loss and cooling agree, by iteration | `transient-thermal-design` |
 | 电热迭代 (`/academy/power-electronics/electro-thermal-iteration-zh/`, zh-CN) | lesson | draft | 用迭代求出损耗与散热相一致的工作点 | `transient-thermal-design-zh` |
 
-### 2.13 Converter modelling (`pe.modelling`)
+<details><summary>Planned, not written: 1</summary>
+
+- Cooling surface-mount devices through the board: Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.
+
+</details>
+
+### 2.14 Converter modelling (`pe.modelling`)
 
 Requires: `pe.topologies`, `f.signals`.
 
-**0 of 1 lessons written** · 1 website articles · 1 planned
+**0 of 2 lessons written** · 1 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Dynamics, transfer functions and control (`/academy/power-electronics/dynamics-and-control/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `converters` |
 | [Small-Signal Modelling from First Principles: A Boost Converter Walkthrough](https://aipel.co.uk/resources/blog/small-signal-modelling-boost-converter/) | article | external | Derive a boost converter's averaged equations, operating point, transfer functions and right-half-plane zero from first principles. | `boost-converter-from-zero-to-everything` |
 
-<details><summary>Planned, not written: 1</summary>
+<details><summary>Planned, not written: 2</summary>
 
 - Averaging and the small-signal model of the buck converter: Derive the control-to-output transfer function of a buck converter and validate it against a switched simulation.
+- Design-oriented analysis of transfer functions: Write a converter transfer function in factored form, sketch its Bode plot by asymptotes and say which component sets each corner frequency and each damping.
 
 </details>
 
-### 2.14 Feedback and digital control (`pe.control`)
+### 2.15 Feedback and digital control (`pe.control`)
 
 Requires: `pe.modelling`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**1 of 6 lessons written** · 2 website articles · 5 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The dq frame and the current loop (`/academy/power-electronics/dq-frame-and-current-loop/`, en) | lesson | draft | Transform three-phase quantities to dq and back, and compute power from them | `inverter-device-and-dc-link-currents` |
+| dq 坐标系与电流环 (`/academy/power-electronics/dq-frame-and-current-loop-zh/`, zh-CN) | lesson | draft | 把三相量变换到 dq 坐标系再变回来，并用 dq 量计算功率 | `inverter-device-and-dc-link-currents-zh` |
+| [Three-Phase dq Modelling: Coordinates, Power and Synchronisation](https://aipel.co.uk/resources/blog/three-phase-dq-modelling/) | article | external | Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL. | `dq-frame-and-current-loop` |
+| [The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control](https://aipel.co.uk/resources/blog/sst-dc-ac-output-stage/) | article | external | Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops. | `three-phase-dq-modelling` |
 
-<details><summary>Planned, not written: 3</summary>
+<details><summary>Planned, not written: 5</summary>
 
 - Voltage-mode control and compensator design: Design a type-2 or type-3 compensator for a wanted crossover frequency and phase margin.
-- Current-mode control: Explain peak and average current-mode control, slope compensation and the resulting plant.
+- Current-mode control: Explain peak and average current-mode control, slope compensation and the plant the voltage loop then sees.
+- Input filter design and its interaction with the control loop: Say why a regulated converter looks like a negative resistance at its input, and design and damp an input filter that leaves the loop gain unchanged.
+- Cascaded loops, limits and anti-windup: Design an outer voltage loop around an inner current loop and handle limits and integrator wind-up.
 - Digital control: sampling, delay and discrete compensators: Account for sampling and computation delay in the loop and implement a discrete PI or 2P2Z compensator.
 
 </details>
 
-### 2.15 Isolated converters (`pe.isolated`)
+### 2.16 Practical design (`pe.practical`)
+
+Requires: `pe.devices`, `pe.topologies`.
+
+**0 of 5 lessons written** · 0 website articles · 5 planned
+
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
+
+<details><summary>Planned, not written: 5</summary>
+
+- From schematic to prototype: a bring-up plan: Plan the staged power-up of a converter prototype with defined observations and stop conditions.
+- Probing switching waveforms: Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.
+- Measuring efficiency and loss: Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.
+- Pre-charge and converter protection: Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.
+- Insulation, creepage and clearance: Find creepage and clearance distances from working voltage and pollution degree and place them on a board.
+
+</details>
+
+### 2.17 Isolated converters (`pe.isolated`)
 
 Requires: `pe.topologies`, `pe.magnetics`.
 
@@ -443,11 +478,11 @@ Requires: `pe.topologies`, `pe.magnetics`.
 
 <details><summary>Planned, not written: 1</summary>
 
-- Dual-active-bridge analysis lab: Compute the operating point and current stresses of a DAB with AIPE Electrical Design and cross-check them against an ngspice run.
+- The transformer in a converter: model and design: Model a transformer by its turns ratio, magnetising and leakage inductance, and design a high-frequency transformer from volt-seconds, window area and leakage requirements.
 
 </details>
 
-### 2.16 Resonant and soft-switched converters (`pe.resonant`)
+### 2.18 Resonant and soft-switched converters (`pe.resonant`)
 
 Requires: `pe.isolated`, `f.signals`.
 
@@ -463,80 +498,7 @@ Requires: `pe.isolated`, `f.signals`.
 
 </details>
 
-### 2.17 Wireless power transfer (`pe.wireless-power`)
-
-Requires: `pe.resonant`, `pe.magnetics`.
-
-**0 of 0 lessons written** · 3 website articles · 0 planned
-
-| Lesson | Kind | Availability | After this you can | Needs |
-| --- | --- | --- | --- | --- |
-| [Wireless Charging for Phones: Coupling, Compensation and the kQ Limit](https://aipel.co.uk/resources/blog/wireless-charging-phones-inductive-basics/) | article | external | Relate coupling coefficient, series compensation and the kQ product to the efficiency of an inductive charger. | `llc-resonant-converter` |
-| [Wireless Charging for Electric Vehicles: Kilowatts Across a 150 mm Gap](https://aipel.co.uk/resources/blog/wireless-charging-electric-vehicles/) | article | external | Explain what changes at kilowatts across a 150 mm gap: 85 kHz operation, double-sided LCC compensation, misalignment and field limits. | `wireless-charging-phones-inductive-basics` |
-| [Underwater Wireless Power Transfer: Charging Through a Conducting Medium](https://aipel.co.uk/resources/blog/underwater-wireless-power-transfer/) | article | external | Explain how seawater loss sets the frequency ceiling of a subsea inductive link and what the mechanics constrain. | `wireless-charging-phones-inductive-basics` |
-
-### 2.18 Practical design (`pe.practical`)
-
-Requires: `pe.devices`, `pe.topologies`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-| Lesson | Kind | Availability | After this you can | Needs |
-| --- | --- | --- | --- | --- |
-| Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- From schematic to prototype: a bring-up plan: Plan the staged power-up of a converter prototype with defined observations and stop conditions.
-
-</details>
-
-### 2.19 EMI and PCB design (`pe.emi-pcb`)
-
-Requires: `pe.practical`.
-
-**0 of 3 lessons written** · 0 website articles · 3 planned
-
-
-<details><summary>Planned, not written: 3</summary>
-
-- Switching loops and PCB layout: Identify the commutation loop of a converter and lay it out for minimum inductance.
-- Conducted EMI and input-filter design: Separate differential- and common-mode noise and size a filter that does not destabilise the converter.
-- Grounding, shielding and measurement practice: Explain common-mode current paths and measure switching waveforms without creating them.
-
-</details>
-
-### 2.20 Device characterisation (`pe.device-characterisation`)
-
-Requires: `pe.devices`, `pe.losses`.
-
-**0 of 0 lessons written** · 7 website articles · 0 planned
-
-| Lesson | Kind | Availability | After this you can | Needs |
-| --- | --- | --- | --- | --- |
-| [Power Semiconductor Characterisation: Electrical, Thermal and Reliability Testing](https://aipel.co.uk/resources/blog/power-semiconductor-characterisation-guide/) | article | external | Map the electrical, thermal and reliability measurements of a power device and tell characterisation from qualification and life prediction. | `components` |
-| [Static Electrical Characterisation: From Terminal Measurements to a Device Model](https://aipel.co.uk/resources/blog/static-electrical-characterisation/) | article | external | Measure on-resistance, output and transfer curves, threshold, leakage and blocking with controlled temperature and an uncertainty budget. | `power-semiconductor-characterisation-guide` |
-| [Gate Charge, Nonlinear Capacitance and Dynamic On-Resistance](https://aipel.co.uk/resources/blog/gate-charge-capacitance-dynamic-resistance/) | article | external | Distinguish small-signal capacitance from switching charge and measure gate charge and dynamic on-resistance. | `static-electrical-characterisation` |
-| [Double-Pulse Testing: Switching Physics, Measurement and Loss Extraction](https://aipel.co.uk/resources/blog/double-pulse-testing/) | article | external | Design a double-pulse test and extract switching energy and reverse recovery without probe artefacts. | `gate-charge-capacitance-dynamic-resistance` |
-| [Measuring Junction Temperature: Calibration, TSEPs and Measurement Delay](https://aipel.co.uk/resources/blog/junction-temperature-measurement/) | article | external | Calibrate a temperature-sensitive electrical parameter and state what a junction-temperature reading represents. | `static-electrical-characterisation` |
-| [Thermal Resistance Measurements: Define the Heat Path Before Dividing Temperature by Power](https://aipel.co.uk/resources/blog/steady-state-thermal-resistance/) | article | external | Measure junction-to-case and junction-to-ambient thermal resistance with defined heat path and uncertainty. | `junction-temperature-measurement` |
-| [Transient Thermal Impedance: From Heating Curves to Validated RC Models](https://aipel.co.uk/resources/blog/transient-thermal-impedance/) | article | external | Obtain a thermal impedance curve from heating or cooling and fit a Foster or Cauer model within its limits. | `steady-state-thermal-resistance` |
-
-### 2.21 Reliability and lifetime (`pe.reliability`)
-
-Requires: `pe.device-characterisation`, `pe.thermal`.
-
-**0 of 0 lessons written** · 5 website articles · 0 planned
-
-| Lesson | Kind | Availability | After this you can | Needs |
-| --- | --- | --- | --- | --- |
-| [Power Semiconductor Robustness: SOA, Avalanche and Short-Circuit Testing](https://aipel.co.uk/resources/blog/semiconductor-robustness-testing/) | article | external | Read safe operating area as a conditional boundary and account for the energy of avalanche and short-circuit events. | `double-pulse-testing` |
-| [Bias and Humidity Reliability Tests: HTRB, HTGB and Moisture Stress](https://aipel.co.uk/resources/blog/bias-humidity-reliability-testing/) | article | external | Choose HTRB, HTGB or humidity stress from the failure mechanism and separate damage from recoverable drift. | `static-electrical-characterisation` |
-| [Power Cycling Reliability: Controlled Self-Heating and Degradation Evidence](https://aipel.co.uk/resources/blog/power-cycling-reliability/) | article | external | Design a power-cycling test, track the real junction stress and identify package degradation. | `transient-thermal-impedance` |
-| [Temperature Cycling Reliability: Package Strain, Dwell and Failure Analysis](https://aipel.co.uk/resources/blog/temperature-cycling-reliability/) | article | external | Distinguish passive temperature cycling from power cycling and connect package strain to a stress programme. | `power-cycling-reliability` |
-| [From Mission Profile to Lifetime: Damage Models, Weibull Statistics and Uncertainty](https://aipel.co.uk/resources/blog/mission-profile-lifetime-estimation/) | article | external | Go from a mission profile through loss and thermal models to a lifetime estimate with Weibull statistics and stated uncertainty. | `power-cycling-reliability` |
-
-### 2.22 Systems and applications (`pe.applications`)
+### 2.19 Systems and applications (`pe.applications`)
 
 Requires: `pe.control`, `pe.practical`.
 
@@ -552,9 +514,53 @@ Requires: `pe.control`, `pe.practical`.
 
 </details>
 
+### 2.20 Wireless power transfer (`pe.wireless-power`)
+
+Requires: `pe.resonant`, `pe.magnetics`.
+
+**0 of 0 lessons written** · 3 website articles · 0 planned
+
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| [Wireless Charging for Phones: Coupling, Compensation and the kQ Limit](https://aipel.co.uk/resources/blog/wireless-charging-phones-inductive-basics/) | article | external | Relate coupling coefficient, series compensation and the kQ product to the efficiency of an inductive charger. | `llc-resonant-converter` |
+| [Wireless Charging for Electric Vehicles: Kilowatts Across a 150 mm Gap](https://aipel.co.uk/resources/blog/wireless-charging-electric-vehicles/) | article | external | Explain what changes at kilowatts across a 150 mm gap: 85 kHz operation, double-sided LCC compensation, misalignment and field limits. | `wireless-charging-phones-inductive-basics` |
+| [Underwater Wireless Power Transfer: Charging Through a Conducting Medium](https://aipel.co.uk/resources/blog/underwater-wireless-power-transfer/) | article | external | Explain how seawater loss sets the frequency ceiling of a subsea inductive link and what the mechanics constrain. | `wireless-charging-phones-inductive-basics` |
+
+### 2.21 Device characterisation (`pe.device-characterisation`)
+
+Requires: `pe.devices`, `pe.losses`.
+
+**0 of 0 lessons written** · 7 website articles · 0 planned
+
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| [Power Semiconductor Characterisation: Electrical, Thermal and Reliability Testing](https://aipel.co.uk/resources/blog/power-semiconductor-characterisation-guide/) | article | external | Map the electrical, thermal and reliability measurements of a power device and tell characterisation from qualification and life prediction. | `components` |
+| [Static Electrical Characterisation: From Terminal Measurements to a Device Model](https://aipel.co.uk/resources/blog/static-electrical-characterisation/) | article | external | Measure on-resistance, output and transfer curves, threshold, leakage and blocking with controlled temperature and an uncertainty budget. | `power-semiconductor-characterisation-guide` |
+| [Gate Charge, Nonlinear Capacitance and Dynamic On-Resistance](https://aipel.co.uk/resources/blog/gate-charge-capacitance-dynamic-resistance/) | article | external | Distinguish small-signal capacitance from switching charge and measure gate charge and dynamic on-resistance. | `static-electrical-characterisation` |
+| [Double-Pulse Testing: Switching Physics, Measurement and Loss Extraction](https://aipel.co.uk/resources/blog/double-pulse-testing/) | article | external | Design a double-pulse test and extract switching energy and reverse recovery without probe artefacts. | `gate-charge-capacitance-dynamic-resistance` |
+| [Measuring Junction Temperature: Calibration, TSEPs and Measurement Delay](https://aipel.co.uk/resources/blog/junction-temperature-measurement/) | article | external | Calibrate a temperature-sensitive electrical parameter and state what a junction-temperature reading represents. | `static-electrical-characterisation` |
+| [Thermal Resistance Measurements: Define the Heat Path Before Dividing Temperature by Power](https://aipel.co.uk/resources/blog/steady-state-thermal-resistance/) | article | external | Measure junction-to-case and junction-to-ambient thermal resistance with defined heat path and uncertainty. | `junction-temperature-measurement` |
+| [Transient Thermal Impedance: From Heating Curves to Validated RC Models](https://aipel.co.uk/resources/blog/transient-thermal-impedance/) | article | external | Obtain a thermal impedance curve from heating or cooling and fit a Foster or Cauer model within its limits. | `steady-state-thermal-resistance` |
+
+### 2.22 Reliability and lifetime (`pe.reliability`)
+
+Requires: `pe.device-characterisation`, `pe.thermal`.
+
+**0 of 0 lessons written** · 5 website articles · 0 planned
+
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| [Power Semiconductor Robustness: SOA, Avalanche and Short-Circuit Testing](https://aipel.co.uk/resources/blog/semiconductor-robustness-testing/) | article | external | Read safe operating area as a conditional boundary and account for the energy of avalanche and short-circuit events. | `double-pulse-testing` |
+| [Bias and Humidity Reliability Tests: HTRB, HTGB and Moisture Stress](https://aipel.co.uk/resources/blog/bias-humidity-reliability-testing/) | article | external | Choose HTRB, HTGB or humidity stress from the failure mechanism and separate damage from recoverable drift. | `static-electrical-characterisation` |
+| [Power Cycling Reliability: Controlled Self-Heating and Degradation Evidence](https://aipel.co.uk/resources/blog/power-cycling-reliability/) | article | external | Design a power-cycling test, track the real junction stress and identify package degradation. | `transient-thermal-impedance` |
+| [Temperature Cycling Reliability: Package Strain, Dwell and Failure Analysis](https://aipel.co.uk/resources/blog/temperature-cycling-reliability/) | article | external | Distinguish passive temperature cycling from power cycling and connect package strain to a stress programme. | `power-cycling-reliability` |
+| [From Mission Profile to Lifetime: Damage Models, Weibull Statistics and Uncertainty](https://aipel.co.uk/resources/blog/mission-profile-lifetime-estimation/) | article | external | Go from a mission profile through loss and thermal models to a lifetime estimate with Weibull statistics and stated uncertainty. | `power-cycling-reliability` |
+
 ## 3. Power Systems
 
 Why this order: Three-phase quantities and per-unit first, because every later calculation is written in them; then the components (lines, transformers, machines) that fill the network model; power flow before faults, since fault analysis reuses the network matrices; protection, stability and frequency control next; converter-connected and converter-dominated grids last, where power electronics and power systems meet.
+
+**Partly deferred.** 12 of the 15 modules of this subject hold no lesson for now; the lessons thought of for them are listed in `docs/roadmap.md`. They are: Per-unit system (`ps.per-unit`), Power system components, transmission and distribution (`ps.components`), Transformers in power networks (`ps.transformers`), Machines in power systems (`ps.machines`), Power flow (`ps.power-flow`), Fault analysis and symmetrical components (`ps.faults`), Protection and relaying (`ps.protection`), Power system stability and dynamics (`ps.stability`), Grid operation and control (`ps.grid-control`), Converter-dominated power systems (`ps.converter-dominated`), AC and DC power networks (`ps.dc-grids`), Microgrids (`ps.microgrids`).
 
 ### 3.1 Three-phase systems (`ps.three-phase`)
 
@@ -565,129 +571,6 @@ Requires: `f.ac`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Three-phase system fundamentals: balanced operation, power and the per-unit system (`/academy/power-systems/three-phase-fundamentals/`, en) | lesson | available | Explain why balanced three-phase systems deliver constant power and relate phase and line quantities | `dc-circuit-fundamentals` |
-
-### 3.2 Per-unit system (`ps.per-unit`)
-
-Requires: `ps.three-phase`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- The per-unit system: Convert a network with several voltage levels to per-unit on a common base and back.
-
-</details>
-
-### 3.3 Power system components, transmission and distribution (`ps.components`)
-
-Requires: `ps.three-phase`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Transmission lines and cables: Compute series impedance and shunt admittance of a line and choose the short, medium or long line model.
-- Loads and generators as network elements: Represent loads and generators as PQ, PV and slack buses.
-
-</details>
-
-### 3.4 Transformers in power networks (`ps.transformers`)
-
-Requires: `ps.three-phase`, `f.magnetism`, `md.transformers`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Three-phase transformer connections and vector groups: Predict phase shift and zero-sequence behaviour from a transformer's vector group.
-
-</details>
-
-### 3.5 Machines in power systems (`ps.machines`)
-
-Requires: `ps.transformers`, `f.magnetism`, `md.synchronous-machines`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- The synchronous generator in the network: Use the round-rotor model to find the power angle, excitation and reactive capability of a generator.
-
-</details>
-
-### 3.6 Power flow (`ps.power-flow`)
-
-Requires: `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra`.
-
-**0 of 3 lessons written** · 0 website articles · 3 planned
-
-
-<details><summary>Planned, not written: 3</summary>
-
-- The power-flow problem and the bus admittance matrix: Build Ybus for a small network and write the power-flow equations.
-- Newton-Raphson power flow: Solve a three-bus power flow in Python and interpret voltages, flows and losses.
-- DC power flow and sensitivities: Approximate active power flows linearly and state when the approximation fails.
-
-</details>
-
-### 3.7 Fault analysis and symmetrical components (`ps.faults`)
-
-Requires: `ps.power-flow`.
-
-**0 of 3 lessons written** · 0 website articles · 3 planned
-
-
-<details><summary>Planned, not written: 3</summary>
-
-- Symmetrical faults and short-circuit level: Compute three-phase fault current and short-circuit ratio at a bus from a Thevenin equivalent.
-- Symmetrical components: Decompose an unbalanced set into positive, negative and zero sequence and build the sequence networks.
-- Unbalanced faults: Compute line-to-ground, line-to-line and double-line-to-ground fault currents from connected sequence networks.
-
-</details>
-
-### 3.8 Protection and relaying (`ps.protection`)
-
-Requires: `ps.faults`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Overcurrent protection and coordination: Grade inverse-time overcurrent relays on a radial feeder.
-
-</details>
-
-### 3.9 Power system stability and dynamics (`ps.stability`)
-
-Requires: `ps.power-flow`, `pe.modelling`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- The swing equation and the equal-area criterion: Find the critical clearing angle of a single machine against an infinite bus.
-- Voltage stability and small-signal stability: Read a PV curve and the eigenvalues of a linearised system.
-
-</details>
-
-### 3.10 Grid operation and control (`ps.grid-control`)
-
-Requires: `ps.stability`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Frequency control and droop: Explain primary, secondary and tertiary frequency control and compute load sharing from droop settings.
-
-</details>
 
 ### 3.11 Grid-connected converters (`ps.grid-converters`)
 
@@ -708,45 +591,6 @@ Requires: `pe.control`, `ps.three-phase`.
 
 </details>
 
-### 3.12 Converter-dominated power systems (`ps.converter-dominated`)
-
-Requires: `ps.grid-converters`, `ps.stability`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Low-inertia power systems: Explain how replacing synchronous machines with converters changes frequency dynamics and fault currents.
-
-</details>
-
-### 3.13 AC and DC power networks (`ps.dc-grids`)
-
-Requires: `ps.grid-converters`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- HVDC and DC distribution: Compare LCC and VSC HVDC and explain voltage control in a DC network.
-
-</details>
-
-### 3.14 Microgrids (`ps.microgrids`)
-
-Requires: `ps.grid-converters`, `ps.power-flow`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Microgrid structure and droop control: Describe AC, DC and hybrid microgrids and share load between converters by droop.
-
-</details>
-
 ### 3.15 Solid-state transformers (`ps.sst`)
 
 Requires: `pe.isolated`, `ps.grid-converters`.
@@ -761,307 +605,22 @@ Requires: `pe.isolated`, `ps.grid-converters`.
 
 ## 4. Electric Machines and Drives
 
-Why this order: Torque and back-EMF from one conductor loop first; the transformer next, because the induction machine is explained as a rotating transformer; then the rotating field. The DC machine comes before AC machines and brings the first complete drive (cascaded current and speed loops) with the simplest plant. Induction machine and volts-per-hertz control follow, then synchronous and permanent-magnet machines, the dq machine model and field-oriented control, which reuses the dq current loop of the inverter module.
+Why this order: Torque and back-EMF from one conductor loop first; the transformer next, because the induction machine is explained as a rotating transformer; then the rotating field. The DC machine comes before AC machines and brings the first complete drive (cascaded current and speed loops) with the simplest plant. Induction machine and volts-per-hertz control follow, then synchronous and permanent-magnet machines, the dq machine model and field-oriented control, which reuses the dq current loop taught with the control of the inverter.
 
-### 4.1 Electromechanical energy conversion (`md.electromechanics`)
-
-Requires: `f.magnetism`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Force, torque and back-EMF: Derive torque and induced voltage of a simple machine from flux linkage and show that electrical and mechanical power balance.
-- Losses, efficiency and ratings of machines: Separate copper, iron and mechanical losses and read a machine nameplate.
-
-</details>
-
-### 4.2 Transformer principles (`md.transformers`)
-
-Requires: `f.magnetism`, `f.ac`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- The ideal and the real transformer: Build the transformer equivalent circuit with magnetising and leakage inductance and refer quantities between windings.
-- Transformer tests, losses and regulation: Obtain equivalent-circuit parameters from open- and short-circuit tests and compute efficiency and voltage regulation.
-
-</details>
-
-### 4.3 Windings and rotating fields (`md.rotating-fields`)
-
-Requires: `md.electromechanics`, `ps.three-phase`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Windings, MMF and the rotating field: Show that three windings 120 degrees apart carrying balanced currents produce a field rotating at synchronous speed.
-
-</details>
-
-### 4.4 DC machines (`md.dc-machines`)
-
-Requires: `md.electromechanics`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- DC machine: model and torque-speed curve: Use the armature circuit and the machine constant to predict speed, torque and current at a load.
-- DC machine simulation lab: Simulate start-up and load steps of a separately excited DC machine in Python.
-
-</details>
-
-### 4.5 Drive systems (`md.drive-systems`)
-
-Requires: `md.dc-machines`, `pe.buck`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Mechanical load, inertia and four-quadrant operation: Write the equation of motion of a drive and identify motoring and braking quadrants.
-- The DC drive with cascaded current and speed control: Design the inner current loop and the outer speed loop of a chopper-fed DC drive.
-
-</details>
-
-### 4.6 Induction machines (`md.induction-machines`)
-
-Requires: `md.rotating-fields`, `md.transformers`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Induction machine: slip and the equivalent circuit: Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.
-- Torque-speed curve, starting and parameter tests: Sketch the torque-speed curve from machine parameters and obtain them from no-load and locked-rotor tests.
-
-</details>
-
-### 4.7 Scalar control of induction machines (`md.scalar-control`)
-
-Requires: `md.induction-machines`, `pe.inverters`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Volts-per-hertz control: Explain why voltage is scaled with frequency and what limits open-loop scalar control.
-
-</details>
-
-### 4.8 Synchronous machines (`md.synchronous-machines`)
-
-Requires: `md.rotating-fields`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Synchronous machine: phasor diagram and power angle: Draw the phasor diagram of a round-rotor machine and relate power to the load angle.
-
-</details>
-
-### 4.9 Permanent-magnet synchronous machines (`md.pmsm`)
-
-Requires: `md.synchronous-machines`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- PMSM: construction, flux linkage and back-EMF: Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant.
-- PMSM operating limits and field weakening: Draw the current and voltage limits in the dq plane and find the base speed.
-
-</details>
-
-### 4.10 dq models of AC machines (`md.machine-dq-models`)
-
-Requires: `md.pmsm`, `md.induction-machines`, `pe.inverters`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Space vectors and the dq equations of AC machines: Write the dq voltage and torque equations of a PMSM and an induction machine with a stated transform convention.
-
-</details>
-
-### 4.11 Field-oriented control (`md.foc`)
-
-Requires: `md.machine-dq-models`, `pe.control`.
-
-**0 of 3 lessons written** · 0 website articles · 3 planned
-
-
-<details><summary>Planned, not written: 3</summary>
-
-- Field-oriented control of a PMSM: Design decoupled dq current loops and a speed loop for a PMSM and simulate a speed reversal.
-- Field-oriented control of induction machines: Explain rotor-flux orientation, slip estimation and the difference between direct and indirect FOC.
-- MTPA, field weakening and position estimation: Choose dq current references for maximum torque per ampere and above base speed, and outline back-EMF position estimation.
-
-</details>
+**Deferred.** No module of this subject holds a lesson for now; the lessons thought of for it are listed in `docs/roadmap.md`. Its modules: Electromechanical energy conversion (`md.electromechanics`), Transformer principles (`md.transformers`), Windings and rotating fields (`md.rotating-fields`), DC machines (`md.dc-machines`), Drive systems (`md.drive-systems`), Induction machines (`md.induction-machines`), Scalar control of induction machines (`md.scalar-control`), Synchronous machines (`md.synchronous-machines`), Permanent-magnet synchronous machines (`md.pmsm`), dq models of AC machines (`md.machine-dq-models`), Field-oriented control (`md.foc`).
 
 ## 5. Renewable Energy
 
 Why this order: Energy and conversion basics, then photovoltaics from cell to maximum power point, storage and wind as the other sources, and only then the system questions that need all of them: PV plants, grid integration, hybrid systems, energy management and system design.
 
-### 5.1 Energy conversion fundamentals (`re.conversion`)
-
-Requires: `f.quantities`, `f.calculus`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Energy, power and conversion efficiency: Compare energy sources by power density, capacity factor and conversion efficiency.
-
-</details>
+**Partly deferred.** 10 of the 11 modules of this subject hold no lesson for now; the lessons thought of for them are listed in `docs/roadmap.md`. They are: Energy conversion fundamentals (`re.conversion`), Maximum power point tracking (`re.mppt`), Energy storage (`re.storage`), Battery technologies and management (`re.batteries`), Wind energy (`re.wind`), PV systems, inverters and grid interfaces (`re.pv-systems`), Grid integration and stability (`re.integration`), Microgrids and hybrid energy systems (`re.hybrid-systems`), Energy management (`re.energy-management`), Renewable energy system design (`re.system-design`).
 
 ### 5.2 Solar PV fundamentals (`re.pv`)
 
 Requires: `f.electronics`, `f.dc-circuits`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Solar PV fundamentals: from photons to the maximum power point (`/academy/renewable-energy/solar-pv-fundamentals/`, en) | lesson | available | Explain photovoltaic energy conversion and the current-source-plus-diode picture of a solar cell | `dc-circuit-fundamentals`, `buck-converter-fundamentals` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- PV modules, strings and partial shading: Predict the I-V curve of a shaded string with bypass diodes.
-
-</details>
-
-### 5.3 Maximum power point tracking (`re.mppt`)
-
-Requires: `re.pv`, `pe.buck`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Maximum power point tracking: Implement perturb-and-observe and incremental-conductance tracking on a converter-fed PV model.
-
-</details>
-
-### 5.4 Energy storage (`re.storage`)
-
-Requires: `pe.topologies`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Storage technologies and sizing: Size storage by energy, power and cycle count for a given duty.
-
-</details>
-
-### 5.5 Battery technologies and management (`re.batteries`)
-
-Requires: `re.storage`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Battery models and state of charge: Fit an equivalent-circuit battery model and estimate state of charge.
-- Battery management and charging: Explain cell balancing, protection limits and constant-current constant-voltage charging.
-
-</details>
-
-### 5.6 Wind energy (`re.wind`)
-
-Requires: `f.magnetism`, `ps.grid-converters`.
-
-**0 of 2 lessons written** · 0 website articles · 2 planned
-
-
-<details><summary>Planned, not written: 2</summary>
-
-- Wind turbine power curve and control regions: Compute captured power from wind speed and power coefficient and explain pitch and speed control regions.
-- Wind generator and converter concepts: Compare doubly-fed and full-converter wind turbines.
-
-</details>
-
-### 5.7 PV systems, inverters and grid interfaces (`re.pv-systems`)
-
-Requires: `re.pv`, `pe.inverters`, `ps.grid-converters`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- PV inverter architectures: Compare string, central and module-level conversion and state what the grid-side inverter controls.
-
-</details>
-
-### 5.8 Grid integration and stability (`re.integration`)
-
-Requires: `ps.grid-converters`, `ps.stability`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Hosting capacity and voltage rise: Estimate the voltage rise a PV plant causes on a feeder and how reactive power limits it.
-
-</details>
-
-### 5.9 Microgrids and hybrid energy systems (`re.hybrid-systems`)
-
-Requires: `re.integration`, `ps.microgrids`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- A PV-storage hybrid system: Simulate the power balance of a PV-battery system over a day.
-
-</details>
-
-### 5.10 Energy management (`re.energy-management`)
-
-Requires: `re.hybrid-systems`, `f.computation`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- Rule-based and optimal dispatch: Schedule storage against a tariff with a rule and with a small optimisation.
-
-</details>
-
-### 5.11 Renewable energy system design (`re.system-design`)
-
-Requires: `re.pv-systems`, `re.storage`, `re.integration`.
-
-**0 of 1 lessons written** · 0 website articles · 1 planned
-
-
-<details><summary>Planned, not written: 1</summary>
-
-- A renewable system design study: Size PV, storage and converter ratings for a site from load and resource data.
-
-</details>

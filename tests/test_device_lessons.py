@@ -34,6 +34,17 @@ LESSONS = tuple(FOLDERS)
 MODULES = {"devices-and-components": "pe.devices", "practical-design": "pe.gate-driving"}
 M = dev.MOSFET
 
+# What a lesson states and does not compute: angles, harmonic orders, round figures, device classes and the assumed
+# parameters it names. Everything else a lesson teaches with must be a value of quoted_numbers().
+GIVEN = dict(zip(LESSONS, (
+    ["1.0", "30", "80", "650"],
+    ["25", "1.3", "100", "12", "18"],
+    ["18", "12", "10"],
+    ["10", "90", "20", "22", "12"],
+    ["100", "10", "90", "50", "0.5"],
+    ["25"],
+)))
+
 
 def text(slug: str, language: str = "en") -> str:
     name = f"{slug}{'.zh-CN' if language == 'zh-CN' else ''}.md"
@@ -45,7 +56,8 @@ def v(quantity: dict) -> float:
 
 
 def quoted_numbers() -> dict[str, list[str]]:
-    """For each lesson: the strings its text must contain, formatted from what the labs compute now."""
+    """For each lesson: what its labs compute now, formatted as the lessons print it. A lesson quotes some of these
+    and its lab prints them all; no other computed number may appear in the lesson."""
     quadrants = quadrants_lab.analyse()
     cold, hot, position = quadrants["on_state"]["cold_25C"], quadrants["on_state"]["hot"], quadrants["inverter_position"]
     peak = dev.simulate("off").metrics["v_ds_peak"]
@@ -156,16 +168,24 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(1e9 * v(short["soft_turn_off"]["time_until_channel_is_off"]), 0, "ns"), f(1e6 * v(short["time_from_fault_to_off"]), 2, "μs"),
         f(100 * v(short["share_of_withstand_time"]), 0, "%"),
     ]
-    return dict(zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5, lesson_6)))
+    lesson_1 += [
+        f(v(cold["mosfet_drop"]), 1, "V"), f(dev.I_LOAD * v(cold["mosfet_drop"]), 0, "W"), f(dev.V_DC * dev.I_LOAD / 1000.0, 0, "kW"),
+        f(M.v_rated, 0, "V"),
+    ]
+    lesson_2.append(f(M.r_on(dev.T_HOT) / M.r_on(25.0), 1))
+    lesson_4.append(f(0.8 * M.v_rated, 0, "V"))
+    lesson_6.append(f(0.8 * M.v_rated, 0, "V"))
+    # The switch position every lesson of the two modules works on, and the representative device at both temperatures.
+    design = [
+        f(dev.INVERTER.power / 1000.0, 0, "kW"), f(dev.V_DC, 0, "V"), f(dev.I_LOAD, 2, "A"), f(dev.I_LOAD, 1, "A"),
+        f(dev.F_SW / 1000.0, 2, "kHz"), f(dev.T_HOT, 0, "°C"), f(1000 * M.r_on(25.0), 0, "mΩ"), f(1000 * M.r_on(dev.T_HOT), 0, "mΩ"),
+    ]
+    return {slug: numbers + design for slug, numbers in zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5, lesson_6))}
 
 
 class WorkedExampleNumbers(unittest.TestCase):
-    def test_every_quoted_number_is_what_the_lab_computes(self):
-        for slug, strings in quoted_numbers().items():
-            for language in ("en", "zh-CN"):
-                body = text(slug, language)
-                for string in strings:
-                    self.assertIn(string, body, f"{slug} ({language}) does not quote the lab value {string!r}")
+    def test_every_number_taught_is_what_the_lab_computes(self):
+        checks.numbers_come_from_the_lab(self, text, quoted_numbers(), GIVEN)
 
     def test_statements_about_the_numbers_hold(self):
         # Lesson 1: on at 22.7 A and 0.9 V is 21 W; full current at full voltage is 18 kW.

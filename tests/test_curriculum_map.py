@@ -1,6 +1,7 @@
 """Curriculum map tests: every module and lesson placed once, order respects prerequisites, planned is never available."""
 import importlib.util
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -77,20 +78,129 @@ class CurriculumMapTests(unittest.TestCase):
                 self.assertIn(lesson["slug"], repository)
 
     def test_named_gaps_are_planned_or_taught(self):
+        # The power-electronics course is the one being completed; grid-connected converters follow it directly.
+        # The other subjects are deferred: their lessons are listed in docs/roadmap.md, not in the map.
         wanted = {
-            "power-electronics": ["pe.devices", "pe.gate-driving", "pe.magnetics", "pe.thermal", "pe.inverters", "pe.control", "pe.emi-pcb"],
-            "power-systems": ["ps.per-unit", "ps.power-flow", "ps.faults", "ps.grid-converters"],
-            "machines-and-drives": ["md.transformers", "md.dc-machines", "md.induction-machines", "md.pmsm", "md.foc"],
+            "power-electronics": ["pe.topologies", "pe.devices", "pe.passives", "pe.boost", "pe.gate-driving", "pe.magnetics", "pe.thermal",
+                                  "pe.inverters", "pe.modelling", "pe.control", "pe.emi-pcb", "pe.practical"],
+            "foundations": ["f.dynamics", "f.ac", "f.signals", "f.magnetism"],
+            "power-systems": ["ps.grid-converters"],
         }
         by_module = {module["id"]: module for subject in self.payload()["subjects"] for module in subject["modules"]}
         for modules in wanted.values():
             for module_id in modules:
                 self.assertTrue(by_module[module_id]["lessons"], module_id)
 
-    def test_every_module_has_at_least_one_lesson_placed(self):
-        for subject in self.payload()["subjects"]:
-            for module in subject["modules"]:
-                self.assertTrue(module["lessons"], module["id"])
+    def test_every_power_electronics_module_has_at_least_one_lesson_placed(self):
+        subject = next(s for s in self.payload()["subjects"] if s["domain"] == "power-electronics")
+        for module in subject["modules"]:
+            self.assertTrue(module["lessons"], module["id"])
+
+    def test_planned_lessons_belong_to_the_course_being_completed(self):
+        data = json.loads((ROOT / "curriculum/map.json").read_text(encoding="utf-8"))
+        modules = {m["id"]: m for m in curriculum_map.catalogue.load_taxonomy(ROOT)["modules"]}
+        for entry in data["entries"]:
+            if entry["kind"] == "planned":
+                domain = modules[entry["module"]]["domain"]
+                self.assertTrue(domain in ("power-electronics", "foundations") or entry["module"] == "ps.grid-converters", entry["slug"])
+
+    def test_lessons_taken_out_of_the_map_are_kept_in_the_roadmap(self):
+        roadmap = (ROOT / "docs/roadmap.md").read_text(encoding="utf-8")
+        placed = {e["slug"] for e in json.loads((ROOT / "curriculum/map.json").read_text(encoding="utf-8"))["entries"]}
+        written = {row["slug"] for row in json.loads((ROOT / "curriculum/catalogue.json").read_text(encoding="utf-8"))}
+        modules = {m["id"] for m in curriculum_map.catalogue.load_taxonomy(ROOT)["modules"]}
+        rows = re.findall(r"^\| [^|]*\(`([a-z0-9-]+)`\) \| `([a-z.-]+)` \|", roadmap, flags=re.M)
+        listed = [slug for slug, _ in rows]
+        self.assertGreaterEqual(len(listed), 50)
+        self.assertEqual(len(listed), len(set(listed)), "a lesson is listed once")
+        self.assertFalse(set(listed) & (placed | written), "a lesson cannot be in the roadmap and in the map or the catalogue at once")
+        self.assertLessEqual({module for _, module in rows}, modules)
+        for slug in ("per-unit-system", "newton-raphson-power-flow", "dc-machine-model-and-torque-speed-curve", "maximum-power-point-tracking"):
+            self.assertIn(slug, listed)
+        # A lesson named as the replacement of another exists: it is written or placed in the map.
+        covered = roadmap[roadmap.index("## Removed because another lesson covers them"):roadmap.index("## Power Systems: deferred")]
+        for line in covered.splitlines():
+            if line.startswith("| ") and "(`" in line:
+                for slug in re.findall(r"`([a-z0-9-]+)`", line.split("|")[3]):
+                    self.assertIn(slug, placed | written, f"the roadmap names {slug} as a replacement, and it is nowhere")
+
+    def test_the_seven_stage_path_and_the_tracks_follow_the_map(self):
+        taxonomy = curriculum_map.catalogue.load_taxonomy(ROOT)
+        subjects = {s["domain"]: s for s in json.loads((ROOT / "curriculum/map.json").read_text(encoding="utf-8"))["subjects"]}
+        order = [m["id"] for domain in ("foundations", "power-electronics") for m in subjects[domain]["modules"]]
+        path = next(p for p in taxonomy["learning_paths"] if p["id"] == "power-electronics-core")
+        staged = [m for stage in path["stages"] for m in stage["modules"]]
+        # Every module of the two subjects is in one stage, and the stages are consecutive pieces of the map order.
+        self.assertEqual(staged, order, "the stages must hold the modules of the map, in its order")
+        place = {}
+        for domain in ("foundations", "power-electronics"):
+            for module in subjects[domain]["modules"]:
+                for slug in module["lessons"]:
+                    place[slug] = (module["id"], len(place))
+        for stage in path["stages"]:
+            placed = [slug for slug in stage["lessons"] if slug in place]
+            for slug in placed:
+                self.assertIn(place[slug][0], stage["modules"], f"{slug} is listed in stage {stage['id']} and its module is in another")
+            self.assertEqual(placed, sorted(placed, key=lambda slug: place[slug][1]), f"stage {stage['id']} lists its lessons out of the order of the map")
+        track_of = {m["id"]: m["track"] for m in taxonomy["modules"]}
+        pe_order = [m["id"] for m in subjects["power-electronics"]["modules"]]
+        first_seen = list(dict.fromkeys(track_of[m] for m in pe_order))
+        tracks = sorted((t for t in taxonomy["tracks"] if t["domain"] == "power-electronics"), key=lambda t: t["order"])
+        self.assertEqual([t["id"] for t in tracks], first_seen, "track order must be the order in which the map first reaches each track")
+
+    def test_the_reference_reading_map_names_lessons_as_they_are(self):
+        text = (ROOT / "references/power-electronics-reading-map.md").read_text(encoding="utf-8")
+        table = text[text.index("## Where Each Area Sits In The Curriculum Map"):text.index("Where AIPE Academy differs on purpose")]
+        entries = {e["slug"]: e["kind"] for e in json.loads((ROOT / "curriculum/map.json").read_text(encoding="utf-8"))["entries"]}
+        written = {row["slug"] for row in json.loads((ROOT / "curriculum/catalogue.json").read_text(encoding="utf-8")) if row["type"] == "lesson"}
+        modules = {m["id"] for m in curriculum_map.catalogue.load_taxonomy(ROOT)["modules"]}
+        named = re.findall(r"`([a-z0-9-]+)` \((written|article|planned)\)", table)
+        self.assertGreaterEqual(len(named), 30)
+        for slug, state in named:
+            self.assertEqual("written" if slug in written else entries.get(slug), state, f"the reading map calls {slug} {state}")
+        rows = [line for line in table.splitlines() if line.startswith("| ") and "---" not in line and "Knowledge area" not in line]
+        self.assertEqual(len(rows), 16, "one row for each knowledge area of the list above the table")
+        for line in rows:
+            for module in re.findall(r"`([a-z]+\.[a-z-]+)`", line.split("|")[2]):
+                self.assertIn(module, modules)
+
+    def test_a_subject_says_whether_it_is_deferred_and_the_build_holds_it_to_that(self):
+        generated = json.loads((ROOT / "generated/curriculum-map.json").read_text(encoding="utf-8"))
+        plans = {s["domain"]: s["plan"] for s in generated["subjects"]}
+        self.assertEqual(plans, {"foundations": "active", "power-electronics": "active", "power-systems": "partly-deferred",
+                                 "machines-and-drives": "deferred", "renewable-energy": "partly-deferred"})
+        for subject in generated["subjects"]:
+            empty = [m["id"] for m in subject["modules"] if not m["lessons"]]
+            self.assertEqual([m["id"] for m in subject["modules"] if m["deferred"]], empty)
+            self.assertEqual(subject["modules_deferred"], len(empty))
+        rendered = (ROOT / "generated/curriculum-map.md").read_text(encoding="utf-8")
+        self.assertEqual(rendered.count("**Deferred.**"), 1)
+        self.assertEqual(rendered.count("**Partly deferred.**"), 2)
+        self.assertNotIn("### 4.1", rendered)  # a deferred subject is one line, not a row of empty modules
+
+        def claim(data):
+            next(s for s in data["subjects"] if s["domain"] == "machines-and-drives")["plan"] = "active"
+        self.mutate(claim)
+        with self.assertRaisesRegex(ValueError, "states the plan"):
+            curriculum_map.build(self.root)
+
+    def test_stage_outline_pages_list_the_modules_of_their_stage(self):
+        path = next(p for p in curriculum_map.catalogue.load_taxonomy(ROOT)["learning_paths"] if p["id"] == "power-electronics-core")
+        for stage in path["stages"]:
+            if stage["id"] in ("00-orientation", "01-foundations"):
+                continue
+            page = (ROOT / "curriculum" / stage["id"] / "README.md").read_text(encoding="utf-8")
+            self.assertTrue(page.startswith("# " + stage["title"]["en"].replace(" · ", ": ") + "\n"), stage["id"])
+            section = page[page.index("## Modules of this stage"):].split("\n## ", 1)[0]
+            self.assertEqual(re.findall(r"^\d+\. .*\(`(pe\.[a-z-]+)`\)$", section, flags=re.M), stage["modules"], stage["id"])
+
+    def test_lesson_before_a_stage_outline_it_needs_is_refused(self):
+        def swap(data):
+            lessons = next(m for s in data["subjects"] for m in s["modules"] if m["id"] == "pe.buck")["lessons"]
+            lessons.append(lessons.pop(lessons.index("converters")))
+        self.mutate(swap)
+        with self.assertRaisesRegex(ValueError, "before its prerequisite"):
+            curriculum_map.build(self.root)
 
     def test_module_before_its_requirement_is_refused(self):
         def swap(data):
@@ -109,15 +219,15 @@ class CurriculumMapTests(unittest.TestCase):
         def drop(data):
             for subject in data["subjects"]:
                 for module in subject["modules"]:
-                    if "per-unit-system" in module["lessons"]:
-                        module["lessons"].remove("per-unit-system")
+                    if "capacitors-in-power-converters" in module["lessons"]:
+                        module["lessons"].remove("capacitors-in-power-converters")
         self.mutate(drop)
         with self.assertRaisesRegex(ValueError, "missing from the map"):
             curriculum_map.build(self.root)
 
     def test_lesson_before_its_prerequisite_is_refused(self):
         def reverse(data):
-            module = next(m for s in data["subjects"] for m in s["modules"] if m["id"] == "ps.faults")
+            module = next(m for s in data["subjects"] for m in s["modules"] if m["id"] == "pe.magnetics")
             module["lessons"].reverse()
         self.mutate(reverse)
         with self.assertRaisesRegex(ValueError, "before its prerequisite"):

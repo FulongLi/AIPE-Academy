@@ -201,8 +201,9 @@
     "slug": "converters",
     "domain": "power-electronics",
     "track": "dc-dc-conversion",
-    "module": "pe.topologies",
+    "module": "pe.buck",
     "covers": [
+      "pe.topologies",
       "pe.boost",
       "pe.rectifiers",
       "pe.inverters",
@@ -259,7 +260,7 @@
     "next": [
       "buck-open-lab",
       "buck-converter",
-      "dynamics-and-control"
+      "gate-drive-requirements"
     ],
     "estimated_time": 120,
     "tools": [
@@ -866,7 +867,7 @@
       "Turn these currents into the voltage, current and loss figures a device is selected on"
     ],
     "next": [
-      "dq-frame-and-current-loop"
+      "conduction-and-switching-loss-estimation"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -923,7 +924,7 @@
       "把这些电流换算成器件选型所依据的电压、电流和损耗数据"
     ],
     "next": [
-      "dq-frame-and-current-loop-zh"
+      "conduction-and-switching-loss-estimation-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -958,10 +959,10 @@
     "title": "The dq frame and the current loop",
     "slug": "dq-frame-and-current-loop",
     "domain": "power-electronics",
-    "track": "ac-dc-and-dc-ac",
-    "module": "pe.inverters",
+    "track": "modelling-and-control",
+    "module": "pe.control",
     "covers": [
-      "pe.control",
+      "pe.inverters",
       "ps.grid-converters"
     ],
     "concept": "dq-frame-and-current-loop",
@@ -1010,10 +1011,10 @@
     "title": "dq 坐标系与电流环",
     "slug": "dq-frame-and-current-loop-zh",
     "domain": "power-electronics",
-    "track": "ac-dc-and-dc-ac",
-    "module": "pe.inverters",
+    "track": "modelling-and-control",
+    "module": "pe.control",
     "covers": [
-      "pe.control",
+      "pe.inverters",
       "ps.grid-converters"
     ],
     "concept": "dq-frame-and-current-loop",
@@ -1266,7 +1267,7 @@
       "Account for the energy of the output capacitances, which no gate drive removes"
     ],
     "next": [
-      "gate-drive-requirements"
+      "buck-converter-fundamentals"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -1543,7 +1544,7 @@
       "Budget the detection and turn-off of a short circuit against the withstand time of the device"
     ],
     "next": [
-      "conduction-and-switching-loss-estimation"
+      "two-level-inverter-switching-states"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -1587,7 +1588,7 @@
       "对照器件的短路耐受时间，安排短路检测与关断的时间预算"
     ],
     "next": [
-      "conduction-and-switching-loss-estimation-zh"
+      "two-level-inverter-switching-states-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -2024,7 +2025,9 @@
       "Say when a loss taken at a fixed temperature is good enough, and which way it errs",
       "Recognise the condition for thermal runaway"
     ],
-    "next": [],
+    "next": [
+      "dq-frame-and-current-loop"
+    ],
     "references": [
       "references/mit-ocw-catalogue.json"
     ],
@@ -2071,7 +2074,9 @@
       "说明按固定温度取损耗在什么情况下够用，以及它偏向哪一边",
       "认出热失控的条件"
     ],
-    "next": [],
+    "next": [
+      "dq-frame-and-current-loop-zh"
+    ],
     "references": [
       "references/mit-ocw-catalogue.json"
     ],

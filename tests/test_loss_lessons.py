@@ -33,6 +33,16 @@ LESSONS = (
 MODULES = dict(zip(LESSONS, ("pe.losses", "pe.losses", "pe.thermal", "pe.thermal", "pe.thermal")))
 I = lc.I_RATED
 
+# What a lesson states and does not compute: angles, harmonic orders, round figures, device classes and the assumed
+# parameters it names. Everything else a lesson teaches with must be a value of quoted_numbers().
+GIVEN = dict(zip(LESSONS, (
+    ["25", "175"],
+    ["48", "20"],
+    [],
+    ["125", "50", "10"],
+    ["25"],
+)))
+
 
 def text(slug: str, language: str = "en") -> str:
     name = f"{slug}{'.zh-CN' if language == 'zh-CN' else ''}.md"
@@ -44,7 +54,8 @@ def v(quantity: dict) -> float:
 
 
 def quoted_numbers() -> dict[str, list[str]]:
-    """For each lesson: the strings its text must contain, formatted from what the labs compute now."""
+    """For each lesson: what its labs compute now, formatted as the lessons print it. A lesson quotes some of these
+    and its lab prints them all; no other computed number may appear in the lesson."""
     position = position_lab.analyse(fit=False, chain=False)
     cold, hot = position["loss"]["cold_25C"], position["loss"]["at_junction_temperature"]
     energy, terms, freq, igbt = position["energy_coefficients"], position["switching_terms"], position["against_frequency"], position["igbt"]
@@ -133,16 +144,19 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(100 * v(run["other_device"]["load_at_design_limit"]), 0, "%"), f(100 * v(run["other_device"]["load_at_device_limit"]), 0, "%"),
         f(100 * v(run["other_device"]["load_beyond_which_no_operating_point_exists"]), 0, "%"),
     ]
-    return dict(zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5)))
+    lesson_1.append(f(lc.MOSFET.r_on(150.0) / lc.MOSFET.r_on(25.0), 1))
+    lesson_4.append(f(v(ripple["mean"]), 1, "°C"))
+    # The design of the two modules: the inverter, the design limit and the assumed cooling path.
+    design = [
+        f(lc.OP.power / 1000.0, 0, "kW"), f(lc.I_RATED, 2, "A"), f(lc.F_SW / 1000.0, 2, "kHz"), f(lc.T_J_DESIGN, 0, "°C"), f(lc.T_AMBIENT, 0, "°C"),
+        f(lc.R_JC, 1, "K/W"), f(lc.R_CS, 2, "K/W"), f(lc.R_SA, 1, "K/W"), f(v(weak["heat_sink"]["chosen_resistance"]), 1, "K/W"),
+    ]
+    return {slug: numbers + design for slug, numbers in zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5))}
 
 
 class WorkedExampleNumbers(unittest.TestCase):
-    def test_every_quoted_number_is_what_the_lab_computes(self):
-        for slug, strings in quoted_numbers().items():
-            for language in ("en", "zh-CN"):
-                body = text(slug, language)
-                for string in strings:
-                    self.assertIn(string, body, f"{slug} ({language}) does not quote the lab value {string!r}")
+    def test_every_number_taught_is_what_the_lab_computes(self):
+        checks.numbers_come_from_the_lab(self, text, quoted_numbers(), GIVEN)
 
     @unittest.skipUnless(HAVE_CHAIN, "aipe_electrical with aipe_core and aipe_devices are not installed")
     def test_the_values_quoted_from_the_aipe_tools_are_what_they_give(self):

@@ -1,6 +1,6 @@
 # More from the same DC bus: third-harmonic injection and space-vector modulation
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 3 of 5 · Level: undergraduate · Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_zero_sequence.py`
+> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 3 of 4 · Level: undergraduate · Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_zero_sequence.py`
 
 Sine-triangle PWM stops at 78.5 % of the six-step fundamental. A signal that the load never sees recovers more than half of the rest.
 
@@ -72,17 +72,14 @@ The remaining time $$d_0$$ goes to the zero vectors. Splitting it equally betwee
 
 ## Worked example
 
-The 10 kW point of lesson 2 needs a bridge phase voltage of 334.7 V peak.
+The operating point of lesson 2 needs a bridge phase voltage of 334.7 V peak.
 
 1. With $$V_{dc}$$ = 800 V, $$M$$ = 0.837 for every scheme. With injection the reference peak is only 0.866 × 0.837 = 0.725.
-2. Smallest DC link for this point: 2 × 334.7 = 669.5 V with sine-triangle PWM, and $$\sqrt 3$$ × 334.7 = 579.8 V with injection.
-3. Suppose the DC link sags to 620 V. Then $$M$$ = 334.7/310 = 1.080. Sine-triangle PWM is out of its linear range. With injection the reference peak is 0.935 and the point is still reached.
-4. Line-voltage limit at 800 V: 489.9 V without and 565.7 V with injection.
-5. Dwell times at 800 V and $$\gamma$$ = 20°: $$d_1$$ = 0.466, $$d_2$$ = 0.248, $$d_0$$ = 0.286. The carrier comparison gives the same three values.
+2. Smallest DC link for this point: twice the phase-voltage peak, 669.5 V, with sine-triangle PWM, and $$\sqrt 3$$ times that peak, 579.8 V, with injection. Both are taken from the unrounded peak.
+3. Suppose the DC link sags to 620 V. Then $$M$$ = 1.080 and sine-triangle PWM is out of its linear range. With injection the reference peak is 0.935 and the point is still reached.
+4. Dwell times at 800 V and $$\gamma$$ = 20°: $$d_1$$ = 0.466, $$d_2$$ = 0.248, $$d_0$$ = 0.286. The carrier comparison gives the same three values.
 
-The lab also solves the switched circuit for the three schemes. The line-voltage fundamental is the same, 410.0 V.
-
-The pole voltage carries a third harmonic of 55.8 V peak (injection) or 69.2 V peak (min-max) that is absent from the line voltage. At this operating point the current ripple falls from 0.74 A RMS to 0.66 A and 0.65 A.
+The lab also solves the switched circuit for the three schemes. The line-voltage fundamental is the same for all three, and the third harmonic of the pole voltage is absent from the line voltage.
 
 Model results with ideal switches, not measurements.
 

@@ -84,19 +84,19 @@ Whether the change pays depends on where the converter works. The weighted effic
 
 ## Worked example
 
-The 10 kW inverter at rated power, with the switch loss of the lesson before at 150 °C. Winding resistance (20 mΩ per phase), capacitor resistance (10 mΩ), core loss, the gate drivers' own 0.11 W each and the auxiliary power are **assumed**.
+The inverter at rated power, with the loss of its switches from the lesson before, taken hot. Winding and capacitor resistance, core loss, driver and auxiliary power are **assumed**; `python labs/power-electronics/loss_budget.py --help` states them.
 
-1. Switches: 6 × 10.105 W = 60.6 W, of which 43.2 W conduction, 17.1 W switching and 0.33 W dead time.
-2. Inductors: 15.4 W in the windings and 10.0 W in the cores. DC-link capacitor: 0.86 W. Gate drivers: 0.76 W. Control and auxiliary supply: 8.0 W.
-3. Total: 95.7 W. Efficiency: 10 000/(10 000 + 95.7) = 99.05 %. The switches take 63 % of the loss.
-4. Sorted by load: $$a$$ = 22.0 W, $$b$$ = 10.9 W and $$c$$ = 62.8 W at rated power.
-5. Peak: √(22.0/62.8) = 0.59, so at 59 % load, with 99.16 %. Constant and square-law loss are both 22.0 W there.
-6. Weighted: 0.03 × 95.66 + 0.06 × 97.69 + 0.13 × 98.68 + 0.10 × 98.98 + 0.48 × 99.14 + 0.20 × 99.05 = 98.86 %, from the unrounded values.
-7. Twice the switching frequency: 113.2 W at rated power, 98.88 %, weighted 98.63 %. Two devices in parallel: 75.7 W, 99.25 %, peak at 80 % load, weighted 98.87 %, the same within what this model can tell.
+1. Switches: 6 × 10.105 W = 60.6 W.
+2. The rest: windings, cores, DC-link capacitor, gate drivers and the auxiliary supply. The lab prints each.
+3. Total: 95.7 W, so the efficiency is $$P_{out}/(P_{out} + P_{loss})$$ = 99.05 %.
+4. Sorted by how each part follows the load: $$a$$ = 22.0 W, $$b$$ = 10.9 W and $$c$$ = 62.8 W at rated power.
+5. Peak: $$\sqrt{a/c}$$ puts it at 59 % load, with 99.16 %. Constant and square-law loss are equal there.
+6. Weighted over six load points: 98.86 %.
+7. Twice the switching frequency: 113.2 W at rated power and 98.88 %. Two devices in parallel: 75.7 W.
 
-Model results with assumed figures, not measurements. Every load uses the on-resistance at 150 °C, the current ripple is left out, and the same inductor serves both switching frequencies.
+Model results with assumed figures, not measurements. Every load uses the hot on-resistance, the current ripple is left out, and the same inductor serves both switching frequencies.
 
-The light-load end is the least certain. Below about 2.2 A, a tenth of the rated peak, both positions of a leg switch hard, which the model leaves out: at no load that is up to 4.6 W more, so the efficiencies at 5 % and 10 % load are too high.
+The light-load end is the least certain. Below about 2.2 A both positions of a leg switch hard, which the model leaves out, so the efficiencies at the lowest loads are too high.
 
 ## Try it
 
