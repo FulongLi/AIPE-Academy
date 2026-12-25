@@ -42,9 +42,9 @@ $$
 
 ![A curve that starts at 1 for a duty cycle of zero, passes 2 at a duty cycle of 0.5 and climbs ever more steeply; a dashed straight line below it shows the buck converter](../../../assets/power-electronics/dc-dc-steady-state/b1-ratio.svg)
 
-*Figure 3. Conversion ratio of the ideal boost converter against the duty cycle.*
+*Figure 3. Conversion ratio of the ideal boost converter against the duty cycle of its switch; the dashed line is the buck converter, against the duty cycle of its own switch.*
 
-The output equals the input when the switch never turns on, and on paper it grows without limit as $$D$$ approaches one. Power does not grow with it. The diode carries the inductor current for the share $$1 - D$$ of the period, and charge balance of the capacitor says that its average is the load current:
+The output equals the input when the switch never turns on, and on paper it grows without limit as $$D$$ approaches one. Power does not grow with it. The diode carries the inductor current for the share $$1 - D$$ of the period, and charge balance of the capacitor says that the diode's average current is the load current:
 
 $$
 I_L = \frac{I_{out}}{1 - D}
@@ -58,13 +58,13 @@ A high ratio therefore means a large current in the inductor and from the source
 
 *Figure 4. Diode current and ripple of the output voltage.*
 
-In a buck converter the inductor stands at the output, and the capacitor sees only the small triangle of the ripple. Here the inductor stands at the input: the source current is smooth, and the output receives the diode current, which is chopped. While the switch is on, the capacitor supplies the whole load current, and its voltage falls by
+In a buck converter the inductor stands at the output, and the capacitor sees only the small triangle of the ripple. Here the inductor stands at the input: the source current is smooth, and the output receives the diode current, which is chopped. While the switch is on, the capacitor supplies the whole load current. As long as the inductor current stays above the load current, the output voltage falls and rises by
 
 $$
 \Delta v_{out} = \frac{I_{out}\,D\,T}{C}
 $$
 
-The capacitor carries the difference between the diode current and the load current. Its RMS current is as large as the load current itself, and that current, not the ripple voltage, often decides which capacitor is needed.
+The capacitor carries the difference between the diode current and the load current. At a duty cycle of 0.5 its RMS current is as large as the load current itself, and at a higher duty cycle it is larger. That current, not the ripple voltage, often decides which capacitor is needed.
 
 ## What the switch and the diode must stand
 
@@ -72,7 +72,7 @@ The capacitor carries the difference between the diode current and the load curr
 
 *Figure 5. Voltage across the switch and the diode, and current through each.*
 
-The switch node is at zero while the switch conducts and at $$V_{out}$$ while the diode conducts. Whichever of the two is off therefore has the output voltage across it. Each carries the whole inductor current in its turn, so both see the peak $$I_L + \Delta i_L/2$$.
+The switch node is at zero while the switch conducts and at $$V_{out}$$ while the diode conducts. In continuous conduction, whichever of the two is off therefore has the output voltage across it. Each carries the whole inductor current in its turn, so both see the peak $$I_L + \Delta i_L/2$$.
 
 Their averages are $$D\,I_L$$ for the switch and $$(1 - D)\,I_L$$, the load current, for the diode. Both parts are rated for the output voltage and for the input current: the larger voltage and the larger current of the converter.
 

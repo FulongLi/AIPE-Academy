@@ -16,7 +16,7 @@ The two balances of the first lesson gave a conversion ratio that no real conver
 
 *Figure 1. The switching cell in steady state: an ideal transformer for DC and one series resistor.*
 
-An ideal transformer for DC is not a part that can be bought. It is a way of drawing what the balances say: the voltage is multiplied by $$D$$, the current is divided by it, and no power is lost on the way.
+An ideal transformer for DC is not a part that can be bought. It is a way of drawing what the balances say: the voltage is multiplied by $$D$$, the duty cycle of the upper switch, the current is divided by it, and no power is lost on the way.
 
 ## Resistance in the balance
 
@@ -30,7 +30,7 @@ $$
 D\,V_{high} = V_{low} + r\,I
 $$
 
-The left side is the average of the switch node, as before. The resistance takes $$r\,I$$ of it, and the low-voltage port gets the rest. Charge balance is unchanged.
+Here $$V_{high}$$ and $$V_{low}$$ are the voltages of the two ports, and the left side is the average of the switch node, as before. The resistance takes $$r\,I$$ of it, and the low-voltage port gets the rest. Charge balance is unchanged.
 
 ## Buck direction: a source with a small resistance
 
@@ -50,15 +50,15 @@ $$
 \eta = \frac{R}{R + r}
 $$
 
-It depends on the load and not on the duty cycle.
+It depends on the load and not on the duty cycle, because both switches have the same resistance here.
 
 ## Boost direction: a ceiling
 
 ![Two curves against the duty cycle of the lower switch: a dashed one that climbs without limit and a solid one that follows it, bends over at a ratio between 5 and 6 and falls to zero](../../../assets/power-electronics/dc-dc-steady-state/e1-ceiling.svg)
 
-*Figure 4. Conversion ratio of the boost direction at a duty cycle of 0.5. On the AIPE website the duty cycle can be changed.*
+*Figure 4. Conversion ratio of the boost direction against the duty cycle of the lower switch, marked at 0.5. On the AIPE website the duty cycle can be changed.*
 
-Now the source is at the low-voltage port and a load $$R_h$$ at the other. The same balance holds, and charge balance at the high-voltage port says $$(1 - D_{low})\,I = V_{high}/R_h$$, with $$D_{low}$$ the duty cycle of the lower switch:
+Now the source is at the low-voltage port and a load $$R_h$$ at the other. The current flows the other way, so the drop changes sides: $$V_{low} = (1 - D_{low})\,V_{high} + r\,I$$, with $$D_{low} = 1 - D$$ the duty cycle of the lower switch. Charge balance at the high-voltage port says $$(1 - D_{low})\,I = V_{high}/R_h$$, and together they give
 
 $$
 V_{high} = \frac{V_{low}}{1 - D_{low}} \cdot \frac{1}{1 + \dfrac{r}{(1 - D_{low})^2 R_h}}
@@ -70,11 +70,11 @@ $$
 \left(\frac{V_{high}}{V_{low}}\right)_{max} = \frac{1}{2}\sqrt{\frac{R_h}{r}}
 $$
 
-and beyond it more duty cycle gives less voltage. A controller that answers a low output with more duty cycle must be kept away from that region.
+reached where $$1 - D_{low} = \sqrt{r/R_h}$$. Beyond it more duty cycle gives less voltage. A controller that answers a low output with more duty cycle must be kept away from that region.
 
 ## Efficiency, read off the circuit
 
-![Efficiency against the duty cycle of the lower switch: a curve that starts near 100 per cent, falls slowly, then steeply, and passes 50 per cent where the ratio has its ceiling](../../../assets/power-electronics/dc-dc-steady-state/e1-efficiency.svg)
+![Efficiency against the duty cycle of the lower switch: a curve that starts near 100 per cent, falls slowly, then steeply, and passes 50 per cent where the ratio has its ceiling; a dashed horizontal line near 97 per cent is the buck direction](../../../assets/power-electronics/dc-dc-steady-state/e1-efficiency.svg)
 
 *Figure 5. Efficiency of both directions against the duty cycle of the lower switch.*
 
@@ -84,7 +84,7 @@ $$
 \eta = \frac{1}{1 + \dfrac{r}{(1 - D_{low})^2 R_h}}
 $$
 
-Seen from the high-voltage port, $$r$$ appears divided by $$(1 - D_{low})^2$$, as any resistance does through a transformer. At the ceiling it equals the load, and the resistance takes as much power as the load gets. A practical design stays far below that point.
+Seen from the high-voltage port, $$r$$ appears divided by $$(1 - D_{low})^2$$, as any resistance does through a transformer. At the ceiling this reflected resistance equals the load, and it takes as much power as the load gets. A practical design stays far below that point.
 
 The circuit holds conduction loss only. Switching loss is not a resistance in the path of the inductor current; [Estimating conduction and switching loss](../losses-and-thermal/conduction-and-switching-loss-estimation.md) adds it later.
 
@@ -133,7 +133,7 @@ Predict first: with 0.4 Ω in the inductor, is the ceiling of the boost ratio hi
 
 ## Where AIPE uses this
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/models.md) has a first-order loss estimate for a buck stage: conduction loss in the two switches and in the inductor, and an overlap estimate of the switching loss. Installed from its release tag and given the output voltage and current of this lab, it returns the same conduction loss and the same 97.0 %. It does not feed the loss back into the output voltage, and it has no such estimate for the boost direction.
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/models.md) has a first-order loss estimate for a buck stage: conduction loss in the two switches and in the inductor, and an overlap estimate of the switching loss. Installed from its release tag and given the output voltage and current of this lab, and with its rise and fall times set to zero, it returns the same conduction loss and the same 97.0 %. It does not feed the loss back into the output voltage, and it has no such estimate for the boost direction.
 
 ## Sources
 

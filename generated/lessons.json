@@ -31,7 +31,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "98e79bf3dc4f5bc914bd45f2961e6c98ce8454ef4f97a18db113a63cdf56e8e6",
+      "sha256": "716e9016b04cfe22fee4af1c40e20a8fd8fecb01e35326f1caf420d61ac89926",
       "slug": "boost-converter-fundamentals",
       "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.md",
       "sources_verification": "not-verified-online",
@@ -84,7 +84,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "e1cdb88e0fb7d60300b3466ace83726dd4c53730a9fcd799f2861f145f12d0e1",
+      "sha256": "8ace3d9385d5ef21ccfd3a1750c225101b1e31e71b4592b98f9a974d8aa93ef6",
       "slug": "boost-converter-fundamentals-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -310,7 +310,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "ff2cc12d00e8a6e4d3755c2d2a680933dcfe34f22134cb2433f33449fb839f67",
+      "sha256": "8f0228e4d24d13aaa5f380b5b0db2e07e1aeade72b6ef0895ee94577346389e6",
       "slug": "capacitors-in-power-converters",
       "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.md",
       "sources_verification": "not-verified-online",
@@ -347,7 +347,7 @@
       "language": "zh-CN",
       "learning_objectives": [
         "读懂电容的阻抗曲线，说出它在开关频率下相当于什么元件",
-        "计算带串联电阻时的纹波电压、纹波电流引起的损耗和芯子温度",
+        "计算带串联电阻时的纹波电压、纹波电流引起的损耗和芯包温度",
         "按输出滤波和直流母线两种用途校核一只电容：纹波电流、寿命和电压"
       ],
       "level": "undergraduate",
@@ -363,7 +363,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "4549a8cc013a07e9ca1e6b25046a89f6e6a971e38772deba12eef5e501b5ea84",
+      "sha256": "8d85253a4895fb672353446fefee585f7afc1c5283e84580a85554d5cb5103c3",
       "slug": "capacitors-in-power-converters-zh",
       "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2496,7 +2496,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "0c27e2c527d45a4480c2d90db732db54b9c503a67af1176597f825b46cead172",
+      "sha256": "91cf4067925f65be5b827a3708bcdbe0faada4484f6f7da1696e5bce15500d00",
       "slug": "steady-state-equivalent-circuit-and-efficiency",
       "source": "curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md",
       "sources_verification": "not-verified-online",
@@ -2548,7 +2548,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "9607e1e518fda7f2a53615f65a41c5b3debff547d695210a6debe42920ca5760",
+      "sha256": "c8b61e0a0b8c80f45fd428bf20e2c08905e42898266eefd51b1a857df72868ec",
       "slug": "steady-state-equivalent-circuit-and-efficiency-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2656,7 +2656,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "b6a1064e49cba0ce20eb0542f77c5ac6c086e56a126cdee3f5d3de15c45b0ca6",
+      "sha256": "7a86c9464665669456e11c8b37f6d254711acb795f739f1663f1f852d476b55b",
       "slug": "switching-cells-and-steady-state-balance-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md",
       "sources_verification": "not-verified-online",

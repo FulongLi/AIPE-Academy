@@ -29,7 +29,7 @@ Outputs (JSON)
     buck           ideal and real output voltage, current, efficiency, loss in each element
     boost          the same in the other direction, the duty cycle that restores the ideal output voltage, and the
                    ceiling: the largest conversion ratio, the duty cycle at which it occurs and the efficiency there
-    against_duty   boost direction: ideal and real conversion ratio and efficiency for lower-switch duty cycles 0.1 to 0.9
+    against_duty   boost direction: ideal and real conversion ratio and efficiency for lower-switch duty cycles 0.1 to 0.95
     curve          the same in fine steps, for the figure
     aipe_electrical  the buck direction through the first-order loss estimate of AIPE Electrical Design v0.6.0
                    (`aipe_electrical.analysis.losses`), given this lab's output voltage and current; or why it was skipped
@@ -61,7 +61,7 @@ import inverter_core as core  # noqa: E402
 import periodic_steady_state as steady  # noqa: E402
 
 MODEL = "aipe-academy-converter-equivalent-circuit-1"
-DUTIES = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+DUTIES = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
 q = core.q
 
 

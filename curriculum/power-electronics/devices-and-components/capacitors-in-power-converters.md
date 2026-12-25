@@ -18,19 +18,21 @@ In the balances a capacitor is one number, its capacitance. On the board it also
 
 Every capacitor has an equivalent series resistance (ESR) in its foils, its electrolyte and its leads, and an equivalent series inductance (ESL) from its shape. Below the frequency $$1/(2\pi\,ESR\,C)$$ the capacitance rules. Above it the part is a resistor of the value ESR, and higher still the inductance takes over.
 
+A part with a very low series resistance has no such flat stretch: it passes from capacitance through a sharp resonance straight to inductance.
+
 ## Two parts of the ripple voltage
 
 ![Three curves over two periods: a small smooth wave from the charge, a larger triangle from the series resistance, and their sum drawn thick, which nearly follows the triangle](../../../assets/power-electronics/dc-dc-steady-state/k1-ripple.svg)
 
 *Figure 2. Ripple voltage of the output capacitor with a series resistance of 60 mΩ. On the AIPE website the series resistance can be changed.*
 
-The output capacitor of the switching cell carries the triangle of the inductor ripple $$\Delta i_L$$. Its charge moves the voltage by $$\Delta i_L/(8 f C)$$, as in the first lesson. The same current through the series resistance adds a triangle of
+The output capacitor of the switching cell carries the triangle of the inductor ripple $$\Delta i_L$$. Its charge moves the voltage by $$\Delta i_L/(8 f C)$$, with $$f$$ the switching frequency, as in the first lesson. The same current through the series resistance adds a triangle of
 
 $$
 \Delta v_{ESR} = ESR\,\Delta i_L
 $$
 
-The two parts do not peak together: the charge is largest when the current crosses zero, the resistive part when the current is at its peak. Once the resistive part is the larger one, it alone sets the ripple. More capacitance then changes nothing; a lower series resistance does.
+The two parts do not peak together: the charge is largest when the current crosses zero, the resistive part when the current is at its peak. Once the resistive part is about twice the other, it alone sets the ripple. More capacitance then changes nothing; a lower series resistance does.
 
 ## Ripple current: which capacitor works hard
 
@@ -44,7 +46,7 @@ $$
 I_{C,rms} = I_L\,\sqrt{D\,(1 - D)}
 $$
 
-The capacitor next to the switches carries a current of the size of the load current. The port with the inductor is the quiet one. The same holds for the output of a boost converter and for the DC link of an inverter.
+The capacitor next to the switches carries up to half the inductor current. The port with the inductor is the quiet one. The same holds for the output of a boost converter and for the DC link of an inverter.
 
 ## Heat and lifetime
 
@@ -58,7 +60,7 @@ $$
 P = I_{C,rms}^2\,ESR, \qquad T_{core} = T_{amb} + P\,R_{th}
 $$
 
-In an aluminium electrolytic capacitor the electrolyte slowly dries out, and faster when it is hot. A rule of thumb gives the lifetime $$L$$ from the rated life $$L_0$$ at the rated temperature $$T_0$$:
+In an aluminium electrolytic capacitor the electrolyte slowly dries out, and faster when it is hot. A rule of thumb gives the lifetime $$L$$ from the rated life $$L_0$$ at the rated temperature $$T_0$$, taken here as a temperature of the core, which errs on the safe side:
 
 $$
 L = L_0 \cdot 2^{(T_0 - T_{core})/10\,\mathrm{K}}
@@ -70,7 +72,7 @@ Film and ceramic capacitors do not dry out; their limits are voltage and self-he
 
 ![A curve that starts at 100 per cent with no voltage and falls to below 30 per cent at the rated voltage, with two marked points, and a dashed horizontal line at 100 per cent](../../../assets/power-electronics/dc-dc-steady-state/k1-voltage.svg)
 
-*Figure 5. Capacitance of a ceramic part under DC voltage; an assumed curve that describes no product.*
+*Figure 5. Capacitance of a ceramic part rated 25 V under DC voltage, with the two port voltages of the cell marked; an assumed curve that describes no product. At 24 V this part would have no margin left.*
 
 The DC voltage, the ripple and any overshoot together must stay below the rated voltage, and a design keeps a margin. Ceramic capacitors of the high-permittivity classes also lose capacitance under DC voltage. The capacitance that enters the ripple formula is the one at the working voltage, read from the maker's curve for the part.
 
@@ -81,7 +83,7 @@ The switching cell of the first lesson at 100 kHz, with the same capacitor at bo
 1. Output capacitor: the triangle of 0.4 A gives 5 mV through the charge and 0.4 A × 60 mΩ = 24 mV through the series resistance. The ripple voltage is 24 mV.
 2. DC-link capacitor: an RMS current of 1.25 A, so the loss is (1.25 A)² × 60 mΩ = 94 mW.
 3. Core temperature: 65 °C + 94 mW × 40 K/W = 68.8 °C.
-4. Lifetime: by the rule, the 5000 h at 105 °C become 61.6 thousand hours at 68.8 °C, which is 7.0 years of continuous operation.
+4. Lifetime: by the rule, the 5000 h at 105 °C become 61600 h at 68.8 °C, which is 7.0 years of continuous operation. The lab carries more digits than are printed here.
 5. Voltage: the DC link at 24 V uses 69 % of the 35 V rating.
 
 A calculation with assumed component values, not a measurement and not a choice from a catalogue.

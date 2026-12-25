@@ -61,10 +61,10 @@ def fig_boost_circuit() -> Figure:
         T("A circuit. A voltage source at the left feeds an inductor. The far end of the inductor is the switch node. From the "
           "switch node a switch goes down to the return line, and a diode goes on to the right, to a capacitor and a load "
           "resistor that both return to the same line.",
-          "一个电路。左边的电压源接到电感，电感的另一端是开关节点。从开关节点向下经一只开关接到公共回线，"
-          "向右经一只二极管接到电容和负载电阻，电容和负载的另一端都接回同一条回线。"),
+          "一个电路。左边的电压源接到电感，电感的另一端是开关节点。从开关节点向下经一只开关接到公共公共地线，"
+          "向右经一只二极管接到电容和负载电阻，电容和负载的另一端都接回同一条公共地线。"),
         [T("source, inductor L, switch node", "电源、电感 L、开关节点"),
-         T("switch from the node to the return line", "开关：从开关节点接到回线"),
+         T("switch from the node to the return line", "开关：从开关节点接到公共地线"),
          T("diode from the node to capacitor C and the load", "二极管：从开关节点接到电容 C 和负载")])
 
 
@@ -75,7 +75,7 @@ def fig_boost_duty(duty: float = 0.5) -> Figure:
     out, current, ripple = v(op["output_voltage"]), v(op["inductor_current"]), v(op["inductor_ripple"])
     s = size("small")
     fig = Figure(84.0 + 88.0 + s * 6.4,
-                 T("The switch is on for longer, so the inductor needs a larger voltage against it to give the volt-seconds back",
+                 T("The longer the switch is on, the larger the voltage the inductor needs against it to give the volt-seconds back",
                    "开关导通的时间越长，电感就需要越大的反向电压才能把伏秒还回去"),
                  T(f"Inductor voltage and inductor current over two periods of 10 {MU}s; source {v_in:.0f} V, load 19.2 {OHM}",
                    f"两个 10 {MU}s 周期内的电感电压和电感电流；电源 {v_in:.0f} V，负载 19.2 {OHM}"),
@@ -145,8 +145,6 @@ def fig_boost_ratio() -> Figure:
     plot.xaxis()
     plot.curve([(d / 200.0, d / 200.0) for d in range(0, 181)], "sec dash")
     plot.curve([(d / 200.0, 1.0 / (1.0 - d / 200.0)) for d in range(0, 181)], "s1 thick")
-    for row in b["against_duty"]:
-        plot.fig.node(plot.px(v(row["duty"])), plot.py(v(row["operating_point"]["conversion_ratio"])), "s1f")
     plot.marker(d0, ratio, "s2f")
     plot.label(d0, ratio, T(f"{v(b['operating_point']['output_voltage']):.0f} V from {v(b['inputs']['v_in']):.0f} V",
                             f"{v(b['inputs']['v_in']):.0f} V 升到 {v(b['operating_point']['output_voltage']):.0f} V"), "end", dx=-8, dy=-6)
@@ -197,7 +195,7 @@ def fig_boost_pulses() -> Figure:
     top.reference(i_out)
     top.xaxis()
     low = Plot(fig, 40, 128, 380, 80, (0.0, 20.0), (-45.0, 45.0))
-    low.grid([-31.25, 31.25], [f"{MINUS}31", unit("31", "mV")])
+    low.grid([-25.0, 25.0], [f"{MINUS}25", unit("25", "mV")])
     low.curve(capacitor_voltage(b), "s2 thick")
     low.xticks([0, 5, 10, 15, 20], ["0", "5", "10", "15", f"20 {MU}s"])
     fig.cursor = size("small") * 0.8
@@ -236,8 +234,8 @@ def fig_boost_stress() -> Figure:
     low.xaxis()
     low.xticks([0, 5, 10, 15, 20], ["0", "5", "10", "15", f"20 {MU}s"])
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T(f"switch: blocks {v(sw['blocks']):.0f} V, peak {v(sw['peak']):.1f} A, RMS {v(sw['rms']):.2f} A",
-                                 f"开关：承受 {v(sw['blocks']):.0f} V，峰值 {v(sw['peak']):.1f} A，有效值 {v(sw['rms']):.2f} A")),
+    fig.legend([("line", "s1", T(f"switch: blocks {v(sw['blocks']):.0f} V, peak {v(sw['peak']):.1f} A, average {v(sw['average']):.2f} A",
+                                 f"开关：承受 {v(sw['blocks']):.0f} V，峰值 {v(sw['peak']):.1f} A，平均 {v(sw['average']):.2f} A")),
                 ("line", "s2", T(f"diode: blocks {v(di['blocks']):.0f} V, peak {v(di['peak']):.1f} A, average {v(di['average']):.2f} A",
                                  f"二极管：承受 {v(di['blocks']):.0f} V，峰值 {v(di['peak']):.1f} A，平均 {v(di['average']):.2f} A"))])
     return fig
@@ -268,7 +266,7 @@ def fig_boost_boundary() -> Figure:
     plot.xticks([0, 5, 10, 15, 20], ["0", "5", "10", "15", f"20 {MU}s"])
     fig.cursor = size("small") * 0.8
     names = (T("continuous", "连续"), T("the boundary", "临界"), T("discontinuous", "断续"))
-    fig.legend([("line", cls, f"{v(load):.1f} {OHM}: {v(op['output_voltage']):.1f} V, {name}" if v(load) < 100 else f"{v(load):.0f} {OHM}: {v(op['output_voltage']):.1f} V, {name}")
+    fig.legend([("line", cls, (f"{v(load):.1f} {OHM}" if v(load) < 100 else f"{v(load):.0f} {OHM}") + T(": ", "：") + f"{v(op['output_voltage']):.1f} V" + T(", ", "，") + name)
                 for (load, op, _, cls), name in zip(rows, names)])
     return fig
 
@@ -290,7 +288,7 @@ def fig_eq_circuit() -> Figure:
     return kit.placeholder(
         "equivalent-circuit",
         T("In steady state the cell is an ideal transformer for DC with one resistor in series",
-          "稳态下，开关单元等效为一只理想的直流变压器串联一只电阻"),
+          "稳态下，开关单元等效为一只理想直流变压器串联一只电阻"),
         T(f"The resistor holds the inductor's resistance and the on-resistance of the switches: {r:.2f} {OHM} here",
           f"这只电阻包含电感的电阻和开关的导通电阻：这里是 {r:.2f} {OHM}"),
         T("A DC circuit of four elements in a row. At the left the port of higher voltage. Next, an ideal transformer drawn "
@@ -298,7 +296,7 @@ def fig_eq_circuit() -> Figure:
           "resistor in series, on the side of the lower voltage. At the right the port of lower voltage.",
           "由四个元件依次连接的直流电路。最左边是高压端口。接着是一只理想变压器，中间画一条直线表示它能传递直流，"
           "变比等于上管的占空比。然后在低压一侧串联一只电阻。最右边是低压端口。"),
-        [T("high-voltage port, ideal DC transformer 1 : D", "高压端口、理想直流变压器 1 : D"),
+        [T("high-voltage port, ideal DC transformer 1:D", "高压端口、理想直流变压器 1:D"),
          T("series resistor on the low-voltage side", "低压一侧的串联电阻"),
          T("low-voltage port", "低压端口")])
 
@@ -342,8 +340,8 @@ def fig_eq_loadline() -> Figure:
     ideal, r, current, out = v(b["ideal_output_voltage"]), v(e["elements"]["series_resistance"]), v(b["inductor_current"]), v(b["output_voltage"])
     fig = Figure(214, T("Seen from the load, the buck stage is a voltage source with a small resistance behind it",
                         "从负载看，降压级就是一个内阻很小的电压源"),
-                 T(f"Output voltage against load current at a duty cycle of {v(e['inputs']['duty']):.1f}",
-                   f"占空比 {v(e['inputs']['duty']):.1f} 时输出电压随负载电流的变化"),
+                 T(f"Output voltage against load current at a duty cycle of {v(e['inputs']['duty']):.1f}; the voltage axis starts at 11 V",
+                   f"占空比 {v(e['inputs']['duty']):.1f} 时输出电压随负载电流的变化；电压轴从 11 V 开始"),
                  T(f"Two lines against the load current from 0 to 5 A. A dashed horizontal line at {ideal:.0f} V is the output without "
                    f"loss. A solid straight line starts at the same {ideal:.0f} V with no current and falls evenly by {r:.2f} V for every ampere. "
                    f"A marked point at {current:.2f} A and {out:.2f} V is the load of the worked example.",
@@ -375,11 +373,11 @@ def fig_eq_ceiling(duty: float = 0.5) -> Figure:
                    f"升压方向的变比随下管占空比的变化；负载 {v(e['boost']['load']):.1f} {OHM}，串联电阻 {v(e['elements']['series_resistance']):.2f} {OHM}"),
                  T(f"Two curves against the duty cycle. The dashed curve without loss climbs without limit. The solid curve with loss "
                    f"follows it at first, then bends over, reaches its highest point, a ratio of {v(top['conversion_ratio']):.2f} at a duty "
-                   f"cycle of {v(top['lower_switch_duty']):.3f}, and falls to zero at a duty cycle of one. A marked point on each curve shows "
-                   "the duty cycle that is selected.",
+                   f"cycle of {v(top['lower_switch_duty']):.3f}, and falls to zero at a duty cycle of one. The highest point carries its value. A marked "
+                   "point on the solid curve shows the duty cycle that is selected.",
                    f"随占空比变化的两条曲线。无损耗的虚线无限上升。有损耗的实线起初紧贴着它，随后弯下来，在占空比 "
                    f"{v(top['lower_switch_duty']):.3f} 处达到最高点，变比为 {v(top['conversion_ratio']):.2f}，到占空比为一时降为零。"
-                   "两条曲线上各有一个标记点，表示所选的占空比。"), fixed=True)
+                   "最高点标出了数值。实线上的标记点表示所选的占空比。"), fixed=True)
     plot = Plot(fig, 40, s * 3.4, 380, 176, (0.0, 1.0), (0.0, 10.6))
     plot.grid([2.0, 4.0, 6.0, 8.0, 10.0], ["2", "4", "6", "8", "10"])
     plot.xaxis()
@@ -387,11 +385,12 @@ def fig_eq_ceiling(duty: float = 0.5) -> Figure:
     plot.curve([(v(r["lower_switch_duty"]), v(r["ideal_ratio"])) for r in curve if v(r["ideal_ratio"]) <= 10.6], "sec dash")
     plot.curve([(v(r["lower_switch_duty"]), v(r["ratio"])) for r in curve] + [(1.0, 0.0)], "s1 thick")
     plot.fig.line(plot.px(duty), plot.y, plot.px(duty), plot.y + plot.h, "sec dot")
-    plot.marker(duty, min(v(row["ideal_ratio"]), 10.6), "secf")
+    plot.fig.node(plot.px(v(top["lower_switch_duty"])), plot.py(v(top["conversion_ratio"])), "s1f", kit.units(3.4))
+    plot.label(v(top["lower_switch_duty"]), v(top["conversion_ratio"]), f"{v(top['conversion_ratio']):.2f}", "middle", dy=-8)
     plot.marker(duty, v(row["ratio"]), "s2f")
     plot.xticks([0.0, 0.25, 0.5, 0.75, 1.0], ["0", "0.25", "0.5", "0.75", "1"])
-    fig.text(6.0, s * 1.0, T(f"duty cycle {duty:.1f}: ratio {v(row['ratio']):.2f} instead of {v(row['ideal_ratio']):.2f}",
-                             f"占空比 {duty:.1f}：变比 {v(row['ratio']):.2f}，而不是 {v(row['ideal_ratio']):.2f}"), "s")
+    fig.text(6.0, s * 1.0, T(f"duty cycle {duty:g}: ratio {v(row['ratio']):.2f} instead of {v(row['ideal_ratio']):.2f}",
+                             f"占空比 {duty:g}：变比 {v(row['ratio']):.2f}，而不是 {v(row['ideal_ratio']):.2f}"), "s")
     fig.text(6.0, s * 2.4, T(f"efficiency {100 * v(row['efficiency']):.1f} %", f"效率 {100 * v(row['efficiency']):.1f} %"), "s")
     fig.cursor = s * 1.4
     fig.legend([("dash", "sec", T("without loss", "无损耗")), ("line", "s1", T("with loss", "有损耗")), ("dot", "s2f", T("selected duty cycle", "所选占空比"))])
@@ -403,10 +402,10 @@ def eq_ceiling_step(duty: float) -> dict:
     ideal, ratio, eta = v(row["ideal_ratio"]), v(row["ratio"]), 100 * v(row["efficiency"])
     return {
         "number": duty,
-        "value": both(lambda: f"{duty:.1f}"),
-        "alt": both(lambda: T(f"Duty cycle {duty:.1f}: without loss the ratio would be {ideal:.2f}; with the series resistance it is {ratio:.2f}, "
+        "value": both(lambda: f"{duty:g}"),
+        "alt": both(lambda: T(f"Duty cycle {duty:g}: without loss the ratio would be {ideal:.2f}; with the series resistance it is {ratio:.2f}, "
                               f"and the efficiency is {eta:.1f} percent.",
-                              f"占空比 {duty:.1f}：无损耗时变比应为 {ideal:.2f}；有串联电阻时为 {ratio:.2f}，效率 {eta:.1f} %。")),
+                              f"占空比 {duty:g}：无损耗时变比应为 {ideal:.2f}；有串联电阻时为 {ratio:.2f}，效率 {eta:.1f} %。")),
         "readouts": [
             {"label": both(lambda: T("Ratio without loss", "无损耗时的变比")), "value": both(lambda: f"{ideal:.2f}")},
             {"label": both(lambda: T("Ratio with loss", "有损耗时的变比")), "value": both(lambda: f"{ratio:.2f}")},
@@ -481,7 +480,7 @@ def fig_cap_impedance() -> Figure:
     plot.curve([(math.log10(v(r["frequency"])), math.log10(v(r["capacitance_alone"]))) for r in z["curve"] if v(r["capacitance_alone"]) >= 0.01], "sec dash")
     plot.curve([(math.log10(v(r["frequency"])), math.log10(v(r["magnitude"]))) for r in z["curve"]], "s1 thick")
     plot.marker(math.log10(f_sw), math.log10(z_sw), "s2f")
-    plot.label(math.log10(f_sw), math.log10(z_sw), T(f"{f_sw / 1e3:.0f} kHz: {1e3 * z_sw:.0f} m{OHM}", f"{f_sw / 1e3:.0f} kHz：{1e3 * z_sw:.0f} m{OHM}"), "middle", dy=-14)
+    plot.label(math.log10(f_sw), math.log10(z_sw), T(f"{f_sw / 1e3:.0f} kHz: {1e3 * z_sw:.0f} m{OHM}", f"{f_sw / 1e3:.0f} kHz：{1e3 * z_sw:.0f} m{OHM}"), "middle", dx=14, dy=-16)
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("the real capacitor", "实际电容")), ("dash", "sec", T("its capacitance alone", "只有电容时")),
                 ("dot", "s2f", T("switching frequency", "开关频率"))])
@@ -505,7 +504,7 @@ def fig_cap_ripple(esr: float = 0.06) -> Figure:
                  T("Three curves over two periods, in millivolts about the mean. The voltage of the charge alone is a smooth wave of "
                    "5 millivolts from bottom to top. The voltage across the series resistance is a triangle, a copy of the ripple "
                    "current; its size grows with the resistance. Their sum, drawn thick, is what is measured at the terminals.",
-                   "两个周期内的三条曲线，单位为毫伏，以平均值为零点。电荷单独引起的电压是一条平滑的波形，峰峰值 5 毫伏。"
+                   "两个周期内的三条曲线，单位为毫伏，以平均值为零点。仅电荷部分引起的电压是一条平滑的波形，峰峰值 5 毫伏。"
                    "串联电阻上的电压是三角波，形状与纹波电流相同，大小随电阻增大。粗线是两者之和，也就是在电容端子上测到的电压。"), fixed=True)
     plot = Plot(fig, 40, s * 3.4, 380, 170, (0.0, 20.0), (-24.0, 24.0))
     plot.grid([-20.0, -10.0, 10.0, 20.0], [f"{MINUS}20", f"{MINUS}10", "10", unit("20", "mV")])
@@ -517,9 +516,9 @@ def fig_cap_ripple(esr: float = 0.06) -> Figure:
     fig.text(6.0, s * 1.0, T(f"series resistance {1e3 * esr:.0f} m{OHM}: ripple voltage {1e3 * v(row['ripple_voltage']):.1f} mV",
                              f"串联电阻 {1e3 * esr:.0f} m{OHM}：纹波电压 {1e3 * v(row['ripple_voltage']):.1f} mV"), "s")
     fig.text(6.0, s * 2.4, T(f"charge alone {1e3 * v(row['ripple_of_the_charge_alone']):.1f} mV, resistance alone {1e3 * v(row['ripple_of_the_esr_alone']):.1f} mV",
-                             f"电荷单独 {1e3 * v(row['ripple_of_the_charge_alone']):.1f} mV，电阻单独 {1e3 * v(row['ripple_of_the_esr_alone']):.1f} mV"), "s secf")
+                             f"仅电荷部分 {1e3 * v(row['ripple_of_the_charge_alone']):.1f} mV，仅电阻部分 {1e3 * v(row['ripple_of_the_esr_alone']):.1f} mV"), "s secf")
     fig.cursor = s * 1.4
-    fig.legend([("line", "s1", T("ripple voltage", "纹波电压")), ("line", "s3", T("charge alone", "电荷单独")), ("line", "s2", T("resistance alone", "电阻单独"))])
+    fig.legend([("line", "s1", T("ripple voltage", "纹波电压")), ("line", "s3", T("charge alone", "仅电荷部分")), ("line", "s2", T("resistance alone", "仅电阻部分"))])
     return fig
 
 
@@ -530,11 +529,11 @@ def cap_ripple_step(esr: float) -> dict:
         "number": esr,
         "value": both(lambda: f"{1e3 * esr:.0f} m{OHM}"),
         "alt": both(lambda: T(f"Series resistance {1e3 * esr:.0f} milliohms: the charge alone gives {charge:.1f} mV, the resistance alone {part:.1f} mV, "
-                              f"and the ripple voltage at the terminals is {total:.1f} mV from bottom to top.",
-                              f"串联电阻 {1e3 * esr:.0f} 毫欧：电荷单独引起 {charge:.1f} mV，电阻单独引起 {part:.1f} mV，端子上的纹波电压峰峰值为 {total:.1f} mV。")),
+                              f"and the ripple voltage at the terminals is {total:.1f} mV peak to peak.",
+                              f"串联电阻 {1e3 * esr:.0f} 毫欧：仅电荷部分引起 {charge:.1f} mV，仅电阻部分引起 {part:.1f} mV，端子上的纹波电压峰峰值为 {total:.1f} mV。")),
         "readouts": [
-            {"label": both(lambda: T("Charge alone", "电荷单独")), "value": both(lambda: f"{charge:.1f} mV")},
-            {"label": both(lambda: T("Resistance alone", "电阻单独")), "value": both(lambda: f"{part:.1f} mV")},
+            {"label": both(lambda: T("Charge alone", "仅电荷部分")), "value": both(lambda: f"{charge:.1f} mV")},
+            {"label": both(lambda: T("Resistance alone", "仅电阻部分")), "value": both(lambda: f"{part:.1f} mV")},
             {"label": both(lambda: T("Ripple voltage", "纹波电压")), "value": both(lambda: f"{total:.1f} mV")},
         ],
     }
@@ -567,6 +566,11 @@ def fig_cap_currents() -> Figure:
     return fig
 
 
+def hours_text(hours: float) -> str:
+    """A lifetime in hours, rounded to a hundred."""
+    return f"{round(hours, -2):.0f} h"
+
+
 def ambient_row(ambient: float) -> dict:
     return next(r for r in cap()["against_ambient"] if abs(v(r["ambient"]) - ambient) < 1e-9)
 
@@ -577,27 +581,29 @@ def fig_cap_lifetime(ambient: float = 65.0) -> Figure:
     s = size("small")
     fig = Figure(s * 3.4 + 170.0 + s * 3.6,
                  T("Every ten kelvin less in the core doubles the life of an electrolytic capacitor",
-                   "电解电容的芯子温度每降低十开尔文，寿命翻一倍"),
+                   "电解电容的芯包温度每降低十开尔文，寿命翻一倍"),
                  T(f"Lifetime by the ten-kelvin rule against core temperature, logarithmic scale; {life:.0f} h at {t_rated:.0f} \u00b0C, assumed",
-                   f"按十度法则估算的寿命随芯子温度的变化，对数坐标；假设 {t_rated:.0f} \u00b0C 时为 {life:.0f} h"),
+                   f"按十度法则估算的寿命随芯包温度的变化，对数坐标；假设 {t_rated:.0f} \u00b0C 时为 {life:.0f} h"),
                  T(f"A straight line on a logarithmic scale that falls from the upper left to the lower right: the lifetime against the "
-                   f"temperature of the core from 40 to 115 degrees Celsius. It passes {life:.0f} hours at {t_rated:.0f} degrees. A marked point "
+                   f"temperature of the core from 40 degrees Celsius up to the rated {t_rated:.0f} degrees, where it ends at {life:.0f} hours and a dashed line marks the rating. A marked point "
                    "shows the DC-link capacitor of the cell at the ambient temperature that is selected.",
-                   f"对数坐标上一条从左上降到右下的直线：芯子温度从 40 到 115 摄氏度时的寿命。它在 {t_rated:.0f} 度处经过 {life:.0f} 小时。"
+                   f"对数坐标上一条从左上降到右下的直线：芯包温度从 40 摄氏度到额定的 {t_rated:.0f} 度时的寿命，终点为 {life:.0f} 小时，虚线标出额定温度。"
                    "标记点是在所选环境温度下开关单元的直流母线电容。"), fixed=True)
-    plot = Plot(fig, 40, s * 3.4, 380, 170, (40.0, 115.0), (2.8, 6.1))
-    for level, label in ((3.0, "1 k"), (4.0, "10 k"), (5.0, "100 k"), (6.0, unit("1 M", "h"))):
+    plot = Plot(fig, 40, s * 3.4, 380, 170, (40.0, 112.0), (2.8, 6.1))
+    for level, label in ((3.0, "1 k"), (4.0, "10 k"), (5.0, "100 k"), (6.0, "1 M")):
         plot.fig.line(plot.x, plot.py(level), plot.x + plot.w, plot.py(level), "grid thin")
         plot.fig.text(plot.x - kit.units(6), plot.py(level) + s * 0.35, label, "s secf num", "end")
     plot.xaxis()
-    plot.curve([(t, math.log10(cap_lab.lifetime(t, life, t_rated))) for t in (40.0, 115.0)], "s1 thick")
+    plot.curve([(t, math.log10(cap_lab.lifetime(t, life, t_rated))) for t in (40.0, t_rated)], "s1 thick")
+    plot.fig.line(plot.px(t_rated), plot.y, plot.px(t_rated), plot.y + plot.h, "sec dash")
+    plot.label(t_rated, 5.85, T("rated", "额定"), "end", dx=-4, cls="s secf")
     core_t, hours = v(row["core_temperature"]), v(row["lifetime"])
     plot.fig.line(plot.px(core_t), plot.py(math.log10(hours)), plot.px(core_t), plot.y + plot.h, "sec dot")
     plot.marker(core_t, math.log10(hours), "s2f")
-    plot.xticks([40, 60, 80, 100, 115], ["40", "60", "80", "100", "115 \u00b0C"])
-    fig.text(6.0, s * 1.0, T(f"ambient {ambient:.0f} \u00b0C: core {core_t:.1f} \u00b0C", f"环境 {ambient:.0f} \u00b0C：芯子 {core_t:.1f} \u00b0C"), "s")
-    fig.text(6.0, s * 2.4, T(f"lifetime {hours / 1e3:.1f} thousand hours, {v(row['lifetime_years']):.1f} years",
-                             f"寿命 {hours / 1e3:.1f} 千小时，连续运行 {v(row['lifetime_years']):.1f} 年"), "s secf")
+    plot.xticks([40, 60, 80, 105], ["40", "60", "80", "105 \u00b0C"])
+    fig.text(6.0, s * 1.0, T(f"ambient {ambient:.0f} \u00b0C: core {core_t:.1f} \u00b0C", f"环境 {ambient:.0f} \u00b0C：芯包 {core_t:.1f} \u00b0C"), "s")
+    fig.text(6.0, s * 2.4, T(f"lifetime {hours_text(hours)}, {v(row['lifetime_years']):.1f} years of continuous operation",
+                             f"寿命 {hours_text(hours)}，连续运行 {v(row['lifetime_years']):.1f} 年"), "s secf")
     fig.cursor = s * 1.4
     fig.legend([("line", "s1", T("lifetime, in hours", "寿命（小时）")), ("dot", "s2f", T("the DC-link capacitor", "直流母线电容"))])
     return fig
@@ -605,16 +611,16 @@ def fig_cap_lifetime(ambient: float = 65.0) -> Figure:
 
 def cap_lifetime_step(ambient: float) -> dict:
     row = ambient_row(ambient)
-    core_t, hours, years = v(row["core_temperature"]), v(row["lifetime"]) / 1e3, v(row["lifetime_years"])
+    core_t, hours, years = v(row["core_temperature"]), hours_text(v(row["lifetime"])), v(row["lifetime_years"])
     return {
         "number": ambient,
         "value": both(lambda: f"{ambient:.0f} \u00b0C"),
         "alt": both(lambda: T(f"Ambient temperature {ambient:.0f} degrees Celsius: the core is at {core_t:.1f} degrees, and the rule gives a lifetime of "
-                              f"{hours:.1f} thousand hours, {years:.1f} years of continuous operation.",
-                              f"环境温度 {ambient:.0f} 摄氏度：芯子温度 {core_t:.1f} 度，按法则估算寿命为 {hours:.1f} 千小时，即连续运行 {years:.1f} 年。")),
+                              f"{hours}, {years:.1f} years of continuous operation.",
+                              f"环境温度 {ambient:.0f} 摄氏度：芯包温度 {core_t:.1f} 度，按法则估算寿命为 {hours}，即连续运行 {years:.1f} 年。")),
         "readouts": [
-            {"label": both(lambda: T("Core temperature", "芯子温度")), "value": both(lambda: f"{core_t:.1f} \u00b0C")},
-            {"label": both(lambda: T("Lifetime", "寿命")), "value": both(lambda: T(f"{hours:.1f} thousand h", f"{hours:.1f} 千小时"))},
+            {"label": both(lambda: T("Core temperature", "芯包温度")), "value": both(lambda: f"{core_t:.1f} \u00b0C")},
+            {"label": both(lambda: T("Lifetime", "寿命")), "value": both(lambda: hours)},
             {"label": both(lambda: T("Continuous operation", "连续运行")), "value": both(lambda: T(f"{years:.1f} years", f"{years:.1f} 年"))},
         ],
     }
@@ -629,11 +635,11 @@ def fig_cap_voltage() -> Figure:
                  T(f"Share of the nominal capacitance against DC voltage for a ceramic part rated {v(vol['ceramic_rated_voltage']):.0f} V; "
                    "an assumed curve that describes no product",
                    f"额定 {v(vol['ceramic_rated_voltage']):.0f} V 的陶瓷电容，实际电容量占标称值的比例随直流电压的变化；曲线为假设，不代表任何产品"),
-                 T(f"A curve that starts at 100 per cent with no voltage and falls ever faster to below 30 per cent at the rated voltage. "
+                 T(f"A curve that starts at 100 per cent with no voltage and falls, most steeply in its middle part, to below 30 per cent at the rated voltage. "
                    f"Two points are marked: {100 * v(out['share_of_nominal']):.0f} per cent at the {v(out['bias']):.0f} V of the output and "
                    f"{100 * v(link['share_of_nominal']):.0f} per cent at the {v(link['bias']):.0f} V of the DC link. A dashed horizontal line at 100 per "
                    "cent stands for film and electrolytic capacitors, whose capacitance does not depend on the voltage in this way.",
-                   f"一条曲线，无电压时为 100 %，随后越降越快，到额定电压时不足 30 %。标出了两个点：输出端的 {v(out['bias']):.0f} V 处为 "
+                   f"一条曲线，无电压时为 100 %，随后下降，中段最陡，到额定电压时不足 30 %。标出了两个点：输出端的 {v(out['bias']):.0f} V 处为 "
                    f"{100 * v(out['share_of_nominal']):.0f} %，直流母线的 {v(link['bias']):.0f} V 处为 {100 * v(link['share_of_nominal']):.0f} %。"
                    "100 % 处的水平虚线代表薄膜电容和电解电容，它们的电容量不这样随电压变化。"))
     plot = Plot(fig, 40, 10, 380, 160, (0.0, 25.0), (0.0, 110.0))
@@ -641,9 +647,9 @@ def fig_cap_voltage() -> Figure:
     plot.xaxis()
     plot.curve([(0.0, 100.0), (25.0, 100.0)], "sec dash")
     plot.curve([(v(r["bias"]), 100 * v(r["share_of_nominal"])) for r in vol["curve"]], "s1 thick")
-    for point, anchor, dx in ((out, "start", 8), (link, "end", 4)):
+    for point, anchor, dx in ((out, "start", 8), (link, "end", -6)):
         plot.marker(v(point["bias"]), 100 * v(point["share_of_nominal"]), "s2f")
-        plot.label(v(point["bias"]), 100 * v(point["share_of_nominal"]), f"{v(point['bias']):.0f} V: {100 * v(point['share_of_nominal']):.0f} %", anchor, dx=dx, dy=-10 if anchor == "end" else -8)
+        plot.label(v(point["bias"]), 100 * v(point["share_of_nominal"]), f"{v(point['bias']):.0f} V: {100 * v(point['share_of_nominal']):.0f} %", anchor, dx=dx, dy=16 if anchor == "end" else -8)
     plot.xticks([0, 5, 10, 15, 20, 25], ["0", "5", "10", "15", "20", "25 V"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("ceramic part, assumed curve", "陶瓷电容，假设曲线")), ("dash", "sec", T("film or electrolytic", "薄膜电容或电解电容"))])

@@ -176,7 +176,10 @@ class CapacitorSelection(unittest.TestCase):
         rows = d["against_ambient"]
         for a, b in zip(rows, rows[1:]):
             self.assertAlmostEqual(v(a["lifetime"]) / v(b["lifetime"]), 2.0, places=9)  # ten kelvin apart
-        self.assertFalse(rows[-1]["within_rated_temperature"])
+        self.assertTrue(rows[-1]["within_rated_temperature"])
+        self.assertFalse(cap_lab.analyse(ambient=105.0)["dc_link_capacitor"]["within_rated_temperature"])
+        self.assertTrue(d["impedance"]["has_a_resistive_stretch"])
+        self.assertFalse(cap_lab.analyse(esr=0.01, capacitance=47e-6)["impedance"]["has_a_resistive_stretch"])
         ripple = [v(r["ripple_voltage"]) for r in d["against_esr"]]
         self.assertEqual(ripple, sorted(ripple))
         shares = [v(r["share_of_nominal"]) for r in d["voltage"]["curve"]]

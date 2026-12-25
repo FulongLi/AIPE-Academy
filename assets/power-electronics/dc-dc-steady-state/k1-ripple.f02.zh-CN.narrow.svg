@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 466.54" width="290" height="307.5" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">纹波电压由两部分组成：一部分来自电荷，一部分来自串联电阻</title>
-<desc id="figure-desc">两个周期内的三条曲线，单位为毫伏，以平均值为零点。电荷单独引起的电压是一条平滑的波形，峰峰值 5 毫伏。串联电阻上的电压是三角波，形状与纹波电流相同，大小随电阻增大。粗线是两者之和，也就是在电容端子上测到的电压。</desc>
+<desc id="figure-desc">两个周期内的三条曲线，单位为毫伏，以平均值为零点。仅电荷部分引起的电压是一条平滑的波形，峰峰值 5 毫伏。串联电阻上的电压是三角波，形状与纹波电流相同，大小随电阻增大。粗线是两者之和，也就是在电容端子上测到的电压。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">纹波电压由两部分组成：一部分来自电荷，一部</text>
 <text x="6" y="51.28" class="t">分来自串联电阻</text>
@@ -25,14 +25,14 @@
 <text x="329.5" y="247.61" class="s secf num" text-anchor="middle">15</text>
 <text x="430.01" y="247.61" class="s secf num" text-anchor="end">20 μs</text>
 <text x="6" y="16.69" class="s" text-anchor="start">串联电阻 10 mΩ：纹波电压 5.8 mV</text>
-<text x="6" y="40.06" class="s secf" text-anchor="start">电荷单独 5.0 mV，电阻单独 4.0 mV</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">仅电荷部分 5.0 mV，仅电阻部分 4.0 mV</text>
 </g>
 <g transform="translate(0 401.53)">
 <line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>
 <text x="48.48" y="49.23" class="s">纹波电压</text>
 <line x1="129.24" y1="43.89" x2="162.62" y2="43.89" class="s3 thick"/>
-<text x="171.72" y="49.23" class="s">电荷单独</text>
-<line x1="252.48" y1="43.89" x2="285.86" y2="43.89" class="s2 thick"/>
-<text x="294.97" y="49.23" class="s">电阻单独</text>
+<text x="171.72" y="49.23" class="s">仅电荷部分</text>
+<line x1="269.17" y1="43.89" x2="302.55" y2="43.89" class="s2 thick"/>
+<text x="311.66" y="49.23" class="s">仅电阻部分</text>
 </g>
 </svg>

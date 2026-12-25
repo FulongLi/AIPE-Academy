@@ -410,6 +410,50 @@
           }
         }
       ]
+    },
+    {
+      "frame": "e1-ceiling.f10",
+      "number": 0.95,
+      "value": {
+        "en": "0.95",
+        "zh-CN": "0.95"
+      },
+      "alt": {
+        "en": "Duty cycle 0.95: without loss the ratio would be 20.00; with the series resistance it is 4.85, and the efficiency is 24.2 percent.",
+        "zh-CN": "占空比 0.95：无损耗时变比应为 20.00；有串联电阻时为 4.85，效率 24.2 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "20.00",
+            "zh-CN": "20.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "4.85",
+            "zh-CN": "4.85"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "24.2 %",
+            "zh-CN": "24.2 %"
+          }
+        }
+      ]
     }
   ]
 }

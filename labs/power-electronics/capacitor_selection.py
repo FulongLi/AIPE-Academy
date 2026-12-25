@@ -36,7 +36,7 @@ Outputs (JSON)
     dc_link_capacitor RMS current, loss, temperature rise and temperature of the core, lifetime, share of the rated
                       voltage in use
     against_esr       the ripple voltages of the output capacitor for a range of ESR values
-    against_ambient   core temperature and lifetime of the DC-link capacitor for ambient temperatures from 45 to 105
+    against_ambient   core temperature and lifetime of the DC-link capacitor for ambient temperatures from 45 to 95 degrees Celsius
     voltage           the ceramic part: capacitance left at 12 V and at 24 V, and the curve
     waveforms         the two capacitor currents and the output ripple voltage over two periods
 
@@ -67,7 +67,7 @@ import switching_cell  # noqa: E402
 
 MODEL = "aipe-academy-capacitor-selection-1"
 ESR_STEPS = (0.005, 0.01, 0.02, 0.04, 0.06, 0.1)
-AMBIENT_STEPS = (45.0, 55.0, 65.0, 75.0, 85.0, 95.0, 105.0)
+AMBIENT_STEPS = (45.0, 55.0, 65.0, 75.0, 85.0, 95.0)
 HOURS_PER_YEAR = 8760.0
 SAMPLES = 400  # per period
 q = core.q
@@ -137,6 +137,8 @@ def analyse(capacitance: float = 100e-6, esr: float = 0.06, esl: float = 10e-9, 
     # Output capacitor: the triangle of the inductor ripple.
     out = output_ripple(duty, ripple, period, capacitance, esr)
     output_rms = ripple / math.sqrt(12.0)
+    if abs(sum(sample[1] for sample in out["samples"][:-1])) > 1e-9 * ripple * SAMPLES:
+        raise ValueError("internal check failed: the output capacitor would carry an average current")
     if abs(out["charge"] - buck["capacitor_ripple"]["value"]) > 1e-3 * out["charge"]:
         raise ValueError("internal check failed: the ripple of the charge alone differs from the switching-cell lab")
     # DC-link capacitor: the current of the upper switch less its average.
@@ -164,6 +166,8 @@ def analyse(capacitance: float = 100e-6, esr: float = 0.06, esl: float = 10e-9, 
             "at_switching_frequency": q(impedance(frequency, capacitance, esr, esl), "Ohm"),
             "reactance_of_the_capacitance_at_switching_frequency": q(1.0 / (2.0 * math.pi * frequency * capacitance), "Ohm"),
             "capacitance_rules_below": q(corner, "Hz"), "resonance": q(resonance, "Hz"), "inductance_rules_above": q(upper_corner, "Hz"),
+            # With a small series resistance the two corners cross: there is no resistive stretch, only a resonance.
+            "has_a_resistive_stretch": corner < upper_corner,
             "curve": [{"frequency": q(f, "Hz"), "magnitude": q(impedance(f, capacitance, esr, esl), "Ohm"),
                        "capacitance_alone": q(1.0 / (2.0 * math.pi * f * capacitance), "Ohm")} for f in decades],
         },

@@ -187,7 +187,9 @@ def tool_check(v_in: float, frequency: float, inductance: float, capacitance: fl
         inductor, capacitor = design.inductors[0], design.capacitors[0]
         rows = {"duty": (1.0 - v_in / p["v_out"], design.duty), "inductance": (inductance, inductor.inductance),
                 "inductor_current": (p["i_l"], inductor.current_avg), "inductor_peak": (p["high"], inductor.current_peak),
-                "inductor_rms": (p["inductor_rms"], inductor.current_rms), "capacitance": (capacitance, capacitor.capacitance)}
+                "inductor_rms": (p["inductor_rms"], inductor.current_rms)}
+        if p["low"] >= p["i_out"]:   # the tool's capacitor formula holds while the diode current stays above the load current
+            rows["capacitance"] = (capacitance, capacitor.capacitance)
     except Exception as error:
         return {"available": False, "skipped": f"aipe_electrical could not size this stage: {type(error).__name__}: {error}"}
     worst = max(abs(b / a - 1.0) for a, b in rows.values())

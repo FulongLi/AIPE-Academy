@@ -33,10 +33,15 @@ EQ, CAP, BOOST = LESSONS
 # root of a triangle's RMS value, both inside formulas.
 GIVEN = {EQ: [], CAP: ["10", "12"], BOOST: []}
 INTERACTIVE = {
-    EQ: {"e1-ceiling": ("range", 9)},
-    CAP: {"k1-ripple": ("range", 6), "k1-lifetime": ("range", 7)},
+    EQ: {"e1-ceiling": ("range", 10)},
+    CAP: {"k1-ripple": ("range", 6), "k1-lifetime": ("range", 6)},
     BOOST: {"b1-duty": ("range", 7)},
 }
+
+
+def hours(value: float) -> str:
+    """A lifetime as the lesson and the figure print it: rounded to a hundred hours."""
+    return f"{round(value, -2):.0f} h"
 
 
 def text(slug: str, language: str = "en") -> str:
@@ -62,7 +67,8 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(c["inputs"]["thermal_resistance"]), 0, "K/W"), f(v(c["inputs"]["rated_voltage"]), 0, "V"), f(v(c["inputs"]["rated_life"]), 0, "h"),
         f(v(c["inputs"]["rated_temperature"]), 0, DEG), f(v(c["inputs"]["ambient"]), 0, DEG), f(v(out["current_peak_to_peak"]), 1, "A"),
         f(1e3 * v(out["ripple_of_the_esr_alone"]), 0, "mV"), f(1e3 * v(out["ripple_voltage"]), 0, "mV"), f(v(link["current_rms"]), 2, "A"),
-        f(1e3 * v(link["loss"]), 0, "mW"), f(v(link["core_temperature"]), 1, DEG), f(v(link["lifetime"]) / 1e3, 1), f(v(link["lifetime_years"]), 1),
+        f(1e3 * v(link["loss"]), 0, "mW"), f(v(link["core_temperature"]), 1, DEG), hours(v(link["lifetime"])), f(v(link["lifetime_years"]), 1),
+        f(v(c["voltage"]["ceramic_rated_voltage"]), 0, "V"),
         f(v(link["dc_voltage"]), 0, "V"), f(100 * v(link["share_of_rated_voltage"]), 0, "%"),
     ]
     b = boost_lab.analyse(simulate=False)
@@ -232,7 +238,7 @@ class InteractiveFigures(unittest.TestCase):
         for row in eq_lab.analyse(simulate_circuit=False)["against_duty"]:
             wanted = [f"{v(row['ideal_ratio']):.2f}", f"{v(row['ratio']):.2f}", f"{100 * v(row['efficiency']):.1f} %"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["e1-ceiling"], [f"{d:.1f}" for d in eq_lab.DUTIES], rows)
+        suite.frames_show(self, figures.OUT, self.manifests["e1-ceiling"], [f"{d:g}" for d in eq_lab.DUTIES], rows)
 
     def test_capacitor_frames_show_what_the_lab_computes(self):
         c = cap_lab.analyse()
@@ -243,9 +249,9 @@ class InteractiveFigures(unittest.TestCase):
         suite.frames_show(self, figures.OUT, self.manifests["k1-ripple"], [f"{1e3 * r:.0f} m{OHM}" for r in cap_lab.ESR_STEPS], rows)
         rows = []
         for row in c["against_ambient"]:
-            core, hours, years = f"{v(row['core_temperature']):.1f} {DEG}", f"{v(row['lifetime']) / 1e3:.1f}", f"{v(row['lifetime_years']):.1f}"
-            rows.append({"readouts": {"en": [core, f"{hours} thousand h", f"{years} years"], "zh-CN": [core, f"{hours} 千小时", f"{years} 年"]},
-                         "drawn": [core, hours, years]})
+            core, life, years = f"{v(row['core_temperature']):.1f} {DEG}", hours(v(row["lifetime"])), f"{v(row['lifetime_years']):.1f}"
+            self.assertTrue(row["within_rated_temperature"])   # no step of the figure lies beyond the rating
+            rows.append({"readouts": {"en": [core, life, f"{years} years"], "zh-CN": [core, life, f"{years} 年"]}, "drawn": [core, life, years]})
         suite.frames_show(self, figures.OUT, self.manifests["k1-lifetime"], [f"{t:.0f} {DEG}" for t in cap_lab.AMBIENT_STEPS], rows)
 
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 112.93" width="720" height="184.79" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Boost 变换器：电感在输入侧，二极管向输出供电</title>
-<desc id="figure-desc">占位图，正式的图尚待绘制。一个电路。左边的电压源接到电感，电感的另一端是开关节点。从开关节点向下经一只开关接到公共回线，向右经一只二极管接到电容和负载电阻，电容和负载的另一端都接回同一条回线。</desc>
+<desc id="figure-desc">占位图，正式的图尚待绘制。一个电路。左边的电压源接到电感，电感的另一端是开关节点。从开关节点向下经一只开关接到公共公共地线，向右经一只二极管接到电容和负载电阻，电容和负载的另一端都接回同一条公共地线。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">Boost 变换器：电感在输入侧，二极管向输出供电</text>
 <text x="6" y="22.55" class="s secf">左边输入 12 V，右边输出 24 V</text>
@@ -8,7 +8,7 @@
 <rect x="6" y="4" width="428" height="74" rx="3.67" class="neutral f"/>
 <text x="220" y="17.2" class="s" text-anchor="middle">此处的图待绘制 (boost-circuit)</text>
 <text x="220" y="28.2" class="s secf" text-anchor="middle">电源、电感 L、开关节点</text>
-<text x="220" y="39.2" class="s secf" text-anchor="middle">开关：从开关节点接到回线</text>
+<text x="220" y="39.2" class="s secf" text-anchor="middle">开关：从开关节点接到公共地线</text>
 <text x="220" y="50.2" class="s secf" text-anchor="middle">二极管：从开关节点接到电容 C 和负载</text>
 </g>
 <g transform="translate(0 109.26)">
