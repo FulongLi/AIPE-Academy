@@ -70,7 +70,7 @@ At this duty cycle the ramp alone makes the source imperfect: the low-frequency 
 
 A plant with one pole needs no double phase lead. An integrator, a zero at 2.0 kHz and a pole on the zero of the capacitor branch form a type 2. The zero lies at a fifth of the 10 kHz crossover: low enough to return most of the integrator's phase, high enough for a quick recovery.
 
-The model gives a phase margin of 80.7°; with the plant point measured at the crossover it is 71.5°. After the step the output dips by 62.2 mV and is back within 5 mV after 0.22 ms. The voltage-mode loop gives 60.6 mV and 0.45 ms: equal crossovers give nearly equal dips, and the recovery follows each compensator's zeros, which lie higher here.
+The model gives a phase margin of 80.7°; with the plant point measured at the crossover it is 71.5°. After the step the output dips by 62.2 mV and is back within 5 mV after 0.22 ms. The voltage-mode loop gives 60.5 mV and 0.45 ms: equal crossovers give nearly equal dips, and the recovery follows each compensator's zeros, which lie higher here.
 
 ## Average current-mode control
 
@@ -91,7 +91,7 @@ The running converter with a compensating ramp of 40 A/ms, assumed and describin
 3. With the ramp the factor is −0.33 for the running design and −0.46 at 19 V.
 4. Plant: low-frequency gain 26.9 dB, one pole at 354 Hz.
 5. Type 2 at the crossover of the voltage-mode loop: phase margin 80.7° in the model, 71.5° with the measured point.
-6. Load step: the largest deviation is −62.2 mV, against −60.6 mV for the voltage-mode loop.
+6. Load step: the largest deviation is −62.2 mV, against −60.5 mV for the voltage-mode loop.
 7. The commanded current lies 0.40 A above the average.
 
 A cycle-by-cycle simulation of ideal elements and a model, not a measurement. Limits and wind-up belong to the lesson on cascaded loops (planned).

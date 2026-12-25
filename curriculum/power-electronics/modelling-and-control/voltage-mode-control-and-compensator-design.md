@@ -78,7 +78,7 @@ The phase of this loop never reaches −180° below half the switching frequency
 
 The loop cannot answer at once: the capacitor supplies the missing current and the output dips until the duty cycle has risen. The load steps at the start of a switching period, and dip and recovery are read on means over each period, so the ripple is not in them.
 
-At a crossover of 10 kHz the switched circuit dips by 60.6 mV and is back within 5 mV after 450 μs; at 3 kHz the dip is 168.0 mV. A step to 5 A drives the control voltage to the peak of the ramp, where this model holds it: the loop is no longer linear, and the dip is 0.51 V where proportion would give 0.30 V.
+At a crossover of 10 kHz the switched circuit dips by 60.5 mV and is back within 5 mV after 450 μs; at 3 kHz the dip is 167.9 mV. A step to 5 A drives the control voltage to the peak of the ramp, where this model holds it: the loop is no longer linear, and the dip is 0.51 V where proportion would give 0.30 V.
 
 ## The loop lowers the output impedance
 
@@ -102,7 +102,7 @@ The converter and the assumed values stated under Figure 1. Wanted: a crossover 
 2. Boost needed: 130.3°. A type 2 gives 65.2° and a margin of −5.1°: not enough.
 3. Type 3: both zeros at 1.29 kHz, poles at 31.8 kHz and 50 kHz, boost 136.5°, margin 66.2°.
 4. Switched circuit in time: integrator and type 2 oscillate, the type 3 settles.
-5. Load step of Figure 5: dip 60.6 mV in the switched circuit and 61.3 mV in the averaged model, back within 5 mV after 450 μs.
+5. Load step of Figure 5: dip 60.5 mV in the switched circuit and 61.3 mV in the averaged model, back within 5 mV after 450 μs.
 
 Model results with ideal elements, not a measurement; crossover, margin, load step and band are assumed.
 

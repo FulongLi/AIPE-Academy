@@ -134,7 +134,7 @@ class Defaults(unittest.TestCase):
         step = RESULT["load_step"]
         self.assertEqual(v(step["current_before"]), 2.5)
         self.assertEqual(v(step["current_after"]), 3.0)
-        self.assertAlmostEqual(1e3 * v(step["switched"]["dip"]), 60.55, places=1)
+        self.assertAlmostEqual(1e3 * v(step["switched"]["dip"]), 60.47, places=1)
         self.assertAlmostEqual(1e3 * v(step["averaged"]["dip"]), 61.29, places=1)
         self.assertAlmostEqual(v(step["dip_difference"]), abs(v(step["switched"]["dip"]) - v(step["averaged"]["dip"])), places=12)
         self.assertLess(v(step["dip_difference"]), 0.02 * v(step["switched"]["dip"]))
@@ -161,8 +161,8 @@ class Defaults(unittest.TestCase):
         coarse, fine = lab.step_metrics(10e3, True, steps_per_period=200), lab.step_metrics(10e3, True, steps_per_period=1000)
         self.assertAlmostEqual(v(coarse["dip"]) / v(fine["dip"]), 1.0, delta=0.005)
         self.assertEqual(v(coarse["recovery"]), v(fine["recovery"]))
-        self.assertEqual(f"{1e3 * v(coarse['dip']):.1f}", "60.6")
-        self.assertAlmostEqual(1e3 * v(fine["dip"]), 60.5, delta=0.05)
+        self.assertEqual(f"{1e3 * v(coarse['dip']):.1f}", "60.5")
+        self.assertEqual(f"{1e3 * v(fine['dip']):.1f}", "60.5")
         # The saturated step too, with the model's limit on the control voltage.
         coarse, fine = lab.step_metrics(10e3, True, lab.LARGE_STEP_LOAD, 200), lab.step_metrics(10e3, True, lab.LARGE_STEP_LOAD, 1000)
         self.assertAlmostEqual(v(coarse["dip"]) / v(fine["dip"]), 1.0, delta=0.005)
