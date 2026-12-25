@@ -18,9 +18,9 @@ A regulator measures what it has, compares it with what it wants and acts on the
 
 ## The loop
 
-![Placeholder for a block diagram: reference, subtraction, error, controller, delay, plant, output, and the output fed back to the subtraction](../../../assets/foundations/signals-and-feedback/s2-loop.svg)
+![Block diagram: the reference r enters a subtraction, the error e passes through the controller, the delay and the plant to the output y, and a line takes y back to the subtraction](../../../assets/foundations/signals-and-feedback/s2-loop.svg)
 
-*Figure 2. The loop of this lesson (the block diagram is still to be drawn).*
+*Figure 2. The loop of this lesson, the case $$\beta = 1$$: the output is fed back directly.*
 
 The reference $$r$$ is what is wanted, and the output $$y$$ is what is measured. A forward path of gain $$A$$ acts on their difference, and a fraction $$\beta$$ of the output is fed back: $$y = A\,(r - \beta y)$$. The product once round the loop, $$T = A\beta$$, is the loop gain; the minus sign of the subtraction is not counted in it.
 
@@ -88,7 +88,7 @@ The gain margin is read where the phase is −180°: the decibels by which the l
 
 ![A step response that reaches the reference quickly and passes it by a few percent, with a dot at its highest point](../../../assets/foundations/signals-and-feedback/s2-step.svg)
 
-*Figure 6. The step response of the closed loop; on the website the gain of the controller can be changed.*
+*Figure 6. The step response of the closed loop; on the AIPE website the gain of the controller can be changed.*
 
 Raising $$\omega_i$$ lifts the whole loop-gain curve and moves the crossover to the right, where the phase is lower: the loop becomes faster, its phase margin smaller, and the step response overshoots. Near 60° the output passes the reference by a few percent; below about 45° it rings, and at 0° it never settles. Hence the usual aim: 45° to 60° of phase margin and about 10 dB of gain margin.
 
