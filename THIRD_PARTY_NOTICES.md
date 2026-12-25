@@ -6,7 +6,7 @@ The licence of this repository's own content is in [LICENSE.md](LICENSE.md). The
 
 | | |
 | --- | --- |
-| What is used | The outlines of ten circuit symbols: MOSFET with body diode, IGBT with diode, diode, inductor, capacitor, resistor, source circle, two-winding transformer with polarity dots, power ground, signal ground |
+| What is used | The outlines of eighteen circuit symbols: MOSFET with body diode, IGBT with diode, NPN transistor, thyristor, diode, Schottky diode, Zener diode, inductor, capacitor, resistor, fuse, source circle, two-winding transformer with polarity dots, operational amplifier, power ground, signal ground, chassis, protective earth |
 | Where it lies here | `scripts/schematic_symbols.json`, and through it every schematic that `scripts/schematic_kit.py` draws under `assets/` |
 | Source | "Electric Symbols for Inkscape", Paderborn University, Department of Power Electronics and Electrical Drives (LEA), <https://github.com/upb-lea/Inkscape_electric_Symbols> |
 | Licence | Creative Commons CC0 1.0 Universal (public domain dedication), <https://creativecommons.org/publicdomain/zero/1.0/> |
@@ -14,7 +14,7 @@ The licence of this repository's own content is in [LICENSE.md](LICENSE.md). The
 
 The sheet's licence was not checked again at its source for this repository; it is recorded as AIPE Sketcher's own notice states it (confirmed there on 2026-10-20 from the upstream `LICENSE` file and from the declaration in the sheet's metadata). CC0 places no conditions on use, so this notice is a record of provenance and a courtesy credit.
 
-`scripts/tools/extract_schematic_symbols.py` wrote the JSON file from the sheet: each symbol's strokes as absolute segments, moved to the symbol's reference point and scaled to the sheet's grid step. Nothing was redrawn. The arrowheads of the two transistor symbols, which the sheet draws with a marker, are written as small filled triangles. The sheet itself is not in this repository.
+`scripts/tools/extract_schematic_symbols.py` wrote the JSON file from the sheet: each symbol's strokes as absolute segments, moved to the symbol's reference point and scaled to the sheet's grid step. Nothing was redrawn. The arrowheads of the transistor symbols, which the sheet draws with a marker, are written as small filled triangles. The sheet itself is not in this repository.
 
 ## AIPE Sketcher
 
@@ -26,6 +26,6 @@ The sheet's licence was not checked again at its source for this repository; it 
 
 No code of AIPE Sketcher is copied: the kit is written for this repository's figure style and its two editions of every figure. AIPE Sketcher is not a dependency of the build; the figure scripts stay on the Python standard library.
 
-The symbols the kit draws itself (the ideal switch, the marks of the DC, AC and current sources, the terminal circle) and all block-diagram elements of `scripts/block_kit.py` are original to this repository.
+The symbols the kit draws itself (the ideal switch, the marks of the DC, AC and current sources, the diamonds of the dependent sources, the signs of the operational amplifier, the terminal circle) and all block-diagram elements of `scripts/block_kit.py` are original to this repository.
 
 The names "AIPE", "AIPE Sketcher" and "AIPE Labs" are not licensed by any of the above.

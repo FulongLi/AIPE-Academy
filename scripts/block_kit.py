@@ -18,7 +18,9 @@ Rules, which hold by construction or are checked:
     forward path   on one line, left to right; the reader follows the signal as a sentence. In the narrow edition
                    a path too long for the width of a phone runs top to bottom instead, with the feedback at its left
     feedback       leaves at a dot on the forward line, returns below it and enters a summing junction from below;
-                   a second loop returns one level lower, so that no line crosses another
+                   a second loop returns one level lower, so that no line crosses another. A short local return
+                   round one or two blocks (level 0: an anti-windup path) runs above the line and enters from above
+    groups         a dashed outline with a name round neighbouring elements of the forward path ("digital controller")
     blocks         one height for all; one width for all where the line has room, otherwise each as wide as its
                    text needs, in steps; two lines of text at most, or a glyph and one line
     spacing        the same distance between all elements of the forward path
@@ -38,7 +40,8 @@ import figure_style as lib
 from figure_style import WIDTH, Figure, plain_length, size, units
 
 MINUS = "\u2212"
-GLYPHS = ("saturation", "pwm", "sampler", "hold", "delay")
+GLYPHS = ("saturation", "pwm", "sampler", "hold", "delay", "comparator")
+GLYPH_HALF = {"comparator": 8.0}  # half the height of a glyph in units; 6 where nothing is said
 # Width of a character in em, by class: a block is sized to its text, so the estimate is finer than the one used for
 # wrapping prose. It errs on the wide side; the padding of a block takes up what a fallback font adds.
 NARROW, WIDE = set("ijlI.,:;'!|()[]/ \u00b7"), set("mwMW@%\u2248")
@@ -65,6 +68,7 @@ class BlockDiagram:
         self.path: list[dict] = []         # elements and signal names of the forward path, in order
         self.loops: list[dict] = []
         self.injections: list[dict] = []
+        self.groups: list[dict] = []
         self.drawn = False
 
     # ---- what a figure script says
@@ -96,9 +100,16 @@ class BlockDiagram:
         `take` is the element after which the signal is taken (default: the last one, the output); `via` lists blocks
         on the way back as (title, sub) pairs, in the order the signal meets them; `level` 2 is a second, outer loop.
         """
-        if to["kind"] == "sum" and to["signs"]["below"] is None:
-            raise ValueError("Block diagram: a feedback path ends in a summing junction that has a sign for what comes from below")
+        side = "above" if level == 0 else "below"
+        if to["kind"] == "sum" and to["signs"][side] is None:
+            raise ValueError(f"Block diagram: a feedback path ends in a summing junction that has a sign for what comes from {side}")
+        if level == 0 and take is None:
+            raise ValueError("Block diagram: a local return (level 0) names the element after which it is taken")
         self.loops.append({"to": to, "take": take, "via": via or [], "label": label, "level": level})
+
+    def group(self, first: dict, last: dict, label: str) -> None:
+        """A dashed outline round the elements from `first` to `last` of the forward path, with its name above it."""
+        self.groups.append({"first": first, "last": last, "label": label})
 
     def inject(self, to: dict, label: str) -> None:
         """A signal that enters a summing junction from above: a feed-forward term or a disturbance."""
@@ -196,21 +207,27 @@ class BlockDiagram:
         self.pad = 9.0
         width = max([self.block_text_width(e) for e in elements if e["kind"] == "block"], default=0.0)
         via_width = max([self.block_text_width({"title": title, "sub": sub}) for loop in self.loops for title, sub in loop["via"]], default=0.0)
-        levels = sorted({loop["level"] for loop in self.loops})
+        levels = sorted({loop["level"] for loop in self.loops if loop["level"] > 0})
+        local = any(loop["level"] == 0 for loop in self.loops)
         # Return lines stand at the left, the outer loop outermost; a loop with blocks on its way back needs their width.
+        # A local return (level 0) stands at the right.
         lane = max(via_width, units(18.0))
         returns = {level: self.left + lane / 2 + (len(levels) - 1 - k) * units(16.0) for k, level in enumerate(levels)}
         x_main = max(returns.values(), default=self.left) + lane / 2 + units(18.0) + width / 2
-        beside = max([text_width(name, "small") for name in names if name] + [text_width(i["label"], "small") + units(26.0) for i in self.injections], default=0.0)
+        beside = max([text_width(name, "small") for name in names if name] + [text_width(i["label"], "small") + units(26.0) for i in self.injections]
+                     + ([width / 2 + units(10.0) + lane] if local else []), default=0.0)
         if x_main + max(width / 2, units(8.0) + beside) > self.right:
             raise ValueError("Block diagram: too wide for a phone even top to bottom; shorten the texts")
         x_main = max(x_main, (self.left + self.right) / 2 - (beside - lane) / 4)
         if x_main + max(width / 2, units(8.0) + beside) > self.right:
             x_main = self.right - max(width / 2, units(8.0) + beside)
-        y = self.y - h / 2
-        centres, stops = {}, []
+        returns[0] = x_main + width / 2 + units(10.0) + lane / 2
+        y = self.y - h / 2 + ((size("small") + units(10.0)) if self.groups else 0.0)
+        centres, stops, tops = {}, [], {}
         for k, element in enumerate(elements):
             gap = 0.0 if (k == 0 and not self.enter) else units(20.0) if names[k] is None else size("small") * 1.9
+            if gap and any(group["first"] is element for group in self.groups):
+                gap += size("small") + units(8.0)  # room for the name of the group above its outline
             size_y = 2 * r if element["kind"] == "sum" else h
             if gap:
                 fig.arrow(x_main, y, x_main, y + gap, "ink", "inkf")
@@ -219,6 +236,7 @@ class BlockDiagram:
             stops.append((y, y + gap))
             y += gap
             centres[id(element)] = y + size_y / 2
+            tops[id(element)] = (y, y + size_y)
             if element["kind"] == "sum":
                 fig.circle(x_main, y + r, r, "ink white")
                 signs = element["signs"]
@@ -253,7 +271,7 @@ class BlockDiagram:
             if cy >= ty:
                 raise ValueError("Block diagram: a feedback path returns to a junction before its take-off point")
             x = returns[loop["level"]]
-            edge = x_main - (r if loop["to"]["kind"] == "sum" else width / 2)
+            edge = (r if loop["to"]["kind"] == "sum" else width / 2) * (1 if loop["level"] == 0 else -1) + x_main
             if not self.ring:
                 fig.node(x_main, ty, "inkf")
             via = loop["via"]
@@ -272,10 +290,16 @@ class BlockDiagram:
                     at -= gap + h
                 fig.line(x, at, x, cy, "ink")
             fig.arrow(x, cy, edge, cy, "ink", "inkf")
-            if loop["label"]:
+            if loop["label"] and loop["level"] == 0:   # beside the lane at the right, under its lower corner
+                fig.text(min(x + lane / 2, self.right), ty + size("small") * 1.2, loop["label"], "s secf", "end", raw=True)
+            elif loop["label"]:
                 bottom = max(bottom, ty) + size("small") * 1.5
                 fig.text(self.left, bottom, loop["label"], "s secf", raw=True)
                 bottom += size("small") * 0.4
+        for group in self.groups:
+            top, low = tops[id(group["first"])][0] - units(7.0), tops[id(group["last"])][1] + units(7.0)
+            fig.rect(x_main - width / 2 - units(7.0), top, width + units(14.0), low - top, "sec dash o", units(6.0))
+            fig.text(x_main + units(8.0), top - units(5.0), group["label"], "s secf", raw=True)
         fig.see(self.y - h / 2, bottom)
 
     @staticmethod
@@ -286,10 +310,19 @@ class BlockDiagram:
     def draw_block(self, x0: float, yc: float, w: float, element: dict) -> None:
         fig, h = self.fig, self.height
         fig.rect(x0, yc - h / 2, w, h, "accent f" if element.get("accent") else "neutral f", units(5.0))
-        title_y = yc - h / 2 + units(6.0) + size("text") * 1.0
+        # Two lines stand centred in the block, whatever its height; a glyph takes the place of the first line.
+        both_lines = size("text") + size("small") * 1.35
+        title_y = yc - both_lines / 2 + size("text") * 0.82
         sub_y = title_y + size("small") * 1.35
-        if element.get("glyph"):
-            self.glyph(element["glyph"], x0 + w / 2, yc - (size("small") * 0.6 if element.get("sub") else 0.0))
+        if element.get("glyph") and element.get("sub"):
+            # The glyph stands in the middle of the room above its line of text, clear of it, or the block is refused.
+            top, text_top = yc - h / 2, sub_y - size("small") * 0.75
+            half = units(GLYPH_HALF.get(element["glyph"], 6.0))
+            if text_top - top < 2 * half + units(4.0):
+                raise ValueError(f"Block diagram: the block is too low for the glyph {element['glyph']!r} and a line under it")
+            self.glyph(element["glyph"], x0 + w / 2, (top + text_top) / 2)
+        elif element.get("glyph"):
+            self.glyph(element["glyph"], x0 + w / 2, yc)
         elif element.get("sub"):
             fig.text(x0 + w / 2, title_y, element["title"], "", "middle", raw=True)
         else:
@@ -311,6 +344,11 @@ class BlockDiagram:
         elif name == "hold":
             fig.polyline([(cx - 13 * u, cy + 6 * u), (cx - 13 * u, cy + 2 * u), (cx - 4 * u, cy + 2 * u), (cx - 4 * u, cy - 2 * u), (cx + 5 * u, cy - 2 * u),
                           (cx + 5 * u, cy - 6 * u), (cx + 13 * u, cy - 6 * u)], "ink")
+        elif name == "comparator":
+            fig.polyline([(cx - 9 * u, cy - 8 * u), (cx + 9 * u, cy), (cx - 9 * u, cy + 8 * u), (cx - 9 * u, cy - 8 * u)], "ink")
+            fig.line(cx - 7 * u, cy - 3.5 * u, cx - 3.5 * u, cy - 3.5 * u, "ink thin")
+            fig.line(cx - 5.25 * u, cy - 5.2 * u, cx - 5.25 * u, cy - 1.8 * u, "ink thin")
+            fig.line(cx - 7 * u, cy + 3.5 * u, cx - 3.5 * u, cy + 3.5 * u, "ink thin")
         elif name == "delay":
             fig.polyline([(cx - 13 * u, cy + 6 * u), (cx - 9 * u, cy + 6 * u), (cx - 9 * u, cy - 6 * u), (cx - 2 * u, cy - 6 * u)], "sec")
             fig.polyline([(cx - 2 * u, cy + 6 * u), (cx + 4 * u, cy + 6 * u), (cx + 4 * u, cy - 6 * u), (cx + 13 * u, cy - 6 * u)], "ink")
@@ -348,16 +386,25 @@ class BlockDiagram:
         # Injections from above.
         for injection in self.injections:
             cx = self.centre(injection["to"])
-            top = y - h / 2 - units(16.0)
+            top = y - h / 2 - units(16.0) - (size("small") + units(8.0) if self.groups else 0.0)
             fig.arrow(cx, top, cx, y - r, "ink", "inkf")
             fig.text(cx, top - units(5.0), injection["label"], "s", "middle", raw=True)
         # Feedback paths below.
         drop = h / 2 + units(18.0)
         via_drop = h + units(16.0)
         deepest = 0.0
-        levels = sorted({loop["level"] for loop in self.loops})
-        has_via = {level: any(loop["via"] for loop in self.loops if loop["level"] == level) for level in levels}
+        levels = sorted({loop["level"] for loop in self.loops if loop["level"] > 0})
+        has_via = {level: any(loop["via"] for loop in self.loops if loop["level"] == level) for level in sorted({loop["level"] for loop in self.loops})}
         offsets, running = {}, y
+        if 0 in has_via:  # a local return runs above the line
+            offsets[0] = y - (via_drop if has_via[0] else drop)
+        highest = y - h / 2
+        for group in self.groups:
+            x0, x1 = group["first"]["x0"] - units(8.0), group["last"]["x0"] + group["last"]["w"] + units(8.0)
+            top = y - h / 2 - units(8.0)
+            fig.rect(x0, top, x1 - x0, h + units(16.0), "sec dash o", units(6.0))
+            fig.text(x0 + units(2.0), top - units(6.0), group["label"], "s secf", raw=True)
+            highest = min(highest, top - units(6.0) - size("small"))
         for level in levels:
             running += (via_drop if has_via[level] else drop) if level == levels[0] else (via_drop if has_via[level] else units(22.0))
             offsets[level] = running
@@ -374,6 +421,9 @@ class BlockDiagram:
             if sx >= tx:
                 raise ValueError("Block diagram: a feedback path returns to a junction before its take-off point")
             fy = offsets[loop["level"]]
+            up = loop["level"] == 0
+            if up and any(sx < self.centre(i["to"]) < tx for i in self.injections):
+                raise ValueError("Block diagram: a signal injected from above would cross a local return")
             if not self.ring:
                 fig.node(tx, y, "inkf")
             via = loop["via"]
@@ -393,7 +443,15 @@ class BlockDiagram:
                     self.draw_block(x - gap - w, fy, w, {"title": title, "sub": sub})
                     x -= gap + w
                 fig.line(x, fy, sx, fy, "ink")
-            fig.arrow(sx, fy, sx, y + (r if loop["to"]["kind"] == "sum" else h / 2), "ink", "inkf")
+            reach = r if loop["to"]["kind"] == "sum" else h / 2
+            fig.arrow(sx, fy, sx, y - reach if up else y + reach, "ink", "inkf")
+            if up:
+                top = fy - (h / 2 if via else 0.0)
+                if loop["label"]:
+                    fig.text((sx + tx) / 2, top - units(5.0), loop["label"], "s secf", "middle", raw=True)
+                    top -= units(5.0) + size("small")
+                highest = min(highest, top)
+                continue
             bottom = fy + (h / 2 if via else 0.0)
             if loop["label"]:
                 label_y = bottom + size("small") * 1.3
@@ -403,4 +461,4 @@ class BlockDiagram:
                 fig.text(mid, label_y, loop["label"], "s secf", "middle", raw=True)
                 bottom = label_y + size("small") * 0.4
             deepest = max(deepest, bottom)
-        fig.see(y - h / 2, max(deepest, y + h / 2))
+        fig.see(highest, max(deepest, y + h / 2))

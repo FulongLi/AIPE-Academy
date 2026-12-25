@@ -25,14 +25,14 @@
 <text x="35.96" y="57.52" class="s secf" text-anchor="end">+</text>
 <text x="61.75" y="67.99" class="s secf" text-anchor="start">−</text>
 <rect x="84.92" y="8.37" width="101.96" height="63.27" rx="7.59" class="neutral f"/>
-<text x="135.9" y="34.16" class="" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">s</tspan></text>
-<text x="135.9" y="56.69" class="s secf" text-anchor="middle">controller</text>
+<text x="135.9" y="34.08" class="" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="135.9" y="56.61" class="s secf" text-anchor="middle">controller</text>
 <rect x="202.05" y="8.37" width="66.76" height="63.27" rx="7.59" class="neutral f"/>
 <polyline points="215.71,49.1 221.78,49.1 221.78,30.9 232.4,30.9" class="sec"/>
 <polyline points="232.4,49.1 241.5,49.1 241.5,30.9 255.15,30.9" class="ink"/>
 <rect x="283.98" y="8.37" width="105.3" height="63.27" rx="7.59" class="neutral f"/>
-<text x="336.63" y="34.16" class="" text-anchor="middle">1/(1 + <tspan font-style="italic">s</tspan>/<tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">)</tspan></text>
-<text x="336.63" y="56.69" class="s secf" text-anchor="middle">plant</text>
+<text x="336.63" y="34.08" class="" text-anchor="middle">1/(1 + <tspan font-style="italic">s</tspan>/<tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">)</tspan></text>
+<text x="336.63" y="56.61" class="s secf" text-anchor="middle">plant</text>
 <circle cx="402.93" cy="40" r="3.94" class="inkf" style="stroke:none"/>
 <polyline points="402.93,40 402.93,98.94 54.17,98.94" class="ink"/>
 <line x1="54.17" y1="98.94" x2="54.17" y2="62.76" class="ink"/>

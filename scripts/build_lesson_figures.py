@@ -41,9 +41,17 @@ OLDER = {"assets/power-electronics/three-phase-inverter", "assets/power-electron
          "assets/foundations/storage-and-waveforms", "assets/migrated/buck"}
 
 
+def module_names(folder: Path = MODULES) -> list[str]:
+    """The figure modules of a folder, in the order of their file names.
+
+    A file whose name begins with an underscore is not a lesson's module: it holds what several modules share
+    (`from _bars import bar_row`) and is imported by them, not built."""
+    return [path.stem for path in sorted(folder.glob("[a-z]*.py"))]
+
+
 def modules(only: str | None = None) -> list:
-    """The figure modules, in the order of their file names."""
-    names = [path.stem for path in sorted(MODULES.glob("[a-z]*.py"))]
+    """The figure modules, imported."""
+    names = module_names()
     if only is not None:
         if only not in names:
             raise ValueError(f"no figure module {only!r} in scripts/lesson_figures/")

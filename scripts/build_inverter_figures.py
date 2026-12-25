@@ -69,34 +69,6 @@ PHASE = ("s1", "s2", "s3")  # phase a blue, b orange, c green in every figure
 
 # ----------------------------------------------------------------------------- schematic parts
 
-def switch(fig: Figure, x: float, y_top: float, y_bottom: float, closed: bool, cls: str) -> None:
-    """A switch as two terminals and a blade; a closed switch is drawn in the phase colour."""
-    a, b = y_top + 0.28 * (y_bottom - y_top), y_bottom - 0.28 * (y_bottom - y_top)
-    live = cls if closed else "ink"
-    fig.line(x, y_top, x, a, live)
-    fig.line(x, b, x, y_bottom, live)
-    if closed:
-        fig.line(x, a, x, b, live + " thick")
-    else:
-        fig.line(x, b, x + 0.42 * (b - a), a + 2, "ink")
-    fig.node(x, a, (cls + "f") if closed else "inkf")
-    fig.node(x, b, (cls + "f") if closed else "inkf")
-
-
-def split_source(fig: Figure, x: float, top: float, bottom: float) -> float:
-    """Two stacked DC sources with the midpoint O; returns the midpoint height."""
-    mid = (top + bottom) / 2.0
-    for y0, y1 in ((top, mid), (mid, bottom)):
-        centre = (y0 + y1) / 2.0
-        fig.line(x, y0, x, centre - 4)
-        fig.line(x, centre + 4, x, y1)
-        fig.line(x - 10, centre - 4, x + 10, centre - 4)
-        fig.line(x - 5, centre + 4, x + 5, centre + 4, "ink thick")
-    fig.node(x, mid)
-    fig.text(x - 9, mid + size("text") * 0.35, "O", "", "end")
-    return mid
-
-
 # ----------------------------------------------------------------------------- lesson 1
 
 def fig_bridge_state() -> Figure:
@@ -148,18 +120,21 @@ def fig_pole_voltage() -> Figure:
                  T("One half-bridge leg drawn twice. With the upper switch closed the output sits at plus half the DC-link voltage "
                    "against the midpoint O; with the lower switch closed it sits at minus half.",
                    "同一个半桥桥臂画了两次：上管导通时，输出相对中点 O 为正的一半母线电压；下管导通时为负的一半。"))
-    for x0, s in ((44.0, 1), (264.0, 0)):
-        top, bottom, leg = 12.0, 142.0, x0 + 84.0
-        fig.line(x0, top, leg, top)
-        fig.line(x0, bottom, leg, bottom)
-        mid = split_source(fig, x0, top, bottom)
-        switch(fig, leg, top, mid, bool(s), "s1")
-        switch(fig, leg, mid, bottom, not s, "s1")
-        fig.line(leg, mid, leg + 40, mid, "s1")
-        fig.node(leg, mid, "s1f", units(3.4))
-        fig.text(leg + 46, mid + size("text") * 0.35, "a")
-        fig.text(x0 + 50, 170, sym("s", "a", f" = {s}"), "", "middle", raw=True)
-        fig.text(x0 + 50, 170 + size("text") * 1.4, sym("v", "aO", " = ") + ("+" if s else "\u2212") + sym("V", "dc", "/2"), "", "middle", raw=True)
+    for x0, s in ((34.0, 1), (254.0, 0)):
+        sch = Schematic(fig, x=x0, y=10.0, g=11.0)  # two drawings side by side: scale and place are given
+        upper_source = sch.part("source_dc", (2, 3))
+        lower_source = sch.part("source_dc", (2, 9))
+        upper, lower, _ = sch.leg(9, 0, "switch_closed" if s else "switch_open", "switch_open" if s else "switch_closed", gap=4,
+                                  cls=("s1 thick", "s1") if s else ("s1", "s1 thick"))
+        sch.wire(upper_source.pin("p"), (2, 0), upper.pin("a"))
+        sch.wire(upper_source.pin("n"), lower_source.pin("p"))
+        sch.wire(lower_source.pin("n"), (2, 12), lower.pin("b"))
+        sch.wire(sch.node((9, 6), "s1"), sch.terminal((12, 6), "a", cls="s1"), cls="s1")
+        sch.label((2, 6), "O", "left", "")
+        sch.draw()
+        below = sch.cy(12) + size("text") * 1.7
+        fig.text(sch.cx(6), below, sym("s", "a", f" = {s}"), "", "middle", raw=True)
+        fig.text(sch.cx(6), below + size("text") * 1.4, sym("v", "aO", " = ") + ("+" if s else "\u2212") + sym("V", "dc", "/2"), "", "middle", raw=True)
     return fig
 
 
@@ -203,30 +178,23 @@ def fig_voltage_definitions() -> Figure:
                    "and the common-mode voltage from n to O.",
                    "三个桥臂输出 a、b、c 经三相负载接到中性点 n；O 是直流母线中点。桥臂电压从 a 量到 O，线电压从 a 量到 b，相电压从 a 量到 n，"
                    "共模电压从 n 量到 O。"))
-    ox, oy, nx, ys = 40.0, 118.0, 380.0, (56.0, 118.0, 180.0)
-    fig.node(ox, oy, "inkf", units(3.4))
-    fig.text(ox - 10, oy + 5, "O", "", "end")
-    for y, cls, name in zip(ys, PHASE, "abc"):
-        fig.line(170, y, 262, y, cls)
-        fig.rect(262, y - 7, 54, 14, "neutral f", 3)
-        fig.line(316, y, nx, y, cls)
-        fig.node(170, y, cls + "f", units(3.4))
-        fig.text(160, y + 5, name, "", "end")
-    fig.line(nx, ys[0], nx, ys[2])
-    fig.node(nx, oy, "inkf", units(3.4))
-    fig.text(nx + 9, oy + 5, "n")
-    fig.arrow(ox + 8, oy - 6, 150, ys[0] + 6, "sec", "secf")
-    fig.text(78, 74, sym("v", "aO"), "", "middle", raw=True)
-    fig.arrow(206, ys[1] - 7, 206, ys[0] + 8, "sec", "secf")
-    fig.text(214, 92, sym("v", "ab"), "", raw=True)
-    fig.line(nx, ys[0], nx, 24, "sec dot")
-    fig.line(170, ys[0] - 9, 170, 24, "sec dot")
-    fig.arrow(nx - 4, 24, 176, 24, "sec", "secf")
-    fig.text(275, 18, sym("v", "an"), "", "middle", raw=True)
-    fig.line(ox, oy + 10, ox, 216, "sec")
-    fig.line(ox, 216, nx, 216, "sec")
-    fig.arrow(nx, 216, nx, ys[2] + 8, "sec", "secf")
-    fig.text(210, 232, sym("v", "nO", T(" (common mode)", "（共模）")), "", "middle", raw=True)
+    sch = Schematic(fig, y=34.0)
+    loads = []
+    for k, (cls, name) in enumerate(zip(PHASE, "abc")):
+        y = 2 + 4 * k
+        load = sch.part("resistor", (17, y), "left", cls=cls)
+        sch.wire(sch.terminal((9, y), name, "left", cls=cls), load.pin("a"), cls=cls)
+        sch.wire(load.pin("b"), (23, y), cls=cls)
+        loads.append(load)
+    sch.pitch(loads, "y")
+    sch.wire((23, 2), (23, 10))
+    sch.label((23, 6), "n", "right", "")
+    sch.terminal((1, 6), "O", "left")
+    sch.measure((1, 6), (9, 2), sym("v", "aO"), "left")
+    sch.measure((12, 6), (12, 2), sym("v", "ab"), "right")
+    sch.measure((23, 2), (9, 2), sym("v", "an"), "above", offset=(0, -2))
+    sch.measure((1, 6), (23, 6), sym("v", "nO", T(" (common mode)", "（共模）")), "below", offset=(0, 6))
+    sch.draw()
     return fig
 
 
@@ -596,29 +564,6 @@ def fig_dwell_times() -> Figure:
 
 # ----------------------------------------------------------------------------- lesson 4
 
-def half_bridge(fig: Figure, x: float, top: float, bottom: float, active: str, current_out: bool) -> None:
-    """One leg with a switch (S) and an anti-parallel diode (D) per position; the conducting device carries the accent."""
-    mid = (top + bottom) / 2.0
-    fig.line(x - 50, top, x + 50, top)
-    fig.line(x - 50, bottom, x + 50, bottom)
-    fig.text(x - 56, top + 5, "+", "secf", "end")
-    fig.text(x - 56, bottom + 5, "\u2212", "secf", "end")
-    for position, (y0, y1) in (("1", (top, mid)), ("2", (mid, bottom))):
-        for kind, dx in (("S", -26.0), ("D", 26.0)):
-            name, on = kind + position, kind + position == active
-            fig.line(x + dx, y0, x + dx, y0 + 12, "s1 thick" if on else "ink")
-            fig.line(x + dx, y1 - 12, x + dx, y1, "s1 thick" if on else "ink")
-            fig.rect(x + dx - 19, y0 + 12, 38, y1 - y0 - 24, "accent f" if on else "neutral f", 5)
-            fig.text(x + dx, (y0 + y1) / 2 + size("text") * 0.35, name, "", "middle")
-    fig.line(x - 26, mid, x + 26, mid)
-    fig.node(x, mid, "s1f", units(3.4))
-    if current_out:
-        fig.arrow(x, mid, x + 78, mid, "s1", "s1f")
-    else:
-        fig.arrow(x + 78, mid, x + 9, mid, "s1", "s1f")
-    fig.text(x + 60, mid - 9, sym("i", "a", " > 0" if current_out else " < 0"), "s", raw=True)
-
-
 def fig_commutation() -> Figure:
     fig = Figure(322, T("Switch or diode: the direction of the current decides", "开关还是二极管：由电流方向决定"),
                  T("One leg in its four cases; the conducting device is highlighted", "同一个桥臂的四种情况；导通的器件用底色标出"),
@@ -628,10 +573,23 @@ def fig_commutation() -> Figure:
                    "同一个桥臂的四种情况，上下位置各有一个开关和一个反并联二极管。电流流出桥臂时：桥臂为高由上管 S1 导通，为低由下二极管 D2 导通；"
                    "电流流入桥臂时：桥臂为高由上二极管 D1 导通，为低由下管 S2 导通。"))
     cases = ((1, True, "S1"), (0, True, "D2"), (1, False, "D1"), (0, False, "S2"))
+    grid = 11.0
     for k, (s, out, active) in enumerate(cases):
-        x, top = 92.0 + 220.0 * (k % 2), 30.0 + 162.0 * (k // 2)
-        half_bridge(fig, x, top, top + 110.0, active, out)
-        fig.text(x - 60, top - 10, sym("s", "a", f" = {s}: ") + active + T(" conducts", " 导通"), "s", raw=True)
+        sch = Schematic(fig, x=52.0 + 218.0 * (k % 2), y=34.0 + 166.0 * (k // 2), g=grid)  # four drawings: scale and place are given
+        parts = {}
+        for name, kind, at in (("S1", "switch_closed" if s else "switch_open", (0, 2)), ("D1", "diode", (3, 2)),
+                               ("S2", "switch_open" if s else "switch_closed", (0, 8)), ("D2", "diode", (3, 8))):
+            parts[name] = sch.part(kind, at, label=name, label_cls="s secf", accent=name == active, side="left" if name[0] == "S" else "right")
+        sch.wire(sch.terminal((-3, 0)), (3, 0))    # the rails of the DC link; the diodes show which is positive
+        sch.wire(sch.terminal((-3, 10)), (3, 10))
+        sch.wire(parts["S1"].pin("b"), parts["S2"].pin("a"))
+        sch.wire((0, 4), parts["D1"].pin("a"))
+        sch.wire((0, 6), parts["D2"].pin("k"))
+        sch.wire((0, 5), sch.terminal((11, 5), "a", cls="s1"), cls="s1")
+        flow = ((7.5, 6.2), (10.0, 6.2)) if out else ((10.0, 6.2), (7.5, 6.2))
+        sch.arrow(*flow, sym("i", "a", " > 0" if out else " < 0"), cls="s1")
+        sch.draw()
+        fig.text(sch.cx(-3), sch.cy(0) - size("small") * 1.3, sym("s", "a", f" = {s}: ") + active + T(" conducts", " 导通"), "s", raw=True)
     return fig
 
 

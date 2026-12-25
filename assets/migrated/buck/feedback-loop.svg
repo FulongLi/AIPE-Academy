@@ -21,21 +21,21 @@
 <text x="36.56" y="47.7" class="s secf" text-anchor="end">+</text>
 <text x="48.17" y="53.08" class="s secf" text-anchor="start">−</text>
 <rect x="86.24" y="22.97" width="81.58" height="34.07" rx="3.06" class="neutral f"/>
-<text x="127.03" y="34.58" class="" text-anchor="middle">controller</text>
-<text x="127.03" y="44.48" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
+<text x="127.03" y="37.59" class="" text-anchor="middle">controller</text>
+<text x="127.03" y="47.49" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
 <rect x="202.82" y="22.97" width="81.58" height="34.07" rx="3.06" class="neutral f"/>
-<text x="243.61" y="34.58" class="" text-anchor="middle">PWM</text>
-<text x="243.61" y="44.48" class="s secf" text-anchor="middle">duty cycle</text>
+<text x="243.61" y="37.59" class="" text-anchor="middle">PWM</text>
+<text x="243.61" y="47.49" class="s secf" text-anchor="middle">duty cycle</text>
 <rect x="319.41" y="22.97" width="81.58" height="34.07" rx="3.06" class="neutral f"/>
-<text x="360.2" y="34.58" class="" text-anchor="middle">power stage</text>
-<text x="360.2" y="44.48" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
+<text x="360.2" y="37.59" class="" text-anchor="middle">power stage</text>
+<text x="360.2" y="47.49" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
 <circle cx="406.49" cy="40" r="1.59" class="inkf" style="stroke:none"/>
 <polyline points="406.49,40 406.49,83.85" class="ink"/>
 <line x1="406.49" y1="83.85" x2="252.22" y2="83.85" class="ink"/>
 <polygon points="247.95,83.85 252.22,85.64 252.22,82.05" class="inkf" style="stroke:none"/>
 <rect x="203.67" y="66.81" width="44.28" height="34.07" rx="3.06" class="neutral f"/>
-<text x="225.81" y="78.42" class="" text-anchor="middle">sensor</text>
-<text x="225.81" y="88.32" class="s secf" text-anchor="middle">H(s)</text>
+<text x="225.81" y="81.44" class="" text-anchor="middle">sensor</text>
+<text x="225.81" y="91.34" class="s secf" text-anchor="middle">H(s)</text>
 <line x1="203.67" y1="83.85" x2="45.12" y2="83.85" class="ink"/>
 <line x1="45.12" y1="83.85" x2="45.12" y2="50.39" class="ink"/>
 <polygon points="45.12,46.11 43.32,50.39 46.91,50.39" class="inkf" style="stroke:none"/>
