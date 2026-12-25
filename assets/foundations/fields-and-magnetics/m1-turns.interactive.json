@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "m1-turns",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "secondary-turns",
+    "kind": "range",
+    "label": {
+      "en": "Turns of the secondary winding",
+      "zh-CN": "二次绕组的匝数"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "m1-turns.f01",
+      "number": 5,
+      "value": {
+        "en": "5 turns",
+        "zh-CN": "5 匝"
+      },
+      "alt": {
+        "en": "A secondary winding of 5 turns beside the primary winding of 20 turns: its rectangular voltage is plus and minus 3 V, against plus and minus 12 V of the primary.",
+        "zh-CN": "二次绕组 5 匝，一次绕组 20 匝：二次侧的矩形电压为 ±3 V，一次侧为 ±12 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Turns ratio, secondary : primary",
+            "zh-CN": "匝数比（二次 : 一次）"
+          },
+          "value": {
+            "en": "5 : 20",
+            "zh-CN": "5 : 20"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary voltage",
+            "zh-CN": "二次电压"
+          },
+          "value": {
+            "en": "±3 V",
+            "zh-CN": "±3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage per turn",
+            "zh-CN": "每匝电压"
+          },
+          "value": {
+            "en": "0.6 V",
+            "zh-CN": "0.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-turns",
+      "number": 10,
+      "value": {
+        "en": "10 turns",
+        "zh-CN": "10 匝"
+      },
+      "alt": {
+        "en": "A secondary winding of 10 turns beside the primary winding of 20 turns: its rectangular voltage is plus and minus 6 V, against plus and minus 12 V of the primary.",
+        "zh-CN": "二次绕组 10 匝，一次绕组 20 匝：二次侧的矩形电压为 ±6 V，一次侧为 ±12 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Turns ratio, secondary : primary",
+            "zh-CN": "匝数比（二次 : 一次）"
+          },
+          "value": {
+            "en": "10 : 20",
+            "zh-CN": "10 : 20"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary voltage",
+            "zh-CN": "二次电压"
+          },
+          "value": {
+            "en": "±6 V",
+            "zh-CN": "±6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage per turn",
+            "zh-CN": "每匝电压"
+          },
+          "value": {
+            "en": "0.6 V",
+            "zh-CN": "0.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-turns.f03",
+      "number": 15,
+      "value": {
+        "en": "15 turns",
+        "zh-CN": "15 匝"
+      },
+      "alt": {
+        "en": "A secondary winding of 15 turns beside the primary winding of 20 turns: its rectangular voltage is plus and minus 9 V, against plus and minus 12 V of the primary.",
+        "zh-CN": "二次绕组 15 匝，一次绕组 20 匝：二次侧的矩形电压为 ±9 V，一次侧为 ±12 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Turns ratio, secondary : primary",
+            "zh-CN": "匝数比（二次 : 一次）"
+          },
+          "value": {
+            "en": "15 : 20",
+            "zh-CN": "15 : 20"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary voltage",
+            "zh-CN": "二次电压"
+          },
+          "value": {
+            "en": "±9 V",
+            "zh-CN": "±9 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage per turn",
+            "zh-CN": "每匝电压"
+          },
+          "value": {
+            "en": "0.6 V",
+            "zh-CN": "0.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-turns.f04",
+      "number": 20,
+      "value": {
+        "en": "20 turns",
+        "zh-CN": "20 匝"
+      },
+      "alt": {
+        "en": "A secondary winding of 20 turns beside the primary winding of 20 turns: its rectangular voltage is plus and minus 12 V, against plus and minus 12 V of the primary.",
+        "zh-CN": "二次绕组 20 匝，一次绕组 20 匝：二次侧的矩形电压为 ±12 V，一次侧为 ±12 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Turns ratio, secondary : primary",
+            "zh-CN": "匝数比（二次 : 一次）"
+          },
+          "value": {
+            "en": "20 : 20",
+            "zh-CN": "20 : 20"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary voltage",
+            "zh-CN": "二次电压"
+          },
+          "value": {
+            "en": "±12 V",
+            "zh-CN": "±12 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage per turn",
+            "zh-CN": "每匝电压"
+          },
+          "value": {
+            "en": "0.6 V",
+            "zh-CN": "0.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-turns.f05",
+      "number": 30,
+      "value": {
+        "en": "30 turns",
+        "zh-CN": "30 匝"
+      },
+      "alt": {
+        "en": "A secondary winding of 30 turns beside the primary winding of 20 turns: its rectangular voltage is plus and minus 18 V, against plus and minus 12 V of the primary.",
+        "zh-CN": "二次绕组 30 匝，一次绕组 20 匝：二次侧的矩形电压为 ±18 V，一次侧为 ±12 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Turns ratio, secondary : primary",
+            "zh-CN": "匝数比（二次 : 一次）"
+          },
+          "value": {
+            "en": "30 : 20",
+            "zh-CN": "30 : 20"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary voltage",
+            "zh-CN": "二次电压"
+          },
+          "value": {
+            "en": "±18 V",
+            "zh-CN": "±18 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage per turn",
+            "zh-CN": "每匝电压"
+          },
+          "value": {
+            "en": "0.6 V",
+            "zh-CN": "0.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-turns.f06",
+      "number": 40,
+      "value": {
+        "en": "40 turns",
+        "zh-CN": "40 匝"
+      },
+      "alt": {
+        "en": "A secondary winding of 40 turns beside the primary winding of 20 turns: its rectangular voltage is plus and minus 24 V, against plus and minus 12 V of the primary.",
+        "zh-CN": "二次绕组 40 匝，一次绕组 20 匝：二次侧的矩形电压为 ±24 V，一次侧为 ±12 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Turns ratio, secondary : primary",
+            "zh-CN": "匝数比（二次 : 一次）"
+          },
+          "value": {
+            "en": "40 : 20",
+            "zh-CN": "40 : 20"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary voltage",
+            "zh-CN": "二次电压"
+          },
+          "value": {
+            "en": "±24 V",
+            "zh-CN": "±24 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage per turn",
+            "zh-CN": "每匝电压"
+          },
+          "value": {
+            "en": "0.6 V",
+            "zh-CN": "0.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-turns.f07",
+      "number": 60,
+      "value": {
+        "en": "60 turns",
+        "zh-CN": "60 匝"
+      },
+      "alt": {
+        "en": "A secondary winding of 60 turns beside the primary winding of 20 turns: its rectangular voltage is plus and minus 36 V, against plus and minus 12 V of the primary.",
+        "zh-CN": "二次绕组 60 匝，一次绕组 20 匝：二次侧的矩形电压为 ±36 V，一次侧为 ±12 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Turns ratio, secondary : primary",
+            "zh-CN": "匝数比（二次 : 一次）"
+          },
+          "value": {
+            "en": "60 : 20",
+            "zh-CN": "60 : 20"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary voltage",
+            "zh-CN": "二次电压"
+          },
+          "value": {
+            "en": "±36 V",
+            "zh-CN": "±36 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage per turn",
+            "zh-CN": "每匝电压"
+          },
+          "value": {
+            "en": "0.6 V",
+            "zh-CN": "0.6 V"
+          }
+        }
+      ]
+    }
+  ]
+}

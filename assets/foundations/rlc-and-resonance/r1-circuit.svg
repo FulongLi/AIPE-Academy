@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 152.07" width="720" height="248.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A source, the inductor in series, and the capacitor with the load resistor across it</title>
+<desc id="figure-desc">A voltage source that steps from zero to 12 V feeds an inductor of 150 microhenries in series. Behind the inductor a capacitor of 100 microfarads and, across it, a load resistor of 4.8 ohms stand between the output node and the return wire. The inductor current and the capacitor voltage are marked.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A source, the inductor in series, and the capacitor with the load resistor across</text>
+<text x="6" y="23.83" class="t">it</text>
+<text x="6" y="34.47" class="s secf">The output filter of the small converter: the source steps from 0 to 12 V</text>
+<g transform="translate(0 35.51)">
+<rect x="40" y="8" width="360" height="88.76" rx="6" class="neutral f"/>
+<text x="220" y="30" class="s secf" text-anchor="middle">Diagram to be drawn with the drawing kit</text>
+<text x="220" y="45.09" class="" text-anchor="middle">source: step from 0 to 12 V</text>
+<text x="220" y="57.01" class="" text-anchor="middle">inductor in series: 150 μH</text>
+<text x="220" y="68.93" class="" text-anchor="middle">capacitor at the output: 100 μF</text>
+<text x="220" y="80.84" class="" text-anchor="middle">load across the capacitor: 4.8 Ω</text>
+</g>
+<g transform="translate(0 135.94)">
+<text x="6" y="10.63" class="s secf">Placeholder 'r1-circuit': no schematic or block diagram is drawn by hand in this repository.</text>
+</g>
+</svg>
