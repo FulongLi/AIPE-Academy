@@ -1,44 +1,25 @@
-"""Draw the figures of the lesson on complex numbers as SVG, from the numbers its lab computes.
+"""Figures of the lesson "Complex numbers for AC circuits" (complex-numbers-for-ac-circuits), from the numbers
+its lab computes (labs/foundations/complex_numbers.py).
 
-    complex-numbers-for-ac-circuits    k1-*   labs/foundations/complex_numbers.py
-
-Every figure is written in English and Chinese, wide (720 px) and narrow (290 px), in the shared AIPE figure style
-(scripts/figure_style.py). The figure of the turning arrow is interactive: one frame for every 30 degrees of a turn
-and a manifest (docs/website-integration.md). Original drawings: arrows in a plane and curves, nothing traced or
-redrawn from a book, paper or website.
-
-    python scripts/build_complex_figures.py           write the figures, the frames and the manifest
-    python scripts/build_complex_figures.py --check   fail if a committed file differs from the drawing code
+Arrows in a plane and curves; no schematic and no block diagram. The figure of the turning arrow is interactive: one
+frame for every 30 degrees of a turn. Original drawings: nothing traced or redrawn from a book, paper or website.
 """
 from __future__ import annotations
 
 import functools
 import math
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "labs/foundations"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-import complex_numbers as complex_lab  # noqa: E402
-import lesson_figures as kit  # noqa: E402
-from figure_style import Figure, size, sym, units  # noqa: E402
-from lesson_figures import DEG, MINUS, T, v  # noqa: E402
+import complex_numbers as complex_lab
+from figure_tools import DEGREE as DEG, MINUS, Figure, T, both, num, size, sym, unit, units, v
 
 OUT = "assets/foundations/complex-numbers"
+PREFIX = "k1-"
 DEFAULT_ANGLE = 60.0
-UV = "V\u0332"  # the underlined V of a complex quantity, as the lesson writes it
 
 
 @functools.lru_cache(maxsize=None)
 def lab() -> dict:
     return complex_lab.analyse()
-
-
-def num(value: float, digits: int) -> str:
-    """A number as the lesson prints it, with a real minus sign."""
-    return f"{value:.{digits}f}".replace("-", MINUS)
 
 
 def polar(form: dict) -> tuple[float, float]:
@@ -168,9 +149,11 @@ def fig_adding() -> Figure:
     fig.text(foot[0] + units(8), (oy + p_sum[1]) / 2 + 4, f"{b[1]:.1f} V", "s")
     fig.text((ox + p_sum[0]) / 2 - 6, (oy + p_sum[1]) / 2 - units(9), f"{sum_len:.0f} V", "s", "end")
     fig.cursor = size("small") * 1.5
-    fig.legend([("line", "s1", sym(UV, "1", T(f" = {a_len:.1f} V at 0{DEG}", f" = {a_len:.1f} V，0{DEG}"))),
-                ("line", "s2", sym(UV, "2", T(f" = {b_len:.0f} V at {b_angle:.0f}{DEG}", f" = {b_len:.0f} V，{b_angle:.0f}{DEG}"))),
+    fig.legend([("line", "s1", sym("V", "1", T(f" = {a_len:.1f} V at 0{DEG}", f" = {a_len:.1f} V，0{DEG}"))),
+                ("line", "s2", sym("V", "2", T(f" = {b_len:.0f} V at {b_angle:.0f}{DEG}", f" = {b_len:.0f} V，{b_angle:.0f}{DEG}"))),
                 ("line", "s3", T(f"sum = {sum_len:.0f} V at {sum_angle:.1f}{DEG}", f"和 = {sum_len:.0f} V，{sum_angle:.1f}{DEG}"))])
+    fig.note(T("V1 and V2 are the complex voltages that the text writes with a line under the letter.",
+               "V1 和 V2 就是正文中字母下面带横线的复数电压。"))
     fig.note(T(f"The lengths alone would add to {plain:.1f} V; the sum is shorter because the arrows point in different directions.",
                f"只把长度相加会得到 {plain:.1f} V；两根箭头方向不同，所以和要短一些。"))
     return fig
@@ -205,12 +188,14 @@ def fig_multiplying() -> Figure:
     for tip, cls in zip(tips, ("s1", "s2", "s3")):
         fig.arrow(cx, cy, tip[0], tip[1], f"{cls} thick", f"{cls}f")
     line = size("small") * 1.3
-    fig.text(tips[0][0] + units(8), tips[0][1] + 2, sym(UV, "2"), "s", raw=True)
+    fig.text(tips[0][0] + units(8), tips[0][1] + 2, sym("V", "2"), "s", raw=True)
     fig.text(tips[0][0] + units(8), tips[0][1] + 2 + line, T(f"{b_len:.0f} V, {b_angle:.0f}{DEG}", f"{b_len:.0f} V，{b_angle:.0f}{DEG}"), "s secf")
-    fig.text(tips[1][0] - units(8), tips[1][1] - line + 2, "j\u00b7" + sym(UV, "2"), "s", "end", raw=True)
+    fig.text(tips[1][0] - units(8), tips[1][1] - line + 2, "j\u00b7" + sym("V", "2"), "s", "end", raw=True)
     fig.text(tips[1][0] - units(8), tips[1][1] + 2, T(f"{t_len:.0f} V, {t_angle:.0f}{DEG}", f"{t_len:.0f} V，{t_angle:.0f}{DEG}"), "s secf", "end")
-    fig.text(tips[2][0] - units(10), tips[2][1] - line + 2, "j\u00b7j\u00b7" + sym(UV, "2", f" = {MINUS}") + sym(UV, "2"), "s", "end", raw=True)
+    fig.text(tips[2][0] - units(10), tips[2][1] - line + 2, "j\u00b7j\u00b7" + sym("V", "2", f" = {MINUS}") + sym("V", "2"), "s", "end", raw=True)
     fig.text(tips[2][0] - units(10), tips[2][1] + 2, T(f"{w_len:.0f} V, {num(w_angle, 0)}{DEG}", f"{w_len:.0f} V，{num(w_angle, 0)}{DEG}"), "s secf", "end")
+    fig.note(T("V2 is the complex voltage that the text writes with a line under the letter.",
+               "V2 就是正文中字母下面带横线的复数电压。"))
     return fig
 
 
@@ -294,7 +279,7 @@ def fig_rotating(angle: float = DEFAULT_ANGLE) -> Figure:
     for k in range(5):
         y = top + (bottom - top) * k / 4.0
         fig.line(cx - radius - 6, y, cx + radius + 6, y, "grid thin")
-        fig.text(cx - radius - 12, y + size("small") * 0.35, kit.unit(f"{period * k / 4.0:.0f}", "ms") if k == 4 else f"{period * k / 4.0:.0f}", "s secf num", "end")
+        fig.text(cx - radius - 12, y + size("small") * 0.35, unit(f"{period * k / 4.0:.0f}", "ms") if k == 4 else f"{period * k / 4.0:.0f}", "s secf num", "end")
     for x in (cx - radius, cx + radius):
         fig.line(x, top, x, bottom, "grid thin")
     fig.line(cx, top, cx, bottom, "zero thin")
@@ -327,14 +312,14 @@ def rotating_step(angle: float) -> dict:
     peak = v(lab()["rotating"]["peak"])
     return {
         "number": angle,
-        "value": kit.both(lambda: shown_angle),
-        "alt": kit.both(lambda: T(f"The arrow, {peak:.1f} V long, has turned {angle:.0f} degrees, which takes {shown_time}. Its horizontal part, "
+        "value": both(lambda: shown_angle),
+        "alt": both(lambda: T(f"The arrow, {peak:.1f} V long, has turned {angle:.0f} degrees, which takes {shown_time}. Its horizontal part, "
                                   f"and the point reached on the cosine curve below it, is {shown_value}.",
                                   f"长 {peak:.1f} V 的箭头已转过 {angle:.0f}{DEG}，用时 {shown_time}。它的水平分量，也就是下方余弦曲线此刻到达的点，为 {shown_value}。")),
         "readouts": [
-            {"label": kit.both(lambda: T("Angle", "角度")), "value": kit.both(lambda: shown_angle)},
-            {"label": kit.both(lambda: T("Time", "时间")), "value": kit.both(lambda: shown_time)},
-            {"label": kit.both(lambda: T("Horizontal part", "水平分量")), "value": kit.both(lambda: shown_value)},
+            {"label": both(lambda: T("Angle", "角度")), "value": both(lambda: shown_angle)},
+            {"label": both(lambda: T("Time", "时间")), "value": both(lambda: shown_time)},
+            {"label": both(lambda: T("Horizontal part", "水平分量")), "value": both(lambda: shown_value)},
         ],
     }
 
@@ -345,6 +330,7 @@ FIGURES = {
     "k1-adding": fig_adding,
     "k1-multiplying": fig_multiplying,
     "k1-unit-arrow": fig_unit_arrow,
+    "k1-rotating": fig_rotating,
 }
 
 INTERACTIVE = {
@@ -353,12 +339,3 @@ INTERACTIVE = {
         "steps": complex_lab.ANGLES, "default": DEFAULT_ANGLE, "frame": fig_rotating, "describe": rotating_step,
     },
 }
-
-
-def build() -> dict[str, str]:
-    """Every file of the folder: relative path -> text (figures, frames and the manifest)."""
-    return kit.build(OUT, FIGURES, INTERACTIVE)
-
-
-if __name__ == "__main__":
-    kit.main(__doc__, OUT, FIGURES, INTERACTIVE, "scripts/build_complex_figures.py")

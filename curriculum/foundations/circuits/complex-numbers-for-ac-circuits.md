@@ -84,7 +84,7 @@ Any complex number is its magnitude times such an arrow, $$z = \lvert z \rvert\,
 
 ![Above, a circle with an arrow 326.6 V long turned 60 degrees and a thick line for its horizontal part; below, a cosine curve drawn sideways with time running downwards; a dotted line joins the tip of the arrow to the point reached on the curve after 3.33 ms, 163.3 V](../../../assets/foundations/complex-numbers/k1-rotating.svg)
 
-*Figure 6. An arrow 326.6 V long after 60° of its turn; on the website the angle can be changed in steps of 30°.*
+*Figure 6. An arrow 326.6 V long after 60° of its turn; on the AIPE website the angle can be changed in steps of 30°.*
 
 Let the angle grow steadily with time, $$\theta = \omega t$$, where $$\omega = 2\pi f$$ is the angular frequency in radians per second. The arrow $$e^{j\omega t}$$ then turns once per period, and its horizontal part is a cosine wave: the sine of the last lesson, started 90° earlier. Figure 6 shows an arrow as long as the peak of the 230.9 V sine, 326.6 V, at 50 Hz: after 3.33 ms it has turned 60° and its horizontal part is 163.3 V.
 
