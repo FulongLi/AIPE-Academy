@@ -122,7 +122,10 @@ def analyse(c: float = 100e-6, l: float = 150e-6, r: float = 4.8, v: float = 12.
             "after_one_time_constant": fc.q(rc_voltage(tau_rc, v, r, c), "V"),
             "after_five_time_constants": fc.q(rc_voltage(5 * tau_rc, v, r, c), "V"), "five_time_constants": fc.q(5 * tau_rc, "s"),
             "stepped_after_five_time_constants": fc.q(v_end, "V"),
-            "energy": {"from_source": fc.q(from_source, "J"), "stored": fc.q(stored, "J"), "heat": fc.q(heat, "J")},
+            "energy_after_five_time_constants": {
+                "from_source": fc.q(from_source, "J"), "stored": fc.q(stored, "J"), "heat": fc.q(heat, "J"),
+                "note": "Taken where the stepping stops, at five time constants: the two parts become equal only in the limit.",
+            },
             "curve": [{"time": fc.q(5 * tau_rc * k / 100, "s"), "voltage": fc.q(rc_voltage(5 * tau_rc * k / 100, v, r, c), "V"),
                        "current": fc.q(v / r * math.exp(-5 * k / 100), "A")} for k in range(101)],
         },
@@ -141,11 +144,11 @@ def analyse(c: float = 100e-6, l: float = 150e-6, r: float = 4.8, v: float = 12.
             "periodic": balanced,
             "note": "The current repeats only if the net volt-seconds of a period are zero." if balanced else
                     "The net volt-seconds are not zero: the current is higher after every period and never settles.",
-            "capacitor_taking_the_ripple": {
+            **({"capacitor_taking_the_ripple": {
                 "ripple_current_peak_to_peak": fc.q(ripple, "A"), "charge_of_one_half_wave": fc.q(charge, "C"),
                 "voltage_ripple_peak_to_peak": fc.q(charge / c, "V"),
-                "note": "For equal positive and negative parts: a triangular current around zero, whose half-wave charges the capacitor.",
-            },
+                "note": "A triangular current around zero, whose half-wave charges the capacitor.",
+            }} if balanced else {}),
         },
         "assumptions": ["Ideal capacitor, inductor, resistor and source."],
         "limitations": fc.LIMITATIONS,

@@ -86,7 +86,7 @@ class StorageTransients(unittest.TestCase):
         self.assertTrue(no_nan(d))
 
     def test_the_source_delivers_what_is_stored_and_what_is_lost(self):
-        energy = storage_lab.analyse()["rc_step"]["energy"]
+        energy = storage_lab.analyse()["rc_step"]["energy_after_five_time_constants"]
         self.assertAlmostEqual(v(energy["from_source"]), v(energy["stored"]) + v(energy["heat"]), places=9)
         # Charged for long enough, half of the energy from the source ends in the resistor, whatever its value.
         for r in (1.0, 4.8, 100.0):
@@ -152,6 +152,12 @@ class PhasorsAndPower(unittest.TestCase):
 
 
 class SwitchingCell(unittest.TestCase):
+    def test_it_says_when_the_output_is_no_longer_nearly_constant(self):
+        self.assertTrue(cell_lab.analyse(simulate=False)["buck"]["small_ripple_assumption_holds"])
+        weak = cell_lab.analyse(capacitance=1e-8, simulate=False)["buck"]
+        self.assertFalse(weak["small_ripple_assumption_holds"])
+        self.assertGreater(v(weak["capacitor_ripple_share_of_output"]), cell_lab.SMALL_RIPPLE)
+
     def test_default_values(self):
         d = cell_lab.analyse(simulate=False)
         buck = d["buck"]

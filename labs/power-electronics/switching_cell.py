@@ -59,6 +59,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inverter_core as core  # noqa: E402
 
 MODEL = "aipe-academy-switching-cell-1"
+SMALL_RIPPLE = 0.05  # share of the output voltage up to which the output is taken as constant
 DUTIES = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 q = core.q
 
@@ -158,6 +159,8 @@ def analyse(v_high: float = 24.0, duty: float = 0.5, load: float = 4.8, frequenc
             "inductor_current_max": q(point["maximum"], "A"), "inductor_current_rms": q(point["inductor_rms"], "A"),
             "capacitor_ripple": q(point["capacitor_ripple"], "V"),
             "capacitor_ripple_share_of_output": q(point["capacitor_ripple"] / point["v_low"], "1"),
+            # The balance takes the output voltage as constant; beyond a few per cent of ripple its numbers are no longer good.
+            "small_ripple_assumption_holds": point["capacitor_ripple"] <= SMALL_RIPPLE * point["v_low"],
             "upper_position": {"average": q(point["upper_avg"], "A"), "rms": q(point["upper_rms"], "A")},
             "lower_position": {"average": q(point["lower_avg"], "A"), "rms": q(point["lower_rms"], "A")},
             "input_current": q(point["upper_avg"], "A"), "power_in": q(point["power_in"], "W"), "power_out": q(point["power_out"], "W"),

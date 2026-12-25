@@ -58,7 +58,7 @@ $$
 \frac{\mathrm{d}x}{\mathrm{d}t} = -\frac{x - x_\infty}{\tau}
 $$
 
-This is a first-order differential equation: it gives the slope, not the curve. A capacitor charging through a resistor and an inductor current settling follow the same equation.
+The constant $$\tau$$ is a time, and the minus sign makes the quantity move towards its end value. This is a first-order differential equation: it gives the slope, not the curve. A capacitor charging through a resistor and an inductor current settling follow the same equation.
 
 ## The time constant
 
@@ -66,7 +66,7 @@ This is a first-order differential equation: it gives the slope, not the curve. 
 
 *Figure 5. The time constant read from the curve.*
 
-The curve that satisfies the equation is an exponential:
+The curve that satisfies the equation is an exponential that starts at $$x_0$$:
 
 $$
 x(t) = x_\infty + (x_0 - x_\infty)\,e^{-t/\tau}
@@ -74,7 +74,7 @@ $$
 
 The time constant $$\tau$$ can be read from the curve in two ways. A straight line with the starting slope reaches the end value after $$\tau$$, and after $$\tau$$ the curve itself has covered 63 % of the way.
 
-After five time constants less than 1 % is left, which for most purposes is the end.
+After five time constants less than 1 % is left, which for most purposes is the end. The time in which the distance shrinks from $$d_0$$ to $$d$$ is $$\tau\ln(d_0/d)$$.
 
 ## Solving by stepping
 
@@ -86,7 +86,7 @@ The equation can also be taken at its word. Compute the slope now, move along it
 
 ## Worked example
 
-A current rises in a straight line to 2 A in 4 ms, stays there for 6 ms and falls back in 2 ms. Then: a part at 90 °C cools in air at 25 °C with a time constant of 120 s.
+A current rises from zero in a straight line to 2 A in 4 ms, stays there for 6 ms and falls back to zero in 2 ms. Separately, a part at 90 °C cools in air at 25 °C with a time constant of 120 s.
 
 1. Slopes: 2 A in 4 ms is 500 A/s on the rise; on the fall it is −1000 A/s.
 2. Areas: 4 mC + 12 mC + 2 mC = 18 mC of charge.
@@ -101,11 +101,13 @@ A calculation on ideal shapes, not a measurement.
 
 ```sh
 python labs/foundations/rates_and_areas.py
-python labs/foundations/rates_and_areas.py --tau 60 --threshold 30
+python labs/foundations/rates_and_areas.py --tau 60
 python labs/foundations/rates_and_areas.py --rise-time 0.001 --fall-time 0.001
 ```
 
-The script needs only Python. It checks that the slope of the accumulated charge returns the current, and that smaller steps come closer to the exponential. Predict first: with half the time constant, how long does the part take to reach 40 °C?
+The script needs only Python. Its output is long because it carries the curves; the numbers of this lesson stand at the head of `waveform` and of `first_order`, where `time_to_threshold` is the time to reach 40 °C.
+
+It checks that the slope of the accumulated charge returns the current, and that smaller steps come closer to the exponential. Predict first: with half the time constant, as in the second command, how long does the part take to reach 40 °C?
 
 ## Check yourself
 
@@ -119,15 +121,15 @@ The script needs only Python. It checks that the slope of the accumulated charge
 
 1. 12 V in 4 ms: 3 V/ms, which is 3000 V/s.
 2. 3 A × 2 s + 1 A × 6 s = 12 C. Average: 12 C/8 s = 1.5 A.
-3. Slope: −(100 − 20)/5 s = −16 per second. After one time constant 63 % of the 80 is covered: 20 + 80 × 0.368 = 49.4.
+3. Slope: −(100 − 20)/5 s = −16 per second. After one time constant 63.2 % of the 80 is covered and 36.8 % is left: 20 + 80 × 0.368 = 49.4.
 4. $$t = \tau \ln\frac{65}{15}$$ = 120 s × 1.466 = 176 s: the distance has to shrink from 65 K to 15 K.
-5. After one time constant 37 % of the distance is still left. After five, $$e^{-5}$$ = 0.7 % is left, which is below what most measurements resolve.
+5. After one time constant 37 % of the distance is still left. After five, $$e^{-5}$$ = 0.7 % is left, which for most purposes is the end.
 
 </details>
 
 ## Where AIPE uses this
 
-Every AIPE lab steps a circuit or a thermal network forward in time in the way of Figure 6, with shorter steps and a better rule for each step. The same exponential returns as the charging of a capacitor in the next lesson and as the heating of a junction in [Transient thermal design](../../power-electronics/losses-and-thermal/transient-thermal-design.md). No AIPE tool is needed for this lesson.
+The AIPE labs that simulate in time step a circuit or a thermal network forward in the way of Figure 6, with shorter steps and a better rule for each step. The same exponential returns as the charging of a capacitor in the next lesson and as the heating of a junction in [Transient thermal design](../../power-electronics/losses-and-thermal/transient-thermal-design.md). No AIPE tool is needed for this lesson.
 
 ## Sources
 

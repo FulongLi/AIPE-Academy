@@ -31,10 +31,10 @@
 <line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
 <text x="23.11" y="17.23" class="s">inductor voltage</text>
 <line x1="102.82" y1="14.89" x2="116.26" y2="14.89" class="s3 thick"/>
-<text x="119.93" y="17.23" class="s">inductor current</text>
-<rect x="199.64" y="11.59" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
-<text x="209.9" y="17.23" class="s">volt-seconds up</text>
-<rect x="285.5" y="11.59" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
-<text x="295.77" y="17.23" class="s">volt-seconds down</text>
+<text x="119.93" y="17.23" class="s">inductor current, in A</text>
+<rect x="224.28" y="11.59" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
+<text x="234.54" y="17.23" class="s">volt-seconds up</text>
+<rect x="310.14" y="11.59" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="320.41" y="17.23" class="s">volt-seconds down</text>
 </g>
 </svg>

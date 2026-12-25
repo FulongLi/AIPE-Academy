@@ -130,7 +130,7 @@ def node_legend(fig: Figure, extra: list | None = None) -> None:
 
 
 def port_labels(fig: Figure, high: str, low: str, boost: bool = False) -> None:
-    fig.text(X_SRC - 18, (TOP + BOTTOM) / 2 + 4, high, "", "end", raw=True)
+    fig.text(X_SRC - 15, (TOP + BOTTOM) / 2 + 4, high, "", "end", raw=True)
     fig.text(X_LOAD + 16, (NODE + BOTTOM) / 2 + 4, low, "", raw=True)
 
 
@@ -252,7 +252,7 @@ def fig_balance() -> Figure:
     low.xticks([0, 5, 10], ["0", "5", f"10 {MU}s"])
     fig.line(top.px(5.0), top.y, top.px(5.0), low.y + low.h, "sec dot")
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("inductor voltage", "电感电压")), ("line", "s3", T("inductor current", "电感电流")),
+    fig.legend([("line", "s1", T("inductor voltage", "电感电压")), ("line", "s3", T("inductor current, in A", "电感电流（A）")),
                 ("box", "t1", T("volt-seconds up", "正伏秒")), ("box", "t2", T("volt-seconds down", "负伏秒"))])
     return fig
 
@@ -300,12 +300,12 @@ def fig_boost() -> Figure:
                  T(f"{src:.0f} V in at the right, {out:.0f} V out at the left; the lower switch is the one that is controlled",
                    f"右边输入 {src:.0f} V，左边输出 {out:.0f} V；受控的是下管"),
                  T(f"The circuit of Figure 1 with source and load exchanged. A source of {src:.0f} V stands at the right, behind the "
-                   f"inductor. A capacitor and a load resistor stand at the left, between the rails, at {out:.0f} V. An arrow along the "
-                   f"inductor points from right to left: the current, and the power, now flow towards the higher voltage.",
+                   f"inductor. A capacitor and a load resistor stand at the left, between the rails, at {out:.0f} V. An arrow below the "
+                   f"wire, to the right of the inductor, points from right to left: the current, and the power, now flow towards the higher voltage.",
                    f"图 1 的电路，把电源和负载对调。{src:.0f} V 的电源在右边、电感之后；电容和负载电阻在左边、两条母线之间，电压为 {out:.0f} V。"
-                   f"电感上方的箭头从右指向左：电流和功率现在流向电压更高的一侧。"))
+                   f"导线下方、电感右侧的箭头从右指向左：电流和功率现在流向电压更高的一侧。"))
     draw_cell(fig, None, boost=True)
-    fig.text(X_SRC - 18, (TOP + BOTTOM) / 2 + 4, f"{out:.0f} V", "", "end")
+    fig.text(X_SRC - 15, (TOP + BOTTOM) / 2 + 4, f"{out:.0f} V", "", "end")
     fig.text(X_LOAD + 16, (NODE + BOTTOM) / 2 + 4, f"{src:.0f} V", "")
     fig.arrow(X_LOAD - 14, NODE + 20, X_CAP - 24, NODE + 20, "s2 thick", "s2f")
     fig.text((X_CAP - 24 + X_LOAD - 14) / 2, NODE + 20 + size("small") * 1.3, T("power flow", "功率流向"), "s secf", "middle")
@@ -339,7 +339,7 @@ def fig_half_bridge() -> Figure:
     plot.curve([(a, peak * math.sin(math.radians(a))) for a in range(361)], "s2 thick")
     plot.xticks([0, 90, 180, 270, 360], ["0\u00b0", "90\u00b0", "180\u00b0", "270\u00b0", "360\u00b0"])
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("switch node", "开关节点电压")), ("line", "s2", T(f"its local average, {peak:.1f} V peak", f"它的局部平均值，峰值 {peak:.1f} V"))])
+    fig.legend([("line", "s1", T("switch node, in V", "开关节点电压（V）")), ("line", "s2", T(f"its average over each switching period, {peak:.1f} V peak", f"开关周期平均值，峰值 {peak:.1f} V"))])
     return fig
 
 
@@ -389,10 +389,11 @@ def duty_step(duty: float) -> dict:
     row = duty_row(duty)
     out, current, ripple = v(row["output_voltage"]), v(row["inductor_current"]), v(row["inductor_ripple"])
     return {
+        "number": duty,
         "value": both(lambda: f"{100 * duty:.0f} %"),
         "alt": both(lambda: T(f"Duty cycle {100 * duty:.0f} percent: the switch node is at 24 V for {10 * duty:.0f} of every 10 microseconds, "
-                              f"its average is {out:.1f} V, and the inductor current is {current:.1f} A with a ripple of {ripple:.2f} A.",
-                              f"占空比 {100 * duty:.0f} %：每 10 微秒中开关节点有 {10 * duty:.0f} 微秒为 24 V，平均值 {out:.1f} V；"
+                              f"its average, the output voltage, is {out:.1f} V, and the inductor current is {current:.1f} A with a ripple of {ripple:.2f} A.",
+                              f"占空比 {100 * duty:.0f} %：每 10 微秒中开关节点有 {10 * duty:.0f} 微秒为 24 V，平均值即输出电压为 {out:.1f} V；"
                               f"电感电流 {current:.1f} A，纹波 {ripple:.2f} A。")),
         "readouts": [
             {"label": both(lambda: T("Output voltage", "输出电压")), "value": both(lambda: f"{out:.1f} V")},

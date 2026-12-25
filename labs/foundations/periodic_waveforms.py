@@ -1,7 +1,7 @@
 """Lab - Periodic waveforms: average, RMS and harmonics.
 
 Purpose
-    The three numbers that describe a repeating waveform in a converter. The average is what a
+    The three things that describe a repeating waveform in a converter. The average is what a
     filter keeps and what carries DC power. The RMS value is what heats a resistance. The
     harmonics say which sinusoids the waveform is made of. All three are computed here from
     sampled waveforms and compared with the closed forms for a rectangle, a triangle and a sine.
@@ -93,9 +93,13 @@ def analyse(high: float = 24.0, duty: float = 0.5, frequency: float = 100e3, dc:
     for key, value in closed.items():
         if abs(sampled[key] - value) > 2e-4 * abs(value):
             raise ValueError(f"internal check failed: the sampled {key} is {sampled[key]}, the closed form {value}")
+    if abs(rms(sine) - sine_rms) > 2e-4 * sine_rms or abs(mean(sine)) > 2e-4 * sine_rms:
+        raise ValueError("internal check failed: the sampled sine disagrees with its RMS value or has an average")
     rows, carried = [], closed["rect_avg"] ** 2
     for order in range(1, HARMONICS + 1):
         peak = 2 * high / (order * math.pi) * abs(math.sin(order * math.pi * duty))
+        if peak < 1e-12 * high:
+            peak = 0.0  # a harmonic that vanishes exactly, not the rounding of the sine
         if abs(harmonic_peak(rect, order) - peak) > 2e-3 * high:
             raise ValueError(f"internal check failed: harmonic {order} of the sampled rectangle disagrees with the closed form")
         carried += peak * peak / 2.0
@@ -111,8 +115,11 @@ def analyse(high: float = 24.0, duty: float = 0.5, frequency: float = 100e3, dc:
             "average": fc.q(closed["rect_avg"], "V"), "rms": fc.q(closed["rect_rms"], "V"),
             "rms_of_the_alternating_part": fc.q(closed["rect_ac"], "V"),
             "fundamental_peak": rows[0]["peak"], "fundamental_rms": rows[0]["rms"],
-            "fundamental_share_of_the_alternating_part": fc.q(fundamental ** 2 / closed["rect_ac"] ** 2, "1"),
-            "distortion_of_the_alternating_part": fc.q(math.sqrt(max(closed["rect_ac"] ** 2 - fundamental ** 2, 0.0)) / fundamental, "1"),
+            # Of the mean square of the alternating part, the share the fundamental carries.
+            "fundamental_share_of_the_alternating_mean_square": fc.q(fundamental ** 2 / closed["rect_ac"] ** 2, "1"),
+            # RMS value of all harmonics above the fundamental, divided by the RMS value of the fundamental.
+            "harmonics_above_the_fundamental_relative_to_it": fc.q(
+                math.sqrt(max(closed["rect_ac"] ** 2 - fundamental ** 2, 0.0)) / fundamental, "1"),
             "harmonics": rows,
         },
         "current": {

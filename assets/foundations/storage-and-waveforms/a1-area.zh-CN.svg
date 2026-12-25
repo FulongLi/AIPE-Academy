@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 205.27" width="720" height="335.9" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">电流曲线下方的面积就是电荷：三块合计 18 mC</title>
-<desc id="figure-desc">图 1 中的电流，曲线下方的面积分成三块：4 毫库的三角形、12 毫库的矩形和 2 毫库的三角形，合计 18 毫库。1.5 A 处的虚线表示在同样的 12 毫秒内搬运同样电荷的恒定电流。</desc>
+<desc id="figure-desc">图 1 中的电流，曲线下方的面积分成三块：4 毫库的三角形、12 毫库的矩形和 2 毫库的三角形，合计 18 毫库。1.5 A 处的虚线表示在同样的 12 毫秒内输送同样电荷的恒定电流。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">电流曲线下方的面积就是电荷：三块合计 18 mC</text>
 <text x="6" y="22.55" class="s secf">安乘以毫秒就是毫库；虚线是电流的平均值</text>
@@ -23,7 +23,7 @@
 <text x="420" y="169.17" class="s secf num" text-anchor="middle">12 ms</text>
 <text x="131.83" y="134.04" class="s" text-anchor="middle">4 mC</text>
 <text x="261.67" y="134.04" class="s" text-anchor="middle">12 mC</text>
-<text x="420" y="60.77" class="s" text-anchor="end">2 mC</text>
+<text x="380.42" y="142.69" class="s" text-anchor="middle">2 mC</text>
 <line x1="40" y1="73.46" x2="420" y2="73.46" class="sec dash"/>
 <text x="261.67" y="70.41" class="s" text-anchor="middle">平均 1.5 A</text>
 </g>

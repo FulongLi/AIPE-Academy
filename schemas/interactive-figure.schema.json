@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/FulongLi/AIPE-Academy/blob/main/schemas/interactive-figure.schema.json",
   "title": "AIPE Academy interactive figure manifest",
-  "description": "Lies beside a lesson figure as <figure>.interactive.json. The figure has one parameter with a few steps; each step has a frame, a complete static SVG on the same canvas, and a page shows a step by exchanging the picture. Notes. (1) The default step uses the plain figure <figure>.svg as its frame; every other step uses <figure>.fNN.svg, NN being the number of the step counted from 01. (2) Every frame has the twins of a plain figure: .narrow.svg for phones and, where the plain figure has one, .zh-CN.svg; a partial set is refused by the build, and English frames stand in for Chinese ones only where the plain figure itself has no Chinese twin. (3) Within one language all wide frames have one viewBox and all narrow frames have one. (4) Kind 'range': the steps are ordered by value and need not be evenly spaced; a slider moves over the step indices and shows the value as text. Kind 'steps': named states, shown as buttons. (5) Every text is finished: values and read-outs are formatted with their unit by the Academy, and a page formats no number. (6) This schema is flat: it refers to no other file.",
+  "description": "Lies beside a lesson figure as <figure>.interactive.json. The figure has one parameter with a few steps; each step has a frame, a complete static SVG on the same canvas, and a page shows a step by exchanging the picture. Notes. (1) The default step uses the plain figure <figure>.svg as its frame; every other step uses <figure>.fNN.svg, NN being the place of the step in 'steps' counted from 01. 'default' is counted from 0, so default 4 is the fifth step and there is no f05 file. (2) Every frame has the twins of a plain figure: <frame>.narrow.svg for phones and, where the plain figure has a Chinese twin, <frame>.zh-CN.svg and <frame>.zh-CN.narrow.svg. A partial set is refused by the Academy's build. 'languages' is ['en', 'zh-CN'] where the plain figure has a Chinese twin and ['en'] otherwise. (3) Within one language all wide frames have one viewBox, width and height, and all narrow frames have one. (4) Kind 'range': every step carries 'number', the value of the parameter as a number, and the steps stand in ascending order of it; they need not be evenly spaced, so a slider moves over the step indices and shows 'value' as text. Kind 'steps': named states without 'number', shown as buttons in the order given. (5) Every text is finished plain text, one entry per language of 'languages': values and read-outs are formatted with their unit by the Academy, a page formats no number and inserts the text as text, never as markup. (6) All steps have the same read-outs: the same number of them, with the same labels in the same order. (7) This schema is flat: it refers to no other file. What it cannot express (the file name, the frame of each step, 'default' within the steps, the languages of every text, the order of a range, equal read-outs, the frames themselves) is checked by scripts/interactive_figures.py in the Academy's build and listed in docs/website-integration.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -23,16 +23,16 @@
       "description": "File stem of the plain figure, without language, edition or extension."
     },
     "languages": {
-      "type": "array",
-      "minItems": 1,
-      "uniqueItems": true,
-      "items": {
-        "enum": [
+      "enum": [
+        [
+          "en"
+        ],
+        [
           "en",
           "zh-CN"
         ]
-      },
-      "description": "The languages in which the frames exist: those of the plain figure."
+      ],
+      "description": "The languages in which the frames and the texts exist: those of the plain figure."
     },
     "parameter": {
       "type": "object",
@@ -45,13 +45,16 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "maxLength": 32,
+          "description": "A short identifier of the parameter, unique among the interactive figures of one lesson; a page may build the id or the name of its control from it."
         },
         "kind": {
           "enum": [
             "range",
             "steps"
-          ]
+          ],
+          "description": "'range': an ordered quantity, shown as a slider over the step indices. 'steps': named states, shown as buttons."
         },
         "label": {
           "type": "object",
@@ -63,11 +66,15 @@
           "properties": {
             "en": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^[^<>\\u0000-\\u001f]+$"
             },
             "zh-CN": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^[^<>\\u0000-\\u001f]+$"
             }
           }
         }
@@ -95,8 +102,12 @@
         "properties": {
           "frame": {
             "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]*(\\.f[0-9]{2})?$",
-            "description": "File stem of the frame of this step."
+            "pattern": "^[a-z0-9][a-z0-9-]*(\\.f(0[1-9]|1[0-2]))?$",
+            "description": "File stem of the frame of this step: the plain figure for the default step, <figure>.fNN otherwise. A page replaces <figure> by it in the name of the file it shows."
+          },
+          "number": {
+            "type": "number",
+            "description": "Kind 'range' only: the value of the parameter as a number, for the order of the steps. Not for display."
           },
           "value": {
             "type": "object",
@@ -108,11 +119,15 @@
             "properties": {
               "en": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "^[^<>\\u0000-\\u001f]+$"
               },
               "zh-CN": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "^[^<>\\u0000-\\u001f]+$"
               }
             }
           },
@@ -122,21 +137,26 @@
             "required": [
               "en"
             ],
-            "description": "One sentence or two that say what this step shows, for a reader who cannot see the picture change.",
+            "description": "One or two short sentences that say what this step shows, for a reader who cannot see the picture change. A page sets it as the alternative text of the picture when it shows the step.",
             "properties": {
               "en": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[^<>\\u0000-\\u001f]+$"
               },
               "zh-CN": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[^<>\\u0000-\\u001f]+$"
               }
             }
           },
           "readouts": {
             "type": "array",
             "maxItems": 3,
+            "description": "Up to three quantities shown as text beside the control; the same ones in every step.",
             "items": {
               "type": "object",
               "additionalProperties": false,
@@ -155,11 +175,15 @@
                   "properties": {
                     "en": {
                       "type": "string",
-                      "minLength": 1
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "pattern": "^[^<>\\u0000-\\u001f]+$"
                     },
                     "zh-CN": {
                       "type": "string",
-                      "minLength": 1
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "pattern": "^[^<>\\u0000-\\u001f]+$"
                     }
                   }
                 },
@@ -169,15 +193,19 @@
                   "required": [
                     "en"
                   ],
-                  "description": "Its value with unit, finished text such as '7.2 V'.",
+                  "description": "Its value in this step, with its unit.",
                   "properties": {
                     "en": {
                       "type": "string",
-                      "minLength": 1
+                      "minLength": 1,
+                      "maxLength": 24,
+                      "pattern": "^[^<>\\u0000-\\u001f]+$"
                     },
                     "zh-CN": {
                       "type": "string",
-                      "minLength": 1
+                      "minLength": 1,
+                      "maxLength": 24,
+                      "pattern": "^[^<>\\u0000-\\u001f]+$"
                     }
                   }
                 }
@@ -187,5 +215,42 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "parameter": {
+            "properties": {
+              "kind": {
+                "const": "range"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "required": [
+                "number"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "steps": {
+            "items": {
+              "properties": {
+                "number": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -119,45 +119,79 @@ The five lessons were `planned` entries of the map and are now lessons, so the m
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.
 
-**Files.** An interactive figure lies beside the plain figure, which stays what it was: the picture the lesson's Markdown links, the print version, and what a reader sees without script.
+### Files
+
+An interactive figure lies beside the plain figure, which stays what it was: the picture the lesson's Markdown links, the print version, and what a reader sees without script.
 
 | File | What it is |
 | --- | --- |
 | `<figure>.svg` | the plain figure; it is also the frame of the default step |
-| `<figure>.fNN.svg` | the frame of step NN (counted from 01) for every other step; there is no `fNN` file for the default step |
-| `<figure>.interactive.json` | the manifest |
+| `<figure>.fNN.svg` | the frame of step NN for every other step, NN being the place of the step in the manifest counted from 01; there is no `fNN` file for the default step |
+| `<figure>.interactive.json` | the manifest, one for all languages |
 
-Every frame has the twins of a plain figure: `.narrow.svg`, and `.zh-CN.svg` with `.zh-CN.narrow.svg` where the plain figure has a Chinese twin. A lesson's Markdown never links a frame or a manifest; a figure is interactive when `<figure>.interactive.json` exists beside the picture the lesson links. The sync has to copy the manifest and every frame it names, in all their twins, next to the plain figure.
+Every frame has the twins of a plain figure, and for an interactive figure all of them are required: `<frame>.narrow.svg`, and where the plain figure has a Chinese twin also `<frame>.zh-CN.svg` and `<frame>.zh-CN.narrow.svg`. The language comes before the edition, as in plain figures.
 
-**Manifest.** It is validated against [`schemas/interactive-figure.schema.json`](../schemas/interactive-figure.schema.json), a flat schema without references to other files, at a path that will not move. It holds:
+- **Finding the manifest.** A figure is interactive when `<figure>.interactive.json` exists beside the picture the lesson links. A Chinese page links `<figure>.zh-CN.svg`; its manifest is the same `<figure>.interactive.json`.
+- **Finding a frame file.** Take the name of the file the page shows for the plain figure (`c1-duty.svg`, `c1-duty.narrow.svg`, `c1-duty.zh-CN.svg` or `c1-duty.zh-CN.narrow.svg`) and replace the leading `<figure>` by the `frame` of the step: `c1-duty.f03.zh-CN.narrow.svg`. Where the page serves the narrow twin through `<picture>`, the viewer exchanges both the `srcset` of the `<source>` and the `src` of the `<img>`.
+- **What a lesson links.** Only the plain figure. The build refuses a lesson that links a frame.
+- **What the sync copies.** The manifest and every frame it names, in all their twins, next to the plain figure. The served `.interactive.json` stays byte-identical to the file here.
 
-- `schema_version` (`1.0`) and `figure`, the name of the plain figure without `.svg`;
-- `languages`: `["en", "zh-CN"]` or `["en"]`, as the plain figure has a Chinese twin or not;
-- `parameter`: an `id`, a `label` per language, and a `kind`. `range` is a quantity with ordered values, shown as a slider; the values need not be evenly spaced, so the slider moves over the step indices and shows the value as text. `steps` is a set of named states, shown as buttons;
-- `default`: the index of the step the plain figure shows;
-- `steps`, in order. Each has `frame` (a file name without `.svg`; the viewer adds `.narrow` and `.zh-CN` as it does for a plain figure), `value` (the parameter value or the name of the state), `alt` (one short sentence that says what this step shows) and at most three `readouts`, each a `label` and a `value`.
+### Manifest
 
-Every text is an object with one entry per language of the manifest, and every text is finished: a value comes formatted with its unit, and a page formats no number.
+It is validated against [`schemas/interactive-figure.schema.json`](../schemas/interactive-figure.schema.json), a flat schema without references to other files, at a path that will not move. It holds:
 
-**Language.** An interactive figure follows its plain figure. Where `<figure>.zh-CN.svg` exists, Chinese frames of every step are required, wide and narrow, and the build refuses a partial set. English frames stand in for Chinese ones only where the plain figure itself has no Chinese twin, and then the manifest names `en` alone.
+- `schema_version`, `"1.0"`. A viewer that meets another value shows the plain figure without controls.
+- `figure`: the name of the plain figure without `.svg`.
+- `languages`: `["en", "zh-CN"]` where the plain figure has a Chinese twin, `["en"]` otherwise. A Chinese picture-first lesson must use Chinese figures, so a manifest with `["en"]` alone can only belong to a figure that no Chinese lesson uses.
+- `parameter`: `id` (a short identifier, unique among the interactive figures of one lesson, from which a page may build the id or the name of its control), `label` (shown beside the control) and `kind`.
+  - `range` is an ordered quantity, shown as a slider. Each step carries `number`, the value of the parameter as a number, and the steps stand in ascending order of it. The values need not be evenly spaced, so the slider moves over the step indices, from 0 to the number of steps less one, and shows `value` as text; `number` is for the order, not for display.
+  - `steps` is a set of named states, shown as buttons in the order given; its steps carry no `number`.
+- `default`: the index of the step the plain figure shows, **counted from 0**. Frame files are counted from 01, so `default: 4` is the fifth step and there is no `f05` file.
+- `steps`, two to twelve, in order. Each has `frame` (the plain figure for the default step, `<figure>.fNN` otherwise), `value` (the parameter value or the name of the state), `alt` (one or two short sentences, 240 characters at most, that say what this step shows) and zero to three `readouts`, each a `label` and a `value`. All steps have the same read-outs: the same number of them, with the same labels in the same order, so a page can lay them out once.
 
-**Limits, checked here before the website sees a file.**
+**Texts.** Every text is an object with one entry per language of `languages`. Every text is finished plain text: a value comes formatted with its unit, and a page formats no number. A page inserts a text as text, never as markup; the schema refuses `<` and `>` in them.
 
-- One parameter per figure, at most twelve steps, at most three read-outs per step, at most two interactive figures per lesson.
-- Within a language all wide frames have one `viewBox` and all narrow frames have one, so the page does not move when the picture is exchanged. The two languages of a figure may differ in height, because a title can wrap differently; a page shows one language.
-- A frame is a static image like every other figure: no script, no link, no embedded picture, a `<title>` and a `<desc>`. It is under 60 kB, and the text of a narrow frame is at least 11 px at the 290 px a phone shows.
-- Every number a frame or a read-out shows is printed by the lesson's lab and asserted by a test.
+**Alternative text.** Before the reader touches the control, the picture keeps the alternative text of the lesson's Markdown. When the viewer shows a step, it sets the `alt` of that step as the alternative text of the picture. The `<title>` and `<desc>` inside a frame describe the figure as drawn at the default step and are not meant to be read out per step.
 
-`scripts/interactive_figures.py` holds these checks, `scripts/build_catalogue.py` runs them for every lesson, and the figure script (`scripts/build_cell_figures.py` for the pilot) writes the frames and the manifest and refuses a stale file under `--check`.
+### What the schema cannot say
 
-**What the website does.** One generic viewer for every interactive figure: a slider or a row of buttons with the value and the read-outs as text, operable from the keyboard, no autoplay, and the plain figure when script is off. The sync validates the manifest against the schema and writes it into the page; the `.interactive.json` it serves stays byte-identical to the file here.
+The schema fixes the shape of the manifest. The rest is checked by `scripts/interactive_figures.py`, which `scripts/build_catalogue.py` runs over every manifest and frame under `assets/`, so a file from a revision of this repository whose build passes has passed all of it. A website that validates against the schema alone should know that the schema does not express:
 
-**The pilot.** Two figures of `switching-cells-and-steady-state-balance`, in `assets/power-electronics/switching-cell/`:
+- the file name (`<figure>.interactive.json`) and that the manifest lies beside a figure which a picture-first lesson links;
+- `languages` being exactly those of the plain figure, and every text having exactly those languages;
+- `default` lying within the steps, the default step naming the plain figure and step NN naming `<figure>.fNN`;
+- the ascending order of a range, distinct values, and equal read-outs in all steps;
+- that every frame file exists, and what a frame may hold (below);
+- that no frame lies in the folder which no manifest names.
+
+### Frames
+
+- **One canvas.** Within a language all wide frames have the same `viewBox`, `width` and `height` on their root element, and all narrow frames have one, so the page does not move when the picture is exchanged. A wide frame is 720 px wide and a narrow one 290 px. The two languages of a figure may differ in height, because a title can wrap differently; a page shows one language.
+- **A static drawing.** A frame is parsed and may hold only what a drawing needs: the elements `svg`, `title`, `desc`, `style`, `g`, `line`, `polyline`, `polygon`, `path`, `rect`, `circle`, `text` and `tspan`, with a fixed list of attributes. Script, links, embedded pictures, animation, references to anything outside the file, document types and entities are refused whatever their spelling. A `<title>` and a `<desc>` are required.
+- **Readable.** Text is at least 11 px at the width the edition is shown at; a subscript may be 76 % of the text around it. Font sizes are given in px or as that percentage only, and the only transform is a translation.
+- **Small.** A frame is at most 60 000 bytes.
+- **Different.** Two steps of a figure do not share a picture.
+
+### Limits
+
+One parameter per figure, at most twelve steps, at most three read-outs per step, at most two interactive figures per lesson.
+
+What no check of the build can see is whether the texts of a step describe its picture. That is a rule for the author and a test per lesson: every number a frame or a read-out shows is printed by the lesson's lab, and the lesson's test asserts it frame by frame (for the pilot, `tests/test_foundation_lessons.py`). The figure script (`scripts/build_cell_figures.py` for the pilot) writes the frames and the manifest from the same call of the lab and refuses a stale file under `--check`.
+
+### What the website does
+
+One generic viewer for every interactive figure: a slider or a row of buttons with the value and the read-outs as text, operable from the keyboard, no autoplay, and the plain figure when script is off. The sync validates the manifest against the schema and writes it into the page.
+
+Where something is missing, the plain figure stands: a manifest that fails validation or carries an unknown `schema_version` gives a page without controls, and the sync should report it; a frame that fails to load leaves the picture that was shown before.
+
+### The pilot
+
+Two figures of `switching-cells-and-steady-state-balance`, in `assets/power-electronics/switching-cell/`:
 
 | Figure | Kind | Steps | Default |
 | --- | --- | --- | --- |
-| `c1-states` | `steps` | upper switch on, lower switch on | upper switch on |
-| `c1-duty` | `range` | duty cycle 10 % to 90 % in nine steps | 50 % |
+| `c1-states` | `steps` | upper switch on, lower switch on | upper switch on (index 0) |
+| `c1-duty` | `range` | duty cycle 10 % to 90 % in nine steps, `number` 0.1 to 0.9 | 50 % (index 4) |
 
 ## URL contract
 

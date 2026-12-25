@@ -106,7 +106,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(1e6 * v(cell["inputs"]["capacitance"]), 0, MU + "F"), f(v(cell["inputs"]["load"]), 1, "Ω"),
         f(v(buck["output_voltage"]), 0, "V"), f(v(buck["inductor_current"]), 1, "A"), f(v(buck["power_out"]), 0, "W"),
         f(v(buck["inductor_ripple"]), 1, "A"), f(v(buck["upper_position"]["average"]), 2, "A"), f(v(buck["upper_position"]["rms"]), 2, "A"),
-        f(v(cell["boost"]["output_voltage"]), 0, "V"), f(v(hb["dc_link"]), 0, "V"), f(v(hb["duty_min"]), 3), f(v(hb["duty_max"]), 3),
+        f(v(cell["boost"]["output_voltage"]), 0, "V"), f(v(hb["dc_link"]), 0, "V"), f(v(hb["duty_min"]), 4), f(v(hb["duty_max"]), 4),
         f(v(hb["average_at_duty_max_from_midpoint"]), 1, "V"),
     ]
     return dict(zip(LESSONS, (lesson_1, lesson_2, lesson_3, lesson_4, lesson_5)))
@@ -271,35 +271,149 @@ class InteractiveFigures(unittest.TestCase):
         (self.folder / "c1-duty.f03.zh-CN.narrow.svg").unlink()
         self.refused("c1-duty", "c1-duty.f03.zh-CN.narrow.svg is missing")
 
+    def restore(self) -> None:
+        shutil.rmtree(self.folder)
+        shutil.copytree(ROOT / cell_figures.OUT, self.folder)
+
+    def spoil(self, file: str, old: str, new: str, count: int = 1) -> None:
+        path = self.folder / file
+        content = path.read_text(encoding="utf-8")
+        self.assertIn(old, content)
+        path.write_text(content.replace(old, new, count), encoding="utf-8")
+
     def test_frames_of_different_size_are_refused(self):
-        frame = self.folder / "c1-duty.f02.svg"
-        frame.write_text(re.sub(r'viewBox="0 0 440 [0-9.]+"', 'viewBox="0 0 440 300"', frame.read_text(encoding="utf-8")), encoding="utf-8")
+        # A frame that is a correct figure in itself, on another canvas than its neighbours.
+        frame = (self.folder / "c1-duty.f02.svg").read_text(encoding="utf-8")
+        box = re.search(r'viewBox="0 0 440 ([0-9.]+)" width="720" height="([0-9.]+)"', frame)
+        self.spoil("c1-duty.f02.svg", box.group(0), 'viewBox="0 0 440 330" width="720" height="540"')
         self.refused("c1-duty", "differ in size")
+        self.restore()
+        # The canvas is read from the root element: a viewBox in a comment, another height or a stretch do not pass.
+        self.spoil("c1-duty.f02.svg", "<title", f'<!-- viewBox="0 0 440 {box.group(1)}" --><title')
+        self.spoil("c1-duty.f02.svg", f'viewBox="0 0 440 {box.group(1)}" width', 'viewBox="0 0 440 999" width')
+        self.refused("c1-duty", "must be 720 px wide")
+        self.restore()
+        self.spoil("c1-duty.f02.svg", f'height="{box.group(2)}"', 'height="900"')
+        self.refused("c1-duty", "must be 720 px wide")
+        self.restore()
+        self.spoil("c1-duty.f02.svg", ' role="img"', ' role="img" preserveAspectRatio="none"')
+        self.refused("c1-duty", "preserveAspectRatio")
 
     def test_a_default_step_that_is_not_the_plain_figure_is_refused(self):
         self.rewrite("c1-states", lambda d: d.__setitem__("default", 1))
         self.refused("c1-states", "must use the frame")
 
-    def test_script_in_a_frame_is_refused(self):
-        frame = self.folder / "c1-states.f02.svg"
-        frame.write_text(frame.read_text(encoding="utf-8").replace("</svg>", "<script>1</script></svg>"), encoding="utf-8")
-        self.refused("c1-states", "script")
-
-    def test_the_limits_of_the_schema_hold(self):
-        self.rewrite("c1-duty", lambda d: d["steps"][0]["readouts"].append(d["steps"][0]["readouts"][0]))
-        self.refused("c1-duty", "does not follow")
-        shutil.copyfile(ROOT / cell_figures.OUT / "c1-duty.interactive.json", self.folder / "c1-duty.interactive.json")
-        self.rewrite("c1-duty", lambda d: d["steps"].extend(d["steps"][:4]))
-        self.refused("c1-duty", "does not follow")
-        shutil.copyfile(ROOT / cell_figures.OUT / "c1-duty.interactive.json", self.folder / "c1-duty.interactive.json")
-        self.rewrite("c1-duty", lambda d: d["steps"][2]["value"].pop("zh-CN"))
-        self.refused("c1-duty", "not given in exactly the languages")
-        shutil.copyfile(ROOT / cell_figures.OUT / "c1-duty.interactive.json", self.folder / "c1-duty.interactive.json")
-        self.rewrite("c1-duty", lambda d: d.__setitem__("languages", ["en"]))
-        self.refused("c1-duty", "must be those of the plain figure")
-        big = self.folder / "c1-states.f02.narrow.svg"
-        big.write_text(big.read_text(encoding="utf-8").replace("</svg>", "<!--" + "x" * interactive.MAX_FRAME_BYTES + "--></svg>"), encoding="utf-8")
+    def test_a_frame_is_a_static_drawing_and_nothing_else(self):
+        cases = (
+            ("</svg>", "<script>1</script></svg>", "holds <script>"),
+            ("</svg>", '<svg:script xmlns:svg="http://www.w3.org/2000/svg">1</svg:script></svg>', "holds <script>"),
+            ("</svg>", '<h:script xmlns:h="http://www.w3.org/1999/xhtml">1</h:script></svg>', "is not SVG"),
+            ("</svg>", '<animate attributeName="x" from="0" to="9" dur="1s" repeatCount="indefinite"/></svg>', "holds <animate>"),
+            ("</svg>", '<a><set attributeName="href" to="https://example.org"/></a></svg>', "holds <a>"),
+            ("</svg>", '<image width="1" height="1"/></svg>', "holds <image>"),
+            ("</svg>", '<rect width="1" height="1" onclick="1"/></svg>', "attribute 'onclick'"),
+            ("</svg>", '<rect width="1" height="1" style="fill:url(https://example.org/p.svg#g)"/></svg>', "outside itself"),
+            ("</svg>", '<g transform="scale(.2)"><text x="0" y="0">small</text></g></svg>', "transform other than a translation"),
+            ("</svg>", '<text x="0" y="0" font-size="3">small</text></svg>', "11 px at least"),
+            ("</svg>", '<text x="0" y="0" font-size=".2em">small</text></svg>', "the font size"),
+            ("</svg>", '<text x="0" y="0" style="font-size: 3px">small</text></svg>', "font size in a style attribute"),
+            ("<style>", '<style>@import url("https://example.org/x.css");', "outside itself in its style"),
+            ("<style>", "<style>.tiny{font-size:3px}", "11 px at least"),
+            ("<style>", "<style>.tiny{font-size:.2em}", "px only"),
+            ("<svg ", '<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/hostname">]><svg ', "document type"),
+        )
+        for old, new, pattern in cases:
+            with self.subTest(new=new):
+                self.restore()
+                self.spoil("c1-states.f02.narrow.svg", old, new)
+                self.refused("c1-states", pattern)
+        for tag in ("title", "desc"):
+            with self.subTest(missing=tag):
+                self.restore()
+                path = self.folder / "c1-states.f02.svg"
+                path.write_text(re.sub(rf"<{tag}[^>]*>.*?</{tag}>", "", path.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
+                self.refused("c1-states", f"has no <{tag}>")
+        self.restore()
+        (self.folder / "c1-states.f02.svg").write_text('viewBox="0 0 440 261.98"', encoding="utf-8")
+        self.refused("c1-states", "not well-formed SVG")
+        self.restore()
+        (self.folder / "c1-states.f02.svg").write_bytes(b"\xff\xfe<svg/>")
+        self.refused("c1-states", "c1-states.f02.svg is not UTF-8")
+        self.restore()
+        self.spoil("c1-states.f02.narrow.svg", "</svg>", "<!--" + "x" * interactive.MAX_FRAME_BYTES + "--></svg>")
         self.refused("c1-states", "larger than")
+        self.restore()
+        shutil.copyfile(self.folder / "c1-duty.f03.svg", self.folder / "c1-duty.f02.svg")
+        self.refused("c1-duty", "are the same picture")
+
+    def test_what_the_schema_cannot_say_is_checked(self):
+        cases = (
+            ("c1-duty", lambda d: d["steps"][0]["readouts"].append(d["steps"][0]["readouts"][0]), "does not follow"),
+            ("c1-duty", lambda d: d["steps"].extend(d["steps"][:4]), "does not follow"),
+            ("c1-duty", lambda d: d["steps"][2]["value"].pop("zh-CN"), "the value of step 3 is not given in exactly the languages"),
+            ("c1-duty", lambda d: d["parameter"]["label"].pop("zh-CN"), "the label of the parameter is not given"),
+            ("c1-duty", lambda d: d.__setitem__("languages", ["en"]), "must be those of the plain figure"),
+            ("c1-duty", lambda d: d.__setitem__("languages", ["zh-CN"]), "does not follow"),
+            ("c1-duty", lambda d: d.__setitem__("default", 11), "default step that does not exist"),
+            ("c1-duty", lambda d: d.__setitem__("figure", "c1-other"), "the file must be c1-other.interactive.json"),
+            ("c1-duty", lambda d: d.__setitem__("figure", "c1-duty\n"), "does not follow|the file must be"),
+            ("c1-duty", lambda d: d["steps"][1].__setitem__("frame", "../x"), "does not follow"),
+            ("c1-duty", lambda d: d["steps"][1].__setitem__("frame", "c1-duty.f03"), "must use the frame 'c1-duty.f02'"),
+            ("c1-duty", lambda d: d["steps"][4].__setitem__("frame", "c1-duty.f05"), "the default step uses the plain figure"),
+            ("c1-duty", lambda d: d["steps"][3].pop("number"), "does not follow"),
+            ("c1-duty", lambda d: d["steps"][3].__setitem__("number", 0.05), "ascending order"),
+            ("c1-duty", lambda d: d["steps"][3].__setitem__("value", d["steps"][2]["value"]), "two steps have the same value"),
+            ("c1-duty", lambda d: d["steps"][3]["readouts"].pop(), "every step needs the same read-outs"),
+            ("c1-duty", lambda d: d["steps"][3]["readouts"][0]["label"].__setitem__("en", "Another"), "every step needs the same read-outs"),
+            ("c1-duty", lambda d: d["steps"][0]["value"].__setitem__("en", "<img src=x onerror=alert(1)>"), "does not follow"),
+            ("c1-duty", lambda d: d["steps"][0]["alt"].__setitem__("en", "long " * 100), "does not follow"),
+            ("c1-states", lambda d: d["steps"][0].__setitem__("number", 1), "does not follow"),
+            ("c1-states", lambda d: d.__setitem__("schema_version", "2.0"), "does not follow"),
+        )
+        for name, change, pattern in cases:
+            with self.subTest(pattern=pattern):
+                self.restore()
+                self.rewrite(name, change)
+                self.refused(name, pattern)
+        # Exchanging two steps of a range, texts and frames together, is seen by the order of the numbers.
+        self.restore()
+
+        def exchange(data: dict) -> None:
+            first, last = data["steps"][0], data["steps"][-1]
+            for key in ("number", "value", "alt", "readouts"):
+                first[key], last[key] = last[key], first[key]
+
+        self.rewrite("c1-duty", exchange)
+        self.refused("c1-duty", "ascending order")
+
+    def test_nothing_unchecked_lies_in_the_assets(self):
+        assets = Path(self.temp.name) / "assets"
+        linked = {(assets / "cell" / name).resolve() for name in ("c1-states.svg", "c1-duty.svg")}
+
+        def tree(pattern: str | None = None) -> None:
+            if assets.exists():
+                shutil.rmtree(assets)
+            shutil.copytree(ROOT / cell_figures.OUT, assets / "cell")
+            if pattern is None:
+                self.assertEqual(len(interactive.check_tree(assets, self.schema, linked)), 2)
+
+        def refused(pattern: str) -> None:
+            with self.assertRaisesRegex(ValueError, pattern):
+                interactive.check_tree(assets, self.schema, linked)
+
+        tree()
+        (assets / "cell" / "c1-zzz.interactive.json").write_text("{", encoding="utf-8")
+        refused("no picture-first lesson links c1-zzz.svg")
+        tree("")
+        (assets / "cell" / "c1-duty.f03.interactive.json").write_text("{}", encoding="utf-8")
+        refused("no picture-first lesson links c1-duty.f03.svg")
+        tree("")
+        shutil.copyfile(assets / "cell" / "c1-duty.f09.narrow.svg", assets / "cell" / "c1-duty.f10.narrow.svg")
+        refused("c1-duty.f10.narrow.svg is named by no manifest")
+        tree("")
+        (assets / "other").mkdir()
+        shutil.copyfile(assets / "cell" / "c1-duty.interactive.json", assets / "other" / "c1-duty.interactive.json")
+        refused("no picture-first lesson links c1-duty.svg")
 
     def test_the_build_refuses_a_lesson_with_a_broken_interactive_figure(self):
         root = Path(self.temp.name) / "repo"
@@ -307,6 +421,25 @@ class InteractiveFigures(unittest.TestCase):
             shutil.copytree(ROOT / path, root / path)
         (root / cell_figures.OUT / "c1-states.f02.narrow.svg").unlink()
         with self.assertRaisesRegex(ValueError, "c1-states.f02.narrow.svg is missing"):
+            checks.catalogue.build(root)
+
+    def test_the_build_refuses_what_a_lesson_may_not_do_with_frames(self):
+        root = Path(self.temp.name) / "repo"
+        for path in ("schemas", "curriculum", "references", "labs", "assets"):
+            shutil.copytree(ROOT / path, root / path)
+        lesson = root / "curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md"
+        original = lesson.read_text(encoding="utf-8")
+        lesson.write_text(original.replace("switching-cell/c1-duty.svg", "switching-cell/c1-duty.f03.svg"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "links a frame of an interactive figure"):
+            checks.catalogue.build(root)
+        lesson.write_text(original, encoding="utf-8")
+        # A manifest beside a figure of a lesson that is not picture-first, and a stray frame, stop the build too.
+        shutil.copyfile(root / cell_figures.OUT / "c1-duty.interactive.json", root / "assets/migrated/buck/buck-waveforms.interactive.json")
+        with self.assertRaisesRegex(ValueError, "no picture-first lesson links buck-waveforms.svg"):
+            checks.catalogue.build(root)
+        (root / "assets/migrated/buck/buck-waveforms.interactive.json").unlink()
+        shutil.copyfile(root / cell_figures.OUT / "c1-duty.f09.svg", root / cell_figures.OUT / "c1-duty.f10.svg")
+        with self.assertRaisesRegex(ValueError, "c1-duty.f10.svg is named by no manifest"):
             checks.catalogue.build(root)
 
 

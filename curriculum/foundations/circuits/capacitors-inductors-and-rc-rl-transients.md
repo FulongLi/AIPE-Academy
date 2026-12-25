@@ -28,7 +28,7 @@ $$
 i = C\,\frac{\mathrm{d}v}{\mathrm{d}t}
 $$
 
-A jump of the voltage would need an infinite current, so the voltage of a capacitor is continuous. The energy it stores is $$\tfrac12 C v^2$$.
+The current is counted into the terminal whose voltage is counted positive, here and for the inductor below. A jump of the voltage would need an infinite current, so the voltage of a capacitor is continuous. The energy it stores is $$\tfrac12 C v^2$$.
 
 ## An inductor resists a change of current
 
@@ -48,21 +48,21 @@ A jump of the current would need an infinite voltage, so the current of an induc
 
 ![The capacitor voltage rising towards 12 V and the current decaying from 2.5 A, over five time constants of 0.48 ms](../../../assets/foundations/storage-and-waveforms/a2-rc-step.svg)
 
-*Figure 4. A source of 12 V switched on to 4.8 Ω in series with 100 μF.*
+*Figure 4. A source of 12 V switched on to 4.8 Ω in series with 100 μF, which starts uncharged.*
 
-A resistor in series makes the current depend on the voltage that is still missing, $$i = (V - v)/R$$. Put into the capacitor law, this is the equation of the lesson before:
+A resistor in series with a source of voltage $$V$$ makes the current depend on the voltage that is still missing, $$i = (V - v)/R$$. Put into the capacitor law, this is the equation of the lesson before:
 
 $$
 \frac{\mathrm{d}v}{\mathrm{d}t} = -\frac{v - V}{RC}
 $$
 
-The voltage settles exponentially towards $$V$$ with the time constant $$\tau = RC$$. At the first instant the capacitor looks like a short circuit and the resistor alone sets the current; at the end it carries no current at all.
+The voltage settles exponentially towards $$V$$ with the time constant $$\tau = RC$$. At the first instant the uncharged capacitor looks like a short circuit and the resistor alone sets the current; at the end it carries no current at all.
 
 ## The RL step
 
 ![The inductor current rising towards 2.5 A and the inductor voltage decaying from 12 V, over five time constants of 31.25 microseconds](../../../assets/foundations/storage-and-waveforms/a2-rl-step.svg)
 
-*Figure 5. The same source switched on to 4.8 Ω in series with 150 μH.*
+*Figure 5. The same source switched on to 4.8 Ω in series with 150 μH, which starts without current.*
 
 With an inductor the roles are exchanged. The inductor gets the voltage the resistor does not take, $$v_L = V - R\,i$$, and the current settles towards $$V/R$$ with
 
@@ -70,7 +70,7 @@ $$
 \tau = \frac{L}{R}
 $$
 
-At the first instant the inductor looks like an open circuit and takes the whole voltage. At the end it looks like a wire.
+At the first instant the inductor, still without current, looks like an open circuit and takes the whole voltage. At the end it looks like a wire.
 
 ## Balance over a period
 
@@ -92,8 +92,8 @@ The capacitor and the inductor of a small converter, 100 μF and 150 μH, with a
 
 1. Capacitor with a constant 0.5 A: $$\mathrm{d}v/\mathrm{d}t = i/C$$, which is 5 V every millisecond.
 2. Inductor with a constant 12 V: $$\mathrm{d}i/\mathrm{d}t = v/L$$ = 0.08 A/μs, so 0.4 A in 5 μs.
-3. RC step: $$\tau$$ = 4.8 Ω × 100 μF = 0.48 ms. The current starts at 2.5 A, and the voltage is at 7.59 V after one time constant.
-4. RL step: $$\tau$$ = 150 μH/4.8 Ω = 31.25 μs. The current ends at 2.5 A and is at 1.58 A after one time constant.
+3. RC step from an uncharged capacitor: $$\tau$$ = 4.8 Ω × 100 μF = 0.48 ms. The current starts at 2.5 A, and the voltage is at 7.59 V after one time constant.
+4. RL step from zero current: $$\tau$$ = 150 μH/4.8 Ω = 31.25 μs. The current ends at 2.5 A and is at 1.58 A after one time constant.
 5. Balance: +12 V for 5 μs and −12 V for 5 μs are +60 μV·s and −60 μV·s. The current returns to where it began.
 6. No balance: with 6 μs of positive and 4 μs of negative voltage the current ends every period 0.16 A higher.
 
@@ -107,7 +107,9 @@ python labs/foundations/storage_transients.py --positive-share 0.6
 python labs/foundations/storage_transients.py --resistance 48
 ```
 
-The script needs only Python. It also solves both steps by stepping the circuit equations and compares the result with the exponentials. Predict first: with ten times the resistance, which time constant becomes longer and which shorter?
+The script needs only Python. Its output is long because it carries the curves; the numbers of this lesson stand at the head of `capacitor`, `inductor`, `rc_step` and `rl_step`, and in `balance` at the end.
+
+It also solves both steps by stepping the circuit equations and compares the result with the exponentials. Predict first: with ten times the resistance, which time constant becomes longer and which shorter?
 
 ## Check yourself
 
@@ -123,7 +125,7 @@ The script needs only Python. It also solves both steps by stepping the circuit 
 2. $$\Delta i = v\,\Delta t/L$$ = 5 V × 2 ms/10 mH = 1 A.
 3. $$\tau = RC$$ = 1 kΩ × 10 μF = 10 ms. After five time constants, 50 ms.
 4. The areas must cancel: 20 V × 3 μs = 60 μV·s, so 60 μV·s/12 V = 5 μs.
-5. The current cannot stop at once. The inductor raises the voltage across the opening switch until the current finds a path, if necessary through the switch itself.
+5. The current cannot stop at once. The inductor raises the voltage across the opening switch until the current finds a path, if necessary through the switch itself, as an arc or a breakdown.
 
 </details>
 

@@ -284,7 +284,7 @@ def count_words(paragraphs: list[str], language: str) -> int:
     return len(re.sub(r"\$\$.*?\$\$", "x", text).split())
 
 
-def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
+def check_visual_lesson(root: Path, row: dict, source: Path, text: str, linked: set[Path]) -> None:
     """The rules of the picture-first lesson form; raises ValueError with the first one broken."""
     where, language = f"Lesson {row['slug']}", row["language"]
     if not text.startswith("# "):
@@ -323,11 +323,13 @@ def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
             raise ValueError(f"{where} figure has no narrow edition for phones ({figure.stem}.narrow.svg): {target}")
         if language == "zh-CN" and not figure.name.endswith(".zh-CN.svg"):
             raise ValueError(f"{where} must use the Chinese edition of the figure: {target}")
+        if interactive_figures.is_frame_file(figure.name):
+            raise ValueError(f"{where} links a frame of an interactive figure; a lesson links the plain figure: {target}")
         # An interactive figure is a plain figure with a manifest and frames beside it: the lesson links it as any other.
-        manifest = figure.with_name(figure.name.removesuffix(".svg").removesuffix(".zh-CN") + ".interactive.json")
-        if manifest.is_file():
+        plain = figure.with_name(figure.name.removesuffix(".svg").removesuffix(".zh-CN") + ".svg")
+        linked.add(plain.resolve())
+        if plain.with_name(plain.stem + ".interactive.json").is_file():
             interactive += 1
-            interactive_figures.check(manifest, json.loads((root / interactive_figures.SCHEMA_PATH).read_text(encoding="utf-8")))
     if interactive > interactive_figures.MAX_PER_LESSON:
         raise ValueError(f"{where} has {interactive} interactive figures; {interactive_figures.MAX_PER_LESSON} at most")
     questions_heading = closing[2]
@@ -364,6 +366,7 @@ def build(root: Path = ROOT) -> dict:
     rows = read_json(root / "curriculum/catalogue.json")
     seen: dict[str, dict] = {}
     concepts: dict[str, dict[str, str]] = {}
+    linked_figures: set[Path] = set()  # the plain figures that picture-first lessons link
     for row in rows:
         lesson_validator.validate(row)
         slug = row["slug"]
@@ -428,7 +431,7 @@ def build(root: Path = ROOT) -> dict:
             if not text.startswith("# "):
                 raise ValueError(f"{where} must start with a level-one title")
         if row.get("format") == "aipe-lesson-v3":
-            check_visual_lesson(root, row, source, text)
+            check_visual_lesson(root, row, source, text, linked_figures)
         concept_languages = concepts.setdefault(row["concept"], {})
         if row["language"] in concept_languages:
             raise ValueError(f"Concept {row['concept']} has two {row['language']} records: {concept_languages[row['language']]} and {slug}")
@@ -443,6 +446,8 @@ def build(root: Path = ROOT) -> dict:
         # Git checkouts can use CRLF. Hash canonical UTF-8/LF source content.
         record["sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
         seen[slug] = record
+    # Every manifest and frame under assets/ is checked, wherever it lies: a sync that copies a folder meets nothing unchecked.
+    interactive_figures.check_tree(root / "assets", read_json(root / interactive_figures.SCHEMA_PATH), linked_figures)
     for slug, record in seen.items():
         for key in ("prerequisites", "next"):
             for ref in record[key]:

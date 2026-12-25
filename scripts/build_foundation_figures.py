@@ -116,7 +116,7 @@ def fig_slope_and_area() -> Figure:
     charge = 1e3 * v(w["charge"])
     fig = Figure(292, T("The slope of the lower curve is the upper one; the area under the upper curve is the lower one",
                         "下面曲线的斜率就是上面的曲线；上面曲线下方的面积就是下面的曲线"),
-                 T("A current in amperes and the charge it has moved, in millicoulombs", "一个电流（安）和它累计搬运的电荷（毫库）"),
+                 T("A current in amperes and the charge it has moved, in millicoulombs", "一个电流（安）和它累计输送的电荷（毫库）"),
                  T(f"Two curves over the same 12 milliseconds. Above, a current that rises in a straight line to 2 A, stays there and falls "
                    f"back to zero. Below, the charge that has passed so far: it curves upward while the current rises, climbs in a straight "
                    f"line while the current is constant, flattens as the current falls and ends at {charge:.0f} millicoulombs.",
@@ -184,7 +184,7 @@ def fig_area() -> Figure:
                    f"{areas[1]:.0f} and a triangle of {areas[2]:.0f}. Together {charge:.0f} millicoulombs. A dashed line at "
                    f"{average:.1f} A marks the constant current that would move the same charge in the same 12 milliseconds.",
                    f"图 1 中的电流，曲线下方的面积分成三块：{areas[0]:.0f} 毫库的三角形、{areas[1]:.0f} 毫库的矩形和 {areas[2]:.0f} 毫库的三角形，"
-                   f"合计 {charge:.0f} 毫库。{average:.1f} A 处的虚线表示在同样的 12 毫秒内搬运同样电荷的恒定电流。"))
+                   f"合计 {charge:.0f} 毫库。{average:.1f} A 处的虚线表示在同样的 12 毫秒内输送同样电荷的恒定电流。"))
     current, _ = trapezoid_points()
     plot = Plot(fig, 40, 10, 380, 150, (0.0, 12.0), (0.0, 2.6))
     plot.grid([1.0, 2.0], ["1", unit("2", "A")])
@@ -196,9 +196,11 @@ def fig_area() -> Figure:
         fig.line(plot.px(x), plot.py(0.0), plot.px(x), plot.py(2.0), "sec thin")
     plot.xaxis()
     ms_ticks(plot)
-    plot.label(2.9, 0.45, f"{areas[0]:.0f} mC", "middle")
+    # In the narrow edition the last triangle is too small for a unit: there only the middle piece carries it, as on an axis.
+    small = "" if lib.EDITION == "narrow" else " mC"
+    plot.label(2.9, 0.45, f"{areas[0]:.0f}{small}", "middle")
     plot.label(7.0, 0.45, f"{areas[1]:.0f} mC", "middle")
-    plot.label(12.0, 1.72, f"{areas[2]:.0f} mC", "end")
+    plot.label(10.75, 0.3, f"{areas[2]:.0f}{small}", "middle")
     plot.reference(average)
     plot.label(7.0, average, T(f"average {average:.1f} A", f"平均 {average:.1f} A"), "middle", dy=-units(5))
     return fig
@@ -213,14 +215,14 @@ def fig_rate_proportional() -> Figure:
     start, end, tau = v(rates()["inputs"]["start"]), v(rates()["inputs"]["end"]), v(rates()["inputs"]["time_constant"])
     fig = Figure(226, T("The farther from the end value, the faster it moves", "离终值越远，变化越快"),
                  T("A warm part cooling towards the surrounding air; short lines show the slope at three moments",
-                   "一个发热的零件向周围空气的温度冷却；短线表示三个时刻的斜率"),
+                   "一个温度较高的零件向周围空气的温度冷却；短线表示三个时刻的斜率"),
                  T(f"A temperature that starts at {start:.0f} degrees and falls towards {end:.0f} degrees. Short tangent lines at three "
                    f"moments show the slope: steep at the start, where the distance to the end value is {v(f['distance_at_start']):.0f} "
                    f"kelvin, and less and less steep as that distance shrinks.",
                    f"温度从 {start:.0f} °C 开始向 {end:.0f} °C 下降。三个时刻的短切线表示斜率：开始时离终值 {v(f['distance_at_start']):.0f} K，"
                    f"斜率最陡；随着距离缩小，斜率越来越缓。"))
     plot = Plot(fig, 40, 10, 380, 162, (0.0, 5 * tau), (15.0, 95.0))
-    plot.grid([25.0, 50.0, 75.0], ["25", "50", unit("75", "°C")], zero=False)
+    plot.grid([25.0, 50.0, 75.0, 90.0], ["25", "50", "75", unit("90", "°C")], zero=False)
     plot.curve(cooling_points(), "s1 thick")
     plot.reference(end, T(f"end value {end:.0f} °C", f"终值 {end:.0f} °C"), above=False)
     for t in (0.0, tau, 2.5 * tau):
@@ -243,7 +245,7 @@ def fig_time_constant() -> Figure:
     start, end, tau = v(rates()["inputs"]["start"]), v(rates()["inputs"]["end"]), v(rates()["inputs"]["time_constant"])
     one, three, five = v(f["after_one_time_constant"]), v(f["after_three_time_constants"]), v(f["after_five_time_constants"])
     share = 100 * v(f["share_covered_after_one_time_constant"])
-    fig = Figure(226, T(f"After one time constant {share:.0f} % of the way is covered; after five it is over",
+    fig = Figure(226, T(f"After one time constant {share:.0f} % of the way is covered; after five it is as good as over",
                         f"经过一个时间常数走完全程的 {share:.0f} %；经过五个时间常数就基本结束"),
                  T(f"Time constant {tau:.0f} s; the dashed line is the slope at the start, continued",
                    f"时间常数 {tau:.0f} s；虚线是起始斜率的延长线"),
@@ -253,7 +255,7 @@ def fig_time_constant() -> Figure:
                    f"从 {start:.0f} °C 到 {end:.0f} °C 的冷却曲线。一条虚线把起始时刻的斜率延长，经过一个时间常数（{tau:.0f} s）到达终值；"
                    f"此时曲线本身在 {one:.1f} °C，三个时间常数后为 {three:.1f} °C，五个时间常数后为 {five:.1f} °C。"))
     plot = Plot(fig, 40, 10, 380, 162, (0.0, 5 * tau), (15.0, 95.0))
-    plot.grid([25.0, 50.0, 75.0], ["25", "50", unit("75", "°C")], zero=False)
+    plot.grid([25.0, 50.0, 75.0, 90.0], ["25", "50", "75", unit("90", "°C")], zero=False)
     fig.line(plot.px(0.0), plot.py(start), plot.px(tau), plot.py(end), "sec dash")
     fig.line(plot.px(tau), plot.py(end), plot.px(tau), plot.py(one), "sec dot")
     plot.curve(cooling_points(), "s1 thick")
@@ -271,11 +273,11 @@ def fig_stepping() -> Figure:
     f = rates()["first_order"]
     start, end, tau = v(rates()["inputs"]["start"]), v(rates()["inputs"]["end"]), v(rates()["inputs"]["time_constant"])
     coarse, exact = v(f["stepped"]["ten_steps"]), v(f["after_one_time_constant"])
-    fig = Figure(226, T("The equation is a recipe: move by rate times step, then look again", "这个方程就是一份做法：按“斜率 × 步长”走一步，再重新看"),
+    fig = Figure(226, T("The equation is a recipe: move by rate times step, then look again", "这个方程就是一套做法：按“斜率 × 步长”走一步，再重新看"),
                  T(f"Ten steps of {tau / 10:.0f} s against the exact curve, over one time constant",
                    f"每步 {tau / 10:.0f} s、共十步的结果与精确曲线的对比，时间为一个时间常数"),
                  T(f"The first {tau:.0f} seconds of the cooling. A smooth curve is the exact solution. A chain of ten straight pieces "
-                   f"follows it from above the start downward: each piece keeps the slope found at its beginning. After ten steps the "
+                   f"follows it downward, slightly below it: each piece keeps the slope found at its beginning. After ten steps the "
                    f"chain is at {coarse:.1f} degrees, the exact curve at {exact:.1f}.",
                    f"冷却过程的前 {tau:.0f} 秒。光滑曲线是精确解；由十段直线连成的折线跟着它下降，每一段都保持该段起点处的斜率。"
                    f"十步之后折线在 {coarse:.1f} °C，精确曲线在 {exact:.1f} °C。"))
@@ -321,7 +323,7 @@ def fig_duals() -> Figure:
         fig.text(x0 + 93, 22, name, "", "middle")
         fig.text(x0 + 93, 172, law, "", "middle", raw=True)
     fig.cursor = size("small") * 0.6
-    fig.legend([("line", "s2", T("what is applied, held constant", "所加的量，保持恒定")), ("line", "s1", T("what is stored: it ramps", "被储存的量：沿斜线变化"))])
+    fig.legend([("line", "s2", T("what is applied, held constant", "所加的量，保持恒定")), ("line", "s1", T("the quantity that cannot jump: it ramps", "不能跳变的量：沿斜线变化"))])
     return fig
 
 
@@ -431,7 +433,7 @@ def fig_rl_step() -> Figure:
     plot.marker(tau, one)
     plot.label(tau, one, f"{one:.2f} A", "start", dx=units(8), dy=units(10))
     plot.xaxis()
-    plot.xticks([0, tau, 5 * tau], ["0", f"{tau:.2f}", f"{5 * tau:.1f} {MU}s"])
+    plot.xticks([0, tau, 5 * tau], ["0", f"{tau:.2f}", f"{5 * tau:.2f} {MU}s"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("inductor current", "电感电流")),
                 ("line", "s2", T(f"inductor voltage, from {volt:.0f} V to zero (own scale)", f"电感电压，从 {volt:.0f} V 降到零（另一刻度）"))])
@@ -476,9 +478,9 @@ def fig_balance() -> Figure:
         top.steps(steps + [(3.0, -volt)], "s2 thick")
         low.curve(points, "s1 thick")
         low.xaxis()
-        low.xticks([0, 1, 2, 3], ["0", "1", "2", "3"])
+        low.xticks([0, 1, 2, 3], ["0", "T", "2T", "3T"])
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s2", T("inductor voltage", "电感电压")), ("line", "s1", T("change of the inductor current", "电感电流的变化量")),
+    fig.legend([("line", "s2", T("inductor voltage", "电感电压")), ("line", "s1", T("change of the inductor current, in A", "电感电流的变化量（A）")),
                 ("box", "t1", T("positive volt-seconds", "正伏秒")), ("box", "t2", T("negative volt-seconds", "负伏秒"))])
     return fig
 
@@ -571,7 +573,7 @@ def fig_rms() -> Figure:
     low.xaxis()
     us_ticks(low)
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("voltage, and below it the voltage squared", "电压，下面是电压的平方")),
+    fig.legend([("line", "s1", T("voltage in V, and below it the voltage squared in V²", "电压（V），下面是电压的平方（V²）")),
                 ("dash", "s3", T(f"average of the square; its root is {rms:.2f} V", f"平方的平均值；其平方根为 {rms:.2f} V"))])
     return fig
 
@@ -616,8 +618,8 @@ def fig_ripple() -> Figure:
 def fig_harmonic_sum() -> Figure:
     rows = waves()["rectangle"]["harmonics"]
     peaks = {row["order"]: v(row["peak"]) for row in rows}
-    fig = Figure(226, T("A rectangular wave is a sum of sines: the fundamental and its odd multiples",
-                        "矩形波是若干正弦波之和：基波和它的奇数倍谐波"),
+    fig = Figure(226, T("A square wave (duty cycle 50 %) is a sum of sines: the fundamental and its odd multiples",
+                        "方波（占空比 50 %）是若干正弦波之和：基波和它的奇次谐波"),
                  T("The alternating part of the voltage (\u00b112 V) and the sums of its first harmonics",
                    "电压的交流部分（\u00b112 V），以及它前几次谐波叠加的结果"),
                  T(f"One period of a square wave between plus and minus 12 V, with three smooth curves laid over it. The first is a "
@@ -731,9 +733,9 @@ def fig_impedance() -> Figure:
                    "三幅小图。电阻：电压箭头与电流箭头同方向，长度之比为 R。电感：电压箭头比电流箭头超前四分之一圈，长度之比为 \u03c9L。"
                    "电容：电压箭头比电流箭头滞后四分之一圈，长度之比为 1/(\u03c9C)。"))
     panels = (
-        (T("resistor", "电阻"), 0.0, f'{sym("Z")} = {sym("R")}', T("in phase", "同相")),
-        (T("inductor", "电感"), 90.0, f'{sym("Z")} = j\u03c9{sym("L")}', T("voltage ahead by 90\u00b0", "电压超前 90\u00b0")),
-        (T("capacitor", "电容"), -90.0, f'{sym("Z")} = 1/(j\u03c9{sym("C")})', T("voltage behind by 90\u00b0", "电压滞后 90\u00b0")),
+        (T("resistor", "电阻"), 0.0, f'{sym("Z")} = {sym("R")}', T("voltage|in phase", "电压与电流同相")),
+        (T("inductor", "电感"), 90.0, f'{sym("Z")} = j\u03c9{sym("L")}', T("voltage|ahead by 90\u00b0", "电压超前 90\u00b0")),
+        (T("capacitor", "电容"), -90.0, f'{sym("Z")} = 1/(j\u03c9{sym("C")})', T("voltage|behind by 90\u00b0", "电压滞后 90\u00b0")),
     )
     for k, (name, turn, law, phase) in enumerate(panels):
         x0 = 10.0 + 143.0 * k
@@ -746,8 +748,9 @@ def fig_impedance() -> Figure:
             arrow_polar(fig, cx, cy, 40.0, turn, "s1")
         fig.text(x0 + 67, 12, name, "", "middle")
         fig.text(x0 + 67, 154, law, "", "middle", raw=True)
-        fig.text(x0 + 67, 154 + size("small") * 1.5, phase, "s secf", "middle")
-    fig.cursor = size("small") * 0.9
+        for row, line in enumerate(phase.split("|")):  # two short lines where one would not fit a panel of the narrow edition
+            fig.text(x0 + 67, 154 + size("small") * (1.5 + 1.2 * row), line, "s secf", "middle")
+    fig.cursor = size("small") * 2.1
     fig.legend([("line", "s2", T("current", "电流")), ("line", "s1", T("voltage", "电压"))])
     return fig
 
@@ -761,10 +764,10 @@ def fig_adding() -> Figure:
                         f"电压按箭头相加：{e:.1f} V 加 {vl:.1f} V 得 {u:.1f} V，而不是 {plain:.1f} V"),
                  T("Left to scale; right, the tips of the arrows enlarged twelve times", "左图按比例；右图把箭头顶端放大 12 倍"),
                  T(f"Left, three arrows from one point: the source voltage E to the right, the current turned {lag:.1f} degrees "
-                   f"clockwise, and the voltage U at the other end of the inductor, which almost covers E. Right, an enlargement of the "
+                   f"clockwise, and the voltage U at the converter end of the inductor, which almost covers E. Right, an enlargement of the "
                    f"tips: from the tip of E a short arrow of {vl:.1f} V, at a right angle to the current, leads to the tip of U. "
                    f"U is {u:.1f} V long and {lead:.2f} degrees ahead of E.",
-                   f"左边是从同一点出发的三根箭头：电源电压 E 指向右方，电流顺时针转过 {lag:.1f}\u00b0，电感另一端的电压 U 几乎与 E 重合。"
+                   f"左边是从同一点出发的三根箭头：电源电压 E 指向右方，电流顺时针转过 {lag:.1f}\u00b0，电感在变换器一侧的电压 U 几乎与 E 重合。"
                    f"右边是箭头顶端的放大图：从 E 的顶端出发，一根 {vl:.1f} V 的短箭头与电流垂直，指向 U 的顶端。"
                    f"U 长 {u:.1f} V，比 E 超前 {lead:.2f}\u00b0。"))
     cx, cy, scale = 20.0, 120.0, 0.78
@@ -777,17 +780,17 @@ def fig_adding() -> Figure:
     # The tips, enlarged: twelve times the scale of the left part.
     zoom = 12.0 * scale
     ox, oy = 262.0, 150.0
-    fig.rect(ox - 14, 18, 178, 150, "neutral f", 4)
+    fig.rect(ox - 14, 18, 178, oy + size("small") * 1.7 - 18, "neutral f", 4)
     ex = ox + 46.0
     fig.arrow(ox - 10, oy, ex + 0.0, oy, "s1 thick", "s1f")
     dx, dy = vl * math.cos(math.radians(90.0 - lag)) * zoom, vl * math.sin(math.radians(90.0 - lag)) * zoom
     fig.arrow(ex, oy, ex + dx, oy - dy, "s4 thick", "s4f")
     fig.arrow(ox - 10, oy - (dy * (ox - 10 - (ex - e * zoom)) / (e * zoom + dx)), ex + dx, oy - dy, "s3 thick", "s3f")
-    fig.text(ex + dx / 2 - units(8), oy - dy / 2 - units(2), f'{sym("X")}{sym("I")} = {vl:.1f} V', "s", "end", raw=True)
-    fig.text(ox - 6, oy + units(14), sym("E"), "", raw=True)
-    fig.text(ex + dx - units(4), oy - dy - units(8), sym("U"), "", "end", raw=True)
+    fig.text(ex + dx / 2 + units(8), oy - dy / 2 + units(6), f'\u03c9{sym("L")}{sym("I")}', "s", raw=True)
+    fig.text(ox - 6, oy + size("small") * 1.1, sym("E"), "", raw=True)
+    fig.text(ex + dx + units(5), oy - dy + units(5), sym("U"), "", raw=True)
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T(f"E = {e:.1f} V", f"E = {e:.1f} V")), ("line", "s4", T("across the inductor", "电感上的电压")),
+    fig.legend([("line", "s1", T(f"E = {e:.1f} V", f"E = {e:.1f} V")), ("line", "s4", T(f"across the inductor: {vl:.1f} V", f"电感上的电压：{vl:.1f} V")),
                 ("line", "s3", T(f"U = {u:.1f} V", f"U = {u:.1f} V")), ("line", "s2", T("current", "电流"))])
     return fig
 
@@ -797,7 +800,7 @@ def fig_power_wave() -> Figure:
     p_mean, s_app = v(d["power"]["per_phase_at_the_source"]["active"]), v(d["power"]["per_phase_at_the_source"]["apparent"])
     lag = math.radians(v(d["phase"]["current_lags_by"]))
     fig = Figure(226, T(f"Voltage times current swings at twice the frequency around its average, {p_mean:.0f} W",
-                        f"电压乘电流以两倍频率围绕平均值 {p_mean:.0f} W 摆动"),
+                        f"电压乘电流以两倍频率围绕平均值 {p_mean:.0f} W 脉动"),
                  T("Power of one phase over one period; below zero the power flows back for a moment",
                    "一相功率在一个周期内的变化；低于零时功率短暂地反向流动"),
                  T(f"The product of voltage and current of one phase over 20 milliseconds: a sine at twice the frequency, between a "
@@ -826,25 +829,25 @@ def fig_power_triangle() -> Figure:
     lag = v(phasors()["phase"]["current_lags_by"])
     fig = Figure(212, T("Active and reactive power are the two sides of a right triangle; apparent power is the long side",
                         "有功功率和无功功率是直角三角形的两条直角边；视在功率是斜边"),
-                 T("One phase of the example, at the source and in front of the inductor", "算例中的一相：电源处与电感前端"),
+                 T("One phase of the example, at the source and at the converter end of the inductor", "算例中的一相：电源处与变换器一侧"),
                  T(f"A right triangle. The horizontal side is the active power, {p:.0f} W. The vertical side is the reactive power, "
                    f"{q0:.0f} var. The long side is the apparent power, {s0:.0f} VA, at {lag:.1f} degrees to the horizontal. A second, "
-                   f"dashed triangle with the same horizontal side is taller: in front of the inductor the reactive power is {q1:.0f} "
+                   f"dashed triangle with the same horizontal side is taller: at the converter end of the inductor the reactive power is {q1:.0f} "
                    f"var and the apparent power {s1:.0f} VA.",
                    f"一个直角三角形。水平边是有功功率 {p:.0f} W，竖直边是无功功率 {q0:.0f} var，斜边是视在功率 {s0:.0f} VA，与水平方向成 {lag:.1f}\u00b0。"
-                   f"另一个虚线三角形水平边相同但更高：在电感前端，无功功率为 {q1:.0f} var，视在功率为 {s1:.0f} VA。"))
+                   f"另一个虚线三角形水平边相同但更高：在变换器一侧，无功功率为 {q1:.0f} var，视在功率为 {s1:.0f} VA。"))
     x0, y0, k = 60.0, 150.0, 0.074
     fig.line(x0, y0, x0 + p * k, y0, "s1 thick")
     fig.line(x0 + p * k, y0, x0 + p * k, y0 - q0 * k, "s2 thick")
     fig.line(x0, y0, x0 + p * k, y0 - q0 * k, "s3 thick")
-    fig.line(x0 + p * k, y0 - q0 * k, x0 + p * k, y0 - q1 * k, "s2 dash")
+    fig.line(x0 + p * k, y0 - q0 * k, x0 + p * k, y0 - q1 * k, "s2 dot")
     fig.line(x0, y0, x0 + p * k, y0 - q1 * k, "s3 dash")
     fig.text(x0 + p * k / 2, y0 + units(16), f'{sym("P")} = {p:.0f} W', "", "middle", raw=True)
     fig.text(x0 + p * k + units(8), y0 - q0 * k / 2 + units(4), f'{sym("Q")} = {q0:.0f} var', "", raw=True)
-    fig.text(x0 + p * k / 2 - units(10), y0 - q0 * k / 2 - units(10), f'{sym("S")} = {s0:.0f} VA', "", "end", raw=True)
+    fig.text(x0 + p * k * 0.45, y0 - q0 * k * 0.19, f'{sym("S")} = {s0:.0f} VA', "", raw=True)
     fig.text(x0 + units(34), y0 - units(5), f"{lag:.1f}\u00b0", "s secf")
     fig.cursor = size("small") * 0.8
-    fig.legend([("dash", "s2", T(f"in front of the inductor: {q1:.0f} var, {s1:.0f} VA", f"电感前端：{q1:.0f} var，{s1:.0f} VA"))])
+    fig.legend([("dash", "s2", T(f"at the converter end of the inductor: {q1:.0f} var, {s1:.0f} VA", f"变换器一侧：{q1:.0f} var，{s1:.0f} VA"))])
     return fig
 
 

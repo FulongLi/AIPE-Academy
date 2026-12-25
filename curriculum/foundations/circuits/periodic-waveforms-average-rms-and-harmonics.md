@@ -2,7 +2,7 @@
 
 > Module: `f.ac` · Waveforms and AC, lesson 1 of 2 · Level: beginner · Suggested time: 45 minutes · Lab: `labs/foundations/periodic_waveforms.py`
 
-A converter makes its voltages by switching, so its waveforms are rectangles and triangles that repeat. Three numbers say what such a waveform does to a circuit.
+A converter makes its voltages by switching, so its waveforms are rectangles and triangles that repeat. Its average, its RMS value and the sines it is made of say what such a waveform does to a circuit.
 
 ## What you will be able to do
 
@@ -28,7 +28,7 @@ $$
 \bar{x} = \frac{1}{T}\int_0^{T} x\,\mathrm{d}t
 $$
 
-A rectangle that is at $$V$$ for the share $$D$$ of the period, its duty cycle, has the average $$D\,V$$. The average is what a low-pass filter lets through, and what carries power from a DC source.
+A rectangle that is at $$V$$ for the share $$D$$ of the period, its duty cycle, and at zero otherwise has the average $$D\,V$$. The average is what a low-pass filter lets through, and what carries power from a DC source.
 
 ## The RMS value: what heats
 
@@ -42,7 +42,7 @@ $$
 X_{rms} = \sqrt{\frac{1}{T}\int_0^{T} x^2\,\mathrm{d}t}
 $$
 
-For the rectangle it is $$V\sqrt{D}$$, always above the average. For a sine it is the peak divided by $$\sqrt 2$$. Conductors, windings and fuses are sized by RMS current.
+For the rectangle it is $$V\sqrt{D}$$, above the average $$D\,V$$ because $$\sqrt{D}$$ is larger than $$D$$. For a sine it is the peak divided by $$\sqrt 2$$. Conductors, windings and fuses are sized by RMS current.
 
 ## Ripple and chopping
 
@@ -50,13 +50,13 @@ For the rectangle it is $$V\sqrt{D}$$, always above the average. For a sine it i
 
 *Figure 4. The inductor current of a converter, and the part of it that one switch carries.*
 
-A waveform is its average plus an alternating part, and their squares add:
+A waveform is its average plus an alternating part. The square of the average and the square of the RMS value of the alternating part add:
 
 $$
 X_{rms}^2 = \bar{x}^2 + X_{ac,rms}^2
 $$
 
-A triangle of peak-to-peak value $$\Delta$$ has the RMS value $$\Delta/(2\sqrt 3)$$, so a small ripple adds almost nothing. Chopping does: a current that flows for the share $$D$$ of the time has the average $$D\,I$$ but the RMS value $$\sqrt{D}\,I$$.
+A triangle of peak-to-peak value $$\Delta$$ has the RMS value $$\Delta/(2\sqrt 3)$$, so a small ripple adds almost nothing. Chopping does: a steady current $$I$$ that flows only for the share $$D$$ of the time has the average $$D\,I$$ but the RMS value $$\sqrt{D}\,I$$.
 
 ## A waveform is a sum of sines
 
@@ -64,7 +64,7 @@ A triangle of peak-to-peak value $$\Delta$$ has the RMS value $$\Delta/(2\sqrt 3
 
 *Figure 5. Building a square wave from its first harmonics.*
 
-Any repeating waveform is its average plus sines at the frequency $$f$$ and its whole multiples. The sine at $$f$$ is the fundamental; the others are the harmonics. For a symmetrical square wave of amplitude $$A$$ only the odd ones exist:
+Any repeating waveform is its average plus sines at the frequency $$f$$ and its whole multiples. The sine at $$f$$ is the fundamental; the others are the harmonics. For a symmetrical square wave of amplitude $$A$$ only the odd ones exist, with the peak values
 
 $$
 \hat{X}_n = \frac{4A}{n\pi}, \qquad n = 1, 3, 5, \dots
@@ -78,7 +78,9 @@ Sharp edges need high harmonics. That is why a switched voltage disturbs circuit
 
 *Figure 6. The rectangle of Figure 1 as a spectrum.*
 
-A spectrum draws one bar per component: the average at zero frequency, then the harmonics. An inductor or a filter treats each bar separately, because its impedance depends on frequency. The squares of the RMS values of all bars add up to the square of the RMS value of the waveform.
+A spectrum draws one bar per component: the average at zero frequency, then the harmonics. An inductor or a filter treats each bar separately, because it reacts differently at each frequency.
+
+Figure 6 draws peak values. A harmonic's RMS value is its peak divided by $$\sqrt 2$$; the squares of these RMS values and of the average add up to the square of the RMS value of the waveform.
 
 ## Worked example
 
@@ -100,7 +102,9 @@ python labs/foundations/periodic_waveforms.py --duty 0.25
 python labs/foundations/periodic_waveforms.py --ripple 2.0
 ```
 
-The script needs only Python. It samples each waveform, computes the three numbers from the samples and compares them with the closed forms. Predict first: at a duty cycle of 0.25, which harmonics appear that were absent at 0.5?
+The script needs only Python. It samples each waveform, computes the average, the RMS value and the harmonics from the samples, and stops with an error if they disagree with the closed forms.
+
+Predict first: at a duty cycle of 0.25 the rectangle is no longer symmetrical. Which harmonics appear that were absent at 0.5? With a ripple of 2 A, the switch current is no longer steady while it flows: is its RMS value still $$\sqrt{D}\,I$$?
 
 ## Check yourself
 

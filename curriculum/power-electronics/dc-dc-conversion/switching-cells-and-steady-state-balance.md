@@ -6,7 +6,7 @@ A resistor can lower a voltage, but it turns the difference into heat. A switch 
 
 ## What you will be able to do
 
-- Find the conversion ratio of the cell from volt-second balance, in both directions of power flow.
+- Find the conversion ratio of the cell, output voltage over input voltage, from volt-second balance, in both directions of power flow.
 - Compute the ripple of the inductor current and the average and RMS current of each switch.
 - Recognise the buck converter, the boost converter and the inverter leg as one circuit.
 
@@ -22,7 +22,7 @@ A resistor can lower a voltage, but it turns the difference into heat. A switch 
 
 *Figure 2. The two states of the cell; shown here with the upper switch on. On the AIPE website the figure steps between the two.*
 
-The two switches are never on together, because that would short the source, and never off together, because the inductor current needs a path. That leaves two states. With the upper switch on, the switch node is at $$V_{high}$$; with the lower switch on, it is at zero.
+The two switches are never on together, because that would short the source, and never off together, apart from a short dead time ignored here, because the inductor current needs a path. That leaves two states. With the upper switch on, the switch node is at $$V_{high}$$; with the lower switch on, it is at zero.
 
 The inductor sees the difference between the switch node and the output. Its current rises in the first state and falls in the second, and it never stops.
 
@@ -46,7 +46,7 @@ Inductor and capacitor form a low-pass filter. It lets the average through and h
 
 *Figure 4. Volt-second balance of the inductor over one period.*
 
-In steady state the inductor current repeats, so the volt-seconds of the two states cancel:
+In steady state the inductor current repeats, so the volt-seconds of the two states cancel. With the output voltage taken as constant:
 
 $$
 (V_{high} - V_{low})\,D\,T = V_{low}\,(1 - D)\,T \quad\Rightarrow\quad V_{low} = D\,V_{high}
@@ -58,7 +58,7 @@ $$
 \Delta i_L = \frac{(V_{high} - V_{low})\,D\,T}{L}
 $$
 
-Charge balance of the capacitor says that the average inductor current is the load current. The capacitor takes only the ripple, and its voltage moves by $$\Delta i_L/(8 f C)$$.
+Charge balance of the capacitor says that the average inductor current is the load current. The capacitor takes only the ripple: for half a period this is a triangle of height $$\Delta i_L/2$$ and base $$T/2$$, and its charge moves the voltage by $$\Delta i_L/(8 f C)$$, peak to peak.
 
 ## Who carries the current
 
@@ -66,7 +66,7 @@ Charge balance of the capacitor says that the average inductor current is the lo
 
 *Figure 5. The currents of the two switch positions.*
 
-Each switch carries the inductor current while it is on. The upper switch has the average $$D\,I_L$$ and the lower one $$(1 - D)\,I_L$$, and their RMS values follow with $$\sqrt{D}$$ and $$\sqrt{1 - D}$$.
+Each switch carries the inductor current while it is on. With $$I_L$$ the average inductor current, the upper switch has the average $$D\,I_L$$ and the lower one $$(1 - D)\,I_L$$. While the ripple is small, their RMS values are $$\sqrt{D}\,I_L$$ and $$\sqrt{1 - D}\,I_L$$.
 
 The current of the upper switch is the current drawn from the source. It is chopped, while the output current is smooth. With no loss in the cell, $$V_{high}\,D\,I_L = V_{low}\,I_L$$: power in equals power out.
 
@@ -90,7 +90,13 @@ with $$D_{low} = 1 - D$$ the duty cycle of the lower switch. The inductor curren
 
 *Figure 7. The switch-node voltage of a leg whose duty cycle follows a sine.*
 
-The duty cycle need not stay constant. Let it swing slowly around one half, and the average of the switch node swings with it around the middle of the DC link. The cell is then one leg of an inverter, a half-bridge, and its output is an alternating voltage.
+The duty cycle need not stay constant. Let it swing slowly around one half: counted from the lower rail as before, the average of the switch node swings around half of $$V_{high}$$, which is now called the DC link voltage. Counted from the middle of the link instead, it alternates:
+
+$$
+\bar{v}_{sw} - \tfrac12 V_{high} = \left(D - \tfrac12\right) V_{high}
+$$
+
+The cell is then one leg of an inverter, a half-bridge. Its load returns to the middle of the link or to a second leg.
 
 ## Worked example
 
@@ -101,7 +107,7 @@ The cell with 24 V at its high-voltage port and a duty cycle of 0.5 at 100 kHz, 
 3. Ripple of the capacitor voltage: $$\Delta i_L/(8 f C)$$ = 5 mV.
 4. Each switch: average 1.25 A and RMS value 1.77 A. The average of the upper one is the current from the source.
 5. Read as a boost stage: 12 V in at the low-voltage port, the same duty cycles, 24 V out.
-6. As a leg on an 800 V link whose duty cycle swings between 0.082 and 0.918: the average of the switch node, counted from the middle of the link, has a peak of 334.7 V.
+6. As a leg on an 800 V link whose duty cycle swings between 0.0816 and 0.9184: counted from the middle of the link, the average of the switch node has a peak of (0.9184 − 0.5) × 800 V = 334.7 V.
 
 A calculation on ideal elements, not a measurement. The switches conduct both ways when on; a cell with a diode in one position stops conducting at light load, which [Buck converter fundamentals](buck-converter-fundamentals.md) treats.
 
@@ -129,7 +135,7 @@ The script needs only Python and uses no AIPE tool. It compares its balances wit
 2. $$T$$ = 5 μs, so the upper switch is on for 1.25 μs: (48 − 12) V × 1.25 μs/100 μH = 0.45 A.
 3. Upper: 0.25 × 5 A = 1.25 A. Lower: 0.75 × 5 A = 3.75 A.
 4. $$48 = 12/(1 - D_{low})$$ gives $$D_{low}$$ = 0.75.
-5. Both on shorts the source through the two switches. Both off leaves the inductor current without a path, and the inductor raises the voltage until it finds one.
+5. Both on shorts the source through the two switches. Both off leaves the inductor current without a path, and the inductor raises the voltage until it finds one. In a real cell a diode across each switch gives it that path during the short dead time.
 
 </details>
 
