@@ -13,21 +13,21 @@
     "planned": "does not exist yet"
   },
   "counts": {
-    "available": 6,
-    "draft": 63,
+    "available": 5,
+    "draft": 67,
     "external": 34,
     "outline": 8,
-    "planned": 45
+    "planned": 44
   },
   "schema_version": "0.1.0",
   "subjects": [
     {
       "counts": {
-        "available": 2,
-        "draft": 28,
+        "available": 1,
+        "draft": 32,
         "external": 1,
         "outline": 3,
-        "planned": 3
+        "planned": 2
       },
       "domain": "foundations",
       "modules": [
@@ -139,40 +139,100 @@
               "url": "/academy/foundations/first-circuit-zh/"
             },
             {
-              "availability": "available",
-              "estimated_time": 90,
-              "format": "aipe-lesson-v2",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
               "kind": "lesson",
               "labs": [
                 "labs/foundations/dc_circuits.py"
               ],
               "language": "en",
               "learning_objectives": [
-                "Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh",
-                "Apply Ohm's law, KCL and KVL to series, parallel and loaded-divider circuits",
-                "Verify hand calculations with a reproducible Python lab and interpret model limits"
+                "Mark a voltage and a current with reference directions and tell whether an element takes or delivers power",
+                "Find the voltages, currents and powers of a small resistor circuit with Ohm's law and Kirchhoff's two laws",
+                "Explain why a resistive divider cannot make 12 V from 24 V efficiently"
               ],
               "prerequisites": [
                 "orientation"
               ],
               "slug": "dc-circuit-fundamentals",
               "title": "DC circuit fundamentals: voltage, current, power and the circuit laws",
-              "translations": {},
+              "translations": {
+                "zh-CN": "dc-circuit-fundamentals-zh"
+              },
               "url": "/academy/foundations/dc-circuit-fundamentals/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/dc_circuits.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率",
+                "用欧姆定律和基尔霍夫的两条定律，求出一个小型电阻电路的各个电压、电流和功率",
+                "解释为什么电阻分压器不能高效地把 24 V 变成 12 V"
+              ],
+              "prerequisites": [
+                "orientation"
+              ],
+              "slug": "dc-circuit-fundamentals-zh",
+              "title": "直流电路基础：电压、电流、功率与电路定律",
+              "translations": {
+                "en": "dc-circuit-fundamentals"
+              },
+              "url": "/academy/foundations/dc-circuit-fundamentals-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/circuit_methods.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis."
+                "Solve a resistor network by node analysis, and say when mesh analysis is the shorter route",
+                "Replace a network seen from two terminals by its Thevenin or Norton equivalent, and find the voltage across any load",
+                "Use superposition for voltages and currents, and say why it fails for power"
               ],
               "prerequisites": [
                 "dc-circuit-fundamentals"
               ],
               "slug": "circuit-analysis-methods",
-              "title": "Node, mesh and equivalent-circuit methods"
+              "title": "Node, mesh and equivalent-circuit methods",
+              "translations": {
+                "zh-CN": "circuit-analysis-methods-zh"
+              },
+              "url": "/academy/foundations/circuit-analysis-methods/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/circuit_methods.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "用节点法求解电阻网络，并说出什么时候网孔法更省事",
+                "把从两个端子看进去的网络换成戴维南或诺顿等效电路，并求出任意负载两端的电压",
+                "对电压和电流使用叠加定理，并说明它为什么不适用于功率"
+              ],
+              "prerequisites": [
+                "dc-circuit-fundamentals-zh"
+              ],
+              "slug": "circuit-analysis-methods-zh",
+              "title": "节点法、网孔法与等效电路",
+              "translations": {
+                "en": "circuit-analysis-methods"
+              },
+              "url": "/academy/foundations/circuit-analysis-methods-zh/"
             }
           ],
           "requires": [

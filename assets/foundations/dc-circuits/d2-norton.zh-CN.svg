@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 175.04" width="720" height="286.43" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压源串联一只电阻，或者电流源并联同一只电阻</title>
+<desc id="figure-desc">两个电路，都以两个开路端子结束。第一个是戴维南形式：12 伏的直流电压源串联一只 1.2 欧的电阻。第二个是诺顿形式：10 安的电流源，同一只 1.2 欧的电阻竖立并联在它和端子两端。什么都不接时两者都是 12 伏，用导线短接端子时两者都流过 10 安。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电压源串联一只电阻，或者电流源并联同一只电阻</text>
+<text x="6" y="22.55" class="s secf">端子上表现相同的两个电路：12 V 串联 1.2 Ω，以及 10 A 并联 1.2 Ω</text>
+<g transform="translate(0 15.59)">
+<rect x="97.5" y="51" width="50" height="10" rx="2.44" class="accent f"/>
+<rect x="7.5" y="16" width="195" height="120" rx="3.06" class="sec dash o"/>
+<rect x="237.5" y="16" width="195" height="120" rx="3.06" class="sec dash o"/>
+<polyline points="62.5,66 62.5,56 102.5,56" class="ink"/>
+<polyline points="142.5,56 180.3,56" class="ink"/>
+<polyline points="62.5,106 62.5,116 180.3,116" class="ink"/>
+<polyline points="292.5,66 292.5,56 352.5,56 410.3,56" class="ink"/>
+<polyline points="352.5,56 352.5,66" class="ink"/>
+<polyline points="292.5,106 292.5,116 352.5,116 410.3,116" class="ink"/>
+<polyline points="352.5,106 352.5,116" class="ink"/>
+<path d="M 62.5 96 L 62.5 106" class="ink"/>
+<path d="M 72.5 86 C 72.5 91.52 68.02 96 62.5 96 C 56.98 96 52.5 91.52 52.5 86 C 52.5 80.48 56.98 76 62.5 76 C 68.02 76 72.5 80.48 72.5 86 Z" class="ink"/>
+<path d="M 62.5 66 L 62.5 76" class="ink"/>
+<path d="M 59.5 81.5 L 65.5 81.5" class="ink"/>
+<path d="M 62.5 78.5 L 62.5 84.5" class="ink"/>
+<path d="M 59.5 90.5 L 65.5 90.5" class="ink"/>
+<path d="M 142.5 56 L 132.5 56" class="ink"/>
+<path d="M 112.5 56 L 102.5 56" class="ink"/>
+<path d="M 122.5 61 L 112.5 61 L 112.5 51 L 132.5 51 L 132.5 61 L 122.5 61" class="ink"/>
+<path d="M 292.5 96 L 292.5 106" class="ink"/>
+<path d="M 302.5 86 C 302.5 91.52 298.02 96 292.5 96 C 286.98 96 282.5 91.52 282.5 86 C 282.5 80.48 286.98 76 292.5 76 C 298.02 76 302.5 80.48 302.5 86 Z" class="ink"/>
+<path d="M 292.5 66 L 292.5 76" class="ink"/>
+<path d="M 292.5 92 L 292.5 83" class="ink"/>
+<path d="M 292.5 79.5 L 290.1 84 L 294.9 84 Z" class="inkf" style="stroke:none"/>
+<path d="M 352.5 106 L 352.5 96" class="ink"/>
+<path d="M 352.5 76 L 352.5 66" class="ink"/>
+<path d="M 347.5 86 L 347.5 76 L 357.5 76 L 357.5 96 L 347.5 96 L 347.5 86" class="ink"/>
+<circle cx="352.5" cy="56" r="1.7" class="inkf" style="stroke:none"/>
+<circle cx="352.5" cy="116" r="1.7" class="inkf" style="stroke:none"/>
+<circle cx="182.5" cy="56" r="2.2" class="ink white"/>
+<circle cx="182.5" cy="116" r="2.2" class="ink white"/>
+<circle cx="412.5" cy="56" r="2.2" class="ink white"/>
+<circle cx="412.5" cy="116" r="2.2" class="ink white"/>
+<text x="46.5" y="84.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">Th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="46.5" y="93.94" class="secf" text-anchor="end">12 V</text>
+<text x="122.5" y="33.08" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">Th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="122.5" y="43.01" class="secf" text-anchor="middle">1.2 Ω</text>
+<text x="105" y="149.33" class="s secf" text-anchor="middle">戴维南</text>
+<text x="276.5" y="84.01" class="" text-anchor="end"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">N</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="276.5" y="93.94" class="secf" text-anchor="end">10 A</text>
+<text x="363.5" y="84.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">N</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="363.5" y="93.94" class="secf" text-anchor="start">1.2 Ω</text>
+<text x="335" y="149.33" class="s secf" text-anchor="middle">诺顿</text>
+</g>
+<g transform="translate(0 171.38)">
+
+</g>
+</svg>

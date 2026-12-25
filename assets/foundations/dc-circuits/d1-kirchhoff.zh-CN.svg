@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 166.49" width="720" height="272.44" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">节点处流入 6 A，流出 4 A + 2 A；沿回路 24 V = 14.4 V + 9.6 V</title>
+<desc id="figure-desc">一个电路。24 伏的直流电源沿上方导线接 2.4 欧的电阻 R1。在它后面一个标出的节点处，2.4 欧的电阻 R2 和 4.8 欧的负载电阻并排接在上下两条导线之间。箭头表示 6 安经 R1 流入节点，4 安经 R2 向下流出，2 安经负载流出。节点电压为 9.6 伏。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">节点处流入 6 A，流出 4 A + 2 A；沿回路 24 V = 14.4 V + 9.6 V</text>
+<text x="6" y="22.55" class="s secf">24 V 的电源、两只 2.4 Ω 的电阻和 4.8 Ω 的负载，标出各电流和节点电压</text>
+<g transform="translate(0 -0.24)">
+<polyline points="91.03,79 91.03,66 143.03,66" class="ink"/>
+<polyline points="195.03,66 260.03,66 351.03,66 351.03,79" class="ink"/>
+<polyline points="260.03,66 260.03,79" class="ink"/>
+<polyline points="351.03,131 351.03,144 91.03,144 91.03,131" class="ink"/>
+<polyline points="260.03,131 260.03,144" class="ink"/>
+<path d="M 91.03 118 L 91.03 131" class="ink"/>
+<path d="M 104.03 105 C 104.03 112.18 98.2 118 91.03 118 C 83.85 118 78.03 112.18 78.03 105 C 78.03 97.82 83.85 92 91.03 92 C 98.2 92 104.03 97.82 104.03 105 Z" class="ink"/>
+<path d="M 91.03 79 L 91.03 92" class="ink"/>
+<path d="M 87.13 99.15 L 94.93 99.15" class="ink"/>
+<path d="M 91.03 95.25 L 91.03 103.05" class="ink"/>
+<path d="M 87.13 110.85 L 94.93 110.85" class="ink"/>
+<path d="M 195.03 66 L 182.03 66" class="ink"/>
+<path d="M 156.03 66 L 143.03 66" class="ink"/>
+<path d="M 169.03 72.5 L 156.03 72.5 L 156.03 59.5 L 182.03 59.5 L 182.03 72.5 L 169.03 72.5" class="ink"/>
+<path d="M 260.03 131 L 260.03 118" class="ink"/>
+<path d="M 260.03 92 L 260.03 79" class="ink"/>
+<path d="M 253.53 105 L 253.53 92 L 266.53 92 L 266.53 118 L 253.53 118 L 253.53 105" class="ink"/>
+<path d="M 351.03 131 L 351.03 118" class="ink"/>
+<path d="M 351.03 92 L 351.03 79" class="ink"/>
+<path d="M 344.53 105 L 344.53 92 L 357.53 92 L 357.53 118 L 344.53 118 L 344.53 105" class="ink"/>
+<line x1="201.53" y1="59.5" x2="242.75" y2="59.5" class="s2 thick"/>
+<polygon points="247.03,59.5 242.75,57.7 242.75,61.3" class="s2f" style="stroke:none"/>
+<line x1="247.03" y1="84.2" x2="247.03" y2="121.52" class="s2 thick"/>
+<polygon points="247.03,125.8 248.82,121.52 245.23,121.52" class="s2f" style="stroke:none"/>
+<line x1="338.03" y1="84.2" x2="338.03" y2="121.52" class="s2 thick"/>
+<polygon points="338.03,125.8 339.82,121.52 336.23,121.52" class="s2f" style="stroke:none"/>
+<circle cx="260.03" cy="66" r="3.9" class="s2f" style="stroke:none"/>
+<circle cx="260.03" cy="144" r="2.21" class="inkf" style="stroke:none"/>
+<text x="70.23" y="103.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="70.23" y="112.94" class="secf" text-anchor="end">24 V</text>
+<text x="169.03" y="39.78" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="169.03" y="49.71" class="secf" text-anchor="middle">2.4 Ω</text>
+<text x="274.33" y="103.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="274.33" y="112.94" class="secf" text-anchor="start">2.4 Ω</text>
+<text x="365.33" y="103.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="365.33" y="112.94" class="secf" text-anchor="start">4.8 Ω</text>
+<text x="224.28" y="53.12" class="s secf" text-anchor="middle">6 A</text>
+<text x="242.48" y="107.75" class="s secf" text-anchor="end">4 A</text>
+<text x="333.48" y="107.75" class="s secf" text-anchor="end">2 A</text>
+<text x="292.53" y="58.16" class="" text-anchor="middle">9.6 V</text>
+</g>
+<g transform="translate(0 147.42)">
+<text x="6" y="13.57" class="s secf">电压：R1 两端 14.4 V，R2 和负载两端 9.6 V，加起来就是电源的 24 V。</text>
+</g>
+</svg>

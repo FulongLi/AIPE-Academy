@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 625.35" width="290" height="412.16" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A voltage source with a resistor in series, or a current source with the same resistor across it</title>
+<desc id="figure-desc">Two circuits, each ending in two open terminals. The first is the Thevenin form: a DC voltage source of 12 volts with a resistor of 1.2 ohms in series. The second is the Norton form: a current source of 10 amperes with the same resistor of 1.2 ohms upright across it and across the terminals. Both show 12 volts with nothing connected and drive 10 amperes through a wire that joins the terminals.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A voltage source with a resistor in</text>
+<text x="6" y="51.28" class="t">series, or a current source with the</text>
+<text x="6" y="76.92" class="t">same resistor across it</text>
+<text x="6" y="101.12" class="s secf">Two circuits with the same behaviour at their</text>
+<text x="6" y="125.32" class="s secf">terminals: 12 V behind 1.2 Ω, and 10 A beside</text>
+<text x="6" y="149.52" class="s secf">1.2 Ω</text>
+<g transform="translate(0 154.61)">
+<rect x="208.75" y="68.5" width="75" height="15" rx="6.07" class="accent f"/>
+<rect x="73.75" y="16" width="292.5" height="180" rx="7.59" class="sec dash o"/>
+<rect x="73.75" y="241" width="292.5" height="180" rx="7.59" class="sec dash o"/>
+<polyline points="156.25,91 156.25,76 216.25,76" class="ink"/>
+<polyline points="276.25,76 332.95,76" class="ink"/>
+<polyline points="156.25,151 156.25,166 332.95,166" class="ink"/>
+<polyline points="156.25,316 156.25,301 246.25,301 332.95,301" class="ink"/>
+<polyline points="246.25,301 246.25,316" class="ink"/>
+<polyline points="156.25,376 156.25,391 246.25,391 332.95,391" class="ink"/>
+<polyline points="246.25,376 246.25,391" class="ink"/>
+<path d="M 156.25 136 L 156.25 151" class="ink"/>
+<path d="M 171.25 121 C 171.25 129.28 164.53 136 156.25 136 C 147.97 136 141.25 129.28 141.25 121 C 141.25 112.72 147.97 106 156.25 106 C 164.53 106 171.25 112.72 171.25 121 Z" class="ink"/>
+<path d="M 156.25 91 L 156.25 106" class="ink"/>
+<path d="M 151.75 114.25 L 160.75 114.25" class="ink"/>
+<path d="M 156.25 109.75 L 156.25 118.75" class="ink"/>
+<path d="M 151.75 127.75 L 160.75 127.75" class="ink"/>
+<path d="M 276.25 76 L 261.25 76" class="ink"/>
+<path d="M 231.25 76 L 216.25 76" class="ink"/>
+<path d="M 246.25 83.5 L 231.25 83.5 L 231.25 68.5 L 261.25 68.5 L 261.25 83.5 L 246.25 83.5" class="ink"/>
+<path d="M 156.25 361 L 156.25 376" class="ink"/>
+<path d="M 171.25 346 C 171.25 354.28 164.53 361 156.25 361 C 147.97 361 141.25 354.28 141.25 346 C 141.25 337.72 147.97 331 156.25 331 C 164.53 331 171.25 337.72 171.25 346 Z" class="ink"/>
+<path d="M 156.25 316 L 156.25 331" class="ink"/>
+<path d="M 156.25 355 L 156.25 341.5" class="ink"/>
+<path d="M 156.25 336.25 L 152.65 343 L 159.85 343 Z" class="inkf" style="stroke:none"/>
+<path d="M 246.25 376 L 246.25 361" class="ink"/>
+<path d="M 246.25 331 L 246.25 316" class="ink"/>
+<path d="M 238.75 346 L 238.75 331 L 253.75 331 L 253.75 361 L 238.75 361 L 238.75 346" class="ink"/>
+<circle cx="246.25" cy="301" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="246.25" cy="391" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="336.25" cy="76" r="3.3" class="ink white"/>
+<circle cx="336.25" cy="166" r="3.3" class="ink white"/>
+<circle cx="336.25" cy="301" r="3.3" class="ink white"/>
+<circle cx="336.25" cy="391" r="3.3" class="ink white"/>
+<text x="132.25" y="116.83" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">Th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="132.25" y="137.69" class="secf" text-anchor="end">12 V</text>
+<text x="285.25" y="41.83" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">Th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="285.25" y="62.69" class="secf" text-anchor="start">1.2 Ω</text>
+<text x="220" y="221.69" class="s secf" text-anchor="middle">Thevenin</text>
+<text x="132.25" y="341.83" class="" text-anchor="end"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">N</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="132.25" y="362.69" class="secf" text-anchor="end">10 A</text>
+<text x="262.75" y="341.83" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">N</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="262.75" y="362.69" class="secf" text-anchor="start">1.2 Ω</text>
+<text x="220" y="446.69" class="s secf" text-anchor="middle">Norton</text>
+</g>
+<g transform="translate(0 616.25)">
+
+</g>
+</svg>

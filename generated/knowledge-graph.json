@@ -225,7 +225,7 @@
             "capacitors-inductors-and-rc-rl-transients-zh": "draft",
             "complex-numbers-for-ac-circuits": "draft",
             "complex-numbers-for-ac-circuits-zh": "draft",
-            "dc-circuit-fundamentals": "available",
+            "dc-circuit-fundamentals": "draft",
             "diodes-and-transistors-as-switches": "draft",
             "diodes-and-transistors-as-switches-zh": "draft",
             "feedback-loop-gain-and-stability-margins": "draft",
@@ -530,7 +530,7 @@
         {
           "id": "dc-circuits",
           "lesson_status": {
-            "dc-circuit-fundamentals": "available",
+            "dc-circuit-fundamentals": "draft",
             "first-circuit-zh": "available"
           },
           "lessons": [
@@ -588,7 +588,7 @@
         {
           "id": "ac-prerequisites",
           "lesson_status": {
-            "dc-circuit-fundamentals": "available"
+            "dc-circuit-fundamentals": "draft"
           },
           "lessons": [
             "dc-circuit-fundamentals"
@@ -841,7 +841,7 @@
       }
     }
   ],
-  "lesson_count": 77,
+  "lesson_count": 80,
   "modules": [
     {
       "academic_references": [],
@@ -886,6 +886,7 @@
       },
       "lessons": [
         "dc-circuit-fundamentals",
+        "dc-circuit-fundamentals-zh",
         "first-circuit-zh"
       ],
       "related": [],
@@ -1056,7 +1057,10 @@
         "stage": "01-foundations"
       },
       "lessons": [
+        "circuit-analysis-methods",
+        "circuit-analysis-methods-zh",
         "dc-circuit-fundamentals",
+        "dc-circuit-fundamentals-zh",
         "first-circuit-zh"
       ],
       "related": [

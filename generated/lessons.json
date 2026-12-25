@@ -280,6 +280,108 @@
     },
     {
       "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "circuit-analysis-methods",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/circuit_methods.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Solve a resistor network by node analysis, and say when mesh analysis is the shorter route",
+        "Replace a network seen from two terminals by its Thevenin or Norton equivalent, and find the voltage across any load",
+        "Use superposition for voltages and currents, and say why it fails for power"
+      ],
+      "level": "beginner",
+      "module": "f.dc-circuits",
+      "next": [
+        "rates-areas-and-first-order-equations"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ddeec3084509aa1323e2eee90c2e9cd89b82a20c21abf1572ed43c814ebf5f45",
+      "slug": "circuit-analysis-methods",
+      "source": "curriculum/foundations/circuits/circuit-analysis-methods.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Node, mesh and equivalent-circuit methods",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "original",
+      "translations": {
+        "en": "circuit-analysis-methods",
+        "zh-CN": "circuit-analysis-methods-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/circuit-analysis-methods/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "circuit-analysis-methods",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/circuit_methods.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用节点法求解电阻网络，并说出什么时候网孔法更省事",
+        "把从两个端子看进去的网络换成戴维南或诺顿等效电路，并求出任意负载两端的电压",
+        "对电压和电流使用叠加定理，并说明它为什么不适用于功率"
+      ],
+      "level": "beginner",
+      "module": "f.dc-circuits",
+      "next": [
+        "rates-areas-and-first-order-equations-zh"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f72f265012c95a7635e27106e15f447945b0973e34cae2842fa5c433339ce32f",
+      "slug": "circuit-analysis-methods-zh",
+      "source": "curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "节点法、网孔法与等效电路",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "circuit-analysis-methods",
+        "zh-CN": "circuit-analysis-methods-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/circuit-analysis-methods-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-002-2007",
         "mit-18-03sc-2011"
       ],
@@ -712,29 +814,28 @@
     },
     {
       "academic_references": [
-        "mit-6-002-2007",
-        "mit-8-02-2007",
-        "mit-18-01sc-2010"
+        "mit-6-002-2007"
       ],
       "concept": "dc-circuit-fundamentals",
       "covers": [
         "f.quantities"
       ],
       "domain": "foundations",
-      "estimated_time": 90,
-      "format": "aipe-lesson-v2",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
       "labs": [
         "labs/foundations/dc_circuits.py"
       ],
       "language": "en",
       "learning_objectives": [
-        "Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh",
-        "Apply Ohm's law, KCL and KVL to series, parallel and loaded-divider circuits",
-        "Verify hand calculations with a reproducible Python lab and interpret model limits"
+        "Mark a voltage and a current with reference directions and tell whether an element takes or delivers power",
+        "Find the voltages, currents and powers of a small resistor circuit with Ohm's law and Kirchhoff's two laws",
+        "Explain why a resistive divider cannot make 12 V from 24 V efficiently"
       ],
       "level": "beginner",
       "module": "f.dc-circuits",
       "next": [
+        "circuit-analysis-methods",
         "rates-areas-and-first-order-equations",
         "components",
         "buck-converter-fundamentals",
@@ -744,13 +845,13 @@
         "orientation"
       ],
       "references": [
-        "references/mit-ocw-catalogue.json",
-        "references/undergraduate-sources.json"
+        "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "6970689aac954c724454f17df7d7ef81f08a65b2fc8d83435194653e7965170c",
+      "sha256": "31b598d3ba8ad2b6d4c97365c4ef702735d73f695b719a8ebd0e9a64df732f8e",
       "slug": "dc-circuit-fundamentals",
       "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.md",
-      "status": "available",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
       "title": "DC circuit fundamentals: voltage, current, power and the circuit laws",
       "tools": [
         {
@@ -763,10 +864,67 @@
       "translation_status": "original",
       "translations": {
         "en": "dc-circuit-fundamentals",
-        "zh-CN": null
+        "zh-CN": "dc-circuit-fundamentals-zh"
       },
       "type": "lesson",
       "url": "/academy/foundations/dc-circuit-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "dc-circuit-fundamentals",
+      "covers": [
+        "f.quantities"
+      ],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/dc_circuits.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率",
+        "用欧姆定律和基尔霍夫的两条定律，求出一个小型电阻电路的各个电压、电流和功率",
+        "解释为什么电阻分压器不能高效地把 24 V 变成 12 V"
+      ],
+      "level": "beginner",
+      "module": "f.dc-circuits",
+      "next": [
+        "circuit-analysis-methods-zh",
+        "rates-areas-and-first-order-equations-zh",
+        "components",
+        "buck-converter-fundamentals",
+        "three-phase-fundamentals"
+      ],
+      "prerequisites": [
+        "orientation"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "8777dedf65bc25a4a0581b261bdacb2aaefe2f9b0ecc2b1722434a509b672930",
+      "slug": "dc-circuit-fundamentals-zh",
+      "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "直流电路基础：电压、电流、功率与电路定律",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dc-circuit-fundamentals",
+        "zh-CN": "dc-circuit-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/dc-circuit-fundamentals-zh/"
     },
     {
       "academic_references": [
@@ -1467,6 +1625,7 @@
       "level": "beginner",
       "module": "f.dc-circuits",
       "next": [
+        "dc-circuit-fundamentals-zh",
         "dc-circuit-fundamentals",
         "components"
       ],
@@ -2633,7 +2792,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "4e1895e11fffc435a8ec0b5344b0fbc35c805f369fcdf1ccfed3273d4cd18fb1",
+      "sha256": "5e6cdb2d903863e89013f4da3f7b00a2a84230ffab8b12cdd735af4ba84a6a1f",
       "slug": "rates-areas-and-first-order-equations",
       "source": "curriculum/foundations/mathematics/rates-areas-and-first-order-equations.md",
       "sources_verification": "not-verified-online",
@@ -2685,7 +2844,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "25eb1a908f4e65a6abdcc10417270c46b19456fde71dae5db15ad6bab995de0f",
+      "sha256": "7646b876b6dd00b6321d733b818f504bafee9912b680208bc3fda5dbdaa0c235",
       "slug": "rates-areas-and-first-order-equations-zh",
       "source": "curriculum/foundations/mathematics/rates-areas-and-first-order-equations.zh-CN.md",
       "sources_verification": "not-verified-online",

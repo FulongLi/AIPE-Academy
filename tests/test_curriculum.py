@@ -75,7 +75,7 @@ class CatalogueTests(unittest.TestCase):
     def test_standard_format_lessons_carry_labs_and_references(self):
         lessons = catalogue.build()[catalogue.LESSONS_OUT]["lessons"]
         standard = [row for row in lessons if row["format"] == "aipe-lesson-v2"]
-        self.assertGreaterEqual(len(standard), 4)
+        self.assertGreaterEqual(len(standard), 3)
         for row in standard:
             self.assertTrue(row["labs"], row["slug"])
             self.assertTrue(row["academic_references"], row["slug"])

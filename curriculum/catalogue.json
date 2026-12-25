@@ -100,6 +100,7 @@
       "计算理想电阻电路并解释单位"
     ],
     "next": [
+      "dc-circuit-fundamentals-zh",
       "dc-circuit-fundamentals",
       "components"
     ],
@@ -126,24 +127,38 @@
       "f.quantities"
     ],
     "concept": "dc-circuit-fundamentals",
+    "translation_status": "original",
     "level": "beginner",
     "type": "lesson",
-    "format": "aipe-lesson-v2",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.md",
+    "language": "en",
     "prerequisites": [
       "orientation"
     ],
-    "learning_objectives": [
-      "Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh",
-      "Apply Ohm's law, KCL and KVL to series, parallel and loaded-divider circuits",
-      "Verify hand calculations with a reproducible Python lab and interpret model limits"
-    ],
     "next": [
+      "circuit-analysis-methods",
       "rates-areas-and-first-order-equations",
       "components",
       "buck-converter-fundamentals",
       "three-phase-fundamentals"
     ],
-    "estimated_time": 90,
+    "learning_objectives": [
+      "Mark a voltage and a current with reference directions and tell whether an element takes or delivers power",
+      "Find the voltages, currents and powers of a small resistor circuit with Ohm's law and Kirchhoff's two laws",
+      "Explain why a resistive divider cannot make 12 V from 24 V efficiently"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/dc_circuits.py"
+    ],
+    "estimated_time": 50,
     "tools": [
       {
         "id": "python",
@@ -151,21 +166,146 @@
         "optional": false
       }
     ],
-    "status": "available",
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "直流电路基础：电压、电流、功率与电路定律",
+    "slug": "dc-circuit-fundamentals-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "covers": [
+      "f.quantities"
+    ],
+    "concept": "dc-circuit-fundamentals",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "orientation"
+    ],
+    "next": [
+      "circuit-analysis-methods-zh",
+      "rates-areas-and-first-order-equations-zh",
+      "components",
+      "buck-converter-fundamentals",
+      "three-phase-fundamentals"
+    ],
+    "learning_objectives": [
+      "给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率",
+      "用欧姆定律和基尔霍夫的两条定律，求出一个小型电阻电路的各个电压、电流和功率",
+      "解释为什么电阻分压器不能高效地把 24 V 变成 12 V"
+    ],
     "references": [
-      "references/mit-ocw-catalogue.json",
-      "references/undergraduate-sources.json"
+      "references/mit-ocw-catalogue.json"
     ],
     "academic_references": [
-      "mit-6-002-2007",
-      "mit-8-02-2007",
-      "mit-18-01sc-2010"
+      "mit-6-002-2007"
     ],
     "labs": [
       "labs/foundations/dc_circuits.py"
     ],
-    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.md",
-    "language": "en"
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Node, mesh and equivalent-circuit methods",
+    "slug": "circuit-analysis-methods",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "concept": "circuit-analysis-methods",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/circuit-analysis-methods.md",
+    "language": "en",
+    "prerequisites": [
+      "dc-circuit-fundamentals"
+    ],
+    "next": [
+      "rates-areas-and-first-order-equations"
+    ],
+    "learning_objectives": [
+      "Solve a resistor network by node analysis, and say when mesh analysis is the shorter route",
+      "Replace a network seen from two terminals by its Thevenin or Norton equivalent, and find the voltage across any load",
+      "Use superposition for voltages and currents, and say why it fails for power"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/circuit_methods.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "节点法、网孔法与等效电路",
+    "slug": "circuit-analysis-methods-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "concept": "circuit-analysis-methods",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dc-circuit-fundamentals-zh"
+    ],
+    "next": [
+      "rates-areas-and-first-order-equations-zh"
+    ],
+    "learning_objectives": [
+      "用节点法求解电阻网络，并说出什么时候网孔法更省事",
+      "把从两个端子看进去的网络换成戴维南或诺顿等效电路，并求出任意负载两端的电压",
+      "对电压和电流使用叠加定理，并说明它为什么不适用于功率"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/circuit_methods.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
   },
   {
     "title": "RLC circuits and resonance",

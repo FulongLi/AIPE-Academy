@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 28 | 3 | 1 | 3 |
+| Foundations | 12 | 1 | 32 | 3 | 1 | 2 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 38 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 63 | 8 | 34 | 45 |
+| **All** | 71 | 5 | 67 | 8 | 34 | 44 |
 
 ## 1. Foundations
 
@@ -49,18 +49,15 @@ Requires: none.
 
 Requires: `f.quantities`.
 
-**2 of 3 lessons written** · 0 website articles · 1 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | 一个简单电路用了多少电？ (`/academy/foundations/first-circuit-zh/`, zh-CN) | lesson | available | 区分电压、电流、功率和能量 | - |
-| DC circuit fundamentals: voltage, current, power and the circuit laws (`/academy/foundations/dc-circuit-fundamentals/`, en) | lesson | available | Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh | `orientation` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Node, mesh and equivalent-circuit methods: Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis.
-
-</details>
+| DC circuit fundamentals: voltage, current, power and the circuit laws (`/academy/foundations/dc-circuit-fundamentals/`, en) | lesson | draft | Mark a voltage and a current with reference directions and tell whether an element takes or delivers power | `orientation` |
+| 直流电路基础：电压、电流、功率与电路定律 (`/academy/foundations/dc-circuit-fundamentals-zh/`, zh-CN) | lesson | draft | 给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率 | `orientation` |
+| Node, mesh and equivalent-circuit methods (`/academy/foundations/circuit-analysis-methods/`, en) | lesson | draft | Solve a resistor network by node analysis, and say when mesh analysis is the shorter route | `dc-circuit-fundamentals` |
+| 节点法、网孔法与等效电路 (`/academy/foundations/circuit-analysis-methods-zh/`, zh-CN) | lesson | draft | 用节点法求解电阻网络，并说出什么时候网孔法更省事 | `dc-circuit-fundamentals-zh` |
 
 ### 1.4 Calculus and differential equations (`f.calculus`)
 
