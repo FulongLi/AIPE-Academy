@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 12 | 3 | 1 | 10 |
+| Foundations | 12 | 2 | 16 | 3 | 1 | 8 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 47 | 8 | 34 | 47 |
+| **All** | 71 | 6 | 51 | 8 | 34 | 45 |
 
 ## 1. Foundations
 
@@ -119,14 +119,12 @@ Requires: `f.quantities`, `f.dynamics`.
 
 Requires: `f.quantities`, `f.calculus`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Electric and magnetic fields, flux and induction: Relate voltage to changing flux linkage and current to magnetic field with Faraday's and Ampere's laws.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Electric and magnetic fields, flux and induction (`/academy/foundations/fields-flux-and-induction/`, en) | lesson | draft | Find the electric field between two plates, and the magnetic field strength that a winding produces in a core | `rates-areas-and-first-order-equations`, `capacitors-inductors-and-rc-rl-transients` |
+| 电场、磁场、磁通与电磁感应 (`/academy/foundations/fields-flux-and-induction-zh/`, zh-CN) | lesson | draft | 求两块极板之间的电场，以及绕组在磁芯中产生的磁场强度 | `rates-areas-and-first-order-equations-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.9 Basic electronic devices (`f.electronics`)
 
@@ -145,14 +143,12 @@ Requires: `f.dc-circuits`, `f.dynamics`.
 
 Requires: `f.dynamics`, `f.electronics`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Magnetic circuits, inductance and saturation: Compute inductance and peak flux density of a gapped core from a reluctance model and say what saturation does to an inductor.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Magnetic circuits, inductance and saturation (`/academy/foundations/magnetic-circuits-and-inductance/`, en) | lesson | draft | Compute the reluctance of a core and of an air gap, and the inductance of a winding on them | `fields-flux-and-induction`, `capacitors-inductors-and-rc-rl-transients` |
+| 磁路、电感与饱和 (`/academy/foundations/magnetic-circuits-and-inductance-zh/`, zh-CN) | lesson | draft | 计算磁芯和气隙的磁阻，以及绕在上面的绕组的电感 | `fields-flux-and-induction-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.11 Linear algebra and state space (`f.linear-algebra`)
 

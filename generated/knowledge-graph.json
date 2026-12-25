@@ -801,7 +801,7 @@
       }
     }
   ],
-  "lesson_count": 61,
+  "lesson_count": 65,
   "modules": [
     {
       "academic_references": [],
@@ -972,7 +972,10 @@
         "foundation_module": "F02",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "fields-flux-and-induction",
+        "fields-flux-and-induction-zh"
+      ],
       "related": [
         "f.dc-circuits",
         "f.magnetism"
@@ -981,7 +984,7 @@
         "f.quantities",
         "f.calculus"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Charge, electric field and potential, current, magnetic fields, Faraday's law and energy stored in fields.",
         "zh": "电荷、电场与电势、电流、磁场、法拉第定律以及场中储存的能量。"
@@ -1297,7 +1300,10 @@
         "foundation_module": "F08",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "magnetic-circuits-and-inductance",
+        "magnetic-circuits-and-inductance-zh"
+      ],
       "related": [
         "f.electromagnetism"
       ],
@@ -1305,7 +1311,7 @@
         "f.dynamics",
         "f.electronics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Flux, induction, magnetic circuits and saturation; measurement range, sampling, reference points and error.",
         "zh": "磁通、感应、磁路与饱和；测量量程、采样、参考点与误差。"

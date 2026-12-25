@@ -1139,6 +1139,112 @@
     },
     {
       "academic_references": [
+        "mit-8-02-2007",
+        "mit-6-013-2005"
+      ],
+      "concept": "fields-flux-and-induction",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/fields_and_induction.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the electric field between two plates, and the magnetic field strength that a winding produces in a core",
+        "Go from field strength to flux density, flux and the flux linkage of a coil",
+        "Explain the inductor law and the voltage ratio of two windings with Faraday's law"
+      ],
+      "level": "beginner",
+      "module": "f.electromagnetism",
+      "next": [
+        "magnetic-circuits-and-inductance"
+      ],
+      "prerequisites": [
+        "rates-areas-and-first-order-equations",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "e6c818f4e7ddfa13dba268728d50aa9d11deb16171315d228a095dec19fcad09",
+      "slug": "fields-flux-and-induction",
+      "source": "curriculum/foundations/electromagnetism/fields-flux-and-induction.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Electric and magnetic fields, flux and induction",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "physics",
+      "translation_status": "original",
+      "translations": {
+        "en": "fields-flux-and-induction",
+        "zh-CN": "fields-flux-and-induction-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/fields-flux-and-induction/"
+    },
+    {
+      "academic_references": [
+        "mit-8-02-2007",
+        "mit-6-013-2005"
+      ],
+      "concept": "fields-flux-and-induction",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/fields_and_induction.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "求两块极板之间的电场，以及绕组在磁芯中产生的磁场强度",
+        "由磁场强度依次求出磁通密度、磁通和线圈的磁链",
+        "用法拉第定律解释电感的电路定律和两个绕组的电压比"
+      ],
+      "level": "beginner",
+      "module": "f.electromagnetism",
+      "next": [
+        "magnetic-circuits-and-inductance-zh"
+      ],
+      "prerequisites": [
+        "rates-areas-and-first-order-equations-zh",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "6399d7d8c0745ffd889be936e2ad85714e7e33611338091b3e2be10f94a07118",
+      "slug": "fields-flux-and-induction-zh",
+      "source": "curriculum/foundations/electromagnetism/fields-flux-and-induction.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电场、磁场、磁通与电磁感应",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "physics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "fields-flux-and-induction",
+        "zh-CN": "fields-flux-and-induction-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/fields-flux-and-induction-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-002-2007"
       ],
       "concept": "first-circuit",
@@ -1652,6 +1758,112 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-013-2005",
+        "mit-6-061-2011"
+      ],
+      "concept": "magnetic-circuits-and-inductance",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/magnetic_circuits.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the reluctance of a core and of an air gap, and the inductance of a winding on them",
+        "Choose turns and gap for a wanted inductance, and check the peak flux density against saturation",
+        "Say what saturation does to the inductance and to the current of an inductor"
+      ],
+      "level": "undergraduate",
+      "module": "f.magnetism",
+      "next": [
+        "switching-cells-and-steady-state-balance"
+      ],
+      "prerequisites": [
+        "fields-flux-and-induction",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9522a04b954f91052372f29cd769c9ee6ad006d3701c3cacabf50609a8c436fa",
+      "slug": "magnetic-circuits-and-inductance",
+      "source": "curriculum/foundations/electromagnetism/magnetic-circuits-and-inductance.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Magnetic circuits, inductance and saturation",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "magnetism-and-measurement",
+      "translation_status": "original",
+      "translations": {
+        "en": "magnetic-circuits-and-inductance",
+        "zh-CN": "magnetic-circuits-and-inductance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/magnetic-circuits-and-inductance/"
+    },
+    {
+      "academic_references": [
+        "mit-6-013-2005",
+        "mit-6-061-2011"
+      ],
+      "concept": "magnetic-circuits-and-inductance",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/magnetic_circuits.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "计算磁芯和气隙的磁阻，以及绕在上面的绕组的电感",
+        "按所需电感选定匝数和气隙，并对照饱和检查峰值磁通密度",
+        "说明饱和对电感值和电感电流的影响"
+      ],
+      "level": "undergraduate",
+      "module": "f.magnetism",
+      "next": [
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "prerequisites": [
+        "fields-flux-and-induction-zh",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "70129c8ed3c4c86672416cfa10f4500c419b4c243e0915d48c2d3cecb042d556",
+      "slug": "magnetic-circuits-and-inductance-zh",
+      "source": "curriculum/foundations/electromagnetism/magnetic-circuits-and-inductance.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "磁路、电感与饱和",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "magnetism-and-measurement",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "magnetic-circuits-and-inductance",
+        "zh-CN": "magnetic-circuits-and-inductance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/magnetic-circuits-and-inductance-zh/"
     },
     {
       "academic_references": [],

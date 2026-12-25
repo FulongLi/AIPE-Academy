@@ -14,20 +14,20 @@
   },
   "counts": {
     "available": 6,
-    "draft": 47,
+    "draft": 51,
     "external": 34,
     "outline": 8,
-    "planned": 47
+    "planned": 45
   },
   "schema_version": "0.1.0",
   "subjects": [
     {
       "counts": {
         "available": 2,
-        "draft": 12,
+        "draft": 16,
         "external": 1,
         "outline": 3,
-        "planned": 10
+        "planned": 8
       },
       "domain": "foundations",
       "modules": [
@@ -588,18 +588,54 @@
           "id": "f.electromagnetism",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/fields_and_induction.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Relate voltage to changing flux linkage and current to magnetic field with Faraday's and Ampere's laws."
+                "Find the electric field between two plates, and the magnetic field strength that a winding produces in a core",
+                "Go from field strength to flux density, flux and the flux linkage of a coil",
+                "Explain the inductor law and the voltage ratio of two windings with Faraday's law"
               ],
               "prerequisites": [
-                "rates-areas-and-first-order-equations"
+                "rates-areas-and-first-order-equations",
+                "capacitors-inductors-and-rc-rl-transients"
               ],
               "slug": "fields-flux-and-induction",
-              "title": "Electric and magnetic fields, flux and induction"
+              "title": "Electric and magnetic fields, flux and induction",
+              "translations": {
+                "zh-CN": "fields-flux-and-induction-zh"
+              },
+              "url": "/academy/foundations/fields-flux-and-induction/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/fields_and_induction.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "求两块极板之间的电场，以及绕组在磁芯中产生的磁场强度",
+                "由磁场强度依次求出磁通密度、磁通和线圈的磁链",
+                "用法拉第定律解释电感的电路定律和两个绕组的电压比"
+              ],
+              "prerequisites": [
+                "rates-areas-and-first-order-equations-zh",
+                "capacitors-inductors-and-rc-rl-transients-zh"
+              ],
+              "slug": "fields-flux-and-induction-zh",
+              "title": "电场、磁场、磁通与电磁感应",
+              "translations": {
+                "en": "fields-flux-and-induction"
+              },
+              "url": "/academy/foundations/fields-flux-and-induction-zh/"
             }
           ],
           "requires": [
@@ -654,19 +690,54 @@
           "id": "f.magnetism",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/magnetic_circuits.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute inductance and peak flux density of a gapped core from a reluctance model and say what saturation does to an inductor."
+                "Compute the reluctance of a core and of an air gap, and the inductance of a winding on them",
+                "Choose turns and gap for a wanted inductance, and check the peak flux density against saturation",
+                "Say what saturation does to the inductance and to the current of an inductor"
               ],
               "prerequisites": [
                 "fields-flux-and-induction",
                 "capacitors-inductors-and-rc-rl-transients"
               ],
               "slug": "magnetic-circuits-and-inductance",
-              "title": "Magnetic circuits, inductance and saturation"
+              "title": "Magnetic circuits, inductance and saturation",
+              "translations": {
+                "zh-CN": "magnetic-circuits-and-inductance-zh"
+              },
+              "url": "/academy/foundations/magnetic-circuits-and-inductance/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/magnetic_circuits.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "计算磁芯和气隙的磁阻，以及绕在上面的绕组的电感",
+                "按所需电感选定匝数和气隙，并对照饱和检查峰值磁通密度",
+                "说明饱和对电感值和电感电流的影响"
+              ],
+              "prerequisites": [
+                "fields-flux-and-induction-zh",
+                "capacitors-inductors-and-rc-rl-transients-zh"
+              ],
+              "slug": "magnetic-circuits-and-inductance-zh",
+              "title": "磁路、电感与饱和",
+              "translations": {
+                "en": "magnetic-circuits-and-inductance"
+              },
+              "url": "/academy/foundations/magnetic-circuits-and-inductance-zh/"
             }
           ],
           "requires": [
