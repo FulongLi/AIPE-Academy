@@ -2285,7 +2285,8 @@
       "Choose the largest heat-sink resistance that keeps the junction within its limit"
     ],
     "next": [
-      "transient-thermal-design"
+      "transient-thermal-design",
+      "pcb-cooling-of-surface-mount-devices"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -2334,7 +2335,8 @@
       "选出能把结温保持在上限以内的最大散热器热阻"
     ],
     "next": [
-      "transient-thermal-design-zh"
+      "transient-thermal-design-zh",
+      "pcb-cooling-of-surface-mount-devices-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3172,6 +3174,82 @@
         "id": "ngspice",
         "licence_class": "open_source",
         "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Cooling surface-mount devices through the board",
+    "slug": "pcb-cooling-of-surface-mount-devices",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "pcb-cooling-of-surface-mount-devices",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.md",
+    "language": "en",
+    "prerequisites": [
+      "thermal-networks-and-heatsink-selection"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Estimate the resistance from junction to ambient of a device that is cooled by the copper of its board",
+      "Say what more copper area and more thermal vias gain, and where each stops paying",
+      "Decide from the loss whether the board suffices or a heat sink is needed"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/thermal_board.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "通过电路板为贴片器件散热",
+    "slug": "pcb-cooling-of-surface-mount-devices-zh",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "pcb-cooling-of-surface-mount-devices",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "thermal-networks-and-heatsink-selection-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "估算靠电路板铜箔散热的器件从结到环境的热阻",
+      "说明增大铜面积、增加导热过孔各能带来什么，以及各自在哪里不再划算",
+      "根据损耗判断电路板是否够用，还是需要散热器"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/thermal_board.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
       }
     ],
     "sources_verification": "not-verified-online"

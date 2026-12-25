@@ -322,6 +322,8 @@
             "inverter-device-and-dc-link-currents-zh": "draft",
             "loss-breakdown-and-efficiency-curves": "draft",
             "loss-breakdown-and-efficiency-curves-zh": "draft",
+            "pcb-cooling-of-surface-mount-devices": "draft",
+            "pcb-cooling-of-surface-mount-devices-zh": "draft",
             "sine-triangle-pwm": "draft",
             "sine-triangle-pwm-zh": "draft",
             "switching-simulation-with-ngspice": "draft",
@@ -365,7 +367,9 @@
             "transient-thermal-design",
             "transient-thermal-design-zh",
             "electro-thermal-iteration",
-            "electro-thermal-iteration-zh"
+            "electro-thermal-iteration-zh",
+            "pcb-cooling-of-surface-mount-devices",
+            "pcb-cooling-of-surface-mount-devices-zh"
           ],
           "modules": [
             "pe.buck",
@@ -829,7 +833,7 @@
       }
     }
   ],
-  "lesson_count": 71,
+  "lesson_count": 73,
   "modules": [
     {
       "academic_references": [],
@@ -1792,6 +1796,8 @@
       "lessons": [
         "electro-thermal-iteration",
         "electro-thermal-iteration-zh",
+        "pcb-cooling-of-surface-mount-devices",
+        "pcb-cooling-of-surface-mount-devices-zh",
         "practical-design",
         "reading-a-power-device-datasheet",
         "reading-a-power-device-datasheet-zh",

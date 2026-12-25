@@ -233,7 +233,8 @@
             "transient-thermal-design-zh",
             "electro-thermal-iteration",
             "electro-thermal-iteration-zh",
-            "pcb-cooling-of-surface-mount-devices"
+            "pcb-cooling-of-surface-mount-devices",
+            "pcb-cooling-of-surface-mount-devices-zh"
           ]
         },
         {
@@ -1773,17 +1774,6 @@
       "learning_objective": "Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.",
       "prerequisites": [
         "from-schematic-to-prototype"
-      ]
-    },
-    {
-      "slug": "pcb-cooling-of-surface-mount-devices",
-      "kind": "planned",
-      "title": "Cooling surface-mount devices through the board",
-      "module": "pe.thermal",
-      "language": "en",
-      "learning_objective": "Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.",
-      "prerequisites": [
-        "thermal-networks-and-heatsink-selection"
       ]
     },
     {

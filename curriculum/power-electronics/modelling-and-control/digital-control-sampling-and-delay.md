@@ -16,12 +16,12 @@ The 66.2° of phase margin that [Voltage-mode control and compensator design](vo
 
 *Figure 1. One period of computing and the modulator's own wait: the first edge that the sample at time zero can move comes 15 μs later.*
 
-The converter is the one of this course, 24 V in, 12 V out, 100 kHz, with the voltage loop of that lesson. A processor now closes it: it samples the output voltage at the start of each switching period $$T_s$$ (s) and computes a new control value during the period (an assumed timing that describes no product).
+The converter is the one of this course, 24 V in, 12 V out, 100 kHz, with the voltage loop of that lesson. A processor now closes it: it samples the output voltage at the start of each switching period $$T$$ (s) and computes a new control value during the period (an assumed timing that describes no product).
 
 The modulator takes that value at the start of the next period, and its falling edge comes the share $$D$$ of a period later, $$D$$ being the duty cycle. From sample to edge the delay $$T_d$$ (s) is
 
 $$
-T_d = T_s + D\,T_s
+T_d = T + D\,T
 $$
 
 which is 10 μs plus 5 μs: 15 μs, or 1.5 periods. In the figure the answering edge moves from 15.0 μs to 15.5 μs.
@@ -56,10 +56,10 @@ In the middle of the on-time the triangular part of the ripple passes its mean: 
 
 *Figure 4. The compensator of the digital loop as an analogue transfer function and as its difference equation.*
 
-An integrator adds up area. Between two samples the processor knows only the errors $$e[n-1]$$ and $$e[n]$$ (V), and the trapezoidal rule takes the area as their mean times $$T_s$$. With $$z^{-1}$$ for "one sample earlier", that replaces every $$s$$ of a transfer function:
+An integrator adds up area. Between two samples the processor knows only the errors $$e[n-1]$$ and $$e[n]$$ (V), and the trapezoidal rule takes the area as their mean times $$T$$. With $$z^{-1}$$ for "one sample earlier", that replaces every $$s$$ of a transfer function:
 
 $$
-s \;\rightarrow\; \frac{2}{T_s}\,\frac{1 - z^{-1}}{1 + z^{-1}}
+s \;\rightarrow\; \frac{2}{T}\,\frac{1 - z^{-1}}{1 + z^{-1}}
 $$
 
 Each pole, the integrator included, asks for one more stored sample: a PI becomes one pole and one zero (1P1Z), a type 2 a 2P2Z, a type 3 a 3P3Z. The two-pole two-zero form gives the control value $$y[n]$$ (V) as
@@ -113,7 +113,7 @@ Standard-library Python. With AIPE Electrical Design installed the script compar
 1. A converter switches at 50 kHz and its digital loop has 1.5 periods of delay. How much phase does the delay cost at a crossover of 4 kHz?
 2. The sample is taken at the start of the period, in the valley of the ripple. The compensator has an integrator. Does the mean output sit on the reference?
 3. A sampler runs at 100 kHz. What does it read of a 70 kHz sine wave, and what of the 100 kHz ripple when it is locked to it?
-4. Write the difference equation of an integrator $$\omega_i/s$$ by the trapezoidal rule, and its coefficients for $$\omega_i T_s$$ = 0.02.
+4. Write the difference equation of an integrator $$\omega_i/s$$ by the trapezoidal rule, and its coefficients for $$\omega_i T$$ = 0.02.
 5. The loop discretised as it is has a gain margin of 1.7 dB, the redesigned one 10.5 dB. By what factor may the loop gain rise in each before the loop is unstable, and what raises it?
 
 <details><summary>Answers</summary>
@@ -121,7 +121,7 @@ Standard-library Python. With AIPE Electrical Design installed the script compar
 1. $$T_d$$ = 1.5 × 20 μs = 30 μs, and 360° × 4000 Hz × 30 μs = 43.2°.
 2. No. The integrator drives the error it is given to zero, and that is the error of the sample. The mean lies above the reference by what the sample reads below the mean, 9.9 mV here: a constant, which a design can subtract from the reference.
 3. A sine wave at 100 − 70 = 30 kHz, which it cannot tell from a real one. The ripple it reads as a frequency of zero: a constant.
-4. $$y[n] = y[n-1] + \tfrac{\omega_i T_s}{2}\,(e[n] + e[n-1])$$, so $$b_0 = b_1$$ = 0.01 and $$a_1$$ = −1: a 1P1Z.
+4. $$y[n] = y[n-1] + \tfrac{\omega_i T}{2}\,(e[n] + e[n-1])$$, so $$b_0 = b_1$$ = 0.01 and $$a_1$$ = −1: a 1P1Z.
 5. A margin of $$x$$ dB is the factor $$10^{x/20}$$: about 1.2 and about 3.4. The loop gain is proportional to the input voltage, so a higher input voltage raises it; so does a smaller ramp.
 
 </details>

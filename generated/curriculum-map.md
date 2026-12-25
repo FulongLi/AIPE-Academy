@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
-| Power Electronics | 22 | 2 | 49 | 5 | 29 | 31 |
+| Power Electronics | 22 | 2 | 51 | 5 | 29 | 30 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 57 | 8 | 34 | 48 |
+| **All** | 71 | 6 | 59 | 8 | 34 | 47 |
 
 ## 1. Foundations
 
@@ -392,7 +392,7 @@ Requires: `pe.devices`, `pe.topologies`, `pe.gate-driving`, `pe.inverters`.
 
 Requires: `pe.losses`.
 
-**3 of 4 lessons written** · 0 website articles · 1 planned
+**4 of 4 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -402,12 +402,8 @@ Requires: `pe.losses`.
 | 瞬态热设计 (`/academy/power-electronics/transient-thermal-design-zh/`, zh-CN) | lesson | draft | 读懂热阻抗曲线和 Foster 网络 | `thermal-networks-and-heatsink-selection-zh` |
 | Electro-thermal iteration (`/academy/power-electronics/electro-thermal-iteration/`, en) | lesson | draft | Find the operating point where loss and cooling agree, by iteration | `transient-thermal-design` |
 | 电热迭代 (`/academy/power-electronics/electro-thermal-iteration-zh/`, zh-CN) | lesson | draft | 用迭代求出损耗与散热相一致的工作点 | `transient-thermal-design-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Cooling surface-mount devices through the board: Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.
-
-</details>
+| Cooling surface-mount devices through the board (`/academy/power-electronics/pcb-cooling-of-surface-mount-devices/`, en) | lesson | draft | Estimate the resistance from junction to ambient of a device that is cooled by the copper of its board | `thermal-networks-and-heatsink-selection` |
+| 通过电路板为贴片器件散热 (`/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/`, zh-CN) | lesson | draft | 估算靠电路板铜箔散热的器件从结到环境的热阻 | `thermal-networks-and-heatsink-selection-zh` |
 
 ### 2.14 Converter modelling (`pe.modelling`)
 

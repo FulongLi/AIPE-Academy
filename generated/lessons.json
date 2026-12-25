@@ -1092,7 +1092,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "b276810252ab0dfb62c4e7ac23efd2977452388cc71dc3cb05a9bfa15ca3e7cd",
+      "sha256": "05b0f2892f68be7095312e8ac47f17dfed9d3652b30d52e4fab0b58198c76560",
       "slug": "digital-control-sampling-and-delay",
       "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.md",
       "sources_verification": "not-verified-online",
@@ -1149,7 +1149,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "87de7c9682d154701d1e02844618f0839d3e9a0fbbb1781680577421ec1fb2de",
+      "sha256": "376597cd464cf4b1452d12b23a7ce8a79a394a51b8058661d557a7c9b999a5ca",
       "slug": "digital-control-sampling-and-delay-zh",
       "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1762,7 +1762,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "d5214700583155ddba80935b9c6f074f215ed19f29a4852b6cc0dc6c9c373a34",
+      "sha256": "3cdec0579f4680ee15bece4d5d4e60796f82a9bfd2282852c509baeb404530c4",
       "slug": "input-filter-design-and-loop-interaction",
       "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.md",
       "sources_verification": "not-verified-online",
@@ -1813,7 +1813,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "bab56c405706159b4fb920d7138440ca3975691e7baa6404328050915fccd874",
+      "sha256": "a73461e008667b08a7cf35d737b363989f8e4f1f626b0275d32682e542707fc8",
       "slug": "input-filter-design-and-loop-interaction-zh",
       "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2098,6 +2098,96 @@
       },
       "type": "stage",
       "url": "/academy/foundations/orientation/"
+    },
+    {
+      "academic_references": [],
+      "concept": "pcb-cooling-of-surface-mount-devices",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/thermal_board.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Estimate the resistance from junction to ambient of a device that is cooled by the copper of its board",
+        "Say what more copper area and more thermal vias gain, and where each stops paying",
+        "Decide from the loss whether the board suffices or a heat sink is needed"
+      ],
+      "level": "undergraduate",
+      "module": "pe.thermal",
+      "next": [],
+      "prerequisites": [
+        "thermal-networks-and-heatsink-selection"
+      ],
+      "references": [],
+      "sha256": "0f279f623cc69931d8df6f0502a4330a6a0d9c30584e8a9a2c3e08861af5b274",
+      "slug": "pcb-cooling-of-surface-mount-devices",
+      "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Cooling surface-mount devices through the board",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "losses-and-thermal",
+      "translation_status": "original",
+      "translations": {
+        "en": "pcb-cooling-of-surface-mount-devices",
+        "zh-CN": "pcb-cooling-of-surface-mount-devices-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices/"
+    },
+    {
+      "academic_references": [],
+      "concept": "pcb-cooling-of-surface-mount-devices",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/thermal_board.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "估算靠电路板铜箔散热的器件从结到环境的热阻",
+        "说明增大铜面积、增加导热过孔各能带来什么，以及各自在哪里不再划算",
+        "根据损耗判断电路板是否够用，还是需要散热器"
+      ],
+      "level": "undergraduate",
+      "module": "pe.thermal",
+      "next": [],
+      "prerequisites": [
+        "thermal-networks-and-heatsink-selection-zh"
+      ],
+      "references": [],
+      "sha256": "ad7b0589da45a7cebd0820deaf622903913bd1e03fdde1f47acbef0976ae8f08",
+      "slug": "pcb-cooling-of-surface-mount-devices-zh",
+      "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "通过电路板为贴片器件散热",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "losses-and-thermal",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "pcb-cooling-of-surface-mount-devices",
+        "zh-CN": "pcb-cooling-of-surface-mount-devices-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/"
     },
     {
       "academic_references": [
@@ -2896,7 +2986,7 @@
         "buck-open-lab"
       ],
       "references": [],
-      "sha256": "d80439680a3309cd68bd94040007c9c9a390488c317873e9870142e4e72fdf30",
+      "sha256": "ba36c61789300356f0c5a0f8bde47abd0d1a3951e8e03ddcf21e42f7a17a5d6b",
       "slug": "switching-simulation-with-ngspice",
       "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.md",
       "sources_verification": "not-verified-online",
@@ -2946,7 +3036,7 @@
         "buck-open-lab"
       ],
       "references": [],
-      "sha256": "86c21165d2bc44fa20fe8e925344ef77625b458af4cecfa99d25e0617a9a71ed",
+      "sha256": "31d4c16f385af806cacce6d176645bc2fa803d3409730e37e5821396af0f1458",
       "slug": "switching-simulation-with-ngspice-zh",
       "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3134,7 +3224,8 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "transient-thermal-design"
+        "transient-thermal-design",
+        "pcb-cooling-of-surface-mount-devices"
       ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation"
@@ -3190,7 +3281,8 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "transient-thermal-design-zh"
+        "transient-thermal-design-zh",
+        "pcb-cooling-of-surface-mount-devices-zh"
       ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation-zh"

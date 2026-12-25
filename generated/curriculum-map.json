@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 57,
+    "draft": 59,
     "external": 34,
     "outline": 8,
-    "planned": 48
+    "planned": 47
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -758,10 +758,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 49,
+        "draft": 51,
         "external": 29,
         "outline": 5,
-        "planned": 31
+        "planned": 30
       },
       "domain": "power-electronics",
       "modules": [
@@ -2261,18 +2261,52 @@
               "url": "/academy/power-electronics/electro-thermal-iteration-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/thermal_board.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed."
+                "Estimate the resistance from junction to ambient of a device that is cooled by the copper of its board",
+                "Say what more copper area and more thermal vias gain, and where each stops paying",
+                "Decide from the loss whether the board suffices or a heat sink is needed"
               ],
               "prerequisites": [
                 "thermal-networks-and-heatsink-selection"
               ],
               "slug": "pcb-cooling-of-surface-mount-devices",
-              "title": "Cooling surface-mount devices through the board"
+              "title": "Cooling surface-mount devices through the board",
+              "translations": {
+                "zh-CN": "pcb-cooling-of-surface-mount-devices-zh"
+              },
+              "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/thermal_board.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "估算靠电路板铜箔散热的器件从结到环境的热阻",
+                "说明增大铜面积、增加导热过孔各能带来什么，以及各自在哪里不再划算",
+                "根据损耗判断电路板是否够用，还是需要散热器"
+              ],
+              "prerequisites": [
+                "thermal-networks-and-heatsink-selection-zh"
+              ],
+              "slug": "pcb-cooling-of-surface-mount-devices-zh",
+              "title": "通过电路板为贴片器件散热",
+              "translations": {
+                "en": "pcb-cooling-of-surface-mount-devices"
+              },
+              "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/"
             }
           ],
           "requires": [
