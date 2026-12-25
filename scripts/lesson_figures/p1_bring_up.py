@@ -10,7 +10,7 @@ import math
 from functools import lru_cache
 
 import practice_bring_up as bu
-from course_figure_kit import DEGREE, Figure, Plot, T, both, narrow, size, unit, units, v
+from figure_tools import DEGREE, Figure, Plot, T, both, narrow, size, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p1-"
