@@ -185,7 +185,7 @@ The schema fixes the shape of the manifest. The rest is checked by `scripts/inte
 
 One parameter per figure, at most twelve steps, at most three read-outs per step, at most two interactive figures per lesson.
 
-What no check of the build can see is whether the texts of a step describe its picture. That is a rule for the author and a test per lesson: every number a frame or a read-out shows is printed by the lesson's lab, and the lesson's test asserts it frame by frame (for the pilot, `tests/test_foundation_lessons.py`). The figure script (`scripts/build_cell_figures.py` for the pilot) writes the frames and the manifest from the same call of the lab and refuses a stale file under `--check`.
+What no check of the build can see is whether the texts of a step describe its picture. That is a rule for the author and a test per lesson: every number a frame or a read-out shows is printed by the lesson's lab, and the lesson's test asserts it frame by frame (`frames_show` in `tests/lesson_checks.py` and `tests/visual_lesson_checks.py`). The checks read what is drawn, not the title or the description of a frame. The figure script writes the frames and the manifest from the same call of the lab and refuses a stale file under `--check`.
 
 ### What the website does
 
@@ -193,14 +193,36 @@ One generic viewer for every interactive figure: a slider or a row of buttons wi
 
 Where something is missing, the plain figure stands: a manifest that fails validation or carries an unknown `schema_version` gives a page without controls, and the sync should report it; a frame that fails to load leaves the picture that was shown before.
 
-### The pilot
+### The interactive figures of the lessons written before the common harness
 
-Two figures of `switching-cells-and-steady-state-balance`, in `assets/power-electronics/switching-cell/`:
+Each of these twenty-one lessons has one interactive figure (the lesson on the switching cell, where the form was tried first, has two). They lie in the folders of their modules under `assets/`; the manifest beside each is the authority, this table an overview:
 
-| Figure | Kind | Steps | Default |
-| --- | --- | --- | --- |
-| `c1-states` | `steps` | upper switch on, lower switch on | upper switch on (index 0) |
-| `c1-duty` | `range` | duty cycle 10 % to 90 % in nine steps, `number` 0.1 to 0.9 | 50 % (index 4) |
+| Figure | Kind | Parameter | Steps | From … to | Default |
+| --- | --- | --- | --- | --- | --- |
+| `a1-stepping` | `range` | number of steps | 6 | 2 steps … 100 steps | 10 steps |
+| `a2-balance` | `range` | share of the period with positive voltage | 5 | 30 % … 70 % | 60 % |
+| `a3-spectrum` | `range` | duty cycle of the rectangle | 9 | 10 % … 90 % | 50 % |
+| `a4-adding` | `range` | angle by which the current lags | 7 | 8.1° (power factor 0.99) … 60.0° (power factor 0.5) | 25.8° (power factor 0.9) |
+| `c1-duty` | `range` | duty cycle of the upper switch | 9 | 10 % … 90 % | 50 % |
+| `c1-states` | `steps` | state of the cell | 2 | Upper switch on … Lower switch on | Upper switch on |
+| `l1-bridge-state` | `steps` | switching state | 8 | V0 (0, 0, 0) … V7 (1, 1, 1) | V1 (1, 0, 0) |
+| `l2-carrier-reference` | `range` | modulation index m | 5 | M = 0.20 … M = 1.00 | M = 0.84 |
+| `l3-references` | `steps` | signal added to all three references | 3 | Sine alone … Min-max (space-vector) | One-sixth third harmonic |
+| `l4-who-conducts` | `range` | angle by which the current lags the source voltage | 6 | 0° … 85° | 25.8° |
+| `l5-step-response` | `range` | crossover frequency over switching frequency | 6 | 1/40 … 1/8 | 1/20 |
+| `d1-arrangements` | `steps` | arrangement of devices | 6 | all five … bidirectional switch | all five |
+| `d2-r-on-temperature` | `range` | junction temperature | 7 | 25 °C … 175 °C | 150 °C |
+| `d3-turn-on` | `range` | external gate resistance | 5 | 5 Ω … 20 Ω | 10 Ω |
+| `d4-gate-current` | `range` | external gate resistance | 7 | 5 Ω … 30 Ω | 10 Ω |
+| `d5-bootstrap-voltage` | `range` | share of the period the upper switch is on | 7 | 20 % … 98 % | 90 % |
+| `d6-dead-time` | `range` | dead time | 6 | 150 ns … 600 ns | 150 ns |
+| `t1-frequency` | `range` | switching frequency | 8 | 2 kHz … 40 kHz | 10.05 kHz |
+| `t2-efficiency-curve` | `range` | load | 10 | 10 % … 100 % | 100 % |
+| `t3-ladder` | `range` | thermal resistance of the heat sink | 7 | 0.6 K/W … 1.8 K/W | 1.2 K/W |
+| `t4-overload` | `range` | duration of the overload | 8 | 1 s … 1000 s | 10 s |
+| `t5-iteration` | `range` | thermal resistance of the heat sink | 8 | 0.6 K/W … 2.7 K/W | 1.2 K/W |
+
+What changed for the plain figures: each is now the frame of its default step, drawn on a canvas of fixed height and on axes that hold every step, and carries the read-outs of its step as drawn text. Their files and hashes change; their names, their alt texts in the lessons and the numbers they showed do not. `t5-iteration`, `d3-turn-on`, `d4-gate-current`, `d5-bootstrap-voltage`, `a2-balance`, `a3-spectrum` and `l5-step-response` got wider axes for it. The lessons written on the common harness state their interactive figures in their figure modules (`scripts/lesson_figures/`), by the same contract.
 
 ## URL contract
 
