@@ -12,7 +12,7 @@ Kirchhoff's laws solve any circuit, but written down without a plan they give mo
 
 ## The key picture
 
-![Two circuits that each end in two open terminals: a divider made of a source and two resistors, and beside it one source with one resistor in series, which behaves in the same way at the terminals](../../../assets/foundations/dc-circuits/d2-equivalent.svg)
+![Two circuits that each end in two open terminals: a divider made of a source and two resistors, and beside it one source with one resistor in series, which behaves in the same way at the terminals; in both the upper terminal is marked plus](../../../assets/foundations/dc-circuits/d2-equivalent.svg)
 
 *Figure 1. The divider of the previous lesson, 24 V and two resistors of 2.4 Ω, and its equivalent, 12 V behind 1.2 Ω.*
 
@@ -22,7 +22,7 @@ Kirchhoff's laws solve any circuit, but written down without a plan they give mo
 
 *Figure 2. The divider feeds the load of 4.8 Ω through a wire of 1.2 Ω.*
 
-Choose one node as the reference and call its voltage zero; here it is the lower wire. Every other node has one voltage against it, and a node tied to the reference by a source is already known. Two remain, $$v_\mathrm{A}$$ and $$v_\mathrm{B}$$.
+Choose one node as the reference and call its voltage zero; here it is the lower wire. A node tied to the reference by a source is already known. Two remain, $$v_\mathrm{A}$$ and $$v_\mathrm{B}$$.
 
 Write Kirchhoff's current law at each, every current counted as leaving the node through a resistor:
 
@@ -34,11 +34,11 @@ The second equation gives $$v_\mathrm{A} = 1.25\,v_\mathrm{B}$$; put into the fi
 
 ## Mesh analysis
 
-![The network of Figure 2 with two pairs of arrows: a current i1 circulating clockwise in the window between the source and R2, and a current i2 circulating in the window between R2 and the load](../../../assets/foundations/dc-circuits/d2-meshes.svg)
+![The network of Figure 2 with four arrows in each of its two windows that go once round clockwise: the mesh current i1 in the window between the source and R2, and the mesh current i2 in the window between R2 and the load](../../../assets/foundations/dc-circuits/d2-meshes.svg)
 
-*Figure 3. The network of Figure 2 with its two mesh currents.*
+*Figure 3. The network of Figure 2 with its two mesh currents; the four arrows in a window are one current.*
 
-Mesh analysis takes currents as the unknowns. A mesh is a window of the drawing; give each one a current that circulates in it, $$i_1$$ and $$i_2$$. A resistor shared by two meshes, here $$R_2$$, carries their difference.
+Mesh analysis takes currents as the unknowns. A mesh is a window of the drawing; give each one a current that circulates in it, both clockwise: $$i_1$$ and $$i_2$$. A resistor shared by two meshes, here $$R_2$$, carries their difference.
 
 Write Kirchhoff's voltage law round each mesh:
 
@@ -46,19 +46,19 @@ $$
 R_1 i_1 + R_2 (i_1 - i_2) = V, \qquad R_2 (i_2 - i_1) + R_3 i_2 + R_\mathrm{L} i_2 = 0
 $$
 
-The solution is $$i_1$$ = 5.83 A and $$i_2$$ = 1.67 A, and $$R_\mathrm{L} i_2$$ is the same 8 V at B.
+The solution is $$i_1$$ = 5.83 A and $$i_2$$ = 1.67 A. So $$R_2$$ carries $$i_1 - i_2$$ = 4.17 A downwards, and $$R_\mathrm{L} i_2$$ is the same 8 V at B.
 
-The shorter method is the one with fewer unknowns: count the node voltages that no source fixes, and count the meshes. Here it is two against two. A loop of many parts in series is one mesh but many nodes; many branches between two nodes are many meshes but one node equation.
+The shorter method is the one with fewer unknowns: count the node voltages that no voltage source fixes, and the mesh currents that no current source fixes. Here it is two against two. A loop of many parts in series is one mesh but many nodes; many branches between two nodes are many meshes but one node equation.
 
 ## The Thevenin equivalent
 
 ![Two straight lines, voltage against current: the line of the source falls from 12 volts to zero at 10 amperes, the line of the load rises from the origin; they cross at 9.6 volts and 2 amperes, and the rectangle under the crossing is shaded as the power in the load](../../../assets/foundations/dc-circuits/d2-load-line.svg)
 
-*Figure 4. The divider as a source of 12 V behind 1.2 Ω, with a load of 4.8 Ω; on the AIPE website the load can be changed.*
+*Figure 4. The divider as a source of 12 V behind 1.2 Ω, with a load of 4.8 Ω; on the AIPE website the load can be changed. A heavy load, of few ohms, draws much current and sits near the short-circuit end of the source's line; a light load sits near the open-circuit end.*
 
-Often only one pair of terminals matters. Thevenin's theorem says that any network of sources and resistors, seen from two terminals, behaves like one voltage source $$V_\mathrm{Th}$$ in series with one resistor $$R_\mathrm{Th}$$.
+Thevenin's theorem says that any network of sources and resistors, seen from two terminals, behaves like one voltage source $$V_\mathrm{Th}$$ in series with one resistor $$R_\mathrm{Th}$$.
 
-$$V_\mathrm{Th}$$ is the open-circuit voltage of the terminals. $$R_\mathrm{Th}$$ is the resistance seen from them with every source set to zero: a voltage source becomes a wire, a current source a gap. For the divider that is 12 V, and 2.4 Ω in parallel with 2.4 Ω, 1.2 Ω.
+$$V_\mathrm{Th}$$ is the open-circuit voltage of the terminals. $$R_\mathrm{Th}$$ is the resistance seen from them with every source set to zero: a voltage source becomes a wire; a current source, which holds its current whatever the voltage across it, becomes a gap. For the divider that is 12 V, and 2.4 Ω in parallel with 2.4 Ω, 1.2 Ω.
 
 Any load $$R_\mathrm{L}$$ then forms a divider with $$R_\mathrm{Th}$$:
 
@@ -68,15 +68,15 @@ $$
 
 That is why the output sagged in the previous lesson: the divider is a 12 V source with an internal resistance of 1.2 Ω. In Figure 4 the load sits where its own line, $$v = R_\mathrm{L}\,i$$, crosses the line of the source, $$v = V_\mathrm{Th} - R_\mathrm{Th}\,i$$.
 
-The shaded area is the power in the load. It is largest, 30 W, when the load equals $$R_\mathrm{Th}$$: maximum power transfer.
+The shaded area is the power in the load. It is largest, 30 W, when the load equals $$R_\mathrm{Th}$$; on either side the rectangle is flatter or narrower.
 
-This is a statement about the load alone. At that point the equivalent loses as much as it delivers, an efficiency of 50 %, and the real divider behind it reaches only 16.7 %. Power electronics wants a source resistance far below the load.
+This maximum power transfer tells which load takes the most from a given source, not how a source should be built. At that point the equivalent loses as much as it delivers, an efficiency of 50 %, and the real divider behind it reaches only 16.7 %. Power electronics wants a source resistance far below the load.
 
 ## Norton and source transformation
 
 ![Two circuits with two open terminals each: a voltage source of 12 volts with a resistor of 1.2 ohms in series, and a current source of 10 amperes with the same resistor across it](../../../assets/foundations/dc-circuits/d2-norton.svg)
 
-*Figure 5. The Thevenin form and the Norton form of the same divider.*
+*Figure 5. The Thevenin form and the Norton form of the same divider; the arrow of the current source points to the terminal that is plus.*
 
 The Norton equivalent is a current source $$I_\mathrm{N}$$, the short-circuit current of the terminals, with a resistor $$R_\mathrm{N}$$ across it:
 
@@ -86,17 +86,17 @@ $$
 
 For the divider that is 10 A beside 1.2 Ω. Both forms show 12 V with nothing connected, drive 10 A through a short circuit, and agree for every load between.
 
-Changing one form into the other is a source transformation; it helps when a current source with a parallel resistor can be combined with other parallel branches. Neither form says what is lost inside the network it replaces.
+Changing one form into the other is a source transformation; it pays when the parallel resistor can then be combined with other parallel branches.
 
 ## Superposition
 
 ![A load resistor stands between two sources: 24 volts at the left and 12 volts at the right, each joined to the top of the load through a resistor; the node at the top of the load is at 14.4 volts](../../../assets/foundations/dc-circuits/d2-superposition.svg)
 
-*Figure 6. The load of 4.8 Ω between two sources, 24 V and 12 V, each behind 2.4 Ω.*
+*Figure 6. The load of 4.8 Ω between two sources, 24 V behind $$R_1$$ and 12 V behind $$R_4$$, both of 2.4 Ω.*
 
-With several sources, find the response to each one alone, with the others set to zero, and add. This works because every equation above is linear: no voltage or current is squared or multiplied by another.
+With several sources, find the response to each one alone, with the others set to zero, and add. This works because every equation above is linear: no voltage or current is squared.
 
-With 24 V alone, the circuit of Figure 6 is the loaded divider of the previous lesson: 9.6 V. With 12 V alone it gives 4.8 V. Together that is 14.4 V.
+With 24 V alone, the other source is a wire and $$R_4$$ takes the place of $$R_2$$: the loaded divider of the previous lesson, 9.6 V. With 12 V alone it gives 4.8 V. Together that is 14.4 V.
 
 Power is not linear: $$p = v^2/R_\mathrm{L}$$. Alone, the two sources put 19.2 W and 4.8 W into the load; together it takes 43.2 W. Add voltages and currents, never powers.
 
@@ -122,9 +122,9 @@ python labs/foundations/circuit_methods.py --load 1.2
 python labs/foundations/circuit_methods.py --wire 0.6 --load 9.6
 ```
 
-The script needs only Python. It solves the network of Figure 2 by nodes and by meshes, with an elimination routine written out in it, and stops if the two disagree.
+The script needs only Python. It solves the network of Figure 2 by nodes and by meshes and stops if the two disagree.
 
-Predict first: with a load of 1.2 Ω, what are the load voltage and the load power?
+Predict first: with a load of 1.2 Ω, what are the load voltage and the load power of the divider of Figure 1?
 
 ## Check yourself
 
@@ -146,7 +146,7 @@ Predict first: with a load of 1.2 Ω, what are the load voltage and the load pow
 
 ## Where AIPE uses this
 
-The planned lesson on the steady-state equivalent circuit replaces a converter by a DC equivalent circuit with an ideal conversion ratio and its loss elements. In [Phasors, impedance and AC power](phasors-impedance-and-ac-power.md) Kirchhoff's laws return with impedances in the place of resistances.
+The planned lesson on the steady-state equivalent circuit replaces a converter by a DC equivalent circuit with an ideal conversion ratio and its loss elements. 
 
 Circuit simulators solve node equations: where ngspice is installed, the lab of [the inverter's device and DC-link currents](../../power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md) also runs its circuit there, as an optional check. No AIPE tool is needed for this lesson.
 

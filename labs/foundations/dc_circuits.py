@@ -78,7 +78,7 @@ Limits of the model
 -------------------
 All results are analytical or numerical teaching values, not validated
 hardware performance.  Real resistors have tolerance, temperature coefficients
-and power ratings; real sources have internal resistance and current limits;
+and power ratings; real sources have internal resistance (modelled only by real_source) and current limits;
 real wires have resistance; measured values carry instrument error.  The nodal
 solver is written for small networks (at most 50 unknowns), DC only, with
 independent sources and resistors; it has no controlled sources, no reactive
@@ -104,6 +104,7 @@ How to reproduce (run from the repository root)
     python labs/foundations/dc_circuits.py divider --v-in 24 --r-top 2.4 --r-bottom 2.4 --r-load 4.8
     python labs/foundations/dc_circuits.py balance --r-load 4.8
     python labs/foundations/dc_circuits.py loading --loads 48 12 4.8 1.2
+    python labs/foundations/dc_circuits.py dropper --v-in 24 --v-out 12 --r-load 4.8
     python labs/foundations/dc_circuits.py source --v-open 24 --r-internal 0.2 --i-load 2.5
     python labs/foundations/dc_circuits.py network --example two-source
     python labs/foundations/dc_circuits.py network --branch V,in,0,24 --branch R,in,out,2.4 --branch R,out,0,2.4
@@ -147,7 +148,7 @@ COMMON_ASSUMPTIONS = [
 COMMON_LIMITATIONS = [
     "analytical/numerical teaching model, not validated hardware performance",
     "no resistor tolerance, temperature coefficient, power rating or self-heating",
-    "no source internal resistance, current limit or wiring resistance",
+    "sources are ideal except in real_source, which models one internal resistance; no current limit or wiring resistance",
     "no measurement error model",
 ]
 
@@ -986,6 +987,50 @@ def divider_against_load(v_in, r_top, r_bottom, loads=LOAD_STEPS):
     return rows
 
 
+def series_dropper(v_in, v_out, r_load):
+    """The best a resistive divider can do: one series resistor chosen so that the load sees v_out.
+
+    v_in: source voltage in V (> 0).  v_out: wanted load voltage in V, above
+    0 and below v_in.  r_load: load resistance in Ohm (> 0).
+
+    A divider that gives v_out with the load connected drops v_in - v_out in
+    its upper resistor, which carries at least the load current; a lower
+    resistor only adds current and loss.  Without the lower resistor the upper
+    one is (v_in - v_out) * r_load / v_out, and the efficiency is v_out / v_in,
+    which no resistive divider for this output exceeds.  The result is checked
+    against divider_power_balance() with a lower resistor a million times the
+    load, and a disagreement raises ValueError.
+    """
+    v_in = _real("v_in", v_in)
+    v_out = _real("v_out", v_out)
+    if not 0.0 < v_out < v_in:
+        raise ValueError(f"v_out must lie between 0 V and v_in = {v_in} V, got {v_out} V")
+    r_load = _resistance("r_load", r_load)
+    i_load = v_out / r_load
+    r_series = (v_in - v_out) / i_load
+    p_series = (v_in - v_out) * i_load
+    p_load = v_out * i_load
+    check = divider_power_balance(v_in, r_series, 1.0e6 * r_load, r_load)
+    if abs(check["output_voltage"]["value"] - v_out) > 1e-5 * v_in or abs(check["efficiency"]["value"] - v_out / v_in) > 1e-5:
+        raise ValueError("internal check failed: the series resistor does not give the wanted output in the divider calculation")
+    return {
+        "model": "series-resistor-chosen-for-a-wanted-load-voltage",
+        "validation_status": "analytical-example",
+        "lab_version": __version__,
+        "assumptions": list(COMMON_ASSUMPTIONS) + ["the load is a pure resistance; the divider has no lower resistor"],
+        "limitations": list(COMMON_LIMITATIONS) + ["the output is right for this one load only: any other load changes it"],
+        "input_voltage": _quantity(v_in, "V"),
+        "output_voltage": _quantity(v_out, "V"),
+        "load_resistance": _quantity(r_load, OHM),
+        "series_resistance": _quantity(r_series, OHM),
+        "load_current": _quantity(i_load, "A"),
+        "series_power": _quantity(p_series, "W"),
+        "load_power": _quantity(p_load, "W"),
+        "source_power": _quantity(p_series + p_load, "W"),
+        "efficiency": _quantity(p_load / (p_series + p_load), "1"),
+    }
+
+
 def real_source(v_open, r_internal, i_load):
     """A source with an internal resistance: an ideal source in series with a resistor.
 
@@ -1092,6 +1137,7 @@ def default_example():
         "power_balance_unloaded": divider_power_balance(COURSE_SOURCE_VOLTAGE, DIVIDER_RESISTANCE, DIVIDER_RESISTANCE),
         "power_balance": divider_power_balance(COURSE_SOURCE_VOLTAGE, DIVIDER_RESISTANCE, DIVIDER_RESISTANCE, COURSE_LOAD_RESISTANCE),
         "against_load": divider_against_load(COURSE_SOURCE_VOLTAGE, DIVIDER_RESISTANCE, DIVIDER_RESISTANCE),
+        "series_dropper": series_dropper(COURSE_SOURCE_VOLTAGE, COURSE_LOAD_VOLTAGE, COURSE_LOAD_RESISTANCE),
         "real_source": real_source(COURSE_SOURCE_VOLTAGE, SOURCE_INTERNAL_RESISTANCE,
                                    COURSE_LOAD_VOLTAGE / COURSE_LOAD_RESISTANCE),
     }
@@ -1229,6 +1275,11 @@ def build_parser():
     p_loading.add_argument("--loads", type=float, nargs="+", metavar="OHM", default=None,
                            help="load resistances in Ohm in descending order (default: no load, then 48 24 12 4.8 2.4 1.2)")
 
+    p_drop = sub.add_parser("dropper", help="the series resistor that gives a wanted load voltage, and its efficiency")
+    p_drop.add_argument("--v-in", type=float, default=COURSE_SOURCE_VOLTAGE, help="input voltage in V (default 24)")
+    p_drop.add_argument("--v-out", type=float, default=COURSE_LOAD_VOLTAGE, help="wanted load voltage in V (default 12)")
+    p_drop.add_argument("--r-load", type=float, default=COURSE_LOAD_RESISTANCE, help="load resistor in Ohm (default 4.8)")
+
     p_source = sub.add_parser("source", help="terminal voltage of a source with an internal resistance")
     p_source.add_argument("--v-open", type=float, default=COURSE_SOURCE_VOLTAGE, help="open-circuit voltage in V (default 24)")
     p_source.add_argument("--r-internal", type=float, default=SOURCE_INTERNAL_RESISTANCE, help="internal resistance in Ohm (default 0.2, an assumed value)")
@@ -1284,6 +1335,8 @@ def run(argv=None):
                 "limitations": list(COMMON_LIMITATIONS),
                 "against_load": rows,
             }
+        elif args.command == "dropper":
+            result = series_dropper(args.v_in, args.v_out, args.r_load)
         elif args.command == "source":
             result = real_source(args.v_open, args.r_internal, args.i_load)
         elif args.command == "network":

@@ -42,7 +42,7 @@ class CircuitAnalysisMethods(LessonChecks, unittest.TestCase):
             f(v(inputs["source_voltage"]), 0, "V"), f(v(inputs["top_resistor"]), 1, "Ω"), f(v(inputs["wire_resistance"]), 1, "Ω"),
             f(v(inputs["load_resistor"]), 1, "Ω"), f(v(inputs["second_source_voltage"]), 0, "V"), f(v(inputs["second_resistance"]), 1, "Ω"),
             f(v(node["by_substitution"]["ratio_of_a_to_b"]), 2), f(v(node["node_a_voltage"]), 0, "V"), f(v(node["node_b_voltage"]), 0, "V"),
-            f(v(mesh["first_mesh_current"]), 2, "A"), f(v(mesh["second_mesh_current"]), 2, "A"),
+            f(v(mesh["first_mesh_current"]), 2, "A"), f(v(mesh["second_mesh_current"]), 2, "A"), f(v(node["bottom_current"]), 2, "A"),
             f(v(th["open_circuit_voltage"]), 0, "V"), f(v(th["resistance"]), 1, "Ω"), f(v(th["short_circuit_current"]), 0, "A"),
             f(v(th["load_voltage"]), 1, "V"), f(v(th["sag"]), 1, "V"), f(v(th["load_current"]), 0, "A"), f(v(th["load_power"]), 1, "W"),
             f(v(th["heat_in_the_equivalent_resistance"]), 1, "W"), f(v(th["heat_in_the_real_divider"]), 1, "W"),
@@ -151,7 +151,8 @@ class CircuitAnalysisMethods(LessonChecks, unittest.TestCase):
             for string in (f"{trim(v(node['node_a_voltage']))} V", f"{trim(v(node['node_b_voltage']))} V", "1.2 Ω", "4.8 Ω"):
                 self.assertIn(string, nodes, tail)
             meshes = drawn("d2-meshes" + tail)
-            for string in (f"{trim(v(mesh['first_mesh_current']), 2)} A", f"{trim(v(mesh['second_mesh_current']), 2)} A"):
+            for string in (f"{trim(v(mesh['first_mesh_current']), 2)} A", f"{trim(v(mesh['second_mesh_current']), 2)} A",
+                           f"{trim(v(node['bottom_current']), 2)} A"):
                 self.assertIn(string, meshes, tail)
             norton = drawn("d2-norton" + tail)
             for string in (f"{trim(v(d['norton']['current']))} A", f"{trim(v(th['open_circuit_voltage']))} V"):
@@ -186,6 +187,17 @@ class CircuitAnalysisMethods(LessonChecks, unittest.TestCase):
             at_the_peak = v(row["load"]) == v(d["thevenin"]["resistance"])
             self.assertEqual("the most this source can give" in step["alt"]["en"], at_the_peak)
             self.assertEqual("最大功率" in step["alt"]["zh-CN"], at_the_peak)
+            # "Near" an end of the source's line is said of the two extreme steps only.
+            extreme = row is rows[0] or row is rows[-1]
+            self.assertEqual("near" in step["alt"]["en"], extreme)
+            self.assertEqual("接近" in step["alt"]["zh-CN"], extreme)
+        # No load line leaves the plot above the open-circuit voltage.
+        top = 12.0 / (12.0 * 1.1)
+        for step in data["steps"]:
+            content = (ROOT / figures.OUT / f"{step['frame']}.svg").read_text(encoding="utf-8")
+            line = re.search(r'<polyline points="([^"]+)" class="s2 thick"', content).group(1).split()
+            height = float(line[0].split(",")[1]) - float(line[-1].split(",")[1])
+            self.assertLessEqual(height / 170.0, top + 1e-3, step["frame"])
 
     def test_the_operating_point_of_a_frame_is_that_of_the_lab(self):
         # The dashed lines from the operating point to the axes stand where the lab puts the point.
@@ -243,7 +255,7 @@ class CircuitAnalysisMethods(LessonChecks, unittest.TestCase):
             for name in names:
                 self.assertIn(name, body)
             self.assertNotIn("steady-state-equivalent-circuit-and-efficiency", body)
-            for target in ("dc-circuit-fundamentals" + tail, "phasors-impedance-and-ac-power" + tail, INVERTER + tail,
+            for target in ("dc-circuit-fundamentals" + tail, INVERTER + tail,
                            "../mathematics/rates-areas-and-first-order-equations" + tail):
                 self.assertIn(f"]({target})", body)
                 self.assertTrue((ROOT / self.FOLDER / target).resolve().is_file(), target)
@@ -254,9 +266,19 @@ class CircuitAnalysisMethods(LessonChecks, unittest.TestCase):
 
     def test_maximum_power_is_not_presented_as_a_design_goal(self):
         en, zh = self.text(), self.text(language="zh-CN")
-        self.assertIn("a statement about the load alone", en)
+        self.assertIn("not how a source should be built", en)
         self.assertIn("far below the load", en)
-        self.assertIn("只是针对负载说的", zh)
+        self.assertIn("而不是电源应该怎样设计", zh)
+        self.assertIn("both clockwise", en)
+        self.assertIn("都取顺时针方向", zh)
+        self.assertIn("holds its current whatever the voltage across it", en)
+        self.assertIn("of the divider of Figure 1", en)
+        self.assertNotIn("环流", zh)
+        for name in ("d2-meshes.zh-CN.svg", "d2-meshes.zh-CN.narrow.svg"):
+            self.assertNotIn("环流", (ROOT / figures.OUT / name).read_text(encoding="utf-8"), name)
+            self.assertIn("网孔电流", (ROOT / figures.OUT / name).read_text(encoding="utf-8"), name)
+        # The second series resistor of the superposition circuit is not called R2, which is the divider's lower resistor.
+        self.assertIn("R4", (ROOT / figures.OUT / "d2-superposition.svg").read_text(encoding="utf-8").partition("</desc>")[0])
         self.assertIn("An equivalent holds at the terminals only", en)
         self.assertIn("等效电路只在端子上成立", zh)
 

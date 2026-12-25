@@ -657,6 +657,34 @@ class PowerBalanceTests(unittest.TestCase):
                 lab.divider_against_load(24.0, 2.4, 2.4, loads)
 
 
+class SeriesDropperTests(unittest.TestCase):
+    def test_course_values(self):
+        result = lab.series_dropper(24.0, 12.0, 4.8)
+        metadata_ok(self, result, "analytical-example")
+        self.assertAlmostEqual(result["series_resistance"]["value"], 4.8, places=12)
+        self.assertAlmostEqual(result["load_current"]["value"], 2.5, places=12)
+        self.assertAlmostEqual(result["series_power"]["value"], 30.0, places=10)
+        self.assertAlmostEqual(result["source_power"]["value"], 60.0, places=10)
+        self.assertAlmostEqual(result["efficiency"]["value"], 0.5, places=12)
+
+    def test_no_divider_for_the_same_output_does_better(self):
+        best = lab.series_dropper(24.0, 12.0, 4.8)["efficiency"]["value"]
+        for bottom in (0.5, 2.4, 4.8, 48.0, 4800.0):
+            lower = bottom * 4.8 / (bottom + 4.8)
+            top = lower  # equal upper and lower parts give 12 V of 24 V with the load connected
+            row = lab.divider_power_balance(24.0, top, bottom, 4.8)
+            self.assertAlmostEqual(row["output_voltage"]["value"], 12.0, places=9)
+            self.assertLess(row["efficiency"]["value"], best)
+            self.assertGreaterEqual(row["top_power"]["value"], row["load_power"]["value"] - 1e-9)
+        for v_out in (3.0, 12.0, 20.0):
+            self.assertAlmostEqual(lab.series_dropper(24.0, v_out, 10.0)["efficiency"]["value"], v_out / 24.0, places=12)
+
+    def test_invalid_inputs_raise(self):
+        for args in ((24.0, 24.0, 4.8), (24.0, 30.0, 4.8), (24.0, 0.0, 4.8), (24.0, 12.0, 0.0), (NAN, 12.0, 4.8), (24.0, 12.0, "4.8")):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                lab.series_dropper(*args)
+
+
 class RealSourceTests(unittest.TestCase):
     def test_course_source(self):
         result = lab.real_source(24.0, 0.2, 2.5)
@@ -775,6 +803,9 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(loading.returncode, 0, loading.stderr)
         self.assertEqual(len(json.loads(loading.stdout)["against_load"]), 2)
         self.assertEqual(len(json.loads(self.run_cli("loading").stdout)["against_load"]), 7)
+        dropper = self.run_cli("dropper")
+        self.assertEqual(dropper.returncode, 0, dropper.stderr)
+        self.assertAlmostEqual(json.loads(dropper.stdout)["efficiency"]["value"], 0.5, places=12)
         source = self.run_cli("source")
         self.assertEqual(source.returncode, 0, source.stderr)
         self.assertAlmostEqual(json.loads(source.stdout)["terminal_voltage"]["value"], 23.5, places=12)

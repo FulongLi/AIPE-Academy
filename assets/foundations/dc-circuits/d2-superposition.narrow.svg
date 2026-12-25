@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 424.67" width="290" height="279.89" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Two sources: the voltages they cause add up, 9.6 V + 4.8 V = 14.4 V; the powers do not</title>
-<desc id="figure-desc">A circuit with two sources. A DC source of 24 volts at the left feeds a marked node through a resistor R1 of 2.4 ohms; a DC source of 12 volts at the right feeds the same node through a resistor R2 of 2.4 ohms; a load resistor of 4.8 ohms goes from the node down to the lower wire, which joins the two sources. The node is at 14.4 volts.</desc>
+<desc id="figure-desc">A circuit with two sources. A DC source of 24 volts at the left feeds a marked node through a resistor R1 of 2.4 ohms; a DC source of 12 volts at the right feeds the same node through a resistor R4 of 2.4 ohms; a load resistor of 4.8 ohms goes from the node down to the lower wire, which joins the two sources. The node is at 14.4 volts.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">Two sources: the voltages they cause</text>
 <text x="6" y="51.28" class="t">add up, 9.6 V + 4.8 V = 14.4 V; the</text>
@@ -43,7 +43,7 @@
 <text x="130" y="53.33" class="secf" text-anchor="middle">2.4 Ω</text>
 <text x="236.5" y="114.83" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="236.5" y="135.69" class="secf" text-anchor="start">4.8 Ω</text>
-<text x="310" y="32.47" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="310" y="32.47" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">4</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="310" y="53.33" class="secf" text-anchor="middle">2.4 Ω</text>
 <text x="376" y="114.83" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="376" y="135.69" class="secf" text-anchor="end">12 V</text>

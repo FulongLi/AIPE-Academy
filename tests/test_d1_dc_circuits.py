@@ -48,6 +48,7 @@ class DcCircuitFundamentals(LessonChecks, unittest.TestCase):
             f(v(loaded["top_current"]), 0, "A"), f(v(loaded["bottom_current"]), 0, "A"), f(v(loaded["load_current"]), 0, "A"),
             f(v(loaded["top_power"]), 1, "W"), f(v(loaded["bottom_power"]), 1, "W"), f(v(loaded["load_power"]), 1, "W"),
             f(v(loaded["source_power"]), 0, "W"), f(100 * v(loaded["efficiency"]), 1, "%"),
+            f(100 * v(d["series_dropper"]["efficiency"]), 0, "%"),
             f(v(source["open_circuit_voltage"]), 0, "V"), f(v(source["internal_resistance"]), 1, "Ω"), f(v(source["load_current"]), 1, "A"),
             f(v(source["terminal_voltage"]), 1, "V"), f(v(source["short_circuit_current"]), 0, "A"),
         ]
@@ -90,6 +91,16 @@ class DcCircuitFundamentals(LessonChecks, unittest.TestCase):
         self.assertGreater(v(stiff["output_voltage"]), v(loaded["output_voltage"]))
         self.assertGreater(v(stiff["power_lost_in_divider"]), v(loaded["power_lost_in_divider"]))
         self.assertLess(v(stiff["efficiency"]), 0.5)
+        # A divider chosen to give 12 V with the load connected: at most 50 %, reached without the lower resistor.
+        dropper = d["series_dropper"]
+        self.assertAlmostEqual(v(dropper["output_voltage"]), 12.0)
+        self.assertAlmostEqual(v(dropper["efficiency"]), 0.5)
+        for bottom in (1.2, 2.4, 24.0):
+            upper = bottom * 4.8 / (bottom + 4.8)
+            chosen = lab.divider_power_balance(24.0, upper, bottom, 4.8)
+            self.assertAlmostEqual(v(chosen["output_voltage"]), 12.0)
+            self.assertLess(v(chosen["efficiency"]), 0.5)
+            self.assertGreater(v(chosen["top_current"]), v(chosen["load_current"]))
         # The real source: a straight line between the open-circuit voltage and the short-circuit current.
         self.assertAlmostEqual(v(source["terminal_voltage"]), 24.0 - v(source["internal_resistance"]) * v(source["load_current"]))
         self.assertAlmostEqual(v(source["short_circuit_current"]), 24.0 / v(source["internal_resistance"]))
@@ -167,7 +178,9 @@ class DcCircuitFundamentals(LessonChecks, unittest.TestCase):
         for row in rows:
             name = {"en": "no load", "zh-CN": "空载"} if row["load_resistance"] is None else dict.fromkeys(("en", "zh-CN"), f"{trim(v(row['load_resistance']))} Ω")
             names.append(name)
-            readouts = [f"{trim(v(row['output_voltage']))} V", f"{trim(v(row['load_current']))} A", f"{trim(100 * v(row['efficiency']))} %"]
+            readouts = [f"{trim(v(row['output_voltage']))} V", f"{v(row['load_current']):.2f} A", f"{trim(100 * v(row['efficiency']))} %"]
+            # The read-outs multiply to the stated power to within their rounding.
+            self.assertAlmostEqual(float(readouts[0][:-2]) * float(readouts[1][:-2]), v(row["load_power"]), delta=0.12)
             expected.append({"readouts": {"en": readouts, "zh-CN": readouts},
                              "drawn": readouts + [f"{trim(v(row['load_power']))} W", f"{trim(v(row['source_power']))} W"]})
         self.frames_show("d1-divider", [name["en"] for name in names], expected)
@@ -223,20 +236,37 @@ class DcCircuitFundamentals(LessonChecks, unittest.TestCase):
         self.assertEqual(module["lessons"], ["first-circuit-zh", SLUG, SLUG + "-zh", "circuit-analysis-methods", "circuit-analysis-methods-zh"])
 
     def test_the_switching_cell_is_linked_and_the_planned_lesson_is_not(self):
-        for language, tail, names in (("en", ".md", ("Quantities, units and engineering estimation (planned", "No AIPE tool is needed for this lesson.")),
-                                      ("zh-CN", ".zh-CN.md", ("量、单位与工程估算（计划中", "本课不需要任何 AIPE 工具。"))):
+        for language, tail, names in (("en", ".md", ("Previous: [Quantities, units and engineering estimation](", "No AIPE tool is needed for this lesson.")),
+                                      ("zh-CN", ".zh-CN.md", ("上一课：[物理量、单位与工程估算](", "本课不需要任何 AIPE 工具。"))):
             body = self.text(language=language)
             for name in names:
                 self.assertIn(name, body)
             self.assertEqual(body.count(CELL + tail), 2)
             self.assertTrue((ROOT / self.FOLDER / (CELL + tail)).resolve().is_file())
-            self.assertNotIn("quantities-units-and-estimation", body)
-            self.assertIn("circuit-analysis-methods" + tail, body)
+            for target in ("../mathematics/quantities-units-and-estimation" + tail, "circuit-analysis-methods" + tail,
+                           "capacitors-inductors-and-rc-rl-transients" + tail):
+                self.assertIn(f"]({target})", body)
+                self.assertTrue((ROOT / self.FOLDER / target).resolve().is_file(), target)
+            self.assertNotIn("rates-areas-and-first-order-equations", body)  # that lesson has no resistor circuit
             self.assertIn("assumed, describes no product" if language == "en" else "假设值，不对应任何产品", body)
+        # The lesson this one says takes up its load does so.
+        later = (ROOT / self.FOLDER / "capacitors-inductors-and-rc-rl-transients.md").read_text(encoding="utf-8")
+        self.assertIn("4.8 Ω", later)
 
     def test_the_sign_convention_is_said_once_and_the_exception_is_named(self):
         en, zh = self.text(), self.text(language="zh-CN")
-        self.assertIn("into the terminal marked plus", en)
+        self.assertIn("Unless it says otherwise, this course draws the arrow into the terminal marked plus", en)
+        self.assertIn("除非另有说明", zh)
+        self.assertIn("positive charge flows along it", en)
+        self.assertIn("正电荷顺着箭头流动", zh)
+        self.assertIn("is the power the source delivers", en)
+        self.assertIn("from minus to plus is a rise", en)
+        # The conventions are drawn as well as stated: polarity on every resistor of Figure 4, arrow and polarity in Figure 6.
+        for tail in (".svg", ".narrow.svg", ".zh-CN.svg", ".zh-CN.narrow.svg"):
+            self.assertEqual(drawn("d1-kirchhoff" + tail).count(">+<") + (ROOT / figures.OUT / ("d1-kirchhoff" + tail)).read_text(encoding="utf-8").count(">+</text>"), 3, tail)
+            self.assertIn("= 2.5 A", drawn("d1-source" + tail), tail)
+            self.assertIn("58.75 W", drawn("d1-source" + tail), tail)
+            self.assertIn("= 12 V", drawn("d1-loop" + tail), tail)
         self.assertIn("counted out of the plus terminal", en)
         self.assertIn("流入标正号的端子", zh)
         self.assertIn("从正端流出", zh)

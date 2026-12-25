@@ -12,7 +12,7 @@ Every circuit of this course, however large, obeys the few rules of this lesson.
 
 ## The key picture
 
-![A circuit with one loop: a source of 12 volts on the left, a resistor of 4.8 ohms on the right, an arrow for the current of 2.5 amperes along the upper wire, and a plus and a minus sign at the two ends of the resistor](../../../assets/foundations/dc-circuits/d1-loop.svg)
+![A circuit with one loop: a source of 12 volts on the left, a resistor of 4.8 ohms on the right, an arrow for the current of 2.5 amperes along the upper wire, and a plus sign, the voltage of 12 volts and a minus sign beside the resistor](../../../assets/foundations/dc-circuits/d1-loop.svg)
 
 *Figure 1. The load of the small converter: 12 V across 4.8 Ω.*
 
@@ -22,23 +22,23 @@ Every circuit of this course, however large, obeys the few rules of this lesson.
 
 *Figure 2. The same reference marks on the resistor and on the source of Figure 1.*
 
-A voltage $$v$$, in volts (V), is measured across an element, between its two terminals: the energy each unit of charge gives up on the way from one terminal to the other. A current $$i$$, in amperes (A), flows through an element: it is the charge that passes per second.
+A voltage $$v$$, in volts (V), is measured between the two terminals of an element: the energy, in joules, that each coulomb of charge gives up on the way from one terminal to the other. A current $$i$$, in amperes (A), flows through an element: one ampere is one coulomb per second.
 
-Neither has a sign until a reference direction is chosen. Mark one terminal with a plus sign: $$v$$ is positive when that terminal is the higher one. Draw an arrow: $$i$$ is positive when charge flows along it.
+Neither has a sign until a reference direction is chosen. Mark one terminal with a plus sign: $$v$$ is positive when charge gives up energy on the way from that terminal to the other. Draw an arrow: $$i$$ is positive when positive charge flows along it.
 
-This course draws the arrow into the terminal marked plus. That is the passive sign convention, and with it the power, in watts (W),
+Unless it says otherwise, this course draws the arrow into the terminal marked plus. That is the passive sign convention, and with it the power, in watts (W), joules per second,
 
 $$
 p = v\,i
 $$
 
-is positive when the element takes energy and negative when it delivers energy. The resistor of Figure 1 takes 30 W. The source, marked the same way, has a current of −2.5 A and a power of −30 W: it delivers what the resistor takes.
+is positive when the element takes energy and negative when it delivers energy. The resistor of Figure 1 takes 30 W; the source, marked the same way, has −2.5 A and −30 W: it delivers what the resistor takes.
 
 ## Ohm's law
 
 ![Two straight lines through the origin, voltage against current, a steeper one for 4.8 ohms and a flatter one for 2.4 ohms; a dot at 2.5 amperes and 12 volts, and the rectangle under it shaded as the power](../../../assets/foundations/dc-circuits/d1-ohm.svg)
 
-*Figure 3. Voltage against current for 4.8 Ω and for 2.4 Ω.*
+*Figure 3. Voltage against current for 4.8 Ω and for 2.4 Ω; the shaded area is the 30 W of the load.*
 
 A resistor ties its voltage to its current. With the passive sign convention,
 
@@ -46,7 +46,7 @@ $$
 v = R\,i
 $$
 
-where $$R$$ is the resistance in ohms (Ω). The load of the small converter has 4.8 Ω, so 12 V across it drive 2.5 A.
+where $$R$$ is the resistance in ohms (Ω). This is the law of the resistor alone; other elements follow other laws. The load of the small converter has 4.8 Ω, so 12 V across it drive 2.5 A.
 
 Put Ohm's law into $$p = v\,i$$:
 
@@ -54,19 +54,17 @@ $$
 p = R\,i^2 = \frac{v^2}{R}
 $$
 
-This is never negative: a resistor only takes, and what it takes becomes heat. The load takes 30 W, the shaded area of Figure 3.
+This is never negative: a resistor only takes, and what it takes becomes heat.
 
 ## Kirchhoff's two laws
 
-![A source of 24 volts feeds a resistor R1; behind it, at a marked node, a resistor R2 and a load resistor stand side by side. Arrows show 6 amperes arriving at the node and 4 amperes and 2 amperes leaving it](../../../assets/foundations/dc-circuits/d1-kirchhoff.svg)
+![A source of 24 volts feeds a resistor R1; behind it, at a marked node, a resistor R2 and a load resistor stand side by side. Arrows show 6 amperes arriving at the node and 4 amperes and 2 amperes leaving it, and every resistor has a plus sign where its current enters and a minus sign at its other end](../../../assets/foundations/dc-circuits/d1-kirchhoff.svg)
 
-*Figure 4. A source of 24 V, two resistors of 2.4 Ω and the load of 4.8 Ω.*
+*Figure 4. A source of 24 V, two resistors of 2.4 Ω and the load of 4.8 Ω, with the polarity of every voltage.*
 
-A point where wires meet is a node. Charge does not pile up there, so the currents that arrive equal those that leave: Kirchhoff's current law. In Figure 4, 6 A arrive through $$R_1$$, and 4 A and 2 A leave.
+An ideal wire has no voltage across it, so all the points it joins are one node. Charge does not pile up there, so the currents that arrive equal those that leave: Kirchhoff's current law. In Figure 4, 6 A arrive through $$R_1$$, and 4 A and 2 A leave.
 
-Round any closed loop, add the voltages, rises positive and drops negative. The sum is zero, because a charge that returns to its start has gained no energy: Kirchhoff's voltage law. Round the loop of the source, $$R_1$$ and $$R_2$$, the rise of 24 V equals the drops of 14.4 V and 9.6 V.
-
-Neither law is about resistors: they are the bookkeeping of charge at a node and of energy round a loop.
+Round any closed loop, add the voltages: from minus to plus is a rise, counted positive; from plus to minus a drop, counted negative. The sum is zero, because a charge that returns to its start has gained no energy: Kirchhoff's voltage law. Round the loop of the source, $$R_1$$ and $$R_2$$, the rise of 24 V equals the drops of 14.4 V and 9.6 V.
 
 ## Series, parallel and the divider
 
@@ -74,7 +72,7 @@ Neither law is about resistors: they are the bookkeeping of charge at a node and
 
 *Figure 5. The divider of Figure 4 with its load of 4.8 Ω: the output voltage, and where the power of the source goes; on the AIPE website the load can be changed.*
 
-Resistors in series carry the same current, and their resistances add. Resistors in parallel share the same voltage, and their conductances $$1/R$$ add:
+Resistors in series carry the same current, and their resistances add. Resistors in parallel share the same voltage, and their conductances $$1/R$$ add, for any number of them. For two resistors:
 
 $$
 R_\mathrm{series} = R_1 + R_2, \qquad R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
@@ -86,40 +84,40 @@ $$
 v_\mathrm{out} = V\,\frac{R_2}{R_1 + R_2}
 $$
 
-Two equal resistors of 2.4 Ω turn 24 V into 12 V, but only while nothing is connected. A load lies in parallel with $$R_2$$ and makes the lower part smaller: with 4.8 Ω the output sags to 9.6 V.
+Two equal resistors of 2.4 Ω turn 24 V into 12 V, but only while nothing is connected. A load lies in parallel with $$R_2$$ and makes the lower part smaller: with 4.8 Ω the output sags to 9.6 V. A heavier load, one that draws more current and so has fewer ohms, sags further.
 
-And the divider wastes: 120 W without any load. With the load, 144 W leave the source and 19.2 W arrive, an efficiency of 13.3 %.
+And the divider wastes: 120 W without any load, and with it 19.2 W arrive of 144 W, an efficiency of 13.3 %.
 
-Smaller resistors sag less but waste more. Whatever their values, the upper one drops the other 12 V at no less than the load current, so it loses at least as much as the load receives.
+Smaller resistors sag less but waste more. Even a divider chosen to give 12 V with the load connected drops the other 12 V in its upper resistor, at no less than the load current: its efficiency is at most 50 %.
 
 A resistive divider cannot make 12 V from 24 V efficiently; [a switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) can, and this course leads there.
 
 ## Real sources
 
-![Inside a dashed outline, an ideal source of 24 volts in series with a resistor of 0.2 ohms; two terminals lead to a block that stands for a load drawing 2.5 amperes; the voltage between the terminals is 23.5 volts](../../../assets/foundations/dc-circuits/d1-source.svg)
+![Inside a dashed outline, an ideal source of 24 volts in series with a resistor of 0.2 ohms; two terminals, the upper one marked plus, lead to a block that stands for a load; an arrow shows 2.5 amperes flowing out of the plus terminal to the load, and the voltage between the terminals is 23.5 volts](../../../assets/foundations/dc-circuits/d1-source.svg)
 
 *Figure 6. A source of 24 V with an internal resistance of 0.2 Ω (assumed, describes no product) that delivers 2.5 A.*
 
-The sources so far were ideal: they hold their voltage whatever the current. A real source sags under load, as the divider does, only far less, and is modelled as an ideal source $$V$$ in series with an internal resistance $$R_\mathrm{i}$$:
+A real source sags under load, as the divider does, only far less. It is modelled as an ideal source $$V$$, one that holds its voltage whatever the current, in series with an internal resistance $$R_\mathrm{i}$$:
 
 $$
 v = V - R_\mathrm{i}\,i
 $$
 
-Here $$i$$ is the current the load draws, counted out of the plus terminal, as is usual for a source. With 0.2 Ω, a load that draws 2.5 A sees 23.5 V.
+Here $$i$$ is the current the load draws, counted out of the plus terminal as Figure 6 draws it; counted so, $$v\,i$$ is the power the source delivers. With 0.2 Ω, a load that draws 2.5 A sees 23.5 V.
 
-Two points fix this line. With nothing connected, $$i = 0$$ and the terminals show the open-circuit voltage, 24 V. With the terminals joined by a wire, $$v = 0$$ and the short-circuit current $$V/R_\mathrm{i}$$ flows, 120 A.
+This is a straight line, fixed by two points. With nothing connected, $$i = 0$$ and the terminals show the open-circuit voltage, 24 V. With the terminals joined by a wire, $$v = 0$$ and the short-circuit current $$V/R_\mathrm{i}$$ flows, 120 A.
 
 ## Worked example
 
-The divider of Figure 4: 24 V, two resistors of 2.4 Ω, and the load of 4.8 Ω.
+The divider of Figure 4 with its load.
 
 1. Without load: the two resistors in series are 4.8 Ω, so 24 V drive 5 A. The output is 12 V, and the source delivers 120 W.
 2. With the load: $$R_2$$ and the load in parallel are 1.6 Ω.
 3. The output: $$v_\mathrm{out}$$ = 24 V × 1.6 Ω/(2.4 Ω + 1.6 Ω) = 9.6 V.
 4. The currents: (24 V − 9.6 V)/2.4 Ω = 6 A in $$R_1$$, 4 A in $$R_2$$ and 2 A in the load.
 5. The powers, each $$v\,i$$: 86.4 W in $$R_1$$, 38.4 W in $$R_2$$ and 19.2 W in the load.
-6. The balance: 86.4 W + 38.4 W + 19.2 W = 144 W, the 24 V × 6 A of the source. Efficiency: 19.2 W/144 W = 13.3 %.
+6. The balance: the three add up to 144 W, the 24 V × 6 A of the source. Efficiency: 19.2 W/144 W = 13.3 %.
 
 A calculation on ideal elements, not a measurement.
 
@@ -132,7 +130,7 @@ python labs/foundations/dc_circuits.py balance --r-top 0.24 --r-bottom 0.24 --r-
 python labs/foundations/dc_circuits.py source --i-load 10
 ```
 
-The script needs only Python; `power_balance` holds the worked example and `against_load` the steps of Figure 5. It also solves the divider from Kirchhoff's current law and stops if the results differ.
+The script needs only Python; `power_balance` holds the worked example.
 
 Predict first: with resistors of 0.24 Ω, how far does the output sag, and what does the divider cost?
 
@@ -156,7 +154,7 @@ Predict first: with resistors of 0.24 Ω, how far does the output sag, and what 
 
 ## Where AIPE uses this
 
-The 4.8 Ω load returns in [Rates, areas and first-order equations](../mathematics/rates-areas-and-first-order-equations.md), and [the switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) makes its 12 V from 24 V with switches, an inductor and a capacitor instead of resistors. No AIPE tool is needed for this lesson.
+The 4.8 Ω load returns in [Capacitors, inductors and RC/RL transients](capacitors-inductors-and-rc-rl-transients.md), and [the switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) makes its 12 V from 24 V without resistors. No AIPE tool is needed for this lesson.
 
 ## Sources
 
@@ -168,4 +166,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous in the course: Quantities, units and engineering estimation (planned, not yet written). Next: [Node, mesh and equivalent-circuit methods](circuit-analysis-methods.md).
+Previous: [Quantities, units and engineering estimation](../mathematics/quantities-units-and-estimation.md). Next: [Node, mesh and equivalent-circuit methods](circuit-analysis-methods.md).

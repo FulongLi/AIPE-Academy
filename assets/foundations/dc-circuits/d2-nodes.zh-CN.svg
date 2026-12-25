@@ -5,50 +5,50 @@
 <text x="6" y="11.92" class="t">两个电压未知的节点：每个节点一个方程，共两个方程</text>
 <text x="6" y="22.55" class="s secf">标出节点 A 和 B 的电路；下方导线是参考节点，电压为 0 V</text>
 <g transform="translate(0 -0.24)">
-<polyline points="65.03,79 65.03,66 117.03,66" class="ink"/>
-<polyline points="169.03,66 221.03,66 273.03,66" class="ink"/>
-<polyline points="221.03,66 221.03,79" class="ink"/>
-<polyline points="325.03,66 377.03,66 377.03,79" class="ink"/>
-<polyline points="377.03,131 377.03,144 65.03,144 65.03,131" class="ink"/>
-<polyline points="221.03,131 221.03,144" class="ink"/>
-<path d="M 65.03 118 L 65.03 131" class="ink"/>
-<path d="M 78.03 105 C 78.03 112.18 72.2 118 65.03 118 C 57.85 118 52.03 112.18 52.03 105 C 52.03 97.82 57.85 92 65.03 92 C 72.2 92 78.03 97.82 78.03 105 Z" class="ink"/>
-<path d="M 65.03 79 L 65.03 92" class="ink"/>
-<path d="M 61.13 99.15 L 68.93 99.15" class="ink"/>
-<path d="M 65.03 95.25 L 65.03 103.05" class="ink"/>
-<path d="M 61.13 110.85 L 68.93 110.85" class="ink"/>
-<path d="M 169.03 66 L 156.03 66" class="ink"/>
-<path d="M 130.03 66 L 117.03 66" class="ink"/>
-<path d="M 143.03 72.5 L 130.03 72.5 L 130.03 59.5 L 156.03 59.5 L 156.03 72.5 L 143.03 72.5" class="ink"/>
-<path d="M 221.03 131 L 221.03 118" class="ink"/>
-<path d="M 221.03 92 L 221.03 79" class="ink"/>
-<path d="M 214.53 105 L 214.53 92 L 227.53 92 L 227.53 118 L 214.53 118 L 214.53 105" class="ink"/>
+<polyline points="52.03,79 52.03,66 104.03,66" class="ink"/>
+<polyline points="156.03,66 208.03,66 273.03,66" class="ink"/>
+<polyline points="208.03,66 208.03,79" class="ink"/>
+<polyline points="325.03,66 390.03,66 390.03,79" class="ink"/>
+<polyline points="390.03,131 390.03,144 52.03,144 52.03,131" class="ink"/>
+<polyline points="208.03,131 208.03,144" class="ink"/>
+<path d="M 52.03 118 L 52.03 131" class="ink"/>
+<path d="M 65.03 105 C 65.03 112.18 59.2 118 52.03 118 C 44.85 118 39.03 112.18 39.03 105 C 39.03 97.82 44.85 92 52.03 92 C 59.2 92 65.03 97.82 65.03 105 Z" class="ink"/>
+<path d="M 52.03 79 L 52.03 92" class="ink"/>
+<path d="M 48.13 99.15 L 55.93 99.15" class="ink"/>
+<path d="M 52.03 95.25 L 52.03 103.05" class="ink"/>
+<path d="M 48.13 110.85 L 55.93 110.85" class="ink"/>
+<path d="M 156.03 66 L 143.03 66" class="ink"/>
+<path d="M 117.03 66 L 104.03 66" class="ink"/>
+<path d="M 130.03 72.5 L 117.03 72.5 L 117.03 59.5 L 143.03 59.5 L 143.03 72.5 L 130.03 72.5" class="ink"/>
+<path d="M 208.03 131 L 208.03 118" class="ink"/>
+<path d="M 208.03 92 L 208.03 79" class="ink"/>
+<path d="M 201.53 105 L 201.53 92 L 214.53 92 L 214.53 118 L 201.53 118 L 201.53 105" class="ink"/>
 <path d="M 325.03 66 L 312.03 66" class="ink"/>
 <path d="M 286.03 66 L 273.03 66" class="ink"/>
 <path d="M 299.03 72.5 L 286.03 72.5 L 286.03 59.5 L 312.03 59.5 L 312.03 72.5 L 299.03 72.5" class="ink"/>
-<path d="M 377.03 131 L 377.03 118" class="ink"/>
-<path d="M 377.03 92 L 377.03 79" class="ink"/>
-<path d="M 370.53 105 L 370.53 92 L 383.53 92 L 383.53 118 L 370.53 118 L 370.53 105" class="ink"/>
-<path d="M 136.53 150.5 L 149.53 150.5" class="ink"/>
-<path d="M 139.13 153.1 L 146.93 153.1" class="ink"/>
-<path d="M 141.73 155.7 L 144.33 155.7" class="ink"/>
-<path d="M 143.03 144 L 143.03 150.5" class="ink"/>
-<circle cx="221.03" cy="66" r="3.9" class="s2f" style="stroke:none"/>
-<circle cx="377.03" cy="66" r="3.9" class="s1f" style="stroke:none"/>
-<circle cx="221.03" cy="144" r="2.21" class="inkf" style="stroke:none"/>
-<circle cx="143.03" cy="144" r="2.21" class="inkf" style="stroke:none"/>
-<text x="44.23" y="103.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
-<text x="44.23" y="112.94" class="secf" text-anchor="end">24 V</text>
-<text x="143.03" y="39.78" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="143.03" y="49.71" class="secf" text-anchor="middle">2.4 Ω</text>
-<text x="235.33" y="103.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="235.33" y="112.94" class="secf" text-anchor="start">2.4 Ω</text>
+<path d="M 390.03 131 L 390.03 118" class="ink"/>
+<path d="M 390.03 92 L 390.03 79" class="ink"/>
+<path d="M 383.53 105 L 383.53 92 L 396.53 92 L 396.53 118 L 383.53 118 L 383.53 105" class="ink"/>
+<path d="M 123.53 150.5 L 136.53 150.5" class="ink"/>
+<path d="M 126.13 153.1 L 133.93 153.1" class="ink"/>
+<path d="M 128.73 155.7 L 131.33 155.7" class="ink"/>
+<path d="M 130.03 144 L 130.03 150.5" class="ink"/>
+<circle cx="208.03" cy="66" r="3.9" class="s2f" style="stroke:none"/>
+<circle cx="390.03" cy="66" r="3.9" class="s1f" style="stroke:none"/>
+<circle cx="208.03" cy="144" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="130.03" cy="144" r="2.21" class="inkf" style="stroke:none"/>
+<text x="31.23" y="103.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="31.23" y="112.94" class="secf" text-anchor="end">24 V</text>
+<text x="130.03" y="39.78" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="130.03" y="49.71" class="secf" text-anchor="middle">2.4 Ω</text>
+<text x="222.33" y="103.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="222.33" y="112.94" class="secf" text-anchor="start">2.4 Ω</text>
 <text x="299.03" y="39.78" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">3</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="299.03" y="49.71" class="secf" text-anchor="middle">1.2 Ω</text>
-<text x="391.33" y="103.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="391.33" y="112.94" class="secf" text-anchor="start">4.8 Ω</text>
-<text x="221.03" y="58.16" class="" text-anchor="middle">A</text>
-<text x="377.03" y="58.16" class="" text-anchor="middle">B</text>
+<text x="404.33" y="103.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="404.33" y="112.94" class="secf" text-anchor="start">4.8 Ω</text>
+<text x="208.03" y="58.16" class="" text-anchor="middle">A</text>
+<text x="390.03" y="58.16" class="" text-anchor="middle">B</text>
 </g>
 <g transform="translate(0 159.12)">
 <text x="6" y="13.57" class="s secf">解得：相对于参考节点，A 为 10 V，B 为 8 V。</text>
