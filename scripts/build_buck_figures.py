@@ -9,8 +9,8 @@ figure style and with the drawing kits:
     assets/migrated/buck/feedback-loop.svg         and its .narrow twin   (scripts/block_kit.py)
     assets/migrated/buck/buck-waveforms.narrow.svg                        (the wide file stays as it was migrated)
 
-    python scripts/build_buck_figures.py          # redraw
-    python scripts/build_buck_figures.py --check  # fail if a committed figure is stale
+    python scripts/build_buck_figures.py          # redraw, and write the hashes of the two redrawn files into the migration record
+    python scripts/build_buck_figures.py --check  # fail if a committed figure or the record is stale
 
 Standard library only. The waveforms are those of the tutorial's nominal example in ideal steady
 continuous conduction: 24 V to 12 V, 2.5 A, 150 uH, 100 kHz. Original drawings.
@@ -18,6 +18,8 @@ continuous conduction: 24 V to 12 V, 2.5 A, 150 uH, 100 kHz. Original drawings.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -140,12 +142,28 @@ def build() -> dict[str, str]:
     return outputs
 
 
+RECORD = "references/website-migration.json"
+
+
+def record(outputs: dict[str, str]) -> str:
+    """The migration record with the hashes of the two redrawn files as this script draws them now."""
+    data = json.loads((ROOT / RECORD).read_text(encoding="utf-8"))
+    for asset in data["entries"][0]["assets"]:
+        if asset["destination"] in outputs:
+            asset["sha256"] = hashlib.sha256(outputs[asset["destination"]].encode("utf-8")).hexdigest()
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="fail if a committed figure differs from the drawing code")
     args = parser.parse_args()
     outputs = build()
     stale = []
+    if args.check and (ROOT / RECORD).read_text(encoding="utf-8") != record(outputs):
+        stale.append(RECORD)
+    if not args.check:
+        (ROOT / RECORD).write_text(record(outputs), encoding="utf-8", newline="\n")
     for relative, text in outputs.items():
         target = ROOT / relative
         if args.check:

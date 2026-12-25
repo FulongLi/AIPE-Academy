@@ -50,6 +50,15 @@ SYMBOLS = {
                         pins={"p1": (-3.307, -H), "p2": (-3.307, H), "s1": (3.307, -H), "s2": (3.307, H)}),
     "ground": dict(sym="g9386", anchor=(37.175, 96.578), pins={"t": (0, 0)}),
     "ground_signal": dict(sym="g9380", anchor=(31.884, 96.578), pins={"t": (0, 0)}),
+    # Measured from the sheet with --inspect (reference point between the terminals, terminals on the sheet's grid).
+    "opamp_body": dict(sym="g7857", anchor=(261.9375, 134.281), pins={"top": (-2 * G, -G), "bottom": (-2 * G, G), "out": (2 * G, 0)}),
+    "fuse": dict(sym="symbol11904", anchor=(30.272, -51.2785), pins={"a": (0, -H), "b": (0, H)}),
+    "schottky": dict(sym="Schottky_Diode", anchor=(64.823, 85.9895), pins={"k": (0, -H), "a": (0, H)}),
+    "zener": dict(sym="Z-Diode", anchor=(52.917, 85.9895), pins={"k": (0, -H), "a": (0, H)}),
+    "thyristor": dict(sym="g10763", anchor=(93.927, 84.0105), pins={"k": (0, -H), "a": (0, H), "g": (G, -G)}),
+    "npn": dict(sym="g14738-9", anchor=(37.042, 53.5835), pins={"c": (0, -H), "e": (0, H), "b": (-2.5 * G, 0)}),
+    "ground_chassis": dict(sym="g9393", anchor=(42.467, 96.578), pins={"t": (0, 0)}),
+    "ground_earth": dict(sym="g9400", anchor=(47.759, 95.255), pins={"t": (0, 0)}),
 }
 
 NUMBER = re.compile(r"[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?")

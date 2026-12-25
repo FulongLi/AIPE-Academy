@@ -15,18 +15,18 @@
 <line x1="231.58" y1="64.35" x2="231.58" y2="84.08" class="ink"/>
 <polygon points="231.58,94.7 236.04,84.08 227.12,84.08" class="inkf" style="stroke:none"/>
 <rect x="165.11" y="94.7" width="132.96" height="63.27" rx="7.59" class="neutral f"/>
-<text x="231.58" y="120.49" class="" text-anchor="middle">controller</text>
-<text x="231.58" y="143.02" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
+<text x="231.58" y="120.41" class="" text-anchor="middle">controller</text>
+<text x="231.58" y="142.94" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
 <line x1="231.58" y1="157.97" x2="231.58" y2="177.69" class="ink"/>
 <polygon points="231.58,188.31 236.04,177.69 227.12,177.69" class="inkf" style="stroke:none"/>
 <rect x="165.11" y="188.31" width="132.96" height="63.27" rx="7.59" class="neutral f"/>
-<text x="231.58" y="214.1" class="" text-anchor="middle">PWM</text>
-<text x="231.58" y="236.63" class="s secf" text-anchor="middle">duty cycle</text>
+<text x="231.58" y="214.02" class="" text-anchor="middle">PWM</text>
+<text x="231.58" y="236.55" class="s secf" text-anchor="middle">duty cycle</text>
 <line x1="231.58" y1="251.58" x2="231.58" y2="271.3" class="ink"/>
 <polygon points="231.58,281.92 236.04,271.3 227.12,271.3" class="inkf" style="stroke:none"/>
 <rect x="165.11" y="281.92" width="132.96" height="63.27" rx="7.59" class="neutral f"/>
-<text x="231.58" y="307.72" class="" text-anchor="middle">power stage</text>
-<text x="231.58" y="330.25" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
+<text x="231.58" y="307.63" class="" text-anchor="middle">power stage</text>
+<text x="231.58" y="330.16" class="s secf" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">&#8203;</tspan>(s)</text>
 <line x1="231.58" y1="345.19" x2="231.58" y2="377.06" class="ink"/>
 <polygon points="231.58,387.68 236.04,377.06 227.12,377.06" class="inkf" style="stroke:none"/>
 <text x="242.2" y="375.78" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">o</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
@@ -35,8 +35,8 @@
 <line x1="46.19" y1="358.85" x2="46.19" y2="247.79" class="ink"/>
 <polygon points="46.19,237.17 41.73,247.79 50.66,247.79" class="inkf" style="stroke:none"/>
 <rect x="4" y="173.9" width="84.39" height="63.27" rx="7.59" class="neutral f"/>
-<text x="46.19" y="199.69" class="" text-anchor="middle">sensor</text>
-<text x="46.19" y="222.22" class="s secf" text-anchor="middle">H(s)</text>
+<text x="46.19" y="199.61" class="" text-anchor="middle">sensor</text>
+<text x="46.19" y="222.14" class="s secf" text-anchor="middle">H(s)</text>
 <line x1="46.19" y1="173.9" x2="46.19" y2="52.21" class="ink"/>
 <line x1="46.19" y1="52.21" x2="208.83" y2="52.21" class="ink"/>
 <polygon points="219.45,52.21 208.83,47.75 208.83,56.67" class="inkf" style="stroke:none"/>
