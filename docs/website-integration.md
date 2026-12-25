@@ -111,6 +111,8 @@ Ten lesson pages are new (five English, five `-zh`), all `draft`, the Chinese ed
 - under `/academy/foundations/`: `rates-areas-and-first-order-equations`, `capacitors-inductors-and-rc-rl-transients`, `periodic-waveforms-average-rms-and-harmonics` and `phasors-impedance-and-ac-power`. Their figures arrive as `assets/academy/foundations/storage-and-waveforms/*.svg`, a folder under a domain that had no figures before;
 - under `/academy/power-electronics/`: `switching-cells-and-steady-state-balance`, the first lesson of the power-electronics course. Its figures arrive as `assets/academy/power-electronics/switching-cell/*.svg`, and two of them are interactive (below).
 
+**Long inline code on a phone.** The header line of a lesson names its lab as inline code. A path without a hyphen, such as `labs/foundations/storage_transients.py`, offers the browser no place to break, and in a scratch build of the website (its revision read on 2026-12-24) the four foundation pages came out 18 to 47 px wider than a 390 px phone for that reason alone. The lesson pages need `overflow-wrap: anywhere` on inline code; with it the scratch build has no horizontal overflow on any of the ten pages. Code blocks scroll inside their own box and are not affected.
+
 The five lessons were `planned` entries of the map and are now lessons, so the map holds 48 planned entries. `next` changed on `dc-circuit-fundamentals`, and `prerequisites` on `the-ideal-switch-and-real-devices` and its `-zh` twin. Stage 01 and stage 02 of the seven-stage path list the new lessons.
 
 ## Interactive figures
