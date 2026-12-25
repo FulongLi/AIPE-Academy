@@ -136,6 +136,12 @@ Eight lesson pages are new under `/academy/power-electronics/` (four English, fo
 
 The four were `planned` entries of the map and are now lessons. `next` changed on `electro-thermal-iteration` and its `-zh` twin, which now lead to the first of them; the last of them leads to `dq-frame-and-current-loop`. Stage 04 of the seven-stage path lists the new lessons. Two prerequisites that the map names are left out of the records until the Foundations lessons they point to exist: `transfer-functions-and-bode-plots` and `feedback-loop-gain-and-stability-margins`.
 
+## What changes for the website with the later control lessons, simulation and board cooling
+
+Ten lesson pages are new under `/academy/power-electronics/` (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`: `input-filter-design-and-loop-interaction`, `cascaded-loops-limits-and-anti-windup` and `digital-control-sampling-and-delay` (module `pe.control`; figures `k3-`, `k4-`, `k5-` in `assets/academy/power-electronics/modelling-and-control/`), `switching-simulation-with-ngspice` (module `pe.simulation`; figures `s1-` in `assets/academy/power-electronics/simulation/`) and `pcb-cooling-of-surface-mount-devices` (module `pe.thermal`; figures `t6-` in `assets/academy/power-electronics/board-cooling/`). Interactive: `k3-impedances`, `k4-separation`, `k4-windup`, `k5-delay`, `s1-settling` and `t6-area`.
+
+The five were `planned` entries of the map and are now lessons. The control lessons now follow one another without a gap, from `averaging-and-the-buck-small-signal-model` to `dq-frame-and-current-loop`, and `next` on the lessons between them changed accordingly. The simulation lesson shows a netlist in a code block; it was run with ngspice 42 while the lesson was written, and the page should not suggest that the website runs it.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

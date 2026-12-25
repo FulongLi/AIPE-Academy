@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 431.45" width="290" height="284.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">恒功率：输入电压升高时输入电流下降，输入端口就像一个 −19.2 Ω 的电阻</title>
+<desc id="figure-desc">输入电流随输入电压变化的一幅图。恒功率曲线自左向右下降并弯曲，是一条双曲线。圆点标出工作点，过该点的直线是切线，同样向右下降。过同一点的虚线向右上升：同样大小的普通电阻会是这样。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">恒功率：输入电压升高时输入电流下降，输入端</text>
+<text x="6" y="51.28" class="t">口就像一个 −19.2 Ω 的电阻</text>
+<text x="6" y="75.48" class="s secf">恒定 30 W 时输入电流（A）随输入电压（V）的变化，以</text>
+<text x="6" y="99.68" class="s secf">及工作点处的切线</text>
+<g transform="translate(0 114.7)">
+<text x="6" y="16.69" class="s" text-anchor="start">工作点 24 V、1.25 A</text>
+<text x="6" y="40.06" class="s" text-anchor="start">切线：相当于 −19.2 Ω 的电阻</text>
+<line x1="58" y1="179.47" x2="420" y2="179.47" class="grid thin"/>
+<text x="48.9" y="185.31" class="s secf num" text-anchor="end">1.0</text>
+<line x1="58" y1="145.38" x2="420" y2="145.38" class="grid thin"/>
+<text x="48.9" y="151.22" class="s secf num" text-anchor="end">1.25</text>
+<line x1="58" y1="111.29" x2="420" y2="111.29" class="grid thin"/>
+<text x="48.9" y="117.13" class="s secf num" text-anchor="end">1.5</text>
+<line x1="58" y1="77.2" x2="420" y2="77.2" class="grid thin"/>
+<text x="48.9" y="83.04" class="s secf num" text-anchor="end">1.75</text>
+<text x="58" y="227.61" class="s secf num" text-anchor="middle">16</text>
+<text x="148.5" y="227.61" class="s secf num" text-anchor="middle">20</text>
+<text x="239" y="227.61" class="s secf num" text-anchor="middle">24</text>
+<text x="329.5" y="227.61" class="s secf num" text-anchor="middle">28</text>
+<text x="430.01" y="227.61" class="s secf num" text-anchor="end">32 V</text>
+<line x1="239" y1="56.74" x2="239" y2="206.74" class="grid thin"/>
+<polyline points="80.62,195.1 397.38,95.67" class="sec dash"/>
+<polyline points="58,60.15 63.66,64.09 69.31,67.9 74.97,71.6 80.62,75.19 86.28,78.68 91.94,82.07 97.59,85.36 103.25,88.56 108.91,91.68 114.56,94.71 120.22,97.65 125.88,100.52 131.53,103.32 137.19,106.05 142.84,108.7 148.5,111.29 154.16,113.82 159.81,116.28 165.47,118.68 171.12,121.03 176.78,123.32 182.44,125.56 188.09,127.75 193.75,129.89 199.41,131.97 205.06,134.02 210.72,136.02 216.38,137.97 222.03,139.88 227.69,141.75 233.34,143.59 239,145.38 244.66,147.14 250.31,148.86 255.97,150.55 261.62,152.2 267.28,153.82 272.94,155.41 278.59,156.97 284.25,158.49 289.91,159.99 295.56,161.46 301.22,162.9 306.88,164.32 312.53,165.71 318.19,167.08 323.84,168.42 329.5,169.73 335.16,171.02 340.81,172.3 346.47,173.54 352.12,174.77 357.78,175.98 363.44,177.16 369.09,178.33 374.75,179.47 380.41,180.6 386.06,181.71 391.72,182.8 397.38,183.87 403.03,184.93 408.69,185.97 414.34,186.99 420,187.99" class="s1 thick"/>
+<polyline points="80.62,95.67 397.38,195.1" class="s2 thick"/>
+<circle cx="239" cy="145.38" r="13.66" class="accent" style="stroke:none"/>
+<circle cx="239" cy="145.38" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="206.74" x2="420" y2="206.74" class="zero thin"/>
+</g>
+<g transform="translate(0 357.26)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">恒功率 30 W</text>
+<line x1="159.28" y1="27.2" x2="192.66" y2="27.2" class="s2 thick"/>
+<text x="201.77" y="32.54" class="s">工作点处的切线</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="sec dash thick"/>
+<text x="48.48" y="58.41" class="s">19.2 Ω 的电阻</text>
+</g>
+</svg>

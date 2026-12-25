@@ -202,7 +202,8 @@
         {
           "id": "pe.simulation",
           "lessons": [
-            "switching-simulation-with-ngspice"
+            "switching-simulation-with-ngspice",
+            "switching-simulation-with-ngspice-zh"
           ]
         },
         {
@@ -246,7 +247,8 @@
             "transient-thermal-design-zh",
             "electro-thermal-iteration",
             "electro-thermal-iteration-zh",
-            "pcb-cooling-of-surface-mount-devices"
+            "pcb-cooling-of-surface-mount-devices",
+            "pcb-cooling-of-surface-mount-devices-zh"
           ]
         },
         {
@@ -268,8 +270,11 @@
             "current-mode-control",
             "current-mode-control-zh",
             "input-filter-design-and-loop-interaction",
+            "input-filter-design-and-loop-interaction-zh",
             "cascaded-loops-limits-and-anti-windup",
+            "cascaded-loops-limits-and-anti-windup-zh",
             "digital-control-sampling-and-delay",
+            "digital-control-sampling-and-delay-zh",
             "dq-frame-and-current-loop",
             "dq-frame-and-current-loop-zh",
             "three-phase-dq-modelling",
@@ -688,17 +693,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "switching-simulation-with-ngspice",
-      "kind": "planned",
-      "title": "Switching simulation with ngspice",
-      "module": "pe.simulation",
-      "language": "en",
-      "learning_objective": "Run an open-loop converter netlist, check steady state and compare it with the analytical model.",
-      "prerequisites": [
-        "buck-open-lab"
-      ]
-    },
-    {
       "slug": "inductor-design-step-by-step",
       "kind": "planned",
       "title": "Inductor design step by step",
@@ -857,17 +851,6 @@
       "estimated_time": 15,
       "source_path": "_posts/2026-09-10-small-signal-modelling-boost-converter.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "digital-control-sampling-and-delay",
-      "kind": "planned",
-      "title": "Digital control: sampling, delay and discrete compensators",
-      "module": "pe.control",
-      "language": "en",
-      "learning_objective": "Account for sampling and computation delay in the loop and implement a discrete PI or 2P2Z compensator.",
-      "prerequisites": [
-        "current-mode-control"
-      ]
     },
     {
       "slug": "flyback-converter-from-zero-to-everything",
@@ -1616,17 +1599,6 @@
       ]
     },
     {
-      "slug": "cascaded-loops-limits-and-anti-windup",
-      "kind": "planned",
-      "title": "Cascaded loops, limits and anti-windup",
-      "module": "pe.control",
-      "language": "en",
-      "learning_objective": "Design an outer voltage loop around an inner current loop and handle limits and integrator wind-up.",
-      "prerequisites": [
-        "current-mode-control"
-      ]
-    },
-    {
       "slug": "probing-switching-waveforms",
       "kind": "planned",
       "title": "Probing switching waveforms",
@@ -1649,17 +1621,6 @@
       ]
     },
     {
-      "slug": "pcb-cooling-of-surface-mount-devices",
-      "kind": "planned",
-      "title": "Cooling surface-mount devices through the board",
-      "module": "pe.thermal",
-      "language": "en",
-      "learning_objective": "Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.",
-      "prerequisites": [
-        "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
       "slug": "steady-state-equivalent-circuit-and-efficiency",
       "kind": "planned",
       "title": "The steady-state equivalent circuit: conversion ratio with losses",
@@ -1668,18 +1629,6 @@
       "learning_objective": "Replace a converter in steady state by a DC equivalent circuit with an ideal conversion ratio and its loss elements, and read conversion ratio and efficiency off it.",
       "prerequisites": [
         "switching-cells-and-steady-state-balance"
-      ]
-    },
-    {
-      "slug": "input-filter-design-and-loop-interaction",
-      "kind": "planned",
-      "title": "Input filter design and its interaction with the control loop",
-      "module": "pe.control",
-      "language": "en",
-      "learning_objective": "Say why a regulated converter looks like a negative resistance at its input, and design and damp an input filter that leaves the loop gain unchanged.",
-      "prerequisites": [
-        "voltage-mode-control-and-compensator-design",
-        "conducted-emi-and-filter-design"
       ]
     }
   ]

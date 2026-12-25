@@ -66,6 +66,11 @@ jobs:
       - run: python labs/power-electronics/control_corners.py
       - run: python labs/power-electronics/control_voltage_mode.py
       - run: python labs/power-electronics/control_current_mode.py
+      - run: python labs/power-electronics/control_input_filter.py
+      - run: python labs/power-electronics/control_cascaded.py
+      - run: python labs/power-electronics/control_digital.py
+      - run: python labs/power-electronics/simulation_netlist.py
+      - run: python labs/power-electronics/thermal_board.py
       # The shared companion command used by the Codex skill and the Claude Code plugin.
       - run: python skills/aipe-academy/scripts/academy.py status --json
       - run: python skills/aipe-academy/scripts/academy.py onboarding --goal "power electronics" --json

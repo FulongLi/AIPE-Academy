@@ -3491,7 +3491,8 @@
       "Choose the largest heat-sink resistance that keeps the junction within its limit"
     ],
     "next": [
-      "transient-thermal-design"
+      "transient-thermal-design",
+      "pcb-cooling-of-surface-mount-devices"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3540,7 +3541,8 @@
       "选出能把结温保持在上限以内的最大散热器热阻"
     ],
     "next": [
-      "transient-thermal-design-zh"
+      "transient-thermal-design-zh",
+      "pcb-cooling-of-surface-mount-devices-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -4042,7 +4044,7 @@
       "voltage-mode-control-and-compensator-design"
     ],
     "next": [
-      "dq-frame-and-current-loop"
+      "input-filter-design-and-loop-interaction"
     ],
     "learning_objectives": [
       "Explain peak current-mode control and say when an error of the inductor current grows",
@@ -4086,7 +4088,7 @@
       "voltage-mode-control-and-compensator-design-zh"
     ],
     "next": [
-      "dq-frame-and-current-loop-zh"
+      "input-filter-design-and-loop-interaction-zh"
     ],
     "learning_objectives": [
       "说明峰值电流模式控制，并判断电感电流的误差何时会增大",
@@ -4101,6 +4103,436 @@
     ],
     "labs": [
       "labs/power-electronics/control_current_mode.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Input filter design and its interaction with the control loop",
+    "slug": "input-filter-design-and-loop-interaction",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "input-filter-design-and-loop-interaction",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.md",
+    "language": "en",
+    "prerequisites": [
+      "voltage-mode-control-and-compensator-design"
+    ],
+    "next": [
+      "cascaded-loops-limits-and-anti-windup"
+    ],
+    "learning_objectives": [
+      "Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does",
+      "Predict from three impedances what an input filter does to the loop gain",
+      "Damp the filter with a resistor and a capacitor, and check the result in time"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_input_filter.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "输入滤波器设计及其与控制环的相互作用",
+    "slug": "input-filter-design-and-loop-interaction-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "input-filter-design-and-loop-interaction",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "voltage-mode-control-and-compensator-design-zh"
+    ],
+    "next": [
+      "cascaded-loops-limits-and-anti-windup-zh"
+    ],
+    "learning_objectives": [
+      "说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率",
+      "根据三个阻抗预测输入滤波器对环路增益的影响",
+      "用一个电阻和一个电容给滤波器加阻尼，并在时域中检验结果"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_input_filter.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Digital control: sampling, delay and discrete compensators",
+    "slug": "digital-control-sampling-and-delay",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "digital-control-sampling-and-delay",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "translation_status": "original",
+    "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.md",
+    "language": "en",
+    "prerequisites": [
+      "current-mode-control"
+    ],
+    "next": [
+      "dq-frame-and-current-loop"
+    ],
+    "learning_objectives": [
+      "Count the delay from a sample to the switching edge it moves, and the phase it costs at the crossover frequency",
+      "Choose the sampling instant, knowing what a sample of a rippling voltage reads",
+      "Turn a compensator into a difference equation and design it with the delay counted"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011",
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/power-electronics/control_digital.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-electrical",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "数字控制：采样、延迟与离散补偿器",
+    "slug": "digital-control-sampling-and-delay-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "digital-control-sampling-and-delay",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "translation_status": "machine-translation",
+    "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "current-mode-control-zh"
+    ],
+    "next": [
+      "dq-frame-and-current-loop-zh"
+    ],
+    "learning_objectives": [
+      "数出从一次采样到它所移动的开关边沿之间的延迟，以及这个延迟在穿越频率处造成的相位损失",
+      "知道对带纹波的电压采样会读到什么，并据此选择采样时刻",
+      "把补偿器变成差分方程，并在计入延迟的前提下设计它"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011",
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/power-electronics/control_digital.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-electrical",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Switching simulation with ngspice",
+    "slug": "switching-simulation-with-ngspice",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.simulation",
+    "concept": "switching-simulation-with-ngspice",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.md",
+    "language": "en",
+    "prerequisites": [
+      "buck-open-lab"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Write an open-loop buck converter as a netlist for ngspice",
+      "Decide whether a transient run is in steady state and whether its time step is fine enough",
+      "Compare the simulated result with the analytical model and explain the difference"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/simulation_netlist.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "ngspice",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "用 ngspice 做开关仿真",
+    "slug": "switching-simulation-with-ngspice-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.simulation",
+    "concept": "switching-simulation-with-ngspice",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "buck-open-lab"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "把开环 Buck 变换器写成 ngspice 的网表",
+      "判断瞬态仿真是否已到稳态、时间步长是否够细",
+      "把仿真结果与解析模型对比，并解释差别"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/simulation_netlist.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "ngspice",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Cooling surface-mount devices through the board",
+    "slug": "pcb-cooling-of-surface-mount-devices",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "pcb-cooling-of-surface-mount-devices",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.md",
+    "language": "en",
+    "prerequisites": [
+      "thermal-networks-and-heatsink-selection"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Estimate the junction-to-ambient resistance of a device cooled by the copper of its board",
+      "Say what copper area and thermal vias gain, and where each stops paying",
+      "Decide from the loss whether a heat sink is needed"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/thermal_board.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "通过电路板为贴片器件散热",
+    "slug": "pcb-cooling-of-surface-mount-devices-zh",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "pcb-cooling-of-surface-mount-devices",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "thermal-networks-and-heatsink-selection-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "估算靠电路板铜箔散热的器件的结到环境热阻",
+      "说明铜面积和导热过孔各能带来什么，以及各自在哪里不再划算",
+      "根据损耗判断是否需要散热器"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/thermal_board.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Cascaded loops, limits and anti-windup",
+    "slug": "cascaded-loops-limits-and-anti-windup",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "cascaded-loops-limits-and-anti-windup",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md",
+    "language": "en",
+    "prerequisites": [
+      "current-mode-control"
+    ],
+    "next": [
+      "digital-control-sampling-and-delay"
+    ],
+    "learning_objectives": [
+      "Design a PI current loop and a PI voltage loop around it, and say what separating their crossovers buys and costs",
+      "Limit the inductor current through its reference and predict what an overload then does",
+      "Explain integrator wind-up and compare clamping with back-calculation"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/control_cascaded.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "级联环路、限幅与抗积分饱和",
+    "slug": "cascaded-loops-limits-and-anti-windup-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "cascaded-loops-limits-and-anti-windup",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "current-mode-control-zh"
+    ],
+    "next": [
+      "digital-control-sampling-and-delay-zh"
+    ],
+    "learning_objectives": [
+      "设计 PI 电流环和套在它外面的 PI 电压环，并说出两者穿越频率拉开距离的好处和代价",
+      "通过电流给定限制电感电流，并预测过载时会发生什么",
+      "解释积分饱和，并比较停止积分（遇限削弱积分）与反计算"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/control_cascaded.py"
     ],
     "estimated_time": 50,
     "tools": [

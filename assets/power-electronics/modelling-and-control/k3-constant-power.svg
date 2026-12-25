@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 263.15" width="720" height="430.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Constant power: when the input voltage rises the input current falls, as if the input were −19.2 Ω</title>
+<desc id="figure-desc">One plot of input current against input voltage. The curve of constant power falls from left to right and bends: a hyperbola. A dot marks the operating point, and a straight line through it is the tangent, which also falls to the right. A dashed line through the same point rises to the right: what a resistor of the same size would do.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Constant power: when the input voltage rises the input current falls, as if the</text>
+<text x="6" y="23.83" class="t">input were −19.2 Ω</text>
+<text x="6" y="34.47" class="s secf">Input current in A against input voltage in V for a constant 30 W, with the tangent at the operating</text>
+<text x="6" y="45.1" class="s secf">point</text>
+<g transform="translate(0 51.7)">
+<text x="6" y="7.33" class="s" text-anchor="start">operating point 24 V, 1.25 A</text>
+<text x="6" y="17.6" class="s" text-anchor="start">tangent: one ampere less per 19.2 V more, a resistance of −19.2 Ω</text>
+<line x1="40" y1="147.66" x2="420" y2="147.66" class="grid thin"/>
+<text x="36.33" y="150.23" class="s secf num" text-anchor="end">1.0</text>
+<line x1="40" y1="113.57" x2="420" y2="113.57" class="grid thin"/>
+<text x="36.33" y="116.14" class="s secf num" text-anchor="end">1.25</text>
+<line x1="40" y1="79.48" x2="420" y2="79.48" class="grid thin"/>
+<text x="36.33" y="82.05" class="s secf num" text-anchor="end">1.5</text>
+<line x1="40" y1="45.39" x2="420" y2="45.39" class="grid thin"/>
+<text x="36.33" y="47.95" class="s secf num" text-anchor="end">1.75 A</text>
+<text x="40" y="184.1" class="s secf num" text-anchor="middle">16</text>
+<text x="135" y="184.1" class="s secf num" text-anchor="middle">20</text>
+<text x="230" y="184.1" class="s secf num" text-anchor="middle">24</text>
+<text x="325" y="184.1" class="s secf num" text-anchor="middle">28</text>
+<text x="420" y="184.1" class="s secf num" text-anchor="middle">32 V</text>
+<line x1="230" y1="24.93" x2="230" y2="174.93" class="grid thin"/>
+<polyline points="63.75,163.29 396.25,63.85" class="sec dash"/>
+<polyline points="40,28.34 45.94,32.28 51.88,36.09 57.81,39.79 63.75,43.38 69.69,46.87 75.62,50.26 81.56,53.55 87.5,56.75 93.44,59.86 99.38,62.89 105.31,65.84 111.25,68.71 117.19,71.51 123.12,74.23 129.06,76.89 135,79.48 140.94,82 146.88,84.47 152.81,86.87 158.75,89.22 164.69,91.51 170.62,93.75 176.56,95.94 182.5,98.07 188.44,100.16 194.38,102.21 200.31,104.2 206.25,106.16 212.19,108.07 218.12,109.94 224.06,111.78 230,113.57 235.94,115.33 241.88,117.05 247.81,118.73 253.75,120.39 259.69,122.01 265.62,123.6 271.56,125.15 277.5,126.68 283.44,128.18 289.38,129.65 295.31,131.09 301.25,132.51 307.19,133.9 313.12,135.26 319.06,136.6 325,137.92 330.94,139.21 336.88,140.48 342.81,141.73 348.75,142.96 354.69,144.16 360.62,145.35 366.56,146.51 372.5,147.66 378.44,148.79 384.38,149.9 390.31,150.99 396.25,152.06 402.19,153.12 408.12,154.15 414.06,155.18 420,156.18" class="s1 thick"/>
+<polyline points="63.75,63.85 396.25,163.29" class="s2 thick"/>
+<circle cx="230" cy="113.57" r="5.5" class="accent" style="stroke:none"/>
+<circle cx="230" cy="113.57" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="40" y1="174.93" x2="420" y2="174.93" class="zero thin"/>
+</g>
+<g transform="translate(0 242.25)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">constant power, 30 W</text>
+<line x1="119.24" y1="11.95" x2="132.69" y2="11.95" class="s2 thick"/>
+<text x="136.36" y="14.3" class="s">tangent at the operating point</text>
+<line x1="273.56" y1="11.95" x2="287" y2="11.95" class="sec dash thick"/>
+<text x="290.67" y="14.3" class="s">a resistor of 19.2 Ω</text>
+</g>
+</svg>

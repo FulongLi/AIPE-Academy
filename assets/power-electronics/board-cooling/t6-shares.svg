@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 142.82" width="720" height="233.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Most of the temperature rise lies between the board's surface and the air</title>
+<desc id="figure-desc">Three horizontal bars of the temperature rise along the heat path of the small switch: a short bar from junction to pad, a longer one for the spreading in the board, and by far the longest from the board's surface to the air.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Most of the temperature rise lies between the board's surface and the air</text>
+<text x="6" y="22.55" class="s secf">Model result: temperature rise in K across each part of the path at 0.60 W, copper 8 cm² per face</text>
+<g transform="translate(0 29.15)">
+<text x="6" y="8.8" class="s" text-anchor="start">junction to pad: 2.0 K/W</text>
+<rect x="6" y="12.1" width="9.45" height="11" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="19.12" y="20.17" class="s num" text-anchor="start">1.2 K</text>
+<text x="6" y="38.87" class="s" text-anchor="start">spreading in the board: 9.0 K/W</text>
+<rect x="6" y="42.17" width="42.45" height="11" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="52.12" y="50.23" class="s num" text-anchor="start">5.4 K</text>
+<text x="6" y="68.93" class="s" text-anchor="start">board surface to air: 63.5 K/W</text>
+<rect x="6" y="72.23" width="300" height="11" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="309.67" y="80.3" class="s num" text-anchor="start">38.1 K</text>
+</g>
+<g transform="translate(0 116.05)">
+<text x="6" y="10.63" class="s secf">Together 44.7 K above the ambient of 40 °C: the junction is at 84.7 °C. A calculation with assumed</text>
+<text x="6" y="21.27" class="s secf">values, not a measurement.</text>
+</g>
+</svg>

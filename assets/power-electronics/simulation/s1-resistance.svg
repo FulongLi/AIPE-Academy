@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232.81" width="720" height="380.97" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The simulation lies below the ideal output by the drop across the closed switch, as the balance predicts</title>
+<desc id="figure-desc">A line that falls from 12 V at no resistance to 11.755 V at 100 milliohms, with 5 simulated points on it. The point at the 20 milliohms of the netlist is marked: 11.950 V, which is 49.8 mV below the dashed line of the ideal switches.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The simulation lies below the ideal output by the drop across the closed switch, as</text>
+<text x="6" y="23.83" class="t">the balance predicts</text>
+<text x="6" y="34.47" class="s secf">Mean output voltage in steady state, in V, against the on-resistance of the switches, in mΩ: balance</text>
+<text x="6" y="45.1" class="s secf">with the resistance as a line, the lab's solver as points</text>
+<g transform="translate(0 51.7)">
+<line x1="40" y1="144.6" x2="420" y2="144.6" class="grid thin"/>
+<text x="36.33" y="147.17" class="s secf num" text-anchor="end">11.7</text>
+<line x1="40" y1="105.17" x2="420" y2="105.17" class="grid thin"/>
+<text x="36.33" y="107.74" class="s secf num" text-anchor="end">11.8</text>
+<line x1="40" y1="65.74" x2="420" y2="65.74" class="grid thin"/>
+<text x="36.33" y="68.31" class="s secf num" text-anchor="end">11.9</text>
+<line x1="40" y1="26.31" x2="420" y2="26.31" class="grid thin"/>
+<text x="36.33" y="28.88" class="s secf num" text-anchor="end">12 V</text>
+<line x1="40" y1="26.31" x2="420" y2="26.31" class="sec dash"/>
+<text x="417.56" y="34.38" class="s secf" text-anchor="end">ideal switches</text>
+<polyline points="40,26.31 49.5,28.9 59,31.48 68.5,34.06 78,36.64 87.5,39.22 97,41.79 106.5,44.36 116,46.92 125.5,49.49 135,52.05 144.5,54.61 154,57.16 163.5,59.71 173,62.26 182.5,64.81 192,67.36 201.5,69.9 211,72.44 220.5,74.97 230,77.5 239.5,80.03 249,82.56 258.5,85.09 268,87.61 277.5,90.13 287,92.65 296.5,95.16 306,97.67 315.5,100.18 325,102.69 334.5,105.19 344,107.69 353.5,110.19 363,112.68 372.5,115.18 382,117.67 391.5,120.15 401,122.64 410.5,125.12 420,127.6" class="s1 thick"/>
+<circle cx="112.38" cy="45.95" r="6.72" class="accent" style="stroke:none"/>
+<circle cx="40" cy="26.31" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="76.19" cy="36.15" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="112.38" cy="45.95" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="220.95" cy="75.09" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="401.9" cy="122.87" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="44.89" y="105.17" class="s" text-anchor="start">at 20 mΩ: 11.950 V,</text>
+<text x="44.89" y="115.8" class="s" text-anchor="start">49.8 mV below 12 V</text>
+<line x1="40" y1="144.6" x2="420" y2="144.6" class="zero thin"/>
+<text x="40" y="153.77" class="s secf num" text-anchor="middle">0</text>
+<text x="76.19" y="153.77" class="s secf num" text-anchor="middle">10</text>
+<text x="112.38" y="153.77" class="s secf num" text-anchor="middle">20</text>
+<text x="220.95" y="153.77" class="s secf num" text-anchor="middle">50</text>
+<text x="401.9" y="153.77" class="s secf num" text-anchor="middle">100 mΩ</text>
+</g>
+<g transform="translate(0 211.91)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">balance with the switch resistance</text>
+<circle cx="180.04" cy="11.95" r="2.44" class="s2f" style="stroke:none"/>
+<text x="187" y="14.3" class="s">simulated</text>
+<line x1="237.96" y1="11.95" x2="251.41" y2="11.95" class="sec dash thick"/>
+<text x="255.08" y="14.3" class="s">ideal switches</text>
+</g>
+</svg>

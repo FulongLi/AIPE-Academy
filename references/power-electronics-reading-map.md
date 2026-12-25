@@ -56,10 +56,10 @@ The table holds the areas above against the [curriculum map](../generated/curric
 | Averaged modelling and AC equivalent circuits | `pe.modelling` | `averaging-and-the-buck-small-signal-model` (written), `small-signal-modelling-boost-converter` (article) |
 | Converter transfer functions | `f.signals`, `pe.modelling` | `transfer-functions-and-bode-plots` (written), `averaging-and-the-buck-small-signal-model` (written) |
 | Design-oriented analysis | `pe.modelling` | `design-oriented-analysis-of-transfer-functions` (written) |
-| Controller design | `f.signals`, `pe.control` | `feedback-loop-gain-and-stability-margins` (written), `voltage-mode-control-and-compensator-design` (written), `cascaded-loops-limits-and-anti-windup` (planned) |
-| Input filter design | `pe.control` | `input-filter-design-and-loop-interaction` (planned) |
+| Controller design | `f.signals`, `pe.control` | `feedback-loop-gain-and-stability-margins` (written), `voltage-mode-control-and-compensator-design` (written), `cascaded-loops-limits-and-anti-windup` (written) |
+| Input filter design | `pe.control` | `input-filter-design-and-loop-interaction` (written) |
 | Current-programmed control | `pe.control` | `current-mode-control` (written) |
-| Digital control | `pe.control` | `digital-control-sampling-and-delay` (planned), `dq-frame-and-current-loop` (written) |
+| Digital control | `pe.control` | `digital-control-sampling-and-delay` (written), `dq-frame-and-current-loop` (written) |
 | Magnetics and magnetic component design | `f.magnetism`, `pe.magnetics`, `pe.isolated` | `magnetic-circuits-and-inductance` (written), `inductor-design-step-by-step` (planned), `core-loss-and-winding-loss` (planned), `transformer-design-for-converters` (planned) |
 | Rectifiers and harmonics | `f.ac`, `pe.rectifiers` | `periodic-waveforms-average-rms-and-harmonics` (written), `diode-rectifiers-single-and-three-phase` (planned), `power-factor-correction-boost-rectifier` (planned) |
 | Resonant conversion and soft switching | `pe.resonant` | `soft-switching-zvs-and-zcs` (planned), `llc-resonant-converter` (article) |

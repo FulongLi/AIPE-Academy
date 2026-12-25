@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "k5-delay",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "delay",
+    "kind": "range",
+    "label": {
+      "en": "Delay in switching periods",
+      "zh-CN": "延迟（开关周期数）"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "k5-delay.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0.0 periods",
+        "zh-CN": "0.0 个周期"
+      },
+      "alt": {
+        "en": "Phase of the loop with a delay of 0.0 switching periods, 0 microseconds. At the crossover the delay takes 0.0 degrees, the phase margin is 66.2 degrees and the loop is stable.",
+        "zh-CN": "延迟为 0.0 个开关周期（0 μs）时环路的相位。在穿越频率处延迟使相位损失 0.0°，相位裕度为 66.2°，环路稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase lost at the crossover",
+            "zh-CN": "穿越频率处损失的相位"
+          },
+          "value": {
+            "en": "0.0°",
+            "zh-CN": "0.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "66.2°",
+            "zh-CN": "66.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k5-delay.f02",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 periods",
+        "zh-CN": "0.5 个周期"
+      },
+      "alt": {
+        "en": "Phase of the loop with a delay of 0.5 switching periods, 5 microseconds. At the crossover the delay takes 18.0 degrees, the phase margin is 48.2 degrees and the loop is stable.",
+        "zh-CN": "延迟为 0.5 个开关周期（5 μs）时环路的相位。在穿越频率处延迟使相位损失 18.0°，相位裕度为 48.2°，环路稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase lost at the crossover",
+            "zh-CN": "穿越频率处损失的相位"
+          },
+          "value": {
+            "en": "18.0°",
+            "zh-CN": "18.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "48.2°",
+            "zh-CN": "48.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k5-delay.f03",
+      "number": 1.0,
+      "value": {
+        "en": "1.0 periods",
+        "zh-CN": "1.0 个周期"
+      },
+      "alt": {
+        "en": "Phase of the loop with a delay of 1.0 switching periods, 10 microseconds. At the crossover the delay takes 36.0 degrees, the phase margin is 30.2 degrees and the loop is stable.",
+        "zh-CN": "延迟为 1.0 个开关周期（10 μs）时环路的相位。在穿越频率处延迟使相位损失 36.0°，相位裕度为 30.2°，环路稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase lost at the crossover",
+            "zh-CN": "穿越频率处损失的相位"
+          },
+          "value": {
+            "en": "36.0°",
+            "zh-CN": "36.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "30.2°",
+            "zh-CN": "30.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k5-delay",
+      "number": 1.5,
+      "value": {
+        "en": "1.5 periods",
+        "zh-CN": "1.5 个周期"
+      },
+      "alt": {
+        "en": "Phase of the loop with a delay of 1.5 switching periods, 15 microseconds. At the crossover the delay takes 54.0 degrees, the phase margin is 12.2 degrees and the loop is stable.",
+        "zh-CN": "延迟为 1.5 个开关周期（15 μs）时环路的相位。在穿越频率处延迟使相位损失 54.0°，相位裕度为 12.2°，环路稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase lost at the crossover",
+            "zh-CN": "穿越频率处损失的相位"
+          },
+          "value": {
+            "en": "54.0°",
+            "zh-CN": "54.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "12.2°",
+            "zh-CN": "12.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k5-delay.f05",
+      "number": 2.0,
+      "value": {
+        "en": "2.0 periods",
+        "zh-CN": "2.0 个周期"
+      },
+      "alt": {
+        "en": "Phase of the loop with a delay of 2.0 switching periods, 20 microseconds. At the crossover the delay takes 72.0 degrees, the phase margin is minus 5.8 degrees and the loop is unstable.",
+        "zh-CN": "延迟为 2.0 个开关周期（20 μs）时环路的相位。在穿越频率处延迟使相位损失 72.0°，相位裕度为 −5.8°，环路不稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase lost at the crossover",
+            "zh-CN": "穿越频率处损失的相位"
+          },
+          "value": {
+            "en": "72.0°",
+            "zh-CN": "72.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "−5.8°",
+            "zh-CN": "−5.8°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "unstable",
+            "zh-CN": "不稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k5-delay.f06",
+      "number": 2.5,
+      "value": {
+        "en": "2.5 periods",
+        "zh-CN": "2.5 个周期"
+      },
+      "alt": {
+        "en": "Phase of the loop with a delay of 2.5 switching periods, 25 microseconds. At the crossover the delay takes 90.0 degrees, the phase margin is minus 23.8 degrees and the loop is unstable.",
+        "zh-CN": "延迟为 2.5 个开关周期（25 μs）时环路的相位。在穿越频率处延迟使相位损失 90.0°，相位裕度为 −23.8°，环路不稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase lost at the crossover",
+            "zh-CN": "穿越频率处损失的相位"
+          },
+          "value": {
+            "en": "90.0°",
+            "zh-CN": "90.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "−23.8°",
+            "zh-CN": "−23.8°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "unstable",
+            "zh-CN": "不稳定"
+          }
+        }
+      ]
+    }
+  ]
+}

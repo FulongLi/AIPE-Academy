@@ -376,8 +376,12 @@
             "inverter-device-and-dc-link-currents-zh": "draft",
             "loss-breakdown-and-efficiency-curves": "draft",
             "loss-breakdown-and-efficiency-curves-zh": "draft",
+            "pcb-cooling-of-surface-mount-devices": "draft",
+            "pcb-cooling-of-surface-mount-devices-zh": "draft",
             "sine-triangle-pwm": "draft",
             "sine-triangle-pwm-zh": "draft",
+            "switching-simulation-with-ngspice": "draft",
+            "switching-simulation-with-ngspice-zh": "draft",
             "thermal-networks-and-heatsink-selection": "draft",
             "thermal-networks-and-heatsink-selection-zh": "draft",
             "third-harmonic-injection-and-svm": "draft",
@@ -398,6 +402,8 @@
             "high-side-driving-and-isolation-zh",
             "dead-time-miller-turn-on-and-protection",
             "dead-time-miller-turn-on-and-protection-zh",
+            "switching-simulation-with-ngspice",
+            "switching-simulation-with-ngspice-zh",
             "two-level-inverter-switching-states",
             "two-level-inverter-switching-states-zh",
             "sine-triangle-pwm",
@@ -415,7 +421,9 @@
             "transient-thermal-design",
             "transient-thermal-design-zh",
             "electro-thermal-iteration",
-            "electro-thermal-iteration-zh"
+            "electro-thermal-iteration-zh",
+            "pcb-cooling-of-surface-mount-devices",
+            "pcb-cooling-of-surface-mount-devices-zh"
           ],
           "modules": [
             "pe.buck",
@@ -440,13 +448,19 @@
           "lesson_status": {
             "averaging-and-the-buck-small-signal-model": "draft",
             "averaging-and-the-buck-small-signal-model-zh": "draft",
+            "cascaded-loops-limits-and-anti-windup": "draft",
+            "cascaded-loops-limits-and-anti-windup-zh": "draft",
             "current-mode-control": "draft",
             "current-mode-control-zh": "draft",
             "design-oriented-analysis-of-transfer-functions": "draft",
             "design-oriented-analysis-of-transfer-functions-zh": "draft",
+            "digital-control-sampling-and-delay": "draft",
+            "digital-control-sampling-and-delay-zh": "draft",
             "dq-frame-and-current-loop": "draft",
             "dq-frame-and-current-loop-zh": "draft",
             "dynamics-and-control": "outline",
+            "input-filter-design-and-loop-interaction": "draft",
+            "input-filter-design-and-loop-interaction-zh": "draft",
             "voltage-mode-control-and-compensator-design": "draft",
             "voltage-mode-control-and-compensator-design-zh": "draft"
           },
@@ -460,6 +474,12 @@
             "voltage-mode-control-and-compensator-design-zh",
             "current-mode-control",
             "current-mode-control-zh",
+            "input-filter-design-and-loop-interaction",
+            "input-filter-design-and-loop-interaction-zh",
+            "cascaded-loops-limits-and-anti-windup",
+            "cascaded-loops-limits-and-anti-windup-zh",
+            "digital-control-sampling-and-delay",
+            "digital-control-sampling-and-delay-zh",
             "dq-frame-and-current-loop",
             "dq-frame-and-current-loop-zh"
           ],
@@ -891,7 +911,7 @@
       }
     }
   ],
-  "lesson_count": 102,
+  "lesson_count": 112,
   "modules": [
     {
       "academic_references": [],
@@ -1888,6 +1908,8 @@
       "lessons": [
         "electro-thermal-iteration",
         "electro-thermal-iteration-zh",
+        "pcb-cooling-of-surface-mount-devices",
+        "pcb-cooling-of-surface-mount-devices-zh",
         "practical-design",
         "reading-a-power-device-datasheet",
         "reading-a-power-device-datasheet-zh",
@@ -1987,11 +2009,17 @@
       },
       "lessons": [
         "buck-converter",
+        "cascaded-loops-limits-and-anti-windup",
+        "cascaded-loops-limits-and-anti-windup-zh",
         "current-mode-control",
         "current-mode-control-zh",
+        "digital-control-sampling-and-delay",
+        "digital-control-sampling-and-delay-zh",
         "dq-frame-and-current-loop",
         "dq-frame-and-current-loop-zh",
         "dynamics-and-control",
+        "input-filter-design-and-loop-interaction",
+        "input-filter-design-and-loop-interaction-zh",
         "voltage-mode-control-and-compensator-design",
         "voltage-mode-control-and-compensator-design-zh"
       ],
@@ -2027,7 +2055,9 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "dynamics-and-control"
+        "dynamics-and-control",
+        "switching-simulation-with-ngspice",
+        "switching-simulation-with-ngspice-zh"
       ],
       "related": [
         "pe.modelling"
@@ -2036,7 +2066,7 @@
         "pe.topologies",
         "f.computation"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Switching and averaged simulation with open tools, and checking a simulation result against hand analysis.",
         "zh": "使用开源工具进行开关模型与平均模型仿真，并用手算结果核对仿真。"
