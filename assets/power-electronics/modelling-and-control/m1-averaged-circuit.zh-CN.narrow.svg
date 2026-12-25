@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300.64" width="290" height="198.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在一个周期内取平均，两只开关就是一个大小为占空比乘输入电压的电源</title>
+<desc id="figure-desc">一个电路。左边原来是两只开关的位置上，是一个大小为占空比乘输入电压的电压源。电感从它沿上方通向输出节点。从输出节点向下，电容与其串联电阻串联，旁边是负载电阻，都接到公共回线。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">在一个周期内取平均，两只开关就是一个大小为</text>
+<text x="6" y="51.28" class="t">占空比乘输入电压的电源</text>
+<text x="6" y="75.48" class="s secf">Buck 变换器的平均电路：电路里不再有开关</text>
+<g transform="translate(0 87.43)">
+<rect x="33.68" y="97.5" width="39" height="45" rx="6.07" class="accent f"/>
+<polyline points="53.18,90 53.18,45 113.18,45" class="ink"/>
+<polyline points="173.18,45 263.18,45 353.18,45 353.18,90" class="ink"/>
+<polyline points="263.18,105 263.18,135" class="ink"/>
+<polyline points="53.18,150 53.18,195 353.18,195 353.18,150" class="ink"/>
+<path d="M 53.18 90 L 53.18 105" class="ink"/>
+<path d="M 53.18 135 L 53.18 150" class="ink"/>
+<path d="M 53.18 105 L 68.18 120 L 53.18 135 L 38.18 120 Z" class="ink"/>
+<path d="M 49.43 114 L 56.93 114" class="ink"/>
+<path d="M 53.18 110.25 L 53.18 117.75" class="ink"/>
+<path d="M 49.43 126 L 56.93 126" class="ink"/>
+<path d="M 155.18 45 C 155.18 43.41 155.81 41.88 156.94 40.75 C 158.06 39.63 159.59 39 161.18 39 C 162.77 39 164.3 39.63 165.43 40.75 C 166.55 41.88 167.18 43.41 167.18 45" class="ink"/>
+<path d="M 143.18 45 C 143.18 41.69 145.87 39 149.18 39 C 152.5 39 155.18 41.69 155.18 45" class="ink"/>
+<path d="M 131.18 45 C 131.18 41.69 133.87 39 137.18 39 C 140.5 39 143.18 41.69 143.18 45" class="ink"/>
+<path d="M 119.18 45 C 119.18 41.69 121.87 39 125.18 39 C 126.77 39 128.3 39.63 129.43 40.75 C 130.55 41.88 131.18 43.41 131.18 45" class="ink"/>
+<path d="M 173.18 45 L 167.18 45" class="ink"/>
+<path d="M 113.18 45 L 119.18 45" class="ink"/>
+<path d="M 263.18 105 L 263.18 90" class="ink"/>
+<path d="M 263.18 60 L 263.18 45" class="ink"/>
+<path d="M 255.68 75 L 255.68 60 L 270.68 60 L 270.68 90 L 255.68 90 L 255.68 75" class="ink"/>
+<path d="M 263.18 135 L 263.18 160.5" class="ink"/>
+<path d="M 263.18 169.5 L 263.18 195" class="ink"/>
+<path d="M 248.18 160.5 L 278.18 160.5" class="ink"/>
+<path d="M 248.18 169.5 L 278.18 169.5" class="ink"/>
+<path d="M 353.18 150 L 353.18 135" class="ink"/>
+<path d="M 353.18 105 L 353.18 90" class="ink"/>
+<path d="M 345.68 120 L 345.68 105 L 360.68 105 L 360.68 135 L 345.68 135 L 345.68 120" class="ink"/>
+<circle cx="263.18" cy="45" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="263.18" cy="195" r="2.55" class="inkf" style="stroke:none"/>
+<text x="77.18" y="126.26" class="" text-anchor="start"><tspan font-style="italic">d</tspan>·<tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">in</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="143.18" y="25.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="279.68" y="81.26" class="" text-anchor="start"><tspan font-style="italic">r</tspan><tspan dy="0.28em" font-size="76%">C</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="287.18" y="171.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<text x="369.68" y="126.26" class="" text-anchor="start"><tspan font-style="italic">R</tspan></text>
+<text x="359.93" y="51.26" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 291.54)">
+
+</g>
+</svg>

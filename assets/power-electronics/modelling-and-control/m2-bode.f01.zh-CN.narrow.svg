@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 480.7" width="290" height="316.83" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">三段直线概括整条曲线：平坦的增益、谐振处的转折、零点处的转折</title>
+<desc id="figure-desc">幅值随频率变化的曲线，频率轴为对数刻度，从 100 赫兹到 100 千赫。精确曲线在低频平坦，在电感与电容的谐振处升到峰值，随后陡降，在电容串联电阻形成的零点以上下降的斜率减半。三段直线跟随这条曲线：一段平坦、一段陡、一段较缓，它们在标出的两个转折频率处相接。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">三段直线概括整条曲线：平坦的增益、谐振处的</text>
+<text x="6" y="51.28" class="t">转折、零点处的转折</text>
+<text x="6" y="75.48" class="s secf">控制到输出传递函数的幅值，单位 dB（0 dB = 每单位占</text>
+<text x="6" y="99.68" class="s secf">空比 1 V）；24 V、150 μH、4.8 Ω、0.05 Ω</text>
+<g transform="translate(0 114.7)">
+<text x="6" y="16.69" class="s" text-anchor="start">电容 47 μF：谐振 1.89 kHz</text>
+<text x="6" y="39.22" class="s" text-anchor="start">Q 2.51，零点 67.7 kHz</text>
+<line x1="58" y1="232.85" x2="432" y2="232.85" class="grid thin"/>
+<text x="48.9" y="238.69" class="s secf num" text-anchor="end">−40</text>
+<line x1="58" y1="190.63" x2="432" y2="190.63" class="grid thin"/>
+<text x="48.9" y="196.47" class="s secf num" text-anchor="end">−20</text>
+<line x1="58" y1="148.41" x2="432" y2="148.41" class="grid thin"/>
+<text x="48.9" y="154.25" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="106.18" x2="432" y2="106.18" class="grid thin"/>
+<text x="48.9" y="112.03" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="63.96" x2="432" y2="63.96" class="grid thin"/>
+<text x="48.9" y="69.8" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="148.41" x2="432" y2="148.41" class="zero thin"/>
+<line x1="58" y1="53.41" x2="58" y2="243.41" class="grid thin"/>
+<line x1="182.67" y1="53.41" x2="182.67" y2="243.41" class="grid thin"/>
+<line x1="307.33" y1="53.41" x2="307.33" y2="243.41" class="grid thin"/>
+<line x1="432" y1="53.41" x2="432" y2="243.41" class="grid thin"/>
+<text x="58" y="264.27" class="s secf num" text-anchor="middle">100 Hz</text>
+<text x="182.67" y="264.27" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="307.33" y="264.27" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="438" y="264.27" class="s secf num" text-anchor="end">100 kHz</text>
+<polyline points="58,90.13 217.01,90.13 410.9,221.47 432,228.61" class="s2 thick"/>
+<polyline points="58,90.08 60.08,90.08 62.16,90.08 64.23,90.07 66.31,90.07 68.39,90.06 70.47,90.06 72.54,90.05 74.62,90.04 76.7,90.04 78.78,90.03 80.86,90.02 82.93,90.01 85.01,90 87.09,89.99 89.17,89.98 91.24,89.97 93.32,89.96 95.4,89.94 97.48,89.93 99.56,89.91 101.63,89.89 103.71,89.87 105.79,89.85 107.87,89.83 109.94,89.81 112.02,89.78 114.1,89.75 116.18,89.72 118.26,89.69 120.33,89.65 122.41,89.61 124.49,89.57 126.57,89.53 128.64,89.48 130.72,89.42 132.8,89.37 134.88,89.3 136.96,89.24 139.03,89.16 141.11,89.08 143.19,89 145.27,88.91 147.34,88.8 149.42,88.7 151.5,88.58 153.58,88.45 155.66,88.31 157.73,88.16 159.81,87.99 161.89,87.81 163.97,87.62 166.04,87.41 168.12,87.17 170.2,86.92 172.28,86.65 174.36,86.35 176.43,86.02 178.51,85.66 180.59,85.26 182.67,84.83 184.74,84.36 186.82,83.84 188.9,83.27 190.98,82.65 193.06,81.96 195.13,81.21 197.21,80.38 199.29,79.48 201.37,78.51 203.44,77.47 205.52,76.38 207.6,75.29 209.68,74.26 211.76,73.42 213.83,72.92 215.91,72.96 217.99,73.64 220.07,74.98 222.14,76.85 224.22,79.09 226.3,81.51 228.38,84.01 230.46,86.51 232.53,88.96 234.61,91.34 236.69,93.65 238.77,95.89 240.84,98.05 242.92,100.15 245,102.18 247.08,104.16 249.16,106.09 251.23,107.97 253.31,109.8 255.39,111.61 257.47,113.37 259.54,115.11 261.62,116.81 263.7,118.49 265.78,120.15 267.86,121.79 269.93,123.41 272.01,125.01 274.09,126.59 276.17,128.16 278.24,129.71 280.32,131.25 282.4,132.78 284.48,134.3 286.56,135.82 288.63,137.32 290.71,138.81 292.79,140.29 294.87,141.77 296.94,143.24 299.02,144.71 301.1,146.16 303.18,147.62 305.26,149.06 307.33,150.51 309.41,151.94 311.49,153.38 313.57,154.81 315.64,156.23 317.72,157.65 319.8,159.06 321.88,160.48 323.96,161.88 326.03,163.29 328.11,164.69 330.19,166.08 332.27,167.47 334.34,168.86 336.42,170.24 338.5,171.62 340.58,173 342.66,174.37 344.73,175.73 346.81,177.09 348.89,178.45 350.97,179.8 353.04,181.14 355.12,182.48 357.2,183.81 359.28,185.14 361.36,186.46 363.43,187.77 365.51,189.08 367.59,190.38 369.67,191.67 371.74,192.95 373.82,194.22 375.9,195.49 377.98,196.74 380.06,197.99 382.13,199.22 384.21,200.45 386.29,201.66 388.37,202.86 390.44,204.05 392.52,205.23 394.6,206.4 396.68,207.55 398.76,208.69 400.83,209.82 402.91,210.93 404.99,212.04 407.07,213.13 409.14,214.2 411.22,215.26 413.3,216.31 415.38,217.34 417.46,218.36 419.53,219.37 421.61,220.36 423.69,221.35 425.77,222.31 427.84,223.27 429.92,224.21 432,225.14" class="s1 thick"/>
+<line x1="217.01" y1="90.13" x2="217.01" y2="243.41" class="sec dot"/>
+<circle cx="217.01" cy="90.13" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="224.6" y="235.82" class="s" text-anchor="start"><tspan font-style="italic">f</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="410.9" y1="221.47" x2="410.9" y2="243.41" class="sec dot"/>
+<circle cx="410.9" cy="221.47" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="403.31" y="235.82" class="s" text-anchor="end"><tspan font-style="italic">f</tspan><tspan dy="0.28em" font-size="76%">z</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="64.07" y="109.32" class="s" text-anchor="start">27.6 dB</text>
+</g>
+<g transform="translate(0 388.15)">
+<line x1="6" y1="45.56" x2="39.38" y2="45.56" class="s1 thick"/>
+<text x="48.48" y="50.9" class="s">精确曲线</text>
+<line x1="6" y1="71.43" x2="39.38" y2="71.43" class="s2 thick"/>
+<text x="48.48" y="76.77" class="s">直线：平坦、每十倍频程 −40 dB 和 −20 dB</text>
+</g>
+</svg>

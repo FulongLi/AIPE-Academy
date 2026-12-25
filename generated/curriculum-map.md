@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
-| Power Electronics | 22 | 2 | 45 | 5 | 29 | 33 |
+| Power Electronics | 22 | 2 | 53 | 5 | 29 | 29 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 81 | 8 | 34 | 37 |
+| **All** | 71 | 5 | 89 | 8 | 34 | 33 |
 
 ## 1. Foundations
 
@@ -393,37 +393,36 @@ Requires: `pe.losses`.
 
 Requires: `pe.topologies`, `f.signals`.
 
-**0 of 2 lessons written** · 1 website articles · 2 planned
+**2 of 2 lessons written** · 1 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Dynamics, transfer functions and control (`/academy/power-electronics/dynamics-and-control/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `converters` |
+| Averaging and the small-signal model of the buck converter (`/academy/power-electronics/averaging-and-the-buck-small-signal-model/`, en) | lesson | draft | Replace the switches of a buck converter by their average over one period and linearise the result around an operating point | `buck-converter-fundamentals`, `transfer-functions-and-bode-plots` |
+| 平均法与 Buck 变换器的小信号模型 (`/academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/`, zh-CN) | lesson | draft | 把 Buck 变换器的开关换成它们在一个周期内的平均值，并在工作点附近把结果线性化 | `buck-converter-fundamentals`, `transfer-functions-and-bode-plots-zh` |
+| Design-oriented analysis of transfer functions (`/academy/power-electronics/design-oriented-analysis-of-transfer-functions/`, en) | lesson | draft | Write a converter transfer function in factored form: a gain, zeros and poles | `averaging-and-the-buck-small-signal-model` |
+| 面向设计的传递函数分析 (`/academy/power-electronics/design-oriented-analysis-of-transfer-functions-zh/`, zh-CN) | lesson | draft | 把变换器的传递函数写成因式形式：增益、零点和极点 | `averaging-and-the-buck-small-signal-model-zh` |
 | [Small-Signal Modelling from First Principles: A Boost Converter Walkthrough](https://aipel.co.uk/resources/blog/small-signal-modelling-boost-converter/) | article | external | Derive a boost converter's averaged equations, operating point, transfer functions and right-half-plane zero from first principles. | `boost-converter-from-zero-to-everything` |
-
-<details><summary>Planned, not written: 2</summary>
-
-- Averaging and the small-signal model of the buck converter: Derive the control-to-output transfer function of a buck converter and validate it against a switched simulation.
-- Design-oriented analysis of transfer functions: Write a converter transfer function in factored form, sketch its Bode plot by asymptotes and say which component sets each corner frequency and each damping.
-
-</details>
 
 ### 2.15 Feedback and digital control (`pe.control`)
 
 Requires: `pe.modelling`.
 
-**1 of 6 lessons written** · 2 website articles · 5 planned
+**3 of 6 lessons written** · 2 website articles · 3 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| Voltage-mode control and compensator design (`/academy/power-electronics/voltage-mode-control-and-compensator-design/`, en) | lesson | draft | Read from the converter's phase at the wanted crossover frequency how much phase a compensator must add | `averaging-and-the-buck-small-signal-model`, `feedback-loop-gain-and-stability-margins` |
+| 电压模式控制与补偿器设计 (`/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/`, zh-CN) | lesson | draft | 根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位 | `averaging-and-the-buck-small-signal-model-zh`, `feedback-loop-gain-and-stability-margins-zh` |
+| Current-mode control (`/academy/power-electronics/current-mode-control/`, en) | lesson | draft | Explain peak current-mode control and say when an error of the inductor current grows | `voltage-mode-control-and-compensator-design` |
+| 电流模式控制 (`/academy/power-electronics/current-mode-control-zh/`, zh-CN) | lesson | draft | 说明峰值电流模式控制，并判断电感电流的误差何时会增大 | `voltage-mode-control-and-compensator-design-zh` |
 | The dq frame and the current loop (`/academy/power-electronics/dq-frame-and-current-loop/`, en) | lesson | draft | Transform three-phase quantities to dq and back, and compute power from them | `inverter-device-and-dc-link-currents` |
 | dq 坐标系与电流环 (`/academy/power-electronics/dq-frame-and-current-loop-zh/`, zh-CN) | lesson | draft | 把三相量变换到 dq 坐标系再变回来，并用 dq 量计算功率 | `inverter-device-and-dc-link-currents-zh` |
 | [Three-Phase dq Modelling: Coordinates, Power and Synchronisation](https://aipel.co.uk/resources/blog/three-phase-dq-modelling/) | article | external | Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL. | `dq-frame-and-current-loop` |
 | [The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control](https://aipel.co.uk/resources/blog/sst-dc-ac-output-stage/) | article | external | Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops. | `three-phase-dq-modelling` |
 
-<details><summary>Planned, not written: 5</summary>
+<details><summary>Planned, not written: 3</summary>
 
-- Voltage-mode control and compensator design: Design a type-2 or type-3 compensator for a wanted crossover frequency and phase margin.
-- Current-mode control: Explain peak and average current-mode control, slope compensation and the plant the voltage loop then sees.
 - Input filter design and its interaction with the control loop: Say why a regulated converter looks like a negative resistance at its input, and design and damp an input filter that leaves the loop gain unchanged.
 - Cascaded loops, limits and anti-windup: Design an outer voltage loop around an inner current loop and handle limits and integrator wind-up.
 - Digital control: sampling, delay and discrete compensators: Account for sampling and computation delay in the loop and implement a discrete PI or 2P2Z compensator.

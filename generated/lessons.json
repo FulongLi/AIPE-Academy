@@ -1,6 +1,102 @@
 {
   "lessons": [
     {
+      "academic_references": [],
+      "concept": "averaging-and-the-buck-small-signal-model",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_averaging.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Replace the switches of a buck converter by their average over one period and linearise the result around an operating point",
+        "Derive the control-to-output transfer function and name its low-frequency gain, its resonance, its Q and its zero",
+        "Check the model against the switched circuit and say what the average leaves out"
+      ],
+      "level": "undergraduate",
+      "module": "pe.modelling",
+      "next": [
+        "design-oriented-analysis-of-transfer-functions"
+      ],
+      "prerequisites": [
+        "buck-converter-fundamentals",
+        "transfer-functions-and-bode-plots"
+      ],
+      "references": [],
+      "sha256": "183849d95939aab45dc713bbbd196ccee6a0d6c3e114e12a7d7d46a4325638ff",
+      "slug": "averaging-and-the-buck-small-signal-model",
+      "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Averaging and the small-signal model of the buck converter",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "averaging-and-the-buck-small-signal-model",
+        "zh-CN": "averaging-and-the-buck-small-signal-model-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/averaging-and-the-buck-small-signal-model/"
+    },
+    {
+      "academic_references": [],
+      "concept": "averaging-and-the-buck-small-signal-model",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_averaging.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把 Buck 变换器的开关换成它们在一个周期内的平均值，并在工作点附近把结果线性化",
+        "推导控制到输出的传递函数，说出它的低频增益、谐振频率、Q 值和零点",
+        "用开关电路核对模型，并说出平均值略去了什么"
+      ],
+      "level": "undergraduate",
+      "module": "pe.modelling",
+      "next": [
+        "design-oriented-analysis-of-transfer-functions-zh"
+      ],
+      "prerequisites": [
+        "buck-converter-fundamentals",
+        "transfer-functions-and-bode-plots-zh"
+      ],
+      "references": [],
+      "sha256": "f6c273a2145e96e0f331a90ee67f68986b9874cbda6f0b6ccd4065d150d7467d",
+      "slug": "averaging-and-the-buck-small-signal-model-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "平均法与 Buck 变换器的小信号模型",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "averaging-and-the-buck-small-signal-model",
+        "zh-CN": "averaging-and-the-buck-small-signal-model-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/"
+    },
+    {
       "academic_references": [
         "mit-6-622-2023",
         "mit-6-334-2007"
@@ -904,6 +1000,108 @@
     },
     {
       "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "current-mode-control",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_current_mode.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain peak current-mode control and say when an error of the inductor current grows",
+        "Size the compensating ramp that makes such an error die out",
+        "Describe the plant the voltage loop then sees and what average current-mode control changes"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "dq-frame-and-current-loop"
+      ],
+      "prerequisites": [
+        "voltage-mode-control-and-compensator-design"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "00ceb0ff0b3188f0c30a6d9d578ce9086987a9fc0bc6d3343b1e5cfde0f561b2",
+      "slug": "current-mode-control",
+      "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Current-mode control",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "current-mode-control",
+        "zh-CN": "current-mode-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/current-mode-control/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "current-mode-control",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_current_mode.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说明峰值电流模式控制，并判断电感电流的误差何时会增大",
+        "确定让这种误差消失所需的补偿斜坡",
+        "描述此时电压环看到的被控对象，并说出平均电流模式控制改变了什么"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "dq-frame-and-current-loop-zh"
+      ],
+      "prerequisites": [
+        "voltage-mode-control-and-compensator-design-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "5dd0c8802b0616619885b6587bf65e29e52925083f1469ed2d5ac6240fe21c54",
+      "slug": "current-mode-control-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电流模式控制",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "current-mode-control",
+        "zh-CN": "current-mode-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/current-mode-control-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-002-2007"
       ],
       "concept": "dc-circuit-fundamentals",
@@ -1122,6 +1320,108 @@
     },
     {
       "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "design-oriented-analysis-of-transfer-functions",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_corners.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write a converter transfer function in factored form: a gain, zeros and poles",
+        "Sketch its Bode magnitude with straight lines and say how far the lines are from the exact curve",
+        "Say which components set each corner frequency and each damping"
+      ],
+      "level": "undergraduate",
+      "module": "pe.modelling",
+      "next": [
+        "voltage-mode-control-and-compensator-design"
+      ],
+      "prerequisites": [
+        "averaging-and-the-buck-small-signal-model"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "12d5517cba76d4a86103416cd90740427efcdde9b598c020b21fc428a3e7dead",
+      "slug": "design-oriented-analysis-of-transfer-functions",
+      "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Design-oriented analysis of transfer functions",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "design-oriented-analysis-of-transfer-functions",
+        "zh-CN": "design-oriented-analysis-of-transfer-functions-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/design-oriented-analysis-of-transfer-functions/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "design-oriented-analysis-of-transfer-functions",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_corners.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把变换器的传递函数写成因式形式：增益、零点和极点",
+        "用直线画出它的波特图幅值，并说出直线与精确曲线相差多少",
+        "说出每个转折频率和每个阻尼由哪些元件决定"
+      ],
+      "level": "undergraduate",
+      "module": "pe.modelling",
+      "next": [
+        "voltage-mode-control-and-compensator-design-zh"
+      ],
+      "prerequisites": [
+        "averaging-and-the-buck-small-signal-model-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "17d6a13257cdb82366e697fe8bd2ae47970bc9a0ee0b274a56c17fb46752a67a",
+      "slug": "design-oriented-analysis-of-transfer-functions-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "面向设计的传递函数分析",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "design-oriented-analysis-of-transfer-functions",
+        "zh-CN": "design-oriented-analysis-of-transfer-functions-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/design-oriented-analysis-of-transfer-functions-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-002-2007"
       ],
       "concept": "diodes-and-transistors-as-switches",
@@ -1255,7 +1555,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "5f28b0994c3378127aa72bac5993433981499c0d523056254684c50a8696f048",
+      "sha256": "2e91aa9dd75c0dabd7d006920c209f33583b411171f627c030aca37ce511bf16",
       "slug": "dq-frame-and-current-loop",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md",
       "sources_verification": "not-verified-online",
@@ -1313,7 +1613,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "342f42ea1391b6a0c507c7218ee82f8bf7111477bd494bc718c48bbde3b740f3",
+      "sha256": "97f8096a67ad78ad31c30e6850826d2662271b47f4140491728d0753f7996076",
       "slug": "dq-frame-and-current-loop-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1402,7 +1702,7 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "dq-frame-and-current-loop"
+        "averaging-and-the-buck-small-signal-model"
       ],
       "prerequisites": [
         "transient-thermal-design"
@@ -1410,7 +1710,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "388f737cd79fcb40f551cf12558305a29cf81d214e1aaf20a899a9f43660d285",
+      "sha256": "e26c2ecbffa4a33f44e2f6313ac716998ce6710f8d01ce2c052f620bb4728733",
       "slug": "electro-thermal-iteration",
       "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.md",
       "sources_verification": "not-verified-online",
@@ -1458,7 +1758,7 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "dq-frame-and-current-loop-zh"
+        "averaging-and-the-buck-small-signal-model-zh"
       ],
       "prerequisites": [
         "transient-thermal-design-zh"
@@ -1466,7 +1766,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "a1a52f8b7bba98d74caf73bb24f5ed0a6545e2b0d8ad67fc95d595c0fabdc3d1",
+      "sha256": "dc7f8b96537da417487543d546e1aec4afef1d09748e2606d64a97a37d27b6f4",
       "slug": "electro-thermal-iteration-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -4832,6 +5132,112 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/vectors-matrices-and-state-space-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023",
+        "mit-6-302-2007"
+      ],
+      "concept": "voltage-mode-control-and-compensator-design",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_voltage_mode.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read from the converter's phase at the wanted crossover frequency how much phase a compensator must add",
+        "Place the zeros, poles and gain of a type-3 compensator, and say when a type 2 is enough",
+        "Predict what the loop does to a load step and to the output impedance"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "current-mode-control"
+      ],
+      "prerequisites": [
+        "averaging-and-the-buck-small-signal-model",
+        "feedback-loop-gain-and-stability-margins"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "213b0c5989e46bd60f1a1f0367625e2ca6b4674c08ffdeaf40c3ca3920a1e0ac",
+      "slug": "voltage-mode-control-and-compensator-design",
+      "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Voltage-mode control and compensator design",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "voltage-mode-control-and-compensator-design",
+        "zh-CN": "voltage-mode-control-and-compensator-design-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023",
+        "mit-6-302-2007"
+      ],
+      "concept": "voltage-mode-control-and-compensator-design",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_voltage_mode.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位",
+        "确定 3 型补偿器的零点、极点和增益，并说出什么时候 2 型就够用",
+        "预测闭环后负载阶跃的响应和输出阻抗的变化"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "current-mode-control-zh"
+      ],
+      "prerequisites": [
+        "averaging-and-the-buck-small-signal-model-zh",
+        "feedback-loop-gain-and-stability-margins-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "e8a56144393857bdafedf222cbc247d67e6afe4a03953e5bf192a47eb11fde91",
+      "slug": "voltage-mode-control-and-compensator-design-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电压模式控制与补偿器设计",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "voltage-mode-control-and-compensator-design",
+        "zh-CN": "voltage-mode-control-and-compensator-design-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/"
     }
   ],
   "schema_version": "0.2.0"

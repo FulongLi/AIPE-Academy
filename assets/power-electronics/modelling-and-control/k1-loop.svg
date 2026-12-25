@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 148.74" width="720" height="243.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The voltage loop: the error drives the compensator, the modulator and the converter, and the output is fed back</title>
+<desc id="figure-desc">A block diagram. On one line from left to right: the reference voltage enters a summing junction, the error goes through the compensator, the modulator with gain one over the ramp, and the converter, and a second summing junction subtracts the load current times the output impedance, which enters from above. The output voltage returns below the line through the sensing gain to the first junction, with a minus sign.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The voltage loop: the error drives the compensator, the modulator and the</text>
+<text x="6" y="23.83" class="t">converter, and the output is fed back</text>
+<text x="6" y="34.47" class="s secf">Block diagram of the closed loop; the load current enters as a disturbance through the output impedance</text>
+<g transform="translate(0 18.53)">
+<line x1="4" y1="62" x2="30.59" y2="62" class="ink"/>
+<polygon points="34.87,62 30.59,60.2 30.59,63.8" class="inkf" style="stroke:none"/>
+<text x="17.6" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="47.09" y1="62" x2="73.69" y2="62" class="ink"/>
+<polygon points="77.96,62 73.69,60.2 73.69,63.8" class="inkf" style="stroke:none"/>
+<text x="60.7" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">e</tspan></text>
+<line x1="152.07" y1="62" x2="178.67" y2="62" class="ink"/>
+<polygon points="182.94,62 178.67,60.2 178.67,63.8" class="inkf" style="stroke:none"/>
+<text x="165.68" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="257.06" y1="62" x2="283.65" y2="62" class="ink"/>
+<polygon points="287.93,62 283.65,60.2 283.65,63.8" class="inkf" style="stroke:none"/>
+<text x="270.66" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
+<line x1="362.04" y1="62" x2="388.63" y2="62" class="ink"/>
+<polygon points="392.91,62 388.63,60.2 388.63,63.8" class="inkf" style="stroke:none"/>
+<line x1="405.13" y1="62" x2="431.72" y2="62" class="ink"/>
+<polygon points="436,62 431.72,60.2 431.72,63.8" class="inkf" style="stroke:none"/>
+<text x="418.73" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="40.98" cy="62" r="6.11" class="ink white"/>
+<text x="32.43" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="44.04" y="75.08" class="s secf" text-anchor="start">−</text>
+<rect x="77.96" y="44.97" width="74.11" height="34.07" rx="3.06" class="neutral f"/>
+<text x="115.02" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">(s)</tspan></text>
+<text x="115.02" y="69.49" class="s secf" text-anchor="middle">compensator</text>
+<rect x="182.94" y="44.97" width="74.11" height="34.07" rx="3.06" class="neutral f"/>
+<text x="220" y="59.59" class="" text-anchor="middle">1/<tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">ramp</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="220" y="69.49" class="s secf" text-anchor="middle">modulator</text>
+<rect x="287.93" y="44.97" width="74.11" height="34.07" rx="3.06" class="accent f"/>
+<text x="324.98" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">(s)</tspan></text>
+<text x="324.98" y="69.49" class="s secf" text-anchor="middle">converter</text>
+<circle cx="399.02" cy="62" r="6.11" class="ink white"/>
+<text x="390.46" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="402.07" y="54.06" class="s secf" text-anchor="start">−</text>
+<line x1="399.02" y1="35.19" x2="399.02" y2="51.61" class="ink"/>
+<polygon points="399.02,55.89 400.81,51.61 397.22,51.61" class="inkf" style="stroke:none"/>
+<text x="399.02" y="32.13" class="s" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan>·<tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">load</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="410.63" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="410.63,62 410.63,105.85" class="ink"/>
+<line x1="410.63" y1="105.85" x2="252.35" y2="105.85" class="ink"/>
+<polygon points="248.07,105.85 252.35,107.64 252.35,104.05" class="inkf" style="stroke:none"/>
+<rect x="203.54" y="88.81" width="44.54" height="34.07" rx="3.06" class="neutral f"/>
+<text x="225.81" y="103.44" class="" text-anchor="middle"><tspan font-style="italic">H</tspan></text>
+<text x="225.81" y="113.34" class="s secf" text-anchor="middle">sensing</text>
+<line x1="203.54" y1="105.85" x2="40.98" y2="105.85" class="ink"/>
+<line x1="40.98" y1="105.85" x2="40.98" y2="72.39" class="ink"/>
+<polygon points="40.98,68.11 39.19,72.39 42.78,72.39" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 145.08)">
+
+</g>
+</svg>
