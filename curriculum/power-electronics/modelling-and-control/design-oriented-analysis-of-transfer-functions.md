@@ -151,4 +151,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous lesson: Averaging and the small-signal model of the buck converter. Next: Voltage-mode control and compensator design, which places a compensator's zeros and poles on the corners found here.
+Previous lesson: [Averaging and the small-signal model of the buck converter](averaging-and-the-buck-small-signal-model.md). Next: [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md), which places a compensator's zeros and poles on the corners found here.

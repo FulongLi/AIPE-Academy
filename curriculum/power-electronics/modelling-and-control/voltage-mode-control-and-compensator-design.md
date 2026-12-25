@@ -151,4 +151,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous in the teaching order: Design-oriented analysis of transfer functions. Next: Current-mode control. This lesson builds on the lesson on averaging and the small-signal model of the buck converter and on the Foundations lesson on feedback, loop gain and stability margins.
+Previous lesson: [Design-oriented analysis of transfer functions](design-oriented-analysis-of-transfer-functions.md). Next: [Current-mode control](current-mode-control.md). This lesson builds on [Averaging and the small-signal model of the buck converter](averaging-and-the-buck-small-signal-model.md) and on the Foundations lesson on feedback, loop gain and stability margins.

@@ -151,4 +151,4 @@ python labs/power-electronics/control_corners.py --esr 0.1 --no-simulation
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：平均法与 Buck 变换器的小信号模型。下一课：电压模式控制与补偿器设计，它把补偿器的零点和极点放在本课求出的转折上。
+上一课：[平均法与 Buck 变换器的小信号模型](averaging-and-the-buck-small-signal-model.zh-CN.md)。下一课：[电压模式控制与补偿器设计](voltage-mode-control-and-compensator-design.zh-CN.md)，它把补偿器的零点和极点放在本课求出的转折上。

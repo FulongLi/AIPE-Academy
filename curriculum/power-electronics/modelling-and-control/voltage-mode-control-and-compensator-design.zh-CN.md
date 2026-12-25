@@ -151,4 +151,4 @@ AIPE Simulation Skills 中的 [pe-control-loop-debug](https://github.com/AIPE-La
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-教学顺序中的上一课：传递函数的面向设计分析。下一课：电流模式控制。本课以“平均法与 Buck 变换器小信号模型”一课以及基础部分“反馈、环路增益与稳定裕度”一课为前提。
+上一课：[传递函数的面向设计分析](design-oriented-analysis-of-transfer-functions.zh-CN.md)。下一课：[电流模式控制](current-mode-control.zh-CN.md)。本课以[平均法与 Buck 变换器的小信号模型](averaging-and-the-buck-small-signal-model.zh-CN.md)以及基础部分“反馈、环路增益与稳定裕度”一课为前提。

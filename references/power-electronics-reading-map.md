@@ -53,12 +53,12 @@ The table holds the areas above against the [curriculum map](../generated/curric
 | Practical switch realisation | `pe.devices` | `the-ideal-switch-and-real-devices` (written), `power-diodes-and-reverse-recovery` (planned) |
 | Discontinuous conduction mode | `pe.buck` | `buck-converter-fundamentals` (written), which treats the boundary and the discontinuous mode of the buck converter |
 | Converter topologies | `pe.boost`, `pe.isolated` | `buck-boost-converter-from-zero-to-everything` (article), `cuk-sepic-zeta-converters` (article), `flyback-converter-from-zero-to-everything` (article), `forward-converter-from-zero-to-everything` (article), `push-pull-half-bridge-full-bridge` (article) |
-| Averaged modelling and AC equivalent circuits | `pe.modelling` | `averaging-and-the-buck-small-signal-model` (planned), `small-signal-modelling-boost-converter` (article) |
-| Converter transfer functions | `f.signals`, `pe.modelling` | `transfer-functions-and-bode-plots` (planned), `averaging-and-the-buck-small-signal-model` (planned) |
-| Design-oriented analysis | `pe.modelling` | `design-oriented-analysis-of-transfer-functions` (planned) |
-| Controller design | `f.signals`, `pe.control` | `feedback-loop-gain-and-stability-margins` (planned), `voltage-mode-control-and-compensator-design` (planned), `cascaded-loops-limits-and-anti-windup` (planned) |
+| Averaged modelling and AC equivalent circuits | `pe.modelling` | `averaging-and-the-buck-small-signal-model` (written), `small-signal-modelling-boost-converter` (article) |
+| Converter transfer functions | `f.signals`, `pe.modelling` | `transfer-functions-and-bode-plots` (planned), `averaging-and-the-buck-small-signal-model` (written) |
+| Design-oriented analysis | `pe.modelling` | `design-oriented-analysis-of-transfer-functions` (written) |
+| Controller design | `f.signals`, `pe.control` | `feedback-loop-gain-and-stability-margins` (planned), `voltage-mode-control-and-compensator-design` (written), `cascaded-loops-limits-and-anti-windup` (planned) |
 | Input filter design | `pe.control` | `input-filter-design-and-loop-interaction` (planned) |
-| Current-programmed control | `pe.control` | `current-mode-control` (planned) |
+| Current-programmed control | `pe.control` | `current-mode-control` (written) |
 | Digital control | `pe.control` | `digital-control-sampling-and-delay` (planned), `dq-frame-and-current-loop` (written) |
 | Magnetics and magnetic component design | `f.magnetism`, `pe.magnetics`, `pe.isolated` | `magnetic-circuits-and-inductance` (planned), `inductor-design-step-by-step` (planned), `core-loss-and-winding-loss` (planned), `transformer-design-for-converters` (planned) |
 | Rectifiers and harmonics | `f.ac`, `pe.rectifiers` | `periodic-waveforms-average-rms-and-harmonics` (written), `diode-rectifiers-single-and-three-phase` (planned), `power-factor-correction-boost-rectifier` (planned) |

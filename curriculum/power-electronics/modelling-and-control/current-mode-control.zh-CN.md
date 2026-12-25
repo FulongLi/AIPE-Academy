@@ -140,4 +140,4 @@ python labs/power-electronics/control_current_mode.py --ramp-share 1.0 --no-meas
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：电压模式控制与补偿器设计（计划中）。下一课：输入滤波器设计及其与控制环路的相互作用（计划中），之后是级联环路、限幅与抗积分饱和（计划中）。
+上一课：[电压模式控制与补偿器设计](voltage-mode-control-and-compensator-design.zh-CN.md)。下一节已写成的课：[dq 坐标系与电流环](../ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)。

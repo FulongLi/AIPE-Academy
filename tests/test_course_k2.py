@@ -251,12 +251,6 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
         for string in ("0.75", MINUS + "3", "120 A/ms", "360 A/ms", "12 V/ms", "40 dB", "72.3 Hz", "3.7 A"):
             self.assertIn(string, answers)
 
-    def test_the_navigation_names_planned_lessons_without_links(self):
-        for language in ("en", "zh-CN"):
-            last = self.text(language=language).strip().splitlines()[-1]
-            self.assertNotIn("](", last)
-        self.assertIn("(planned)", self.text().strip().splitlines()[-1])
-
 
 if __name__ == "__main__":
     unittest.main()

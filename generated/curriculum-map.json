@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 43,
+    "draft": 51,
     "external": 34,
     "outline": 8,
-    "planned": 48
+    "planned": 44
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -730,10 +730,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 35,
+        "draft": 43,
         "external": 29,
         "outline": 5,
-        "planned": 33
+        "planned": 29
       },
       "domain": "power-electronics",
       "modules": [
@@ -2235,33 +2235,100 @@
               "url": "/academy/power-electronics/dynamics-and-control/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_averaging.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Derive the control-to-output transfer function of a buck converter and validate it against a switched simulation."
+                "Replace the switches of a buck converter by their average over one period and linearise the result around an operating point",
+                "Derive the control-to-output transfer function and name its low-frequency gain, its resonance, its Q and its zero",
+                "Check the model against the switched circuit and say what the average leaves out"
               ],
               "prerequisites": [
-                "buck-converter-fundamentals",
-                "transfer-functions-and-bode-plots"
+                "buck-converter-fundamentals"
               ],
               "slug": "averaging-and-the-buck-small-signal-model",
-              "title": "Averaging and the small-signal model of the buck converter"
+              "title": "Averaging and the small-signal model of the buck converter",
+              "translations": {
+                "zh-CN": "averaging-and-the-buck-small-signal-model-zh"
+              },
+              "url": "/academy/power-electronics/averaging-and-the-buck-small-signal-model/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_averaging.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把 Buck 变换器的开关换成它们在一个周期内的平均值，并在工作点附近把结果线性化",
+                "推导控制到输出的传递函数，说出它的低频增益、谐振频率、Q 值和零点",
+                "用开关电路核对模型，并说出平均值略去了什么"
+              ],
+              "prerequisites": [
+                "buck-converter-fundamentals"
+              ],
+              "slug": "averaging-and-the-buck-small-signal-model-zh",
+              "title": "平均法与 Buck 变换器的小信号模型",
+              "translations": {
+                "en": "averaging-and-the-buck-small-signal-model"
+              },
+              "url": "/academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_corners.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Write a converter transfer function in factored form, sketch its Bode plot by asymptotes and say which component sets each corner frequency and each damping."
+                "Write a converter transfer function in factored form: a gain, zeros and poles",
+                "Sketch its Bode magnitude with straight lines and say how far the lines are from the exact curve",
+                "Say which components set each corner frequency and each damping"
               ],
               "prerequisites": [
                 "averaging-and-the-buck-small-signal-model"
               ],
               "slug": "design-oriented-analysis-of-transfer-functions",
-              "title": "Design-oriented analysis of transfer functions"
+              "title": "Design-oriented analysis of transfer functions",
+              "translations": {
+                "zh-CN": "design-oriented-analysis-of-transfer-functions-zh"
+              },
+              "url": "/academy/power-electronics/design-oriented-analysis-of-transfer-functions/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_corners.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把变换器的传递函数写成因式形式：增益、零点和极点",
+                "用直线画出它的波特图幅值，并说出直线与精确曲线相差多少",
+                "说出每个转折频率和每个阻尼由哪些元件决定"
+              ],
+              "prerequisites": [
+                "averaging-and-the-buck-small-signal-model-zh"
+              ],
+              "slug": "design-oriented-analysis-of-transfer-functions-zh",
+              "title": "面向设计的传递函数分析",
+              "translations": {
+                "en": "design-oriented-analysis-of-transfer-functions"
+              },
+              "url": "/academy/power-electronics/design-oriented-analysis-of-transfer-functions-zh/"
             },
             {
               "availability": "external",
@@ -2308,33 +2375,100 @@
           "id": "pe.control",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_voltage_mode.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Design a type-2 or type-3 compensator for a wanted crossover frequency and phase margin."
+                "Read from the converter's phase at the wanted crossover frequency how much phase a compensator must add",
+                "Place the zeros, poles and gain of a type-3 compensator, and say when a type 2 is enough",
+                "Predict what the loop does to a load step and to the output impedance"
               ],
               "prerequisites": [
-                "averaging-and-the-buck-small-signal-model",
-                "feedback-loop-gain-and-stability-margins"
+                "averaging-and-the-buck-small-signal-model"
               ],
               "slug": "voltage-mode-control-and-compensator-design",
-              "title": "Voltage-mode control and compensator design"
+              "title": "Voltage-mode control and compensator design",
+              "translations": {
+                "zh-CN": "voltage-mode-control-and-compensator-design-zh"
+              },
+              "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_voltage_mode.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "根据变换器在所要穿越频率处的相位，读出补偿器必须提升多少相位",
+                "确定 3 型补偿器的零点、极点和增益，并说出什么时候 2 型就够用",
+                "预测环路对负载阶跃和输出阻抗的影响"
+              ],
+              "prerequisites": [
+                "averaging-and-the-buck-small-signal-model-zh"
+              ],
+              "slug": "voltage-mode-control-and-compensator-design-zh",
+              "title": "电压模式控制与补偿器设计",
+              "translations": {
+                "en": "voltage-mode-control-and-compensator-design"
+              },
+              "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_current_mode.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Explain peak and average current-mode control, slope compensation and the plant the voltage loop then sees."
+                "Explain peak current-mode control and say when an error of the inductor current grows",
+                "Size the compensating ramp that makes such an error die out",
+                "Describe the plant the voltage loop then sees and what average current-mode control changes"
               ],
               "prerequisites": [
                 "voltage-mode-control-and-compensator-design"
               ],
               "slug": "current-mode-control",
-              "title": "Current-mode control"
+              "title": "Current-mode control",
+              "translations": {
+                "zh-CN": "current-mode-control-zh"
+              },
+              "url": "/academy/power-electronics/current-mode-control/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_current_mode.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说明峰值电流模式控制，并判断电感电流的误差何时会增大",
+                "确定让这种误差消失所需的补偿斜坡",
+                "描述此时电压环看到的被控对象，并说出平均电流模式控制改变了什么"
+              ],
+              "prerequisites": [
+                "voltage-mode-control-and-compensator-design-zh"
+              ],
+              "slug": "current-mode-control-zh",
+              "title": "电流模式控制",
+              "translations": {
+                "en": "current-mode-control"
+              },
+              "url": "/academy/power-electronics/current-mode-control-zh/"
             },
             {
               "availability": "planned",
