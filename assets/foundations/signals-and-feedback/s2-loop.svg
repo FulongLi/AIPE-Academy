@@ -6,13 +6,13 @@
 <text x="6" y="22.55" class="s secf">Block diagram of the loop of this lesson</text>
 <g transform="translate(0 23.59)">
 <rect x="40" y="8" width="360" height="91.14" rx="6" class="neutral f"/>
-<text x="220" y="30" class="s secf" text-anchor="middle">Schematic to be drawn with the drawing kit</text>
+<text x="220" y="30" class="s secf" text-anchor="middle">Diagram to be drawn with the drawing kit</text>
 <text x="220" y="45.09" class="" text-anchor="middle">reference minus measured output</text>
 <text x="220" y="57.01" class="" text-anchor="middle">= error: controller, delay, plant</text>
 <text x="220" y="68.93" class="" text-anchor="middle">output, fed back to the subtraction</text>
 <text x="220" y="80.84" class="" text-anchor="middle">loop gain T: once round the loop</text>
 </g>
 <g transform="translate(0 126.41)">
-<text x="6" y="10.63" class="s secf">Placeholder 's2-loop': no circuit is drawn by hand in this repository.</text>
+<text x="6" y="10.63" class="s secf">Placeholder 's2-loop': no schematic or block diagram is drawn by hand in this repository.</text>
 </g>
 </svg>

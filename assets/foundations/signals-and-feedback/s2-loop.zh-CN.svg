@@ -6,13 +6,13 @@
 <text x="6" y="22.55" class="s secf">本课环路的方框图</text>
 <g transform="translate(0 23.59)">
 <rect x="40" y="8" width="360" height="91.14" rx="6" class="neutral f"/>
-<text x="220" y="30" class="s secf" text-anchor="middle">原理图：待用绘图工具包绘制</text>
+<text x="220" y="30" class="s secf" text-anchor="middle">此图待用绘图工具包绘制</text>
 <text x="220" y="45.09" class="" text-anchor="middle">参考值减去测得的输出</text>
 <text x="220" y="57.01" class="" text-anchor="middle">= 误差：控制器、延迟、被控对象</text>
 <text x="220" y="68.93" class="" text-anchor="middle">输出，反馈到减法点</text>
 <text x="220" y="80.84" class="" text-anchor="middle">环路增益 T：绕环路一圈</text>
 </g>
 <g transform="translate(0 126.41)">
-<text x="6" y="10.63" class="s secf">占位图“s2-loop”：本仓库不手工绘制电路图。</text>
+<text x="6" y="10.63" class="s secf">占位图“s2-loop”：本仓库不手工绘制电路图和方框图。</text>
 </g>
 </svg>

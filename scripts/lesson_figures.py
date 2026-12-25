@@ -69,13 +69,13 @@ def placeholder(name: str, title: str, subtitle: str, desc: str, parts: list[str
     """
     fig = Figure(height, title, subtitle, desc)
     fig.rect(40, 8, 360, height - 20, "neutral f", 6)
-    fig.text(220, 30, T("Schematic to be drawn with the drawing kit", "原理图：待用绘图工具包绘制"), "s secf", "middle")
+    fig.text(220, 30, T("Diagram to be drawn with the drawing kit", "此图待用绘图工具包绘制"), "s secf", "middle")
     y = 30 + size("text") * 1.9
     for part in parts:
         fig.text(220, y, part, "", "middle")
         y += size("text") * 1.5
-    fig.note(T(f"Placeholder '{name}': no circuit is drawn by hand in this repository.",
-               f"占位图“{name}”：本仓库不手工绘制电路图。"))
+    fig.note(T(f"Placeholder '{name}': no schematic or block diagram is drawn by hand in this repository.",
+               f"占位图“{name}”：本仓库不手工绘制电路图和方框图。"))
     return fig
 
 
