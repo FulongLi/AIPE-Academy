@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 526.83" width="290" height="347.23" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压通道与电流通道之间相差一纳秒，每个开关能量就偏移百分之几</title>
+<desc id="figure-desc">随电流通道延迟（−5 到 5 ns）变化的三条近似直线。关断能量 314 μJ 每纳秒变化 +5.0 %，开通能量 565 μJ 每纳秒变化 −3.6 %，两者之和变化 −0.6 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电压通道与电流通道之间相差一纳秒，每个开关</text>
+<text x="6" y="51.28" class="t">能量就偏移百分之几</text>
+<text x="6" y="75.48" class="s secf">由电压乘电流求得的开关能量的误差（%）随电流通道延迟</text>
+<text x="6" y="99.68" class="s secf">的变化；由电路模型计算，不是测量值</text>
+<g transform="translate(0 109.09)">
+<rect x="270.28" y="21.7" width="14.64" height="190" class="accent" style="stroke:none"/>
+<line x1="58" y1="180.03" x2="424" y2="180.03" class="grid thin"/>
+<text x="48.9" y="185.87" class="s secf num" text-anchor="end">−20</text>
+<line x1="58" y1="148.36" x2="424" y2="148.36" class="grid thin"/>
+<text x="48.9" y="154.2" class="s secf num" text-anchor="end">−10</text>
+<line x1="58" y1="116.7" x2="424" y2="116.7" class="grid thin"/>
+<text x="48.9" y="122.54" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="85.03" x2="424" y2="85.03" class="grid thin"/>
+<text x="48.9" y="90.87" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="53.36" x2="424" y2="53.36" class="grid thin"/>
+<text x="48.9" y="59.2" class="s secf num" text-anchor="end">20 %</text>
+<line x1="58" y1="116.7" x2="424" y2="116.7" class="zero thin"/>
+<polyline points="58,190.52 94.6,176.59 131.2,162.23 167.8,147.44 204.4,132.23 241,116.7 277.6,101 314.2,85.23 350.8,69.36 387.4,53.32 424,37.06" class="s1 thick"/>
+<circle cx="277.6" cy="101" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="58,60.79 94.6,71.83 131.2,82.92 167.8,94.08 204.4,105.33 241,116.7 277.6,128.18 314.2,139.77 350.8,151.45 387.4,163.18 424,174.92" class="s2 thick"/>
+<circle cx="277.6" cy="128.18" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="58,107.08 94.6,109.21 131.2,111.22 167.8,113.12 204.4,114.93 241,116.7 277.6,118.48 314.2,120.31 350.8,122.16 387.4,123.98 424,125.73" class="s3 thick"/>
+<circle cx="277.6" cy="118.48" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="211.7" x2="424" y2="211.7" class="zero thin"/>
+<text x="94.6" y="232.56" class="s secf num" text-anchor="middle">−4</text>
+<text x="167.8" y="232.56" class="s secf num" text-anchor="middle">−2</text>
+<text x="241" y="232.56" class="s secf num" text-anchor="middle">0</text>
+<text x="314.2" y="232.56" class="s secf num" text-anchor="middle">2</text>
+<text x="387.4" y="232.56" class="s secf num" text-anchor="middle">4 ns</text>
+</g>
+<g transform="translate(0 354.17)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">关断，314 μJ：每纳秒 +5.0 %</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s2 thick"/>
+<text x="48.48" y="78.44" class="s">开通，565 μJ：每纳秒 −3.6 %</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="s3 thick"/>
+<text x="48.48" y="104.31" class="s">两者之和：每纳秒 −0.6 %</text>
+<rect x="261.42" y="91.46" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="285.55" y="104.31" class="s">电流通道滞后 1 ns</text>
+<text x="6" y="135.19" class="s secf">器件端子处的能量，条件为 800 V 和负载电流峰值；延</text>
+<text x="6" y="159.39" class="s secf">迟为正表示电流通道滞后。</text>
+</g>
+</svg>

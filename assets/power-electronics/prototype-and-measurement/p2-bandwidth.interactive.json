@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "p2-bandwidth",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "bandwidth",
+    "kind": "range",
+    "label": {
+      "en": "Bandwidth of the measuring chain",
+      "zh-CN": "测量链的带宽"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "p2-bandwidth.f01",
+      "number": 20.0,
+      "value": {
+        "en": "20 MHz",
+        "zh-CN": "20 MHz"
+      },
+      "alt": {
+        "en": "Behind a measuring chain of 20 MHz the displayed rise time is 34.8 ns, the displayed peak 803.3 V, an error of −38.3 V, and 18 % of the ringing is shown.",
+        "zh-CN": "经过 20 MHz 的测量链后，显示的上升时间为 34.8 ns，显示的峰值为 803.3 V，误差 −38.3 V，振荡只显示出 18 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Displayed rise time",
+            "zh-CN": "显示的上升时间"
+          },
+          "value": {
+            "en": "34.8 ns",
+            "zh-CN": "34.8 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Displayed peak",
+            "zh-CN": "显示的峰值"
+          },
+          "value": {
+            "en": "803.3 V",
+            "zh-CN": "803.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Error of the peak",
+            "zh-CN": "峰值误差"
+          },
+          "value": {
+            "en": "−38.3 V",
+            "zh-CN": "−38.3 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-bandwidth",
+      "number": 50.0,
+      "value": {
+        "en": "50 MHz",
+        "zh-CN": "50 MHz"
+      },
+      "alt": {
+        "en": "Behind a measuring chain of 50 MHz the displayed rise time is 32.5 ns, the displayed peak 818.8 V, an error of −22.7 V, and 42 % of the ringing is shown.",
+        "zh-CN": "经过 50 MHz 的测量链后，显示的上升时间为 32.5 ns，显示的峰值为 818.8 V，误差 −22.7 V，振荡只显示出 42 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Displayed rise time",
+            "zh-CN": "显示的上升时间"
+          },
+          "value": {
+            "en": "32.5 ns",
+            "zh-CN": "32.5 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Displayed peak",
+            "zh-CN": "显示的峰值"
+          },
+          "value": {
+            "en": "818.8 V",
+            "zh-CN": "818.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Error of the peak",
+            "zh-CN": "峰值误差"
+          },
+          "value": {
+            "en": "−22.7 V",
+            "zh-CN": "−22.7 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-bandwidth.f03",
+      "number": 100.0,
+      "value": {
+        "en": "100 MHz",
+        "zh-CN": "100 MHz"
+      },
+      "alt": {
+        "en": "Behind a measuring chain of 100 MHz the displayed rise time is 32.1 ns, the displayed peak 834.1 V, an error of −7.4 V, and 68 % of the ringing is shown.",
+        "zh-CN": "经过 100 MHz 的测量链后，显示的上升时间为 32.1 ns，显示的峰值为 834.1 V，误差 −7.4 V，振荡只显示出 68 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Displayed rise time",
+            "zh-CN": "显示的上升时间"
+          },
+          "value": {
+            "en": "32.1 ns",
+            "zh-CN": "32.1 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Displayed peak",
+            "zh-CN": "显示的峰值"
+          },
+          "value": {
+            "en": "834.1 V",
+            "zh-CN": "834.1 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Error of the peak",
+            "zh-CN": "峰值误差"
+          },
+          "value": {
+            "en": "−7.4 V",
+            "zh-CN": "−7.4 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-bandwidth.f04",
+      "number": 200.0,
+      "value": {
+        "en": "200 MHz",
+        "zh-CN": "200 MHz"
+      },
+      "alt": {
+        "en": "Behind a measuring chain of 200 MHz the displayed rise time is 32.1 ns, the displayed peak 839.4 V, an error of −2.1 V, and 88 % of the ringing is shown.",
+        "zh-CN": "经过 200 MHz 的测量链后，显示的上升时间为 32.1 ns，显示的峰值为 839.4 V，误差 −2.1 V，振荡只显示出 88 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Displayed rise time",
+            "zh-CN": "显示的上升时间"
+          },
+          "value": {
+            "en": "32.1 ns",
+            "zh-CN": "32.1 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Displayed peak",
+            "zh-CN": "显示的峰值"
+          },
+          "value": {
+            "en": "839.4 V",
+            "zh-CN": "839.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Error of the peak",
+            "zh-CN": "峰值误差"
+          },
+          "value": {
+            "en": "−2.1 V",
+            "zh-CN": "−2.1 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-bandwidth.f05",
+      "number": 350.0,
+      "value": {
+        "en": "350 MHz",
+        "zh-CN": "350 MHz"
+      },
+      "alt": {
+        "en": "Behind a measuring chain of 350 MHz the displayed rise time is 32.0 ns, the displayed peak 840.8 V, an error of −0.7 V, and 95 % of the ringing is shown.",
+        "zh-CN": "经过 350 MHz 的测量链后，显示的上升时间为 32.0 ns，显示的峰值为 840.8 V，误差 −0.7 V，振荡只显示出 95 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Displayed rise time",
+            "zh-CN": "显示的上升时间"
+          },
+          "value": {
+            "en": "32.0 ns",
+            "zh-CN": "32.0 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Displayed peak",
+            "zh-CN": "显示的峰值"
+          },
+          "value": {
+            "en": "840.8 V",
+            "zh-CN": "840.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Error of the peak",
+            "zh-CN": "峰值误差"
+          },
+          "value": {
+            "en": "−0.7 V",
+            "zh-CN": "−0.7 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-bandwidth.f06",
+      "number": 500.0,
+      "value": {
+        "en": "500 MHz",
+        "zh-CN": "500 MHz"
+      },
+      "alt": {
+        "en": "Behind a measuring chain of 500 MHz the displayed rise time is 32.0 ns, the displayed peak 841.2 V, an error of −0.4 V, and 98 % of the ringing is shown.",
+        "zh-CN": "经过 500 MHz 的测量链后，显示的上升时间为 32.0 ns，显示的峰值为 841.2 V，误差 −0.4 V，振荡只显示出 98 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Displayed rise time",
+            "zh-CN": "显示的上升时间"
+          },
+          "value": {
+            "en": "32.0 ns",
+            "zh-CN": "32.0 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Displayed peak",
+            "zh-CN": "显示的峰值"
+          },
+          "value": {
+            "en": "841.2 V",
+            "zh-CN": "841.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Error of the peak",
+            "zh-CN": "峰值误差"
+          },
+          "value": {
+            "en": "−0.4 V",
+            "zh-CN": "−0.4 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-bandwidth.f07",
+      "number": 1000.0,
+      "value": {
+        "en": "1 GHz",
+        "zh-CN": "1 GHz"
+      },
+      "alt": {
+        "en": "Behind a measuring chain of 1 GHz the displayed rise time is 32.0 ns, the displayed peak 841.5 V, an error of −0.1 V, and 99 % of the ringing is shown.",
+        "zh-CN": "经过 1 GHz 的测量链后，显示的上升时间为 32.0 ns，显示的峰值为 841.5 V，误差 −0.1 V，振荡只显示出 99 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Displayed rise time",
+            "zh-CN": "显示的上升时间"
+          },
+          "value": {
+            "en": "32.0 ns",
+            "zh-CN": "32.0 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Displayed peak",
+            "zh-CN": "显示的峰值"
+          },
+          "value": {
+            "en": "841.5 V",
+            "zh-CN": "841.5 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Error of the peak",
+            "zh-CN": "峰值误差"
+          },
+          "value": {
+            "en": "−0.1 V",
+            "zh-CN": "−0.1 V"
+          }
+        }
+      ]
+    }
+  ]
+}
