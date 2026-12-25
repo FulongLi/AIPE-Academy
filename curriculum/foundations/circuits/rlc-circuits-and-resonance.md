@@ -54,9 +54,9 @@ For the loop of Figure 1 it is 1.22 Ω, so 12 V swing against 9.80 A. With 600 �
 
 ## A resistor takes the energy out
 
-![A placeholder for the circuit: a voltage source that steps to 12 V, an inductor in series, and behind it a capacitor with a load resistor in parallel](../../../assets/foundations/rlc-and-resonance/r1-circuit.svg)
+![Two circuits. In the first, a source that steps to 12 V feeds an inductor in series, and behind it a capacitor and a highlighted load resistor stand side by side across the output. In the second, the same resistor lies in series with the inductor and only the capacitor stands across the output](../../../assets/foundations/rlc-and-resonance/r1-circuit.svg)
 
-*Figure 4. The output filter of the small converter: a source that steps to 12 V, the inductor, the capacitor and a load of 4.8 Ω across it. The drawing is still to come.*
+*Figure 4. First circuit: the output filter of the small converter, a source that steps to 12 V, the inductor, the capacitor and a load of 4.8 Ω across it. Second circuit: the same resistor in series.*
 
 A resistor turns some of the energy into heat in every cycle. Here the load $$R$$ lies across the capacitor, a source $$V$$ feeds the inductor, and $$i$$ is now counted towards the capacitor, so $$L\,\mathrm{d}i/\mathrm{d}t = V - v$$ and $$C\,\mathrm{d}v/\mathrm{d}t = i - v/R$$. How strongly the load damps the swing is told by the quality factor $$Q$$, or by the damping ratio $$\zeta$$:
 
@@ -84,7 +84,7 @@ Here strong damping means a heavy load, a small resistance, so a converter's fil
 
 ![A step response that overshoots and rings, with two dashed curves that close in on the end value and pass through its peaks and troughs](../../../assets/foundations/rlc-and-resonance/r1-load.svg)
 
-*Figure 6. The step response for a load of 4.8 Ω, with its envelope; on the website the load can be changed.*
+*Figure 6. The step response for a load of 4.8 Ω, with its envelope; on the AIPE website the load can be changed.*
 
 The peaks and troughs of an underdamped response lie on an envelope that closes in on the end value as $$e^{-\zeta\omega_0 t}$$, and the ringing is a little slower than the natural frequency:
 
@@ -104,7 +104,7 @@ With 4.8 Ω it is 67 %: a step to 12 V first reaches 20.0 V.
 
 ![A small sine as the source and a capacitor voltage that swings further in every period until it levels off at several times the source](../../../assets/foundations/rlc-and-resonance/r1-build-up.svg)
 
-*Figure 7. A sine of 1 V peak at the natural frequency, 1299 Hz, switched on to the circuit of Figure 4.*
+*Figure 7. A sine of 1 V peak at the natural frequency, 1299 Hz, switched on to the first circuit of Figure 4.*
 
 Push a swing at its own rhythm and each push adds to the last. Here the source feeds in more energy per cycle than the resistor removes, so the swing grows.
 
