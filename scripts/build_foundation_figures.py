@@ -74,32 +74,6 @@ def note_ideal(fig: Figure) -> None:
     fig.note(T("Ideal elements; a calculation, not a measurement.", "理想元件；计算结果，不是测量值。"))
 
 
-def capacitor_v(fig: Figure, x: float, y0: float, y1: float, cls: str = "ink") -> None:
-    mid = (y0 + y1) / 2.0
-    fig.line(x, y0, x, mid - 3, cls)
-    fig.line(x, mid + 3, x, y1, cls)
-    fig.line(x - 9, mid - 3, x + 9, mid - 3, cls)
-    fig.line(x - 9, mid + 3, x + 9, mid + 3, cls)
-
-
-def inductor_h(fig: Figure, x0: float, x1: float, y: float, cls: str = "ink", turns: int = 4) -> None:
-    """An inductor as a row of half circles between two horizontal leads."""
-    r = 6.0
-    start = (x0 + x1) / 2.0 - turns * r
-    fig.line(x0, y, start, y, cls)
-    fig.line(start + 2 * turns * r, y, x1, y, cls)
-    path = f"M{lib.n(start)} {lib.n(y)}" + "".join(f" a{lib.n(r)} {lib.n(r)} 0 0 1 {lib.n(2 * r)} 0" for _ in range(turns))
-    fig.add(f'<path d="{path}" class="{cls}"/>')
-    fig.see(y - r)
-
-
-def resistor_h(fig: Figure, x0: float, x1: float, y: float, w: float = 30.0) -> None:
-    mid = (x0 + x1) / 2.0
-    fig.line(x0, y, mid - w / 2, y)
-    fig.line(mid + w / 2, y, x1, y)
-    fig.rect(mid - w / 2, y - 6, w, 12, "neutral f", 2)
-
-
 # ----------------------------------------------------------------------------- lesson 1: rates and areas
 
 def trapezoid_points() -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:

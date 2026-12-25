@@ -1,50 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 222.54" width="720" height="364.16" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 294.69" width="720" height="482.22" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">六只器件共用一个散热器：它要带走 60.6 W，而不是 10.1 W</title>
 <desc id="figure-desc">一排六只器件，每只损耗 10.1 W，各自经过结到壳、壳到散热器的路径，汇到同一个 112.8 °C 的散热器上。散热器经一个 1.2 K/W 的热阻通向 40 °C 的环境，流过它的是 60.6 W。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">六只器件共用一个散热器：它要带走 60.6 W，而不是 10.1 W</text>
 <text x="6" y="22.55" class="s secf">每只器件的损耗（瓦）；全部经同一个散热器散出</text>
-<g transform="translate(0 27.59)">
-<rect x="26" y="4" width="48" height="22" rx="4" class="t1 s1 f"/>
-<text x="50" y="17.57" class="s" text-anchor="middle">10.1</text>
-<line x1="50" y1="26" x2="50" y2="39" class="ink"/>
-<line x1="50" y1="63" x2="50" y2="76" class="ink"/>
-<rect x="44" y="39" width="12" height="24" rx="2" class="neutral f"/>
-<rect x="94" y="4" width="48" height="22" rx="4" class="t1 s1 f"/>
-<text x="118" y="17.57" class="s" text-anchor="middle">10.1</text>
-<line x1="118" y1="26" x2="118" y2="39" class="ink"/>
-<line x1="118" y1="63" x2="118" y2="76" class="ink"/>
-<rect x="112" y="39" width="12" height="24" rx="2" class="neutral f"/>
-<rect x="162" y="4" width="48" height="22" rx="4" class="t1 s1 f"/>
-<text x="186" y="17.57" class="s" text-anchor="middle">10.1</text>
-<line x1="186" y1="26" x2="186" y2="39" class="ink"/>
-<line x1="186" y1="63" x2="186" y2="76" class="ink"/>
-<rect x="180" y="39" width="12" height="24" rx="2" class="neutral f"/>
-<rect x="230" y="4" width="48" height="22" rx="4" class="t1 s1 f"/>
-<text x="254" y="17.57" class="s" text-anchor="middle">10.1</text>
-<line x1="254" y1="26" x2="254" y2="39" class="ink"/>
-<line x1="254" y1="63" x2="254" y2="76" class="ink"/>
-<rect x="248" y="39" width="12" height="24" rx="2" class="neutral f"/>
-<rect x="298" y="4" width="48" height="22" rx="4" class="t1 s1 f"/>
-<text x="322" y="17.57" class="s" text-anchor="middle">10.1</text>
-<line x1="322" y1="26" x2="322" y2="39" class="ink"/>
-<line x1="322" y1="63" x2="322" y2="76" class="ink"/>
-<rect x="316" y="39" width="12" height="24" rx="2" class="neutral f"/>
-<rect x="366" y="4" width="48" height="22" rx="4" class="t1 s1 f"/>
-<text x="390" y="17.57" class="s" text-anchor="middle">10.1</text>
-<line x1="390" y1="26" x2="390" y2="39" class="ink"/>
-<line x1="390" y1="63" x2="390" y2="76" class="ink"/>
-<rect x="384" y="39" width="12" height="24" rx="2" class="neutral f"/>
-<rect x="20" y="76" width="400" height="22" rx="4" class="neutral f"/>
-<text x="220" y="89.78" class="" text-anchor="middle">散热器 112.8 °C</text>
-<line x1="220" y1="98" x2="220" y2="111" class="ink"/>
-<line x1="220" y1="137" x2="220" y2="150" class="ink"/>
-<rect x="214" y="111" width="12" height="26" rx="2" class="neutral f"/>
-<line x1="190" y1="150" x2="250" y2="150" class="ink thick"/>
-<text x="236" y="126.57" class="s" text-anchor="start">1.2 K/W</text>
-<text x="220" y="159.53" class="s secf" text-anchor="middle">环境 40 °C</text>
+<g transform="translate(0 25.59)">
+<rect x="31.5" y="6" width="52" height="26" rx="2.44" class="t1 s1 f"/>
+<text x="57.5" y="21.57" class="s" text-anchor="middle">10.1</text>
+<rect x="96.5" y="6" width="52" height="26" rx="2.44" class="t1 s1 f"/>
+<text x="122.5" y="21.57" class="s" text-anchor="middle">10.1</text>
+<rect x="161.5" y="6" width="52" height="26" rx="2.44" class="t1 s1 f"/>
+<text x="187.5" y="21.57" class="s" text-anchor="middle">10.1</text>
+<rect x="226.5" y="6" width="52" height="26" rx="2.44" class="t1 s1 f"/>
+<text x="252.5" y="21.57" class="s" text-anchor="middle">10.1</text>
+<rect x="291.5" y="6" width="52" height="26" rx="2.44" class="t1 s1 f"/>
+<text x="317.5" y="21.57" class="s" text-anchor="middle">10.1</text>
+<rect x="356.5" y="6" width="52" height="26" rx="2.44" class="t1 s1 f"/>
+<text x="382.5" y="21.57" class="s" text-anchor="middle">10.1</text>
+<rect x="31.5" y="110" width="377" height="32.5" rx="2.44" class="neutral f"/>
+<text x="220" y="128.82" class="s" text-anchor="middle">散热器 112.8 °C</text>
+<polyline points="57.5,32 57.5,45" class="ink"/>
+<polyline points="57.5,97 57.5,110" class="ink"/>
+<polyline points="122.5,32 122.5,45" class="ink"/>
+<polyline points="122.5,97 122.5,110" class="ink"/>
+<polyline points="187.5,32 187.5,45" class="ink"/>
+<polyline points="187.5,97 187.5,110" class="ink"/>
+<polyline points="252.5,32 252.5,45" class="ink"/>
+<polyline points="252.5,97 252.5,110" class="ink"/>
+<polyline points="317.5,32 317.5,45" class="ink"/>
+<polyline points="317.5,97 317.5,110" class="ink"/>
+<polyline points="382.5,32 382.5,45" class="ink"/>
+<polyline points="382.5,97 382.5,110" class="ink"/>
+<polyline points="220,142.5 220,155.5" class="ink"/>
+<path d="M 57.5 97 L 57.5 84" class="ink"/>
+<path d="M 57.5 58 L 57.5 45" class="ink"/>
+<path d="M 51 71 L 51 58 L 64 58 L 64 84 L 51 84 L 51 71" class="ink"/>
+<path d="M 122.5 97 L 122.5 84" class="ink"/>
+<path d="M 122.5 58 L 122.5 45" class="ink"/>
+<path d="M 116 71 L 116 58 L 129 58 L 129 84 L 116 84 L 116 71" class="ink"/>
+<path d="M 187.5 97 L 187.5 84" class="ink"/>
+<path d="M 187.5 58 L 187.5 45" class="ink"/>
+<path d="M 181 71 L 181 58 L 194 58 L 194 84 L 181 84 L 181 71" class="ink"/>
+<path d="M 252.5 97 L 252.5 84" class="ink"/>
+<path d="M 252.5 58 L 252.5 45" class="ink"/>
+<path d="M 246 71 L 246 58 L 259 58 L 259 84 L 246 84 L 246 71" class="ink"/>
+<path d="M 317.5 97 L 317.5 84" class="ink"/>
+<path d="M 317.5 58 L 317.5 45" class="ink"/>
+<path d="M 311 71 L 311 58 L 324 58 L 324 84 L 311 84 L 311 71" class="ink"/>
+<path d="M 382.5 97 L 382.5 84" class="ink"/>
+<path d="M 382.5 58 L 382.5 45" class="ink"/>
+<path d="M 376 71 L 376 58 L 389 58 L 389 84 L 376 84 L 376 71" class="ink"/>
+<path d="M 220 207.5 L 220 194.5" class="ink"/>
+<path d="M 220 168.5 L 220 155.5" class="ink"/>
+<path d="M 213.5 181.5 L 213.5 168.5 L 226.5 168.5 L 226.5 194.5 L 213.5 194.5 L 213.5 181.5" class="ink"/>
+<path d="M 213.5 214 L 226.5 214" class="ink"/>
+<path d="M 216.1 216.6 L 223.9 216.6" class="ink"/>
+<path d="M 218.7 219.2 L 221.3 219.2" class="ink"/>
+<path d="M 220 207.5 L 220 214" class="ink"/>
+<text x="234.3" y="184.25" class="s" text-anchor="start">1.2 K/W</text>
+<text x="220" y="233.68" class="s secf" text-anchor="middle">环境 40 °C</text>
 </g>
-<g transform="translate(0 193.58)">
+<g transform="translate(0 265.73)">
 <text x="6" y="12.83" class="s secf">每条支路 0.75 K/W。从一只器件看，散热器热阻要按六倍计：自身每瓦损耗对应 7.95 K。器件和散热路径的参数均为假设值；模</text>
 <text x="6" y="23.47" class="s secf">型计算结果。</text>
 </g>
