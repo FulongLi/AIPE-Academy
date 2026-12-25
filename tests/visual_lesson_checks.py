@@ -11,6 +11,7 @@ import xml.dom.minidom
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import figure_style  # noqa: E402
 import interactive_figures as interactive  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("catalogue", ROOT / "scripts/build_catalogue.py")
@@ -114,6 +115,44 @@ def every_figure_is_used(case, text, lessons, out: str) -> None:
         for step in data["steps"]:
             expected |= {file.name for file in interactive.variants(path.parent, step["frame"], data["languages"]).values()}
     case.assertEqual(expected, {p.name for p in (ROOT / out).glob("*.svg")})
+
+
+TEXT_ELEMENT = re.compile(r'<text x="([-0-9.]+)" y="[-0-9.]+" class="([^"]*)"(?: text-anchor="(\w+)")?>(.*?)</text>')
+
+
+def texts_past_the_canvas(path: Path, slack: float = 0.0) -> list[str]:
+    """The texts of one figure file that reach past the left or right edge of its canvas, each as a sentence.
+
+    The width of a text is estimated as the figure style estimates it when it wraps a title
+    (figure_style.text_width), which errs on the wide side: a text named here may still fit in the font of the build
+    machine, but it would be cut in a font a tenth wider, and a reader's device chooses the font. A text element this
+    function cannot read is named too, so that nothing passes unread."""
+    content, found = path.read_text(encoding="utf-8"), []
+    kept = figure_style.EDITION
+    figure_style.set_edition("narrow" if path.name.endswith(".narrow.svg") else "wide")
+    try:
+        read = TEXT_ELEMENT.findall(content)
+        if len(read) != len(re.findall(r"<text\b", content)):
+            found.append(f"{path.name}: a text element is not written as the figure style writes it")
+        for x, cls, anchor, body in read:
+            classes = cls.split()
+            kind = "title" if "t" in classes else "small" if "s" in classes else "text"
+            plain = figure_style.plain_length(body).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+            width = figure_style.text_width(plain, kind)
+            left = float(x) - (width if anchor == "end" else width / 2.0 if anchor == "middle" else 0.0)
+            if left < -slack:
+                found.append(f"{path.name}: the text {plain!r} starts left of the canvas")
+            if left + width > figure_style.WIDTH + slack:
+                found.append(f"{path.name}: the text {plain!r} runs past the right edge of the canvas")
+    finally:
+        figure_style.set_edition(kept)
+    return found
+
+
+def text_stays_on_the_canvas(case, out: str, prefix: str = "", slack: float = 0.0) -> None:
+    """No text of a figure of the folder reaches past the left or right edge of its canvas, in any edition."""
+    found = [line for path in sorted((ROOT / out).glob(prefix + "*.svg")) for line in texts_past_the_canvas(path, slack)]
+    case.assertEqual(found, [], "give the text room or shorten it")
 
 
 # ---- interactive figures (docs/website-integration.md)

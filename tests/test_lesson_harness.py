@@ -142,6 +142,24 @@ class Harness(unittest.TestCase):
             check("磁通密度 above 饱和值。")
         check("环路增益 gain 的符号。", allowed=("gain",))
 
+    def test_a_text_that_runs_past_the_canvas_is_named(self):
+        import visual_lesson_checks as checks
+
+        def label(x: float, anchor: str, text: str) -> Figure:
+            fig = Figure(60, T("A label", "一个标注"), T("at the edge", "在边上"), T("One label near the edge of the canvas, for the check.", "画布边上的一个标注，用于检查。"))
+            fig.text(x, 40.0, text, "s", anchor)
+            return fig
+
+        with tempfile.TemporaryDirectory() as folder:
+            for name, fig in (("fits.svg", label(430.0, "end", "a label that ends at the edge")), ("right.svg", label(400.0, "start", "a label that leaves the canvas")),
+                              ("left.svg", label(10.0, "end", "a label that begins before it"))):
+                (Path(folder) / name).write_text(fig.render(), encoding="utf-8")
+            self.assertEqual(checks.texts_past_the_canvas(Path(folder) / "fits.svg"), [])
+            self.assertRegex(checks.texts_past_the_canvas(Path(folder) / "right.svg")[0], "runs past the right edge")
+            self.assertRegex(checks.texts_past_the_canvas(Path(folder) / "left.svg")[0], "starts left of the canvas")
+            (Path(folder) / "odd.svg").write_text('<svg><text font-size="9" x="1" y="2">x</text></svg>', encoding="utf-8")
+            self.assertRegex(checks.texts_past_the_canvas(Path(folder) / "odd.svg")[0], "not written as the figure style writes it")
+
     def test_numbers_are_printed_as_the_lessons_print_them(self):
         self.assertEqual(tools.num(-1.25, 1, "V"), "\u22121.2 V" if f"{-1.25:.1f}" == "-1.2" else "\u22121.3 V")
         self.assertEqual(tools.num(3.0, 0, "A", sign=True), "+3 A")

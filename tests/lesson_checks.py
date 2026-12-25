@@ -118,6 +118,9 @@ class LessonChecks:
         for file in sorted((ROOT / self.FIGURES.OUT).glob(self.FIGURES.PREFIX + "*.svg")):
             interactive.check_frame(file, "narrow" if file.name.endswith(".narrow.svg") else "wide")
 
+    def test_no_text_of_a_figure_runs_past_the_canvas(self):
+        checks.text_stays_on_the_canvas(self, self.FIGURES.OUT, self.FIGURES.PREFIX)
+
     def test_interactive_figures_follow_the_contract(self):
         schema = json.loads((ROOT / interactive.SCHEMA_PATH).read_text(encoding="utf-8"))
         linked = [Path(target).name for _, target in catalogue.IMAGE.findall(self.text())]
