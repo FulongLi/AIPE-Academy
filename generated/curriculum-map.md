@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
-| Power Electronics | 22 | 2 | 35 | 5 | 29 | 38 |
+| Power Electronics | 22 | 2 | 45 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 43 | 8 | 34 | 55 |
+| **All** | 71 | 6 | 53 | 8 | 34 | 50 |
 
 ## 1. Foundations
 
@@ -456,20 +456,24 @@ Requires: `pe.modelling`.
 
 Requires: `pe.devices`, `pe.topologies`.
 
-**0 of 6 lessons written** · 0 website articles · 6 planned
+**4 of 6 lessons written** · 0 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
+| From schematic to prototype: a bring-up plan (`/academy/power-electronics/from-schematic-to-prototype/`, en) | lesson | draft | Order the first power-up of a converter into stages, each of which adds one thing | `practical-design` |
+| 从原理图到样机：首次上电计划 (`/academy/power-electronics/from-schematic-to-prototype-zh/`, zh-CN) | lesson | draft | 把变换器的首次上电排成若干阶段，每个阶段只新增一样东西 | `practical-design` |
+| Measuring efficiency and loss (`/academy/power-electronics/measuring-efficiency-and-loss/`, en) | lesson | draft | Say why an efficiency near 99 % cannot be found from input and output power alone | `loss-breakdown-and-efficiency-curves` |
+| 效率与损耗的测量 (`/academy/power-electronics/measuring-efficiency-and-loss-zh/`, zh-CN) | lesson | draft | 说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得 | `loss-breakdown-and-efficiency-curves-zh` |
+| Pre-charge and converter protection (`/academy/power-electronics/precharge-and-converter-protection/`, en) | lesson | draft | Size a pre-charge resistor from the peak current, the charging time and the energy it absorbs | `dead-time-miller-turn-on-and-protection` |
+| 预充电与变换器保护 (`/academy/power-electronics/precharge-and-converter-protection-zh/`, zh-CN) | lesson | draft | 根据峰值电流、充电时间和吸收的能量选定预充电电阻 | `dead-time-miller-turn-on-and-protection-zh` |
+| Insulation, creepage and clearance (`/academy/power-electronics/insulation-creepage-and-clearance/`, en) | lesson | draft | Say what clearance and creepage guard against, and which inputs push each of them up | `high-side-driving-and-isolation` |
+| 绝缘、爬电距离与电气间隙 (`/academy/power-electronics/insulation-creepage-and-clearance-zh/`, zh-CN) | lesson | draft | 说出电气间隙和爬电距离各自防范什么，以及哪些因素会使它们增大 | `high-side-driving-and-isolation-zh` |
 
-<details><summary>Planned, not written: 6</summary>
+<details><summary>Planned, not written: 2</summary>
 
-- From schematic to prototype: a bring-up plan: Plan the staged power-up of a converter prototype with defined observations and stop conditions.
 - Current and voltage sensing: Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.
 - Probing switching waveforms: Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.
-- Measuring efficiency and loss: Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.
-- Pre-charge and converter protection: Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.
-- Insulation, creepage and clearance: Say what sets creepage and clearance, and place given distances on a board.
 
 </details>
 
@@ -517,17 +521,13 @@ Requires: `pe.isolated`, `f.signals`.
 
 Requires: `pe.control`, `pe.practical`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Systems and applications (`/academy/power-electronics/systems-applications/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `practical-design` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- From specification to design review: Turn an application requirement into a converter specification and review a design against it.
-
-</details>
+| From specification to design review (`/academy/power-electronics/converter-specification-to-design-review/`, en) | lesson | draft | Turn an application requirement into specification rows: a quantity, a limit, a condition and a way to verify it | `systems-applications` |
+| 从规格到设计评审 (`/academy/power-electronics/converter-specification-to-design-review-zh/`, zh-CN) | lesson | draft | 把一条应用需求写成规格行：物理量、限值、条件和验证方法 | `systems-applications` |
 
 ### 2.20 Wireless power transfer (`pe.wireless-power`)
 
