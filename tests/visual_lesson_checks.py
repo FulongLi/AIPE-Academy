@@ -267,3 +267,4 @@ def figures_are_static_accessible_vector_images(case, out: str) -> None:
             case.assertRegex(document.getElementsByTagName("title")[0].firstChild.data, r"[\u4e00-\u9fff]", path.name)
         # No drawn text may reach past the canvas.
         case.assertNotRegex(content, r'<text x="-', path.name)
+        case.assertEqual(texts_past_the_canvas(path), [], "give the text room or shorten it")

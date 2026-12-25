@@ -1238,7 +1238,7 @@ def fig_dead_time(dead_time: float = DEAD_TIME_DEFAULT) -> Figure:
                    "leg, so the positive pulse becomes shorter by one dead time, and at the positive rail if the current flows in, so "
                    "the pulse becomes longer.",
                    "一个开关周期内的三行波形。上、下管的栅极指令从不重叠，中间隔着两段死区。死区内，若电流流出桥臂，输出位于负母线，正脉冲因此缩短一个死区；若电流流入桥臂，输出位于正母线，脉冲因此加长。"), fixed=True)
-    x, w, h = 64.0, 330.0, 44.0
+    x, w, h = (70.0, 324.0, 44.0) if lib.EDITION == "narrow" else (64.0, 330.0, 44.0)  # room for the row names on a phone
     t_d, a, b = DEAD_TIME_DRAWN * dead_time, 0.25, 0.75
     rows = [(T("upper", "上管"), [(0, 0), (a + t_d, 1), (b, 0), (1, 0)], "s1"),
             (T("lower", "下管"), [(0, 1), (a, 0), (b + t_d, 1), (1, 1)], "s2")]

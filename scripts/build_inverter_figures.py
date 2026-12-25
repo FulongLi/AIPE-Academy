@@ -466,8 +466,9 @@ def fig_duty_cycle() -> Figure:
                    "is above the carrier, which is 70 percent of the period. The pole voltage averaged over the period is 0.4 times "
                    "half the DC-link voltage.",
                    "一个三角载波周期，调制波恒为 0.4。调制波高于载波时上管导通，占周期的 70%；桥臂电压在该周期内的平均值为 0.4 倍的半母线电压。"))
-    top = Plot(fig, 58, 8, 300, 88, (0.0, 1.0), (-1.2, 1.2))
-    bottom = Plot(fig, 58, 128, 300, 80, (0.0, 1.0), (-1.3, 1.3))
+    left = 64 if lib.EDITION == "narrow" else 58  # room for the labels of the lower axis at the size of a phone's text
+    top = Plot(fig, left, 8, 358 - left, 88, (0.0, 1.0), (-1.2, 1.2))
+    bottom = Plot(fig, left, 128, 358 - left, 80, (0.0, 1.0), (-1.3, 1.3))
     top.band(on, off)
     bottom.band(on, off)
     top.grid([-1.0, 1.0], ["\u22121", "+1"])
@@ -475,8 +476,8 @@ def fig_duty_cycle() -> Figure:
     top.curve([(0.0, m_value), (1.0, m_value)], "s1 thick")
     top.end(m_value, sym("m", "", f" = {m_value}"))
     bottom.grid([-1.0, 1.0], [None, None])
-    fig.text(52, bottom.py(1.0) + 5, sym("+V", "dc", "/2"), "s secf", "end", raw=True)
-    fig.text(52, bottom.py(-1.0) + 5, sym("\u2212V", "dc", "/2"), "s secf", "end", raw=True)
+    fig.text(left - 6, bottom.py(1.0) + 5, sym("+V", "dc", "/2"), "s secf", "end", raw=True)
+    fig.text(left - 6, bottom.py(-1.0) + 5, sym("\u2212V", "dc", "/2"), "s secf", "end", raw=True)
     bottom.steps([(0.0, -1.0), (on, 1.0), (off, -1.0), (1.0, -1.0)], "s1 thick")
     bottom.curve([(0.0, m_value), (1.0, m_value)], "sec dash")
     bottom.end(m_value, T("average", "平均值"))
@@ -956,12 +957,13 @@ def fig_abc_to_dq() -> Figure:
                    "currents in the dq frame aligned with the source voltage are two constants, i d of 20.4 A and i q of minus 9.9 A.",
                    "上：10 kW 工作点的三相电流，峰值 22.7 A、互差 120 度的正弦波。下：在与电源电压对齐的 dq 坐标系中，同样的电流是两个恒定量："
                    "i d 为 20.4 A，i q 为 −9.9 A。"))
-    top = Plot(fig, 46, 8, 300, 96, (0.0, 1.0), (-27.0, 27.0))
+    left = 40 if lib.EDITION == "narrow" else 46  # room at the right for the two values at the size of a phone's text
+    top = Plot(fig, left, 8, 300, 96, (0.0, 1.0), (-27.0, 27.0))
     top.grid([-20, 20], ["\u221220", "+20"])
     for lag, cls, name in zip(core.PHASE_LAGS, PHASE, "abc"):
         top.curve([(x, peak * math.cos(2 * PI * x - lag - phi)) for x in CYCLE], cls + " thick")
         top.end(peak * math.cos(-lag - phi), sym("i", name), dot=cls + "f")
-    bottom = Plot(fig, 46, 136, 300, 96, (0.0, 1.0), (-27.0, 27.0))
+    bottom = Plot(fig, left, 136, 300, 96, (0.0, 1.0), (-27.0, 27.0))
     bottom.grid([-20, 20], ["\u221220", "+20"])
     bottom.curve([(0.0, state["i_d"]), (1.0, state["i_d"])], "ink thick")
     bottom.curve([(0.0, state["i_q"]), (1.0, state["i_q"])], "s4 thick")
