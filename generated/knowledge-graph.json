@@ -459,10 +459,26 @@
         {
           "id": "05-practical-design",
           "lesson_status": {
-            "practical-design": "outline"
+            "from-schematic-to-prototype": "draft",
+            "from-schematic-to-prototype-zh": "draft",
+            "insulation-creepage-and-clearance": "draft",
+            "insulation-creepage-and-clearance-zh": "draft",
+            "measuring-efficiency-and-loss": "draft",
+            "measuring-efficiency-and-loss-zh": "draft",
+            "practical-design": "outline",
+            "precharge-and-converter-protection": "draft",
+            "precharge-and-converter-protection-zh": "draft"
           },
           "lessons": [
-            "practical-design"
+            "practical-design",
+            "from-schematic-to-prototype",
+            "from-schematic-to-prototype-zh",
+            "measuring-efficiency-and-loss",
+            "measuring-efficiency-and-loss-zh",
+            "precharge-and-converter-protection",
+            "precharge-and-converter-protection-zh",
+            "insulation-creepage-and-clearance",
+            "insulation-creepage-and-clearance-zh"
           ],
           "modules": [
             "pe.practical"
@@ -476,10 +492,14 @@
           "gate": "G3",
           "id": "06-systems-and-applications",
           "lesson_status": {
+            "converter-specification-to-design-review": "draft",
+            "converter-specification-to-design-review-zh": "draft",
             "systems-applications": "outline"
           },
           "lessons": [
-            "systems-applications"
+            "systems-applications",
+            "converter-specification-to-design-review",
+            "converter-specification-to-design-review-zh"
           ],
           "modules": [
             "pe.isolated",
@@ -855,7 +875,7 @@
       }
     }
   ],
-  "lesson_count": 84,
+  "lesson_count": 94,
   "modules": [
     {
       "academic_references": [],
@@ -2058,7 +2078,15 @@
       },
       "lessons": [
         "buck-converter",
-        "practical-design"
+        "from-schematic-to-prototype",
+        "from-schematic-to-prototype-zh",
+        "insulation-creepage-and-clearance",
+        "insulation-creepage-and-clearance-zh",
+        "measuring-efficiency-and-loss",
+        "measuring-efficiency-and-loss-zh",
+        "practical-design",
+        "precharge-and-converter-protection",
+        "precharge-and-converter-protection-zh"
       ],
       "related": [
         "pe.magnetics",
@@ -2180,6 +2208,8 @@
         "stage": "06-systems-and-applications"
       },
       "lessons": [
+        "converter-specification-to-design-review",
+        "converter-specification-to-design-review-zh",
         "systems-applications"
       ],
       "related": [
@@ -2191,7 +2221,7 @@
         "pe.control",
         "pe.practical"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "How converters become products: chargers, server supplies, EV drives, solar inverters, requirements and trade-offs.",
         "zh": "变换器如何成为产品：充电器、服务器电源、电动汽车驱动、光伏逆变器，以及需求与权衡。"

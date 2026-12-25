@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 145.66" width="720" height="238.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">直流母线电压对最紧裕量的影响远大于其他输入量</title>
+<desc id="figure-desc">四条水平条，每个输入量一条，跨越该输入量取下限和上限时的裕量。直流母线电压的条比另外三条长许多倍，另外三条很短，都在标称裕量附近。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">直流母线电压对最紧裕量的影响远大于其他输入量</text>
+<text x="6" y="22.55" class="s secf">电路模型的一个输入量向两侧各改变 10 % 时，关断电压峰值距其限值的裕量（伏）；仿真值，不是测量值</text>
+<g transform="translate(0 28.36)">
+<text x="6" y="10.39" class="" text-anchor="start">直流母线电压：38.5 至 198.4 V</text>
+<rect x="6" y="17.14" width="428" height="5.5" rx="0" class="neutral" style="stroke:none"/>
+<rect x="80.93" y="17.14" width="311" height="5.5" rx="0" class="accent f"/>
+<rect x="80.93" y="18.36" width="311" height="3.06" rx="0" class="s1f" style="stroke:none"/>
+<line x1="236.44" y1="15.92" x2="236.44" y2="23.86" class="sec thin"/>
+<text x="6" y="35.48" class="" text-anchor="start">负载电流：115.0 至 122.0 V</text>
+<rect x="6" y="42.23" width="428" height="5.5" rx="0" class="neutral" style="stroke:none"/>
+<rect x="229.75" y="42.23" width="13.67" height="5.5" rx="0" class="s1f" style="stroke:none"/>
+<line x1="236.44" y1="41.01" x2="236.44" y2="48.95" class="sec thin"/>
+<text x="6" y="60.56" class="" text-anchor="start">回路电感：115.2 至 121.8 V</text>
+<rect x="6" y="67.31" width="428" height="5.5" rx="0" class="neutral" style="stroke:none"/>
+<rect x="230.03" y="67.31" width="12.9" height="5.5" rx="0" class="s1f" style="stroke:none"/>
+<line x1="236.44" y1="66.09" x2="236.44" y2="74.04" class="sec thin"/>
+<text x="6" y="85.65" class="" text-anchor="start">关断栅极电阻：115.8 至 120.8 V</text>
+<rect x="6" y="92.4" width="428" height="5.5" rx="0" class="neutral" style="stroke:none"/>
+<rect x="231.3" y="92.4" width="9.67" height="5.5" rx="0" class="s1f" style="stroke:none"/>
+<line x1="236.44" y1="91.18" x2="236.44" y2="99.12" class="sec thin"/>
+<text x="6" y="107.19" class="s secf num" text-anchor="start">0</text>
+<text x="103.27" y="107.19" class="s secf num" text-anchor="middle">50 V</text>
+<text x="395.09" y="107.19" class="s secf num" text-anchor="middle">200 V</text>
+<text x="236.44" y="107.19" class="s secf num" text-anchor="middle">标称 118.4 V</text>
+</g>
+<g transform="translate(0 141.99)">
+
+</g>
+</svg>

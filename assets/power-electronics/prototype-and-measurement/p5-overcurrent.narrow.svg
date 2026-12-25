@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 651.8" width="290" height="429.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The current keeps rising during the delay: 44.7 A with a comparator, 105.8 A with a sampled trip</title>
+<desc id="figure-desc">Phase current against time after a fault. The current rises as a straight line from about 30 amperes and crosses the dashed threshold. With a hardware comparator the bridge is off 8 microseconds later, at about 45 amperes, below the dashed limit at 60 amperes, and the line ends there. With a trip sampled once per switching period the current rises for about 200 microseconds more and ends above 100 amperes, far above the limit.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The current keeps rising during the</text>
+<text x="6" y="51.28" class="t">delay: 44.7 A with a comparator,</text>
+<text x="6" y="76.92" class="t">105.8 A with a sampled trip</text>
+<text x="6" y="101.12" class="s secf">Model result: phase current in A against the</text>
+<text x="6" y="125.32" class="s secf">time in μs after an output is shorted to a DC</text>
+<text x="6" y="149.52" class="s secf">rail behind its inductor</text>
+<g transform="translate(0 163.94)">
+<line x1="58" y1="186.69" x2="424" y2="186.69" class="grid thin"/>
+<text x="48.9" y="192.53" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="158.36" x2="424" y2="158.36" class="grid thin"/>
+<text x="48.9" y="164.2" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="130.02" x2="424" y2="130.02" class="grid thin"/>
+<line x1="58" y1="101.69" x2="424" y2="101.69" class="grid thin"/>
+<line x1="58" y1="73.36" x2="424" y2="73.36" class="grid thin"/>
+<text x="48.9" y="79.2" class="s secf num" text-anchor="end">80</text>
+<line x1="58" y1="45.02" x2="424" y2="45.02" class="grid thin"/>
+<text x="48.9" y="50.86" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="16.69" x2="424" y2="16.69" class="grid thin"/>
+<text x="48.9" y="22.53" class="s secf num" text-anchor="end">120</text>
+<line x1="58" y1="186.69" x2="424" y2="186.69" class="zero thin"/>
+<line x1="58" y1="186.69" x2="424" y2="186.69" class="zero thin"/>
+<text x="58" y="207.55" class="s secf num" text-anchor="middle">0</text>
+<text x="180" y="207.55" class="s secf num" text-anchor="middle">100</text>
+<text x="302" y="207.55" class="s secf num" text-anchor="middle">200</text>
+<text x="434.01" y="207.55" class="s secf num" text-anchor="end">300</text>
+<line x1="58" y1="101.69" x2="424" y2="101.69" class="sec dash"/>
+<text x="64.07" y="94.18" class="s secf" text-anchor="start">limit 60 A</text>
+<line x1="58" y1="130.02" x2="424" y2="130.02" class="sec dash"/>
+<text x="417.93" y="148.38" class="s secf" text-anchor="end">threshold 40 A</text>
+<polyline points="58,143.79 345.86,36.82" class="s2 thick"/>
+<circle cx="345.86" cy="36.82" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="58,143.79 112.83,123.41" class="s1 thick"/>
+<circle cx="112.83" cy="123.41" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 384.01)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">comparator, 8 μs delay: 44.7 A</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s2 thick"/>
+<text x="48.48" y="78.44" class="s">sampled, 199 μs delay: 105.8 A</text>
+<text x="6" y="109.32" class="s secf">Slope 0.32 A/μs; the sensor may trip as late</text>
+<text x="6" y="133.52" class="s secf">as 42.1 A. Above the limit the inductor</text>
+<text x="6" y="157.72" class="s secf">saturates and the real current rises faster</text>
+<text x="6" y="181.92" class="s secf">than drawn. Each line ends where the bridge</text>
+<text x="6" y="206.12" class="s secf">is off: the current then freewheels and</text>
+<text x="6" y="230.32" class="s secf">decays slowly. Assumed delays, not a</text>
+<text x="6" y="254.52" class="s secf">measurement.</text>
+</g>
+</svg>

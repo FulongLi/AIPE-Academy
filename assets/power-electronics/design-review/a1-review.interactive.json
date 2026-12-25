@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "figure": "a1-review",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "ambient",
+    "kind": "range",
+    "label": {
+      "en": "Ambient temperature",
+      "zh-CN": "环境温度"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "a1-review.f01",
+      "number": 25.0,
+      "value": {
+        "en": "25 °C",
+        "zh-CN": "25 °C"
+      },
+      "alt": {
+        "en": "The review at an ambient of 25 °C: the steady junction is at 95.5 °C, 54.5 K from its limit. The tightest row is Turn-off voltage peak, 12.3 %. Every row meets its limit.",
+        "zh-CN": "环境温度 25 °C 下的评审：稳态结温 95.5 °C，距限值 54.5 K。最紧的一行是关断电压峰值，12.3 %。每一行都满足限值。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Steady junction temperature",
+            "zh-CN": "稳态结温"
+          },
+          "value": {
+            "en": "95.5 °C",
+            "zh-CN": "95.5 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Its margin to the limit",
+            "zh-CN": "它距限值的裕量"
+          },
+          "value": {
+            "en": "54.5 K",
+            "zh-CN": "54.5 K"
+          }
+        },
+        {
+          "label": {
+            "en": "Tightest row",
+            "zh-CN": "最紧的一行"
+          },
+          "value": {
+            "en": "Turn-off voltage peak",
+            "zh-CN": "关断电压峰值"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a1-review",
+      "number": 40.0,
+      "value": {
+        "en": "40 °C",
+        "zh-CN": "40 °C"
+      },
+      "alt": {
+        "en": "The review at an ambient of 40 °C: the steady junction is at 113.2 °C, 36.8 K from its limit. The tightest row is Turn-off voltage peak, 12.3 %. Every row meets its limit.",
+        "zh-CN": "环境温度 40 °C 下的评审：稳态结温 113.2 °C，距限值 36.8 K。最紧的一行是关断电压峰值，12.3 %。每一行都满足限值。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Steady junction temperature",
+            "zh-CN": "稳态结温"
+          },
+          "value": {
+            "en": "113.2 °C",
+            "zh-CN": "113.2 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Its margin to the limit",
+            "zh-CN": "它距限值的裕量"
+          },
+          "value": {
+            "en": "36.8 K",
+            "zh-CN": "36.8 K"
+          }
+        },
+        {
+          "label": {
+            "en": "Tightest row",
+            "zh-CN": "最紧的一行"
+          },
+          "value": {
+            "en": "Turn-off voltage peak",
+            "zh-CN": "关断电压峰值"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a1-review.f03",
+      "number": 55.0,
+      "value": {
+        "en": "55 °C",
+        "zh-CN": "55 °C"
+      },
+      "alt": {
+        "en": "The review at an ambient of 55 °C: the steady junction is at 131.5 °C, 18.5 K from its limit. The tightest row is Junction, overload, 5.7 %. Every row meets its limit.",
+        "zh-CN": "环境温度 55 °C 下的评审：稳态结温 131.5 °C，距限值 18.5 K。最紧的一行是过载结温，5.7 %。每一行都满足限值。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Steady junction temperature",
+            "zh-CN": "稳态结温"
+          },
+          "value": {
+            "en": "131.5 °C",
+            "zh-CN": "131.5 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Its margin to the limit",
+            "zh-CN": "它距限值的裕量"
+          },
+          "value": {
+            "en": "18.5 K",
+            "zh-CN": "18.5 K"
+          }
+        },
+        {
+          "label": {
+            "en": "Tightest row",
+            "zh-CN": "最紧的一行"
+          },
+          "value": {
+            "en": "Junction, overload",
+            "zh-CN": "过载结温"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a1-review.f04",
+      "number": 70.0,
+      "value": {
+        "en": "70 °C",
+        "zh-CN": "70 °C"
+      },
+      "alt": {
+        "en": "The review at an ambient of 70 °C: the steady junction is at 150.4 °C, −0.4 K from its limit. The tightest row is Junction, overload, −12.0 %. 2 rows do not meet their limit: Junction, overload, Junction, steady.",
+        "zh-CN": "环境温度 70 °C 下的评审：稳态结温 150.4 °C，距限值 −0.4 K。最紧的一行是过载结温，−12.0 %。有 2 行不满足限值：过载结温、稳态结温。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Steady junction temperature",
+            "zh-CN": "稳态结温"
+          },
+          "value": {
+            "en": "150.4 °C",
+            "zh-CN": "150.4 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Its margin to the limit",
+            "zh-CN": "它距限值的裕量"
+          },
+          "value": {
+            "en": "−0.4 K",
+            "zh-CN": "−0.4 K"
+          }
+        },
+        {
+          "label": {
+            "en": "Tightest row",
+            "zh-CN": "最紧的一行"
+          },
+          "value": {
+            "en": "Junction, overload",
+            "zh-CN": "过载结温"
+          }
+        }
+      ]
+    }
+  ]
+}

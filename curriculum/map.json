@@ -277,11 +277,15 @@
           "lessons": [
             "practical-design",
             "from-schematic-to-prototype",
+            "from-schematic-to-prototype-zh",
             "current-and-voltage-sensing",
             "probing-switching-waveforms",
             "measuring-efficiency-and-loss",
+            "measuring-efficiency-and-loss-zh",
             "precharge-and-converter-protection",
-            "insulation-creepage-and-clearance"
+            "precharge-and-converter-protection-zh",
+            "insulation-creepage-and-clearance",
+            "insulation-creepage-and-clearance-zh"
           ]
         },
         {
@@ -310,7 +314,8 @@
           "id": "pe.applications",
           "lessons": [
             "systems-applications",
-            "converter-specification-to-design-review"
+            "converter-specification-to-design-review",
+            "converter-specification-to-design-review-zh"
           ]
         },
         {
@@ -1168,17 +1173,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "from-schematic-to-prototype",
-      "kind": "planned",
-      "title": "From schematic to prototype: a bring-up plan",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Plan the staged power-up of a converter prototype with defined observations and stop conditions.",
-      "prerequisites": [
-        "practical-design"
-      ]
-    },
-    {
       "slug": "switching-loops-and-pcb-layout",
       "kind": "planned",
       "title": "Switching loops and PCB layout",
@@ -1485,17 +1479,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "converter-specification-to-design-review",
-      "kind": "planned",
-      "title": "From specification to design review",
-      "module": "pe.applications",
-      "language": "en",
-      "learning_objective": "Turn an application requirement into a converter specification and review a design against it.",
-      "prerequisites": [
-        "systems-applications"
-      ]
-    },
-    {
       "slug": "sst-ac-dc-front-end",
       "kind": "article",
       "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
@@ -1683,39 +1666,6 @@
       "learning_objective": "Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.",
       "prerequisites": [
         "dead-time-miller-turn-on-and-protection"
-      ]
-    },
-    {
-      "slug": "measuring-efficiency-and-loss",
-      "kind": "planned",
-      "title": "Measuring efficiency and loss",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.",
-      "prerequisites": [
-        "loss-breakdown-and-efficiency-curves"
-      ]
-    },
-    {
-      "slug": "precharge-and-converter-protection",
-      "kind": "planned",
-      "title": "Pre-charge and converter protection",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.",
-      "prerequisites": [
-        "dead-time-miller-turn-on-and-protection"
-      ]
-    },
-    {
-      "slug": "insulation-creepage-and-clearance",
-      "kind": "planned",
-      "title": "Insulation, creepage and clearance",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Say what sets creepage and clearance, and place given distances on a board.",
-      "prerequisites": [
-        "high-side-driving-and-isolation"
       ]
     },
     {

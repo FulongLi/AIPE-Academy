@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 428.24" width="290" height="282.25" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The DC-link voltage moves the tightest margin far more than any other input</title>
+<desc id="figure-desc">Four horizontal bars, one for each input, spanning the margins at the lower and the upper value of that input. The bar of the DC-link voltage is many times longer than the other three, which are short and lie around the nominal margin.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The DC-link voltage moves the tightest</text>
+<text x="6" y="51.28" class="t">margin far more than any other input</text>
+<text x="6" y="75.48" class="s secf">Margin of the turn-off voltage peak to its</text>
+<text x="6" y="99.68" class="s secf">limit, in volts, with one input of the</text>
+<text x="6" y="123.88" class="s secf">circuit model changed by 10 % either way;</text>
+<text x="6" y="148.08" class="s secf">simulated, not measured</text>
+<g transform="translate(0 161.43)">
+<text x="6" y="22.76" class="" text-anchor="start">DC-link voltage: 38.5 to 198.4 V</text>
+<rect x="6" y="36.94" width="428" height="13.66" rx="0" class="neutral" style="stroke:none"/>
+<rect x="80.93" y="36.94" width="311" height="13.66" rx="0" class="accent f"/>
+<rect x="80.93" y="39.98" width="311" height="7.59" rx="0" class="s1f" style="stroke:none"/>
+<line x1="236.44" y1="33.91" x2="236.44" y2="53.63" class="sec thin"/>
+<text x="6" y="79.43" class="" text-anchor="start">Load current: 115.0 to 122.0 V</text>
+<rect x="6" y="93.61" width="428" height="13.66" rx="0" class="neutral" style="stroke:none"/>
+<rect x="229.75" y="93.61" width="13.67" height="13.66" rx="0" class="s1f" style="stroke:none"/>
+<line x1="236.44" y1="90.58" x2="236.44" y2="110.3" class="sec thin"/>
+<text x="6" y="136.1" class="" text-anchor="start">Loop inductance: 115.2 to 121.8 V</text>
+<rect x="6" y="150.28" width="428" height="13.66" rx="0" class="neutral" style="stroke:none"/>
+<rect x="230.03" y="150.28" width="12.9" height="13.66" rx="0" class="s1f" style="stroke:none"/>
+<line x1="236.44" y1="147.25" x2="236.44" y2="166.97" class="sec thin"/>
+<text x="6" y="192.77" class="" text-anchor="start">Turn-off gate resistance: 115.8 to 120.8 V</text>
+<rect x="6" y="206.95" width="428" height="13.66" rx="0" class="neutral" style="stroke:none"/>
+<rect x="231.3" y="206.95" width="9.67" height="13.66" rx="0" class="s1f" style="stroke:none"/>
+<line x1="236.44" y1="203.92" x2="236.44" y2="223.64" class="sec thin"/>
+<text x="6" y="242.76" class="s secf num" text-anchor="start">0</text>
+<text x="103.27" y="242.76" class="s secf num" text-anchor="middle">50 V</text>
+<text x="395.09" y="242.76" class="s secf num" text-anchor="middle">200 V</text>
+<text x="236.44" y="242.76" class="s secf num" text-anchor="middle">nominal 118.4 V</text>
+</g>
+<g transform="translate(0 419.14)">
+
+</g>
+</svg>
