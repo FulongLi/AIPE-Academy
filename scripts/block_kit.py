@@ -58,9 +58,10 @@ def text_width(markup: str, kind: str = "text") -> float:
 
 
 class BlockDiagram:
-    def __init__(self, fig: Figure, y: float, left: float = 4.0, right: float = WIDTH - 4.0, enter: bool = True):
-        """`enter=False` for a ring that has no input from outside: the first element has no arrow before it."""
-        self.fig, self.y, self.left, self.right, self.enter = fig, y, left, right, enter
+    def __init__(self, fig: Figure, y: float, left: float = 4.0, right: float = WIDTH - 4.0, ring: bool = False):
+        """`ring=True` for a loop that nothing enters and nothing leaves: no arrow before the first element and none
+        after the last, and the return path leaves the last block itself."""
+        self.fig, self.y, self.left, self.right, self.enter, self.ring = fig, y, left, right, not ring, ring
         self.path: list[dict] = []         # elements and signal names of the forward path, in order
         self.loops: list[dict] = []
         self.injections: list[dict] = []
@@ -116,9 +117,13 @@ class BlockDiagram:
         elements = [e for e in self.path if e["kind"] != "signal"]
         if not elements:
             raise ValueError("Block diagram: no element on the forward path")
-        if self.path[-1]["kind"] != "signal":
+        if self.ring and (self.path[-1]["kind"] != "block" or self.path[0]["kind"] != "block" or len(self.loops) != 1):
+            raise ValueError("Block diagram: a ring begins and ends with a block and has one return path")
+        if not self.ring and self.path[-1]["kind"] != "signal":
             raise ValueError("Block diagram: name the arrow that leaves the last element")
-        self.height = size("text") * 1.35 + size("small") * 1.35 + units(12.0)
+        # In the wide edition a block is given air: at 720 px a block that hugs its text looks timid.
+        roomy = lib.EDITION == "wide"
+        self.height = size("text") * 1.35 + size("small") * 1.35 + units(22.0 if roomy else 12.0)
         # The arrows: one before each element and one after the last. A named arrow is as long as its name needs.
         names: list[str | None] = [None] * (len(elements) + 1)
         index = 0
@@ -131,7 +136,8 @@ class BlockDiagram:
         room = self.right - self.left
         # From roomy to tight: one width for all blocks and one distance between all elements while the line has room;
         # then each block as wide as its text needs, in steps; then the least that still reads well on a phone.
-        for self.pad, self.radius, plain, head, equal in ((9.0, units(9.0), 22.0, 16.0, True), (9.0, units(9.0), 22.0, 16.0, False),
+        for self.pad, self.radius, plain, head, equal in ((14.0 if roomy else 9.0, units(10.0 if roomy else 9.0), 26.0 if roomy else 22.0, 16.0, True),
+                                                          (9.0, units(9.0), 22.0, 16.0, False),
                                                           (7.0, units(8.0), 14.0, 8.0, False), (5.0, units(8.0), 10.0, 6.0, False)):
             natural = {id(e): self.block_text_width(e) for e in blocks}
             step = units(12.0)
@@ -143,6 +149,8 @@ class BlockDiagram:
             gaps = [max(need)] * len(need) if equal else need
             if not self.enter:
                 gaps[0] = 0.0
+            if self.ring:
+                gaps[-1] = 0.0
             sums = sum(2 * self.radius for e in elements if e["kind"] == "sum")
             if sum(widths.values()) + sums + sum(gaps) <= room + 1e-6:
                 break
@@ -151,8 +159,11 @@ class BlockDiagram:
                 return False
             raise ValueError("Block diagram: the forward path does not fit one line; shorten the texts or split the diagram")
         slack = room - (sum(widths.values()) + sums + sum(gaps))
-        if equal:  # a short path in a wide figure: let the distances grow before the margins do
-            grow = min(slack / max(sum(1 for g in gaps if g), 1), 0.8 * max(gaps))
+        if equal:  # a short path in a wide figure: let the blocks and the distances grow before the margins do
+            wider = min(0.5 * slack / max(len(widths), 1), 0.6 * max(widths.values(), default=0.0))
+            widths = {key: value + wider for key, value in widths.items()}
+            slack = room - (sum(widths.values()) + sums + sum(gaps))
+            grow = min(slack / max(sum(1 for g in gaps if g), 1), 1.2 * max(gaps))
             gaps = [g + grow if g else g for g in gaps]
             slack = room - (sum(widths.values()) + sums + sum(gaps))
         x = self.left + slack / 2.0
@@ -220,10 +231,11 @@ class BlockDiagram:
             else:
                 self.draw_block(x_main - width / 2, y + h / 2, width, element)
             y += size_y
-        out = max(units(28.0), size("small") * 1.9)
-        fig.arrow(x_main, y, x_main, y + out, "ink", "inkf")
-        if names[-1]:
-            fig.text(x_main + units(7.0), y + out * 0.72, names[-1], "s", raw=True)
+        out = 0.0 if self.ring else max(units(28.0), size("small") * 1.9)
+        if out:
+            fig.arrow(x_main, y, x_main, y + out, "ink", "inkf")
+            if names[-1]:
+                fig.text(x_main + units(7.0), y + out * 0.72, names[-1], "s", raw=True)
         stops.append((y, y + out))
         bottom = y + out
         for injection in self.injections:
@@ -235,20 +247,24 @@ class BlockDiagram:
             top, end = stops[after + 1]
             ty = top + units(9.0) if after + 1 == len(elements) else (top + end) / 2
             cy = centres[id(loop["to"])]
+            leave = x_main
+            if self.ring:  # the return leaves the last block itself, from its left edge
+                ty, leave = centres[id(elements[-1])], x_main - width / 2
             if cy >= ty:
                 raise ValueError("Block diagram: a feedback path returns to a junction before its take-off point")
             x = returns[loop["level"]]
             edge = x_main - (r if loop["to"]["kind"] == "sum" else width / 2)
-            fig.node(x_main, ty, "inkf")
+            if not self.ring:
+                fig.node(x_main, ty, "inkf")
             via = loop["via"]
             if not via:
-                fig.polyline([(x_main, ty), (x, ty), (x, cy)], "ink")
+                fig.polyline([(leave, ty), (x, ty), (x, cy)], "ink")
             else:
                 span = ty - cy
                 if len(via) * h + units(20.0) * (len(via) + 1) > span:
                     raise ValueError("Block diagram: the blocks of a feedback path do not fit beside the forward path")
                 gap = (span - len(via) * h) / (len(via) + 1)
-                fig.polyline([(x_main, ty), (x, ty)], "ink")
+                fig.polyline([(leave, ty), (x, ty)], "ink")
                 at = ty
                 for title, sub in via:
                     fig.arrow(x, at, x, at - gap, "ink", "inkf")
@@ -352,13 +368,17 @@ class BlockDiagram:
             arrow = self.arrows[after + 1]
             tx = arrow["x0"] + (arrow["x1"] - arrow["x0"]) * 0.5 if after + 1 < len(self.arrows) - 1 else arrow["x0"] + units(9.0)
             sx = self.centre(loop["to"])
+            start = y
+            if self.ring:  # the return leaves the last block itself, from its lower edge
+                tx, start = self.centre(self.elements[-1]), y + h / 2
             if sx >= tx:
                 raise ValueError("Block diagram: a feedback path returns to a junction before its take-off point")
             fy = offsets[loop["level"]]
-            fig.node(tx, y, "inkf")
+            if not self.ring:
+                fig.node(tx, y, "inkf")
             via = loop["via"]
             if not via:
-                fig.polyline([(tx, y), (tx, fy), (sx, fy)], "ink")
+                fig.polyline([(tx, start), (tx, fy), (sx, fy)], "ink")
             else:
                 widths = [self.block_text_width({"title": title, "sub": sub}) for title, sub in via]
                 widths = [max(widths)] * len(widths)
@@ -366,7 +386,7 @@ class BlockDiagram:
                 if sum(widths) + units(24.0) * (len(via) + 1) > span:
                     raise ValueError("Block diagram: the blocks of a feedback path do not fit under the forward path")
                 gap = (span - sum(widths)) / (len(via) + 1)
-                fig.polyline([(tx, y), (tx, fy)], "ink")
+                fig.polyline([(tx, start), (tx, fy)], "ink")
                 x = tx
                 for (title, sub), w in zip(via, widths):
                     fig.arrow(x, fy, x - gap, fy, "ink", "inkf")

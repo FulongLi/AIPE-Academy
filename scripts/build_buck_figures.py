@@ -1,13 +1,13 @@
-"""Draw the narrow editions of the three figures of the Buck design tutorial.
+"""Draw the figures of the Buck design tutorial that this repository draws itself.
 
-The tutorial (curriculum/03-converters/buck-converter.md) came from the AIPE website with three
-wide figures, which stay as they were migrated (references/website-migration.json records them).
-A phone needs the same content laid out for a narrow column, so this script draws it again in the
-shared AIPE figure style:
+The tutorial (curriculum/03-converters/buck-converter.md) came from the AIPE website with three wide figures
+(references/website-migration.json records them). A phone needs the same content laid out for a narrow column, and
+every schematic and block diagram of the course is drawn by one hand, so this script draws, in the shared AIPE
+figure style and with the drawing kits:
 
-    assets/migrated/buck/circuit-buck.narrow.svg
-    assets/migrated/buck/buck-waveforms.narrow.svg
-    assets/migrated/buck/feedback-loop.narrow.svg
+    assets/migrated/buck/circuit-buck.svg          and its .narrow twin   (scripts/schematic_kit.py)
+    assets/migrated/buck/feedback-loop.svg         and its .narrow twin   (scripts/block_kit.py)
+    assets/migrated/buck/buck-waveforms.narrow.svg                        (the wide file stays as it was migrated)
 
     python scripts/build_buck_figures.py          # redraw
     python scripts/build_buck_figures.py --check  # fail if a committed figure is stale
@@ -27,35 +27,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import figure_style as lib  # noqa: E402
 from figure_style import Figure, Plot, n, size, sym, units  # noqa: E402
 from block_kit import BlockDiagram  # noqa: E402
+from schematic_kit import Schematic  # noqa: E402
 
 OUT = "assets/migrated/buck"
 V_IN, V_OUT, I_OUT, L, F_SW = 24.0, 12.0, 2.5, 150e-6, 100e3
 MINUS = "\u2212"
-
-
-def capacitor(fig: Figure, x: float, y0: float, y1: float) -> None:
-    mid = (y0 + y1) / 2.0
-    fig.line(x, y0, x, mid - 3)
-    fig.line(x, mid + 3, x, y1)
-    fig.line(x - 8, mid - 3, x + 8, mid - 3)
-    fig.line(x - 8, mid + 3, x + 8, mid + 3)
-
-
-def diode(fig: Figure, x: float, y_from: float, y_to: float) -> None:
-    """A diode on a vertical line; it conducts from y_from to y_to."""
-    mid, s = (y_from + y_to) / 2.0, (1.0 if y_to > y_from else -1.0)
-    fig.line(x, y_from, x, mid - 6 * s)
-    fig.line(x, mid + 6 * s, x, y_to)
-    fig.polygon([(x - 7, mid - 6 * s), (x + 7, mid - 6 * s), (x, mid + 6 * s)], "ink o")
-    fig.line(x - 7, mid + 6 * s, x + 7, mid + 6 * s)
-
-
-def inductor(fig: Figure, x0: float, x1: float, y: float, turns: int = 4) -> None:
-    """Humps between x0 and x1 on a horizontal line."""
-    r = (x1 - x0) / (2.0 * turns)
-    path = f"M {n(x0)} {n(y)} " + " ".join(f"a {n(r)} {n(r)} 0 0 1 {n(2 * r)} 0" for _ in range(turns))
-    fig.see(y - r, y)
-    fig.add(f'<path d="{path}" class="ink"/>')
 
 
 def fig_circuit() -> Figure:
@@ -63,43 +39,25 @@ def fig_circuit() -> Figure:
                  "A circuit. A source V in with an input capacitor C1 across it. The switch Q1 leads from the positive rail to the "
                  "switch node. The diode D1 freewheels from the return to the switch node. The inductor L1 leads from the switch "
                  "node to the output, where the capacitor C2 and the load R1 connect to the return.")
-    top, bottom = 44.0, 150.0
-    mid = (top + bottom) / 2.0
-    # source and input capacitor
-    fig.line(34, top, 34, mid - 16)
-    fig.circle(34, mid, 16)
-    fig.line(34, mid + 16, 34, bottom)
-    fig.line(29, mid - 7, 39, mid - 7)
-    fig.line(34, mid - 12, 34, mid - 2)
-    fig.line(29, mid + 8, 39, mid + 8)
-    fig.text(56, mid + size("small") * 0.35, sym("V", "in"), "", "start", raw=True)
-    fig.line(34, top, 150, top)
-    fig.line(34, bottom, 410, bottom)
-    capacitor(fig, 110, top, bottom)
-    fig.node(110, top)
-    fig.node(110, bottom)
-    fig.text(122, mid + size("small") * 0.35, sym("C", "1"), "", "start", raw=True)
-    # switch: a box with its name, between the rail and the switch node
-    fig.rect(150, top - 14, 50, 28, "neutral f", 4)
-    fig.text(175, top + size("text") * 0.35, sym("Q", "1"), "", "middle", raw=True)
-    fig.line(200, top, 244, top)
-    # freewheeling diode from the return up to the switch node
-    diode(fig, 222, bottom, top)
-    fig.node(222, bottom)
-    fig.node(222, top, "s1f", units(3.4))
-    fig.text(234, mid + size("small") * 0.35, sym("D", "1"), "", "start", raw=True)
-    # inductor, output capacitor and load
-    inductor(fig, 244, 308, top)
-    fig.text(276, top - 8 - size("small") * 0.9, sym("L", "1"), "", "middle", raw=True)
-    fig.line(308, top, 410, top)
-    capacitor(fig, 344, top, bottom)
-    fig.node(344, top)
-    fig.node(344, bottom)
-    fig.text(356, mid + size("small") * 0.35, sym("C", "2"), "", "start", raw=True)
-    fig.line(410, top, 410, mid - 18)
-    fig.rect(403, mid - 18, 14, 36, "neutral f", 2)
-    fig.line(410, mid + 18, 410, bottom)
-    fig.text(397, mid + size("small") * 0.35, sym("R", "1"), "", "end", raw=True)
+    sch = Schematic(fig, y=14.0)
+    source = sch.part("source_dc", (2, 6), label=sym("V", "in"), side="left")
+    c_in = sch.part("capacitor", (7, 6), label=sym("C", "1"))
+    q = sch.part("mosfet", (14, 2), label=sym("Q", "1"))
+    d = sch.part("diode", (14, 10), label=sym("D", "1"))
+    coil = sch.part("inductor", (19, 6), "left", label=sym("L", "1"))
+    c_out = sch.part("capacitor", (25, 9), label=sym("C", "2"), side="left")
+    load = sch.part("resistor", (30, 9), label=sym("R", "1"))
+    sch.part("ground", (10.5, 12))
+    sch.wire(source.pin("p"), (2, 0), q.pin("d"))
+    sch.wire(source.pin("n"), (2, 12), (30, 12), load.pin("b"))
+    sch.wire(c_in.pin("a"), (7, 0))
+    sch.wire(c_in.pin("b"), (7, 12))
+    sch.wire(q.pin("s"), d.pin("k"))
+    sch.wire(sch.node((14, 6), "s1"), coil.pin("a"))
+    sch.wire(coil.pin("b"), (30, 6), load.pin("a"))
+    sch.wire((25, 6), c_out.pin("a"))
+    sch.wire(c_out.pin("b"), (25, 12))
+    sch.draw()
     fig.cursor = size("small") * 0.2
     fig.legend([("dot", "s1f", "switch node")])
     return fig
@@ -169,11 +127,16 @@ FIGURES = {
 }
 
 
+WIDE_TOO = ("circuit-buck", "feedback-loop")  # redrawn in both editions; the waveforms keep their migrated wide file
+
+
 def build() -> dict[str, str]:
-    """The narrow edition of each figure: relative path -> SVG text."""
+    """Every file this script draws: relative path -> SVG text."""
+    outputs = {}
     lib.set_edition("narrow")
-    outputs = {f"{OUT}/{name}.narrow.svg": function().render() for name, function in FIGURES.items()}
+    outputs.update({f"{OUT}/{name}.narrow.svg": function().render() for name, function in FIGURES.items()})
     lib.set_edition("wide")
+    outputs.update({f"{OUT}/{name}.svg": FIGURES[name]().render() for name in WIDE_TOO})
     return outputs
 
 

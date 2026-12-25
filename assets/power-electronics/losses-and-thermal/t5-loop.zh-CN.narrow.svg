@@ -5,23 +5,19 @@
 <text x="6" y="25.64" class="t">损耗决定温度，温度又决定损耗</text>
 <text x="6" y="49.84" class="s secf">一只器件在额定电流下的电热回路</text>
 <g transform="translate(0 64.86)">
-<line x1="138.04" y1="34" x2="245.82" y2="34" class="ink"/>
-<polygon points="256.44,34 245.82,29.54 245.82,38.46" class="inkf" style="stroke:none"/>
-<text x="192.69" y="24.9" class="s" text-anchor="middle">损耗 9.21 W</text>
-<line x1="383.89" y1="34" x2="418.79" y2="34" class="ink"/>
-<polygon points="429.41,34 418.79,29.54 418.79,38.46" class="inkf" style="stroke:none"/>
-<text x="402.1" y="24.9" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">j</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<rect x="10.59" y="2.37" width="127.45" height="63.27" rx="7.59" class="neutral f"/>
-<text x="74.31" y="28.16" class="" text-anchor="middle">损耗模型</text>
-<text x="74.31" y="50.69" class="s secf" text-anchor="middle">温度 → 损耗</text>
-<rect x="256.44" y="2.37" width="127.45" height="63.27" rx="7.59" class="neutral f"/>
-<text x="320.17" y="28.16" class="" text-anchor="middle">热网络</text>
-<text x="320.17" y="50.69" class="s secf" text-anchor="middle">损耗 → 温度</text>
-<circle cx="397.55" cy="34" r="3.94" class="inkf" style="stroke:none"/>
-<polyline points="397.55,34 397.55,92.94 74.31,92.94" class="ink"/>
-<line x1="74.31" y1="92.94" x2="74.31" y2="76.26" class="ink"/>
-<polygon points="74.31,65.63 69.85,76.26 78.78,76.26" class="inkf" style="stroke:none"/>
-<text x="235.93" y="114.64" class="s secf" text-anchor="middle">结温 113.2 °C</text>
+<line x1="139.53" y1="34" x2="289.85" y2="34" class="ink"/>
+<polygon points="300.47,34 289.85,29.54 289.85,38.46" class="inkf" style="stroke:none"/>
+<text x="215.45" y="24.9" class="s" text-anchor="middle">损耗 9.21 W</text>
+<rect x="4" y="2.37" width="135.53" height="63.27" rx="7.59" class="neutral f"/>
+<text x="71.77" y="28.16" class="" text-anchor="middle">损耗模型</text>
+<text x="71.77" y="50.69" class="s secf" text-anchor="middle">温度 → 损耗</text>
+<rect x="300.47" y="2.37" width="135.53" height="63.27" rx="7.59" class="neutral f"/>
+<text x="368.23" y="28.16" class="" text-anchor="middle">热网络</text>
+<text x="368.23" y="50.69" class="s secf" text-anchor="middle">损耗 → 温度</text>
+<polyline points="368.23,65.63 368.23,92.94 71.77,92.94" class="ink"/>
+<line x1="71.77" y1="92.94" x2="71.77" y2="76.26" class="ink"/>
+<polygon points="71.77,65.63 67.3,76.26 76.23,76.26" class="inkf" style="stroke:none"/>
+<text x="220" y="114.64" class="s secf" text-anchor="middle">结温 113.2 °C</text>
 </g>
 <g transform="translate(0 195.28)">
 <text x="6" y="29.21" class="s secf">环路增益 0.17：结温每升高 1 K，增加的损耗会再带来</text>

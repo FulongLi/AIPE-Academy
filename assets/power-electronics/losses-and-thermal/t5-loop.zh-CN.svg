@@ -1,29 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 105.02" width="720" height="171.85" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 111.13" width="720" height="181.85" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">损耗决定温度，温度又决定损耗</title>
 <desc id="figure-desc">两个方框首尾相接。损耗模型把电流和结温变成 9.21 W 的损耗；热网络把损耗变成 113.2 °C 的结温，结温又回到损耗模型。环路增益为 0.17。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">损耗决定温度，温度又决定损耗</text>
 <text x="6" y="22.55" class="s secf">一只器件在额定电流下的电热回路</text>
-<g transform="translate(0 11.57)">
-<line x1="127.95" y1="34" x2="215.72" y2="34" class="ink"/>
-<polygon points="220,34 215.72,32.2 215.72,35.8" class="inkf" style="stroke:none"/>
-<text x="172.14" y="30.33" class="s" text-anchor="middle">损耗 9.21 W</text>
-<line x1="269.21" y1="34" x2="356.98" y2="34" class="ink"/>
-<polygon points="361.25,34 356.98,32.2 356.98,35.8" class="inkf" style="stroke:none"/>
-<text x="313.4" y="30.33" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">j</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<rect x="78.75" y="20.02" width="49.21" height="27.96" rx="3.06" class="neutral f"/>
-<text x="103.35" y="31.63" class="" text-anchor="middle">损耗模型</text>
-<text x="103.35" y="41.53" class="s secf" text-anchor="middle">温度 → 损耗</text>
-<rect x="220" y="20.02" width="49.21" height="27.96" rx="3.06" class="neutral f"/>
-<text x="244.6" y="31.63" class="" text-anchor="middle">热网络</text>
-<text x="244.6" y="41.53" class="s secf" text-anchor="middle">损耗 → 温度</text>
-<circle cx="274.71" cy="34" r="1.59" class="inkf" style="stroke:none"/>
-<polyline points="274.71,34 274.71,58.98 103.35,58.98" class="ink"/>
-<line x1="103.35" y1="58.98" x2="103.35" y2="52.26" class="ink"/>
-<polygon points="103.35,47.98 101.55,52.26 105.15,52.26" class="inkf" style="stroke:none"/>
-<text x="189.03" y="68.51" class="s secf" text-anchor="middle">结温 113.2 °C</text>
+<g transform="translate(0 14.63)">
+<line x1="163.75" y1="34" x2="271.97" y2="34" class="ink"/>
+<polygon points="276.25,34 271.97,32.2 271.97,35.8" class="inkf" style="stroke:none"/>
+<text x="218.17" y="30.33" class="s" text-anchor="middle">损耗 9.21 W</text>
+<rect x="75.24" y="16.97" width="88.51" height="34.07" rx="3.06" class="neutral f"/>
+<text x="119.49" y="28.58" class="" text-anchor="middle">损耗模型</text>
+<text x="119.49" y="38.48" class="s secf" text-anchor="middle">温度 → 损耗</text>
+<rect x="276.25" y="16.97" width="88.51" height="34.07" rx="3.06" class="neutral f"/>
+<text x="320.51" y="28.58" class="" text-anchor="middle">热网络</text>
+<text x="320.51" y="38.48" class="s secf" text-anchor="middle">损耗 → 温度</text>
+<polyline points="320.51,51.03 320.51,62.03 119.49,62.03" class="ink"/>
+<line x1="119.49" y1="62.03" x2="119.49" y2="55.31" class="ink"/>
+<polygon points="119.49,51.03 117.7,55.31 121.29,55.31" class="inkf" style="stroke:none"/>
+<text x="220" y="71.57" class="s secf" text-anchor="middle">结温 113.2 °C</text>
 </g>
-<g transform="translate(0 86.69)">
+<g transform="translate(0 92.8)">
 <text x="6" y="12.83" class="s secf">环路增益 0.17：结温每升高 1 K，增加的损耗会再带来 0.17 K。器件和散热路径的参数均为假设值；模型计算结果。</text>
 </g>
 </svg>

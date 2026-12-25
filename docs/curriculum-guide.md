@@ -132,6 +132,35 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
   differences; without the tool or without ngspice it says which part it
   skipped. Claim only what the tool's documentation at that tag says.
 
+### The harness of a lesson
+
+A new lesson adds four things and edits no shared list:
+
+| What | Where | Built on |
+| --- | --- | --- |
+| the lab | `labs/<domain>/<name>.py` | the contract of `labs/buck_open.py` |
+| the figures | `scripts/lesson_figures/<name>.py`, one module per lesson | `scripts/figure_tools.py` |
+| the tests | `tests/test_<name>.py`, one class per lesson | `tests/lesson_checks.py` |
+| the lesson | two Markdown files and two records in `curriculum/catalogue.json` | `templates/lesson-template-visual.md` |
+
+- **Figures.** `scripts/build_lesson_figures.py` finds every module in `scripts/lesson_figures/` and writes its
+  figures in both languages and both editions, with the frames and the manifest of an interactive figure;
+  `--check` refuses a stale file, a file no module draws and a placeholder. A module states `OUT` (a folder under
+  `assets/` that no older `build_*_figures.py` script writes), `PREFIX` (what its figure names begin with),
+  `FIGURES` (name to function) and, where a figure is interactive, `INTERACTIVE`; `scripts/figure_tools.py` says
+  exactly what each holds and hands on `Figure`, `Plot`, `Schematic`, `BlockDiagram`, `T`, `both`, `v`, `num`,
+  `unit` and `render_all`. There is no build script per module and nothing to add to CI.
+- **Placeholders.** While a lesson is drafted, `figure_tools.placeholder(name, kind, title, what, parts)` stands
+  for a schematic or block diagram not yet drawn; `--placeholders` lists those left. A placeholder cannot reach
+  main: `--check` and the lesson's own test refuse it.
+- **Tests.** A test class subclasses `lesson_checks.LessonChecks` beside `unittest.TestCase`, states `SLUG`,
+  `FOLDER`, `MODULE`, `FIGURES`, `GIVEN`, `INTERACTIVE` and `quoted()`, and inherits the checks every picture-first
+  lesson must pass: numbers from the lab, editions in step, figures current and used, static accessible images,
+  the interactive contract, registration. It adds the statements of its own lesson, and `frames_show` for the
+  numbers of every frame. `lesson_checks.lab_runs_and_refuses` checks a lab's command line.
+- The lessons written before this harness keep their older scripts (`build_inverter_figures.py` and the others)
+  and tests; they are not moved.
+
 ### Schematics and block diagrams
 
 Both kits draw into a `Figure` of `scripts/figure_style.py`, in both editions

@@ -923,11 +923,10 @@ def fig_loop() -> Figure:
                    f"Celsius, which goes back into the loss model. The loop gain is {v(loop['loop_gain']):.2f}.",
                    f"两个方框首尾相接。损耗模型把电流和结温变成 {v(loop['loss_per_device']):.2f} W 的损耗；热网络把损耗变成 {v(loop['junction_temperature']):.1f} \u00b0C 的结温，"
                    f"结温又回到损耗模型。环路增益为 {v(loop['loop_gain']):.2f}。"))
-    bd = BlockDiagram(fig, y=34.0, enter=False)
+    bd = BlockDiagram(fig, y=34.0, ring=True)
     model = bd.block(T("loss model", "损耗模型"), T("temperature \u2192 loss", "温度 → 损耗"))
     bd.signal(T(f"loss {v(loop['loss_per_device']):.2f} W", f"损耗 {v(loop['loss_per_device']):.2f} W"))
     bd.block(T("thermal network", "热网络"), T("loss \u2192 temperature", "损耗 → 温度"))
-    bd.signal(sym("T", "j"))
     bd.feedback(to=model, label=T(f"junction temperature {v(loop['junction_temperature']):.1f} \u00b0C", f"结温 {v(loop['junction_temperature']):.1f} \u00b0C"))
     bd.draw()
     fig.cursor = size("small") * 0.3

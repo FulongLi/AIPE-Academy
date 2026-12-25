@@ -53,7 +53,7 @@ def unit(text: str, name: str) -> str:
     return text if lib.EDITION == "narrow" and len(text) + 1 + len(name) > 4 else f"{text} {name}"
 
 
-FRAME_GRID = {"wide": 11.0, "narrow": 13.0}  # the frames of the two states share one scale in each edition
+FRAME_GRID = {"wide": 13.0, "narrow": 13.0}  # the frames of the two states share one scale in each edition
 RAIL_TOP, NODE_Y, RAIL_BOTTOM = 0.0, 5.0, 10.0
 LEG_X = 12.0
 

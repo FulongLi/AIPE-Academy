@@ -1,62 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 231.98" width="720" height="379.61" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 251.98" width="720" height="412.34" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">每个状态下，都有一只开关把电感接到一条母线上</title>
 <desc id="figure-desc">开关单元的两个状态。上管导通时，开关节点接到上母线：电源、上管、电感和负载构成一个回路，电感电流上升。下管导通时，开关节点接到下母线：电感电流经下管和负载续流，并逐渐下降。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">每个状态下，都有一只开关把电感接到一条母线上</text>
 <text x="6" y="22.55" class="s secf">导通的路径用粗线画出</text>
 <g transform="translate(0 29.15)">
-<polyline points="189.75,66 189.75,77" class="ink"/>
-<polyline points="189.75,77 189.75,88" class="s1 thick"/>
-<polyline points="189.75,77 222.75,77" class="s1 thick"/>
-<polyline points="79.75,55 79.75,22 189.75,22" class="ink"/>
-<polyline points="79.75,99 79.75,132 189.75,132" class="ink"/>
-<polyline points="266.75,77 365.75,77 365.75,82.5" class="s1 thick"/>
-<polyline points="365.75,126.5 365.75,132 189.75,132" class="s1 thick"/>
-<polyline points="310.75,77 310.75,82.5" class="ink"/>
-<polyline points="310.75,126.5 310.75,132" class="ink"/>
-<path d="M 189.75 22 L 189.75 33" class="ink"/>
-<path d="M 189.75 66 L 189.75 55" class="ink"/>
-<path d="M 189.75 55 L 200.2 35.75" class="ink"/>
-<circle cx="189.75" cy="33" r="1.54" class="inkf" style="stroke:none"/>
-<circle cx="189.75" cy="55" r="1.54" class="inkf" style="stroke:none"/>
-<path d="M 189.75 88 L 189.75 99" class="s1 thick"/>
-<path d="M 189.75 132 L 189.75 121" class="s1 thick"/>
-<path d="M 189.75 121 L 189.75 99" class="s1 thick"/>
-<circle cx="189.75" cy="99" r="1.54" class="s1f" style="stroke:none"/>
-<circle cx="189.75" cy="121" r="1.54" class="s1f" style="stroke:none"/>
-<path d="M 253.55 77 C 253.55 75.83 254.01 74.71 254.84 73.89 C 255.66 73.06 256.78 72.6 257.95 72.6 C 259.12 72.6 260.24 73.06 261.06 73.89 C 261.89 74.71 262.35 75.83 262.35 77" class="s1 thick"/>
-<path d="M 244.75 77 C 244.75 74.57 246.72 72.6 249.15 72.6 C 251.58 72.6 253.55 74.57 253.55 77" class="s1 thick"/>
-<path d="M 235.95 77 C 235.95 74.57 237.92 72.6 240.35 72.6 C 242.78 72.6 244.75 74.57 244.75 77" class="s1 thick"/>
-<path d="M 227.15 77 C 227.15 74.57 229.12 72.6 231.55 72.6 C 232.72 72.6 233.84 73.06 234.66 73.89 C 235.49 74.71 235.95 75.83 235.95 77" class="s1 thick"/>
-<path d="M 266.75 77 L 262.35 77" class="s1 thick"/>
-<path d="M 222.75 77 L 227.15 77" class="s1 thick"/>
-<path d="M 79.75 88 L 79.75 99" class="ink"/>
-<path d="M 90.75 77 C 90.75 83.07 85.82 88 79.75 88 C 73.68 88 68.75 83.07 68.75 77 C 68.75 70.93 73.68 66 79.75 66 C 85.82 66 90.75 70.93 90.75 77 Z" class="ink"/>
-<path d="M 79.75 55 L 79.75 66" class="ink"/>
-<path d="M 76.45 72.05 L 83.05 72.05" class="ink"/>
-<path d="M 79.75 68.75 L 79.75 75.35" class="ink"/>
-<path d="M 76.45 81.95 L 83.05 81.95" class="ink"/>
-<path d="M 310.75 82.5 L 310.75 101.2" class="ink"/>
-<path d="M 310.75 107.8 L 310.75 126.5" class="ink"/>
-<path d="M 299.75 101.2 L 321.75 101.2" class="ink"/>
-<path d="M 299.75 107.8 L 321.75 107.8" class="ink"/>
-<path d="M 365.75 126.5 L 365.75 115.5" class="s1 thick"/>
-<path d="M 365.75 93.5 L 365.75 82.5" class="s1 thick"/>
-<path d="M 360.25 104.5 L 360.25 93.5 L 371.25 93.5 L 371.25 115.5 L 360.25 115.5 L 360.25 104.5" class="s1 thick"/>
-<circle cx="189.75" cy="77" r="3.3" class="s2f" style="stroke:none"/>
-<circle cx="189.75" cy="132" r="1.87" class="inkf" style="stroke:none"/>
-<circle cx="310.75" cy="77" r="1.87" class="inkf" style="stroke:none"/>
-<circle cx="310.75" cy="132" r="1.87" class="inkf" style="stroke:none"/>
-<text x="179.85" y="46.75" class="s secf" text-anchor="end">上管</text>
-<text x="179.85" y="112.75" class="s secf" text-anchor="end">下管</text>
-<text x="244.75" y="64.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
-<text x="62.15" y="79.98" class="" text-anchor="end">24 V</text>
-<text x="377.85" y="107.48" class="" text-anchor="start">12 V</text>
-<text x="6" y="155.9" class="s" text-anchor="start">下管导通</text>
-<text x="6" y="166.9" class="s secf" text-anchor="start">开关节点为 0 V</text>
-<text x="6" y="177.9" class="s secf" text-anchor="start">电感电压 −12 V：电流下降</text>
+<polyline points="184.25,74 184.25,87" class="ink"/>
+<polyline points="184.25,87 184.25,100" class="s1 thick"/>
+<polyline points="184.25,87 223.25,87" class="s1 thick"/>
+<polyline points="54.25,61 54.25,22 184.25,22" class="ink"/>
+<polyline points="54.25,113 54.25,152 184.25,152" class="ink"/>
+<polyline points="275.25,87 392.25,87 392.25,93.5" class="s1 thick"/>
+<polyline points="392.25,145.5 392.25,152 184.25,152" class="s1 thick"/>
+<polyline points="327.25,87 327.25,93.5" class="ink"/>
+<polyline points="327.25,145.5 327.25,152" class="ink"/>
+<path d="M 184.25 22 L 184.25 35" class="ink"/>
+<path d="M 184.25 74 L 184.25 61" class="ink"/>
+<path d="M 184.25 61 L 196.6 38.25" class="ink"/>
+<circle cx="184.25" cy="35" r="1.82" class="inkf" style="stroke:none"/>
+<circle cx="184.25" cy="61" r="1.82" class="inkf" style="stroke:none"/>
+<path d="M 184.25 100 L 184.25 113" class="s1 thick"/>
+<path d="M 184.25 152 L 184.25 139" class="s1 thick"/>
+<path d="M 184.25 139 L 184.25 113" class="s1 thick"/>
+<circle cx="184.25" cy="113" r="1.82" class="s1f" style="stroke:none"/>
+<circle cx="184.25" cy="139" r="1.82" class="s1f" style="stroke:none"/>
+<path d="M 259.65 87 C 259.65 85.62 260.2 84.3 261.17 83.32 C 262.15 82.35 263.47 81.8 264.85 81.8 C 266.23 81.8 267.55 82.35 268.53 83.32 C 269.5 84.3 270.05 85.62 270.05 87" class="s1 thick"/>
+<path d="M 249.25 87 C 249.25 84.13 251.58 81.8 254.45 81.8 C 257.32 81.8 259.65 84.13 259.65 87" class="s1 thick"/>
+<path d="M 238.85 87 C 238.85 84.13 241.18 81.8 244.05 81.8 C 246.92 81.8 249.25 84.13 249.25 87" class="s1 thick"/>
+<path d="M 228.45 87 C 228.45 84.13 230.78 81.8 233.65 81.8 C 235.03 81.8 236.35 82.35 237.33 83.32 C 238.3 84.3 238.85 85.62 238.85 87" class="s1 thick"/>
+<path d="M 275.25 87 L 270.05 87" class="s1 thick"/>
+<path d="M 223.25 87 L 228.45 87" class="s1 thick"/>
+<path d="M 54.25 100 L 54.25 113" class="ink"/>
+<path d="M 67.25 87 C 67.25 94.18 61.43 100 54.25 100 C 47.07 100 41.25 94.18 41.25 87 C 41.25 79.82 47.07 74 54.25 74 C 61.43 74 67.25 79.82 67.25 87 Z" class="ink"/>
+<path d="M 54.25 61 L 54.25 74" class="ink"/>
+<path d="M 50.35 81.15 L 58.15 81.15" class="ink"/>
+<path d="M 54.25 77.25 L 54.25 85.05" class="ink"/>
+<path d="M 50.35 92.85 L 58.15 92.85" class="ink"/>
+<path d="M 327.25 93.5 L 327.25 115.6" class="ink"/>
+<path d="M 327.25 123.4 L 327.25 145.5" class="ink"/>
+<path d="M 314.25 115.6 L 340.25 115.6" class="ink"/>
+<path d="M 314.25 123.4 L 340.25 123.4" class="ink"/>
+<path d="M 392.25 145.5 L 392.25 132.5" class="s1 thick"/>
+<path d="M 392.25 106.5 L 392.25 93.5" class="s1 thick"/>
+<path d="M 385.75 119.5 L 385.75 106.5 L 398.75 106.5 L 398.75 132.5 L 385.75 132.5 L 385.75 119.5" class="s1 thick"/>
+<circle cx="184.25" cy="87" r="3.9" class="s2f" style="stroke:none"/>
+<circle cx="184.25" cy="152" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="327.25" cy="87" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="327.25" cy="152" r="2.21" class="inkf" style="stroke:none"/>
+<text x="172.55" y="50.75" class="s secf" text-anchor="end">上管</text>
+<text x="172.55" y="128.75" class="s secf" text-anchor="end">下管</text>
+<text x="249.25" y="72.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="33.45" y="89.98" class="" text-anchor="end">24 V</text>
+<text x="406.55" y="122.48" class="" text-anchor="start">12 V</text>
+<text x="6" y="175.9" class="s" text-anchor="start">下管导通</text>
+<text x="6" y="186.9" class="s secf" text-anchor="start">开关节点为 0 V</text>
+<text x="6" y="197.9" class="s secf" text-anchor="start">电感电压 −12 V：电流下降</text>
 </g>
-<g transform="translate(0 210.35)">
+<g transform="translate(0 230.35)">
 <circle cx="9.3" cy="12.69" r="2.44" class="s2f" style="stroke:none"/>
 <text x="16.27" y="15.03" class="s">开关节点</text>
 <line x1="59.6" y1="12.69" x2="73.04" y2="12.69" class="s1 thick"/>

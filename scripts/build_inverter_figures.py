@@ -109,6 +109,8 @@ def fig_bridge_state() -> Figure:
                    "is 533 V and those of b and c are minus 267 V.",
                    "三个半桥桥臂接在直流母线之间，向星形联结的负载供电。a 相接正母线，b、c 相接负母线。直流母线 800 V 时，线电压 ab 为 800 V，"
                    "a 相相电压 533 V，b、c 相各为 −267 V。"))
+    # The conventional drawing: three equal legs at one pitch; each output is tapped one row lower than the leg before,
+    # leaves horizontally to the right across the legs it passes (a crossing without a dot), and ends in its load.
     sch = Schematic(fig, y=12.0)
     upper_source = sch.part("source_dc", (2, 4))
     lower_source = sch.part("source_dc", (2, 12))
@@ -118,21 +120,21 @@ def fig_bridge_state() -> Figure:
     sch.label((2, 8), "O", "left", "")
     uppers, loads = [], []
     for k, cls in enumerate(PHASE):
-        x, node_y, load_x = 10 + 6 * k, 10 - 2 * k, 28 + 4 * k   # leg a leaves lowest, so that no output crosses another
+        x, tap = 10 + 6 * k, 6 + 2 * k
         on = bool(state[k])
         upper = sch.part("switch_closed" if on else "switch_open", (x, 2), cls=cls + (" thick" if on else ""), label=("S1", "S3", "S5")[k], label_cls="s secf")
         lower = sch.part("switch_open" if on else "switch_closed", (x, 14), cls=cls + ("" if on else " thick"), label=("S4", "S6", "S2")[k], label_cls="s secf")
-        load = sch.part("resistor", (load_x, 13), cls=cls)
+        load = sch.part("resistor", (30, tap), "left", cls=cls)
         sch.wire(upper.pin("b"), lower.pin("a"), cls=cls)
-        sch.wire((x, node_y), (load_x, node_y), load.pin("a"), cls=cls)
-        sch.label((x, node_y), "abc"[k], "left", "")
+        sch.wire((x, tap), load.pin("a"), cls=cls)
+        sch.label((x, tap), "abc"[k], "left", "")
         uppers.append(upper)
         loads.append(load)
     sch.pitch(uppers)
-    sch.pitch(loads)
+    sch.pitch(loads, "y")
     sch.wire(loads[0].pin("b"), loads[2].pin("b"))
-    sch.label(loads[2].pin("b"), "n", "right", "")
-    sch.label(loads[1].pin("b"), T("load", "负载"), "below", "s secf")
+    sch.label(loads[1].pin("b"), "n", "right", "")
+    sch.label((30, 5.5), T("load", "负载"), "above", "s secf")
     sch.draw()
     fig.legend([("dot", "inkf", sym("v", "ab", f" = {signed(line[0])} V")), ("dot", "inkf", sym("v", "bc", f" = {signed(line[1])} V")),
                 ("dot", "s1f", sym("v", "an", f" = {signed(phase[0])} V")),
