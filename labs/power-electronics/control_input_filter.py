@@ -49,7 +49,7 @@ Validation performed by the script
     agrees with the formula at every test frequency, and the one measured on the switched circuit up to a fiftieth
     of the switching frequency; above that the switched circuit is reported, not checked.
     Without a filter the time stepping is that of control_core.simulate, step for step; tests/ asserts that the
-    numbers of the load step do not move when the time step is made five times finer.
+    printed dips do not move when the time step is made finer (they are extrapolated to a step of zero).
 
 Limits
     A model result, not a measurement: an averaged small-signal model and a time-stepping simulation of ideal
@@ -267,8 +267,10 @@ def impedance_peak(source: Filter) -> tuple[float, float]:
 
 
 def largest_change(source: Filter, plant: cc.Plant = PLANT) -> tuple[float, float]:
-    """Largest change of the loop gain's magnitude the filter causes between 100 Hz and half the switching frequency, in dB."""
-    return peak(lambda f: abs(cc.db(abs(correction(2j * math.pi * f, source, plant)))))
+    """Largest change of the loop gain's magnitude the filter causes between 100 Hz and half the switching frequency, in dB,
+    with its sign (positive: the loop gain is raised there; negative: lowered), and the frequency at which it lies."""
+    _, where = peak(lambda f: abs(cc.db(abs(correction(2j * math.pi * f, source, plant)))))
+    return cc.db(abs(correction(2j * math.pi * where, source, plant))), where
 
 
 def unstable_roots(function) -> int:
@@ -423,10 +425,10 @@ def run(source: Filter | None, periods: int, load_after: float | None = None, st
 
 
 @functools.lru_cache(maxsize=None)
-def step_response(source: Filter | None, switched: bool, load: float = STEP_LOAD, after: float = AFTER) -> dict:
+def step_response(source: Filter | None, switched: bool, load: float = STEP_LOAD, after: float = AFTER, steps: int = STEP_STEPS) -> dict:
     """The load step of the lesson: time counted from the step, output voltage as means over each switching period."""
     before = int(round(SETTLE / PLANT.period)) if switched else 2
-    trace = run(source, before + int(round(after / PLANT.period)), load_after=load, step_period=before, switched=switched, steps_per_period=STEP_STEPS)
+    trace = run(source, before + int(round(after / PLANT.period)), load_after=load, step_period=before, switched=switched, steps_per_period=steps)
     return {"time": [t - before * PLANT.period for t in trace["time"][before:]], "v_out": trace["v_out"][before:],
             "control_low": trace["control_low"], "control_high": trace["control_high"]}
 
@@ -435,10 +437,10 @@ def spread(values: list[float]) -> float:
     return max(values) - min(values)
 
 
-def step_metrics(source: Filter | None, switched: bool, load: float = STEP_LOAD) -> dict:
+def step_metrics(source: Filter | None, switched: bool, load: float = STEP_LOAD, steps: int = STEP_STEPS) -> dict:
     """Dip (the lowest mean in the first half millisecond), recovery, and what the oscillation does later: its swing in
     the second and in the third millisecond after the step."""
-    response = step_response(source, switched, load)
+    response = step_response(source, switched, load, AFTER, steps)
     reference = PLANT.v_out
     time, values = response["time"], response["v_out"]
     low = min(value for t, value in zip(time, values) if t <= 0.5e-3)
@@ -455,7 +457,19 @@ def step_metrics(source: Filter | None, switched: bool, load: float = STEP_LOAD)
         out["growth_rate"] = q(math.log(spread(late) / spread(early)) / 1e-3, "1/s")
     else:
         out["recovery"] = q(outside[-1] + PLANT.period if outside else 0.0, "s")
+        if switched:
+            # The switched loop has the compensator act once per time step, which leaves an error in proportion to
+            # the step: the dip is taken again with steps twice as long and the two are extrapolated to a step of zero.
+            out["dip_at_the_default_step"] = out["dip"]
+            out["dip"] = q(2.0 * (reference - low) - dip_only(source, STEP_STEPS // 2, load), "V")
     return out
+
+
+def dip_only(source: Filter | None, steps_per_period: int, load: float = STEP_LOAD) -> float:
+    """Dip of the switched circuit after the load step with a given number of time steps per period, in V."""
+    before = int(round(SETTLE / PLANT.period))
+    trace = run(source, before + 50, load_after=load, step_period=before, switched=True, steps_per_period=steps_per_period)
+    return PLANT.v_out - min(trace["v_out"][before:])
 
 
 def measure_input_impedance(frequency: float, switched: bool, steps_per_period: int | None = None) -> complex:
@@ -469,11 +483,11 @@ def measure_input_impedance(frequency: float, switched: bool, steps_per_period: 
     if abs(per - round(per)) > 1e-9:
         raise ValueError("the test frequency must divide the switching frequency")
     per = int(round(per))
-    settle = max(1, math.ceil(2e-3 * frequency))
-    measure = max(1, math.ceil(1e-3 * frequency))
+    settle = int(round(1e-3 * PLANT.frequency))       # switching periods before the measurement: the loop has settled by then
+    measure = max(1, math.ceil(0.5e-3 * frequency))   # whole periods of the sine
 
     def once(steps: int) -> complex:
-        return run(None, (settle + measure) * per, switched=switched, sine=(INJECT_AMPLITUDE, frequency), measure_from=settle * per,
+        return run(None, settle + measure * per, switched=switched, sine=(INJECT_AMPLITUDE, frequency), measure_from=settle,
                    steps_per_period=steps)["impedance"]
 
     if steps_per_period is not None:
@@ -501,7 +515,7 @@ def describe_case(name: str, source: Filter | None, simulate: bool) -> dict:
         change, where = largest_change(source)
         row["largest_change_of_loop_gain"] = {"change": q(change, "dB"), "frequency": q(where, "Hz")}
     if simulate:
-        averaged = step_metrics(source, False)
+        averaged = step_metrics(source, source is None, STEP_LOAD, STEP_STEPS // 2 if source is not None and not source.damped else STEP_STEPS)  # without a filter the switched circuit, which the load step needs anyway
         row["time_simulation"] = {"verdict": averaged["verdict"]}
         # An oscillation that grows too slowly to show within the simulated time is not held against the count.
         root = None if source is None or roots == 0 else unstable_root(source, cc.Plant(load=STEP_LOAD))
@@ -624,8 +638,11 @@ def analyse(filter_inductance: float = FILTER_INDUCTANCE, filter_capacitance: fl
     # ---- the load step
     steps = {}
     for name, source in (("no_filter", None), ("without_damping", bare), ("with_damping", damped)):
-        steps[name] = {"averaged": step_metrics(source, False), "switched": step_metrics(source, True)}
-    for name, case in zip(("no_filter", "without_damping", "with_damping"), cases):
+        # The switched circuit with the bare filter only has to show that it is unstable: coarser steps do.
+        steps[name] = {"switched": step_metrics(source, True, STEP_LOAD, STEP_STEPS // 2 if source is bare else STEP_STEPS)}
+        if source is not None:
+            steps[name]["averaged"] = step_metrics(source, False, STEP_LOAD, STEP_STEPS // 2 if source is bare else STEP_STEPS)
+    for name, case in zip(("without_damping", "with_damping"), cases[1:]):
         a, b = steps[name]["averaged"], steps[name]["switched"]
         if case["verdict"] == "stable" and (b["verdict"] != "stable" or abs(a["dip"]["value"] - b["dip"]["value"]) > 0.1 * b["dip"]["value"]):
             raise ValueError("internal check failed: the switched circuit and the averaged model disagree about the load step")

@@ -160,7 +160,7 @@ class Defaults(unittest.TestCase):
             self.assertTrue(row["phase_margin_gives_the_verdict"])
             self.assertEqual(row["time_simulation"]["verdict"], row["verdict"])
         self.assertAlmostEqual(v(bare["largest_change_of_loop_gain"]["change"]), 21.77, delta=0.01)
-        self.assertAlmostEqual(v(damped["largest_change_of_loop_gain"]["change"]), 2.55, delta=0.01)
+        self.assertAlmostEqual(v(damped["largest_change_of_loop_gain"]["change"]), -2.55, delta=0.01)   # lowered
 
     def test_margins_are_the_loop_gain_recomputed(self):
         for name, damped in (("filter without damping", False), ("filter with damping", True)):
@@ -211,12 +211,13 @@ class Defaults(unittest.TestCase):
     def test_load_step(self):
         step = RESULT["load_step"]
         self.assertEqual((v(step["current_before"]), v(step["current_after"]), v(step["band"])), (2.5, 3.0, 5e-3))
-        self.assertAlmostEqual(1e3 * v(step["no_filter"]["switched"]["dip"]), 60.6, delta=0.06)
+        self.assertAlmostEqual(1e3 * v(step["no_filter"]["switched"]["dip"]), 60.5, delta=0.05)
         self.assertAlmostEqual(1e6 * v(step["no_filter"]["switched"]["recovery"]), 450.0, delta=0.5)
-        self.assertAlmostEqual(1e3 * v(step["with_damping"]["switched"]["dip"]), 62.1, delta=0.05)
+        self.assertAlmostEqual(1e3 * v(step["with_damping"]["switched"]["dip"]), 62.0, delta=0.05)
         self.assertAlmostEqual(1e6 * v(step["with_damping"]["switched"]["recovery"]), 450.0, delta=0.5)
-        for name in ("no_filter", "with_damping"):
-            for kind in ("averaged", "switched"):
+        self.assertEqual(sorted(step["no_filter"]), ["switched"])   # without a filter only the switched circuit is run
+        for name, kind in (("no_filter", "switched"), ("with_damping", "averaged"), ("with_damping", "switched")):
+            if True:
                 row = step[name][kind]
                 self.assertEqual(row["verdict"], "stable")
                 self.assertFalse(row["control_reaches_limit"])
@@ -296,8 +297,8 @@ class Trends(unittest.TestCase):
         small = lab.analyse(simulate=False)
         large = lab.analyse(filter_capacitance=220e-6, damping_capacitance=1000e-6, damping_resistance=0.25, simulate=False)
         self.assertLess(v(large["filter"]["with_damping"]["peak"]), 0.5 * v(small["filter"]["with_damping"]["peak"]))
-        self.assertLess(v(large["loop_gain"]["cases"][2]["largest_change_of_loop_gain"]["change"]),
-                        v(small["loop_gain"]["cases"][2]["largest_change_of_loop_gain"]["change"]))
+        self.assertLess(abs(v(large["loop_gain"]["cases"][2]["largest_change_of_loop_gain"]["change"])),
+                        abs(v(small["loop_gain"]["cases"][2]["largest_change_of_loop_gain"]["change"])))
 
     def test_closed_loop_impedance_runs_from_the_negative_resistance_to_the_open_loop_impedance(self):
         low = 1.0 / lab.closed_loop_input_admittance(2j * math.pi * 10.0)

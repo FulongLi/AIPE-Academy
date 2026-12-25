@@ -18,7 +18,7 @@ Almost every converter has an L-C filter at its input, and a filter that is harm
 
 The converter is the one of this course, with the type-3 loop of [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md), which crosses at 10 kHz. Between source and converter sits one filter section, assumed and describing no product: an inductance $$L_f$$ of 47 μH and a capacitance $$C_f$$ of 22 μF, whose series resistance $$r_f$$ of 0.01 Ω is the only loss. Why a filter is there belongs to the lesson on conducted EMI and filter design (planned).
 
-Seen from the converter, with the source shorted, the filter shows its output impedance $$Z_o(s)$$ (Ω). It peaks at the corner frequency $$f_f = 1/(2\pi\sqrt{L_f C_f})$$, here 4.95 kHz, and that peak is the problem.
+Seen from the converter, with the source shorted, the filter shows its output impedance $$Z_o(s)$$ (Ω). It peaks at the corner frequency $$f_f = 1/(2\pi\sqrt{L_f C_f})$$, here 4.95 kHz.
 
 ## Constant power is a negative resistance
 
@@ -32,7 +32,7 @@ $$
 r_{in} = \frac{dV_{in}}{dI_{in}} = -\frac{V_{in}^2}{P} = -\frac{R}{D^2}
 $$
 
-With the load resistance $$R$$ (Ω) and the duty cycle $$D$$ of this converter that is −19.2 Ω. A resistor damps a resonance; a negative resistance feeds it.
+With the load resistance $$R$$ (Ω) and the duty cycle $$D$$ of this converter that is −19.2 Ω, called $$Z_N$$ below. A resistor damps a resonance; a negative resistance feeds it.
 
 ## The loop decides up to which frequency
 
@@ -46,7 +46,7 @@ $$
 \frac{1}{Z_{in}(s)} = \frac{1}{Z_N}\,\frac{T(s)}{1+T(s)} + \frac{1}{Z_D(s)}\,\frac{1}{1+T(s)}
 $$
 
-At 500 Hz, where the loop gain is large, the switched circuit shows 19.2 Ω at −173.7°. At the crossover the formula gives 36.9 Ω at −101.2°: the negative resistance fades as the loop lets go. At 20 kHz the switched circuit gives 75.4 Ω against the formula's 63.7 Ω: averaging ends near the switching frequency.
+At 500 Hz, where the loop gain is large, the switched circuit shows 19.2 Ω at −173.7°. At the crossover the formula gives 36.9 Ω at −101.2°: the negative resistance fades as the loop lets go. At 20 kHz the switched circuit gives 75.4 Ω against the formula's 63.7 Ω: the averaged model holds only well below the switching frequency.
 
 ## What the filter does to the loop gain
 
@@ -54,27 +54,27 @@ At 500 Hz, where the loop gain is large, the switched circuit shows 19.2 Ω at �
 
 *Figure 4. The loop gain without filter, with the bare filter and with the damped filter.*
 
-With a filter the input voltage is no longer stiff: a change of duty cycle changes the input current, and the filter turns that into a change of input voltage. Putting $$v_{in} = -Z_o\,i_{in}$$ into the averaged equations of the converter multiplies the loop gain by a factor:
+With a filter the input voltage moves whenever the duty cycle changes the input current. Putting $$v_{in} = -Z_o\,i_{in}$$ into the averaged equations of the converter multiplies the loop gain by a factor:
 
 $$
 T_f(s) = T(s)\,\frac{1 + Z_o(s)/Z_N}{1 + Z_o(s)/Z_D(s)}
 $$
 
-Where $$\lvert Z_o \rvert$$ lies far below both $$\lvert Z_N \rvert$$ and $$\lvert Z_D \rvert$$ the factor is one: the loop does not notice the filter.
+Where $$\lvert Z_o \rvert$$ lies far below both $$\lvert Z_N \rvert$$ and $$\lvert Z_D \rvert$$ the factor is one and the loop does not notice the filter. This is the design rule: sufficient, not necessary.
 
-The bare filter peaks at 213.6 Ω, where $$\lvert Z_D \rvert$$ is 17.4 Ω. The loop gain changes by up to 21.8 dB and its phase falls by a whole turn. No margin describes that: the closed loop has a pair of unstable roots, an oscillation at 4.85 kHz that doubles every 1.49 ms.
+The bare filter peaks at 213.6 Ω, where $$\lvert Z_D \rvert$$ is 17.4 Ω. The loop gain rises by up to 21.8 dB and its phase falls by a whole turn. No margin describes that: the closed loop has an unstable pair of roots, an oscillation at 4.85 kHz that doubles every 1.49 ms.
 
 ## Damping the filter
 
-![A circuit: a voltage source, a series inductor along the top line, then two branches to the return line, the filter capacitor with its series resistance and, highlighted, a resistor in series with a capacitor; at the right the converter as a block, with an arrow pointing back into the filter](../../../assets/power-electronics/modelling-and-control/k3-damped-filter.svg)
+![A circuit: a voltage source, a series inductor along the top line, then two branches to the return line, the filter capacitor with its series resistance and, highlighted, a resistor in series with a capacitor; at the right the converter as a block, with a grey arrow pointing back into the filter](../../../assets/power-electronics/modelling-and-control/k3-damped-filter.svg)
 
 *Figure 5. The damping branch, highlighted: a resistor in series with a capacitor, across the filter capacitor. The arrow marks the output impedance of the filter.*
 
 A resistor $$R_d$$ (Ω) across the filter capacitor would damp the resonance, but the input voltage would heat it all the time. In series with a capacitor $$C_d$$ (F) it carries no direct current. $$C_d$$ is several times $$C_f$$, so that near the corner the branch is mostly its resistor, and $$R_d$$ lies somewhat below the characteristic resistance $$\sqrt{L_f/C_f}$$, here 1.46 Ω.
 
-With 100 μF and 0.8 Ω, both assumed, the peak is 1.16 Ω at 2.65 kHz. Too little resistance joins the two capacitors and a new peak rises (5.76 Ω at 0.1 Ω); too much disconnects the branch (124.8 Ω at 300 Ω, unstable again).
+With 100 μF and 0.8 Ω, both assumed, the peak is 1.16 Ω at 2.65 kHz. Too little resistance joins the two capacitors and a new peak rises (5.76 Ω at 0.1 Ω); too much disconnects the branch (124.8 Ω at 300 Ω, unstable again). At 0.1 Ω the peak lies on $$\lvert Z_D \rvert$$ and the loop still holds: the rule errs on the safe side.
 
-The loop gain now changes by at most 2.6 dB, at 1.44 kHz: near the converter's own resonance, where $$\lvert Z_D \rvert$$ dips to 1.39 Ω and the loop has gain to spare. The phase margin is 68.0° against 66.2° without filter.
+The loop gain now falls by at most 2.6 dB, at 1.44 kHz: near the converter's own resonance, where $$\lvert Z_D \rvert$$ dips to 1.39 Ω and the loop has gain to spare. The phase margin is 68.0° against 66.2° without filter.
 
 ## The proof in time
 
@@ -82,7 +82,7 @@ The loop gain now changes by at most 2.6 dB, at 1.44 kHz: near the converter's o
 
 *Figure 6. The output voltage after the load current steps from 2.5 A to 3 A, with the bare and with the damped filter (averaged circuit).*
 
-With the bare filter the step starts an oscillation at 4.83 kHz that doubles every 1.00 ms: the unstable root, found again in time, and faster at the higher load. With the damped filter the switched circuit dips by 62.1 mV and stays within 5 mV of its reference after 450 μs; without any filter the dip is 60.6 mV.
+With the bare filter the step starts an oscillation that grows as the root at 3 A predicts: 4.83 kHz, doubling every 1.00 ms. With the damped filter the switched circuit dips by 62.0 mV (62.8 mV in the averaged circuit of Figure 6) and stays within 5 mV of its reference after 450 μs; without any filter the dip is 60.5 mV.
 
 ## Worked example
 
@@ -92,7 +92,7 @@ The converter and the loop of Figure 1; every filter value is assumed.
 2. Filter of 47 μH and 22 μF: corner 4.95 kHz.
 3. Bare filter: peak 213.6 Ω. Unstable: a root at 4.85 kHz that doubles every 1.49 ms.
 4. Damping branch of 100 μF and 0.8 Ω: peak 1.16 Ω, margin 68.0° against 66.2° without filter.
-5. Load step to 3 A: the bare filter's oscillation doubles every 1.00 ms; with damping the dip is 62.1 mV.
+5. Load step to 3 A: the bare filter's oscillation doubles every 1.00 ms; with damping the dip is 62.0 mV.
 
 Results of a model and a simulation with ideal elements, not a measurement. The filter is sized for no attenuation, and nothing here is EMC guidance.
 
@@ -116,11 +116,11 @@ The script needs only Python. It checks its formulas against a direct solution o
 
 <details><summary>Answers</summary>
 
-1. −48²/60 = −38.4 Ω. At 36 V it is −36²/60 = −21.6 Ω: a low input voltage is the hard case, because the negative resistance is smallest there.
+1. −48²/60 = −38.4 Ω. At 36 V it is −36²/60 = −21.6 Ω: a low input voltage is the hard case, because the negative resistance is smallest in magnitude there.
 2. $$Z_D$$ stands in the denominator of the factor. Near the converter's resonance it falls to 1.39 Ω, far below 19.2 Ω, so a filter can change the loop gain there long before it comes near the negative resistance.
 3. No. The rule is sufficient, not necessary: it keeps the filter away from both impedances without asking how large the loop gain is. At the corner the loop gain is only 2.27 and the port is 26.2 Ω at −130.6°, no longer a pure negative resistance.
-4. None from the direct voltage, which the capacitor blocks; only the alternating current through the branch heats it. A small $$C_d$$ would have a large impedance at the corner and keep the resistor out of the circuit: here 100 μF has 0.32 Ω at 4.95 kHz, well below 0.8 Ω.
-5. −16.0 Ω, since the load resistance is 4.0 Ω. A smaller negative resistance feeds the resonance more: the lab's root doubles every 1.00 ms at 3 A against 1.49 ms at 2.5 A.
+4. None from the direct voltage, which the capacitor blocks; only the alternating current through the branch heats it. A small $$C_d$$ would have a large impedance at the corner and keep the resistor out of the circuit: here 100 μF has 0.32 Ω at 4.95 kHz, below the 0.8 Ω; a $$C_d$$ equal to $$C_f$$ would have 1.46 Ω.
+5. −16.0 Ω, since the load resistance is 4.0 Ω. A negative resistance of smaller magnitude feeds the resonance more: the lab's root doubles every 1.00 ms at 3 A against 1.49 ms at 2.5 A.
 
 </details>
 
@@ -137,4 +137,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous lesson: [Current-mode control](current-mode-control.md). Next: Cascaded loops, limits and anti-windup (planned). This lesson builds on [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md) and on Conducted EMI and filter design (planned).
+Previous lesson: [Current-mode control](current-mode-control.md). Next: [Cascaded loops, limits and anti-windup](cascaded-loops-limits-and-anti-windup.md). This lesson builds on [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md).

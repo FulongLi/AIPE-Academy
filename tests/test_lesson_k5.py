@@ -59,7 +59,7 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
     # The converter of the course, the two crossovers and the wanted margin, the angles of the margin formula, the
     # load current before the step and the longest delay of the figure, the sampler that is not locked, and the
     # frequency near half the sampling frequency at which the lesson compares the difference equation.
-    GIVEN = ["24", "12", "100", "10", "60", "360", "90", "2.5", "1.1", "40"]
+    GIVEN = ["24", "12", "100", "10", "60", "360", "90", "2.5", "1.1", "40", "0.05"]
 
     def quoted(self) -> list[str]:
         timing, delay, sampling, step = RESULT["timing"], RESULT["delay"], RESULT["sampling"], RESULT["load_step"]
@@ -70,6 +70,7 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
             us(v(timing["modulator"])),                                         # 5 us
             us(v(timing["total"])),                                             # 15 us
             f(timing["total_in_periods"], 1),                                   # 1.5
+            f(RESULT["plant"]["duty"], 1),                                     # 0.5, the duty cycle at which the delay is 1.5 periods
             us(v(timing["total"]), 1),                                          # 15.0 us
             us(lab.timing_example()["edges"][2], 1),                            # 15.5 us
             deg(v(RESULT["analogue"]["phase_margin"])),
@@ -117,9 +118,16 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
         import control_voltage_mode
         other = control_voltage_mode.analyse()["load_step"]["switched"]
         mine = RESULT["load_step"]["analogue"]
-        self.assertEqual((mv(v(mine["dip"])), us(v(mine["recovery"]))), (mv(v(other["dip"])), us(v(other["recovery"]))))
-        self.assertEqual((mv(v(mine["dip"])), us(v(mine["recovery"]))), ("60.6 mV", "450 " + MU + "s"))
-        self.assertIn("60.6 mV", quoted)
+        # That lab reads the dip at its default step size (60.55 mV); here it is taken to a step size of zero (60.47 mV).
+        self.assertAlmostEqual(v(mine["dip_at_the_default_step"]), v(other["dip"]), places=12)
+        self.assertAlmostEqual(v(mine["dip"]), v(other["dip"]), delta=0.1e-3)
+        self.assertEqual(us(v(mine["recovery"])), us(v(other["recovery"])))
+        self.assertEqual((mv(v(mine["dip"])), us(v(mine["recovery"]))), ("60.5 mV", "450 " + MU + "s"))
+        self.assertIn("60.5 mV", quoted)
+        self.assertEqual(cc.ESR, 0.05)
+        for name in ("cascaded-loops-limits-and-anti-windup", "current-mode-control"):
+            self.assertIn(name + ".md", self.text())
+            self.assertIn(name + ".zh-CN.md", self.text(language="zh-CN"))
         self.assertIn("voltage-mode-control-and-compensator-design.md", self.text())
         self.assertIn("voltage-mode-control-and-compensator-design.zh-CN.md", self.text(language="zh-CN"))
 
@@ -141,6 +149,20 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(timing["computation"]) + v(timing["modulator"]), v(timing["total"]), places=15)
         # In the figure the edge that answers the sample at the load step comes later than the delay itself.
         self.assertGreater(lab.timing_example()["edges"][2], v(timing["total"]) + 0.3e-6)
+
+    def test_the_delay_is_one_and_a_half_periods_at_this_duty_cycle_only(self):
+        period = lab.PLANT.period
+        self.assertAlmostEqual(lab.delays()["total"], 1.5 * period, places=15)
+        quarter = cc.Plant(duty=0.25)
+        self.assertAlmostEqual(lab.delays(plant=quarter)["total"], 1.25 * period, places=15)
+        # The exact sampled plant agrees: at 5 kHz it lags the averaged one by 360 x f x D T, not by half a period.
+        s = 2j * math.pi * 5e3
+        import cmath
+        lag = -math.degrees(cmath.phase(lab.sampled_plant(cmath.exp(s * period), plant=quarter) / quarter.control_to_output(s)))
+        self.assertAlmostEqual(lag, 360.0 * 5e3 * 0.25 * period, delta=0.3)
+        # The lesson that follows states 1.5 periods without a duty cycle in it: a hold of half a period on average.
+        following = (ROOT / "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md").read_text(encoding="utf-8")
+        self.assertIn("holds its output for one more", following)
 
     def test_a_delay_costs_phase_in_proportion_to_frequency_and_no_magnitude(self):
         delay = v(RESULT["timing"]["total"])
@@ -236,8 +258,9 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
                    f(lab.bilinear(lab.Shape(0.02 / (2.0 * math.pi * 1.0)), 1.0).b[0], 2)]               # 4
         difference = lab.bilinear(lab.Shape(0.02 / (2.0 * math.pi)), 1.0)
         self.assertEqual((difference.name, difference.b[0], difference.b[1], difference.a[0]), ("1P1Z", difference.b[1], difference.b[0], -1.0))
-        answers += [f(10.0 ** (v(RESULT[name]["exact_sampled_loop"]["gain_margin"]) / 20.0), 1) for name in ("naive", "redesigned")]   # 5
-        self.assertEqual(answers, ["30 " + MU + "s", "43.2\u00b0", "9.9 mV", "30 kHz", "0.01", "1.2", "3.4"])
+        # 5: from the margins as the lesson prints them, cut after one decimal ("about")
+        answers += [f(math.floor(10.0 * 10.0 ** (round(v(RESULT[name]["exact_sampled_loop"]["gain_margin"]), 1) / 20.0)) / 10.0, 1) for name in ("naive", "redesigned")]
+        self.assertEqual(answers, ["30 " + MU + "s", "43.2\u00b0", "9.9 mV", "30 kHz", "0.01", "1.2", "3.3"])
         for answer in answers:
             self.assertIn(answer, en, answer)
             self.assertIn(answer, zh, answer)
@@ -294,7 +317,8 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
     def test_the_curves_of_the_load_step_are_the_simulations(self):
         for name in lab.LOOPS:
             response, row = lab.step_response(name), RESULT["load_step"][name]
-            self.assertAlmostEqual(response["level"] - min(response["v_out"]), v(row["dip"]), places=12)
+            # (the dip of the analogue loop is quoted at a step size of zero, a tenth of a millivolt below its curve)
+            self.assertAlmostEqual(response["level"] - min(response["v_out"]), v(row["dip"]), delta=0.1e-3 if name == "analogue" else 1e-12)
             self.assertLess(1e3 * v(row["dip"]), 160.0)        # inside the axes of the figure
             self.assertLess(1e3 * v(row["overshoot"]), 60.0)
             self.assertLess(v(row["recovery"]), 2.5e-3)

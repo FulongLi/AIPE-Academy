@@ -43,6 +43,10 @@ Outputs (JSON)
     aipe_electrical   the coefficients of the redesigned difference equation beside those of the function tustin_2p2z
                       of AIPE Electrical Design v0.6.0, if that package is installed; otherwise why it was skipped
 
+    The digital loops are stepped with second-order accuracy and the falling edge at its exact instant; the dip of the
+    analogue loop is extrapolated to a step size of zero from two runs of control_core.simulate (its per-period means
+    are of first order in the step). The printed digits do not move with the step size; a test asserts it.
+
     Dip, overshoot and recovery are read on the means of the output voltage over each switching period, counted
     from the level the loop regulates the mean to (the reference, less what the sample reads off the mean). The
     recovery is the time after which that mean stays within the band (5 mV) around that level.
@@ -421,9 +425,15 @@ def simulate_digital(difference: Difference, duration: float, events: tuple[cc.E
             if fine is not None:
                 fine.append((t0 + k * h, v_out, k == sample_step))
             share = min(max(on_steps - k, 0.0), 1.0)
-            i_l, v_c = plant.step(i_l, v_c, share * v_in, h, load, i_extra)
-            sum_v += v_out
-            sum_i += i_l
+            before = i_l
+            if 0.0 < share < 1.0:   # the falling edge lies inside this step: step up to it, then on from it
+                i_l, v_c = plant.step(i_l, v_c, v_in, share * h, load, i_extra)
+                i_l, v_c = plant.step(i_l, v_c, 0.0, (1.0 - share) * h, load, i_extra)
+            else:
+                i_l, v_c = plant.step(i_l, v_c, share * v_in, h, load, i_extra)
+            # Means by the trapezoidal rule, so that they are of second order like the steps themselves.
+            sum_v += 0.5 * (v_out + plant.output(i_l, v_c, load, i_extra))
+            sum_i += 0.5 * (before + i_l)
         trace.time.append(t0 + plant.period)
         trace.v_out.append(sum_v / steps)
         trace.i_l.append(sum_i / steps)
@@ -476,6 +486,20 @@ def timing_example(periods: int = 3, load: float = STEP_LOAD) -> dict:
             "samples": [(t, value) for t, value, sampled in rows if sampled],
             "control": control, "edges": [(k - 1 + value / cc.V_RAMP) * PLANT.period for k, value in enumerate(control)],
             "level": PLANT.v_out * cc.SENSE_GAIN - reading(SAMPLE_AT)}
+
+
+@functools.lru_cache(maxsize=None)
+def analogue_dip(crossover: float = CROSSOVER, load: float = STEP_LOAD, steps: int = STEPS) -> dict:
+    """The dip of the analogue loop, taken to a step size of zero.
+
+    The per-period means of control_core.simulate approach their limit in proportion to the step size (60.55 mV at
+    200 steps per period, 60.48 mV at 1600), so the dip at `steps` and at half as many steps are extrapolated:
+    twice the finer value less the coarser one."""
+    def dip(count: int) -> float:
+        trace = cc.simulate(PLANT, analogue_design(crossover), SETTLE + 0.3e-3, (cc.Event(SETTLE, "load", load),), switched=True, steps_per_period=count)
+        return PLANT.v_out * cc.SENSE_GAIN - min(trace.v_out[int(round(SETTLE / PLANT.period)):])
+    fine, coarse = dip(steps), dip(steps // 2)
+    return {"at_the_default_step": fine, "at_half_as_many_steps": coarse, "extrapolated": 2.0 * fine - coarse}
 
 
 def step_metrics(response: dict) -> dict:
@@ -625,6 +649,11 @@ def analyse(crossover: float = CROSSOVER, digital_crossover: float = DIGITAL_CRO
         for name in LOOPS:
             response = step_response(name, crossover, digital_crossover, wanted_margin, sample_at, step_load)
             steps[name] = step_metrics(response)
+        limit = analogue_dip(crossover, step_load)
+        if abs(limit["at_the_default_step"] - steps["analogue"]["dip"]["value"]) > 1e-9:
+            raise ValueError("internal check failed: the analogue loop gives two different dips at one step size")
+        steps["analogue"]["dip_at_the_default_step"] = steps["analogue"]["dip"]
+        steps["analogue"]["dip"] = q(limit["extrapolated"], "V")
         for name, rows in (("naive", naive_margins), ("redesigned", redesign_margins)):
             # The simulated loop holds its mean where the exact ripple says a sample at this instant puts it
             # (a loop with next to no margin, or none, does not hold still and is not asked to).

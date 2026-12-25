@@ -19,12 +19,12 @@
 <rect x="218.5" y="90" width="3" height="60" rx="0" class="white" style="stroke:none"/>
 <rect x="237" y="90" width="6" height="60" rx="0" class="s2f" style="stroke:none"/>
 <rect x="238.5" y="90" width="3" height="60" rx="0" class="white" style="stroke:none"/>
+<line x1="220" y1="98" x2="220" y2="135.38" class="ink thick"/>
+<polygon points="220,146 224.46,135.38 215.54,135.38" class="inkf" style="stroke:none"/>
 <line x1="220" y1="66" x2="220" y2="72.38" class="ink thick"/>
 <polygon points="220,83 224.46,72.38 215.54,72.38" class="inkf" style="stroke:none"/>
 <line x1="154" y1="78" x2="108.62" y2="78" class="ink thick"/>
 <polygon points="98,78 108.62,82.46 108.62,73.54" class="inkf" style="stroke:none"/>
-<line x1="191" y1="100" x2="191" y2="131.38" class="ink thick"/>
-<polygon points="191,142 195.46,131.38 186.54,131.38" class="inkf" style="stroke:none"/>
 <line x1="172" y1="163" x2="118.62" y2="163" class="ink thick"/>
 <polygon points="108,163 118.62,167.46 118.62,158.54" class="inkf" style="stroke:none"/>
 <line x1="108" y1="70" x2="108" y2="50.62" class="sec"/>
@@ -37,8 +37,6 @@
 <polygon points="60,202 64.46,191.38 55.54,191.38" class="secf" style="stroke:none"/>
 <line x1="286" y1="78" x2="331.38" y2="78" class="ink thick"/>
 <polygon points="342,78 331.38,73.54 331.38,82.46" class="inkf" style="stroke:none"/>
-<line x1="249" y1="100" x2="249" y2="131.38" class="ink thick"/>
-<polygon points="249,142 253.46,131.38 244.54,131.38" class="inkf" style="stroke:none"/>
 <line x1="268" y1="163" x2="321.38" y2="163" class="ink thick"/>
 <polygon points="332,163 321.38,158.54 321.38,167.46" class="inkf" style="stroke:none"/>
 <line x1="332" y1="70" x2="332" y2="50.62" class="sec"/>
@@ -51,7 +49,7 @@
 <polygon points="380,202 384.46,191.38 375.54,191.38" class="secf" style="stroke:none"/>
 <text x="220" y="44" class="s" text-anchor="middle">结</text>
 <text x="34" y="125.84" class="s secf" text-anchor="start">基材 1.6 mm</text>
-<text x="406" y="125.84" class="s secf" text-anchor="end">导热过孔</text>
+<text x="255.14" y="125.84" class="s secf" text-anchor="start">导热过孔</text>
 <text x="30" y="32" class="s secf" text-anchor="start">散到空气</text>
 <text x="220" y="195.84" class="s secf" text-anchor="middle">散到空气</text>
 </g>

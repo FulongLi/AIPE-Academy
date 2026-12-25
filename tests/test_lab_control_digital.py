@@ -273,18 +273,28 @@ class Sampling(unittest.TestCase):
 class LoadStep(unittest.TestCase):
     def test_the_analogue_loop_is_that_of_the_voltage_mode_lesson(self):
         row = RESULT["load_step"]["analogue"]
-        # The numbers the lab of the lesson on voltage-mode control gives for the same step.
+        # The lab of the lesson on voltage-mode control reads the same step at its default step size.
         import control_voltage_mode
         other = control_voltage_mode.analyse()["load_step"]["switched"]
-        self.assertAlmostEqual(v(row["dip"]), v(other["dip"]), places=12)
+        self.assertAlmostEqual(v(row["dip_at_the_default_step"]), v(other["dip"]), places=12)
         self.assertAlmostEqual(v(row["recovery"]), v(other["recovery"]), places=12)
-        self.assertEqual((f"{1e3 * v(row['dip']):.1f}", f"{1e6 * v(row['recovery']):.0f}"), ("60.6", "450"))
         direct = cc.simulate(cc.Plant(), cc.design_type3(cc.Plant(), 10e3), 3.0e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True)
-        self.assertAlmostEqual(12.0 - min(direct.v_out), v(row["dip"]), places=12)
+        self.assertAlmostEqual(12.0 - min(direct.v_out), v(row["dip_at_the_default_step"]), places=12)
+
+    def test_the_dip_of_the_analogue_loop_is_quoted_at_a_step_size_of_zero(self):
+        """The per-period means of control_core.simulate are of first order in the step: the dip falls from 60.55 mV
+        at 200 steps per period towards 60.47 mV. The lab extrapolates; four times finer steps give the same digit."""
+        row = RESULT["load_step"]["analogue"]
+        default, finer = lab.analogue_dip(), lab.analogue_dip(steps=4 * lab.STEPS)
+        self.assertEqual(v(row["dip"]), default["extrapolated"])
+        self.assertAlmostEqual(default["extrapolated"], finer["extrapolated"], delta=0.005e-3)
+        self.assertEqual((f"{1e3 * default['extrapolated']:.1f}", f"{1e3 * finer['extrapolated']:.1f}"), ("60.5", "60.5"))
+        self.assertLess(finer["at_the_default_step"], default["at_the_default_step"])                    # the raw value still moves
+        self.assertAlmostEqual(finer["at_the_default_step"], finer["extrapolated"], delta=0.03e-3)     # towards the extrapolated one
 
     def test_the_digital_loops_do_not_move_with_the_step_size(self):
-        """The default (100 steps per period) against five times finer steps: dip and overshoot within 0.1 mV, the
-        same recovery, the same level before the step."""
+        """The default (100 steps per period) against five times finer steps: dip, overshoot and the level before
+        the step within 0.002 mV, the same recovery."""
         for name in ("naive", "redesigned"):
             difference = lab.loop_difference(name)
             found = []
@@ -298,7 +308,8 @@ class LoadStep(unittest.TestCase):
             coarse, fine = found
             self.assertAlmostEqual(v(coarse["dip"]), v(RESULT["load_step"][name]["dip"]), places=12)
             for key in ("dip", "overshoot", "mean_before_the_step"):
-                self.assertAlmostEqual(v(coarse[key]), v(fine[key]), delta=0.1e-3, msg=f"{name}: {key}")
+                self.assertAlmostEqual(v(coarse[key]), v(fine[key]), delta=0.002e-3, msg=f"{name}: {key}")
+            self.assertEqual(f"{1e3 * v(coarse['dip']):.1f}", f"{1e3 * v(fine['dip']):.1f}")   # the digit the lesson prints holds
             self.assertEqual(v(coarse["recovery"]), v(fine["recovery"]))
             self.assertEqual(coarse["excursions_beyond_the_band"], fine["excursions_beyond_the_band"])
 
@@ -322,7 +333,7 @@ class LoadStep(unittest.TestCase):
             response, row = lab.step_response(name), RESULT["load_step"][name]
             after = [value for t, value in zip(response["time"], response["v_out"]) if t >= v(row["recovery"]) - 1e-9]
             self.assertTrue(all(abs(value - response["level"]) <= lab.BAND for value in after), name)
-            self.assertAlmostEqual(response["level"] - min(response["v_out"]), v(row["dip"]), places=12)
+            self.assertAlmostEqual(response["level"] - min(response["v_out"]), v(row.get("dip_at_the_default_step", row["dip"])), places=12)
 
     def test_less_margin_asked_gives_a_shorter_tail(self):
         slow = lab.step_metrics(lab.step_response("redesigned"))

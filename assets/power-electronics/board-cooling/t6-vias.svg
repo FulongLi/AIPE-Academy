@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 254.41" width="720" height="416.3" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 265.04" width="720" height="433.7" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The first few vias pay; after nine there is little left to gain</title>
 <desc id="figure-desc">Two curves of the resistance from junction to ambient against the number of thermal vias from 0 to 25. With the same copper on both faces the curve is nearly flat. With only one square centimetre of copper on the device's face it falls steeply over the first vias and flattens after about nine.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
@@ -16,7 +16,7 @@
 <text x="40.33" y="31.33" class="s secf num" text-anchor="end">120 K/W</text>
 <line x1="44" y1="157.33" x2="424" y2="157.33" class="zero thin"/>
 <text x="44" y="166.5" class="s secf num" text-anchor="middle">0</text>
-<text x="59.2" y="166.5" class="s secf num" text-anchor="middle">1</text>
+<text x="59.2" y="166.5" class="s secf num" text-anchor="middle"></text>
 <text x="104.8" y="166.5" class="s secf num" text-anchor="middle">4</text>
 <text x="180.8" y="166.5" class="s secf num" text-anchor="middle">9</text>
 <text x="287.2" y="166.5" class="s secf num" text-anchor="middle">16</text>
@@ -44,6 +44,7 @@
 <text x="23.11" y="23.1" class="s">8 cm² on both faces</text>
 <line x1="115.14" y1="20.75" x2="128.58" y2="20.75" class="s2 thick"/>
 <text x="132.25" y="23.1" class="s">only 1 cm² on the device's face</text>
-<text x="6" y="36.67" class="s secf">One via barrel: 190 K/W from face to face (assumed geometry). A calculation, not a measurement.</text>
+<text x="6" y="36.67" class="s secf">The copper wall of one via: 190 K/W from face to face (assumed geometry). A calculation, not a</text>
+<text x="6" y="47.3" class="s secf">measurement.</text>
 </g>
 </svg>

@@ -18,7 +18,7 @@
 <text x="48.9" y="43.96" class="s secf num" text-anchor="end">120</text>
 <line x1="58" y1="166.69" x2="424" y2="166.69" class="zero thin"/>
 <text x="58" y="187.55" class="s secf num" text-anchor="middle">0</text>
-<text x="72.64" y="187.55" class="s secf num" text-anchor="middle">1</text>
+<text x="72.64" y="187.55" class="s secf num" text-anchor="middle"></text>
 <text x="116.56" y="187.55" class="s secf num" text-anchor="middle">4</text>
 <text x="189.76" y="187.55" class="s secf num" text-anchor="middle">9</text>
 <text x="292.24" y="187.55" class="s secf num" text-anchor="middle">16</text>
@@ -46,8 +46,8 @@
 <text x="48.48" y="52.57" class="s">8 cm² on both faces</text>
 <line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s2 thick"/>
 <text x="48.48" y="78.44" class="s">only 1 cm² on the device's face</text>
-<text x="6" y="109.32" class="s secf">One via barrel: 190 K/W from face to face</text>
-<text x="6" y="133.52" class="s secf">(assumed geometry). A calculation, not a</text>
-<text x="6" y="157.72" class="s secf">measurement.</text>
+<text x="6" y="109.32" class="s secf">The copper wall of one via: 190 K/W from face</text>
+<text x="6" y="133.52" class="s secf">to face (assumed geometry). A calculation,</text>
+<text x="6" y="157.72" class="s secf">not a measurement.</text>
 </g>
 </svg>

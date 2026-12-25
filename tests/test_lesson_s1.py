@@ -57,7 +57,7 @@ class NgspiceLesson(lesson_checks.LessonChecks, unittest.TestCase):
             f(v(ideal["output_voltage"]), 0, "V"), f(v(ideal["inductor_current"]), 1, "A"), f(v(ideal["inductor_ripple"]), 1, "A"),
             f(v(model["output_voltage"]), 3, "V"), f(1e3 * v(model["output_below_the_ideal_value"]), 1, "mV"),
             f(v(last["inductor_current"]), 3, "A"), f(v(last["inductor_ripple"]), 3, "A"), f(1e3 * v(last["capacitor_ripple"]), 2, "mV"),
-            f(1e3 * v(steady["settled_after"]), 1, "ms"), f(v(steady["settled_after_time_constants"]), 1),
+            f(1e3 * v(steady["settled_after"]), 2, "ms"), f(v(steady["settled_after_time_constants"]), 1),
         ]
 
     def test_the_netlist_of_the_lesson_is_the_one_the_lab_writes(self):
@@ -83,7 +83,9 @@ class NgspiceLesson(lesson_checks.LessonChecks, unittest.TestCase):
         self.assertLess(worst, 1e-3)                                             # "within 0.1 %"
         self.assertAlmostEqual(worst, record["largest_relative_difference"], delta=5e-6)
         self.assertEqual(record["program"], "ngspice 42")
-        self.assertIn("ngspice 42 ran the netlist and agreed with the lab's solver within 0.1 %", self.text())
+        self.assertIn("ngspice 42 ran this netlist; its mean output, mean inductor current and both ripples of the last period agreed with the "
+                      "lab's solver within 0.1 %", self.text())
+        self.assertEqual(set(record) - {"program", "largest_relative_difference"}, set(solver))     # the four quantities the sentence names
         self.assertIn("ngspice 42 运行过这份网表", self.text(language="zh-CN"))
         self.assertNotIn("not run here", self.text())
         self.assertNotIn("未在此运行", self.text(language="zh-CN"))

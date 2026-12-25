@@ -6,7 +6,7 @@
 <text x="6" y="22.55" class="s secf">平均电路：负载电流由 2.5 A 阶跃到 3 A 后输出电压相对 12 V 的偏差（mV）；每个开关周期的平均值</text>
 <g transform="translate(0 29.15)">
 <text x="6" y="7.33" class="s" text-anchor="start">有阻尼：跌落 62.8 mV，随后平静</text>
-<text x="6" y="17.6" class="s" text-anchor="start">无阻尼：4.83 kHz，每 1.00 ms 翻一倍</text>
+<text x="6" y="17.6" class="s" text-anchor="start">无阻尼：根在 4.83 kHz，每 1.00 ms 翻一倍</text>
 <line x1="40" y1="171.6" x2="420" y2="171.6" class="grid thin"/>
 <text x="36.33" y="174.17" class="s secf num" text-anchor="end">−100</text>
 <line x1="40" y1="138.27" x2="420" y2="138.27" class="grid thin"/>

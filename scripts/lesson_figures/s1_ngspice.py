@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 
 import simulation_netlist as lab
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, narrow, num, size, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, num, size, unit, units, v
 
 OUT = "assets/power-electronics/simulation"
 PREFIX = "s1-"
@@ -39,12 +39,12 @@ def fig_startup() -> Figure:
     stop = 1e3 * v(rows[-1]["time"])
     v_end, i_end = v(model["output_voltage"]), v(model["inductor_current"])
     v_peak, i_peak = v(start["peak_output_voltage"]), v(start["peak_inductor_current"])
-    fig = Figure(92.0 + 92.0 + size("small") * 6.4,
+    fig = Figure(92.0 + 92.0 + size("small") * 8.0,
                  T("From zero the converter overshoots and rings before it settles at the values of the balances",
-                   "从零起动时，变换器先过冲、振荡，然后才稳定在平衡关系给出的数值上"),
+                   "从零启动时，变换器先过冲、振荡，然后才稳定在平衡关系给出的数值上"),
                  T("Start-up of the open-loop converter: mean of each switching period, from the solver of the lab; dots mark the "
                    "highest instantaneous values",
-                   "开环变换器的起动过程：每个开关周期的平均值，由实验脚本的求解器算出；圆点为瞬时值的最高点"),
+                   "开环变换器的启动过程：每个开关周期的平均值，由实验脚本的求解器算出；圆点为瞬时值的最高点"),
                  T(f"Two panels over about {stop:.0f} milliseconds. Above, the output voltage rises from zero, overshoots to "
                    f"{v_peak:.2f} V and rings with falling amplitude around the dashed line at {v_end:.3f} V. Below, the inductor "
                    f"current rises to {i_peak:.2f} A, swings below zero and settles around the dashed line at {i_end:.3f} A.",
@@ -52,7 +52,7 @@ def fig_startup() -> Figure:
                    f"下图：电感电流升到 {i_peak:.2f} A，摆到零以下，再围绕 {i_end:.3f} A 的虚线稳定下来。"))
     s = size("small")
     t = [1e3 * v(row["time"]) for row in rows]
-    top = Plot(fig, 40, s * 1.7, 380, 92, (0.0, stop), (0.0, 24.0))
+    top = Plot(fig, 40, s * 2.5, 380, 92, (0.0, stop), (0.0, 24.0))
     top.grid([0.0, 6.0, 12.0, 18.0, 24.0], ["0", "6", "12", "18", unit("24", "V")])
     top.reference(v_end)
     top.curve(list(zip(t, (v(row["output_mean"]) for row in rows))), "s1 thick")
@@ -62,7 +62,7 @@ def fig_startup() -> Figure:
     top.label(stop, v_end, f"{v_end:.3f} V", "end", dy=-s * 0.5, cls="s secf")
     top.xaxis()
     second = top.y + top.h + s * 1.9
-    low = Plot(fig, 40, second + s * 0.7, 380, 92, (0.0, stop), (-4.0, 12.0))
+    low = Plot(fig, 40, second + s * 1.5, 380, 92, (0.0, stop), (-4.0, 12.0))
     low.grid([-4.0, 0.0, 4.0, 8.0, 12.0], [MINUS + "4", "0", "4", "8", unit("12", "A")])
     low.reference(i_end)
     low.curve(list(zip(t, (v(row["inductor_current_mean"]) for row in rows))), "s2 thick")
@@ -92,16 +92,16 @@ def fig_gate() -> Figure:
     high = max(v(row["switch_node"]) for row in rows)
     fig = Figure(60.0 + 92.0 + size("small") * 6.4,
                  T("Where the gate pulse is above its threshold the upper switch is closed and the switch node is at the input voltage",
-                   "门极脉冲高于阈值时上管闭合，开关节点处于输入电压"),
+                   "栅极脉冲高于阈值时上管闭合，开关节点处于输入电压"),
                  T("Two periods in steady state, from the solver of the lab: the gate pulse of the netlist and the voltage of the switch node, in V",
-                   "稳态下的两个周期，由实验脚本的求解器算出：网表中的门极脉冲和开关节点电压（V）"),
+                   "稳态下的两个周期，由实验脚本的求解器算出：网表中的栅极脉冲和开关节点电压（V）"),
                  T(f"Two panels over two periods of {1e6 * period:g} microseconds. Above, the gate pulse: a rectangle between "
                    f"{v(gate['low']):g} V and {v(gate['high']):g} V that is high for half of each period, with a dashed line at the "
                    f"threshold of {threshold:g} V. Below, the switch node: a rectangle between about zero and about {high:.1f} V "
                    "that follows the gate pulse.",
-                   f"两个周期（每个 {1e6 * period:g} 微秒）的两幅图。上图为门极脉冲：在 {v(gate['low']):g} V 和 {v(gate['high']):g} V "
+                   f"两个周期（每个 {1e6 * period:g} 微秒）的两幅图。上图为栅极脉冲：在 {v(gate['low']):g} V 和 {v(gate['high']):g} V "
                    f"之间的矩形波，每个周期有一半时间为高，虚线是 {threshold:g} V 的阈值。下图为开关节点电压：在约零和约 {high:.1f} V "
-                   "之间的矩形波，跟着门极脉冲变化。"))
+                   "之间的矩形波，跟着栅极脉冲变化。"))
     s = size("small")
     top = Plot(fig, 40, s * 1.7, 380, 60, (0.0, stop), (-0.25, 1.25))
     top.grid([0.0, 0.5, 1.0], ["0", "0.5", unit("1", "V")])
@@ -119,10 +119,10 @@ def fig_gate() -> Figure:
     low.curve(points, "s2 thick")
     low.xaxis()
     low.xticks([0.0, stop / 4, stop / 2, 3 * stop / 4, stop], ["0", f"{stop / 4:g}", f"{stop / 2:g}", f"{3 * stop / 4:g}", f"{stop:g} {MU}s"])
-    fig.text(6.0, s * 1.0, T(f"gate pulse Vg, threshold {threshold:g} V", f"门极脉冲 Vg，阈值 {threshold:g} V"), "s")
+    fig.text(6.0, s * 1.0, T(f"gate pulse Vg, threshold {threshold:g} V", f"栅极脉冲 Vg，阈值 {threshold:g} V"), "s")
     fig.text(6.0, second, T("switch node v(sw)", "开关节点 v(sw)"), "s")
     fig.cursor = s * 0.4
-    fig.legend([("line", "s1", T("gate pulse", "门极脉冲")), ("line", "s2", T("switch node", "开关节点")),
+    fig.legend([("line", "s1", T("gate pulse", "栅极脉冲")), ("line", "s2", T("switch node", "开关节点")),
                 ("dash", "sec", T("threshold of the switch model", "开关模型的阈值"))])
     return fig
 
@@ -162,23 +162,22 @@ def fig_settling(stop: float = DEFAULT_STOP) -> Figure:
                  T(f"One falling straight line on a logarithmic scale from about 1 V at the start to below a nanovolt at {end:g} ms: "
                    f"the change per period falls by the same factor in every millisecond, with the time constant {1e3 * tau:.2f} ms of "
                    f"the filter. It crosses the dashed tolerance line at 1 microvolt after {1e3 * v(steady['settled_after']):.1f} ms. "
-                   f"A shaded band marks the simulated time, here {stop:g} ms, where the last period reads {mean}.",
+                   f"A vertical line marks the end of the simulated time, here {stop:g} ms, where the last period reads {mean}.",
                    f"对数坐标上一条下降的直线，从起始处约 1 V 降到 {end:g} ms 时不足 1 nV：每过一毫秒，每周期的变化量都按同一比例减小，"
                    f"时间常数是滤波器的 {1e3 * tau:.2f} ms。它在 {1e3 * v(steady['settled_after']):.1f} ms 后穿过 1 μV 的容差虚线。"
-                   f"阴影带标出已仿真的时间，这里是 {stop:g} ms，此时最后一个周期读数为 {mean}。"), fixed=True)
+                   f"一条竖线标出仿真时间的终点，这里是 {stop:g} ms，此时最后一个周期读数为 {mean}。"), fixed=True)
     s = size("small")
     plot = Plot(fig, 40, s * 4.6, 380, 130.0, (0.0, end), (-10.0, 1.0))
-    plot.band(0.0, stop, "accent")
     plot.grid([-9.0, -6.0, -3.0, 0.0], ["1 nV", f"1 {MU}V", "1 mV", unit("1", "V")], zero=False)
     plot.reference(math.log10(tolerance))
     start = v(steady["predicted_envelope_of_the_change_at_time_zero"])
-    plot.curve([(0.0, math.log10(start)), (end, math.log10(start) - end * 1e-3 / tau / math.log(10.0))], "s2 thin")
     points = [(1e3 * v(row["time"]), math.log10(v(row["largest_change"]))) for row in steady["envelope"]]
     done = [p for p in points if p[0] <= stop]
     rest = [p for p in points if p[0] > stop]
     if rest:
         plot.curve(done[-1:] + rest, "sec thin")
     plot.curve(done, "s1 thick")
+    plot.curve([(0.0, math.log10(start)), (end, math.log10(start) - end * 1e-3 / tau / math.log(10.0))], "s2 dash")
     plot.fig.line(plot.px(stop), plot.y, plot.px(stop), plot.y + plot.h, "ink")
     plot.xaxis()
     ticks = [x for x in range(0, int(end) + 1, 4)]
@@ -188,9 +187,9 @@ def fig_settling(stop: float = DEFAULT_STOP) -> Figure:
     fig.text(6.0, s * 3.9, T(f"off the analytical value by {off}", f"与解析值相差 {off}"), "s")
     fig.cursor = s * 0.4
     fig.legend([("line", "s1", T("largest change per period", "每周期的最大变化量")),
-                ("line", "s2", T(f"decay with the filter's {1e3 * tau:.2f} ms", f"按滤波器的 {1e3 * tau:.2f} ms 衰减")),
+                ("dash", "s2", T(f"decay with the filter's {1e3 * tau:.2f} ms", f"按滤波器的 {1e3 * tau:.2f} ms 衰减")),
                 ("dash", "sec", T(f"tolerance {1e6 * tolerance:g} {MU}V", f"容差 {1e6 * tolerance:g} {MU}V")),
-                ("box", "accent", T("simulated time", "已仿真的时间"))])
+                ("line", "ink", T("end of the simulated time", "仿真时间的终点"))])
     return fig
 
 
@@ -234,7 +233,7 @@ def fig_step() -> Figure:
                  T(f"Six points for time steps from {step_label(v(rows[0]['time_step']))} to {step_label(v(rows[-1]['time_step']))}. "
                    f"{len(rows) - len(wrong)} of them lie on the dashed line at {target:.3f} V, the analytical value; "
                    f"{len(wrong)} lie below it, the lowest at {v(worst['output_mean']):.3f} V for a step of "
-                   f"{step_label(v(worst['time_step']))}. All lie inside a band round the line that widens in proportion to the step.",
+                   f"{step_label(v(worst['time_step']))}. All lie inside a band around the line that widens in proportion to the step.",
                    f"时间步长从 {step_label(v(rows[0]['time_step']))} 到 {step_label(v(rows[-1]['time_step']))} 的六个点。"
                    f"其中 {len(rows) - len(wrong)} 个落在 {target:.3f} V 的解析值虚线上；{len(wrong)} 个在它下方，"
                    f"最低的是步长 {step_label(v(worst['time_step']))} 时的 {v(worst['output_mean']):.3f} V。"
@@ -253,7 +252,7 @@ def fig_step() -> Figure:
         x, y = math.log10(v(row["time_step"])), v(row["output_mean"])
         plot.marker(x, y, "s1f")
         if row in wrong:
-            text = f"{y:.3f} V" if not narrow() or row is worst else f"{y:.2f}"
+            text = f"{y:.3f} V"
             plot.label(x, y, text, "end" if row is worst else "middle", dx=-units(9) if row is worst else 0.0, dy=s * (0.35 if row is worst else 1.5))
     plot.xaxis()
     plot.xticks([math.log10(v(row["time_step"])) for row in rows],
@@ -324,16 +323,16 @@ def fig_edge() -> Figure:
     step = 1e9 * v(r["inputs"]["time_step"])
     loss, power = v(last["loss_in_the_switches"]), v(last["input_power"])
     fig = Figure(56.0 + 92.0 + size("small") * 8.0,
-                 T("An ideal switch changes within one time step: no edge, no ringing, no dead time, no switching loss",
-                   "理想开关在一个时间步长内完成切换：没有边沿，没有振铃，没有死区，也没有开关损耗"),
-                 T(f"The steps of the lab's solver round the instant at which the upper switch opens: gate pulse and switch-node voltage, "
+                 T("An ideal switch changes within one time step: no rise or fall time, no ringing, no dead time, no switching loss",
+                   "理想开关在一个时间步长内完成切换：没有上升和下降时间，没有振铃，没有死区，也没有开关损耗"),
+                 T(f"The steps of the lab's solver around the instant at which the upper switch opens: gate pulse and switch-node voltage, "
                    f"in V, against time in ns; one step is {step:g} ns",
-                   f"上管断开时刻附近实验脚本求解器的各个步长：门极脉冲和开关节点电压（V）随时间（ns）的变化；一个步长为 {step:g} ns"),
+                   f"上管断开时刻附近实验脚本求解器的各个步长：栅极脉冲和开关节点电压（V）随时间（ns）的变化；一个步长为 {step:g} ns"),
                  T(f"Two panels over {2 * span:.0f} nanoseconds. Above, the gate pulse falls from 1 V to zero in 20 nanoseconds, between "
                    "two steps of the solver. Below, the switch node stands at "
                    f"{v(before['switch_node']):.2f} V at one step and at {v(opened['switch_node']):.2f} V at the next, with flat lines "
                    "before and after: no slope, no overshoot and no oscillation.",
-                   f"{2 * span:.0f} 纳秒内的两幅图。上图：门极脉冲在 20 纳秒内由 1 V 降到零，落在求解器的两个步长之间。下图：开关节点在前一步为 "
+                   f"{2 * span:.0f} 纳秒内的两幅图。上图：栅极脉冲在 20 纳秒内由 1 V 降到零，落在求解器的两个步长之间。下图：开关节点在前一步为 "
                    f"{v(before['switch_node']):.2f} V，下一步为 {v(opened['switch_node']):.2f} V，前后都是平直线：没有斜坡，没有过冲，也没有振荡。"))
     s = size("small")
     top = Plot(fig, 40, s * 1.7, 380, 56, (-span, span), (-0.25, 1.25))
@@ -355,7 +354,7 @@ def fig_edge() -> Figure:
     low.xaxis()
     ticks = [-span, -span / 2, 0.0, span / 2, span]
     low.xticks(ticks, [num(x, 0) for x in ticks[:-1]] + [f"{span:.0f} ns"])
-    fig.text(6.0, s * 1.0, T("gate pulse, with the solver's steps as dots", "门极脉冲，圆点为求解器的各个步长"), "s")
+    fig.text(6.0, s * 1.0, T("gate pulse, with the solver's steps as dots", "栅极脉冲，圆点为求解器的各个步长"), "s")
     fig.text(6.0, second, T("switch node", "开关节点"), "s")
     fig.cursor = s * 0.2
     fig.note(T(f"Loss in the switches in this simulation: {loss:.2f} W of {power:.2f} W, all of it conduction; the switching loss is "

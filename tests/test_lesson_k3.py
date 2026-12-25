@@ -86,12 +86,12 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
             ohm(v(measured_at(2e4)["formula"]["magnitude"])),
             ohm(v(filt["without_damping"]["peak"])),
             ohm(v(filt["without_damping"]["constant_duty_there"])),
-            f(v(bare["largest_change_of_loop_gain"]["change"]), 1, "dB"),
+            f(abs(v(bare["largest_change_of_loop_gain"]["change"])), 1, "dB"),
             ohm(v(filt["with_damping"]["peak"])),
             khz(v(filt["with_damping"]["peak_frequency"])),
             ohm(v(damping_row(0.1)["peak"])),
             ohm(v(damping_row(300.0)["peak"])),
-            f(v(damped["largest_change_of_loop_gain"]["change"]), 1, "dB"),
+            f(abs(v(damped["largest_change_of_loop_gain"]["change"])), 1, "dB"),
             khz(v(damped["largest_change_of_loop_gain"]["frequency"])),
             ohm(v(RESULT["converter"]["constant_duty_minimum"]["impedance"])),
             deg(v(damped["phase_margin"])),
@@ -99,6 +99,7 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
             khz(v(step["growth"]["root_frequency"])),
             f(1e3 * v(step["growth"]["time_to_double"]), 2, "ms"),
             f(1e3 * v(step["with_damping"]["switched"]["dip"]), 1, "mV"),
+            f(1e3 * v(step["with_damping"]["averaged"]["dip"]), 1, "mV"),
             f(1e6 * v(step["with_damping"]["switched"]["recovery"]), 0, MU + "s"),
             f(1e3 * v(step["no_filter"]["switched"]["dip"]), 1, "mV"),
         ]
@@ -112,7 +113,7 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
 
     def test_the_values_of_the_brief(self):
         quoted = self.quoted()
-        for string in (MINUS + "19.2 " + OMEGA, "66.2" + DEGREE, "60.6 mV", "450 " + MU + "s", "1.25 A"):
+        for string in (MINUS + "19.2 " + OMEGA, "66.2" + DEGREE, "60.5 mV", "450 " + MU + "s", "1.25 A"):
             self.assertIn(string, quoted)
         self.assertEqual(f(cc.Plant().resonance / 1e3, 2), "1.29")
 
@@ -212,7 +213,7 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
         damped, none = case("filter with damping"), case("no filter")
         change = damped["largest_change_of_loop_gain"]
         low = RESULT["converter"]["constant_duty_minimum"]
-        self.assertLess(v(change["change"]), 3.0)
+        self.assertLess(abs(v(change["change"])), 3.0)
         # The change lies near the converter's own resonance, where the constant-duty impedance has its minimum.
         self.assertAlmostEqual(v(low["frequency"]), cc.Plant().resonance, delta=0.01 * cc.Plant().resonance)
         self.assertAlmostEqual(v(change["frequency"]), v(low["frequency"]), delta=0.15 * v(low["frequency"]))
@@ -243,7 +244,8 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
             ohm(v(RESULT["converter"]["constant_duty_minimum"]["impedance"])),                        # 2
             ohm(v(damping_row(30.0)["peak"])), f(v(corner["loop_gain"]), 2), ohm(v(corner["closed_loop"]["magnitude"])),
             deg(v(corner["closed_loop"]["phase"])),                                                   # 3
-            f(1.0 / (2.0 * math.pi * v(RESULT["filter"]["corner"]) * 100e-6), 2, OMEGA),              # 4
+            f(1.0 / (2.0 * math.pi * v(RESULT["filter"]["corner"]) * 100e-6), 2, OMEGA),
+            f(1.0 / (2.0 * math.pi * v(RESULT["filter"]["corner"]) * 22e-6), 2, OMEGA),               # 4
             ohm(lab.regulated_impedance(after)), f(after.load, 1, OMEGA),
             f(1e3 * v(RESULT["load_step"]["growth"]["time_to_double"]), 2, "ms"),
             f(1e3 * v(RESULT["loop_gain"]["unstable_root"]["time_to_double"]), 2, "ms"),              # 5
@@ -252,7 +254,7 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
             self.assertIn(answer, en, answer)
             self.assertIn(answer, zh, answer)
         self.assertEqual(answers[:2], [MINUS + "38.4 " + OMEGA, MINUS + "21.6 " + OMEGA])
-        self.assertEqual(answers[8], MINUS + "16.0 " + OMEGA)
+        self.assertEqual(answers[9], MINUS + "16.0 " + OMEGA)
         # 3: the peak exceeds the negative resistance and the loop holds, in the count of roots and in time.
         row = damping_row(30.0)
         self.assertGreater(v(row["peak"]), abs(v(RESULT["converter"]["output_held"])))
@@ -281,18 +283,39 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
         s = complex(v(root["growth_rate"]), 2.0 * math.pi * v(root["frequency"]))
         self.assertLess(abs(1.0 + lab.loop_gain(s, lab.BARE)), 1e-6)
 
-    def test_the_time_stepping_has_converged(self):
-        # The lab's own loop: five times finer steps move the dip of the damped filter's load step by less than 0.3 %.
-        dips = []
-        for steps in (lab.STEP_STEPS, 5 * lab.STEP_STEPS):
-            trace = lab.run(lab.DAMPED, 150 + 60, load_after=4.0, step_period=150, switched=True, steps_per_period=steps)
-            dips.append(12.0 - min(trace["v_out"][150:]))
-        self.assertAlmostEqual(dips[0], v(RESULT["load_step"]["with_damping"]["switched"]["dip"]), places=12)
-        self.assertAlmostEqual(dips[1] / dips[0], 1.0, delta=0.003)
+    def test_the_printed_dips_hold_when_the_time_step_is_made_finer(self):
+        # The lab extrapolates the dip of the switched circuit to a step of zero from its default step and one twice
+        # as long. The same from steps two and four times finer gives the same printed digit, and five times finer
+        # steps alone come within 0.1 % of it.
+        step = RESULT["load_step"]
+        for name, source in (("no_filter", None), ("with_damping", lab.DAMPED)):
+            printed = v(step[name]["switched"]["dip"])
+            finer = 2.0 * lab.dip_only(source, 4 * lab.STEP_STEPS) - lab.dip_only(source, 2 * lab.STEP_STEPS)
+            self.assertEqual(f(1e3 * printed, 1), f(1e3 * finer, 1), name)
+            self.assertAlmostEqual(finer / printed, 1.0, delta=5e-4)
+            self.assertAlmostEqual(lab.dip_only(source, 5 * lab.STEP_STEPS) / printed, 1.0, delta=1e-3)
+            self.assertAlmostEqual(lab.dip_only(source, lab.STEP_STEPS), v(step[name]["switched"]["dip_at_the_default_step"]), places=12)
+        # The averaged circuit is stepped with second-order accuracy: half the steps move its dip by less than 0.1 %.
+        coarse = lab.run(lab.DAMPED, 60, load_after=4.0, step_period=2, steps_per_period=lab.STEP_STEPS // 2)
+        self.assertAlmostEqual((12.0 - min(coarse["v_out"])) / v(step["with_damping"]["averaged"]["dip"]), 1.0, delta=1e-3)
         # The switched input impedance is extrapolated to a step of zero: two pairs of step sizes give the same value.
         coarse = lab.measure_input_impedance(2e4, True)
         fine = 2.0 * lab.measure_input_impedance(2e4, True, 400) - lab.measure_input_impedance(2e4, True, 200)
         self.assertAlmostEqual(abs(coarse / fine - 1.0), 0.0, delta=0.01)
+
+    def test_the_rule_is_sufficient_and_not_necessary(self):
+        # At 0.1 Ohm the peak of the damped filter lies on the constant-duty impedance and the loop holds; at 30 Ohm
+        # it lies above the negative resistance and the loop holds; at 100 Ohm the loop is lost.
+        little = damping_row(0.1)
+        z_d = abs(cc.Plant().input_impedance(2j * math.pi * v(little["peak_frequency"])))
+        self.assertAlmostEqual(v(little["peak"]) / z_d, 1.0, delta=0.2)
+        self.assertEqual((little["verdict"], damping_row(30.0)["verdict"], damping_row(100.0)["verdict"]), ("stable", "stable", "unstable"))
+        self.assertGreater(v(damping_row(30.0)["peak"]), abs(v(RESULT["converter"]["output_held"])))
+        # The signs of the largest change: the bare filter raises the loop gain, the damped one lowers it.
+        self.assertGreater(v(case("filter without damping")["largest_change_of_loop_gain"]["change"]), 0.0)
+        self.assertLess(v(case("filter with damping")["largest_change_of_loop_gain"]["change"]), 0.0)
+        self.assertLess(v(damping_row(30.0)["largest_change_of_loop_gain"]), 0.0)
+        self.assertGreater(v(damping_row(100.0)["largest_change_of_loop_gain"]), 0.0)
 
     def test_figures_show_the_numbers_of_the_lab(self):
         port, step = RESULT["input_port"], RESULT["load_step"]
@@ -319,7 +342,7 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
         for resistance, step in zip(lab.DAMPING_STEPS, data["steps"]):
             row = damping_row(resistance)
             name = f"{resistance:g} {OMEGA}"
-            peak, change = ohm(v(row["peak"])), f(v(row["largest_change_of_loop_gain"]), 1, "dB")
+            peak, change = ohm(v(row["peak"])), f(v(row["largest_change_of_loop_gain"]), 1, "dB", sign=True)
             self.assertEqual(step["value"], {"en": name, "zh-CN": name})
             for index, language in enumerate(("en", "zh-CN")):
                 self.assertEqual([readout["value"][language] for readout in step["readouts"]], [peak, change, verdicts[row["verdict"]][index]])
@@ -367,7 +390,7 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(found["phase_margin"], v(case("no filter")["phase_margin"]), places=9)
         # Without a filter the load step is the one of the voltage-mode lesson, simulated by the shared model.
         trace = cc.simulate(shared, lab.COMPENSATOR, 2.5e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True)
-        self.assertAlmostEqual(12.0 - min(trace.v_out), v(RESULT["load_step"]["no_filter"]["switched"]["dip"]), places=9)
+        self.assertAlmostEqual(12.0 - min(trace.v_out), v(RESULT["load_step"]["no_filter"]["switched"]["dip_at_the_default_step"]), places=9)
 
 
 if __name__ == "__main__":

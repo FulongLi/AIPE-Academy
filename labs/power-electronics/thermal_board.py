@@ -31,7 +31,8 @@ Outputs (JSON)
     loss            the loss of the buck cell's upper switch from its RMS current, and of one inverter position
     chain           junction to pad, pad to the mean copper temperature (spreading), copper to air; their shares of
                     the rise; junction temperature; fin efficiency (the ideal isothermal board against the real one)
-    against_area    the same against copper area, with the floor that no copper area gets below
+    against_area    the same against copper area, with the floor that no copper area gets below; a junction
+                    temperature above the design limit there is arithmetic, not a temperature a device survives
     against_vias    resistance of the via field and of the whole path against the number of vias, with the same
                     copper on both faces and with only 1 cm^2 on the device's face
     sensitivity     the result with the heat-transfer coefficient halved and doubled
@@ -334,7 +335,7 @@ def analyse(copper_area: float = COPPER_AREA_CM2, vias: int = VIAS, h: float = H
         r = chain(area, count, coefficient, loss, t_ambient, top_cm2=top)
         return {"junction_to_ambient": q(r["total"], "K/W"), "board": q(r["board"], "K/W"), "spreading": q(r["spreading"], "K/W"),
                 "copper_to_air": q(r["film"], "K/W"), "fin_efficiency": q(r["fin_efficiency"], "1"),
-                "junction_temperature": q(r["junction"], "degC"),
+                "junction_temperature": q(r["junction"], "degC"), "within_design_limit": r["junction"] <= lc.T_J_DESIGN,
                 "allowable_loss": q(allowable_loss(area, count, coefficient, t_ambient, top_cm2=top), "W")}
 
     def via_rows(top: float | None) -> list[dict]:
@@ -393,7 +394,8 @@ def analyse(copper_area: float = COPPER_AREA_CM2, vias: int = VIAS, h: float = H
             "what": "the same copper on both faces, the vias and the coefficient as given",
             "rows": [{"copper_area_per_face": q(a, "cm^2"), "isothermal_board": q(R_JUNCTION_PAD + board(a, vias, h)["film"], "K/W"),
                       **row(a, vias, h)} for a in areas],
-            "floor": {"what": "junction to ambient with as much copper as you like: the heat does not reach the far copper",
+            "floor": {"what": "junction to ambient with as much copper as you like, for the package and the vias given: "
+                              "the heat does not reach the far copper",
                       "junction_to_ambient": q(floor["total"], "K/W"), "board": q(floor["board"], "K/W"),
                       "allowable_loss": q(allowable_loss(FLOOR_AREA_CM2, vias, h, t_ambient), "W")},
         },

@@ -42,7 +42,8 @@ def khz(value: float) -> str:
 
 
 def decibel(value: float) -> str:
-    return f"{num(value, 1)} dB"
+    """A change of the loop gain with its sign: raised (+) or lowered (−)."""
+    return num(value, 1, "dB", sign=True)
 
 
 def resistance_name(value: float) -> str:
@@ -105,8 +106,8 @@ def fig_impedances(resistance: float = lab.DAMPING_RESISTANCE) -> Figure:
     bare = lab.Filter(v(data["inputs"]["filter_inductance"]), v(data["inputs"]["filter_capacitance"]), v(data["inputs"]["filter_esr"]))
     damped = bare.with_damping(v(data["inputs"]["damping_capacitance"]), resistance)
     s = size("small")
-    fig = Figure(180.0 + s * 6.9, T("The filter's impedance must stay below both input impedances of the converter: damping takes its peak away",
-                                    "滤波器的阻抗必须低于变换器的两个输入阻抗：阻尼把它的尖峰削掉"),
+    fig = Figure(180.0 + s * 6.9, T("A filter impedance far below both input impedances of the converter leaves the loop alone: damping takes the peak away",
+                                    "滤波器阻抗远低于变换器的两个输入阻抗，环路就不受影响：阻尼把尖峰削掉"),
                  T(f"Magnitudes in {OMEGA}, logarithmic: output impedance of the input filter, and the converter's input impedance in two cases",
                    f"幅值（{OMEGA}，对数坐标）：输入滤波器的输出阻抗，以及两种情形下变换器的输入阻抗"),
                  T("One plot against frequency from 100 Hz to 50 kHz on logarithmic axes. The output impedance of the filter without damping "
@@ -119,7 +120,7 @@ def fig_impedances(resistance: float = lab.DAMPING_RESISTANCE) -> Figure:
                    "占空比恒定时的输入阻抗在变换器自身的谐振频率处下凹，其后上升。"), fixed=True)
     fig.text(6.0, s * 1.0, T(f"damping resistance {resistance_name(resistance)}", f"阻尼电阻 {resistance_name(resistance)}"), "s")
     fig.text(6.0, s * 2.4, T(f"peak of the filter impedance: {peak}", f"滤波器阻抗的峰值：{peak}"), "s")
-    fig.text(6.0, s * 3.8, T(f"loop gain changed by up to {change}: ", f"环路增益最多改变 {change}：") + verdict_name(verdict), "s")
+    fig.text(6.0, s * 3.8, T(f"largest change of the loop gain {change}: ", f"环路增益的最大变化 {change}：") + verdict_name(verdict), "s")
     plot = Plot(fig, 40, s * 4.8, 380, 180, XR, (-1.6, 2.6))
     plot.grid([-1.0, 0.0, 1.0, 2.0], ["0.1", "1", "10", unit("100", OMEGA)], zero=False)
     log_ticks(plot, DECADES, DECADE_LABELS)
@@ -149,9 +150,9 @@ def damping_step(resistance: float) -> dict:
         "number": resistance,
         "value": both(lambda: resistance_name(resistance)),
         "alt": both(lambda: T(f"With a damping resistance of {resistance:g} ohms the output impedance of the filter peaks at {peak.replace(OMEGA, 'ohms')} near {where}. "
-                              f"The loop gain changes by up to {change} and the closed loop is {verdict}.",
+                              f"The largest change of the loop gain is {change} and the closed loop is {verdict}.",
                               f"阻尼电阻为 {resistance_name(resistance)} 时，滤波器输出阻抗的峰值为 {peak}，位于 {where} 附近。"
-                              f"环路增益最多改变 {change}，闭环{verdict_name(verdict)}。")),
+                              f"环路增益的最大变化为 {change}，闭环{verdict_name(verdict)}。")),
         "readouts": [
             {"label": both(lambda: T("Peak of the filter impedance", "滤波器阻抗的峰值")), "value": both(lambda: peak)},
             {"label": both(lambda: T("Largest change of the loop gain", "环路增益的最大变化")), "value": both(lambda: change)},
@@ -215,14 +216,14 @@ def fig_input_impedance() -> Figure:
     grid = cc.log_frequencies(LOW, HIGH, 50)
     closed = [1.0 / lab.closed_loop_input_admittance(2j * math.pi * f) for f in grid]
     top = Plot(fig, 40, s * 1.2, 380, 100, XR, (0.0, 2.4))
-    top.grid([0.0, 1.0, 2.0], ["1", "10", unit("100", OMEGA)], zero=False)
+    top.grid([0.0, 1.0, 2.0], ["", "10", unit("100", OMEGA)], zero=False)
     log_ticks(top, DECADES, ["", "", ""])
     fig.line(top.px(lx(crossover)), top.y, top.px(lx(crossover)), top.y + top.h, "sec dash")
     top.curve(magnitude_curve(plant_impedance), "s3 thick")
     fig.line(top.x, top.py(math.log10(z_n)), top.x + top.w, top.py(math.log10(z_n)), "s4 thick")
     top.curve([(lx(f), math.log10(abs(z))) for f, z in zip(grid, closed)], "s1 thick")
     bottom = Plot(fig, 40, top.y + top.h + s * 1.0, 380, 90, XR, (-200.0, 20.0))
-    bottom.grid([0.0, -90.0, -180.0], ["0", f"{MINUS}90", f"{MINUS}180{DEGREE}"], zero=False)
+    bottom.grid([0.0, -90.0, -180.0], ["0", f"{MINUS}90{DEGREE}", f"{MINUS}180"], zero=False)
     log_ticks(bottom, DECADES, DECADE_LABELS)
     fig.line(bottom.px(lx(crossover)), bottom.y, bottom.px(lx(crossover)), bottom.y + bottom.h, "sec dash")
     bottom.curve([(lx(f), angle(z)) for f, z in zip(grid, closed)], "s1 thick")
@@ -266,13 +267,13 @@ def fig_loop_gain() -> Figure:
     curves = [(lab.bode(lambda x: lab.loop_gain(x, source), LOW, HIGH, 40, FINE if source is bare else None), cls)
               for source, cls in ((bare, "s2 thick"), (None, "s1 thick"), (damped, "s3 dash"))]
     top = Plot(fig, 40, s * 3.4, 380, 90, XR, (-40.0, 60.0))
-    top.grid([-40.0, 0.0, 40.0], [f"{MINUS}40", "0", unit("40", "dB")])
+    top.grid([-40.0, 0.0, 40.0], ["", "0", unit("40", "dB")])
     log_ticks(top, DECADES, ["", "", ""])
     fig.line(top.px(lx(crossover)), top.y, top.px(lx(crossover)), top.y + top.h, "sec dash")
     for rows, cls in curves:
         top.curve(thinned(top, clipped([(lx(r["frequency"]), r["magnitude_db"]) for r in rows], -40.0, 60.0)), cls)
     low = Plot(fig, 40, top.y + top.h + s * 1.0, 380, 130, XR, (-540.0, 0.0))
-    low.grid([0.0, -180.0, -360.0, -540.0], ["0", f"{MINUS}180", f"{MINUS}360", f"{MINUS}540{DEGREE}"], zero=False)
+    low.grid([0.0, -180.0, -360.0, -540.0], ["0", f"{MINUS}180", f"{MINUS}360{DEGREE}", ""], zero=False)
     log_ticks(low, DECADES, DECADE_LABELS)
     fig.line(low.px(lx(crossover)), low.y, low.px(lx(crossover)), low.y + low.h, "sec dash")
     fig.line(low.x, low.py(-180.0), low.x + low.w, low.py(-180.0), "sec dash")
@@ -293,24 +294,24 @@ def fig_damped_filter() -> Figure:
                  T("A circuit. At the left a voltage source. From it the filter inductor leads along the top line to the input of the "
                    "converter, which is drawn as a block at the right. Between the inductor and the block two branches go down to the "
                    "return line: the filter capacitor in series with its small resistance, and, highlighted, the damping resistor in "
-                   "series with the damping capacitor. An arrow at the block points back into the filter: the output impedance of the filter.",
+                   "series with the damping capacitor. A grey arrow at the block points back into the filter: the output impedance of the filter.",
                    "一个电路。左边是电压源。滤波电感从它沿上方的导线通向变换器的输入端，变换器画成右边的一个方框。电感与方框之间有两条支路接到回线："
                    "滤波电容与其很小的串联电阻串联；以及用强调色标出的阻尼电阻与阻尼电容串联。方框旁的箭头指回滤波器：它表示滤波器的输出阻抗。"))
     sch = Schematic(fig, y=30)
     top, bottom = 1, 11
-    src = sch.part("source_dc", (2, 6), label=sym("v", "s"))
+    src = sch.part("source_dc", (2, 6), label=T("source", "电源"))
     ind = sch.part("inductor", (8, top), "left", label=sym("L", "f"))
     r_f = sch.part("resistor", (14, 3), label=sym("r", "f"))
     c_f = sch.part("capacitor", (14, 9), label=sym("C", "f"))
     r_d = sch.part("resistor", (20, 3), label=sym("R", "d"), accent=True)
     c_d = sch.part("capacitor", (20, 9), label=sym("C", "d"), accent=True)
-    sch.box(27, 0, 7, 12, [T("converter", "变换器"), T("with its loop", "及其控制环")])
+    sch.box(27, 0, 8, 12, [T("converter", "变换器")] + ([] if narrow() else [T("and its loop", "及其控制环")]))
     sch.wire(src.pin("p"), (2, top), ind.pin("a"))
     sch.wire(ind.pin("b"), (14, top), (20, top), (27, top))
     sch.wire(r_f.pin("b"), c_f.pin("a"))
     sch.wire(r_d.pin("b"), c_d.pin("a"))
     sch.wire(src.pin("n"), (2, bottom), (14, bottom), (20, bottom), (27, bottom))
-    sch.arrow((26.5, 6.5), (23.5, 6.5), sym("Z", "o"), side="below")
+    sch.arrow((26.5, 6.5), (23.5, 6.5), sym("Z", "o"), cls="sec", side="below")
     sch.draw()
     return fig
 
@@ -318,7 +319,7 @@ def fig_damped_filter() -> Figure:
 def fig_load_step() -> Figure:
     data = result()
     step = data["load_step"]
-    dip = f"{num(1e3 * v(step['with_damping']['averaged']['dip']), 1)} mV"
+    dip = num(1e3 * v(step['with_damping']['averaged']['dip']), 1, "mV")
     double = f"{num(1e3 * v(step['growth']['time_to_double']), 2)} ms"
     where = khz(v(step["growth"]["root_frequency"]))
     bare = lab.Filter(v(data["inputs"]["filter_inductance"]), v(data["inputs"]["filter_capacitance"]), v(data["inputs"]["filter_esr"]))
@@ -334,7 +335,7 @@ def fig_load_step() -> Figure:
                    "负载阶跃后三毫秒内随时间变化的一幅图，有两条曲线。两者都立刻跌落约 60 mV 后回升。有阻尼滤波器时曲线随后落在零线上。"
                    "无阻尼滤波器时留下约 5 kHz 的振荡并不断增大，大约每毫秒翻一倍，到第三毫秒时摆幅约 170 mV。"))
     fig.text(6.0, s * 1.0, T(f"with damping: dip {dip}, then quiet", f"有阻尼：跌落 {dip}，随后平静"), "s")
-    fig.text(6.0, s * 2.4, T(f"without damping: {where}, doubling every {double}", f"无阻尼：{where}，每 {double} 翻一倍"), "s")
+    fig.text(6.0, s * 2.4, T(f"{'bare' if narrow() else 'without damping'}: root at {where}, doubling every {double}", f"无阻尼：根在 {where}，每 {double} 翻一倍"), "s")
     plot = Plot(fig, 40, s * 3.4, 380, 160, (-0.1, 3.0), (-120.0, 120.0))
     plot.grid([-100.0, -50.0, 0.0, 50.0, 100.0], [f"{MINUS}100", f"{MINUS}50", "0", "50", unit("100", "mV")])
     plot.xticks([0.0, 1.0, 2.0, 3.0], ["0", "1", "2", "3 ms"])

@@ -87,11 +87,11 @@ def fig_cross_section() -> Figure:
         x = centre + k * pitch
         fig.fill_rect(x - bore / 2, top + foil, bore, lam, "s2f")
         fig.fill_rect(x - bore / 4, top + foil, bore / 2, lam, "white")
-    # heat flow
+    # heat flow: into the pad, down the middle barrel, sideways in both layers, and from both faces to the air
+    fig.arrow(centre, top + foil + 8.0, centre, top + foil + lam - 4.0, "ink thick")
     fig.arrow(centre, top - foil - 12.0, centre, top - 1.0, "ink thick")
     for side in (-1, 1):
         fig.arrow(centre + side * (body / 2 + 6.0), top - 6.0, centre + side * (body / 2 + 62.0), top - 6.0, "ink thick")
-        fig.arrow(centre + side * (pitch + 9.0), top + foil + 10.0, centre + side * (pitch + 9.0), top + foil + lam - 8.0, "ink thick")
         fig.arrow(centre + side * 48.0, top + 2 * foil + lam + 7.0, centre + side * 112.0, top + 2 * foil + lam + 7.0, "ink thick")
         for x in (112.0, 160.0):
             fig.arrow(centre + side * x, top - 14.0, centre + side * x, top - 44.0, "sec", "secf")
@@ -99,7 +99,7 @@ def fig_cross_section() -> Figure:
     s = size("small")
     fig.text(centre, top - foil - 34.0, T("junction", "结"), "s", "middle")
     fig.text(left + 4.0, top + foil + lam / 2 + s * 0.35, T(f"laminate {v(a['board_thickness']) * 1e3:.1f} mm", f"基材 {v(a['board_thickness']) * 1e3:.1f} mm"), "s secf")
-    fig.text(right - 4.0, top + foil + lam / 2 + s * 0.35, T("thermal vias", "导热过孔"), "s secf", "end")
+    fig.text(centre + pitch + bore / 2 + units(8), top + foil + lam / 2 + s * 0.35, T("thermal vias", "导热过孔"), "s secf")
     fig.text(left, top - 52.0, T("to the air", "散到空气"), "s secf")
     fig.text(centre, top + 2 * foil + lam + 34.0 + s * 0.35, T("to the air", "散到空气"), "s secf", "middle")
     fig.cursor = s * 0.2
@@ -152,14 +152,16 @@ def area_row(area: float) -> dict:
 
 def area_texts(area: float) -> tuple[str, str, str]:
     row = area_row(area)
-    return (f"{v(row['junction_to_ambient']):.1f} K/W", f"{v(row['junction_temperature']):.1f} {DEGREE}C", f"{100 * v(row['fin_efficiency']):.0f} %")
+    flag = "" if row["within_design_limit"] else T(", over limit", "（超过上限）")
+    return (f"{v(row['junction_to_ambient']):.1f} K/W", f"{v(row['junction_temperature']):.1f} {DEGREE}C{flag}", f"{100 * v(row['fin_efficiency']):.0f} %")
 
 
 def fig_area(area: float = tb.COPPER_AREA_CM2) -> Figure:
     vias, h = lab()["inputs"]["vias"], v(lab()["inputs"]["heat_transfer_coefficient"])
     resistance, junction, efficiency = area_texts(area)
     s = size("small")
-    fig = Figure(s * 3.4 + 150.0 + s * 2.0, T("A large copper area gains less than its size: the far copper is cooler and does less",
+    head = s * 4.75
+    fig = Figure(head + 150.0 + s * 2.0, T("A large copper area gains less than its size: the far copper is cooler and does less",
                                               "铜面积越大，收益越不成比例：远处的铜温度较低，作用较小"),
                  T(f"Model result: junction to ambient in K/W against copper area per face in {SQ}, both axes logarithmic",
                    f"模型结果：结到环境热阻（K/W）与每面铜面积（{SQ}）的关系，两轴均为对数坐标"),
@@ -168,7 +170,7 @@ def fig_area(area: float = tb.COPPER_AREA_CM2) -> Figure:
                    "as the area grows, towards a floor that no area gets below.",
                    "结到环境热阻随铜面积下降的曲线。虚线是整块板处处同温时的直线。面积小时实际曲线贴着它，面积增大后逐渐向上偏离，"
                    "趋向一个再大的面积也降不下去的下限。"), fixed=True)
-    plot = Plot(fig, 44, s * 3.4, 380, 150, AREA_RANGE, (math.log10(8.0), math.log10(700.0)))
+    plot = Plot(fig, 44, head, 380, 150, AREA_RANGE, (math.log10(8.0), math.log10(700.0)))
     log_grid(plot, (20.0, 50.0, 100.0, 200.0, 500.0), "K/W")
     area_axis(plot)
     floor = v(lab()["against_area"]["floor"]["junction_to_ambient"])
@@ -179,28 +181,33 @@ def fig_area(area: float = tb.COPPER_AREA_CM2) -> Figure:
     plot.curve([(x, math.log10(y)) for x, y in real], "s1 thick")
     plot.marker(math.log10(area), math.log10(v(area_row(area)["junction_to_ambient"])), "s1f")
     fig.text(6.0, s * 1.0, T(f"copper {area:.0f} {SQ} per face: {resistance}", f"每面铜 {area:.0f} {SQ}：{resistance}"), "s")
-    fig.text(6.0, s * 2.35, T(f"junction {junction}, fin efficiency {efficiency}", f"结温 {junction}，翅片效率 {efficiency}"), "s secf")
+    fig.text(6.0, s * 2.35, T(f"junction {junction}", f"结温 {junction}"), "s secf")
+    fig.text(6.0, s * 3.7, T(f"fin efficiency {efficiency}", f"翅片效率 {efficiency}"), "s secf")
+    if not area_row(area)["within_design_limit"]:
+        # A step beyond the limit is arithmetic: the frame says so where the curve leaves room, at the upper right.
+        for k, line in enumerate((T("no device survives this:", "任何器件都承受不了："), T("the model is only arithmetic", "模型在这里只是算术"))):
+            fig.text(plot.x + plot.w - units(4), plot.y + s * (2.0 + 1.35 * k), line, "s secf", "end")
     fig.cursor = s * 1.6
     fig.legend([("line", "s1", T("the board", "实际电路板")), ("dash", "s2", T("a board at one temperature", "处处同温的板"))])
     return fig
 
 
 def describe_area(area: float) -> dict:
-    resistance, junction, efficiency = area_texts(area)
     row = area_row(area)
-    inside = v(row["junction_temperature"]) <= v(lab()["inputs"]["junction_design_limit"])
+    inside = row["within_design_limit"]
     return {
         "number": area,
         "value": both(lambda: f"{area:.0f} {SQ}"),
-        "alt": both(lambda: T(f"Copper area {area:.0f} square centimetres per face: junction to ambient {v(row['junction_to_ambient']):.1f} kelvin per watt, "
-                              f"junction of the small switch at {v(row['junction_temperature']):.1f} degrees Celsius, "
-                              + ("within" if inside else "above") + f" the design limit; fin efficiency {100 * v(row['fin_efficiency']):.0f} percent.",
+        "alt": both(lambda: T(f"Copper {area:.0f} square centimetres per face: junction to ambient {v(row['junction_to_ambient']):.1f} kelvin per watt, "
+                              f"junction at {v(row['junction_temperature']):.1f} degrees Celsius, "
+                              + ("within the limit" if inside else "above the limit; no device survives this, the model is only arithmetic here")
+                              + f"; fin efficiency {100 * v(row['fin_efficiency']):.0f} percent.",
                               f"每面铜面积 {area:.0f} 平方厘米：结到环境热阻 {v(row['junction_to_ambient']):.1f} K/W，小开关管结温 {v(row['junction_temperature']):.1f} 摄氏度，"
-                              + ("在设计上限以内" if inside else "超过设计上限") + f"；翅片效率 {100 * v(row['fin_efficiency']):.0f}%。")),
+                              + ("在设计上限以内" if inside else "超过设计上限，任何器件都承受不了，模型在这里只是算术") + f"；翅片效率 {100 * v(row['fin_efficiency']):.0f}%。")),
         "readouts": [
-            {"label": both(lambda: T("Junction to ambient", "结到环境热阻")), "value": both(lambda: resistance)},
-            {"label": both(lambda: T("Junction temperature", "结温")), "value": both(lambda: junction)},
-            {"label": both(lambda: T("Fin efficiency", "翅片效率")), "value": both(lambda: efficiency)},
+            {"label": both(lambda: T("Junction to ambient", "结到环境热阻")), "value": both(lambda: area_texts(area)[0])},
+            {"label": both(lambda: T("Junction temperature", "结温")), "value": both(lambda: area_texts(area)[1])},
+            {"label": both(lambda: T("Fin efficiency", "翅片效率")), "value": both(lambda: area_texts(area)[2])},
         ],
     }
 
@@ -223,7 +230,7 @@ def fig_vias() -> Figure:
     plot = Plot(fig, 44, s * 1.0, 380, 150, (0.0, 25.0), (60.0, 130.0))
     plot.grid([60.0, 80.0, 100.0, 120.0], ["60", "80", "100", unit("120", "K/W")], zero=False)
     plot.xaxis()
-    plot.xticks(list(tb.VIA_COUNTS), [str(count) for count in tb.VIA_COUNTS[:-1]] + [T("25 vias", "25 个")])
+    plot.xticks(list(tb.VIA_COUNTS), ["0", ""] + [str(count) for count in tb.VIA_COUNTS[2:-1]] + [T("25 vias", "25 个")])
     for key, cls, top in (("same_copper_on_both_faces", "s1", None), ("small_near_copper", "s2", near)):
         plot.curve([(count, tb.R_JUNCTION_PAD + tb.board(area, count, h, top)["board"]) for count in range(0, tb.MOST_VIAS + 1)], f"{cls} thick")
         for row in data[key]["rows"]:
@@ -236,8 +243,8 @@ def fig_vias() -> Figure:
     fig.cursor = s * 1.6
     fig.legend([("line", "s1", T(f"{area:.0f} {SQ} on both faces", f"两面各 {area:.0f} {SQ}")),
                 ("line", "s2", T(f"only {near:.0f} {SQ} on the device's face", f"器件一面只有 {near:.0f} {SQ}"))])
-    fig.note(T(f"One via barrel: {v(lab()['elements']['one_via']):.0f} K/W from face to face (assumed geometry). A calculation, not a measurement.",
-               f"单个过孔壁：两面之间 {v(lab()['elements']['one_via']):.0f} K/W（假设的几何尺寸）。计算结果，不是测量值。"))
+    fig.note(T(f"The copper wall of one via: {v(lab()['elements']['one_via']):.0f} K/W from face to face (assumed geometry). A calculation, not a measurement.",
+               f"单个过孔的铜壁：两面之间 {v(lab()['elements']['one_via']):.0f} K/W（假设的几何尺寸）。计算结果，不是测量值。"))
     return fig
 
 
@@ -261,7 +268,7 @@ def fig_air() -> Figure:
     log_grid(plot, (20.0, 50.0, 100.0, 200.0, 500.0, 1000.0), "K/W")
     area_axis(plot)
     entries = []
-    for row, cls in zip(rows, ("s3", "s1", "s4")):
+    for row, cls in zip(rows, ("s1", "s2", "s3")):
         h = v(row["heat_transfer_coefficient"])
         curve = area_curve(lambda a: tb.R_JUNCTION_PAD + tb.board(a, vias, h)["board"])
         plot.curve([(x, math.log10(y)) for x, y in curve], f"{cls} thick")
@@ -284,12 +291,12 @@ def fig_decision() -> Figure:
     floor = v(lab()["against_area"]["floor"]["allowable_loss"])
     fig = Figure(206.0, T(f"The board can carry {loss():.1f} W; it cannot carry {big:.1f} W with any copper area",
                           f"电路板带得走 {loss():.1f} W；{big:.1f} W 用多大的铜面积也带不走"),
-                 T(f"Model result: loss in W that puts the junction at {v(d['design_limit']):.0f} {DEGREE}C in {ambient():.0f} {DEGREE}C air, against copper area per face in {SQ}",
-                   f"模型结果：{ambient():.0f} {DEGREE}C 空气中使结温达到 {v(d['design_limit']):.0f} {DEGREE}C 的损耗（W）与每面铜面积（{SQ}）的关系"),
+                 T(f"Model result: loss in W that puts the junction at {v(d['design_limit']):.0f} {DEGREE}C in {ambient():.0f} {DEGREE}C air, against copper area per face in {SQ} (logarithmic)",
+                   f"模型结果：{ambient():.0f} {DEGREE}C 空气中使结温达到 {v(d['design_limit']):.0f} {DEGREE}C 的损耗，单位 W，与每面铜面积（{SQ}，对数坐标）的关系"),
                  T("A rising curve of the allowable loss against copper area, with the region below it shaded. It flattens towards a "
                    "dashed ceiling. The small switch of the buck cell lies well inside the shaded region. The loss of one position of "
                    "the inverter is a dashed line far above the curve and above the ceiling.",
-                   "允许损耗随铜面积上升的曲线，曲线下方涂有底色。曲线逐渐变平，趋向一条虚线上限。Buck 单元的小开关管落在底色区域之内。"
+                   "允许损耗随铜面积上升的曲线，曲线下方涂有底色。曲线逐渐变平，趋向一条虚线上限。Buck 开关单元的小开关管落在底色区域之内。"
                    "逆变器一个开关位置的损耗是一条远在曲线和上限之上的虚线。"))
     s = size("small")
     plot = Plot(fig, 44, s * 1.0, 380, 166, AREA_RANGE, (0.0, 11.5))
@@ -301,7 +308,7 @@ def fig_decision() -> Figure:
     plot.reference(floor, T(f"ceiling with any area: {floor:.1f} W", f"面积再大的上限：{floor:.1f} W"))
     plot.curve(curve, "s1 thick")
     plot.marker(math.log10(area), loss(), "s2f")
-    plot.label(math.log10(area), loss(), T(f"buck switch: {loss():.2f} W", f"Buck 开关管：{loss():.2f} W"), dx=units(9), dy=s * 0.35)
+    plot.label(math.log10(area), loss(), f"{loss():.2f} W", dx=units(9), dy=s * 0.3, cls="s num")
     fig.cursor = s * 1.6
     fig.legend([("line", "s1", T("allowable loss of the board", "电路板的允许损耗")), ("dot", "s2f", T("buck switch", "Buck 开关管"))])
     fig.note(T("Below the curve the board alone keeps the junction within its design limit; above it a heat sink is needed. Assumed values, not a measurement.",

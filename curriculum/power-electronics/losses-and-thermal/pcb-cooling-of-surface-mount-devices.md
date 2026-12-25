@@ -16,9 +16,11 @@ A surface-mount switch has no heat sink of its own: the board is its heat sink. 
 
 *Figure 1. The heat path of a surface-mount device through a two-layer board: a drawing of the model, not of a product.*
 
-The lesson on [thermal networks](thermal-networks-and-heatsink-selection.md) took each resistance of the heat path as given. Here the path is the board, and geometry gives its resistances. Every dimension and material value below is **assumed** and describes no product.
+The lesson on [thermal networks](thermal-networks-and-heatsink-selection.md) took each resistance as given. Here the path is the board, and geometry gives its resistances.
 
-The estimate prepares for the laboratory and does not replace it: a board is measured before it is trusted.
+Every value is **assumed** and describes no product: a pad 5 mm square, two copper layers of 35 μm on 1.6 mm of laminate, conductivities of 390 and 0.3 W/(m·K), and vias 0.30 mm wide with a wall of 25 μm. The model takes the board as round, with the pad at its centre.
+
+The estimate prepares for the laboratory and does not replace it.
 
 ## Two laws give every element
 
@@ -32,15 +34,15 @@ $$
 R_{th} = \frac{\ell}{k\,A}
 $$
 
-Heat passing from a surface of area $$A$$ to the air meets
+Heat passing from a surface $$A_s$$ in m² to the air meets
 
 $$
-R_{th} = \frac{1}{h\,A}
+R_{th} = \frac{1}{h\,A_s}
 $$
 
-where the heat-transfer coefficient $$h$$, in W/(m²·K), stands for convection and radiation together. Copper conducts well, the glass-epoxy laminate between the layers poorly.
+where the heat-transfer coefficient $$h$$, in W/(m²·K), stands for convection and radiation together.
 
-The path has three parts in series: junction to pad, the spreading in the board from the pad to its mean surface temperature, and surface to air. For the upper switch of the 24 V to 12 V [buck cell](../dc-dc-conversion/switching-cells-and-steady-state-balance.md), 38.1 K of the 44.7 K rise lie between surface and air. The air is the bottleneck.
+The path has three parts in series: junction to pad, spreading from the pad to the mean surface temperature, and surface to air. For the upper switch of the 24 V to 12 V [buck cell](../dc-dc-conversion/switching-cells-and-steady-state-balance.md), 38.1 K of the 44.7 K rise lie between surface and air. The air is the bottleneck.
 
 ## Copper area: the board is a fin
 
@@ -48,21 +50,21 @@ The path has three parts in series: junction to pad, the spreading in the board 
 
 *Figure 3. Resistance from junction to ambient against the copper area on each face; on the AIPE website the copper area can be changed.*
 
-Copper at one temperature would give the dashed line: the resistance to the air falls as the surface grows. But heat reaches the far copper only along a foil 35 μm thick, so far copper is cooler and does less.
+Copper at one temperature would give the dashed line. But heat reaches the far copper only along a thin foil, so far copper is cooler and does less.
 
-This is a cooling fin. Its efficiency $$\eta$$ compares the board with one at a single temperature ($$R_{board}$$ from pad to air, $$A$$ the cooled surface):
+This is a cooling fin. Its efficiency $$\eta$$ compares the board with one at a single temperature ($$R_{board}$$ in K/W from pad to air):
 
 $$
-\eta = \frac{1}{h\,A\,R_{board}}
+\eta = \frac{1}{h\,A_s\,R_{board}}
 $$
 
-How far the heat gets is set by a length, with $$t$$ the thickness of the foil:
+How far the heat gets is set by a length $$L$$ in m, with $$t$$ the foil thickness in m:
 
 $$
 L = \sqrt{\frac{k\,t}{h}}
 $$
 
-Here $$L$$ is 37 mm. With 32 cm² on each face the copper reaches about that far, the fin efficiency has fallen from 88 % at 8 cm² to 56 %, and the resistance nears a floor of 20.6 K/W that no copper area gets below.
+Here $$L$$ is 37 mm. With 32 cm² on each face the copper reaches about that far, the fin efficiency has fallen from 88 % at 8 cm² to 56 %, and the resistance nears a floor of 20.6 K/W, for this package and nine vias, that no copper area gets below.
 
 ## Thermal vias
 
@@ -70,11 +72,11 @@ Here $$L$$ is 37 mm. With 32 cm² on each face the copper reaches about that far
 
 *Figure 4. Resistance from junction to ambient against the number of thermal vias, for two copper layouts; a model result.*
 
-A thermal via is a copper tube through the laminate. The conduction law gives 190 K/W for one assumed barrel, and nine in parallel are 21.1 K/W.
+A thermal via is a copper tube through the laminate: by the conduction law 190 K/W for the copper wall of one, and 21.1 K/W for nine in parallel.
 
-With the same copper on both faces the heat also crosses the laminate over the whole area, a short and wide path, and nine vias only lower the junction-to-ambient resistance from 77.9 K/W to 74.5 K/W. With only 1 cm² of copper on the device's face the heat must cross near the pad: nine vias then bring 122.1 K/W down to 90.3 K/W.
+With the same copper on both faces the heat also crosses the laminate over the whole area, and nine vias only lower the junction-to-ambient resistance from 77.9 K/W to 74.5 K/W. With only 1 cm² of copper on the device's face the heat must cross near the pad: nine vias then bring 122.1 K/W down to 90.3 K/W.
 
-Going on to 25 vias gives 83.4 K/W. Vias stop paying once their resistance is small against the rest of the path.
+With 25 vias it is 83.4 K/W: vias stop paying once they are small against the rest of the path.
 
 ## The air is the least certain number
 
@@ -82,9 +84,9 @@ Going on to 25 vias gives 83.4 K/W. Vias stop paying once their resistance is sm
 
 *Figure 5. The curve of Figure 3 for three heat-transfer coefficients; a model result.*
 
-The coefficient of 10 W/(m²·K) is an assumed round value for still air. The real one depends on the board's orientation and temperature, the enclosure and any air flow. Halved, it gives 138.0 K/W; doubled, 42.7 K/W.
+The coefficient of 10 W/(m²·K) is an assumed round value for still air. The real one depends on orientation, temperature, enclosure and air flow. Halved, it gives 138.0 K/W; doubled, 42.7 K/W.
 
-The model also omits neighbouring parts that heat the same copper, voids in the solder, and the bare laminate beyond the copper. Copper, layers, vias and airflow all belong to what is measured on a board, as the article on [thermal-resistance measurement](https://aipel.co.uk/resources/blog/steady-state-thermal-resistance/) explains.
+The model also omits neighbouring heat sources, voids in the solder and the laminate beyond the copper's edge. A board is therefore measured before it is trusted; the article on [thermal-resistance measurement](https://aipel.co.uk/resources/blog/steady-state-thermal-resistance/) shows how such a heat path is defined.
 
 ## When a heat sink is needed
 
@@ -92,7 +94,7 @@ The model also omits neighbouring parts that heat the same copper, voids in the 
 
 *Figure 6. The loss the board can carry at the junction's design limit, and the two devices of the course; a model result.*
 
-A junction limit $$T_{j,max}$$ and an ambient temperature $$T_a$$ turn the resistance into the loss the path can carry:
+A junction limit $$T_{j,max}$$ and an ambient temperature $$T_a$$, both in °C, turn the resistance into the loss $$P_{max}$$ in W the path can carry:
 
 $$
 P_{max} = \frac{T_{j,max} - T_a}{R_{th(j-a)}}
@@ -100,19 +102,18 @@ $$
 
 With the 150 °C and 40 °C of the thermal lessons, the board of the example carries 1.48 W, and 5.3 W at most with any copper area. The buck switch, at 0.60 W, lies well inside.
 
-One switch position of the 10 kW inverter loses 10.1 W. No copper area carries that, so it needs a heat sink, which offers far more surface. The test: compare the resistance the loss needs with the floor of the board.
+One switch position of the 10 kW inverter loses 10.1 W. No copper area carries that, so it needs a heat sink: on that of the thermal-networks lesson its junction is at 120.3 °C. The test: compare the resistance the loss needs with the board's floor.
 
 ## Worked example
 
-The upper switch of the buck cell carries 1.77 A RMS. Its on-resistance of 0.08 Ω, its switching loss of 0.35 W, the package, the board and the air are **assumed**.
+The upper switch of the buck cell carries 1.77 A RMS. Its on-resistance of 0.08 Ω and switching loss of 0.35 W are **assumed**, like the board of Figure 1.
 
 1. Loss: 0.08 Ω × (1.77 A)² + 0.35 W = 0.60 W.
-2. Path, 8 cm² of copper per face and nine vias: 2.0 K/W junction to pad, 9.0 K/W spreading, 63.5 K/W surface to air, together 74.5 K/W.
+2. Path, 8 cm² per face and nine vias: 2.0 K/W junction to pad and 9.0 K/W spreading, from the lab. The pad covers its own area, so 15.75 cm² cool: $$1/(h\,A_s)$$ gives 63.5 K/W surface to air. Together 74.5 K/W.
 3. Junction: 40 °C + 0.60 W × 74.5 K/W = 84.7 °C, below the design limit of 150 °C.
-4. One inverter position loses 10.1 W and needs 10.9 K/W or less. Its board path stays above 17.7 K/W whatever the copper area: a heat sink is needed.
-5. On the heat sink of the thermal-networks lesson that junction is at 120.3 °C.
+4. One inverter position loses 10.1 W and needs 10.9 K/W or less. This board with nine vias stays above 20.6 K/W whatever the copper area; a better package or more vias do not close that gap.
 
-Model results with assumed values for a board in still air, not a measurement.
+Model results with assumed values, not a measurement.
 
 ## Try it
 
@@ -123,7 +124,7 @@ python labs/power-electronics/thermal_board.py --near-area 1 --vias 0
 python labs/power-electronics/thermal_board.py --h 5
 ```
 
-The script needs only Python. No AIPE tool computes this path, so it checks itself against the closed form of a round fin and says under `cross_check` what was skipped and why. Predict first: with 16 cm² on each face, is the resistance half of 74.5 K/W, more, or less?
+The script needs only Python. No AIPE tool computes this path, so it checks itself against the closed form of a round fin and says under `cross_check` what it skipped. Predict first: with 16 cm² on each face, is the resistance half of 74.5 K/W, more, or less?
 
 ## Check yourself
 
@@ -138,14 +139,14 @@ The script needs only Python. No AIPE tool computes this path, so it checks itse
 1. 0.020 m / (390 W/(m·K) × 0.010 m × 35 × 10⁻⁶ m) = 146.5 K/W. Thin copper is a poor path over any distance.
 2. 1 / (10 W/(m²·K) × 0.0010 m²) = 100 K/W from one face and 50 K/W from both.
 3. Ten vias. Twenty give 7.5 K/W, so the path falls from 75 K/W to 67.5 K/W, a tenth.
-4. (125 − 45) K / 1.2 W = 66.7 K/W at most. The board of the example has 74.5 K/W, which is not enough; with 16 cm² on each face it has 44.2 K/W.
+4. (125 − 45) K / 1.2 W = 66.7 K/W at most. The board of the example has 74.5 K/W, which is not enough; with 32 cm² on each face it has 30.2 K/W.
 5. Only the resistance from surface to air falls with the area, and only as far as the added copper is warm. The heat reaches it along a thin foil, so the added copper is cooler and does less; the resistance inside the package does not change at all.
 
 </details>
 
 ## Where AIPE uses this
 
-No AIPE tool computes this path yet. [AIPE Thermal Design](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/v0.3.2/docs/models.md) computes junction, case and sink temperatures for devices on heat sinks and cold plates; it has no model of a board, its copper or its vias. A board-cooled device enters there only as a fixed resistance, the number this lab estimates.
+No AIPE tool computes this path yet. [AIPE Thermal Design](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/v0.3.2/docs/models.md) computes junction, case and sink temperatures for devices on heat sinks and cold plates; it has no model of a board, which enters there only as a fixed resistance.
 
 The [AIPE PCB Agent](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.1/docs/scope-and-limits.md) generates and checks board layouts; its statement of limits says that no thermal vias are designed and no board temperature is computed.
 
@@ -156,4 +157,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - T. L. Bergman, A. S. Lavine, F. P. Incropera and D. P. DeWitt, *Fundamentals of Heat and Mass Transfer*, 7th edition, Wiley, 2011: one-dimensional steady conduction and the chapter sections on heat transfer from extended surfaces (fins).
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the chapter on component temperature control and heat sinks.
 
-Previous: [Electro-thermal iteration](electro-thermal-iteration.md). Next written lesson: [The dq frame and the current loop](../ac-dc-and-dc-ac/dq-frame-and-current-loop.md).
+Previous: [Electro-thermal iteration](electro-thermal-iteration.md). Next: [Averaging and the small-signal model of the buck converter](../modelling-and-control/averaging-and-the-buck-small-signal-model.md).

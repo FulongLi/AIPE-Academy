@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 484.06" width="290" height="319.04" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">滤波器的阻抗必须低于变换器的两个输入阻抗：阻尼把它的尖峰削掉</title>
+<title id="figure-title">滤波器阻抗远低于变换器的两个输入阻抗，环路就不受影响：阻尼把尖峰削掉</title>
 <desc id="figure-desc">双对数坐标下随频率（100 Hz 到 50 kHz）变化的一幅图。无阻尼时滤波器的输出阻抗随频率上升，在转折频率处出现一个很尖的峰，远高于变换器的两个阻抗，然后下降。加上阻尼支路后，同一滤波器只剩一个又低又宽的鼓包。输出被理想稳住时变换器的输入阻抗是一条水平线；占空比恒定时的输入阻抗在变换器自身的谐振频率处下凹，其后上升。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">滤波器的阻抗必须低于变换器的两个输入阻抗：</text>
-<text x="6" y="51.28" class="t">阻尼把它的尖峰削掉</text>
+<text x="6" y="25.64" class="t">滤波器阻抗远低于变换器的两个输入阻抗，环路</text>
+<text x="6" y="51.28" class="t">就不受影响：阻尼把尖峰削掉</text>
 <text x="6" y="75.48" class="s secf">幅值（Ω，对数坐标）：输入滤波器的输出阻抗，以及两种</text>
 <text x="6" y="99.68" class="s secf">情形下变换器的输入阻抗</text>
 <g transform="translate(0 114.7)">
 <text x="6" y="16.69" class="s" text-anchor="start">阻尼电阻 100 Ω</text>
 <text x="6" y="40.06" class="s" text-anchor="start">滤波器阻抗的峰值：68.1 Ω</text>
-<text x="6" y="63.42" class="s" text-anchor="start">环路增益最多改变 12.5 dB：不稳定</text>
+<text x="6" y="63.42" class="s" text-anchor="start">环路增益的最大变化 +12.5 dB：不稳定</text>
 <line x1="58" y1="234.4" x2="420" y2="234.4" class="grid thin"/>
 <text x="48.9" y="240.24" class="s secf num" text-anchor="end">0.1</text>
 <line x1="58" y1="191.54" x2="420" y2="191.54" class="grid thin"/>

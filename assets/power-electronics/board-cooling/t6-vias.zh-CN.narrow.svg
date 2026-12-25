@@ -16,7 +16,7 @@
 <text x="48.9" y="43.96" class="s secf num" text-anchor="end">120</text>
 <line x1="58" y1="166.69" x2="424" y2="166.69" class="zero thin"/>
 <text x="58" y="187.55" class="s secf num" text-anchor="middle">0</text>
-<text x="72.64" y="187.55" class="s secf num" text-anchor="middle">1</text>
+<text x="72.64" y="187.55" class="s secf num" text-anchor="middle"></text>
 <text x="116.56" y="187.55" class="s secf num" text-anchor="middle">4</text>
 <text x="189.76" y="187.55" class="s secf num" text-anchor="middle">9</text>
 <text x="292.24" y="187.55" class="s secf num" text-anchor="middle">16</text>
@@ -44,7 +44,7 @@
 <text x="48.48" y="52.57" class="s">两面各 8 cm²</text>
 <line x1="168.63" y1="47.23" x2="202.01" y2="47.23" class="s2 thick"/>
 <text x="211.11" y="52.57" class="s">器件一面只有 1 cm²</text>
-<text x="6" y="83.45" class="s secf">单个过孔壁：两面之间 190 K/W（假设的几何尺寸）。计</text>
-<text x="6" y="107.65" class="s secf">算结果，不是测量值。</text>
+<text x="6" y="83.45" class="s secf">单个过孔的铜壁：两面之间 190 K/W（假设的几何尺</text>
+<text x="6" y="107.65" class="s secf">寸）。计算结果，不是测量值。</text>
 </g>
 </svg>

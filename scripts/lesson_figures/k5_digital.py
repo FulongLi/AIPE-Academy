@@ -63,11 +63,11 @@ def fig_timing() -> Figure:
     edge = 1e6 * data["edges"][2]            # the first falling edge that the sample at the load step moves
     s = size("small")
     rows = 3 if narrow() else 2
-    fig = Figure(250.0 + s * 12, T(f"From a sample to the edge it moves: {num(total, 0)} {MU}s, one and a half switching periods",
-                                   f"从一次采样到它所移动的开关沿：{num(total, 0)} {MU}s，即一个半开关周期"),
+    fig = Figure(250.0 + s * 14, T(f"From a sample to the edge it moves: {num(total, 0)} {MU}s, one and a half switching periods",
+                                   f"从一次采样到它所移动的开关边沿：{num(total, 0)} {MU}s，即一个半开关周期"),
                  T(f"The first periods after a load step in the simulated digital loop: output voltage in mV from its mean before the step, "
                    f"control value and sawtooth in V, state of the upper switch; time in {MU}s",
-                   f"仿真数字环路在负载阶跃后的最初几个周期：输出电压相对阶跃前平均值的偏差（mV）、控制值与锯齿波（V）、上管状态；时间单位 {MU}s"),
+                   f"仿真数字环路在负载阶跃后的最初几个周期：输出电压偏差（mV）、控制值与锯齿波（V）、上管状态；时间：{MU}s"),
                  T("Three plots over four switching periods on one time axis. Above, the output voltage, which starts to fall when the load "
                    "steps at time zero; dots mark the samples at the start of each period. In the middle, the sawtooth of the modulator and "
                    "the control value it holds, which changes only at the start of the period after the sample. Below, the state of the "
@@ -75,14 +75,14 @@ def fig_timing() -> Figure:
                    "the first edge that this sample can move.",
                    "同一时间轴上四个开关周期内的三幅图。上图是输出电压，负载在零时刻阶跃后开始下降；圆点是每个周期开始时的采样。"
                    "中图是调制器的锯齿波和它保持的控制值，控制值只在采样之后那个周期开始时改变。下图是上管的状态。"
-                   "高亮色带从零时刻的采样延伸到一个半周期之后的下降沿，这是该采样最早能移动的开关沿。"))
+                   "高亮色带从零时刻的采样延伸到一个半周期之后的下降沿，这是该采样最早能移动的开关边沿。"))
     top_y = head(fig, [T(f"compute: {num(computation, 0)} {MU}s", f"计算：{num(computation, 0)} {MU}s"),
                        T(f"modulator: {num(modulator, 0)} {MU}s", f"调制器：{num(modulator, 0)} {MU}s"),
-                       T(f"the edge moves from {num(total, 1)} {MU}s to {num(edge, 1)} {MU}s", f"开关沿由 {num(total, 1)} {MU}s 移到 {num(edge, 1)} {MU}s")], rows)
+                       T(f"the edge moves from {num(total, 1)} {MU}s to {num(edge, 1)} {MU}s", f"开关边沿由 {num(total, 1)} {MU}s 移到 {num(edge, 1)} {MU}s")], rows)
     xr = (-PERIOD_US, 3.0 * PERIOD_US)
     top = Plot(fig, 40, top_y + s * 0.6, 380, 74, xr, (-140.0, 25.0))
-    middle = Plot(fig, 40, top.y + top.h + s * 1.9, 380, 62, xr, (0.0, 2.3))
-    low = Plot(fig, 40, middle.y + middle.h + s * 1.9, 380, 26, xr, (-0.15, 1.3))
+    middle = Plot(fig, 40, top.y + top.h + s * 2.3, 380, 62, xr, (0.0, 2.3))
+    low = Plot(fig, 40, middle.y + middle.h + s * 2.6, 380, 26, xr, (-0.15, 1.3))
     for plot in (top, middle, low):
         plot.band(0.0, total)
         for k in range(-1, 4):
@@ -107,7 +107,8 @@ def fig_timing() -> Figure:
     low.xticks([-10.0, 0.0, 10.0, 20.0, 30.0], [f"{MINUS}10", "0", "10", "20", f"30 {MU}s"])
     fig.text(6.0, low.y - s * 0.5, T("upper switch on", "上管导通"), "s")
     fig.cursor = s * 0.4
-    fig.legend([("box", "accent", T("sample to edge", "从采样到开关沿")), ("line", "s1", T("output voltage", "输出电压")),
+    fig.legend([("box", "accent", T("sample to edge", "从采样到开关边沿")), ("dot", "inkf", T("the sample followed", "被跟踪的那次采样")),
+                ("line", "s1", T("output voltage", "输出电压")),
                 ("line", "s2", T("control value", "控制值")), ("line", "sec", T("sawtooth", "锯齿波")), ("line", "s3", T("switch", "上管"))])
     return fig
 
@@ -271,8 +272,8 @@ def fig_discrete() -> Figure:
     top = Plot(fig, 40, top_y + s * 0.6, 380, 84, xr, (-20.0, 25.0))
     top.grid([-20.0, 0.0, 20.0], [f"{MINUS}20", "0", unit("20", "dB")])
     log_ticks(top, [2.0, 3.0, 4.0], ["", "", ""])
-    low = Plot(fig, 40, top.y + top.h + s * 1.2, 380, 96, xr, (-100.0, 100.0))
-    low.grid([-90.0, 0.0, 90.0], [f"{MINUS}90", "0", "90" + ("" if narrow() else DEGREE)])
+    low = Plot(fig, 40, top.y + top.h + s * 2.2, 380, 96, xr, (-100.0, 100.0))
+    low.grid([-90.0, 0.0, 90.0], ["" if narrow() else f"{MINUS}90", "0", "90" + ("" if narrow() else DEGREE)])
     log_ticks(low, [2.0, 3.0, 4.0], ["100 Hz", "1 kHz", "10 kHz"])
     for plot, key in ((top, "magnitude_db"), (low, "phase_deg")):
         plot.curve([(lx(r["frequency"]), r[key]) for r in analogue], "s1 thick")
@@ -293,7 +294,7 @@ def fig_load_step() -> Figure:
     s = size("small")
     rows = 3 if narrow() else 2
     fig = Figure(190.0 + s * 12, T("Discretised as it is, the fast loop rings; designed with the delay it is calm, and slower",
-                                   "直接离散化的快速环路振荡；计入延迟重新设计后平稳，但更慢"),
+                                   "直接离散化的快速环路出现振铃；计入延迟重新设计后平稳，但更慢"),
                  T("Deviation of the output voltage in mV after the load current steps from 2.5 A to 3 A, for three loops; means over each switching period, time in ms",
                    "负载电流由 2.5 A 阶跃到 3 A 后三种环路的输出电压偏差（mV）；每个开关周期的平均值，时间单位 ms"),
                  T("One plot against time for two and a half milliseconds after a load step, with three curves. The analogue loop dips least "

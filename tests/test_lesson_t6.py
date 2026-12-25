@@ -39,7 +39,7 @@ class BoardCooling(course.LessonChecks, unittest.TestCase):
     FIGURES = figures
     INTERACTIVE = ("t6-area",)
     # The two running designs, the limits of the thermal lessons and the assumed values of this lesson.
-    GIVEN = ["24", "12", "10", "40", "150", "35", "0.08", "0.35", "2.0", "25", "16", "32"]
+    GIVEN = ["24", "12", "10", "40", "150", "35", "0.08", "0.35", "2.0", "25", "16", "32", "1.6", "390", "0.3", "0.30"]
 
     def quoted(self) -> list[str]:
         r = lab.analyse()
@@ -61,7 +61,7 @@ class BoardCooling(course.LessonChecks, unittest.TestCase):
             f(v(half["junction_to_ambient"]), 1, "K/W"), f(v(double["junction_to_ambient"]), 1, "K/W"),
             f(v(d["allowable_loss"]), 2, "W"), f(v(r["against_area"]["floor"]["allowable_loss"]), 1, "W"),
             f(v(inverter["loss"]), 1, "W"), f(v(inverter["needed_junction_to_ambient"]), 1, "K/W"),
-            f(v(inverter["on_the_board"]["floor_with_any_copper_area"]), 1, "K/W"),
+            f(v(r["elements"]["cooled_area"]), 2, "cm\u00b2"),
             f(v(inverter["on_the_heat_sink"]["junction"]), 1, DEGREE + "C"),
         ]
 
@@ -143,7 +143,14 @@ class BoardCooling(course.LessonChecks, unittest.TestCase):
         inverter = d["inverter_position"]
         self.assertTrue(inverter["heat_sink_needed"])
         self.assertAlmostEqual(v(inverter["needed_junction_to_ambient"]), 110.0 / v(inverter["loss"]), places=9)
-        self.assertLess(v(inverter["needed_junction_to_ambient"]), v(inverter["on_the_board"]["floor_with_any_copper_area"]))
+        # "A better package or more vias do not close that gap": the floor with the inverter device's own junction to
+        # case and every via that fits is lower than the floor the lesson quotes, and still above what is needed.
+        own = v(inverter["on_the_board"]["floor_with_any_copper_area"])
+        self.assertLess(v(inverter["needed_junction_to_ambient"]), own)
+        self.assertLess(own, v(r["against_area"]["floor"]["junction_to_ambient"]))
+        # The surface that cools in the worked example: both faces less the pad the device covers.
+        self.assertAlmostEqual(v(r["elements"]["cooled_area"]), 2 * 8.0 - 0.25, places=9)
+        self.assertAlmostEqual(v(r["chain"]["copper_to_air"]), 1.0 / (10.0 * v(r["elements"]["cooled_area"]) * 1e-4), places=9)
         self.assertGreater(v(inverter["loss"]), v(r["against_area"]["floor"]["allowable_loss"]))
         self.assertGreater(v(inverter["on_the_board"]["junction"]), 2 * 150.0)
         self.assertTrue(inverter["on_the_heat_sink"]["within_design_limit"])
@@ -160,16 +167,24 @@ class BoardCooling(course.LessonChecks, unittest.TestCase):
             again = lab.analyse(copper_area=step["number"])["chain"]     # the same step computed as its own design
             self.assertAlmostEqual(v(again["junction_to_ambient"]), v(row["junction_to_ambient"]), places=9)
             self.assertAlmostEqual(v(again["junction"]), v(row["junction_temperature"]), places=9)
+            inside = v(row["junction_temperature"]) <= 150.0
+            self.assertEqual(row["within_design_limit"], inside)
             expected = [f(v(row["junction_to_ambient"]), 1, "K/W"), f(v(row["junction_temperature"]), 1, DEGREE + "C"),
                         f(100 * v(row["fin_efficiency"]), 0, "%")]
-            self.assertEqual([readout["value"]["en"] for readout in step["readouts"]], expected)
-            self.assertEqual([readout["value"]["zh-CN"] for readout in step["readouts"]], expected)
+            # A step beyond the limit says so in its read-out and in its frame: the model is only arithmetic there.
+            flags = {"en": "" if inside else ", over limit", "zh-CN": "" if inside else "（超过上限）"}
+            for language in ("en", "zh-CN"):
+                self.assertEqual([readout["value"][language] for readout in step["readouts"]],
+                                 [expected[0], expected[1] + flags[language], expected[2]])
+            for file, content in self.frame_texts("t6-area", step).items():
+                self.assertEqual(("only arithmetic" in content) or ("只是算术" in content), not inside, file)
+            self.assertEqual("no device survives" in step["alt"]["en"], not inside)
             self.assertEqual(step["value"]["en"], f"{step['number']:.0f} cm\u00b2")
             for file, content in self.frame_texts("t6-area", step).items():
                 for text in expected + [f"{step['number']:.0f} cm\u00b2"]:
                     self.assertIn(text, content, file)
             self.assertIn(f(v(row["junction_to_ambient"]), 1), step["alt"]["en"])
-            self.assertIn("within" if v(row["junction_temperature"]) <= 150.0 else "above", step["alt"]["en"])
+            self.assertIn("within" if inside else "above", step["alt"]["en"])
 
 
 if __name__ == "__main__":

@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 459.49" width="290" height="302.85" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">理想开关在一个时间步长内完成切换：没有边沿，没有振铃，没有死区，也没有开关损耗</title>
-<desc id="figure-desc">400 纳秒内的两幅图。上图：门极脉冲在 20 纳秒内由 1 V 降到零，落在求解器的两个步长之间。下图：开关节点在前一步为 23.95 V，下一步为 -0.05 V，前后都是平直线：没有斜坡，没有过冲，也没有振荡。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 485.13" width="290" height="319.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">理想开关在一个时间步长内完成切换：没有上升和下降时间，没有振铃，没有死区，也没有开关损耗</title>
+<desc id="figure-desc">400 纳秒内的两幅图。上图：栅极脉冲在 20 纳秒内由 1 V 降到零，落在求解器的两个步长之间。下图：开关节点在前一步为 23.95 V，下一步为 -0.05 V，前后都是平直线：没有斜坡，没有过冲，也没有振荡。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">理想开关在一个时间步长内完成切换：没有边</text>
-<text x="6" y="51.28" class="t">沿，没有振铃，没有死区，也没有开关损耗</text>
-<text x="6" y="75.48" class="s secf">上管断开时刻附近实验脚本求解器的各个步长：门极脉冲</text>
-<text x="6" y="99.68" class="s secf">和开关节点电压（V）随时间（ns）的变化；一个步长为</text>
-<text x="6" y="123.88" class="s secf">50 ns</text>
-<g transform="translate(0 138.9)">
+<text x="6" y="25.64" class="t">理想开关在一个时间步长内完成切换：没有上升</text>
+<text x="6" y="51.28" class="t">和下降时间，没有振铃，没有死区，也没有开关</text>
+<text x="6" y="76.92" class="t">损耗</text>
+<text x="6" y="101.12" class="s secf">上管断开时刻附近实验脚本求解器的各个步长：栅极脉冲</text>
+<text x="6" y="125.32" class="s secf">和开关节点电压（V）随时间（ns）的变化；一个步长为</text>
+<text x="6" y="149.52" class="s secf">50 ns</text>
+<g transform="translate(0 164.54)">
 <line x1="58" y1="75.04" x2="420" y2="75.04" class="grid thin"/>
 <text x="48.9" y="80.88" class="s secf num" text-anchor="end">0</text>
 <line x1="58" y1="56.37" x2="420" y2="56.37" class="grid thin"/>
@@ -51,10 +52,10 @@
 <text x="239" y="240.63" class="s secf num" text-anchor="middle">0</text>
 <text x="329.5" y="240.63" class="s secf num" text-anchor="middle">100</text>
 <text x="430.01" y="240.63" class="s secf num" text-anchor="end">200 ns</text>
-<text x="6" y="16.69" class="s" text-anchor="start">门极脉冲，圆点为求解器的各个步长</text>
+<text x="6" y="16.69" class="s" text-anchor="start">栅极脉冲，圆点为求解器的各个步长</text>
 <text x="6" y="116.08" class="s" text-anchor="start">开关节点</text>
 </g>
-<g transform="translate(0 394.48)">
+<g transform="translate(0 420.12)">
 <text x="6" y="27.54" class="s secf">本仿真中开关上的损耗：29.88 W 中的 0.12 W，全部是</text>
 <text x="6" y="51.74" class="s secf">导通损耗；开关损耗按模型的构造为零。</text>
 </g>
