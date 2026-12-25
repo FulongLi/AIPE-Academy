@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "v2-ripple",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "modulation",
+    "kind": "range",
+    "label": {
+      "en": "Modulation index",
+      "zh-CN": "调制比"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "v2-ripple.f01",
+      "number": 0.2,
+      "value": {
+        "en": "0.20",
+        "zh-CN": "0.20"
+      },
+      "alt": {
+        "en": "Modulation index 0.20: the ripple current is 7.96 A peak to peak with bipolar PWM and 1.27 A with unipolar PWM, whose largest harmonic is 76 V.",
+        "zh-CN": "调制比 0.20：双极性 PWM 的纹波电流峰峰值为 7.96 A，单极性 PWM 为 1.27 A；单极性的最大谐波为 76 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple, bipolar",
+            "zh-CN": "纹波，双极性"
+          },
+          "value": {
+            "en": "7.96 A",
+            "zh-CN": "7.96 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple, unipolar",
+            "zh-CN": "纹波，单极性"
+          },
+          "value": {
+            "en": "1.27 A",
+            "zh-CN": "1.27 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest harmonic, unipolar",
+            "zh-CN": "最大谐波，单极性"
+          },
+          "value": {
+            "en": "76 V",
+            "zh-CN": "76 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v2-ripple.f02",
+      "number": 0.4,
+      "value": {
+        "en": "0.40",
+        "zh-CN": "0.40"
+      },
+      "alt": {
+        "en": "Modulation index 0.40: the ripple current is 7.96 A peak to peak with bipolar PWM and 1.91 A with unipolar PWM, whose largest harmonic is 130 V.",
+        "zh-CN": "调制比 0.40：双极性 PWM 的纹波电流峰峰值为 7.96 A，单极性 PWM 为 1.91 A；单极性的最大谐波为 130 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple, bipolar",
+            "zh-CN": "纹波，双极性"
+          },
+          "value": {
+            "en": "7.96 A",
+            "zh-CN": "7.96 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple, unipolar",
+            "zh-CN": "纹波，单极性"
+          },
+          "value": {
+            "en": "1.91 A",
+            "zh-CN": "1.91 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest harmonic, unipolar",
+            "zh-CN": "最大谐波，单极性"
+          },
+          "value": {
+            "en": "130 V",
+            "zh-CN": "130 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v2-ripple.f03",
+      "number": 0.6,
+      "value": {
+        "en": "0.60",
+        "zh-CN": "0.60"
+      },
+      "alt": {
+        "en": "Modulation index 0.60: the ripple current is 7.96 A peak to peak with bipolar PWM and 1.99 A with unipolar PWM, whose largest harmonic is 148 V.",
+        "zh-CN": "调制比 0.60：双极性 PWM 的纹波电流峰峰值为 7.96 A，单极性 PWM 为 1.99 A；单极性的最大谐波为 148 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple, bipolar",
+            "zh-CN": "纹波，双极性"
+          },
+          "value": {
+            "en": "7.96 A",
+            "zh-CN": "7.96 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple, unipolar",
+            "zh-CN": "纹波，单极性"
+          },
+          "value": {
+            "en": "1.99 A",
+            "zh-CN": "1.99 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest harmonic, unipolar",
+            "zh-CN": "最大谐波，单极性"
+          },
+          "value": {
+            "en": "148 V",
+            "zh-CN": "148 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v2-ripple",
+      "number": 0.8165,
+      "value": {
+        "en": "0.82",
+        "zh-CN": "0.82"
+      },
+      "alt": {
+        "en": "Modulation index 0.82: the ripple current is 7.96 A peak to peak with bipolar PWM and 1.99 A with unipolar PWM, whose largest harmonic is 122 V.",
+        "zh-CN": "调制比 0.82：双极性 PWM 的纹波电流峰峰值为 7.96 A，单极性 PWM 为 1.99 A；单极性的最大谐波为 122 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple, bipolar",
+            "zh-CN": "纹波，双极性"
+          },
+          "value": {
+            "en": "7.96 A",
+            "zh-CN": "7.96 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple, unipolar",
+            "zh-CN": "纹波，单极性"
+          },
+          "value": {
+            "en": "1.99 A",
+            "zh-CN": "1.99 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest harmonic, unipolar",
+            "zh-CN": "最大谐波，单极性"
+          },
+          "value": {
+            "en": "122 V",
+            "zh-CN": "122 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v2-ripple.f05",
+      "number": 0.95,
+      "value": {
+        "en": "0.95",
+        "zh-CN": "0.95"
+      },
+      "alt": {
+        "en": "Modulation index 0.95: the ripple current is 7.96 A peak to peak with bipolar PWM and 1.99 A with unipolar PWM, whose largest harmonic is 88 V.",
+        "zh-CN": "调制比 0.95：双极性 PWM 的纹波电流峰峰值为 7.96 A，单极性 PWM 为 1.99 A；单极性的最大谐波为 88 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple, bipolar",
+            "zh-CN": "纹波，双极性"
+          },
+          "value": {
+            "en": "7.96 A",
+            "zh-CN": "7.96 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple, unipolar",
+            "zh-CN": "纹波，单极性"
+          },
+          "value": {
+            "en": "1.99 A",
+            "zh-CN": "1.99 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest harmonic, unipolar",
+            "zh-CN": "最大谐波，单极性"
+          },
+          "value": {
+            "en": "88 V",
+            "zh-CN": "88 V"
+          }
+        }
+      ]
+    }
+  ]
+}

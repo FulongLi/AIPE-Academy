@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 112.93" width="720" height="184.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Three filters between the bridge and what it feeds: L, LC and LCL</title>
+<desc id="figure-desc">Placeholder for a diagram that is still to be drawn. Three circuits, one phase each, with the bridge at the left as a source of pulsed voltage. First, an inductor in series to the grid. Second, an inductor in series and a capacitor across the load. Third, an inductor, then a capacitor across the line with a small resistor in series with it, then a second inductor to the grid.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Three filters between the bridge and what it feeds: L, LC and LCL</text>
+<text x="6" y="22.55" class="s secf">One phase of each: 2.5 mH; 2.5 mH with 10 μF; 1.5 mH, 10 μF and 0.5 mH</text>
+<g transform="translate(0 27.59)">
+<rect x="6" y="4" width="428" height="74" rx="3.67" class="neutral f"/>
+<text x="220" y="17.2" class="s" text-anchor="middle">Diagram to follow (output-filters)</text>
+<text x="220" y="28.2" class="s secf" text-anchor="middle">L: an inductor to the grid</text>
+<text x="220" y="39.2" class="s secf" text-anchor="middle">LC: inductor and capacitor, for a load</text>
+<text x="220" y="50.2" class="s secf" text-anchor="middle">LCL: inductor, damped capacitor, inductor, to the grid</text>
+</g>
+<g transform="translate(0 109.26)">
+
+</g>
+</svg>

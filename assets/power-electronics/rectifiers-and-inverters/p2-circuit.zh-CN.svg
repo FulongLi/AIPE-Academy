@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 112.93" width="720" height="184.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">整流桥后面的 Boost 变换器按给定的波形取电流</title>
+<desc id="figure-desc">占位图，正式的图尚待绘制。一个电路。电网经一只小滤波电容接到四只二极管组成的整流桥。整流桥后面没有大电容：一只电感接到连向回线的开关，并经二极管接到输出电容和负载。图中标出两个控制环：快环使电感电流跟随整流后的电网电压，慢环调节这个电流的大小，使输出电压保持在给定值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">整流桥后面的 Boost 变换器按给定的波形取电流</text>
+<text x="6" y="22.55" class="s secf">电网 230 V，输出 400 V，1 kW；500 μH，470 μF，100 kHz</text>
+<g transform="translate(0 27.59)">
+<rect x="6" y="4" width="428" height="74" rx="3.67" class="neutral f"/>
+<text x="220" y="17.2" class="s" text-anchor="middle">此处的图待绘制 (pfc-boost)</text>
+<text x="220" y="28.2" class="s secf" text-anchor="middle">电网、滤波电容和整流桥</text>
+<text x="220" y="39.2" class="s secf" text-anchor="middle">Boost 级：电感、开关、二极管、输出电容</text>
+<text x="220" y="50.2" class="s secf" text-anchor="middle">电流环（快）和电压环（慢）</text>
+</g>
+<g transform="translate(0 109.26)">
+
+</g>
+</svg>

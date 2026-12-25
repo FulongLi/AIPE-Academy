@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 112.93" width="720" height="184.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">逆变桥与负载或电网之间的三种滤波器：L、LC 和 LCL</title>
+<desc id="figure-desc">占位图，正式的图尚待绘制。三个电路，各画一相，左边的逆变桥用脉冲电压源表示。第一个：一只电感串联接到电网。第二个：串联一只电感，再在负载两端并联一只电容。第三个：一只电感，然后是跨接在线上的电容（串联一只小电阻），再经第二只电感接到电网。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">逆变桥与负载或电网之间的三种滤波器：L、LC 和 LCL</text>
+<text x="6" y="22.55" class="s secf">各画一相：2.5 mH；2.5 mH 配 10 μF；1.5 mH、10 μF 和 0.5 mH</text>
+<g transform="translate(0 27.59)">
+<rect x="6" y="4" width="428" height="74" rx="3.67" class="neutral f"/>
+<text x="220" y="17.2" class="s" text-anchor="middle">此处的图待绘制 (output-filters)</text>
+<text x="220" y="28.2" class="s secf" text-anchor="middle">L：一只电感接电网</text>
+<text x="220" y="39.2" class="s secf" text-anchor="middle">LC：电感和电容，带负载</text>
+<text x="220" y="50.2" class="s secf" text-anchor="middle">LCL：电感、带阻尼的电容、电感，接电网</text>
+</g>
+<g transform="translate(0 109.26)">
+
+</g>
+</svg>

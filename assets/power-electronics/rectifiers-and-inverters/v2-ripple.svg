@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 252.85" width="720" height="413.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With unipolar PWM the same inductor carries far less ripple current</title>
+<desc id="figure-desc">Two curves against the modulation index. The ripple with bipolar PWM is nearly constant and high. The ripple with unipolar PWM is far lower: it rises with the modulation index up to one half and stays level beyond. A marker on each curve shows the modulation index that is selected.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">With unipolar PWM the same inductor carries far less ripple current</text>
+<text x="6" y="22.55" class="s secf">Largest peak-to-peak ripple current in 2.5 mH against the modulation index</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="143.35" x2="420" y2="143.35" class="grid thin"/>
+<text x="36.33" y="145.92" class="s secf num" text-anchor="end">2</text>
+<line x1="40" y1="111.78" x2="420" y2="111.78" class="grid thin"/>
+<text x="36.33" y="114.34" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="80.2" x2="420" y2="80.2" class="grid thin"/>
+<text x="36.33" y="82.76" class="s secf num" text-anchor="end">6</text>
+<line x1="40" y1="48.62" x2="420" y2="48.62" class="grid thin"/>
+<text x="36.33" y="51.18" class="s secf num" text-anchor="end">8 A</text>
+<line x1="40" y1="174.93" x2="420" y2="174.93" class="zero thin"/>
+<line x1="40" y1="174.93" x2="420" y2="174.93" class="zero thin"/>
+<polyline points="82.22,49.25 166.67,49.25 251.11,49.25 342.52,49.25 398.89,49.25" class="s1 thick"/>
+<circle cx="342.52" cy="49.25" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="82.22,154.82 166.67,144.77 251.11,143.51 342.52,143.51 398.89,143.51" class="s3 thick"/>
+<circle cx="342.52" cy="143.51" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="82.22" y="184.1" class="s secf num" text-anchor="middle">0.2</text>
+<text x="166.67" y="184.1" class="s secf num" text-anchor="middle">0.4</text>
+<text x="251.11" y="184.1" class="s secf num" text-anchor="middle">0.6</text>
+<text x="335.56" y="184.1" class="s secf num" text-anchor="middle">0.8</text>
+<text x="420" y="184.1" class="s secf num" text-anchor="middle">1</text>
+<text x="6" y="7.33" class="s" text-anchor="start">0.82: bipolar 7.96 A, unipolar 1.99 A</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">largest harmonic: 320 V and 122 V</text>
+</g>
+<g transform="translate(0 229.02)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">bipolar</text>
+<line x1="65.86" y1="14.89" x2="79.3" y2="14.89" class="s3 thick"/>
+<text x="82.97" y="17.23" class="s">unipolar</text>
+</g>
+</svg>

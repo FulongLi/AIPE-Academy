@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 177.43" width="290" height="116.94" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一个桥臂给出两个输出电平，两个桥臂给出三个</title>
+<desc id="figure-desc">占位图，正式的图尚待绘制。两个电路。左边是半桥：直流母线由两只相同的电容分成两半，一个由两只开关组成的桥臂跨接在母线上，负载接在桥臂中点和母线中点之间。右边是全桥：两个桥臂跨接在同一条直流母线上，负载接在两个桥臂的中点之间。两个电路里负载都串联一只电感。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">一个桥臂给出两个输出电平，两个桥臂给出三个</text>
+<text x="6" y="49.84" class="s secf">800 V 上的半桥和 400 V 上的全桥，输出都是 231 V</text>
+<g transform="translate(0 64.86)">
+<rect x="6" y="4" width="428" height="93.46" rx="9.1" class="neutral f"/>
+<text x="220" y="34.04" class="s" text-anchor="middle">此处的图待绘制 (half-and-full-bridge)</text>
+<text x="220" y="59.08" class="s secf" text-anchor="middle">半桥：一个桥臂和分成两半的直流母线</text>
+<text x="220" y="84.11" class="s secf" text-anchor="middle">全桥：同一母线上的两个桥臂</text>
+</g>
+<g transform="translate(0 168.32)">
+
+</g>
+</svg>

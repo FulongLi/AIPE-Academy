@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 252.3" width="290" height="166.29" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">三电平桥臂可以把输出接到直流母线的顶端、中点或底端</title>
+<desc id="figure-desc">占位图，正式的图尚待绘制。一个电路。直流母线由两只相同的电容串联而成，中间有一个中点。一个桥臂由四只开关从母线顶端串联到底端，输出取自第二只和第三只之间。两只二极管把母线中点分别接到第一、第二只开关之间和第三、第四只开关之间。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">三电平桥臂可以把输出接到直流母线的顶端、中</text>
+<text x="6" y="51.28" class="t">点或底端</text>
+<text x="6" y="75.48" class="s secf">800 V 上的中点钳位桥臂：四只开关各阻断 400 V，另</text>
+<text x="6" y="99.68" class="s secf">有两只钳位二极管</text>
+<g transform="translate(0 114.7)">
+<rect x="6" y="4" width="428" height="118.5" rx="9.1" class="neutral f"/>
+<text x="220" y="34.04" class="s" text-anchor="middle">此处的图待绘制 (three-level-leg)</text>
+<text x="220" y="59.08" class="s secf" text-anchor="middle">带中点的分裂直流母线</text>
+<text x="220" y="84.11" class="s secf" text-anchor="middle">四只开关串联，输出在中间</text>
+<text x="220" y="109.14" class="s secf" text-anchor="middle">两只接到中点的钳位二极管</text>
+</g>
+<g transform="translate(0 243.2)">
+
+</g>
+</svg>

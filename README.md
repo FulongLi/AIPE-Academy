@@ -56,6 +56,7 @@ python scripts/build_cell_figures.py --check             # figures, frames and m
 python scripts/build_dcdc_figures.py --check             # the same for the lessons on the boost converter, the equivalent circuit and capacitors
 python scripts/build_semiconductor_figures.py --check    # the same for the lessons on diodes, device structure and safe operating area
 python scripts/build_magnetics_figures.py --check        # the same for the lessons on inductor design, magnetic losses and the transformer
+python scripts/build_acdc_figures.py --check             # the same for the lessons on rectifiers, the single-phase inverter, filters and multilevel inverters
 python -m unittest discover -s tests -v
 ```
 

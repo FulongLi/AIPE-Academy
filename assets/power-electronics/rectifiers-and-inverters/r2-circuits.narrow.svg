@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 277.94" width="290" height="183.19" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Four diodes turn a single-phase voltage into a DC voltage, six diodes a three-phase voltage</title>
+<desc id="figure-desc">Placeholder for a diagram that is still to be drawn. Two circuits. Left, a single-phase source feeds a bridge of four diodes; across the output of the bridge lie a capacitor and the load. Right, a three-phase source feeds a bridge of six diodes, two for each line; an inductor in series with the output leads to the load.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Four diodes turn a single-phase</text>
+<text x="6" y="51.28" class="t">voltage into a DC voltage, six diodes</text>
+<text x="6" y="76.92" class="t">a three-phase voltage</text>
+<text x="6" y="101.12" class="s secf">Left: 230 V, capacitor and a load of 1 kW.</text>
+<text x="6" y="125.32" class="s secf">Right: 400 V, inductor and a load of 10 kW</text>
+<g transform="translate(0 140.34)">
+<rect x="6" y="4" width="428" height="118.5" rx="9.1" class="neutral f"/>
+<text x="220" y="34.04" class="s" text-anchor="middle">Diagram to follow (diode-bridges)</text>
+<text x="220" y="59.08" class="s secf" text-anchor="middle">single-phase bridge with capacitor and</text>
+<text x="220" y="84.11" class="s secf" text-anchor="middle">load</text>
+<text x="220" y="109.14" class="s secf" text-anchor="middle">three-phase bridge with inductor and load</text>
+</g>
+<g transform="translate(0 268.84)">
+
+</g>
+</svg>

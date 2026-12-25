@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 332.81" width="290" height="219.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电网电流中有多少在传输功率，取决于电流的波形</title>
+<desc id="figure-desc">三根柱。带电容的单相整流桥为 0.44，带平波电感的单相整流桥为 0.90，带电感的三相整流桥为 0.955。最上面的网格线 1 对应同相的正弦电流。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电网电流中有多少在传输功率，取决于电流的波</text>
+<text x="6" y="51.28" class="t">形</text>
+<text x="6" y="75.48" class="s secf">三种二极管整流电路的功率因数；与电压同相的正弦电流</text>
+<text x="6" y="99.68" class="s secf">对应 1</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="122.75" x2="420" y2="122.75" class="grid thin"/>
+<text x="48.9" y="128.59" class="s secf num" text-anchor="end">0.25</text>
+<line x1="58" y1="91.5" x2="420" y2="91.5" class="grid thin"/>
+<text x="48.9" y="97.34" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="60.25" x2="420" y2="60.25" class="grid thin"/>
+<text x="48.9" y="66.09" class="s secf num" text-anchor="end">0.75</text>
+<line x1="58" y1="29" x2="420" y2="29" class="grid thin"/>
+<text x="48.9" y="34.84" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<rect x="90.33" y="98.55" width="56" height="55.45" class="s2f" style="stroke:none"/>
+<text x="118.33" y="93.55" class="s num" text-anchor="middle">0.44</text>
+<rect x="211" y="41.46" width="56" height="112.54" class="s4f" style="stroke:none"/>
+<text x="239" y="36.46" class="s num" text-anchor="middle">0.90</text>
+<rect x="331.67" y="34.63" width="56" height="119.37" class="s3f" style="stroke:none"/>
+<text x="359.67" y="29.63" class="s num" text-anchor="middle">0.955</text>
+</g>
+<g transform="translate(0 277.81)">
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="39.22" class="s">单相，电容</text>
+<rect x="127.57" y="26.37" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="151.7" y="39.22" class="s">单相，电感</text>
+<rect x="249.14" y="26.37" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="273.27" y="39.22" class="s">三相，电感</text>
+</g>
+</svg>
