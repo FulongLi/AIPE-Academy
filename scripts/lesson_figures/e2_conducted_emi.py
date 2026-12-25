@@ -8,7 +8,7 @@ import functools
 import math
 
 import emi_conducted as lab
-from course_figure_kit import MINUS, MU, OMEGA, Figure, Plot, T, both, log_ticks, placeholder, size, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, log_ticks, placeholder, size, unit, units, v
 
 OUT = "assets/power-electronics/layout-and-emi"
 PREFIX = "e2-"

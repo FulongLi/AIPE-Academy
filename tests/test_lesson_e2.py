@@ -5,8 +5,8 @@ import math
 import re
 import unittest
 
-import course_lesson_checks as course
-from course_lesson_checks import f
+import lesson_checks as course
+from lesson_checks import f
 
 import emi_conducted as lab  # noqa: E402
 import switching_cell  # noqa: E402
