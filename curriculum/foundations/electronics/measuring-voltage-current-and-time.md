@@ -34,11 +34,11 @@ More digits do not make a reading more accurate: 11.43 V has four and is 4.8 % l
 
 ![Three small waveforms, a sine, a square wave and a triangle, each with its true RMS value and the reading of an average-responding meter: equal for the sine, too high for the square wave, too low for the triangle](../../../assets/foundations/quantities-and-measurement/q2-meters.svg)
 
-*Figure 3. A sine of 230 V, the alternating part of the rectangle of Figure 1, and the ripple of the converter's inductor current, 0.4 A from peak to peak.*
+*Figure 3. A sine of 230 V RMS, the alternating part of the rectangle of Figure 1, and the ripple of the converter's inductor current, 0.4 A from peak to peak.*
 
 On its AC range a meter first removes the average. A true-RMS meter then finds the RMS value of what is left. An average-responding meter instead rectifies, averages and multiplies by 1.111, the ratio of the RMS value to that average for a sine.
 
-For a sine this is exact. What is left of the rectangle is a square wave of ±12 V with an RMS value of 12.00 V, and this meter shows 13.33 V, 11.1 % too much. For the triangular ripple of 115.5 mA RMS it shows 111.1 mA, 3.8 % too little.
+For a sine this is exact. What is left of the rectangle is a square wave of ±12 V with an RMS value of 12.00 V (the same as the average only at this duty cycle), and this meter shows 13.33 V, 11.1 % too much. For the triangular ripple of 115.5 mA RMS it shows 111.1 mA, 3.8 % too little.
 
 So ask of every AC reading: is the meter true-RMS, and does it include the DC part?
 
@@ -106,7 +106,7 @@ python labs/foundations/measurement_basics.py --duty 0.25
 
 The script needs only Python. This lesson's numbers stand in `readings`, `loading`, `shunt`, `average_responding` and `bandwidth` of its long output.
 
-It finds the rise time by stepping the filter, and stops if the samples do not also lie on a sine at the apparent frequency. Predict first: at a duty cycle of 0.25, does the average-responding meter show too much or too little?
+It finds the rise time by stepping the filter. Predict first: at a duty cycle of 0.25, does the average-responding meter show too much or too little?
 
 ## Check yourself
 

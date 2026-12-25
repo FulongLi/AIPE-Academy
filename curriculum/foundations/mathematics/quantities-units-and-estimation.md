@@ -2,7 +2,7 @@
 
 > Module: `f.quantities` · Quantities, units and algebra, lesson 1 · Level: beginner · Suggested time: 40 minutes · Lab: `labs/foundations/quantities_estimation.py`
 
-Every result in this course is a number with a unit, and most mistakes are mistakes of a unit or of a factor of a thousand. This lesson carries units and prefixes through a calculation, asks how many digits a result deserves, and estimates before it computes.
+Every result in this course is a number with a unit, and most mistakes are mistakes of a unit or of a factor of a thousand. This lesson carries units and prefixes through a calculation, and estimates before it computes.
 
 ## What you will be able to do
 
@@ -22,7 +22,7 @@ Every result in this course is a number with a unit, and most mistakes are mista
 
 *Figure 2. Six derived units, each with the numbers of the small converter.*
 
-Write 12 V and you have written two things, a number and a unit. Three units of this course are SI base units: the second (s), the ampere (A) and the kelvin (K), for time, current and temperature. The rest are built from them:
+Write 12 V and you have written two things, a number and a unit. Three units of this course are SI base units: the second (s), the ampere (A) and the kelvin (K), for time, current and temperature. The rest are derived units, each defined by others (the joule comes from mechanics):
 
 - hertz (Hz), frequency: per second
 - coulomb (C), charge: ampere times second
@@ -48,7 +48,7 @@ In Figure 2, 12 V times 2.5 A are 30 W, and 30 W for 10 μs are 300 μJ.
 
 A prefix stands for a power of ten: μ for $$10^{-6}$$, m for $$10^{-3}$$, k for $$10^{3}$$. To convert, write the power out: 150 μH is $$150 \times 10^{-6}$$ H. Then multiply the numbers and add the exponents.
 
-The costly slips are between neighbours on this ladder. Read 100 μF as 100 mF and the energy of the capacitor becomes 7.2 J instead of 7.2 mJ; read 100 kHz as 100 MHz and the period becomes 10 ns instead of 10 μs. Each is a factor of 1000, and nothing in the arithmetic warns you.
+The costly slips are between neighbours on this ladder. Read 100 μF as 100 mF and the energy of the capacitor at 12 V, $$\tfrac12 C V^2$$, becomes 7.2 J instead of 7.2 mJ; read 100 kHz as 100 MHz and the period becomes 10 ns instead of 10 μs. Each is a factor of 1000, and nothing in the arithmetic warns you.
 
 ## Units check a formula
 
@@ -66,33 +66,11 @@ So $$RC$$ is a time: 480 μs for 4.8 Ω and 100 μF. An inductance $$L$$ divided
 
 Remembered upside down, as $$R/L$$, the units would be 1/s: no time, so the formula is wrong. The check finds a wrong formula, though not a wrong factor of 2.
 
-## How many digits a result deserves
-
-![Three horizontal bars around a dashed line at the nominal value: each result can lie from about a quarter below to a third above its nominal value](../../../assets/foundations/quantities-and-measurement/q1-tolerance.svg)
-
-*Figure 5. Three results when the resistor is off by up to 10 % and the inductor and the capacitor by up to 20 % (assumed, describes no product).*
-
-With a resistor of ±10 % and a capacitor of ±20 %, the time constant of 480 μs lies between 346 μs and 634 μs: its second digit is already open.
-
-Round at the end, never on the way. At an assumed efficiency of 95 % the small converter takes in 31.58 W, 1.32 A at 24 V, to deliver 30 W: a loss of 1.58 W. Round the input to 32 W first and the loss becomes 2 W, 27 % too much.
-
-This course prints three or four digits so that you can check your result against the lab's.
-
-## Estimate first
-
-![Four dots close to one on a scale from a tenth to a thousand, inside a band from a third to three, and a fifth dot far to the right at a thousand for a misread prefix](../../../assets/foundations/quantities-and-measurement/q1-estimate.svg)
-
-*Figure 6. Four estimates made with one digit per input, each divided by its exact value.*
-
-Before the exact calculation, round every input to one digit and compute in your head. The energy in an inductor $$L$$ that carries a current $$I$$ is $$\tfrac12 L I^2$$, as a later lesson shows: with 200 μH and 3 A that is 900 μJ, and exactly, with 150 μH and 2.5 A, 469 μJ.
-
-The estimate is 1.92 times the exact value, which is good enough: it is there to catch the factor of 1000, not the last digit. When the two differ by more than a factor of 3, one is wrong, most often by a prefix.
-
 ## Power is energy per time
 
 ![Two bars: the input power as a long part for the output power and a short part at its end for the loss, and below it the loss alone on a finer scale](../../../assets/foundations/quantities-and-measurement/q1-efficiency.svg)
 
-*Figure 7. Input power, output power and loss of the 10 kW inverter at an efficiency of 98 % (assumed, describes no product); on the AIPE website the efficiency can be changed.*
+*Figure 5. Input power, output power and loss of the 10 kW inverter at an efficiency of 98 % (assumed, describes no product); on the AIPE website the efficiency can be changed.*
 
 Power is energy per time. One watt for one second is a joule; one watt for one hour is a watt-hour, 3600 J, and a kilowatt-hour (kWh) is 1000 of those.
 
@@ -103,6 +81,28 @@ $$
 $$
 
 At 98 % the inverter takes in 10.20 kW and loses 204 W, 0.20 kWh of heat every hour. At 90 % it would lose 1111 W. The first is a matter for a heat sink, the second usually for a fan as well, which is why later lessons budget every loss.
+
+## How many digits a result deserves
+
+![Three horizontal bars around a dashed line at the nominal value: each result can lie from about a quarter below to a third above its nominal value](../../../assets/foundations/quantities-and-measurement/q1-tolerance.svg)
+
+*Figure 6. Three results when the resistor is off by up to 10 % and the inductor and the capacitor by up to 20 % (assumed, describes no product).*
+
+With a resistor of ±10 % and a capacitor of ±20 %, the time constant of 480 μs lies between 346 μs and 634 μs: its second digit is already open.
+
+Round at the end, never on the way. At 95 % (assumed) the small converter takes in 31.58 W, 1.32 A at 24 V, to deliver 30 W: a loss of 1.58 W. Round the input to 32 W first and the loss becomes 2 W, 27 % too much.
+
+This course prints three or four digits so that you can check your result against the lab's.
+
+## Estimate first
+
+![Four dots close to one on a scale from a tenth to a thousand, inside a band from a third to three, and a fifth dot far to the right at a thousand for a misread prefix](../../../assets/foundations/quantities-and-measurement/q1-estimate.svg)
+
+*Figure 7. Four estimates made with one digit per input, each divided by its exact value.*
+
+Before the exact calculation, round every input to one digit and compute. The energy in an inductor $$L$$ that carries a current $$I$$ is $$\tfrac12 L I^2$$, as a later lesson shows: with 200 μH and 3 A that is 900 μJ, and exactly, with 150 μH and 2.5 A, 469 μJ.
+
+The estimate is 1.92 times the exact value, which is good enough: it is there to catch the factor of 1000, not the last digit. When the two differ by more than a factor of 3, one is wrong, most often by a prefix.
 
 ## Worked example
 
@@ -126,7 +126,7 @@ python labs/foundations/quantities_estimation.py --battery-capacity 20
 
 The script needs only Python. It prints every quantity as a value and a unit in SI units without prefixes: 150 μH appears as 0.00015 H.
 
-It stops if a derived unit, built from the units that define it, does not agree with its base units. Predict first: at an efficiency of 0.9 instead of 0.95, does the loss double, or more?
+It stops if a derived unit does not agree with its base units. Predict first: at an efficiency of 0.9 instead of 0.95, does the loss double, or more?
 
 ## Check yourself
 
