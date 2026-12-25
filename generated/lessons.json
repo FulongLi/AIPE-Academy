@@ -3458,6 +3458,106 @@
     },
     {
       "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "soft-switching-zvs-and-zcs",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/soft_switching.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what zero-voltage switching and zero-current switching are, and which loss each removes",
+        "Find the charge a leg must move, and the time a given current needs for it",
+        "State the energy condition for zero-voltage switching and check it for a leg"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [],
+      "prerequisites": [
+        "conduction-and-switching-loss-estimation"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "058510340069a2e06aade64d851ab4cac1a9acc8640d8784c1284cdc5619051d",
+      "slug": "soft-switching-zvs-and-zcs",
+      "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Soft switching: ZVS and ZCS",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "soft-switching-zvs-and-zcs",
+        "zh-CN": "soft-switching-zvs-and-zcs-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/soft-switching-zvs-and-zcs/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "soft-switching-zvs-and-zcs",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/soft_switching.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出什么是零电压开关和零电流开关，以及它们各自消除哪一种损耗",
+        "求出桥臂必须搬动的电荷，以及给定的电流搬动它需要多长时间",
+        "写出零电压开关的能量条件，并对一个桥臂进行校核"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [],
+      "prerequisites": [
+        "conduction-and-switching-loss-estimation-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "bc040a945f9132224b10c7531740213bf2ebf241b5053107ef72454d5b071dc9",
+      "slug": "soft-switching-zvs-and-zcs-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "软开关：零电压开关与零电流开关",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "soft-switching-zvs-and-zcs",
+        "zh-CN": "soft-switching-zvs-and-zcs-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/soft-switching-zvs-and-zcs-zh/"
+    },
+    {
+      "academic_references": [
         "mit-2-627-2013",
         "mit-ec-s07-2004",
         "mit-6-012-2005"
@@ -4150,7 +4250,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.isolated",
-      "next": [],
+      "next": [
+        "soft-switching-zvs-and-zcs"
+      ],
       "prerequisites": [
         "core-loss-and-winding-loss"
       ],
@@ -4158,7 +4260,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "017200c452cde780d4dc33428b2a4991f3c7fea02e1be211b5dce30d26a7bf22",
+      "sha256": "f341990d1d8ed953dee2cfe794ac26b78706fa8f27cd55b166a6c6881008bdab",
       "slug": "transformer-design-for-converters",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.md",
       "sources_verification": "not-verified-online",
@@ -4200,7 +4302,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.isolated",
-      "next": [],
+      "next": [
+        "soft-switching-zvs-and-zcs-zh"
+      ],
       "prerequisites": [
         "core-loss-and-winding-loss-zh"
       ],
@@ -4208,7 +4312,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "76ce7d331e233aed01a1ecef405d4958aa22cd9d554b04a893bb705c0d756f66",
+      "sha256": "74d903be1a050e73aa841a66b2e20e36419df02715880a7087d85e2b3d882084",
       "slug": "transformer-design-for-converters-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.zh-CN.md",
       "sources_verification": "not-verified-online",

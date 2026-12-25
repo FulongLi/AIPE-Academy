@@ -73,6 +73,8 @@ jobs:
       - run: python labs/power-electronics/single_phase_inverter.py
       - run: python labs/power-electronics/inverter_output_filter.py
       - run: python labs/power-electronics/multilevel_inverter.py
+      # Soft switching: standard library only.
+      - run: python labs/power-electronics/soft_switching.py
       # The shared companion command used by the Codex skill and the Claude Code plugin.
       - run: python skills/aipe-academy/scripts/academy.py status --json
       - run: python skills/aipe-academy/scripts/academy.py onboarding --goal "power electronics" --json

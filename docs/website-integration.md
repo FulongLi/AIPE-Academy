@@ -155,8 +155,15 @@ Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese edi
 Ten more lesson pages (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`: `diode-rectifiers-single-and-three-phase` and `power-factor-correction-boost-rectifier` in module `pe.rectifiers`; `single-phase-inverter-and-pwm`, `output-filters-l-lc-lcl` and `multilevel-inverters` in module `pe.inverters`. Their figures arrive as `assets/academy/power-electronics/rectifiers-and-inverters/*.svg`, with narrow twins.
 
 - **Five more interactive figures**, all of kind `range`: `r2-single` (capacitor, seven steps), `p2-ripple` (load, six steps), `v2-ripple` (modulation index, five steps, the design point among them), `f2-damping` (damping resistor, six steps, the first without a resistor, where one read-out is the word "unbounded") and `n2-modulation` (modulation index, five steps). All are unevenly spaced.
-- **Five placeholder figures**: `r2-circuits`, `p2-circuit`, `v2-bridges`, `f2-filters` and `n2-leg` are circuit diagrams that wait for the repository's drawing kit; each panel names what will be drawn, and the file names will not change.
-- The five lessons were `planned` entries of the map and are now lessons, so the map holds 34 planned entries. `next` changed on `core-loss-and-winding-loss` and `inverter-device-and-dc-link-currents` (and their `-zh` twins); the navigation lines of `inverter-device-and-dc-link-currents` and `two-level-inverter-switching-states` changed with the order. Stage 03 of the seven-stage path lists the new lessons.
+- **Five circuit diagrams** drawn with the schematic kit: `r2-circuits`, `p2-circuit`, `v2-bridges`, `f2-filters` and `n2-leg`. In the narrow edition `r2-circuits`, `v2-bridges` and `f2-filters` stack their circuits, and `p2-circuit` is drawn in two rows joined by the terminals *a* and *b*.
+- The five lessons were `planned` entries of the map and are now lessons, so the map holds 41 planned entries. `next` changed on `core-loss-and-winding-loss` and `inverter-device-and-dc-link-currents` (and their `-zh` twins); the navigation lines of `inverter-device-and-dc-link-currents` and `two-level-inverter-switching-states` changed with the order. Stage 03 of the seven-stage path lists the new lessons.
+
+## What changes for the website with soft switching
+
+Two more lesson pages (English and `-zh`), `draft`, the Chinese edition `machine-translation`: `soft-switching-zvs-and-zcs` in module `pe.resonant`, under `/academy/power-electronics/`. Its figures arrive as `assets/academy/power-electronics/soft-switching/*.svg`, with narrow twins.
+
+- **One more interactive figure** of kind `range`: `z1-transition` (inductor current, seven steps, unevenly spaced). Below the least current the curve stops short of the rail, and the read-outs give the voltage left and the energy then lost at turn-on.
+- The lesson was a `planned` entry of the map and is now a lesson, so the map holds 40 planned entries. `next` changed on `transformer-design-for-converters` and its `-zh` twin, whose navigation line now names this lesson before the article on the website. Stage 06 of the seven-stage path lists the lesson.
 
 ## Interactive figures
 

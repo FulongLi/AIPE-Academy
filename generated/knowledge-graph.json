@@ -474,6 +474,8 @@
           "gate": "G3",
           "id": "06-systems-and-applications",
           "lesson_status": {
+            "soft-switching-zvs-and-zcs": "draft",
+            "soft-switching-zvs-and-zcs-zh": "draft",
             "systems-applications": "outline",
             "transformer-design-for-converters": "draft",
             "transformer-design-for-converters-zh": "draft"
@@ -481,6 +483,8 @@
           "lessons": [
             "transformer-design-for-converters",
             "transformer-design-for-converters-zh",
+            "soft-switching-zvs-and-zcs",
+            "soft-switching-zvs-and-zcs-zh",
             "systems-applications"
           ],
           "modules": [
@@ -857,7 +861,7 @@
       }
     }
   ],
-  "lesson_count": 85,
+  "lesson_count": 87,
   "modules": [
     {
       "academic_references": [],
@@ -1753,7 +1757,10 @@
       "legacy": {
         "stage": "03-converters"
       },
-      "lessons": [],
+      "lessons": [
+        "soft-switching-zvs-and-zcs",
+        "soft-switching-zvs-and-zcs-zh"
+      ],
       "related": [
         "pe.losses"
       ],
@@ -1761,7 +1768,7 @@
         "pe.isolated",
         "f.signals"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Resonant tanks, LLC stages, zero-voltage and zero-current switching.",
         "zh": "谐振腔、LLC 变换器、零电压与零电流开关。"

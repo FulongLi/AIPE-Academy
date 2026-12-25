@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
-| Power Electronics | 22 | 2 | 63 | 5 | 29 | 24 |
+| Power Electronics | 22 | 2 | 65 | 5 | 29 | 23 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 71 | 8 | 34 | 41 |
+| **All** | 71 | 6 | 73 | 8 | 34 | 40 |
 
 ## 1. Foundations
 
@@ -490,15 +490,16 @@ Requires: `pe.topologies`, `pe.magnetics`.
 
 Requires: `pe.isolated`, `f.signals`.
 
-**0 of 2 lessons written** · 1 website articles · 2 planned
+**1 of 2 lessons written** · 1 website articles · 1 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| Soft switching: ZVS and ZCS (`/academy/power-electronics/soft-switching-zvs-and-zcs/`, en) | lesson | draft | Say what zero-voltage switching and zero-current switching are, and which loss each removes | `conduction-and-switching-loss-estimation` |
+| 软开关：零电压开关与零电流开关 (`/academy/power-electronics/soft-switching-zvs-and-zcs-zh/`, zh-CN) | lesson | draft | 说出什么是零电压开关和零电流开关，以及它们各自消除哪一种损耗 | `conduction-and-switching-loss-estimation-zh` |
 | [LLC Resonant Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/llc-resonant-converter/) | article | external | Read an LLC gain curve, keep the tank in its inductive region and design it for zero-voltage switching. | `push-pull-half-bridge-full-bridge` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Soft switching: ZVS and ZCS: State the energy condition for zero-voltage switching and check it for a half-bridge leg.
 - LLC gain curve fundamentals: Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance.
 
 </details>

@@ -302,6 +302,7 @@
           "id": "pe.resonant",
           "lessons": [
             "soft-switching-zvs-and-zcs",
+            "soft-switching-zvs-and-zcs-zh",
             "llc-gain-curve-fundamentals",
             "llc-resonant-converter"
           ]
@@ -1064,17 +1065,6 @@
       "estimated_time": 15,
       "source_path": "_posts/2026-09-11-llc-resonant-converter.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "soft-switching-zvs-and-zcs",
-      "kind": "planned",
-      "title": "Soft switching: ZVS and ZCS",
-      "module": "pe.resonant",
-      "language": "en",
-      "learning_objective": "State the energy condition for zero-voltage switching and check it for a half-bridge leg.",
-      "prerequisites": [
-        "conduction-and-switching-loss-estimation"
-      ]
     },
     {
       "slug": "llc-gain-curve-fundamentals",

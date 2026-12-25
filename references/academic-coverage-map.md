@@ -42,7 +42,7 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | AC/DC Rectifiers and DC/AC Inverters | `pe.rectifiers` AC/DC rectifiers | draft | `converters` (outline); `diode-rectifiers-single-and-three-phase` (draft); `diode-rectifiers-single-and-three-phase-zh` (draft); `power-factor-correction-boost-rectifier` (draft); `power-factor-correction-boost-rectifier-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.topologies`, `f.ac` |
 | AC/DC Rectifiers and DC/AC Inverters | `pe.inverters` DC/AC inverters | draft | `converters` (outline); `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `inverter-device-and-dc-link-currents` (draft); `inverter-device-and-dc-link-currents-zh` (draft); `multilevel-inverters` (draft); `multilevel-inverters-zh` (draft); `output-filters-l-lc-lcl` (draft); `output-filters-l-lc-lcl-zh` (draft); `sine-triangle-pwm` (draft); `sine-triangle-pwm-zh` (draft); `single-phase-inverter-and-pwm` (draft); `single-phase-inverter-and-pwm-zh` (draft); `third-harmonic-injection-and-svm` (draft); `third-harmonic-injection-and-svm-zh` (draft); `two-level-inverter-switching-states` (draft); `two-level-inverter-switching-states-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.topologies`, `f.ac`, `ps.three-phase` |
 | Isolated and Resonant Converters | `pe.isolated` Isolated converters | draft | `converters` (outline); `transformer-design-for-converters` (draft); `transformer-design-for-converters-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core) | `pe.topologies`, `pe.magnetics` |
-| Isolated and Resonant Converters | `pe.resonant` Resonant and soft-switched converters | planned | — | MIT 6.334 (core); MIT 6.622 (core) | `pe.isolated`, `f.signals` |
+| Isolated and Resonant Converters | `pe.resonant` Resonant and soft-switched converters | draft | `soft-switching-zvs-and-zcs` (draft); `soft-switching-zvs-and-zcs-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core) | `pe.isolated`, `f.signals` |
 | Isolated and Resonant Converters | `pe.wireless-power` Wireless power transfer | planned | — | — | `pe.resonant`, `pe.magnetics` |
 | Losses, Efficiency and Thermal Management | `pe.losses` Switching losses and efficiency | draft | `conduction-and-switching-behaviour` (draft); `conduction-and-switching-behaviour-zh` (draft); `conduction-and-switching-loss-estimation` (draft); `conduction-and-switching-loss-estimation-zh` (draft); `converters` (outline); `inverter-device-and-dc-link-currents` (draft); `inverter-device-and-dc-link-currents-zh` (draft); `loss-breakdown-and-efficiency-curves` (draft); `loss-breakdown-and-efficiency-curves-zh` (draft) | MIT 6.334 (partial); MIT 6.622 (partial); MIT 6.002 (introductory); MIT 6.012 (introductory) | `pe.devices`, `pe.topologies`, `pe.gate-driving`, `pe.inverters` |
 | Losses, Efficiency and Thermal Management | `pe.thermal` Thermal management | draft | `electro-thermal-iteration` (draft); `electro-thermal-iteration-zh` (draft); `practical-design` (outline); `reading-a-power-device-datasheet` (draft); `reading-a-power-device-datasheet-zh` (draft); `thermal-networks-and-heatsink-selection` (draft); `thermal-networks-and-heatsink-selection-zh` (draft); `transient-thermal-design` (draft); `transient-thermal-design-zh` (draft) | MIT 6.334 (partial); MIT 6.622 (partial) | `pe.losses` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 17 |
+| draft | 18 |
 | outline | 4 |
-| planned | 42 |
+| planned | 41 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.
