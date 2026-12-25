@@ -481,7 +481,7 @@ def fig_switching_circuit() -> Figure:
                    "through the gate resistance.",
                    "电路图。800 V 直流母线经回路电感给一个桥臂供电。上管位置是带输出电容的二极管；下管位置是进行开关的 MOSFET，其栅、漏、源之间有三个电容。"
                    "恒定的负载电流流入开关节点。栅极由电压阶跃经栅极电阻驱动。"))
-    sch = Schematic(fig, y=16.0)
+    sch = Schematic(fig, y=30.0)
     source = sch.part("source_dc", (0, 9), label=sym("V", "dc"), label_cls="s", side="left")
     loop = sch.part("inductor", (5, 0), "left", label=sym("L", "\u03c3"), label_cls="s")
     upper = sch.part("diode", (20, 3))

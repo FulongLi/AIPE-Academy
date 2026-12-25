@@ -49,6 +49,7 @@ class LessonChecks:
     LEAST_QUOTED = 6        # lab values, with their units, the worked example quotes at least
     LEAST_DELIMITERS = 20   # mathematics delimiters a lesson has at least
     INTERACTIVE: tuple[str, ...] = ()  # names of the interactive figures, in the order the lesson links them
+    LATIN_ALLOWED: tuple[str, ...] = ()  # lower-case symbols of this lesson that may stand in a Chinese manifest text
 
     def quoted(self) -> list[str]:
         raise NotImplementedError
@@ -140,6 +141,14 @@ class LessonChecks:
                 caption = body[body.index(f"{name}{'.zh-CN' if language == 'zh-CN' else ''}.svg"):].split("\n\n")[1]
                 self.assertIn(phrase, caption, f"{self.SLUG} ({language}): the caption of {name} does not say that the figure is interactive")
 
+    def test_no_chinese_text_of_a_manifest_holds_an_english_word(self):
+        # A text put together outside the language being written carries an English word ("above", "turns") into the
+        # Chinese edition. Names (Buck, Bode), abbreviations (PWM, ESR) and units are not words in this sense.
+        for name in self.INTERACTIVE:
+            for string in chinese_texts(self.manifest(name)):
+                words = set(re.findall(r"(?<![A-Za-z])[a-z]{3,}(?![A-Za-z])", string)) - LATIN_IN_CHINESE - set(self.LATIN_ALLOWED)
+                self.assertFalse(words, f"{name}: untranslated {sorted(words)} in {string!r}; if it is a symbol, name it in LATIN_ALLOWED")
+
     def test_the_lesson_is_registered_in_the_picture_first_form(self):
         lessons = {row["slug"]: row for row in catalogue.build()[catalogue.LESSONS_OUT]["lessons"]}
         for suffix, language in (("", "en"), ("-zh", "zh-CN")):
@@ -154,6 +163,22 @@ class LessonChecks:
     def test_the_lesson_says_what_kind_of_result_it_gives(self):
         self.assertIn("not a measurement", self.text())
         self.assertIn("不是测量值", self.text(language="zh-CN"))
+
+
+# Lower-case Latin that is no English word left untranslated: functions, units and subscripts in common use.
+LATIN_IN_CHINESE = {"sin", "cos", "tan", "exp", "log", "max", "min", "rms", "avg", "var", "kvar", "rad", "deg", "ppm", "dec", "div"}
+
+
+def chinese_texts(node):
+    """Every Chinese text of a manifest."""
+    if isinstance(node, dict):
+        if isinstance(node.get("zh-CN"), str):
+            yield node["zh-CN"]
+        for value in node.values():
+            yield from chinese_texts(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from chinese_texts(value)
 
 
 # ---- for the tests of the labs

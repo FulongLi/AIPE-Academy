@@ -52,6 +52,9 @@ CUSTOM = {
     "source_ac": {"base": "source", "pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "outline": [{"d": SINE}]},
     "source_current": {"base": "source", "pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "outline": [
         {"d": "M0 0.6 L0 -0.3"}, {"d": "M0 -0.65 L-0.24 -0.2 L0.24 -0.2 Z", "fill": True, "stroke": False}]},
+    # A voltage that steps, for a transient: the size and the instant of the step are said by its label.
+    "source_step": {"base": "source", "pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "outline": [
+        {"d": "M-0.55 0.35 L-0.05 0.35 L-0.05 -0.35 L0.55 -0.35"}]},
 }
 DIAMOND = [{"d": "M0 -2 L0 -1"}, {"d": "M0 1 L0 2"}, {"d": "M0 -1 L1 0 L0 1 L-1 0 Z"}]
 MINUS_MARK, PLUS_MARK = "M-1.6 {y} L-1.1 {y}", "M-1.35 {a} L-1.35 {b}"

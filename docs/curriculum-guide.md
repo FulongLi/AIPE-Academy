@@ -158,6 +158,11 @@ A new lesson adds four things and edits no shared list:
   lesson must pass: numbers from the lab, editions in step, figures current and used, static accessible images,
   the interactive contract, registration. It adds the statements of its own lesson, and `frames_show` for the
   numbers of every frame. `lesson_checks.lab_runs_and_refuses` checks a lab's command line.
+  One inherited check reads the Chinese texts of every manifest for an English word left in them (a text put
+  together outside the language being written); a lower-case symbol of the lesson that must stand there is named
+  in `LATIN_ALLOWED`.
+- **Shared code.** What two figure modules share lives in a file of `scripts/lesson_figures/` whose name begins
+  with an underscore (`_bars.py`, used as `from _bars import bar_row`): the builder does not take it for a module.
 - The lessons written before this harness keep their older scripts (`build_inverter_figures.py` and the others)
   and tests; they are not moved.
 
@@ -185,7 +190,8 @@ sch.draw()
   `transformer_ideal` (two coupled windings without a core: the ideal
   transformer of an averaged model, a coupled inductor; give the ratio as its
   label), `opamp` and `opamp_plus_above` (terminals `n`, `p`, `out`),
-  `source_dc`, `source_ac`, `source_current`, `source_controlled_v`,
+  `source_dc`, `source_ac`, `source_step` (a voltage that steps, for a
+  transient), `source_current`, `source_controlled_v`,
   `source_controlled_i` (the diamonds of dependent sources), `source` (the plain
   circle), `ground`, `ground_signal`, `ground_chassis`, `ground_earth`,
   `switch_open`, `switch_closed`. A
@@ -258,8 +264,9 @@ bd.draw()
   of blocks that nothing enters or leaves.
 - Blocks have one height, and one width where the line has room. A block holds
   a title and at most one line under it, or a glyph (`saturation`, `pwm`,
-  `sampler`, `hold`, `delay`, `comparator`) and one line. Keep titles short: a transfer
-  function or two words.
+  `sampler`, `hold`, `delay`, `comparator`) and one line; the glyph stands
+  above its line, clear of it. Keep titles short: a transfer function or two
+  words.
 - In the narrow edition a path too long for a phone is drawn top to bottom by
   the kit; nothing has to be done for it, but look at both editions.
 - Signal names stand above their arrows; signs stand outside the junction.

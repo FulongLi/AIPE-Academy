@@ -179,6 +179,7 @@ class MoreSymbols(unittest.TestCase):
         self.assertEqual(KINDS["opamp_plus_above"]["pins"]["p"], [-2.0, -1.0])
         self.assertNotIn("opamp_body", KINDS)
         self.assertEqual(len(KINDS["transformer"]["outline"]) - len(KINDS["transformer_ideal"]["outline"]), 2)
+        self.assertEqual(KINDS["source_step"]["pins"], KINDS["source_dc"]["pins"])
         for kind in ("source_controlled_v", "source_controlled_i", "fuse", "schottky", "zener", "thyristor", "npn", "ground_chassis", "ground_earth"):
             self.assertIn(kind, KINDS)
 
@@ -307,6 +308,29 @@ class BlockDiagramRules(unittest.TestCase):
         self.assertEqual(len({b[1] for b in blocks[:4]}), 4)
         with self.assertRaisesRegex(ValueError, "fixed canvas"):
             self.loop(figure(fixed=True), 4).draw()
+
+    def test_a_glyph_stands_clear_of_the_line_under_it(self):
+        import block_kit
+
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            for name in block_kit.GLYPHS:
+                fig, seen = figure(), []
+                bd = BlockDiagram(fig, y=80)
+                bd.glyph = lambda glyph, cx, cy: seen.append(cy)
+                bd.signal("r")
+                bd.block(glyph=name, sub="one line")
+                bd.signal("y")
+                bd.draw()
+                top = min(float(y) for y in re.findall(r'<rect x="[0-9.]+" y="([0-9.]+)"', fig.render()))
+                baseline = float(re.search(r'<text x="[0-9.]+" y="([0-9.]+)"[^>]*>one line<', fig.render()).group(1))
+                half = lib.units(block_kit.GLYPH_HALF.get(name, 6.0))
+                self.assertGreaterEqual(seen[0] - half, top + lib.units(1.9), (edition, name))
+                self.assertLessEqual(seen[0] + half, baseline - lib.size("small") * 0.75 - lib.units(1.9), (edition, name))
+        bd = BlockDiagram(figure(), y=80)
+        bd.height = lib.units(10.0)
+        with self.assertRaisesRegex(ValueError, "too low for the glyph 'delay' and a line under it"):
+            bd.draw_block(0.0, 80.0, 60.0, {"glyph": "delay", "sub": "one line"})
 
     def test_a_local_return_runs_above_the_line_and_a_group_is_outlined(self):
         for edition in ("wide", "narrow"):
