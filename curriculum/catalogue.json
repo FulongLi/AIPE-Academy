@@ -1437,7 +1437,7 @@
     "sources_verification": "not-verified-online"
   },
   {
-    "title": "传递函数与 Bode 图",
+    "title": "传递函数与波特图",
     "slug": "transfer-functions-and-bode-plots-zh",
     "domain": "foundations",
     "track": "signals-and-control",
@@ -1543,7 +1543,7 @@
     "next": [],
     "learning_objectives": [
       "求出反馈环路的环路增益，并说明它对误差的作用",
-      "在环路增益的 Bode 图上读出穿越频率、相位裕度和增益裕度",
+      "在环路增益的波特图上读出穿越频率、相位裕度和增益裕度",
       "根据相位裕度预测闭环对阶跃的响应"
     ],
     "references": [

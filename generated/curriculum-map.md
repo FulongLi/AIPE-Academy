@@ -164,7 +164,7 @@ Requires: `f.dynamics`, `f.ac`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Transfer functions and Bode plots (`/academy/foundations/transfer-functions-and-bode-plots/`, en) | lesson | draft | Write the transfer function of a simple circuit with the variable s, and find its poles and zeros | `phasors-impedance-and-ac-power`, `rlc-circuits-and-resonance` |
-| 传递函数与 Bode 图 (`/academy/foundations/transfer-functions-and-bode-plots-zh/`, zh-CN) | lesson | draft | 用变量 s 写出简单电路的传递函数，并找出它的极点和零点 | `phasors-impedance-and-ac-power-zh`, `rlc-circuits-and-resonance-zh` |
+| 传递函数与波特图 (`/academy/foundations/transfer-functions-and-bode-plots-zh/`, zh-CN) | lesson | draft | 用变量 s 写出简单电路的传递函数，并找出它的极点和零点 | `phasors-impedance-and-ac-power-zh`, `rlc-circuits-and-resonance-zh` |
 | Feedback, loop gain and stability margins (`/academy/foundations/feedback-loop-gain-and-stability-margins/`, en) | lesson | draft | Find the loop gain of a feedback loop and say what it does to the error | `transfer-functions-and-bode-plots` |
 | 反馈、环路增益与稳定裕度 (`/academy/foundations/feedback-loop-gain-and-stability-margins-zh/`, zh-CN) | lesson | draft | 求出反馈环路的环路增益，并说明它对误差的作用 | `transfer-functions-and-bode-plots-zh` |
 

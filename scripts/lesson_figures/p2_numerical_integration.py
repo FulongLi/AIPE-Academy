@@ -10,7 +10,7 @@ import functools
 import math
 
 import numerical_integration as steps_module
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, size, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, narrow, size, unit, units, v
 
 OUT = "assets/foundations/computation"
 PREFIX = "p2-"
@@ -215,7 +215,7 @@ def fig_stability(ratio: float = DEFAULT_RATIO) -> Figure:
                    f"虚线标出 {volts:.0f} V。这种方法的极限步长是 {limit:.2f} 毫秒，即时间常数的两倍。"),
                  fixed=True)
     fig.text(6.0, s * 1.0, T(f"step {step}, {constants(ratio)}: {verdict}", f"步长 {step}，为时间常数的 {short(ratio)} 倍：{verdict}"), "s")
-    fig.text(6.0, s * 2.45, T(f"each step multiplies the distance to {volts:.0f} V by {factor}", f"每走一步，到 {volts:.0f} V 的距离乘以 {factor}"), "s")
+    fig.text(6.0, s * 2.45, T(f"each step scales the gap to {volts:.0f} V by {factor}" if narrow() else f"each step multiplies the distance to {volts:.0f} V by {factor}", f"每走一步，到 {volts:.0f} V 的距离乘以 {factor}"), "s")
     fig.text(6.0, s * 3.9, T(f"largest error in the window: {error}", f"图示范围内的最大误差：{error}"), "s")
     plot = Plot(fig, 40, top, 380, 150, (0.0, ms(d["stability"]["window"])), (low, high))
     plot.grid([0.0, 12.0, 24.0], ["0", "12", unit("24", "V")])
