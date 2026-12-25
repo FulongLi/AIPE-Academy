@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "p1-energy",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "dc-link-voltage",
+    "kind": "range",
+    "label": {
+      "en": "DC-link voltage of the step",
+      "zh-CN": "该步的直流母线电压"
+    }
+  },
+  "default": 0,
+  "steps": [
+    {
+      "frame": "p1-energy",
+      "number": 48.0,
+      "value": {
+        "en": "48 V",
+        "zh-CN": "48 V"
+      },
+      "alt": {
+        "en": "DC link at 48 volts: stored energy 0.54 J; expected peak voltage across a device 60.3 V and expected supply current 65 mA at the test current.",
+        "zh-CN": "直流母线 48 伏：储能 0.54 J；在试验电流下，器件两端期望峰值电压 60.3 V，期望电源电流 65 mA。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stored energy",
+            "zh-CN": "储能"
+          },
+          "value": {
+            "en": "0.54 J",
+            "zh-CN": "0.54 J"
+          }
+        },
+        {
+          "label": {
+            "en": "Device peak voltage",
+            "zh-CN": "器件峰值电压"
+          },
+          "value": {
+            "en": "60.3 V",
+            "zh-CN": "60.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Supply current",
+            "zh-CN": "电源电流"
+          },
+          "value": {
+            "en": "65 mA",
+            "zh-CN": "65 mA"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-energy.f02",
+      "number": 100.0,
+      "value": {
+        "en": "100 V",
+        "zh-CN": "100 V"
+      },
+      "alt": {
+        "en": "DC link at 100 volts: stored energy 2.35 J; expected peak voltage across a device 110.8 V and expected supply current 34 mA at the test current.",
+        "zh-CN": "直流母线 100 伏：储能 2.35 J；在试验电流下，器件两端期望峰值电压 110.8 V，期望电源电流 34 mA。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stored energy",
+            "zh-CN": "储能"
+          },
+          "value": {
+            "en": "2.35 J",
+            "zh-CN": "2.35 J"
+          }
+        },
+        {
+          "label": {
+            "en": "Device peak voltage",
+            "zh-CN": "器件峰值电压"
+          },
+          "value": {
+            "en": "110.8 V",
+            "zh-CN": "110.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Supply current",
+            "zh-CN": "电源电流"
+          },
+          "value": {
+            "en": "34 mA",
+            "zh-CN": "34 mA"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-energy.f03",
+      "number": 200.0,
+      "value": {
+        "en": "200 V",
+        "zh-CN": "200 V"
+      },
+      "alt": {
+        "en": "DC link at 200 volts: stored energy 9.40 J; expected peak voltage across a device 209.4 V and expected supply current 22 mA at the test current.",
+        "zh-CN": "直流母线 200 伏：储能 9.40 J；在试验电流下，器件两端期望峰值电压 209.4 V，期望电源电流 22 mA。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stored energy",
+            "zh-CN": "储能"
+          },
+          "value": {
+            "en": "9.40 J",
+            "zh-CN": "9.40 J"
+          }
+        },
+        {
+          "label": {
+            "en": "Device peak voltage",
+            "zh-CN": "器件峰值电压"
+          },
+          "value": {
+            "en": "209.4 V",
+            "zh-CN": "209.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Supply current",
+            "zh-CN": "电源电流"
+          },
+          "value": {
+            "en": "22 mA",
+            "zh-CN": "22 mA"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-energy.f04",
+      "number": 400.0,
+      "value": {
+        "en": "400 V",
+        "zh-CN": "400 V"
+      },
+      "alt": {
+        "en": "DC link at 400 volts: stored energy 37.6 J; expected peak voltage across a device 406.3 V and expected supply current 19 mA at the test current.",
+        "zh-CN": "直流母线 400 伏：储能 37.6 J；在试验电流下，器件两端期望峰值电压 406.3 V，期望电源电流 19 mA。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stored energy",
+            "zh-CN": "储能"
+          },
+          "value": {
+            "en": "37.6 J",
+            "zh-CN": "37.6 J"
+          }
+        },
+        {
+          "label": {
+            "en": "Device peak voltage",
+            "zh-CN": "器件峰值电压"
+          },
+          "value": {
+            "en": "406.3 V",
+            "zh-CN": "406.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Supply current",
+            "zh-CN": "电源电流"
+          },
+          "value": {
+            "en": "19 mA",
+            "zh-CN": "19 mA"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-energy.f05",
+      "number": 600.0,
+      "value": {
+        "en": "600 V",
+        "zh-CN": "600 V"
+      },
+      "alt": {
+        "en": "DC link at 600 volts: stored energy 84.6 J; expected peak voltage across a device 606.0 V and expected supply current 21 mA at the test current.",
+        "zh-CN": "直流母线 600 伏：储能 84.6 J；在试验电流下，器件两端期望峰值电压 606.0 V，期望电源电流 21 mA。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stored energy",
+            "zh-CN": "储能"
+          },
+          "value": {
+            "en": "84.6 J",
+            "zh-CN": "84.6 J"
+          }
+        },
+        {
+          "label": {
+            "en": "Device peak voltage",
+            "zh-CN": "器件峰值电压"
+          },
+          "value": {
+            "en": "606.0 V",
+            "zh-CN": "606.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Supply current",
+            "zh-CN": "电源电流"
+          },
+          "value": {
+            "en": "21 mA",
+            "zh-CN": "21 mA"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-energy.f06",
+      "number": 800.0,
+      "value": {
+        "en": "800 V",
+        "zh-CN": "800 V"
+      },
+      "alt": {
+        "en": "DC link at 800 volts: stored energy 150.4 J; expected peak voltage across a device 805.8 V and expected supply current 24 mA at the test current.",
+        "zh-CN": "直流母线 800 伏：储能 150.4 J；在试验电流下，器件两端期望峰值电压 805.8 V，期望电源电流 24 mA。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stored energy",
+            "zh-CN": "储能"
+          },
+          "value": {
+            "en": "150.4 J",
+            "zh-CN": "150.4 J"
+          }
+        },
+        {
+          "label": {
+            "en": "Device peak voltage",
+            "zh-CN": "器件峰值电压"
+          },
+          "value": {
+            "en": "805.8 V",
+            "zh-CN": "805.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Supply current",
+            "zh-CN": "电源电流"
+          },
+          "value": {
+            "en": "24 mA",
+            "zh-CN": "24 mA"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 282.24" width="720" height="461.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The plan raises the voltage first and the power last, one step at a time</title>
+<desc id="figure-desc">Two staircases over eleven steps. In stage 1 only the auxiliary supply is on and both lines are at zero. In stage 2 the DC-link voltage is at 48 volts. In stage 3 it rises over five steps to 800 volts while the power stays at zero. In stage 4 the voltage stays at 800 volts and the power rises over four steps to 10 kilowatts. The stored energy written at the voltage steps grows from about half a joule to about 150 joules.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The plan raises the voltage first and the power last, one step at a time</text>
+<text x="6" y="22.55" class="s secf">The plan of the lab: DC-link voltage and power as shares of 800 V and 10 kW over the steps of stages</text>
+<text x="6" y="33.18" class="s secf">1 to 4, with the stored energy of the DC link in J</text>
+<g transform="translate(0 38.74)">
+<line x1="44" y1="163.93" x2="424" y2="163.93" class="grid thin"/>
+<text x="40.33" y="166.5" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="126.43" x2="424" y2="126.43" class="grid thin"/>
+<text x="40.33" y="129" class="s secf num" text-anchor="end">25</text>
+<line x1="44" y1="88.93" x2="424" y2="88.93" class="grid thin"/>
+<text x="40.33" y="91.5" class="s secf num" text-anchor="end">50</text>
+<line x1="44" y1="51.43" x2="424" y2="51.43" class="grid thin"/>
+<text x="40.33" y="54" class="s secf num" text-anchor="end">75</text>
+<line x1="44" y1="13.93" x2="424" y2="13.93" class="grid thin"/>
+<text x="40.33" y="16.5" class="s secf num" text-anchor="end">100 %</text>
+<line x1="44" y1="163.93" x2="424" y2="163.93" class="zero thin"/>
+<line x1="78.55" y1="163.93" x2="78.55" y2="176.4" class="sec thin"/>
+<line x1="113.09" y1="163.93" x2="113.09" y2="176.4" class="sec thin"/>
+<line x1="285.82" y1="163.93" x2="285.82" y2="176.4" class="sec thin"/>
+<polyline points="44,163.93 78.55,163.93 78.55,154.93 113.09,154.93 113.09,145.18 147.64,145.18 147.64,126.43 182.18,126.43 182.18,88.93 216.73,88.93 216.73,51.43 251.27,51.43 251.27,13.93 285.82,13.93 285.82,13.93 320.36,13.93 320.36,13.93 354.91,13.93 354.91,13.93 389.45,13.93 389.45,13.93 424,13.93" class="s1 thick"/>
+<polyline points="44,163.93 78.55,163.93 78.55,163.93 113.09,163.93 113.09,163.93 147.64,163.93 147.64,163.93 182.18,163.93 182.18,163.93 216.73,163.93 216.73,163.93 251.27,163.93 251.27,163.93 285.82,163.93 285.82,126.43 320.36,126.43 320.36,88.93 354.91,88.93 354.91,51.43 389.45,51.43 389.45,13.93 424,13.93" class="s2 thick"/>
+<text x="61.27" y="173.1" class="s secf num" text-anchor="middle">stage 1</text>
+<text x="95.82" y="173.1" class="s secf num" text-anchor="middle">stage 2</text>
+<text x="199.45" y="173.1" class="s secf num" text-anchor="middle">stage 3</text>
+<text x="354.91" y="173.1" class="s secf num" text-anchor="middle">stage 4</text>
+<text x="111.26" y="151.63" class="s num" text-anchor="end">0.54 J</text>
+<text x="145.8" y="141.88" class="s num" text-anchor="end">2.35 J</text>
+<text x="180.35" y="123.13" class="s num" text-anchor="end">9.40 J</text>
+<text x="214.89" y="85.63" class="s num" text-anchor="end">37.6 J</text>
+<text x="249.44" y="48.13" class="s num" text-anchor="end">84.6 J</text>
+<text x="283.98" y="10.63" class="s num" text-anchor="end">150.4 J</text>
+</g>
+<g transform="translate(0 218.81)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">DC-link voltage</text>
+<line x1="98.71" y1="20.75" x2="112.16" y2="20.75" class="s2 thick"/>
+<text x="115.82" y="23.1" class="s">power delivered</text>
+<text x="6" y="36.67" class="s secf">Stage 1: auxiliary supply only. Stage 2: 48 V, current-limited. Stage 3: voltage steps at a quarter of</text>
+<text x="6" y="47.3" class="s secf">the rated current. Stage 4: power steps. Assumed steps and capacitance; a plan from a model, not a</text>
+<text x="6" y="57.93" class="s secf">record of a test.</text>
+</g>
+</svg>
