@@ -206,8 +206,7 @@ class PythonCalculations(LessonChecks, unittest.TestCase):
             self.assertEqual(row["next"], [NEXT + suffix])
             self.assertEqual(row["academic_references"], [])
         self.assertEqual(lessons[SLUG]["prerequisites"], ["dc-circuit-fundamentals", "capacitors-inductors-and-rc-rl-transients"])
-        # dc-circuit-fundamentals has no Chinese twin yet: the Chinese record names the English lesson.
-        self.assertEqual(lessons[SLUG + "-zh"]["prerequisites"], ["dc-circuit-fundamentals", "capacitors-inductors-and-rc-rl-transients-zh"])
+        self.assertEqual(lessons[SLUG + "-zh"]["prerequisites"], ["dc-circuit-fundamentals-zh", "capacitors-inductors-and-rc-rl-transients-zh"])
         slugs = [row["slug"] for row in json.loads((ROOT / "curriculum/catalogue.json").read_text(encoding="utf-8"))]
         start = slugs.index("complex-numbers-for-ac-circuits-zh") + 1
         self.assertEqual(slugs[start:start + 4], [SLUG, SLUG + "-zh", NEXT, NEXT + "-zh"])
