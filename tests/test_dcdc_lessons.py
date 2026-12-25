@@ -212,6 +212,9 @@ class FigureTests(unittest.TestCase):
     def test_figures_are_static_accessible_vector_images(self):
         checks.figures_are_static_accessible_vector_images(self, figures.OUT)
 
+    def test_no_text_is_cut_off_at_the_edge_of_a_figure(self):
+        suite.text_stays_on_the_canvas(self, figures.OUT, slack=12.0)
+
     def test_placeholders_say_that_they_are_placeholders(self):
         # A circuit diagram that waits for the drawing kit is a panel that says so, in the picture and in its description.
         for name in ("b1-circuit", "e1-circuit"):

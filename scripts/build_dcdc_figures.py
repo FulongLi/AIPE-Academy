@@ -513,7 +513,7 @@ def fig_cap_ripple(esr: float = 0.06) -> Figure:
     plot.curve([(x, b) for x, _, b, _ in two], "s2")
     plot.curve([(x, t) for x, _, _, t in two], "s1 thick")
     plot.xticks([0, 5, 10, 15, 20], ["0", "5", "10", "15", f"20 {MU}s"])
-    fig.text(6.0, s * 1.0, T(f"series resistance {1e3 * esr:.0f} m{OHM}: ripple voltage {1e3 * v(row['ripple_voltage']):.1f} mV",
+    fig.text(6.0, s * 1.0, T(f"series resistance {1e3 * esr:.0f} m{OHM}: ripple {1e3 * v(row['ripple_voltage']):.1f} mV",
                              f"串联电阻 {1e3 * esr:.0f} m{OHM}：纹波电压 {1e3 * v(row['ripple_voltage']):.1f} mV"), "s")
     fig.text(6.0, s * 2.4, T(f"charge alone {1e3 * v(row['ripple_of_the_charge_alone']):.1f} mV, resistance alone {1e3 * v(row['ripple_of_the_esr_alone']):.1f} mV",
                              f"仅电荷部分 {1e3 * v(row['ripple_of_the_charge_alone']):.1f} mV，仅电阻部分 {1e3 * v(row['ripple_of_the_esr_alone']):.1f} mV"), "s secf")
@@ -602,7 +602,7 @@ def fig_cap_lifetime(ambient: float = 65.0) -> Figure:
     plot.marker(core_t, math.log10(hours), "s2f")
     plot.xticks([40, 60, 80, 105], ["40", "60", "80", "105 \u00b0C"])
     fig.text(6.0, s * 1.0, T(f"ambient {ambient:.0f} \u00b0C: core {core_t:.1f} \u00b0C", f"环境 {ambient:.0f} \u00b0C：芯包 {core_t:.1f} \u00b0C"), "s")
-    fig.text(6.0, s * 2.4, T(f"lifetime {hours_text(hours)}, {v(row['lifetime_years']):.1f} years of continuous operation",
+    fig.text(6.0, s * 2.4, T(f"lifetime {hours_text(hours)}, {v(row['lifetime_years']):.1f} years without a break",
                              f"寿命 {hours_text(hours)}，连续运行 {v(row['lifetime_years']):.1f} 年"), "s secf")
     fig.cursor = s * 1.4
     fig.legend([("line", "s1", T("lifetime, in hours", "寿命（小时）")), ("dot", "s2f", T("the DC-link capacitor", "直流母线电容"))])

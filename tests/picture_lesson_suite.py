@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import figure_style  # noqa: E402
 import interactive_figures as interactive  # noqa: E402
 import visual_lesson_checks as checks  # noqa: E402
 
@@ -115,3 +116,25 @@ def frames_show(case, out: str, manifest: dict, values: list[str], rows: list[di
             content = re.sub(r"<[^>]+>", "", file.read_text(encoding="utf-8"))
             for string in row["drawn"]:
                 case.assertIn(string, content, f"{file.name} does not show {string}")
+
+
+def text_stays_on_the_canvas(case, out: str, slack: float = 0.0) -> None:
+    """No text of a figure reaches past the left or right edge of its canvas, in any edition.
+
+    The width of a text is estimated as the figure style estimates it when it wraps a title (figure_style.text_width),
+    so this catches a label that is cut off, not one that is a pixel too long."""
+    pattern = re.compile(r'<text x="([-0-9.]+)" y="[-0-9.]+" class="([^"]*)"(?: text-anchor="(\w+)")?>(.*?)</text>')
+    kept = figure_style.EDITION
+    try:
+        for path in sorted((ROOT / out).glob("*.svg")):
+            figure_style.set_edition("narrow" if path.name.endswith(".narrow.svg") else "wide")
+            for x, cls, anchor, body in pattern.findall(path.read_text(encoding="utf-8")):
+                classes = cls.split()
+                kind = "title" if "t" in classes else "small" if "s" in classes else "text"
+                plain = figure_style.plain_length(body).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+                width = figure_style.text_width(plain, kind)
+                left = float(x) - (width if anchor == "end" else width / 2.0 if anchor == "middle" else 0.0)
+                case.assertGreaterEqual(left, -slack, f"{path.name}: the text {plain!r} starts left of the canvas")
+                case.assertLessEqual(left + width, figure_style.WIDTH + slack, f"{path.name}: the text {plain!r} runs past the right edge of the canvas")
+    finally:
+        figure_style.set_edition(kept)
