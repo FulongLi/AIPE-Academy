@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "k1-rotating",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "angle",
+    "kind": "range",
+    "label": {
+      "en": "Angle the arrow has turned",
+      "zh-CN": "箭头转过的角度"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "k1-rotating.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0°",
+        "zh-CN": "0°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 0 degrees, which takes 0.00 ms. Its horizontal part, and the point reached on the cosine curve below it, is 326.6 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 0°，用时 0.00 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 326.6 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "0°",
+            "zh-CN": "0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "0.00 ms",
+            "zh-CN": "0.00 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "326.6 V",
+            "zh-CN": "326.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f02",
+      "number": 30.0,
+      "value": {
+        "en": "30°",
+        "zh-CN": "30°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 30 degrees, which takes 1.67 ms. Its horizontal part, and the point reached on the cosine curve below it, is 282.8 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 30°，用时 1.67 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 282.8 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "30°",
+            "zh-CN": "30°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "1.67 ms",
+            "zh-CN": "1.67 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "282.8 V",
+            "zh-CN": "282.8 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating",
+      "number": 60.0,
+      "value": {
+        "en": "60°",
+        "zh-CN": "60°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 60 degrees, which takes 3.33 ms. Its horizontal part, and the point reached on the cosine curve below it, is 163.3 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 60°，用时 3.33 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 163.3 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "60°",
+            "zh-CN": "60°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "3.33 ms",
+            "zh-CN": "3.33 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "163.3 V",
+            "zh-CN": "163.3 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f04",
+      "number": 90.0,
+      "value": {
+        "en": "90°",
+        "zh-CN": "90°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 90 degrees, which takes 5.00 ms. Its horizontal part, and the point reached on the cosine curve below it, is 0.0 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 90°，用时 5.00 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 0.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "90°",
+            "zh-CN": "90°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "5.00 ms",
+            "zh-CN": "5.00 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "0.0 V",
+            "zh-CN": "0.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f05",
+      "number": 120.0,
+      "value": {
+        "en": "120°",
+        "zh-CN": "120°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 120 degrees, which takes 6.67 ms. Its horizontal part, and the point reached on the cosine curve below it, is −163.3 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 120°，用时 6.67 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 −163.3 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "120°",
+            "zh-CN": "120°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "6.67 ms",
+            "zh-CN": "6.67 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "−163.3 V",
+            "zh-CN": "−163.3 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f06",
+      "number": 150.0,
+      "value": {
+        "en": "150°",
+        "zh-CN": "150°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 150 degrees, which takes 8.33 ms. Its horizontal part, and the point reached on the cosine curve below it, is −282.8 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 150°，用时 8.33 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 −282.8 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "150°",
+            "zh-CN": "150°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "8.33 ms",
+            "zh-CN": "8.33 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "−282.8 V",
+            "zh-CN": "−282.8 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f07",
+      "number": 180.0,
+      "value": {
+        "en": "180°",
+        "zh-CN": "180°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 180 degrees, which takes 10.00 ms. Its horizontal part, and the point reached on the cosine curve below it, is −326.6 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 180°，用时 10.00 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 −326.6 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "180°",
+            "zh-CN": "180°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "10.00 ms",
+            "zh-CN": "10.00 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "−326.6 V",
+            "zh-CN": "−326.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f08",
+      "number": 210.0,
+      "value": {
+        "en": "210°",
+        "zh-CN": "210°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 210 degrees, which takes 11.67 ms. Its horizontal part, and the point reached on the cosine curve below it, is −282.8 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 210°，用时 11.67 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 −282.8 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "210°",
+            "zh-CN": "210°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "11.67 ms",
+            "zh-CN": "11.67 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "−282.8 V",
+            "zh-CN": "−282.8 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f09",
+      "number": 240.0,
+      "value": {
+        "en": "240°",
+        "zh-CN": "240°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 240 degrees, which takes 13.33 ms. Its horizontal part, and the point reached on the cosine curve below it, is −163.3 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 240°，用时 13.33 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 −163.3 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "240°",
+            "zh-CN": "240°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "13.33 ms",
+            "zh-CN": "13.33 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "−163.3 V",
+            "zh-CN": "−163.3 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f10",
+      "number": 270.0,
+      "value": {
+        "en": "270°",
+        "zh-CN": "270°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 270 degrees, which takes 15.00 ms. Its horizontal part, and the point reached on the cosine curve below it, is 0.0 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 270°，用时 15.00 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 0.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "270°",
+            "zh-CN": "270°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "15.00 ms",
+            "zh-CN": "15.00 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "0.0 V",
+            "zh-CN": "0.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f11",
+      "number": 300.0,
+      "value": {
+        "en": "300°",
+        "zh-CN": "300°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 300 degrees, which takes 16.67 ms. Its horizontal part, and the point reached on the cosine curve below it, is 163.3 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 300°，用时 16.67 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 163.3 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "300°",
+            "zh-CN": "300°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "16.67 ms",
+            "zh-CN": "16.67 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "163.3 V",
+            "zh-CN": "163.3 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-rotating.f12",
+      "number": 330.0,
+      "value": {
+        "en": "330°",
+        "zh-CN": "330°"
+      },
+      "alt": {
+        "en": "The arrow, 326.6 V long, has turned 330 degrees, which takes 18.33 ms. Its horizontal part, and the point reached on the cosine curve below it, is 282.8 V.",
+        "zh-CN": "长 326.6 V 的箭头已转过 330°，用时 18.33 ms。它的水平分量，也就是下方余弦曲线此刻到达的点，为 282.8 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle",
+            "zh-CN": "角度"
+          },
+          "value": {
+            "en": "330°",
+            "zh-CN": "330°"
+          }
+        },
+        {
+          "label": {
+            "en": "Time",
+            "zh-CN": "时间"
+          },
+          "value": {
+            "en": "18.33 ms",
+            "zh-CN": "18.33 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Horizontal part",
+            "zh-CN": "水平分量"
+          },
+          "value": {
+            "en": "282.8 V",
+            "zh-CN": "282.8 V"
+          }
+        }
+      ]
+    }
+  ]
+}

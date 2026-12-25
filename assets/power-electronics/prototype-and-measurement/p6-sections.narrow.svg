@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 704.43" width="290" height="464.28" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A groove wide enough lengthens the creepage; a rib lengthens both distances</title>
+<desc id="figure-desc">Four cross-sections of two conductors on a board. On a plain surface clearance and creepage are the same straight line. A narrow groove changes neither. A wide groove leaves the clearance straight and takes the creepage down and up its walls. A rib standing between the conductors lifts the air path over its top and the surface path over its whole outline.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A groove wide enough lengthens the</text>
+<text x="6" y="51.28" class="t">creepage; a rib lengthens both</text>
+<text x="6" y="76.92" class="t">distances</text>
+<text x="6" y="101.12" class="s secf">Cross-sections of a board, model drawings to</text>
+<text x="6" y="125.32" class="s secf">scale (copper thickness enlarged): two</text>
+<text x="6" y="149.52" class="s secf">conductors 5.0 mm apart</text>
+<g transform="translate(0 164.54)">
+<text x="30" y="17.85" class="s" text-anchor="start">plain surface</text>
+<rect x="30" y="35.37" width="160" height="32" rx="0" class="neutral f"/>
+<rect x="30" y="30.37" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<rect x="160" y="30.37" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<polyline points="60,35.37 160,35.37" class="s2 thick"/>
+<polyline points="60,32.37 160,32.37" class="s1 thick"/>
+<text x="30" y="89.06" class="s num" text-anchor="start">clearance 5.0 mm</text>
+<text x="30" y="111.59" class="s num" text-anchor="start">creepage 5.0 mm</text>
+<text x="248" y="17.85" class="s" text-anchor="start">narrow groove</text>
+<rect x="248" y="35.37" width="160" height="32" rx="0" class="neutral f"/>
+<rect x="320" y="34.37" width="16" height="21" rx="0" class="white" style="stroke:none"/>
+<polyline points="320,35.37 320,55.37 336,55.37 336,35.37" class="sec thin"/>
+<rect x="248" y="30.37" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<rect x="378" y="30.37" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<polyline points="278,35.37 378,35.37" class="s2 thick"/>
+<polyline points="278,32.37 378,32.37" class="s1 thick"/>
+<text x="248" y="89.06" class="s num" text-anchor="start">clearance 5.0 mm</text>
+<text x="248" y="111.59" class="s num" text-anchor="start">creepage 5.0 mm</text>
+<text x="30" y="205.96" class="s" text-anchor="start">wide groove</text>
+<rect x="30" y="223.48" width="160" height="32" rx="0" class="neutral f"/>
+<rect x="90" y="222.48" width="40" height="21" rx="0" class="white" style="stroke:none"/>
+<polyline points="90,223.48 90,243.48 130,243.48 130,223.48" class="sec thin"/>
+<rect x="30" y="218.48" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<rect x="160" y="218.48" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<polyline points="60,223.48 90,223.48 90,243.48 130,243.48 130,223.48 160,223.48" class="s2 thick"/>
+<polyline points="60,220.48 160,220.48" class="s1 thick"/>
+<text x="30" y="277.17" class="s num" text-anchor="start">clearance 5.0 mm</text>
+<text x="30" y="299.7" class="s num" text-anchor="start">creepage 7.0 mm</text>
+<text x="248" y="145.96" class="s" text-anchor="start">bonded rib</text>
+<rect x="248" y="223.48" width="160" height="32" rx="0" class="neutral f"/>
+<rect x="312" y="163.48" width="32" height="60.5" rx="0" class="neutral f"/>
+<rect x="248" y="218.48" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<rect x="378" y="218.48" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<polyline points="278,223.48 312,223.48 312,163.48 344,163.48 344,223.48 378,223.48" class="s2 thick"/>
+<polyline points="278,220.48 312,160.48 344,160.48 378,220.48" class="s1 thick"/>
+<text x="248" y="277.17" class="s num" text-anchor="start">clearance 8.5 mm</text>
+<text x="248" y="299.7" class="s num" text-anchor="start">creepage 11.0 mm</text>
+</g>
+<g transform="translate(0 479.19)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">clearance: the shortest way through the</text>
+<text x="48.48" y="56.74" class="s">air</text>
+<line x1="6" y1="77.27" x2="39.38" y2="77.27" class="s2 thick"/>
+<text x="48.48" y="82.61" class="s">creepage: the shortest way along the</text>
+<text x="48.48" y="108.48" class="s">surface</text>
+<text x="6" y="139.36" class="s secf">Assumed: grooves 0.8 mm and 2.0 mm wide,</text>
+<text x="6" y="163.56" class="s secf">1.0 mm deep; rib 1.6 mm wide, 3.0 mm high; a</text>
+<text x="6" y="187.76" class="s secf">groove counts from 1.3 mm of width (assumed,</text>
+<text x="6" y="211.96" class="s secf">taken from no standard). Not a measurement.</text>
+</g>
+</svg>

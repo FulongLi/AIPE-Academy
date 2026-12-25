@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 248.45" width="720" height="406.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电阻决定峰值电流和时间；电阻吸收的能量始终不变</title>
+<desc id="figure-desc">对数坐标上随预充电电阻变化的三条线：电阻增大时峰值电流下降，到闭合阈值的时间与电阻成正比上升，电阻吸收的能量是一条约 150 焦的水平线。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电阻决定峰值电流和时间；电阻吸收的能量始终不变</text>
+<text x="6" y="22.55" class="s secf">模型结果：峰值电流（A）、到闭合阈值的时间（ms）和电阻吸收的能量（J）与电阻值（Ω）的关系；对数坐标</text>
+<g transform="translate(0 29.15)">
+<line x1="44" y1="174.93" x2="424" y2="174.93" class="grid thin"/>
+<text x="40.33" y="177.5" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="124.93" x2="424" y2="124.93" class="grid thin"/>
+<text x="40.33" y="127.5" class="s secf num" text-anchor="end">10</text>
+<line x1="44" y1="74.93" x2="424" y2="74.93" class="grid thin"/>
+<text x="40.33" y="77.5" class="s secf num" text-anchor="end">100</text>
+<line x1="44" y1="24.93" x2="424" y2="24.93" class="grid thin"/>
+<text x="40.33" y="27.5" class="s secf num" text-anchor="end">1000</text>
+<line x1="63.64" y1="24.93" x2="63.64" y2="174.93" class="grid thin"/>
+<line x1="133.04" y1="24.93" x2="133.04" y2="174.93" class="grid thin"/>
+<line x1="199.85" y1="24.93" x2="199.85" y2="174.93" class="grid thin"/>
+<line x1="266.3" y1="24.93" x2="266.3" y2="174.93" class="grid thin"/>
+<line x1="335.7" y1="24.93" x2="335.7" y2="174.93" class="grid thin"/>
+<line x1="402.51" y1="24.93" x2="402.51" y2="174.93" class="grid thin"/>
+<text x="63.64" y="184.1" class="s secf num" text-anchor="middle">10</text>
+<text x="133.04" y="184.1" class="s secf num" text-anchor="middle">22</text>
+<text x="199.85" y="184.1" class="s secf num" text-anchor="middle">47</text>
+<text x="266.3" y="184.1" class="s secf num" text-anchor="middle">100</text>
+<text x="335.7" y="184.1" class="s secf num" text-anchor="middle">220</text>
+<text x="402.51" y="184.1" class="s secf num" text-anchor="middle">470 Ω</text>
+<line x1="44" y1="174.93" x2="424" y2="174.93" class="zero thin"/>
+<polyline points="44,74.93 424,168.69" class="s1 thick"/>
+<circle cx="199.85" cy="113.38" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,122.35 424,28.6" class="s2 thick"/>
+<circle cx="199.85" cy="83.9" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,66.07 424,66.07" class="s3 thick"/>
+<circle cx="199.85" cy="66.07" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="6" y="7.33" class="s" text-anchor="start">47 Ω：峰值 17.0 A，66.2 ms 后闭合</text>
+<text x="6" y="17.23" class="s secf" text-anchor="start">电阻吸收的能量 150.4 J</text>
+</g>
+<g transform="translate(0 218.75)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">峰值电流，A</text>
+<line x1="77.88" y1="20.75" x2="91.33" y2="20.75" class="s2 thick"/>
+<text x="95" y="23.1" class="s">到阈值的时间，ms</text>
+<line x1="168.54" y1="20.75" x2="181.99" y2="20.75" class="s3 thick"/>
+<text x="185.65" y="23.1" class="s">电阻吸收的能量，J</text>
+</g>
+</svg>

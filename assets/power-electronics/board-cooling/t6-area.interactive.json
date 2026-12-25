@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "t6-area",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "copper-area",
+    "kind": "range",
+    "label": {
+      "en": "Copper area per face",
+      "zh-CN": "每面铜面积"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "t6-area.f01",
+      "number": 1.0,
+      "value": {
+        "en": "1 cm²",
+        "zh-CN": "1 cm²"
+      },
+      "alt": {
+        "en": "Copper 1 square centimetres per face: junction to ambient 579.8 kelvin per watt, junction at 388.2 degrees Celsius, above the limit; no device survives this, the model is only arithmetic here; fin efficiency 99 percent.",
+        "zh-CN": "每面铜面积 1 平方厘米：结到环境热阻 579.8 K/W，小开关管结温 388.2 摄氏度，超过设计上限，任何器件都承受不了，模型在这里只是算术；翅片效率 99%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction to ambient",
+            "zh-CN": "结到环境热阻"
+          },
+          "value": {
+            "en": "579.8 K/W",
+            "zh-CN": "579.8 K/W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction temperature",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "388.2 °C, over limit",
+            "zh-CN": "388.2 °C（超过上限）"
+          }
+        },
+        {
+          "label": {
+            "en": "Fin efficiency",
+            "zh-CN": "翅片效率"
+          },
+          "value": {
+            "en": "99 %",
+            "zh-CN": "99 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t6-area.f02",
+      "number": 2.0,
+      "value": {
+        "en": "2 cm²",
+        "zh-CN": "2 cm²"
+      },
+      "alt": {
+        "en": "Copper 2 square centimetres per face: junction to ambient 275.1 kelvin per watt, junction at 205.2 degrees Celsius, above the limit; no device survives this, the model is only arithmetic here; fin efficiency 98 percent.",
+        "zh-CN": "每面铜面积 2 平方厘米：结到环境热阻 275.1 K/W，小开关管结温 205.2 摄氏度，超过设计上限，任何器件都承受不了，模型在这里只是算术；翅片效率 98%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction to ambient",
+            "zh-CN": "结到环境热阻"
+          },
+          "value": {
+            "en": "275.1 K/W",
+            "zh-CN": "275.1 K/W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction temperature",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "205.2 °C, over limit",
+            "zh-CN": "205.2 °C（超过上限）"
+          }
+        },
+        {
+          "label": {
+            "en": "Fin efficiency",
+            "zh-CN": "翅片效率"
+          },
+          "value": {
+            "en": "98 %",
+            "zh-CN": "98 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t6-area.f03",
+      "number": 4.0,
+      "value": {
+        "en": "4 cm²",
+        "zh-CN": "4 cm²"
+      },
+      "alt": {
+        "en": "Copper 4 square centimetres per face: junction to ambient 138.5 kelvin per watt, junction at 123.2 degrees Celsius, within the limit; fin efficiency 95 percent.",
+        "zh-CN": "每面铜面积 4 平方厘米：结到环境热阻 138.5 K/W，小开关管结温 123.2 摄氏度，在设计上限以内；翅片效率 95%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction to ambient",
+            "zh-CN": "结到环境热阻"
+          },
+          "value": {
+            "en": "138.5 K/W",
+            "zh-CN": "138.5 K/W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction temperature",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "123.2 °C",
+            "zh-CN": "123.2 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Fin efficiency",
+            "zh-CN": "翅片效率"
+          },
+          "value": {
+            "en": "95 %",
+            "zh-CN": "95 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t6-area",
+      "number": 8.0,
+      "value": {
+        "en": "8 cm²",
+        "zh-CN": "8 cm²"
+      },
+      "alt": {
+        "en": "Copper 8 square centimetres per face: junction to ambient 74.5 kelvin per watt, junction at 84.7 degrees Celsius, within the limit; fin efficiency 88 percent.",
+        "zh-CN": "每面铜面积 8 平方厘米：结到环境热阻 74.5 K/W，小开关管结温 84.7 摄氏度，在设计上限以内；翅片效率 88%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction to ambient",
+            "zh-CN": "结到环境热阻"
+          },
+          "value": {
+            "en": "74.5 K/W",
+            "zh-CN": "74.5 K/W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction temperature",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "84.7 °C",
+            "zh-CN": "84.7 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Fin efficiency",
+            "zh-CN": "翅片效率"
+          },
+          "value": {
+            "en": "88 %",
+            "zh-CN": "88 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t6-area.f05",
+      "number": 16.0,
+      "value": {
+        "en": "16 cm²",
+        "zh-CN": "16 cm²"
+      },
+      "alt": {
+        "en": "Copper 16 square centimetres per face: junction to ambient 44.2 kelvin per watt, junction at 66.6 degrees Celsius, within the limit; fin efficiency 75 percent.",
+        "zh-CN": "每面铜面积 16 平方厘米：结到环境热阻 44.2 K/W，小开关管结温 66.6 摄氏度，在设计上限以内；翅片效率 75%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction to ambient",
+            "zh-CN": "结到环境热阻"
+          },
+          "value": {
+            "en": "44.2 K/W",
+            "zh-CN": "44.2 K/W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction temperature",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "66.6 °C",
+            "zh-CN": "66.6 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Fin efficiency",
+            "zh-CN": "翅片效率"
+          },
+          "value": {
+            "en": "75 %",
+            "zh-CN": "75 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t6-area.f06",
+      "number": 32.0,
+      "value": {
+        "en": "32 cm²",
+        "zh-CN": "32 cm²"
+      },
+      "alt": {
+        "en": "Copper 32 square centimetres per face: junction to ambient 30.2 kelvin per watt, junction at 58.1 degrees Celsius, within the limit; fin efficiency 56 percent.",
+        "zh-CN": "每面铜面积 32 平方厘米：结到环境热阻 30.2 K/W，小开关管结温 58.1 摄氏度，在设计上限以内；翅片效率 56%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction to ambient",
+            "zh-CN": "结到环境热阻"
+          },
+          "value": {
+            "en": "30.2 K/W",
+            "zh-CN": "30.2 K/W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction temperature",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "58.1 °C",
+            "zh-CN": "58.1 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Fin efficiency",
+            "zh-CN": "翅片效率"
+          },
+          "value": {
+            "en": "56 %",
+            "zh-CN": "56 %"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 152.54" width="720" height="249.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一个回路：电源在电阻两端保持 12 V，2.5 A 的电流沿回路流动</title>
+<desc id="figure-desc">只有一个回路的电路。左边是 12 伏的直流电源，右边是 4.8 欧的电阻 R，上下两条导线把它们连起来。上方导线上面的箭头从电源指向电阻，表示 2.5 安的电流。电阻上端标正号，下端标负号。电阻吸收 30 瓦。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">一个回路：电源在电阻两端保持 12 V，2.5 A 的电流沿回路流动</text>
+<text x="6" y="22.55" class="s secf">12 V 的电源和 4.8 Ω 的电阻（小型变换器的负载），标出电流箭头和电压极性</text>
+<g transform="translate(0 -14.19)">
+<polyline points="137.33,79 137.33,66 293.33,66 293.33,79" class="ink"/>
+<polyline points="293.33,131 293.33,144 137.33,144 137.33,131" class="ink"/>
+<path d="M 137.33 118 L 137.33 131" class="ink"/>
+<path d="M 150.33 105 C 150.33 112.18 144.5 118 137.33 118 C 130.15 118 124.33 112.18 124.33 105 C 124.33 97.82 130.15 92 137.33 92 C 144.5 92 150.33 97.82 150.33 105 Z" class="ink"/>
+<path d="M 137.33 79 L 137.33 92" class="ink"/>
+<path d="M 133.43 99.15 L 141.23 99.15" class="ink"/>
+<path d="M 137.33 95.25 L 137.33 103.05" class="ink"/>
+<path d="M 133.43 110.85 L 141.23 110.85" class="ink"/>
+<path d="M 293.33 131 L 293.33 118" class="ink"/>
+<path d="M 293.33 92 L 293.33 79" class="ink"/>
+<path d="M 286.83 105 L 286.83 92 L 299.83 92 L 299.83 118 L 286.83 118 L 286.83 105" class="ink"/>
+<line x1="189.33" y1="59.5" x2="237.05" y2="59.5" class="s2 thick"/>
+<polygon points="241.33,59.5 237.05,57.7 237.05,61.3" class="s2f" style="stroke:none"/>
+<text x="116.53" y="103.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="116.53" y="112.94" class="secf" text-anchor="end">12 V</text>
+<text x="279.03" y="103.01" class="" text-anchor="end"><tspan font-style="italic">R</tspan></text>
+<text x="279.03" y="112.94" class="secf" text-anchor="end">4.8 Ω</text>
+<text x="215.33" y="53.12" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan> = 2.5 A</text>
+<text x="305.68" y="88.48" class="" text-anchor="start">+</text>
+<text x="305.68" y="107.98" class="" text-anchor="start"><tspan font-style="italic">v</tspan> = 12 V</text>
+<text x="305.68" y="127.48" class="" text-anchor="start">−</text>
+</g>
+<g transform="translate(0 133.48)">
+<text x="6" y="13.57" class="s secf">电阻吸收 12 V × 2.5 A = 30 W，并把它变成热。</text>
+</g>
+</svg>

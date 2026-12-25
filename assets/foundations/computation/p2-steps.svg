@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 246.07" width="720" height="402.67" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Shorter steps bring the stepped solution closer to the exact curve</title>
+<desc id="figure-desc">Four curves that start at zero and rise towards 12 V over five time constants of 0.48 milliseconds. The exact curve is a smooth exponential. A chain of straight pieces with a step of 0.384 ms runs well above it, one with 0.192 ms lies closer, and one with 0.048 ms can hardly be told from the exact curve.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Shorter steps bring the stepped solution closer to the exact curve</text>
+<text x="6" y="22.55" class="s secf">Capacitor voltage in volts: 12 V switched on to 4.8 Ω in series with 100 μF, exact and stepped with</text>
+<text x="6" y="33.18" class="s secf">three steps</text>
+<g transform="translate(0 34.63)">
+<line x1="40" y1="123.52" x2="420" y2="123.52" class="grid thin"/>
+<text x="36.33" y="126.08" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="75.03" x2="420" y2="75.03" class="grid thin"/>
+<text x="36.33" y="77.6" class="s secf num" text-anchor="end">8</text>
+<line x1="40" y1="26.55" x2="420" y2="26.55" class="grid thin"/>
+<text x="36.33" y="29.11" class="s secf num" text-anchor="end">12 V</text>
+<line x1="40" y1="172" x2="420" y2="172" class="zero thin"/>
+<polyline points="40,172 100.8,55.64 161.6,32.36 222.4,27.71 283.2,26.78 344,26.59 404.8,26.55" class="s2"/>
+<circle cx="100.8" cy="55.64" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="161.6" cy="32.36" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="222.4" cy="27.71" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="283.2" cy="26.78" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="344" cy="26.59" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="404.8" cy="26.55" r="1.59" class="s2f" style="stroke:none"/>
+<polyline points="40,172 70.4,113.82 100.8,78.91 131.2,57.96 161.6,45.4 192,37.86 222.4,33.33 252.8,30.62 283.2,28.99 313.6,28.01 344,27.42 374.4,27.07 404.8,26.86" class="s3"/>
+<circle cx="70.4" cy="113.82" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="100.8" cy="78.91" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="131.2" cy="57.96" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="161.6" cy="45.4" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="192" cy="37.86" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="222.4" cy="33.33" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="252.8" cy="30.62" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="283.2" cy="28.99" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="313.6" cy="28.01" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="344" cy="27.42" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="374.4" cy="27.07" r="1.59" class="s3f" style="stroke:none"/>
+<circle cx="404.8" cy="26.86" r="1.59" class="s3f" style="stroke:none"/>
+<polyline points="40,172 47.6,157.45 55.2,144.36 62.8,132.58 70.4,121.98 78,112.43 85.6,103.85 93.2,96.12 100.8,89.16 108.4,82.9 116,77.26 123.6,72.19 131.2,67.63 138.8,63.52 146.4,59.82 154,56.49 161.6,53.5 169.2,50.8 176.8,48.38 184.4,46.19 192,44.23 199.6,42.46 207.2,40.87 214.8,39.44 222.4,38.15 230,36.99 237.6,35.94 245.2,35 252.8,34.16 260.4,33.4 268,32.71 275.6,32.09 283.2,31.54 290.8,31.04 298.4,30.59 306,30.19 313.6,29.82 321.2,29.49 328.8,29.2 336.4,28.93 344,28.7 351.6,28.48 359.2,28.29 366.8,28.11 374.4,27.96 382,27.81 389.6,27.69 397.2,27.57 404.8,27.47 412.4,27.38 420,27.3" class="s1"/>
+<polyline points="40,172 43.8,164.91 47.6,158.16 51.4,151.74 55.2,145.63 59,139.83 62.8,134.3 66.6,129.05 70.4,124.05 74.2,119.29 78,114.77 81.8,110.47 85.6,106.37 89.4,102.48 93.2,98.78 97,95.25 100.8,91.9 104.6,88.71 108.4,85.68 112.2,82.8 116,80.06 119.8,77.45 123.6,74.96 127.4,72.6 131.2,70.36 135,68.22 138.8,66.19 142.6,64.25 146.4,62.41 150.2,60.66 154,59 157.8,57.42 161.6,55.91 165.4,54.48 169.2,53.12 173,51.82 176.8,50.59 180.6,49.42 184.4,48.3 188.2,47.24 192,46.23 195.8,45.27 199.6,44.36 203.4,43.49 207.2,42.66 211,41.88 214.8,41.13 218.6,40.42 222.4,39.74 226.2,39.1 230,38.49 233.8,37.9 237.6,37.35 241.4,36.82 245.2,36.32 249,35.84 252.8,35.39 256.6,34.96 260.4,34.55 264.2,34.16 268,33.79 271.8,33.43 275.6,33.1 279.4,32.78 283.2,32.47 287,32.19 290.8,31.91 294.6,31.65 298.4,31.4 302.2,31.16 306,30.94 309.8,30.72 313.6,30.52 317.4,30.33 321.2,30.14 325,29.97 328.8,29.8 332.6,29.64 336.4,29.49 340.2,29.35 344,29.21 347.8,29.08 351.6,28.96 355.4,28.84 359.2,28.73 363,28.62 366.8,28.52 370.6,28.42 374.4,28.33 378.2,28.24 382,28.16 385.8,28.08 389.6,28.01 393.4,27.94 397.2,27.87 401,27.8 404.8,27.74 408.6,27.68 412.4,27.63 416.2,27.58 420,27.53" class="ink thick"/>
+<line x1="40" y1="172" x2="420" y2="172" class="zero thin"/>
+<text x="40" y="181.17" class="s secf num" text-anchor="middle">0</text>
+<text x="116" y="181.17" class="s secf num" text-anchor="middle">0.48</text>
+<text x="192" y="181.17" class="s secf num" text-anchor="middle">0.96</text>
+<text x="268" y="181.17" class="s secf num" text-anchor="middle">1.44</text>
+<text x="344" y="181.17" class="s secf num" text-anchor="middle">1.92 ms</text>
+</g>
+<g transform="translate(0 222.24)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="ink thick"/>
+<text x="23.11" y="17.23" class="s">exact</text>
+<line x1="57.64" y1="14.89" x2="71.09" y2="14.89" class="s2 thick"/>
+<text x="74.76" y="17.23" class="s">step 0.384 ms</text>
+<line x1="142.14" y1="14.89" x2="155.59" y2="14.89" class="s3 thick"/>
+<text x="159.25" y="17.23" class="s">step 0.192 ms</text>
+<line x1="226.64" y1="14.89" x2="240.08" y2="14.89" class="s1 thick"/>
+<text x="243.75" y="17.23" class="s">step 0.048 ms</text>
+</g>
+</svg>

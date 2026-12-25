@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 764.37" width="290" height="503.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A calculation is a chain: givens, formulas, results, and checks that can stop it</title>
+<desc id="figure-desc">Four boxes one below the other, joined by arrows. Givens: 24 V, 12 V, 150 μH, 100 μF, 4.8 Ω, 100 kHz. Formulas: the duty cycle is the output voltage over the input voltage; the rise of the current is the voltage across the inductor times the duty cycle, over inductance times frequency; the voltage ripple is the rise over eight times frequency times capacitance. Results: duty cycle 0.5, current ripple 0.40 A, voltage ripple 5.0 mV. Checks: rise equals fall, the summed charge gives the same voltage ripple, power in equals power out.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A calculation is a chain: givens,</text>
+<text x="6" y="51.28" class="t">formulas, results, and checks that can</text>
+<text x="6" y="76.92" class="t">stop it</text>
+<text x="6" y="101.12" class="s secf">The ripple of the small converter, as the</text>
+<text x="6" y="125.32" class="s secf">program of this lesson computes it; every</text>
+<text x="6" y="149.52" class="s secf">value with its unit</text>
+<g transform="translate(0 164.54)">
+<rect x="4" y="4" width="432" height="92.63" rx="5" class="neutral f"/>
+<text x="16" y="33.71" class="s secf" text-anchor="start">Givens, each with its unit</text>
+<text x="16" y="58.74" class="" text-anchor="start">24 V,  12 V,  150 μH,  100 μF,  4.8 Ω,</text>
+<text x="16" y="83.78" class="" text-anchor="start">100 kHz</text>
+<line x1="220" y1="98.63" x2="220" y2="111.32" class="sec"/>
+<polygon points="220,121.94 224.46,111.32 215.54,111.32" class="secf" style="stroke:none"/>
+<rect x="4" y="123.94" width="432" height="167.73" rx="5" class="neutral f"/>
+<text x="16" y="153.65" class="s secf" text-anchor="start">Formulas, in SI units throughout</text>
+<text x="16" y="178.68" class="" text-anchor="start">duty = v_out / v_in</text>
+<text x="16" y="203.71" class="" text-anchor="start">rise = (v_in − v_out) × duty / (inductance</text>
+<text x="16" y="228.75" class="" text-anchor="start">× frequency)</text>
+<text x="16" y="253.78" class="" text-anchor="start">voltage ripple = rise / (8 × frequency ×</text>
+<text x="16" y="278.82" class="" text-anchor="start">capacitance)</text>
+<line x1="220" y1="293.67" x2="220" y2="306.36" class="sec"/>
+<polygon points="220,316.98 224.46,306.36 215.54,306.36" class="secf" style="stroke:none"/>
+<rect x="4" y="318.98" width="432" height="117.66" rx="5" class="accent f"/>
+<text x="16" y="348.69" class="s secf" text-anchor="start">Results, each with its unit</text>
+<text x="16" y="373.72" class="" text-anchor="start">duty cycle 0.5</text>
+<text x="16" y="398.76" class="" text-anchor="start">current ripple 0.40 A</text>
+<text x="16" y="423.79" class="" text-anchor="start">voltage ripple 5.0 mV</text>
+<line x1="220" y1="438.64" x2="220" y2="451.33" class="sec"/>
+<polygon points="220,461.95 224.46,451.33 215.54,451.33" class="secf" style="stroke:none"/>
+<rect x="4" y="463.95" width="432" height="117.66" rx="5" class="neutral f"/>
+<text x="16" y="493.66" class="s secf" text-anchor="start">Checks: a second route to the same number</text>
+<text x="16" y="518.69" class="" text-anchor="start">rise 0.40 A = fall 0.40 A</text>
+<text x="16" y="543.73" class="" text-anchor="start">summed charge gives 5.0 mV</text>
+<text x="16" y="568.76" class="" text-anchor="start">power in 30 W = power out 30 W</text>
+</g>
+<g transform="translate(0 755.26)">
+
+</g>
+</svg>

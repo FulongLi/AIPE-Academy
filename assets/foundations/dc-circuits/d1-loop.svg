@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 163.18" width="720" height="267.02" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One loop: the source holds 12 V across the resistor, and 2.5 A flows round</title>
+<desc id="figure-desc">A circuit with one loop. A DC source of 12 volts stands at the left and a resistor R of 4.8 ohms at the right; two wires join them at the top and at the bottom. An arrow above the upper wire points from the source to the resistor: the current, 2.5 amperes. A plus sign marks the upper end of the resistor and a minus sign its lower end. The resistor takes 30 watts.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One loop: the source holds 12 V across the resistor, and 2.5 A flows round</text>
+<text x="6" y="22.55" class="s secf">A source of 12 V and a resistor of 4.8 Ω, the load of the small converter, with the current arrow and</text>
+<text x="6" y="33.18" class="s secf">the polarity</text>
+<g transform="translate(0 -3.56)">
+<polyline points="137.33,79 137.33,66 293.33,66 293.33,79" class="ink"/>
+<polyline points="293.33,131 293.33,144 137.33,144 137.33,131" class="ink"/>
+<path d="M 137.33 118 L 137.33 131" class="ink"/>
+<path d="M 150.33 105 C 150.33 112.18 144.5 118 137.33 118 C 130.15 118 124.33 112.18 124.33 105 C 124.33 97.82 130.15 92 137.33 92 C 144.5 92 150.33 97.82 150.33 105 Z" class="ink"/>
+<path d="M 137.33 79 L 137.33 92" class="ink"/>
+<path d="M 133.43 99.15 L 141.23 99.15" class="ink"/>
+<path d="M 137.33 95.25 L 137.33 103.05" class="ink"/>
+<path d="M 133.43 110.85 L 141.23 110.85" class="ink"/>
+<path d="M 293.33 131 L 293.33 118" class="ink"/>
+<path d="M 293.33 92 L 293.33 79" class="ink"/>
+<path d="M 286.83 105 L 286.83 92 L 299.83 92 L 299.83 118 L 286.83 118 L 286.83 105" class="ink"/>
+<line x1="189.33" y1="59.5" x2="237.05" y2="59.5" class="s2 thick"/>
+<polygon points="241.33,59.5 237.05,57.7 237.05,61.3" class="s2f" style="stroke:none"/>
+<text x="116.53" y="103.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="116.53" y="112.94" class="secf" text-anchor="end">12 V</text>
+<text x="279.03" y="103.01" class="" text-anchor="end"><tspan font-style="italic">R</tspan></text>
+<text x="279.03" y="112.94" class="secf" text-anchor="end">4.8 Ω</text>
+<text x="215.33" y="53.12" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan> = 2.5 A</text>
+<text x="305.68" y="88.48" class="" text-anchor="start">+</text>
+<text x="305.68" y="107.98" class="" text-anchor="start"><tspan font-style="italic">v</tspan> = 12 V</text>
+<text x="305.68" y="127.48" class="" text-anchor="start">−</text>
+</g>
+<g transform="translate(0 144.11)">
+<text x="6" y="13.57" class="s secf">The resistor takes 12 V × 2.5 A = 30 W and turns it into heat.</text>
+</g>
+</svg>

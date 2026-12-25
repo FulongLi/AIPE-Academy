@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "m1-bode",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load",
+    "kind": "range",
+    "label": {
+      "en": "Load resistance",
+      "zh-CN": "负载电阻"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "m1-bode.f01",
+      "number": 1.2,
+      "value": {
+        "en": "1.2 Ω",
+        "zh-CN": "1.2 Ω"
+      },
+      "alt": {
+        "en": "Load 1.2 ohms, 10 A: the pole pair has Q 0.96, and the magnitude peaks 1.0 dB above its low-frequency value near the resonance at 1.27 kHz. The low-frequency gain and the zero do not move.",
+        "zh-CN": "负载 1.2 Ω，电流 10 A：极点对的 Q 为 0.96，幅值在 1.27 kHz 的谐振附近比低频值高出 1.0 dB。低频增益和零点不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "0.96",
+            "zh-CN": "0.96"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak above the low-frequency gain",
+            "zh-CN": "谐振峰高出低频增益"
+          },
+          "value": {
+            "en": "1.0 dB",
+            "zh-CN": "1.0 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.27 kHz",
+            "zh-CN": "1.27 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-bode.f02",
+      "number": 2.4,
+      "value": {
+        "en": "2.4 Ω",
+        "zh-CN": "2.4 Ω"
+      },
+      "alt": {
+        "en": "Load 2.4 ohms, 5 A: the pole pair has Q 1.83, and the magnitude peaks 5.6 dB above its low-frequency value near the resonance at 1.29 kHz. The low-frequency gain and the zero do not move.",
+        "zh-CN": "负载 2.4 Ω，电流 5 A：极点对的 Q 为 1.83，幅值在 1.29 kHz 的谐振附近比低频值高出 5.6 dB。低频增益和零点不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "1.83",
+            "zh-CN": "1.83"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak above the low-frequency gain",
+            "zh-CN": "谐振峰高出低频增益"
+          },
+          "value": {
+            "en": "5.6 dB",
+            "zh-CN": "5.6 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.29 kHz",
+            "zh-CN": "1.29 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-bode",
+      "number": 4.8,
+      "value": {
+        "en": "4.8 Ω",
+        "zh-CN": "4.8 Ω"
+      },
+      "alt": {
+        "en": "Load 4.8 ohms, 2.5 A: the pole pair has Q 3.40, and the magnitude peaks 10.7 dB above its low-frequency value near the resonance at 1.29 kHz. The low-frequency gain and the zero do not move.",
+        "zh-CN": "负载 4.8 Ω，电流 2.5 A：极点对的 Q 为 3.40，幅值在 1.29 kHz 的谐振附近比低频值高出 10.7 dB。低频增益和零点不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "3.40",
+            "zh-CN": "3.40"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak above the low-frequency gain",
+            "zh-CN": "谐振峰高出低频增益"
+          },
+          "value": {
+            "en": "10.7 dB",
+            "zh-CN": "10.7 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.29 kHz",
+            "zh-CN": "1.29 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-bode.f04",
+      "number": 9.6,
+      "value": {
+        "en": "9.6 Ω",
+        "zh-CN": "9.6 Ω"
+      },
+      "alt": {
+        "en": "Load 9.6 ohms, 1.25 A: the pole pair has Q 5.95, and the magnitude peaks 15.5 dB above its low-frequency value near the resonance at 1.30 kHz. The low-frequency gain and the zero do not move.",
+        "zh-CN": "负载 9.6 Ω，电流 1.25 A：极点对的 Q 为 5.95，幅值在 1.30 kHz 的谐振附近比低频值高出 15.5 dB。低频增益和零点不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "5.95",
+            "zh-CN": "5.95"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak above the low-frequency gain",
+            "zh-CN": "谐振峰高出低频增益"
+          },
+          "value": {
+            "en": "15.5 dB",
+            "zh-CN": "15.5 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.30 kHz",
+            "zh-CN": "1.30 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-bode.f05",
+      "number": 19.2,
+      "value": {
+        "en": "19.2 Ω",
+        "zh-CN": "19.2 Ω"
+      },
+      "alt": {
+        "en": "Load 19.2 ohms, 0.625 A: the pole pair has Q 9.57, and the magnitude peaks 19.6 dB above its low-frequency value near the resonance at 1.30 kHz. The low-frequency gain and the zero do not move.",
+        "zh-CN": "负载 19.2 Ω，电流 0.625 A：极点对的 Q 为 9.57，幅值在 1.30 kHz 的谐振附近比低频值高出 19.6 dB。低频增益和零点不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "9.57",
+            "zh-CN": "9.57"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak above the low-frequency gain",
+            "zh-CN": "谐振峰高出低频增益"
+          },
+          "value": {
+            "en": "19.6 dB",
+            "zh-CN": "19.6 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.30 kHz",
+            "zh-CN": "1.30 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-bode.f06",
+      "number": 48.0,
+      "value": {
+        "en": "48 Ω",
+        "zh-CN": "48 Ω"
+      },
+      "alt": {
+        "en": "Load 48 ohms, 0.25 A: the pole pair has Q 15.08, and the magnitude peaks 23.6 dB above its low-frequency value near the resonance at 1.30 kHz. The low-frequency gain and the zero do not move.",
+        "zh-CN": "负载 48 Ω，电流 0.25 A：极点对的 Q 为 15.08，幅值在 1.30 kHz 的谐振附近比低频值高出 23.6 dB。低频增益和零点不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "15.08",
+            "zh-CN": "15.08"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak above the low-frequency gain",
+            "zh-CN": "谐振峰高出低频增益"
+          },
+          "value": {
+            "en": "23.6 dB",
+            "zh-CN": "23.6 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.30 kHz",
+            "zh-CN": "1.30 kHz"
+          }
+        }
+      ]
+    }
+  ]
+}

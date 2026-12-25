@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "figure": "k1-loop-gain",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "compensator",
+    "kind": "steps",
+    "label": {
+      "en": "Kind of compensator",
+      "zh-CN": "补偿器的类型"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "k1-loop-gain.f01",
+      "value": {
+        "en": "Integrator",
+        "zh-CN": "积分器"
+      },
+      "alt": {
+        "en": "Loop gain with the integrator, crossing one at 10 kHz. The compensator adds 0.0 degrees there, the phase margin is −70.3 degrees and the loop is unstable.",
+        "zh-CN": "使用积分器时的环路增益，在 10 kHz 处穿越 1。补偿器在该处提升相位 0.0°，相位裕度为 −70.3°，环路不稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase boost at the crossover",
+            "zh-CN": "穿越频率处的相位提升"
+          },
+          "value": {
+            "en": "0.0°",
+            "zh-CN": "0.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "−70.3°",
+            "zh-CN": "−70.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "unstable",
+            "zh-CN": "不稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-loop-gain.f02",
+      "value": {
+        "en": "Type 2",
+        "zh-CN": "2 型"
+      },
+      "alt": {
+        "en": "Loop gain with the type 2, crossing one at 10 kHz. The compensator adds 65.2 degrees there, the phase margin is −5.1 degrees and the loop is unstable.",
+        "zh-CN": "使用2 型时的环路增益，在 10 kHz 处穿越 1。补偿器在该处提升相位 65.2°，相位裕度为 −5.1°，环路不稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase boost at the crossover",
+            "zh-CN": "穿越频率处的相位提升"
+          },
+          "value": {
+            "en": "65.2°",
+            "zh-CN": "65.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "−5.1°",
+            "zh-CN": "−5.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "unstable",
+            "zh-CN": "不稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-loop-gain",
+      "value": {
+        "en": "Type 3",
+        "zh-CN": "3 型"
+      },
+      "alt": {
+        "en": "Loop gain with the type 3, crossing one at 10 kHz. The compensator adds 136.5 degrees there, the phase margin is 66.2 degrees and the loop is stable.",
+        "zh-CN": "使用3 型时的环路增益，在 10 kHz 处穿越 1。补偿器在该处提升相位 136.5°，相位裕度为 66.2°，环路稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase boost at the crossover",
+            "zh-CN": "穿越频率处的相位提升"
+          },
+          "value": {
+            "en": "136.5°",
+            "zh-CN": "136.5°"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "66.2°",
+            "zh-CN": "66.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Loop",
+            "zh-CN": "环路"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    }
+  ]
+}

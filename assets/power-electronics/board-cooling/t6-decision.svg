@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 281.04" width="720" height="459.89" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The board can carry 0.6 W; it cannot carry 10.1 W with any copper area</title>
+<desc id="figure-desc">A rising curve of the allowable loss against copper area, with the region below it shaded. It flattens towards a dashed ceiling. The small switch of the buck cell lies well inside the shaded region. The loss of one position of the inverter is a dashed line far above the curve and above the ceiling.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The board can carry 0.6 W; it cannot carry 10.1 W with any copper area</text>
+<text x="6" y="22.55" class="s secf">Model result: loss in W that puts the junction at 150 °C in 40 °C air, against copper area per face in</text>
+<text x="6" y="33.18" class="s secf">cm² (logarithmic)</text>
+<g transform="translate(0 39.29)">
+<polygon points="44,173.33 44,170.59 51.92,170.32 59.83,170.01 67.75,169.68 75.67,169.32 83.58,168.94 91.5,168.51 99.42,168.06 107.33,167.56 115.25,167.03 123.17,166.45 131.08,165.82 139,165.14 146.92,164.41 154.83,163.62 162.75,162.78 170.67,161.87 178.58,160.89 186.5,159.85 194.42,158.73 202.33,157.55 210.25,156.28 218.17,154.94 226.08,153.51 234,152.01 241.92,150.43 249.83,148.78 257.75,147.05 265.67,145.24 273.58,143.37 281.5,141.44 289.42,139.45 297.33,137.42 305.25,135.35 313.17,133.25 321.08,131.13 329,129.01 336.92,126.89 344.83,124.8 352.75,122.73 360.67,120.71 368.58,118.74 376.5,116.83 384.42,115 392.33,113.25 400.25,111.59 408.17,110.02 416.08,108.55 424,107.18 424,173.33" class="t1" style="stroke:none"/>
+<line x1="44" y1="173.33" x2="424" y2="173.33" class="grid thin"/>
+<text x="40.33" y="175.9" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="144.46" x2="424" y2="144.46" class="grid thin"/>
+<text x="40.33" y="147.03" class="s secf num" text-anchor="end">2</text>
+<line x1="44" y1="115.59" x2="424" y2="115.59" class="grid thin"/>
+<text x="40.33" y="118.16" class="s secf num" text-anchor="end">4</text>
+<line x1="44" y1="86.72" x2="424" y2="86.72" class="grid thin"/>
+<text x="40.33" y="89.29" class="s secf num" text-anchor="end">6</text>
+<line x1="44" y1="57.86" x2="424" y2="57.86" class="grid thin"/>
+<text x="40.33" y="60.42" class="s secf num" text-anchor="end">8</text>
+<line x1="44" y1="28.99" x2="424" y2="28.99" class="grid thin"/>
+<text x="40.33" y="31.55" class="s secf num" text-anchor="end">10 W</text>
+<line x1="44" y1="173.33" x2="424" y2="173.33" class="zero thin"/>
+<line x1="44" y1="7.33" x2="44" y2="173.33" class="grid thin"/>
+<line x1="107.33" y1="7.33" x2="107.33" y2="173.33" class="grid thin"/>
+<line x1="170.67" y1="7.33" x2="170.67" y2="173.33" class="grid thin"/>
+<line x1="234" y1="7.33" x2="234" y2="173.33" class="grid thin"/>
+<line x1="297.33" y1="7.33" x2="297.33" y2="173.33" class="grid thin"/>
+<line x1="360.67" y1="7.33" x2="360.67" y2="173.33" class="grid thin"/>
+<line x1="424" y1="7.33" x2="424" y2="173.33" class="grid thin"/>
+<text x="44" y="182.5" class="s secf num" text-anchor="middle">1</text>
+<text x="107.33" y="182.5" class="s secf num" text-anchor="middle">2</text>
+<text x="170.67" y="182.5" class="s secf num" text-anchor="middle">4</text>
+<text x="234" y="182.5" class="s secf num" text-anchor="middle">8</text>
+<text x="297.33" y="182.5" class="s secf num" text-anchor="middle">16</text>
+<text x="360.67" y="182.5" class="s secf num" text-anchor="middle">32</text>
+<text x="424" y="182.5" class="s secf num" text-anchor="middle">64 cm²</text>
+<line x1="44" y1="173.33" x2="424" y2="173.33" class="zero thin"/>
+<line x1="44" y1="27.47" x2="424" y2="27.47" class="sec dash"/>
+<text x="46.44" y="24.17" class="s secf" text-anchor="start">one inverter position: 10.1 W</text>
+<line x1="44" y1="96.31" x2="424" y2="96.31" class="sec dash"/>
+<text x="46.44" y="93.01" class="s secf" text-anchor="start">ceiling with any area: 5.3 W</text>
+<polyline points="44,170.59 51.92,170.32 59.83,170.01 67.75,169.68 75.67,169.32 83.58,168.94 91.5,168.51 99.42,168.06 107.33,167.56 115.25,167.03 123.17,166.45 131.08,165.82 139,165.14 146.92,164.41 154.83,163.62 162.75,162.78 170.67,161.87 178.58,160.89 186.5,159.85 194.42,158.73 202.33,157.55 210.25,156.28 218.17,154.94 226.08,153.51 234,152.01 241.92,150.43 249.83,148.78 257.75,147.05 265.67,145.24 273.58,143.37 281.5,141.44 289.42,139.45 297.33,137.42 305.25,135.35 313.17,133.25 321.08,131.13 329,129.01 336.92,126.89 344.83,124.8 352.75,122.73 360.67,120.71 368.58,118.74 376.5,116.83 384.42,115 392.33,113.25 400.25,111.59 408.17,110.02 416.08,108.55 424,107.18" class="s1 thick"/>
+<circle cx="234" cy="164.66" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="239.5" y="166.86" class="s num" text-anchor="start">0.60 W</text>
+</g>
+<g transform="translate(0 228.24)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">allowable loss of the board</text>
+<circle cx="151.29" cy="20.75" r="2.44" class="s2f" style="stroke:none"/>
+<text x="158.26" y="23.1" class="s">buck switch</text>
+<text x="6" y="36.67" class="s secf">Below the curve the board alone keeps the junction within its design limit; above it a heat sink is</text>
+<text x="6" y="47.3" class="s secf">needed. Assumed values, not a measurement.</text>
+</g>
+</svg>

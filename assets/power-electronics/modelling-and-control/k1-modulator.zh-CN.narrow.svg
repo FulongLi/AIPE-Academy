@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 397.94" width="290" height="262.28" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">调制器把控制电压变成占空比：它的增益是锯齿波峰值的倒数</title>
+<desc id="figure-desc">三个开关周期内的两幅图。上图是每个周期从零升到峰值的锯齿波，以及位于峰值一半处的水平线，即控制电压。下图是上管的状态：从每个周期开始导通，到锯齿波超过控制电压时关断。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">调制器把控制电压变成占空比：它的增益是锯齿</text>
+<text x="6" y="51.28" class="t">波峰值的倒数</text>
+<text x="6" y="75.48" class="s secf">三个 10 μs 周期内的锯齿波与控制电压（V），以及上管</text>
+<text x="6" y="99.68" class="s secf">的状态</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="121.71" x2="420" y2="121.71" class="grid thin"/>
+<text x="48.9" y="127.55" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="82.58" x2="420" y2="82.58" class="grid thin"/>
+<text x="48.9" y="88.42" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="43.45" x2="420" y2="43.45" class="grid thin"/>
+<text x="48.9" y="49.29" class="s secf num" text-anchor="end">2 V</text>
+<line x1="58" y1="121.71" x2="420" y2="121.71" class="zero thin"/>
+<polygon points="58,121.71 58,82.58 118.33,82.58 118.33,121.71" class="t2" style="stroke:none"/>
+<polygon points="178.67,121.71 178.67,82.58 239,82.58 239,121.71" class="t2" style="stroke:none"/>
+<polygon points="299.33,121.71 299.33,82.58 359.67,82.58 359.67,121.71" class="t2" style="stroke:none"/>
+<polyline points="58,121.71 178.67,43.45 178.67,121.71 178.67,121.71 299.33,43.45 299.33,121.71 299.33,121.71 420,43.45 420,121.71" class="s1 thick"/>
+<line x1="58" y1="82.58" x2="420" y2="82.58" class="s2 thick"/>
+<text x="6" y="16.69" class="s" text-anchor="start">控制电压 1 V，锯齿波峰值 2 V：占空比 0.5</text>
+<polygon points="58,195.59 58,172.14 118.33,172.14 118.33,195.59" class="t2" style="stroke:none"/>
+<polygon points="178.67,195.59 178.67,172.14 239,172.14 239,195.59" class="t2" style="stroke:none"/>
+<polygon points="299.33,195.59 299.33,172.14 359.67,172.14 359.67,195.59" class="t2" style="stroke:none"/>
+<polyline points="58,172.14 118.33,172.14 118.33,195.59 178.67,195.59 178.67,172.14 239,172.14 239,195.59 299.33,195.59 299.33,172.14 359.67,172.14 359.67,195.59 420,195.59" class="s3 thick"/>
+<line x1="58" y1="199.1" x2="420" y2="199.1" class="zero thin"/>
+<text x="58" y="219.97" class="s secf num" text-anchor="middle">0</text>
+<text x="178.67" y="219.97" class="s secf num" text-anchor="middle">10</text>
+<text x="299.33" y="219.97" class="s secf num" text-anchor="middle">20</text>
+<text x="430.01" y="219.97" class="s secf num" text-anchor="end">30 μs</text>
+<text x="6" y="155.09" class="s" text-anchor="start">上管：锯齿波低于控制电压时导通</text>
+</g>
+<g transform="translate(0 349.61)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">锯齿波</text>
+<line x1="112.55" y1="27.2" x2="145.93" y2="27.2" class="s2 thick"/>
+<text x="155.03" y="32.54" class="s">控制电压</text>
+<line x1="235.79" y1="27.2" x2="269.17" y2="27.2" class="s3 thick"/>
+<text x="278.28" y="32.54" class="s">上管导通</text>
+</g>
+</svg>

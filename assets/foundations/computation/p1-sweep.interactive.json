@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "p1-sweep",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "frequency",
+    "kind": "range",
+    "label": {
+      "en": "Switching frequency",
+      "zh-CN": "开关频率"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "p1-sweep.f01",
+      "number": 25000.0,
+      "value": {
+        "en": "25 kHz",
+        "zh-CN": "25 kHz"
+      },
+      "alt": {
+        "en": "Switching frequency 25 kHz: the inductor current is a triangle wave around 2.5 A with a ripple of 1.60 A, 64 % of the average, and a peak of 3.30 A. The marked point of the lower plot stands at this frequency.",
+        "zh-CN": "开关频率 25 kHz：电感电流是围绕 2.5 A 的三角波，纹波 1.60 A，为平均值的 64 %，峰值 3.30 A。下图中标出的点位于这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple",
+            "zh-CN": "纹波"
+          },
+          "value": {
+            "en": "1.60 A",
+            "zh-CN": "1.60 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "3.30 A",
+            "zh-CN": "3.30 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple as a share of the average",
+            "zh-CN": "纹波占平均值的比例"
+          },
+          "value": {
+            "en": "64 %",
+            "zh-CN": "64 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-sweep.f02",
+      "number": 50000.0,
+      "value": {
+        "en": "50 kHz",
+        "zh-CN": "50 kHz"
+      },
+      "alt": {
+        "en": "Switching frequency 50 kHz: the inductor current is a triangle wave around 2.5 A with a ripple of 0.80 A, 32 % of the average, and a peak of 2.90 A. The marked point of the lower plot stands at this frequency.",
+        "zh-CN": "开关频率 50 kHz：电感电流是围绕 2.5 A 的三角波，纹波 0.80 A，为平均值的 32 %，峰值 2.90 A。下图中标出的点位于这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple",
+            "zh-CN": "纹波"
+          },
+          "value": {
+            "en": "0.80 A",
+            "zh-CN": "0.80 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "2.90 A",
+            "zh-CN": "2.90 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple as a share of the average",
+            "zh-CN": "纹波占平均值的比例"
+          },
+          "value": {
+            "en": "32 %",
+            "zh-CN": "32 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-sweep.f03",
+      "number": 75000.0,
+      "value": {
+        "en": "75 kHz",
+        "zh-CN": "75 kHz"
+      },
+      "alt": {
+        "en": "Switching frequency 75 kHz: the inductor current is a triangle wave around 2.5 A with a ripple of 0.53 A, 21 % of the average, and a peak of 2.77 A. The marked point of the lower plot stands at this frequency.",
+        "zh-CN": "开关频率 75 kHz：电感电流是围绕 2.5 A 的三角波，纹波 0.53 A，为平均值的 21 %，峰值 2.77 A。下图中标出的点位于这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple",
+            "zh-CN": "纹波"
+          },
+          "value": {
+            "en": "0.53 A",
+            "zh-CN": "0.53 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "2.77 A",
+            "zh-CN": "2.77 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple as a share of the average",
+            "zh-CN": "纹波占平均值的比例"
+          },
+          "value": {
+            "en": "21 %",
+            "zh-CN": "21 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-sweep",
+      "number": 100000.0,
+      "value": {
+        "en": "100 kHz",
+        "zh-CN": "100 kHz"
+      },
+      "alt": {
+        "en": "Switching frequency 100 kHz: the inductor current is a triangle wave around 2.5 A with a ripple of 0.40 A, 16 % of the average, and a peak of 2.70 A. The marked point of the lower plot stands at this frequency.",
+        "zh-CN": "开关频率 100 kHz：电感电流是围绕 2.5 A 的三角波，纹波 0.40 A，为平均值的 16 %，峰值 2.70 A。下图中标出的点位于这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple",
+            "zh-CN": "纹波"
+          },
+          "value": {
+            "en": "0.40 A",
+            "zh-CN": "0.40 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "2.70 A",
+            "zh-CN": "2.70 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple as a share of the average",
+            "zh-CN": "纹波占平均值的比例"
+          },
+          "value": {
+            "en": "16 %",
+            "zh-CN": "16 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-sweep.f05",
+      "number": 150000.0,
+      "value": {
+        "en": "150 kHz",
+        "zh-CN": "150 kHz"
+      },
+      "alt": {
+        "en": "Switching frequency 150 kHz: the inductor current is a triangle wave around 2.5 A with a ripple of 0.27 A, 11 % of the average, and a peak of 2.63 A. The marked point of the lower plot stands at this frequency.",
+        "zh-CN": "开关频率 150 kHz：电感电流是围绕 2.5 A 的三角波，纹波 0.27 A，为平均值的 11 %，峰值 2.63 A。下图中标出的点位于这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple",
+            "zh-CN": "纹波"
+          },
+          "value": {
+            "en": "0.27 A",
+            "zh-CN": "0.27 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "2.63 A",
+            "zh-CN": "2.63 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple as a share of the average",
+            "zh-CN": "纹波占平均值的比例"
+          },
+          "value": {
+            "en": "11 %",
+            "zh-CN": "11 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-sweep.f06",
+      "number": 200000.0,
+      "value": {
+        "en": "200 kHz",
+        "zh-CN": "200 kHz"
+      },
+      "alt": {
+        "en": "Switching frequency 200 kHz: the inductor current is a triangle wave around 2.5 A with a ripple of 0.20 A, 8 % of the average, and a peak of 2.60 A. The marked point of the lower plot stands at this frequency.",
+        "zh-CN": "开关频率 200 kHz：电感电流是围绕 2.5 A 的三角波，纹波 0.20 A，为平均值的 8 %，峰值 2.60 A。下图中标出的点位于这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple",
+            "zh-CN": "纹波"
+          },
+          "value": {
+            "en": "0.20 A",
+            "zh-CN": "0.20 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "2.60 A",
+            "zh-CN": "2.60 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple as a share of the average",
+            "zh-CN": "纹波占平均值的比例"
+          },
+          "value": {
+            "en": "8 %",
+            "zh-CN": "8 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-sweep.f07",
+      "number": 300000.0,
+      "value": {
+        "en": "300 kHz",
+        "zh-CN": "300 kHz"
+      },
+      "alt": {
+        "en": "Switching frequency 300 kHz: the inductor current is a triangle wave around 2.5 A with a ripple of 0.13 A, 5 % of the average, and a peak of 2.57 A. The marked point of the lower plot stands at this frequency.",
+        "zh-CN": "开关频率 300 kHz：电感电流是围绕 2.5 A 的三角波，纹波 0.13 A，为平均值的 5 %，峰值 2.57 A。下图中标出的点位于这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple",
+            "zh-CN": "纹波"
+          },
+          "value": {
+            "en": "0.13 A",
+            "zh-CN": "0.13 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "2.57 A",
+            "zh-CN": "2.57 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple as a share of the average",
+            "zh-CN": "纹波占平均值的比例"
+          },
+          "value": {
+            "en": "5 %",
+            "zh-CN": "5 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p1-sweep.f08",
+      "number": 400000.0,
+      "value": {
+        "en": "400 kHz",
+        "zh-CN": "400 kHz"
+      },
+      "alt": {
+        "en": "Switching frequency 400 kHz: the inductor current is a triangle wave around 2.5 A with a ripple of 0.10 A, 4 % of the average, and a peak of 2.55 A. The marked point of the lower plot stands at this frequency.",
+        "zh-CN": "开关频率 400 kHz：电感电流是围绕 2.5 A 的三角波，纹波 0.10 A，为平均值的 4 %，峰值 2.55 A。下图中标出的点位于这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ripple",
+            "zh-CN": "纹波"
+          },
+          "value": {
+            "en": "0.10 A",
+            "zh-CN": "0.10 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "2.55 A",
+            "zh-CN": "2.55 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple as a share of the average",
+            "zh-CN": "纹波占平均值的比例"
+          },
+          "value": {
+            "en": "4 %",
+            "zh-CN": "4 %"
+          }
+        }
+      ]
+    }
+  ]
+}

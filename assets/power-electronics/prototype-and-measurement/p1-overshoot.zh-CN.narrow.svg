@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 459.22" width="290" height="302.67" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">过冲随被关断的电流而变：在 48 V 下通以额定电流就能看到它</title>
+<desc id="figure-desc">关断过冲随被关断电流上升的两条线。800 伏时，过冲从四分之一额定电流下的约 6 伏增加到额定电流下的约 42 伏。48 伏时，四分之一电流下约 12 伏，额定电流下约 37 伏，接近 800 伏时的数值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">过冲随被关断的电流而变：在 48 V 下通以额定</text>
+<text x="6" y="51.28" class="t">电流就能看到它</text>
+<text x="6" y="75.48" class="s secf">模型结果：两种直流母线电压下，关断过冲（高出母线电</text>
+<text x="6" y="99.68" class="s secf">压的部分，V）与被关断电流（A）的关系</text>
+<g transform="translate(0 114.1)">
+<line x1="58" y1="172.69" x2="424" y2="172.69" class="grid thin"/>
+<text x="48.9" y="178.53" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="141.49" x2="424" y2="141.49" class="grid thin"/>
+<text x="48.9" y="147.33" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="110.29" x2="424" y2="110.29" class="grid thin"/>
+<text x="48.9" y="116.13" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="79.09" x2="424" y2="79.09" class="grid thin"/>
+<text x="48.9" y="84.93" class="s secf num" text-anchor="end">30</text>
+<line x1="58" y1="47.89" x2="424" y2="47.89" class="grid thin"/>
+<text x="48.9" y="53.73" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="16.69" x2="424" y2="16.69" class="grid thin"/>
+<text x="48.9" y="22.53" class="s secf num" text-anchor="end">50 V</text>
+<line x1="58" y1="172.69" x2="424" y2="172.69" class="zero thin"/>
+<line x1="58" y1="172.69" x2="424" y2="172.69" class="zero thin"/>
+<text x="58" y="193.55" class="s secf num" text-anchor="middle">0</text>
+<text x="119" y="193.55" class="s secf num" text-anchor="middle">5</text>
+<text x="180" y="193.55" class="s secf num" text-anchor="middle">10</text>
+<text x="241" y="193.55" class="s secf num" text-anchor="middle">15</text>
+<text x="302" y="193.55" class="s secf num" text-anchor="middle">20</text>
+<text x="363" y="193.55" class="s secf num" text-anchor="middle">25 A</text>
+<polyline points="127.18,154.57 196.35,108.85 265.53,72.5 334.7,43.05" class="s1 thick"/>
+<polyline points="127.18,134.3 196.35,102.41 265.53,78.32 334.7,57.05" class="s2 thick"/>
+<circle cx="127.18" cy="154.57" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="196.35" cy="108.85" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="265.53" cy="72.5" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="334.7" cy="43.05" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="127.18" cy="134.3" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="196.35" cy="102.41" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="265.53" cy="78.32" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="334.7" cy="57.05" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="115.04" y="162.92" class="s num" text-anchor="end">5.8 V</text>
+<text x="346.84" y="39.72" class="s num" text-anchor="start">41.6 V</text>
+<text x="115.04" y="130.97" class="s num" text-anchor="end">12.3 V</text>
+<text x="346.84" y="72.9" class="s num" text-anchor="start">37.1 V</text>
+</g>
+<g transform="translate(0 314.1)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">直流母线 800 V</text>
+<line x1="185.32" y1="47.23" x2="218.7" y2="47.23" class="s2 thick"/>
+<text x="227.8" y="52.57" class="s">直流母线 48 V</text>
+<text x="6" y="83.45" class="s secf">由器件课程的电路模型算出，假设回路电感为 20 nH。小</text>
+<text x="6" y="107.65" class="s secf">电流时，模型在 800 V 下给出的过冲较低。实际布局的</text>
+<text x="6" y="131.85" class="s secf">过冲要靠测量得到。</text>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 453.25" width="290" height="298.73" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">周期与周期之间的变化衰减干净了，仿真才算足够长</title>
+<desc id="figure-desc">对数坐标上一条下降的直线，从起始处约 1 V 降到 20 ms 时不足 1 nV：每过一毫秒，每周期的变化量都按同一比例减小，时间常数是滤波器的 0.90 ms。它在 12.5 ms 后穿过 1 μV 的容差虚线。一条竖线标出仿真时间的终点，这里是 1 ms，此时最后一个周期读数为 12.333 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">周期与周期之间的变化衰减干净了，仿真才算足</text>
+<text x="6" y="51.28" class="t">够长</text>
+<text x="6" y="75.48" class="s secf">输出电压周期平均值在滤波器半个振荡周期内的最大变化</text>
+<text x="6" y="99.68" class="s secf">量（对数坐标）随时间的变化；由实验脚本的求解器算出</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="194.95" x2="420" y2="194.95" class="grid thin"/>
+<text x="48.9" y="200.8" class="s secf num" text-anchor="end">1 nV</text>
+<line x1="58" y1="159.5" x2="420" y2="159.5" class="grid thin"/>
+<text x="48.9" y="165.34" class="s secf num" text-anchor="end">1 μV</text>
+<line x1="58" y1="124.05" x2="420" y2="124.05" class="grid thin"/>
+<text x="48.9" y="129.89" class="s secf num" text-anchor="end">1 mV</text>
+<line x1="58" y1="88.59" x2="420" y2="88.59" class="grid thin"/>
+<text x="48.9" y="94.43" class="s secf num" text-anchor="end">1 V</text>
+<line x1="58" y1="159.5" x2="420" y2="159.5" class="sec dash"/>
+<polyline points="75.65,94.12 82.71,96.33 89.77,98.54 96.82,100.74 103.88,102.94 110.94,105.15 118,107.36 125.06,109.56 132.12,111.76 139.18,113.97 146.24,116.17 153.3,118.37 160.36,120.58 167.41,122.78 174.47,124.99 181.53,127.19 188.59,129.4 195.65,131.6 202.71,133.81 209.77,136.01 216.83,138.21 223.89,140.42 230.95,142.63 238,144.83 245.06,147.03 252.12,149.24 259.18,151.45 266.24,153.65 273.3,155.85 280.36,158.06 287.42,160.26 294.48,162.47 301.54,164.67 308.59,166.87 315.65,169.08 322.71,171.29 329.77,173.49 336.83,175.69 343.89,177.9 350.95,180.1 358.01,182.31 365.07,184.51 372.13,186.72 379.18,188.92 386.24,191.12 393.3,193.33 400.36,195.54 407.42,197.74 414.48,199.94" class="sec thin"/>
+<polyline points="61.53,89.72 68.59,91.92 75.65,94.12" class="s1 thick"/>
+<polyline points="58,88.66 420,202.43" class="s2 dash"/>
+<line x1="76.1" y1="76.77" x2="76.1" y2="206.77" class="ink"/>
+<line x1="58" y1="206.77" x2="420" y2="206.77" class="zero thin"/>
+<text x="58" y="227.63" class="s secf num" text-anchor="middle">0</text>
+<text x="130.4" y="227.63" class="s secf num" text-anchor="middle">4</text>
+<text x="202.8" y="227.63" class="s secf num" text-anchor="middle">8</text>
+<text x="275.2" y="227.63" class="s secf num" text-anchor="middle">12</text>
+<text x="347.6" y="227.63" class="s secf num" text-anchor="middle">16</text>
+<text x="430.01" y="227.63" class="s secf num" text-anchor="end">20 ms</text>
+<text x="6" y="16.69" class="s" text-anchor="start">在 1 ms 停止：最后一个周期 12.333 V</text>
+<text x="6" y="40.89" class="s" text-anchor="start">相对前一周期的变化 +322.4 mV</text>
+<text x="6" y="65.09" class="s" text-anchor="start">与解析值相差 +382.7 mV</text>
+</g>
+<g transform="translate(0 353.19)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">每周期的最大变化量</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s2 dash thick"/>
+<text x="48.48" y="58.41" class="s">按滤波器的 0.90 ms 衰减</text>
+<line x1="263.43" y1="53.07" x2="296.81" y2="53.07" class="sec dash thick"/>
+<text x="305.91" y="58.41" class="s">容差 1 μV</text>
+<line x1="6" y1="78.94" x2="39.38" y2="78.94" class="ink thick"/>
+<text x="48.48" y="84.28" class="s">仿真时间的终点</text>
+</g>
+</svg>

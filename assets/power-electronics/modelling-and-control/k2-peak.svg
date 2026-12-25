@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 272.68" width="720" height="446.2" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The switch turns off when the sensed current reaches the control voltage</title>
+<desc id="figure-desc">Above, the sensed inductor current rises in each period from 0.46 V until it meets the constant control voltage of 0.54 V and then falls until the clock starts the next period. Below, the switch command: on from each clock instant until the current meets the control voltage.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The switch turns off when the sensed current reaches the control voltage</text>
+<text x="6" y="22.55" class="s secf">Sensed inductor current and control voltage in V, and the command of the upper switch, over three</text>
+<text x="6" y="33.18" class="s secf">periods (simulation, no compensating ramp)</text>
+<g transform="translate(0 34.63)">
+<line x1="46" y1="121.57" x2="418" y2="121.57" class="grid thin"/>
+<text x="42.33" y="124.14" class="s secf num" text-anchor="end">0.45 V</text>
+<line x1="46" y1="79.43" x2="418" y2="79.43" class="grid thin"/>
+<text x="42.33" y="82" class="s secf num" text-anchor="end">0.50 V</text>
+<line x1="46" y1="37.29" x2="418" y2="37.29" class="grid thin"/>
+<text x="42.33" y="39.85" class="s secf num" text-anchor="end">0.55 V</text>
+<line x1="46" y1="12" x2="46" y2="130" class="grid thin"/>
+<line x1="170" y1="12" x2="170" y2="130" class="grid thin"/>
+<line x1="294" y1="12" x2="294" y2="130" class="grid thin"/>
+<line x1="418" y1="12" x2="418" y2="130" class="grid thin"/>
+<line x1="46" y1="45.71" x2="418" y2="45.71" class="sec dash"/>
+<text x="48.44" y="42.41" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em"> control voltage</tspan></text>
+<polyline points="46,113.15 108,45.71 170,113.15 232,45.71 294,113.15 356,45.71 418,113.15" class="s1 thick"/>
+<circle cx="108" cy="45.71" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="232" cy="45.71" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="356" cy="45.71" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="46" y1="188.08" x2="418" y2="188.08" class="grid thin"/>
+<text x="42.33" y="190.64" class="s secf num" text-anchor="end">off</text>
+<line x1="46" y1="161.92" x2="418" y2="161.92" class="grid thin"/>
+<text x="42.33" y="164.49" class="s secf num" text-anchor="end">on</text>
+<line x1="46" y1="158" x2="46" y2="192" class="grid thin"/>
+<line x1="170" y1="158" x2="170" y2="192" class="grid thin"/>
+<line x1="294" y1="158" x2="294" y2="192" class="grid thin"/>
+<line x1="418" y1="158" x2="418" y2="192" class="grid thin"/>
+<polyline points="46,161.92 108,161.92 108,188.08 170,188.08 170,161.92 232,161.92 232,188.08 294,188.08 294,161.92 356,161.92 356,188.08 418,188.08" class="s2 thick"/>
+<text x="46" y="201.17" class="s secf num" text-anchor="middle">0</text>
+<text x="170" y="201.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">T</tspan></text>
+<text x="294" y="201.17" class="s secf num" text-anchor="middle">2<tspan font-style="italic">T</tspan></text>
+<text x="418" y="201.17" class="s secf num" text-anchor="middle">3<tspan font-style="italic">T</tspan></text>
+</g>
+<g transform="translate(0 242.24)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s1 thick"/>
+<text x="23.11" y="11.37" class="s"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan> <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em"> sensed inductor current</tspan></text>
+<line x1="156.2" y1="9.02" x2="169.65" y2="9.02" class="s2 thick"/>
+<text x="173.32" y="11.37" class="s">command of the upper switch</text>
+<text x="6" y="24.93" class="s secf">The clock starts a period at 0, T, 2T and 3T.</text>
+</g>
+</svg>

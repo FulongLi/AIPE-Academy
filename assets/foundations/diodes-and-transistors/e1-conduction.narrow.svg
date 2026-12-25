@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 507.34" width="290" height="334.39" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Averaged over the period the diode loses 0.94 W and the transistor 0.16 W</title>
+<desc id="figure-desc">Two plots over two switching periods. Above, the current: 2.5 A in the transistor during the first part of each period and 2.5 A in the diode during the rest. Below, the power lost: 0.31 W in the transistor while it conducts and 1.88 W in the diode while it conducts, with dashed lines at the averages over the period, 0.16 W and 0.94 W.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Averaged over the period the diode</text>
+<text x="6" y="51.28" class="t">loses 0.94 W and the transistor 0.16 W</text>
+<text x="6" y="75.48" class="s secf">Current in each device and the power lost in</text>
+<text x="6" y="99.68" class="s secf">it over two switching periods, at a duty</text>
+<text x="6" y="123.88" class="s secf">cycle of 0.5</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="78.5" x2="420" y2="78.5" class="grid thin"/>
+<text x="48.9" y="84.34" class="s secf num" text-anchor="end">1.25</text>
+<line x1="58" y1="44.63" x2="420" y2="44.63" class="grid thin"/>
+<text x="48.9" y="50.47" class="s secf num" text-anchor="end">2.5</text>
+<line x1="58" y1="112.37" x2="420" y2="112.37" class="zero thin"/>
+<polygon points="58,112.37 58,44.63 148.5,44.63 148.5,112.37" class="t1" style="stroke:none"/>
+<polygon points="148.5,112.37 148.5,44.63 239,44.63 239,112.37" class="t2" style="stroke:none"/>
+<polygon points="239,112.37 239,44.63 329.5,44.63 329.5,112.37" class="t1" style="stroke:none"/>
+<polygon points="329.5,112.37 329.5,44.63 420,44.63 420,112.37" class="t2" style="stroke:none"/>
+<polyline points="58,112.37 148.5,112.37 148.5,44.63 239,44.63 239,112.37 329.5,112.37 329.5,44.63 420,44.63" class="s2 thick"/>
+<polyline points="58,44.63 148.5,44.63 148.5,112.37 239,112.37 239,44.63 329.5,44.63 329.5,112.37 420,112.37" class="s1 thick"/>
+<line x1="58" y1="112.37" x2="420" y2="112.37" class="zero thin"/>
+<line x1="58" y1="208.13" x2="420" y2="208.13" class="grid thin"/>
+<text x="48.9" y="213.97" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="164.49" x2="420" y2="164.49" class="grid thin"/>
+<text x="48.9" y="170.33" class="s secf num" text-anchor="end">2 W</text>
+<line x1="58" y1="251.77" x2="420" y2="251.77" class="zero thin"/>
+<polyline points="58,251.77 148.5,251.77 148.5,169.95 239,169.95 239,251.77 329.5,251.77 329.5,169.95 420,169.95" class="s2 thick"/>
+<polyline points="58,238.13 148.5,238.13 148.5,251.77 239,251.77 239,238.13 329.5,238.13 329.5,251.77 420,251.77" class="s1 thick"/>
+<line x1="58" y1="210.86" x2="420" y2="210.86" class="s2 dash"/>
+<line x1="58" y1="244.95" x2="420" y2="244.95" class="s1 dash"/>
+<line x1="58" y1="251.77" x2="420" y2="251.77" class="zero thin"/>
+<text x="58" y="272.63" class="s secf num" text-anchor="middle">0</text>
+<text x="239" y="272.63" class="s secf num" text-anchor="middle">T</text>
+<text x="420" y="272.63" class="s secf num" text-anchor="middle">2T</text>
+<text x="6" y="16.69" class="s" text-anchor="start">current: 2.5 A, in one device at a time</text>
+<text x="6" y="144.08" class="s" text-anchor="start">power lost: 0.31 W and 1.88 W while conducting</text>
+</g>
+<g transform="translate(0 426.48)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">transistor</text>
+<line x1="155.94" y1="33.88" x2="189.32" y2="33.88" class="s2 thick"/>
+<text x="198.43" y="39.22" class="s">diode</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="sec dash thick"/>
+<text x="48.48" y="65.09" class="s">dashed: average over the period</text>
+</g>
+</svg>

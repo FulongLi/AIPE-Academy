@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 377.72" width="290" height="248.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">仿真结果比理想输出低，差值就是闭合开关上的压降，与平衡关系的预测一致</title>
+<desc id="figure-desc">一条直线，从电阻为零时的 12 V 降到 100 mΩ 时的 11.755 V，上面有 5 个仿真点。网表所用 20 mΩ 处的点作了标记：11.950 V，比理想开关的虚线低 49.8 mV。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">仿真结果比理想输出低，差值就是闭合开关上的</text>
+<text x="6" y="51.28" class="t">压降，与平衡关系的预测一致</text>
+<text x="6" y="75.48" class="s secf">稳态平均输出电压（V）随开关导通电阻（mΩ）的变化：</text>
+<text x="6" y="99.68" class="s secf">含电阻的平衡关系为直线，实验脚本求解器的结果为圆点</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="153.02" x2="420" y2="153.02" class="grid thin"/>
+<text x="48.9" y="158.86" class="s secf num" text-anchor="end">11.7</text>
+<line x1="58" y1="113.59" x2="420" y2="113.59" class="grid thin"/>
+<text x="48.9" y="119.43" class="s secf num" text-anchor="end">11.8</text>
+<line x1="58" y1="74.16" x2="420" y2="74.16" class="grid thin"/>
+<text x="48.9" y="80" class="s secf num" text-anchor="end">11.9</text>
+<line x1="58" y1="34.73" x2="420" y2="34.73" class="grid thin"/>
+<text x="48.9" y="40.58" class="s secf num" text-anchor="end">12 V</text>
+<line x1="58" y1="34.73" x2="420" y2="34.73" class="sec dash"/>
+<text x="413.93" y="53.09" class="s secf" text-anchor="end">理想开关</text>
+<polyline points="58,34.73 67.05,37.32 76.1,39.9 85.15,42.48 94.2,45.06 103.25,47.64 112.3,50.21 121.35,52.78 130.4,55.34 139.45,57.91 148.5,60.47 157.55,63.03 166.6,65.58 175.65,68.14 184.7,70.68 193.75,73.23 202.8,75.78 211.85,78.32 220.9,80.86 229.95,83.39 239,85.93 248.05,88.46 257.1,90.98 266.15,93.51 275.2,96.03 284.25,98.55 293.3,101.07 302.35,103.58 311.4,106.09 320.45,108.6 329.5,111.11 338.55,113.61 347.6,116.11 356.65,118.61 365.7,121.1 374.75,123.6 383.8,126.09 392.85,128.57 401.9,131.06 410.95,133.54 420,136.02" class="s1 thick"/>
+<circle cx="126.95" cy="54.37" r="16.69" class="accent" style="stroke:none"/>
+<circle cx="58" cy="34.73" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="92.48" cy="44.57" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="126.95" cy="54.37" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="230.38" cy="83.51" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="402.76" cy="131.29" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="70.14" y="113.59" class="s" text-anchor="start">20 mΩ 时：11.950 V，</text>
+<text x="70.14" y="137.79" class="s" text-anchor="start">比 12 V 低 49.8 mV</text>
+<line x1="58" y1="153.02" x2="420" y2="153.02" class="zero thin"/>
+<text x="58" y="173.88" class="s secf num" text-anchor="middle">0</text>
+<text x="92.48" y="173.88" class="s secf num" text-anchor="middle">10</text>
+<text x="126.95" y="173.88" class="s secf num" text-anchor="middle">20</text>
+<text x="230.38" y="173.88" class="s secf num" text-anchor="middle">50</text>
+<text x="402.76" y="173.88" class="s secf num" text-anchor="middle">100 mΩ</text>
+</g>
+<g transform="translate(0 303.53)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">含开关电阻的平衡关系</text>
+<circle cx="236.89" cy="27.2" r="6.07" class="s2f" style="stroke:none"/>
+<text x="253.5" y="32.54" class="s">仿真结果</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="sec dash thick"/>
+<text x="48.48" y="58.41" class="s">理想开关</text>
+</g>
+</svg>
