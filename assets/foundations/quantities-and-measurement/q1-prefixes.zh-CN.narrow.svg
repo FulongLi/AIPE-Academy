@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 470.27" width="290" height="309.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">词头就是 10 的幂；用错一个，结果差 1000 倍</title>
+<desc id="figure-desc">从 10 的负 12 次方到 10 的 6 次方的刻度，每隔三次幂有一个词头：皮、纳、微、毫、无词头、千、兆。下面是两个例子：把微法读成毫法，电容的能量向右移动三个数量级，从 7.2 毫焦变成 7.2 焦；把千赫读成兆赫，开关周期向左移动三个数量级，从 10 微秒变成 10 纳秒。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">词头就是 10 的幂；用错一个，结果差 1000 倍</text>
+<text x="6" y="49.84" class="s secf">从皮到兆的词头排在 10 的幂次刻度上，以及读错一个词</text>
+<text x="6" y="74.04" class="s secf">头的两个结果</text>
+<g transform="translate(0 89.06)">
+<line x1="14" y1="75.1" x2="14" y2="323.78" class="grid thin"/>
+<text x="14" y="21.7" class="t" text-anchor="middle">p</text>
+<text x="14" y="45.06" class="s secf" text-anchor="middle">皮</text>
+<text x="14" y="68.43" class="s secf" text-anchor="start">10⁻¹²</text>
+<line x1="82.67" y1="75.1" x2="82.67" y2="323.78" class="grid thin"/>
+<text x="82.67" y="21.7" class="t" text-anchor="middle">n</text>
+<text x="82.67" y="45.06" class="s secf" text-anchor="middle">纳</text>
+<text x="82.67" y="68.43" class="s secf" text-anchor="middle">10⁻⁹</text>
+<line x1="151.33" y1="75.1" x2="151.33" y2="323.78" class="grid thin"/>
+<text x="151.33" y="21.7" class="t" text-anchor="middle">μ</text>
+<text x="151.33" y="45.06" class="s secf" text-anchor="middle">微</text>
+<text x="151.33" y="68.43" class="s secf" text-anchor="middle">10⁻⁶</text>
+<line x1="220" y1="75.1" x2="220" y2="323.78" class="grid thin"/>
+<text x="220" y="21.7" class="t" text-anchor="middle">m</text>
+<text x="220" y="45.06" class="s secf" text-anchor="middle">毫</text>
+<text x="220" y="68.43" class="s secf" text-anchor="middle">10⁻³</text>
+<line x1="288.67" y1="75.1" x2="288.67" y2="323.78" class="grid thin"/>
+<text x="288.67" y="21.7" class="t" text-anchor="middle">−</text>
+<text x="288.67" y="45.06" class="s secf" text-anchor="middle">无</text>
+<text x="288.67" y="68.43" class="s secf" text-anchor="middle">1</text>
+<line x1="357.33" y1="75.1" x2="357.33" y2="323.78" class="grid thin"/>
+<text x="357.33" y="21.7" class="t" text-anchor="middle">k</text>
+<text x="357.33" y="45.06" class="s secf" text-anchor="middle">千</text>
+<text x="357.33" y="68.43" class="s secf" text-anchor="middle">10³</text>
+<line x1="426" y1="75.1" x2="426" y2="323.78" class="grid thin"/>
+<text x="426" y="21.7" class="t" text-anchor="middle">M</text>
+<text x="426" y="45.06" class="s secf" text-anchor="middle">兆</text>
+<text x="426" y="68.43" class="s secf" text-anchor="end">10⁶</text>
+<text x="6" y="103.48" class="s" text-anchor="start">把 μF 读成 mF：电容的能量，× 1000</text>
+<line x1="250.24" y1="125.17" x2="287.05" y2="125.17" class="sec"/>
+<polygon points="297.67,125.17 287.05,120.71 287.05,129.63" class="secf" style="stroke:none"/>
+<circle cx="239.62" cy="125.17" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="308.29" cy="125.17" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="239.62" y="151.88" class="s" text-anchor="middle">7.2 mJ</text>
+<text x="308.29" y="151.88" class="s" text-anchor="middle">7.2 J</text>
+<text x="6" y="223.64" class="s" text-anchor="start">把 kHz 读成 MHz：开关周期，× 1/1000</text>
+<line x1="163.6" y1="245.34" x2="126.8" y2="245.34" class="sec"/>
+<polygon points="116.18,245.34 126.8,249.8 126.8,240.88" class="secf" style="stroke:none"/>
+<circle cx="174.22" cy="245.34" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="105.56" cy="245.34" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="174.22" y="272.04" class="s" text-anchor="middle">10 μs</text>
+<text x="105.56" y="272.04" class="s" text-anchor="middle">10 ns</text>
+</g>
+<g transform="translate(0 421.94)">
+<circle cx="13.51" cy="27.2" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="32.54" class="s">本来要算的结果</text>
+<circle cx="168.46" cy="27.2" r="6.07" class="s2f" style="stroke:none"/>
+<text x="185.08" y="32.54" class="s">词头读错后的结果</text>
+</g>
+</svg>

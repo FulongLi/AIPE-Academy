@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 307.33" width="720" height="502.91" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Three straight lines carry the whole curve: a flat gain, a corner at the resonance, a corner at the zero</title>
+<desc id="figure-desc">A magnitude plot against frequency on a logarithmic axis from 100 hertz to 100 kilohertz. The exact curve is flat at low frequency, rises to a peak at the resonance of inductor and capacitor, falls steeply and then, above the zero that the capacitor's series resistance makes, falls half as steeply. Three straight lines follow it: a flat one, a steep one and a less steep one. They meet at the two corner frequencies, which are marked.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Three straight lines carry the whole curve: a flat gain, a corner at the resonance,</text>
+<text x="6" y="23.83" class="t">a corner at the zero</text>
+<text x="6" y="34.47" class="s secf">Magnitude of the control-to-output transfer function in dB (0 dB = 1 V per unit of duty cycle); 24 V,</text>
+<text x="6" y="45.1" class="s secf">150 μH, 4.8 Ω, 0.05 Ω</text>
+<g transform="translate(0 51.7)">
+<text x="6" y="7.33" class="s" text-anchor="start">capacitance 220 μF: resonance 0.87 kHz</text>
+<text x="6" y="17.23" class="s" text-anchor="start">Q 4.32, zero at 14.5 kHz</text>
+<line x1="40" y1="202.91" x2="432" y2="202.91" class="grid thin"/>
+<text x="36.33" y="205.48" class="s secf num" text-anchor="end">−40</text>
+<line x1="40" y1="160.69" x2="432" y2="160.69" class="grid thin"/>
+<text x="36.33" y="163.26" class="s secf num" text-anchor="end">−20</text>
+<line x1="40" y1="118.47" x2="432" y2="118.47" class="grid thin"/>
+<text x="36.33" y="121.03" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="76.24" x2="432" y2="76.24" class="grid thin"/>
+<text x="36.33" y="78.81" class="s secf num" text-anchor="end">20</text>
+<line x1="40" y1="34.02" x2="432" y2="34.02" class="grid thin"/>
+<text x="36.33" y="36.59" class="s secf num" text-anchor="end">40</text>
+<line x1="40" y1="118.47" x2="432" y2="118.47" class="zero thin"/>
+<line x1="40" y1="23.47" x2="40" y2="213.47" class="grid thin"/>
+<line x1="170.67" y1="23.47" x2="170.67" y2="213.47" class="grid thin"/>
+<line x1="301.33" y1="23.47" x2="301.33" y2="213.47" class="grid thin"/>
+<line x1="432" y1="23.47" x2="432" y2="213.47" class="grid thin"/>
+<text x="40" y="222.63" class="s secf num" text-anchor="middle">100 Hz</text>
+<text x="170.67" y="222.63" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="301.33" y="222.63" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="436.4" y="222.63" class="s secf num" text-anchor="end">100 kHz</text>
+<polyline points="40,60.19 162.87,60.19 322.3,163.22 432,198.67" class="s2 thick"/>
+<polyline points="40,59.95 42.18,59.94 44.36,59.91 46.53,59.89 48.71,59.87 50.89,59.84 53.07,59.81 55.24,59.78 57.42,59.75 59.6,59.72 61.78,59.68 63.96,59.64 66.13,59.59 68.31,59.54 70.49,59.49 72.67,59.43 74.84,59.37 77.02,59.3 79.2,59.23 81.38,59.15 83.56,59.07 85.73,58.97 87.91,58.87 90.09,58.77 92.27,58.65 94.44,58.52 96.62,58.38 98.8,58.23 100.98,58.06 103.16,57.88 105.33,57.68 107.51,57.47 109.69,57.24 111.87,56.98 114.04,56.7 116.22,56.39 118.4,56.06 120.58,55.69 122.76,55.28 124.93,54.83 127.11,54.33 129.29,53.78 131.47,53.17 133.64,52.49 135.82,51.74 138,50.89 140.18,49.93 142.36,48.85 144.53,47.63 146.71,46.24 148.89,44.65 151.07,42.84 153.24,40.79 155.42,38.53 157.6,36.19 159.78,34.16 161.96,33.2 164.13,34.06 166.31,36.66 168.49,40.18 170.67,43.93 172.84,47.57 175.02,50.98 177.2,54.15 179.38,57.11 181.56,59.87 183.73,62.47 185.91,64.93 188.09,67.26 190.27,69.5 192.44,71.64 194.62,73.71 196.8,75.71 198.98,77.65 201.16,79.53 203.33,81.37 205.51,83.17 207.69,84.93 209.87,86.65 212.04,88.35 214.22,90.02 216.4,91.66 218.58,93.28 220.76,94.88 222.93,96.46 225.11,98.02 227.29,99.57 229.47,101.1 231.64,102.62 233.82,104.13 236,105.62 238.18,107.1 240.36,108.57 242.53,110.03 244.71,111.48 246.89,112.92 249.07,114.35 251.24,115.78 253.42,117.19 255.6,118.59 257.78,119.99 259.96,121.38 262.13,122.76 264.31,124.13 266.49,125.49 268.67,126.84 270.84,128.19 273.02,129.52 275.2,130.85 277.38,132.16 279.56,133.47 281.73,134.77 283.91,136.06 286.09,137.33 288.27,138.6 290.44,139.86 292.62,141.1 294.8,142.33 296.98,143.55 299.16,144.76 301.33,145.96 303.51,147.14 305.69,148.31 307.87,149.47 310.04,150.62 312.22,151.75 314.4,152.87 316.58,153.97 318.76,155.06 320.93,156.14 323.11,157.2 325.29,158.25 327.47,159.28 329.64,160.3 331.82,161.31 334,162.3 336.18,163.29 338.36,164.25 340.53,165.21 342.71,166.15 344.89,167.08 347.07,168 349.24,168.91 351.42,169.8 353.6,170.69 355.78,171.57 357.96,172.43 360.13,173.29 362.31,174.13 364.49,174.97 366.67,175.8 368.84,176.63 371.02,177.44 373.2,178.25 375.38,179.05 377.56,179.85 379.73,180.64 381.91,181.42 384.09,182.2 386.27,182.97 388.44,183.74 390.62,184.51 392.8,185.27 394.98,186.02 397.16,186.77 399.33,187.52 401.51,188.27 403.69,189.01 405.87,189.75 408.04,190.49 410.22,191.23 412.4,191.96 414.58,192.69 416.76,193.42 418.93,194.15 421.11,194.87 423.29,195.6 425.47,196.32 427.64,197.04 429.82,197.76 432,198.48" class="s1 thick"/>
+<line x1="162.87" y1="60.19" x2="162.87" y2="213.47" class="sec dot"/>
+<circle cx="162.87" cy="60.19" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="165.92" y="210.41" class="s" text-anchor="start"><tspan font-style="italic">f</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="322.3" y1="163.22" x2="322.3" y2="213.47" class="sec dot"/>
+<circle cx="322.3" cy="163.22" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="319.24" y="210.41" class="s" text-anchor="end"><tspan font-style="italic">f</tspan><tspan dy="0.28em" font-size="76%">z</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="42.44" y="68.62" class="s" text-anchor="start">27.6 dB</text>
+</g>
+<g transform="translate(0 278.37)">
+<line x1="6" y1="20.02" x2="19.44" y2="20.02" class="s1 thick"/>
+<text x="23.11" y="22.37" class="s">exact curve</text>
+<line x1="82.28" y1="20.02" x2="95.73" y2="20.02" class="s2 thick"/>
+<text x="99.4" y="22.37" class="s">straight lines: flat, −40 and −20 dB per decade</text>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290.28" width="720" height="475.01" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A sweep: the same function for a list of frequencies, and a picture of the result</title>
+<desc id="figure-desc">Two plots. Above, the inductor current at 100 kHz: a triangle wave around 2.5 A with a ripple of 0.40 A. Below, the ripple for eight switching frequencies from 25 to 400 kHz: it falls from 1.6 A to 0.1 A as the frequency rises, and the point of the frequency shown is marked.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A sweep: the same function for a list of frequencies, and a picture of the result</text>
+<text x="6" y="22.55" class="s secf">Above: inductor current in amperes over 40 μs at one switching frequency. Below: its ripple in amperes</text>
+<text x="6" y="33.18" class="s secf">against the frequency in kilohertz</text>
+<g transform="translate(0 39.78)">
+<text x="6" y="7.33" class="s" text-anchor="start">switching frequency 100 kHz, period 10 μs</text>
+<text x="6" y="17.97" class="s" text-anchor="start">ripple 0.40 A (16 % of 2.5 A), peak 2.70 A</text>
+<line x1="40" y1="100" x2="420" y2="100" class="grid thin"/>
+<text x="36.33" y="102.57" class="s secf num" text-anchor="end">2.0</text>
+<line x1="40" y1="52" x2="420" y2="52" class="grid thin"/>
+<text x="36.33" y="54.57" class="s secf num" text-anchor="end">3.0 A</text>
+<line x1="40" y1="76" x2="420" y2="76" class="sec dash"/>
+<polyline points="40,85.6 87.5,66.4 135,85.6 182.5,66.4 230,85.6 277.5,66.4 325,85.6 372.5,66.4 420,85.6" class="s1 thick"/>
+<line x1="40" y1="124" x2="420" y2="124" class="zero thin"/>
+<text x="40" y="133.17" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="133.17" class="s secf num" text-anchor="middle">10</text>
+<text x="230" y="133.17" class="s secf num" text-anchor="middle">20</text>
+<text x="325" y="133.17" class="s secf num" text-anchor="middle">30</text>
+<text x="420" y="133.17" class="s secf num" text-anchor="middle">40 μs</text>
+<line x1="40" y1="183.3" x2="420" y2="183.3" class="grid thin"/>
+<text x="36.33" y="185.87" class="s secf num" text-anchor="end">0.8</text>
+<line x1="40" y1="154.61" x2="420" y2="154.61" class="grid thin"/>
+<text x="36.33" y="157.18" class="s secf num" text-anchor="end">1.6 A</text>
+<line x1="40" y1="212" x2="420" y2="212" class="zero thin"/>
+<polyline points="62.41,154.61 84.81,183.3 107.22,192.87 129.62,197.65 174.43,202.43 219.25,204.83 308.87,207.22 398.49,208.41" class="s2"/>
+<circle cx="62.41" cy="154.61" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="84.81" cy="183.3" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="107.22" cy="192.87" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="129.62" cy="197.65" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="174.43" cy="202.43" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="219.25" cy="204.83" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="308.87" cy="207.22" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="398.49" cy="208.41" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="129.62" cy="197.65" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="40" y1="212" x2="420" y2="212" class="zero thin"/>
+<text x="40" y="221.17" class="s secf num" text-anchor="middle">0</text>
+<text x="129.62" y="221.17" class="s secf num" text-anchor="middle">100</text>
+<text x="219.25" y="221.17" class="s secf num" text-anchor="middle">200</text>
+<text x="308.87" y="221.17" class="s secf num" text-anchor="middle">300</text>
+<text x="398.49" y="221.17" class="s secf num" text-anchor="middle">400 kHz</text>
+</g>
+<g transform="translate(0 267.92)">
+<line x1="6" y1="13.42" x2="19.44" y2="13.42" class="s1 thick"/>
+<text x="23.11" y="15.77" class="s">inductor current</text>
+<line x1="102.82" y1="13.42" x2="116.26" y2="13.42" class="sec dash thick"/>
+<text x="119.93" y="15.77" class="s">its average, 2.5 A</text>
+<line x1="207.85" y1="13.42" x2="221.29" y2="13.42" class="s2 thick"/>
+<text x="224.96" y="15.77" class="s">ripple against frequency</text>
+</g>
+</svg>

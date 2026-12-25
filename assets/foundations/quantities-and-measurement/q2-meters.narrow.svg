@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 501.93" width="290" height="330.82" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A meter that rectifies and averages is right for a sine only</title>
+<desc id="figure-desc">Three small waveforms, each with two numbers. A sine of 230 V RMS: the meter shows the same. A square wave of 12.00 V RMS: the meter shows 13.33 V, too much. A triangle of 115.5 mA RMS: the meter shows 111.1 mA, too little.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A meter that rectifies and averages is</text>
+<text x="6" y="51.28" class="t">right for a sine only</text>
+<text x="6" y="75.48" class="s secf">One period of three alternating waveforms,</text>
+<text x="6" y="99.68" class="s secf">the true RMS value of each and what an</text>
+<text x="6" y="123.88" class="s secf">average-responding meter shows</text>
+<g transform="translate(0 138.9)">
+<line x1="10" y1="31" x2="210" y2="31" class="zero thin"/>
+<polyline points="10.05,30.97 12.05,29.66 14.05,28.36 16.05,27.08 18.05,25.8 20.05,24.55 22.05,23.32 24.05,22.13 26.05,20.97 28.05,19.84 30.05,18.77 32.05,17.74 34.05,16.76 36.05,15.84 38.05,14.98 40.05,14.18 42.05,13.45 44.05,12.78 46.05,12.19 48.05,11.68 50.05,11.24 52.05,10.88 54.05,10.59 56.05,10.39 58.05,10.27 60.05,10.23 62.05,10.27 64.05,10.4 66.05,10.6 68.05,10.89 70.05,11.26 72.05,11.7 74.05,12.22 76.05,12.82 78.05,13.48 80.05,14.22 82.05,15.02 84.05,15.88 86.05,16.81 88.05,17.79 90.05,18.82 92.05,19.9 94.05,21.02 96.05,22.19 98.05,23.38 100.05,24.61 102.05,25.87 104.05,27.14 106.05,28.43 108.05,29.73 110.05,31.03 112.05,32.34 114.05,33.64 116.05,34.92 118.05,36.2 120.05,37.45 122.05,38.68 124.05,39.87 126.05,41.03 128.05,42.16 130.05,43.23 132.05,44.26 134.05,45.24 136.05,46.16 138.05,47.02 140.05,47.82 142.05,48.55 144.05,49.22 146.05,49.81 148.05,50.32 150.05,50.76 152.05,51.12 154.05,51.41 156.05,51.61 158.05,51.73 160.05,51.77 162.05,51.73 164.05,51.6 166.05,51.4 168.05,51.11 170.05,50.74 172.05,50.3 174.05,49.78 176.05,49.18 178.05,48.52 180.05,47.78 182.05,46.98 184.05,46.12 186.05,45.19 188.05,44.21 190.05,43.18 192.05,42.1 194.05,40.98 196.05,39.81 198.05,38.62 200.05,37.39 202.05,36.13 204.05,34.86 206.05,33.57 208.05,32.27" class="s1 thick"/>
+<text x="224" y="30.7" class="" text-anchor="start">sine</text>
+<text x="224" y="54.07" class="s" text-anchor="start">true RMS 230 V</text>
+<text x="224" y="77.43" class="s" text-anchor="start">shown 230 V: 0.0 %</text>
+<line x1="10" y1="161.77" x2="210" y2="161.77" class="zero thin"/>
+<polyline points="10,141 109.05,141 109.05,182.54 210,182.54" class="s1 thick"/>
+<line x1="109.05" y1="141" x2="109.05" y2="182.54" class="s1 thick"/>
+<text x="224" y="161.48" class="" text-anchor="start">square wave</text>
+<text x="224" y="184.84" class="s" text-anchor="start">true RMS 12.00 V</text>
+<text x="224" y="208.21" class="s" text-anchor="start">shown 13.33 V: +11.1 %</text>
+<line x1="10" y1="292.54" x2="210" y2="292.54" class="zero thin"/>
+<polyline points="10.05,271.78 12.05,272.61 14.05,273.44 16.05,274.27 18.05,275.1 20.05,275.93 22.05,276.77 24.05,277.6 26.05,278.43 28.05,279.26 30.05,280.09 32.05,280.92 34.05,281.75 36.05,282.59 38.05,283.42 40.05,284.25 42.05,285.08 44.05,285.91 46.05,286.74 48.05,287.58 50.05,288.41 52.05,289.24 54.05,290.07 56.05,290.9 58.05,291.73 60.05,292.57 62.05,293.4 64.05,294.23 66.05,295.06 68.05,295.89 70.05,296.72 72.05,297.56 74.05,298.39 76.05,299.22 78.05,300.05 80.05,300.88 82.05,301.71 84.05,302.54 86.05,303.38 88.05,304.21 90.05,305.04 92.05,305.87 94.05,306.7 96.05,307.53 98.05,308.37 100.05,309.2 102.05,310.03 104.05,310.86 106.05,311.69 108.05,312.52 110.05,313.31 112.05,312.48 114.05,311.65 116.05,310.82 118.05,309.99 120.05,309.16 122.05,308.32 124.05,307.49 126.05,306.66 128.05,305.83 130.05,305 132.05,304.17 134.05,303.33 136.05,302.5 138.05,301.67 140.05,300.84 142.05,300.01 144.05,299.18 146.05,298.35 148.05,297.51 150.05,296.68 152.05,295.85 154.05,295.02 156.05,294.19 158.05,293.36 160.05,292.52 162.05,291.69 164.05,290.86 166.05,290.03 168.05,289.2 170.05,288.37 172.05,287.53 174.05,286.7 176.05,285.87 178.05,285.04 180.05,284.21 182.05,283.38 184.05,282.54 186.05,281.71 188.05,280.88 190.05,280.05 192.05,279.22 194.05,278.39 196.05,277.56 198.05,276.72 200.05,275.89 202.05,275.06 204.05,274.23 206.05,273.4 208.05,272.57" class="s1 thick"/>
+<text x="224" y="292.25" class="" text-anchor="start">triangle</text>
+<text x="224" y="315.61" class="s" text-anchor="start">true RMS 115.5 mA</text>
+<text x="224" y="338.98" class="s" text-anchor="start">shown 111.1 mA: −3.8 %</text>
+</g>
+<g transform="translate(0 492.83)">
+
+</g>
+</svg>

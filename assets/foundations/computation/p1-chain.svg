@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 272.13" width="720" height="445.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A calculation is a chain: givens, formulas, results, and checks that can stop it</title>
+<desc id="figure-desc">Four boxes one below the other, joined by arrows. Givens: 24 V, 12 V, 150 μH, 100 μF, 4.8 Ω, 100 kHz. Formulas: the duty cycle is the output voltage over the input voltage; the rise of the current is the voltage across the inductor times the duty cycle, over inductance times frequency; the voltage ripple is the rise over eight times frequency times capacitance. Results: duty cycle 0.5, current ripple 0.40 A, voltage ripple 5.0 mV. Checks: rise equals fall, the summed charge gives the same voltage ripple, power in equals power out.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A calculation is a chain: givens, formulas, results, and checks that can stop it</text>
+<text x="6" y="22.55" class="s secf">The ripple of the small converter, as the program of this lesson computes it; every value with its unit</text>
+<g transform="translate(0 27.59)">
+<rect x="4" y="4" width="432" height="32.18" rx="5" class="neutral f"/>
+<text x="16" y="18.14" class="s secf" text-anchor="start">Givens, each with its unit</text>
+<text x="16" y="30.06" class="" text-anchor="start">24 V,  12 V,  150 μH,  100 μF,  4.8 Ω,  100 kHz</text>
+<line x1="220" y1="38.18" x2="220" y2="40.9" class="sec"/>
+<polygon points="220,45.18 221.8,40.9 218.2,40.9" class="secf" style="stroke:none"/>
+<rect x="4" y="47.18" width="432" height="56.01" rx="5" class="neutral f"/>
+<text x="16" y="61.32" class="s secf" text-anchor="start">Formulas, in SI units throughout</text>
+<text x="16" y="73.23" class="" text-anchor="start">duty = v_out / v_in</text>
+<text x="16" y="85.15" class="" text-anchor="start">rise = (v_in − v_out) × duty / (inductance × frequency)</text>
+<text x="16" y="97.07" class="" text-anchor="start">voltage ripple = rise / (8 × frequency × capacitance)</text>
+<line x1="220" y1="105.18" x2="220" y2="107.91" class="sec"/>
+<polygon points="220,112.18 221.8,107.91 218.2,107.91" class="secf" style="stroke:none"/>
+<rect x="4" y="114.18" width="432" height="56.01" rx="5" class="accent f"/>
+<text x="16" y="128.32" class="s secf" text-anchor="start">Results, each with its unit</text>
+<text x="16" y="140.24" class="" text-anchor="start">duty cycle 0.5</text>
+<text x="16" y="152.16" class="" text-anchor="start">current ripple 0.40 A</text>
+<text x="16" y="164.07" class="" text-anchor="start">voltage ripple 5.0 mV</text>
+<line x1="220" y1="172.19" x2="220" y2="174.91" class="sec"/>
+<polygon points="220,179.19 221.8,174.91 218.2,174.91" class="secf" style="stroke:none"/>
+<rect x="4" y="181.19" width="432" height="56.01" rx="5" class="neutral f"/>
+<text x="16" y="195.33" class="s secf" text-anchor="start">Checks: a second route to the same number</text>
+<text x="16" y="207.25" class="" text-anchor="start">rise 0.40 A = fall 0.40 A</text>
+<text x="16" y="219.17" class="" text-anchor="start">summed charge gives 5.0 mV</text>
+<text x="16" y="231.08" class="" text-anchor="start">power in 30 W = power out 30 W</text>
+</g>
+<g transform="translate(0 268.46)">
+
+</g>
+</svg>

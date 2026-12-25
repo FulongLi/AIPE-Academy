@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "figure": "e1-load-line",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "gate-voltage",
+    "kind": "range",
+    "label": {
+      "en": "Gate voltage",
+      "zh-CN": "栅极电压"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "e1-load-line.f01",
+      "number": 1.0,
+      "value": {
+        "en": "1.00 V",
+        "zh-CN": "1.00 V"
+      },
+      "alt": {
+        "en": "Gate voltage 1.00 V: the transistor characteristic meets the load line at 24.00 V and 0.00 A, and the transistor dissipates 0.0 W.",
+        "zh-CN": "栅极电压 1.00 V：晶体管特性与负载线相交于 24.00 V、0.00 A，晶体管耗散 0.0 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "0.00 A",
+            "zh-CN": "0.00 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "24.00 V",
+            "zh-CN": "24.00 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "0.0 W",
+            "zh-CN": "0.0 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-load-line.f02",
+      "number": 2.5,
+      "value": {
+        "en": "2.50 V",
+        "zh-CN": "2.50 V"
+      },
+      "alt": {
+        "en": "Gate voltage 2.50 V: the transistor characteristic meets the load line at 22.50 V and 0.31 A, and the transistor dissipates 7.0 W.",
+        "zh-CN": "栅极电压 2.50 V：晶体管特性与负载线相交于 22.50 V、0.31 A，晶体管耗散 7.0 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "0.31 A",
+            "zh-CN": "0.31 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "22.50 V",
+            "zh-CN": "22.50 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "7.0 W",
+            "zh-CN": "7.0 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-load-line.f03",
+      "number": 3.0,
+      "value": {
+        "en": "3.00 V",
+        "zh-CN": "3.00 V"
+      },
+      "alt": {
+        "en": "Gate voltage 3.00 V: the transistor characteristic meets the load line at 18.00 V and 1.25 A, and the transistor dissipates 22.5 W.",
+        "zh-CN": "栅极电压 3.00 V：晶体管特性与负载线相交于 18.00 V、1.25 A，晶体管耗散 22.5 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "1.25 A",
+            "zh-CN": "1.25 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "18.00 V",
+            "zh-CN": "18.00 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "22.5 W",
+            "zh-CN": "22.5 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-load-line",
+      "number": 3.414213562373095,
+      "value": {
+        "en": "3.41 V",
+        "zh-CN": "3.41 V"
+      },
+      "alt": {
+        "en": "Gate voltage 3.41 V: the transistor characteristic meets the load line at 12.00 V and 2.50 A, and the transistor dissipates 30.0 W.",
+        "zh-CN": "栅极电压 3.41 V：晶体管特性与负载线相交于 12.00 V、2.50 A，晶体管耗散 30.0 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "2.50 A",
+            "zh-CN": "2.50 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "12.00 V",
+            "zh-CN": "12.00 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "30.0 W",
+            "zh-CN": "30.0 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-load-line.f05",
+      "number": 3.75,
+      "value": {
+        "en": "3.75 V",
+        "zh-CN": "3.75 V"
+      },
+      "alt": {
+        "en": "Gate voltage 3.75 V: the transistor characteristic meets the load line at 5.63 V and 3.83 A, and the transistor dissipates 21.5 W.",
+        "zh-CN": "栅极电压 3.75 V：晶体管特性与负载线相交于 5.63 V、3.83 A，晶体管耗散 21.5 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "3.83 A",
+            "zh-CN": "3.83 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "5.63 V",
+            "zh-CN": "5.63 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "21.5 W",
+            "zh-CN": "21.5 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-load-line.f06",
+      "number": 4.0,
+      "value": {
+        "en": "4.00 V",
+        "zh-CN": "4.00 V"
+      },
+      "alt": {
+        "en": "Gate voltage 4.00 V: the transistor characteristic meets the load line at 1.50 V and 4.69 A, and the transistor dissipates 7.0 W.",
+        "zh-CN": "栅极电压 4.00 V：晶体管特性与负载线相交于 1.50 V、4.69 A，晶体管耗散 7.0 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "4.69 A",
+            "zh-CN": "4.69 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "1.50 V",
+            "zh-CN": "1.50 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "7.0 W",
+            "zh-CN": "7.0 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-load-line.f07",
+      "number": 5.0,
+      "value": {
+        "en": "5.00 V",
+        "zh-CN": "5.00 V"
+      },
+      "alt": {
+        "en": "Gate voltage 5.00 V: the transistor characteristic meets the load line at 0.74 V and 4.85 A, and the transistor dissipates 3.6 W.",
+        "zh-CN": "栅极电压 5.00 V：晶体管特性与负载线相交于 0.74 V、4.85 A，晶体管耗散 3.6 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "4.85 A",
+            "zh-CN": "4.85 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "0.74 V",
+            "zh-CN": "0.74 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "3.6 W",
+            "zh-CN": "3.6 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-load-line.f08",
+      "number": 7.0,
+      "value": {
+        "en": "7.00 V",
+        "zh-CN": "7.00 V"
+      },
+      "alt": {
+        "en": "Gate voltage 7.00 V: the transistor characteristic meets the load line at 0.41 V and 4.91 A, and the transistor dissipates 2.0 W.",
+        "zh-CN": "栅极电压 7.00 V：晶体管特性与负载线相交于 0.41 V、4.91 A，晶体管耗散 2.0 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "4.91 A",
+            "zh-CN": "4.91 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "0.41 V",
+            "zh-CN": "0.41 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "2.0 W",
+            "zh-CN": "2.0 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-load-line.f09",
+      "number": 10.0,
+      "value": {
+        "en": "10.00 V",
+        "zh-CN": "10.00 V"
+      },
+      "alt": {
+        "en": "Gate voltage 10.00 V: the transistor characteristic meets the load line at 0.25 V and 4.95 A, and the transistor dissipates 1.2 W.",
+        "zh-CN": "栅极电压 10.00 V：晶体管特性与负载线相交于 0.25 V、4.95 A，晶体管耗散 1.2 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "4.95 A",
+            "zh-CN": "4.95 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage across the transistor",
+            "zh-CN": "晶体管两端的电压"
+          },
+          "value": {
+            "en": "0.25 V",
+            "zh-CN": "0.25 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Power in the transistor",
+            "zh-CN": "晶体管中的功率"
+          },
+          "value": {
+            "en": "1.2 W",
+            "zh-CN": "1.2 W"
+          }
+        }
+      ]
+    }
+  ]
+}

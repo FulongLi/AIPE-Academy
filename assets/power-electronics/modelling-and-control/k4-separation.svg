@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 244.3" width="720" height="399.76" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A faster voltage loop meets the lag of the current loop: less margin, more overshoot</title>
+<desc id="figure-desc">Drawn with the voltage loop crossing at 2 kHz, with the current loop at 10 kHz: the output voltage rises from 12 V towards the new reference of 12.1 V and overshoots it by 1.7 % of the step. The lines above the plot give the phase margin, 87.3°, the overshoot and the dip of the load step, 261 mV.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A faster voltage loop meets the lag of the current loop: less margin, more</text>
+<text x="6" y="23.83" class="t">overshoot</text>
+<text x="6" y="34.47" class="s secf">Output voltage in V after the reference steps from 12 V to 12.1 V at time zero (averaged model, the one</text>
+<text x="6" y="45.1" class="s secf">the margin belongs to); current loop at 10 kHz</text>
+<g transform="translate(0 51.7)">
+<text x="6" y="11.12" class="" text-anchor="start">Voltage loop crosses at: 2 kHz</text>
+<text x="6" y="22.24" class="" text-anchor="start">Phase margin: 87.3°</text>
+<text x="6" y="33.37" class="" text-anchor="start">Overshoot: 1.7 %</text>
+<text x="6" y="44.49" class="" text-anchor="start">Dip of the load step: 261 mV</text>
+<line x1="46" y1="159.27" x2="418" y2="159.27" class="grid thin"/>
+<text x="42.33" y="161.83" class="s secf num" text-anchor="end">12.00 V</text>
+<line x1="46" y1="121.77" x2="418" y2="121.77" class="grid thin"/>
+<text x="42.33" y="124.33" class="s secf num" text-anchor="end">12.05 V</text>
+<line x1="46" y1="84.27" x2="418" y2="84.27" class="grid thin"/>
+<text x="42.33" y="86.83" class="s secf num" text-anchor="end">12.10 V</text>
+<line x1="63.71" y1="54.27" x2="63.71" y2="174.27" class="grid thin"/>
+<line x1="152.29" y1="54.27" x2="152.29" y2="174.27" class="grid thin"/>
+<line x1="240.86" y1="54.27" x2="240.86" y2="174.27" class="grid thin"/>
+<line x1="329.43" y1="54.27" x2="329.43" y2="174.27" class="grid thin"/>
+<line x1="418" y1="54.27" x2="418" y2="174.27" class="grid thin"/>
+<text x="63.71" y="183.43" class="s secf num" text-anchor="middle">0</text>
+<text x="152.29" y="183.43" class="s secf num" text-anchor="middle">0.25</text>
+<text x="240.86" y="183.43" class="s secf num" text-anchor="middle">0.5</text>
+<text x="329.43" y="183.43" class="s secf num" text-anchor="middle">0.75</text>
+<text x="418" y="183.43" class="s secf num" text-anchor="middle">1 ms</text>
+<line x1="46" y1="84.27" x2="418" y2="84.27" class="sec dash"/>
+<text x="415.56" y="80.6" class="s secf" text-anchor="end">new reference</text>
+<polyline points="47.77,159.27 51.31,159.27 54.86,159.27 58.4,159.27 61.94,159.27 65.49,157.34 69.03,151.81 72.57,144.85 76.11,137.5 79.66,130.41 83.2,123.94 86.74,118.23 90.29,113.33 93.83,109.19 97.37,105.74 100.91,102.87 104.46,100.5 108,98.52 111.54,96.86 115.09,95.46 118.63,94.26 122.17,93.21 125.71,92.29 129.26,91.46 132.8,90.71 136.34,90.04 139.89,89.41 143.43,88.84 146.97,88.31 150.51,87.82 154.06,87.37 157.6,86.96 161.14,86.57 164.69,86.22 168.23,85.89 171.77,85.59 175.31,85.31 178.86,85.06 182.4,84.83 185.94,84.62 189.49,84.43 193.03,84.26 196.57,84.11 200.11,83.96 203.66,83.84 207.2,83.72 210.74,83.62 214.29,83.53 217.83,83.45 221.37,83.38 224.91,83.31 228.46,83.26 232,83.21 235.54,83.17 239.09,83.13 242.63,83.1 246.17,83.08 249.71,83.06 253.26,83.04 256.8,83.03 260.34,83.02 263.89,83.01 267.43,83.01 270.97,83.01 274.51,83.01 278.06,83.02 281.6,83.02 285.14,83.03 288.69,83.04 292.23,83.05 295.77,83.07 299.31,83.08 302.86,83.09 306.4,83.11 309.94,83.12 313.49,83.14 317.03,83.16 320.57,83.18 324.11,83.19 327.66,83.21 331.2,83.23 334.74,83.25 338.29,83.27 341.83,83.29 345.37,83.31 348.91,83.33 352.46,83.35 356,83.36 359.54,83.38 363.09,83.4 366.63,83.42 370.17,83.44 373.71,83.46 377.26,83.48 380.8,83.49 384.34,83.51 387.89,83.53 391.43,83.55 394.97,83.56 398.51,83.58 402.06,83.6 405.6,83.61 409.14,83.63 412.69,83.64 416.23,83.66" class="s1 thick"/>
+</g>
+<g transform="translate(0 240.63)">
+
+</g>
+</svg>

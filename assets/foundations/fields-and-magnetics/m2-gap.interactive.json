@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "m2-gap",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "gap-length",
+    "kind": "range",
+    "label": {
+      "en": "Length of the air gap",
+      "zh-CN": "气隙长度"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "m2-gap.f01",
+      "number": 0.05,
+      "value": {
+        "en": "0.05 mm",
+        "zh-CN": "0.05 mm"
+      },
+      "alt": {
+        "en": "With a gap of 0.05 millimetres the inductance is 628 microhenries and the flux density at 2.7 A is 1.13 tesla, above the assumed saturation of 0.35 tesla.",
+        "zh-CN": "气隙 0.05 mm 时，电感为 628 μH，2.7 A 时的磁通密度为 1.13 T，高于假设的饱和磁通密度 0.35 T。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感"
+          },
+          "value": {
+            "en": "628 μH",
+            "zh-CN": "628 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "峰值磁通密度"
+          },
+          "value": {
+            "en": "1.13 T",
+            "zh-CN": "1.13 T"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin to saturation",
+            "zh-CN": "距饱和的裕量"
+          },
+          "value": {
+            "en": "−0.78 T",
+            "zh-CN": "−0.78 T"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-gap.f02",
+      "number": 0.1,
+      "value": {
+        "en": "0.10 mm",
+        "zh-CN": "0.10 mm"
+      },
+      "alt": {
+        "en": "With a gap of 0.10 millimetres the inductance is 404 microhenries and the flux density at 2.7 A is 0.73 tesla, above the assumed saturation of 0.35 tesla.",
+        "zh-CN": "气隙 0.10 mm 时，电感为 404 μH，2.7 A 时的磁通密度为 0.73 T，高于假设的饱和磁通密度 0.35 T。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感"
+          },
+          "value": {
+            "en": "404 μH",
+            "zh-CN": "404 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "峰值磁通密度"
+          },
+          "value": {
+            "en": "0.73 T",
+            "zh-CN": "0.73 T"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin to saturation",
+            "zh-CN": "距饱和的裕量"
+          },
+          "value": {
+            "en": "−0.38 T",
+            "zh-CN": "−0.38 T"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-gap.f03",
+      "number": 0.2,
+      "value": {
+        "en": "0.20 mm",
+        "zh-CN": "0.20 mm"
+      },
+      "alt": {
+        "en": "With a gap of 0.20 millimetres the inductance is 236 microhenries and the flux density at 2.7 A is 0.42 tesla, above the assumed saturation of 0.35 tesla.",
+        "zh-CN": "气隙 0.20 mm 时，电感为 236 μH，2.7 A 时的磁通密度为 0.42 T，高于假设的饱和磁通密度 0.35 T。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感"
+          },
+          "value": {
+            "en": "236 μH",
+            "zh-CN": "236 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "峰值磁通密度"
+          },
+          "value": {
+            "en": "0.42 T",
+            "zh-CN": "0.42 T"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin to saturation",
+            "zh-CN": "距饱和的裕量"
+          },
+          "value": {
+            "en": "−0.07 T",
+            "zh-CN": "−0.07 T"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-gap",
+      "number": 0.337,
+      "value": {
+        "en": "0.34 mm",
+        "zh-CN": "0.34 mm"
+      },
+      "alt": {
+        "en": "With a gap of 0.34 millimetres the inductance is 150 microhenries and the flux density at 2.7 A is 0.27 tesla, below the assumed saturation of 0.35 tesla.",
+        "zh-CN": "气隙 0.34 mm 时，电感为 150 μH，2.7 A 时的磁通密度为 0.27 T，低于假设的饱和磁通密度 0.35 T。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感"
+          },
+          "value": {
+            "en": "150 μH",
+            "zh-CN": "150 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "峰值磁通密度"
+          },
+          "value": {
+            "en": "0.27 T",
+            "zh-CN": "0.27 T"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin to saturation",
+            "zh-CN": "距饱和的裕量"
+          },
+          "value": {
+            "en": "+0.08 T",
+            "zh-CN": "+0.08 T"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-gap.f05",
+      "number": 0.5,
+      "value": {
+        "en": "0.50 mm",
+        "zh-CN": "0.50 mm"
+      },
+      "alt": {
+        "en": "With a gap of 0.50 millimetres the inductance is 105 microhenries and the flux density at 2.7 A is 0.19 tesla, below the assumed saturation of 0.35 tesla.",
+        "zh-CN": "气隙 0.50 mm 时，电感为 105 μH，2.7 A 时的磁通密度为 0.19 T，低于假设的饱和磁通密度 0.35 T。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感"
+          },
+          "value": {
+            "en": "105 μH",
+            "zh-CN": "105 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "峰值磁通密度"
+          },
+          "value": {
+            "en": "0.19 T",
+            "zh-CN": "0.19 T"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin to saturation",
+            "zh-CN": "距饱和的裕量"
+          },
+          "value": {
+            "en": "+0.16 T",
+            "zh-CN": "+0.16 T"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-gap.f06",
+      "number": 0.7,
+      "value": {
+        "en": "0.70 mm",
+        "zh-CN": "0.70 mm"
+      },
+      "alt": {
+        "en": "With a gap of 0.70 millimetres the inductance is 76 microhenries and the flux density at 2.7 A is 0.14 tesla, below the assumed saturation of 0.35 tesla.",
+        "zh-CN": "气隙 0.70 mm 时，电感为 76 μH，2.7 A 时的磁通密度为 0.14 T，低于假设的饱和磁通密度 0.35 T。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感"
+          },
+          "value": {
+            "en": "76 μH",
+            "zh-CN": "76 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "峰值磁通密度"
+          },
+          "value": {
+            "en": "0.14 T",
+            "zh-CN": "0.14 T"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin to saturation",
+            "zh-CN": "距饱和的裕量"
+          },
+          "value": {
+            "en": "+0.21 T",
+            "zh-CN": "+0.21 T"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-gap.f07",
+      "number": 1.0,
+      "value": {
+        "en": "1.00 mm",
+        "zh-CN": "1.00 mm"
+      },
+      "alt": {
+        "en": "With a gap of 1.00 millimetres the inductance is 54 microhenries and the flux density at 2.7 A is 0.10 tesla, below the assumed saturation of 0.35 tesla.",
+        "zh-CN": "气隙 1.00 mm 时，电感为 54 μH，2.7 A 时的磁通密度为 0.10 T，低于假设的饱和磁通密度 0.35 T。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感"
+          },
+          "value": {
+            "en": "54 μH",
+            "zh-CN": "54 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "峰值磁通密度"
+          },
+          "value": {
+            "en": "0.10 T",
+            "zh-CN": "0.10 T"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin to saturation",
+            "zh-CN": "距饱和的裕量"
+          },
+          "value": {
+            "en": "+0.25 T",
+            "zh-CN": "+0.25 T"
+          }
+        }
+      ]
+    }
+  ]
+}
