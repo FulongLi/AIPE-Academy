@@ -4,7 +4,7 @@ from __future__ import annotations
 import functools
 
 import diode_recovery as diode_lab  # noqa: E402
-from figure_tools import sym, Figure, Plot, size, T, both, v, num, unit, MINUS, MU
+from figure_tools import sym, narrow, Figure, Plot, size, T, both, v, num, unit, MINUS, MU
 
 OUT = "assets/power-electronics/devices-inside"
 PREFIX = "d4-"
@@ -179,7 +179,7 @@ def fig_diode_forward() -> Figure:
     plot.grid([1.0, 2.0, 3.0, 4.0], ["1", "2", "3", unit("4", "V")])
     plot.xaxis()
     plot.fig.line(plot.px(load), plot.y, plot.px(load), plot.y + plot.h, "sec dot")
-    plot.label(load, 4.6, T(f"load current {load:.1f} A", f"负载电流 {load:.1f} A"), "start", dx=6, dy=12, cls="s secf")
+    plot.label(load, 4.6, f"{load:.1f} A" if narrow() else T(f"load current {load:.1f} A", f"负载电流 {load:.1f} A"), "start", dx=6, dy=12, cls="s secf")
     for key, cls, _ in kinds:
         plot.curve([(v(r["current"]), v(r[key])) for r in d["forward"]], cls + " thick")
         plot.marker(load, v(d["diodes"][key]["forward_drop"]), cls + "f")

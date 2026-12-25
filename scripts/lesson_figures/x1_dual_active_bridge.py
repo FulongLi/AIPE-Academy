@@ -73,8 +73,8 @@ def fig_waveforms(phase_shift: float = 22.5) -> Figure:
     shift = 1e6 * v(d["referred"]["phase_shift_as_time"])
     s = size("small")
     fig = Figure(s * 3.4 + 70.0 + 22.0 + 110.0,
-                 T("The second bridge switches later; in between, the inductor sees both voltages and its current rises fast",
-                   "第二个全桥晚一点动作；这段时间里电感承受两个电压之和，电流上升得快"),
+                 T("The second bridge switches later; in between, the inductor sees the sum of both voltages and its current changes fast",
+                   "第二个全桥晚一点动作；这段时间里电感承受两个电压之和，电流变化得快"),
                  T("Voltages of the two bridges, the second referred to the primary, and the inductor current over one period",
                    "一个周期内两个全桥的电压（第二个折算到原边）和电感电流"),
                  T("Two panels over one switching period. Above, two square waves of the same height; the second is shifted to the right "
@@ -95,8 +95,8 @@ def fig_waveforms(phase_shift: float = 22.5) -> Figure:
     low.xticks([0.0, 2.5, 5.0, 7.5, 10.0], ["0", "2.5", "5", "7.5", f"10 {MU}s"])
     fig.text(6.0, s * 1.0, T(f"{phase_shift:g}{DEGREE}: {kw(v(point['power']))}, {v(point['current_rms']):.1f} A RMS",
                              f"{phase_shift:g}{DEGREE}：{kw(v(point['power']))}，有效值 {v(point['current_rms']):.1f} A"), "s")
-    fig.text(6.0, s * 2.4, T(f"{abs(v(point['current_when_bridge_1_switches'])):.1f} A when bridge 1 switches",
-                             f"全桥 1 开关时电流为 {abs(v(point['current_when_bridge_1_switches'])):.1f} A"), "s secf")
+    fig.text(6.0, s * 2.4, T(f"{MINUS}{abs(v(point['current_when_bridge_1_switches'])):.1f} A when bridge 1 switches",
+                             f"全桥 1 开关时电流为 {MINUS}{abs(v(point['current_when_bridge_1_switches'])):.1f} A"), "s secf")
     fig.cursor = s * 1.6
     fig.legend([("line", "s1", T("bridge 1", "全桥 1")), ("line", "s2", T("bridge 2, referred", "全桥 2（折算）")), ("line", "s3", T("inductor current", "电感电流")),
                 ("dot", "s1f", T("bridge 1 switches", "全桥 1 开关")), ("dot", "s2f", T("bridge 2 switches", "全桥 2 开关"))])
@@ -110,12 +110,12 @@ def waveform_step(phase_shift: float) -> dict:
         "number": phase_shift,
         "value": both(lambda: f"{phase_shift:g}{DEGREE}"),
         "alt": both(lambda: T(f"Phase shift of {phase_shift:g} degrees: the converter carries {p} with an inductor current of {rms:.1f} A RMS, "
-                              f"and the current is {at:.1f} A when bridge 1 switches.",
-                              f"移相角 {phase_shift:g} 度：变换器传输 {p}，电感电流有效值 {rms:.1f} A，全桥 1 开关时电流为 {at:.1f} A。")),
+                              f"and the current is {MINUS}{at:.1f} A when bridge 1 switches.",
+                              f"移相角 {phase_shift:g} 度：变换器传输 {p}，电感电流有效值 {rms:.1f} A，全桥 1 开关时电流为 {MINUS}{at:.1f} A。")),
         "readouts": [
             {"label": both(lambda: T("Power", "功率")), "value": both(lambda: p)},
             {"label": both(lambda: T("Inductor current, RMS", "电感电流有效值")), "value": both(lambda: f"{rms:.1f} A")},
-            {"label": both(lambda: T("Current when bridge 1 switches", "全桥 1 开关时的电流")), "value": both(lambda: f"{at:.1f} A")},
+            {"label": both(lambda: T("Current when bridge 1 switches", "全桥 1 开关时的电流")), "value": both(lambda: f"{MINUS}{at:.1f} A")},
         ],
     }
 
@@ -172,7 +172,7 @@ def fig_current() -> Figure:
     for value, cls in ((low, "s4"), (high, "s3"), (v(d["inputs"]["v2"]), "s1 thick")):
         plot.curve(current_curve(value), cls)
     plot.marker(v(point["power"]) / 1e3, v(point["current_rms"]), "s2f")
-    plot.label(v(point["power"]) / 1e3, v(point["current_rms"]), f"{v(point['current_rms']):.1f} A", "end", dx=-8.0, dy=-8.0)
+    plot.label(v(point["power"]) / 1e3, v(point["current_rms"]), f"{v(point['current_rms']):.1f} A", "start", dx=8.0, dy=14.0)
     plot.xticks([0.0, 5.0, 10.0, 15.0], ["0", "5", "10", "15 kW"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", f"{v(d['inputs']['v2']):.0f} V"), ("line", "s4", f"{low:.0f} V"), ("line", "s3", f"{high:.0f} V"),
@@ -186,7 +186,7 @@ def fig_soft() -> Figure:
     fig = Figure(196, T("Away from the matched voltage, one bridge loses the right current direction at light load",
                         "电压偏离匹配值时，轻载下总有一个全桥的电流方向不对"),
                  T("Power below which the current has the wrong direction at one bridge when it switches, in kW, against the voltage at port 2",
-                   "一个全桥开关时电流方向不对的功率上限，单位 kW，随端口 2 电压的变化"),
+                   "低于此功率时，有一个全桥在开关时刻的电流方向不对；单位 kW，随端口 2 电压变化"),
                  T("Five bars against the voltage at port 2. " + " ".join(
                      f"At {v(r['v2']):.0f} V: {kw(v(r['power_below_which_one_bridge_loses_it']))}." for r in rows) +
                    " The bar at the matched voltage is zero.",
@@ -202,7 +202,7 @@ def fig_soft() -> Figure:
         fig.text(plot.px(k + 0.5), plot.py(value) - 5, f"{value:.1f}", "s num", "middle")
     plot.xticks([k + 0.5 for k in range(len(rows))], [f"{v(r['v2']):.0f}" if k < len(rows) - 1 else f"{v(r['v2']):.0f} V" for k, r in enumerate(rows)])
     fig.cursor = size("small") * 0.8
-    fig.legend([("box", "s2f", T("bridge 2 loses it", "全桥 2 方向不对")), ("box", "s1f", T("bridge 1 loses it", "全桥 1 方向不对"))])
+    fig.legend([("box", "s2f", T("wrong direction at bridge 2", "全桥 2 方向不对")), ("box", "s1f", T("wrong direction at bridge 1", "全桥 1 方向不对"))])
     return fig
 
 

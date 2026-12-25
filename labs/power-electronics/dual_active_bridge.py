@@ -16,7 +16,10 @@ Model (lossless, ideal switches, stiff DC ports, ideal transformer, no magnetisi
 
 The current is made of straight pieces, so its RMS value is exact. For zero-voltage switching the current must at
 least have the right direction when a bridge switches: i(0) < 0 and i(phi) > 0. That is necessary, not sufficient:
-the lab adds the energy the inductor must hold for bridge 1, taken from the lab of the soft-switching lesson.
+the lab adds the energy the inductor must hold for bridge 1. Both legs of bridge 1 switch, each moving twice the
+output charge Qoss of one switch, while the inductor works against the voltage of bridge 2: it must give up
+2 Qoss V2'. Qoss is that of the lab of the soft-switching lesson. Only power from port 1 to port 2 is modelled;
+a negative phase shift mirrors it.
 
 The default values are the 10 kW example of AIPE Electrical Design (800 V to 400 V, 100 kHz, 35 uH, 22.5 degrees).
 Where that tool is installed (requirements-labs.txt) the lab compares itself with its single-phase-shift model and
@@ -124,14 +127,19 @@ def analyse(v1: float = 800.0, v2: float = 400.0, turns_ratio: float = 2.0, freq
 
     # Energy condition of the soft-switching lesson for bridge 1, which is its 800 V leg with the same device.
     soft = soft_switching.analyse(inductance=inductance)
-    energy_current = soft["energy_condition"]["least_current"]["value"] if abs(v1 - soft["inputs"]["dc_link_voltage"]["value"]) < 1e-9 else None
+    # The charge is known at the link voltage of that lab only; for another v1 the energy condition is left out.
+    energy_current = None
+    if abs(v1 - soft["inputs"]["dc_link_voltage"]["value"]) < 1e-9:
+        energy = 2.0 * soft["charge"]["output_charge"]["value"] * v2r        # both legs, against the voltage of bridge 2
+        energy_current = math.sqrt(2.0 * energy / inductance)
     light = None
     if energy_current is not None and abs(v2r / v1 - 1.0) < 1e-12:
         # Matched voltages: the current at the switching instant is V1 phi / (2 pi f L).
         phi_light = energy_current * 2.0 * math.pi * frequency * inductance / v1
         light = {"least_current_at_the_switching_instant": q(energy_current, "A"), "phase_shift": q(math.degrees(phi_light), "deg"),
                  "power": q(power(v1, v2r, frequency, inductance, phi_light), "W"),
-                 "note": "Bridge 1 only, matched voltages; energy condition of the soft-switching lesson with its representative MOSFET."}
+                 "energy_the_inductor_must_give": q(energy, "J"),
+                 "note": "Bridge 1 only, matched voltages; output charge of the representative MOSFET of the soft-switching lesson."}
 
     rows = [describe(v1, v2r, frequency, inductance, math.radians(angle)) for angle in sorted(set(PHASE_SHIFTS) | {phase_shift})]
     for row in rows:

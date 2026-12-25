@@ -23,8 +23,8 @@
         "zh-CN": "5°"
       },
       "alt": {
-        "en": "Phase shift of 5 degrees: the converter carries 2.5 kW with an inductor current of 3.1 A RMS, and the current is 3.2 A when bridge 1 switches.",
-        "zh-CN": "移相角 5 度：变换器传输 2.5 kW，电感电流有效值 3.1 A，全桥 1 开关时电流为 3.2 A。"
+        "en": "Phase shift of 5 degrees: the converter carries 2.5 kW with an inductor current of 3.1 A RMS, and the current is −3.2 A when bridge 1 switches.",
+        "zh-CN": "移相角 5 度：变换器传输 2.5 kW，电感电流有效值 3.1 A，全桥 1 开关时电流为 −3.2 A。"
       },
       "readouts": [
         {
@@ -53,8 +53,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "3.2 A",
-            "zh-CN": "3.2 A"
+            "en": "−3.2 A",
+            "zh-CN": "−3.2 A"
           }
         }
       ]
@@ -67,8 +67,8 @@
         "zh-CN": "10°"
       },
       "alt": {
-        "en": "Phase shift of 10 degrees: the converter carries 4.8 kW with an inductor current of 6.2 A RMS, and the current is 6.3 A when bridge 1 switches.",
-        "zh-CN": "移相角 10 度：变换器传输 4.8 kW，电感电流有效值 6.2 A，全桥 1 开关时电流为 6.3 A。"
+        "en": "Phase shift of 10 degrees: the converter carries 4.8 kW with an inductor current of 6.2 A RMS, and the current is −6.3 A when bridge 1 switches.",
+        "zh-CN": "移相角 10 度：变换器传输 4.8 kW，电感电流有效值 6.2 A，全桥 1 开关时电流为 −6.3 A。"
       },
       "readouts": [
         {
@@ -97,8 +97,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "6.3 A",
-            "zh-CN": "6.3 A"
+            "en": "−6.3 A",
+            "zh-CN": "−6.3 A"
           }
         }
       ]
@@ -111,8 +111,8 @@
         "zh-CN": "15°"
       },
       "alt": {
-        "en": "Phase shift of 15 degrees: the converter carries 7.0 kW with an inductor current of 9.3 A RMS, and the current is 9.5 A when bridge 1 switches.",
-        "zh-CN": "移相角 15 度：变换器传输 7.0 kW，电感电流有效值 9.3 A，全桥 1 开关时电流为 9.5 A。"
+        "en": "Phase shift of 15 degrees: the converter carries 7.0 kW with an inductor current of 9.3 A RMS, and the current is −9.5 A when bridge 1 switches.",
+        "zh-CN": "移相角 15 度：变换器传输 7.0 kW，电感电流有效值 9.3 A，全桥 1 开关时电流为 −9.5 A。"
       },
       "readouts": [
         {
@@ -141,8 +141,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "9.5 A",
-            "zh-CN": "9.5 A"
+            "en": "−9.5 A",
+            "zh-CN": "−9.5 A"
           }
         }
       ]
@@ -155,8 +155,8 @@
         "zh-CN": "22.5°"
       },
       "alt": {
-        "en": "Phase shift of 22.5 degrees: the converter carries 10.0 kW with an inductor current of 13.7 A RMS, and the current is 14.3 A when bridge 1 switches.",
-        "zh-CN": "移相角 22.5 度：变换器传输 10.0 kW，电感电流有效值 13.7 A，全桥 1 开关时电流为 14.3 A。"
+        "en": "Phase shift of 22.5 degrees: the converter carries 10.0 kW with an inductor current of 13.7 A RMS, and the current is −14.3 A when bridge 1 switches.",
+        "zh-CN": "移相角 22.5 度：变换器传输 10.0 kW，电感电流有效值 13.7 A，全桥 1 开关时电流为 −14.3 A。"
       },
       "readouts": [
         {
@@ -185,8 +185,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "14.3 A",
-            "zh-CN": "14.3 A"
+            "en": "−14.3 A",
+            "zh-CN": "−14.3 A"
           }
         }
       ]
@@ -199,8 +199,8 @@
         "zh-CN": "30°"
       },
       "alt": {
-        "en": "Phase shift of 30 degrees: the converter carries 12.7 kW with an inductor current of 18.0 A RMS, and the current is 19.0 A when bridge 1 switches.",
-        "zh-CN": "移相角 30 度：变换器传输 12.7 kW，电感电流有效值 18.0 A，全桥 1 开关时电流为 19.0 A。"
+        "en": "Phase shift of 30 degrees: the converter carries 12.7 kW with an inductor current of 18.0 A RMS, and the current is −19.0 A when bridge 1 switches.",
+        "zh-CN": "移相角 30 度：变换器传输 12.7 kW，电感电流有效值 18.0 A，全桥 1 开关时电流为 −19.0 A。"
       },
       "readouts": [
         {
@@ -229,8 +229,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "19.0 A",
-            "zh-CN": "19.0 A"
+            "en": "−19.0 A",
+            "zh-CN": "−19.0 A"
           }
         }
       ]
@@ -243,8 +243,8 @@
         "zh-CN": "45°"
       },
       "alt": {
-        "en": "Phase shift of 45 degrees: the converter carries 17.1 kW with an inductor current of 26.1 A RMS, and the current is 28.6 A when bridge 1 switches.",
-        "zh-CN": "移相角 45 度：变换器传输 17.1 kW，电感电流有效值 26.1 A，全桥 1 开关时电流为 28.6 A。"
+        "en": "Phase shift of 45 degrees: the converter carries 17.1 kW with an inductor current of 26.1 A RMS, and the current is −28.6 A when bridge 1 switches.",
+        "zh-CN": "移相角 45 度：变换器传输 17.1 kW，电感电流有效值 26.1 A，全桥 1 开关时电流为 −28.6 A。"
       },
       "readouts": [
         {
@@ -273,8 +273,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "28.6 A",
-            "zh-CN": "28.6 A"
+            "en": "−28.6 A",
+            "zh-CN": "−28.6 A"
           }
         }
       ]
@@ -287,8 +287,8 @@
         "zh-CN": "60°"
       },
       "alt": {
-        "en": "Phase shift of 60 degrees: the converter carries 20.3 kW with an inductor current of 33.6 A RMS, and the current is 38.1 A when bridge 1 switches.",
-        "zh-CN": "移相角 60 度：变换器传输 20.3 kW，电感电流有效值 33.6 A，全桥 1 开关时电流为 38.1 A。"
+        "en": "Phase shift of 60 degrees: the converter carries 20.3 kW with an inductor current of 33.6 A RMS, and the current is −38.1 A when bridge 1 switches.",
+        "zh-CN": "移相角 60 度：变换器传输 20.3 kW，电感电流有效值 33.6 A，全桥 1 开关时电流为 −38.1 A。"
       },
       "readouts": [
         {
@@ -317,8 +317,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "38.1 A",
-            "zh-CN": "38.1 A"
+            "en": "−38.1 A",
+            "zh-CN": "−38.1 A"
           }
         }
       ]
@@ -331,8 +331,8 @@
         "zh-CN": "75°"
       },
       "alt": {
-        "en": "Phase shift of 75 degrees: the converter carries 22.2 kW with an inductor current of 40.5 A RMS, and the current is 47.6 A when bridge 1 switches.",
-        "zh-CN": "移相角 75 度：变换器传输 22.2 kW，电感电流有效值 40.5 A，全桥 1 开关时电流为 47.6 A。"
+        "en": "Phase shift of 75 degrees: the converter carries 22.2 kW with an inductor current of 40.5 A RMS, and the current is −47.6 A when bridge 1 switches.",
+        "zh-CN": "移相角 75 度：变换器传输 22.2 kW，电感电流有效值 40.5 A，全桥 1 开关时电流为 −47.6 A。"
       },
       "readouts": [
         {
@@ -361,8 +361,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "47.6 A",
-            "zh-CN": "47.6 A"
+            "en": "−47.6 A",
+            "zh-CN": "−47.6 A"
           }
         }
       ]
@@ -375,8 +375,8 @@
         "zh-CN": "90°"
       },
       "alt": {
-        "en": "Phase shift of 90 degrees: the converter carries 22.9 kW with an inductor current of 46.7 A RMS, and the current is 57.1 A when bridge 1 switches.",
-        "zh-CN": "移相角 90 度：变换器传输 22.9 kW，电感电流有效值 46.7 A，全桥 1 开关时电流为 57.1 A。"
+        "en": "Phase shift of 90 degrees: the converter carries 22.9 kW with an inductor current of 46.7 A RMS, and the current is −57.1 A when bridge 1 switches.",
+        "zh-CN": "移相角 90 度：变换器传输 22.9 kW，电感电流有效值 46.7 A，全桥 1 开关时电流为 −57.1 A。"
       },
       "readouts": [
         {
@@ -405,8 +405,8 @@
             "zh-CN": "全桥 1 开关时的电流"
           },
           "value": {
-            "en": "57.1 A",
-            "zh-CN": "57.1 A"
+            "en": "−57.1 A",
+            "zh-CN": "−57.1 A"
           }
         }
       ]

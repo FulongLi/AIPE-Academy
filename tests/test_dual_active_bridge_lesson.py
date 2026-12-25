@@ -91,11 +91,11 @@ class DualActiveBridge(LessonChecks, unittest.TestCase):
             self.assertEqual(row["bridge_that_loses_it"], wrong)
             self.assertNotEqual(below["direction_right_at_bridge_1"], below["direction_right_at_bridge_2"])
             self.assertTrue(above["direction_right_at_bridge_1"] and above["direction_right_at_bridge_2"])
-        # "Predict first": at 45 degrees the power is less than doubled and the current more than doubled... or not: assert what holds.
+        # "Predict first": at 45 degrees the power is less than doubled, the current at the switching instant exactly doubled.
         wide = lab.analyse(phase_shift=45.0)["operating_point"]
         self.assertLess(v(wide["power"]), 2.0 * v(d["operating_point"]["power"]))
         self.assertAlmostEqual(v(wide["current_when_bridge_1_switches"]), 2.0 * v(d["operating_point"]["current_when_bridge_1_switches"]))
-        # A mismatch costs current at the same power only on the side where port 2 is low.
+        # At the power of the design point a low voltage at port 2 costs current.
         rows = {v(r["v2"]): r for r in d["against_output_voltage"]}
         self.assertGreater(v(rows[320.0]["at_the_power_of_the_design_point"]["current_rms"]), v(d["operating_point"]["current_rms"]))
 
@@ -103,7 +103,11 @@ class DualActiveBridge(LessonChecks, unittest.TestCase):
         d = lab.analyse()
         light = d["soft_switching"]["energy_condition_at_light_load"]
         soft = soft_switching.analyse(inductance=35e-6)
-        self.assertEqual(v(light["least_current_at_the_switching_instant"]), v(soft["energy_condition"]["least_current"]))
+        # Both legs of bridge 1 move twice the output charge each, against the referred voltage of bridge 2.
+        energy = 2.0 * v(soft["charge"]["output_charge"]) * 800.0
+        self.assertAlmostEqual(v(light["energy_the_inductor_must_give"]), energy)
+        self.assertAlmostEqual(0.5 * 35e-6 * v(light["least_current_at_the_switching_instant"]) ** 2, energy)
+        self.assertGreater(v(light["least_current_at_the_switching_instant"]), v(soft["energy_condition"]["least_current"]))
         at = lab.analyse(phase_shift=v(light["phase_shift"]))["operating_point"]
         self.assertAlmostEqual(abs(v(at["current_when_bridge_1_switches"])), v(light["least_current_at_the_switching_instant"]), places=9)
         self.assertAlmostEqual(v(at["power"]), v(light["power"]), places=6)
@@ -136,7 +140,7 @@ class DualActiveBridge(LessonChecks, unittest.TestCase):
         rows = []
         for angle in lab.PHASE_SHIFTS:
             point = lab.analyse(phase_shift=angle)["operating_point"]
-            wanted = [f"{v(point['power']) / 1e3:.1f} kW", f"{v(point['current_rms']):.1f} A", f"{abs(v(point['current_when_bridge_1_switches'])):.1f} A"]
+            wanted = [f"{v(point['power']) / 1e3:.1f} kW", f"{v(point['current_rms']):.1f} A", f"\u2212{abs(v(point['current_when_bridge_1_switches'])):.1f} A"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
         self.frames_show("x1-waveforms", [f"{angle:g}\u00b0" for angle in lab.PHASE_SHIFTS], rows)
 

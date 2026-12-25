@@ -16,7 +16,7 @@ Two bridges, one on each side of a transformer, and an inductor between them: th
 
 *Figure 1. The dual active bridge: two full bridges, a transformer and the series inductance between them.*
 
-Each bridge puts a square wave on its side of the transformer: the full DC voltage, positive for half the period and negative for the other half. The transformer of [the lesson before](transformer-design-for-converters.md) brings the two voltages to the same scale and isolates the ports. With the turns ratio $$n$$, the second voltage seen from the primary is $$V_2' = n\,V_2$$.
+Each bridge puts a square wave on its side of the transformer: the full DC voltage, positive for half the period and negative for the other half. The transformer of [the lesson before](transformer-design-for-converters.md) brings the two voltages to the same scale and isolates the ports. With the turns ratio $$n$$ of primary to secondary turns, the second voltage seen from the primary is $$V_2' = n\,V_2$$.
 
 The inductor $$L$$ stands between the two square waves. It is the leakage inductance of the transformer, with an inductor added where that is too small.
 
@@ -26,9 +26,9 @@ The inductor $$L$$ stands between the two square waves. It is the leakage induct
 
 *Figure 2. Bridge voltages and inductor current over one switching period. On the AIPE website the phase shift can be changed.*
 
-The second bridge repeats what the first does, later by the phase shift $$\varphi$$, an angle of the switching period. While the two voltages have opposite signs, the inductor sees their sum and its current changes fast. While they have the same sign, it sees their difference, which is zero when $$V_2' = V_1$$.
+The second bridge repeats what the first does, later by the phase shift $$\varphi$$, measured as an angle of which a whole period has 360 degrees. While the two voltages have opposite signs, the inductor sees their sum and its current changes fast. While they have the same sign, it sees their difference, which is zero when $$V_2' = V_1$$.
 
-The current that results flows from the bridge that leads to the bridge that lags. Power follows it, and a negative phase shift reverses both.
+On average, power then flows from the bridge that leads to the bridge that lags. A negative phase shift reverses it.
 
 ## Power against phase shift
 
@@ -48,7 +48,7 @@ $$
 P_{max} = \frac{V_1\,V_2'}{8\,f_{sw}\,L}
 $$
 
-A smaller inductance carries more power at the same phase shift. A design therefore chooses $$L$$ so that the rated power lies well below the largest one, where a small phase shift is enough.
+A smaller inductance carries more power at the same phase shift. Beyond a quarter of the period the power falls again, so a design keeps its rated power on the rising part of the curve.
 
 ## Current that carries no power
 
@@ -56,7 +56,7 @@ A smaller inductance carries more power at the same phase shift. A design theref
 
 *Figure 4. RMS current of the inductor against the power, for three voltages at port 2.*
 
-When $$V_2'$$ differs from $$V_1$$, the inductor sees a voltage even while both bridges have the same sign. A current then flows at no power at all, back and forth between the ports. It heats the switches and the windings, so the turns ratio is chosen to match the two voltages where the converter works most of the time.
+When $$V_2'$$ differs from $$V_1$$, the inductor sees a voltage even while both bridge voltages have the same sign. A current then flows at no power at all, back and forth between the ports; the penalty is largest at light load. It heats the switches and the windings, so the turns ratio is chosen to match the two voltages where the converter works most of the time.
 
 ## Where soft switching is lost
 
@@ -64,13 +64,13 @@ When $$V_2'$$ differs from $$V_1$$, the inductor sees a voltage even while both 
 
 *Figure 5. Power below which the current has the wrong direction at one bridge when it switches.*
 
-A bridge switches at zero voltage if the inductor current first empties the output capacitance of the switch that turns on. For that the current must flow out of the bridge that leads and into the bridge that lags, at the instant each one switches. In the direction that counts these two currents are
+A switch turns on softly if the voltage across it is already zero: zero-voltage switching, which the next lesson treats. The inductor current must first empty the output capacitance of that switch. Counted from bridge 1 to bridge 2, it must still be negative when the voltage of bridge 1 steps positive, and already positive when that of bridge 2 does: the two dots in Figure 2. In the direction that counts these two currents are
 
 $$
 I_1 = \frac{\pi V_1 + (2\varphi-\pi)\,V_2'}{4\pi\,f_{sw}\,L}, \qquad I_2 = \frac{\pi V_2' + (2\varphi-\pi)\,V_1}{4\pi\,f_{sw}\,L}
 $$
 
-Both must be positive. With matched voltages they are, at any phase shift; with unequal voltages one of them changes sign at light load. The direction is only a necessary condition: the current must also hold the energy that [Soft switching: ZVS and ZCS](soft-switching-zvs-and-zcs.md) asks for.
+Both must be positive. With matched voltages they are, at any phase shift above zero; with unequal voltages one of them changes sign at light load. The direction is only a necessary condition: the inductor must also hold the energy that [Soft switching: ZVS and ZCS](soft-switching-zvs-and-zcs.md) asks for.
 
 ## Worked example
 
@@ -78,10 +78,10 @@ Port 1 at 800 V, port 2 at 400 V, a turns ratio of 2, a switching frequency of 1
 
 1. A phase shift of 22.5 degrees carries 10.0 kW. The largest power is 22.9 kW.
 2. The inductor current is 14.3 A when either bridge switches, and 13.7 A RMS.
-3. With 360 V at port 2, the second bridge needs a phase shift of at least 9 degrees for the right direction, which is 3.9 kW.
-4. Energy: with this inductance the first bridge needs 2.7 A at its switching instant, which the matched converter has above 2.1 kW.
+3. With 360 V at port 2, the second bridge needs a phase shift of more than 9 degrees for the right direction, which is 3.9 kW.
+4. Energy: both legs of the first bridge switch while the inductor works against the second bridge. It then needs 3.9 A at the switching instant, which the matched converter has above 3.0 kW.
 
-These are calculations on ideal elements, not a measurement. Step 4 uses the representative MOSFET of the soft-switching lesson, whose figures are assumed.
+These are calculations on ideal elements, not a measurement. Step 4 uses the output charge of the representative MOSFET of the next lesson, whose figures are assumed.
 
 ## Try it
 
@@ -115,9 +115,9 @@ Predict first: the phase shift is 45 degrees instead of 22.5 degrees. Does the p
 
 ## Where AIPE uses this
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/tree/v0.6.0) holds this model of the dual active bridge with a single phase shift. Release v0.6.0 was installed and run for this lesson: for the worked example it returns the power, the RMS current, the peak current and the largest power of the lab, to within rounding. The tool also simulates the circuit with ngspice and designs a control loop; those parts were read and not run.
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/tree/v0.6.0) holds this model of the dual active bridge with a single phase shift. Release v0.6.0 was installed and run for this lesson: for the worked example it returns the power, the RMS current, the peak current (here the current at the switching instants) and the largest power of the lab, to within rounding. The tool also simulates the circuit with ngspice and designs a control loop; those parts were read and not run.
 
-The tool reports the direction of the current at each bridge and states that this is a necessary condition only. It makes no charge or energy check; step 4 above comes from the lab of the soft-switching lesson. On the AIPE website, [The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control](https://aipel.co.uk/resources/blog/dab-converter-from-principles-to-control/) goes on from here.
+As read in its documentation, the tool reports the direction of the current at each bridge and calls it a necessary condition only. Step 4 above is not from the tool: it uses the lab of the next lesson. On the AIPE website, [The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control](https://aipel.co.uk/resources/blog/dab-converter-from-principles-to-control/) goes on from here.
 
 ## Sources
 
