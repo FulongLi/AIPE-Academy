@@ -84,7 +84,7 @@ Physics books write this law with a minus sign, which is the same statement with
 
 ![A dashed rectangular voltage of plus and minus 12 V of a winding of 20 turns, and the smaller rectangular voltage of plus and minus 6 V of a second winding of 10 turns](../../../assets/foundations/fields-and-magnetics/m1-turns.svg)
 
-*Figure 6. A second winding on the core of a winding of 20 turns that has ±12 V; on the website the number of its turns can be changed.*
+*Figure 6. A second winding on the core of a winding of 20 turns that has ±12 V; on the AIPE website the number of its turns can be changed.*
 
 Put a second winding on the same core. Ideally the same flux passes through every turn of both, so every turn gets the same voltage, here 0.6 V. The voltages of the two windings are therefore in the ratio of their turns, with a sign that depends on the sense in which each is wound:
 
