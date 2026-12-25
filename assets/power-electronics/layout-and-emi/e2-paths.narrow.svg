@@ -1,34 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 629.78" width="290" height="415.08" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 621.13" width="290" height="409.38" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Differential-mode current goes out on one supply line and back on the other; common-mode current goes out on both and back through the chassis</title>
-<desc id="figure-desc">The converter as a noise source on two supply lines, each with a measuring impedance to chassis, and the paths of the two noise currents. This file is a placeholder that lists what the final drawing holds.</desc>
+<desc id="figure-desc">A schematic. Two supply lines run from the supply on the left to the converter on the right. From each line a resistor of 50 Ω goes down to a chassis conductor, and a dashed stray capacitance joins the converter to the same chassis. Blue arrows show the differential-mode current: out of the converter on the upper line and back on the lower one. Orange arrows show the common-mode current: out on both lines and back along the chassis through the stray capacitance.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">Differential-mode current goes out on</text>
 <text x="6" y="51.28" class="t">one supply line and back on the other;</text>
 <text x="6" y="76.92" class="t">common-mode current goes out on both</text>
 <text x="6" y="102.57" class="t">and back through the chassis</text>
-<text x="6" y="126.77" class="s secf">Placeholder: schematic, to be drawn with the</text>
-<text x="6" y="150.97" class="s secf">drawing kit</text>
-<g transform="translate(0 165.99)">
-<rect x="8" y="6" width="424" height="439.59" rx="6" class="accent f"/>
-<text x="20" y="31.03" class="" text-anchor="start">The converter as a noise source on two</text>
-<text x="20" y="56.07" class="" text-anchor="start">supply lines, each with a measuring</text>
-<text x="20" y="81.1" class="" text-anchor="start">impedance to chassis, and the paths of the</text>
-<text x="20" y="106.14" class="" text-anchor="start">two noise currents.</text>
-<text x="28" y="131.17" class="s secf" text-anchor="start">• converter with its input capacitor</text>
-<text x="28" y="156.21" class="s secf" text-anchor="start">• two supply lines</text>
-<text x="28" y="181.24" class="s secf" text-anchor="start">• measuring impedance, 50 Ω from each line</text>
-<text x="37" y="206.28" class="s secf" text-anchor="start">to chassis</text>
-<text x="28" y="231.31" class="s secf" text-anchor="start">• chassis as the third conductor</text>
-<text x="28" y="256.34" class="s secf" text-anchor="start">• stray capacitance from switch node to</text>
-<text x="37" y="281.38" class="s secf" text-anchor="start">chassis</text>
-<text x="28" y="306.41" class="s secf" text-anchor="start">• differential-mode loop: out on one line,</text>
-<text x="37" y="331.45" class="s secf" text-anchor="start">back on the other</text>
-<text x="28" y="356.48" class="s secf" text-anchor="start">• common-mode loop: out on both lines,</text>
-<text x="37" y="381.52" class="s secf" text-anchor="start">back through chassis</text>
-<text x="28" y="406.55" class="s secf" text-anchor="start">• voltage read across each measuring</text>
-<text x="37" y="431.59" class="s secf" text-anchor="start">impedance</text>
+<text x="6" y="126.77" class="s secf">Circuit of the model: the converter, its two</text>
+<text x="6" y="150.97" class="s secf">supply lines, a measuring resistance from</text>
+<text x="6" y="175.17" class="s secf">each line to chassis and the stray</text>
+<text x="6" y="199.37" class="s secf">capacitance to chassis; values assumed</text>
+<g transform="translate(0 214.39)">
+<rect x="310.29" y="10.5" width="121.5" height="94.5" rx="6.07" class="neutral f"/>
+<text x="371.04" y="53.16" class="s" text-anchor="middle">converter</text>
+<text x="371.04" y="74.02" class="s secf" text-anchor="middle">(noise source)</text>
+<polyline points="16.26,37.5 310.29,37.5" class="ink"/>
+<polyline points="16.26,91.5 310.29,91.5" class="ink"/>
+<polyline points="67.29,37.5 67.29,105" class="ink"/>
+<polyline points="134.79,91.5 134.79,105" class="ink"/>
+<polyline points="67.29,159 67.29,172.5 371.04,172.5" class="ink"/>
+<polyline points="134.79,159 134.79,172.5" class="ink"/>
+<polyline points="371.04,105 371.04,118.5" class="sec dash"/>
+<path d="M 67.29 159 L 67.29 145.5" class="ink"/>
+<path d="M 67.29 118.5 L 67.29 105" class="ink"/>
+<path d="M 60.54 132 L 60.54 118.5 L 74.04 118.5 L 74.04 145.5 L 60.54 145.5 L 60.54 132" class="ink"/>
+<path d="M 134.79 159 L 134.79 145.5" class="ink"/>
+<path d="M 134.79 118.5 L 134.79 105" class="ink"/>
+<path d="M 128.04 132 L 128.04 118.5 L 141.54 118.5 L 141.54 145.5 L 128.04 145.5 L 128.04 132" class="ink"/>
+<path d="M 371.04 118.5 L 371.04 141.45" class="sec dash"/>
+<path d="M 371.04 149.55 L 371.04 172.5" class="sec dash"/>
+<path d="M 357.54 141.45 L 384.54 141.45" class="sec dash"/>
+<path d="M 357.54 149.55 L 384.54 149.55" class="sec dash"/>
+<path d="M 209.04 179.25 L 222.54 179.25" class="ink"/>
+<path d="M 218.49 186 L 222.54 179.25" class="ink"/>
+<path d="M 211.74 186 L 215.79 179.25" class="ink"/>
+<path d="M 204.99 186 L 209.04 179.25" class="ink"/>
+<path d="M 215.79 172.5 L 215.79 179.25" class="ink"/>
+<line x1="290.04" y1="30.75" x2="219.67" y2="30.75" class="s1 thick"/>
+<polygon points="209.04,30.75 219.67,35.21 219.67,26.29" class="s1f" style="stroke:none"/>
+<line x1="209.04" y1="84.75" x2="279.42" y2="84.75" class="s1 thick"/>
+<polygon points="290.04,84.75 279.42,80.29 279.42,89.21" class="s1f" style="stroke:none"/>
+<line x1="290.04" y1="44.25" x2="219.67" y2="44.25" class="s2 thick"/>
+<polygon points="209.04,44.25 219.67,48.71 219.67,39.79" class="s2f" style="stroke:none"/>
+<line x1="290.04" y1="98.25" x2="219.67" y2="98.25" class="s2 thick"/>
+<polygon points="209.04,98.25 219.67,102.71 219.67,93.79" class="s2f" style="stroke:none"/>
+<line x1="249.54" y1="165.75" x2="319.92" y2="165.75" class="s2 thick"/>
+<polygon points="330.54,165.75 319.92,161.29 319.92,170.21" class="s2f" style="stroke:none"/>
+<circle cx="67.29" cy="37.5" r="2.3" class="inkf" style="stroke:none"/>
+<circle cx="134.79" cy="91.5" r="2.3" class="inkf" style="stroke:none"/>
+<circle cx="134.79" cy="172.5" r="2.3" class="inkf" style="stroke:none"/>
+<circle cx="215.79" cy="172.5" r="2.3" class="inkf" style="stroke:none"/>
+<circle cx="13.29" cy="37.5" r="2.97" class="ink white"/>
+<circle cx="13.29" cy="91.5" r="2.97" class="ink white"/>
+<text x="40.29" y="21.18" class="" text-anchor="middle">supply</text>
+<text x="52.44" y="138.26" class="" text-anchor="end">50 Ω</text>
+<text x="149.64" y="138.26" class="" text-anchor="start">50 Ω</text>
+<text x="392.64" y="151.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="213.77" y="210.79" class="" text-anchor="middle">chassis</text>
+<text x="222.54" y="21.85" class="s secf" text-anchor="middle">differential mode</text>
+<text x="249.54" y="119.66" class="s secf" text-anchor="middle">common mode</text>
 </g>
-<g transform="translate(0 620.68)">
-
+<g transform="translate(0 440.12)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">differential-mode current: the two</text>
+<text x="48.48" y="61.75" class="s">resistors in series</text>
+<line x1="6" y1="82.28" x2="39.38" y2="82.28" class="s2 thick"/>
+<text x="48.48" y="87.62" class="s">common-mode current: the two resistors in</text>
+<text x="48.48" y="113.49" class="s">parallel</text>
+<line x1="6" y1="134.02" x2="39.38" y2="134.02" class="sec dash thick"/>
+<text x="48.48" y="139.36" class="s">stray capacitance from the switch node to</text>
+<text x="48.48" y="165.23" class="s">chassis</text>
 </g>
 </svg>

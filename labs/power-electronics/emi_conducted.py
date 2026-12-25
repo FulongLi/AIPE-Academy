@@ -126,8 +126,9 @@ ASSUMED = [
     "Limit: 52 dB(uV), flat, from 250 kHz to 20 MHz; margin kept below it: 6 dB. Taken from no standard.",
     "Differential-mode filter: a capacitor of 2.2 uF; inductances available: 1, 1.5, 2.2, 3.3, 4.7, 6.8, 10, 15, 22, 33, 47 uH.",
     "Common-mode filter: chokes available from 0.47 mH to 10 mH and capacitors to chassis from 0.22 nF to 4.7 nF, in the same steps.",
-    "Permitted current through the capacitors to chassis: 0.2 mA RMS when the supply lines stand at 230 V, 50 Hz against chassis, as in "
-    "equipment fed from an AC network. Taken from no standard; the 24 V design itself would rarely be limited by it.",
+    "Permitted current through the capacitors to chassis: 0.2 mA RMS when the supply lines stand at 230 V, 50 Hz against chassis: the 24 V "
+    "supply is taken to be a mains adapter, behind which the lines can stand at the mains voltage against chassis in the worst case. "
+    "The value of the current is taken from no standard.",
     "Parasitics: 10 pF across the differential-mode inductor and across the choke, with 10 kOhm and 30 kOhm across them for their loss at "
     "self-resonance; 5 nH in series with each filter capacitor, 0.01 Ohm in series with the differential-mode capacitor.",
 ]

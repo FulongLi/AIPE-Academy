@@ -1,14 +1,13 @@
 """Figures of the lesson "Grounding and shielding" (practice lesson E3), drawn from labs/power-electronics/
 emi_grounding.py. Every curve and bar is a calculation on lumped elements with assumed geometry: none is a
-measurement and none imitates an instrument. The key picture is a schematic and therefore a placeholder until the
-drawing kit is there."""
+measurement and none imitates an instrument. The key picture is a schematic drawn with the schematic kit."""
 from __future__ import annotations
 
 import functools
 import math
 
 import emi_grounding as lab
-from figure_tools import MU, OMEGA, Figure, Plot, T, both, log_ticks, narrow, placeholder, size, sym, unit, units, v
+from figure_tools import MU, OMEGA, Figure, Plot, Schematic, T, both, log_ticks, narrow, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/layout-and-emi"
 PREFIX = "e3-"
@@ -31,28 +30,53 @@ def nf(value: float) -> str:
     return f"{1e9 * value:g} nF"
 
 
-# ----------------------------------------------------------------------------- key picture (placeholder)
+# ----------------------------------------------------------------------------- key picture
 
 def fig_paths() -> Figure:
-    fig = placeholder(
-        "e3-paths", "schematic",
-        ("Current pushed through a stray capacitance returns to the leg: through a capacitor beside it, or out through earth and the supply",
-         "经寄生电容流出的电流总要回到桥臂：要么经它旁边的电容，要么绕道大地和电源"),
-        ("One half-bridge leg on its DC link with the stray capacitances of the switch node drawn dashed, the two ways the chassis "
-         "current returns, and the three reference symbols.",
-         "直流母线上的一个半桥桥臂，开关节点的寄生电容用虚线画出，并标出机壳电流返回的两条路径和三种参考点符号。"),
-        (("DC link and one half-bridge leg", "直流母线和一个半桥桥臂"),
-         ("switch node in the accent colour", "用强调色标出的开关节点"),
-         ("dashed capacitance: device tab to heat sink", "虚线电容：器件散热片到散热器"),
-         ("dashed capacitance: load cable to its screen", "虚线电容：负载电缆到屏蔽层"),
-         ("dashed capacitance across the gate-driver barrier", "虚线电容：跨过栅极驱动的隔离屏障"),
-         ("heat sink and screen joined to the chassis", "散热器和屏蔽层接到机壳"),
-         ("capacitor from the DC link to the chassis", "直流母线到机壳的电容"),
-         ("earth conductor and supply, drawn as a resistance", "保护接地导体和电源，画成一个电阻"),
-         ("local return and return through earth as two loops", "就近返回和经大地返回，画成两个回路"),
-         ("symbols: signal reference, chassis, protective earth", "符号：信号参考点、机壳、保护接地")))
-    # The kit sizes a placeholder for the wide edition; in the narrow one the list is taller than the declared height.
-    fig.height = max(fig.height, fig.bottom + units(6))
+    fig = Figure(330, T("Current pushed through a stray capacitance returns to the leg: through a capacitor beside it, or out through earth and the supply",
+                        "经寄生电容流出的电流总要回到桥臂：要么经它旁边的电容，要么绕道大地和电源"),
+                 T("One half-bridge leg, the stray capacitances of its switch node (dashed) and the two ways the chassis current returns; a circuit model, not to scale",
+                   "一个半桥桥臂、开关节点的寄生电容（虚线）以及机壳电流返回的两条路径；电路模型，不按比例"),
+                 T("A circuit. A half-bridge leg of two MOSFETs stands between the rails of the DC link, with the DC-link capacitor at its left. "
+                   "From the switch node two dashed capacitors lead away: one upwards across the barrier of the gate driver to the control side, which "
+                   "carries the signal-reference symbol, and one to the right to the chassis. From the chassis one capacitor, highlighted, leads "
+                   "straight back to the lower rail: the local return. The other way leads to the right past the protective-earth symbol, "
+                   "through a resistor that stands for the supply, and all the way round below the circuit back to the lower rail.",
+                   "一幅电路图。由两只 MOSFET 组成的半桥桥臂接在直流母线的两条母排之间，左边是直流母线电容。开关节点引出两只虚线电容："
+                   "一只向上跨过栅极驱动的隔离屏障到控制侧，控制侧画有信号参考点符号；另一只向右接到机壳。从机壳出发，一只突出显示的电容直接回到下母排："
+                   "这是就近返回的路径。另一条路向右经过保护接地符号，穿过代表电源的电阻，再从电路下方绕一大圈回到下母排。"))
+    sch = Schematic(fig, y=24)
+    top, low, node_y = 6, 16, 11
+    link = sch.part("capacitor", (2, node_y), label=sym("C", "dc"), side="left")
+    upper, lower, mid = sch.leg(8, top, "mosfet", gap=2)
+    sch.wire(link.pin("a"), (2, top), upper.pin("d"))
+    sch.wire(link.pin("b"), (2, low), lower.pin("s"))
+    sch.node(mid)
+    # the stray capacitances of the switch node
+    stray = sch.part("capacitor", (18, node_y), "left", label=sym("C", "s"), cls="sec dash")
+    sch.wire(mid, (13, node_y), stray.pin("a"), cls="sec dash")
+    barrier = sch.part("capacitor", (13, 7), label=sym("C", "iso"), cls="sec dash", side="right")
+    sch.wire((13, node_y), barrier.pin("b"), cls="sec dash")
+    sch.box(10, 0, 7, 3, [T("control side", "控制侧")])
+    sch.wire(barrier.pin("a"), (13, 3), cls="sec dash")
+    sch.wire((17, 1.5), (19, 1.5))
+    sch.part("ground_signal", (19, 1.5), label=T("signal ref.", "信号参考"), side="right")
+    # the chassis and the two ways back
+    sch.wire(stray.pin("b"), (22, node_y), cls="sec dash")
+    ret = sch.part("capacitor", (18, low), "left", label=sym("C", "ret"), accent=True, side="below")
+    sch.wire(lower.pin("s"), ret.pin("a"))
+    sch.wire(ret.pin("b"), (22, low), (22, node_y))
+    sch.wire((22, low), (22, 17.5))
+    sch.part("ground_chassis", (22, 17.5), label=T("chassis", "机壳"), side="right")
+    supply = sch.part("resistor", (29, 13.5), label=sym("R"), side="right")
+    sch.wire((22, node_y), (29, node_y), supply.pin("a"))
+    sch.part("ground_earth", (25.5, node_y), label="PE", side="below")
+    sch.wire(supply.pin("b"), (29, 20.5), (0, 20.5), (0, low), (2, low))
+    sch.arrow((21.5, 12), (21.5, 15), T("local", "就近"), cls="s1", side="left")
+    sch.arrow((23, 10.5), (28, 10.5), T("through earth", "经大地"), cls="s2", side="above")
+    sch.draw()
+    fig.note(T("PE: protective earth. R: the supply as the earth conductor sees it. The connection of the signal reference to the power circuit is not drawn.",
+               "PE：保护接地。R：从保护接地导体看到的电源。信号参考点与功率电路的连接没有画出。"))
     return fig
 
 

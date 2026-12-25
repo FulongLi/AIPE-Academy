@@ -1,14 +1,14 @@
 """Figures of the lesson "Switching loops and PCB layout" (practice lesson E1), drawn from labs/power-electronics/
 layout_commutation_loop.py. Every curve is a result of the circuit model of the device lessons and every bar a
 calculation on an assumed layout: none is a measurement and none imitates an instrument. The key picture is a
-schematic and therefore a placeholder until the drawing kit is there."""
+schematic drawn with the schematic kit."""
 from __future__ import annotations
 
 import functools
 
 import device_core as dev
 import layout_commutation_loop as lab
-from figure_tools import MU, OMEGA, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
+from figure_tools import MU, OMEGA, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/layout-and-emi"
 PREFIX = "e1-"
@@ -32,25 +32,36 @@ def mhz(quantity: dict) -> str:
     return f"{v(quantity) / 1e6:.0f} MHz"
 
 
-# ----------------------------------------------------------------------------- key picture (placeholder)
+# ----------------------------------------------------------------------------- key picture
 
 def fig_loop() -> Figure:
-    fig = placeholder(
-        "e1-loop", "schematic",
-        ("At every edge the load current changes over between the two devices: only the loop through the capacitor beside them sees it",
-         "每次开关，负载电流都在两只器件之间换流：只有经过器件旁电容的那个回路感受到它"),
-        ("One half-bridge leg with its DC-link capacitor, a decoupling capacitor close to the devices and the load inductor at "
-         "the switch node; the commutation loop is highlighted.",
-         "一个半桥桥臂，连同直流母线电容、紧靠器件的去耦电容和接在开关节点上的负载电感；换流回路被突出显示。"),
-        (("upper and lower MOSFET of one leg", "一个桥臂的上、下两只 MOSFET"),
-         ("switch node between them", "两者之间的开关节点"),
-         ("DC-link capacitor, far from the leg", "离桥臂较远的直流母线电容"),
-         ("decoupling capacitor beside the devices", "紧靠器件的去耦电容"),
-         ("commutation loop in the accent colour", "用强调色标出的换流回路"),
-         ("stray inductance marked in that loop", "回路中标出的寄生电感"),
-         ("load inductor path, drawn thin", "用细线画出的负载电感通路")))
-    # The kit sizes a placeholder for the wide edition; in the narrow one the list is taller than the declared height.
-    fig.height = max(fig.height, fig.bottom + units(6))
+    fig = Figure(250, T("At every edge the load current changes over between the two devices: only the loop through the capacitor beside them sees it",
+                        "每次开关，负载电流都在两只器件之间换流：只有经过器件旁电容的那个回路感受到它"),
+                 T("One leg with its capacitors and its load; the commutation loop is drawn thick, the stray inductance of the long path dashed",
+                   "一个桥臂及其电容和负载；换流回路用粗线画出，长路径的杂散电感用虚线画出"),
+                 T("A circuit. At the left a DC-link capacitor between two rails; the upper rail leads through a dashed inductor, the stray "
+                   "inductance of the long connection, to a decoupling capacitor and then to a half-bridge leg of two MOSFETs. A thick "
+                   "line runs from the decoupling capacitor along the upper rail to the leg and from the leg along the lower rail back "
+                   "to the capacitor: the commutation loop. From the node between the two devices the load inductor leads away.",
+                   "一幅电路图。左边是接在两条母线之间的直流母线电容；上母线经过一只用虚线画出的电感（长连线的杂散电感）通到去耦电容，"
+                   "再通到由两只 MOSFET 组成的半桥桥臂。粗线从去耦电容沿上母线到桥臂，再从桥臂沿下母线回到电容：这就是换流回路。"
+                   "负载电感从两只器件之间的节点引出。"))
+    sch = Schematic(fig, y=24)
+    link = sch.part("capacitor", (0, 5), label=sym("C", "dc"), side="left")
+    stray = sch.part("inductor", (5, 0), "left", label=sym("L", "dc"), cls="sec dash")
+    dec = sch.part("capacitor", (11, 5), label=sym("C", "dec"), side="left")
+    upper, lower, mid = sch.leg(18, 0, labels=(sym("Q", "1"), sym("Q", "2")))
+    load = sch.part("inductor", (23, 5), "left", label=sym("L"))
+    sch.wire(link.pin("a"), (0, 0), stray.pin("a"), cls="sec dash")
+    sch.wire(stray.pin("b"), (11, 0), cls="sec dash")
+    sch.wire(link.pin("b"), (0, 10), (11, 10), cls="sec dash")
+    sch.wire(dec.pin("a"), (11, 0), upper.pin("d"), cls="s2 thick")
+    sch.wire(lower.pin("s"), (11, 10), dec.pin("b"), cls="s2 thick")
+    sch.wire(sch.node(mid), load.pin("a"))
+    sch.wire(load.pin("b"), sch.terminal((27, 5), T("load", "负载")))
+    sch.draw()
+    fig.legend([("line", "s2", T("commutation loop: its current is switched at every edge", "换流回路：每次开关，其中的电流都被切换")),
+                ("dash", "sec", T("long path to the DC-link capacitor, with its stray inductance", "通往直流母线电容的长路径及其杂散电感"))])
     return fig
 
 

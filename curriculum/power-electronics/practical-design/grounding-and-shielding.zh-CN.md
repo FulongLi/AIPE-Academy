@@ -12,9 +12,9 @@
 
 ## 核心图
 
-![占位图，列出原理图将包含的内容：直流母线上的一个半桥桥臂，开关节点到散热器、电缆屏蔽层和控制侧的寄生电容，直流母线到机壳的电容，保护接地导体和电源，以及信号参考点、机壳和保护接地三种符号](../../../assets/power-electronics/layout-and-emi/e3-paths.zh-CN.svg)
+![一幅电路图：直流母线上的一个半桥桥臂。开关节点引出两只虚线电容：一只向上跨过栅极驱动的隔离屏障到带有信号参考点的控制侧，另一只接到机壳。从机壳出发，一只突出显示的电容直接回到下母排；另一条路经过保护接地符号，穿过代表电源的电阻，绕整个电路一圈回到下母排](../../../assets/power-electronics/layout-and-emi/e3-paths.zh-CN.svg)
 
-*图 1　一个桥臂、它的寄生电容，以及电容电流返回的两条路径（原理图画好之前的占位图）。*
+*图 1　一个桥臂、它的寄生电容（虚线），以及机壳电流返回的两条路径。*
 
 信号参考点是控制电路测量时所参照的导体；机壳是包围变换器的金属；保护接地出于安全把机壳接到建筑物的大地。
 
@@ -54,7 +54,7 @@ $$
 \tau = R\,(C_s + C_{ret})
 $$
 
-其中 $$R$$（单位 Ω）是电源对地的电阻，$$C_s$$ 是寄生电容，$$C_{ret}$$ 是返回电容。流出的电荷不变，只是更晚、更低；传导 EMI 一课的滤波器让它再慢下来。
+其中 $$R$$（单位 Ω）是电源对地的电阻，$$C_s$$ 是寄生电容，$$C_{ret}$$ 是返回电容。流出的电荷不变，只是更晚、更低；[传导 EMI 与滤波器设计](conducted-emi-and-filter-design.zh-CN.md)一课的滤波器让它再慢下来。
 
 这只电容不能随意加大：它也让工频电流流入保护接地导体，而安全标准限制这种漏电流。保护接地导体为安全而设，绝不能为了消除噪声而断开。
 
@@ -148,4 +148,4 @@ python labs/power-electronics/emi_grounding.py --shared-length 0.002 --star-leng
 - H. W. Ott, *Electromagnetic Compatibility Engineering*, Wiley, 2009：关于接地、屏蔽和电缆的各章。
 - C. R. Paul, *Introduction to Electromagnetic Compatibility*, 2nd edition, Wiley, 2006：关于串扰和屏蔽的各章。
 
-上一课：传导 EMI 与滤波器设计。下一课：电感设计步骤（计划中）。
+上一课：[传导 EMI 与滤波器设计](conducted-emi-and-filter-design.zh-CN.md)。下一课：电感设计步骤（计划中）。

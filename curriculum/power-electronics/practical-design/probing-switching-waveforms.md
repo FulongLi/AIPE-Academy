@@ -12,9 +12,9 @@ A probe is part of the circuit it touches and part of the picture it shows. This
 
 ## The key picture
 
-![A placeholder for a schematic: one half-bridge leg with a passive probe across the lower device, whose ground lead closes a loop, a differential probe across gate and source of the upper device, a current sensor, and the instrument with its protective earth](../../../assets/power-electronics/prototype-and-measurement/p2-arrangement.svg)
+![Schematic of one half-bridge leg with a passive probe across the lower device: the tip at the switch node, the input capacitance of the probe and the ground lead, drawn as an inductance, form a highlighted loop back to the source of the lower device; the capacitance feeds an instrument that is tied to protective earth](../../../assets/power-electronics/prototype-and-measurement/p2-arrangement.svg)
 
-*Figure 1. The measuring arrangement on one leg: a passive probe with its ground lead, a differential probe at the upper gate, the earth of the instrument. The schematic is still to be drawn; the figure lists what it will hold.*
+*Figure 1. A passive probe on the lower device of one leg: its input capacitance, the loop its ground lead closes, and the earth of the instrument; a schematic of the model.*
 
 No figure here is a measurement: each passes the turn-off computed in the lesson on [gate-drive requirements](gate-drive-requirements.md), taken as true, through a model of a measurement. Every probe figure is **assumed** and describes no product.
 
@@ -62,7 +62,7 @@ $$
 
 A real lead is no thin circle: trust it to a few tens of per cent.
 
-A loop of 15 cm has 118 nH and resonates with 10 pF at 146 MHz, close to the circuit's ringing, which the probe therefore enlarges. A spring tip of 7.0 nH resonates at 601 MHz.
+A loop of 15 cm has 118 nH and resonates with 10 pF at 146 MHz, close to the [circuit's ringing](switching-loops-and-pcb-layout.md), which the probe therefore enlarges. A spring tip of 7.0 nH resonates at 601 MHz.
 
 To tell the two apart, change the lead: ringing that moves with it is the probe's. The probe also loads the node: beside the 106 pF of the device, its 10 pF lowers the circuit's ringing to 104 MHz.
 

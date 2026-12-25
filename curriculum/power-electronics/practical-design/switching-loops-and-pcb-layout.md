@@ -12,9 +12,9 @@ A leg that is correct in the schematic can still overstress its devices on the b
 
 ## The key picture
 
-![A placeholder for a schematic: one half-bridge leg with a DC-link capacitor at a distance, a decoupling capacitor beside the two devices and the load inductor at the switch node; the loop through decoupling capacitor, upper device and lower device is highlighted](../../../assets/power-electronics/layout-and-emi/e1-loop.svg)
+![A circuit: a DC-link capacitor at the left, joined through the dashed stray inductance of a long connection to a decoupling capacitor and a half-bridge leg of two MOSFETs; a thick line marks the loop through decoupling capacitor, upper device and lower device, and the load inductor leaves from the node between the devices](../../../assets/power-electronics/layout-and-emi/e1-loop.svg)
 
-*Figure 1. The commutation loop of one leg: decoupling capacitor, upper device, lower device. The schematic is still to be drawn; the figure lists what it will hold.*
+*Figure 1. The commutation loop of one leg, drawn thick: decoupling capacitor, upper device, lower device. The long path to the DC-link capacitor is dashed.*
 
 ## The loop that is switched
 
@@ -98,7 +98,7 @@ One leg of the inverter turns off the peak load current through the sized gate r
 4. Ringing: 20.0 nH against the 106 pF of the device at the DC-link voltage gives 109 MHz.
 5. Side by side on one layer the same conductors have 23.2 nH, and the peak rises to 868 V.
 
-A model of an assumed layout, not a measurement: the overshoot of a real board is measured, the subject of the planned lesson on probing switching waveforms. This is no guidance on insulation distances or EMC compliance.
+A model of an assumed layout, not a measurement: the overshoot of a real board is measured, the subject of the lesson on [probing switching waveforms](probing-switching-waveforms.md). This is no guidance on insulation distances or EMC compliance.
 
 ## Try it
 
@@ -150,4 +150,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous lesson: [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Next: Conducted EMI and filter design (planned).
+Previous lesson: [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Next: [Conducted EMI and filter design](conducted-emi-and-filter-design.md).

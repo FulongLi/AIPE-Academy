@@ -242,7 +242,11 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
         for string in ("192 " + MU + "A", "7.96 MHz", "12 mA", "20 pF", "40 ns", "24 V"):
             self.assertIn(string, strip("e2-cm-source.svg"))
         self.assertIn("50 " + OMEGA, strip("e2-paths.svg"))
-        self.assertIn("Placeholder", strip("e2-paths.svg"))
+        # The key picture is a drawn circuit: both modes, the chassis and the stray capacitance are named in it.
+        for name, words in (("e2-paths.svg", ("differential mode", "common mode", "chassis", "converter")), ("e2-paths.zh-CN.narrow.svg", ("差模", "共模", "机壳", "变换器"))):
+            for word in words:
+                self.assertIn(word, strip(name), name)
+            self.assertEqual(strip(name).count("50 " + OMEGA), 3, name)  # two resistors and the description
         # No figure imitates an instrument; each says that it is a calculation or a model, and where a limit is drawn,
         # that it is assumed.
         for name in ("e2-dm-source", "e2-cm-source", "e2-limit", "e2-filter", "e2-after"):
@@ -270,8 +274,16 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
             self.assertIsNone(re.search(r"CISPR\s*\d|IEC\s*\d|EN\s*\d{3}|FCC|[Cc]lass [AB]\b|quasi-peak|准峰值", text))
         # Planned lessons are named without a link.
         for language in ("en", "zh-CN"):
-            for slug in ("switching-loops-and-pcb-layout", "grounding-shielding-and-measurement", "input-filter-design-and-loop-interaction"):
-                self.assertNotIn(slug, self.text(language=language))
+            self.assertNotIn("input-filter-design-and-loop-interaction", self.text(language=language))
+        # The neighbours on either side are linked, each edition to its own language.
+        for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
+            for slug in ("switching-loops-and-pcb-layout", "grounding-and-shielding"):
+                self.assertIn(f"]({slug}{tail})", self.text(language=language))
+                self.assertTrue((course.ROOT / self.FOLDER / f"{slug}{tail}").is_file())
+        # The cap on the chassis capacitors is motivated: the supply is taken to be a mains adapter.
+        self.assertIn("assumed to be a mains adapter", self.text())
+        self.assertIn("电网适配器", self.text(language="zh-CN"))
+        self.assertTrue(any("mains adapter" in line for line in lab.ASSUMED))
 
 
 if __name__ == "__main__":

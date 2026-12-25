@@ -1,14 +1,13 @@
 """Figures of the lesson "Probing switching waveforms" (practice lesson P2), drawn from labs/power-electronics/
 practice_probing.py. Every curve is the circuit model of the device lessons passed through a model of a measuring
-chain: none is a measurement and none imitates an instrument. The key picture is a schematic and therefore a
-placeholder until the drawing kit is there."""
+chain: none is a measurement and none imitates an instrument. The key picture is a schematic drawn with the schematic kit."""
 from __future__ import annotations
 
 import functools
 
 import device_core as dev
 import practice_probing as lab
-from figure_tools import MINUS, MU, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
+from figure_tools import MINUS, MU, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p2-"
@@ -59,26 +58,39 @@ def clipped(trace: list[tuple[float, float]], floor: float) -> list[tuple[float,
     return out
 
 
-# ----------------------------------------------------------------------------- key picture (placeholder)
+# ----------------------------------------------------------------------------- key picture
 
 def fig_arrangement() -> Figure:
-    fig = placeholder(
-        "p2-arrangement", "schematic",
-        ("A probe is a circuit of its own: a loop at the tip, a reference lead and an earth at the instrument",
-         "探头本身就是一个电路：探针处的回路、参考引线，以及仪器一侧的保护地"),
-        ("One half-bridge leg with a passive probe across the lower device, its ground lead closing a loop, and a differential "
-         "probe across gate and source of the upper device.",
-         "一个半桥桥臂：下管两端接无源探头，其地线围成一个回路；上管的栅极与源极之间接差分探头。"),
-        (("upper and lower MOSFET of one leg", "一个桥臂的上、下两只 MOSFET"),
-         ("switch node, which jumps by the DC-link voltage", "开关节点，其电位跳变一个直流母线电压"),
-         ("passive probe: tip at the drain of the lower device", "无源探头：探针接下管漏极"),
-         ("ground lead to its source, loop in the accent colour", "接到下管源极的地线，回路用强调色标出"),
-         ("probe input capacitance, lead inductance", "探头输入电容、地线电感"),
-         ("instrument with its protective earth", "仪器及其保护接地"),
-         ("differential probe across upper gate and source", "跨接上管栅极与源极的差分探头"),
-         ("current sensor in the source path of the lower device", "下管源极通路中的电流传感器")))
-    # The kit sizes a placeholder for the wide edition; in the narrow one the list is taller than the declared height.
-    fig.height = max(fig.height, fig.bottom + units(6))
+    fig = Figure(200, T("A probe is a circuit of its own: a capacitance at the tip, a ground lead that closes a loop, an earth at the instrument",
+                        "探头本身就是一个电路：探针处的电容、围成回路的地线，以及仪器一侧的保护地"),
+                 T("One leg of the inverter with a passive probe across the lower device; schematic of the model, not of a product",
+                   "逆变器的一个桥臂，下管两端接无源探头；模型的原理图，不对应任何产品"),
+                 T("A half-bridge leg of two MOSFETs between the rails of the DC link. A passive probe measures across the lower device: "
+                   "its tip at the switch node, its input capacitance, and its ground lead, drawn as an inductance, back to the source of "
+                   "the lower device. Tip, capacitance and ground lead form a highlighted loop. The capacitance feeds an instrument, "
+                   "which is connected to protective earth.",
+                   "直流母线两条母排之间由两只 MOSFET 组成的半桥桥臂。无源探头测量下管两端的电压：探针接开关节点，经过探头的输入电容，"
+                   "再由画成电感的地线回到下管的源极。探针、电容和地线构成一个突出显示的回路。电容两端接到仪器，仪器接保护地。"))
+    sch = Schematic(fig, y=24)
+    upper, lower, mid = sch.leg(4, 0, "mosfet", gap=2, labels=(sym("Q", "1"), sym("Q", "2")))
+    sch.wire(sch.terminal((0, 0), T("DC+", "DC+"), "left"), upper.pin("d"))
+    sch.wire(sch.terminal((0, 10), T("DC" + MINUS, "DC" + MINUS), "left"), lower.pin("s"))
+    cap = sch.part("capacitor", (14, 7), label=sym("C", "p"), side="left")
+    lead = sch.part("inductor", (9, 10), "left", label=sym("L", "g"), side="below", cls="s2 thick")
+    sch.node(mid)
+    sch.wire(mid, cap.pin("a"), cls="s2 thick")
+    sch.wire(cap.pin("b"), (14, 10), lead.pin("b"), cls="s2 thick")
+    sch.wire(lead.pin("a"), lower.pin("s"), cls="s2 thick")
+    sch.box(18, 4, 6, 7, [T("instrument", "仪器")])
+    sch.wire((14, 5), (18, 5))
+    sch.wire((14, 9), (18, 9))
+    earth = sch.part("ground_earth", (21, 13))
+    sch.wire((21, 11), earth.pin("t"))
+    sch.label(mid, T("switch node", "开关节点"), "above")
+    sch.draw()
+    fig.legend([("line", "s2", T("loop of tip, input capacitance and ground lead", "探针、输入电容和地线构成的回路"))])
+    fig.note(T("The ground lead joins the source of the lower device; the reference of the instrument is tied to protective earth.",
+               "地线接在下管的源极上；仪器的参考端与保护地相连。"))
     return fig
 
 

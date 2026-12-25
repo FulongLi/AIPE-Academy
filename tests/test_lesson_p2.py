@@ -241,7 +241,10 @@ class ProbingSwitchingWaveforms(course.LessonChecks, unittest.TestCase):
                 drawn = outputs[f"{figures.OUT}/{name}{tail}"]
                 joined = " ".join(re.sub(r"<[^>]+>", " ", drawn).split()) + re.sub(r"<[^>]+>", "", drawn)
                 self.assertTrue(any(word in joined for word in words), name + tail)
-        self.assertIn("Placeholder", re.sub(r"<[^>]+>", "", outputs[f"{figures.OUT}/p2-arrangement.svg"]))
+        # The key picture is a schematic of the model: probe capacitance, ground lead, instrument and its earth.
+        key = re.sub(r"<[^>]+>", "", outputs[f"{figures.OUT}/p2-arrangement.svg"])
+        for word in ("instrument", "switch node", "schematic of the model"):
+            self.assertIn(word, key)
         for relative, drawn in outputs.items():
             if not relative.endswith(".svg"):
                 continue

@@ -12,9 +12,9 @@
 
 ## 核心图
 
-![原理图的占位图：一个半桥桥臂，较远处有直流母线电容，两只器件旁有去耦电容，开关节点接负载电感；经过去耦电容、上管和下管的回路被突出显示](../../../assets/power-electronics/layout-and-emi/e1-loop.zh-CN.svg)
+![电路图：左边是直流母线电容，经用虚线画出的长连线杂散电感接到去耦电容和由两只 MOSFET 组成的半桥桥臂；粗线标出经过去耦电容、上管和下管的回路，负载电感从两只器件之间的节点引出](../../../assets/power-electronics/layout-and-emi/e1-loop.zh-CN.svg)
 
-*图 1　一个桥臂的换流回路：去耦电容、上管、下管。原理图尚待绘制，图中列出它将包含的内容。*
+*图 1　一个桥臂的换流回路，用粗线画出：去耦电容、上管、下管。通往直流母线电容的长路径用虚线画出。*
 
 ## 被开关的那个回路
 
@@ -98,7 +98,7 @@ $$
 4. 振荡：20.0 nH 与器件在直流母线电压下的 106 pF 给出 109 MHz。
 5. 若在同一层上并排放置，同样两条导体为 23.2 nH，峰值升到 868 V。
 
-这是假设布局的模型，不是测量值：真实电路板的过冲要靠测量，那是计划中的“开关波形的探测”一课的内容。本课内容不构成绝缘距离或 EMC 合规方面的指导。
+这是假设布局的模型，不是测量值：真实电路板的过冲要靠测量，那是[开关波形的探测](probing-switching-waveforms.zh-CN.md)一课的内容。本课内容不构成绝缘距离或 EMC 合规方面的指导。
 
 ## 动手试试
 
@@ -150,4 +150,4 @@ AIPE 网站上的[《双脉冲测试》](https://aipel.co.uk/zh/resources/blog/d
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[死区、米勒误导通与保护](dead-time-miller-turn-on-and-protection.zh-CN.md)。下一课：传导 EMI 与滤波器设计（计划中）。
+上一课：[死区、米勒误导通与保护](dead-time-miller-turn-on-and-protection.zh-CN.md)。下一课：[传导 EMI 与滤波器设计](conducted-emi-and-filter-design.zh-CN.md)。

@@ -12,9 +12,9 @@ A switch node that jumps by hundreds of volts pushes current through every capac
 
 ## The key picture
 
-![A placeholder that lists what the schematic will hold: one half-bridge leg on its DC link, the stray capacitances of the switch node to the heat sink, the cable screen and the control side, a capacitor from the DC link to the chassis, the earth conductor with the supply, and the symbols for signal reference, chassis and protective earth](../../../assets/power-electronics/layout-and-emi/e3-paths.svg)
+![A circuit: a half-bridge leg on its DC link. From the switch node one dashed capacitor leads up across the gate-driver barrier to the control side with its signal reference, and one leads to the chassis. From the chassis a highlighted capacitor leads straight back to the lower rail, and a second path leads past the protective-earth symbol through a resistor for the supply and round the whole circuit back to the lower rail](../../../assets/power-electronics/layout-and-emi/e3-paths.svg)
 
-*Figure 1. One leg, its stray capacitances and the two ways their current returns (a placeholder until the schematic is drawn).*
+*Figure 1. One leg, its stray capacitances (dashed) and the two ways the chassis current returns.*
 
 The signal reference is what the control circuits measure against; the chassis is the metal around the converter; protective earth joins the chassis to the building's earth, for safety.
 
@@ -54,7 +54,7 @@ $$
 \tau = R\,(C_s + C_{ret})
 $$
 
-where $$R$$ (in Ω) is the supply's resistance to earth, $$C_s$$ the stray capacitance and $$C_{ret}$$ the return capacitor. The same charge leaves, later and lower; the filter of the lesson on conducted EMI slows it further.
+where $$R$$ (in Ω) is the supply's resistance to earth, $$C_s$$ the stray capacitance and $$C_{ret}$$ the return capacitor. The same charge leaves, later and lower; the filter of [Conducted EMI and filter design](conducted-emi-and-filter-design.md) slows it further.
 
 It cannot grow freely: it also passes mains-frequency current into the earth conductor, and safety standards limit that leakage current. The protective-earth conductor is there for safety and is never interrupted to cure noise.
 
@@ -148,4 +148,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - H. W. Ott, *Electromagnetic Compatibility Engineering*, Wiley, 2009: the chapters on grounding, on shielding and on cabling.
 - C. R. Paul, *Introduction to Electromagnetic Compatibility*, 2nd edition, Wiley, 2006: the chapters on crosstalk and on shielding.
 
-Previous lesson: Conducted EMI and filter design. Next: Inductor design step by step (planned).
+Previous: [Conducted EMI and filter design](conducted-emi-and-filter-design.md). Next: Inductor design step by step (planned).

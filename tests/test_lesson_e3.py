@@ -125,10 +125,10 @@ class GroundingAndShielding(course.LessonChecks, unittest.TestCase):
                 content = outputs[f"{figures.OUT}/{name}{tail}"]
                 for string in strings:
                     self.assertIn(string, content, f"{name}{tail} does not show {string}")
-        # A practice lesson: every figure says that it is a calculation or a placeholder.
+        # A practice lesson: every figure says that it is a calculation or a model.
         for name in figures.FIGURES:
             content = outputs[f"{figures.OUT}/{name}.svg"]
-            self.assertTrue(any(word in content for word in ("calculat", "Placeholder")), name)
+            self.assertTrue(any(word in content for word in ("calculat", "circuit model")), name)
 
     def test_every_step_of_the_interactive_figure_is_what_the_lab_computes(self):
         data = self.manifest("e3-return")

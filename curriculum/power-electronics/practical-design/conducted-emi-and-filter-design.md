@@ -12,9 +12,9 @@ A converter that works can still disturb everything else on its supply, through 
 
 ## The key picture
 
-![A placeholder for a schematic: a converter on two supply lines, each with a measuring impedance to chassis; differential-mode current goes out on one line and back on the other, common-mode current goes out on both lines and back through the chassis and a stray capacitance](../../../assets/power-electronics/layout-and-emi/e2-paths.svg)
+![A schematic: two supply lines run to a converter; from each line a resistor of 50 ohms goes to a chassis conductor, and a dashed stray capacitance joins the converter to the chassis. Arrows show the differential-mode current going out on one line and back on the other, and the common-mode current going out on both lines and back along the chassis through the stray capacitance](../../../assets/power-electronics/layout-and-emi/e2-paths.svg)
 
-*Figure 1. The two noise paths: differential mode between the supply lines, common mode through the chassis. The schematic is still to be drawn; the figure lists what it will hold.*
+*Figure 1. The two noise paths: differential mode between the supply lines, common mode through the chassis and the stray capacitance.*
 
 Conducted noise is read as a voltage across a defined impedance on each supply line. Real set-ups and limits are defined by EMC standards such as CISPR, and none is reproduced here: this model assumes 50 Ω from each line to chassis.
 
@@ -86,9 +86,9 @@ $$
 
 A harmonic at $$f_h$$ that needs $$A$$ asks for $$f_c \le f_h / 10^{A/40}$$. Noise falls with frequency while attenuation rises, so the lowest harmonic inside the range decides.
 
-For the common mode the inductor is a choke and the capacitors go from each line to chassis. They must stay small: any alternating voltage between line and chassis, the mains voltage in mains-fed equipment, drives a current through them, which safety standards limit.
+For the common mode the inductor is a choke and the capacitors go from each line to chassis. They must stay small: any alternating voltage between line and chassis drives a current through them, which safety standards limit. Here the 24 V supply is assumed to be a mains adapter, behind which the lines can stand at the mains voltage against chassis.
 
-Above its self-resonance an inductor is a capacitor and a capacitor an inductor, so the attenuation stops rising. At its corner an undamped filter amplifies and can disturb the control loop, which the planned lesson on input-filter design treats.
+Above its self-resonance an inductor is a capacitor and a capacitor an inductor, so the attenuation stops rising. At its corner an undamped filter amplifies and can disturb the control loop, which the lesson on input-filter design (planned) treats.
 
 ## Before and after
 
@@ -98,7 +98,7 @@ Above its self-resonance an inductor is a capacitor and a capacitor an inductor,
 
 With both filters every harmonic inside the range lies below the assumed limit, the lowest one closest to it. At 20 MHz the common-mode filter attenuates by 46.9 dB where ideal parts would give 100.4 dB.
 
-This is a model for sizing a first filter, not a prediction of a measured spectrum and not compliance guidance. A real spectrum is measured in an EMC laboratory, and layout, the subject of the lesson before this one, decides much of it.
+This is a model for sizing a first filter, not a prediction of a measured spectrum and not compliance guidance. A real spectrum is measured in an EMC laboratory, and layout, the subject of the [lesson before this one](switching-loops-and-pcb-layout.md), decides much of it.
 
 ## Worked example
 
@@ -108,7 +108,7 @@ The running design with the lab's assumed values, which describe no product.
 2. Common mode: the current through the stray capacitance gives 70.6 dBμV there.
 3. Against 52 dBμV with the margin, the two modes need 36.7 dB and 24.6 dB.
 4. Differential-mode filter: the corner must lie at or below 36.2 kHz. With an assumed 2.2 μF the next available inductor is 10 μH, a corner of 33.9 kHz.
-5. Common-mode filter: the assumed permitted current, taken as for mains-fed equipment, allows 1 nF from each line to chassis; the choke then is 3.3 mH.
+5. Common-mode filter: the assumed permitted current, with the lines at the mains voltage, allows 1 nF from each line to chassis; the choke then is 3.3 mH.
 6. With assumed parasitics the modes stay 7.3 dB and 9.4 dB below the limit at 300 kHz.
 
 A model with assumed values, not a measurement and not compliance guidance.
@@ -131,7 +131,7 @@ Predict first: the second command makes the edges four times faster. Which harmo
 2. A harmonic has 2 mV RMS on a supply line. What is its level?
 3. A pulse train has an on-time of 2 μs and edges of 25 ns. Where are the two corners of its envelope?
 4. A harmonic at 450 kHz needs 30 dB of attenuation. Where must the corner of an L-C filter lie, and which inductance goes with 1 μF?
-5. The capacitors to chassis may carry 0.2 mA when the lines stand at 230 V, 50 Hz against chassis. How much capacitance is that in all, and what follows for the choke?
+5. The capacitors to chassis may carry 0.2 mA when the lines stand at 230 V, 50 Hz against chassis, the worst case behind the assumed mains adapter. How much capacitance is that in all, and what follows for the choke?
 
 <details><summary>Answers</summary>
 
@@ -155,4 +155,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - C. R. Paul, *Introduction to Electromagnetic Compatibility*, 2nd edition, Wiley, 2006: spectra of trapezoidal waveforms and conducted emissions.
 - R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapter on input filter design.
 
-Previous lesson: Switching loops and PCB layout (planned). Next: Grounding and shielding (planned).
+Previous lesson: [Switching loops and PCB layout](switching-loops-and-pcb-layout.md). Next: [Grounding and shielding](grounding-and-shielding.md).

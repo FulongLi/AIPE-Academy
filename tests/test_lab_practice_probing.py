@@ -180,7 +180,17 @@ class Defaults(unittest.TestCase):
         self.assertLess(max(lab.resonant_step(k * 1e-11, short, c, 200.0) for k in range(2000)), 1.0 + 1e-12)
         self.assertAlmostEqual(lab.resonant_step(1e-7, short, c, r), 1.0, places=9)
 
-    def test_ground_lead_results(self):
+    def test_the_resonant_circuit_does_not_move_with_the_step_size(self):
+        event = dev.design_event("off")
+        l, c, r = lab.loop_inductance(lab.LONG_LOOP, lab.LONG_WIRE), lab.PROBE_CAPACITANCE, lab.DAMPING_RESISTANCE
+        default = lab.resonant_probe(event.time, event.v_ds, l, c, r)
+        finer = lab.resonant_probe(event.time, event.v_ds, l, c, r, substeps=30)   # five times finer steps
+        self.assertAlmostEqual(max(default), max(finer), delta=0.01)                # V, on a peak of 850 V
+        self.assertLess(max(abs(a - b) for a, b in zip(default, finer)), 0.01)
+        short = lab.loop_inductance(lab.SHORT_LOOP, lab.SHORT_WIRE)
+        self.assertLess(max(abs(a - b) for a, b in zip(lab.resonant_probe(event.time, event.v_ds, short, c, r),
+                                                       lab.resonant_probe(event.time, event.v_ds, short, c, r, substeps=30))), 0.01)
+
         g, run = self.r["ground_lead"], self.r["running_design"]
         long, spring = g["long_lead"], g["spring_tip"]
         self.assertGreater(v(long["displayed_peak"]), v(run["true_peak_voltage"]) + 5.0)

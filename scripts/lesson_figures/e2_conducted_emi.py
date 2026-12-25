@@ -1,14 +1,14 @@
 """Figures of the lesson "Conducted EMI and filter design" (practice lesson E2), drawn from labs/power-electronics/
 emi_conducted.py. Every curve is a calculation on a model with assumed values: none is a measurement, none imitates an
-instrument, and the limit drawn is an assumed line taken from no standard. The key picture is a schematic and
-therefore a placeholder until the drawing kit is there."""
+instrument, and the limit drawn is an assumed line taken from no standard. The key picture is a schematic, drawn with
+the schematic kit."""
 from __future__ import annotations
 
 import functools
 import math
 
 import emi_conducted as lab
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, log_ticks, placeholder, size, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, log_ticks, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/layout-and-emi"
 PREFIX = "e2-"
@@ -51,25 +51,45 @@ def odd(key: str) -> list[tuple[float, float]]:
     return [(lg(v(row["frequency"])), v(row[key])) for row in result()["spectrum"] if row["order"] % 2]
 
 
-# ----------------------------------------------------------------------------- key picture (placeholder)
+# ----------------------------------------------------------------------------- key picture
 
 def fig_paths() -> Figure:
-    fig = placeholder(
-        "e2-paths", "schematic",
-        ("Differential-mode current goes out on one supply line and back on the other; common-mode current goes out on both and back through the chassis",
-         "差模电流从一条电源线流出、从另一条流回；共模电流从两条线同时流出、经机壳流回"),
-        ("The converter as a noise source on two supply lines, each with a measuring impedance to chassis, and the paths of the two noise currents.",
-         "变换器作为噪声源接在两条电源线上，每条线各有一个接机壳的测量阻抗，并画出两种噪声电流的路径。"),
-        (("converter with its input capacitor", "带输入电容的变换器"),
-         ("two supply lines", "两条电源线"),
-         (f"measuring impedance, {lab.LINE_IMPEDANCE:.0f} {OMEGA} from each line to chassis", f"测量阻抗：每条线到机壳 {lab.LINE_IMPEDANCE:.0f} {OMEGA}"),
-         ("chassis as the third conductor", "作为第三条导体的机壳"),
-         ("stray capacitance from switch node to chassis", "开关节点到机壳的杂散电容"),
-         ("differential-mode loop: out on one line, back on the other", "差模回路：一条线去，另一条线回"),
-         ("common-mode loop: out on both lines, back through chassis", "共模回路：两条线同去，经机壳返回"),
-         ("voltage read across each measuring impedance", "在每个测量阻抗上读取的电压")))
-    # The kit sizes a placeholder for the wide edition; in the narrow one the list is taller than the declared height.
-    fig.height = max(fig.height, fig.bottom + units(6))
+    ohm = f"{lab.LINE_IMPEDANCE:.0f} {OMEGA}"
+    fig = Figure(230, T("Differential-mode current goes out on one supply line and back on the other; common-mode current goes out on both and back through the chassis",
+                        "差模电流从一条电源线流出、从另一条流回；共模电流从两条线同时流出、经机壳流回"),
+                 T("Circuit of the model: the converter, its two supply lines, a measuring resistance from each line to chassis and the stray "
+                   "capacitance to chassis; values assumed",
+                   "模型的电路：变换器、两条电源线、每条线到机壳的测量电阻以及到机壳的杂散电容；数值为假设值"),
+                 T(f"A schematic. Two supply lines run from the supply on the left to the converter on the right. From each line a resistor of {ohm} "
+                   "goes down to a chassis conductor, and a dashed stray capacitance joins the converter to the same chassis. Blue arrows show the "
+                   "differential-mode current: out of the converter on the upper line and back on the lower one. Orange arrows show the common-mode "
+                   "current: out on both lines and back along the chassis through the stray capacitance.",
+                   f"电路原理图。两条电源线从左边的电源通到右边的变换器。每条线各经一只 {ohm} 的电阻向下接到机壳导体，一只用虚线画出的杂散电容把变换器接到同一机壳。"
+                   "蓝色箭头表示差模电流：从变换器沿上面的线流出，沿下面的线流回。橙色箭头表示共模电流：沿两条线同时流出，再沿机壳经杂散电容流回。"))
+    sch = Schematic(fig, y=24)
+    block = sch.box(22, -1, 9, 7, [T("converter", "变换器"), T("(noise source)", "（噪声源）")])
+    plus, minus = sch.terminal((0, 1), T("supply", "电源"), "left"), sch.terminal((0, 5))
+    upper = sch.part("resistor", (4, 8), label=ohm, side="left")
+    lower = sch.part("resistor", (9, 8), label=ohm, side="right")
+    stray = sch.part("capacitor", (26.5, 9), label=sym("C", "s"), side="right", cls="sec dash")
+    sch.wire(plus, (22, 1))
+    sch.wire(minus, (22, 5))
+    sch.wire((4, 1), upper.pin("a"))
+    sch.wire((9, 5), lower.pin("a"))
+    sch.wire(upper.pin("b"), (4, 11), stray.pin("b"))
+    sch.wire(lower.pin("b"), (9, 11))
+    sch.wire((26.5, 6), stray.pin("a"), cls="sec dash")
+    sch.part("ground_chassis", (15, 11), label=T("chassis", "机壳"), side="below")
+    sch.arrow((20.5, 0.5), (14.5, 0.5), T("differential mode", "差模"), "s1", "above")
+    sch.arrow((14.5, 4.5), (20.5, 4.5), None, "s1")
+    sch.arrow((20.5, 1.5), (14.5, 1.5), None, "s2")
+    sch.arrow((20.5, 5.5), (14.5, 5.5), T("common mode", "共模"), "s2", "below")
+    sch.arrow((17.5, 10.5), (23.5, 10.5), None, "s2")
+    sch.draw()
+    fig.cursor = size("small") * 0.6
+    fig.legend([("line", "s1", T("differential-mode current: the two resistors in series", "差模电流：两只电阻串联")),
+                ("line", "s2", T("common-mode current: the two resistors in parallel", "共模电流：两只电阻并联")),
+                ("dash", "sec", T("stray capacitance from the switch node to chassis", "开关节点到机壳的杂散电容"))])
     return fig
 
 

@@ -171,22 +171,25 @@ class SwitchingLoops(course.LessonChecks, unittest.TestCase):
             self.assertIn(string, strip("e1-overshoot.svg"))
         for string in (loop, long, "46 " + MU + "J", "268 " + MU + "J", "17.7 " + OMEGA, "5 " + OMEGA, "960 V"):
             self.assertIn(string, strip("e1-speed.svg"))
-        # No figure imitates an instrument, and each says that it is a model, a calculation or a placeholder.
+        # No figure imitates an instrument, and each says that it is a model or a calculation.
         for name in ("e1-overshoot", "e1-geometry", "e1-decoupling", "e1-speed"):
             for tail, words in ((".svg", ("not a measurement", "not measurements", "not measured")), (".zh-CN.svg", ("不是测量值",))):
                 # A note is wrapped: its lines are read joined with a space (English) and without one (Chinese).
                 drawn = outputs[f"{figures.OUT}/{name}{tail}"]
                 joined = " ".join(re.sub(r"<[^>]+>", " ", drawn).split()) + strip(name + tail)
                 self.assertTrue(any(word in joined for word in words), name + tail)
-        self.assertIn("Placeholder", strip("e1-loop.svg"))
+        # The key picture is a drawn circuit with its two capacitors, the leg and the load.
+        for string in ("Cdec", "Cdc", "Q1", "Q2", "load"):
+            self.assertIn(string, strip("e1-loop.svg").replace("\u200b", ""))
 
     def test_the_lesson_prepares_for_the_laboratory(self):
         self.assertIn("prepares for the laboratory and does not replace it", self.text())
         self.assertIn("为实验室做准备，但不能代替实验室", self.text(language="zh-CN"))
-        # Planned lessons are named without a link.
-        for language in ("en", "zh-CN"):
-            self.assertNotIn("conducted-emi-and-filter-design", self.text(language=language))
-            self.assertNotIn("probing-switching-waveforms", self.text(language=language))
+        # The lessons this one points to are on the branch and are linked in the language of the edition.
+        for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
+            for slug in ("conducted-emi-and-filter-design", "probing-switching-waveforms"):
+                self.assertIn(f"]({slug}{tail})", self.text(language=language))
+                self.assertTrue((course.ROOT / self.FOLDER / f"{slug}{tail}").is_file())
 
 
 if __name__ == "__main__":
