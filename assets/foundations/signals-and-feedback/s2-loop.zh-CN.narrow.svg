@@ -22,14 +22,14 @@
 <text x="27.31" y="57.52" class="s secf" text-anchor="end">+</text>
 <text x="53.1" y="67.99" class="s secf" text-anchor="start">−</text>
 <rect x="79.31" y="8.37" width="72.83" height="63.27" rx="7.59" class="neutral f"/>
-<text x="115.72" y="34.16" class="" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">s</tspan></text>
-<text x="115.72" y="56.69" class="s secf" text-anchor="middle">控制器</text>
+<text x="115.72" y="34.08" class="" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="115.72" y="56.61" class="s secf" text-anchor="middle">控制器</text>
 <rect x="173.38" y="8.37" width="72.83" height="63.27" rx="7.59" class="neutral f"/>
 <polyline points="190.06,49.1 196.13,49.1 196.13,30.9 206.75,30.9" class="sec"/>
 <polyline points="206.75,49.1 215.86,49.1 215.86,30.9 229.51,30.9" class="ink"/>
 <rect x="267.44" y="8.37" width="127.45" height="63.27" rx="7.59" class="neutral f"/>
-<text x="331.17" y="34.16" class="" text-anchor="middle">1/(1 + <tspan font-style="italic">s</tspan>/<tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">)</tspan></text>
-<text x="331.17" y="56.69" class="s secf" text-anchor="middle">被控对象</text>
+<text x="331.17" y="34.08" class="" text-anchor="middle">1/(1 + <tspan font-style="italic">s</tspan>/<tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">)</tspan></text>
+<text x="331.17" y="56.61" class="s secf" text-anchor="middle">被控对象</text>
 <circle cx="408.55" cy="40" r="3.94" class="inkf" style="stroke:none"/>
 <polyline points="408.55,40 408.55,98.94 45.52,98.94" class="ink"/>
 <line x1="45.52" y1="98.94" x2="45.52" y2="62.76" class="ink"/>
