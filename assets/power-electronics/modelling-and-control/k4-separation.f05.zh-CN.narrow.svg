@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 419.12" width="290" height="276.24" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压环越快，越会碰上电流环的滞后：裕度变小，超调变大</title>
+<desc id="figure-desc">图中电压环在 5 kHz 处穿越，电流环在 10 kHz：输出电压从 12 V 升向 12.1 V 的新给定，超调为阶跃量的 8.9 %。图上方的文字给出相位裕度 64.8°、超调以及负载阶跃的跌落 128 mV。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电压环越快，越会碰上电流环的滞后：裕度变</text>
+<text x="6" y="51.28" class="t">小，超调变大</text>
+<text x="6" y="75.48" class="s secf">给定在零时刻由 12 V 阶跃到 12.1 V 后的输出电压（</text>
+<text x="6" y="99.68" class="s secf">单位 V；平均模型，即相位裕度所属的模型）；电流环穿</text>
+<text x="6" y="123.88" class="s secf">越频率 10 kHz</text>
+<g transform="translate(0 138.9)">
+<text x="6" y="23.37" class="" text-anchor="start">电压环穿越频率：5 kHz</text>
+<text x="6" y="46.73" class="" text-anchor="start">相位裕度：64.8°</text>
+<text x="6" y="70.1" class="" text-anchor="start">超调：8.9 %</text>
+<text x="6" y="93.46" class="" text-anchor="start">负载阶跃的跌落：128 mV</text>
+<line x1="58" y1="222.74" x2="418" y2="222.74" class="grid thin"/>
+<text x="48.9" y="228.58" class="s secf num" text-anchor="end">12.00</text>
+<line x1="58" y1="185.24" x2="418" y2="185.24" class="grid thin"/>
+<text x="48.9" y="191.08" class="s secf num" text-anchor="end">12.05</text>
+<line x1="58" y1="147.74" x2="418" y2="147.74" class="grid thin"/>
+<text x="48.9" y="153.58" class="s secf num" text-anchor="end">12.10</text>
+<line x1="75.14" y1="117.74" x2="75.14" y2="237.74" class="grid thin"/>
+<line x1="160.86" y1="117.74" x2="160.86" y2="237.74" class="grid thin"/>
+<line x1="246.57" y1="117.74" x2="246.57" y2="237.74" class="grid thin"/>
+<line x1="332.29" y1="117.74" x2="332.29" y2="237.74" class="grid thin"/>
+<line x1="418" y1="117.74" x2="418" y2="237.74" class="grid thin"/>
+<text x="75.14" y="258.6" class="s secf num" text-anchor="middle">0</text>
+<text x="160.86" y="258.6" class="s secf num" text-anchor="middle">0.25</text>
+<text x="246.57" y="258.6" class="s secf num" text-anchor="middle">0.5</text>
+<text x="332.29" y="258.6" class="s secf num" text-anchor="middle">0.75</text>
+<text x="418" y="258.6" class="s secf num" text-anchor="middle">1 ms</text>
+<line x1="58" y1="147.74" x2="418" y2="147.74" class="sec dash"/>
+<text x="411.93" y="139.39" class="s secf" text-anchor="end">新的给定</text>
+<polyline points="59.71,222.74 63.14,222.74 66.57,222.74 70,222.74 73.43,222.74 76.86,218.13 80.29,205.26 83.71,190.06 87.14,175.51 90.57,163.25 94,153.94 97.43,147.54 100.86,143.65 104.29,141.68 107.71,141.05 111.14,141.24 114.57,141.84 118,142.56 121.43,143.24 124.86,143.78 128.29,144.16 131.71,144.39 135.14,144.51 138.57,144.54 142,144.53 145.43,144.5 148.86,144.48 152.29,144.48 155.71,144.5 159.14,144.55 162.57,144.62 166,144.71 169.43,144.81 172.86,144.93 176.29,145.04 179.71,145.16 183.14,145.28 186.57,145.4 190,145.52 193.43,145.63 196.86,145.74 200.29,145.85 203.71,145.95 207.14,146.04 210.57,146.14 214,146.23 217.43,146.32 220.86,146.4 224.29,146.48 227.71,146.55 231.14,146.63 234.57,146.7 238,146.76 241.43,146.82 244.86,146.88 248.29,146.94 251.71,146.99 255.14,147.04 258.57,147.09 262,147.13 265.43,147.17 268.86,147.21 272.29,147.25 275.71,147.28 279.14,147.31 282.57,147.34 286,147.37 289.43,147.4 292.86,147.42 296.29,147.45 299.71,147.47 303.14,147.49 306.57,147.51 310,147.52 313.43,147.54 316.86,147.55 320.29,147.57 323.71,147.58 327.14,147.59 330.57,147.6 334,147.62 337.43,147.62 340.86,147.63 344.29,147.64 347.71,147.65 351.14,147.66 354.57,147.66 358,147.67 361.43,147.67 364.86,147.68 368.29,147.68 371.71,147.69 375.14,147.69 378.57,147.7 382,147.7 385.43,147.7 388.86,147.71 392.29,147.71 395.71,147.71 399.14,147.71 402.57,147.72 406,147.72 409.43,147.72 412.86,147.72 416.29,147.72" class="s1 thick"/>
+</g>
+<g transform="translate(0 410.02)">
+
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 255.44" width="720" height="418" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两个变化率都为零的地方，状态才不再变化：就是两条线的交点</title>
+<desc id="figure-desc">电感电流和电容电压平面上的两条直线。一条是 12 V 处的水平线：在它上面电流不变，线下电流上升，线上电流下降。另一条是过原点的斜线，每安培升高 4.8 V：在它上面电压不变，线右电压上升，线左电压下降。两线交于 2.5 A、12 V，这就是平衡点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">两个变化率都为零的地方，状态才不再变化：就是两条线的交点</text>
+<text x="6" y="22.55" class="s secf">图 1 的平面：电流不变的那条线和电压不变的那条线，负载 4.8 Ω</text>
+<g transform="translate(0 25.99)">
+<line x1="40" y1="140.91" x2="420" y2="140.91" class="grid thin"/>
+<text x="36.33" y="143.48" class="s secf num" text-anchor="end">6</text>
+<line x1="40" y1="91.82" x2="420" y2="91.82" class="grid thin"/>
+<text x="36.33" y="94.38" class="s secf num" text-anchor="end">12</text>
+<line x1="40" y1="42.73" x2="420" y2="42.73" class="grid thin"/>
+<text x="36.33" y="45.29" class="s secf num" text-anchor="end">18 V</text>
+<line x1="40" y1="190" x2="420" y2="190" class="zero thin"/>
+<polyline points="40,91.82 420,91.82" class="s2 thick"/>
+<polyline points="40,190 330.28,10" class="s1 thick"/>
+<line x1="198.33" y1="91.82" x2="198.33" y2="190" class="sec dot"/>
+<circle cx="198.33" cy="91.82" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="204.44" y="102.21" class="s" text-anchor="start">2.5 A，12 V</text>
+<text x="413.67" y="55" class="s secf" text-anchor="end">电流下降</text>
+<text x="413.67" y="128.64" class="s secf" text-anchor="end">电流上升</text>
+<text x="97" y="26.36" class="s secf" text-anchor="start">电压下降</text>
+<text x="242.67" y="173.64" class="s secf" text-anchor="start">电压上升</text>
+<line x1="40" y1="190" x2="420" y2="190" class="zero thin"/>
+<text x="40" y="199.17" class="s secf num" text-anchor="middle">0</text>
+<text x="166.67" y="199.17" class="s secf num" text-anchor="middle">2</text>
+<text x="293.33" y="199.17" class="s secf num" text-anchor="middle">4</text>
+<text x="420" y="199.17" class="s secf num" text-anchor="middle">6 A</text>
+</g>
+<g transform="translate(0 231.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s2 thick"/>
+<text x="23.11" y="17.23" class="s">电流不变：电压 = 12 V</text>
+<line x1="117.19" y1="14.89" x2="130.64" y2="14.89" class="s1 thick"/>
+<text x="134.3" y="17.23" class="s">电压不变：电压 = 4.8 Ω × 电流</text>
+</g>
+</svg>

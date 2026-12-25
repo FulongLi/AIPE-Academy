@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 278.28" width="720" height="455.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The load sits where its own line crosses the line of the source</title>
+<desc id="figure-desc">Two straight lines, voltage upwards and current to the right. The line of the source falls from 12 volts at no current to zero volts at 10 amperes. The line of a load of 4.8 ohms rises from the origin. They cross at 9.6 volts and 2 amperes, marked by a dot. The rectangle between the dot and the axes is shaded: its area is the power in the load, 19.2 watts.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The load sits where its own line crosses the line of the source</text>
+<text x="6" y="22.55" class="s secf">Voltage at the terminals in volts against current in amperes: the source of 12 V behind 1.2 Ω, and one</text>
+<text x="6" y="33.18" class="s secf">load</text>
+<g transform="translate(0 39.78)">
+<text x="6" y="7.33" class="s" text-anchor="start">load 1.2 Ω: 6 V at 5 A</text>
+<text x="6" y="17.97" class="s" text-anchor="start">power in the load 30 W, of at most 30 W</text>
+<line x1="40" y1="161.36" x2="420" y2="161.36" class="grid thin"/>
+<text x="36.33" y="163.93" class="s secf num" text-anchor="end">3</text>
+<line x1="40" y1="122.73" x2="420" y2="122.73" class="grid thin"/>
+<text x="36.33" y="125.29" class="s secf num" text-anchor="end">6</text>
+<line x1="40" y1="84.09" x2="420" y2="84.09" class="grid thin"/>
+<text x="36.33" y="86.66" class="s secf num" text-anchor="end">9</text>
+<line x1="40" y1="45.45" x2="420" y2="45.45" class="grid thin"/>
+<text x="36.33" y="48.02" class="s secf num" text-anchor="end">12 V</text>
+<line x1="40" y1="200" x2="420" y2="200" class="zero thin"/>
+<polygon points="40,200 40,122.73 219.25,122.73 219.25,200" class="t1" style="stroke:none"/>
+<polyline points="40,200 398.49,45.45" class="s2 thick"/>
+<polyline points="40,45.45 398.49,200" class="s1 thick"/>
+<line x1="219.25" y1="200" x2="219.25" y2="122.73" class="sec dash"/>
+<line x1="40" y1="122.73" x2="219.25" y2="122.73" class="sec dash"/>
+<circle cx="219.25" cy="122.73" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="40" y1="200" x2="420" y2="200" class="zero thin"/>
+<text x="40" y="209.17" class="s secf num" text-anchor="middle">0</text>
+<text x="111.7" y="209.17" class="s secf num" text-anchor="middle">2</text>
+<text x="183.4" y="209.17" class="s secf num" text-anchor="middle">4</text>
+<text x="255.09" y="209.17" class="s secf num" text-anchor="middle">6</text>
+<text x="326.79" y="209.17" class="s secf num" text-anchor="middle">8</text>
+<text x="398.49" y="209.17" class="s secf num" text-anchor="middle">10 A</text>
+</g>
+<g transform="translate(0 255.92)">
+<line x1="6" y1="13.42" x2="19.44" y2="13.42" class="s1 thick"/>
+<text x="23.11" y="15.77" class="s">the source: 12 V open, 10 A short</text>
+<line x1="172.63" y1="13.42" x2="186.08" y2="13.42" class="s2 thick"/>
+<text x="189.74" y="15.77" class="s">the load</text>
+<rect x="236.6" y="10.12" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
+<text x="246.86" y="15.77" class="s">power in the load</text>
+</g>
+</svg>

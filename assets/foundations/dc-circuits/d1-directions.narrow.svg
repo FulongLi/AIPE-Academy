@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 625.35" width="290" height="412.16" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Count the current into the terminal marked plus: then a positive power is power taken</title>
+<desc id="figure-desc">Two elements, each with two terminals, a plus sign at the upper terminal, a minus sign at the lower one and an arrow that points into the upper terminal. For the resistor the voltage is 12 volts and the current so counted is plus 2.5 amperes, so the power is plus 30 watts: it takes power. For the source the voltage is the same, the current so counted is minus 2.5 amperes, and the power is minus 30 watts: it delivers power.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Count the current into the terminal</text>
+<text x="6" y="51.28" class="t">marked plus: then a positive power is</text>
+<text x="6" y="76.92" class="t">power taken</text>
+<text x="6" y="101.12" class="s secf">The same reference marks on the resistor and</text>
+<text x="6" y="125.32" class="s secf">on the source of Figure 1: the plus sign, and</text>
+<text x="6" y="149.52" class="s secf">the arrow of the current into it</text>
+<g transform="translate(0 154.61)">
+<rect x="70" y="16" width="300" height="180" rx="7.59" class="sec dash o"/>
+<rect x="70" y="241" width="300" height="180" rx="7.59" class="sec dash o"/>
+<polyline points="220,49.3 220,76" class="ink"/>
+<polyline points="220,136 220,162.7" class="ink"/>
+<polyline points="220,274.3 220,301" class="ink"/>
+<polyline points="220,361 220,387.7" class="ink"/>
+<path d="M 220 136 L 220 121" class="ink"/>
+<path d="M 220 91 L 220 76" class="ink"/>
+<path d="M 212.5 106 L 212.5 91 L 227.5 91 L 227.5 121 L 212.5 121 L 212.5 106" class="ink"/>
+<path d="M 220 346 L 220 361" class="ink"/>
+<path d="M 235 331 C 235 339.28 228.28 346 220 346 C 211.72 346 205 339.28 205 331 C 205 322.72 211.72 316 220 316 C 228.28 316 235 322.72 235 331 Z" class="ink"/>
+<path d="M 220 301 L 220 316" class="ink"/>
+<path d="M 215.5 324.25 L 224.5 324.25" class="ink"/>
+<path d="M 220 319.75 L 220 328.75" class="ink"/>
+<path d="M 215.5 337.75 L 224.5 337.75" class="ink"/>
+<line x1="235" y1="49" x2="235" y2="62.38" class="s2 thick"/>
+<polygon points="235,73 239.46,62.38 230.54,62.38" class="s2f" style="stroke:none"/>
+<line x1="235" y1="274" x2="235" y2="287.38" class="s2 thick"/>
+<polygon points="235,298 239.46,287.38 230.54,287.38" class="s2f" style="stroke:none"/>
+<circle cx="220" cy="46" r="3.3" class="ink white"/>
+<circle cx="220" cy="166" r="3.3" class="ink white"/>
+<circle cx="220" cy="271" r="3.3" class="ink white"/>
+<circle cx="220" cy="391" r="3.3" class="ink white"/>
+<text x="236.5" y="101.83" class="" text-anchor="start">resistor</text>
+<text x="236.5" y="122.69" class="secf" text-anchor="start"><tspan font-style="italic">v</tspan> = 12 V</text>
+<text x="206.5" y="52.26" class="" text-anchor="end">+</text>
+<text x="206.5" y="172.26" class="" text-anchor="end">−</text>
+<text x="249.25" y="64.26" class="s" text-anchor="start"><tspan font-style="italic">i</tspan> = +2.5 A</text>
+<text x="220" y="221.69" class="s secf" text-anchor="middle"><tspan font-style="italic">p</tspan> = +30 W: power taken</text>
+<text x="244" y="326.83" class="" text-anchor="start">source</text>
+<text x="244" y="347.69" class="secf" text-anchor="start"><tspan font-style="italic">v</tspan> = 12 V</text>
+<text x="206.5" y="277.26" class="" text-anchor="end">+</text>
+<text x="206.5" y="397.26" class="" text-anchor="end">−</text>
+<text x="249.25" y="289.26" class="s" text-anchor="start"><tspan font-style="italic">i</tspan> = −2.5 A</text>
+<text x="220" y="446.69" class="s secf" text-anchor="middle"><tspan font-style="italic">p</tspan> = −30 W: power delivered</text>
+</g>
+<g transform="translate(0 616.25)">
+
+</g>
+</svg>

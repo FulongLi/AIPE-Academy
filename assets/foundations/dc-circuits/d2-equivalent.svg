@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 162.44" width="720" height="265.81" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Seen from its two terminals, the divider behaves like one source and one resistor</title>
+<desc id="figure-desc">Two circuits, each ending in two open terminals. The first is the divider: a DC source of 24 volts, a resistor R1 of 2.4 ohms along the upper wire and a resistor R2 of 2.4 ohms upright across the terminals. The second is its equivalent: a DC source of 12 volts and one resistor of 1.2 ohms in series with it. In both the upper terminal is marked plus. At the terminals the two cannot be told apart.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Seen from its two terminals, the divider behaves like one source and one resistor</text>
+<text x="6" y="22.55" class="s secf">The divider of 24 V and two resistors of 2.4 Ω, and the circuit that replaces it: 12 V behind 1.2 Ω</text>
+<g transform="translate(0 15.59)">
+<rect x="4" y="16" width="225" height="108" rx="3.06" class="sec dash o"/>
+<rect x="251.5" y="16" width="184.5" height="108" rx="3.06" class="sec dash o"/>
+<polyline points="49,61 49,52 85,52" class="ink"/>
+<polyline points="121,52 157,52 200.02,52" class="ink"/>
+<polyline points="157,52 157,61" class="ink"/>
+<polyline points="49,97 49,106 157,106 200.02,106" class="ink"/>
+<polyline points="157,97 157,106" class="ink"/>
+<polyline points="301,61 301,52 337,52" class="ink"/>
+<polyline points="373,52 407.02,52" class="ink"/>
+<polyline points="301,97 301,106 407.02,106" class="ink"/>
+<path d="M 49 88 L 49 97" class="ink"/>
+<path d="M 58 79 C 58 83.97 53.97 88 49 88 C 44.03 88 40 83.97 40 79 C 40 74.03 44.03 70 49 70 C 53.97 70 58 74.03 58 79 Z" class="ink"/>
+<path d="M 49 61 L 49 70" class="ink"/>
+<path d="M 46.3 74.95 L 51.7 74.95" class="ink"/>
+<path d="M 49 72.25 L 49 77.65" class="ink"/>
+<path d="M 46.3 83.05 L 51.7 83.05" class="ink"/>
+<path d="M 121 52 L 112 52" class="ink"/>
+<path d="M 94 52 L 85 52" class="ink"/>
+<path d="M 103 56.5 L 94 56.5 L 94 47.5 L 112 47.5 L 112 56.5 L 103 56.5" class="ink"/>
+<path d="M 157 97 L 157 88" class="ink"/>
+<path d="M 157 70 L 157 61" class="ink"/>
+<path d="M 152.5 79 L 152.5 70 L 161.5 70 L 161.5 88 L 152.5 88 L 152.5 79" class="ink"/>
+<path d="M 301 88 L 301 97" class="ink"/>
+<path d="M 310 79 C 310 83.97 305.97 88 301 88 C 296.03 88 292 83.97 292 79 C 292 74.03 296.03 70 301 70 C 305.97 70 310 74.03 310 79 Z" class="ink"/>
+<path d="M 301 61 L 301 70" class="ink"/>
+<path d="M 298.3 74.95 L 303.7 74.95" class="ink"/>
+<path d="M 301 72.25 L 301 77.65" class="ink"/>
+<path d="M 298.3 83.05 L 303.7 83.05" class="ink"/>
+<path d="M 373 52 L 364 52" class="ink"/>
+<path d="M 346 52 L 337 52" class="ink"/>
+<path d="M 355 56.5 L 346 56.5 L 346 47.5 L 364 47.5 L 364 56.5 L 355 56.5" class="ink"/>
+<circle cx="157" cy="52" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="157" cy="106" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="202" cy="52" r="1.98" class="ink white"/>
+<circle cx="202" cy="106" r="1.98" class="ink white"/>
+<circle cx="409" cy="52" r="1.98" class="ink white"/>
+<circle cx="409" cy="106" r="1.98" class="ink white"/>
+<text x="34.6" y="77.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="34.6" y="86.94" class="secf" text-anchor="end">24 V</text>
+<text x="103" y="30.18" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="103" y="40.11" class="secf" text-anchor="middle">2.4 Ω</text>
+<text x="166.9" y="77.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="166.9" y="86.94" class="secf" text-anchor="start">2.4 Ω</text>
+<text x="210.1" y="54.98" class="" text-anchor="start">+</text>
+<text x="210.1" y="108.98" class="" text-anchor="start">−</text>
+<text x="116.5" y="136.73" class="s secf" text-anchor="middle">the divider</text>
+<text x="286.6" y="77.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">Th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="286.6" y="86.94" class="secf" text-anchor="end">12 V</text>
+<text x="355" y="30.18" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">Th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="355" y="40.11" class="secf" text-anchor="middle">1.2 Ω</text>
+<text x="417.1" y="54.98" class="" text-anchor="start">+</text>
+<text x="417.1" y="108.98" class="" text-anchor="start">−</text>
+<text x="343.75" y="136.73" class="s secf" text-anchor="middle">its equivalent</text>
+</g>
+<g transform="translate(0 158.78)">
+
+</g>
+</svg>

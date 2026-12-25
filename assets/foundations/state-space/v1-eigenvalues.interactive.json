@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "v1-eigenvalues",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load",
+    "kind": "range",
+    "label": {
+      "en": "Load resistance",
+      "zh-CN": "负载电阻"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "v1-eigenvalues.f01",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 Ω",
+        "zh-CN": "0.5 Ω"
+      },
+      "alt": {
+        "en": "Load 0.5 ohms: both eigenvalues are real, −4.23 /ms and −15.77 /ms. The state runs into 24 A, 12 V without turning around it, with the two time constants 0.24 ms and 0.06 ms.",
+        "zh-CN": "负载 0.5 Ω：两个特征值都是实数，−4.23 /ms 和 −15.77 /ms。状态不绕圈，直接走进 24 A、12 V，对应两个时间常数 0.24 ms 和 0.06 ms。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Real part(s)",
+            "zh-CN": "实部"
+          },
+          "value": {
+            "en": "−4.23 /ms and −15.77 /ms",
+            "zh-CN": "−4.23 /ms 和 −15.77 /ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "none",
+            "zh-CN": "无"
+          }
+        },
+        {
+          "label": {
+            "en": "Decay time constant(s)",
+            "zh-CN": "衰减时间常数"
+          },
+          "value": {
+            "en": "0.24 ms and 0.06 ms",
+            "zh-CN": "0.24 ms 和 0.06 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v1-eigenvalues.f02",
+      "number": 0.6123724356957945,
+      "value": {
+        "en": "0.61 Ω",
+        "zh-CN": "0.61 Ω"
+      },
+      "alt": {
+        "en": "Load 0.61 ohms: the two eigenvalues meet on the real axis at −8.16 /ms, twice. The state runs into 19.6 A, 12 V without turning around it; time constant 0.12 ms.",
+        "zh-CN": "负载 0.61 Ω：两个特征值在实轴上重合于 −8.16 /ms，重根。状态不绕圈，直接走进 19.6 A、12 V；时间常数 0.12 ms。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Real part(s)",
+            "zh-CN": "实部"
+          },
+          "value": {
+            "en": "−8.16 /ms",
+            "zh-CN": "−8.16 /ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "none",
+            "zh-CN": "无"
+          }
+        },
+        {
+          "label": {
+            "en": "Decay time constant(s)",
+            "zh-CN": "衰减时间常数"
+          },
+          "value": {
+            "en": "0.12 ms",
+            "zh-CN": "0.12 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v1-eigenvalues.f03",
+      "number": 0.8,
+      "value": {
+        "en": "0.8 Ω",
+        "zh-CN": "0.8 Ω"
+      },
+      "alt": {
+        "en": "Load 0.8 ohms: the eigenvalues are the complex pair −6.25 ± j5.25 /ms, on the half circle. The state spirals into 15 A, 12 V; the envelope has the time constant 0.16 ms and the ringing is at 836 Hz.",
+        "zh-CN": "负载 0.8 Ω：特征值是一对共轭复数 −6.25 ± j5.25 /ms，落在半圆上。状态沿螺旋线绕进 15 A、12 V，包络线的时间常数 0.16 ms，振荡频率 836 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Real part(s)",
+            "zh-CN": "实部"
+          },
+          "value": {
+            "en": "−6.25 /ms",
+            "zh-CN": "−6.25 /ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "836 Hz",
+            "zh-CN": "836 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Decay time constant(s)",
+            "zh-CN": "衰减时间常数"
+          },
+          "value": {
+            "en": "0.16 ms",
+            "zh-CN": "0.16 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v1-eigenvalues.f04",
+      "number": 1.2,
+      "value": {
+        "en": "1.2 Ω",
+        "zh-CN": "1.2 Ω"
+      },
+      "alt": {
+        "en": "Load 1.2 ohms: the eigenvalues are the complex pair −4.17 ± j7.02 /ms, on the half circle. The state spirals into 10 A, 12 V; the envelope has the time constant 0.24 ms and the ringing is at 1118 Hz.",
+        "zh-CN": "负载 1.2 Ω：特征值是一对共轭复数 −4.17 ± j7.02 /ms，落在半圆上。状态沿螺旋线绕进 10 A、12 V，包络线的时间常数 0.24 ms，振荡频率 1118 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Real part(s)",
+            "zh-CN": "实部"
+          },
+          "value": {
+            "en": "−4.17 /ms",
+            "zh-CN": "−4.17 /ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "1118 Hz",
+            "zh-CN": "1118 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Decay time constant(s)",
+            "zh-CN": "衰减时间常数"
+          },
+          "value": {
+            "en": "0.24 ms",
+            "zh-CN": "0.24 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v1-eigenvalues.f05",
+      "number": 2.4,
+      "value": {
+        "en": "2.4 Ω",
+        "zh-CN": "2.4 Ω"
+      },
+      "alt": {
+        "en": "Load 2.4 ohms: the eigenvalues are the complex pair −2.08 ± j7.89 /ms, on the half circle. The state spirals into 5 A, 12 V; the envelope has the time constant 0.48 ms and the ringing is at 1256 Hz.",
+        "zh-CN": "负载 2.4 Ω：特征值是一对共轭复数 −2.08 ± j7.89 /ms，落在半圆上。状态沿螺旋线绕进 5 A、12 V，包络线的时间常数 0.48 ms，振荡频率 1256 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Real part(s)",
+            "zh-CN": "实部"
+          },
+          "value": {
+            "en": "−2.08 /ms",
+            "zh-CN": "−2.08 /ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "1256 Hz",
+            "zh-CN": "1256 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Decay time constant(s)",
+            "zh-CN": "衰减时间常数"
+          },
+          "value": {
+            "en": "0.48 ms",
+            "zh-CN": "0.48 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v1-eigenvalues",
+      "number": 4.8,
+      "value": {
+        "en": "4.8 Ω",
+        "zh-CN": "4.8 Ω"
+      },
+      "alt": {
+        "en": "Load 4.8 ohms: the eigenvalues are the complex pair −1.04 ± j8.10 /ms, on the half circle. The state spirals into 2.5 A, 12 V; the envelope has the time constant 0.96 ms and the ringing is at 1289 Hz.",
+        "zh-CN": "负载 4.8 Ω：特征值是一对共轭复数 −1.04 ± j8.10 /ms，落在半圆上。状态沿螺旋线绕进 2.5 A、12 V，包络线的时间常数 0.96 ms，振荡频率 1289 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Real part(s)",
+            "zh-CN": "实部"
+          },
+          "value": {
+            "en": "−1.04 /ms",
+            "zh-CN": "−1.04 /ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "1289 Hz",
+            "zh-CN": "1289 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Decay time constant(s)",
+            "zh-CN": "衰减时间常数"
+          },
+          "value": {
+            "en": "0.96 ms",
+            "zh-CN": "0.96 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v1-eigenvalues.f07",
+      "number": 9.6,
+      "value": {
+        "en": "9.6 Ω",
+        "zh-CN": "9.6 Ω"
+      },
+      "alt": {
+        "en": "Load 9.6 ohms: the eigenvalues are the complex pair −0.52 ± j8.15 /ms, on the half circle. The state spirals into 1.25 A, 12 V; the envelope has the time constant 1.92 ms and the ringing is at 1297 Hz.",
+        "zh-CN": "负载 9.6 Ω：特征值是一对共轭复数 −0.52 ± j8.15 /ms，落在半圆上。状态沿螺旋线绕进 1.25 A、12 V，包络线的时间常数 1.92 ms，振荡频率 1297 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Real part(s)",
+            "zh-CN": "实部"
+          },
+          "value": {
+            "en": "−0.52 /ms",
+            "zh-CN": "−0.52 /ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "1297 Hz",
+            "zh-CN": "1297 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Decay time constant(s)",
+            "zh-CN": "衰减时间常数"
+          },
+          "value": {
+            "en": "1.92 ms",
+            "zh-CN": "1.92 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "v1-eigenvalues.f08",
+      "number": 19.2,
+      "value": {
+        "en": "19.2 Ω",
+        "zh-CN": "19.2 Ω"
+      },
+      "alt": {
+        "en": "Load 19.2 ohms: the eigenvalues are the complex pair −0.26 ± j8.16 /ms, on the half circle. The state spirals into 0.625 A, 12 V; the envelope has the time constant 3.84 ms and the ringing is at 1299 Hz.",
+        "zh-CN": "负载 19.2 Ω：特征值是一对共轭复数 −0.26 ± j8.16 /ms，落在半圆上。状态沿螺旋线绕进 0.625 A、12 V，包络线的时间常数 3.84 ms，振荡频率 1299 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Real part(s)",
+            "zh-CN": "实部"
+          },
+          "value": {
+            "en": "−0.26 /ms",
+            "zh-CN": "−0.26 /ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "1299 Hz",
+            "zh-CN": "1299 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Decay time constant(s)",
+            "zh-CN": "衰减时间常数"
+          },
+          "value": {
+            "en": "3.84 ms",
+            "zh-CN": "3.84 ms"
+          }
+        }
+      ]
+    }
+  ]
+}

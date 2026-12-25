@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186.83" width="720" height="305.72" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">按差值测，损耗的不确定度为 74 % 或 15 %；按热量测，为 2 %</title>
+<desc id="figure-desc">损耗（W）坐标轴上的三个区间，中心都在约 96 W。两个普通功率读数的区间从约 25 W 到 167 W，两个精密读数的区间从约 81 W 到 110 W，由冷却液带走的热量得到的区间只有几瓦宽。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">按差值测，损耗的不确定度为 74 % 或 15 %；按热量测，为 2 %</text>
+<text x="6" y="22.55" class="s secf">同一台逆变器三种测量方式的模型：损耗（W）及其标准不确定度，以及由此得到的效率</text>
+<g transform="translate(0 29.15)">
+<line x1="20" y1="4.4" x2="20" y2="117.13" class="grid thin"/>
+<line x1="120" y1="4.4" x2="120" y2="117.13" class="grid thin"/>
+<line x1="220" y1="4.4" x2="220" y2="117.13" class="grid thin"/>
+<line x1="320" y1="4.4" x2="320" y2="117.13" class="grid thin"/>
+<line x1="420" y1="4.4" x2="420" y2="117.13" class="grid thin"/>
+<text x="21.83" y="13.93" class="s" text-anchor="start">两个 ± 0.5 % 的读数：95.7 W ± 71.0 W</text>
+<text x="21.83" y="23.83" class="s secf" text-anchor="start">效率 0.9905 ± 0.0070</text>
+<line x1="69.27" y1="35.17" x2="353.47" y2="35.17" class="s1 thick"/>
+<line x1="69.27" y1="32.72" x2="69.27" y2="37.61" class="s1 thick"/>
+<line x1="353.47" y1="32.72" x2="353.47" y2="37.61" class="s1 thick"/>
+<circle cx="211.37" cy="35.17" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="21.83" y="50.53" class="s" text-anchor="start">两个 ± 0.1 % 的读数：95.7 W ± 14.2 W</text>
+<text x="21.83" y="60.43" class="s secf" text-anchor="start">效率 0.9905 ± 0.0014</text>
+<line x1="182.95" y1="71.77" x2="239.79" y2="71.77" class="s2 thick"/>
+<line x1="182.95" y1="69.32" x2="182.95" y2="74.21" class="s2 thick"/>
+<line x1="239.79" y1="69.32" x2="239.79" y2="74.21" class="s2 thick"/>
+<circle cx="211.37" cy="71.77" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="21.83" y="87.13" class="s" text-anchor="start">冷却液带走的热量：95.7 W ± 2.0 W</text>
+<text x="21.83" y="97.03" class="s secf" text-anchor="start">效率 0.9905 ± 0.0002</text>
+<line x1="207.32" y1="108.37" x2="215.42" y2="108.37" class="s3 thick"/>
+<line x1="207.32" y1="105.92" x2="207.32" y2="110.81" class="s3 thick"/>
+<line x1="215.42" y1="105.92" x2="215.42" y2="110.81" class="s3 thick"/>
+<circle cx="211.37" cy="108.37" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="20" y1="117.13" x2="420" y2="117.13" class="zero thin"/>
+<text x="20" y="126.3" class="s secf num" text-anchor="middle">0</text>
+<text x="120" y="126.3" class="s secf num" text-anchor="middle">50</text>
+<text x="220" y="126.3" class="s secf num" text-anchor="middle">100</text>
+<text x="320" y="126.3" class="s secf num" text-anchor="middle">150</text>
+<text x="420" y="126.3" class="s secf num" text-anchor="middle">200 W</text>
+</g>
+<g transform="translate(0 161.9)">
+<text x="6" y="19.43" class="s secf">每个区间都以模型中的损耗 95.7 W 为中心。仪器、流量和传感器均为假设值，不对应任何产品；不是测量值。</text>
+</g>
+</svg>

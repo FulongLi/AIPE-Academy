@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 243.78" width="720" height="398.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">传热系数减半，热阻几乎加倍</title>
+<desc id="figure-desc">结到环境热阻随铜面积下降的三条曲线，传热系数分别为 5、10 和 20 W/(m²·K)。系数为 5 的曲线最高，20 的最低；在设计所用的铜面积处标出了三个数值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">传热系数减半，热阻几乎加倍</text>
+<text x="6" y="22.55" class="s secf">模型结果：三种空气传热系数下，结到环境热阻（K/W）与每面铜面积（cm²）的关系，两轴均为对数坐标</text>
+<g transform="translate(0 28.66)">
+<line x1="44" y1="147.66" x2="424" y2="147.66" class="grid thin"/>
+<text x="40.33" y="150.23" class="s secf num" text-anchor="end">20</text>
+<line x1="44" y1="116.86" x2="424" y2="116.86" class="grid thin"/>
+<text x="40.33" y="119.43" class="s secf num" text-anchor="end">50</text>
+<line x1="44" y1="93.56" x2="424" y2="93.56" class="grid thin"/>
+<text x="40.33" y="96.13" class="s secf num" text-anchor="end">100</text>
+<line x1="44" y1="70.26" x2="424" y2="70.26" class="grid thin"/>
+<text x="40.33" y="72.82" class="s secf num" text-anchor="end">200</text>
+<line x1="44" y1="39.45" x2="424" y2="39.45" class="grid thin"/>
+<text x="40.33" y="42.02" class="s secf num" text-anchor="end">500</text>
+<line x1="44" y1="16.15" x2="424" y2="16.15" class="grid thin"/>
+<text x="40.33" y="18.72" class="s secf num" text-anchor="end">1000 K/W</text>
+<line x1="44" y1="7.33" x2="44" y2="157.33" class="grid thin"/>
+<line x1="107.33" y1="7.33" x2="107.33" y2="157.33" class="grid thin"/>
+<line x1="170.67" y1="7.33" x2="170.67" y2="157.33" class="grid thin"/>
+<line x1="234" y1="7.33" x2="234" y2="157.33" class="grid thin"/>
+<line x1="297.33" y1="7.33" x2="297.33" y2="157.33" class="grid thin"/>
+<line x1="360.67" y1="7.33" x2="360.67" y2="157.33" class="grid thin"/>
+<line x1="424" y1="7.33" x2="424" y2="157.33" class="grid thin"/>
+<text x="44" y="166.5" class="s secf num" text-anchor="middle">1</text>
+<text x="107.33" y="166.5" class="s secf num" text-anchor="middle">2</text>
+<text x="170.67" y="166.5" class="s secf num" text-anchor="middle">4</text>
+<text x="234" y="166.5" class="s secf num" text-anchor="middle">8</text>
+<text x="297.33" y="166.5" class="s secf num" text-anchor="middle">16</text>
+<text x="360.67" y="166.5" class="s secf num" text-anchor="middle">32</text>
+<text x="424" y="166.5" class="s secf num" text-anchor="middle">64 cm²</text>
+<line x1="44" y1="157.33" x2="424" y2="157.33" class="zero thin"/>
+<polyline points="44,11.42 51.92,14.7 59.83,17.95 67.75,21.16 75.67,24.34 83.58,27.48 91.5,30.6 99.42,33.69 107.33,36.75 115.25,39.8 123.17,42.81 131.08,45.81 139,48.79 146.92,51.74 154.83,54.67 162.75,57.58 170.67,60.47 178.58,63.34 186.5,66.19 194.42,69.01 202.33,71.81 210.25,74.58 218.17,77.33 226.08,80.05 234,82.73 241.92,85.39 249.83,88.01 257.75,90.59 265.67,93.14 273.58,95.65 281.5,98.11 289.42,100.52 297.33,102.89 305.25,105.2 313.17,107.46 321.08,109.66 329,111.8 336.92,113.87 344.83,115.88 352.75,117.81 360.67,119.68 368.58,121.47 376.5,123.18 384.42,124.82 392.33,126.37 400.25,127.85 408.17,129.24 416.08,130.55 424,131.78" class="s1 thick"/>
+<circle cx="234" cy="82.73" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,34.48 51.92,37.74 59.83,40.96 67.75,44.14 75.67,47.28 83.58,50.39 91.5,53.47 99.42,56.52 107.33,59.54 115.25,62.52 123.17,65.48 131.08,68.41 139,71.31 146.92,74.18 154.83,77.02 162.75,79.83 170.67,82.61 178.58,85.35 186.5,88.06 194.42,90.73 202.33,93.37 210.25,95.96 218.17,98.51 226.08,101.01 234,103.46 241.92,105.87 249.83,108.22 257.75,110.51 265.67,112.74 273.58,114.9 281.5,117 289.42,119.04 297.33,121 305.25,122.88 313.17,124.69 321.08,126.42 329,128.07 336.92,129.64 344.83,131.12 352.75,132.52 360.67,133.84 368.58,135.08 376.5,136.23 384.42,137.3 392.33,138.3 400.25,139.21 408.17,140.06 416.08,140.83 424,141.53" class="s2 thick"/>
+<circle cx="234" cy="103.46" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,57.3 51.92,60.52 59.83,63.69 67.75,66.81 75.67,69.9 83.58,72.94 91.5,75.94 99.42,78.9 107.33,81.82 115.25,84.71 123.17,87.55 131.08,90.35 139,93.11 146.92,95.83 154.83,98.5 162.75,101.12 170.67,103.7 178.58,106.22 186.5,108.69 194.42,111.1 202.33,113.45 210.25,115.73 218.17,117.95 226.08,120.1 234,122.18 241.92,124.18 249.83,126.11 257.75,127.95 265.67,129.72 273.58,131.4 281.5,132.99 289.42,134.5 297.33,135.93 305.25,137.26 313.17,138.51 321.08,139.68 329,140.76 336.92,141.76 344.83,142.69 352.75,143.53 360.67,144.3 368.58,145 376.5,145.64 384.42,146.21 392.33,146.72 400.25,147.18 408.17,147.58 416.08,147.94 424,148.25" class="s3 thick"/>
+<circle cx="234" cy="122.18" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 201.61)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">5 W/(m²·K): 138.0 K/W</text>
+<line x1="123.35" y1="20.75" x2="136.8" y2="20.75" class="s2 thick"/>
+<text x="140.46" y="23.1" class="s">10 W/(m²·K): 74.5 K/W</text>
+<line x1="240.7" y1="20.75" x2="254.15" y2="20.75" class="s3 thick"/>
+<text x="257.81" y="23.1" class="s">20 W/(m²·K): 42.7 K/W</text>
+<text x="6" y="36.67" class="s secf">图例中的数值对应每面 8 cm²。该系数合并了静止空气中的对流和辐射，是模型中最不确定的数。</text>
+</g>
+</svg>

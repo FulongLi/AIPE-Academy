@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 462.21" width="290" height="304.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">热量经散热焊盘进入铜箔，横向扩散，穿过电路板，再从两面散到空气中</title>
+<desc id="figure-desc">双层电路板的剖面。贴片器件坐在上层铜箔的散热焊盘上。焊盘下方有铜管状的导热过孔，穿过基材通到下层铜箔。箭头表示热量从结向下进入焊盘，在两层铜箔中横向扩散，经过孔向下，再从电路板的两面散到空气中。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">热量经散热焊盘进入铜箔，横向扩散，穿过电路</text>
+<text x="6" y="51.28" class="t">板，再从两面散到空气中</text>
+<text x="6" y="75.48" class="s secf">器件下方假设电路板的剖面，模型示意图；宽度按比例，</text>
+<text x="6" y="99.68" class="s secf">厚度放大</text>
+<g transform="translate(0 103.79)">
+<rect x="160" y="48" width="120" height="30" rx="2" class="white ink f"/>
+<rect x="198" y="57" width="44" height="9" rx="1.5" class="accent f"/>
+<rect x="170" y="78" width="100" height="6" rx="0" class="s2f" style="stroke:none"/>
+<rect x="30" y="84" width="380" height="6" rx="0" class="s2f" style="stroke:none"/>
+<rect x="30" y="90" width="380" height="60" rx="0" class="neutral f"/>
+<rect x="30" y="150" width="380" height="6" rx="0" class="s2f" style="stroke:none"/>
+<rect x="197" y="90" width="6" height="60" rx="0" class="s2f" style="stroke:none"/>
+<rect x="198.5" y="90" width="3" height="60" rx="0" class="white" style="stroke:none"/>
+<rect x="217" y="90" width="6" height="60" rx="0" class="s2f" style="stroke:none"/>
+<rect x="218.5" y="90" width="3" height="60" rx="0" class="white" style="stroke:none"/>
+<rect x="237" y="90" width="6" height="60" rx="0" class="s2f" style="stroke:none"/>
+<rect x="238.5" y="90" width="3" height="60" rx="0" class="white" style="stroke:none"/>
+<line x1="220" y1="98" x2="220" y2="135.38" class="ink thick"/>
+<polygon points="220,146 224.46,135.38 215.54,135.38" class="inkf" style="stroke:none"/>
+<line x1="220" y1="66" x2="220" y2="72.38" class="ink thick"/>
+<polygon points="220,83 224.46,72.38 215.54,72.38" class="inkf" style="stroke:none"/>
+<line x1="154" y1="78" x2="108.62" y2="78" class="ink thick"/>
+<polygon points="98,78 108.62,82.46 108.62,73.54" class="inkf" style="stroke:none"/>
+<line x1="172" y1="163" x2="118.62" y2="163" class="ink thick"/>
+<polygon points="108,163 118.62,167.46 118.62,158.54" class="inkf" style="stroke:none"/>
+<line x1="108" y1="70" x2="108" y2="50.62" class="sec"/>
+<polygon points="108,40 103.54,50.62 112.46,50.62" class="secf" style="stroke:none"/>
+<line x1="108" y1="172" x2="108" y2="191.38" class="sec"/>
+<polygon points="108,202 112.46,191.38 103.54,191.38" class="secf" style="stroke:none"/>
+<line x1="60" y1="70" x2="60" y2="50.62" class="sec"/>
+<polygon points="60,40 55.54,50.62 64.46,50.62" class="secf" style="stroke:none"/>
+<line x1="60" y1="172" x2="60" y2="191.38" class="sec"/>
+<polygon points="60,202 64.46,191.38 55.54,191.38" class="secf" style="stroke:none"/>
+<line x1="286" y1="78" x2="331.38" y2="78" class="ink thick"/>
+<polygon points="342,78 331.38,73.54 331.38,82.46" class="inkf" style="stroke:none"/>
+<line x1="268" y1="163" x2="321.38" y2="163" class="ink thick"/>
+<polygon points="332,163 321.38,158.54 321.38,167.46" class="inkf" style="stroke:none"/>
+<line x1="332" y1="70" x2="332" y2="50.62" class="sec"/>
+<polygon points="332,40 327.54,50.62 336.46,50.62" class="secf" style="stroke:none"/>
+<line x1="332" y1="172" x2="332" y2="191.38" class="sec"/>
+<polygon points="332,202 336.46,191.38 327.54,191.38" class="secf" style="stroke:none"/>
+<line x1="380" y1="70" x2="380" y2="50.62" class="sec"/>
+<polygon points="380,40 375.54,50.62 384.46,50.62" class="secf" style="stroke:none"/>
+<line x1="380" y1="172" x2="380" y2="191.38" class="sec"/>
+<polygon points="380,202 384.46,191.38 375.54,191.38" class="secf" style="stroke:none"/>
+<text x="220" y="44" class="s" text-anchor="middle">结</text>
+<text x="34" y="125.84" class="s secf" text-anchor="start">基材 1.6 mm</text>
+<text x="255.14" y="125.84" class="s secf" text-anchor="start">导热过孔</text>
+<text x="30" y="32" class="s secf" text-anchor="start">散到空气</text>
+<text x="220" y="195.84" class="s secf" text-anchor="middle">散到空气</text>
+</g>
+<g transform="translate(0 314.58)">
+<rect x="6" y="16.36" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="29.21" class="s">铜：焊盘、两层铜箔、过孔壁</text>
+<rect x="261.09" y="16.36" width="15.02" height="15.02" rx="3.03" class="neutral f"/>
+<text x="285.21" y="29.21" class="s">基材</text>
+<rect x="332.59" y="16.36" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="356.72" y="29.21" class="s">结</text>
+<line x1="6" y1="49.74" x2="39.38" y2="49.74" class="ink thick"/>
+<text x="48.48" y="55.08" class="s">固体中的热流</text>
+<line x1="162.62" y1="49.74" x2="196" y2="49.74" class="sec thick"/>
+<text x="205.1" y="55.08" class="s">散到空气的热流</text>
+<text x="6" y="85.95" class="s secf">假设值，不对应任何产品：焊盘宽 5 mm，铜厚 35 μm，</text>
+<text x="6" y="110.15" class="s secf">9 个直径 0.3 mm 的过孔按 1 mm 间距排列，剖面切到</text>
+<text x="6" y="134.35" class="s secf">其中三个。</text>
+</g>
+</svg>

@@ -82,7 +82,7 @@ After five time constants less than 1 % is left, which for most purposes is the 
 
 *Figure 6. Ten steps against the exact curve.*
 
-The equation can also be taken at its word. Compute the slope now, move along it for a short step, and repeat. The shorter the step, the closer the chain of straight pieces comes to the exact curve; this is how a circuit simulator works.
+The equation can also be taken at its word. Compute the slope now, move along it for a short step, and repeat. The shorter the step, the closer the chain of straight pieces comes to the exact curve; this is the idea behind every circuit simulator.
 
 ## Worked example
 
@@ -141,4 +141,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [DC circuit fundamentals](../circuits/dc-circuit-fundamentals.md). Next: [Capacitors, inductors and RC/RL transients](../circuits/capacitors-inductors-and-rc-rl-transients.md).
+Previous: [Node, mesh and equivalent-circuit methods](../circuits/circuit-analysis-methods.md). Next: [Capacitors, inductors and RC/RL transients](../circuits/capacitors-inductors-and-rc-rl-transients.md).

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 522.12" width="290" height="344.12" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Arrows add head to tail: the horizontal parts add, and the vertical parts add</title>
+<desc id="figure-desc">An arrow of 230.9 V lies along the horizontal axis. From its tip a second arrow of 100 V rises at 60 degrees. A third arrow from the origin to the tip of the second is their sum: 294 V at 17.1 degrees. Dashed lines show the parts of the sum, 280.9 V horizontal and 86.6 V vertical.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Arrows add head to tail: the</text>
+<text x="6" y="51.28" class="t">horizontal parts add, and the vertical</text>
+<text x="6" y="76.92" class="t">parts add</text>
+<text x="6" y="101.12" class="s secf">Two voltages of one frequency and their sum,</text>
+<text x="6" y="125.32" class="s secf">as RMS values in V</text>
+<g transform="translate(0 132.41)">
+<line x1="18" y1="132" x2="354.65" y2="132" class="zero thin"/>
+<line x1="26" y1="140" x2="26" y2="14" class="zero thin"/>
+<line x1="284.65" y1="132" x2="340.65" y2="132" class="sec dash"/>
+<line x1="340.65" y1="132" x2="340.65" y2="35.01" class="sec dash"/>
+<line x1="26" y1="132" x2="330.5" y2="38.13" class="s3 thick"/>
+<polygon points="340.65,35.01 329.19,33.87 331.82,42.4" class="s3f" style="stroke:none"/>
+<line x1="26" y1="132" x2="274.03" y2="132" class="s1 thick"/>
+<polygon points="284.65,132 274.03,127.54 274.03,136.46" class="s1f" style="stroke:none"/>
+<line x1="284.65" y1="132" x2="335.34" y2="44.2" class="s2 thick"/>
+<polygon points="340.65,35.01 331.48,41.97 339.21,46.43" class="s2f" style="stroke:none"/>
+<text x="155.33" y="152.86" class="s" text-anchor="middle">230.9 V</text>
+<text x="312.65" y="152.86" class="s" text-anchor="middle">50.0 V</text>
+<text x="352.79" y="87.5" class="s" text-anchor="start">86.6 V</text>
+<text x="177.33" y="69.85" class="s" text-anchor="end">294 V</text>
+</g>
+<g transform="translate(0 300.22)">
+<line x1="6" y1="45.56" x2="39.38" y2="45.56" class="s1 thick"/>
+<text x="48.48" y="50.9" class="s"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em"> = 230.9 V at 0°</tspan></text>
+<line x1="230.71" y1="45.56" x2="264.09" y2="45.56" class="s2 thick"/>
+<text x="273.2" y="50.9" class="s"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em"> = 100 V at 60°</tspan></text>
+<line x1="6" y1="71.43" x2="39.38" y2="71.43" class="s3 thick"/>
+<text x="48.48" y="76.77" class="s">sum = 294 V at 17.1°</text>
+<text x="6" y="107.65" class="s secf">V1 and V2 are the complex voltages that the</text>
+<text x="6" y="131.85" class="s secf">text writes with a line under the letter.</text>
+<text x="6" y="160.22" class="s secf">The lengths alone would add to 330.9 V; the</text>
+<text x="6" y="184.42" class="s secf">sum is shorter because the arrows point in</text>
+<text x="6" y="208.62" class="s secf">different directions.</text>
+</g>
+</svg>

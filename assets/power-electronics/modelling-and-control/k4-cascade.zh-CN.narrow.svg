@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 764.23" width="290" height="503.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两个环路，一个套在另一个里面：电压控制器给出电流指令，这个指令被限幅</title>
+<desc id="figure-desc">一幅框图。从左到右排成一行：电压给定进入求和点，误差经过电压 PI 控制器和限幅器，限幅器的输出就是电流给定。第二个求和点把它与电感电流比较；电流 PI 控制器给出变换器的占空比，变换器的电感电流流入负载和电容，得到输出电压。电感电流返回第二个求和点，输出电压在更低一层返回第一个求和点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">两个环路，一个套在另一个里面：电压控制器给</text>
+<text x="6" y="51.28" class="t">出电流指令，这个指令被限幅</text>
+<text x="6" y="75.48" class="s secf">降压变换器级联控制的框图；限幅器把电流给定限制在</text>
+<text x="6" y="99.68" class="s secf">4 A 以内</text>
+<g transform="translate(0 90.41)">
+<line x1="217.31" y1="30.37" x2="217.31" y2="51.46" class="ink"/>
+<polygon points="217.31,62.08 221.78,51.46 212.85,51.46" class="inkf" style="stroke:none"/>
+<text x="227.94" y="49.56" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="217.31" cy="74.21" r="12.14" class="ink white"/>
+<text x="209.73" y="57.52" class="s secf" text-anchor="end">+</text>
+<text x="199.11" y="90.9" class="s secf" text-anchor="end">−</text>
+<line x1="217.31" y1="86.35" x2="217.31" y2="106.08" class="ink"/>
+<polygon points="217.31,116.7 221.78,106.08 212.85,106.08" class="inkf" style="stroke:none"/>
+<rect x="176.54" y="116.7" width="81.55" height="63.27" rx="7.59" class="neutral f"/>
+<text x="217.31" y="142.41" class="" text-anchor="middle">PI</text>
+<text x="217.31" y="164.94" class="s secf" text-anchor="middle">电压</text>
+<line x1="217.31" y1="179.97" x2="217.31" y2="199.69" class="ink"/>
+<polygon points="217.31,210.31 221.78,199.69 212.85,199.69" class="inkf" style="stroke:none"/>
+<rect x="176.54" y="210.31" width="81.55" height="63.27" rx="7.59" class="accent f"/>
+<polyline points="197.59,237.28 208.21,237.28 226.42,219.07 237.04,219.07" class="ink"/>
+<text x="217.31" y="258.55" class="s secf" text-anchor="middle">限幅</text>
+<line x1="217.31" y1="273.58" x2="217.31" y2="294.67" class="ink"/>
+<polygon points="217.31,305.29 221.78,294.67 212.85,294.67" class="inkf" style="stroke:none"/>
+<text x="227.94" y="292.77" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="217.31" cy="317.43" r="12.14" class="ink white"/>
+<text x="209.73" y="300.74" class="s secf" text-anchor="end">+</text>
+<text x="199.11" y="334.12" class="s secf" text-anchor="end">−</text>
+<line x1="217.31" y1="329.57" x2="217.31" y2="349.29" class="ink"/>
+<polygon points="217.31,359.91 221.78,349.29 212.85,349.29" class="inkf" style="stroke:none"/>
+<rect x="176.54" y="359.91" width="81.55" height="63.27" rx="7.59" class="neutral f"/>
+<text x="217.31" y="385.62" class="" text-anchor="middle">PI</text>
+<text x="217.31" y="408.15" class="s secf" text-anchor="middle">电流</text>
+<line x1="217.31" y1="423.18" x2="217.31" y2="444.27" class="ink"/>
+<polygon points="217.31,454.89 221.78,444.27 212.85,444.27" class="inkf" style="stroke:none"/>
+<text x="227.94" y="442.37" class="s" text-anchor="start"><tspan font-style="italic">d</tspan></text>
+<rect x="176.54" y="454.89" width="81.55" height="63.27" rx="7.59" class="neutral f"/>
+<text x="217.31" y="480.6" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">id</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="217.31" y="503.13" class="s secf" text-anchor="middle">变换器</text>
+<line x1="217.31" y1="518.16" x2="217.31" y2="539.25" class="ink"/>
+<polygon points="217.31,549.87 221.78,539.25 212.85,539.25" class="inkf" style="stroke:none"/>
+<text x="227.94" y="537.35" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<rect x="176.54" y="549.87" width="81.55" height="63.27" rx="7.59" class="neutral f"/>
+<text x="217.31" y="575.58" class="" text-anchor="middle"><tspan font-style="italic">R</tspan> ∥ <tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">C</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="217.31" y="598.11" class="s secf" text-anchor="middle">负载</text>
+<line x1="217.31" y1="613.14" x2="217.31" y2="645" class="ink"/>
+<polygon points="217.31,655.62 221.78,645 212.85,645" class="inkf" style="stroke:none"/>
+<text x="227.94" y="643.73" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="217.31" cy="534.01" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="217.31,534.01 41.93,534.01 41.93,317.43" class="ink"/>
+<line x1="41.93" y1="317.43" x2="194.56" y2="317.43" class="ink"/>
+<polygon points="205.18,317.43 194.56,312.97 194.56,321.89" class="inkf" style="stroke:none"/>
+<circle cx="217.31" cy="626.79" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="217.31,626.79 17.66,626.79 17.66,74.21" class="ink"/>
+<line x1="17.66" y1="74.21" x2="194.56" y2="74.21" class="ink"/>
+<polygon points="205.18,74.21 194.56,69.75 194.56,78.67" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 755.13)">
+
+</g>
+</svg>

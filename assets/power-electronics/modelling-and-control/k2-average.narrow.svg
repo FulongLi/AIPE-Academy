@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 432.1" width="290" height="284.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Peak control commands the peak: the average lies below the command</title>
+<desc id="figure-desc">The commanded current is a constant 2.90 A. The threshold falls from it by the compensating ramp; the triangular inductor current meets the threshold at 2.70 A, 0.20 A below the command, and its average of 2.50 A lies another 0.20 A lower, half the ripple.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Peak control commands the peak: the</text>
+<text x="6" y="51.28" class="t">average lies below the command</text>
+<text x="6" y="75.48" class="s secf">Inductor current in A over two periods at the</text>
+<text x="6" y="99.68" class="s secf">operating point, with the commanded current,</text>
+<text x="6" y="123.88" class="s secf">the threshold and the average (simulation)</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="164" x2="282" y2="164" class="grid thin"/>
+<text x="48.9" y="169.84" class="s secf num" text-anchor="end">2.2</text>
+<line x1="58" y1="126.5" x2="282" y2="126.5" class="grid thin"/>
+<text x="48.9" y="132.34" class="s secf num" text-anchor="end">2.4</text>
+<line x1="58" y1="89" x2="282" y2="89" class="grid thin"/>
+<text x="48.9" y="94.84" class="s secf num" text-anchor="end">2.6</text>
+<line x1="58" y1="51.5" x2="282" y2="51.5" class="grid thin"/>
+<text x="48.9" y="57.34" class="s secf num" text-anchor="end">2.8</text>
+<line x1="58" y1="14" x2="282" y2="14" class="grid thin"/>
+<text x="48.9" y="19.84" class="s secf num" text-anchor="end">3.0</text>
+<line x1="58" y1="14" x2="58" y2="164" class="grid thin"/>
+<line x1="170" y1="14" x2="170" y2="164" class="grid thin"/>
+<line x1="282" y1="14" x2="282" y2="164" class="grid thin"/>
+<text x="58" y="184.86" class="s secf num" text-anchor="middle">0</text>
+<text x="170" y="184.86" class="s secf num" text-anchor="middle"><tspan font-style="italic">T</tspan></text>
+<text x="282" y="184.86" class="s secf num" text-anchor="middle">2<tspan font-style="italic">T</tspan></text>
+<rect x="58" y="32.74" width="224" height="75.01" rx="0" class="accent" style="stroke:none"/>
+<polyline points="58,32.74 170,107.74 170,32.74 282,107.74" class="sec dash"/>
+<line x1="58" y1="32.74" x2="282" y2="32.74" class="sec dash"/>
+<line x1="58" y1="107.75" x2="282" y2="107.75" class="sec dash"/>
+<polyline points="58,145.26 114,70.24 170,145.26 226,70.24 282,145.26" class="s1 thick"/>
+<text x="294.14" y="38.59" class="s" text-anchor="start">command 2.9 A</text>
+<text x="294.14" y="76.09" class="s" text-anchor="start">peak 2.7 A</text>
+<text x="294.14" y="113.59" class="s" text-anchor="start">average 2.5 A</text>
+</g>
+<g transform="translate(0 338.71)">
+<line x1="6" y1="20.53" x2="39.38" y2="20.53" class="s1 thick"/>
+<text x="48.48" y="25.87" class="s"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em"> inductor current</tspan></text>
+<line x1="6" y1="46.4" x2="39.38" y2="46.4" class="sec dash thick"/>
+<text x="48.48" y="51.74" class="s">threshold of the comparator</text>
+<rect x="6" y="64.76" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="77.61" class="s">gap of 0.4 A between command and average</text>
+</g>
+</svg>

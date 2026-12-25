@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 534.07" width="290" height="352" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">An estimate with one digit per input usually lands within a factor of 3; a prefix slip is off by 1000</title>
+<desc id="figure-desc">Four dots close to one on a scale from a tenth to a thousand, all inside a band from a third to three: the energy of the inductor estimated at 1.92 times its exact value, the energy of the capacitor at 0.69, the charge of one period at 1.20 and the running time from the battery at 0.88. A fifth dot far to the right, at 1000, is a result with a misread prefix.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">An estimate with one digit per input</text>
+<text x="6" y="51.28" class="t">usually lands within a factor of 3; a</text>
+<text x="6" y="76.92" class="t">prefix slip is off by 1000</text>
+<text x="6" y="101.12" class="s secf">Estimate divided by exact value, on a scale</text>
+<text x="6" y="125.32" class="s secf">of powers of ten; the band is what an</text>
+<text x="6" y="149.52" class="s secf">estimate may miss by</text>
+<g transform="translate(0 164.54)">
+<rect x="67.86" y="0" width="98.29" height="258.69" class="t1" style="stroke:none"/>
+<line x1="14" y1="0" x2="14" y2="258.69" class="grid thin"/>
+<line x1="117" y1="0" x2="117" y2="258.69" class="sec dash"/>
+<line x1="220" y1="0" x2="220" y2="258.69" class="grid thin"/>
+<line x1="323" y1="0" x2="323" y2="258.69" class="grid thin"/>
+<line x1="426" y1="0" x2="426" y2="258.69" class="grid thin"/>
+<text x="178.28" y="20.86" class="s" text-anchor="start">energy of the inductor</text>
+<text x="178.28" y="42.56" class="s secf" text-anchor="start">900 μJ / 469 μJ = 1.92</text>
+<circle cx="146.18" cy="25.03" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="178.28" y="72.6" class="s" text-anchor="start">energy of the capacitor</text>
+<text x="178.28" y="94.3" class="s secf" text-anchor="start">5 mJ / 7.2 mJ = 0.69</text>
+<circle cx="100.69" cy="76.77" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="178.28" y="124.34" class="s" text-anchor="start">charge in one period</text>
+<text x="178.28" y="146.03" class="s secf" text-anchor="start">30 μC / 25 μC = 1.20</text>
+<circle cx="125.16" cy="128.51" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="178.28" y="176.08" class="s" text-anchor="start">running time on battery</text>
+<text x="178.28" y="197.77" class="s secf" text-anchor="start">6.7 h / 7.6 h = 0.88</text>
+<circle cx="111.14" cy="180.25" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="426" cy="231.99" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="412.34" y="227.81" class="s" text-anchor="end">a misread prefix</text>
+<text x="412.34" y="249.51" class="s secf" text-anchor="end">× 1000</text>
+<text x="14" y="280.39" class="s secf" text-anchor="start">0.1</text>
+<text x="117" y="280.39" class="s secf" text-anchor="middle">1</text>
+<text x="220" y="280.39" class="s secf" text-anchor="middle">10</text>
+<text x="323" y="280.39" class="s secf" text-anchor="middle">100</text>
+<text x="426" y="280.39" class="s secf" text-anchor="end">1000</text>
+</g>
+<g transform="translate(0 459.88)">
+<circle cx="13.51" cy="27.2" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="32.54" class="s">estimate over exact value</text>
+<rect x="6" y="45.56" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="30.12" y="58.41" class="s">within a factor of 3</text>
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 423.88" width="290" height="279.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">箭头首尾相接地相加：水平分量相加，垂直分量相加</title>
+<desc id="figure-desc">一根 230.9 V 的箭头沿横轴放置。从它的顶端出发，第二根 100 V 的箭头以 60° 向上。从原点到第二根箭头顶端的第三根箭头就是两者之和：294 V，角度 17.1°。虚线标出和的两个分量：水平 280.9 V，垂直 86.6 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">箭头首尾相接地相加：水平分量相加，垂直分量</text>
+<text x="6" y="51.28" class="t">相加</text>
+<text x="6" y="75.48" class="s secf">两个同频率的电压及其和，有效值，单位 V</text>
+<g transform="translate(0 82.57)">
+<line x1="18" y1="132" x2="354.65" y2="132" class="zero thin"/>
+<line x1="26" y1="140" x2="26" y2="14" class="zero thin"/>
+<line x1="284.65" y1="132" x2="340.65" y2="132" class="sec dash"/>
+<line x1="340.65" y1="132" x2="340.65" y2="35.01" class="sec dash"/>
+<line x1="26" y1="132" x2="330.5" y2="38.13" class="s3 thick"/>
+<polygon points="340.65,35.01 329.19,33.87 331.82,42.4" class="s3f" style="stroke:none"/>
+<line x1="26" y1="132" x2="274.03" y2="132" class="s1 thick"/>
+<polygon points="284.65,132 274.03,127.54 274.03,136.46" class="s1f" style="stroke:none"/>
+<line x1="284.65" y1="132" x2="335.34" y2="44.2" class="s2 thick"/>
+<polygon points="340.65,35.01 331.48,41.97 339.21,46.43" class="s2f" style="stroke:none"/>
+<text x="155.33" y="152.86" class="s" text-anchor="middle">230.9 V</text>
+<text x="312.65" y="152.86" class="s" text-anchor="middle">50.0 V</text>
+<text x="352.79" y="87.5" class="s" text-anchor="start">86.6 V</text>
+<text x="177.33" y="69.85" class="s" text-anchor="end">294 V</text>
+</g>
+<g transform="translate(0 250.38)">
+<line x1="6" y1="45.56" x2="39.38" y2="45.56" class="s1 thick"/>
+<text x="48.48" y="50.9" class="s"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em"> = 230.9 V，0°</tspan></text>
+<line x1="210.02" y1="45.56" x2="243.4" y2="45.56" class="s2 thick"/>
+<text x="252.5" y="50.9" class="s"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em"> = 100 V，60°</tspan></text>
+<line x1="6" y1="71.43" x2="39.38" y2="71.43" class="s3 thick"/>
+<text x="48.48" y="76.77" class="s">和 = 294 V，17.1°</text>
+<text x="6" y="107.65" class="s secf">V1 和 V2 就是正文中字母下面带横线的复数电压。</text>
+<text x="6" y="136.02" class="s secf">只把长度相加会得到 330.9 V；两根箭头方向不同，所以</text>
+<text x="6" y="160.22" class="s secf">和要短一些。</text>
+</g>
+</svg>

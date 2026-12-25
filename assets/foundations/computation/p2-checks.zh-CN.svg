@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 231.44" width="720" height="378.72" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">三项检查，两种步长：步长变小，三个残差都缩小</title>
+<desc id="figure-desc">对数坐标上的三组柱，每组对应一项检查：步长减半时答案移动多少，与解析解相差多少，有多少能量对不上账。每一组里，粗步长 12.0 μs 的柱都比细步长 1.2 μs 的柱高出大约两个数量级或更多。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">三项检查，两种步长：步长变小，三个残差都缩小</text>
+<text x="6" y="22.55" class="s secf">带负载的滤波器每项检查留下的残差，相对于阶跃电压或电源送出的能量；对数坐标</text>
+<g transform="translate(0 21.99)">
+<line x1="40" y1="133.72" x2="420" y2="133.72" class="grid thin"/>
+<text x="36.33" y="136.29" class="s secf num" text-anchor="end">10⁻⁸</text>
+<line x1="40" y1="97.44" x2="420" y2="97.44" class="grid thin"/>
+<text x="36.33" y="100.01" class="s secf num" text-anchor="end">10⁻⁶</text>
+<line x1="40" y1="61.16" x2="420" y2="61.16" class="grid thin"/>
+<text x="36.33" y="63.73" class="s secf num" text-anchor="end">10⁻⁴</text>
+<line x1="40" y1="24.88" x2="420" y2="24.88" class="grid thin"/>
+<text x="36.33" y="27.45" class="s secf num" text-anchor="end">10⁻²</text>
+<rect x="70.6" y="33.08" width="30" height="136.92" rx="0" class="s1f" style="stroke:none"/>
+<rect x="106.07" y="69.42" width="30" height="100.58" rx="0" class="s2f" style="stroke:none"/>
+<rect x="197.27" y="30.83" width="30" height="139.17" rx="0" class="s1f" style="stroke:none"/>
+<rect x="232.73" y="67.16" width="30" height="102.84" rx="0" class="s2f" style="stroke:none"/>
+<rect x="323.93" y="66.89" width="30" height="103.11" rx="0" class="s1f" style="stroke:none"/>
+<rect x="359.4" y="154.06" width="30" height="15.94" rx="0" class="s2f" style="stroke:none"/>
+<line x1="40" y1="170" x2="420" y2="170" class="zero thin"/>
+<text x="103.33" y="179.17" class="s secf num" text-anchor="middle">步长减半</text>
+<text x="230" y="179.17" class="s secf num" text-anchor="middle">解析解</text>
+<text x="356.67" y="179.17" class="s secf num" text-anchor="middle">能量</text>
+</g>
+<g transform="translate(0 207.61)">
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="17.23" class="s">粗步长 12.0 μs</text>
+<rect x="85.12" y="11.59" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="95.39" y="17.23" class="s">细步长 1.2 μs</text>
+</g>
+</svg>

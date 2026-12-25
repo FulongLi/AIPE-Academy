@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 270.27" width="720" height="442.25" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A large copper area gains less than its size: the far copper is cooler and does less</title>
+<desc id="figure-desc">A falling curve of the resistance from junction to ambient against copper area. A dashed straight line shows a board that would be at one temperature everywhere. The real curve follows it for small areas and bends away above it as the area grows, towards a floor that no area gets below.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A large copper area gains less than its size: the far copper is cooler and does</text>
+<text x="6" y="23.83" class="t">less</text>
+<text x="6" y="34.47" class="s secf">Model result: junction to ambient in K/W against copper area per face in cm², both axes logarithmic</text>
+<g transform="translate(0 41.07)">
+<line x1="44" y1="154.1" x2="424" y2="154.1" class="grid thin"/>
+<text x="40.33" y="156.66" class="s secf num" text-anchor="end">20</text>
+<line x1="44" y1="123.36" x2="424" y2="123.36" class="grid thin"/>
+<text x="40.33" y="125.93" class="s secf num" text-anchor="end">50</text>
+<line x1="44" y1="100.11" x2="424" y2="100.11" class="grid thin"/>
+<text x="40.33" y="102.68" class="s secf num" text-anchor="end">100</text>
+<line x1="44" y1="76.86" x2="424" y2="76.86" class="grid thin"/>
+<text x="40.33" y="79.42" class="s secf num" text-anchor="end">200</text>
+<line x1="44" y1="46.12" x2="424" y2="46.12" class="grid thin"/>
+<text x="40.33" y="48.69" class="s secf num" text-anchor="end">500 K/W</text>
+<line x1="44" y1="34.83" x2="44" y2="184.83" class="grid thin"/>
+<line x1="107.33" y1="34.83" x2="107.33" y2="184.83" class="grid thin"/>
+<line x1="170.67" y1="34.83" x2="170.67" y2="184.83" class="grid thin"/>
+<line x1="234" y1="34.83" x2="234" y2="184.83" class="grid thin"/>
+<line x1="297.33" y1="34.83" x2="297.33" y2="184.83" class="grid thin"/>
+<line x1="360.67" y1="34.83" x2="360.67" y2="184.83" class="grid thin"/>
+<line x1="424" y1="34.83" x2="424" y2="184.83" class="grid thin"/>
+<text x="44" y="194" class="s secf num" text-anchor="middle">1</text>
+<text x="107.33" y="194" class="s secf num" text-anchor="middle">2</text>
+<text x="170.67" y="194" class="s secf num" text-anchor="middle">4</text>
+<text x="234" y="194" class="s secf num" text-anchor="middle">8</text>
+<text x="297.33" y="194" class="s secf num" text-anchor="middle">16</text>
+<text x="360.67" y="194" class="s secf num" text-anchor="middle">32</text>
+<text x="424" y="194" class="s secf num" text-anchor="middle">64 cm²</text>
+<line x1="44" y1="184.83" x2="424" y2="184.83" class="zero thin"/>
+<line x1="44" y1="153.08" x2="424" y2="153.08" class="sec dash"/>
+<text x="46.44" y="161.15" class="s secf" text-anchor="start">floor 20.6 K/W</text>
+<polyline points="44,41.52 51.92,44.81 59.83,48.07 67.75,51.28 75.67,54.47 83.58,57.63 91.5,60.76 99.42,63.87 107.33,66.96 115.25,70.02 123.17,73.07 131.08,76.1 139,79.12 146.92,82.12 154.83,85.11 162.75,88.08 170.67,91.04 178.58,93.99 186.5,96.93 194.42,99.85 202.33,102.77 210.25,105.67 218.17,108.56 226.08,111.44 234,114.31 241.92,117.16 249.83,120.01 257.75,122.84 265.67,125.66 273.58,128.47 281.5,131.26 289.42,134.04 297.33,136.8 305.25,139.54 313.17,142.27 321.08,144.98 329,147.67 336.92,150.35 344.83,152.99 352.75,155.62 360.67,158.22 368.58,160.8 376.5,163.34 384.42,165.86 392.33,168.34 400.25,170.8 408.17,173.21 416.08,175.59 424,177.93" class="s2 dash thick"/>
+<polyline points="44,41.15 51.92,44.41 59.83,47.62 67.75,50.8 75.67,53.93 83.58,57.04 91.5,60.11 99.42,63.15 107.33,66.16 115.25,69.14 123.17,72.09 131.08,75.01 139,77.91 146.92,80.77 154.83,83.61 162.75,86.41 170.67,89.18 178.58,91.92 186.5,94.62 194.42,97.29 202.33,99.92 210.25,102.5 218.17,105.05 226.08,107.54 234,109.99 241.92,112.39 249.83,114.73 257.75,117.02 265.67,119.25 273.58,121.41 281.5,123.5 289.42,125.53 297.33,127.49 305.25,129.37 313.17,131.17 321.08,132.9 329,134.54 336.92,136.11 344.83,137.59 352.75,138.99 360.67,140.3 368.58,141.54 376.5,142.69 384.42,143.76 392.33,144.75 400.25,145.66 408.17,146.51 416.08,147.27 424,147.98" class="s1 thick"/>
+<circle cx="360.67" cy="140.3" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="6" y="7.33" class="s" text-anchor="start">copper 32 cm² per face: 30.2 K/W</text>
+<text x="6" y="17.23" class="s secf" text-anchor="start">junction 58.1 °C</text>
+<text x="6" y="27.13" class="s secf" text-anchor="start">fin efficiency 56 %</text>
+</g>
+<g transform="translate(0 240.57)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">the board</text>
+<line x1="74.07" y1="20.75" x2="87.52" y2="20.75" class="s2 dash thick"/>
+<text x="91.18" y="23.1" class="s">a board at one temperature</text>
+</g>
+</svg>

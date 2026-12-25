@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280.13" width="720" height="458.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">按周期平均，二极管损耗 0.94 W，晶体管损耗 0.16 W</title>
+<desc id="figure-desc">两个开关周期内的两幅图。上图是电流：每个周期的前一段晶体管中为 2.5 A，其余时间二极管中为 2.5 A。下图是损耗的功率：晶体管导通时为 0.31 W，二极管导通时为 1.88 W；虚线是一个周期内的平均值 0.16 W 和 0.94 W。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">按周期平均，二极管损耗 0.94 W，晶体管损耗 0.16 W</text>
+<text x="6" y="22.55" class="s secf">占空比为 0.5 时，两个开关周期内各器件的电流和其中损耗的功率</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="62.6" x2="420" y2="62.6" class="grid thin"/>
+<text x="36.33" y="65.16" class="s secf num" text-anchor="end">1.25</text>
+<line x1="40" y1="28.72" x2="420" y2="28.72" class="grid thin"/>
+<text x="36.33" y="31.29" class="s secf num" text-anchor="end">2.5 A</text>
+<line x1="40" y1="96.47" x2="420" y2="96.47" class="zero thin"/>
+<polygon points="40,96.47 40,28.72 135,28.72 135,96.47" class="t1" style="stroke:none"/>
+<polygon points="135,96.47 135,28.72 230,28.72 230,96.47" class="t2" style="stroke:none"/>
+<polygon points="230,96.47 230,28.72 325,28.72 325,96.47" class="t1" style="stroke:none"/>
+<polygon points="325,96.47 325,28.72 420,28.72 420,96.47" class="t2" style="stroke:none"/>
+<polyline points="40,96.47 135,96.47 135,28.72 230,28.72 230,96.47 325,96.47 325,28.72 420,28.72" class="s2 thick"/>
+<polyline points="40,28.72 135,28.72 135,96.47 230,96.47 230,28.72 325,28.72 325,96.47 420,96.47" class="s1 thick"/>
+<line x1="40" y1="96.47" x2="420" y2="96.47" class="zero thin"/>
+<line x1="40" y1="167.9" x2="420" y2="167.9" class="grid thin"/>
+<text x="36.33" y="170.46" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="124.26" x2="420" y2="124.26" class="grid thin"/>
+<text x="36.33" y="126.83" class="s secf num" text-anchor="end">2 W</text>
+<line x1="40" y1="211.53" x2="420" y2="211.53" class="zero thin"/>
+<polyline points="40,211.53 135,211.53 135,129.72 230,129.72 230,211.53 325,211.53 325,129.72 420,129.72" class="s2 thick"/>
+<polyline points="40,197.9 135,197.9 135,211.53 230,211.53 230,197.9 325,197.9 325,211.53 420,211.53" class="s1 thick"/>
+<line x1="40" y1="170.62" x2="420" y2="170.62" class="s2 dash"/>
+<line x1="40" y1="204.72" x2="420" y2="204.72" class="s1 dash"/>
+<line x1="40" y1="211.53" x2="420" y2="211.53" class="zero thin"/>
+<text x="40" y="220.7" class="s secf num" text-anchor="middle">0</text>
+<text x="230" y="220.7" class="s secf num" text-anchor="middle">T</text>
+<text x="420" y="220.7" class="s secf num" text-anchor="middle">2T</text>
+<text x="6" y="7.33" class="s" text-anchor="start">电流：2.5 A，任何时刻只流过一个器件</text>
+<text x="6" y="110.4" class="s" text-anchor="start">损耗功率：导通时分别为 0.31 W 和 1.88 W</text>
+</g>
+<g transform="translate(0 256.3)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">晶体管</text>
+<line x1="59.11" y1="14.89" x2="72.56" y2="14.89" class="s2 thick"/>
+<text x="76.22" y="17.23" class="s">二极管</text>
+<line x1="112.22" y1="14.89" x2="125.67" y2="14.89" class="sec dash thick"/>
+<text x="129.33" y="17.23" class="s">虚线：一个周期内的平均值</text>
+</g>
+</svg>
