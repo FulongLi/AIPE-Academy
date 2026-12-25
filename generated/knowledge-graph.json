@@ -825,7 +825,7 @@
       }
     }
   ],
-  "lesson_count": 69,
+  "lesson_count": 71,
   "modules": [
     {
       "academic_references": [],
@@ -1170,13 +1170,16 @@
         "foundation_module": "F06",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "diodes-and-transistors-as-switches",
+        "diodes-and-transistors-as-switches-zh"
+      ],
       "related": [],
       "requires": [
         "f.dc-circuits",
         "f.dynamics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Simplified models of diodes and MOSFETs, operating points, losses and ratings.",
         "zh": "二极管与 MOSFET 的简化模型、工作点、损耗与额定值。"
