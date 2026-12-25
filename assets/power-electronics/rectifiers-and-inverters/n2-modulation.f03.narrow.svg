@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 483.03" width="290" height="318.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The gain depends on the modulation index: at a low output voltage the third level is hardly used</title>
+<desc id="figure-desc">Two curves against the modulation index. The two-level bridge falls slowly from left to right. The three-level bridge starts above it at a small modulation index, crosses below it and is less than half as high at a large modulation index. A marker on each curve shows the modulation index that is selected.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The gain depends on the modulation</text>
+<text x="6" y="51.28" class="t">index: at a low output voltage the</text>
+<text x="6" y="76.92" class="t">third level is hardly used</text>
+<text x="6" y="101.12" class="s secf">Weighted distortion of the line voltage</text>
+<text x="6" y="125.32" class="s secf">against the modulation index, in per cent; it</text>
+<text x="6" y="149.52" class="s secf">measures the ripple current in an inductor</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="174.14" x2="420" y2="174.14" class="grid thin"/>
+<text x="48.9" y="179.98" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="141.53" x2="420" y2="141.53" class="grid thin"/>
+<text x="48.9" y="147.37" class="s secf num" text-anchor="end">0.2</text>
+<line x1="58" y1="108.92" x2="420" y2="108.92" class="grid thin"/>
+<text x="48.9" y="114.76" class="s secf num" text-anchor="end">0.3</text>
+<line x1="58" y1="76.31" x2="420" y2="76.31" class="grid thin"/>
+<text x="48.9" y="82.15" class="s secf num" text-anchor="end">0.4</text>
+<line x1="58" y1="206.74" x2="420" y2="206.74" class="zero thin"/>
+<line x1="58" y1="206.74" x2="420" y2="206.74" class="zero thin"/>
+<polyline points="96.11,80.76 172.32,99.5 248.53,115.15 338.79,126.86 400.95,128.92" class="s1 thick"/>
+<circle cx="248.53" cy="115.15" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="96.11,71.84 172.32,118.66 248.53,156.69 338.79,171.06 400.95,168.65" class="s3 thick"/>
+<circle cx="248.53" cy="156.69" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="96.11" y="227.61" class="s secf num" text-anchor="middle">0.2</text>
+<text x="172.32" y="227.61" class="s secf num" text-anchor="middle">0.4</text>
+<text x="248.53" y="227.61" class="s secf num" text-anchor="middle">0.6</text>
+<text x="324.74" y="227.61" class="s secf num" text-anchor="middle">0.8</text>
+<text x="400.95" y="227.61" class="s secf num" text-anchor="middle">1</text>
+<text x="6" y="16.69" class="s" text-anchor="start">0.60: two-level 0.281 %, three-level 0.154 %</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">levels of the three-level line voltage: 5</text>
+</g>
+<g transform="translate(0 428.03)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">two-level</text>
+<line x1="146.6" y1="33.88" x2="179.98" y2="33.88" class="s3 thick"/>
+<text x="189.08" y="39.22" class="s">three-level</text>
+</g>
+</svg>

@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "p2-ripple",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "power",
+    "kind": "range",
+    "label": {
+      "en": "Load",
+      "zh-CN": "负载"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "p2-ripple.f01",
+      "number": 100.0,
+      "value": {
+        "en": "100 W",
+        "zh-CN": "100 W"
+      },
+      "alt": {
+        "en": "Load of 100 W: the sine of the inductor current peaks at 0.61 A, the current is discontinuous for 95 per cent of the period, and the power factor with the filter capacitor is 0.986.",
+        "zh-CN": "负载 100 W：电感电流的正弦峰值 0.61 A，周期的 95 % 电流断续，计入滤波电容后的功率因数为 0.986。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the sine",
+            "zh-CN": "正弦峰值"
+          },
+          "value": {
+            "en": "0.61 A",
+            "zh-CN": "0.61 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Discontinuous",
+            "zh-CN": "断续占比"
+          },
+          "value": {
+            "en": "95 %",
+            "zh-CN": "95 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Power factor",
+            "zh-CN": "功率因数"
+          },
+          "value": {
+            "en": "0.986",
+            "zh-CN": "0.986"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-ripple.f02",
+      "number": 200.0,
+      "value": {
+        "en": "200 W",
+        "zh-CN": "200 W"
+      },
+      "alt": {
+        "en": "Load of 200 W: the sine of the inductor current peaks at 1.23 A, the current is discontinuous for 55 per cent of the period, and the power factor with the filter capacitor is 0.997.",
+        "zh-CN": "负载 200 W：电感电流的正弦峰值 1.23 A，周期的 55 % 电流断续，计入滤波电容后的功率因数为 0.997。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the sine",
+            "zh-CN": "正弦峰值"
+          },
+          "value": {
+            "en": "1.23 A",
+            "zh-CN": "1.23 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Discontinuous",
+            "zh-CN": "断续占比"
+          },
+          "value": {
+            "en": "55 %",
+            "zh-CN": "55 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Power factor",
+            "zh-CN": "功率因数"
+          },
+          "value": {
+            "en": "0.997",
+            "zh-CN": "0.997"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-ripple.f03",
+      "number": 300.0,
+      "value": {
+        "en": "300 W",
+        "zh-CN": "300 W"
+      },
+      "alt": {
+        "en": "Load of 300 W: the sine of the inductor current peaks at 1.84 A, the current is discontinuous for 36 per cent of the period, and the power factor with the filter capacitor is 0.998.",
+        "zh-CN": "负载 300 W：电感电流的正弦峰值 1.84 A，周期的 36 % 电流断续，计入滤波电容后的功率因数为 0.998。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the sine",
+            "zh-CN": "正弦峰值"
+          },
+          "value": {
+            "en": "1.84 A",
+            "zh-CN": "1.84 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Discontinuous",
+            "zh-CN": "断续占比"
+          },
+          "value": {
+            "en": "36 %",
+            "zh-CN": "36 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Power factor",
+            "zh-CN": "功率因数"
+          },
+          "value": {
+            "en": "0.998",
+            "zh-CN": "0.998"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-ripple.f04",
+      "number": 500.0,
+      "value": {
+        "en": "500 W",
+        "zh-CN": "500 W"
+      },
+      "alt": {
+        "en": "Load of 500 W: the sine of the inductor current peaks at 3.07 A, the current is discontinuous for 4 per cent of the period, and the power factor with the filter capacitor is 0.999.",
+        "zh-CN": "负载 500 W：电感电流的正弦峰值 3.07 A，周期的 4 % 电流断续，计入滤波电容后的功率因数为 0.999。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the sine",
+            "zh-CN": "正弦峰值"
+          },
+          "value": {
+            "en": "3.07 A",
+            "zh-CN": "3.07 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Discontinuous",
+            "zh-CN": "断续占比"
+          },
+          "value": {
+            "en": "4 %",
+            "zh-CN": "4 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Power factor",
+            "zh-CN": "功率因数"
+          },
+          "value": {
+            "en": "0.999",
+            "zh-CN": "0.999"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-ripple.f05",
+      "number": 750.0,
+      "value": {
+        "en": "750 W",
+        "zh-CN": "750 W"
+      },
+      "alt": {
+        "en": "Load of 750 W: the sine of the inductor current peaks at 4.61 A, the current is discontinuous for 0 per cent of the period, and the power factor with the filter capacitor is 1.000.",
+        "zh-CN": "负载 750 W：电感电流的正弦峰值 4.61 A，周期的 0 % 电流断续，计入滤波电容后的功率因数为 1.000。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the sine",
+            "zh-CN": "正弦峰值"
+          },
+          "value": {
+            "en": "4.61 A",
+            "zh-CN": "4.61 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Discontinuous",
+            "zh-CN": "断续占比"
+          },
+          "value": {
+            "en": "0 %",
+            "zh-CN": "0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Power factor",
+            "zh-CN": "功率因数"
+          },
+          "value": {
+            "en": "1.000",
+            "zh-CN": "1.000"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p2-ripple",
+      "number": 1000.0,
+      "value": {
+        "en": "1000 W",
+        "zh-CN": "1000 W"
+      },
+      "alt": {
+        "en": "Load of 1000 W: the sine of the inductor current peaks at 6.15 A, the current is discontinuous for 0 per cent of the period, and the power factor with the filter capacitor is 1.000.",
+        "zh-CN": "负载 1000 W：电感电流的正弦峰值 6.15 A，周期的 0 % 电流断续，计入滤波电容后的功率因数为 1.000。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the sine",
+            "zh-CN": "正弦峰值"
+          },
+          "value": {
+            "en": "6.15 A",
+            "zh-CN": "6.15 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Discontinuous",
+            "zh-CN": "断续占比"
+          },
+          "value": {
+            "en": "0 %",
+            "zh-CN": "0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Power factor",
+            "zh-CN": "功率因数"
+          },
+          "value": {
+            "en": "1.000",
+            "zh-CN": "1.000"
+          }
+        }
+      ]
+    }
+  ]
+}

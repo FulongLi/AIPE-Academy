@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 365.51" width="290" height="240.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">磁通在短时间内快速变化，比均匀变化时损耗更大</title>
+<desc id="figure-desc">用曲线连起来的五个点。磁通上升占半个周期时，三角波的损耗是正弦的 0.93 倍。上升时间占周期的比例越小，这个比值越大；上升只占周期的十分之一时为 1.26。数值 1 处的虚线代表正弦。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">磁通在短时间内快速变化，比均匀变化时损耗更</text>
+<text x="6" y="51.28" class="t">大</text>
+<text x="6" y="75.48" class="s secf">三角形磁通密度的磁芯损耗与同幅值同频率正弦时之比，</text>
+<text x="6" y="99.68" class="s secf">随磁通上升时间占周期比例的变化</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="132.73" x2="420" y2="132.73" class="grid thin"/>
+<text x="48.9" y="138.57" class="s secf num" text-anchor="end">0.9</text>
+<line x1="58" y1="105.45" x2="420" y2="105.45" class="grid thin"/>
+<text x="48.9" y="111.3" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="78.18" x2="420" y2="78.18" class="grid thin"/>
+<text x="48.9" y="84.02" class="s secf num" text-anchor="end">1.1</text>
+<line x1="58" y1="50.91" x2="420" y2="50.91" class="grid thin"/>
+<text x="48.9" y="56.75" class="s secf num" text-anchor="end">1.2</text>
+<line x1="58" y1="23.64" x2="420" y2="23.64" class="grid thin"/>
+<text x="48.9" y="29.48" class="s secf num" text-anchor="end">1.3</text>
+<line x1="58" y1="105.45" x2="420" y2="105.45" class="sec dash"/>
+<text x="64.07" y="97.94" class="s secf" text-anchor="start">正弦</text>
+<polyline points="94.2,35.73 166.6,89.48 239,111.16 311.4,121.04 383.8,123.96" class="s1 thick"/>
+<circle cx="94.2" cy="35.73" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="94.2" y="25.73" class="s" text-anchor="middle">1.26</text>
+<circle cx="166.6" cy="89.48" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="166.6" y="79.48" class="s" text-anchor="middle">1.06</text>
+<circle cx="239" cy="111.16" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="239" y="127.16" class="s" text-anchor="middle">0.98</text>
+<circle cx="311.4" cy="121.04" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="311.4" y="137.04" class="s" text-anchor="middle">0.94</text>
+<circle cx="383.8" cy="123.96" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="383.8" y="139.96" class="s" text-anchor="middle">0.93</text>
+<text x="94.2" y="180.86" class="s secf num" text-anchor="middle">0.1</text>
+<text x="166.6" y="180.86" class="s secf num" text-anchor="middle">0.2</text>
+<text x="239" y="180.86" class="s secf num" text-anchor="middle">0.3</text>
+<text x="311.4" y="180.86" class="s secf num" text-anchor="middle">0.4</text>
+<text x="383.8" y="180.86" class="s secf num" text-anchor="middle">0.5</text>
+</g>
+<g transform="translate(0 310.51)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">三角波与正弦之比</text>
+</g>
+</svg>

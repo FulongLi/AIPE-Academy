@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 441.84" width="290" height="291.21" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">开关导通的时间越长，电感就需要越大的反向电压才能把伏秒还回去</title>
+<desc id="figure-desc">两个开关周期内的两条曲线。上面是电感两端的电压：开关导通时等于电源电压，二极管导通时等于电源电压减去输出电压，为负值；两块阴影面积相等。下面是电感电流：开关导通时上升、二极管导通时下降的三角波。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">开关导通的时间越长，电感就需要越大的反向电</text>
+<text x="6" y="51.28" class="t">压才能把伏秒还回去</text>
+<text x="6" y="75.48" class="s secf">两个 10 μs 周期内的电感电压和电感电流；电源</text>
+<text x="6" y="99.68" class="s secf">12 V，负载 19.2 Ω</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="96.94" x2="420" y2="96.94" class="grid thin"/>
+<text x="48.9" y="102.79" class="s secf num" text-anchor="end">−24</text>
+<line x1="58" y1="76.37" x2="420" y2="76.37" class="grid thin"/>
+<text x="48.9" y="82.21" class="s secf num" text-anchor="end">−12</text>
+<line x1="58" y1="35.23" x2="420" y2="35.23" class="grid thin"/>
+<text x="48.9" y="41.07" class="s secf num" text-anchor="end">12 V</text>
+<line x1="58" y1="55.8" x2="420" y2="55.8" class="zero thin"/>
+<polygon points="58,55.8 58,35.23 130.4,35.23 130.4,55.8" class="t1" style="stroke:none"/>
+<polygon points="130.4,55.8 130.4,69.52 239,69.52 239,55.8" class="t2" style="stroke:none"/>
+<polygon points="239,55.8 239,35.23 311.4,35.23 311.4,55.8" class="t1" style="stroke:none"/>
+<polygon points="311.4,55.8 311.4,69.52 420,69.52 420,55.8" class="t2" style="stroke:none"/>
+<polyline points="58,35.23 130.4,35.23 130.4,69.52 239,69.52 239,35.23 311.4,35.23 311.4,69.52 420,69.52" class="s1 thick"/>
+<line x1="58" y1="221.77" x2="420" y2="221.77" class="grid thin"/>
+<text x="48.9" y="227.61" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="199.77" x2="420" y2="199.77" class="grid thin"/>
+<text x="48.9" y="205.61" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="177.77" x2="420" y2="177.77" class="grid thin"/>
+<text x="48.9" y="183.61" class="s secf num" text-anchor="end">6 A</text>
+<line x1="58" y1="243.77" x2="420" y2="243.77" class="zero thin"/>
+<polyline points="58,226.43 130.4,222.91 239,226.43 311.4,222.91 420,226.43" class="s3 thick"/>
+<line x1="58" y1="243.77" x2="420" y2="243.77" class="zero thin"/>
+<text x="58" y="264.63" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="264.63" class="s secf num" text-anchor="middle">5</text>
+<text x="239" y="264.63" class="s secf num" text-anchor="middle">10</text>
+<text x="329.5" y="264.63" class="s secf num" text-anchor="middle">15</text>
+<text x="430.01" y="264.63" class="s secf num" text-anchor="end">20 μs</text>
+<text x="6" y="16.69" class="s" text-anchor="start">占空比 40 %：输出 20.0 V</text>
+<text x="6" y="144.08" class="s" text-anchor="start">电感电流 1.74 A，纹波 0.32 A</text>
+</g>
+<g transform="translate(0 393.52)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">电感电压</text>
+<rect x="129.24" y="19.69" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="153.37" y="32.54" class="s">正伏秒</text>
+<rect x="217.43" y="19.69" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="241.56" y="32.54" class="s">负伏秒</text>
+<line x1="305.63" y1="27.2" x2="339.01" y2="27.2" class="s3 thick"/>
+<text x="348.11" y="32.54" class="s">电感电流</text>
+</g>
+</svg>

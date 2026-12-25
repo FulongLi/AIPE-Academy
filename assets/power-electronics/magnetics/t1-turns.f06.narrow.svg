@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 567.9" width="290" height="374.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">More turns lower the core loss and raise the copper loss; the total is lowest where the two are of similar size</title>
+<desc id="figure-desc">Three curves against the number of primary turns from 8 to 20. The core loss falls steeply as the turns increase. The copper loss rises. Their sum, drawn thick, falls at first, is lowest near 14 turns and rises again. A marked point on the sum shows the number of turns that is selected.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">More turns lower the core loss and</text>
+<text x="6" y="51.28" class="t">raise the copper loss; the total is</text>
+<text x="6" y="76.92" class="t">lowest where the two are of similar</text>
+<text x="6" y="102.57" class="t">size</text>
+<text x="6" y="126.77" class="s secf">Losses of the transformer against the number</text>
+<text x="6" y="150.97" class="s secf">of primary turns; 30 W at 100 kHz on the</text>
+<text x="6" y="175.17" class="s secf">assumed core</text>
+<g transform="translate(0 190.19)">
+<line x1="58" y1="192.74" x2="420" y2="192.74" class="grid thin"/>
+<text x="48.9" y="198.59" class="s secf num" text-anchor="end">0.25</text>
+<line x1="58" y1="158.74" x2="420" y2="158.74" class="grid thin"/>
+<text x="48.9" y="164.59" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="124.74" x2="420" y2="124.74" class="grid thin"/>
+<text x="48.9" y="130.59" class="s secf num" text-anchor="end">0.75</text>
+<line x1="58" y1="90.74" x2="420" y2="90.74" class="grid thin"/>
+<text x="48.9" y="96.59" class="s secf num" text-anchor="end">1 W</text>
+<line x1="58" y1="226.74" x2="420" y2="226.74" class="zero thin"/>
+<line x1="58" y1="226.74" x2="420" y2="226.74" class="zero thin"/>
+<polyline points="83.86,87.01 135.57,146.76 187.29,176.04 239,192.25 290.71,202.04 394.14,212.6" class="s1"/>
+<polyline points="83.86,209.49 135.57,201.78 187.29,192.69 239,182.35 290.71,170.85 394.14,144.57" class="s2"/>
+<polyline points="83.86,69.76 135.57,121.79 187.29,141.98 239,147.86 290.71,146.15 394.14,130.43" class="s3 thick"/>
+<line x1="394.14" y1="56.74" x2="394.14" y2="226.74" class="sec dot"/>
+<circle cx="394.14" cy="130.43" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="83.86" y="247.61" class="s secf num" text-anchor="middle">8</text>
+<text x="135.57" y="247.61" class="s secf num" text-anchor="middle">10</text>
+<text x="187.29" y="247.61" class="s secf num" text-anchor="middle">12</text>
+<text x="239" y="247.61" class="s secf num" text-anchor="middle">14</text>
+<text x="290.71" y="247.61" class="s secf num" text-anchor="middle">16</text>
+<text x="394.14" y="247.61" class="s secf num" text-anchor="middle">20</text>
+<text x="6" y="16.69" class="s" text-anchor="start">20 primary turns: peak 60 mT, total 0.71 W</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">core 0.10 W, copper 0.60 W</text>
+</g>
+<g transform="translate(0 477.01)">
+<line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>
+<text x="48.48" y="49.23" class="s">core loss</text>
+<line x1="146.6" y1="43.89" x2="179.98" y2="43.89" class="s2 thick"/>
+<text x="189.08" y="49.23" class="s">copper loss</text>
+<line x1="305.89" y1="43.89" x2="339.27" y2="43.89" class="s3 thick"/>
+<text x="348.37" y="49.23" class="s">total</text>
+<circle cx="13.51" cy="69.76" r="6.07" class="s3f" style="stroke:none"/>
+<text x="30.12" y="75.1" class="s">selected turns</text>
+</g>
+</svg>

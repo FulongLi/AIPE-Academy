@@ -10,7 +10,7 @@ import functools
 import math
 
 import state_space as lab_module
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, num, size, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, narrow, num, size, unit, units, v
 
 OUT = "assets/foundations/state-space"
 PREFIX = "v1-"
@@ -245,7 +245,7 @@ def fig_eigen(resistance: float = DEFAULT_LOAD) -> Figure:
                    f"负载为 {load_text(DEFAULT_LOAD)} {OMEGA} 时的两幅图。左边是复平面：两个特征值是两个圆点，一个在实轴上方、一个在下方，"
                    f"都在虚轴左侧不远处，落在绕原点的虚线半圆上。右边是电流和电压的平面：状态的路径沿螺旋线绕进平衡点。"),
                  fixed=True)
-    fig.text(6.0, s * 1.0, T(f"load {load_text(resistance)} {OMEGA}: real part(s) {texts['real']}",
+    fig.text(6.0, s * 1.0, T(f"{load_text(resistance)} {OMEGA}: real part(s) {texts['real']}" if narrow() else f"load {load_text(resistance)} {OMEGA}: real part(s) {texts['real']}",
                              f"负载 {load_text(resistance)} {OMEGA}：实部 {texts['real']}"), "s")
     fig.text(6.0, s * 2.45, T(f"ringing frequency: {texts['ringing']}", f"振荡频率：{texts['ringing']}"), "s")
     fig.text(6.0, s * 3.9, T(f"decay time constant(s): {texts['constants']}", f"衰减时间常数：{texts['constants']}"), "s")

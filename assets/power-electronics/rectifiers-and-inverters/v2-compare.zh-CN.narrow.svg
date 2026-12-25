@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 318.03" width="290" height="209.61" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">开关要承受多高的电压，输出一次跳多大</title>
+<desc id="figure-desc">三组柱。半桥：开关阻断 800 V，输出每次跳 800 V。双极性全桥：400 V 和 800 V。单极性全桥：400 V 和 400 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">开关要承受多高的电压，输出一次跳多大</text>
+<text x="6" y="49.84" class="s secf">输出同为 231 V 时，开关的阻断电压和输出电压的阶跃</text>
+<g transform="translate(0 64.86)">
+<line x1="58" y1="115.74" x2="420" y2="115.74" class="grid thin"/>
+<text x="48.9" y="121.58" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="87.48" x2="420" y2="87.48" class="grid thin"/>
+<text x="48.9" y="93.32" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="59.22" x2="420" y2="59.22" class="grid thin"/>
+<text x="48.9" y="65.06" class="s secf num" text-anchor="end">600</text>
+<line x1="58" y1="30.96" x2="420" y2="30.96" class="grid thin"/>
+<text x="48.9" y="36.8" class="s secf num" text-anchor="end">800</text>
+<line x1="58" y1="144" x2="420" y2="144" class="zero thin"/>
+<line x1="58" y1="144" x2="420" y2="144" class="zero thin"/>
+<rect x="80.82" y="30.96" width="34" height="113.04" class="s1f" style="stroke:none"/>
+<text x="97.82" y="25.96" class="s num" text-anchor="middle">800</text>
+<rect x="121.85" y="30.96" width="34" height="113.04" class="s2f" style="stroke:none"/>
+<text x="138.85" y="25.96" class="s num" text-anchor="middle">800</text>
+<text x="118.33" y="164.86" class="s secf" text-anchor="middle">半桥</text>
+<rect x="201.49" y="87.48" width="34" height="56.52" class="s1f" style="stroke:none"/>
+<text x="218.49" y="82.48" class="s num" text-anchor="middle">400</text>
+<rect x="242.51" y="30.96" width="34" height="113.04" class="s2f" style="stroke:none"/>
+<text x="259.51" y="25.96" class="s num" text-anchor="middle">800</text>
+<text x="239" y="164.86" class="s secf" text-anchor="middle">全桥，双极性</text>
+<rect x="322.15" y="87.48" width="34" height="56.52" class="s1f" style="stroke:none"/>
+<text x="339.15" y="82.48" class="s num" text-anchor="middle">400</text>
+<rect x="363.18" y="87.48" width="34" height="56.52" class="s2f" style="stroke:none"/>
+<text x="380.18" y="82.48" class="s num" text-anchor="middle">400</text>
+<text x="359.67" y="164.86" class="s secf" text-anchor="middle">全桥，单极性</text>
+</g>
+<g transform="translate(0 244.67)">
+<rect x="6" y="44.73" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="57.58" class="s">开关的阻断电压</text>
+<rect x="160.95" y="44.73" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="185.08" y="57.58" class="s">输出电压的阶跃</text>
+</g>
+</svg>

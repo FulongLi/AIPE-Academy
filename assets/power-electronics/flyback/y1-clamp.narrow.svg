@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 409.58" width="290" height="269.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A clamp close to the reflected voltage is gentle on the switch and wasteful</title>
+<desc id="figure-desc">A falling curve of clamp power against switch voltage, steep at first and then nearly level. A marker stands at 60 V and 1.9 W.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A clamp close to the reflected voltage</text>
+<text x="6" y="51.28" class="t">is gentle on the switch and wasteful</text>
+<text x="6" y="75.48" class="s secf">Power the clamp takes from a leakage</text>
+<text x="6" y="99.68" class="s secf">inductance of 1.5 μH, against the voltage the</text>
+<text x="6" y="123.88" class="s secf">switch then sees</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="120.67" x2="420" y2="120.67" class="grid thin"/>
+<text x="48.9" y="126.51" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="87.33" x2="420" y2="87.33" class="grid thin"/>
+<text x="48.9" y="93.17" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="54" x2="420" y2="54" class="grid thin"/>
+<text x="48.9" y="59.84" class="s secf num" text-anchor="end">3</text>
+<line x1="58" y1="20.67" x2="420" y2="20.67" class="grid thin"/>
+<text x="48.9" y="26.51" class="s secf num" text-anchor="end">4 W</text>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<polyline points="74.8,16.17 76.53,22.32 78.27,27.85 80.01,32.86 81.75,37.41 83.48,41.56 85.22,45.37 86.96,48.88 88.7,52.11 90.44,55.1 92.17,57.89 93.91,60.48 95.65,62.89 97.39,65.15 99.12,67.27 100.86,69.26 102.6,71.14 104.34,72.9 106.07,74.57 107.81,76.15 109.55,77.65 111.29,79.06 113.02,80.41 114.76,81.69 116.5,82.92 118.24,84.08 119.97,85.19 121.71,86.25 123.45,87.27 125.19,88.24 126.92,89.17 128.66,90.07 130.4,90.92 132.14,91.75 133.88,92.54 135.61,93.31 137.35,94.04 139.09,94.75 140.83,95.43 142.56,96.09 144.3,96.73 146.04,97.34 147.78,97.93 149.51,98.51 151.25,99.06 152.99,99.6 154.73,100.12 156.46,100.63 158.2,101.12 159.94,101.59 161.68,102.06 163.41,102.5 165.15,102.94 166.89,103.36 168.63,103.77 170.36,104.17 172.1,104.56 173.84,104.94 175.58,105.31 177.32,105.67 179.05,106.02 180.79,106.36 182.53,106.69 184.27,107.02 186,107.33 187.74,107.64 189.48,107.95 191.22,108.24 192.95,108.53 194.69,108.81 196.43,109.08 198.17,109.35 199.9,109.61 201.64,109.87 203.38,110.12 205.12,110.37 206.85,110.61 208.59,110.84 210.33,111.07 212.07,111.3 213.8,111.52 215.54,111.74 217.28,111.95 219.02,112.16 220.76,112.36 222.49,112.56 224.23,112.76 225.97,112.95 227.71,113.14 229.44,113.33 231.18,113.51 232.92,113.69 234.66,113.86 236.39,114.03 238.13,114.2 239.87,114.37 241.61,114.53 243.34,114.69 245.08,114.85 246.82,115 248.56,115.16 250.29,115.31 252.03,115.45 253.77,115.6 255.51,115.74 257.24,115.88 258.98,116.02 260.72,116.16 262.46,116.29 264.2,116.42 265.93,116.55 267.67,116.68 269.41,116.8 271.15,116.93 272.88,117.05 274.62,117.17 276.36,117.28 278.1,117.4 279.83,117.52 281.57,117.63 283.31,117.74 285.05,117.85 286.78,117.96 288.52,118.06 290.26,118.17 292,118.27 293.73,118.37 295.47,118.48 297.21,118.57 298.95,118.67 300.68,118.77 302.42,118.86 304.16,118.96 305.9,119.05 307.64,119.14 309.37,119.23 311.11,119.32 312.85,119.41 314.59,119.5 316.32,119.58 318.06,119.67 319.8,119.75 321.54,119.83 323.27,119.92 325.01,120 326.75,120.08 328.49,120.15 330.22,120.23 331.96,120.31 333.7,120.39 335.44,120.46 337.17,120.53 338.91,120.61 340.65,120.68 342.39,120.75 344.12,120.82 345.86,120.89 347.6,120.96 349.34,121.03 351.08,121.1 352.81,121.16 354.55,121.23 356.29,121.29 358.03,121.36 359.76,121.42 361.5,121.49 363.24,121.55 364.98,121.61 366.71,121.67 368.45,121.73 370.19,121.79 371.93,121.85 373.66,121.91 375.4,121.97 377.14,122.02 378.88,122.08 380.61,122.14 382.35,122.19 384.09,122.25 385.83,122.3 387.56,122.36 389.3,122.41 391.04,122.46 392.78,122.51 394.52,122.57 396.25,122.62 397.99,122.67 399.73,122.72 401.47,122.77 403.2,122.82 404.94,122.87 406.68,122.92 408.42,122.96 410.15,123.01 411.89,123.06 413.63,123.1 415.37,123.15 417.1,123.2 418.84,123.24" class="s1 thick"/>
+<circle cx="78.27" cy="27.85" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="104.34" cy="72.9" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="130.4" cy="90.92" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="217.28" cy="111.95" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="391.04" cy="122.46" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="138.4" y="84.92" class="s" text-anchor="start">1.9 W</text>
+<text x="58" y="174.86" class="s secf num" text-anchor="middle">50</text>
+<text x="130.4" y="174.86" class="s secf num" text-anchor="middle">60</text>
+<text x="202.8" y="174.86" class="s secf num" text-anchor="middle">70</text>
+<text x="275.2" y="174.86" class="s secf num" text-anchor="middle">80</text>
+<text x="347.6" y="174.86" class="s secf num" text-anchor="middle">90</text>
+<text x="430.01" y="174.86" class="s secf num" text-anchor="end">100 V</text>
+</g>
+<g transform="translate(0 328.71)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">clamp power</text>
+<circle cx="172.8" cy="33.88" r="6.07" class="s2f" style="stroke:none"/>
+<text x="189.42" y="39.22" class="s">design point</text>
+<circle cx="13.51" cy="59.75" r="6.07" class="secf" style="stroke:none"/>
+<text x="30.12" y="65.09" class="s">other clamp voltages of the lab</text>
+</g>
+</svg>

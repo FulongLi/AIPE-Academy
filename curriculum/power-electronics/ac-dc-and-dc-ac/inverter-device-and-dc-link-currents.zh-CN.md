@@ -134,4 +134,4 @@ python labs/power-electronics/inverter_currents.py --no-ngspice --scheme svm
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[三次谐波注入与空间矢量调制](third-harmonic-injection-and-svm.zh-CN.md)。下一模块：[导通损耗与开关损耗的估算](../losses-and-thermal/conduction-and-switching-loss-estimation.zh-CN.md)。
+上一课：[三次谐波注入与空间矢量调制](third-harmonic-injection-and-svm.zh-CN.md)。下一课：[单相半桥与全桥逆变器](single-phase-inverter-and-pwm.zh-CN.md)。

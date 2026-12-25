@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 297.99" width="720" height="487.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">As the voltage rises the depletion layer widens, and the capacitance across it shrinks</title>
+<desc id="figure-desc">Two curves against the voltage from zero to 1200 V. Above, the width of the depletion layer: it grows with the square root of the voltage and reaches the full 9.6 micrometres at 1200 V. Below, the capacitance per area: very large at low voltage, where the curve enters the panel from its upper edge, it falls steeply at first and then ever more slowly.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">As the voltage rises the depletion layer widens, and the capacitance across it</text>
+<text x="6" y="23.83" class="t">shrinks</text>
+<text x="6" y="34.47" class="s secf">Depletion width and capacitance per area of the silicon-carbide drift region against voltage;</text>
+<text x="6" y="45.1" class="s secf">one-dimensional sketch</text>
+<g transform="translate(0 50.54)">
+<line x1="40" y1="54.91" x2="420" y2="54.91" class="grid thin"/>
+<text x="36.33" y="57.48" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="15.82" x2="420" y2="15.82" class="grid thin"/>
+<text x="36.33" y="18.38" class="s secf num" text-anchor="end">10 μm</text>
+<line x1="40" y1="94" x2="420" y2="94" class="zero thin"/>
+<polyline points="40,94 40.06,93.06 40.24,92.12 40.53,91.19 40.95,90.25 41.48,89.31 42.14,88.37 42.91,87.43 43.8,86.49 44.81,85.56 45.94,84.62 47.18,83.68 48.55,82.74 50.03,81.8 51.64,80.87 53.36,79.93 55.2,78.99 57.16,78.05 59.24,77.11 61.43,76.17 63.75,75.24 66.18,74.3 68.74,73.36 71.41,72.42 74.2,71.48 77.11,70.55 80.14,69.61 83.28,68.67 86.55,67.73 89.93,66.79 93.44,65.85 97.06,64.92 100.8,63.98 104.66,63.04 108.64,62.1 112.73,61.16 116.95,60.23 121.28,59.29 125.74,58.35 130.31,57.41 135,56.47 139.81,55.53 144.74,54.6 149.78,53.66 154.95,52.72 160.23,51.78 165.64,50.84 171.16,49.91 176.8,48.97 182.56,48.03 188.44,47.09 194.43,46.15 200.55,45.21 206.78,44.28 213.14,43.34 219.61,42.4 226.2,41.46 232.91,40.52 239.74,39.59 246.68,38.65 253.75,37.71 260.93,36.77 268.24,35.83 275.66,34.89 283.2,33.96 290.86,33.02 298.64,32.08 306.53,31.14 314.55,30.2 322.68,29.27 330.94,28.33 339.31,27.39 347.8,26.45 356.41,25.51 365.14,24.57 373.98,23.64 382.95,22.7 392.03,21.76 401.24,20.82 410.56,19.88 420,18.95" class="s1 thick"/>
+<line x1="40" y1="94" x2="420" y2="94" class="zero thin"/>
+<line x1="40" y1="181.12" x2="420" y2="181.12" class="grid thin"/>
+<text x="36.33" y="183.69" class="s secf num" text-anchor="end">2</text>
+<line x1="40" y1="154.25" x2="420" y2="154.25" class="grid thin"/>
+<text x="36.33" y="156.82" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="127.38" x2="420" y2="127.38" class="grid thin"/>
+<text x="36.33" y="129.94" class="s secf num" text-anchor="end">6</text>
+<line x1="40" y1="208" x2="420" y2="208" class="zero thin"/>
+<polyline points="47.45,122 48.55,127.85 50.03,134.02 51.64,139.3 53.36,143.88 55.2,147.89 57.16,151.43 59.24,154.57 61.43,157.38 63.75,159.91 66.18,162.2 68.74,164.28 71.41,166.19 74.2,167.93 77.11,169.53 80.14,171.01 83.28,172.38 86.55,173.65 89.93,174.84 93.44,175.94 97.06,176.98 100.8,177.95 104.66,178.86 108.64,179.71 112.73,180.52 116.95,181.28 121.28,182.01 125.74,182.69 130.31,183.34 135,183.96 139.81,184.54 144.74,185.1 149.78,185.63 154.95,186.14 160.23,186.63 165.64,187.09 171.16,187.54 176.8,187.96 182.56,188.37 188.44,188.77 194.43,189.14 200.55,189.5 206.78,189.85 213.14,190.19 219.61,190.51 226.2,190.83 232.91,191.13 239.74,191.42 246.68,191.7 253.75,191.97 260.93,192.23 268.24,192.49 275.66,192.73 283.2,192.97 290.86,193.2 298.64,193.43 306.53,193.65 314.55,193.86 322.68,194.06 330.94,194.26 339.31,194.45 347.8,194.64 356.41,194.83 365.14,195 373.98,195.18 382.95,195.35 392.03,195.51 401.24,195.67 410.56,195.83 420,195.98" class="s2 thick"/>
+<line x1="40" y1="208" x2="420" y2="208" class="zero thin"/>
+<text x="40" y="217.17" class="s secf num" text-anchor="middle">0</text>
+<text x="166.67" y="217.17" class="s secf num" text-anchor="middle">400</text>
+<text x="293.33" y="217.17" class="s secf num" text-anchor="middle">800</text>
+<text x="420" y="217.17" class="s secf num" text-anchor="middle">1200 V</text>
+</g>
+<g transform="translate(0 274.16)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">depletion width</text>
+<line x1="98.71" y1="14.89" x2="112.16" y2="14.89" class="s2 thick"/>
+<text x="115.82" y="17.23" class="s">capacitance per area, in nF/cm²</text>
+</g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 377.07" width="290" height="248.52" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">功率 MOSFET 自上而下导电，电压由一层较厚的轻掺杂层来承受</title>
+<desc id="figure-desc">用分层方式画出的剖面。顶部左右两侧是源极金属，中间是栅极，栅极下面有一层薄氧化层。源极下面是两个 p 型阱，每个阱里有一小块 n+ 区。再往下是较厚的 n− 漂移区，然后是 n+ 衬底，最底下是漏极金属。箭头表示电子从 n+ 区出发，沿栅极下方的表面（沟道）横向流动，再垂直向下穿过漂移区。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">功率 MOSFET 自上而下导电，电压由一层较厚的</text>
+<text x="6" y="51.28" class="t">轻掺杂层来承受</text>
+<text x="6" y="75.48" class="s secf">垂直型 MOSFET 一个元胞的剖面；示意图，未按比例</text>
+<g transform="translate(0 76.59)">
+<rect x="70" y="48" width="300" height="114" rx="0" class="neutral f"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="white" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="t1" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="t1" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="ink o thin"/>
+<rect x="70" y="184" width="300" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="white" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="ink o thin"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="ink o thin"/>
+<text x="132" y="65" class="s secf" text-anchor="middle">n+</text>
+<text x="118" y="88" class="s secf" text-anchor="middle">p 体区</text>
+<rect x="274" y="48" width="96" height="46" rx="0" class="white" style="stroke:none"/>
+<rect x="274" y="48" width="96" height="46" rx="0" class="t2" style="stroke:none"/>
+<rect x="274" y="48" width="96" height="46" rx="0" class="ink o thin"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="ink o thin"/>
+<text x="308" y="65" class="s secf" text-anchor="middle">n+</text>
+<text x="322" y="88" class="s secf" text-anchor="middle">p 体区</text>
+<rect x="70" y="40" width="62" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="308" y="40" width="62" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="150" y="30" width="140" height="14" rx="0" class="accent f"/>
+<line x1="150" y1="46" x2="290" y2="46" class="sec thin"/>
+<polyline points="142,50.5 170,50.5 178,70" class="s1 thick"/>
+<line x1="178" y1="70" x2="178" y2="123.38" class="s1 thick"/>
+<polygon points="178,134 182.46,123.38 173.54,123.38" class="s1f" style="stroke:none"/>
+<polyline points="298,50.5 270,50.5 262,70" class="s1 thick"/>
+<line x1="262" y1="70" x2="262" y2="123.38" class="s1 thick"/>
+<polygon points="262,134 266.46,123.38 257.54,123.38" class="s1f" style="stroke:none"/>
+<text x="220" y="41" class="s" text-anchor="middle">栅极</text>
+<text x="220" y="70" class="s secf" text-anchor="middle">沟道</text>
+<text x="101" y="35" class="s secf" text-anchor="middle">源极</text>
+<text x="339" y="35" class="s secf" text-anchor="middle">源极</text>
+<text x="220" y="154" class="s secf" text-anchor="middle">n− 漂移区</text>
+<text x="220" y="178" class="s secf" text-anchor="middle">n+ 衬底</text>
+<text x="220" y="208" class="s secf" text-anchor="middle">漏极</text>
+</g>
+<g transform="translate(0 299.54)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">栅极开通时的电子流</text>
+<rect x="212.69" y="23.03" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="236.81" y="35.88" class="s">栅极</text>
+<rect x="284.19" y="23.03" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="308.32" y="35.88" class="s">p 型</text>
+<rect x="6" y="48.9" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="30.12" y="61.75" class="s">重掺杂 n 型</text>
+</g>
+</svg>

@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "i1-gap",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "gap",
+    "kind": "range",
+    "label": {
+      "en": "Air gap",
+      "zh-CN": "气隙"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "i1-gap.f01",
+      "number": 0.0001,
+      "value": {
+        "en": "0.10 mm",
+        "zh-CN": "0.10 mm"
+      },
+      "alt": {
+        "en": "Air gap 0.10 mm: the inductance is 404 microhenries, the core saturates at 1.30 A, and it stores 0.34 mJ at that current.",
+        "zh-CN": "气隙 0.10 mm：电感量 404 微亨，电流达到 1.30 A 时磁芯饱和，此时储存 0.34 mJ 的能量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感量"
+          },
+          "value": {
+            "en": "404 μH",
+            "zh-CN": "404 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Saturation current",
+            "zh-CN": "饱和电流"
+          },
+          "value": {
+            "en": "1.30 A",
+            "zh-CN": "1.30 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at saturation",
+            "zh-CN": "饱和时的储能"
+          },
+          "value": {
+            "en": "0.34 mJ",
+            "zh-CN": "0.34 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "i1-gap.f02",
+      "number": 0.0002,
+      "value": {
+        "en": "0.20 mm",
+        "zh-CN": "0.20 mm"
+      },
+      "alt": {
+        "en": "Air gap 0.20 mm: the inductance is 236 microhenries, the core saturates at 2.23 A, and it stores 0.58 mJ at that current.",
+        "zh-CN": "气隙 0.20 mm：电感量 236 微亨，电流达到 2.23 A 时磁芯饱和，此时储存 0.58 mJ 的能量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感量"
+          },
+          "value": {
+            "en": "236 μH",
+            "zh-CN": "236 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Saturation current",
+            "zh-CN": "饱和电流"
+          },
+          "value": {
+            "en": "2.23 A",
+            "zh-CN": "2.23 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at saturation",
+            "zh-CN": "饱和时的储能"
+          },
+          "value": {
+            "en": "0.58 mJ",
+            "zh-CN": "0.58 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "i1-gap.f03",
+      "number": 0.0003,
+      "value": {
+        "en": "0.30 mm",
+        "zh-CN": "0.30 mm"
+      },
+      "alt": {
+        "en": "Air gap 0.30 mm: the inductance is 166 microhenries, the core saturates at 3.16 A, and it stores 0.83 mJ at that current.",
+        "zh-CN": "气隙 0.30 mm：电感量 166 微亨，电流达到 3.16 A 时磁芯饱和，此时储存 0.83 mJ 的能量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感量"
+          },
+          "value": {
+            "en": "166 μH",
+            "zh-CN": "166 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Saturation current",
+            "zh-CN": "饱和电流"
+          },
+          "value": {
+            "en": "3.16 A",
+            "zh-CN": "3.16 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at saturation",
+            "zh-CN": "饱和时的储能"
+          },
+          "value": {
+            "en": "0.83 mJ",
+            "zh-CN": "0.83 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "i1-gap",
+      "number": 0.00033699111843077525,
+      "value": {
+        "en": "0.34 mm",
+        "zh-CN": "0.34 mm"
+      },
+      "alt": {
+        "en": "Air gap 0.34 mm: the inductance is 150 microhenries, the core saturates at 3.50 A, and it stores 0.92 mJ at that current.",
+        "zh-CN": "气隙 0.34 mm：电感量 150 微亨，电流达到 3.50 A 时磁芯饱和，此时储存 0.92 mJ 的能量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感量"
+          },
+          "value": {
+            "en": "150 μH",
+            "zh-CN": "150 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Saturation current",
+            "zh-CN": "饱和电流"
+          },
+          "value": {
+            "en": "3.50 A",
+            "zh-CN": "3.50 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at saturation",
+            "zh-CN": "饱和时的储能"
+          },
+          "value": {
+            "en": "0.92 mJ",
+            "zh-CN": "0.92 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "i1-gap.f05",
+      "number": 0.0004,
+      "value": {
+        "en": "0.40 mm",
+        "zh-CN": "0.40 mm"
+      },
+      "alt": {
+        "en": "Air gap 0.40 mm: the inductance is 129 microhenries, the core saturates at 4.08 A, and it stores 1.07 mJ at that current.",
+        "zh-CN": "气隙 0.40 mm：电感量 129 微亨，电流达到 4.08 A 时磁芯饱和，此时储存 1.07 mJ 的能量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感量"
+          },
+          "value": {
+            "en": "129 μH",
+            "zh-CN": "129 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Saturation current",
+            "zh-CN": "饱和电流"
+          },
+          "value": {
+            "en": "4.08 A",
+            "zh-CN": "4.08 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at saturation",
+            "zh-CN": "饱和时的储能"
+          },
+          "value": {
+            "en": "1.07 mJ",
+            "zh-CN": "1.07 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "i1-gap.f06",
+      "number": 0.0006,
+      "value": {
+        "en": "0.60 mm",
+        "zh-CN": "0.60 mm"
+      },
+      "alt": {
+        "en": "Air gap 0.60 mm: the inductance is 88 microhenries, the core saturates at 5.94 A, and it stores 1.56 mJ at that current.",
+        "zh-CN": "气隙 0.60 mm：电感量 88 微亨，电流达到 5.94 A 时磁芯饱和，此时储存 1.56 mJ 的能量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感量"
+          },
+          "value": {
+            "en": "88 μH",
+            "zh-CN": "88 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Saturation current",
+            "zh-CN": "饱和电流"
+          },
+          "value": {
+            "en": "5.94 A",
+            "zh-CN": "5.94 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at saturation",
+            "zh-CN": "饱和时的储能"
+          },
+          "value": {
+            "en": "1.56 mJ",
+            "zh-CN": "1.56 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "i1-gap.f07",
+      "number": 0.0008,
+      "value": {
+        "en": "0.80 mm",
+        "zh-CN": "0.80 mm"
+      },
+      "alt": {
+        "en": "Air gap 0.80 mm: the inductance is 67 microhenries, the core saturates at 7.80 A, and it stores 2.05 mJ at that current.",
+        "zh-CN": "气隙 0.80 mm：电感量 67 微亨，电流达到 7.80 A 时磁芯饱和，此时储存 2.05 mJ 的能量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感量"
+          },
+          "value": {
+            "en": "67 μH",
+            "zh-CN": "67 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Saturation current",
+            "zh-CN": "饱和电流"
+          },
+          "value": {
+            "en": "7.80 A",
+            "zh-CN": "7.80 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at saturation",
+            "zh-CN": "饱和时的储能"
+          },
+          "value": {
+            "en": "2.05 mJ",
+            "zh-CN": "2.05 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "i1-gap.f08",
+      "number": 0.001,
+      "value": {
+        "en": "1.00 mm",
+        "zh-CN": "1.00 mm"
+      },
+      "alt": {
+        "en": "Air gap 1.00 mm: the inductance is 54 microhenries, the core saturates at 9.66 A, and it stores 2.53 mJ at that current.",
+        "zh-CN": "气隙 1.00 mm：电感量 54 微亨，电流达到 9.66 A 时磁芯饱和，此时储存 2.53 mJ 的能量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inductance",
+            "zh-CN": "电感量"
+          },
+          "value": {
+            "en": "54 μH",
+            "zh-CN": "54 μH"
+          }
+        },
+        {
+          "label": {
+            "en": "Saturation current",
+            "zh-CN": "饱和电流"
+          },
+          "value": {
+            "en": "9.66 A",
+            "zh-CN": "9.66 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at saturation",
+            "zh-CN": "饱和时的储能"
+          },
+          "value": {
+            "en": "2.53 mJ",
+            "zh-CN": "2.53 mJ"
+          }
+        }
+      ]
+    }
+  ]
+}

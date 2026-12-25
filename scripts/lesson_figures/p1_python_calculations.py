@@ -11,7 +11,7 @@ import math
 
 import engineering_calculation as calc_module
 from figure_style import wrap
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, size, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, narrow, size, unit, units, v
 
 OUT = "assets/foundations/computation"
 PREFIX = "p1-"
@@ -157,7 +157,7 @@ def fig_calls() -> Figure:
                    f"{rows[2][1]} and {rows[2][2]}.",
                    f"三个方框，各有一次调用和它的结果。{rows[0][0]} 返回电流纹波 {rows[0][1]}、电压纹波 {rows[0][2]}。"
                    f"{rows[1][0]} 返回 {rows[1][1]} 和 {rows[1][2]}。{rows[2][0]} 返回 {rows[2][1]} 和 {rows[2][2]}。"))
-    notes = [T("every argument at its default", "所有参数取默认值"), T("one argument named, the others at their defaults", "指明一个参数，其余取默认值"),
+    notes = [T("every argument at its default", "所有参数取默认值"), T("one argument named, the rest default" if narrow() else "one argument named, the others at their defaults", "指明一个参数，其余取默认值"),
              T("another argument named", "指明另一个参数")]
     stack(fig, [(note, [call, T(f"\u2192 ripple of {amps} and of {volts}", f"\u2192 纹波 {amps} 和 {volts}")])
                 for note, (call, amps, volts) in zip(notes, rows)], accent=0, arrows=False)

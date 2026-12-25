@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "figure": "x1-waveforms",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "phase-shift",
+    "kind": "range",
+    "label": {
+      "en": "Phase shift",
+      "zh-CN": "移相角"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "x1-waveforms.f01",
+      "number": 5.0,
+      "value": {
+        "en": "5°",
+        "zh-CN": "5°"
+      },
+      "alt": {
+        "en": "Phase shift of 5 degrees: the converter carries 2.5 kW with an inductor current of 3.1 A RMS, and the current is −3.2 A when bridge 1 switches.",
+        "zh-CN": "移相角 5 度：变换器传输 2.5 kW，电感电流有效值 3.1 A，全桥 1 开关时电流为 −3.2 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "2.5 kW",
+            "zh-CN": "2.5 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "3.1 A",
+            "zh-CN": "3.1 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−3.2 A",
+            "zh-CN": "−3.2 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "x1-waveforms.f02",
+      "number": 10.0,
+      "value": {
+        "en": "10°",
+        "zh-CN": "10°"
+      },
+      "alt": {
+        "en": "Phase shift of 10 degrees: the converter carries 4.8 kW with an inductor current of 6.2 A RMS, and the current is −6.3 A when bridge 1 switches.",
+        "zh-CN": "移相角 10 度：变换器传输 4.8 kW，电感电流有效值 6.2 A，全桥 1 开关时电流为 −6.3 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "4.8 kW",
+            "zh-CN": "4.8 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "6.2 A",
+            "zh-CN": "6.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−6.3 A",
+            "zh-CN": "−6.3 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "x1-waveforms.f03",
+      "number": 15.0,
+      "value": {
+        "en": "15°",
+        "zh-CN": "15°"
+      },
+      "alt": {
+        "en": "Phase shift of 15 degrees: the converter carries 7.0 kW with an inductor current of 9.3 A RMS, and the current is −9.5 A when bridge 1 switches.",
+        "zh-CN": "移相角 15 度：变换器传输 7.0 kW，电感电流有效值 9.3 A，全桥 1 开关时电流为 −9.5 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "7.0 kW",
+            "zh-CN": "7.0 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "9.3 A",
+            "zh-CN": "9.3 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−9.5 A",
+            "zh-CN": "−9.5 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "x1-waveforms",
+      "number": 22.5,
+      "value": {
+        "en": "22.5°",
+        "zh-CN": "22.5°"
+      },
+      "alt": {
+        "en": "Phase shift of 22.5 degrees: the converter carries 10.0 kW with an inductor current of 13.7 A RMS, and the current is −14.3 A when bridge 1 switches.",
+        "zh-CN": "移相角 22.5 度：变换器传输 10.0 kW，电感电流有效值 13.7 A，全桥 1 开关时电流为 −14.3 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "10.0 kW",
+            "zh-CN": "10.0 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "13.7 A",
+            "zh-CN": "13.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−14.3 A",
+            "zh-CN": "−14.3 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "x1-waveforms.f05",
+      "number": 30.0,
+      "value": {
+        "en": "30°",
+        "zh-CN": "30°"
+      },
+      "alt": {
+        "en": "Phase shift of 30 degrees: the converter carries 12.7 kW with an inductor current of 18.0 A RMS, and the current is −19.0 A when bridge 1 switches.",
+        "zh-CN": "移相角 30 度：变换器传输 12.7 kW，电感电流有效值 18.0 A，全桥 1 开关时电流为 −19.0 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "12.7 kW",
+            "zh-CN": "12.7 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "18.0 A",
+            "zh-CN": "18.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−19.0 A",
+            "zh-CN": "−19.0 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "x1-waveforms.f06",
+      "number": 45.0,
+      "value": {
+        "en": "45°",
+        "zh-CN": "45°"
+      },
+      "alt": {
+        "en": "Phase shift of 45 degrees: the converter carries 17.1 kW with an inductor current of 26.1 A RMS, and the current is −28.6 A when bridge 1 switches.",
+        "zh-CN": "移相角 45 度：变换器传输 17.1 kW，电感电流有效值 26.1 A，全桥 1 开关时电流为 −28.6 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "17.1 kW",
+            "zh-CN": "17.1 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "26.1 A",
+            "zh-CN": "26.1 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−28.6 A",
+            "zh-CN": "−28.6 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "x1-waveforms.f07",
+      "number": 60.0,
+      "value": {
+        "en": "60°",
+        "zh-CN": "60°"
+      },
+      "alt": {
+        "en": "Phase shift of 60 degrees: the converter carries 20.3 kW with an inductor current of 33.6 A RMS, and the current is −38.1 A when bridge 1 switches.",
+        "zh-CN": "移相角 60 度：变换器传输 20.3 kW，电感电流有效值 33.6 A，全桥 1 开关时电流为 −38.1 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "20.3 kW",
+            "zh-CN": "20.3 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "33.6 A",
+            "zh-CN": "33.6 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−38.1 A",
+            "zh-CN": "−38.1 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "x1-waveforms.f08",
+      "number": 75.0,
+      "value": {
+        "en": "75°",
+        "zh-CN": "75°"
+      },
+      "alt": {
+        "en": "Phase shift of 75 degrees: the converter carries 22.2 kW with an inductor current of 40.5 A RMS, and the current is −47.6 A when bridge 1 switches.",
+        "zh-CN": "移相角 75 度：变换器传输 22.2 kW，电感电流有效值 40.5 A，全桥 1 开关时电流为 −47.6 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "22.2 kW",
+            "zh-CN": "22.2 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "40.5 A",
+            "zh-CN": "40.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−47.6 A",
+            "zh-CN": "−47.6 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "x1-waveforms.f09",
+      "number": 90.0,
+      "value": {
+        "en": "90°",
+        "zh-CN": "90°"
+      },
+      "alt": {
+        "en": "Phase shift of 90 degrees: the converter carries 22.9 kW with an inductor current of 46.7 A RMS, and the current is −57.1 A when bridge 1 switches.",
+        "zh-CN": "移相角 90 度：变换器传输 22.9 kW，电感电流有效值 46.7 A，全桥 1 开关时电流为 −57.1 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power",
+            "zh-CN": "功率"
+          },
+          "value": {
+            "en": "22.9 kW",
+            "zh-CN": "22.9 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, RMS",
+            "zh-CN": "电感电流有效值"
+          },
+          "value": {
+            "en": "46.7 A",
+            "zh-CN": "46.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current when bridge 1 switches",
+            "zh-CN": "全桥 1 开关时的电流"
+          },
+          "value": {
+            "en": "−57.1 A",
+            "zh-CN": "−57.1 A"
+          }
+        }
+      ]
+    }
+  ]
+}

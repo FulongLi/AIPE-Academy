@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 258.01" width="290" height="170.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">窗口决定能放下多少铜，铜决定绕组电阻</title>
+<desc id="figure-desc">一个长矩形表示绕组窗口，里面按比例画出圆导线。第一层 15 根导线沿上边并排排列，第二层 15 根排在它下面。它们一共占窗口面积的 29 %，其余部分空着。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">窗口决定能放下多少铜，铜决定绕组电阻</text>
+<text x="6" y="49.84" class="s secf">按比例画出的绕组窗口，16 mm × 3.2 mm，绕 30 匝</text>
+<text x="6" y="74.04" class="s secf">0.8 mm 的导线；上边是中柱一侧</text>
+<g transform="translate(0 83.13)">
+<rect x="44" y="12" width="352" height="70.4" rx="0" class="white"/>
+<circle cx="97.06" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="114.62" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="132.19" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="149.75" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="167.31" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="184.87" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="202.44" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="220" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="237.56" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="255.13" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="272.69" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="290.25" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="307.81" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="325.38" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="342.94" cy="20.78" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="97.06" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="114.62" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="132.19" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="149.75" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="167.31" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="184.87" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="202.44" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="220" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="237.56" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="255.13" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="272.69" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="290.25" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="307.81" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="325.38" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<circle cx="342.94" cy="38.34" r="8.18" class="s2f" style="stroke:none"/>
+<rect x="44" y="12" width="352" height="70.4" rx="0" class="ink o"/>
+</g>
+<g transform="translate(0 174.63)">
+<circle cx="13.51" cy="33.88" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="39.22" class="s">铜：51.2 mm² 中占 15.0 mm²，29 %</text>
+<text x="6" y="70.1" class="s secf">绕组电阻 69 mΩ，铜损 0.43 W</text>
+</g>
+</svg>

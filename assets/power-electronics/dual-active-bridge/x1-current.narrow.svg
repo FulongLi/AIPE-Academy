@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 385.38" width="290" height="254" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With unequal voltages a current flows even when no power is carried</title>
+<desc id="figure-desc">Three curves of current against power. The curve for 400 V starts at zero and rises almost in a straight line. The curves for 320 V and 480 V start well above zero at no power and join the first only at high power.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">With unequal voltages a current flows</text>
+<text x="6" y="51.28" class="t">even when no power is carried</text>
+<text x="6" y="75.48" class="s secf">Inductor current, RMS, against the power, for</text>
+<text x="6" y="99.68" class="s secf">three voltages at port 2</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="122.18" x2="420" y2="122.18" class="grid thin"/>
+<text x="48.9" y="128.02" class="s secf num" text-anchor="end">5</text>
+<line x1="58" y1="90.36" x2="420" y2="90.36" class="grid thin"/>
+<text x="48.9" y="96.21" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="58.55" x2="420" y2="58.55" class="grid thin"/>
+<text x="48.9" y="64.39" class="s secf num" text-anchor="end">15</text>
+<line x1="58" y1="26.73" x2="420" y2="26.73" class="grid thin"/>
+<text x="48.9" y="32.57" class="s secf num" text-anchor="end">20 A</text>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<polyline points="58,112.01 67.75,111.86 77.4,111.4 86.93,110.65 96.35,109.63 105.67,108.35 114.88,106.85 123.98,105.15 132.97,103.26 141.85,101.22 150.62,99.04 159.28,96.74 167.83,94.33 176.28,91.84 184.61,89.27 192.84,86.63 200.96,83.94 208.97,81.2 216.87,78.42 224.66,75.6 232.34,72.76 239.91,69.89 247.38,67 254.73,64.09 261.98,61.17 269.11,58.24 276.14,55.3 283.06,52.36 289.87,49.4 296.57,46.45 303.16,43.5 309.65,40.54 316.02,37.59 322.29,34.64 328.44,31.69 334.49,28.75 340.43,25.81 346.26,22.88 351.98,19.96 357.59,17.04 363.09,14.13 368.49,11.23 373.77,8.34 378.95,5.46 384.01,2.58 388.97,-0.28 393.82,-3.13 398.56,-5.97 403.19,-8.8 407.71,-11.62 412.13,-14.42 416.43,-17.22" class="s4"/>
+<polyline points="58,112.01 72.63,111.78 87.09,111.09 101.39,109.98 115.53,108.48 129.51,106.63 143.32,104.48 156.96,102.06 170.45,99.41 183.77,96.58 196.93,93.59 209.92,90.46 222.75,87.23 235.42,83.9 247.92,80.49 260.26,77.02 272.44,73.5 284.45,69.93 296.3,66.32 307.99,62.69 319.51,59.03 330.87,55.36 342.06,51.67 353.1,47.97 363.96,44.26 374.67,40.54 385.21,36.82 395.59,33.1 405.81,29.39 415.86,25.67" class="s3"/>
+<polyline points="58,154 70.19,149.97 82.24,145.95 94.16,141.95 105.94,137.96 117.59,133.99 129.1,130.03 140.47,126.09 151.71,122.16 162.81,118.25 173.77,114.35 184.6,110.47 195.29,106.6 205.85,102.75 216.27,98.92 226.55,95.1 236.7,91.3 246.71,87.51 256.58,83.74 266.32,79.98 275.92,76.24 285.39,72.52 294.72,68.81 303.91,65.12 312.97,61.44 321.89,57.78 330.68,54.14 339.33,50.51 347.84,46.9 356.21,43.3 364.46,39.72 372.56,36.16 380.53,32.61 388.36,29.08 396.05,25.57 403.61,22.07 411.04,18.59 418.32,15.13" class="s1 thick"/>
+<circle cx="299.33" cy="66.96" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="307.33" y="80.96" class="s" text-anchor="start">13.7 A</text>
+<text x="58" y="174.86" class="s secf num" text-anchor="middle">0</text>
+<text x="178.67" y="174.86" class="s secf num" text-anchor="middle">5</text>
+<text x="299.33" y="174.86" class="s secf num" text-anchor="middle">10</text>
+<text x="430.01" y="174.86" class="s secf num" text-anchor="end">15 kW</text>
+</g>
+<g transform="translate(0 304.51)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">400 V</text>
+<line x1="109.21" y1="33.88" x2="142.59" y2="33.88" class="s4 thick"/>
+<text x="151.7" y="39.22" class="s">320 V</text>
+<line x1="212.43" y1="33.88" x2="245.81" y2="33.88" class="s3 thick"/>
+<text x="254.91" y="39.22" class="s">480 V</text>
+<circle cx="13.51" cy="59.75" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="65.09" class="s">design point</text>
+</g>
+</svg>

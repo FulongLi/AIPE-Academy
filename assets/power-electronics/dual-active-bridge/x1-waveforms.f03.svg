@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 319.7" width="720" height="523.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The second bridge switches later; in between, the inductor sees the sum of both voltages and its current changes fast</title>
+<desc id="figure-desc">Two panels over one switching period. Above, two square waves of the same height; the second is shifted to the right by the phase shift. Below, the inductor current: it rises steeply while the two voltages differ, stays level while they are equal, falls steeply in the next half period and stays level again.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The second bridge switches later; in between, the inductor sees the sum of both</text>
+<text x="6" y="23.83" class="t">voltages and its current changes fast</text>
+<text x="6" y="34.47" class="s secf">Voltages of the two bridges, the second referred to the primary, and the inductor current over one</text>
+<text x="6" y="45.1" class="s secf">period</text>
+<g transform="translate(0 51.7)">
+<line x1="40" y1="87.93" x2="420" y2="87.93" class="grid thin"/>
+<text x="36.33" y="90.5" class="s secf num" text-anchor="end">−800</text>
+<line x1="40" y1="59.93" x2="420" y2="59.93" class="grid thin"/>
+<text x="36.33" y="62.5" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="31.93" x2="420" y2="31.93" class="grid thin"/>
+<text x="36.33" y="34.5" class="s secf num" text-anchor="end">800 V</text>
+<polyline points="40,31.93 230,31.93 230,87.93 420,87.93" class="s1 thick"/>
+<polyline points="40,87.93 55.83,87.93 55.83,31.93 245.83,31.93 245.83,87.93 420,87.93" class="s2"/>
+<line x1="40" y1="221.93" x2="420" y2="221.93" class="grid thin"/>
+<text x="36.33" y="224.5" class="s secf num" text-anchor="end">−60</text>
+<line x1="40" y1="196.93" x2="420" y2="196.93" class="grid thin"/>
+<text x="36.33" y="199.5" class="s secf num" text-anchor="end">−30</text>
+<line x1="40" y1="171.93" x2="420" y2="171.93" class="grid thin"/>
+<text x="36.33" y="174.5" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="146.93" x2="420" y2="146.93" class="grid thin"/>
+<text x="36.33" y="149.5" class="s secf num" text-anchor="end">30</text>
+<line x1="40" y1="121.93" x2="420" y2="121.93" class="grid thin"/>
+<text x="36.33" y="124.5" class="s secf num" text-anchor="end">60 A</text>
+<line x1="40" y1="171.93" x2="420" y2="171.93" class="zero thin"/>
+<polyline points="40,179.87 55.83,164 230,164 245.83,179.87 420,179.87" class="s3 thick"/>
+<circle cx="40" cy="179.87" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="55.83" cy="164" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="236.1" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="236.1" class="s secf num" text-anchor="middle">2.5</text>
+<text x="230" y="236.1" class="s secf num" text-anchor="middle">5</text>
+<text x="325" y="236.1" class="s secf num" text-anchor="middle">7.5</text>
+<text x="420" y="236.1" class="s secf num" text-anchor="middle">10 μs</text>
+<text x="6" y="7.33" class="s" text-anchor="start">15°: 7.0 kW, 9.3 A RMS</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">−9.5 A when bridge 1 switches</text>
+</g>
+<g transform="translate(0 278.63)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">bridge 1</text>
+<line x1="69.96" y1="20.75" x2="83.41" y2="20.75" class="s2 thick"/>
+<text x="87.08" y="23.1" class="s">bridge 2, referred</text>
+<line x1="175" y1="20.75" x2="188.44" y2="20.75" class="s3 thick"/>
+<text x="192.11" y="23.1" class="s">inductor current</text>
+<circle cx="275.11" cy="20.75" r="2.44" class="s1f" style="stroke:none"/>
+<text x="282.08" y="23.1" class="s">bridge 1 switches</text>
+<circle cx="9.3" cy="32.12" r="2.44" class="s2f" style="stroke:none"/>
+<text x="16.27" y="34.47" class="s">bridge 2 switches</text>
+</g>
+</svg>

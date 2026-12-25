@@ -279,9 +279,9 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
         for text in (en, zh):
             self.assertEqual(text.count("CISPR"), 1)
             self.assertIsNone(re.search(r"CISPR\s*\d|IEC\s*\d|EN\s*\d{3}|FCC|[Cc]lass [AB]\b|quasi-peak|准峰值", text))
-        # Planned lessons are named without a link.
-        for language in ("en", "zh-CN"):
-            self.assertNotIn("input-filter-design-and-loop-interaction", self.text(language=language))
+        # The lesson on the input filter and the loop, planned when this one was written, is linked now.
+        for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
+            self.assertIn(f"](../modelling-and-control/input-filter-design-and-loop-interaction{tail})", self.text(language=language))
         # The neighbours on either side are linked, each edition to its own language.
         for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
             for slug in ("switching-loops-and-pcb-layout", "grounding-and-shielding"):

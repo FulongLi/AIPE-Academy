@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "s4-resistance",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "voltage",
+    "kind": "range",
+    "label": {
+      "en": "Rated blocking voltage",
+      "zh-CN": "额定阻断电压"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "s4-resistance.f01",
+      "number": 600.0,
+      "value": {
+        "en": "600 V",
+        "zh-CN": "600 V"
+      },
+      "alt": {
+        "en": "Rated voltage 600 V: the drift region of silicon has 38.1 milliohm square centimetres, that of silicon carbide 0.113, with a layer 4.8 micrometres thick.",
+        "zh-CN": "额定电压 600 V：硅漂移区为 38.1 mΩ·cm²，碳化硅漂移区为 0.113 mΩ·cm²，其漂移层厚 4.8 微米。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Silicon",
+            "zh-CN": "硅"
+          },
+          "value": {
+            "en": "38.1 mΩ·cm²",
+            "zh-CN": "38.1 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon carbide",
+            "zh-CN": "碳化硅"
+          },
+          "value": {
+            "en": "0.113 mΩ·cm²",
+            "zh-CN": "0.113 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon-carbide layer",
+            "zh-CN": "碳化硅漂移层"
+          },
+          "value": {
+            "en": "4.8 μm",
+            "zh-CN": "4.8 μm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s4-resistance.f02",
+      "number": 900.0,
+      "value": {
+        "en": "900 V",
+        "zh-CN": "900 V"
+      },
+      "alt": {
+        "en": "Rated voltage 900 V: the drift region of silicon has 85.8 milliohm square centimetres, that of silicon carbide 0.254, with a layer 7.2 micrometres thick.",
+        "zh-CN": "额定电压 900 V：硅漂移区为 85.8 mΩ·cm²，碳化硅漂移区为 0.254 mΩ·cm²，其漂移层厚 7.2 微米。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Silicon",
+            "zh-CN": "硅"
+          },
+          "value": {
+            "en": "85.8 mΩ·cm²",
+            "zh-CN": "85.8 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon carbide",
+            "zh-CN": "碳化硅"
+          },
+          "value": {
+            "en": "0.254 mΩ·cm²",
+            "zh-CN": "0.254 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon-carbide layer",
+            "zh-CN": "碳化硅漂移层"
+          },
+          "value": {
+            "en": "7.2 μm",
+            "zh-CN": "7.2 μm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s4-resistance",
+      "number": 1200.0,
+      "value": {
+        "en": "1200 V",
+        "zh-CN": "1200 V"
+      },
+      "alt": {
+        "en": "Rated voltage 1200 V: the drift region of silicon has 152.5 milliohm square centimetres, that of silicon carbide 0.452, with a layer 9.6 micrometres thick.",
+        "zh-CN": "额定电压 1200 V：硅漂移区为 152.5 mΩ·cm²，碳化硅漂移区为 0.452 mΩ·cm²，其漂移层厚 9.6 微米。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Silicon",
+            "zh-CN": "硅"
+          },
+          "value": {
+            "en": "152.5 mΩ·cm²",
+            "zh-CN": "152.5 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon carbide",
+            "zh-CN": "碳化硅"
+          },
+          "value": {
+            "en": "0.452 mΩ·cm²",
+            "zh-CN": "0.452 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon-carbide layer",
+            "zh-CN": "碳化硅漂移层"
+          },
+          "value": {
+            "en": "9.6 μm",
+            "zh-CN": "9.6 μm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s4-resistance.f04",
+      "number": 1700.0,
+      "value": {
+        "en": "1700 V",
+        "zh-CN": "1700 V"
+      },
+      "alt": {
+        "en": "Rated voltage 1700 V: the drift region of silicon has 306.1 milliohm square centimetres, that of silicon carbide 0.907, with a layer 13.6 micrometres thick.",
+        "zh-CN": "额定电压 1700 V：硅漂移区为 306.1 mΩ·cm²，碳化硅漂移区为 0.907 mΩ·cm²，其漂移层厚 13.6 微米。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Silicon",
+            "zh-CN": "硅"
+          },
+          "value": {
+            "en": "306.1 mΩ·cm²",
+            "zh-CN": "306.1 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon carbide",
+            "zh-CN": "碳化硅"
+          },
+          "value": {
+            "en": "0.907 mΩ·cm²",
+            "zh-CN": "0.907 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon-carbide layer",
+            "zh-CN": "碳化硅漂移层"
+          },
+          "value": {
+            "en": "13.6 μm",
+            "zh-CN": "13.6 μm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s4-resistance.f05",
+      "number": 3300.0,
+      "value": {
+        "en": "3300 V",
+        "zh-CN": "3300 V"
+      },
+      "alt": {
+        "en": "Rated voltage 3300 V: the drift region of silicon has 1153.6 milliohm square centimetres, that of silicon carbide 3.417, with a layer 26.4 micrometres thick.",
+        "zh-CN": "额定电压 3300 V：硅漂移区为 1153.6 mΩ·cm²，碳化硅漂移区为 3.417 mΩ·cm²，其漂移层厚 26.4 微米。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Silicon",
+            "zh-CN": "硅"
+          },
+          "value": {
+            "en": "1153.6 mΩ·cm²",
+            "zh-CN": "1153.6 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon carbide",
+            "zh-CN": "碳化硅"
+          },
+          "value": {
+            "en": "3.417 mΩ·cm²",
+            "zh-CN": "3.417 mΩ·cm²"
+          }
+        },
+        {
+          "label": {
+            "en": "Silicon-carbide layer",
+            "zh-CN": "碳化硅漂移层"
+          },
+          "value": {
+            "en": "26.4 μm",
+            "zh-CN": "26.4 μm"
+          }
+        }
+      ]
+    }
+  ]
+}

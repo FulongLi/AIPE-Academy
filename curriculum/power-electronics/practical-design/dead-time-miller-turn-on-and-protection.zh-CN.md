@@ -133,4 +133,4 @@ python labs/power-electronics/gate_drive_dead_time.py --blanking 3e-6
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[上管驱动、自举与隔离](high-side-driving-and-isolation.zh-CN.md)。下一节已写成的课：[两电平逆变桥](../ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md)。
+上一课：[上管驱动、自举与隔离](high-side-driving-and-isolation.zh-CN.md)。下一课：[电感设计：一步一步来](../magnetics-design/inductor-design-step-by-step.zh-CN.md)。

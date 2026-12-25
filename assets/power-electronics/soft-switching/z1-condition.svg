@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226.07" width="720" height="369.94" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A larger inductor needs less current to carry the same energy</title>
+<desc id="figure-desc">A straight falling line on logarithmic axes from 11.4 A at 2 microhenries to 1.6 A at 100 microhenries. A marker shows the inductor of the lesson, 10 microhenries, which needs 5.1 A. Above the line the switching is soft, below it not.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A larger inductor needs less current to carry the same energy</text>
+<text x="6" y="22.55" class="s secf">Least inductor current for zero-voltage switching against the inductance, both on logarithmic scales;</text>
+<text x="6" y="33.18" class="s secf">the energy needed is 130 μJ</text>
+<g transform="translate(0 34.63)">
+<line x1="64.1" y1="12" x2="64.1" y2="152" class="grid thin"/>
+<line x1="140.86" y1="12" x2="140.86" y2="152" class="grid thin"/>
+<line x1="198.92" y1="12" x2="198.92" y2="152" class="grid thin"/>
+<line x1="256.99" y1="12" x2="256.99" y2="152" class="grid thin"/>
+<line x1="333.75" y1="12" x2="333.75" y2="152" class="grid thin"/>
+<line x1="391.81" y1="12" x2="391.81" y2="152" class="grid thin"/>
+<line x1="40" y1="152" x2="420" y2="152" class="grid thin"/>
+<text x="36.33" y="154.57" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="119.61" x2="420" y2="119.61" class="grid thin"/>
+<text x="36.33" y="122.17" class="s secf num" text-anchor="end">2</text>
+<line x1="40" y1="76.79" x2="420" y2="76.79" class="grid thin"/>
+<text x="36.33" y="79.35" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="44.39" x2="420" y2="44.39" class="grid thin"/>
+<text x="36.33" y="46.96" class="s secf num" text-anchor="end">10 A</text>
+<polyline points="64.1,38.25 140.86,59.66 198.92,75.86 256.99,92.06 333.75,113.47 391.81,129.66" class="s1 thick"/>
+<circle cx="198.92" cy="75.86" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="206.92" y="69.86" class="s" text-anchor="start">5.1 A</text>
+<text x="64.1" y="161.17" class="s secf num" text-anchor="middle">2</text>
+<text x="140.86" y="161.17" class="s secf num" text-anchor="middle">5</text>
+<text x="198.92" y="161.17" class="s secf num" text-anchor="middle">10</text>
+<text x="256.99" y="161.17" class="s secf num" text-anchor="middle">20</text>
+<text x="333.75" y="161.17" class="s secf num" text-anchor="middle">50</text>
+<text x="391.81" y="161.17" class="s secf num" text-anchor="middle">100 μH</text>
+</g>
+<g transform="translate(0 202.24)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">least current</text>
+<circle cx="93.8" cy="14.89" r="2.44" class="s2f" style="stroke:none"/>
+<text x="100.76" y="17.23" class="s">inductor of the lesson</text>
+</g>
+</svg>

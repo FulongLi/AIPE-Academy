@@ -88,7 +88,7 @@ A harmonic at $$f_h$$ that needs $$A$$ asks for $$f_c \le f_h / 10^{A/40}$$. Noi
 
 For the common mode the inductor is a choke and the capacitors go from each line to chassis. They must stay small: in mains-fed equipment the mains voltage drives a current through them, which safety standards limit. At 24 V the cap is an allowance of the equipment the converter is built into, here 2.4 nF in all (assumed, taken from no standard).
 
-A real inductor has stray capacitance and a real capacitor stray inductance: above their self-resonance each acts as the other, and the attenuation stops rising. The lab assumes 10 pF across each inductor and 5 nH in series with each capacitor; its `ASSUMED` list holds the loss terms. At its corner an undamped filter amplifies and can disturb the control loop, which the lesson on input-filter design (planned) treats.
+A real inductor has stray capacitance and a real capacitor stray inductance: above their self-resonance each acts as the other, and the attenuation stops rising. The lab assumes 10 pF across each inductor and 5 nH in series with each capacitor; its `ASSUMED` list holds the loss terms. At its corner an undamped filter amplifies and can disturb the control loop, which [Input filter design and its interaction with the control loop](../modelling-and-control/input-filter-design-and-loop-interaction.md) treats.
 
 ## Before and after
 

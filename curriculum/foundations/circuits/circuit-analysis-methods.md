@@ -146,7 +146,7 @@ Predict first: with a load of 1.2 Ω, what are the load voltage and the load pow
 
 ## Where AIPE uses this
 
-The planned lesson on the steady-state equivalent circuit replaces a converter by a DC equivalent circuit with an ideal conversion ratio and its loss elements. 
+The lesson on [the steady-state equivalent circuit](../../power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md) replaces a converter by a DC equivalent circuit with an ideal conversion ratio and its loss elements. 
 
 Circuit simulators solve node equations: where ngspice is installed, the lab of [the inverter's device and DC-link currents](../../power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md) also runs its circuit there, as an optional check. No AIPE tool is needed for this lesson.
 

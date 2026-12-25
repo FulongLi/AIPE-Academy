@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 225.44" width="720" height="368.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">帮助 IGBT 导通的空穴必须先消失，它才能阻断：电流拖着一条尾巴结束</title>
+<desc id="figure-desc">关断时电流随时间变化的两条曲线。虚线是 MOSFET：从 22.7 A 降到零并保持为零。实线是 IGBT：先迅速降到 3.4 A，然后在约一微秒内缓慢衰减到零；这条尾巴下面的面积画了阴影，对应 0.85 微库。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">帮助 IGBT 导通的空穴必须先消失，它才能阻断：电流拖着一条尾巴结束</text>
+<text x="6" y="22.55" class="s secf">关断时的电流，22.7 A；拖尾为一个假设大小的指数函数，此时器件已承受全部电压</text>
+<g transform="translate(0 25.99)">
+<line x1="40" y1="102.31" x2="420" y2="102.31" class="grid thin"/>
+<text x="36.33" y="104.87" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="44.62" x2="420" y2="44.62" class="grid thin"/>
+<text x="36.33" y="47.18" class="s secf num" text-anchor="end">20 A</text>
+<line x1="40" y1="160" x2="420" y2="160" class="zero thin"/>
+<line x1="40" y1="160" x2="420" y2="160" class="zero thin"/>
+<polygon points="86.26,160 86.26,140.37 94.52,142.24 102.78,143.93 111.04,145.46 119.3,146.84 127.57,148.1 135.83,149.23 144.09,150.25 152.35,151.18 160.61,152.02 168.87,152.78 177.13,153.47 185.39,154.09 193.65,154.65 201.91,155.16 210.17,155.62 218.43,156.04 226.7,156.41 234.96,156.76 243.22,157.06 251.48,157.34 259.74,157.6 268,157.83 276.26,158.03 284.52,158.22 292.78,158.39 301.04,158.54 309.3,158.68 317.57,158.81 325.83,158.92 334.09,159.02 342.35,159.12 350.61,159.2 358.87,159.28 367.13,159.34 375.39,159.41 383.65,159.46 391.91,159.51 400.17,159.56 408.43,159.6 416.7,159.64 416.7,160" class="t2" style="stroke:none"/>
+<polyline points="40,29.15 73.04,29.15 86.26,160 420,160" class="sec dash"/>
+<polyline points="40,29.15 73.04,29.15 86.26,140.37 86.26,140.37 94.52,142.24 102.78,143.93 111.04,145.46 119.3,146.84 127.57,148.1 135.83,149.23 144.09,150.25 152.35,151.18 160.61,152.02 168.87,152.78 177.13,153.47 185.39,154.09 193.65,154.65 201.91,155.16 210.17,155.62 218.43,156.04 226.7,156.41 234.96,156.76 243.22,157.06 251.48,157.34 259.74,157.6 268,157.83 276.26,158.03 284.52,158.22 292.78,158.39 301.04,158.54 309.3,158.68 317.57,158.81 325.83,158.92 334.09,159.02 342.35,159.12 350.61,159.2 358.87,159.28 367.13,159.34 375.39,159.41 383.65,159.46 391.91,159.51 400.17,159.56 408.43,159.6 416.7,159.64" class="s2 thick"/>
+<text x="73.04" y="169.17" class="s secf num" text-anchor="middle">0</text>
+<text x="155.65" y="169.17" class="s secf num" text-anchor="middle">250</text>
+<text x="238.26" y="169.17" class="s secf num" text-anchor="middle">500</text>
+<text x="320.87" y="169.17" class="s secf num" text-anchor="middle">750 ns</text>
+</g>
+<g transform="translate(0 201.61)">
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="16.27" y="17.23" class="s">拖尾电荷 0.85 μC</text>
+<line x1="92.45" y1="14.89" x2="105.9" y2="14.89" class="s2 thick"/>
+<text x="109.56" y="17.23" class="s">IGBT</text>
+<line x1="139.99" y1="14.89" x2="153.44" y2="14.89" class="sec dash thick"/>
+<text x="157.1" y="17.23" class="s">MOSFET</text>
+</g>
+</svg>

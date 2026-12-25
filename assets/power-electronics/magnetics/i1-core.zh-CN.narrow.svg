@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 331.54" width="290" height="218.51" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电感由磁芯、绕组和气隙组成，三者的取值各有依据</title>
+<desc id="figure-desc">由两个相对放置的 E 形半芯组成的磁芯剖面。绕组套在中柱上，填在中柱左右两个窗口里。中柱中间有一道很窄的气隙。虚线回路表示磁通的路径：沿中柱向下，穿过气隙，再经外柱返回。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电感由磁芯、绕组和气隙组成，三者的取值各有</text>
+<text x="6" y="51.28" class="t">依据</text>
+<text x="6" y="75.48" class="s secf">由两个 E 形半芯组成的磁芯剖面，绕组套在中柱上；假</text>
+<text x="6" y="99.68" class="s secf">设的磁芯，截面 50 mm²，磁路长 80 mm，未按比例</text>
+<g transform="translate(0 106.77)">
+<rect x="120" y="14" width="200" height="26" rx="0" class="neutral f"/>
+<rect x="120" y="138" width="200" height="26" rx="0" class="neutral f"/>
+<rect x="120" y="40" width="28" height="98" rx="0" class="neutral f"/>
+<rect x="292" y="40" width="28" height="98" rx="0" class="neutral f"/>
+<rect x="196" y="40" width="48" height="46" rx="0" class="neutral f"/>
+<rect x="196" y="92" width="48" height="46" rx="0" class="neutral f"/>
+<rect x="196" y="86" width="48" height="6" rx="0" class="accent" style="stroke:none"/>
+<rect x="152" y="46" width="40" height="86" rx="0" class="t2" style="stroke:none"/>
+<rect x="152" y="46" width="40" height="86" rx="0" class="s2 o thin"/>
+<rect x="248" y="46" width="40" height="86" rx="0" class="t2" style="stroke:none"/>
+<rect x="248" y="46" width="40" height="86" rx="0" class="s2 o thin"/>
+<polyline points="220,27 306,27 306,151 220,151 220,27" class="s1 dash"/>
+<text x="328" y="93" class="s secf" text-anchor="start">磁通路径</text>
+<text x="112" y="93" class="s secf" text-anchor="end">气隙</text>
+<line x1="116" y1="89" x2="194" y2="89" class="sec dot"/>
+<text x="112" y="66" class="s secf" text-anchor="end">绕组</text>
+<text x="112" y="30" class="s secf" text-anchor="end">磁芯</text>
+</g>
+<g transform="translate(0 279.88)">
+<rect x="6" y="23.03" width="15.02" height="15.02" rx="3.03" class="neutral f"/>
+<text x="30.12" y="35.88" class="s">磁芯</text>
+<rect x="77.5" y="23.03" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="101.63" y="35.88" class="s">绕组</text>
+<rect x="149.01" y="23.03" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="173.13" y="35.88" class="s">气隙</text>
+<line x1="220.51" y1="30.54" x2="253.89" y2="30.54" class="s1 dash thick"/>
+<text x="262.99" y="35.88" class="s">磁通路径</text>
+</g>
+</svg>

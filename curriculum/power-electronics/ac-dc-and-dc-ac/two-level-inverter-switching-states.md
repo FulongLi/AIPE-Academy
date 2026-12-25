@@ -139,4 +139,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous written lesson: [Dead time, Miller turn-on and protection](../practical-design/dead-time-miller-turn-on-and-protection.md). Next: [Sine-triangle PWM](sine-triangle-pwm.md).
+Previous: [Power factor correction with a boost rectifier](power-factor-correction-boost-rectifier.md). Next: [Sine-triangle PWM](sine-triangle-pwm.md).

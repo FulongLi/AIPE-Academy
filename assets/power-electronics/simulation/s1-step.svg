@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232.81" width="720" height="380.97" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A fixed step moves each switching instant to its grid, and the output moves with the duty cycle</title>
+<desc id="figure-desc">Six points for time steps from 50 ns to 2 μs. 3 of them lie on the dashed line at 11.950 V, the analytical value; 3 lie below it, the lowest at 9.560 V for a step of 2 μs. All lie inside a band around the line that widens in proportion to the step.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A fixed step moves each switching instant to its grid, and the output moves with</text>
+<text x="6" y="23.83" class="t">the duty cycle</text>
+<text x="6" y="34.47" class="s secf">Mean output voltage in steady state, in V, against the time step of the lab's solver (logarithmic); the</text>
+<text x="6" y="45.1" class="s secf">band is the largest error a step of that size can cause</text>
+<g transform="translate(0 51.7)">
+<polygon points="40,39.93 46.33,39.71 52.67,39.46 59,39.2 65.33,38.92 71.67,38.61 78,38.28 84.33,37.93 90.67,37.55 97,37.14 103.33,36.69 109.67,36.21 116,35.7 122.33,35.14 128.67,34.54 135,33.89 141.33,33.2 147.67,32.44 154,31.63 160.33,30.76 166.67,29.82 173,28.8 179.33,27.7 185.67,26.52 192,25.25 198.33,23.88 204.67,22.4 211,20.8 217.33,19.08 223.67,17.22 230,15.22 236.33,13.07 242.67,10.74 249,8.23 255.33,6.6 261.67,6.6 268,6.6 274.33,6.6 280.67,6.6 287,6.6 293.33,6.6 299.67,6.6 306,6.6 312.33,6.6 318.67,6.6 325,6.6 331.33,6.6 337.67,6.6 344,6.6 350.33,6.6 356.67,6.6 363,6.6 369.33,6.6 375.67,6.6 382,6.6 388.33,6.6 394.67,6.6 401,6.6 407.33,6.6 413.67,6.6 420,6.6 420,144.6 413.67,144.6 407.33,144.6 401,144.6 394.67,144.6 388.33,144.6 382,144.6 375.67,144.6 369.33,144.6 363,144.6 356.67,144.6 350.33,144.6 344,144.6 337.67,142.01 331.33,134.82 325,128.15 318.67,121.96 312.33,116.22 306,110.9 299.67,105.97 293.33,101.39 287,97.14 280.67,93.2 274.33,89.55 268,86.16 261.67,83.02 255.33,80.11 249,77.4 242.67,74.9 236.33,72.57 230,70.41 223.67,68.41 217.33,66.56 211,64.84 204.67,63.24 198.33,61.76 192,60.39 185.67,59.11 179.33,57.93 173,56.84 166.67,55.82 160.33,54.88 154,54 147.67,53.19 141.33,52.44 135,51.74 128.67,51.09 122.33,50.49 116,49.94 109.67,49.42 103.33,48.94 97,48.5 90.67,48.09 84.33,47.71 78,47.35 71.67,47.02 65.33,46.72 59,46.43 52.67,46.17 46.33,45.93 40,45.7" class="t1"/>
+<line x1="40" y1="144.6" x2="420" y2="144.6" class="grid thin"/>
+<text x="36.33" y="147.17" class="s secf num" text-anchor="end">9</text>
+<line x1="40" y1="110.1" x2="420" y2="110.1" class="grid thin"/>
+<text x="36.33" y="112.67" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="75.6" x2="420" y2="75.6" class="grid thin"/>
+<text x="36.33" y="78.17" class="s secf num" text-anchor="end">11</text>
+<line x1="40" y1="41.1" x2="420" y2="41.1" class="grid thin"/>
+<text x="36.33" y="43.67" class="s secf num" text-anchor="end">12</text>
+<line x1="40" y1="6.6" x2="420" y2="6.6" class="grid thin"/>
+<text x="36.33" y="9.17" class="s secf num" text-anchor="end">13 V</text>
+<line x1="40" y1="42.82" x2="420" y2="42.82" class="sec dash"/>
+<text x="417.56" y="39.52" class="s secf" text-anchor="end">11.950 V</text>
+<circle cx="70.02" cy="42.82" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="109.57" cy="46.12" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="109.57" y="57.12" class="s" text-anchor="middle">11.855 V</text>
+<circle cx="186.68" cy="42.82" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="245.01" cy="59.31" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="245.01" y="70.31" class="s" text-anchor="middle">11.472 V</text>
+<circle cx="322.12" cy="42.82" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="380.45" cy="125.27" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="374.95" y="127.84" class="s" text-anchor="end">9.560 V</text>
+<line x1="40" y1="144.6" x2="420" y2="144.6" class="zero thin"/>
+<text x="70.02" y="153.77" class="s secf num" text-anchor="middle">50 ns</text>
+<text x="109.57" y="153.77" class="s secf num" text-anchor="middle">80</text>
+<text x="186.68" y="153.77" class="s secf num" text-anchor="middle">200</text>
+<text x="245.01" y="153.77" class="s secf num" text-anchor="middle">400</text>
+<text x="322.12" y="153.77" class="s secf num" text-anchor="middle">1 μs</text>
+<text x="380.45" y="153.77" class="s secf num" text-anchor="middle">2 μs</text>
+</g>
+<g transform="translate(0 211.91)">
+<circle cx="9.3" cy="11.95" r="2.44" class="s1f" style="stroke:none"/>
+<text x="16.27" y="14.3" class="s">simulated mean output</text>
+<line x1="116.51" y1="11.95" x2="129.95" y2="11.95" class="sec dash thick"/>
+<text x="133.62" y="14.3" class="s">analytical value</text>
+<rect x="213.32" y="8.65" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
+<text x="223.59" y="14.3" class="s">largest error of one step in the on-time</text>
+</g>
+</svg>

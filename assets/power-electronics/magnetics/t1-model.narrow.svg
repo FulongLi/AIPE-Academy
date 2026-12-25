@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 314.68" width="290" height="207.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Three elements describe a transformer in a converter: an ideal transformer, a magnetising and a leakage inductance</title>
+<desc id="figure-desc">A circuit. From the upper primary terminal a small inductor, the leakage inductance, lies in series. Behind it a larger inductor, the magnetising inductance, lies across the line, in parallel with the primary of an ideal transformer. The secondary of the ideal transformer leads to the two secondary terminals.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Three elements describe a transformer</text>
+<text x="6" y="51.28" class="t">in a converter: an ideal transformer,</text>
+<text x="6" y="76.92" class="t">a magnetising and a leakage inductance</text>
+<text x="6" y="101.12" class="s secf">Seen from the primary: turns ratio 2,</text>
+<text x="6" y="125.32" class="s secf">magnetising inductance 308 μH, leakage</text>
+<text x="6" y="149.52" class="s secf">inductance 0.75 μH</text>
+<g transform="translate(0 152.48)">
+<polyline points="50.8,54 92.5,54" class="ink"/>
+<polyline points="152.5,54 287.5,54 287.5,69" class="ink"/>
+<polyline points="212.5,54 212.5,69" class="ink"/>
+<polyline points="212.5,129 212.5,144" class="ink"/>
+<polyline points="50.8,144 287.5,144 287.5,129" class="ink"/>
+<polyline points="325,69 325,54 389.2,54" class="ink"/>
+<polyline points="325,129 325,144 389.2,144" class="ink"/>
+<path d="M 134.5 54 C 134.5 52.41 135.13 50.88 136.25 49.76 C 137.38 48.63 138.91 48 140.5 48 C 142.09 48 143.62 48.63 144.75 49.76 C 145.87 50.88 146.5 52.41 146.5 54" class="ink"/>
+<path d="M 122.5 54 C 122.5 50.69 125.19 48 128.5 48 C 131.81 48 134.5 50.69 134.5 54" class="ink"/>
+<path d="M 110.5 54 C 110.5 50.69 113.18 48 116.5 48 C 119.81 48 122.5 50.69 122.5 54" class="ink"/>
+<path d="M 98.5 54 C 98.5 50.69 101.19 48 104.5 48 C 106.09 48 107.62 48.63 108.75 49.76 C 109.87 50.88 110.5 52.41 110.5 54" class="ink"/>
+<path d="M 152.5 54 L 146.5 54" class="ink"/>
+<path d="M 92.5 54 L 98.5 54" class="ink"/>
+<path d="M 212.5 111 C 214.09 111 215.62 111.63 216.75 112.75 C 217.87 113.88 218.5 115.41 218.5 117 C 218.5 118.59 217.87 120.12 216.75 121.24 C 215.62 122.37 214.09 123 212.5 123" class="ink"/>
+<path d="M 212.5 99 C 215.81 99 218.5 101.69 218.5 105 C 218.5 108.32 215.81 111 212.5 111" class="ink"/>
+<path d="M 212.5 87 C 215.81 87 218.5 89.68 218.5 93 C 218.5 96.31 215.81 99 212.5 99" class="ink"/>
+<path d="M 212.5 75 C 215.81 75 218.5 77.69 218.5 81 C 218.5 82.59 217.87 84.12 216.75 85.25 C 215.62 86.37 214.09 87 212.5 87" class="ink"/>
+<path d="M 212.5 129 L 212.5 123" class="ink"/>
+<path d="M 212.5 69 L 212.5 75" class="ink"/>
+<path d="M 320.02 73.5 C 320.02 74.88 318.89 76 317.5 76 C 316.11 76 314.98 74.88 314.98 73.5 C 314.98 72.12 316.11 71 317.5 71 C 318.89 71 320.02 72.12 320.02 73.5 Z" class="ink inkf"/>
+<path d="M 297.52 73.5 C 297.52 74.88 296.39 76 295 76 C 293.61 76 292.48 74.88 292.48 73.5 C 292.48 72.12 293.61 71 295 71 C 296.39 71 297.52 72.12 297.52 73.5 Z" class="ink inkf"/>
+<path d="M 287.5 111 C 289.09 111 290.62 111.63 291.75 112.75 C 292.87 113.88 293.5 115.41 293.5 117 C 293.5 118.59 292.87 120.12 291.75 121.24 C 290.62 122.37 289.09 123 287.5 123" class="ink"/>
+<path d="M 287.5 99 C 290.81 99 293.5 101.69 293.5 105 C 293.5 108.32 290.81 111 287.5 111" class="ink"/>
+<path d="M 287.5 87 C 290.81 87 293.5 89.68 293.5 93 C 293.5 96.31 290.81 99 287.5 99" class="ink"/>
+<path d="M 287.5 75 C 290.81 75 293.5 77.69 293.5 81 C 293.5 82.59 292.87 84.12 291.75 85.25 C 290.62 86.37 289.09 87 287.5 87" class="ink"/>
+<path d="M 287.5 129 L 287.5 123" class="ink"/>
+<path d="M 287.5 69 L 287.5 75" class="ink"/>
+<path d="M 325 87 C 323.41 87 321.88 86.37 320.75 85.25 C 319.63 84.12 319 82.59 319 81 C 319 79.41 319.63 77.88 320.75 76.75 C 321.88 75.63 323.41 75 325 75" class="ink"/>
+<path d="M 325 99 C 321.69 99 319 96.31 319 93 C 319 89.68 321.69 87 325 87" class="ink"/>
+<path d="M 325 111 C 321.69 111 319 108.32 319 105 C 319 101.69 321.69 99 325 99" class="ink"/>
+<path d="M 325 123 C 321.69 123 319 120.31 319 117 C 319 115.41 319.63 113.88 320.75 112.75 C 321.88 111.63 323.41 111 325 111" class="ink"/>
+<path d="M 325 69 L 325 75" class="ink"/>
+<path d="M 325 129 L 325 123" class="ink"/>
+<circle cx="212.5" cy="54" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="212.5" cy="144" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="47.5" cy="54" r="3.3" class="ink white"/>
+<circle cx="47.5" cy="144" r="3.3" class="ink white"/>
+<circle cx="392.5" cy="54" r="3.3" class="ink white"/>
+<circle cx="392.5" cy="144" r="3.3" class="ink white"/>
+<text x="122.5" y="34.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">σ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="203.5" y="105.26" class="" text-anchor="end"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="334" y="105.26" class="" text-anchor="start">n : 1</text>
+<text x="61" y="75.26" class="" text-anchor="start">primary</text>
+<text x="379" y="45.26" class="" text-anchor="end">secondary</text>
+</g>
+<g transform="translate(0 305.58)">
+
+</g>
+</svg>

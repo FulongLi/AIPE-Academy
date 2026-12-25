@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "k3-impedances",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "damping-resistance",
+    "kind": "range",
+    "label": {
+      "en": "Damping resistance",
+      "zh-CN": "阻尼电阻"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "k3-impedances.f01",
+      "number": 0.1,
+      "value": {
+        "en": "0.1 Ω",
+        "zh-CN": "0.1 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 0.1 ohms the output impedance of the filter peaks at 5.76 ohms near 2.10 kHz. The largest change of the loop gain is −7.9 dB and the closed loop is stable.",
+        "zh-CN": "阻尼电阻为 0.1 Ω 时，滤波器输出阻抗的峰值为 5.76 Ω，位于 2.10 kHz 附近。环路增益的最大变化为 −7.9 dB，闭环稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "5.76 Ω",
+            "zh-CN": "5.76 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "−7.9 dB",
+            "zh-CN": "−7.9 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances.f02",
+      "number": 0.2,
+      "value": {
+        "en": "0.2 Ω",
+        "zh-CN": "0.2 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 0.2 ohms the output impedance of the filter peaks at 2.96 ohms near 2.11 kHz. The largest change of the loop gain is −4.4 dB and the closed loop is stable.",
+        "zh-CN": "阻尼电阻为 0.2 Ω 时，滤波器输出阻抗的峰值为 2.96 Ω，位于 2.11 kHz 附近。环路增益的最大变化为 −4.4 dB，闭环稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "2.96 Ω",
+            "zh-CN": "2.96 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "−4.4 dB",
+            "zh-CN": "−4.4 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances.f03",
+      "number": 0.4,
+      "value": {
+        "en": "0.4 Ω",
+        "zh-CN": "0.4 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 0.4 ohms the output impedance of the filter peaks at 1.64 ohms near 2.17 kHz. The largest change of the loop gain is −2.9 dB and the closed loop is stable.",
+        "zh-CN": "阻尼电阻为 0.4 Ω 时，滤波器输出阻抗的峰值为 1.64 Ω，位于 2.17 kHz 附近。环路增益的最大变化为 −2.9 dB，闭环稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "1.64 Ω",
+            "zh-CN": "1.64 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "−2.9 dB",
+            "zh-CN": "−2.9 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances",
+      "number": 0.8,
+      "value": {
+        "en": "0.8 Ω",
+        "zh-CN": "0.8 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 0.8 ohms the output impedance of the filter peaks at 1.16 ohms near 2.65 kHz. The largest change of the loop gain is −2.6 dB and the closed loop is stable.",
+        "zh-CN": "阻尼电阻为 0.8 Ω 时，滤波器输出阻抗的峰值为 1.16 Ω，位于 2.65 kHz 附近。环路增益的最大变化为 −2.6 dB，闭环稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "1.16 Ω",
+            "zh-CN": "1.16 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "−2.6 dB",
+            "zh-CN": "−2.6 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances.f05",
+      "number": 1.5,
+      "value": {
+        "en": "1.5 Ω",
+        "zh-CN": "1.5 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 1.5 ohms the output impedance of the filter peaks at 1.58 ohms near 4.29 kHz. The largest change of the loop gain is −2.2 dB and the closed loop is stable.",
+        "zh-CN": "阻尼电阻为 1.5 Ω 时，滤波器输出阻抗的峰值为 1.58 Ω，位于 4.29 kHz 附近。环路增益的最大变化为 −2.2 dB，闭环稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "1.58 Ω",
+            "zh-CN": "1.58 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "−2.2 dB",
+            "zh-CN": "−2.2 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances.f06",
+      "number": 3.0,
+      "value": {
+        "en": "3 Ω",
+        "zh-CN": "3 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 3 ohms the output impedance of the filter peaks at 3.00 ohms near 4.81 kHz. The largest change of the loop gain is −2.0 dB and the closed loop is stable.",
+        "zh-CN": "阻尼电阻为 3 Ω 时，滤波器输出阻抗的峰值为 3.00 Ω，位于 4.81 kHz 附近。环路增益的最大变化为 −2.0 dB，闭环稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "3.00 Ω",
+            "zh-CN": "3.00 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "−2.0 dB",
+            "zh-CN": "−2.0 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances.f07",
+      "number": 10.0,
+      "value": {
+        "en": "10 Ω",
+        "zh-CN": "10 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 10 ohms the output impedance of the filter peaks at 9.56 ohms near 4.94 kHz. The largest change of the loop gain is −7.4 dB and the closed loop is stable.",
+        "zh-CN": "阻尼电阻为 10 Ω 时，滤波器输出阻抗的峰值为 9.56 Ω，位于 4.94 kHz 附近。环路增益的最大变化为 −7.4 dB，闭环稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "9.56 Ω",
+            "zh-CN": "9.56 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "−7.4 dB",
+            "zh-CN": "−7.4 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances.f08",
+      "number": 30.0,
+      "value": {
+        "en": "30 Ω",
+        "zh-CN": "30 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 30 ohms the output impedance of the filter peaks at 26.3 ohms near 4.95 kHz. The largest change of the loop gain is −14.0 dB and the closed loop is stable.",
+        "zh-CN": "阻尼电阻为 30 Ω 时，滤波器输出阻抗的峰值为 26.3 Ω，位于 4.95 kHz 附近。环路增益的最大变化为 −14.0 dB，闭环稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "26.3 Ω",
+            "zh-CN": "26.3 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "−14.0 dB",
+            "zh-CN": "−14.0 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "stable",
+            "zh-CN": "稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances.f09",
+      "number": 100.0,
+      "value": {
+        "en": "100 Ω",
+        "zh-CN": "100 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 100 ohms the output impedance of the filter peaks at 68.1 ohms near 4.95 kHz. The largest change of the loop gain is +12.5 dB and the closed loop is unstable.",
+        "zh-CN": "阻尼电阻为 100 Ω 时，滤波器输出阻抗的峰值为 68.1 Ω，位于 4.95 kHz 附近。环路增益的最大变化为 +12.5 dB，闭环不稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "68.1 Ω",
+            "zh-CN": "68.1 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "+12.5 dB",
+            "zh-CN": "+12.5 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "unstable",
+            "zh-CN": "不稳定"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k3-impedances.f10",
+      "number": 300.0,
+      "value": {
+        "en": "300 Ω",
+        "zh-CN": "300 Ω"
+      },
+      "alt": {
+        "en": "With a damping resistance of 300 ohms the output impedance of the filter peaks at 124.8 ohms near 4.95 kHz. The largest change of the loop gain is +17.7 dB and the closed loop is unstable.",
+        "zh-CN": "阻尼电阻为 300 Ω 时，滤波器输出阻抗的峰值为 124.8 Ω，位于 4.95 kHz 附近。环路增益的最大变化为 +17.7 dB，闭环不稳定。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the filter impedance",
+            "zh-CN": "滤波器阻抗的峰值"
+          },
+          "value": {
+            "en": "124.8 Ω",
+            "zh-CN": "124.8 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest change of the loop gain",
+            "zh-CN": "环路增益的最大变化"
+          },
+          "value": {
+            "en": "+17.7 dB",
+            "zh-CN": "+17.7 dB"
+          }
+        },
+        {
+          "label": {
+            "en": "Closed loop",
+            "zh-CN": "闭环"
+          },
+          "value": {
+            "en": "unstable",
+            "zh-CN": "不稳定"
+          }
+        }
+      ]
+    }
+  ]
+}

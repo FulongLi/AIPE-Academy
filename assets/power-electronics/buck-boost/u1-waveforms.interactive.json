@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "u1-waveforms",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "duty-cycle",
+    "kind": "range",
+    "label": {
+      "en": "Duty cycle",
+      "zh-CN": "占空比"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "u1-waveforms.f01",
+      "number": 0.2,
+      "value": {
+        "en": "0.2",
+        "zh-CN": "0.2"
+      },
+      "alt": {
+        "en": "Duty cycle of 0.2: the output is −6.0 V, the inductor carries 3.12 A on average, and switch and diode block 30.0 V.",
+        "zh-CN": "占空比 0.2：输出为 −6.0 V，电感电流平均 3.12 A，开关和二极管阻断 30.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "−6.0 V",
+            "zh-CN": "−6.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, average",
+            "zh-CN": "电感电流平均值"
+          },
+          "value": {
+            "en": "3.12 A",
+            "zh-CN": "3.12 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch and diode block",
+            "zh-CN": "开关和二极管阻断"
+          },
+          "value": {
+            "en": "30.0 V",
+            "zh-CN": "30.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "u1-waveforms",
+      "number": 0.3,
+      "value": {
+        "en": "0.3",
+        "zh-CN": "0.3"
+      },
+      "alt": {
+        "en": "Duty cycle of 0.3: the output is −10.3 V, the inductor carries 3.57 A on average, and switch and diode block 34.3 V.",
+        "zh-CN": "占空比 0.3：输出为 −10.3 V，电感电流平均 3.57 A，开关和二极管阻断 34.3 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "−10.3 V",
+            "zh-CN": "−10.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, average",
+            "zh-CN": "电感电流平均值"
+          },
+          "value": {
+            "en": "3.57 A",
+            "zh-CN": "3.57 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch and diode block",
+            "zh-CN": "开关和二极管阻断"
+          },
+          "value": {
+            "en": "34.3 V",
+            "zh-CN": "34.3 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "u1-waveforms.f03",
+      "number": 0.4,
+      "value": {
+        "en": "0.4",
+        "zh-CN": "0.4"
+      },
+      "alt": {
+        "en": "Duty cycle of 0.4: the output is −16.0 V, the inductor carries 4.17 A on average, and switch and diode block 40.0 V.",
+        "zh-CN": "占空比 0.4：输出为 −16.0 V，电感电流平均 4.17 A，开关和二极管阻断 40.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "−16.0 V",
+            "zh-CN": "−16.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, average",
+            "zh-CN": "电感电流平均值"
+          },
+          "value": {
+            "en": "4.17 A",
+            "zh-CN": "4.17 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch and diode block",
+            "zh-CN": "开关和二极管阻断"
+          },
+          "value": {
+            "en": "40.0 V",
+            "zh-CN": "40.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "u1-waveforms.f04",
+      "number": 0.5,
+      "value": {
+        "en": "0.5",
+        "zh-CN": "0.5"
+      },
+      "alt": {
+        "en": "Duty cycle of 0.5: the output is −24.0 V, the inductor carries 5.00 A on average, and switch and diode block 48.0 V.",
+        "zh-CN": "占空比 0.5：输出为 −24.0 V，电感电流平均 5.00 A，开关和二极管阻断 48.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "−24.0 V",
+            "zh-CN": "−24.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, average",
+            "zh-CN": "电感电流平均值"
+          },
+          "value": {
+            "en": "5.00 A",
+            "zh-CN": "5.00 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch and diode block",
+            "zh-CN": "开关和二极管阻断"
+          },
+          "value": {
+            "en": "48.0 V",
+            "zh-CN": "48.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "u1-waveforms.f05",
+      "number": 0.6,
+      "value": {
+        "en": "0.6",
+        "zh-CN": "0.6"
+      },
+      "alt": {
+        "en": "Duty cycle of 0.6: the output is −36.0 V, the inductor carries 6.25 A on average, and switch and diode block 60.0 V.",
+        "zh-CN": "占空比 0.6：输出为 −36.0 V，电感电流平均 6.25 A，开关和二极管阻断 60.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "−36.0 V",
+            "zh-CN": "−36.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, average",
+            "zh-CN": "电感电流平均值"
+          },
+          "value": {
+            "en": "6.25 A",
+            "zh-CN": "6.25 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch and diode block",
+            "zh-CN": "开关和二极管阻断"
+          },
+          "value": {
+            "en": "60.0 V",
+            "zh-CN": "60.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "u1-waveforms.f06",
+      "number": 0.7,
+      "value": {
+        "en": "0.7",
+        "zh-CN": "0.7"
+      },
+      "alt": {
+        "en": "Duty cycle of 0.7: the output is −56.0 V, the inductor carries 8.33 A on average, and switch and diode block 80.0 V.",
+        "zh-CN": "占空比 0.7：输出为 −56.0 V，电感电流平均 8.33 A，开关和二极管阻断 80.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "−56.0 V",
+            "zh-CN": "−56.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current, average",
+            "zh-CN": "电感电流平均值"
+          },
+          "value": {
+            "en": "8.33 A",
+            "zh-CN": "8.33 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch and diode block",
+            "zh-CN": "开关和二极管阻断"
+          },
+          "value": {
+            "en": "80.0 V",
+            "zh-CN": "80.0 V"
+          }
+        }
+      ]
+    }
+  ]
+}

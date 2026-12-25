@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 248.72" width="720" height="407" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The same charge can leave gently or abruptly, and an abrupt end raises a voltage spike in the loop inductance</title>
+<desc id="figure-desc">Three triangles of recovery current below zero, all falling at the same rate from the zero crossing and all with the same area. The snappy one reaches the deepest peak and returns to zero almost at once; the soft one has a shallower peak and returns slowly. The steeper the return, the larger the voltage across the loop inductance.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The same charge can leave gently or abruptly, and an abrupt end raises a voltage</text>
+<text x="6" y="23.83" class="t">spike in the loop inductance</text>
+<text x="6" y="34.47" class="s secf">Recovery current of the PiN diode for three values of the softness; loop inductance 20 nH, assumed</text>
+<g transform="translate(0 37.91)">
+<line x1="40" y1="138.05" x2="420" y2="138.05" class="grid thin"/>
+<text x="36.33" y="140.62" class="s secf num" text-anchor="end">−60</text>
+<line x1="40" y1="101.46" x2="420" y2="101.46" class="grid thin"/>
+<text x="36.33" y="104.03" class="s secf num" text-anchor="end">−40</text>
+<line x1="40" y1="64.88" x2="420" y2="64.88" class="grid thin"/>
+<text x="36.33" y="67.44" class="s secf num" text-anchor="end">−20 A</text>
+<line x1="40" y1="28.29" x2="420" y2="28.29" class="zero thin"/>
+<polyline points="40,12.83 260.17,147.22 299.13,28.29 333.12,28.29" class="s2 thick"/>
+<polyline points="40,12.83 239.6,134.66 326.73,28.29 360.71,28.29" class="s1 thick"/>
+<polyline points="40,12.83 216.25,120.41 367.17,28.29 401.15,28.29" class="s3 thick"/>
+<text x="65.33" y="169.17" class="s secf num" text-anchor="middle">0</text>
+<text x="166.67" y="169.17" class="s secf num" text-anchor="middle">20</text>
+<text x="268" y="169.17" class="s secf num" text-anchor="middle">40</text>
+<text x="369.33" y="169.17" class="s secf num" text-anchor="middle">60 ns</text>
+</g>
+<g transform="translate(0 213.52)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s2 thick"/>
+<text x="23.11" y="17.23" class="s">snappy, softness 0.2: spike 169 V</text>
+<line x1="172.63" y1="14.89" x2="186.08" y2="14.89" class="s1 thick"/>
+<text x="189.74" y="17.23" class="s">as assumed, softness 0.5: spike 68 V</text>
+<line x1="6" y1="26.25" x2="19.44" y2="26.25" class="s3 thick"/>
+<text x="23.11" y="28.6" class="s">soft, softness 1.0: spike 34 V</text>
+</g>
+</svg>

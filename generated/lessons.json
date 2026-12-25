@@ -1,6 +1,312 @@
 {
   "lessons": [
     {
+      "academic_references": [],
+      "concept": "averaging-and-the-buck-small-signal-model",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_averaging.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Replace the switches of a buck converter by their average over one period and linearise the result around an operating point",
+        "Derive the control-to-output transfer function and name its low-frequency gain, its resonance, its Q and its zero",
+        "Check the model against the switched circuit and say what the average leaves out"
+      ],
+      "level": "undergraduate",
+      "module": "pe.modelling",
+      "next": [
+        "design-oriented-analysis-of-transfer-functions"
+      ],
+      "prerequisites": [
+        "buck-converter-fundamentals",
+        "transfer-functions-and-bode-plots"
+      ],
+      "references": [],
+      "sha256": "183849d95939aab45dc713bbbd196ccee6a0d6c3e114e12a7d7d46a4325638ff",
+      "slug": "averaging-and-the-buck-small-signal-model",
+      "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Averaging and the small-signal model of the buck converter",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "averaging-and-the-buck-small-signal-model",
+        "zh-CN": "averaging-and-the-buck-small-signal-model-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/averaging-and-the-buck-small-signal-model/"
+    },
+    {
+      "academic_references": [],
+      "concept": "averaging-and-the-buck-small-signal-model",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_averaging.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把 Buck 变换器的开关换成它们在一个周期内的平均值，并在工作点附近把结果线性化",
+        "推导控制到输出的传递函数，说出它的低频增益、谐振频率、Q 值和零点",
+        "用开关电路核对模型，并说出平均值略去了什么"
+      ],
+      "level": "undergraduate",
+      "module": "pe.modelling",
+      "next": [
+        "design-oriented-analysis-of-transfer-functions-zh"
+      ],
+      "prerequisites": [
+        "buck-converter-fundamentals",
+        "transfer-functions-and-bode-plots-zh"
+      ],
+      "references": [],
+      "sha256": "f6c273a2145e96e0f331a90ee67f68986b9874cbda6f0b6ccd4065d150d7467d",
+      "slug": "averaging-and-the-buck-small-signal-model-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "平均法与 Buck 变换器的小信号模型",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "averaging-and-the-buck-small-signal-model",
+        "zh-CN": "averaging-and-the-buck-small-signal-model-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "boost-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/boost_converter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Derive the conversion ratio of the boost converter from volt-second balance, and its inductor current from charge balance",
+        "Compute the ripple of the inductor current and of the output voltage, and the voltage and current that the switch and the diode must stand",
+        "Say why the output capacitor works harder here than in a buck converter, and what happens at light load"
+      ],
+      "level": "undergraduate",
+      "module": "pe.boost",
+      "next": [
+        "buck-boost-converter-fundamentals"
+      ],
+      "prerequisites": [
+        "buck-converter-fundamentals",
+        "switching-cells-and-steady-state-balance"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "93b727bb51a0bc3fbe15b35d064ffbcd1e384f9c6b071a9cd4e63290d16940ce",
+      "slug": "boost-converter-fundamentals",
+      "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The boost converter: a higher voltage from a lower one",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "original",
+      "translations": {
+        "en": "boost-converter-fundamentals",
+        "zh-CN": "boost-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/boost-converter-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "boost-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/boost_converter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用伏秒平衡推导 Boost 变换器的电压变换比，用电荷平衡求出电感电流",
+        "计算电感电流纹波和输出电压纹波，以及开关和二极管必须承受的电压和电流",
+        "说明为什么这里的输出电容比 Buck 变换器的负担更重，以及轻载时会发生什么"
+      ],
+      "level": "undergraduate",
+      "module": "pe.boost",
+      "next": [
+        "buck-boost-converter-fundamentals-zh"
+      ],
+      "prerequisites": [
+        "buck-converter-fundamentals",
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "c2a8aaa941f8f4ee62a1ea10248b8ff598486e1343f4e6cbfd65335c4174fe94",
+      "slug": "boost-converter-fundamentals-zh",
+      "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Boost 变换器：从低电压得到高电压",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "boost-converter-fundamentals",
+        "zh-CN": "boost-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/boost-converter-fundamentals-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "buck-boost-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/buck_boost_converter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor",
+        "Find the inductor current and what the switch and the diode must block",
+        "Compare it with the buck and the boost converter and say what its wider range costs"
+      ],
+      "level": "undergraduate",
+      "module": "pe.boost",
+      "next": [
+        "gate-drive-requirements"
+      ],
+      "prerequisites": [
+        "boost-converter-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "af7c76f751b81b33fe3325352fbcbd3c27e00217371da354cae2e669d68770d1",
+      "slug": "buck-boost-converter-fundamentals",
+      "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Buck-boost converter fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "original",
+      "translations": {
+        "en": "buck-boost-converter-fundamentals",
+        "zh-CN": "buck-boost-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/buck-boost-converter-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "buck-boost-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/buck_boost_converter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压",
+        "求出电感电流，以及开关和二极管要阻断的电压",
+        "把它与 Buck、Boost 变换器比较，说出更宽的范围要付出什么代价"
+      ],
+      "level": "undergraduate",
+      "module": "pe.boost",
+      "next": [
+        "gate-drive-requirements-zh"
+      ],
+      "prerequisites": [
+        "boost-converter-fundamentals-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "3a30c544dbb1753c34c01a538c50a3f3d46f85328f42924e44424f283ec5b81e",
+      "slug": "buck-boost-converter-fundamentals-zh",
+      "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Buck-Boost 变换器基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "buck-boost-converter-fundamentals",
+        "zh-CN": "buck-boost-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/buck-boost-converter-fundamentals-zh/"
+    },
+    {
       "academic_references": [
         "mit-6-622-2023",
         "mit-6-334-2007"
@@ -92,6 +398,7 @@
       "next": [
         "buck-open-lab",
         "buck-converter",
+        "boost-converter-fundamentals",
         "gate-drive-requirements"
       ],
       "prerequisites": [
@@ -171,6 +478,112 @@
       },
       "type": "lab",
       "url": "/academy/power-electronics/buck-open-lab/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "capacitors-in-power-converters",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/capacitor_selection.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read the impedance curve of a capacitor and say what the part is at the switching frequency",
+        "Compute the ripple voltage with series resistance, the loss of the ripple current and the temperature of the core",
+        "Check a capacitor as an output filter and as a DC link: ripple current, lifetime and voltage"
+      ],
+      "level": "undergraduate",
+      "module": "pe.passives",
+      "next": [
+        "buck-converter-fundamentals"
+      ],
+      "prerequisites": [
+        "components",
+        "switching-cells-and-steady-state-balance"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "33b3678d3faccb69a5826b4f032ff060ad75d7891f425faa84fa76e15b589ca3",
+      "slug": "capacitors-in-power-converters",
+      "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Capacitors in power converters",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "capacitors-in-power-converters",
+        "zh-CN": "capacitors-in-power-converters-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/capacitors-in-power-converters/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "capacitors-in-power-converters",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/capacitor_selection.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "读懂电容的阻抗曲线，说出它在开关频率下相当于什么元件",
+        "计算带串联电阻时的纹波电压、纹波电流引起的损耗和芯包温度",
+        "按输出滤波和直流母线两种用途校核一只电容：纹波电流、寿命和电压"
+      ],
+      "level": "undergraduate",
+      "module": "pe.passives",
+      "next": [
+        "gate-drive-requirements-zh"
+      ],
+      "prerequisites": [
+        "components",
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "535bbde9c2093300cd5b73eb9d7e7c0bcd47b9390532273b003d908810582ecd",
+      "slug": "capacitors-in-power-converters-zh",
+      "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "功率变换器中的电容",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "capacitors-in-power-converters",
+        "zh-CN": "capacitors-in-power-converters-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/capacitors-in-power-converters-zh/"
     },
     {
       "academic_references": [
@@ -279,6 +692,100 @@
       "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/"
     },
     {
+      "academic_references": [],
+      "concept": "cascaded-loops-limits-and-anti-windup",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_cascaded.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Design a PI current loop and a PI voltage loop around it, and say what separating their crossovers buys and costs",
+        "Limit the inductor current through its reference and predict what an overload then does",
+        "Explain integrator wind-up and compare clamping with back-calculation"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "digital-control-sampling-and-delay"
+      ],
+      "prerequisites": [
+        "current-mode-control"
+      ],
+      "references": [],
+      "sha256": "7f7e18b33f461da8fd7b7aec274817c0c740343c4786dcc0be900a7a1288d4ab",
+      "slug": "cascaded-loops-limits-and-anti-windup",
+      "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Cascaded loops, limits and anti-windup",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "cascaded-loops-limits-and-anti-windup",
+        "zh-CN": "cascaded-loops-limits-and-anti-windup-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/cascaded-loops-limits-and-anti-windup/"
+    },
+    {
+      "academic_references": [],
+      "concept": "cascaded-loops-limits-and-anti-windup",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_cascaded.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "设计 PI 电流环和套在它外面的 PI 电压环，并说出两者穿越频率拉开距离的好处和代价",
+        "通过电流给定限制电感电流，并预测过载时会发生什么",
+        "解释积分饱和，并比较停止积分（遇限削弱积分）与反计算"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "digital-control-sampling-and-delay-zh"
+      ],
+      "prerequisites": [
+        "current-mode-control-zh"
+      ],
+      "references": [],
+      "sha256": "6b8240eea5b4153c38c3a6a19c0bbfd8f3ce5a1d59524c02dcad8f1caba3b2db",
+      "slug": "cascaded-loops-limits-and-anti-windup-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "级联环路、限幅与抗积分饱和",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "cascaded-loops-limits-and-anti-windup",
+        "zh-CN": "cascaded-loops-limits-and-anti-windup-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/cascaded-loops-limits-and-anti-windup-zh/"
+    },
+    {
       "academic_references": [
         "mit-6-002-2007"
       ],
@@ -307,7 +814,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "7516278f20757141baf8584dcc6271005dc1e7ea1b75211e865b2a1472d1b494",
+      "sha256": "18251a0a716e21d13e02405e8158fbf4bd50ab5b3c0ed4fff3f36c041ab44c96",
       "slug": "circuit-analysis-methods",
       "source": "curriculum/foundations/circuits/circuit-analysis-methods.md",
       "sources_verification": "not-verified-online",
@@ -358,7 +865,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "4e8eeee3c180845301f3477f8615c63adb6f5593615988e8df20faf1a082cfa6",
+      "sha256": "4c923b6e4ed707a2ba602f0777fc39181d0471c279d3d5fa6e12d384d49c71f7",
       "slug": "circuit-analysis-methods-zh",
       "source": "curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -549,7 +1056,7 @@
         "switching-loops-and-pcb-layout"
       ],
       "references": [],
-      "sha256": "7e22159e02e50ea323550ea0472c9a319d6e766e76f5cbc7b8a7489454556a0c",
+      "sha256": "a98d7c3768735eb8c97e5b0674f96ef2f3c6a258587a1cf2ba49869bcf06b724",
       "slug": "conducted-emi-and-filter-design",
       "source": "curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.md",
       "sources_verification": "not-verified-online",
@@ -596,7 +1103,7 @@
         "switching-loops-and-pcb-layout-zh"
       ],
       "references": [],
-      "sha256": "a29ebd1126c40d683ec5235f0d3a3359ecc0f63799586a5fe54e14a6131e406a",
+      "sha256": "fbd4f411af71cd4b31b4b49a7f4c0ed8e62bc50e10fb8b9d8088b3a9f640f900",
       "slug": "conducted-emi-and-filter-design-zh",
       "source": "curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -641,7 +1148,7 @@
       "level": "undergraduate",
       "module": "pe.devices",
       "next": [
-        "buck-converter-fundamentals"
+        "power-diodes-and-reverse-recovery"
       ],
       "prerequisites": [
         "reading-a-power-device-datasheet"
@@ -649,7 +1156,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "250c42469ae2e2d1cc90cc6ec5692e52e4fccb404cbb8867f078a259f2584d88",
+      "sha256": "e86b21773e77226dc460357c8c5956e7ff3b26cde8786c1186be8435275a1a8a",
       "slug": "conduction-and-switching-behaviour",
       "source": "curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.md",
       "sources_verification": "not-verified-online",
@@ -699,7 +1206,7 @@
       "level": "undergraduate",
       "module": "pe.devices",
       "next": [
-        "gate-drive-requirements-zh"
+        "power-diodes-and-reverse-recovery-zh"
       ],
       "prerequisites": [
         "reading-a-power-device-datasheet-zh"
@@ -707,7 +1214,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "67e51b81a6f8244084584c1df9631ac1ea8ed485b9bbf07c32150043c5983898",
+      "sha256": "addd5b24cc6840430b6f86995cad8edbaa5ed220067b19f177f8dfc41631450c",
       "slug": "conduction-and-switching-behaviour-zh",
       "source": "curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -997,6 +1504,112 @@
       "url": "/academy/power-electronics/converters/"
     },
     {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "core-loss-and-winding-loss",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/magnetic_losses.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Estimate core loss from a Steinmetz model, for a sinusoidal and for a triangular flux",
+        "Find the skin depth and say why a winding has a higher resistance for alternating current",
+        "Add core loss and winding loss to a temperature rise, and say which of them matters in a given component"
+      ],
+      "level": "undergraduate",
+      "module": "pe.magnetics",
+      "next": [
+        "transformer-design-for-converters",
+        "diode-rectifiers-single-and-three-phase"
+      ],
+      "prerequisites": [
+        "inductor-design-step-by-step"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "11abebac341d0c6c7610688b07149836eaa04db1e2262ac94c6fd1b6ab31e3fd",
+      "slug": "core-loss-and-winding-loss",
+      "source": "curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Core loss and winding loss",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "magnetics-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "core-loss-and-winding-loss",
+        "zh-CN": "core-loss-and-winding-loss-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/core-loss-and-winding-loss/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "core-loss-and-winding-loss",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/magnetic_losses.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用 Steinmetz 模型估算正弦磁通和三角形磁通下的磁芯损耗",
+        "求出集肤深度，并说出绕组对交流电流的电阻为什么更高",
+        "把磁芯损耗和绕组损耗加起来得到温升，并说出在给定的元件里哪一项更要紧"
+      ],
+      "level": "undergraduate",
+      "module": "pe.magnetics",
+      "next": [
+        "transformer-design-for-converters-zh",
+        "diode-rectifiers-single-and-three-phase-zh"
+      ],
+      "prerequisites": [
+        "inductor-design-step-by-step-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "9ecd8be3e993f5d9297861c118b9e10c84c245ee011371e91bef1e154fee124e",
+      "slug": "core-loss-and-winding-loss-zh",
+      "source": "curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "磁芯损耗与绕组损耗",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "magnetics-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "core-loss-and-winding-loss",
+        "zh-CN": "core-loss-and-winding-loss-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/core-loss-and-winding-loss-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "current-and-voltage-sensing",
       "covers": [],
@@ -1089,6 +1702,108 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/current-and-voltage-sensing-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "current-mode-control",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_current_mode.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain peak current-mode control and say when an error of the inductor current grows",
+        "Size the compensating ramp that makes such an error die out",
+        "Describe the plant the voltage loop then sees and what average current-mode control changes"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "input-filter-design-and-loop-interaction"
+      ],
+      "prerequisites": [
+        "voltage-mode-control-and-compensator-design"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "cb0fd87ff4cc4368d2f6c3bcacf86e6ab62365cc462e4736efa836d2404a42e3",
+      "slug": "current-mode-control",
+      "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Current-mode control",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "current-mode-control",
+        "zh-CN": "current-mode-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/current-mode-control/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "current-mode-control",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_current_mode.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说明峰值电流模式控制，并判断电感电流的误差何时会增大",
+        "确定让这种误差消失所需的补偿斜坡",
+        "描述此时电压环看到的被控对象，并说出平均电流模式控制改变了什么"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "input-filter-design-and-loop-interaction-zh"
+      ],
+      "prerequisites": [
+        "voltage-mode-control-and-compensator-design-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "2b0524f3b63796e5fe764064fcb776f40d92550bc69b2a7edef03bc89a282157",
+      "slug": "current-mode-control-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电流模式控制",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "current-mode-control",
+        "zh-CN": "current-mode-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/current-mode-control-zh/"
     },
     {
       "academic_references": [
@@ -1227,6 +1942,7 @@
       "level": "undergraduate",
       "module": "pe.gate-driving",
       "next": [
+        "inductor-design-step-by-step",
         "two-level-inverter-switching-states"
       ],
       "prerequisites": [
@@ -1235,7 +1951,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "910de427eeceb7023a56cf9af4c184ce953eb019c007d3c862f30acb399ba970",
+      "sha256": "26f0c15335c53c185e9a47534cf705586800c9cc508d822c41427c6ecc9ad606",
       "slug": "dead-time-miller-turn-on-and-protection",
       "source": "curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.md",
       "sources_verification": "not-verified-online",
@@ -1278,6 +1994,7 @@
       "level": "undergraduate",
       "module": "pe.gate-driving",
       "next": [
+        "inductor-design-step-by-step-zh",
         "two-level-inverter-switching-states-zh"
       ],
       "prerequisites": [
@@ -1286,7 +2003,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "24f562bccf25917e5e2184d2361c9de92b7ba5fbd2929d12966ddfd9ec8a4e9a",
+      "sha256": "99a86c0042c73786a2f72b2b257e124d952171207514be7d2718888348ee296e",
       "slug": "dead-time-miller-turn-on-and-protection-zh",
       "source": "curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1307,6 +2024,326 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "design-oriented-analysis-of-transfer-functions",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_corners.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write a converter transfer function in factored form: a gain, zeros and poles",
+        "Sketch its Bode magnitude with straight lines and say how far the lines are from the exact curve",
+        "Say which components set each corner frequency and each damping"
+      ],
+      "level": "undergraduate",
+      "module": "pe.modelling",
+      "next": [
+        "voltage-mode-control-and-compensator-design"
+      ],
+      "prerequisites": [
+        "averaging-and-the-buck-small-signal-model"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "12d5517cba76d4a86103416cd90740427efcdde9b598c020b21fc428a3e7dead",
+      "slug": "design-oriented-analysis-of-transfer-functions",
+      "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Design-oriented analysis of transfer functions",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "design-oriented-analysis-of-transfer-functions",
+        "zh-CN": "design-oriented-analysis-of-transfer-functions-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/design-oriented-analysis-of-transfer-functions/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "design-oriented-analysis-of-transfer-functions",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_corners.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把变换器的传递函数写成因式形式：增益、零点和极点",
+        "用直线画出它的波特图幅值，并说出直线与精确曲线相差多少",
+        "说出每个转折频率和每个阻尼由哪些元件决定"
+      ],
+      "level": "undergraduate",
+      "module": "pe.modelling",
+      "next": [
+        "voltage-mode-control-and-compensator-design-zh"
+      ],
+      "prerequisites": [
+        "averaging-and-the-buck-small-signal-model-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "17d6a13257cdb82366e697fe8bd2ae47970bc9a0ee0b274a56c17fb46752a67a",
+      "slug": "design-oriented-analysis-of-transfer-functions-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "面向设计的传递函数分析",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "design-oriented-analysis-of-transfer-functions",
+        "zh-CN": "design-oriented-analysis-of-transfer-functions-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/design-oriented-analysis-of-transfer-functions-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-003-2011",
+        "mit-6-302-2007"
+      ],
+      "concept": "digital-control-sampling-and-delay",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_digital.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Count the delay from a sample to the switching edge it moves, and the phase it costs at the crossover frequency",
+        "Choose the sampling instant, knowing what a sample of a rippling voltage reads",
+        "Turn a compensator into a difference equation and design it with the delay counted"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "dq-frame-and-current-loop"
+      ],
+      "prerequisites": [
+        "current-mode-control"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "74595e1c7c288948ada89854a3b5ca93404fe073a1d9758ae17be11f0a13abee",
+      "slug": "digital-control-sampling-and-delay",
+      "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Digital control: sampling, delay and discrete compensators",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "digital-control-sampling-and-delay",
+        "zh-CN": "digital-control-sampling-and-delay-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/digital-control-sampling-and-delay/"
+    },
+    {
+      "academic_references": [
+        "mit-6-003-2011",
+        "mit-6-302-2007"
+      ],
+      "concept": "digital-control-sampling-and-delay",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_digital.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "数出从一次采样到它所移动的开关边沿之间的延迟，以及这个延迟在穿越频率处造成的相位损失",
+        "知道对带纹波的电压采样会读到什么，并据此选择采样时刻",
+        "把补偿器变成差分方程，并在计入延迟的前提下设计它"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "dq-frame-and-current-loop-zh"
+      ],
+      "prerequisites": [
+        "current-mode-control-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9628d58db604cda4a52125d4afc384cf2e5942070fcc520b82b9a501c5259bbe",
+      "slug": "digital-control-sampling-and-delay-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "数字控制：采样、延迟与离散补偿器",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "aipe-electrical",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "digital-control-sampling-and-delay",
+        "zh-CN": "digital-control-sampling-and-delay-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/digital-control-sampling-and-delay-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "diode-rectifiers-single-and-three-phase",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/rectifier_diode.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the DC voltage and its ripple behind a single-phase bridge with a capacitor, and behind a three-phase bridge with an inductor",
+        "Describe the line current of both, and name its harmonics",
+        "Compute the power factor of a current that is not sinusoidal"
+      ],
+      "level": "undergraduate",
+      "module": "pe.rectifiers",
+      "next": [
+        "power-factor-correction-boost-rectifier"
+      ],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics",
+        "switching-cells-and-steady-state-balance"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "6735611785ccc5934ee9a07c96dd61aa5cbf968abb901074d795f35bf3da29a2",
+      "slug": "diode-rectifiers-single-and-three-phase",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Diode rectifiers, single- and three-phase",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "diode-rectifiers-single-and-three-phase",
+        "zh-CN": "diode-rectifiers-single-and-three-phase-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/diode-rectifiers-single-and-three-phase/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "diode-rectifiers-single-and-three-phase",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/rectifier_diode.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "求出带电容的单相整流桥和带电感的三相整流桥后面的直流电压及其纹波",
+        "描述两者的电网电流，并说出其中的谐波",
+        "计算非正弦电流的功率因数"
+      ],
+      "level": "undergraduate",
+      "module": "pe.rectifiers",
+      "next": [
+        "power-factor-correction-boost-rectifier-zh"
+      ],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "039296e78a07a263fd02394ca34b3751082189b272e6b2d826a47484ebe6694f",
+      "slug": "diode-rectifiers-single-and-three-phase-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "二极管整流：单相与三相",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "diode-rectifiers-single-and-three-phase",
+        "zh-CN": "diode-rectifiers-single-and-three-phase-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/diode-rectifiers-single-and-three-phase-zh/"
     },
     {
       "academic_references": [
@@ -1443,7 +2480,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "5f28b0994c3378127aa72bac5993433981499c0d523056254684c50a8696f048",
+      "sha256": "f66a306cce6d1ad4e82d4165ba2f39229c538bb21d63aa7cb848958bc2bb47f6",
       "slug": "dq-frame-and-current-loop",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md",
       "sources_verification": "not-verified-online",
@@ -1501,7 +2538,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "342f42ea1391b6a0c507c7218ee82f8bf7111477bd494bc718c48bbde3b740f3",
+      "sha256": "24910130b6b3bc3fee1c31a11137c5c909cf01bd6e7d4909a2956f2d6af63602",
       "slug": "dq-frame-and-current-loop-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1527,6 +2564,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/dq-frame-and-current-loop-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "dual-active-bridge-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/dual_active_bridge.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the phase shift between two bridges sets the power that the series inductance carries",
+        "Compute the power, the largest power and the inductor current at the instants the bridges switch",
+        "Say when the current has the direction that zero-voltage switching needs, and why that alone is not enough"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "soft-switching-zvs-and-zcs"
+      ],
+      "prerequisites": [
+        "flyback-converter-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "d9850a4ac426d2603c877652971fa6af4d4ba140c6263f4ceef2b32d3d8cf4fb",
+      "slug": "dual-active-bridge-fundamentals",
+      "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Dual active bridge fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "dual-active-bridge-fundamentals",
+        "zh-CN": "dual-active-bridge-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/dual-active-bridge-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "dual-active-bridge-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/dual_active_bridge.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释两个全桥之间的移相角怎样决定串联电感传输的功率",
+        "计算功率、最大功率，以及两个全桥开关时刻的电感电流",
+        "说出电流方向何时符合零电压开关的要求，以及为什么只有方向对还不够"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "soft-switching-zvs-and-zcs-zh"
+      ],
+      "prerequisites": [
+        "flyback-converter-fundamentals-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "040ea4a4cfc88ffffc1264642f80d4f4b9b0cde6e878876782388b047ab971c3",
+      "slug": "dual-active-bridge-fundamentals-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "双有源桥基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dual-active-bridge-fundamentals",
+        "zh-CN": "dual-active-bridge-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/dual-active-bridge-fundamentals-zh/"
     },
     {
       "academic_references": [],
@@ -1590,7 +2731,7 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "dq-frame-and-current-loop"
+        "averaging-and-the-buck-small-signal-model"
       ],
       "prerequisites": [
         "transient-thermal-design"
@@ -1598,7 +2739,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "388f737cd79fcb40f551cf12558305a29cf81d214e1aaf20a899a9f43660d285",
+      "sha256": "e26c2ecbffa4a33f44e2f6313ac716998ce6710f8d01ce2c052f620bb4728733",
       "slug": "electro-thermal-iteration",
       "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.md",
       "sources_verification": "not-verified-online",
@@ -1646,7 +2787,7 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "dq-frame-and-current-loop-zh"
+        "averaging-and-the-buck-small-signal-model-zh"
       ],
       "prerequisites": [
         "transient-thermal-design-zh"
@@ -1654,7 +2795,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "a1a52f8b7bba98d74caf73bb24f5ed0a6545e2b0d8ad67fc95d595c0fabdc3d1",
+      "sha256": "dc7f8b96537da417487543d546e1aec4afef1d09748e2606d64a97a37d27b6f4",
       "slug": "electro-thermal-iteration-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1745,7 +2886,7 @@
       "language": "zh-CN",
       "learning_objectives": [
         "求出反馈环路的环路增益，并说明它对误差的作用",
-        "在环路增益的 Bode 图上读出穿越频率、相位裕度和增益裕度",
+        "在环路增益的波特图上读出穿越频率、相位裕度和增益裕度",
         "根据相位裕度预测闭环对阶跃的响应"
       ],
       "level": "undergraduate",
@@ -1757,7 +2898,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "e5bf2bd32adc1332446c2ae869564441d2fe62d939dd014493b0a288ce25ceef",
+      "sha256": "44b8c501f496152f7dd55a364d96bc807e8881bf82c81c2ac3774229171f5b3f",
       "slug": "feedback-loop-gain-and-stability-margins-zh",
       "source": "curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1928,6 +3069,110 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/first-circuit-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "flyback-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/flyback_converter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the two windings of a flyback converter take turns in carrying the current of one core",
+        "Compute the output voltage, the magnetising current and the voltages the switch and the diode must block",
+        "Say what the leakage inductance does at turn-off and what a clamp costs"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "dual-active-bridge-fundamentals"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "d10334d704fd5b54396179dfbd0d94e3f9d49ad226080be080a0f490247cc550",
+      "slug": "flyback-converter-fundamentals",
+      "source": "curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Flyback converter fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "flyback-converter-fundamentals",
+        "zh-CN": "flyback-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/flyback-converter-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "flyback-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/flyback_converter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释反激变换器的两个绕组怎样轮流承载同一个磁芯的电流",
+        "计算输出电压、励磁电流，以及开关和二极管要阻断的电压",
+        "说出关断时漏感起什么作用，以及钳位电路的代价"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "dual-active-bridge-fundamentals-zh"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "1351ca126db25820b8ecee0602412ab9b86dada39e22944d652b4c1f1b8cda85",
+      "slug": "flyback-converter-fundamentals-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "反激变换器基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "flyback-converter-fundamentals",
+        "zh-CN": "flyback-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/flyback-converter-fundamentals-zh/"
     },
     {
       "academic_references": [],
@@ -2359,6 +3604,216 @@
       "url": "/academy/power-electronics/high-side-driving-and-isolation-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "inductor-design-step-by-step",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inductor_design.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Choose the number of turns from the peak current and the flux density the core material allows",
+        "Set the air gap for the inductance, and say what the gap does to the current at which the core saturates",
+        "Choose the wire, and check the fill of the window, the copper loss and the temperature rise"
+      ],
+      "level": "undergraduate",
+      "module": "pe.magnetics",
+      "next": [
+        "core-loss-and-winding-loss"
+      ],
+      "prerequisites": [
+        "buck-converter-fundamentals",
+        "switching-cells-and-steady-state-balance"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "e8c451fc1e080527d641697bc898db1fa02597e95cdebab49be6bdc407dca3ca",
+      "slug": "inductor-design-step-by-step",
+      "source": "curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Inductor design step by step",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "magnetics-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "inductor-design-step-by-step",
+        "zh-CN": "inductor-design-step-by-step-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/inductor-design-step-by-step/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "inductor-design-step-by-step",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inductor_design.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由峰值电流和磁芯材料允许的磁通密度选定匝数",
+        "用气隙定出电感量，并说出气隙对磁芯饱和电流的影响",
+        "选定导线，校核窗口填充率、铜损和温升"
+      ],
+      "level": "undergraduate",
+      "module": "pe.magnetics",
+      "next": [
+        "core-loss-and-winding-loss-zh"
+      ],
+      "prerequisites": [
+        "buck-converter-fundamentals",
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "6812049665e5fd3b1e05b4ce9dec2b2dad710028637aceac2825fdb1e691041f",
+      "slug": "inductor-design-step-by-step-zh",
+      "source": "curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电感设计：一步一步来",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "magnetics-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "inductor-design-step-by-step",
+        "zh-CN": "inductor-design-step-by-step-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/inductor-design-step-by-step-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "input-filter-design-and-loop-interaction",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_input_filter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does",
+        "Predict from three impedances what an input filter does to the loop gain",
+        "Damp the filter with a resistor and a capacitor, and check the result in time"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "cascaded-loops-limits-and-anti-windup"
+      ],
+      "prerequisites": [
+        "voltage-mode-control-and-compensator-design",
+        "conducted-emi-and-filter-design"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "04e6fb2281f044c798e6a105bb5b6b5122f5429f21280900399fafa93febc813",
+      "slug": "input-filter-design-and-loop-interaction",
+      "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Input filter design and its interaction with the control loop",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "input-filter-design-and-loop-interaction",
+        "zh-CN": "input-filter-design-and-loop-interaction-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/input-filter-design-and-loop-interaction/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "input-filter-design-and-loop-interaction",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_input_filter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率",
+        "根据三个阻抗预测输入滤波器对环路增益的影响",
+        "用一个电阻和一个电容给滤波器加阻尼，并在时域中检验结果"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "cascaded-loops-limits-and-anti-windup-zh"
+      ],
+      "prerequisites": [
+        "voltage-mode-control-and-compensator-design-zh",
+        "conducted-emi-and-filter-design-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "2db0cd66a3a6ff38a0be8f3363723b97ad5d63c049859951d5ffea4a479b5804",
+      "slug": "input-filter-design-and-loop-interaction-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "输入滤波器设计及其与控制环的相互作用",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "input-filter-design-and-loop-interaction",
+        "zh-CN": "input-filter-design-and-loop-interaction-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/input-filter-design-and-loop-interaction-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "insulation-creepage-and-clearance",
       "covers": [],
@@ -2471,6 +3926,7 @@
       "level": "undergraduate",
       "module": "pe.inverters",
       "next": [
+        "single-phase-inverter-and-pwm",
         "conduction-and-switching-loss-estimation"
       ],
       "prerequisites": [
@@ -2479,7 +3935,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "dd6ca84e880cec13f4ec0a838ca6aa6fce91e79abb91b461ea9f54b3a3e09e6a",
+      "sha256": "0a5e3e415f7a227be740f8138a2e770dce9ed3b5316c9de53b0db0d2962dab62",
       "slug": "inverter-device-and-dc-link-currents",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md",
       "sources_verification": "not-verified-online",
@@ -2534,6 +3990,7 @@
       "level": "undergraduate",
       "module": "pe.inverters",
       "next": [
+        "single-phase-inverter-and-pwm-zh",
         "conduction-and-switching-loss-estimation-zh"
       ],
       "prerequisites": [
@@ -2542,7 +3999,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "18a9c758bc986c9f25a54f5222147c3575168ceea41be7b89e5788ca5ccf933d",
+      "sha256": "4d919f38e2da29cf9c1aa8cace917ba575125e8f3a33d205d0309c0e459c496b",
       "slug": "inverter-device-and-dc-link-currents-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2573,6 +4030,106 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/inverter-device-and-dc-link-currents-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "llc-gain-curve-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/llc_gain_curve.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Name the three elements of the LLC tank and its two resonant frequencies",
+        "Sketch the gain against frequency for a light and a heavy load, by the fundamental approximation",
+        "Place an operating point on the curve and say on which side of it the bridge switches softly"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [],
+      "prerequisites": [
+        "soft-switching-zvs-and-zcs"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "57828ea431a4bda5542430709bb74275db6bff226fa5c294afbbb0bf1be8b4ee",
+      "slug": "llc-gain-curve-fundamentals",
+      "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "LLC gain curve fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "llc-gain-curve-fundamentals",
+        "zh-CN": "llc-gain-curve-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/llc-gain-curve-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "llc-gain-curve-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/llc_gain_curve.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出 LLC 谐振腔的三个元件和它的两个谐振频率",
+        "用基波近似画出轻载和重载下增益随频率变化的曲线",
+        "在曲线上标出工作点，并说出在它的哪一侧半桥能实现软开关"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [],
+      "prerequisites": [
+        "soft-switching-zvs-and-zcs-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "7d38c30dd8c5ec17e861a0c0f00ac9cf6e80413f58c911ed78b48cf619fd9fee",
+      "slug": "llc-gain-curve-fundamentals-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "LLC 增益曲线基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "llc-gain-curve-fundamentals",
+        "zh-CN": "llc-gain-curve-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/llc-gain-curve-fundamentals-zh/"
     },
     {
       "academic_references": [
@@ -2960,7 +4517,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "f1d47093ffe8c236aba837e02cff648a523f02ae4c0a4bd5092ec898a252e4ec",
+      "sha256": "0d40a55ef681df8d8fde83a5aad99617405cdae74f20d4f419ee128e28aceb39",
       "slug": "measuring-voltage-current-and-time-zh",
       "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2981,6 +4538,214 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/measuring-voltage-current-and-time-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "mosfet-and-igbt-structure",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_structure.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the thickness of the drift region and its resistance for a rated voltage, in silicon and in silicon carbide",
+        "Explain from the structure why the capacitances fall with voltage and where the body diode comes from",
+        "Explain why an IGBT conducts with a low drop and turns off with a tail current"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "safe-operating-area"
+      ],
+      "prerequisites": [
+        "reading-a-power-device-datasheet",
+        "power-diodes-and-reverse-recovery"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "80fed4b0047ef20eeaceede46cff71d5cbd0b2d31f092febb73815790152fceb",
+      "slug": "mosfet-and-igbt-structure",
+      "source": "curriculum/power-electronics/devices-and-components/mosfet-and-igbt-structure.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Inside a power MOSFET and an IGBT",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "mosfet-and-igbt-structure",
+        "zh-CN": "mosfet-and-igbt-structure-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/mosfet-and-igbt-structure/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "mosfet-and-igbt-structure",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_structure.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "针对给定的额定电压，求出硅和碳化硅漂移区的厚度及其电阻",
+        "从结构上解释电容为什么随电压下降，体二极管从哪里来",
+        "解释 IGBT 为什么导通压降低，关断时却有拖尾电流"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "safe-operating-area-zh"
+      ],
+      "prerequisites": [
+        "reading-a-power-device-datasheet-zh",
+        "power-diodes-and-reverse-recovery-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ea0ececf3a406a9dfecb4467af4a5876fa03f7bfb1957789e22b85434616294d",
+      "slug": "mosfet-and-igbt-structure-zh",
+      "source": "curriculum/power-electronics/devices-and-components/mosfet-and-igbt-structure.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "功率 MOSFET 与 IGBT 的内部结构",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "mosfet-and-igbt-structure",
+        "zh-CN": "mosfet-and-igbt-structure-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/mosfet-and-igbt-structure-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "multilevel-inverters",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/multilevel_inverter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what a third output level does to the voltage a switch blocks and to the harmonics of the output",
+        "Name the three ways to build a multilevel leg and what each needs",
+        "Explain what must be kept in balance, and why"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "conduction-and-switching-loss-estimation"
+      ],
+      "prerequisites": [
+        "third-harmonic-injection-and-svm",
+        "output-filters-l-lc-lcl"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "7ea1e49aca2b68536310d57b73ce7ae4e6c778f3b406942176b01a892e74b4f4",
+      "slug": "multilevel-inverters",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/multilevel-inverters.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Multilevel inverters: NPC, flying capacitor and cascaded H-bridge",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "multilevel-inverters",
+        "zh-CN": "multilevel-inverters-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/multilevel-inverters/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "multilevel-inverters",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/multilevel_inverter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出第三个输出电平对开关的阻断电压和输出谐波的影响",
+        "说出构成多电平桥臂的三种方式，以及每种方式需要什么",
+        "解释什么必须保持平衡，以及为什么"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "conduction-and-switching-loss-estimation-zh"
+      ],
+      "prerequisites": [
+        "third-harmonic-injection-and-svm-zh",
+        "output-filters-l-lc-lcl-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "95611f190d537b1ebccb5a50a182fbce1027a4c41fecf98b9e914f07546d7b28",
+      "slug": "multilevel-inverters-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/multilevel-inverters.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "多电平逆变器：中点钳位、飞跨电容与级联 H 桥",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "multilevel-inverters",
+        "zh-CN": "multilevel-inverters-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/multilevel-inverters-zh/"
     },
     {
       "academic_references": [
@@ -3121,6 +4886,200 @@
       },
       "type": "stage",
       "url": "/academy/foundations/orientation/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "output-filters-l-lc-lcl",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_output_filter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say where the harmonics of an inverter voltage lie and what an inductor does to them",
+        "Size an LCL filter step by step and find its resonance frequency",
+        "Explain what a damping resistor does to the resonance, to the attenuation and to the loss"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "multilevel-inverters"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm",
+        "single-phase-inverter-and-pwm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "7be0a90cff2b11c66d0438c7884b7e0a6fb1d0e448132655ffb09a658b270375",
+      "slug": "output-filters-l-lc-lcl",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/output-filters-l-lc-lcl.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Output filters: L, LC and LCL",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "output-filters-l-lc-lcl",
+        "zh-CN": "output-filters-l-lc-lcl-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/output-filters-l-lc-lcl/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "output-filters-l-lc-lcl",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_output_filter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出逆变器电压的谐波在哪里，以及电感对它们起什么作用",
+        "一步一步地确定 LCL 滤波器的参数，并求出它的谐振频率",
+        "解释阻尼电阻对谐振、衰减和损耗的影响"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "multilevel-inverters-zh"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm-zh",
+        "single-phase-inverter-and-pwm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "293c6c62629c3d9289aea5e5323818963d66ffbcc00bfd701db38376099eb9dc",
+      "slug": "output-filters-l-lc-lcl-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/output-filters-l-lc-lcl.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "输出滤波器：L、LC 与 LCL",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "output-filters-l-lc-lcl",
+        "zh-CN": "output-filters-l-lc-lcl-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/output-filters-l-lc-lcl-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "pcb-cooling-of-surface-mount-devices",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/thermal_board.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Estimate the junction-to-ambient resistance of a device cooled by the copper of its board",
+        "Say what copper area and thermal vias gain, and where each stops paying",
+        "Decide from the loss whether a heat sink is needed"
+      ],
+      "level": "undergraduate",
+      "module": "pe.thermal",
+      "next": [],
+      "prerequisites": [
+        "thermal-networks-and-heatsink-selection"
+      ],
+      "references": [],
+      "sha256": "7eeb0f61354361f842dd9f9552155a37832f39c6359c1b277592a704389a4288",
+      "slug": "pcb-cooling-of-surface-mount-devices",
+      "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Cooling surface-mount devices through the board",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "losses-and-thermal",
+      "translation_status": "original",
+      "translations": {
+        "en": "pcb-cooling-of-surface-mount-devices",
+        "zh-CN": "pcb-cooling-of-surface-mount-devices-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices/"
+    },
+    {
+      "academic_references": [],
+      "concept": "pcb-cooling-of-surface-mount-devices",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/thermal_board.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "估算靠电路板铜箔散热的器件的结到环境热阻",
+        "说明铜面积和导热过孔各能带来什么，以及各自在哪里不再划算",
+        "根据损耗判断是否需要散热器"
+      ],
+      "level": "undergraduate",
+      "module": "pe.thermal",
+      "next": [],
+      "prerequisites": [
+        "thermal-networks-and-heatsink-selection-zh"
+      ],
+      "references": [],
+      "sha256": "4738d22377bbd8a0a13b38014710670b134419cb46a4b997a0265781de190f3d",
+      "slug": "pcb-cooling-of-surface-mount-devices-zh",
+      "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "通过电路板为贴片器件散热",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "losses-and-thermal",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "pcb-cooling-of-surface-mount-devices",
+        "zh-CN": "pcb-cooling-of-surface-mount-devices-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/"
     },
     {
       "academic_references": [
@@ -3333,6 +5292,212 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/phasors-impedance-and-ac-power-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "power-diodes-and-reverse-recovery",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/diode_recovery.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the peak of the recovery current and the recovery time from the recovery charge and the rate at which the current is taken over",
+        "Estimate the extra turn-on energy and the peak current of the opposite switch, and the voltage spike when the recovery ends",
+        "Compare a PiN diode, a Schottky diode and the body diode of a MOSFET as freewheeling diodes"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "mosfet-and-igbt-structure"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9368780b58747a599fc2103db54e72534411ce2264e1cce48a5cf877c65ab709",
+      "slug": "power-diodes-and-reverse-recovery",
+      "source": "curriculum/power-electronics/devices-and-components/power-diodes-and-reverse-recovery.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Power diodes and reverse recovery",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "power-diodes-and-reverse-recovery",
+        "zh-CN": "power-diodes-and-reverse-recovery-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/power-diodes-and-reverse-recovery/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "power-diodes-and-reverse-recovery",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/diode_recovery.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由反向恢复电荷和电流的换流速率求出反向恢复电流的峰值和恢复时间",
+        "估算对侧开关增加的开通能量和峰值电流，以及恢复结束时的电压尖峰",
+        "比较 PiN 二极管、肖特基二极管和 MOSFET 体二极管作为续流二极管时的表现"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "mosfet-and-igbt-structure-zh"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "a294d54290ef1ddd80513ba0e04235490471de63ece3c474792191db535f7ddf",
+      "slug": "power-diodes-and-reverse-recovery-zh",
+      "source": "curriculum/power-electronics/devices-and-components/power-diodes-and-reverse-recovery.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "功率二极管与反向恢复",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "power-diodes-and-reverse-recovery",
+        "zh-CN": "power-diodes-and-reverse-recovery-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/power-diodes-and-reverse-recovery-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "power-factor-correction-boost-rectifier",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/pfc_boost.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the duty cycle of a boost stage makes the line current follow the line voltage",
+        "Find the ripple of the inductor current over the line period and the ripple of the output voltage at twice the line frequency",
+        "Name what keeps the power factor of such a stage below one, and when each cause matters"
+      ],
+      "level": "undergraduate",
+      "module": "pe.rectifiers",
+      "next": [
+        "two-level-inverter-switching-states"
+      ],
+      "prerequisites": [
+        "diode-rectifiers-single-and-three-phase",
+        "boost-converter-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f09f7bbdaa0a92a93c8c4c4d61e16859a34131753c93d18d730ab43162a800c6",
+      "slug": "power-factor-correction-boost-rectifier",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/power-factor-correction-boost-rectifier.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Power factor correction with a boost rectifier",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "power-factor-correction-boost-rectifier",
+        "zh-CN": "power-factor-correction-boost-rectifier-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/power-factor-correction-boost-rectifier/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "power-factor-correction-boost-rectifier",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/pfc_boost.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释 Boost 级的占空比怎样使电网电流跟随电网电压",
+        "求出电感电流在电网周期内的纹波，以及输出电压上两倍电网频率的纹波",
+        "说出使这种电路的功率因数低于 1 的原因，以及每个原因在什么情况下起作用"
+      ],
+      "level": "undergraduate",
+      "module": "pe.rectifiers",
+      "next": [
+        "two-level-inverter-switching-states-zh"
+      ],
+      "prerequisites": [
+        "diode-rectifiers-single-and-three-phase-zh",
+        "boost-converter-fundamentals-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "cd263fdff66ee17594c292477415ac5af2c7a447552c445a338290f5f2095b22",
+      "slug": "power-factor-correction-boost-rectifier-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/power-factor-correction-boost-rectifier.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "用 Boost 整流器校正功率因数",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "power-factor-correction-boost-rectifier",
+        "zh-CN": "power-factor-correction-boost-rectifier-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/power-factor-correction-boost-rectifier-zh/"
     },
     {
       "academic_references": [],
@@ -4084,7 +6249,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "5c2fd91392fb553da73d54037e170e63fbb9b089c3cacce704c648264e328b51",
+      "sha256": "f0f1f18fd74acb57191118ab7d48cc12fcd514819315456b1a3ea8080d85398d",
       "slug": "rlc-circuits-and-resonance-zh",
       "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -4105,6 +6270,110 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/rlc-circuits-and-resonance-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "safe-operating-area",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_soa.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Name the four limits of a safe-operating-area diagram and say where each comes from",
+        "Find the power a device may dissipate in a single pulse from its thermal impedance and its case temperature",
+        "Check a pulse and the path of a switching edge against the area"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "capacitors-in-power-converters"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour",
+        "mosfet-and-igbt-structure"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "398f0bc6c344fe02fdda0d0a70342eabfc5b9173884a7b028554063f5511175a",
+      "slug": "safe-operating-area",
+      "source": "curriculum/power-electronics/devices-and-components/safe-operating-area.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Safe operating area",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "safe-operating-area",
+        "zh-CN": "safe-operating-area-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/safe-operating-area/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "safe-operating-area",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_soa.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出安全工作区图的四条界限，以及每一条的来历",
+        "由热阻抗和壳温求出器件在单个脉冲中允许耗散的功率",
+        "对照安全工作区校核一个脉冲和一次开关过程走过的路径"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "capacitors-in-power-converters-zh"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour-zh",
+        "mosfet-and-igbt-structure-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1fb31714f1ea5b7b7749e5cfcca4af3f7fc41e8a532171c1852aee15c53fd4d2",
+      "slug": "safe-operating-area-zh",
+      "source": "curriculum/power-electronics/devices-and-components/safe-operating-area.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "安全工作区",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "safe-operating-area",
+        "zh-CN": "safe-operating-area-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/safe-operating-area-zh/"
     },
     {
       "academic_references": [
@@ -4222,6 +6491,212 @@
     },
     {
       "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "single-phase-inverter-and-pwm",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/single_phase_inverter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what a half bridge and a full bridge can put out, and what their switches must block",
+        "Explain bipolar and unipolar PWM of a full bridge",
+        "Compare the spectra of the two, and the ripple current they drive through the same inductor"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "output-filters-l-lc-lcl"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "73ce73be992002b237955b9dab92ba8d083041edd0108e350839a48b2c528cd3",
+      "slug": "single-phase-inverter-and-pwm",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/single-phase-inverter-and-pwm.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Single-phase half- and full-bridge inverter",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "single-phase-inverter-and-pwm",
+        "zh-CN": "single-phase-inverter-and-pwm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/single-phase-inverter-and-pwm/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "single-phase-inverter-and-pwm",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/single_phase_inverter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出半桥和全桥能输出什么，以及它们的开关要阻断多高的电压",
+        "解释全桥的双极性 PWM 和单极性 PWM",
+        "比较两者的频谱，以及它们在同一只电感中引起的纹波电流"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "output-filters-l-lc-lcl-zh"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "2f5501ad8653482d60424be29c5d0385188a711a9d851f0cc2900cd21f9c700b",
+      "slug": "single-phase-inverter-and-pwm-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/single-phase-inverter-and-pwm.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "单相半桥与全桥逆变器",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "single-phase-inverter-and-pwm",
+        "zh-CN": "single-phase-inverter-and-pwm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/single-phase-inverter-and-pwm-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "soft-switching-zvs-and-zcs",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/soft_switching.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what zero-voltage switching and zero-current switching are, and which loss each removes",
+        "Find the charge a leg must move, and the time a given current needs for it",
+        "State the energy condition for zero-voltage switching and check it for a leg"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [
+        "llc-gain-curve-fundamentals"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-loss-estimation"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "fd34814b5bc714ad0888de2e9f297abc5d912495f7a28ff7dad829f2b2eb8238",
+      "slug": "soft-switching-zvs-and-zcs",
+      "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Soft switching: ZVS and ZCS",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "soft-switching-zvs-and-zcs",
+        "zh-CN": "soft-switching-zvs-and-zcs-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/soft-switching-zvs-and-zcs/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "soft-switching-zvs-and-zcs",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/soft_switching.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出什么是零电压开关和零电流开关，以及它们各自消除哪一种损耗",
+        "求出桥臂必须搬动的电荷，以及给定的电流搬动它需要多长时间",
+        "写出零电压开关的能量条件，并对一个桥臂进行校核"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [
+        "llc-gain-curve-fundamentals-zh"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-loss-estimation-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "46cc142f4ea2b1b78af5706ba6140f74f446204027390eac8f411febd09b6101",
+      "slug": "soft-switching-zvs-and-zcs-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "软开关：零电压开关与零电流开关",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "soft-switching-zvs-and-zcs",
+        "zh-CN": "soft-switching-zvs-and-zcs-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/soft-switching-zvs-and-zcs-zh/"
+    },
+    {
+      "academic_references": [
         "mit-2-627-2013",
         "mit-ec-s07-2004",
         "mit-6-012-2005"
@@ -4278,6 +6753,110 @@
       "academic_references": [
         "mit-6-622-2023"
       ],
+      "concept": "steady-state-equivalent-circuit-and-efficiency",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/converter_equivalent_circuit.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Replace a converter in steady state by a DC circuit: an ideal transformer with the conversion ratio, and a resistance in series",
+        "Read the output voltage and the efficiency off that circuit, in both directions of power flow",
+        "Explain why the boost direction has a largest conversion ratio, and find it"
+      ],
+      "level": "undergraduate",
+      "module": "pe.topologies",
+      "next": [
+        "the-ideal-switch-and-real-devices"
+      ],
+      "prerequisites": [
+        "switching-cells-and-steady-state-balance"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "b3929cd28d25817552e287aa90d1bb24df5042a29422aa573b032af4aafd0dff",
+      "slug": "steady-state-equivalent-circuit-and-efficiency",
+      "source": "curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The steady-state equivalent circuit: conversion ratio with losses",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "original",
+      "translations": {
+        "en": "steady-state-equivalent-circuit-and-efficiency",
+        "zh-CN": "steady-state-equivalent-circuit-and-efficiency-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "steady-state-equivalent-circuit-and-efficiency",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/converter_equivalent_circuit.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把稳态下的变换器换成一个直流电路：理想变压器加一只串联电阻",
+        "从这个电路上读出两个功率方向的输出电压和效率",
+        "说明为什么升压方向的变比有最大值，并把它求出来"
+      ],
+      "level": "undergraduate",
+      "module": "pe.topologies",
+      "next": [
+        "the-ideal-switch-and-real-devices-zh"
+      ],
+      "prerequisites": [
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "7a6241608fe8aabd3f662c78c5e3dc7e0167ffc665de1610194f06ce7fb9cc6c",
+      "slug": "steady-state-equivalent-circuit-and-efficiency-zh",
+      "source": "curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "稳态等效电路：计入损耗的变比",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "steady-state-equivalent-circuit-and-efficiency",
+        "zh-CN": "steady-state-equivalent-circuit-and-efficiency-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
       "concept": "switching-cells-and-steady-state-balance",
       "covers": [],
       "domain": "power-electronics",
@@ -4295,6 +6874,7 @@
       "level": "undergraduate",
       "module": "pe.topologies",
       "next": [
+        "steady-state-equivalent-circuit-and-efficiency",
         "the-ideal-switch-and-real-devices"
       ],
       "prerequisites": [
@@ -4305,7 +6885,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "63ef41add2269535c69dca69be140beb418f3dbd572b5464987b9711b88f58e5",
+      "sha256": "374b11e556a4d67f628f9bb354dee917be50a2d3d3883dace96ba16123338bc0",
       "slug": "switching-cells-and-steady-state-balance",
       "source": "curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md",
       "sources_verification": "not-verified-online",
@@ -4348,6 +6928,7 @@
       "level": "undergraduate",
       "module": "pe.topologies",
       "next": [
+        "steady-state-equivalent-circuit-and-efficiency-zh",
         "the-ideal-switch-and-real-devices-zh"
       ],
       "prerequisites": [
@@ -4358,7 +6939,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "2a7133e3359bd0852fabc89d5e6af1661f3149a97ce5e8b41fe680e85ed56af6",
+      "sha256": "7a86c9464665669456e11c8b37f6d254711acb795f739f1663f1f852d476b55b",
       "slug": "switching-cells-and-steady-state-balance-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -4483,6 +7064,106 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/switching-loops-and-pcb-layout-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "switching-simulation-with-ngspice",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/simulation_netlist.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write an open-loop buck converter as a netlist for ngspice",
+        "Decide whether a transient run is in steady state and whether its time step is fine enough",
+        "Compare the simulated result with the analytical model and explain the difference"
+      ],
+      "level": "undergraduate",
+      "module": "pe.simulation",
+      "next": [],
+      "prerequisites": [
+        "buck-open-lab"
+      ],
+      "references": [],
+      "sha256": "b35fb215f8ba5efaf0b1557836102d2d1e6c5c96e179cdf39f57484c2a72c812",
+      "slug": "switching-simulation-with-ngspice",
+      "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Switching simulation with ngspice",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "ngspice",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "switching-simulation-with-ngspice",
+        "zh-CN": "switching-simulation-with-ngspice-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/switching-simulation-with-ngspice/"
+    },
+    {
+      "academic_references": [],
+      "concept": "switching-simulation-with-ngspice",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/simulation_netlist.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把开环 Buck 变换器写成 ngspice 的网表",
+        "判断瞬态仿真是否已到稳态、时间步长是否够细",
+        "把仿真结果与解析模型对比，并解释差别"
+      ],
+      "level": "undergraduate",
+      "module": "pe.simulation",
+      "next": [],
+      "prerequisites": [
+        "buck-open-lab"
+      ],
+      "references": [],
+      "sha256": "2b5e4d1845542c9b972e50acb3b4528c2531604a536d99bceaabfeff827ec94f",
+      "slug": "switching-simulation-with-ngspice-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "用 ngspice 做开关仿真",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        },
+        {
+          "id": "ngspice",
+          "licence_class": "open_source",
+          "optional": true
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "switching-simulation-with-ngspice",
+        "zh-CN": "switching-simulation-with-ngspice-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/switching-simulation-with-ngspice-zh/"
     },
     {
       "academic_references": [],
@@ -4645,7 +7326,8 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "transient-thermal-design"
+        "transient-thermal-design",
+        "pcb-cooling-of-surface-mount-devices"
       ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation"
@@ -4701,7 +7383,8 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "transient-thermal-design-zh"
+        "transient-thermal-design-zh",
+        "pcb-cooling-of-surface-mount-devices-zh"
       ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation-zh"
@@ -4974,12 +7657,12 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "e376e0341e93b35bf44ee119687436a83637015661ad4fa283630e61e42ff990",
+      "sha256": "1f9cd080ddf26ab7391274e6f533ab65ae9ac3a82432818c29d926d3c998598d",
       "slug": "transfer-functions-and-bode-plots-zh",
       "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.zh-CN.md",
       "sources_verification": "not-verified-online",
       "status": "draft",
-      "title": "传递函数与 Bode 图",
+      "title": "传递函数与波特图",
       "tools": [
         {
           "id": "python",
@@ -4995,6 +7678,110 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/transfer-functions-and-bode-plots-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "transformer-design-for-converters",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/transformer_design.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Model a transformer by a turns ratio, a magnetising inductance and a leakage inductance",
+        "Find the flux density from the voltage, its duration and the turns, and choose the turns between core loss and copper loss",
+        "Say what sets the leakage inductance and why a converter cares about it"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "flyback-converter-fundamentals"
+      ],
+      "prerequisites": [
+        "core-loss-and-winding-loss"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "8dfe3b1f901c43aa0e5b7b8685d0dd65d54450607c34b50c86304b4d3b38ebb1",
+      "slug": "transformer-design-for-converters",
+      "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The transformer in a converter: model and design",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "transformer-design-for-converters",
+        "zh-CN": "transformer-design-for-converters-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/transformer-design-for-converters/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "transformer-design-for-converters",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/transformer_design.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用匝比、励磁电感和漏感三个元件为变压器建模",
+        "由电压、电压持续的时间和匝数求出磁通密度，并在磁芯损耗和铜损之间选定匝数",
+        "说出漏感由什么决定，以及变换器为什么在意它"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "flyback-converter-fundamentals-zh"
+      ],
+      "prerequisites": [
+        "core-loss-and-winding-loss-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "da0cbb67ee8d0afa953fe5249faf234b5b3887a7875f89e7348377731bd1dc72",
+      "slug": "transformer-design-for-converters-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "变换器中的变压器：模型与设计",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "transformer-design-for-converters",
+        "zh-CN": "transformer-design-for-converters-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/transformer-design-for-converters-zh/"
     },
     {
       "academic_references": [
@@ -5139,7 +7926,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "d02d1096de5bf2761bb9e5fe9767d6834a9d092c03ff3c644de028f91a75a7c2",
+      "sha256": "9fd7188bd650529f77b3f1631f3c9e12cc246c20dd9903ce0b86e79e725d8595",
       "slug": "two-level-inverter-switching-states",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md",
       "sources_verification": "not-verified-online",
@@ -5189,7 +7976,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "9e988b2b58ff335780af831665175e0db0687dccf85bf073355bf14d811f688a",
+      "sha256": "3ea41f24edcba03e8943f114c7a7d08a7610070ba5d71413a5d56fae34cd5e7c",
       "slug": "two-level-inverter-switching-states-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -5291,7 +8078,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "d25b591b097224c8e820ad6d61115163c3d4e904bfd35c37a0d9927625db6ca0",
+      "sha256": "3de192a87eb3665dc6d11aa4d54f8516b53a367342412935611a2aeff73aa9d8",
       "slug": "vectors-matrices-and-state-space-zh",
       "source": "curriculum/foundations/mathematics/vectors-matrices-and-state-space.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -5312,6 +8099,112 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/vectors-matrices-and-state-space-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023",
+        "mit-6-302-2007"
+      ],
+      "concept": "voltage-mode-control-and-compensator-design",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_voltage_mode.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read from the converter's phase at the wanted crossover frequency how much phase a compensator must add",
+        "Place the zeros, poles and gain of a type-3 compensator, and say when a type 2 is enough",
+        "Predict what the loop does to a load step and to the output impedance"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "current-mode-control"
+      ],
+      "prerequisites": [
+        "averaging-and-the-buck-small-signal-model",
+        "feedback-loop-gain-and-stability-margins"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "29ad427f2fd057fbc57f516fbb9e43110c8cd4ba677bccf45d1991c9c4ff46e5",
+      "slug": "voltage-mode-control-and-compensator-design",
+      "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Voltage-mode control and compensator design",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "voltage-mode-control-and-compensator-design",
+        "zh-CN": "voltage-mode-control-and-compensator-design-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023",
+        "mit-6-302-2007"
+      ],
+      "concept": "voltage-mode-control-and-compensator-design",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/control_voltage_mode.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位",
+        "确定 3 型补偿器的零点、极点和增益，并说出什么时候 2 型就够用",
+        "预测闭环后负载阶跃的响应和输出阻抗的变化"
+      ],
+      "level": "undergraduate",
+      "module": "pe.control",
+      "next": [
+        "current-mode-control-zh"
+      ],
+      "prerequisites": [
+        "averaging-and-the-buck-small-signal-model-zh",
+        "feedback-loop-gain-and-stability-margins-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f7a0e45c78d7062128b183c707319c225727931694dcc3b9440c83555f92aeac",
+      "slug": "voltage-mode-control-and-compensator-design-zh",
+      "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电压模式控制与补偿器设计",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modelling-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "voltage-mode-control-and-compensator-design",
+        "zh-CN": "voltage-mode-control-and-compensator-design-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/"
     }
   ],
   "schema_version": "0.2.0"

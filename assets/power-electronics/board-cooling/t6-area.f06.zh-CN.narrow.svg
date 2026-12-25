@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 445.71" width="290" height="293.76" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">铜面积越大，收益越不成比例：远处的铜温度较低，作用较小</title>
+<desc id="figure-desc">结到环境热阻随铜面积下降的曲线。虚线是整块板处处同温时的直线。面积小时实际曲线贴着它，面积增大后逐渐向上偏离，趋向一个再大的面积也降不下去的下限。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">铜面积越大，收益越不成比例：远处的铜温度较</text>
+<text x="6" y="51.28" class="t">低，作用较小</text>
+<text x="6" y="75.48" class="s secf">模型结果：结到环境热阻（K/W）与每面铜面积（cm²）的</text>
+<text x="6" y="99.68" class="s secf">关系，两轴均为对数坐标</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="198.54" x2="424" y2="198.54" class="grid thin"/>
+<text x="48.9" y="204.38" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="167.8" x2="424" y2="167.8" class="grid thin"/>
+<text x="48.9" y="173.64" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="144.55" x2="424" y2="144.55" class="grid thin"/>
+<text x="48.9" y="150.39" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="121.3" x2="424" y2="121.3" class="grid thin"/>
+<text x="48.9" y="127.14" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="90.56" x2="424" y2="90.56" class="grid thin"/>
+<text x="48.9" y="96.4" class="s secf num" text-anchor="end">500</text>
+<line x1="58" y1="79.28" x2="58" y2="229.28" class="grid thin"/>
+<line x1="119" y1="79.28" x2="119" y2="229.28" class="grid thin"/>
+<line x1="180" y1="79.28" x2="180" y2="229.28" class="grid thin"/>
+<line x1="241" y1="79.28" x2="241" y2="229.28" class="grid thin"/>
+<line x1="302" y1="79.28" x2="302" y2="229.28" class="grid thin"/>
+<line x1="363" y1="79.28" x2="363" y2="229.28" class="grid thin"/>
+<line x1="424" y1="79.28" x2="424" y2="229.28" class="grid thin"/>
+<text x="58" y="250.14" class="s secf num" text-anchor="middle">1</text>
+<text x="119" y="250.14" class="s secf num" text-anchor="middle">2</text>
+<text x="180" y="250.14" class="s secf num" text-anchor="middle">4</text>
+<text x="241" y="250.14" class="s secf num" text-anchor="middle">8</text>
+<text x="302" y="250.14" class="s secf num" text-anchor="middle">16</text>
+<text x="363" y="250.14" class="s secf num" text-anchor="middle">32</text>
+<text x="424" y="250.14" class="s secf num" text-anchor="middle">64</text>
+<line x1="58" y1="229.28" x2="424" y2="229.28" class="zero thin"/>
+<line x1="58" y1="197.53" x2="424" y2="197.53" class="sec dash"/>
+<text x="64.07" y="215.88" class="s secf" text-anchor="start">下限 20.6 K/W</text>
+<polyline points="58,85.97 65.62,89.26 73.25,92.51 80.88,95.73 88.5,98.91 96.12,102.07 103.75,105.2 111.38,108.31 119,111.4 126.62,114.47 134.25,117.52 141.88,120.55 149.5,123.56 157.12,126.56 164.75,129.55 172.38,132.52 180,135.48 187.62,138.43 195.25,141.37 202.88,144.29 210.5,147.21 218.12,150.11 225.75,153 233.38,155.88 241,158.75 248.63,161.6 256.25,164.45 263.88,167.28 271.5,170.1 279.12,172.91 286.75,175.7 294.38,178.48 302,181.24 309.62,183.99 317.25,186.72 324.87,189.43 332.5,192.12 340.12,194.79 347.75,197.44 355.38,200.06 363,202.66 370.62,205.24 378.25,207.78 385.88,210.3 393.5,212.79 401.12,215.24 408.75,217.65 416.38,220.03 424,222.37" class="s2 dash thick"/>
+<polyline points="58,85.6 65.62,88.85 73.25,92.06 80.88,95.24 88.5,98.38 96.12,101.48 103.75,104.55 111.38,107.59 119,110.6 126.62,113.58 134.25,116.53 141.88,119.46 149.5,122.35 157.12,125.21 164.75,128.05 172.38,130.85 180,133.62 187.62,136.36 195.25,139.07 202.88,141.73 210.5,144.36 218.12,146.95 225.75,149.49 233.38,151.99 241,154.44 248.63,156.83 256.25,159.18 263.88,161.46 271.5,163.69 279.12,165.85 286.75,167.95 294.38,169.97 302,171.93 309.62,173.81 317.25,175.62 324.87,177.34 332.5,178.99 340.12,180.55 347.75,182.03 355.38,183.43 363,184.75 370.62,185.98 378.25,187.13 385.88,188.2 393.5,189.19 401.12,190.11 408.75,190.95 416.38,191.72 424,192.42" class="s1 thick"/>
+<circle cx="363" cy="184.75" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="6" y="16.69" class="s" text-anchor="start">每面铜 32 cm²：30.2 K/W</text>
+<text x="6" y="39.22" class="s secf" text-anchor="start">结温 58.1 °C</text>
+<text x="6" y="61.75" class="s secf" text-anchor="start">翅片效率 56 %</text>
+</g>
+<g transform="translate(0 377.36)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">实际电路板</text>
+<line x1="145.93" y1="47.23" x2="179.31" y2="47.23" class="s2 dash thick"/>
+<text x="188.41" y="52.57" class="s">处处同温的板</text>
+</g>
+</svg>

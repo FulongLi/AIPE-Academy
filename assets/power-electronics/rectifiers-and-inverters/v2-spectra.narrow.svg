@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 467.88" width="290" height="308.38" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With unipolar PWM the first group of harmonics moves to twice the switching frequency and shrinks</title>
+<desc id="figure-desc">Two line spectra up to 32 kHz. Above, bipolar PWM: a tall line of 320 V at the switching frequency of 10.05 kHz with sidebands, and further groups at twice and three times that frequency. Below, unipolar PWM: nothing at the switching frequency; the first group lies at twice that frequency and its largest line is 122 V. Both have the same fundamental at the left edge.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">With unipolar PWM the first group of</text>
+<text x="6" y="51.28" class="t">harmonics moves to twice the switching</text>
+<text x="6" y="76.92" class="t">frequency and shrinks</text>
+<text x="6" y="101.12" class="s secf">Harmonics of the output voltage above one per</text>
+<text x="6" y="125.32" class="s secf">cent of the fundamental, peak values, against</text>
+<text x="6" y="149.52" class="s secf">frequency</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="69.22" x2="420" y2="69.22" class="grid thin"/>
+<text x="48.9" y="75.06" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="46.44" x2="420" y2="46.44" class="grid thin"/>
+<text x="48.9" y="52.29" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="23.67" x2="420" y2="23.67" class="grid thin"/>
+<text x="48.9" y="29.51" class="s secf num" text-anchor="end">300</text>
+<line x1="58" y1="92" x2="420" y2="92" class="zero thin"/>
+<line x1="58" y1="92" x2="420" y2="92" class="zero thin"/>
+<line x1="58.57" y1="92" x2="58.57" y2="17.61" class="s1 thick"/>
+<line x1="169.43" y1="92" x2="169.43" y2="91.25" class="s1 thick"/>
+<line x1="170.56" y1="92" x2="170.56" y2="71.25" class="s1 thick"/>
+<line x1="171.69" y1="92" x2="171.69" y2="19.01" class="s1 thick"/>
+<line x1="172.82" y1="92" x2="172.82" y2="71.25" class="s1 thick"/>
+<line x1="173.95" y1="92" x2="173.95" y2="91.25" class="s1 thick"/>
+<line x1="282.55" y1="92" x2="282.55" y2="90.73" class="s1 thick"/>
+<line x1="283.68" y1="92" x2="283.68" y2="78.73" class="s1 thick"/>
+<line x1="284.82" y1="92" x2="284.82" y2="64.14" class="s1 thick"/>
+<line x1="285.95" y1="92" x2="285.95" y2="64.14" class="s1 thick"/>
+<line x1="287.08" y1="92" x2="287.08" y2="78.73" class="s1 thick"/>
+<line x1="288.21" y1="92" x2="288.21" y2="90.73" class="s1 thick"/>
+<line x1="395.68" y1="92" x2="395.68" y2="90.43" class="s1 thick"/>
+<line x1="396.81" y1="92" x2="396.81" y2="82.02" class="s1 thick"/>
+<line x1="397.94" y1="92" x2="397.94" y2="76.56" class="s1 thick"/>
+<line x1="399.07" y1="92" x2="399.07" y2="76.43" class="s1 thick"/>
+<line x1="400.2" y1="92" x2="400.2" y2="76.56" class="s1 thick"/>
+<line x1="401.33" y1="92" x2="401.33" y2="82.02" class="s1 thick"/>
+<line x1="402.47" y1="92" x2="402.47" y2="90.43" class="s1 thick"/>
+<text x="414.34" y="23.67" class="s secf" text-anchor="end">bipolar</text>
+<line x1="58" y1="167.22" x2="420" y2="167.22" class="grid thin"/>
+<text x="48.9" y="173.06" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="144.44" x2="420" y2="144.44" class="grid thin"/>
+<text x="48.9" y="150.29" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="121.67" x2="420" y2="121.67" class="grid thin"/>
+<text x="48.9" y="127.51" class="s secf num" text-anchor="end">300</text>
+<line x1="58" y1="190" x2="420" y2="190" class="zero thin"/>
+<line x1="58" y1="190" x2="420" y2="190" class="zero thin"/>
+<line x1="58.57" y1="190" x2="58.57" y2="115.61" class="s3 thick"/>
+<line x1="282.55" y1="190" x2="282.55" y2="188.73" class="s3 thick"/>
+<line x1="283.68" y1="190" x2="283.68" y2="176.73" class="s3 thick"/>
+<line x1="284.82" y1="190" x2="284.82" y2="162.14" class="s3 thick"/>
+<line x1="285.95" y1="190" x2="285.95" y2="162.14" class="s3 thick"/>
+<line x1="287.08" y1="190" x2="287.08" y2="176.73" class="s3 thick"/>
+<line x1="288.21" y1="190" x2="288.21" y2="188.73" class="s3 thick"/>
+<text x="414.34" y="121.67" class="s secf" text-anchor="end">unipolar</text>
+<text x="58" y="210.86" class="s secf num" text-anchor="middle">0</text>
+<text x="171.12" y="210.86" class="s secf num" text-anchor="middle">10</text>
+<text x="284.25" y="210.86" class="s secf num" text-anchor="middle">20</text>
+<text x="397.38" y="210.86" class="s secf num" text-anchor="middle">30 kHz</text>
+</g>
+<g transform="translate(0 390.35)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">bipolar: largest 320 V</text>
+<line x1="6" y1="56.41" x2="39.38" y2="56.41" class="s3 thick"/>
+<text x="48.48" y="61.75" class="s">unipolar: largest 122 V</text>
+</g>
+</svg>

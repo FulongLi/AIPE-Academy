@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 357.22" width="290" height="235.44" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电阻先分走一部分电压，剩下的才给负载</title>
+<desc id="figure-desc">两组共四根柱。降压方向：无损耗 12 V，有损耗 11.64 V。升压方向：无损耗 24 V，有损耗 23.27 V。有损耗的柱子顶上有一小段强调色，表示串联电阻分走的电压。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电阻先分走一部分电压，剩下的才给负载</text>
+<text x="6" y="49.84" class="s secf">同一占空比下两个功率方向的输出电压：无损耗时和有损</text>
+<text x="6" y="74.04" class="s secf">耗时</text>
+<g transform="translate(0 89.06)">
+<line x1="58" y1="97.33" x2="420" y2="97.33" class="grid thin"/>
+<text x="48.9" y="103.17" class="s secf num" text-anchor="end">12</text>
+<line x1="58" y1="30.67" x2="420" y2="30.67" class="grid thin"/>
+<text x="48.9" y="36.51" class="s secf num" text-anchor="end">24 V</text>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<rect x="92.11" y="97.33" width="44" height="66.67" class="t1" style="stroke:none"/>
+<rect x="92.11" y="97.33" width="44" height="66.67" rx="0" class="s1 o"/>
+<rect x="160.89" y="99.35" width="44" height="64.65" class="s1f" style="stroke:none"/>
+<rect x="160.89" y="97.33" width="44" height="2.02" rx="0" class="accent f"/>
+<text x="114.11" y="92.33" class="s num" text-anchor="middle">12 V</text>
+<text x="182.89" y="92.33" class="s num" text-anchor="middle">11.64 V</text>
+<text x="148.5" y="184.86" class="s secf" text-anchor="middle">降压方向</text>
+<rect x="273.11" y="30.67" width="44" height="133.33" class="t1" style="stroke:none"/>
+<rect x="273.11" y="30.67" width="44" height="133.33" rx="0" class="s1 o"/>
+<rect x="341.89" y="34.71" width="44" height="129.29" class="s1f" style="stroke:none"/>
+<rect x="341.89" y="30.67" width="44" height="4.04" rx="0" class="accent f"/>
+<text x="295.11" y="25.67" class="s num" text-anchor="middle">24 V</text>
+<text x="363.89" y="25.67" class="s num" text-anchor="middle">23.27 V</text>
+<text x="329.5" y="184.86" class="s secf" text-anchor="middle">升压方向</text>
+</g>
+<g transform="translate(0 288.87)">
+<rect x="6" y="39.72" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="30.12" y="52.57" class="s">无损耗</text>
+<rect x="94.19" y="39.72" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="118.32" y="52.57" class="s">有损耗</text>
+<rect x="182.39" y="39.72" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="206.51" y="52.57" class="s">串联电阻分走的部分</text>
+</g>
+</svg>
