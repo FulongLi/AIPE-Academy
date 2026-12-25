@@ -223,9 +223,14 @@
           "lesson_status": {
             "capacitors-inductors-and-rc-rl-transients": "draft",
             "capacitors-inductors-and-rc-rl-transients-zh": "draft",
+            "circuit-analysis-methods": "draft",
+            "circuit-analysis-methods-zh": "draft",
             "complex-numbers-for-ac-circuits": "draft",
             "complex-numbers-for-ac-circuits-zh": "draft",
-            "dc-circuit-fundamentals": "available",
+            "dc-circuit-fundamentals": "draft",
+            "dc-circuit-fundamentals-zh": "draft",
+            "diodes-and-transistors-as-switches": "draft",
+            "diodes-and-transistors-as-switches-zh": "draft",
             "feedback-loop-gain-and-stability-margins": "draft",
             "feedback-loop-gain-and-stability-margins-zh": "draft",
             "fields-flux-and-induction": "draft",
@@ -234,23 +239,38 @@
             "foundations": "outline",
             "magnetic-circuits-and-inductance": "draft",
             "magnetic-circuits-and-inductance-zh": "draft",
+            "measuring-voltage-current-and-time": "draft",
+            "measuring-voltage-current-and-time-zh": "draft",
+            "numerical-integration-of-circuit-equations": "draft",
+            "numerical-integration-of-circuit-equations-zh": "draft",
             "periodic-waveforms-average-rms-and-harmonics": "draft",
             "periodic-waveforms-average-rms-and-harmonics-zh": "draft",
             "phasors-impedance-and-ac-power": "draft",
             "phasors-impedance-and-ac-power-zh": "draft",
             "prerequisite-path-zh": "outline",
+            "python-for-engineering-calculations": "draft",
+            "python-for-engineering-calculations-zh": "draft",
+            "quantities-units-and-estimation": "draft",
+            "quantities-units-and-estimation-zh": "draft",
             "rates-areas-and-first-order-equations": "draft",
             "rates-areas-and-first-order-equations-zh": "draft",
             "rlc-circuits-and-resonance": "draft",
             "rlc-circuits-and-resonance-zh": "draft",
             "transfer-functions-and-bode-plots": "draft",
-            "transfer-functions-and-bode-plots-zh": "draft"
+            "transfer-functions-and-bode-plots-zh": "draft",
+            "vectors-matrices-and-state-space": "draft",
+            "vectors-matrices-and-state-space-zh": "draft"
           },
           "lessons": [
             "foundations",
             "prerequisite-path-zh",
+            "quantities-units-and-estimation",
+            "quantities-units-and-estimation-zh",
             "first-circuit-zh",
             "dc-circuit-fundamentals",
+            "dc-circuit-fundamentals-zh",
+            "circuit-analysis-methods",
+            "circuit-analysis-methods-zh",
             "rates-areas-and-first-order-equations",
             "rates-areas-and-first-order-equations-zh",
             "capacitors-inductors-and-rc-rl-transients",
@@ -263,10 +283,20 @@
             "complex-numbers-for-ac-circuits-zh",
             "phasors-impedance-and-ac-power",
             "phasors-impedance-and-ac-power-zh",
+            "python-for-engineering-calculations",
+            "python-for-engineering-calculations-zh",
+            "numerical-integration-of-circuit-equations",
+            "numerical-integration-of-circuit-equations-zh",
             "fields-flux-and-induction",
             "fields-flux-and-induction-zh",
+            "diodes-and-transistors-as-switches",
+            "diodes-and-transistors-as-switches-zh",
+            "measuring-voltage-current-and-time",
+            "measuring-voltage-current-and-time-zh",
             "magnetic-circuits-and-inductance",
             "magnetic-circuits-and-inductance-zh",
+            "vectors-matrices-and-state-space",
+            "vectors-matrices-and-state-space-zh",
             "transfer-functions-and-bode-plots",
             "transfer-functions-and-bode-plots-zh",
             "feedback-loop-gain-and-stability-margins",
@@ -550,7 +580,7 @@
         {
           "id": "dc-circuits",
           "lesson_status": {
-            "dc-circuit-fundamentals": "available",
+            "dc-circuit-fundamentals": "draft",
             "first-circuit-zh": "available"
           },
           "lessons": [
@@ -608,7 +638,7 @@
         {
           "id": "ac-prerequisites",
           "lesson_status": {
-            "dc-circuit-fundamentals": "available"
+            "dc-circuit-fundamentals": "draft"
           },
           "lessons": [
             "dc-circuit-fundamentals"
@@ -861,7 +891,7 @@
       }
     }
   ],
-  "lesson_count": 87,
+  "lesson_count": 102,
   "modules": [
     {
       "academic_references": [],
@@ -906,7 +936,10 @@
       },
       "lessons": [
         "dc-circuit-fundamentals",
-        "first-circuit-zh"
+        "dc-circuit-fundamentals-zh",
+        "first-circuit-zh",
+        "quantities-units-and-estimation",
+        "quantities-units-and-estimation-zh"
       ],
       "related": [],
       "requires": [],
@@ -984,7 +1017,10 @@
         "foundation_module": "F09",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "vectors-matrices-and-state-space",
+        "vectors-matrices-and-state-space-zh"
+      ],
       "related": [
         "f.computation",
         "f.signals"
@@ -992,7 +1028,7 @@
       "requires": [
         "f.quantities"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Systems of linear equations, matrices and state-space descriptions, introduced when node equations and dynamic models need them.",
         "zh": "线性方程组、矩阵与状态空间描述，在节点方程与动态模型需要时引入。"
@@ -1073,7 +1109,10 @@
         "stage": "01-foundations"
       },
       "lessons": [
+        "circuit-analysis-methods",
+        "circuit-analysis-methods-zh",
         "dc-circuit-fundamentals",
+        "dc-circuit-fundamentals-zh",
         "first-circuit-zh"
       ],
       "related": [
@@ -1206,13 +1245,18 @@
         "foundation_module": "F06",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "diodes-and-transistors-as-switches",
+        "diodes-and-transistors-as-switches-zh",
+        "measuring-voltage-current-and-time",
+        "measuring-voltage-current-and-time-zh"
+      ],
       "related": [],
       "requires": [
         "f.dc-circuits",
         "f.dynamics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Simplified models of diodes and MOSFETs, operating points, losses and ratings.",
         "zh": "二极管与 MOSFET 的简化模型、工作点、损耗与额定值。"
@@ -1309,7 +1353,12 @@
         "foundation_module": "F03",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "numerical-integration-of-circuit-equations",
+        "numerical-integration-of-circuit-equations-zh",
+        "python-for-engineering-calculations",
+        "python-for-engineering-calculations-zh"
+      ],
       "related": [
         "f.linear-algebra"
       ],
@@ -1317,7 +1366,7 @@
         "f.quantities",
         "f.dynamics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Scripts, plots and simulation models; numerical integration, step sizes and numerical error.",
         "zh": "脚本、绘图与仿真模型；数值积分、仿真步长与数值误差。"

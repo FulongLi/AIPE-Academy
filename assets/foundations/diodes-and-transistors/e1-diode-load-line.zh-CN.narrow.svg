@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 545.51" width="290" height="359.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">正向时二极管只占 0.84 V，其余落在电阻上；反向时它承受全部 24 V，没有电流</title>
+<desc id="figure-desc">上面是电路：24 V 电源、4.8 Ω 电阻和二极管串成一个回路，二极管的方向与电源驱动电流的方向一致。下面是二极管电流随二极管电压的变化，范围从 −24 V 到 +24 V：门槛电压以下为零，之后几乎垂直上升。一条负载线从 0 V 处的 5 A 下降到 24 V 处的零，与二极管特性相交于 0.84 V、4.82 A。电源反接时负载线移到左边，与特性相交于 −24 V、电流为零处。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">正向时二极管只占 0.84 V，其余落在电阻上；</text>
+<text x="6" y="51.28" class="t">反向时它承受全部 24 V，没有电流</text>
+<text x="6" y="75.48" class="s secf">电源正接时的电路；下面是二极管特性和 24 V 串</text>
+<text x="6" y="99.68" class="s secf">4.8 Ω 的负载线，电源取两个方向</text>
+<g transform="translate(0 112.13)">
+<rect x="265.41" y="53.5" width="24" height="45" rx="6.07" class="accent f"/>
+<polyline points="157.41,46 187.41,46" class="ink"/>
+<polyline points="247.41,46 277.41,46" class="ink"/>
+<polyline points="277.41,106 157.41,106" class="ink"/>
+<path d="M 157.41 91 L 157.41 106" class="ink"/>
+<path d="M 172.41 76 C 172.41 84.28 165.69 91 157.41 91 C 149.13 91 142.41 84.28 142.41 76 C 142.41 67.72 149.13 61 157.41 61 C 165.69 61 172.41 67.72 172.41 76 Z" class="ink"/>
+<path d="M 157.41 46 L 157.41 61" class="ink"/>
+<path d="M 152.91 69.25 L 161.91 69.25" class="ink"/>
+<path d="M 157.41 64.75 L 157.41 73.75" class="ink"/>
+<path d="M 152.91 82.75 L 161.91 82.75" class="ink"/>
+<path d="M 247.41 46 L 232.41 46" class="ink"/>
+<path d="M 202.41 46 L 187.41 46" class="ink"/>
+<path d="M 217.41 53.5 L 202.41 53.5 L 202.41 38.5 L 232.41 38.5 L 232.41 53.5 L 217.41 53.5" class="ink"/>
+<path d="M 277.41 83.5 L 269.91 68.5" class="ink"/>
+<path d="M 284.91 68.5 L 277.41 83.5" class="ink"/>
+<path d="M 269.91 68.5 L 284.91 68.5" class="ink"/>
+<path d="M 284.91 83.5 L 269.91 83.5" class="ink"/>
+<path d="M 277.41 106 L 277.41 46" class="ink"/>
+<text x="133.41" y="82.26" class="" text-anchor="end">24 V</text>
+<text x="217.41" y="25.33" class="" text-anchor="middle">4.8 Ω</text>
+<text x="293.91" y="82.26" class="" text-anchor="start">二极管</text>
+<line x1="58" y1="286.7" x2="420" y2="286.7" class="grid thin"/>
+<text x="48.9" y="292.54" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="224.2" x2="420" y2="224.2" class="grid thin"/>
+<text x="48.9" y="230.04" class="s secf num" text-anchor="end">2.5</text>
+<line x1="58" y1="161.7" x2="420" y2="161.7" class="grid thin"/>
+<text x="48.9" y="167.54" class="s secf num" text-anchor="end">5 A</text>
+<line x1="58" y1="286.7" x2="420" y2="286.7" class="zero thin"/>
+<line x1="239" y1="146.7" x2="239" y2="316.7" class="zero thin"/>
+<polyline points="219.69,146.7 419.2,301.7" class="s2 thick"/>
+<polyline points="58,271.08 116.72,316.7" class="s3 thick"/>
+<polyline points="58,286.7 243.36,286.7 244.86,146.7" class="s1 thick"/>
+<circle cx="244.65" cy="166.09" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="78.11" cy="286.7" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="420" y="136.08" class="s" text-anchor="end">导通：0.84 V，4.82 A</text>
+<text x="81.15" y="247.26" class="s" text-anchor="start">关断：−24 V，0 A</text>
+<text x="78.11" y="337.57" class="s secf num" text-anchor="middle">−24</text>
+<text x="239" y="337.57" class="s secf num" text-anchor="middle">0</text>
+<text x="399.89" y="337.57" class="s secf num" text-anchor="middle">24 V</text>
+</g>
+<g transform="translate(0 464.64)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">二极管（折线模型）</text>
+<line x1="212.69" y1="33.88" x2="246.07" y2="33.88" class="s2 thick"/>
+<text x="255.17" y="39.22" class="s">负载线，电源正接</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s3 thick"/>
+<text x="48.48" y="65.09" class="s">负载线，电源反接</text>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 247.91" width="720" height="405.67" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每做一次加法都有一点舍入，舍入会越积越多</title>
+<desc id="figure-desc">五个点连成一条从左到右上升的线。累加一百次后，相对误差约为单次运算舍入的 18 倍；累加一百万次后，增大到约 10⁻¹¹。靠近底部的虚线标出单次运算的舍入。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">每做一次加法都有一点舍入，舍入会越积越多</text>
+<text x="6" y="22.55" class="s secf">反复累加 10 μs 得到的时间的相对误差，随累加次数的变化；两个坐标轴都是对数坐标</text>
+<g transform="translate(0 21.99)">
+<line x1="40" y1="142" x2="420" y2="142" class="grid thin"/>
+<text x="36.33" y="144.57" class="s secf num" text-anchor="end">10⁻¹⁶</text>
+<line x1="40" y1="102" x2="420" y2="102" class="grid thin"/>
+<text x="36.33" y="104.57" class="s secf num" text-anchor="end">10⁻¹⁴</text>
+<line x1="40" y1="62" x2="420" y2="62" class="grid thin"/>
+<text x="36.33" y="64.57" class="s secf num" text-anchor="end">10⁻¹²</text>
+<line x1="40" y1="22" x2="420" y2="22" class="grid thin"/>
+<text x="36.33" y="24.57" class="s secf num" text-anchor="end">10⁻¹⁰</text>
+<line x1="40" y1="141.09" x2="420" y2="141.09" class="sec dash"/>
+<text x="42.44" y="149.16" class="s secf" text-anchor="start">单次运算的舍入</text>
+<polyline points="65.33,116.19 149.78,94.42 234.22,86.32 318.67,56.35 403.11,35.58" class="s1 thick"/>
+<circle cx="65.33" cy="116.19" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="149.78" cy="94.42" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="234.22" cy="86.32" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="318.67" cy="56.35" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="403.11" cy="35.58" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="40" y1="174" x2="420" y2="174" class="zero thin"/>
+<text x="65.33" y="183.17" class="s secf num" text-anchor="middle">10²</text>
+<text x="149.78" y="183.17" class="s secf num" text-anchor="middle">10³</text>
+<text x="234.22" y="183.17" class="s secf num" text-anchor="middle">10⁴</text>
+<text x="318.67" y="183.17" class="s secf num" text-anchor="middle">10⁵</text>
+<text x="403.11" y="183.17" class="s secf num" text-anchor="middle">10⁶</text>
+</g>
+<g transform="translate(0 211.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">累加所得时间的相对误差</text>
+<text x="6" y="30.8" class="s secf">横轴：累加次数。</text>
+</g>
+</svg>

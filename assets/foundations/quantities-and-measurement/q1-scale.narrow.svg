@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 636.94" width="290" height="419.8" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">From 10 μs to 100 kHz: the numbers of this course span 10 powers of ten</title>
+<desc id="figure-desc">A scale of powers of ten from a millionth to a million, with the prefixes micro, milli, kilo and mega at every third power. Nine dots for the small converter: its switching period of 10 μs, its capacitance and inductance near a ten-thousandth, its current, resistance, voltages and power between one and a hundred, and its switching frequency of 100 kHz. Four dots for the inverter: 50 Hz, 400 V, 800 V and 10 kW.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">From 10 μs to 100 kHz: the numbers of</text>
+<text x="6" y="51.28" class="t">this course span 10 powers of ten</text>
+<text x="6" y="75.48" class="s secf">Each quantity stands where its number in SI</text>
+<text x="6" y="99.68" class="s secf">units lies on a scale of powers of ten; a</text>
+<text x="6" y="123.88" class="s secf">prefix names every third power</text>
+<g transform="translate(0 138.9)">
+<line x1="14" y1="10.01" x2="14" y2="394.71" class="grid thin"/>
+<line x1="48.33" y1="10.01" x2="48.33" y2="389.7" class="grid thin"/>
+<line x1="82.67" y1="10.01" x2="82.67" y2="389.7" class="grid thin"/>
+<line x1="117" y1="10.01" x2="117" y2="394.71" class="grid thin"/>
+<line x1="151.33" y1="10.01" x2="151.33" y2="389.7" class="grid thin"/>
+<line x1="185.67" y1="10.01" x2="185.67" y2="389.7" class="grid thin"/>
+<line x1="220" y1="10.01" x2="220" y2="394.71" class="grid thin"/>
+<line x1="254.33" y1="10.01" x2="254.33" y2="389.7" class="grid thin"/>
+<line x1="288.67" y1="10.01" x2="288.67" y2="389.7" class="grid thin"/>
+<line x1="323" y1="10.01" x2="323" y2="394.71" class="grid thin"/>
+<line x1="357.33" y1="10.01" x2="357.33" y2="389.7" class="grid thin"/>
+<line x1="391.67" y1="10.01" x2="391.67" y2="389.7" class="grid thin"/>
+<line x1="426" y1="10.01" x2="426" y2="394.71" class="grid thin"/>
+<text x="60.47" y="30.46" class="s" text-anchor="start">switching period 10 μs</text>
+<circle cx="48.33" cy="24.62" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="94.8" y="59.67" class="s" text-anchor="start">capacitance 100 μF</text>
+<circle cx="82.67" cy="53.82" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="100.85" y="88.87" class="s" text-anchor="start">inductance 150 μH</text>
+<circle cx="88.71" cy="83.03" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="245.8" y="118.08" class="s" text-anchor="start">load current 2.5 A</text>
+<circle cx="233.66" cy="112.24" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="231.25" y="147.29" class="s" text-anchor="end">load resistance 4.8 Ω</text>
+<circle cx="243.39" cy="141.44" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="244.91" y="176.49" class="s" text-anchor="end">output voltage 12 V</text>
+<circle cx="257.05" cy="170.65" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="255.25" y="205.7" class="s" text-anchor="end">input voltage 24 V</text>
+<circle cx="267.39" cy="199.86" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="258.58" y="234.91" class="s" text-anchor="end">output power 30 W</text>
+<circle cx="270.71" cy="229.07" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="379.53" y="264.11" class="s" text-anchor="end">switching frequency 100 kHz</text>
+<circle cx="391.67" cy="258.27" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="266.19" y="293.32" class="s" text-anchor="end">output frequency 50 Hz</text>
+<circle cx="278.33" cy="287.48" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="297.2" y="322.53" class="s" text-anchor="end">AC voltage 400 V</text>
+<circle cx="309.34" cy="316.69" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="307.53" y="351.73" class="s" text-anchor="end">DC voltage 800 V</text>
+<circle cx="319.67" cy="345.89" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="345.2" y="380.94" class="s" text-anchor="end">output power 10 kW</text>
+<circle cx="357.33" cy="375.1" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="14" y="411.4" class="s secf" text-anchor="start">10⁻⁶</text>
+<text x="14" y="434.77" class="s" text-anchor="middle">μ</text>
+<text x="117" y="411.4" class="s secf" text-anchor="middle">10⁻³</text>
+<text x="117" y="434.77" class="s" text-anchor="middle">m</text>
+<text x="220" y="411.4" class="s secf" text-anchor="middle">1</text>
+<text x="323" y="411.4" class="s secf" text-anchor="middle">10³</text>
+<text x="323" y="434.77" class="s" text-anchor="middle">k</text>
+<text x="426" y="411.4" class="s secf" text-anchor="end">10⁶</text>
+<text x="426" y="434.77" class="s" text-anchor="middle">M</text>
+</g>
+<g transform="translate(0 588.61)">
+<circle cx="13.51" cy="27.2" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="32.54" class="s">the small converter</text>
+<circle cx="229.21" cy="27.2" r="6.07" class="s2f" style="stroke:none"/>
+<text x="245.83" y="32.54" class="s">the inverter</text>
+</g>
+</svg>

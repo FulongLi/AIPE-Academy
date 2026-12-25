@@ -140,4 +140,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Electric and magnetic fields, flux and induction](fields-flux-and-induction.md). Next: [The switching cell: buck, boost and the half-bridge](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md).
+Previous: [Measuring voltage, current and time](../electronics/measuring-voltage-current-and-time.md). Next: [Vectors, matrices and state space](../mathematics/vectors-matrices-and-state-space.md).
