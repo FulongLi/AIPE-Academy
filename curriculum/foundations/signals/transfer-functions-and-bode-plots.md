@@ -2,7 +2,7 @@
 
 > Module: `f.signals` · Signals and feedback, lesson 1 · Level: undergraduate · Suggested time: 60 minutes · Lab: `labs/foundations/transfer_functions.py`
 
-Put a sine into a circuit of resistors, capacitors and inductors, and a sine of the same frequency comes out. A transfer function says, for every frequency at once, how much smaller it is and how much later it comes.
+Put a sine into a circuit of resistors, capacitors and inductors, and a sine of the same frequency comes out. A transfer function says, for every frequency at once, how much smaller and how much later.
 
 ## What you will be able to do
 
@@ -28,7 +28,7 @@ $$
 H(s) = \frac{1/(sC)}{R + 1/(sC)} = \frac{1}{1 + sRC}
 $$
 
-The letter is more than shorthand. The capacitor law $$i = C\,\mathrm{d}v/\mathrm{d}t$$ holds for any waveform, and taking a derivative becomes a multiplication by $$s$$: $$H(s)$$ is the differential equation of the circuit written as algebra. For a sine put $$s = j\omega$$, and the size of $$H$$ is the ratio of the amplitudes and its angle the phase shift, as with phasors.
+This is more than shorthand. The capacitor law $$i = C\,\mathrm{d}v/\mathrm{d}t$$ holds for any waveform, and taking a derivative becomes a multiplication by $$s$$: $$H(s)$$ is the differential equation of the circuit written as algebra. For a sine put $$s = j\omega$$, and the size of $$H$$ is the ratio of the amplitudes and its angle the phase shift, as with phasors.
 
 A value of $$s$$ that makes the denominator zero is a pole. Here it lies at $$s = -1/(RC)$$, a number met before: the step response of the lesson on transients decays as $$e^{-t/RC}$$. A pole is the decay rate of the circuit's own transient.
 
@@ -44,7 +44,7 @@ $$
 G_{\mathrm{dB}} = 20\,\log_{10}\lvert H \rvert
 $$
 
-The factor 20 belongs to ratios of voltages or of currents. A few values are worth knowing: a ratio of 10 is 20 dB, 100 is 40 dB, 2 is 6.0 dB, and $$1/\sqrt{2}$$ is −3.0 dB. Multiplying gains adds their decibels, and a gain below one is negative in decibels.
+The factor 20 belongs to ratios of voltages or of currents. Worth knowing: a ratio of 10 is 20 dB, 100 is 40 dB, 2 is 6.0 dB, and $$1/\sqrt{2}$$ is −3.0 dB. Multiplying gains adds their decibels, and a gain below one is negative in decibels.
 
 ## The Bode plot of one pole
 
@@ -72,7 +72,7 @@ $$
 H(s) = \frac{1}{1 + s\,\dfrac{L}{R} + s^2 LC}
 $$
 
-The denominator is zero for two values of $$s$$: two poles. Far above them the term with $$s^2$$ rules, so the gain falls by 40 dB per decade and the phase ends at −180°. Between flat and falling stands a resonance, the subject of the planned lesson *RLC circuits and resonance*, with
+The denominator is zero for two values of $$s$$: two poles. Far above them the term with $$s^2$$ rules, so the gain falls by 40 dB per decade and the phase ends at −180°. In between stands a resonance, the subject of the planned lesson *RLC circuits and resonance*, with
 
 $$
 f_0 = \frac{1}{2\pi\sqrt{LC}}, \qquad Q = R\,\sqrt{\frac{C}{L}}
@@ -104,7 +104,7 @@ The output filter of the small converter: 150 μH, 100 μF and a load of 4.8 Ω.
 4. At 100 kHz the gain of the filter is −75.4 dB. Of the fundamental, a peak of 2.58 mV is left at the output.
 5. With 20 mΩ in series with the capacitor the zero stands at 79.6 kHz. The gain at 100 kHz rises to −71.4 dB, and a peak of 4.13 mV is left.
 
-The lab also steps the same circuits in time with a sine at the input, and finds the same amplitudes and phases. A calculation on ideal elements, not a measurement.
+Stepping the same circuits in time with a sine at the input, the lab finds the same amplitudes and phases. A calculation on ideal elements, not a measurement.
 
 ## Try it
 
