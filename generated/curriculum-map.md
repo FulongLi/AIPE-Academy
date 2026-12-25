@@ -158,14 +158,12 @@ Requires: `f.dynamics`, `f.electronics`.
 
 Requires: `f.quantities`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Vectors, matrices and state space: Write a circuit as a state-space model and read its eigenvalues as time constants.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Vectors, matrices and state space (`/academy/foundations/vectors-matrices-and-state-space/`, en) | lesson | draft | Write a circuit's two storage laws as dx/dt = Ax + Bu and say what each entry of the matrix means | `rlc-circuits-and-resonance` |
+| 向量、矩阵与状态空间 (`/academy/foundations/vectors-matrices-and-state-space-zh/`, zh-CN) | lesson | draft | 把电路的两条储能定律写成 dx/dt = Ax + Bu，并说出矩阵每个元素的含义 | `rlc-circuits-and-resonance-zh` |
 
 ### 1.12 Signals and feedback (`f.signals`)
 

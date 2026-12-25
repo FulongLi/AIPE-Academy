@@ -97,7 +97,8 @@
         {
           "id": "f.linear-algebra",
           "lessons": [
-            "vectors-matrices-and-state-space"
+            "vectors-matrices-and-state-space",
+            "vectors-matrices-and-state-space-zh"
           ]
         },
         {
@@ -1784,17 +1785,6 @@
       "learning_objective": "Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.",
       "prerequisites": [
         "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
-      "slug": "vectors-matrices-and-state-space",
-      "kind": "planned",
-      "title": "Vectors, matrices and state space",
-      "module": "f.linear-algebra",
-      "language": "en",
-      "learning_objective": "Write a circuit as a state-space model and read its eigenvalues as time constants.",
-      "prerequisites": [
-        "rlc-circuits-and-resonance"
       ]
     },
     {

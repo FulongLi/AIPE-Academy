@@ -809,18 +809,52 @@
           "id": "f.linear-algebra",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/state_space.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Write a circuit as a state-space model and read its eigenvalues as time constants."
+                "Write a circuit's two storage laws as dx/dt = Ax + Bu and say what each entry of the matrix means",
+                "Find the resting point of the state from two equations with two unknowns",
+                "Read the eigenvalues of a 2×2 matrix as a decay rate and a ringing frequency, or as two time constants"
               ],
               "prerequisites": [
                 "rlc-circuits-and-resonance"
               ],
               "slug": "vectors-matrices-and-state-space",
-              "title": "Vectors, matrices and state space"
+              "title": "Vectors, matrices and state space",
+              "translations": {
+                "zh-CN": "vectors-matrices-and-state-space-zh"
+              },
+              "url": "/academy/foundations/vectors-matrices-and-state-space/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/state_space.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把电路的两条储能定律写成 dx/dt = Ax + Bu，并说出矩阵每个元素的含义",
+                "解两个未知数的两个方程，求出状态的静止点",
+                "把 2×2 矩阵的特征值读成衰减率和振荡频率，或者两个时间常数"
+              ],
+              "prerequisites": [
+                "rlc-circuits-and-resonance-zh"
+              ],
+              "slug": "vectors-matrices-and-state-space-zh",
+              "title": "向量、矩阵与状态空间",
+              "translations": {
+                "en": "vectors-matrices-and-state-space"
+              },
+              "url": "/academy/foundations/vectors-matrices-and-state-space-zh/"
             }
           ],
           "requires": [
