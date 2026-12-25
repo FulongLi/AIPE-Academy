@@ -3208,6 +3208,7 @@
       "Budget the detection and turn-off of a short circuit against the withstand time of the device"
     ],
     "next": [
+      "inductor-design-step-by-step",
       "two-level-inverter-switching-states"
     ],
     "references": [
@@ -3252,6 +3253,7 @@
       "对照器件的短路耐受时间，安排短路检测与关断的时间预算"
     ],
     "next": [
+      "inductor-design-step-by-step-zh",
       "two-level-inverter-switching-states-zh"
     ],
     "references": [
@@ -4300,6 +4302,276 @@
       "labs/power-electronics/device_soa.py"
     ],
     "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Inductor design step by step",
+    "slug": "inductor-design-step-by-step",
+    "domain": "power-electronics",
+    "track": "magnetics-design",
+    "module": "pe.magnetics",
+    "concept": "inductor-design-step-by-step",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.md",
+    "language": "en",
+    "prerequisites": [
+      "buck-converter-fundamentals",
+      "switching-cells-and-steady-state-balance"
+    ],
+    "next": [
+      "core-loss-and-winding-loss"
+    ],
+    "learning_objectives": [
+      "Choose the number of turns from the peak current and the flux density the core material allows",
+      "Set the air gap for the inductance, and say what the gap does to the current at which the core saturates",
+      "Choose the wire, and check the fill of the window, the copper loss and the temperature rise"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/inductor_design.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电感设计：一步一步来",
+    "slug": "inductor-design-step-by-step-zh",
+    "domain": "power-electronics",
+    "track": "magnetics-design",
+    "module": "pe.magnetics",
+    "concept": "inductor-design-step-by-step",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "buck-converter-fundamentals",
+      "switching-cells-and-steady-state-balance-zh"
+    ],
+    "next": [
+      "core-loss-and-winding-loss-zh"
+    ],
+    "learning_objectives": [
+      "由峰值电流和磁芯材料允许的磁通密度选定匝数",
+      "用气隙定出电感量，并说出气隙对磁芯饱和电流的影响",
+      "选定导线，校核窗口填充率、铜损和温升"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/inductor_design.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Core loss and winding loss",
+    "slug": "core-loss-and-winding-loss",
+    "domain": "power-electronics",
+    "track": "magnetics-design",
+    "module": "pe.magnetics",
+    "concept": "core-loss-and-winding-loss",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.md",
+    "language": "en",
+    "prerequisites": [
+      "inductor-design-step-by-step"
+    ],
+    "next": [
+      "transformer-design-for-converters",
+      "two-level-inverter-switching-states"
+    ],
+    "learning_objectives": [
+      "Estimate core loss from a Steinmetz model, for a sinusoidal and for a triangular flux",
+      "Find the skin depth and say why a winding has a higher resistance for alternating current",
+      "Add core loss and winding loss to a temperature rise, and say which of them matters in a given component"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/magnetic_losses.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "磁芯损耗与绕组损耗",
+    "slug": "core-loss-and-winding-loss-zh",
+    "domain": "power-electronics",
+    "track": "magnetics-design",
+    "module": "pe.magnetics",
+    "concept": "core-loss-and-winding-loss",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "inductor-design-step-by-step-zh"
+    ],
+    "next": [
+      "transformer-design-for-converters-zh",
+      "two-level-inverter-switching-states-zh"
+    ],
+    "learning_objectives": [
+      "用 Steinmetz 模型估算正弦磁通和三角形磁通下的磁芯损耗",
+      "求出集肤深度，并说出绕组对交流电流的电阻为什么更高",
+      "把磁芯损耗和绕组损耗加起来得到温升，并说出在给定的元件里哪一项更要紧"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/magnetic_losses.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The transformer in a converter: model and design",
+    "slug": "transformer-design-for-converters",
+    "domain": "power-electronics",
+    "track": "isolated-and-resonant",
+    "module": "pe.isolated",
+    "concept": "transformer-design-for-converters",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.md",
+    "language": "en",
+    "prerequisites": [
+      "core-loss-and-winding-loss"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Model a transformer by a turns ratio, a magnetising inductance and a leakage inductance",
+      "Find the flux density from the voltage, its duration and the turns, and choose the turns between core loss and copper loss",
+      "Say what sets the leakage inductance and why a converter cares about it"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/transformer_design.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "变换器中的变压器：模型与设计",
+    "slug": "transformer-design-for-converters-zh",
+    "domain": "power-electronics",
+    "track": "isolated-and-resonant",
+    "module": "pe.isolated",
+    "concept": "transformer-design-for-converters",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "core-loss-and-winding-loss-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "用匝比、励磁电感和漏感三个元件为变压器建模",
+      "由电压、电压持续的时间和匝数求出磁通密度，并在磁芯损耗和铜损之间选定匝数",
+      "说出漏感由什么决定，以及变换器为什么在意它"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/transformer_design.py"
+    ],
+    "estimated_time": 50,
     "tools": [
       {
         "id": "python",

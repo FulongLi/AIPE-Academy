@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 309.97" width="720" height="507.22" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A wider gap lowers the inductance and raises the current the core can take before it saturates</title>
+<desc id="figure-desc">Two curves against the length of the air gap from 0.05 to 1.1 mm. Above, the inductance: very large with a small gap, it falls steeply at first and then slowly. Below, the saturation current: a straight line that rises with the gap. A marked point on each curve shows the gap that is selected.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A wider gap lowers the inductance and raises the current the core can take before</text>
+<text x="6" y="23.83" class="t">it saturates</text>
+<text x="6" y="34.47" class="s secf">Inductance and saturation current against the air gap, with 30 turns on the assumed core; no fringing</text>
+<g transform="translate(0 41.07)">
+<line x1="40" y1="84.7" x2="420" y2="84.7" class="grid thin"/>
+<text x="36.33" y="87.27" class="s secf num" text-anchor="end">150</text>
+<line x1="40" y1="60.47" x2="420" y2="60.47" class="grid thin"/>
+<text x="36.33" y="63.04" class="s secf num" text-anchor="end">300</text>
+<line x1="40" y1="36.24" x2="420" y2="36.24" class="grid thin"/>
+<text x="36.33" y="38.81" class="s secf num" text-anchor="end">450 μH</text>
+<line x1="40" y1="108.93" x2="420" y2="108.93" class="zero thin"/>
+<polyline points="64.53,26.64 68.15,33.75 71.78,39.73 75.41,44.83 79.04,49.23 82.66,53.06 86.29,56.43 89.92,59.42 93.55,62.09 97.17,64.48 100.8,66.64 104.43,68.6 108.05,70.39 111.68,72.03 115.31,73.53 118.94,74.91 122.56,76.19 126.19,77.38 129.82,78.48 133.45,79.51 137.07,80.48 140.7,81.38 144.33,82.22 147.95,83.02 151.58,83.77 155.21,84.48 158.84,85.14 162.46,85.78 166.09,86.38 169.72,86.95 173.35,87.49 176.97,88.01 180.6,88.5 184.23,88.97 187.85,89.41 191.48,89.84 195.11,90.25 198.74,90.65 202.36,91.02 205.99,91.38 209.62,91.73 213.25,92.06 216.87,92.38 220.5,92.69 224.13,92.99 227.75,93.28 231.38,93.55 235.01,93.82 238.64,94.08 242.26,94.33 245.89,94.57 249.52,94.8 253.15,95.03 256.77,95.25 260.4,95.46 264.03,95.67 267.65,95.86 271.28,96.06 274.91,96.25 278.54,96.43 282.16,96.61 285.79,96.78 289.42,96.95 293.05,97.11 296.67,97.27 300.3,97.42 303.93,97.57 307.55,97.72 311.18,97.86 314.81,98 318.44,98.14 322.06,98.27 325.69,98.4 329.32,98.52 332.95,98.65 336.57,98.77 340.2,98.88 343.83,99 347.45,99.11 351.08,99.22 354.71,99.33 358.34,99.43 361.96,99.54 365.59,99.64 369.22,99.73 372.85,99.83 376.47,99.92 380.1,100.02 383.73,100.11 387.35,100.2 390.98,100.28 394.61,100.37 398.24,100.45 401.86,100.53 405.49,100.61 409.12,100.69 412.75,100.77 416.37,100.85 420,100.92" class="s1 thick"/>
+<line x1="40" y1="108.93" x2="420" y2="108.93" class="zero thin"/>
+<line x1="40" y1="180.05" x2="420" y2="180.05" class="grid thin"/>
+<text x="36.33" y="182.62" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="153.17" x2="420" y2="153.17" class="grid thin"/>
+<text x="36.33" y="155.74" class="s secf num" text-anchor="end">8</text>
+<line x1="40" y1="126.29" x2="420" y2="126.29" class="grid thin"/>
+<text x="36.33" y="128.86" class="s secf num" text-anchor="end">12 A</text>
+<line x1="40" y1="206.93" x2="420" y2="206.93" class="zero thin"/>
+<polyline points="57.27,201.32 420,135.81" class="s3 thick"/>
+<line x1="40" y1="206.93" x2="420" y2="206.93" class="zero thin"/>
+<text x="40" y="216.1" class="s secf num" text-anchor="middle">0</text>
+<text x="126.36" y="216.1" class="s secf num" text-anchor="middle">0.25</text>
+<text x="212.73" y="216.1" class="s secf num" text-anchor="middle">0.5</text>
+<text x="299.09" y="216.1" class="s secf num" text-anchor="middle">0.75</text>
+<text x="385.45" y="216.1" class="s secf num" text-anchor="middle">1 mm</text>
+<line x1="74.55" y1="24.93" x2="74.55" y2="206.93" class="sec dot"/>
+<circle cx="74.55" cy="43.68" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="74.55" cy="198.2" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="6" y="7.33" class="s" text-anchor="start">gap 0.10 mm: 404 μH, saturation at 1.30 A</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">energy stored at saturation 0.34 mJ</text>
+</g>
+<g transform="translate(0 281.73)">
+<line x1="6" y1="19.29" x2="19.44" y2="19.29" class="s1 thick"/>
+<text x="23.11" y="21.63" class="s">inductance</text>
+<line x1="78.18" y1="19.29" x2="91.62" y2="19.29" class="s3 thick"/>
+<text x="95.29" y="21.63" class="s">saturation current</text>
+<circle cx="186.51" cy="19.29" r="2.44" class="s2f" style="stroke:none"/>
+<text x="193.48" y="21.63" class="s">selected gap</text>
+</g>
+</svg>

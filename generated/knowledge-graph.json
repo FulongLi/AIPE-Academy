@@ -386,6 +386,8 @@
             "conduction-and-switching-loss-estimation": "draft",
             "conduction-and-switching-loss-estimation-zh": "draft",
             "converters": "outline",
+            "core-loss-and-winding-loss": "draft",
+            "core-loss-and-winding-loss-zh": "draft",
             "dead-time-miller-turn-on-and-protection": "draft",
             "dead-time-miller-turn-on-and-protection-zh": "draft",
             "electro-thermal-iteration": "draft",
@@ -394,6 +396,8 @@
             "gate-drive-requirements-zh": "draft",
             "high-side-driving-and-isolation": "draft",
             "high-side-driving-and-isolation-zh": "draft",
+            "inductor-design-step-by-step": "draft",
+            "inductor-design-step-by-step-zh": "draft",
             "inverter-device-and-dc-link-currents": "draft",
             "inverter-device-and-dc-link-currents-zh": "draft",
             "loss-breakdown-and-efficiency-curves": "draft",
@@ -426,6 +430,10 @@
             "high-side-driving-and-isolation-zh",
             "dead-time-miller-turn-on-and-protection",
             "dead-time-miller-turn-on-and-protection-zh",
+            "inductor-design-step-by-step",
+            "inductor-design-step-by-step-zh",
+            "core-loss-and-winding-loss",
+            "core-loss-and-winding-loss-zh",
             "switching-simulation-with-ngspice",
             "switching-simulation-with-ngspice-zh",
             "two-level-inverter-switching-states",
@@ -554,9 +562,13 @@
           "lesson_status": {
             "converter-specification-to-design-review": "draft",
             "converter-specification-to-design-review-zh": "draft",
-            "systems-applications": "outline"
+            "systems-applications": "outline",
+            "transformer-design-for-converters": "draft",
+            "transformer-design-for-converters-zh": "draft"
           },
           "lessons": [
+            "transformer-design-for-converters",
+            "transformer-design-for-converters-zh",
             "systems-applications",
             "converter-specification-to-design-review",
             "converter-specification-to-design-review-zh"
@@ -935,7 +947,7 @@
       }
     }
   ],
-  "lesson_count": 124,
+  "lesson_count": 130,
   "modules": [
     {
       "academic_references": [],
@@ -1816,7 +1828,9 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "converters"
+        "converters",
+        "transformer-design-for-converters",
+        "transformer-design-for-converters-zh"
       ],
       "parent": "pe.topologies",
       "related": [
@@ -1826,7 +1840,7 @@
         "pe.topologies",
         "pe.magnetics"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Transformer-based converters such as flyback, forward, bridge and dual-active-bridge stages.",
         "zh": "基于变压器的变换器，例如反激、正激、桥式与双有源桥。"
@@ -2130,6 +2144,10 @@
         "stage": "05-practical-design"
       },
       "lessons": [
+        "core-loss-and-winding-loss",
+        "core-loss-and-winding-loss-zh",
+        "inductor-design-step-by-step",
+        "inductor-design-step-by-step-zh",
         "practical-design"
       ],
       "related": [
@@ -2139,7 +2157,7 @@
         "f.magnetism",
         "f.ac"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Inductor and transformer design: saturation, core loss, copper loss and leakage.",
         "zh": "电感与变压器设计：饱和、磁芯损耗、铜损与漏感。"

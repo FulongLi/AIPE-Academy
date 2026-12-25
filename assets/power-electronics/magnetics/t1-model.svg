@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 151.77" width="720" height="248.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Three elements describe a transformer in a converter: an ideal transformer, a magnetising and a leakage inductance</title>
+<desc id="figure-desc">A circuit. From the upper primary terminal a small inductor, the leakage inductance, lies in series. Behind it a larger inductor, the magnetising inductance, lies across the line, in parallel with the primary of an ideal transformer. The secondary of the ideal transformer leads to the two secondary terminals.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Three elements describe a transformer in a converter: an ideal transformer, a</text>
+<text x="6" y="23.83" class="t">magnetising and a leakage inductance</text>
+<text x="6" y="34.47" class="s secf">Seen from the primary: turns ratio 2, magnetising inductance 308 μH, leakage inductance 0.75 μH</text>
+<g transform="translate(0 16.44)">
+<polyline points="47.49,50 83.63,50" class="ink"/>
+<polyline points="135.63,50 252.63,50 252.63,63" class="ink"/>
+<polyline points="187.63,50 187.63,63" class="ink"/>
+<polyline points="187.63,115 187.63,128" class="ink"/>
+<polyline points="47.49,128 252.63,128 252.63,115" class="ink"/>
+<polyline points="285.13,63 285.13,50 340.77,50" class="ink"/>
+<polyline points="285.13,115 285.13,128 340.77,128" class="ink"/>
+<path d="M 120.03 50 C 120.03 48.62 120.58 47.3 121.55 46.32 C 122.53 45.35 123.85 44.8 125.23 44.8 C 126.61 44.8 127.93 45.35 128.91 46.32 C 129.88 47.3 130.43 48.62 130.43 50" class="ink"/>
+<path d="M 109.63 50 C 109.63 47.13 111.96 44.8 114.83 44.8 C 117.7 44.8 120.03 47.13 120.03 50" class="ink"/>
+<path d="M 99.23 50 C 99.23 47.13 101.56 44.8 104.43 44.8 C 107.3 44.8 109.63 47.13 109.63 50" class="ink"/>
+<path d="M 88.83 50 C 88.83 47.13 91.16 44.8 94.03 44.8 C 95.41 44.8 96.73 45.35 97.71 46.32 C 98.68 47.3 99.23 48.62 99.23 50" class="ink"/>
+<path d="M 135.63 50 L 130.43 50" class="ink"/>
+<path d="M 83.63 50 L 88.83 50" class="ink"/>
+<path d="M 187.63 99.4 C 189.01 99.4 190.33 99.95 191.31 100.92 C 192.28 101.9 192.83 103.22 192.83 104.6 C 192.83 105.98 192.28 107.3 191.31 108.28 C 190.33 109.25 189.01 109.8 187.63 109.8" class="ink"/>
+<path d="M 187.63 89 C 190.5 89 192.83 91.33 192.83 94.2 C 192.83 97.07 190.5 99.4 187.63 99.4" class="ink"/>
+<path d="M 187.63 78.6 C 190.5 78.6 192.83 80.93 192.83 83.8 C 192.83 86.67 190.5 89 187.63 89" class="ink"/>
+<path d="M 187.63 68.2 C 190.5 68.2 192.83 70.53 192.83 73.4 C 192.83 74.78 192.28 76.1 191.31 77.08 C 190.33 78.05 189.01 78.6 187.63 78.6" class="ink"/>
+<path d="M 187.63 115 L 187.63 109.8" class="ink"/>
+<path d="M 187.63 63 L 187.63 68.2" class="ink"/>
+<path d="M 280.81 66.9 C 280.81 68.1 279.84 69.07 278.63 69.07 C 277.42 69.07 276.45 68.1 276.45 66.9 C 276.45 65.7 277.42 64.73 278.63 64.73 C 279.84 64.73 280.81 65.7 280.81 66.9 Z" class="ink inkf"/>
+<path d="M 261.31 66.9 C 261.31 68.1 260.34 69.07 259.13 69.07 C 257.92 69.07 256.95 68.1 256.95 66.9 C 256.95 65.7 257.92 64.73 259.13 64.73 C 260.34 64.73 261.31 65.7 261.31 66.9 Z" class="ink inkf"/>
+<path d="M 252.63 99.4 C 254.01 99.4 255.33 99.95 256.31 100.92 C 257.28 101.9 257.83 103.22 257.83 104.6 C 257.83 105.98 257.28 107.3 256.31 108.28 C 255.33 109.25 254.01 109.8 252.63 109.8" class="ink"/>
+<path d="M 252.63 89 C 255.5 89 257.83 91.33 257.83 94.2 C 257.83 97.07 255.5 99.4 252.63 99.4" class="ink"/>
+<path d="M 252.63 78.6 C 255.5 78.6 257.83 80.93 257.83 83.8 C 257.83 86.67 255.5 89 252.63 89" class="ink"/>
+<path d="M 252.63 68.2 C 255.5 68.2 257.83 70.53 257.83 73.4 C 257.83 74.78 257.28 76.1 256.31 77.08 C 255.33 78.05 254.01 78.6 252.63 78.6" class="ink"/>
+<path d="M 252.63 115 L 252.63 109.8" class="ink"/>
+<path d="M 252.63 63 L 252.63 68.2" class="ink"/>
+<path d="M 285.13 78.6 C 283.75 78.6 282.43 78.05 281.45 77.08 C 280.48 76.1 279.93 74.78 279.93 73.4 C 279.93 72.02 280.48 70.7 281.45 69.72 C 282.43 68.75 283.75 68.2 285.13 68.2" class="ink"/>
+<path d="M 285.13 89 C 282.26 89 279.93 86.67 279.93 83.8 C 279.93 80.93 282.26 78.6 285.13 78.6" class="ink"/>
+<path d="M 285.13 99.4 C 282.26 99.4 279.93 97.07 279.93 94.2 C 279.93 91.33 282.26 89 285.13 89" class="ink"/>
+<path d="M 285.13 109.8 C 282.26 109.8 279.93 107.47 279.93 104.6 C 279.93 103.22 280.48 101.9 281.45 100.92 C 282.43 99.95 283.75 99.4 285.13 99.4" class="ink"/>
+<path d="M 285.13 63 L 285.13 68.2" class="ink"/>
+<path d="M 285.13 115 L 285.13 109.8" class="ink"/>
+<circle cx="187.63" cy="50" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="187.63" cy="128" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="44.63" cy="50" r="2.86" class="ink white"/>
+<circle cx="44.63" cy="128" r="2.86" class="ink white"/>
+<circle cx="343.63" cy="50" r="2.86" class="ink white"/>
+<circle cx="343.63" cy="128" r="2.86" class="ink white"/>
+<text x="109.63" y="35.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">σ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="179.83" y="91.98" class="" text-anchor="end"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="268.88" y="53.21" class="" text-anchor="middle">n : 1</text>
+<text x="56.33" y="39.98" class="" text-anchor="start">primary</text>
+<text x="355.33" y="52.98" class="" text-anchor="start">secondary</text>
+</g>
+<g transform="translate(0 148.11)">
+
+</g>
+</svg>

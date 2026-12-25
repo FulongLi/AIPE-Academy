@@ -202,7 +202,9 @@
           "id": "pe.magnetics",
           "lessons": [
             "inductor-design-step-by-step",
-            "core-loss-and-winding-loss"
+            "inductor-design-step-by-step-zh",
+            "core-loss-and-winding-loss",
+            "core-loss-and-winding-loss-zh"
           ]
         },
         {
@@ -307,6 +309,7 @@
           "id": "pe.isolated",
           "lessons": [
             "transformer-design-for-converters",
+            "transformer-design-for-converters-zh",
             "flyback-converter-fundamentals",
             "flyback-converter-from-zero-to-everything",
             "forward-converter-from-zero-to-everything",
@@ -664,40 +667,6 @@
       "estimated_time": 15,
       "source_path": "_posts/2026-09-11-cuk-sepic-zeta-converters.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "inductor-design-step-by-step",
-      "kind": "planned",
-      "title": "Inductor design step by step",
-      "module": "pe.magnetics",
-      "language": "en",
-      "learning_objective": "Turn inductance, peak current and ripple into core, air gap, turns and wire, and check saturation and temperature rise.",
-      "prerequisites": [
-        "magnetic-circuits-and-inductance",
-        "buck-converter-fundamentals"
-      ]
-    },
-    {
-      "slug": "core-loss-and-winding-loss",
-      "kind": "planned",
-      "title": "Core loss and winding loss",
-      "module": "pe.magnetics",
-      "language": "en",
-      "learning_objective": "Estimate core loss with a Steinmetz model and winding loss with skin and proximity effect.",
-      "prerequisites": [
-        "inductor-design-step-by-step"
-      ]
-    },
-    {
-      "slug": "transformer-design-for-converters",
-      "kind": "planned",
-      "title": "The transformer in a converter: model and design",
-      "module": "pe.isolated",
-      "language": "en",
-      "learning_objective": "Model a transformer by its turns ratio, magnetising and leakage inductance, and design a high-frequency transformer from volt-seconds, window area and leakage requirements.",
-      "prerequisites": [
-        "core-loss-and-winding-loss"
-      ]
     },
     {
       "slug": "diode-rectifiers-single-and-three-phase",

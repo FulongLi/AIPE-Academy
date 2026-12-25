@@ -60,7 +60,7 @@ The table holds the areas above against the [curriculum map](../generated/curric
 | Input filter design | `pe.control` | `input-filter-design-and-loop-interaction` (written) |
 | Current-programmed control | `pe.control` | `current-mode-control` (written) |
 | Digital control | `pe.control` | `digital-control-sampling-and-delay` (written), `dq-frame-and-current-loop` (written) |
-| Magnetics and magnetic component design | `f.magnetism`, `pe.magnetics`, `pe.isolated` | `magnetic-circuits-and-inductance` (written), `inductor-design-step-by-step` (planned), `core-loss-and-winding-loss` (planned), `transformer-design-for-converters` (planned) |
+| Magnetics and magnetic component design | `f.magnetism`, `pe.magnetics`, `pe.isolated` | `magnetic-circuits-and-inductance` (written), `inductor-design-step-by-step` (written), `core-loss-and-winding-loss` (written), `transformer-design-for-converters` (written) |
 | Rectifiers and harmonics | `f.ac`, `pe.rectifiers` | `periodic-waveforms-average-rms-and-harmonics` (written), `diode-rectifiers-single-and-three-phase` (planned), `power-factor-correction-boost-rectifier` (planned) |
 | Resonant conversion and soft switching | `pe.resonant` | `soft-switching-zvs-and-zcs` (planned), `llc-resonant-converter` (article) |
 
