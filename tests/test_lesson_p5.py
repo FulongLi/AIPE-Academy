@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import course_lesson_checks as course  # noqa: E402
+import lesson_checks as course  # noqa: E402
 
 import device_core as dev  # noqa: E402
 import gate_drive_dead_time as dead_time_lab  # noqa: E402

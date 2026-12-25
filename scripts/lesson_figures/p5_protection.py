@@ -10,7 +10,7 @@ import math
 from functools import lru_cache
 
 import practice_protection as pp
-from course_figure_kit import DEGREE, MU, OMEGA, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
+from figure_tools import DEGREE, MU, OMEGA, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p5-"
