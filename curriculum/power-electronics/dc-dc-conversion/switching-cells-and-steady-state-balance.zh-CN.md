@@ -141,7 +141,7 @@ python labs/power-electronics/switching_cell.py --inductance 47e-6 --no-simulati
 
 ## AIPE 中的应用
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) 所建模的逆变器，三个桥臂就是三个这样的开关单元；第 6 步的 334.7 V 就是[正弦脉宽调制（SPWM）](../ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md)一课中的桥侧电压。目前没有哪个 AIPE 工具计算单独的 Buck 或 Boost 级，所以本课的实验脚本不依赖其他工具，并用本仓库的开关仿真加以核对。
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) 所建模的逆变器，三个桥臂就是三个这样的开关单元；第 6 步的 334.7 V 就是[正弦脉宽调制（SPWM）](../ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md)一课中的桥侧电压。这个软件包还能为连续导通的单个 Buck 级和 Boost 级选型（`aipe_electrical.analysis.dcdc`），[Boost 变换器](boost-converter-fundamentals.zh-CN.md)一课的实验就拿它来对比。本课的实验脚本不使用任何 AIPE 工具，并用本仓库的开关仿真加以核对。
 
 ## 参考资料
 
@@ -153,4 +153,4 @@ python labs/power-electronics/switching_cell.py --inductance 47e-6 --no-simulati
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[相量、阻抗与交流功率](../../foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md)。下一篇已写成的课：[理想开关与逼近它的实际器件](../devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md)。
+上一课：[相量、阻抗与交流功率](../../foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md)。下一课：[稳态等效电路：计入损耗的变比](steady-state-equivalent-circuit-and-efficiency.zh-CN.md)。

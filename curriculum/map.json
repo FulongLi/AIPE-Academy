@@ -113,7 +113,8 @@
           "lessons": [
             "switching-cells-and-steady-state-balance",
             "switching-cells-and-steady-state-balance-zh",
-            "steady-state-equivalent-circuit-and-efficiency"
+            "steady-state-equivalent-circuit-and-efficiency",
+            "steady-state-equivalent-circuit-and-efficiency-zh"
           ]
         },
         {
@@ -134,7 +135,8 @@
         {
           "id": "pe.passives",
           "lessons": [
-            "capacitors-in-power-converters"
+            "capacitors-in-power-converters",
+            "capacitors-in-power-converters-zh"
           ]
         },
         {
@@ -151,6 +153,7 @@
           "id": "pe.boost",
           "lessons": [
             "boost-converter-fundamentals",
+            "boost-converter-fundamentals-zh",
             "boost-converter-from-zero-to-everything",
             "buck-boost-converter-from-zero-to-everything",
             "cuk-sepic-zeta-converters"
@@ -654,17 +657,6 @@
       "learning_objective": "Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it.",
       "prerequisites": [
         "conduction-and-switching-behaviour"
-      ]
-    },
-    {
-      "slug": "capacitors-in-power-converters",
-      "kind": "planned",
-      "title": "Capacitors in power converters",
-      "module": "pe.passives",
-      "language": "en",
-      "learning_objective": "Select a capacitor from ripple current, ESR, voltage derating and lifetime, as an output filter and as a DC link.",
-      "prerequisites": [
-        "components"
       ]
     },
     {
@@ -1675,17 +1667,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "boost-converter-fundamentals",
-      "kind": "planned",
-      "title": "Boost converter fundamentals",
-      "module": "pe.boost",
-      "language": "en",
-      "learning_objective": "Derive the conversion ratio, the ripples and the device stresses of the boost converter and say why its output current is pulsed.",
-      "prerequisites": [
-        "buck-converter-fundamentals"
-      ]
-    },
-    {
       "slug": "power-diodes-and-reverse-recovery",
       "kind": "planned",
       "title": "Power diodes and reverse recovery",
@@ -1782,17 +1763,6 @@
       "learning_objective": "Write a circuit as a state-space model and read its eigenvalues as time constants.",
       "prerequisites": [
         "rlc-circuits-and-resonance"
-      ]
-    },
-    {
-      "slug": "steady-state-equivalent-circuit-and-efficiency",
-      "kind": "planned",
-      "title": "The steady-state equivalent circuit: conversion ratio with losses",
-      "module": "pe.topologies",
-      "language": "en",
-      "learning_objective": "Replace a converter in steady state by a DC equivalent circuit with an ideal conversion ratio and its loss elements, and read conversion ratio and efficiency off it.",
-      "prerequisites": [
-        "switching-cells-and-steady-state-balance"
       ]
     },
     {

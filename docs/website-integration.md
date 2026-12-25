@@ -115,6 +115,14 @@ Ten lesson pages are new (five English, five `-zh`), all `draft`, the Chinese ed
 
 The five lessons were `planned` entries of the map and are now lessons, so the map holds 48 planned entries. `next` changed on `dc-circuit-fundamentals`, and `prerequisites` on `the-ideal-switch-and-real-devices` and its `-zh` twin. Stage 01 and stage 02 of the seven-stage path list the new lessons.
 
+## What changes for the website with the boost converter, the equivalent circuit and capacitors
+
+Six lesson pages are new (three English, three `-zh`), all `draft`, the Chinese editions `machine-translation`, all under `/academy/power-electronics/`: `steady-state-equivalent-circuit-and-efficiency` (module `pe.topologies`), `capacitors-in-power-converters` (`pe.passives`) and `boost-converter-fundamentals` (`pe.boost`). Their figures arrive as `assets/academy/power-electronics/dc-dc-steady-state/*.svg`, with narrow twins.
+
+- **Four more interactive figures**, all of kind `range`, to the contract below: `e1-ceiling` (duty cycle, nine steps), `k1-ripple` (series resistance of a capacitor, six steps, unevenly spaced), `k1-lifetime` (ambient temperature, seven steps) and `b1-duty` (duty cycle, seven steps). `k1-ripple` and `k1-lifetime` belong to one lesson. Nothing in the contract changed.
+- **Two placeholder figures.** `b1-circuit` and `e1-circuit` are circuit diagrams that wait for the repository's drawing kit. Until then each is a panel that names what will be drawn, and says so in its `<desc>`; the file names will not change when the diagrams are drawn.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 45 planned entries. `next` changed on `switching-cells-and-steady-state-balance`, `conduction-and-switching-behaviour` (and their `-zh` twins) and `buck-converter-fundamentals`. The text of the switching-cell lesson changed in its last section (what AIPE Electrical Design computes) and in its navigation line, so its `sha256` changed. Stage 02 and stage 03 of the seven-stage path list the new lessons.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

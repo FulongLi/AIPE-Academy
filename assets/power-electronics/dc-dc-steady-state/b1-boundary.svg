@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 237.54" width="720" height="388.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">At light load the inductor current reaches zero, and the output voltage rises above what the duty cycle alone gives</title>
+<desc id="figure-desc">Three curves of the inductor current over two periods, all with the same rise while the switch is on. With the load of 19.2 ohms the triangle rides at 2.5 A. With 240 ohms it just touches zero at the end of each period. With 500 ohms it reaches zero early and stays there until the switch turns on again, and the output voltage is 31.2 V instead of 24 V.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">At light load the inductor current reaches zero, and the output voltage rises above</text>
+<text x="6" y="23.83" class="t">what the duty cycle alone gives</text>
+<text x="6" y="34.47" class="s secf">Inductor current over two periods at a duty cycle of 50 % for three loads</text>
+<g transform="translate(0 40.09)">
+<line x1="40" y1="108" x2="420" y2="108" class="grid thin"/>
+<text x="36.33" y="110.57" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="58" x2="420" y2="58" class="grid thin"/>
+<text x="36.33" y="60.57" class="s secf num" text-anchor="end">2</text>
+<line x1="40" y1="8" x2="420" y2="8" class="grid thin"/>
+<text x="36.33" y="10.57" class="s secf num" text-anchor="end">3 A</text>
+<line x1="40" y1="158" x2="420" y2="158" class="zero thin"/>
+<polyline points="40,43 135,23 135,23 230,43 230,43 325,23 325,23 420,43 420,43" class="s1 thick"/>
+<polyline points="40,158 135,138 135,138 230,158 230,158 325,138 325,138 420,158 420,158" class="s2 thick"/>
+<polyline points="40,158 135,138 135,138 194.32,158 194.32,158 230,158 230,158 325,138 325,138 384.32,158 384.32,158 420,158 420,158" class="s3 thick"/>
+<line x1="40" y1="158" x2="420" y2="158" class="zero thin"/>
+<text x="40" y="167.17" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="167.17" class="s secf num" text-anchor="middle">5</text>
+<text x="230" y="167.17" class="s secf num" text-anchor="middle">10</text>
+<text x="325" y="167.17" class="s secf num" text-anchor="middle">15</text>
+<text x="420" y="167.17" class="s secf num" text-anchor="middle">20 μs</text>
+</g>
+<g transform="translate(0 213.71)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">19.2 Ω: 24.0 V, continuous</text>
+<line x1="143.88" y1="14.89" x2="157.33" y2="14.89" class="s2 thick"/>
+<text x="161" y="17.23" class="s">240 Ω: 24.0 V, the boundary</text>
+<line x1="285.88" y1="14.89" x2="299.32" y2="14.89" class="s3 thick"/>
+<text x="302.99" y="17.23" class="s">500 Ω: 31.2 V, discontinuous</text>
+</g>
+</svg>

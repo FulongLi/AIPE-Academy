@@ -35,10 +35,10 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Track | Module | AIPE status | AIPE lessons | MIT courses covering it | Prerequisite modules |
 | --- | --- | --- | --- | --- | --- |
 | Devices and Components | `pe.devices` Power semiconductor devices | draft | `components` (outline); `conduction-and-switching-behaviour` (draft); `conduction-and-switching-behaviour-zh` (draft); `reading-a-power-device-datasheet` (draft); `reading-a-power-device-datasheet-zh` (draft); `the-ideal-switch-and-real-devices` (draft); `the-ideal-switch-and-real-devices-zh` (draft) | MIT 6.012 (partial); MIT 6.334 (partial); MIT 6.002 (introductory); MIT 6.622 (introductory) | `f.electronics`, `pe.topologies` |
-| Devices and Components | `pe.passives` Passive and magnetic components | outline | `components` (outline) | MIT 6.622 (partial); MIT 6.334 (introductory) | `f.dynamics`, `f.ac` |
-| DC/DC Conversion | `pe.topologies` Converter fundamentals and topologies | available | `buck-converter-fundamentals` (available); `converters` (outline); `switching-cells-and-steady-state-balance` (draft); `switching-cells-and-steady-state-balance-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `f.dynamics`, `f.ac` |
+| Devices and Components | `pe.passives` Passive and magnetic components | draft | `capacitors-in-power-converters` (draft); `capacitors-in-power-converters-zh` (draft); `components` (outline) | MIT 6.622 (partial); MIT 6.334 (introductory) | `f.dynamics`, `f.ac` |
+| DC/DC Conversion | `pe.topologies` Converter fundamentals and topologies | available | `buck-converter-fundamentals` (available); `converters` (outline); `steady-state-equivalent-circuit-and-efficiency` (draft); `steady-state-equivalent-circuit-and-efficiency-zh` (draft); `switching-cells-and-steady-state-balance` (draft); `switching-cells-and-steady-state-balance-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `f.dynamics`, `f.ac` |
 | DC/DC Conversion | `pe.buck` Buck converter | available | `buck-converter` (draft); `buck-converter-fundamentals` (available); `buck-open-lab` (available); `converters` (outline) | MIT 6.622 (core); MIT 6.334 (partial); MIT 6.061 (introductory) | `pe.topologies` |
-| DC/DC Conversion | `pe.boost` Boost and buck-boost converters | outline | `converters` (outline) | MIT 6.622 (core); MIT 6.334 (partial); MIT 6.061 (introductory) | `pe.buck` |
+| DC/DC Conversion | `pe.boost` Boost and buck-boost converters | draft | `boost-converter-fundamentals` (draft); `boost-converter-fundamentals-zh` (draft); `converters` (outline) | MIT 6.622 (core); MIT 6.334 (partial); MIT 6.061 (introductory) | `pe.buck` |
 | AC/DC Rectifiers and DC/AC Inverters | `pe.rectifiers` AC/DC rectifiers | outline | `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.topologies`, `f.ac` |
 | AC/DC Rectifiers and DC/AC Inverters | `pe.inverters` DC/AC inverters | draft | `converters` (outline); `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `inverter-device-and-dc-link-currents` (draft); `inverter-device-and-dc-link-currents-zh` (draft); `sine-triangle-pwm` (draft); `sine-triangle-pwm-zh` (draft); `third-harmonic-injection-and-svm` (draft); `third-harmonic-injection-and-svm-zh` (draft); `two-level-inverter-switching-states` (draft); `two-level-inverter-switching-states-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.topologies`, `f.ac`, `ps.three-phase` |
 | Isolated and Resonant Converters | `pe.isolated` Isolated converters | outline | `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core) | `pe.topologies`, `pe.magnetics` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 12 |
-| outline | 9 |
+| draft | 14 |
+| outline | 7 |
 | planned | 42 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

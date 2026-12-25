@@ -141,7 +141,7 @@ The script needs only Python and uses no AIPE tool. It compares its balances wit
 
 ## Where AIPE uses this
 
-The three legs of the inverter that [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) models are three such cells, and the 334.7 V of step 6 is the bridge voltage of [Sine-triangle PWM](../ac-dc-and-dc-ac/sine-triangle-pwm.md). No AIPE tool computes a single buck or boost stage today, so the lab of this lesson stands on its own and is checked against the repository's switched simulation.
+The three legs of the inverter that [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) models are three such cells, and the 334.7 V of step 6 is the bridge voltage of [Sine-triangle PWM](../ac-dc-and-dc-ac/sine-triangle-pwm.md). The same package sizes single buck and boost stages in continuous conduction (`aipe_electrical.analysis.dcdc`), which the lab of [the boost converter](boost-converter-fundamentals.md) compares itself with. The lab of this lesson uses no AIPE tool and is checked against the repository's switched simulation.
 
 ## Sources
 
@@ -153,4 +153,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Phasors, impedance and AC power](../../foundations/circuits/phasors-impedance-and-ac-power.md). Next written lesson: [The ideal switch and the devices that approximate it](../devices-and-components/the-ideal-switch-and-real-devices.md).
+Previous: [Phasors, impedance and AC power](../../foundations/circuits/phasors-impedance-and-ac-power.md). Next: [The steady-state equivalent circuit: conversion ratio with losses](steady-state-equivalent-circuit-and-efficiency.md).
