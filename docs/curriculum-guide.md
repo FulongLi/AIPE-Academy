@@ -180,9 +180,15 @@ sch.wire((10, 5), l.pin("a"))                    # the dot at (10, 5) is drawn b
 sch.draw()
 ```
 
-- Symbols: `mosfet`, `igbt`, `diode`, `inductor`, `capacitor`, `resistor`,
-  `transformer`, `source_dc`, `source_ac`, `source_current`, `source` (the plain
-  circle), `ground`, `ground_signal`, `switch_open`, `switch_closed`. A
+- Symbols: `mosfet`, `igbt`, `npn`, `thyristor`, `diode`, `schottky`, `zener`,
+  `inductor`, `capacitor`, `resistor`, `fuse`, `transformer`,
+  `transformer_ideal` (two coupled windings without a core: the ideal
+  transformer of an averaged model, a coupled inductor; give the ratio as its
+  label), `opamp` and `opamp_plus_above` (terminals `n`, `p`, `out`),
+  `source_dc`, `source_ac`, `source_current`, `source_controlled_v`,
+  `source_controlled_i` (the diamonds of dependent sources), `source` (the plain
+  circle), `ground`, `ground_signal`, `ground_chassis`, `ground_earth`,
+  `switch_open`, `switch_closed`. A
   two-terminal symbol is four grid steps long; `orient` (`up`, `right`, `down`,
   `left`) says where its first terminal points, `mirror=True` puts a gate on the
   other side. `sch.terminal` is the open circle of a port that leaves the
@@ -199,6 +205,14 @@ sch.draw()
   another label. Give `label` (and `value` for a second line) and, if needed,
   the preferred `side`; when the build says there is no free place, give the
   drawing more room, do not shrink the text.
+- What has no symbol of its own is composed: a series resistance of a
+  capacitor is a `resistor` in series; a parasitic element is its part and
+  its wires with `cls="sec dash"`; a common-mode choke is a `transformer`
+  laid flat with one winding in each line; a contactor contact is
+  `switch_open`; a three-phase source is three `source_ac`; a bridge is built
+  from `sch.leg(x, top, upper, lower, gap)`, which returns the two parts and
+  the midpoint, with `sch.pitch` over the legs; a measuring network or a
+  two-port is `sch.box`.
 - Colour carries meaning only: `cls="s1 thick"` for the conducting path,
   a phase colour for a phase, `accent=True` for the one part the figure is
   about. Everything else stays ink.
@@ -227,10 +241,15 @@ bd.draw()
 - The forward path is one line, left to right, in the order the elements are
   named; the feedback returns below it into a summing junction (`level=2` for
   an outer loop, `take=` for a signal taken before the output); `bd.inject`
-  brings a feed-forward term or a disturbance in from above.
+  brings a feed-forward term, a disturbance or a test signal in from above.
+  A short return round one or two blocks, such as an anti-windup path, is
+  `bd.feedback(to=..., take=..., level=0)`: it runs above the line and enters
+  from above. `bd.group(first, last, label)` puts a dashed outline with a name
+  round neighbouring elements ("digital controller"); `ring=True` draws a ring
+  of blocks that nothing enters or leaves.
 - Blocks have one height, and one width where the line has room. A block holds
   a title and at most one line under it, or a glyph (`saturation`, `pwm`,
-  `sampler`, `hold`, `delay`) and one line. Keep titles short: a transfer
+  `sampler`, `hold`, `delay`, `comparator`) and one line. Keep titles short: a transfer
   function or two words.
 - In the narrow edition a path too long for a phone is drawn top to bottom by
   the kit; nothing has to be done for it, but look at both editions.
