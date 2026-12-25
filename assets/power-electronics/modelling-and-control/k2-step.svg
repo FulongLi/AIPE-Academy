@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230.21" width="720" height="376.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Both loops dip alike at a load step; the current-mode loop recovers sooner</title>
+<desc id="figure-desc">Two curves that leave 12 V at the load step. With current-mode control and a type 2 the output dips by 62.7 mV and is back within 5 mV after 0.21 ms. With voltage-mode control and a type 3 it dips by 61.3 mV and needs 0.42 ms.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Both loops dip alike at a load step; the current-mode loop recovers sooner</text>
+<text x="6" y="22.55" class="s secf">Output voltage in V, mean over each switching period, for a load step from 2.5 A to 3.0 A at time zero</text>
+<text x="6" y="33.18" class="s secf">(simulation)</text>
+<g transform="translate(0 34.63)">
+<line x1="46" y1="162" x2="418" y2="162" class="grid thin"/>
+<text x="42.33" y="164.57" class="s secf num" text-anchor="end">11.92 V</text>
+<line x1="46" y1="132" x2="418" y2="132" class="grid thin"/>
+<text x="42.33" y="134.57" class="s secf num" text-anchor="end">11.94 V</text>
+<line x1="46" y1="102" x2="418" y2="102" class="grid thin"/>
+<text x="42.33" y="104.57" class="s secf num" text-anchor="end">11.96 V</text>
+<line x1="46" y1="72" x2="418" y2="72" class="grid thin"/>
+<text x="42.33" y="74.57" class="s secf num" text-anchor="end">11.98 V</text>
+<line x1="46" y1="42" x2="418" y2="42" class="grid thin"/>
+<text x="42.33" y="44.57" class="s secf num" text-anchor="end">12.00 V</text>
+<line x1="79.82" y1="12" x2="79.82" y2="162" class="grid thin"/>
+<line x1="164.36" y1="12" x2="164.36" y2="162" class="grid thin"/>
+<line x1="248.91" y1="12" x2="248.91" y2="162" class="grid thin"/>
+<line x1="333.45" y1="12" x2="333.45" y2="162" class="grid thin"/>
+<line x1="418" y1="12" x2="418" y2="162" class="grid thin"/>
+<text x="79.82" y="171.17" class="s secf num" text-anchor="middle">0</text>
+<text x="164.36" y="171.17" class="s secf num" text-anchor="middle">0.25</text>
+<text x="248.91" y="171.17" class="s secf num" text-anchor="middle">0.5</text>
+<text x="333.45" y="171.17" class="s secf num" text-anchor="middle">0.75</text>
+<text x="418" y="171.17" class="s secf num" text-anchor="middle">1 ms</text>
+<polyline points="47.69,42.03 51.07,42.03 54.45,42.03 57.84,42.03 61.22,42.03 64.6,42.03 67.98,42.02 71.36,42.02 74.75,42.02 78.13,42.02 81.51,104.74 84.89,130.23 88.27,133.88 91.65,126.54 95.04,114.43 98.42,100.95 101.8,87.76 105.18,75.69 108.56,65.03 111.95,55.94 115.33,48.34 118.71,42.12 122.09,37.2 125.47,33.43 128.85,30.51 132.24,28.27 135.62,26.57 139,25.34 142.38,24.47 145.76,23.91 149.15,23.6 152.53,23.5 155.91,23.56 159.29,23.76 162.67,24.07 166.05,24.49 169.44,25.01 172.82,25.62 176.2,26.33 179.58,27.11 182.96,27.96 186.35,28.79 189.73,29.59 193.11,30.34 196.49,31.04 199.87,31.7 203.25,32.32 206.64,32.89 210.02,33.43 213.4,33.93 216.78,34.4 220.16,34.84 223.55,35.25 226.93,35.64 230.31,36 233.69,36.35 237.07,36.67 240.45,36.97 243.84,37.25 247.22,37.52 250.6,37.77 253.98,38.01 257.36,38.23 260.75,38.44 264.13,38.64 267.51,38.83 270.89,39 274.27,39.17 277.65,39.33 281.04,39.48 284.42,39.61 287.8,39.75 291.18,39.87 294.56,39.99 297.95,40.1 301.33,40.2 304.71,40.3 308.09,40.4 311.47,40.49 314.85,40.57 318.24,40.65 321.62,40.72 325,40.79 328.38,40.86 331.76,40.92 335.15,40.98 338.53,41.04 341.91,41.09 345.29,41.14 348.67,41.19 352.05,41.23 355.44,41.27 358.82,41.31 362.2,41.35 365.58,41.39 368.96,41.42 372.35,41.45 375.73,41.48 379.11,41.51 382.49,41.54 385.87,41.56 389.25,41.59 392.64,41.61 396.02,41.63 399.4,41.65 402.78,41.67 406.16,41.69 409.55,41.71 412.93,41.72 416.31,41.74" class="s2 thick"/>
+<polyline points="47.69,42 51.07,42 54.45,42 57.84,42 61.22,42 64.6,42 67.98,42 71.36,42 74.75,42 78.13,42 81.51,103.96 84.89,128.87 88.27,136.1 91.65,133.7 95.04,126.72 98.42,117.83 101.8,108.8 105.18,99.85 108.56,91.68 111.95,84.61 115.33,78.35 118.71,73 122.09,68.36 125.47,64.42 128.85,61.04 132.24,58.17 135.62,55.72 139,53.64 142.38,51.88 145.76,50.38 149.15,49.11 152.53,48.03 155.91,47.11 159.29,46.34 162.67,45.68 166.05,45.12 169.44,44.65 172.82,44.24 176.2,43.9 179.58,43.61 182.96,43.37 186.35,43.16 189.73,42.98 193.11,42.84 196.49,42.71 199.87,42.6 203.25,42.51 206.64,42.43 210.02,42.37 213.4,42.31 216.78,42.26 220.16,42.22 223.55,42.19 226.93,42.16 230.31,42.14 233.69,42.12 237.07,42.1 240.45,42.08 243.84,42.07 247.22,42.06 250.6,42.05 253.98,42.04 257.36,42.04 260.75,42.03 264.13,42.03 267.51,42.02 270.89,42.02 274.27,42.02 277.65,42.01 281.04,42.01 284.42,42.01 287.8,42.01 291.18,42.01 294.56,42.01 297.95,42.01 301.33,42 304.71,42 308.09,42 311.47,42 314.85,42 318.24,42 321.62,42 325,42 328.38,42 331.76,42 335.15,42 338.53,42 341.91,42 345.29,42 348.67,42 352.05,42 355.44,42 358.82,42 362.2,42 365.58,42 368.96,42 372.35,42 375.73,42 379.11,42 382.49,42 385.87,42 389.25,42 392.64,42 396.02,42 399.4,42 402.78,42 406.16,42 409.55,42 412.93,42 416.31,42" class="s1 thick"/>
+</g>
+<g transform="translate(0 212.24)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s1 thick"/>
+<text x="23.11" y="11.37" class="s">current-mode control, type 2</text>
+<line x1="152.1" y1="9.02" x2="165.54" y2="9.02" class="s2 thick"/>
+<text x="169.21" y="11.37" class="s">voltage-mode control, type 3</text>
+</g>
+</svg>
