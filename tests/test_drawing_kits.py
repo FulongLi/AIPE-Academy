@@ -1,0 +1,260 @@
+"""The drawing kits: symbols with a recorded origin, rules that refuse a bad drawing, output that is a static figure."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import figure_style as lib  # noqa: E402
+import interactive_figures as interactive  # noqa: E402
+from block_kit import MINUS, BlockDiagram  # noqa: E402
+from figure_style import Figure  # noqa: E402
+from schematic_kit import KINDS, Schematic  # noqa: E402
+
+
+def figure(fixed: bool = False) -> Figure:
+    return Figure(200, "A title that states the finding", "What is drawn", "A description for a reader who cannot see it.", fixed=fixed)
+
+
+def buck(sch: Schematic) -> None:
+    source = sch.part("source_dc", (2, 5), label="V")
+    switch = sch.part("mosfet", (10, 2), label="Q")
+    diode = sch.part("diode", (10, 8), label="D")
+    coil = sch.part("inductor", (16, 5), "left", label="L")
+    cap = sch.part("capacitor", (22, 7.5), label="C")
+    load = sch.part("resistor", (27, 7.5), label="R")
+    sch.wire(source.pin("p"), (2, 0), switch.pin("d"))
+    sch.wire(switch.pin("s"), diode.pin("k"))
+    sch.wire((10, 5), coil.pin("a"))
+    sch.wire(coil.pin("b"), (27, 5), load.pin("a"))
+    sch.wire((22, 5), cap.pin("a"))
+    sch.wire(source.pin("n"), (2, 10), (27, 10), load.pin("b"))
+    sch.wire(cap.pin("b"), (22, 10))
+
+
+class Symbols(unittest.TestCase):
+    def test_the_origin_of_the_symbols_is_recorded(self):
+        data = json.loads((ROOT / "scripts/schematic_symbols.json").read_text(encoding="utf-8"))
+        source = data["source"]
+        self.assertEqual(source["licence"], "CC0 1.0 Universal")
+        self.assertRegex(source["sha256"], r"^[0-9a-f]{64}$")
+        notice = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        for needed in (source["sha256"], "upb-lea/Inkscape_electric_Symbols", "CC0 1.0", "7e0539d68bff134b6f731efede46652e0966c9c9", "MIT License"):
+            self.assertIn(needed, notice)
+        self.assertEqual(set(data["symbols"]), {"mosfet", "igbt", "diode", "inductor", "capacitor", "resistor", "source", "transformer",
+                                                "ground", "ground_signal"})
+
+    def test_symbols_follow_the_grid_of_the_sheet(self):
+        for name, spec in KINDS.items():
+            for pin, (x, y) in spec["pins"].items():
+                self.assertEqual((x * 4, y * 4), (round(x * 4), round(y * 4)), f"{name}.{pin} is off the quarter step")
+            if set(spec["pins"]) in ({"a", "b"}, {"k", "a"}, {"p", "n"}):
+                ys = sorted(p[1] for p in spec["pins"].values())
+                self.assertEqual(ys, [-2.0, 2.0], f"{name} is not four steps long")
+            for item in spec["outline"]:
+                self.assertRegex(item["d"], r"^[MLCZ0-9 .\-]+$")
+
+
+class SchematicRules(unittest.TestCase):
+    def setUp(self):
+        lib.set_edition("wide")
+
+    def tearDown(self):
+        lib.set_edition("wide")
+
+    def refused(self, build, pattern: str) -> None:
+        sch = Schematic(figure(), 40, 20, 10)
+        build(sch)
+        with self.assertRaisesRegex(ValueError, pattern):
+            sch.draw()
+
+    def test_a_correct_circuit_is_drawn_with_dots_where_three_connections_meet(self):
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            fig = figure()
+            sch = Schematic(fig, 40, 20, 10)
+            buck(sch)
+            sch.draw()
+            svg = fig.render()
+            # Junctions: the switch node, the capacitor on the output line, diode and capacitor on the return; no dot at a corner.
+            dots = re.findall(r'<circle cx="([0-9.]+)" cy="([0-9.]+)" r="1.7" class="inkf"', svg)
+            self.assertEqual(sorted(dots), [("140", "120"), ("140", "70"), ("260", "120"), ("260", "70")], edition)
+            self.assertEqual(svg.count("<text"), 2 + 6, edition)  # title and subtitle, then one label per part
+
+    def test_a_drawing_is_fitted_to_the_canvas_of_each_edition(self):
+        scales = {}
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            fig = figure()
+            sch = Schematic(fig, y=20)
+            buck(sch)
+            sch.draw()
+            scales[edition] = sch.g
+            left, right = sch.extent(sch.place_labels())
+            self.assertAlmostEqual(sch.cx(left) + sch.cx(right), 440.0, places=3)   # centred, labels included
+            self.assertGreaterEqual(sch.cx(left), 4.0 - 1e-6)
+        self.assertGreater(scales["narrow"], scales["wide"])  # larger on the canvas of a phone, where a unit is fewer pixels
+
+    def test_a_crossing_is_not_a_junction(self):
+        fig = figure()
+        sch = Schematic(fig, 40, 20, 10)
+        a, b = sch.terminal((0, 2)), sch.terminal((8, 2))
+        c, d = sch.terminal((4, 0)), sch.terminal((4, 4))
+        sch.wire(a, b)
+        sch.wire(c, d)
+        sch.draw()
+        self.assertNotIn('class="inkf" style="stroke:none"', fig.render())
+
+    def test_what_breaks_a_rule_is_refused(self):
+        def off_grid(sch):
+            sch.part("resistor", (3.3, 2))
+
+        def diagonal(sch):
+            sch.wire((0, 0), (3, 2))
+
+        def through_a_body(sch):
+            part = sch.part("resistor", (4, 2), "left")
+            sch.wire(sch.terminal((0, 2)), part.pin("a"))
+            sch.wire(part.pin("b"), sch.terminal((9, 2)))
+            sch.wire(sch.terminal((4, 0)), sch.terminal((4, 5)))
+
+        def too_close(sch):
+            first, second = sch.part("resistor", (4, 2)), sch.part("capacitor", (5, 2))
+            for part in (first, second):
+                sch.wire(part.pin("a"), (part.at[0], -1))
+                sch.wire(part.pin("b"), (part.at[0], 5))
+            sch.wire((4, -1), (5, -1))
+            sch.wire((4, 5), (5, 5))
+
+        def dangling(sch):
+            part = sch.part("resistor", (4, 2))
+            sch.wire(part.pin("a"), (4, -2))
+
+        def no_room(sch):
+            parts = [sch.part("resistor", (2 + 2 * k, 2), label="a long label that finds no place") for k in range(4)]
+            for part in parts:
+                sch.wire(part.pin("a"), (part.at[0], -1))
+                sch.wire(part.pin("b"), (part.at[0], 5))
+            sch.wire((2, -1), (8, -1))
+            sch.wire((2, 5), (8, 5))
+
+        for build, pattern in ((off_grid, "off the half-step grid"), (diagonal, "neither horizontal nor vertical"),
+                               (through_a_body, "passes through resistor"), (too_close, "closer than 1 step"),
+                               (dangling, "ends in the air"), (no_room, "no free place for the label")):
+            with self.subTest(pattern=pattern):
+                if build is diagonal:
+                    with self.assertRaisesRegex(ValueError, pattern):
+                        build(Schematic(figure(), 40, 20, 10))
+                else:
+                    self.refused(build, pattern)
+
+    def test_repeated_parts_keep_one_pitch(self):
+        sch = Schematic(figure(), 40, 20, 10)
+        legs = [sch.part("switch_open", (x, 2)) for x in (4, 10, 16)]
+        sch.pitch(legs)
+        with self.assertRaisesRegex(ValueError, "unequal pitch"):
+            sch.pitch(legs + [sch.part("switch_open", (20, 2))])
+
+    def test_an_unknown_symbol_or_terminal_is_named(self):
+        sch = Schematic(figure(), 40, 20, 10)
+        with self.assertRaisesRegex(ValueError, "unknown symbol 'thyristor'"):
+            sch.part("thyristor", (2, 2))
+        with self.assertRaisesRegex(ValueError, "has no terminal 'x'"):
+            sch.part("diode", (2, 2)).pin("x")
+
+
+class BlockDiagramRules(unittest.TestCase):
+    def setUp(self):
+        lib.set_edition("wide")
+
+    def tearDown(self):
+        lib.set_edition("wide")
+
+    @staticmethod
+    def loop(fig: Figure, blocks: int = 3) -> BlockDiagram:
+        bd = BlockDiagram(fig, y=40)
+        bd.signal("r")
+        error = bd.sum(below=MINUS)
+        for k in range(blocks):
+            bd.block(("controller", "modulator", "power stage", "output filter", "load network", "a sixth long block", "and a seventh one")[k], "G(s)")
+        bd.signal("y")
+        bd.feedback(to=error, via=[("sensor", "H(s)")], label="measured")
+        return bd
+
+    def test_blocks_are_of_one_size_and_evenly_spaced_on_one_line(self):
+        fig = figure()
+        self.loop(fig).draw()
+        blocks = re.findall(r'<rect x="([0-9.]+)" y="([0-9.]+)" width="([0-9.]+)" height="([0-9.]+)"', fig.render())
+        forward = [b for b in blocks if b[1] == blocks[0][1]]
+        self.assertEqual(len(forward), 3)
+        self.assertEqual(len({(b[2], b[3]) for b in forward}), 1)                      # one width, one height
+        starts = [float(b[0]) for b in forward]
+        self.assertAlmostEqual(starts[1] - starts[0], starts[2] - starts[1], places=1)  # one distance
+        self.assertEqual(len({b[3] for b in blocks}), 1)                                # the sensor has the same height
+
+    def test_a_long_path_runs_top_to_bottom_on_a_phone(self):
+        lib.set_edition("narrow")
+        fig = figure()
+        self.loop(fig, 4).draw()
+        self.assertTrue(fig.grows)
+        blocks = re.findall(r'<rect x="([0-9.]+)" y="([0-9.]+)" width="([0-9.]+)"', fig.render())
+        self.assertEqual(len({b[0] for b in blocks[:4]}), 1)     # the forward path stands in one column
+        self.assertEqual(len({b[1] for b in blocks[:4]}), 4)
+        with self.assertRaisesRegex(ValueError, "fixed canvas"):
+            self.loop(figure(fixed=True), 4).draw()
+
+    def test_a_path_too_long_for_the_wide_edition_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "does not fit one line"):
+            self.loop(figure(), 7).draw()
+
+    def test_what_breaks_a_rule_is_refused(self):
+        bd = BlockDiagram(figure(), y=40)
+        bd.signal("r")
+        with self.assertRaisesRegex(ValueError, "two signal names in a row"):
+            bd.signal("again")
+        plain = bd.sum()
+        with self.assertRaisesRegex(ValueError, "a sign for what comes from below"):
+            bd.feedback(to=plain)
+        with self.assertRaisesRegex(ValueError, "a sign for what comes from above"):
+            bd.inject(plain, "d")
+        with self.assertRaisesRegex(ValueError, "unknown glyph"):
+            bd.block(glyph="integrator")
+        with self.assertRaisesRegex(ValueError, "a title or a glyph"):
+            bd.block("PI", glyph="saturation")
+        bd.block("PI")
+        with self.assertRaisesRegex(ValueError, "name the arrow that leaves"):
+            bd.draw()
+
+
+class Output(unittest.TestCase):
+    def test_a_kit_drawing_is_a_static_figure_in_both_editions(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for edition in ("wide", "narrow"):
+                lib.set_edition(edition)
+                fig = figure()
+                sch = Schematic(fig, 40, 20, 10)
+                buck(sch)
+                sch.node((10, 5))
+                sch.draw()
+                bd = BlockDiagram(fig, y=170)
+                bd.signal("r")
+                error = bd.sum(below=MINUS)
+                bd.block(glyph="saturation", sub="limit")
+                bd.block(glyph="pwm", sub="PWM")
+                bd.signal("y")
+                bd.feedback(to=error)
+                bd.draw()
+                path = Path(folder) / f"kit.{edition}.svg"
+                path.write_text(fig.render(), encoding="utf-8")
+                interactive.check_frame(path, edition)  # the allow-list of a static drawing, text of 11 px and more
+            lib.set_edition("wide")
+
+
+if __name__ == "__main__":
+    unittest.main()

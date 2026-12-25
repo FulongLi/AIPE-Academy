@@ -1,50 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 287.67" width="290" height="189.6" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 305.67" width="290" height="201.46" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">两只开关，从不同时导通；它们之间的节点上接一只电感</title>
 <desc id="figure-desc">一个电路。左边是接在上下两条母线之间的电压源。中间是串联在两条母线之间的两只开关，它们之间的点叫开关节点。从开关节点引出一只电感通向右边，接到电容和负载电阻，电容和负载的另一端接回下母线。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">两只开关，从不同时导通；它们之间的节点上接</text>
 <text x="6" y="51.28" class="t">一只电感</text>
 <text x="6" y="75.48" class="s secf">左边是电压较高的端口，右边是电压较低的端口</text>
-<g transform="translate(0 70.57)">
-<line x1="54" y1="26" x2="168" y2="26" class="ink"/>
-<line x1="54" y1="158" x2="168" y2="158" class="ink"/>
-<line x1="168" y1="158" x2="380" y2="158" class="ink"/>
-<line x1="168" y1="26" x2="168" y2="45.8" class="ink"/>
-<line x1="168" y1="72.2" x2="168" y2="92" class="ink"/>
-<line x1="168" y1="72.2" x2="181.2" y2="47.8" class="ink"/>
-<circle cx="168" cy="45.8" r="3.94" class="inkf" style="stroke:none"/>
-<circle cx="168" cy="72.2" r="3.94" class="inkf" style="stroke:none"/>
-<line x1="168" y1="92" x2="168" y2="111.8" class="ink"/>
-<line x1="168" y1="138.2" x2="168" y2="158" class="ink"/>
-<line x1="168" y1="138.2" x2="181.2" y2="113.8" class="ink"/>
-<circle cx="168" cy="111.8" r="3.94" class="inkf" style="stroke:none"/>
-<circle cx="168" cy="138.2" r="3.94" class="inkf" style="stroke:none"/>
-<line x1="168" y1="92" x2="213" y2="92" class="ink"/>
-<line x1="261" y1="92" x2="306" y2="92" class="ink"/>
-<path d="M213 92 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" class="ink"/>
-<line x1="306" y1="92" x2="380" y2="92" class="ink"/>
-<circle cx="168" cy="92" r="6.37" class="s2f" style="stroke:none"/>
-<circle cx="306" cy="92" r="3.94" class="inkf" style="stroke:none"/>
-<circle cx="306" cy="158" r="3.94" class="inkf" style="stroke:none"/>
-<line x1="54" y1="26" x2="54" y2="88" class="ink"/>
-<line x1="54" y1="96" x2="54" y2="158" class="ink"/>
-<line x1="44" y1="88" x2="64" y2="88" class="ink"/>
-<line x1="49" y1="96" x2="59" y2="96" class="ink thick"/>
-<line x1="306" y1="92" x2="306" y2="122" class="ink"/>
-<line x1="306" y1="128" x2="306" y2="158" class="ink"/>
-<line x1="297" y1="122" x2="315" y2="122" class="ink"/>
-<line x1="297" y1="128" x2="315" y2="128" class="ink"/>
-<line x1="380" y1="92" x2="380" y2="112" class="ink"/>
-<line x1="380" y1="138" x2="380" y2="158" class="ink"/>
-<rect x="374" y="112" width="12" height="26" rx="2" class="neutral f"/>
-<text x="158" y="63" class="s secf" text-anchor="end">上管</text>
-<text x="158" y="129" class="s secf" text-anchor="end">下管</text>
-<text x="237" y="78" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
-<text x="39" y="96" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">high</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="396" y="129" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">low</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="320" y="129" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<g transform="translate(0 74.57)">
+<polyline points="178.4,82 178.4,97" class="ink"/>
+<polyline points="178.4,97 178.4,112" class="ink"/>
+<polyline points="178.4,97 223.4,97" class="ink"/>
+<polyline points="28.4,67 28.4,22 178.4,22" class="ink"/>
+<polyline points="28.4,127 28.4,172 178.4,172" class="ink"/>
+<polyline points="283.4,97 418.4,97 418.4,104.5" class="ink"/>
+<polyline points="418.4,164.5 418.4,172 178.4,172" class="ink"/>
+<polyline points="343.4,97 343.4,104.5" class="ink"/>
+<polyline points="343.4,164.5 343.4,172" class="ink"/>
+<path d="M 178.4 22 L 178.4 37" class="ink"/>
+<path d="M 178.4 82 L 178.4 67" class="ink"/>
+<path d="M 178.4 67 L 192.65 40.75" class="ink"/>
+<circle cx="178.4" cy="37" r="2.1" class="inkf" style="stroke:none"/>
+<circle cx="178.4" cy="67" r="2.1" class="inkf" style="stroke:none"/>
+<path d="M 178.4 112 L 178.4 127" class="ink"/>
+<path d="M 178.4 172 L 178.4 157" class="ink"/>
+<path d="M 178.4 157 L 192.65 130.75" class="ink"/>
+<circle cx="178.4" cy="127" r="2.1" class="inkf" style="stroke:none"/>
+<circle cx="178.4" cy="157" r="2.1" class="inkf" style="stroke:none"/>
+<path d="M 265.4 97 C 265.4 95.41 266.03 93.88 267.16 92.75 C 268.28 91.63 269.81 91 271.4 91 C 272.99 91 274.52 91.63 275.65 92.75 C 276.77 93.88 277.4 95.41 277.4 97" class="ink"/>
+<path d="M 253.4 97 C 253.4 93.69 256.09 91 259.4 91 C 262.72 91 265.4 93.69 265.4 97" class="ink"/>
+<path d="M 241.4 97 C 241.4 93.69 244.09 91 247.4 91 C 250.72 91 253.4 93.69 253.4 97" class="ink"/>
+<path d="M 229.4 97 C 229.4 93.69 232.09 91 235.4 91 C 236.99 91 238.52 91.63 239.65 92.75 C 240.77 93.88 241.4 95.41 241.4 97" class="ink"/>
+<path d="M 283.4 97 L 277.4 97" class="ink"/>
+<path d="M 223.4 97 L 229.4 97" class="ink"/>
+<path d="M 28.4 112 L 28.4 127" class="ink"/>
+<path d="M 43.4 97 C 43.4 105.28 36.68 112 28.4 112 C 20.12 112 13.4 105.28 13.4 97 C 13.4 88.72 20.12 82 28.4 82 C 36.68 82 43.4 88.72 43.4 97 Z" class="ink"/>
+<path d="M 28.4 67 L 28.4 82" class="ink"/>
+<path d="M 23.9 90.25 L 32.9 90.25" class="ink"/>
+<path d="M 28.4 85.75 L 28.4 94.75" class="ink"/>
+<path d="M 23.9 103.75 L 32.9 103.75" class="ink"/>
+<path d="M 343.4 104.5 L 343.4 130" class="ink"/>
+<path d="M 343.4 139 L 343.4 164.5" class="ink"/>
+<path d="M 328.4 130 L 358.4 130" class="ink"/>
+<path d="M 328.4 139 L 358.4 139" class="ink"/>
+<path d="M 418.4 164.5 L 418.4 149.5" class="ink"/>
+<path d="M 418.4 119.5 L 418.4 104.5" class="ink"/>
+<path d="M 410.9 134.5 L 410.9 119.5 L 425.9 119.5 L 425.9 149.5 L 410.9 149.5 L 410.9 134.5" class="ink"/>
+<circle cx="178.4" cy="97" r="4.5" class="s2f" style="stroke:none"/>
+<circle cx="178.4" cy="172" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="343.4" cy="97" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="343.4" cy="172" r="2.55" class="inkf" style="stroke:none"/>
+<text x="164.9" y="58.26" class="s secf" text-anchor="end">上管</text>
+<text x="164.9" y="148.26" class="s secf" text-anchor="end">下管</text>
+<text x="253.4" y="77.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="52.4" y="103.26" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">high</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="367.4" y="140.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<text x="403.4" y="85.33" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">low</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 </g>
-<g transform="translate(0 237.68)">
+<g transform="translate(0 255.68)">
 <circle cx="13.51" cy="28.87" r="6.07" class="s2f" style="stroke:none"/>
 <text x="30.12" y="34.21" class="s">开关节点</text>
 </g>

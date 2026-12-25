@@ -1,0 +1,122 @@
+"""The common harness of the lessons: one builder that finds a figure module per lesson, and what it refuses."""
+from pathlib import Path
+import sys
+import tempfile
+import types
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "tests"))
+
+import build_lesson_figures as builder  # noqa: E402
+import figure_tools as tools  # noqa: E402
+import interactive_figures as interactive  # noqa: E402
+import lesson_checks  # noqa: E402
+from figure_tools import BlockDiagram, Figure, Schematic, T  # noqa: E402
+
+
+def circuit(closed: bool = False) -> Figure:
+    fig = Figure(120, T("A switch and a load", "开关与负载"), T("Drawn with the kit", "用套件绘制"), T("A source, a switch and a resistor in one loop.", "电源、开关和电阻构成一个回路。"), fixed=True)
+    sch = Schematic(fig, y=20, g=10)
+    source = sch.part("source_dc", (2, 4), label="V")
+    switch = sch.part("switch_closed" if closed else "switch_open", (8, 0), "left", label=T("switch", "开关"))
+    load = sch.part("resistor", (14, 4), label="R")
+    sch.wire(source.pin("p"), (2, 0), switch.pin("a"))
+    sch.wire(switch.pin("b"), (14, 0), load.pin("a"))
+    sch.wire(load.pin("b"), (14, 8), (2, 8), source.pin("n"))
+    sch.draw()
+    return fig
+
+
+def loop() -> Figure:
+    fig = Figure(120, T("A loop", "一个环路"), T("Drawn with the kit", "用套件绘制"), T("A summing junction, a block and a return path.", "求和点、方块和反馈通路。"))
+    bd = BlockDiagram(fig, y=40)
+    bd.signal("r")
+    error = bd.sum(below=tools.MINUS)
+    bd.block("G(s)")
+    bd.signal("y")
+    bd.feedback(to=error)
+    bd.draw()
+    return fig
+
+
+def module(**changes) -> types.SimpleNamespace:
+    spec = {
+        "__name__": "x1_example", "OUT": "assets/example/harness", "PREFIX": "x1-",
+        "FIGURES": {"x1-circuit": circuit, "x1-loop": loop},
+        "INTERACTIVE": {"x1-circuit": {
+            "parameter": {"id": "switch", "kind": "steps", "label": lambda: T("Switch", "开关")},
+            "steps": (False, True), "default": False, "frame": circuit,
+            "describe": lambda closed: {"value": tools.both(lambda: T("closed", "闭合") if closed else T("open", "断开")),
+                                        "alt": tools.both(lambda: T("The switch is closed." if closed else "The switch is open.", "开关闭合。" if closed else "开关断开。")),
+                                        "readouts": []}}},
+    }
+    spec.update(changes)
+    return types.SimpleNamespace(**spec)
+
+
+class Harness(unittest.TestCase):
+    def test_a_module_gives_every_edition_its_frames_and_a_manifest_that_pass_the_contract(self):
+        outputs = builder.build_module(module())
+        names = sorted(Path(relative).name for relative in outputs)
+        self.assertEqual(len(names), 4 + 4 + 4 + 1)  # two figures and one frame in four editions each, one manifest
+        self.assertIn("x1-circuit.f02.zh-CN.narrow.svg", names)
+        self.assertNotIn("x1-circuit.f01.svg", names)  # the default step is the plain figure
+        with tempfile.TemporaryDirectory() as folder:
+            for relative, text in outputs.items():
+                target = Path(folder) / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding="utf-8")
+            self.assertEqual(builder.problems(outputs, Path(folder)), [])
+            schema = lesson_checks.json.loads((ROOT / interactive.SCHEMA_PATH).read_text(encoding="utf-8"))
+            data = interactive.check(Path(folder) / "assets/example/harness/x1-circuit.interactive.json", schema)
+            self.assertEqual([step["frame"] for step in data["steps"]], ["x1-circuit", "x1-circuit.f02"])
+            # A file no module draws, and a stale one, are named.
+            stray = Path(folder) / "assets/example/harness/x1-old.svg"
+            stray.write_text("<svg/>", encoding="utf-8")
+            (Path(folder) / "assets/example/harness/x1-loop.svg").write_text("<svg/>", encoding="utf-8")
+            found = builder.problems(outputs, Path(folder))
+            self.assertEqual(sorted(found), ["assets/example/harness/x1-loop.svg is stale", "assets/example/harness/x1-old.svg is drawn by no module"])
+
+    def test_what_a_module_may_not_do_is_refused(self):
+        for changes, pattern in (({"OUT": "assets/power-electronics/switching-cell"}, "belongs to an older figure script"),
+                                 ({"OUT": "curriculum/figures"}, "outside assets/"),
+                                 ({"PREFIX": "y1-"}, "does not begin with y1-"),
+                                 ({"INTERACTIVE": {"x1-missing": {}}}, "has no plain figure")):
+            with self.subTest(pattern=pattern):
+                with self.assertRaisesRegex(ValueError, pattern):
+                    builder.build_module(module(**changes))
+
+    def test_a_placeholder_is_a_figure_that_the_check_refuses(self):
+        tools.PLACEHOLDERS.clear()
+
+        def draft() -> Figure:
+            return tools.placeholder("x1-later", "schematic", ("The finding", "结论"), ("A buck stage with its gate driver.", "带栅极驱动的 Buck 级。"),
+                                     (("source, switch, diode", "电源、开关、二极管"),))
+
+        outputs = builder.build_module(module(FIGURES={"x1-later": draft}, INTERACTIVE={}))
+        self.assertEqual(len(outputs), 4)
+        self.assertIn("Placeholder", outputs["assets/example/harness/x1-later.svg"])
+        with tempfile.TemporaryDirectory() as folder:
+            for relative, text in outputs.items():
+                target = Path(folder) / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding="utf-8")
+            self.assertEqual(builder.problems(outputs, Path(folder)), ["x1-later is a placeholder (A buck stage with its gate driver.)"])
+        tools.PLACEHOLDERS.clear()
+        with self.assertRaisesRegex(ValueError, "stands for a schematic or a block diagram"):
+            tools.placeholder("x1-plot", "curve", ("a", "b"), ("c", "d"))
+
+    def test_the_committed_modules_are_current(self):
+        outputs = builder.build()
+        self.assertEqual(builder.problems(outputs), [])
+
+    def test_numbers_are_printed_as_the_lessons_print_them(self):
+        self.assertEqual(tools.num(-1.25, 1, "V"), "\u22121.2 V" if f"{-1.25:.1f}" == "-1.2" else "\u22121.3 V")
+        self.assertEqual(tools.num(3.0, 0, "A", sign=True), "+3 A")
+        self.assertEqual(lesson_checks.f(2.5, 1, "A"), tools.num(2.5, 1, "A"))
+
+
+if __name__ == "__main__":
+    unittest.main()
