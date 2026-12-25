@@ -453,25 +453,27 @@ class ElectroLabTests(unittest.TestCase):
                 self.assertEqual(row[key], alone[key], key)
             passes = row["iterates"]["value"]
             self.assertEqual(len(passes), electro_lab.PASSES + 1)
-            printed = alone["iterates"]["value"]          # the lab prints twelve passes at most, fewer if it has converged
-            self.assertEqual(passes[:len(printed)], printed)
-            if len(printed) < 12:                         # converged before the last pass of the sweep: it stays there
-                self.assertEqual(set(passes[len(printed):]), {row["junction_temperature"]["value"]})
+            self.assertEqual(passes, alone["iterates"]["value"][:electro_lab.PASSES + 1])
             self.assertLess(row["loop_gain"]["value"], 1.0)
         # The last heat sink leaves no operating point: the row says so and carries no number that does not exist,
         # and the lab refuses that heat sink when it is asked for the operating point.
         last = rows[-1]
         self.assertFalse(last["settles"])
         self.assertEqual([last[key] for key in ("junction_temperature", "loop_gain", "iterations_to_within_one_kelvin")], [None, None, None])
-        passes = last["iterates"]["value"]
-        self.assertLessEqual(len(passes), electro_lab.PASSES + 1)
-        self.assertEqual(passes, sorted(passes))
-        self.assertGreater(passes[-1], electro_lab.T_SEARCH)
+        run = electro_lab.solve(1.0, last["sink_to_ambient"]["value"], 40.0, lc.MOSFET)["iterates"]
+        self.assertEqual(last["iterates"]["value"], run[:electro_lab.PASSES + 1])       # the first passes of a run ...
+        self.assertEqual(run, sorted(run))
+        self.assertGreater(run[-1], electro_lab.T_SEARCH)                               # ... that goes on to leave the search
+        self.assertGreater(run[-1] - run[-2], run[-2] - run[-3])                        # with steps that grow again: it runs away
         with self.assertRaisesRegex(ValueError, "runs away"):
             electro_lab.analyse(r_sa=last["sink_to_ambient"]["value"])
         failed = run_cli("thermal_electro.py", "--r-sa", str(last["sink_to_ambient"]["value"]))
         self.assertEqual(failed.returncode, 2)
-        self.assertLess(len(electro_lab.analyse(r_sa=rows[0]["sink_to_ambient"]["value"])["loop"]["iterates"]["value"]), 12)
+        # A run that has converged before the last pass printed stays at the temperature it settled at.
+        quick = electro_lab.sink_row(0.2, 0.05, 40.0, lc.MOSFET)
+        self.assertLess(len(electro_lab.solve(0.2, 0.05, 40.0, lc.MOSFET)["iterates"]), electro_lab.PASSES + 1)
+        self.assertEqual(len(quick["iterates"]["value"]), electro_lab.PASSES + 1)
+        self.assertEqual(quick["iterates"]["value"][-1], quick["junction_temperature"]["value"])
 
     def test_the_last_operating_point_is_where_loss_and_cooling_touch(self):
         last = self.result["runaway"]["other_device"]["load_beyond_which_no_operating_point_exists"]["value"]

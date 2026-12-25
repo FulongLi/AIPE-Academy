@@ -1073,39 +1073,47 @@ def iteration_row(r_sa: float) -> dict:
     return {v(row["sink_to_ambient"]): row for row in electro()["against_sink_resistance"]}[r_sa]
 
 
+ITERATION_SCALE = (30.0, 210.0)   # degC: holds the settled temperature of every heat sink of the sweep that settles
+
+
 def fig_iteration(r_sa: float = lc.R_SA) -> Figure:
     """The first passes of the iteration with one heat sink; one frame of the interactive figure.
 
     With the last heat sink of the sweep the lab finds no temperature at which the loop settles: that frame says so in
-    words and shows no settled value, because there is none."""
+    words and shows no settled value, because there is none. Its line leaves the scale, which is kept for the
+    approach of the runs that settle; it is cut at the top of the plot and no pass beyond it is drawn."""
     row, cool = iteration_row(r_sa), electro()["cooling"]
-    shown, device = v(row["iterates"]), v(cool["junction_device_limit"])
-    listed = ", ".join(f"{t:.1f}" for t in shown)
+    shown, device, top = v(row["iterates"]), v(cool["junction_device_limit"]), ITERATION_SCALE[1]
+    inside = shown[:next((k for k, t in enumerate(shown) if t > top), len(shown))]      # the passes before the line leaves the scale
     if row["settles"]:
         final, passes, gain = v(row["junction_temperature"]), row["iterations_to_within_one_kelvin"], v(row["loop_gain"])
         title = T(f"{passes} pass{' round the loop brings' if passes == 1 else 'es round the loop bring'} the temperature within one kelvin",
                   f"绕回路 {passes} 圈，温度就收敛到 1 K 以内")
-        desc = T(f"Dots joined by a line: {listed} degrees Celsius. The values close in on {final:.1f} degrees.",
+        desc = T("Dots joined by a line: " + ", ".join(f"{t:.1f}" for t in shown) + f" degrees Celsius. The values close in on {final:.1f} degrees.",
                  "用线连起来的点：" + "、".join(f"{t:.1f}" for t in shown) + f" \u00b0C，逐步逼近 {final:.1f} \u00b0C。")
     else:
         title = T("With this heat sink the temperature never settles: it runs away", "用这个散热器，温度永远不会稳定：热失控")
-        desc = T(f"Dots joined by a line: {listed} degrees Celsius. The values close in on no temperature: every pass adds to the last, "
-                 "and the line leaves the range of the model.",
-                 "用线连起来的点：" + "、".join(f"{t:.1f}" for t in shown) + " \u00b0C。这些数值不向任何温度收敛：每一圈都比上一圈更高，曲线越出了模型的范围。")
+        desc = T("Dots joined by a line: " + ", ".join(f"{t:.1f}" for t in inside) + f" degrees Celsius. Then the line leaves the scale at {top:.0f} degrees, "
+                 "where an arrow ends it. The values close in on no temperature: every pass adds to the last.",
+                 "用线连起来的点：" + "、".join(f"{t:.1f}" for t in inside) + f" \u00b0C。随后曲线在 {top:.0f} \u00b0C 处超出刻度，以箭头结束。"
+                 "这些数值不向任何温度收敛：每一圈都比上一圈更高。")
     fig = Figure(fitted(204.0), title,
                  T("Junction temperature in degrees Celsius after each pass, starting from the ambient temperature", "从环境温度出发，每一圈之后的结温（\u00b0C）"),
                  desc, fixed=True)
-    top = 420.0
-    plot = Plot(fig, 40, 8, 380, 196, (-0.3, electro_lab.PASSES + 0.3), (0.0, top))
-    plot.grid([100, 200, 300, 400], ["100", "200", "300", unit("400", "\u00b0C")], zero=False)
+    plot = Plot(fig, 40, 8, 380, 196, (-0.3, electro_lab.PASSES + 0.3), ITERATION_SCALE)
+    plot.grid([50, 100, 150, 200], ["50", "100", "150", unit("200", "\u00b0C")], zero=False)
     plot.xaxis()
     fig.line(plot.x, plot.py(device), plot.x + plot.w, plot.py(device), "ink dash")
     if row["settles"]:
         plot.reference(final)
-    plot.curve(clip_top(list(enumerate(shown)), top), "s1")
-    for k, t in enumerate(shown):
-        if t <= top:
-            plot.marker(k, t, "s1f")
+    plot.curve(list(enumerate(inside)), "s1")
+    if len(inside) < len(shown):      # the line leaves the scale: an arrow to the point of the top edge where it does, and the words
+        k = len(inside) - 1
+        x = k + (top - shown[k]) / (shown[k + 1] - shown[k])
+        fig.arrow(plot.px(k), plot.py(shown[k]), plot.px(x), plot.py(top), "s1", "s1f")
+        fig.text(plot.px(x) + units(8), plot.py(top) + size("small"), T("leaves the scale", "超出刻度"), "s")
+    for k, t in enumerate(inside):
+        plot.marker(k, t, "s1f")
     plot.xticks(list(range(electro_lab.PASSES + 1)), [str(k) for k in range(electro_lab.PASSES + 1)])
     fig.cursor = size("small") * 0.8
     fig.legend([("dash", "sec", T(f"settles at {final:.1f} \u00b0C", f"稳定在 {final:.1f} \u00b0C")) if row["settles"]
@@ -1113,8 +1121,13 @@ def fig_iteration(r_sa: float = lc.R_SA) -> Figure:
     fig.legend([("dash", "ink", T(f"device limit {device:.0f} \u00b0C: beyond it the model is only a sketch", f"器件上限 {device:.0f} \u00b0C：超过它，模型只能示意"))])
     fig.note(T(f"Heat sink of {r_sa:.1f} K/W: " + (f"loop gain {gain:.2f}." if row["settles"] else "no operating point."),
                f"散热器 {r_sa:.1f} K/W：" + (f"环路增益 {gain:.2f}。" if row["settles"] else "没有工作点。")))
-    fig.note(T("Model result. Passes 0 to 4: " + ", ".join(f"{t:.1f}" for t in shown[:5]) + " \u00b0C.",
-               "模型计算结果。第 0～4 圈依次为 " + "、".join(f"{t:.1f}" for t in shown[:5]) + " \u00b0C。"))
+    if len(inside) >= 5:
+        fig.note(T("Model result. Passes 0 to 4: " + ", ".join(f"{t:.1f}" for t in shown[:5]) + " \u00b0C.",
+                   "模型计算结果。第 0～4 圈依次为 " + "、".join(f"{t:.1f}" for t in shown[:5]) + " \u00b0C。"))
+    else:      # the frame prints no pass that it does not draw; the lab prints them all
+        last = len(inside) - 1
+        fig.note(T(f"Model result. Passes 0 to {last}: " + ", ".join(f"{t:.1f}" for t in inside) + " \u00b0C; the next ones lie beyond the scale.",
+                   f"模型计算结果。第 0～{last} 圈依次为 " + "、".join(f"{t:.1f}" for t in inside) + " \u00b0C；之后各圈都超出刻度。"))
     return fig
 
 
@@ -1125,11 +1138,11 @@ def iteration_step(r_sa: float) -> dict:
         return {
             "number": r_sa,
             "value": both(lambda: f"{r_sa:.1f} K/W"),
-            "alt": both(lambda: T(f"With a heat sink of {r_sa:.1f} K/W the iteration does not settle: {shown[1]:.1f}, {shown[2]:.1f} and {shown[3]:.1f} degrees "
-                                  f"Celsius after the first passes, and it keeps rising. No operating point is left: thermal runaway, far above the device "
-                                  f"limit of {device:.0f} degrees.",
-                                  f"散热器热阻 {r_sa:.1f} K/W 时迭代不会稳定：前几圈之后为 {shown[1]:.1f} \u00b0C、{shown[2]:.1f} \u00b0C、{shown[3]:.1f} \u00b0C，"
-                                  f"并且一直上升。已经没有工作点：这就是热失控，温度远高于 {device:.0f} \u00b0C 的器件上限。")),
+            "alt": both(lambda: T(f"With a heat sink of {r_sa:.1f} K/W the iteration does not settle. After the first pass the junction is at {shown[1]:.1f} "
+                                  f"degrees Celsius, above the device limit of {device:.0f} degrees; then the line leaves the scale. "
+                                  "No operating point is left: thermal runaway.",
+                                  f"散热器热阻 {r_sa:.1f} K/W 时迭代不会稳定。第 1 圈之后结温为 {shown[1]:.1f} \u00b0C，已高于 {device:.0f} \u00b0C 的器件上限；"
+                                  "随后曲线超出刻度。已经没有工作点：这就是热失控。")),
             "readouts": [
                 {"label": both(lambda: T("Junction temperature", "结温")), "value": both(lambda: T("does not settle", "不会稳定"))},
                 {"label": both(lambda: T("Within one kelvin after", "收敛到 1 K 以内需要")), "value": both(lambda: T("never", "永远不会"))},

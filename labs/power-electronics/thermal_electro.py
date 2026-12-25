@@ -55,8 +55,8 @@ import loss_core as lc
 MODEL = "thermal-electro-v1"
 STEEP = dataclasses.replace(lc.MOSFET, r_on_tc1=4.0e-3, r_on_tc2=3.2e-5)   # R_on(150 degC) = 2.0 R_on(25 degC)
 T_SEARCH = 400.0     # degC, upper end of the search for intersections; far outside the device's range
-SINK_STEPS = (0.6, 0.9, lc.R_SA, 1.5, 1.8, 2.1, 2.4, 2.7)   # K/W, the sweep of the heat sink; at the last one the iteration does not settle
-PASSES = 12          # passes of the iteration printed for each heat sink of the sweep
+SINK_STEPS = (0.6, 0.9, lc.R_SA, 1.5, 1.8, 2.1, 2.7)   # K/W, the sweep of the heat sink; at the last one the iteration does not settle
+PASSES = 8           # passes of the iteration printed for each heat sink of the sweep
 
 
 def loss(i_peak: float, t_j: float, device=lc.MOSFET) -> float:
@@ -127,7 +127,8 @@ def sink_row(load: float, r_sa: float, t_ambient: float, device) -> dict:
     """The iteration with another heat sink: its first passes, and where it settles if it does.
 
     A run that does not settle has no junction temperature, no loop gain and no number of passes: they are None, and
-    its passes end with the first one above T_SEARCH. A run that settles before the last pass printed stays there."""
+    its passes are the first ones of a run that goes on to leave T_SEARCH. A run that settles before the last pass
+    printed stays there."""
     point = solve(load, r_sa, t_ambient, device)
     passes = point["iterates"][:PASSES + 1]
     if not point["exists"]:

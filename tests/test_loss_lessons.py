@@ -377,9 +377,11 @@ class LossInteractiveFigures(unittest.TestCase):
         electro = electro_lab.analyse()
         rows, loop = electro["against_sink_resistance"], electro["loop"]
         self.assertEqual([v(r["sink_to_ambient"]) for r in rows], list(electro_lab.SINK_STEPS))
-        wanted = []
+        wanted, top = [], figures.ITERATION_SCALE[1]
         for row in rows:
-            drawn = [f"{v(row['sink_to_ambient']):.1f} K/W"] + [f(t, 1) for t in v(row["iterates"])[:5]]
+            # A frame prints the passes it draws: the first five, or those before the line leaves the scale.
+            passes = v(row["iterates"])
+            drawn = [f"{v(row['sink_to_ambient']):.1f} K/W"] + [f(t, 1) for t in passes[:min(5, next((k for k, t in enumerate(passes) if t > top), 5))]]
             if row["settles"]:
                 final, passes, gain = f(v(row["junction_temperature"]), 1, "°C"), row["iterations_to_within_one_kelvin"], f(v(row["loop_gain"]), 2)
                 wanted.append({"readouts": {"en": [f"settles at {final}", f"{passes} pass{'' if passes == 1 else 'es'}", gain],
@@ -395,6 +397,13 @@ class LossInteractiveFigures(unittest.TestCase):
             for file, content in checks.frame_texts(figures.OUT, "t5-iteration", step).items():
                 for phrase in ("稳定在", "环路增益") if ".zh-CN" in file else ("settles at", "loop gain"):
                     self.assertEqual(phrase in content, row["settles"], f"{file}: {phrase}")
+                # The scale is the one of the lesson's own figure. A run that settles stays on it; the one that
+                # does not leaves it, and its frame says so and prints no pass from beyond the scale.
+                beyond = [f(t, 1) for t in v(row["iterates"]) if t > top]
+                self.assertEqual(bool(beyond), not row["settles"], file)
+                self.assertEqual(("超出刻度" if ".zh-CN" in file else "leaves the scale") in content, not row["settles"], file)
+                for number in beyond:
+                    self.assertNotIn(number, content, f"{file} prints {number}, which lies beyond its scale")
             self.assertEqual("does not settle" in step["alt"]["en"], not row["settles"])
             self.assertEqual("sketch" in step["alt"]["en"], row["settles"] and row["outside_the_fitted_range"])
         # Only the last heat sink of the sweep leaves no operating point, and the lab refuses it when asked for one.
@@ -411,16 +420,17 @@ class LossInteractiveFigures(unittest.TestCase):
             self.assertEqual(len(v(row["iterates"])), electro_lab.PASSES + 1)
         last = rows[-1]
         self.assertEqual((last["junction_temperature"], last["loop_gain"], last["iterations_to_within_one_kelvin"]), (None, None, None))
-        passes = v(last["iterates"])
-        self.assertEqual(passes, sorted(passes))
-        self.assertGreater(passes[-1], electro_lab.T_SEARCH)
-        self.assertGreater(passes[-1] - passes[-2], passes[-2] - passes[-3])      # the steps grow again: it runs away
+        run = electro_lab.solve(1.0, v(last["sink_to_ambient"]), lc.T_AMBIENT, lc.MOSFET)["iterates"]
+        self.assertEqual(v(last["iterates"]), run[:electro_lab.PASSES + 1])
+        self.assertEqual(run, sorted(run))
+        self.assertGreater(run[-1], electro_lab.T_SEARCH)
+        self.assertGreater(run[-1] - run[-2], run[-2] - run[-3])                  # the steps grow again: it runs away
         with self.assertRaisesRegex(ValueError, "runs away"):
             electro_lab.analyse(r_sa=v(last["sink_to_ambient"]))
         # The default step is the iteration of the worked example.
         default = rows[electro_lab.SINK_STEPS.index(lc.R_SA)]
-        printed = v(loop["iterates"])
-        self.assertEqual(v(default["iterates"])[:len(printed)], printed)
+        self.assertEqual(v(default["iterates"]), v(loop["iterates"])[:electro_lab.PASSES + 1])
+        self.assertLess(figures.ITERATION_SCALE[0], lc.T_AMBIENT)                  # the first pass starts on the scale
         self.assertEqual((v(default["junction_temperature"]), v(default["loop_gain"]), default["iterations_to_within_one_kelvin"]),
                          (v(loop["junction_temperature"]), v(loop["loop_gain"]), loop["iterations_to_within_one_kelvin"]))
 

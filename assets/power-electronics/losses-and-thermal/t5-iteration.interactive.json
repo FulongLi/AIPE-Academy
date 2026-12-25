@@ -281,58 +281,14 @@
     },
     {
       "frame": "t5-iteration.f07",
-      "number": 2.4,
-      "value": {
-        "en": "2.4 K/W",
-        "zh-CN": "2.4 K/W"
-      },
-      "alt": {
-        "en": "With a heat sink of 2.4 K/W the junction temperature settles at 245.9 degrees Celsius. It is within one kelvin of that after 12 passes; the loop gain is 0.68. That is above the device limit of 175 degrees, where the model is only a sketch.",
-        "zh-CN": "散热器热阻 2.4 K/W 时，结温稳定在 245.9 °C，绕回路 12 圈后进入 1 K 以内，环路增益为 0.68。这已高于 175 °C 的器件上限，模型在那里只能示意。"
-      },
-      "readouts": [
-        {
-          "label": {
-            "en": "Junction temperature",
-            "zh-CN": "结温"
-          },
-          "value": {
-            "en": "settles at 245.9 °C",
-            "zh-CN": "稳定在 245.9 °C"
-          }
-        },
-        {
-          "label": {
-            "en": "Within one kelvin after",
-            "zh-CN": "收敛到 1 K 以内需要"
-          },
-          "value": {
-            "en": "12 passes",
-            "zh-CN": "12 圈"
-          }
-        },
-        {
-          "label": {
-            "en": "Loop gain",
-            "zh-CN": "环路增益"
-          },
-          "value": {
-            "en": "0.68",
-            "zh-CN": "0.68"
-          }
-        }
-      ]
-    },
-    {
-      "frame": "t5-iteration.f08",
       "number": 2.7,
       "value": {
         "en": "2.7 K/W",
         "zh-CN": "2.7 K/W"
       },
       "alt": {
-        "en": "With a heat sink of 2.7 K/W the iteration does not settle: 178.2, 225.7 and 255.6 degrees Celsius after the first passes, and it keeps rising. No operating point is left: thermal runaway, far above the device limit of 175 degrees.",
-        "zh-CN": "散热器热阻 2.7 K/W 时迭代不会稳定：前几圈之后为 178.2 °C、225.7 °C、255.6 °C，并且一直上升。已经没有工作点：这就是热失控，温度远高于 175 °C 的器件上限。"
+        "en": "With a heat sink of 2.7 K/W the iteration does not settle. After the first pass the junction is at 178.2 degrees Celsius, above the device limit of 175 degrees; then the line leaves the scale. No operating point is left: thermal runaway.",
+        "zh-CN": "散热器热阻 2.7 K/W 时迭代不会稳定。第 1 圈之后结温为 178.2 °C，已高于 175 °C 的器件上限；随后曲线超出刻度。已经没有工作点：这就是热失控。"
       },
       "readouts": [
         {
