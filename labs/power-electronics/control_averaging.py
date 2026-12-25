@@ -76,7 +76,7 @@ ECHO_DIVISORS = (20, 10, 4)                  # test frequencies at which the ech
 MODEL_SHARES = (0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 0.5)  # frequencies of the model table, as shares of the switching frequency
 PERTURBATIONS = (0.02, 0.05, 0.1, 0.2, 0.5)  # relative perturbation of duty cycle and input voltage together
 STATED_PERTURBATION = 0.1
-SETTLE_TIME_CONSTANTS = 9.0                  # the simulation starts beside its steady state: wait this long for the resonance to die out
+SETTLE_TIME_CONSTANTS = 13.0                 # the simulation starts beside its periodic state: wait this long for the resonance to die out
 STEP_WINDOW_RESONANCE_PERIODS = 4.0
 STEPS_PER_PERIOD = 100
 TEST_AMPLITUDE = 0.02
@@ -192,6 +192,11 @@ def measured_points(plant: core.Plant) -> dict:
                      "magnitude_difference": q(core.db(abs(value / model)), "dB"),
                      "phase_difference": q(math.degrees(cmath.phase(value / model)), "deg")})
     worst_db = max(rows, key=lambda r: abs(r["magnitude_difference"]["value"]))
+    # What remains at the worst point: measured again with half the test amplitude. It shrinks, so it belongs to the
+    # size of the test signal and not to the average.
+    f_worst = worst_db["frequency"]["value"]
+    again = core.measure_switched(plant, f_worst, TEST_AMPLITUDE / 2.0, settle_periods(plant, f_worst), steps_per_period=STEPS_PER_PERIOD)
+    at_half = abs(core.db(abs(again / plant.control_to_output(2j * math.pi * f_worst))))
     worst_deg = max(rows, key=lambda r: abs(r["phase_difference"]["value"]))
     return {"executed": True,
             "method": "control_core.measure_switched: the duty cycle of the switched circuit is wobbled by a sine, and the output voltage "
@@ -201,8 +206,12 @@ def measured_points(plant: core.Plant) -> dict:
             "largest_magnitude_difference_at": worst_db["frequency"],
             "largest_phase_difference": q(abs(worst_deg["phase_difference"]["value"]), "deg"),
             "largest_phase_difference_at": worst_deg["frequency"],
-            "agree_within_a_tenth_of_a_decibel_and_half_a_degree": abs(worst_db["magnitude_difference"]["value"]) < 0.1
-                                                                   and abs(worst_deg["phase_difference"]["value"]) < 0.5}
+            "largest_magnitude_difference_at_half_the_amplitude": q(at_half, "dB"),
+            "note": "The simulation is second-order accurate and waits thirteen time constants of the resonance before it reads. "
+                    "What remains at the highest test frequency shrinks when the test amplitude is halved: it comes from the "
+                    "finite size of the test signal, not from averaging.",
+            "agree_within_a_hundredth_of_a_decibel_and_of_a_degree": abs(worst_db["magnitude_difference"]["value"]) < 0.01
+                                                                     and abs(worst_deg["phase_difference"]["value"]) < 0.01}
 
 
 def duty_step(plant: core.Plant, step: float) -> dict:

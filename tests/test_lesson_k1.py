@@ -72,8 +72,8 @@ class VoltageModeLesson(course.LessonChecks, unittest.TestCase):
             f(1e3 * v(step["averaged"]["dip"]), 1, "mV"),
             f(1e6 * v(step["switched"]["recovery"]), 0, MU + "s"),
             f(1e3 * v(crossover_row(3e3)["dip"]), 1, "mV"),
-            f(1e3 * v(RESULT["large_step"]["switched"]["dip"]), 1, "mV"),
-            f(1e3 * v(RESULT["large_step"]["dip_if_the_loop_stayed_linear"]), 1, "mV"),
+            f(v(RESULT["large_step"]["switched"]["dip"]), 2, "V"),
+            f(v(RESULT["large_step"]["dip_if_the_loop_stayed_linear"]), 2, "V"),
             f(v(peak["open_loop"]["impedance"]), 2, OMEGA),
             f(v(peak["closed_loop"]["impedance"]), 3, OMEGA),
             f(v(peak["closed_loop"]["frequency"]) / 1e3, 2, "kHz"),
@@ -194,6 +194,35 @@ class VoltageModeLesson(course.LessonChecks, unittest.TestCase):
         self.assertLess(v(impedance_at(3e4)["loop_gain"]), 1.0)
         for frequency in (100.0, 1e3):
             self.assertLess(v(impedance_at(frequency)["closed_loop"]), 0.05 * v(impedance_at(frequency)["open_loop"]))
+
+    def test_what_the_lesson_says_about_ten_times_the_gain_and_about_delay(self):
+        # Answer 5: beyond half the switching frequency on paper, and in the switched circuit the ripple on the control
+        # voltage reaches the limits of the ramp, which it does not with the designed gain. No oscillation is claimed.
+        strong = lab.design("type 3").scaled(10.0)
+        self.assertGreater(abs(cc.loop_gain(lab.PLANT, strong, 2j * math.pi * 50e3)), 1.0)
+        trace = cc.simulate(lab.PLANT, strong, 2e-3, switched=True)
+        self.assertTrue(max(trace.control) > 0.99 * cc.V_RAMP or min(trace.control) < 0.01 * cc.V_RAMP)
+        calm = cc.simulate(lab.PLANT, lab.design("type 3"), 2e-3, switched=True)
+        self.assertLess(max(calm.control), 0.75 * cc.V_RAMP)
+        self.assertGreater(min(calm.control), 0.25 * cc.V_RAMP)
+        # The loop gain of this lesson holds no delay: its phase is that of compensator and converter alone.
+        s = 2j * math.pi * 10e3
+        self.assertAlmostEqual(abs(cc.loop_gain(lab.PLANT, lab.design("type 3"), s) - lab.design("type 3")(s) * lab.PLANT.control_to_output(s) / cc.V_RAMP), 0.0, places=12)
+        for language, words in (("en", ("without delay", "dq-frame-and-current-loop.md", "(planned)", "distance from")), ("zh-CN", ("没有延迟", "dq-frame-and-current-loop.zh-CN.md", "（计划中）", "的距离"))):
+            for word in words:
+                self.assertIn(word, self.text(language=language), word)
+
+    def test_the_unstable_loops_oscillate_in_the_switched_circuit(self):
+        for kind in ("integrator", "type 2"):
+            self.assertGreater(v(design(kind)["time_simulation"]["output_swing_at_the_end"]), 0.2)
+        self.assertLess(v(design("type 3")["time_simulation"]["output_swing_at_the_end"]), 1e-3)
+
+    def test_the_dip_does_not_depend_on_the_time_step(self):
+        coarse, fine = lab.step_metrics(10e3, True, steps_per_period=200), lab.step_metrics(10e3, True, steps_per_period=1000)
+        self.assertAlmostEqual(v(coarse["dip"]) / v(fine["dip"]), 1.0, delta=0.005)
+        self.assertEqual(v(coarse["recovery"]), v(fine["recovery"]))
+        self.assertEqual(RESULT["load_step"]["step_instant"], "start of a switching period")
+        self.assertIn("limit of this model", RESULT["large_step"]["note"])
 
     # ---- the questions
     def test_the_answers_of_the_questions(self):

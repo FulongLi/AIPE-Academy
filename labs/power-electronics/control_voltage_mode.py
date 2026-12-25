@@ -37,14 +37,19 @@ Outputs (JSON)
 
     Dip, overshoot and recovery are read on the means of the output voltage over each switching period, as
     control_core.simulate records them, so the switching ripple is not in them. The recovery is the time after
-    which that mean stays within the band (5 mV) around the reference.
+    which that mean stays within the band (5 mV) around the reference. The load steps at the start of a switching
+    period; a step at another instant of the period gives a somewhat different dip. The control voltage is held
+    between zero and the peak of the sawtooth: this limit is part of the model, and the dip of a step that reaches
+    it (large_step) belongs to that limit, not to the converter alone.
 
 Validation performed by the script
     The loop gain of every design has magnitude one at the wanted crossover. The phase margin equals 180 degrees
     less the integrator's 90, plus the plant's phase, plus the compensator's boost. The factored plant equals the
     circuit's transfer function. The operating point equals that of labs/power-electronics/switching_cell.py. The
     verdict read from the margins equals what the switched circuit does in time. Around a small step the switched
-    circuit and the averaged model agree within a tenth of the dip.
+    circuit and the averaged model agree within a tenth of the dip. Convergence in the time step: the test of this
+    lab runs the default load step with 200 and with 1000 steps per period (step_response(..., steps_per_period=))
+    and finds the same dip within 0.5 % and the same recovery time.
 
 Limits
     A model result, not a measurement: an averaged small-signal model and a time-stepping simulation of ideal
@@ -115,19 +120,19 @@ def bode(function, start: float = 100.0, stop: float = PLANT.frequency / 2.0, pe
 
 
 @functools.lru_cache(maxsize=None)
-def step_response(crossover: float, switched: bool, load: float = STEP_LOAD) -> dict:
+def step_response(crossover: float, switched: bool, load: float = STEP_LOAD, steps_per_period: int = 200) -> dict:
     """The type-3 loop answering a load step: time from the step (s), the per-period means of the output voltage
     (V) and the control voltage at the end of each period (V)."""
     compensator, period = design("type 3", crossover), PLANT.period
     before = SETTLE if switched else period  # the averaged model starts in its steady state and needs no settling
-    trace = cc.simulate(PLANT, compensator, before + AFTER, (cc.Event(before, "load", load),), switched=switched)
+    trace = cc.simulate(PLANT, compensator, before + AFTER, (cc.Event(before, "load", load),), switched=switched, steps_per_period=steps_per_period)
     first = int(round(before / period))
     return {"time": [(k + 1) * period for k in range(len(trace.v_out) - first)], "v_out": trace.v_out[first:],
             "control": trace.control[first:], "start": trace.v_out[first - 1]}
 
 
-def step_metrics(crossover: float, switched: bool, load: float = STEP_LOAD) -> dict:
-    response = step_response(crossover, switched, load)
+def step_metrics(crossover: float, switched: bool, load: float = STEP_LOAD, steps_per_period: int = 200) -> dict:
+    response = step_response(crossover, switched, load, steps_per_period)
     reference = PLANT.v_out * cc.SENSE_GAIN
     lowest = min(response["v_out"])
     outside = [k for k, value in enumerate(response["v_out"]) if abs(value - reference) > BAND]
@@ -293,9 +298,11 @@ def analyse(crossover: float = CROSSOVER, wanted_margin: float = WANTED_MARGIN, 
             raise ValueError("internal check failed: the switched circuit and the averaged model disagree about the dip")
         result["load_step"] = {"current_before": q(PLANT.current, "A"), "current_after": q(PLANT.v_out / step_load, "A"), "band": q(BAND, "V"),
                                "switched": switched, "averaged": averaged, "dip_difference": q(difference, "V"),
-                               "read_on": "means of the output voltage over each switching period"}
+                               "read_on": "means of the output voltage over each switching period",
+                               "step_instant": "start of a switching period"}
         large = step_metrics(crossover, True, LARGE_STEP_LOAD)
         result["large_step"] = {"current_after": q(PLANT.v_out / LARGE_STEP_LOAD, "A"), "switched": large,
+                                "note": "the control voltage is held between zero and the peak of the sawtooth: a limit of this model, on which the dip depends",
                                 "dip_if_the_loop_stayed_linear": q(switched["dip"]["value"] * (PLANT.v_out / LARGE_STEP_LOAD - PLANT.current)
                                                                    / (PLANT.v_out / step_load - PLANT.current), "V")}
     else:

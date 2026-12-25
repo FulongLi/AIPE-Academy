@@ -134,11 +134,12 @@ class Defaults(unittest.TestCase):
         step = RESULT["load_step"]
         self.assertEqual(v(step["current_before"]), 2.5)
         self.assertEqual(v(step["current_after"]), 3.0)
-        self.assertAlmostEqual(1e3 * v(step["switched"]["dip"]), 61.25, places=1)
-        self.assertAlmostEqual(1e3 * v(step["averaged"]["dip"]), 61.76, places=1)
+        self.assertAlmostEqual(1e3 * v(step["switched"]["dip"]), 60.55, places=1)
+        self.assertAlmostEqual(1e3 * v(step["averaged"]["dip"]), 61.29, places=1)
         self.assertAlmostEqual(v(step["dip_difference"]), abs(v(step["switched"]["dip"]) - v(step["averaged"]["dip"])), places=12)
         self.assertLess(v(step["dip_difference"]), 0.02 * v(step["switched"]["dip"]))
-        self.assertAlmostEqual(1e6 * v(step["switched"]["recovery"]), 420.0, places=6)
+        self.assertAlmostEqual(1e6 * v(step["switched"]["recovery"]), 450.0, places=6)
+        self.assertEqual(step["step_instant"], "start of a switching period")
         for model in ("switched", "averaged"):
             self.assertTrue(step[model]["recovered_within_the_run"])
             self.assertFalse(step[model]["control_reaches_limit"])
@@ -156,7 +157,19 @@ class Defaults(unittest.TestCase):
         self.assertAlmostEqual(v(metrics["recovery"]), (last + 2) * 1e-5, places=12)
         self.assertAlmostEqual(response["start"], 12.0, delta=1e-4)  # the start-up transient is over before the step
 
+    def test_dip_and_recovery_do_not_depend_on_the_time_step(self):
+        coarse, fine = lab.step_metrics(10e3, True, steps_per_period=200), lab.step_metrics(10e3, True, steps_per_period=1000)
+        self.assertAlmostEqual(v(coarse["dip"]) / v(fine["dip"]), 1.0, delta=0.005)
+        self.assertEqual(v(coarse["recovery"]), v(fine["recovery"]))
+        self.assertEqual(f"{1e3 * v(coarse['dip']):.1f}", "60.6")
+        self.assertAlmostEqual(1e3 * v(fine["dip"]), 60.5, delta=0.05)
+        # The saturated step too, with the model's limit on the control voltage.
+        coarse, fine = lab.step_metrics(10e3, True, lab.LARGE_STEP_LOAD, 200), lab.step_metrics(10e3, True, lab.LARGE_STEP_LOAD, 1000)
+        self.assertAlmostEqual(v(coarse["dip"]) / v(fine["dip"]), 1.0, delta=0.005)
+        self.assertEqual(f"{v(coarse['dip']):.2f}", f"{v(fine['dip']):.2f}")
+
     def test_large_step_reaches_the_limit_of_the_control_voltage(self):
+        self.assertIn("limit of this model", RESULT["large_step"]["note"])
         large = RESULT["large_step"]
         self.assertEqual(v(large["current_after"]), 5.0)
         self.assertTrue(large["switched"]["control_reaches_limit"])

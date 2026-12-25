@@ -2,7 +2,7 @@
 
 > Module: `pe.modelling` · Converter modelling, lesson 1 · Level: undergraduate · Suggested time: 60 minutes · Lab: `labs/power-electronics/control_averaging.py`
 
-A converter switches, and a switched circuit has no transfer function. Averaged over one switching period it has one, and that transfer function is what every control loop of this course is designed on.
+A converter switches, and a switched circuit has no transfer function. Averaged over one switching period it has one, and control loops are designed on it.
 
 ## What you will be able to do
 
@@ -16,7 +16,7 @@ A converter switches, and a switched circuit has no transfer function. Averaged 
 
 *Figure 1. The duty cycle steps from 0.50 to 0.55: the switched circuit and the averaged circuit.*
 
-The 24 V to 12 V converter of [Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md), in open loop. The slow ringing belongs to inductor and capacitor, the fast ripple to the switching; the average keeps the first.
+The 24 V to 12 V converter of [Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md) with 150 μH and 100 μF, at a fixed duty cycle. The slow ringing belongs to inductor and capacitor, the fast ripple to the switching; the average keeps the ringing.
 
 ## Averaging over one period
 
@@ -24,19 +24,19 @@ The 24 V to 12 V converter of [Buck converter fundamentals](../dc-dc-conversion/
 
 *Figure 2. The averaged circuit: one controlled source where the switches were.*
 
-The switch node is at the input voltage $$v_{in}$$ (V) for the share $$d$$ of the switching period $$T_s$$ (s), the duty cycle, and at zero for the rest. Anything much slower than the switching sees only the average over a period:
+For the share $$d$$, the duty cycle, of the switching period $$T_s$$ (s) the switch node is at the input voltage $$v_{in}$$ (V), and at zero for the rest. Anything much slower sees only the average:
 
 $$
 \bar{v}_{sw} = d\,v_{in}
 $$
 
-Put a source of that value where the source and the switches were, and no switch is left. With $$L$$ (H) and $$C$$ (F), the load $$R$$ (Ω), the inductor current $$i_L$$ (A), the voltage $$v_C$$ (V) inside the capacitor and the output voltage $$v$$ (V), the averages obey
+A source of that value in place of source and switches leaves no switch. With $$L$$ (H) and $$C$$ (F), the load $$R$$ (Ω), the inductor current $$i_L$$ (A), the voltage $$v_C$$ (V) inside the capacitor and the output voltage $$v_{out}$$ (V), the averages obey
 
 $$
-L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}, \qquad C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}}{R}
+L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}, \qquad C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
 $$
 
-The output is $$v_C$$ plus the drop of the capacitor current across its series resistance $$r_C$$ (Ω). With both derivatives at zero this is volt-second and charge balance again: $$V = D\,V_{in}$$.
+The output is $$v_C$$ plus the drop of the capacitor current across its series resistance $$r_C$$ (Ω). With both derivatives at zero this is volt-second and charge balance: $$V_{out} = D\,V_{in}$$.
 
 ## Small signals around an operating point
 
@@ -50,7 +50,7 @@ $$
 d\,v_{in} = D\,V_{in} + V_{in}\,\hat{d} + D\,\hat{v}_{in} + \hat{d}\,\hat{v}_{in}
 $$
 
-The first term is the operating point. The next two are linear and are kept; the last is the product of two small changes and is dropped. With 10 % on both, the kept terms are 2.4 V and the dropped one 0.12 V.
+The first term is the operating point; the next two are linear and kept; the last, a product of two small changes, is dropped. With 10 % on both, the kept terms sum to 2.4 V and the dropped one is 0.12 V.
 
 With a constant input voltage nothing is dropped: the averaged buck converter is linear in the duty cycle while it stays between zero and one.
 
@@ -60,53 +60,53 @@ With a constant input voltage nothing is dropped: the averaged buck converter is
 
 *Figure 4. Magnitude and phase of the control-to-output transfer function at 4.8 Ω. On the AIPE website the load can be changed.*
 
-With the input voltage held still, the source of Figure 2 is $$V_{in}\,\hat{d}$$ and drives a divider: the inductor above, the capacitor branch in parallel with the load below. With the complex frequency $$s$$ (rad/s) of the Foundations lesson on transfer functions and Bode plots, the divider is
+With the input voltage held still, the source of Figure 2 is $$V_{in}\,\hat{d}$$ and drives a divider: the inductor above, the capacitor branch in parallel with the load below. With the complex frequency $$s$$ (rad/s), the divider is
 
 $$
-G_{vd}(s) = \frac{\hat{v}}{\hat{d}} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
+G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
 $$
 
 $$
 \omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}, \qquad Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}, \qquad \omega_z = \frac{1}{r_C\,C}
 $$
 
-Slow changes pass with the gain $$V_{in}$$, in volts per unit of duty cycle.
+Slow changes pass with the gain $$V_{in}$$, in volts per unit of duty cycle. In decibels (twenty times the logarithm of the magnitude), 0 dB is 1 V per unit of duty cycle.
 
 At the resonance $$\omega_0$$ (rad/s) inductor and capacitor exchange energy, and only the load and $$r_C$$ damp them: the quality factor $$Q$$ says how high the peak stands, and a lighter load raises it. Above $$\omega_z$$ (rad/s) the capacitor branch is its resistance, and the slope and the phase recover.
 
 ## Asking the switched circuit
 
-![The Bode plot of the model from 500 Hz to 50 kHz with six points on it, at 1, 1.25, 2, 5, 10 and 25 kHz, measured on the switched circuit; in magnitude and in phase the points lie on the line](../../../assets/power-electronics/modelling-and-control/m1-measured.svg)
+![The Bode plot of the model from 500 Hz to 50 kHz with six points on it, at 1, 1.25, 2, 5, 10 and 25 kHz, read from the switched simulation; in magnitude and in phase the points lie on the line](../../../assets/power-electronics/modelling-and-control/m1-measured.svg)
 
 *Figure 5. The model as a line, the switched circuit as points.*
 
-The lab steps the switched circuit in time, adds a sine of amplitude 0.02 to its duty cycle and reads the part of the output voltage at that frequency. No average and no transfer function enters that measurement.
+The lab steps the switched circuit in time, adds a sine of amplitude 0.02 to its duty cycle and reads the part of the output voltage at that frequency, with no average and no transfer function.
 
-Six such points up to 25 kHz lie on the model's curve, in magnitude and in phase.
+Six such points up to 25 kHz lie on the model's curve. What remains at 25 kHz shrinks with the test sine: it belongs to the test signal, not to the average.
 
 ## What the average leaves out
 
-![Two curves from 1 kHz to 50 kHz: the answer at the test frequency falls steeply, the echo at the switching frequency less the test frequency stays nearly flat near minus 36 dB; the gap is 41.8 dB at 5 kHz and 13.0 dB at 25 kHz, and the curves meet at 50 kHz](../../../assets/power-electronics/modelling-and-control/m1-echo.svg)
+![Two curves from 1 kHz to 50 kHz: the answer at the test frequency falls steeply, the echo at the switching frequency less the test frequency rises slowly from minus 37 dB to minus 30 dB; the gap is 41.9 dB at 5 kHz and 13.1 dB at 25 kHz, and the curves meet at 50 kHz](../../../assets/power-electronics/modelling-and-control/m1-echo.svg)
 
 *Figure 6. The output at the test frequency and its echo at the switching frequency less the test frequency; switching at 100 kHz.*
 
-First the ripple: 0.4 A in the inductor and 20 mV at the output are not in the model. Second, the duty cycle acts once per period, when the switch node falls. A change of the duty cycle adds or removes one sliver of voltage per period, so the switch node carries a sampled copy of $$\hat{d}$$.
+First the ripple: 0.4 A in the inductor and, with the capacitor's assumed series resistance of 0.05 Ω, 20 mV at the output are not in the model. Second, the duty cycle acts once per period, when the switch node falls: a change adds or removes one sliver of voltage per period, so the switch node carries a sampled copy of $$\hat{d}$$.
 
-A signal of frequency $$f$$ sampled at the switching frequency $$f_s$$ also holds $$f_s - f$$: an echo, as large at the switch node as the signal itself. At 5 kHz the filter leaves the echo 41.8 dB below the answer. At 25 kHz the distance is 13.0 dB, and at 50 kHz the two are one frequency.
+A signal of frequency $$f$$ sampled at the switching frequency $$f_s$$ (both in Hz) also holds $$f_s - f$$: an echo, as large at the switch node as the signal itself. At 5 kHz the filter leaves the echo 41.9 dB below the answer. At 25 kHz the distance is 13.1 dB, and at 50 kHz the two are one frequency.
 
 A feedback loop returns the echo to the duty cycle, so the model is trusted only well below $$f_s/2$$. It also assumes continuous inductor current and no saturation.
 
 ## Worked example
 
-The converter of this course: 24 V in, a duty cycle of 0.5, a load of 4.8 Ω, and a capacitor series resistance of 0.05 Ω (assumed, describes no product).
+The converter of this course: 24 V in, a duty cycle of 0.5, 150 μH, 100 μF with a series resistance of 0.05 Ω (assumed, describes no product) and a load of 4.8 Ω.
 
 1. Low-frequency gain: 24 V per unit of duty cycle, which is 27.6 dB.
 2. Pole pair: resonance at 1.29 kHz, a Q of 3.40, a peak 10.7 dB above the low-frequency gain.
 3. Zero of the capacitor branch: 31.8 kHz.
-4. Raise the duty cycle by 0.05: the output settles at 13.2 V after a peak of 13.95 V in both circuits, whose period means never differ by more than 2.0 mV.
-5. Six points measured on the switched circuit differ from the model by 0.03 dB and 0.18° at most.
+4. Raise the duty cycle by 0.05: the output settles at 13.2 V after a peak of 13.95 V in both circuits.
+5. Six points read from the switched simulation differ from the model by 0.006 dB and 0.001° at most.
 
-Results of an averaged model and of a time-stepping simulation of ideal elements, not a measurement.
+Results of an averaged model and a simulation of ideal elements, not a measurement.
 
 ## Try it
 
@@ -116,7 +116,7 @@ python labs/power-electronics/control_averaging.py --load 48
 python labs/power-electronics/control_averaging.py --duty-step 0.2 --no-simulation
 ```
 
-The script needs only Python and uses no AIPE tool. It derives the transfer function twice and checks it against its own simulation of the switched circuit; with `--no-simulation` it says what it skipped. Predict first: at a load of 48 Ω, does the peak rise or fall, and does the low-frequency gain move?
+The script needs only Python and uses no AIPE tool. It derives the transfer function of Figure 4 twice and checks it against its own switched simulation; with `--no-simulation` it says what it skipped. Predict first: at a load of 48 Ω, does the peak rise or fall, and does the low-frequency gain move?
 
 ## Check yourself
 
@@ -138,9 +138,9 @@ The script needs only Python and uses no AIPE tool. It derives the transfer func
 
 ## Where AIPE uses this
 
-No AIPE tool derives or checks the small-signal model of a buck converter today. The nearest is [pe-python-control-analysis](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/pe-python-control-analysis/SKILL.md), a prototype skill of AIPE Simulation Skills: a written procedure whose script evaluates the ideal transfer function for its own example values, without series resistance or a switched check. [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/models.md) sizes the inductor and capacitor of a buck converter and holds no transfer function for it.
+No AIPE tool derives or checks the small-signal model of a buck converter. The nearest is [pe-python-control-analysis](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/pe-python-control-analysis/SKILL.md), a prototype skill of AIPE Simulation Skills whose script evaluates the ideal transfer function for its own example values, without series resistance or a switched check. [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/models.md) sizes a buck converter's inductor and capacitor and holds no transfer function for it.
 
-For the boost converter, whose averaged equations are not linear in the duty cycle, and its right-half-plane zero, read the AIPE article [Small-Signal Modelling from First Principles: A Boost Converter Walkthrough](https://aipel.co.uk/resources/blog/small-signal-modelling-boost-converter/).
+For the boost converter and its right-half-plane zero, read the AIPE article [Small-Signal Modelling from First Principles: A Boost Converter Walkthrough](https://aipel.co.uk/resources/blog/small-signal-modelling-boost-converter/).
 
 ## Sources
 

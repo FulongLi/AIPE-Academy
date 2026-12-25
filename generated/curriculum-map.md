@@ -435,7 +435,7 @@ Requires: `pe.modelling`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Voltage-mode control and compensator design (`/academy/power-electronics/voltage-mode-control-and-compensator-design/`, en) | lesson | draft | Read from the converter's phase at the wanted crossover frequency how much phase a compensator must add | `averaging-and-the-buck-small-signal-model` |
-| 电压模式控制与补偿器设计 (`/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/`, zh-CN) | lesson | draft | 根据变换器在所要穿越频率处的相位，读出补偿器必须提升多少相位 | `averaging-and-the-buck-small-signal-model-zh` |
+| 电压模式控制与补偿器设计 (`/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/`, zh-CN) | lesson | draft | 根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位 | `averaging-and-the-buck-small-signal-model-zh` |
 | Current-mode control (`/academy/power-electronics/current-mode-control/`, en) | lesson | draft | Explain peak current-mode control and say when an error of the inductor current grows | `voltage-mode-control-and-compensator-design` |
 | 电流模式控制 (`/academy/power-electronics/current-mode-control-zh/`, zh-CN) | lesson | draft | 说明峰值电流模式控制，并判断电感电流的误差何时会增大 | `voltage-mode-control-and-compensator-design-zh` |
 | The dq frame and the current loop (`/academy/power-electronics/dq-frame-and-current-loop/`, en) | lesson | draft | Transform three-phase quantities to dq and back, and compute power from them | `inverter-device-and-dc-link-currents` |

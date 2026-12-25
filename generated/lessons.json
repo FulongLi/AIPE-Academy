@@ -25,7 +25,7 @@
         "buck-converter-fundamentals"
       ],
       "references": [],
-      "sha256": "96abc0fd165761b855394b6e3c0d60212e742042db5c4e25c622b5f547256b1a",
+      "sha256": "117b85676c664db663cfd1de4ba7558f3dd4e07b3aab1febca9c97d9e13cf5bc",
       "slug": "averaging-and-the-buck-small-signal-model",
       "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md",
       "sources_verification": "not-verified-online",
@@ -72,7 +72,7 @@
         "buck-converter-fundamentals"
       ],
       "references": [],
-      "sha256": "b6b44675d3d5e67c833cb659f4d4e79d342bf88b4dfc40f8eb9fa3eabb25d6c0",
+      "sha256": "9e5849182083fc94951676efd53b65e89dbb528daca0338d5ee52855db9542a4",
       "slug": "averaging-and-the-buck-small-signal-model-zh",
       "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -727,7 +727,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "9082a700d3de1dab3def87b82218fe9c94cbfbe755d57b71d49addda5f268aa2",
+      "sha256": "84ff0f3ecef2e93d9cc7709aa4f9c689371af011929815701d8773ccf17aceb2",
       "slug": "current-mode-control",
       "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.md",
       "sources_verification": "not-verified-online",
@@ -778,7 +778,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "f0fae1b54566f3992634a29f48f90ee66e0f5b84eaf917103b21730fde0aef1a",
+      "sha256": "603ca66afe2eac7fe09a355266c07592ba135b3aecbb443101c769d8d96ce357",
       "slug": "current-mode-control-zh",
       "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -989,7 +989,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "d7dd7ec4357cbfee1cb13c67b241a9ab3debf9921c9be22a7996d121a9161d2a",
+      "sha256": "12d5517cba76d4a86103416cd90740427efcdde9b598c020b21fc428a3e7dead",
       "slug": "design-oriented-analysis-of-transfer-functions",
       "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.md",
       "sources_verification": "not-verified-online",
@@ -1040,7 +1040,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "c6ca5ceb197b5dc82c5e7e094ae55a53f5c20b3cb45e295b8d070ef13daf4da3",
+      "sha256": "17d6a13257cdb82366e697fe8bd2ae47970bc9a0ee0b274a56c17fb46752a67a",
       "slug": "design-oriented-analysis-of-transfer-functions-zh",
       "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3310,7 +3310,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "e304ec71b23743a6611640ce6db8d6e05920a5d1422368b6df2e44a0bc6e8f59",
+      "sha256": "625cb7ec17f8a1e29558e477746bdc31e8f73fe0c48d686baeae395419d61753",
       "slug": "voltage-mode-control-and-compensator-design",
       "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md",
       "sources_verification": "not-verified-online",
@@ -3347,9 +3347,9 @@
       ],
       "language": "zh-CN",
       "learning_objectives": [
-        "根据变换器在所要穿越频率处的相位，读出补偿器必须提升多少相位",
+        "根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位",
         "确定 3 型补偿器的零点、极点和增益，并说出什么时候 2 型就够用",
-        "预测环路对负载阶跃和输出阻抗的影响"
+        "预测闭环后负载阶跃的响应和输出阻抗的变化"
       ],
       "level": "undergraduate",
       "module": "pe.control",
@@ -3362,7 +3362,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "8bbc54e2508d2b510dc534bfd11f4d911574b6481c9d0219a4d3b69a0d25213b",
+      "sha256": "7889de07047db4bcaa3d3134f7b4170d57f3cc209ed0c253501a191693db6581",
       "slug": "voltage-mode-control-and-compensator-design-zh",
       "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.zh-CN.md",
       "sources_verification": "not-verified-online",

@@ -85,13 +85,13 @@ def fig_peak() -> Figure:
 
 # ---- figure 2: the geometry of an error
 def fig_error() -> Figure:
-    case = R()["ramp_steps"][0]  # duty cycle 0.6, no ramp
+    case = R()["ramp_steps"][0]  # the input fallen to 19 V, no ramp
     errors = [v(e) for e in case["errors"]]
     level = v(case["control_current"])
     fig = Figure(214.0, T("Above a duty cycle of one half, an error of the current grows from period to period",
                           "占空比大于一半时，电流的误差逐周期增大"),
-                 T(f"Inductor current in A at a duty cycle of {v(case['duty']):.1f} without a ramp: steady, and after an error of {errors[0]:.2f} A at the first clock instant (simulation)",
-                   f"占空比 {v(case['duty']):.1f}、无斜坡时的电感电流（单位 A）：稳态波形，以及在第一个时钟时刻加入 {errors[0]:.2f} A 误差后的波形（仿真）"),
+                 T(f"Inductor current in A with {v(case['v_in']):.0f} V at the input (duty cycle {v(case['duty']):.2f}), no ramp: steady, and after an error of {errors[0]:.2f} A at the first clock instant (simulation)",
+                   f"输入为 {v(case['v_in']):.0f} V（占空比 {v(case['duty']):.2f}）、无斜坡时的电感电流（单位 A）：稳态波形，以及在第一个时钟时刻加入 {errors[0]:.2f} A 误差后的波形（仿真）"),
                  T(f"Two triangular currents that both peak at the control level of {level:.2f} A. The steady one repeats. The other starts {errors[0]:.2f} A "
                    f"higher, reaches the level earlier, falls for longer and ends the period {abs(errors[1]):.2f} A below the steady one; after the next period it is "
                    f"{errors[2]:.2f} A above, after the third {abs(errors[3]):.2f} A below.",
@@ -108,8 +108,9 @@ def fig_error() -> Figure:
         plot.fig.line(plot.px(k), plot.py(steady), plot.px(k), plot.py(steady + error), "s2 thick")
         text = ("+" if error > 0 else MINUS) + unit(f"{abs(error):.2f}", "A")
         anchor = "start" if k == 0 else ("end" if k == lab.PERIODS else "middle")
-        dx = units(4) if k == 0 else (-units(4) if k == lab.PERIODS else 0.0)
-        plot.label(k, min(steady, steady + error), text, anchor, dx, size("small") * 1.25)
+        # The first label stands right of the rising edges, clear of the tick labels at the left.
+        dx = units(26) if k == 0 else (-units(4) if k == lab.PERIODS else 0.0)
+        plot.label(k, min(steady, steady + error), text, anchor, dx, size("small") * (0.35 if k == 0 else 1.25))
     fig.legend([("line", "sec", T("steady", "稳态")), ("line", "s1", T("after the error", "加入误差后")),
                 ("line", "s2", T("error at each clock instant", "各时钟时刻的误差"))])
     return fig
@@ -139,14 +140,19 @@ def fig_ramp(share: float = lab.RAMP_SHARE) -> Figure:
     row = ramp_row(share)
     errors = [v(e) for e in row["errors"]]
     level, per_period = v(row["control_current"]), v(row["ramp"]) / plant().frequency
-    fig = Figure(292.0 if narrow() else 232.0, T("The compensating ramp decides whether an error of the current dies out", "补偿斜坡决定电流误差能否消失"),
-                 T(f"Inductor current in A at a duty cycle of {v(row['duty']):.1f}: steady and after an error of {errors[0]:.2f} A, with the falling threshold of the comparator (simulation)",
-                   f"占空比 {v(row['duty']):.1f} 时的电感电流（单位 A）：稳态波形和加入 {errors[0]:.2f} A 误差后的波形，以及比较器逐渐下降的阈值（仿真）"),
+    fig = Figure(262.0 if narrow() else 216.0, T("The compensating ramp decides whether an error of the current dies out", "补偿斜坡决定电流误差能否消失"),
+                 T(f"Inductor current in A with {v(row['v_in']):.0f} V at the input (duty cycle {v(row['duty']):.2f}): steady and after an error of {errors[0]:.2f} A, with the falling threshold of the comparator (simulation)",
+                   f"输入为 {v(row['v_in']):.0f} V（占空比 {v(row['duty']):.2f}）时的电感电流（单位 A）：稳态波形和加入 {errors[0]:.2f} A 误差后的波形，以及比较器逐渐下降的阈值（仿真）"),
                  T(f"Drawn with a compensating ramp of {share_text(lab.RAMP_SHARE)} of the falling slope of the inductor current: the threshold falls during each "
                    "period, the current that started with an error meets it earlier and at a higher point, and the error is smaller after every period.",
                    f"图中补偿斜坡为电感电流下降斜率的 {share_text(lab.RAMP_SHARE)}：阈值在每个周期内下降，带误差的电流更早、在更高处碰到它，误差逐周期变小。"),
                  fixed=True)
-    plot = Plot(fig, 46, 14, 372, 150, (0.0, lab.PERIODS), (1.95, 3.25))
+    # The read-outs of the step, as plain text above the plot.
+    line = size("text") * 1.4
+    fig.text(6, line, T("Ramp: ", "斜坡：") + share_text(share) + T(" of the falling slope", "（占下降斜率的比例）"))
+    fig.text(6, 2 * line, T("Factor per period: ", "每周期乘以：") + factor_text(row))
+    fig.text(6, 3 * line, T("Below 1 % after: ", "降到 1 % 以下需要：") + count_text(row))
+    plot = Plot(fig, 46, 3 * line + units(16), 372, 150, (0.0, lab.PERIODS), (1.95, 3.25))
     plot.grid([2.0, 2.4, 2.8, 3.2], [unit(f"{x:.1f}", "A") for x in (2.0, 2.4, 2.8, 3.2)], zero=False)
     period_ticks(plot, lab.PERIODS)
     plot.curve(sawtooth(level, per_period, lab.PERIODS), "sec dash")
@@ -155,12 +161,6 @@ def fig_ramp(share: float = lab.RAMP_SHARE) -> Figure:
     for k, error in enumerate(errors):
         steady = row["steady"][2 * k][1]
         plot.fig.line(plot.px(k), plot.py(steady), plot.px(k), plot.py(steady + error), "s2 thick")
-    top = plot.y + plot.h + size("small") * 1.25 + units(10)
-    line = size("text") * 1.45
-    fig.rect(6, top, 428, line * 3 + size("text") * 0.7, "accent f", 4)
-    fig.text(14, top + line, T("Ramp: ", "斜坡：") + share_text(share) + T(" of the falling slope", "（占下降斜率的比例）"))
-    fig.text(14, top + 2 * line, T("Factor per period: ", "每周期乘以：") + factor_text(row))
-    fig.text(14, top + 3 * line, T("Below 1 % after: ", "降到 1 % 以下需要：") + count_text(row))
     fig.legend([("dash", "sec", T("threshold", "阈值")), ("line", "sec", T("steady", "稳态")), ("line", "s1", T("after the error", "加入误差后")),
                 ("line", "s2", T("error", "误差"))])
     return fig
@@ -173,9 +173,9 @@ def ramp_step(share: float) -> dict:
         "number": share,
         "value": both(lambda: share_text(share)),
         "alt": both(lambda: T(
-            f"Compensating ramp of {share_text(share)} of the falling slope at a duty cycle of {v(row['duty']):.1f}: an error of the inductor current is multiplied by "
+            f"Compensating ramp of {share_text(share)} of the falling slope at a duty cycle of {v(row['duty']):.2f}: an error of the inductor current is multiplied by "
             f"{factor_text(row)} each period, " + ("so it grows." if count is None else f"and is below 1 % of its start after {count_text(row)}."),
-            f"占空比 {v(row['duty']):.1f}、补偿斜坡为下降斜率的 {share_text(share)}：电感电流的误差每周期乘以 {factor_text(row)}，"
+            f"占空比 {v(row['duty']):.2f}、补偿斜坡为下降斜率的 {share_text(share)}：电感电流的误差每周期乘以 {factor_text(row)}，"
             + ("因此不断增大。" if count is None else f"{count_text(row)}后降到起始值的 1 % 以下。"))),
         "readouts": [
             {"label": both(lambda: T("Factor per period", "每周期乘以")), "value": both(lambda: factor_text(row))},
@@ -193,7 +193,7 @@ def fig_plant() -> Figure:
     lo, hi = 2.0, math.log10(50e3)
     frequencies = [10.0 ** (lo + (hi - lo) * k / 90.0) for k in range(91)]
     rows_c, rows_d = core.sweep(current, frequencies), core.sweep(duty, frequencies)
-    fig = Figure(298.0, T("With the current loop closed, the plant has one pole and no resonance", "电流环闭合后，被控对象只有一个极点，没有谐振"),
+    fig = Figure(310.0, T("With the current loop closed, the plant has one pole and no resonance", "电流环闭合后，被控对象只有一个极点，没有谐振"),
                  T("Control voltage to output voltage: magnitude in dB and phase in degrees against frequency; lines are models, dots are measured on the switched simulation",
                    "控制电压到输出电压：幅值（dB）和相位（度）随频率的变化；曲线为模型，圆点在开关仿真上测得"),
                  T(f"Two Bode plots. Under duty-cycle control the magnitude is flat at {v(block['duty_cycle_control']['dc_gain_db']):.1f} dB, peaks at the resonance near "
@@ -209,15 +209,16 @@ def fig_plant() -> Figure:
     log_ticks(mag, decades, [""] * 3)
     mag.curve([(math.log10(r["frequency"]), r["magnitude_db"]) for r in rows_d], "s2 thick")
     mag.curve([(math.log10(r["frequency"]), r["magnitude_db"]) for r in rows_c], "s1 thick")
-    phase = Plot(fig, 46, 152, 372, 104, (lo, hi), (-195.0, 5.0))
-    phase.grid([-180.0, -90.0, 0.0], [num(x, 0) + "\u00b0" for x in (-180.0, -90.0, 0.0)], zero=False)
+    phase = Plot(fig, 46, 164 if narrow() else 152, 372, 104, (lo, hi), (-195.0, 5.0))
+    # The narrow edition has no room for the degree sign beside the longest label; the subtitle names the unit.
+    phase.grid([-180.0, -90.0, 0.0], [num(x, 0) + ("" if narrow() else "\u00b0") for x in (-180.0, -90.0, 0.0)], zero=False)
     log_ticks(phase, decades, names)
     phase.curve([(math.log10(r["frequency"]), r["phase_deg"]) for r in rows_d], "s2 thick")
     phase.curve([(math.log10(r["frequency"]), r["phase_deg"]) for r in rows_c], "s1 thick")
     for point in block["measurement"]["points"]:
         x = math.log10(v(point["frequency"]))
-        fig.dot(mag.px(x), mag.py(v(point["measured_db"])), "inkf", units(3.2))
-        fig.dot(phase.px(x), phase.py(v(point["measured_phase"])), "inkf", units(3.2))
+        fig.dot(mag.px(x), mag.py(v(point["measured_db"])), "inkf")
+        fig.dot(phase.px(x), phase.py(v(point["measured_phase"])), "inkf")
     fig.legend([("line", "s2", T("duty-cycle control (voltage mode)", "占空比控制（电压模式）")), ("line", "s1", T("current-mode control, model", "电流模式控制，模型")),
                 ("dot", "inkf", T("current-mode control, measured", "电流模式控制，测得"))])
     return fig
@@ -229,9 +230,9 @@ def fig_step() -> Figure:
     at = v(step["at"])
     cm, vm = step["current_mode"], step["voltage_mode"]
     dip_c, dip_v = abs(v(cm["largest_deviation"])) * 1e3, abs(v(vm["largest_deviation"])) * 1e3
-    fig = Figure(214.0, T("Both loops dip alike at a load step; the current-mode loop recovers sooner", "负载阶跃时两个环路的跌落相近，电流模式环路恢复更快"),
-                 T(f"Output voltage in V, mean over each switching period, for a load step from {v(step['from_current']):.1f} A to {v(step['to_current']):.1f} A at time zero (simulation)",
-                   f"负载在零时刻由 {v(step['from_current']):.1f} A 阶跃到 {v(step['to_current']):.1f} A 时的输出电压（单位 V，每个开关周期的平均值；仿真）"),
+    fig = Figure(214.0, T("With equal crossover both loops dip alike; the current-mode loop recovers sooner", "穿越频率相同时两个环路的跌落相近，电流模式环路恢复更快"),
+                 T(f"Output voltage in V, mean over each switching period, for a load step from {v(step['from_current']):.1f} A to {v(step['to_current']):.1f} A at time zero, the start of a switching period (simulation)",
+                   f"负载在零时刻由 {v(step['from_current']):.1f} A 阶跃到 {v(step['to_current']):.1f} A 时的输出电压（单位 V，每个开关周期的平均值；零时刻是一个开关周期的起点；仿真）"),
                  T(f"Two curves that leave 12 V at the load step. With current-mode control and a type 2 the output dips by {dip_c:.1f} mV and is "
                    f"back within {v(step['band']) * 1e3:.0f} mV after {v(cm['settling_time']) * 1e3:.2f} ms. With voltage-mode control and a type 3 it dips by {dip_v:.1f} mV and "
                    f"needs {v(vm['settling_time']) * 1e3:.2f} ms.",

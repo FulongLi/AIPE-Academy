@@ -107,7 +107,8 @@ class DefaultValues(unittest.TestCase):
         measured = self.result["measured"]
         self.assertTrue(measured["executed"])
         self.assertEqual([v(r["frequency"]) for r in measured["rows"]], [1000.0, 1250.0, 2000.0, 5000.0, 10000.0, 25000.0])
-        self.assertTrue(measured["agree_within_a_tenth_of_a_decibel_and_half_a_degree"])
+        self.assertTrue(measured["agree_within_a_hundredth_of_a_decibel_and_of_a_degree"])
+        self.assertLess(v(measured["largest_magnitude_difference_at_half_the_amplitude"]), v(measured["largest_magnitude_difference"]) / 3.0)
         self.assertLess(v(measured["largest_magnitude_difference"]), 0.05)
         self.assertLess(v(measured["largest_phase_difference"]), 0.25)
         for row in measured["rows"]:

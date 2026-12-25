@@ -24,7 +24,7 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
     MODULE = "pe.control"
     FIGURES = figures
     # The running design, the second operating point of the lesson and round figures it states without computing.
-    GIVEN = ["0.2", "0.6", "20", "50", "10", "2.5", "90", "180"]
+    GIVEN = ["0.2", "24", "12", "19", "50", "10", "2.5", "90", "180"]
     INTERACTIVE = ("k2-ramp",)
 
     @classmethod
@@ -41,6 +41,7 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
             f(v(r["slopes"]["compensating_ramp"]) / 1e3, 0, "A/ms"),
             f(v(r["perturbation"]["factor_without_ramp"]), 2),
             f(v(r["ramp_steps"][0]["factor"]), 2),
+            f(v(r["ramp_steps"][0]["duty"]), 2),
             f(v(r["perturbation"]["factor"]), 2),
             f(v(design_ramp["factor"]), 2),
             f(v(r["ramp_steps"][0]["errors"][0]), 2, "A"),
@@ -61,9 +62,9 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
         ]
 
     def test_the_quoted_values_are_the_ones_printed_in_the_lesson(self):
-        self.assertEqual(self.quoted(), ["80 A/ms", "40 A/ms", MINUS + "1.00", MINUS + "1.50", MINUS + "0.33", MINUS + "0.43", "0.08 A", "328 Hz",
-                                         "31.8 kHz", "27.6 dB", "26.9 dB", "354 Hz", "9.3\u00b0", "2.0 kHz", "80.7\u00b0", "71.5\u00b0",
-                                         MINUS + "62.7 mV", MINUS + "61.3 mV", "0.21 ms", "0.42 ms", "0.40 A"])
+        self.assertEqual(self.quoted(), ["80 A/ms", "40 A/ms", MINUS + "1.00", MINUS + "1.71", "0.63", MINUS + "0.33", MINUS + "0.46", "0.06 A", "328 Hz",
+                                         "31.8 kHz", "27.6 dB", "26.9 dB", "354 Hz", "9.2\u00b0", "2.0 kHz", "80.7\u00b0", "71.5\u00b0",
+                                         MINUS + "62.2 mV", MINUS + "60.6 mV", "0.22 ms", "0.45 ms", "0.40 A"])
         text = self.text()
         for string in self.quoted():
             self.assertIn(string.lstrip(MINUS), text, string)
@@ -128,6 +129,9 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
         self.assertEqual((v(step["from_current"]), v(step["to_current"])), (2.5, 3.0))
         self.assertLess(v(step["current_mode"]["settling_time"]), v(step["voltage_mode"]["settling_time"]))
         # Figure 5: both loops dip by about the same amount within the first periods; recovery in about half the time.
+        # "equal crossovers give nearly equal dips, and the recovery follows each compensator's zeros, which lie higher here."
+        self.assertGreater(v(comp["zero"]), 1.5 * plant.resonance)  # the type 3 of the shared model has its zeros on the resonance
+        self.assertEqual(core.design_type3(plant, 10e3).zeros, (plant.resonance, plant.resonance))
         dips = [abs(v(step[k]["largest_deviation"])) for k in ("current_mode", "voltage_mode")]
         self.assertLess(abs(dips[0] / dips[1] - 1.0), 0.05)
         for k in ("current_mode", "voltage_mode"):
@@ -145,7 +149,9 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(gap["commanded_current"]) - v(gap["gap"]), v(gap["average_current_simulated"]), places=3)
         # Worked example, step 3: the design ramp is the 40 A/ms of the example at both input voltages.
         self.assertAlmostEqual(v(r["ramp_steps"][2]["ramp"]), v(r["slopes"]["compensating_ramp"]))
-        self.assertAlmostEqual(v(r["ramp_steps"][2]["v_in"]), 20.0)
+        self.assertAlmostEqual(v(r["ramp_steps"][2]["v_in"]), 19.0)
+        self.assertAlmostEqual(v(r["ramp_steps"][0]["duty"]), 12.0 / 19.0)
+        self.assertAlmostEqual(v(r["ramp_steps"][0]["factor"]), -12.0 / 7.0)
         # "Try it": the prediction. With the ramp equal to the falling slope the gain at zero frequency is lower.
         self.assertLess(gains[2], gains[1])
 
@@ -153,9 +159,9 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
         plant = core.Plant()
         trace = core.simulate(plant, core.design_type3(plant, 10e3), 300 * plant.period, (core.Event(150 * plant.period, "load", 4.0),))
         after = trace.v_out[150:]
-        self.assertEqual(f((min(after) - plant.v_out) * 1e3, 1, "mV"), MINUS + "61.3 mV")
+        self.assertEqual(f((min(after) - plant.v_out) * 1e3, 1, "mV"), MINUS + "60.6 mV")
         outside = [k for k, value in enumerate(after) if abs(value - plant.v_out) > 0.005]
-        self.assertEqual(f((outside[-1] + 2) * plant.period * 1e3, 2, "ms"), "0.42 ms")
+        self.assertEqual(f((outside[-1] + 2) * plant.period * 1e3, 2, "ms"), "0.45 ms")
         # The type 3 of the shared model is the one the previous lesson states: crossover 10 kHz, 66.2 degrees.
         found = core.margins(lambda s: core.loop_gain(plant, core.design_type3(plant, 10e3), s))
         self.assertEqual(f(found["phase_margin"], 1), "66.2")
@@ -198,7 +204,7 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
             for text in step["alt"].values():
                 self.assertIn(share, text)
                 self.assertIn(factor, text)
-                self.assertIn("0.6", text)
+                self.assertIn("0.63", text)
             self.assertIn("grows" if count is None else en, step["alt"]["en"])
             self.assertIn("增大" if count is None else zh, step["alt"]["zh-CN"])
             for file, content in self.frame_texts("k2-ramp", step).items():
@@ -211,9 +217,9 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
             errors = [v(e) for e in row["errors"]]
             self.assertAlmostEqual(errors[1] / errors[0], a, delta=0.005)
         self.assertEqual([step["readouts"][1]["value"]["en"] for step in data["steps"]],
-                         ["never: it grows", "23 periods", "6 periods", "3 periods", "1 period"])
+                         ["never: it grows", "44 periods", "6 periods", "3 periods", "1 period"])
         self.assertEqual([step["readouts"][0]["value"]["en"] for step in data["steps"]],
-                         [MINUS + "1.50", MINUS + "0.82", MINUS + "0.43", MINUS + "0.18", "0.00"])
+                         [MINUS + "1.71", MINUS + "0.90", MINUS + "0.46", MINUS + "0.19", "0.00"])
 
     def test_figures_show_the_lab_s_numbers(self):
         outputs = self.outputs()

@@ -11,7 +11,7 @@ from dataclasses import replace
 
 import control_core as core
 import control_corners as lab
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, log_ticks, num, size, sym, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, log_ticks, narrow, num, size, sym, units, v
 
 OUT = "assets/power-electronics/modelling-and-control"
 PREFIX = "m2-"
@@ -110,7 +110,7 @@ def fig_bode(capacitance: float = DEFAULT) -> Figure:
     plot.label(2.0, gain, f"{num(gain, 1)} dB", dx=units(4), dy=s * 1.15)
     fig.cursor = s * 1.5
     fig.legend([("line", "s1", T("exact curve", "精确曲线")),
-                ("line", "s2", T(f"straight lines: flat, {MINUS}40 and {MINUS}20 dB per decade", f"直线：平坦、每十倍频 {MINUS}40 dB 和 {MINUS}20 dB"))])
+                ("line", "s2", T(f"straight lines: flat, {MINUS}40 and {MINUS}20 dB per decade", f"直线：平坦、每十倍频程 {MINUS}40 dB 和 {MINUS}20 dB"))])
     return fig
 
 
@@ -197,7 +197,8 @@ def fig_who() -> Figure:
             x = plot.px(lg(value))
             if abs(value / default - 1.0) > 0.02:  # it moved: a ring where it was, an arrow to where it is
                 fig.circle(plot.px(lg(default)), y, units(4.0), "sec thin")
-                fig.arrow(plot.px(lg(default)) - units(5), y, x + units(6), y, "sec", "secf")
+                if plot.px(lg(default)) - x > units(30):  # room for an arrow between the ring and the dot
+                    fig.arrow(plot.px(lg(default)) - units(5), y, x + units(6), y, "sec", "secf")
             fig.dot(x, y, cls + "f")
             fig.text(x, y + s * 1.45, khz(value, digits), "s secf num", "middle")
     base = height + s * 1.25
@@ -231,7 +232,8 @@ def fig_damping() -> Figure:
     xs = [1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0]
     for value in xs:
         fig.line(plot.px(lg(value)), plot.y, plot.px(lg(value)), plot.y + plot.h, "grid thin")
-    plot.xticks([lg(x) for x in xs], ["1", "2", "5", "10", "20", "50", f"100 {OMEGA}"])
+    # The narrow edition has no room for a label at 50 beside the one at 100.
+    plot.xticks([lg(x) for x in xs], ["1", "2", "5", "10", "20", "" if narrow() else "50", f"100 {OMEGA}"])
     plot.xaxis()
     plot.curve(clipped([(0.0, lg(1.0 / r0)), (2.0, lg(100.0 / r0))], lg(0.3), lg(40.0)), "s2 thick")
     plot.curve([(0.0, lg(alone)), (2.0, lg(alone))], "s3 thick")
@@ -299,11 +301,12 @@ def fig_impedance() -> Figure:
         fig.text(plot.x - units(6), plot.py(lg(value)) + size("small") * 0.35, label, "s secf num", "end")
     log_ticks(plot, DECADES, DECADE_LABELS)
     plot.xaxis()
+    # The output impedance first, the branches on top of it, so that the branch it follows stays visible.
+    plot.curve([(lg(f), lg(abs(p.output_impedance(lab.s_of(f))))) for f in core.log_frequencies(low, high, 80)], "s1 thick")
     plot.curve(clipped([(lg(low), lg(w(low) * p.inductance)), (lg(high), lg(w(high) * p.inductance))], *yr), "s2")
     branch = [(lg(f), lg(abs(p.esr + 1.0 / (lab.s_of(f) * p.capacitance)))) for f in core.log_frequencies(low, high, 80)]
     plot.curve([point for point in branch if point[1] <= yr[1]], "s3")
     fig.line(plot.x, plot.py(lg(p.load)), plot.x + plot.w, plot.py(lg(p.load)), "sec dash")
-    plot.curve([(lg(f), lg(abs(p.output_impedance(lab.s_of(f))))) for f in core.log_frequencies(low, high, 80)], "s1 thick")
     plot.marker(lg(peak_f), lg(peak_z), "s1f")
     plot.label(lg(peak_f), lg(p.load), f"{num(peak_z, 2)} {OMEGA}", "middle", 0.0, -units(6))
     fig.cursor = size("small") * 1.5

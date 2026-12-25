@@ -120,7 +120,7 @@ def fig_plant_phase() -> Figure:
     boost2, boost3 = (v(data["requirement"]["boost_available"][kind]) for kind in ("type 2", "type 3"))
     s = size("small")
     fig = Figure(230.0 + s * 10, T(f"At the wanted crossover the converter is at {deg(phase)}: the compensator must add {deg(needed)}, and only a type 3 can",
-                                   f"在所要的穿越频率处变换器相位为 {deg(phase)}：补偿器须提升 {deg(needed)}，只有 3 型做得到"),
+                                   f"在期望的穿越频率处变换器相位为 {deg(phase)}：补偿器须提升 {deg(needed)}，只有 3 型做得到"),
                  T("Above: phase of the control-to-output response in degrees. Below: phase a type 2 and a type 3 add to an integrator, in degrees",
                    "上：控制到输出响应的相位（度）。下：2 型和 3 型在积分器之上所提升的相位（度）"),
                  T("Two plots against frequency from 100 Hz to 50 kHz. Above, the phase of the converter: near zero at low frequency, falling "
@@ -128,10 +128,10 @@ def fig_plant_phase() -> Figure:
                    "approaches; a dot marks its value at the wanted crossover. Below, the phase boost of a type 2, which stays below 90 "
                    "degrees, and of a type 3, which rises well above it, with a dashed line at the boost that is needed.",
                    "两幅随频率（100 Hz 到 50 kHz）变化的图。上图是变换器的相位：低频时接近零，经过谐振频率时急剧下降并趋向 −180°，"
-                   "在电容支路零点附近又回升；圆点标出所要穿越频率处的值。下图是 2 型（始终低于 90°）和 3 型（远高于 90°）的相位提升，虚线是所需的提升量。"))
+                   "在电容支路零点附近又回升；圆点标出期望的穿越频率处的值。下图是 2 型（始终低于 90°）和 3 型（远高于 90°）的相位提升，虚线是所需的提升量。"))
     rows = lab.bode(lab.PLANT.control_to_output, LOW, HIGH, 40)
     top = Plot(fig, 40, s * 1.2, 380, 86, XR, (-200.0, 20.0))
-    top.grid([0.0, -90.0, -180.0], ["0", f"{MINUS}90", f"{MINUS}180{DEGREE}"], zero=False)
+    top.grid([0.0, -90.0, -180.0], ["0", f"{MINUS}90", f"{MINUS}180" if narrow() else f"{MINUS}180{DEGREE}"], zero=False)
     log_ticks(top, DECADES, ["", "", ""])
     fig.line(top.px(lx(crossover)), top.y, top.px(lx(crossover)), top.y + top.h, "sec dash")
     top.curve([(lx(r["frequency"]), r["phase_deg"]) for r in rows], "s1 thick")
@@ -140,7 +140,7 @@ def fig_plant_phase() -> Figure:
     top.label(lx(lab.PLANT.resonance), 4.0, T("resonance", "谐振"), "middle", 0.0, 0.0, "s secf")
     second = top.y + top.h + s * 1.6
     low = Plot(fig, 40, second, 380, 96, XR, (0.0, 190.0))
-    low.grid([0.0, 90.0, 180.0], ["0", "90", f"180{DEGREE}"], zero=False)
+    low.grid([0.0, 90.0, 180.0], ["", "90", f"180{DEGREE}"], zero=False)
     log_ticks(low, DECADES, DECADE_LABELS)
     fig.line(low.px(lx(crossover)), low.y, low.px(lx(crossover)), low.y + low.h, "sec dash")
     low.reference(needed, T(f"needed: {deg(needed)}", f"所需：{deg(needed)}"))
@@ -155,7 +155,7 @@ def fig_plant_phase() -> Figure:
     low.xaxis()
     fig.cursor = s * 0.4
     fig.legend([("line", "s1", T("converter phase", "变换器相位")), ("line", "s2", T("boost of a type 2", "2 型的相位提升")),
-                ("line", "s3", T("boost of a type 3", "3 型的相位提升")), ("dash", "sec", T("wanted crossover", "所要的穿越频率"))])
+                ("line", "s3", T("boost of a type 3", "3 型的相位提升")), ("dash", "sec", T("wanted crossover", "期望的穿越频率"))])
     return fig
 
 
@@ -169,10 +169,10 @@ def fig_loop_gain(kind: str = "type 3") -> Figure:
     margin, boost = v(row["phase_margin"]), v(row["boost_at_crossover"])
     s = size("small")
     rows = 2 if narrow() else 1
-    fig = Figure(206.0 + s * (3.4 + 1.4 * rows), T("Only the type 3 leaves a positive phase margin at a crossover above the resonance",
+    fig = Figure(206.0 + s * (7.1 + 1.4 * rows), T("Only the type 3 leaves a positive phase margin at a crossover above the resonance",
                                                   "穿越频率高于谐振频率时，只有 3 型留下正的相位裕度"),
-                 T("Loop gain for one crossover frequency: magnitude in dB above, phase in degrees below",
-                   "同一穿越频率下的环路增益：上为幅值（dB），下为相位（度）"),
+                 T("Loop gain for one crossover frequency, in two panels: its magnitude and its phase",
+                   "同一穿越频率下的环路增益，分两栏：幅值和相位"),
                  T("Two plots against frequency from 100 Hz to 50 kHz for one kind of compensator. Above, the magnitude of the loop gain, "
                    "which falls through one at the crossover frequency. Below, its phase with a dashed line at minus 180 degrees; a "
                    "highlighted bar at the crossover shows the phase margin, the distance of the phase from that line.",
@@ -185,14 +185,18 @@ def fig_loop_gain(kind: str = "type 3") -> Figure:
         fig.text(6.0, s * 1.0, T(f"{kind_name(kind)}: boost {deg(boost)}", f"{kind_name(kind)}：相位提升 {deg(boost)}"), "s")
         fig.text(6.0, s * 2.4, T(f"phase margin {deg(margin)}: ", f"相位裕度 {deg(margin)}：") + verdict_name(row["verdict"]), "s")
     curve = lab.bode(lab.loop(lab.design(kind, crossover)), LOW, HIGH, 40)
-    top = Plot(fig, 40, s * (1.9 + 1.4 * (rows - 1)), 380, 96, XR, (-40.0, 85.0))
-    top.grid([-40.0, 0.0, 40.0, 80.0], [f"{MINUS}40", "0", "40", unit("80", "dB")])
+    head = s * (2.5 + 1.4 * (rows - 1))
+    fig.text(6.0, head, T("magnitude, dB", "幅值，dB"), "s secf")
+    top = Plot(fig, 40, head + s * 0.9, 380, 96, XR, (-40.0, 85.0))
+    top.grid([-40.0, 0.0, 40.0, 80.0], [f"{MINUS}40", "0", "40", "80"])
     log_ticks(top, DECADES, ["", "", ""])
     fig.line(top.px(lx(crossover)), top.y, top.px(lx(crossover)), top.y + top.h, "sec dash")
     top.curve(clipped([(lx(r["frequency"]), r["magnitude_db"]) for r in curve], -40.0, 85.0), "s1 thick")
     top.marker(lx(crossover), 0.0, "s1f")
-    low = Plot(fig, 40, top.y + top.h + s * 1.0, 380, 110, XR, (-280.0, -60.0))
-    low.grid([-90.0, -180.0, -270.0], [f"{MINUS}90", f"{MINUS}180", f"{MINUS}270{DEGREE}"], zero=False)
+    second = top.y + top.h + s * 2.2
+    fig.text(6.0, second, T("phase, degrees", "相位，度"), "s secf")
+    low = Plot(fig, 40, second + s * 0.9, 380, 110, XR, (-280.0, -60.0))
+    low.grid([-90.0, -180.0, -270.0], [f"{MINUS}90{DEGREE}", f"{MINUS}180{DEGREE}", f"{MINUS}270{DEGREE}"] if not narrow() else [f"{MINUS}90", f"{MINUS}180", f"{MINUS}270"], zero=False)
     log_ticks(low, DECADES, DECADE_LABELS)
     x = low.px(lx(crossover))
     fig.line(x, low.y, x, low.y + low.h, "sec dash")
@@ -310,7 +314,7 @@ def fig_impedance() -> Figure:
                    "双对数坐标下随频率（100 Hz 到 50 kHz）变化的一幅图。开环输出阻抗随频率上升，在谐振频率处有一个尖峰，然后下降。"
                    "闭环阻抗在低频远低于开环，在穿越频率以下有一个又低又宽的峰，在穿越频率以上与开环曲线汇合并略高于它。"))
     plot = Plot(fig, 40, s * 1.2, 380, 170, XR, (-3.3, 1.0))
-    plot.grid([-3.0, -2.0, -1.0, 0.0, 1.0], ["1 m", "10 m", "0.1", "1", unit("10", OMEGA)], zero=False)
+    plot.grid([-3.0, -2.0, -1.0, 0.0, 1.0], ["0.001", "0.01", "0.1", "1", "10"] if narrow() else [f"1 m{OMEGA}", f"10 m{OMEGA}", "0.1", "1", f"10 {OMEGA}"], zero=False)
     log_ticks(plot, DECADES, DECADE_LABELS)
     fig.line(plot.px(lx(crossover)), plot.y, plot.px(lx(crossover)), plot.y + plot.h, "sec dash")
     grid = cc.log_frequencies(LOW, HIGH, 60)

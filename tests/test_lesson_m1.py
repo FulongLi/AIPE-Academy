@@ -30,7 +30,7 @@ class AveragingLesson(lesson_checks.LessonChecks, unittest.TestCase):
     INTERACTIVE = ("m1-bode",)
     # The running design and what the lesson chooses: 24 V to 12 V, duty cycle 0.5, 4.8 Ohm, 100 kHz; the assumed
     # series resistance; the perturbation of 10 % and the test amplitude.
-    GIVEN = ["24", "12", "0.5", "4.8", "0.05", "100", "10", "0.02"]
+    GIVEN = ["24", "12", "0.5", "4.8", "0.05", "100", "150", "10", "0.02"]
 
     def quoted(self) -> list[str]:
         r = lab.default()
@@ -41,7 +41,7 @@ class AveragingLesson(lesson_checks.LessonChecks, unittest.TestCase):
             f(v(c["peak_above_low_frequency_gain"]), 1, "dB"), f(v(c["esr_zero"]) / 1e3, 1, "kHz"),
             f(v(step["output_after"]), 1, "V"), f(v(step["peak_switched"]), 2, "V"),
             f(1e3 * v(step["largest_difference_of_period_means"]), 1, "mV"),
-            f(v(measured["largest_magnitude_difference"]), 2, "dB"), f(v(measured["largest_phase_difference"]), 2) + "°",
+            f(v(measured["largest_magnitude_difference"]), 3, "dB"), f(v(measured["largest_phase_difference"]), 3) + "°",
             f(v(step["duty_before"]), 2), f(v(step["duty_after"]), 2),
             f(v(lin["linear_change"]), 1, "V"), f(v(lin["dropped_product_term"]), 2, "V"),
             f(v(measured["largest_magnitude_difference_at"]) / 1e3, 0, "kHz"),
@@ -84,7 +84,11 @@ class AveragingLesson(lesson_checks.LessonChecks, unittest.TestCase):
         self.assertEqual(len(measured["rows"]), 6)
         self.assertEqual(max(v(row["frequency"]) for row in measured["rows"]), 25000.0)
         self.assertEqual(v(measured["test_amplitude"]), 0.02)
-        self.assertTrue(measured["agree_within_a_tenth_of_a_decibel_and_half_a_degree"])
+        self.assertTrue(measured["agree_within_a_hundredth_of_a_decibel_and_of_a_degree"])
+        # What remains stands at 25 kHz and shrinks with the test sine; the other five points agree far better still.
+        self.assertEqual(v(measured["largest_magnitude_difference_at"]), 25000.0)
+        self.assertLess(v(measured["largest_magnitude_difference_at_half_the_amplitude"]), v(measured["largest_magnitude_difference"]) / 3.0)
+        self.assertTrue(all(abs(v(row["magnitude_difference"])) < 0.0005 for row in measured["rows"][:-1]))
         # What the average leaves out: the echo is far below the answer at 5 kHz, much nearer at 25 kHz, and the two
         # curves meet at half the switching frequency, 50 kHz; the estimate of the figure is what the simulation shows.
         rows = {round(v(row["frequency"])): row for row in echo["rows"]}

@@ -33,7 +33,8 @@ Outputs (JSON)
                        geometry of the ramps and measured on the simulation
     against_duty_and_ramp   that factor for a list of duty cycles and ramps, both ways
     duty_cases         three duty cycles without a ramp: the error at the start of each period
-    ramp_steps         duty cycle 0.6 with five ramps: factor, periods until the error is below one hundredth
+    ramp_steps         the input fallen to 19 V (duty cycle 12/19) with five ramps: factor, periods until the
+                       error is below one hundredth
     plant              control voltage to output: the current-source model, its correction for the ramp, the
                        plant of duty-cycle control for comparison, and points measured on the switched circuit
     compensator        the type 2 for the wanted crossover with its margins
@@ -46,7 +47,10 @@ Validation performed by the script
     The control voltage it computes holds the duty cycle in the simulation. The factor measured on the simulation
     agrees with the geometric one for every row. The gain at zero frequency of the corrected model agrees with
     two simulated steady states, and the average current of the simulation with the commanded one less the gap.
-    The lab raises an error where one of these fails.
+    The lab raises an error where one of these fails. The time stepping is of second order (the circuit by
+    control_core.Plant.step, the turn-off instant by a straight line inside a step, the means by the trapezoid
+    rule): at 50 steps per period and at 250 the dip of the load step agrees within 0.05 mV and the measured phase
+    within 0.01 degree, which tests/test_lab_control_current_mode.py asserts.
 
 Limits
     A model result, not a measurement. The plant model treats the inductor as a current source: it leaves out the
@@ -56,7 +60,7 @@ Limits
 Reproduce
     python labs/power-electronics/control_current_mode.py
     python labs/power-electronics/control_current_mode.py --ramp-share 1.0
-    python labs/power-electronics/control_current_mode.py --v-in 20 --duty 0.6 --ramp-share 0
+    python labs/power-electronics/control_current_mode.py --v-in 19 --duty 0.6316 --ramp-share 0
 """
 from __future__ import annotations
 
@@ -79,9 +83,9 @@ ZERO_SHARE = 0.2         # the zero of the type 2 as a share of the crossover fr
 STEPS = 50               # time steps per switching period
 DUTIES = (0.3, 0.4, 0.5, 0.6, 0.7)
 RAMPS = (0.0, 0.25, 0.5, 0.75, 1.0)
-CASE_DUTIES = (0.4, 0.5, 0.6)
-STEP_DUTY = 0.6          # the duty cycle of the interactive figure
-PERTURBATION = 0.08      # A, the error of the inductor current the figures start with
+CASE_DUTIES = (0.4, 0.5)
+LOW_INPUT = 19.0 / 24.0  # the input voltage of the unstable case and of the interactive figure, over the rated one: 19 V
+PERTURBATION = 0.06      # A, the error of the inductor current the figures start with
 PERIODS = 3              # periods the figures follow it for
 SMALL = 0.01             # an error counts as gone below this share of its start
 MEASURED = (200.0, 1e3, 5e3, 10e3, 20e3, 25e3)  # Hz, each divides the switching frequency
@@ -165,43 +169,51 @@ def run_peak(plant: core.Plant, sense: float, ramp: float, periods: int, level: 
     """
     h = plant.period / steps
     i_l, v_c = (plant.current, plant.v_out) if start is None else start
-    load, control = plant.load, level
+    load, control, before = plant.load, level, level
     state = None if compensator is None else compensator.start(level)
     reference = plant.v_out * core.SENSE_GAIN
     out = {"start": [], "on_share": [], "peak": [], "v_out": [], "i_l": [], "control": [], "time": [], "samples": []}
     for period in range(periods):
         if load_at is not None and period == load_at[0]:
             load = load_at[1]
-        on, on_time, peak, sum_v, sum_i = True, plant.period, i_l, 0.0, 0.0
+        on, on_time, peak, area_v, area_i = True, plant.period, i_l, 0.0, 0.0
         out["start"].append(i_l)
+        v_out = plant.output(i_l, v_c, load)
         for k in range(steps):
             t = k * h
-            v_out = plant.output(i_l, v_c, load)
+            # The control voltage at the start of the step and, for the threshold, at its end: the test signal is
+            # known there, the compensator's output is carried on along its last step (second order in the step).
             if state is not None:
                 control = compensator.advance(state, reference - core.SENSE_GAIN * v_out, h)
+                ahead, before = 2.0 * control - before, control
             elif wave is not None:
-                control = wave(period * plant.period + t)
+                control, ahead = wave(period * plant.period + t), wave(period * plant.period + t + h)
+            else:
+                ahead = control
+            if samples:
+                out["samples"].append((period * plant.period + t, v_out))
+            pieces = [(0.0 if not on else plant.v_in, h)]
             if on:
-                ahead_i, ahead_v = plant.step(i_l, v_c, plant.v_in, h, load)
-                threshold_now, threshold_ahead = control / sense - ramp * t, control / sense - ramp * (t + h)
+                ahead_i, _ = plant.step(i_l, v_c, plant.v_in, h, load)
+                threshold_now, threshold_ahead = control / sense - ramp * t, ahead / sense - ramp * (t + h)
                 if ahead_i >= threshold_ahead:
                     closing = (ahead_i - i_l) - (threshold_ahead - threshold_now)
                     share = min(max((threshold_now - i_l) / closing, 0.0), 1.0) if closing > 0.0 else 0.0
-                    i_l, v_c = plant.step(i_l, v_c, plant.v_in, share * h, load)
-                    peak, on, on_time = i_l, False, t + share * h
-                    i_l, v_c = plant.step(i_l, v_c, 0.0, (1.0 - share) * h, load)
-                else:
-                    i_l, v_c = ahead_i, ahead_v
-            else:
-                i_l, v_c = plant.step(i_l, v_c, 0.0, h, load)
-            sum_v += v_out
-            sum_i += i_l
-            if samples:
-                out["samples"].append((period * plant.period + t, v_out))
+                    pieces = [(plant.v_in, share * h), (0.0, (1.0 - share) * h)]
+                    on, on_time = False, t + share * h
+            for index, (v_switch, dt) in enumerate(pieces):
+                if dt > 0.0:
+                    was_i, was_v = i_l, v_out
+                    i_l, v_c = plant.step(i_l, v_c, v_switch, dt, load)
+                    v_out = plant.output(i_l, v_c, load)
+                    area_v += 0.5 * dt * (was_v + v_out)  # means over the period by the trapezoid rule, piece by piece
+                    area_i += 0.5 * dt * (was_i + i_l)
+                if len(pieces) == 2 and index == 0:
+                    peak = i_l
         out["on_share"].append(on_time / plant.period)
         out["peak"].append(peak if not on else i_l)
-        out["v_out"].append(sum_v / steps)
-        out["i_l"].append(sum_i / steps)
+        out["v_out"].append(area_v / plant.period)
+        out["i_l"].append(area_i / plant.period)
         out["control"].append(control)
         out["time"].append((period + 1) * plant.period)
     out["end"] = (i_l, v_c)
@@ -374,8 +386,9 @@ def analyse(v_in: float = core.V_IN, duty: float = core.DUTY, load: float = core
                 "errors": [q(e, "A") for e in run["errors"]], "control_current": q(run["level"] / sense, "A"),
                 "steady": run["steady"], "moved": run["moved"]}
 
-    duty_cases = [case(at_duty(plant, d), 0.0) for d in CASE_DUTIES]
-    ramp_steps = [case(at_duty(plant, STEP_DUTY), share) for share in RAMPS]
+    low = at_duty(plant, min(plant.duty / LOW_INPUT, 0.95))  # the same output from the lower input voltage
+    duty_cases = [case(at_duty(plant, d), 0.0) for d in CASE_DUTIES] + [case(low, 0.0)]
+    ramp_steps = [case(low, share) for share in RAMPS]
 
     # ---- the plant
     simple, corrected, by_duty = current_source_plant(plant, sense), current_source_plant(plant, sense, ramp), duty_control_plant(plant)

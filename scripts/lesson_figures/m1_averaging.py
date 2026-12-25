@@ -34,6 +34,11 @@ def log_curve(plant: core.Plant, low: float, high: float, key: str, per_decade: 
     return [(math.log10(r["frequency"]), r[key]) for r in rows]
 
 
+def left() -> tuple[float, float]:
+    """Left edge and width of a plot whose ticks reach five characters and a degree sign: wider margin when narrow."""
+    return (64.0, 356.0) if narrow() else (40.0, 380.0)
+
+
 def frequency_axis(plot: Plot, low: float = F_LOW) -> None:
     decades = [d for d in (2.0, 3.0, 4.0) if d >= math.log10(low) - 1e-9]
     labels = {2.0: "100 Hz", 3.0: "1 kHz", 4.0: "10 kHz"}
@@ -187,23 +192,25 @@ def fig_bode(load: float = core.LOAD) -> Figure:
                  T("A Bode plot from 100 Hz to 50 kHz. The magnitude is flat at 27.6 dB at low frequency, rises to a peak at the "
                    "resonance near 1.3 kHz, then falls, first steeply and beyond the zero of the capacitor's series resistance near "
                    "32 kHz less steeply. The phase falls from zero towards minus 180 degrees round the resonance and comes back "
-                   "towards minus 90 degrees at the zero. Drawn for a load of 4.8 ohms, where Q is 3.40 and the peak 10.7 dB.",
-                   "100 Hz 到 50 kHz 的伯德图。幅值在低频平坦，为 27.6 dB；在 1.3 kHz 附近的谐振处升到峰值，随后下降，先陡，"
+                   "towards minus 90 degrees at the zero. Drawn for a load of 4.8 ohms, where Q is 3.40 and the peak 10.7 dB; a thin line shows the magnitude at 48 ohms, where the peak is higher.",
+                   "100 Hz 到 50 kHz 的波特图。幅值在低频平坦，为 27.6 dB；在 1.3 kHz 附近的谐振处升到峰值，随后下降，先陡，"
                    "过了约 32 kHz 的电容串联电阻零点后变缓。相位在谐振附近由零降向 −180°，到零点处又回向 −90°。"
-                   "图中负载为 4.8 Ω，此时 Q 为 3.40，谐振峰为 10.7 dB。"), fixed=True)
+                   "图中负载为 4.8 Ω，此时 Q 为 3.40，谐振峰为 10.7 dB；细线是负载 48 Ω 时的幅值，谐振峰更高。"), fixed=True)
     s = size("small")
     xr = (math.log10(F_LOW), math.log10(F_HIGH))
-    top = Plot(fig, 40, s * 2.3, 380, 104, xr, (-40.0, 60.0))
+    top = Plot(fig, left()[0], s * 2.3, left()[1], 104, xr, (-40.0, 60.0))
     top.grid([-40.0, -20.0, 0.0, 20.0, 40.0, 60.0], [MINUS + "40", "", "0", "", "40", unit("60", "dB")])
     log_ticks(top, [2.0, 3.0, 4.0], ["", "", ""])
     top.reference(gain_db, f"{v(corners['low_frequency_gain']):.0f} V = {gain_db:.1f} dB", above=False)
     vertical(top, plant.resonance)
     vertical(top, plant.esr_zero)
+    lightest = core.replace(plant, load=lab.LOADS[-1])
+    top.curve(log_curve(lightest, F_LOW, F_HIGH, "magnitude_db"), "s2 thin")
     top.curve(log_curve(plant, F_LOW, F_HIGH, "magnitude_db"), "s1 thick")
     top.label(math.log10(plant.esr_zero), 60.0, T("zero", "零点"), "end", dx=-units(5), dy=s * 1.1, cls="s secf")
     top.xaxis()
     second = top.y + top.h + s * 1.9
-    low = Plot(fig, 40, second + s * 0.7, 380, 66, xr, (-200.0, 20.0))
+    low = Plot(fig, left()[0], second + s * 0.7, left()[1], 66, xr, (-200.0, 20.0))
     low.grid([-180.0, -90.0, 0.0], [MINUS + "180" + DEGREE, MINUS + "90" + DEGREE, "0" + DEGREE], zero=False)
     vertical(low, plant.resonance)
     vertical(low, plant.esr_zero)
@@ -213,7 +220,8 @@ def fig_bode(load: float = core.LOAD) -> Figure:
     fig.text(6.0, second, T(f"phase; resonance {resonance}", f"相位；谐振频率 {resonance}"), "s")
     fig.cursor = s * 0.4
     fig.legend([("line", "s1", T("averaged small-signal model", "平均小信号模型")),
-                ("dash", "sec", T("resonance and zero of the capacitor", "谐振频率与电容零点"))])
+                ("line", "s2", T(f"magnitude at {lab.LOADS[-1]:g} {OMEGA}", f"{lab.LOADS[-1]:g} {OMEGA} 时的幅值")),
+                ("dash", "sec", T("resonance; zero of the capacitor branch", "谐振频率；电容支路的零点"))])
     return fig
 
 
@@ -242,18 +250,18 @@ def fig_measured() -> Figure:
     plant = core.Plant()
     low_f = 500.0
     fig = Figure(104.0 + 66.0 + size("small") * 7.0,
-                 T("Points measured on the switched circuit lie on the curve of the averaged model",
-                   "在开关电路上测得的点落在平均模型的曲线上"),
+                 T("Points read from the switched simulation lie on the curve of the averaged model",
+                   "从开关仿真中读出的点落在平均模型的曲线上"),
                  T("Control-to-output response: the model as a line, the switched simulation as points; magnitude in dB and phase",
                    "控制到输出响应：模型为曲线，开关仿真为圆点；幅值（dB）和相位"),
                  T("The Bode plot of the model from 500 Hz to 50 kHz with six points on it, at 1, 1.25, 2, 5, 10 and 25 kHz. Each point "
                    "was found by wobbling the duty cycle of the switched circuit and reading the output at the same frequency. In "
-                   "magnitude and in phase the points sit on the line; the largest differences are 0.03 dB and 0.18 degrees.",
-                   "模型在 500 Hz 到 50 kHz 的伯德图，上面有六个点，位于 1、1.25、2、5、10 和 25 kHz。每个点都是让开关电路的占空比作小幅正弦摆动、"
-                   "再读出同频率的输出得到的。幅值和相位上这些点都落在曲线上；最大偏差为 0.03 dB 和 0.18°。"))
+                   "magnitude and in phase the points sit on the line; the largest differences are 0.006 dB and 0.001 degrees.",
+                   "模型在 500 Hz 到 50 kHz 的波特图，上面有六个点，位于 1、1.25、2、5、10 和 25 kHz。每个点都是让开关电路的占空比作小幅正弦摆动、"
+                   "再读出同频率的输出得到的。幅值和相位上这些点都落在曲线上；最大偏差为 0.006 dB 和 0.001°。"))
     s = size("small")
     xr = (math.log10(low_f), math.log10(F_HIGH))
-    top = Plot(fig, 40, s * 2.3, 380, 104, xr, (-40.0, 60.0))
+    top = Plot(fig, left()[0], s * 2.3, left()[1], 104, xr, (-40.0, 60.0))
     top.grid([-40.0, -20.0, 0.0, 20.0, 40.0, 60.0], [MINUS + "40", "", "0", "", "40", unit("60", "dB")])
     log_ticks(top, [3.0, 4.0], ["", ""])
     top.curve(log_curve(plant, low_f, F_HIGH, "magnitude_db"), "s1 thick")
@@ -261,17 +269,17 @@ def fig_measured() -> Figure:
         top.marker(math.log10(v(row["frequency"])), v(row["measured_magnitude"]), "s2f")
     top.xaxis()
     second = top.y + top.h + s * 1.9
-    low = Plot(fig, 40, second + s * 0.7, 380, 66, xr, (-200.0, 20.0))
+    low = Plot(fig, left()[0], second + s * 0.7, left()[1], 66, xr, (-200.0, 20.0))
     low.grid([-180.0, -90.0, 0.0], [MINUS + "180" + DEGREE, MINUS + "90" + DEGREE, "0" + DEGREE], zero=False)
     low.curve(log_curve(plant, low_f, F_HIGH, "phase_deg"), "s1 thick")
     for row in measured["rows"]:
         low.marker(math.log10(v(row["frequency"])), v(row["measured_phase"]), "s2f")
     frequency_axis(low, low_f)
     worst_db, worst_deg = v(measured["largest_magnitude_difference"]), v(measured["largest_phase_difference"])
-    fig.text(6.0, s * 1.0, T(f"magnitude: largest difference {worst_db:.2f} dB", f"幅值：最大偏差 {worst_db:.2f} dB"), "s")
-    fig.text(6.0, second, T(f"phase: largest difference {worst_deg:.2f}{DEGREE}", f"相位：最大偏差 {worst_deg:.2f}{DEGREE}"), "s")
+    fig.text(6.0, s * 1.0, T(f"magnitude: largest difference {worst_db:.3f} dB", f"幅值：最大偏差 {worst_db:.3f} dB"), "s")
+    fig.text(6.0, second, T(f"phase: largest difference {worst_deg:.3f}{DEGREE}", f"相位：最大偏差 {worst_deg:.3f}{DEGREE}"), "s")
     fig.cursor = s * 0.4
-    fig.legend([("line", "s1", T("averaged small-signal model", "平均小信号模型")), ("dot", "s2f", T("measured on the switched circuit", "在开关电路上测得"))])
+    fig.legend([("line", "s1", T("averaged small-signal model", "平均小信号模型")), ("dot", "s2f", T("read from the switched simulation", "从开关仿真中读出"))])
     return fig
 
 
@@ -282,17 +290,17 @@ def fig_echo() -> Figure:
     low_f, half = 1000.0, v(echo["half_switching_frequency"])
     fig = Figure(150.0 + size("small") * 2.4,
                  T("Towards half the switching frequency the echo of a test signal grows as large as the answer",
-                   "接近开关频率的一半时，测试信号的回声变得和应答一样大"),
+                   "接近开关频率的一半时，测试信号的回声变得和响应一样大"),
                  T("Output per unit of duty-cycle amplitude, in dB, against the test frequency: at that frequency, and at the switching "
                    "frequency less that frequency",
                    "每单位占空比幅值对应的输出（dB），横轴为测试频率：分别在该频率处和在开关频率减去该频率处"),
                  T("Two curves from 1 kHz to 50 kHz. The answer at the test frequency, which the averaged model gives, falls steeply. "
-                   "The echo at the switching frequency less the test frequency, which the averaged model leaves out, is nearly flat "
-                   "near minus 36 dB. At 5 kHz the echo lies 41.8 dB below the answer, at 25 kHz only 13.0 dB, and at 50 kHz, half the "
-                   "switching frequency, the two meet. Points measured on the switched circuit lie on both curves.",
-                   "1 kHz 到 50 kHz 的两条曲线。测试频率处的应答由平均模型给出，下降很陡。开关频率减去测试频率处的回声是平均模型略去的，"
-                   "在 −36 dB 附近几乎是平的。5 kHz 时回声比应答低 41.8 dB，25 kHz 时只低 13.0 dB，到开关频率的一半 50 kHz 处两者相遇。"
-                   "在开关电路上测得的点落在两条曲线上。"))
+                   "The echo at the switching frequency less the test frequency, which the averaged model leaves out, rises slowly from "
+                   "minus 37 dB to minus 30 dB. At 5 kHz the echo lies 41.9 dB below the answer, at 25 kHz only 13.1 dB, and at 50 kHz, half the "
+                   "switching frequency, the two meet. Points read from the switched simulation lie on both curves.",
+                   "1 kHz 到 50 kHz 的两条曲线。测试频率处的响应由平均模型给出，下降很陡。开关频率减去测试频率处的回声是平均模型略去的，"
+                   "由 −37 dB 缓慢升到 −30 dB。5 kHz 时回声比响应低 41.9 dB，25 kHz 时只低 13.1 dB，到开关频率的一半 50 kHz 处两者相遇。"
+                   "从开关仿真中读出的点落在两条曲线上。"))
     s = size("small")
     xr = (math.log10(low_f), math.log10(half))
     plot = Plot(fig, 40, s * 0.9, 380, 138, xr, (-45.0, 40.0))
@@ -304,17 +312,17 @@ def fig_echo() -> Figure:
     for row in echo["rows"]:
         x = math.log10(v(row["frequency"]))
         fig.line(plot.px(x), plot.py(v(row["answer_measured"])), plot.px(x), plot.py(v(row["echo_measured"])), "sec dash")
-        plot.marker(x, v(row["answer_measured"]), "s1f")
-        plot.marker(x, v(row["echo_measured"]), "s2f")
+        plot.marker(x, v(row["answer_measured"]))
+        plot.marker(x, v(row["echo_measured"]))
         middle = (v(row["answer_measured"]) + v(row["echo_measured"])) / 2.0
         if row is echo["rows"][0] or row is echo["rows"][-1]:
             plot.label(x, middle, f"{v(row['echo_below_answer_measured']):.1f} dB", "end", dx=-units(6), dy=s * 0.35)
     plot.xaxis()
     plot.xticks([3.0, 4.0, math.log10(half)], ["1 kHz", "10 kHz", T("50 kHz", "50 kHz")])
     fig.cursor = s * 0.4
-    fig.legend([("line", "s1", T("answer at the test frequency (the model)", "测试频率处的应答（模型）")),
-                ("line", "s2", T("echo at the switching frequency less it", "开关频率减测试频率处的回声")),
-                ("dot", "inkf", T("measured on the switched circuit", "在开关电路上测得"))])
+    fig.legend([("line", "s1", T("answer at the test frequency ", "测试频率 ") + sym("f") + T(" (the model)", " 处的响应（模型）")),
+                ("line", "s2", T("echo at ", "回声，位于 ") + sym("f", "s", f" {MINUS} ") + sym("f")),
+                ("dot", "inkf", T("read from the switched simulation", "从开关仿真中读出"))])
     return fig
 
 

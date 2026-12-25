@@ -2,7 +2,7 @@
 
 > Module: `pe.modelling` · Converter modelling, lesson 2 · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/power-electronics/control_corners.py`
 
-The previous lesson ended with a formula for how the output voltage answers the duty cycle. A formula can be evaluated; a designer wants to see where the curve bends and which component moves each bend. This lesson rewrites the formula to be read that way.
+The previous lesson ended with a formula for how the output voltage answers the duty cycle. A designer wants to see where its curve bends and which component moves each bend. This lesson rewrites the formula to be read that way.
 
 ## What you will be able to do
 
@@ -16,7 +16,7 @@ The previous lesson ended with a formula for how the output voltage answers the 
 
 *Figure 1. Control-to-output magnitude of the 24 V to 12 V converter with its three straight lines. On the AIPE website the capacitance can be changed.*
 
-The curve has three features: a flat level, a corner with a peak at the resonance $$f_0$$, and a second corner at $$f_z$$ (both in Hz) where the fall becomes less steep. Each is one factor of the formula and belongs to a few components.
+The plot gives the gain in decibels, 20 log of its magnitude, against frequency on a logarithmic axis. The curve has three features: a flat level, a corner with a peak at the resonance $$f_0$$, and a second corner at $$f_z$$ (both in Hz) where the fall becomes less steep. Each is one factor of the formula.
 
 ## Three factors
 
@@ -30,25 +30,25 @@ $$
 G_{vd}(s) = G_0\,\frac{1 + \dfrac{s}{\omega_z}}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
 $$
 
-Here $$s$$ is the complex frequency in rad/s, $$G_0$$ the gain in V, $$\omega_z = 2\pi f_z$$ the corner of the zero and $$\omega_0 = 2\pi f_0$$ the resonance of the pole pair, both in rad/s, and $$Q$$ the quality factor, a pure number. In decibels a product is a sum: the plot is three simple shapes added.
+Here $$s$$ is the complex frequency in rad/s, $$G_0$$ the gain in V, $$\omega_z = 2\pi f_z$$ the zero and $$\omega_0 = 2\pi f_0$$ the resonance of the pole pair, both in rad/s, and $$Q$$ the quality factor, a pure number. In decibels a product is a sum of three simple shapes.
 
-With the input voltage $$V_{in}$$ in V, the inductance $$L$$ in H, the capacitance $$C$$ in F, the load resistance $$R$$ and the series resistance $$r$$ of the capacitor in Ω, comparing with the circuit gives
+With input voltage $$V_{in}$$ (V), inductance $$L$$ (H), capacitance $$C$$ (F), load resistance $$R$$ and capacitor series resistance $$r_C$$ (Ω), as in the previous lesson:
 
 $$
-G_0 = V_{in}, \qquad \omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r/R)}}, \qquad \omega_z = \frac{1}{r\,C}, \qquad \frac{1}{Q} = \frac{\omega_0 L}{R} + \omega_0\,r\,C
+G_0 = V_{in}, \qquad \omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}, \qquad \omega_z = \frac{1}{r_C\,C}, \qquad \frac{1}{Q} = \frac{\omega_0 L}{R} + \omega_0\,r_C\,C
 $$
 
 ## A corner is where two impedances are equal
 
-![Five rows on a frequency axis, each with a dot for the resonance and a dot for the zero: the design, and the inductance, the capacitance, the load resistance and the series resistance doubled in turn, with arrows where a dot has moved](../../../assets/power-electronics/modelling-and-control/m2-who.svg)
+![Five rows on a frequency axis, each with a dot for the resonance and a dot for the zero: the design, and the inductance, the capacitance, the load resistance and the series resistance doubled in turn, with a ring where a dot stood before it moved](../../../assets/power-electronics/modelling-and-control/m2-who.svg)
 
 *Figure 3. Resonance, zero and Q of the design and with one component doubled at a time.*
 
 The lines can also be read from the circuit. At low frequency the inductor is nearly a short circuit and the capacitor nearly open, so the output is the average of the switch node: the flat line at $$V_{in}$$.
 
-Above the resonance the inductor's impedance $$\omega L$$, with $$\omega$$ the angular frequency in rad/s, is large and the capacitor's $$1/(\omega C)$$ is small, smaller than the load. The two form a divider of $$1/(\omega^2 L C)$$, a line that falls by 40 dB per decade. It meets the flat line where $$\omega L = 1/(\omega C)$$, so inductor and capacitor set $$f_0$$.
+Above the resonance the inductor's impedance $$\omega L$$, with $$\omega$$ the angular frequency in rad/s, is large and the capacitor's $$1/(\omega C)$$ is small, here smaller than the load. The two form a divider of $$1/(\omega^2 L C)$$, a line that falls by 40 dB per decade. It meets the flat line where $$\omega L = 1/(\omega C)$$, so inductor and capacitor set $$f_0$$.
 
-Higher still, the capacitor's impedance falls below its series resistance, and the divider becomes $$r/(\omega L)$$: 20 dB per decade, with the capacitance gone from it. The corner lies where $$1/(\omega C) = r$$, so the capacitor and its series resistance set $$f_z$$. Figure 3 confirms it: each component moves only its own corners.
+Higher still, the capacitor's impedance falls below its series resistance, and the divider becomes $$r_C/(\omega L)$$: 20 dB per decade, with the capacitance gone from it. The corner lies where $$1/(\omega C) = r_C$$, so the capacitor and its series resistance set $$f_z$$. Figure 3 confirms it: each component moves only its own corners, to within a per cent, while all four move $$Q$$.
 
 ## Damping has two sources
 
@@ -56,13 +56,13 @@ Higher still, the capacitor's impedance falls below its series resistance, and t
 
 *Figure 4. Q of the pole pair against the load resistance; the dot is the design.*
 
-At the resonance, energy swings between inductor and capacitor, and every resistor takes a little of it each cycle. Both elements then have the same impedance, the characteristic resistance $$R_0$$ in Ω. The load damps in proportion to $$R_0/R$$ and the series resistance in proportion to $$r/R_0$$, and the two add:
+At the resonance, energy swings between inductor and capacitor, and every resistor takes some each cycle. Both elements then have the same impedance, the characteristic resistance $$R_0$$ in Ω. The load damps in proportion to $$R_0/R$$ and the series resistance in proportion to $$r_C/R_0$$, and the two add:
 
 $$
-\frac{1}{Q} \approx \frac{R_0}{R} + \frac{r}{R_0}, \qquad R_0 = \sqrt{\frac{L}{C}}
+\frac{1}{Q} \approx \frac{R_0}{R} + \frac{r_C}{R_0}, \qquad R_0 = \sqrt{\frac{L}{C}}
 $$
 
-A light load therefore damps little. Even with no load $$Q$$ stays finite: the series resistance alone holds it at $$R_0/r$$, here 24.5. Below $$Q$$ = 0.5 the pole pair splits into two real poles, and the corner into two.
+Even with no load $$Q$$ stays finite: the series resistance alone holds it at $$R_0/r_C$$, here 24.5. Below $$Q$$ = 0.5 the pole pair splits into two real poles, and the corner into two.
 
 ## How wrong the lines are
 
@@ -76,7 +76,7 @@ $$
 20\log_{10} Q
 $$
 
-in decibels, here 10.6 dB. At the zero the factor is $$\lvert 1 + j \rvert = \sqrt{2}$$, which is 3.0 dB.
+in decibels, here 10.6 dB; the summit lies just below the resonance and a little higher. At the zero the factor is $$\lvert 1 + j \rvert = \sqrt{2}$$, which is 3.0 dB.
 
 Away from a corner the error dies quickly: a decade below the resonance, 0.08 dB. An octave below it is still 2.3 dB, so a sketch is the lines plus one correction at each corner.
 
@@ -86,13 +86,13 @@ Away from a corner the error dies quickly: a decade below the resonance, 0.08 dB
 
 *Figure 6. Open-loop output impedance of the design and the impedance of each of its three branches.*
 
-The output impedance $$Z_{out}$$, in Ω, is what a change of load current meets while the duty cycle is held. Seen from the output, three branches lie in parallel: the inductor, the capacitor with its series resistance, and the load. Away from the resonance the smallest wins: first the inductor, then the capacitor branch, which ends on its series resistance.
+The output impedance $$Z_{out}$$ (Ω) is what a change of load current meets at a fixed duty cycle. Seen from the output, three branches lie in parallel: the inductor, the capacitor with its series resistance, and the load. Away from the resonance the smallest wins: first the inductor, then the capacitor branch, which ends on its series resistance.
 
 $$
 Z_{out}(s) = s\,L\,\frac{1 + \dfrac{s}{\omega_z}}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
 $$
 
-The denominator is that of $$G_{vd}$$. Every transfer function of this circuit has the same poles; only the gain and the zeros differ, so the corners need to be found once.
+The denominator is that of $$G_{vd}$$. Every transfer function of this circuit has these poles; only gain and zeros differ.
 
 ## Worked example
 
@@ -101,9 +101,9 @@ The running converter: 24 V in, 150 μH, 100 μF, a load of 4.8 Ω and a capacit
 1. Gain: $$G_0$$ = 24 V per unit of duty cycle, which is 27.6 dB.
 2. Resonance: $$f_0$$ = 1.29 kHz, set by the inductor and the capacitor.
 3. Damping: the load alone would give $$Q = R/R_0$$ = 3.92; with the series resistance $$Q$$ = 3.40. At the resonance the curve stands 10.6 dB above the corner.
-4. Zero: $$f_z = 1/(2\pi r C)$$ = 31.8 kHz.
+4. Zero: $$f_z = 1/(2\pi r_C C)$$ = 31.8 kHz.
 5. Sketch: flat at 27.6 dB up to 1.29 kHz, then down the steep line. At 10 kHz the line reads −7.9 dB and the exact curve −7.4 dB.
-6. Output impedance: its peak at the resonance is 4.14 Ω, below the load resistance.
+6. Output impedance: its peak at the resonance, about $$Q R_0$$, is 4.14 Ω, below the load resistance.
 
 A model result on ideal elements, not a measurement. The averaged model behind it holds only well below the switching frequency.
 
@@ -127,17 +127,17 @@ The script needs only Python and no AIPE tool. It checks its factored forms agai
 
 <details><summary>Answers</summary>
 
-1. $$G_0$$ = 48 V, which is 20 log 48 = 33.6 dB. $$f_0 = 1/(2\pi\sqrt{L C (1 + r/R)})$$ = 4.92 kHz. $$f_z = 1/(2\pi r C)$$ = 169 kHz.
+1. $$G_0$$ = 48 V, which is 20 log 48 = 33.6 dB. $$f_0 = 1/(2\pi\sqrt{L C (1 + r_C/R)})$$ = 4.92 kHz. $$f_z = 1/(2\pi r_C C)$$ = 169 kHz.
 2. $$R_0 = \sqrt{22/47}$$ Ω = 0.684 Ω. $$1/Q \approx 0.684/2 + 0.02/0.684$$ = 0.371, so $$Q$$ ≈ 2.7 and the curve stands 20 log 2.7 = 8.6 dB above the corner.
 3. 50 kHz lies between the corners, a factor 50/4.92 = 10.2 above the resonance: the steep line has fallen by 40 log 10.2 = 40.3 dB, to 33.6 dB − 40.3 dB = −6.7 dB.
-4. Only the series resistance damps: $$Q = R_0/r$$ = 0.684/0.02 = 34. The peak would stand 31 dB above the corner; a converter is never left like this without a loop or a load.
-5. $$f_z$$ moves up four times; $$f_0$$ and $$G_0$$ stay. $$Q$$ rises a little, because the smaller part of the damping shrinks. The last line, $$r/(\omega L)$$, drops by 12 dB; the flat and the steep line stay.
+4. Only the series resistance damps: $$Q = R_0/r_C$$ = 0.684/0.02 = 34. The peak would stand 31 dB above the corner; a converter is never left like this without a loop or a load.
+5. $$f_z$$ moves up four times; $$f_0$$ and $$G_0$$ stay. $$Q$$ rises a little, because the smaller part of the damping shrinks. The last line, $$r_C/(\omega L)$$, drops by 12 dB; the flat and the steep line stay.
 
 </details>
 
 ## Where AIPE uses this
 
-No AIPE tool states corner frequencies or draws straight-line approximations today. The nearest is the procedure [`pe-python-control-analysis`](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/pe-python-control-analysis/SKILL.md) of AIPE Simulation Skills, which evaluates the control-to-output function of an ideal buck converter numerically. It has no series resistance, hence no zero, and it names no component.
+No AIPE tool states corner frequencies or draws straight-line approximations today. The nearest is the procedure [`pe-python-control-analysis`](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/pe-python-control-analysis/SKILL.md) of AIPE Simulation Skills, which evaluates the control-to-output function of an ideal buck converter numerically. It has no series resistance, hence no zero, and it states no corner frequency.
 
 The website article [Small-Signal Modelling from First Principles: A Boost Converter Walkthrough](https://aipel.co.uk/resources/blog/small-signal-modelling-boost-converter/) derives the transfer functions of the boost converter, which can be read by their corners in the same way.
 
@@ -145,7 +145,7 @@ The website article [Small-Signal Modelling from First Principles: A Boost Conve
 
 Further reading; nothing below is reproduced here. The bibliographic details have not yet been verified online.
 
-- R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapter on converter transfer functions.
+- R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapter on converter transfer functions. The term design-oriented analysis is R. D. Middlebrook's.
 - J. G. Kassakian, D. J. Perreault, G. C. Verghese and M. F. Schlecht, *Principles of Power Electronics*, 2nd edition, Cambridge University Press, 2023: the chapters on dynamics and control.
 - MIT 6.622 — Power Electronics (Spring 2023), https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/
 

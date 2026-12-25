@@ -106,10 +106,10 @@ class Defaults(unittest.TestCase):
         self.assertEqual(r["perturbation"]["periods_until_small"], 5)  # (1/3)^5 < 0.01 < (1/3)^4
         low, boundary, high = r["duty_cases"]
         self.assertEqual([case["verdict"] for case in r["duty_cases"]], ["dies out", "boundary", "grows"])
-        self.assertAlmostEqual(v(high["factor"]), -1.5)
-        self.assertAlmostEqual(v(high["v_in"]), 20.0)
+        self.assertAlmostEqual(v(high["factor"]), -12.0 / 7.0)
+        self.assertAlmostEqual(v(high["v_in"]), 19.0)
         errors = [abs(v(e)) for e in high["errors"]]
-        self.assertTrue(all(b > 1.45 * a for a, b in zip(errors, errors[1:])))
+        self.assertTrue(all(b > 1.65 * a for a, b in zip(errors, errors[1:])))
         errors = [abs(v(e)) for e in low["errors"]]
         self.assertTrue(all(b < 0.7 * a for a, b in zip(errors, errors[1:])))
         # Half the falling slope is enough at every duty cycle; the whole falling slope ends the error in one period.
@@ -126,7 +126,7 @@ class Defaults(unittest.TestCase):
     def test_ramp_steps_of_the_interactive_figure(self):
         steps = self.r["ramp_steps"]
         self.assertEqual([v(s["ramp_share"]) for s in steps], list(lab.RAMPS))
-        self.assertEqual([s["periods_until_small"] for s in steps], [None, 23, 6, 3, 1])
+        self.assertEqual([s["periods_until_small"] for s in steps], [None, 44, 6, 3, 1])
         for s in steps:
             a, count = v(s["factor"]), s["periods_until_small"]
             if count is not None and count > 1:
@@ -233,13 +233,13 @@ class TrendsAndLimits(unittest.TestCase):
         self.assertGreater(factors[-1], 0.0)  # more ramp than the falling slope: the error keeps its sign
 
     def test_an_unstable_point_is_reported_not_measured(self):
-        r = lab.analyse(v_in=20.0, duty=0.6, ramp_share=0.0)
+        r = lab.analyse(v_in=19.0, duty=12.0 / 19.0, ramp_share=0.0)
         self.assertEqual(r["perturbation"]["verdict"], "grows")
         self.assertIsNone(r["perturbation"]["periods_until_small"])
         self.assertFalse(r["plant"]["measurement"]["executed"])
         self.assertFalse(r["load_step"]["executed"])
         self.assertIn("not stable", r["load_step"]["skipped"])
-        self.assertAlmostEqual(v(r["perturbation"]["least_ramp_share_at_this_duty"]), (80e3 - 8.0 / 150e-6) / (2.0 * 80e3))
+        self.assertAlmostEqual(v(r["perturbation"]["least_ramp_share_at_this_duty"]), (80e3 - 7.0 / 150e-6) / (2.0 * 80e3), places=6)
         boundary = lab.analyse(ramp_share=0.0)
         self.assertEqual(boundary["perturbation"]["verdict"], "boundary")
         self.assertFalse(boundary["load_step"]["executed"])
@@ -266,6 +266,31 @@ class TrendsAndLimits(unittest.TestCase):
             self.assertAlmostEqual(share, 0.5, places=3)
         with self.assertRaises(ValueError):
             lab.measure_point(plant, 0.2, 40e3, 0.58, (2.3, 12.0), 3e3)
+
+
+class Convergence(unittest.TestCase):
+    def test_the_simulation_does_not_depend_on_its_step_size(self):
+        # The default of 50 steps per period against five times finer steps: the load step of the closed loop, a
+        # point of the measured response and the factor of an unstable case.
+        plant, sense, ramp = core.Plant(), lab.SENSE_RESISTANCE, 40e3
+        compensator = lab.design_type2(lab.current_source_plant(plant, sense, ramp), lab.CROSSOVER, plant.esr_zero)
+        found = []
+        for steps in (lab.STEPS, 5 * lab.STEPS):
+            orbit = lab.periodic_state(plant, steps)
+            level, start = lab.control_level(plant, sense, ramp, orbit), (orbit["valley"], orbit["capacitor"])
+            run = lab.run_peak(plant, sense, ramp, 300, level, start, compensator=compensator, load_at=(150, 4.0), steps=steps)
+            metrics = lab.step_metrics(run["time"], run["v_out"], 150 * plant.period, 12.0)
+            point = lab.measure_point(plant, sense, ramp, level, start, 10e3, steps=steps)
+            factor = lab.measured_factor(lab.at_duty(plant, 12.0 / 19.0), sense, 0.0, steps)
+            found.append((v(metrics["largest_deviation"]), v(metrics["settling_time"]), core.db(abs(point)), math.degrees(cmath.phase(point)), factor,
+                          orbit["peak"] - orbit["valley"]))
+        coarse, fine = found
+        self.assertAlmostEqual(coarse[0], fine[0], delta=0.05e-3)   # dip: within 0.05 mV
+        self.assertEqual(coarse[1], fine[1])                        # recovery: the same period
+        self.assertAlmostEqual(coarse[2], fine[2], delta=0.001)     # measured gain: within 0.001 dB
+        self.assertAlmostEqual(coarse[3], fine[3], delta=0.01)      # measured phase: within 0.01 degree
+        self.assertAlmostEqual(coarse[4], fine[4], delta=1e-4)      # factor per period
+        self.assertAlmostEqual(coarse[5], fine[5], delta=1e-6)      # ripple of the periodic state
 
 
 class InvalidInputs(unittest.TestCase):

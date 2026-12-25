@@ -140,9 +140,9 @@ class DefaultDesign(unittest.TestCase):
         simulation = self.result["simulation"]
         self.assertTrue(simulation["executed"])
         self.assertTrue(simulation["agree_within_half_a_decibel"])
-        self.assertLess(v(simulation["largest_difference"]), 0.2)
+        self.assertLess(v(simulation["largest_difference"]), 0.02)
         for point in simulation["points"]:
-            self.assertLess(abs(v(point["phase_difference"])), 2.0)
+            self.assertLess(abs(v(point["phase_difference"])), 0.1)
         self.assertFalse(self.result["aipe_tool"]["executed"])
         self.assertIn("no AIPE tool", self.result["aipe_tool"]["skipped"])
 
