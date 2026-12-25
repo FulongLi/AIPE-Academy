@@ -51,13 +51,14 @@ class StateSpace(LessonChecks, unittest.TestCase):
             f(v(m["b_per_millisecond"][0]), 2, "A/(V·ms)"), f(per_ms(m["b_times_input"][0]), 0, "A/ms"),
             f(per_ms(example["a_times_state"][0]), 1, "A/ms"), f(per_ms(example["a_times_state"][1]), 1, "V/ms"),
             f(per_ms(example["rate"][0]), 1, "A/ms"),
-            f(1e3 * v(peak["time"]), 2, "ms"), f(v(peak["current"]), 2, "A"), f(v(peak["voltage"]), 1, "V"),
+            f(1e3 * v(peak["time"]), 3, "ms"), f(v(peak["current"]), 2, "A"), f(v(peak["voltage"]), 1, "V"),
             f(v(rest["current"]), 1, "A"), f(1e-6 * v(eigen["determinant"]), 2, "/ms²"),
             f(per_ms(first["real"]), 2, "/ms"), f(per_ms(first["imaginary"]), 2, "rad/ms"),
             f(1e3 * v(eigen["envelope_time_constant"]), 2, "ms"), f(v(eigen["ringing_frequency"]), 0, "Hz"),
             f(per_ms(eigen["natural_angular_frequency"]), 3, "rad/ms"),
             f(v(d["rlc_formulas"]["critical_resistance"]), 2, "Ω"),
             f(1e6 * v(fine["step"]), 0, MU + "s"), f(1e6 * v(coarse["step"]), 0, MU + "s"),
+            f(math.floor(1e6 * v(d["stepping"]["checked"]["longest_step_that_still_decays"])), 0, MU + "s"),
             f(v(fine["highest_voltage"]), 1, "V"), f(v(coarse["highest_voltage"]), 1, "V"),
         ]
 
@@ -118,7 +119,17 @@ class StateSpace(LessonChecks, unittest.TestCase):
         fine, coarse = d["stepping"]["coarse"]
         self.assertLess(v(peak["voltage"]), v(fine["highest_voltage"]))
         self.assertLess(v(fine["highest_voltage"]), v(coarse["highest_voltage"]))
-        # The poles of the transfer function are the eigenvalues.
+        # Forward stepping multiplies each natural motion by 1 + lambda dt: beyond the limit the ringing grows.
+        limit = v(d["stepping"]["checked"]["longest_step_that_still_decays"])
+        value = complex(v(eigen["eigenvalues"][0]["real"]), v(eigen["eigenvalues"][0]["imaginary"]))
+        self.assertAlmostEqual(abs(1 + value * limit), 1.0)
+        self.assertLess(abs(1 + value * 31e-6), 1.0)
+        self.assertGreater(abs(1 + value * 32e-6), 1.0)
+        self.assertLess(v(coarse["step"]), limit)
+        # The marked instant is the first peak of the voltage, to the microsecond; a hundredth of a millisecond would miss it.
+        self.assertEqual(f(1e3 * v(peak["time"]), 3, "ms"), "0.388 ms")
+        self.assertNotEqual(f(rlc.step_response(0.39e-3, 12.0, 150e-6, 100e-6, 4.8)[1], 2, "A"), f(v(peak["current"]), 2, "A"))
+        # The poles of this circuit's transfer function are the eigenvalues.
         self.assertTrue(d["transfer_function"]["poles_are_the_eigenvalues"])
         self.assertLess(v(d["transfer_function"]["largest_value_at_the_eigenvalues"]), 1e-9)
 
@@ -194,7 +205,7 @@ class StateSpace(LessonChecks, unittest.TestCase):
             return re.sub(r"<[^>]+>", "", (ROOT / figures.OUT / name).read_text(encoding="utf-8"))
 
         trajectory = shown("v1-trajectory.svg")
-        for string in (f(1e3 * v(peak["time"]), 2, "ms"), f(v(peak["current"]), 2, "A"), f(v(peak["voltage"]), 1, "V"), f(v(rest["current"]), 1, "A")):
+        for string in (f(1e3 * v(peak["time"]), 3, "ms"), f(v(peak["current"]), 2, "A"), f(v(peak["voltage"]), 1, "V"), f(v(rest["current"]), 1, "A")):
             self.assertIn(string, trajectory)
         components = shown("v1-components.svg")
         self.assertIn(f(v(peak["current"]), 2, "A"), components)
@@ -221,13 +232,13 @@ class StateSpace(LessonChecks, unittest.TestCase):
 
     def expected(self, row: dict, language: str) -> tuple[str, str, str]:
         """Real parts, ringing frequency and time constants of a load, as the read-outs print them."""
-        both, none, joiner = ("(both)", "none", "and") if language == "en" else ("（两个）", "无", "和")
+        none, joiner = ("none", " and ") if language == "en" else ("无", " 和 ")
         first, second = row["eigenvalues"]
-        taus = [f"{1e3 * v(q):.2f}" for q in row["time_constants"]]
+        taus = [f(1e3 * v(q), 2, "ms") for q in row["time_constants"]]
         if row["case"] == "overdamped":
-            return (f"{f(per_ms(first['real']), 2)} {joiner} {f(per_ms(second['real']), 2)} /ms", none, f"{taus[0]} {joiner} {taus[1]} ms")
-        ringing = f(v(row["ringing_frequency"]), 0, "Hz") if row["rings"] else none
-        return f"{f(per_ms(first['real']), 2, '/ms')} {both}", ringing, f"{taus[0]} ms {both}"
+            return joiner.join(f(per_ms(q["real"]), 2, "/ms") for q in (first, second)), none, joiner.join(taus)
+        # A pair that rings, or meets on the real axis, has one real part and one decay time constant.
+        return f(per_ms(first["real"]), 2, "/ms"), f(v(row["ringing_frequency"]), 0, "Hz") if row["rings"] else none, taus[0]
 
 
     def test_every_frame_shows_what_the_lab_computes(self):
@@ -244,11 +255,16 @@ class StateSpace(LessonChecks, unittest.TestCase):
                          [{"readouts": {language: list(self.expected(row, language)) for language in ("en", "zh-CN")},
                            "drawn": [f"{load_text(v(row['resistance']))} Ω"]} for row in rows])
         for step, row in zip(data["steps"], rows):
-            self.assertEqual([r["label"]["en"] for r in step["readouts"]], ["Real parts", "Ringing frequency", "Time constants"])
-            self.assertEqual([r["label"]["zh-CN"] for r in step["readouts"]], ["实部", "振荡频率", "时间常数"])
+            self.assertEqual([r["label"]["en"] for r in step["readouts"]], ["Real part(s)", "Ringing frequency", "Decay time constant(s)"])
+            self.assertEqual([r["label"]["zh-CN"] for r in step["readouts"]], ["实部", "振荡频率", "衰减时间常数"])
             for language in ("en", "zh-CN"):
                 self.assertIn(f(per_ms(row["eigenvalues"][0]["real"]), 2), step["alt"][language])
-                self.assertIn(f"{v(row['resting_point']['current']):.2f} A", step["alt"][language])
+                self.assertIn(f"{v(row['resting_point']['current']):.3g} A", step["alt"][language])
+            # Chinese texts of the manifest write units as symbols and use Chinese punctuation.
+            self.assertNotRegex(step["alt"]["zh-CN"], r"欧|[A-Za-z0-9], | （")
+            for readout in step["readouts"]:
+                self.assertNotIn("（", readout["value"]["zh-CN"])
+                self.assertNotIn("(", readout["value"]["en"])
         # The plain figure is the frame of the load of the lesson, with the circle of the natural frequency.
         plain = re.sub(r"<[^>]+>", "", (ROOT / figures.OUT / "v1-eigenvalues.svg").read_text(encoding="utf-8"))
         eigen = lab.analyse()["eigen"]
@@ -295,17 +311,18 @@ class StateSpace(LessonChecks, unittest.TestCase):
             self.assertIn("../circuits/rlc-circuits-and-resonance" + tail, last)
             self.assertIn("../signals/transfer-functions-and-bode-plots" + tail, last)
 
-    def test_lessons_that_are_not_written_are_named_without_a_link(self):
-        for language, names in (("en", ("planned lesson on the numerical integration of circuit equations",
-                                        "planned lesson on averaging and the small-signal model of the buck converter")),
-                                ("zh-CN", ("计划中“电路方程的数值积分”一课", "计划中“平均法与 Buck 变换器的小信号模型”一课"))):
+    def test_a_planned_lesson_is_named_without_a_link_and_a_written_one_is_linked(self):
+        for language, name in (("en", "planned lesson on the small-signal model of the buck converter"),
+                               ("zh-CN", "计划中“Buck 变换器的小信号模型”一课")):
             body = self.text(language=language)
-            for name in names:
-                self.assertIn(name, body)
-            for slug in ("numerical-integration-of-circuit-equations", "averaging-and-the-buck-small-signal-model"):
-                self.assertNotIn(slug, body)
+            self.assertIn(name, body)
+            self.assertNotIn("averaging-and-the-buck-small-signal-model", body)
+            self.assertNotIn("planned lesson on the numerical", body)
+            self.assertNotIn("计划中“电路方程", body)
             tail = ".md" if language == "en" else ".zh-CN.md"
             self.assertIn("../signals/transfer-functions-and-bode-plots" + tail, body)
+            self.assertIn("../computation/numerical-integration-of-circuit-equations" + tail, body)
+            self.assertTrue((ROOT / self.FOLDER / ("../computation/numerical-integration-of-circuit-equations" + tail)).is_file())
             self.assertIn("../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop" + tail, body)
             self.assertIn("No AIPE tool is needed for this lesson." if language == "en" else "本课不需要任何 AIPE 工具。", body)
 

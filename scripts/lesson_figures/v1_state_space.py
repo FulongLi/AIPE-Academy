@@ -60,7 +60,7 @@ def fig_trajectory() -> Figure:
     path, rest = lab()["trajectory"], lab()["resting_point"]
     peak = path["first_voltage_peak"]
     fig = Figure(226, T("The state of the circuit is one point, and after the step it spirals into its resting point",
-                        "电路的状态是一个点，阶跃之后它沿螺旋线绕进静止点"),
+                        "电路的状态是一个点，阶跃之后它沿螺旋线绕进平衡点"),
                  T(f"Capacitor voltage in volts (upwards) against inductor current in amperes (to the right) after the step to {volts:.0f} V, load {load:.1f} {OMEGA}",
                    f"阶跃到 {volts:.0f} V 之后的电容电压（伏，向上）对电感电流（安，向右），负载 {load:.1f} {OMEGA}"),
                  T(f"A plane with the inductor current to the right and the capacitor voltage upwards. A curve starts at the origin, "
@@ -80,16 +80,16 @@ def fig_trajectory() -> Figure:
     plot.marker(0.0, 0.0)
     plot.label(0.0, 0.0, T("start", "起点"), "end", dx=-units(8), dy=-units(6))
     plot.marker(v(peak["current"]), v(peak["voltage"]))
-    plot.label(v(peak["current"]), v(peak["voltage"]), T(f"{ms(peak['time']):.2f} ms: {v(peak['current']):.2f} A, {v(peak['voltage']):.1f} V",
-                                                       f"{ms(peak['time']):.2f} ms：{v(peak['current']):.2f} A，{v(peak['voltage']):.1f} V"),
-               "start", dx=units(9), dy=-units(5))
+    plot.label(v(peak["current"]), v(peak["voltage"]), T(f"{ms(peak['time']):.3f} ms: {v(peak['current']):.2f} A, {v(peak['voltage']):.1f} V",
+                                                       f"{ms(peak['time']):.3f} ms：{v(peak['current']):.2f} A，{v(peak['voltage']):.1f} V"),
+               "middle", dx=units(24), dy=-units(9))
     fig.dot(plot.px(v(rest["current"])), plot.py(v(rest["voltage"])), "s2f")
     plot.xaxis()
     plot.xticks([0, 5, 10], ["0", "5", "10 A"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("the path of the state", "状态走过的路径")),
                 ("dot", "s2f", T(f"resting point: {v(rest['current']):.1f} A, {v(rest['voltage']):.0f} V",
-                                 f"静止点：{v(rest['current']):.1f} A，{v(rest['voltage']):.0f} V"))])
+                                 f"平衡点：{v(rest['current']):.1f} A，{v(rest['voltage']):.0f} V"))])
     return fig
 
 
@@ -103,13 +103,13 @@ def fig_components() -> Figure:
     fig = Figure(262, T("Two numbers at every instant: taken together they are the state",
                         "每个时刻有两个数：合在一起就是状态"),
                  T(f"Inductor current in amperes and capacitor voltage in volts against time after the step to {volts:.0f} V; dashed: the values at rest",
-                   f"阶跃到 {volts:.0f} V 之后的电感电流（安）和电容电压（伏）随时间的变化；虚线为静止时的值"),
+                   f"阶跃到 {volts:.0f} V 之后的电感电流（安）和电容电压（伏）随时间的变化；虚线为稳态值"),
                  T(f"Two curves over three milliseconds. Above, the inductor current: it shoots up to {amps:.1f} A, swings and settles at "
                    f"{v(rest['current']):.1f} A. Below, the capacitor voltage: it overshoots to {top_v:.1f} V, rings and settles at "
-                   f"{v(rest['voltage']):.0f} V. A dotted vertical line at {ms(peak['time']):.2f} milliseconds marks one instant on both curves: "
+                   f"{v(rest['voltage']):.0f} V. A dotted vertical line at {ms(peak['time']):.3f} milliseconds marks one instant on both curves: "
                    f"{v(peak['current']):.2f} A and {top_v:.1f} V.",
-                   f"三毫秒内的两条曲线。上面是电感电流：冲到 {amps:.1f} A，摆动后稳定在 {v(rest['current']):.1f} A。下面是电容电压："
-                   f"超调到 {top_v:.1f} V，振荡后稳定在 {v(rest['voltage']):.0f} V。{ms(peak['time']):.2f} 毫秒处的竖直点线在两条曲线上标出同一时刻："
+                   f"三毫秒内的两条曲线。上面是电感电流：冲到 {amps:.1f} A，振荡后稳定在 {v(rest['current']):.1f} A。下面是电容电压："
+                   f"超调到 {top_v:.1f} V，振荡后稳定在 {v(rest['voltage']):.0f} V。{ms(peak['time']):.3f} 毫秒处的竖直点线在两条曲线上标出同一时刻："
                    f"{v(peak['current']):.2f} A 和 {top_v:.1f} V。"))
     top = Plot(fig, 40, 10, 380, 90, (0.0, until), (-4.0, 12.0))
     top.grid([5.0, 10.0], ["5", unit("10", "A")])
@@ -130,7 +130,7 @@ def fig_components() -> Figure:
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s2", T("inductor current", "电感电流")), ("line", "s1", T("capacitor voltage", "电容电压")),
                 ("dash", "sec", T(f"at rest: {v(rest['current']):.1f} A and {v(rest['voltage']):.0f} V",
-                                  f"静止时：{v(rest['current']):.1f} A 和 {v(rest['voltage']):.0f} V"))])
+                                  f"稳态：{v(rest['current']):.1f} A 和 {v(rest['voltage']):.0f} V"))])
     return fig
 
 
@@ -148,7 +148,7 @@ def fig_field() -> Figure:
                    f"around the resting point, where the arrows shrink to dots. The path of the state runs along them. One arrow is "
                    f"marked: at {state[0]:.0f} A and {state[1]:.0f} V the current rises by {slope[0]:.1f} A and the voltage by {slope[1]:.1f} V per millisecond.",
                    f"电感电流和电容电压的平面上布满箭头。{volts:.0f} V 以下箭头指向右，以上指向左；右边指向上，左边指向下，"
-                   f"合起来绕着静止点转，在静止点附近箭头缩成小点。状态的路径顺着箭头走。图中标出一支箭头：在 {state[0]:.0f} A、{state[1]:.0f} V 处，"
+                   f"合起来绕着平衡点转，在平衡点附近箭头缩成小点。状态的路径顺着箭头走。图中标出一支箭头：在 {state[0]:.0f} A、{state[1]:.0f} V 处，"
                    f"电流每毫秒上升 {slope[0]:.1f} A，电压每毫秒上升 {slope[1]:.1f} V。"))
     plot = Plot(fig, 40, 10, 380, 196, (-3.0, 13.5), (-1.5, 23.5))
     plot.grid([0.0, 6.0, 12.0, 18.0], ["0", "6", "12", unit("18", "V")], zero=False)
@@ -173,7 +173,7 @@ def fig_rest() -> Figure:
     rest = lab()["resting_point"]
     amps = v(rest["current"])
     fig = Figure(226, T("The state rests where both rates are zero: where the two lines cross",
-                        "两个变化率都为零的地方，状态才静止：就是两条线的交点"),
+                        "两个变化率都为零的地方，状态才不再变化：就是两条线的交点"),
                  T(f"The plane of Figure 1: the line on which the current stands still and the line on which the voltage stands still, load {load:.1f} {OMEGA}",
                    f"图 1 的平面：电流不变的那条线和电压不变的那条线，负载 {load:.1f} {OMEGA}"),
                  T(f"Two straight lines in the plane of inductor current and capacitor voltage. A horizontal line at {volts:.0f} V: on it "
@@ -181,7 +181,7 @@ def fig_rest() -> Figure:
                    f"origin that rises by {load:.1f} V per ampere: on it the voltage stands still, to its right the voltage rises, to its "
                    f"left it falls. They cross at {amps:.1f} A and {volts:.0f} V, the resting point.",
                    f"电感电流和电容电压平面上的两条直线。一条是 {volts:.0f} V 处的水平线：在它上面电流不变，线下电流上升，线上电流下降。"
-                   f"另一条是过原点的斜线，每安培升高 {load:.1f} V：在它上面电压不变，线右电压上升，线左电压下降。两线交于 {amps:.1f} A、{volts:.0f} V，这就是静止点。"))
+                   f"另一条是过原点的斜线，每安培升高 {load:.1f} V：在它上面电压不变，线右电压上升，线左电压下降。两线交于 {amps:.1f} A、{volts:.0f} V，这就是平衡点。"))
     plot = Plot(fig, 40, 10, 380, 180, (0.0, 6.0), (0.0, 22.0))
     plot.grid([6.0, 12.0, 18.0], ["6", "12", unit("18", "V")])
     plot.curve([(0.0, volts), (6.0, volts)], "s2 thick")
@@ -210,21 +210,20 @@ def eigen_texts(resistance: float) -> dict:
     row = load_row(resistance)
     first, second = row["eigenvalues"]
     taus = [f"{ms(q):.2f}" for q in row["time_constants"]]
+    real_parts = [f"{num(per_ms(q['real']), 2)} /ms" for q in (first, second)]
     if row["rings"]:
         pair = f"{num(per_ms(first['real']), 2)} ± j{per_ms(first['imaginary']):.2f} /ms"
-        real = f"{num(per_ms(first['real']), 2)} /ms {T('(both)', '（两个）')}"
+        real, constants = real_parts[0], f"{taus[0]} ms"
         ringing = f"{v(row['ringing_frequency']):.0f} Hz"
-        constants = f"{taus[0]} ms {T('(both)', '（两个）')}"
     elif row["case"] == "critically damped":
-        pair = f"{num(per_ms(first['real']), 2)} /ms{T(', twice', '，重根')}"
-        real = f"{num(per_ms(first['real']), 2)} /ms {T('(both)', '（两个）')}"
+        pair = f"{real_parts[0]}{T(', twice', '，重根')}"
+        real, constants = real_parts[0], f"{taus[0]} ms"
         ringing = T("none", "无")
-        constants = f"{taus[0]} ms {T('(both)', '（两个）')}"
     else:
-        both_parts = f"{num(per_ms(first['real']), 2)} {T('and', '和')} {num(per_ms(second['real']), 2)} /ms"
-        pair, real = both_parts, both_parts
+        joiner = T(" and ", " 和 ")
+        pair = real = joiner.join(real_parts)
+        constants = f"{taus[0]} ms{joiner}{taus[1]} ms"
         ringing = T("none", "无")
-        constants = f"{taus[0]} {T('and', '和')} {taus[1]} ms"
     return {"pair": pair, "real": real, "ringing": ringing, "constants": constants}
 
 
@@ -237,19 +236,19 @@ def fig_eigen(resistance: float = DEFAULT_LOAD) -> Figure:
     top = 6.05 * s + 8.0
     side = 140.0
     fig = Figure(top + side + 2.2 * s, T("The eigenvalues tell how the state comes to rest: in a spiral, or straight in",
-                                         "特征值说明状态怎样静止下来：绕着螺旋线，还是直接走进去"),
+                                         "特征值说明状态怎样到达平衡点：绕着螺旋线，还是直接走进去"),
                  T(f"Left: the two eigenvalues in the complex plane, per millisecond. Right: the path of the state after the step to {volts:.0f} V, volts against amperes",
-                   f"左：复平面上的两个特征值，单位为每毫秒。右：阶跃到 {volts:.0f} V 之后状态的路径，伏对安"),
+                   f"左：复平面上的两个特征值，单位为每毫秒。右：阶跃到 {volts:.0f} V 之后状态的路径，纵轴为伏，横轴为安"),
                  T(f"Two panels for a load of {load_text(DEFAULT_LOAD)} ohms. Left, the complex plane: the two eigenvalues are two dots, one "
                    f"above and one below the real axis and a little to the left of the imaginary axis, on a dashed half circle around "
                    f"the origin. Right, the plane of current and voltage: the path of the state spirals into its resting point.",
-                   f"负载为 {load_text(DEFAULT_LOAD)} 欧时的两幅图。左边是复平面：两个特征值是两个圆点，一个在实轴上方、一个在下方，"
-                   f"都在虚轴左侧不远处，落在绕原点的虚线半圆上。右边是电流和电压的平面：状态的路径沿螺旋线绕进静止点。"),
+                   f"负载为 {load_text(DEFAULT_LOAD)} {OMEGA} 时的两幅图。左边是复平面：两个特征值是两个圆点，一个在实轴上方、一个在下方，"
+                   f"都在虚轴左侧不远处，落在绕原点的虚线半圆上。右边是电流和电压的平面：状态的路径沿螺旋线绕进平衡点。"),
                  fixed=True)
-    fig.text(6.0, s * 1.0, T(f"load {load_text(resistance)} {OMEGA}: real parts {texts['real']}",
+    fig.text(6.0, s * 1.0, T(f"load {load_text(resistance)} {OMEGA}: real part(s) {texts['real']}",
                              f"负载 {load_text(resistance)} {OMEGA}：实部 {texts['real']}"), "s")
     fig.text(6.0, s * 2.45, T(f"ringing frequency: {texts['ringing']}", f"振荡频率：{texts['ringing']}"), "s")
-    fig.text(6.0, s * 3.9, T(f"time constants: {texts['constants']}", f"时间常数：{texts['constants']}"), "s")
+    fig.text(6.0, s * 3.9, T(f"decay time constant(s): {texts['constants']}", f"衰减时间常数：{texts['constants']}"), "s")
     fig.text(58.0, top - s * 0.7, T("eigenvalues", "特征值"), "s secf")
     fig.text(250.0, top - s * 0.7, T("path of the state", "状态的路径"), "s secf")
 
@@ -274,7 +273,7 @@ def fig_eigen(resistance: float = DEFAULT_LOAD) -> Figure:
     fig.cursor = s * 0.6
     fig.legend([("dot", "s2f", T("eigenvalue, real part to the right, imaginary part upwards", "特征值：实部向右，虚部向上")),
                 ("dash", "sec", T(f"circle of radius {radius:.3f} rad/ms, the natural frequency", f"半径 {radius:.3f} rad/ms 的圆，即固有频率")),
-                ("line", "s1", T("path of the state", "状态的路径")), ("dot", "inkf", T("resting point", "静止点"))])
+                ("line", "s1", T("path of the state", "状态的路径")), ("dot", "inkf", T("resting point", "平衡点"))])
     return fig
 
 
@@ -284,27 +283,27 @@ def eigen_step(resistance: float) -> dict:
 
     def alt() -> str:
         texts = eigen_texts(resistance)
-        rest = f"{v(row['resting_point']['current']):.2f} A, {v(row['resting_point']['voltage']):.0f} V"
+        rest = f"{v(row['resting_point']['current']):.3g} A{T(', ', '、')}{v(row['resting_point']['voltage']):.0f} V"
         if row["rings"]:
             return T(f"Load {name} ohms: the eigenvalues are the complex pair {texts['pair']}, on the half circle. The state "
-                     f"spirals into {rest}, with a time constant of {texts['constants']} and ringing at {texts['ringing']}.",
-                     f"负载 {name} 欧：特征值是一对共轭复数 {texts['pair']}，落在半圆上。状态沿螺旋线绕进 {rest}，时间常数 {texts['constants']}，振荡频率 {texts['ringing']}。")
+                     f"spirals into {rest}; the envelope has the time constant {texts['constants']} and the ringing is at {texts['ringing']}.",
+                     f"负载 {name} {OMEGA}：特征值是一对共轭复数 {texts['pair']}，落在半圆上。状态沿螺旋线绕进 {rest}，包络线的时间常数 {texts['constants']}，振荡频率 {texts['ringing']}。")
         if row["case"] == "critically damped":
             return T(f"Load {name} ohms: the two eigenvalues meet on the real axis at {texts['pair']}. The state runs into {rest} "
                      f"without turning around it; time constant {texts['constants']}.",
-                     f"负载 {name} 欧：两个特征值在实轴上重合于 {texts['pair']}。状态不绕圈，直接走进 {rest}；时间常数 {texts['constants']}。")
+                     f"负载 {name} {OMEGA}：两个特征值在实轴上重合于 {texts['pair']}。状态不绕圈，直接走进 {rest}；时间常数 {texts['constants']}。")
         return T(f"Load {name} ohms: both eigenvalues are real, {texts['pair']}. The state runs into {rest} without turning "
                  f"around it, with the two time constants {texts['constants']}.",
-                 f"负载 {name} 欧：两个特征值都是实数，{texts['pair']}。状态不绕圈，直接走进 {rest}，对应两个时间常数 {texts['constants']}。")
+                 f"负载 {name} {OMEGA}：两个特征值都是实数，{texts['pair']}。状态不绕圈，直接走进 {rest}，对应两个时间常数 {texts['constants']}。")
 
     return {
         "number": resistance,
         "value": both(lambda: f"{name} {OMEGA}"),
         "alt": both(alt),
         "readouts": [
-            {"label": both(lambda: T("Real parts", "实部")), "value": both(lambda: eigen_texts(resistance)["real"])},
+            {"label": both(lambda: T("Real part(s)", "实部")), "value": both(lambda: eigen_texts(resistance)["real"])},
             {"label": both(lambda: T("Ringing frequency", "振荡频率")), "value": both(lambda: eigen_texts(resistance)["ringing"])},
-            {"label": both(lambda: T("Time constants", "时间常数")), "value": both(lambda: eigen_texts(resistance)["constants"])},
+            {"label": both(lambda: T("Decay time constant(s)", "衰减时间常数")), "value": both(lambda: eigen_texts(resistance)["constants"])},
         ],
     }
 
@@ -321,7 +320,7 @@ def fig_stepping() -> Figure:
     fig = Figure(240, T("Stepped along its own rate the model follows the exact curve, the closer the shorter the step",
                         "让模型顺着自己的变化率一步步走，就能跟上精确曲线；步长越短越接近"),
                  T(f"Capacitor voltage in volts after the step to {volts:.0f} V, load {load:.1f} {OMEGA}: the exact curve and the model stepped with two step lengths",
-                   f"阶跃到 {volts:.0f} V 之后的电容电压（伏），负载 {load:.1f} {OMEGA}：精确曲线，以及用两种步长步进的模型"),
+                   f"阶跃到 {volts:.0f} V 之后的电容电压（伏），负载 {load:.1f} {OMEGA}：精确曲线，以及用两种步长逐步推进的模型"),
                  T(f"Three curves over three milliseconds that all ring around {volts:.0f} V. The exact curve peaks at {exact:.1f} V. The "
                    f"model stepped every {1e6 * v(fine['step']):.0f} microseconds lies almost on it and peaks at {peaks[0]}. Stepped every "
                    f"{1e6 * v(coarse['step']):.0f} microseconds it swings too far, to {peaks[1]}, and its ringing dies away more slowly.",
