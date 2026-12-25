@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250.73" width="720" height="410.29" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A current transformer forgets a direct current: the reading droops, and the core saturates</title>
+<desc id="figure-desc">One plot over four milliseconds. The current steps from zero to 22.7 A and stays there. The reading of a transformer whose core never saturates starts at the full value and decays with a time constant of 2 ms. With the assumed core the reading follows that curve for 0.28 ms, then the core saturates and the reading collapses to zero.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A current transformer forgets a direct current: the reading droops, and the core</text>
+<text x="6" y="23.83" class="t">saturates</text>
+<text x="6" y="34.47" class="s secf">What the transformer reports of a current that steps to 22.7 A and stays, in A; a model of an assumed</text>
+<text x="6" y="45.1" class="s secf">core, not a measurement</text>
+<g transform="translate(0 51.7)">
+<text x="6" y="7.33" class="s" text-anchor="start">time constant 2.0 ms: high-pass corner 79.6 Hz</text>
+<text x="6" y="17.97" class="s" text-anchor="start">the assumed core saturates after 0.28 ms</text>
+<line x1="40" y1="166.4" x2="420" y2="166.4" class="grid thin"/>
+<text x="36.33" y="168.97" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="108.07" x2="420" y2="108.07" class="grid thin"/>
+<text x="36.33" y="110.63" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="49.73" x2="420" y2="49.73" class="grid thin"/>
+<text x="36.33" y="52.3" class="s secf num" text-anchor="end">20 A</text>
+<line x1="40" y1="166.4" x2="420" y2="166.4" class="zero thin"/>
+<polyline points="40,166.4 74.55,166.4 74.55,34.1 420,34.1" class="s1 thick"/>
+<polyline points="74.55,34.1 76.27,35.41 78,36.72 79.73,38.01 81.45,39.28 83.18,40.55 84.91,41.8 86.64,43.04 88.36,44.27 90.09,45.48 91.82,46.69 93.55,47.88 95.27,49.06 97,50.23 98.73,51.38 100.45,52.53 102.18,53.66 103.91,54.78 105.64,55.89 107.36,56.99 109.09,58.08 110.82,59.16 112.55,60.22 114.27,61.28 116,62.33 117.73,63.36 119.45,64.39 121.18,65.4 122.91,66.41 124.64,67.4 126.36,68.39 128.09,69.36 129.82,70.33 131.55,71.28 133.27,72.23 135,73.17 136.73,74.1 138.45,75.01 140.18,75.92 141.91,76.82 143.64,77.71 145.36,78.6 147.09,79.47 148.82,80.34 150.55,81.19 152.27,82.04 154,82.88 155.73,83.71 157.45,84.53 159.18,85.35 160.91,86.15 162.64,86.95 164.36,87.74 166.09,88.53 167.82,89.3 169.55,90.07 171.27,90.83 173,91.58 174.73,92.32 176.45,93.06 178.18,93.79 179.91,94.51 181.64,95.23 183.36,95.94 185.09,96.64 186.82,97.33 188.55,98.02 190.27,98.7 192,99.37 193.73,100.04 195.45,100.7 197.18,101.35 198.91,102 200.64,102.64 202.36,103.28 204.09,103.9 205.82,104.53 207.55,105.14 209.27,105.75 211,106.36 212.73,106.95 214.45,107.54 216.18,108.13 217.91,108.71 219.64,109.28 221.36,109.85 223.09,110.41 224.82,110.97 226.55,111.52 228.27,112.07 230,112.61 231.73,113.14 233.45,113.67 235.18,114.2 236.91,114.72 238.64,115.23 240.36,115.74 242.09,116.25 243.82,116.75 245.55,117.24 247.27,117.73 249,118.21 250.73,118.69 252.45,119.17 254.18,119.64 255.91,120.1 257.64,120.56 259.36,121.02 261.09,121.47 262.82,121.92 264.55,122.36 266.27,122.8 268,123.23 269.73,123.66 271.45,124.09 273.18,124.51 274.91,124.92 276.64,125.34 278.36,125.75 280.09,126.15 281.82,126.55 283.55,126.95 285.27,127.34 287,127.73 288.73,128.11 290.45,128.49 292.18,128.87 293.91,129.25 295.64,129.61 297.36,129.98 299.09,130.34 300.82,130.7 302.55,131.06 304.27,131.41 306,131.76 307.73,132.1 309.45,132.44 311.18,132.78 312.91,133.12 314.64,133.45 316.36,133.77 318.09,134.1 319.82,134.42 321.55,134.74 323.27,135.05 325,135.37 326.73,135.67 328.45,135.98 330.18,136.28 331.91,136.58 333.64,136.88 335.36,137.17 337.09,137.46 338.82,137.75 340.55,138.04 342.27,138.32 344,138.6 345.73,138.88 347.45,139.15 349.18,139.42 350.91,139.69 352.64,139.95 354.36,140.22 356.09,140.48 357.82,140.74 359.55,140.99 361.27,141.24 363,141.49 364.73,141.74 366.45,141.99 368.18,142.23 369.91,142.47 371.64,142.71 373.36,142.94 375.09,143.18 376.82,143.41 378.55,143.64 380.27,143.86 382,144.09 383.73,144.31 385.45,144.53 387.18,144.75 388.91,144.96 390.64,145.18 392.36,145.39 394.09,145.6 395.82,145.8 397.55,146.01 399.27,146.21 401,146.41 402.73,146.61 404.45,146.81 406.18,147 407.91,147.2 409.64,147.39 411.36,147.58 413.09,147.76 414.82,147.95 416.55,148.13 418.27,148.31 420,148.49" class="s2 dash"/>
+<polyline points="74.55,34.1 75.16,34.57 75.77,35.03 76.38,35.5 77,35.96 77.61,36.42 78.22,36.88 78.83,37.34 79.45,37.8 80.06,38.25 80.67,38.71 81.28,39.16 81.9,39.61 82.51,40.06 83.12,40.51 83.74,40.95 84.35,41.4 84.96,41.84 85.57,42.28 86.19,42.72 86.8,43.16 87.41,43.59 88.02,44.03 88.64,44.46 89.25,44.89 89.86,45.32 90.47,45.75 91.09,46.18 91.7,46.61 92.31,47.03 92.93,47.45 93.54,47.87 94.15,48.29 94.76,48.71 95.38,49.13 95.99,49.54 96.6,49.96 97.21,50.37 97.83,50.78 98.44,51.19 99.05,51.6 99.05,166.4 420,166.4" class="s2 thick"/>
+<circle cx="99.05" cy="51.6" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="40" y1="166.4" x2="420" y2="166.4" class="zero thin"/>
+<text x="74.55" y="175.57" class="s secf num" text-anchor="middle">0</text>
+<text x="160.91" y="175.57" class="s secf num" text-anchor="middle">1</text>
+<text x="247.27" y="175.57" class="s secf num" text-anchor="middle">2</text>
+<text x="333.64" y="175.57" class="s secf num" text-anchor="middle">3</text>
+<text x="420" y="175.57" class="s secf num" text-anchor="middle">4 ms</text>
+</g>
+<g transform="translate(0 229.83)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">current</text>
+<line x1="65.86" y1="11.95" x2="79.3" y2="11.95" class="s2 thick"/>
+<text x="82.97" y="14.3" class="s">reading, assumed core</text>
+<line x1="183.21" y1="11.95" x2="196.65" y2="11.95" class="s2 dash thick"/>
+<text x="200.32" y="14.3" class="s">reading if the core never saturated</text>
+</g>
+</svg>
