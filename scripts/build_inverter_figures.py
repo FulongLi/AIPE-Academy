@@ -35,6 +35,8 @@ import inverter_switching_states as states_lab  # noqa: E402
 import inverter_zero_sequence as zero_lab  # noqa: E402
 import figure_style as lib  # noqa: E402
 from figure_style import Figure, Plot, size, sym, units  # noqa: E402
+from block_kit import MINUS, BlockDiagram  # noqa: E402
+from schematic_kit import Schematic  # noqa: E402
 
 OUT = "assets/power-electronics/three-phase-inverter"
 OP = core.OperatingPoint()
@@ -107,27 +109,31 @@ def fig_bridge_state() -> Figure:
                    "is 533 V and those of b and c are minus 267 V.",
                    "三个半桥桥臂接在直流母线之间，向星形联结的负载供电。a 相接正母线，b、c 相接负母线。直流母线 800 V 时，线电压 ab 为 800 V，"
                    "a 相相电压 533 V，b、c 相各为 −267 V。"))
-    top, bottom, left, legs, load_x, star_x = 14.0, 192.0, 44.0, (140.0, 200.0, 260.0), 312.0, 410.0
-    fig.line(left, top, legs[2], top)
-    fig.line(left, bottom, legs[2], bottom)
-    mid = split_source(fig, left, top, bottom)
-    fig.text(legs[2] + 10, top + 5, "+", "secf")
-    fig.text(legs[2] + 10, bottom + 5, "\u2212", "secf")
-    for k, (x, cls) in enumerate(zip(legs, PHASE)):
-        node_y = mid - 22.0 + 22.0 * k
-        switch(fig, x, top, node_y, bool(state[k]), cls)
-        switch(fig, x, node_y, bottom, not state[k], cls)
-        fig.line(x, node_y, load_x, node_y, cls)
-        fig.rect(load_x, node_y - 7, 52, 14, "neutral f", 3)
-        fig.line(load_x + 52, node_y, star_x, node_y, cls)
-        fig.node(x, node_y, cls + "f", units(3.4))
-        fig.text(x - 8, node_y - 6, "abc"[k], "", "end")
-        fig.text(x + 9, top + 0.2 * (node_y - top), ("S1", "S3", "S5")[k], "s secf")
-        fig.text(x + 9, bottom - 0.08 * (bottom - node_y), ("S4", "S6", "S2")[k], "s secf")
-    fig.line(star_x, mid - 22, star_x, mid + 22)
-    fig.node(star_x, mid)
-    fig.text(star_x + 8, mid + size("text") * 0.35, "n")
-    fig.text(load_x + 26, mid - 36, T("load", "负载"), "s secf", "middle")
+    sch = Schematic(fig, y=12.0)
+    upper_source = sch.part("source_dc", (2, 4))
+    lower_source = sch.part("source_dc", (2, 12))
+    sch.wire(upper_source.pin("p"), (2, 0), (22, 0))
+    sch.wire(upper_source.pin("n"), lower_source.pin("p"))
+    sch.wire(lower_source.pin("n"), (2, 16), (22, 16))
+    sch.label((2, 8), "O", "left", "")
+    uppers, loads = [], []
+    for k, cls in enumerate(PHASE):
+        x, node_y, load_x = 10 + 6 * k, 10 - 2 * k, 28 + 4 * k   # leg a leaves lowest, so that no output crosses another
+        on = bool(state[k])
+        upper = sch.part("switch_closed" if on else "switch_open", (x, 2), cls=cls + (" thick" if on else ""), label=("S1", "S3", "S5")[k], label_cls="s secf")
+        lower = sch.part("switch_open" if on else "switch_closed", (x, 14), cls=cls + ("" if on else " thick"), label=("S4", "S6", "S2")[k], label_cls="s secf")
+        load = sch.part("resistor", (load_x, 13), cls=cls)
+        sch.wire(upper.pin("b"), lower.pin("a"), cls=cls)
+        sch.wire((x, node_y), (load_x, node_y), load.pin("a"), cls=cls)
+        sch.label((x, node_y), "abc"[k], "left", "")
+        uppers.append(upper)
+        loads.append(load)
+    sch.pitch(uppers)
+    sch.pitch(loads)
+    sch.wire(loads[0].pin("b"), loads[2].pin("b"))
+    sch.label(loads[2].pin("b"), "n", "right", "")
+    sch.label(loads[1].pin("b"), T("load", "负载"), "below", "s secf")
+    sch.draw()
     fig.legend([("dot", "inkf", sym("v", "ab", f" = {signed(line[0])} V")), ("dot", "inkf", sym("v", "bc", f" = {signed(line[1])} V")),
                 ("dot", "s1f", sym("v", "an", f" = {signed(phase[0])} V")),
                 ("dot", "s2f", sym("v", "bn", " = ") + sym("v", "cn", f" = {signed(phase[1])} V"))])
@@ -807,7 +813,7 @@ def fig_vector_diagram() -> Figure:
 
 
 def fig_loop_block_diagram() -> Figure:
-    fig = Figure(170, T("One axis of the current loop: the delay is what limits it", "电流环的一个轴：限制它的是延迟"),
+    fig = Figure(150, T("One axis of the current loop: the delay is what limits it", "电流环的一个轴：限制它的是延迟"),
                  T("d axis. The feed-forward removes the source voltage and the coupling, so the PI only handles the error; the q axis is alike, with the term +\u03c9L\u00b7id",
                    "d 轴。前馈抵消电源电压和耦合项，PI 只需处理误差；q 轴相同，耦合项为 +\u03c9L\u00b7id"),
                  T("Block diagram. The current reference minus the measured current feeds a PI controller. The source voltage and the "
@@ -815,37 +821,18 @@ def fig_loop_block_diagram() -> Figure:
                    "switching periods, and drives the plant one over R plus s L, whose output is the current that is fed back.",
                    "方框图。电流给定减去实测电流后送入 PI 控制器；其输出加上电源电压前馈和交叉耦合补偿；总和经过采样与 PWM 的延迟"
                    "（约 1.5 个开关周期），驱动被控对象 1/(R + sL)，其输出电流被反馈回来。"))
-    y = 84.0
-
-    def box(x: float, w: float, top_line: str, bottom_line: str, cls: str = "neutral f") -> None:
-        fig.rect(x, y - 27, w, 54, cls, 7)
-        fig.text(x + w / 2, y - 2, top_line, "", "middle", raw=True)
-        fig.text(x + w / 2, y + size("small") * 1.25, bottom_line, "s secf", "middle", raw=True)
-
-    fig.text(2, y - 10, sym("i", "d", "*"), "", raw=True)
-    fig.arrow(2, y, 32, y, "sec", "secf")
-    fig.circle(41, y, 9, "sec")
-    fig.text(27, y - 6, "+", "s secf", "middle")
-    fig.text(53, y + 24, "\u2212", "s secf", "middle")
-    fig.arrow(50, y, 64, y, "sec", "secf")
-    box(64, 58, "PI", sym("K", "p", ", ") + sym("K", "i"))
-    fig.arrow(122, y, 138, y, "sec", "secf")
-    fig.circle(147, y, 9, "sec")
-    fig.text(147, y + size("small") * 0.35, "+", "s secf", "middle")
-    fig.arrow(147, y - 48, 147, y - 9, "sec", "secf")
-    fig.text(147, y - 54, sym("v", "d", " \u2212 \u03c9L") + sym("i", "q"), "s", "middle", raw=True)
-    fig.arrow(156, y, 170, y, "sec", "secf")
-    box(170, 96, T("delay", "延迟"), sym("\u2248 1.5 T", "sw"), "accent f")
-    fig.arrow(266, y, 282, y, "sec", "secf")
-    box(282, 102, "1/(R + sL)", T("plant", "被控对象"))
-    fig.arrow(384, y, 424, y, "sec", "secf")
-    fig.text(426, y - 10, sym("i", "d"), "", "end", raw=True)
-    fig.node(402, y, "secf")
-    fig.line(402, y, 402, y + 62, "sec")
-    fig.line(402, y + 62, 41, y + 62, "sec")
-    fig.arrow(41, y + 62, 41, y + 9, "sec", "secf")
-    fig.text(220, y + 62 + size("small") * 1.3, T("sampled once per switching period", "每个开关周期采样一次"), "s secf", "middle")
-    fig.cursor = size("small") * 1.2
+    bd = BlockDiagram(fig, y=74.0)
+    bd.signal(sym("i", "d", "*"))
+    error = bd.sum(below=MINUS)
+    bd.block("PI", sym("K", "p", ", ") + sym("K", "i"))
+    forward = bd.sum(above="+")
+    bd.block(T("delay", "延迟"), sym("\u2248 1.5 T", "sw"), accent=True)
+    bd.block("1/(R + sL)", T("plant", "被控对象"))
+    bd.signal(sym("i", "d"))
+    bd.inject(forward, sym("v", "d", " \u2212 \u03c9L") + sym("i", "q"))
+    bd.feedback(to=error, label=T("sampled once per switching period", "每个开关周期采样一次"))
+    bd.draw()
+    fig.cursor = size("small") * 0.6
     return fig
 
 

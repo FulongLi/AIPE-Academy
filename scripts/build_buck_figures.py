@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import figure_style as lib  # noqa: E402
 from figure_style import Figure, Plot, n, size, sym, units  # noqa: E402
+from block_kit import BlockDiagram  # noqa: E402
 
 OUT = "assets/migrated/buck"
 V_IN, V_OUT, I_OUT, L, F_SW = 24.0, 12.0, 2.5, 150e-6, 100e3
@@ -142,41 +143,20 @@ def fig_waveforms() -> Figure:
     return fig
 
 
-def box(fig: Figure, x: float, y: float, w: float, h: float, lines: list[str]) -> None:
-    fig.rect(x, y, w, h, "neutral f", 6)
-    step = size("small") * 1.3
-    start = y + h / 2 - step * (len(lines) - 1) / 2 + size("text") * 0.35
-    for k, line in enumerate(lines):
-        fig.text(x + w / 2, start + k * step, line, "" if k == 0 else "s secf", "middle", raw=True)
-
-
 def fig_feedback() -> Figure:
-    fig = Figure(230, "Feedback: compare, correct, actuate, measure", "The voltage loop of the converter as blocks",
+    fig = Figure(150, "Feedback: compare, correct, actuate, measure", "The voltage loop of the converter as blocks",
                  "A loop of blocks. The reference and the measured output meet at a summing point, which forms the error. The "
                  "error passes through the controller, the pulse-width modulator and the power stage to the output voltage. "
                  "A sensor returns the output to the summing point with a negative sign.")
-    y = 70.0
-    fig.arrow(36, y - 46, 36, y - 11)
-    fig.text(46, y - 32, "reference", "s")
-    fig.circle(36, y, 11)
-    fig.text(36, y + size("small") * 0.35, "+", "s", "middle")
-    fig.arrow(47, y, 64, y)
-    box(fig, 64, y - 26, 100, 52, ["controller", sym("G", "c") + "(s)"])
-    fig.arrow(164, y, 180, y)
-    box(fig, 180, y - 26, 86, 52, ["PWM", "duty cycle"])
-    fig.arrow(266, y, 282, y)
-    box(fig, 282, y - 26, 110, 52, ["power stage", sym("G", "vd") + "(s)"])
-    fig.arrow(392, y, 434, y)
-    fig.text(434, y - 10, sym("v", "o"), "", "end", raw=True)
-    fig.node(412, y)
-    low = y + 92.0
-    fig.line(412, y, 412, low)
-    fig.arrow(412, low, 286, low)
-    box(fig, 190, low - 26, 96, 52, ["sensor", "H(s)"])
-    fig.line(190, low, 36, low)
-    fig.arrow(36, low, 36, y + 11)
-    fig.text(46, y + 30, MINUS, "s")
-    fig.text(46, low - 8, "measured output", "s secf")
+    bd = BlockDiagram(fig, y=40.0)
+    bd.signal(sym("v", "ref"))
+    error = bd.sum(below=MINUS)
+    bd.block("controller", sym("G", "c") + "(s)")
+    bd.block("PWM", "duty cycle")
+    bd.block("power stage", sym("G", "vd") + "(s)")
+    bd.signal(sym("v", "o"))
+    bd.feedback(to=error, via=[("sensor", "H(s)")], label="measured output")
+    bd.draw()
     fig.cursor = size("small") * 0.3
     fig.note("All gains and signs include scaling. Delay, saturation and anti-windup belong to the implementation.")
     return fig

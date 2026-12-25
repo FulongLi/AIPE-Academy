@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import switching_cell as cell_lab  # noqa: E402
 import figure_style as lib  # noqa: E402
 import interactive_figures as interactive  # noqa: E402
-from build_foundation_figures import capacitor_v, inductor_h  # noqa: E402
+from schematic_kit import Schematic  # noqa: E402
 from figure_style import Figure, Plot, size, sym, units  # noqa: E402
 
 OUT = "assets/power-electronics/switching-cell"
@@ -53,85 +53,57 @@ def unit(text: str, name: str) -> str:
     return text if lib.EDITION == "narrow" and len(text) + 1 + len(name) > 4 else f"{text} {name}"
 
 
-def switch(fig: Figure, x: float, y_top: float, y_bottom: float, closed: bool, cls: str = "s1") -> None:
-    """A switch as two terminals and a blade; a closed switch is drawn thick in the given colour."""
-    a, b = y_top + 0.3 * (y_bottom - y_top), y_bottom - 0.3 * (y_bottom - y_top)
-    live = cls if closed else "ink"
-    fig.line(x, y_top, x, a, live + (" thick" if closed else ""))
-    fig.line(x, b, x, y_bottom, live + (" thick" if closed else ""))
-    if closed:
-        fig.line(x, a, x, b, live + " thick")
-    else:
-        fig.line(x, b, x + 0.5 * (b - a), a + 2, "ink")
-    fig.node(x, a, (cls + "f") if closed else "inkf")
-    fig.node(x, b, (cls + "f") if closed else "inkf")
+FRAME_GRID = {"wide": 11.0, "narrow": 13.0}  # the frames of the two states share one scale in each edition
+RAIL_TOP, NODE_Y, RAIL_BOTTOM = 0.0, 5.0, 10.0
+LEG_X = 12.0
 
 
-def dc_source(fig: Figure, x: float, y_plus: float, y_minus: float, cls: str = "ink") -> None:
-    mid = (y_plus + y_minus) / 2.0
-    fig.line(x, y_plus, x, mid - 4, cls)
-    fig.line(x, mid + 4, x, y_minus, cls)
-    fig.line(x - 10, mid - 4, x + 10, mid - 4, cls)
-    fig.line(x - 5, mid + 4, x + 5, mid + 4, cls + " thick")
-
-
-def resistor_v(fig: Figure, x: float, y0: float, y1: float, cls: str = "ink", h: float = 26.0) -> None:
-    mid = (y0 + y1) / 2.0
-    fig.line(x, y0, x, mid - h / 2, cls)
-    fig.line(x, mid + h / 2, x, y1, cls)
-    fig.rect(x - 6, mid - h / 2, 12, h, "neutral f", 2)
-
-
-TOP, NODE, BOTTOM = 26.0, 92.0, 158.0
-X_SRC, X_LEG, X_CAP, X_LOAD = 54.0, 168.0, 306.0, 380.0
-
-
-def draw_cell(fig: Figure, state: str | None, boost: bool = False) -> None:
-    """The cell with its two ports. state: 'upper', 'lower' or None (both switches drawn open).
+def draw_cell(fig: Figure, state: str | None, boost: bool = False, high: str | None = None, low: str | None = None,
+              capacitor: str | None = None, g: float | None = None) -> Schematic:
+    """The cell with its two ports, drawn with the schematic kit. state: 'upper', 'lower' or None (both switches open).
 
     As a buck stage the source is at the left (high-voltage port) and capacitor and load at the right. With
     ``boost`` the source is at the right and capacitor and load at the left: the same cell read the other way.
+    `high` and `low` name the two ports; they stand beside the source and the load.
     """
-    path = "s1 thick"
     upper, lower = state == "upper", state == "lower"
-    # Rails and the leg.
-    fig.line(X_SRC, TOP, X_LEG, TOP, path if upper else "ink")
-    fig.line(X_SRC, BOTTOM, X_LEG, BOTTOM, path if upper else "ink")
-    fig.line(X_LEG, BOTTOM, X_LOAD, BOTTOM, path if (upper or lower) else "ink")
-    switch(fig, X_LEG, TOP, NODE, upper)
-    switch(fig, X_LEG, NODE, BOTTOM, lower)
-    inductor_h(fig, X_LEG, X_CAP, NODE, "s1 thick" if (upper or lower) else "ink")
-    fig.line(X_CAP, NODE, X_LOAD, NODE, path if (upper or lower) else "ink")
-    fig.disc(X_LEG, NODE, units(4.2), "s2f")
-    if not boost:
-        fig.node(X_CAP, NODE)
-        fig.node(X_CAP, BOTTOM)
-    left_live = "s1" if upper else "ink"
-    right_live = "s1" if (upper or lower) else "ink"
+    loop = "s1 thick" if upper else "ink"                  # the source and the upper switch
+    wheel = "s1 thick" if (upper or lower) else "ink"      # the inductor, the load and the return
+    on = lambda live: "s1 thick" if live else "ink"        # noqa: E731
+    sch = Schematic(fig, y=22.0, g=g)
+    top = sch.part("switch_closed" if upper else "switch_open", (LEG_X, 2), cls=on(upper), label=T("upper", "上管"), side="left", label_cls="s secf")
+    bottom = sch.part("switch_closed" if lower else "switch_open", (LEG_X, 8), cls=on(lower), label=T("lower", "下管"), side="left", label_cls="s secf")
+    coil = sch.part("inductor", (17, NODE_Y), "left", cls=on(upper or lower), label=sym("L"))
+    sch.wire(top.pin("b"), (LEG_X, NODE_Y), cls=loop)
+    sch.wire((LEG_X, NODE_Y), bottom.pin("a"), cls="s1 thick" if lower else "ink")
+    sch.wire((LEG_X, NODE_Y), coil.pin("a"), cls=wheel)
+    sch.node((LEG_X, NODE_Y))
     if boost:
-        capacitor_v(fig, X_SRC + 38, TOP, BOTTOM)
-        fig.node(X_SRC + 38, TOP)
-        fig.node(X_SRC + 38, BOTTOM)
-        resistor_v(fig, X_SRC, TOP, BOTTOM, left_live)
-        dc_source(fig, X_LOAD, NODE, BOTTOM, right_live)
+        load = sch.part("resistor", (1, 5), cls=on(upper), label=high, side="left")
+        cap = sch.part("capacitor", (5, 5), label=capacitor)
+        source = sch.part("source_dc", (24, 7.5), cls=on(upper or lower), label=low)
+        sch.wire(load.pin("a"), (1, RAIL_TOP), top.pin("a"), cls=loop)
+        sch.wire(load.pin("b"), (1, RAIL_BOTTOM), (LEG_X, RAIL_BOTTOM), cls=loop)
+        sch.wire(cap.pin("a"), (5, RAIL_TOP))
+        sch.wire(cap.pin("b"), (5, RAIL_BOTTOM))
+        sch.wire(coil.pin("b"), (24, NODE_Y), source.pin("p"), cls=wheel)
+        sch.wire(source.pin("n"), (24, RAIL_BOTTOM), (LEG_X, RAIL_BOTTOM), cls=wheel)
     else:
-        dc_source(fig, X_SRC, TOP, BOTTOM, left_live)
-        capacitor_v(fig, X_CAP, NODE, BOTTOM)
-        resistor_v(fig, X_LOAD, NODE, BOTTOM, right_live)
-    # Names: the switches at their left, where the drawing is empty in both editions.
-    fig.text(X_LEG - 10, (TOP + NODE) / 2 + 4, T("upper", "上管"), "s secf", "end")
-    fig.text(X_LEG - 10, (NODE + BOTTOM) / 2 + 4, T("lower", "下管"), "s secf", "end")
-    fig.text((X_LEG + X_CAP) / 2, NODE - 14, sym("L"), "", "middle", raw=True)
+        source = sch.part("source_dc", (2, 5), cls=on(upper), label=high, side="left")
+        cap = sch.part("capacitor", (23, 7.5), label=capacitor)
+        load = sch.part("resistor", (28, 7.5), cls=on(upper or lower), label=low)
+        sch.wire(source.pin("p"), (2, RAIL_TOP), top.pin("a"), cls=loop)
+        sch.wire(source.pin("n"), (2, RAIL_BOTTOM), (LEG_X, RAIL_BOTTOM), cls=loop)
+        sch.wire(coil.pin("b"), (28, NODE_Y), load.pin("a"), cls=wheel)
+        sch.wire(load.pin("b"), (28, RAIL_BOTTOM), (LEG_X, RAIL_BOTTOM), cls=wheel)
+        sch.wire((23, NODE_Y), cap.pin("a"))
+        sch.wire(cap.pin("b"), (23, RAIL_BOTTOM))
+    return sch
 
 
 def node_legend(fig: Figure, extra: list | None = None) -> None:
     fig.cursor = size("small") * 0.5
     fig.legend([("dot", "s2f", T("switch node", "开关节点"))] + (extra or []))
-
-
-def port_labels(fig: Figure, high: str, low: str, boost: bool = False) -> None:
-    fig.text(X_SRC - 15, (TOP + BOTTOM) / 2 + 4, high, "", "end", raw=True)
-    fig.text(X_LOAD + 16, (NODE + BOTTOM) / 2 + 4, low, "", raw=True)
 
 
 def fig_cell() -> Figure:
@@ -143,9 +115,7 @@ def fig_cell() -> Figure:
                    "the right, to a capacitor and a load resistor that return to the lower rail.",
                    "一个电路。左边是接在上下两条母线之间的电压源。中间是串联在两条母线之间的两只开关，它们之间的点叫开关节点。"
                    "从开关节点引出一只电感通向右边，接到电容和负载电阻，电容和负载的另一端接回下母线。"))
-    draw_cell(fig, None)
-    port_labels(fig, sym("V", "high"), sym("V", "low"))
-    fig.text(X_CAP + 14, (NODE + BOTTOM) / 2 + 4, sym("C"), "", raw=True)
+    draw_cell(fig, None, high=sym("V", "high"), low=sym("V", "low"), capacitor=sym("C")).draw()
     node_legend(fig)
     return fig
 
@@ -157,7 +127,7 @@ def fig_states(state: str = "upper") -> Figure:
     states = {s["name"].split()[0]: s for s in cell()["states"]}
     row = states[state]
     line_step = size("small") * 1.5
-    fig = Figure(176.0 + 3.2 * line_step, T("In each state one switch joins the inductor to a rail", "每个状态下，都有一只开关把电感接到一条母线上"),
+    fig = Figure(36.0 + 10 * FRAME_GRID[lib.EDITION] + 3.2 * line_step, T("In each state one switch joins the inductor to a rail", "每个状态下，都有一只开关把电感接到一条母线上"),
                  T("The conducting path is drawn thick", "导通的路径用粗线画出"),
                  T("The cell in its two states. With the upper switch on, the switch node is at the upper rail: the source, the "
                    "upper switch, the inductor and the load form one loop, and the inductor current rises. With the lower switch on, "
@@ -165,8 +135,9 @@ def fig_states(state: str = "upper") -> Figure:
                    "and falls.",
                    "开关单元的两个状态。上管导通时，开关节点接到上母线：电源、上管、电感和负载构成一个回路，电感电流上升。"
                    "下管导通时，开关节点接到下母线：电感电流经下管和负载续流，并逐渐下降。"), fixed=True)
-    draw_cell(fig, state)
-    port_labels(fig, f"{v(cell()['inputs']['v_high']):.0f} V", f"{v(cell()['buck']['output_voltage']):.0f} V")
+    grid = FRAME_GRID[lib.EDITION]
+    draw_cell(fig, state, high=f"{v(cell()['inputs']['v_high']):.0f} V", low=f"{v(cell()['buck']['output_voltage']):.0f} V", g=grid).draw()
+    text_top = 22.0 + 10 * grid + 14.0  # under the lower rail, the same in every frame of an edition
     node, across = v(row["switch_node"]), v(row["inductor_voltage"])
     sign = "+" if across > 0 else MINUS
     lines = (
@@ -175,7 +146,7 @@ def fig_states(state: str = "upper") -> Figure:
         T(f"inductor voltage {sign}{abs(across):.0f} V: the current ", f"电感电压 {sign}{abs(across):.0f} V：电流") + (T("rises", "上升") if across > 0 else T("falls", "下降")),
     )
     for k, line in enumerate(lines):
-        fig.text(6.0, 176.0 + (k + 0.9) * line_step, line, "s" if k == 0 else "s secf")
+        fig.text(6.0, text_top + (k + 0.9) * line_step, line, "s" if k == 0 else "s secf")
     node_legend(fig, [("line", "s1", T("conducting path", "导通的路径"))])
     return fig
 
@@ -304,11 +275,9 @@ def fig_boost() -> Figure:
                    f"wire, to the right of the inductor, points from right to left: the current, and the power, now flow towards the higher voltage.",
                    f"图 1 的电路，把电源和负载对调。{src:.0f} V 的电源在右边、电感之后；电容和负载电阻在左边、两条母线之间，电压为 {out:.0f} V。"
                    f"导线下方、电感右侧的箭头从右指向左：电流和功率现在流向电压更高的一侧。"))
-    draw_cell(fig, None, boost=True)
-    fig.text(X_SRC - 15, (TOP + BOTTOM) / 2 + 4, f"{out:.0f} V", "", "end")
-    fig.text(X_LOAD + 16, (NODE + BOTTOM) / 2 + 4, f"{src:.0f} V", "")
-    fig.arrow(X_LOAD - 14, NODE + 20, X_CAP - 24, NODE + 20, "s2 thick", "s2f")
-    fig.text((X_CAP - 24 + X_LOAD - 14) / 2, NODE + 20 + size("small") * 1.3, T("power flow", "功率流向"), "s secf", "middle")
+    sch = draw_cell(fig, None, boost=True, high=f"{out:.0f} V", low=f"{src:.0f} V")
+    sch.arrow((22.5, 6.5), (15.5, 6.5), T("power flow", "功率流向"))
+    sch.draw()
     node_legend(fig)
     return fig
 

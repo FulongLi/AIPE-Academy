@@ -1,49 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 188.89" width="720" height="309.1" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 166.89" width="720" height="273.1" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Two switches, never on together, and an inductor at the node between them</title>
 <desc id="figure-desc">A circuit. At the left, a voltage source between an upper and a lower rail. In the middle, two switches in series between the rails; the point between them is the switch node. From the switch node an inductor leads to the right, to a capacitor and a load resistor that return to the lower rail.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">Two switches, never on together, and an inductor at the node between them</text>
 <text x="6" y="22.55" class="s secf">A port of higher voltage at the left, a port of lower voltage at the right</text>
-<g transform="translate(0 5.59)">
-<line x1="54" y1="26" x2="168" y2="26" class="ink"/>
-<line x1="54" y1="158" x2="168" y2="158" class="ink"/>
-<line x1="168" y1="158" x2="380" y2="158" class="ink"/>
-<line x1="168" y1="26" x2="168" y2="45.8" class="ink"/>
-<line x1="168" y1="72.2" x2="168" y2="92" class="ink"/>
-<line x1="168" y1="72.2" x2="181.2" y2="47.8" class="ink"/>
-<circle cx="168" cy="45.8" r="1.59" class="inkf" style="stroke:none"/>
-<circle cx="168" cy="72.2" r="1.59" class="inkf" style="stroke:none"/>
-<line x1="168" y1="92" x2="168" y2="111.8" class="ink"/>
-<line x1="168" y1="138.2" x2="168" y2="158" class="ink"/>
-<line x1="168" y1="138.2" x2="181.2" y2="113.8" class="ink"/>
-<circle cx="168" cy="111.8" r="1.59" class="inkf" style="stroke:none"/>
-<circle cx="168" cy="138.2" r="1.59" class="inkf" style="stroke:none"/>
-<line x1="168" y1="92" x2="213" y2="92" class="ink"/>
-<line x1="261" y1="92" x2="306" y2="92" class="ink"/>
-<path d="M213 92 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" class="ink"/>
-<line x1="306" y1="92" x2="380" y2="92" class="ink"/>
-<circle cx="168" cy="92" r="2.57" class="s2f" style="stroke:none"/>
-<circle cx="306" cy="92" r="1.59" class="inkf" style="stroke:none"/>
-<circle cx="306" cy="158" r="1.59" class="inkf" style="stroke:none"/>
-<line x1="54" y1="26" x2="54" y2="88" class="ink"/>
-<line x1="54" y1="96" x2="54" y2="158" class="ink"/>
-<line x1="44" y1="88" x2="64" y2="88" class="ink"/>
-<line x1="49" y1="96" x2="59" y2="96" class="ink thick"/>
-<line x1="306" y1="92" x2="306" y2="122" class="ink"/>
-<line x1="306" y1="128" x2="306" y2="158" class="ink"/>
-<line x1="297" y1="122" x2="315" y2="122" class="ink"/>
-<line x1="297" y1="128" x2="315" y2="128" class="ink"/>
-<line x1="380" y1="92" x2="380" y2="112" class="ink"/>
-<line x1="380" y1="138" x2="380" y2="158" class="ink"/>
-<rect x="374" y="112" width="12" height="26" rx="2" class="neutral f"/>
-<text x="158" y="63" class="s secf" text-anchor="end">upper</text>
-<text x="158" y="129" class="s secf" text-anchor="end">lower</text>
-<text x="237" y="78" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
-<text x="39" y="96" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">high</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="396" y="129" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">low</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="320" y="129" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<g transform="translate(0 9.59)">
+<polyline points="191.97,66 191.97,77" class="ink"/>
+<polyline points="191.97,77 191.97,88" class="ink"/>
+<polyline points="191.97,77 224.97,77" class="ink"/>
+<polyline points="81.97,55 81.97,22 191.97,22" class="ink"/>
+<polyline points="81.97,99 81.97,132 191.97,132" class="ink"/>
+<polyline points="268.97,77 367.97,77 367.97,82.5" class="ink"/>
+<polyline points="367.97,126.5 367.97,132 191.97,132" class="ink"/>
+<polyline points="312.97,77 312.97,82.5" class="ink"/>
+<polyline points="312.97,126.5 312.97,132" class="ink"/>
+<path d="M 191.97 22 L 191.97 33" class="ink"/>
+<path d="M 191.97 66 L 191.97 55" class="ink"/>
+<path d="M 191.97 55 L 202.42 35.75" class="ink"/>
+<circle cx="191.97" cy="33" r="1.54" class="inkf" style="stroke:none"/>
+<circle cx="191.97" cy="55" r="1.54" class="inkf" style="stroke:none"/>
+<path d="M 191.97 88 L 191.97 99" class="ink"/>
+<path d="M 191.97 132 L 191.97 121" class="ink"/>
+<path d="M 191.97 121 L 202.42 101.75" class="ink"/>
+<circle cx="191.97" cy="99" r="1.54" class="inkf" style="stroke:none"/>
+<circle cx="191.97" cy="121" r="1.54" class="inkf" style="stroke:none"/>
+<path d="M 255.77 77 C 255.77 75.83 256.24 74.71 257.06 73.89 C 257.89 73.06 259.01 72.6 260.17 72.6 C 261.34 72.6 262.46 73.06 263.29 73.89 C 264.11 74.71 264.57 75.83 264.57 77" class="ink"/>
+<path d="M 246.97 77 C 246.97 74.57 248.94 72.6 251.37 72.6 C 253.81 72.6 255.77 74.57 255.77 77" class="ink"/>
+<path d="M 238.17 77 C 238.17 74.57 240.14 72.6 242.57 72.6 C 245.01 72.6 246.97 74.57 246.97 77" class="ink"/>
+<path d="M 229.37 77 C 229.37 74.57 231.34 72.6 233.77 72.6 C 234.94 72.6 236.06 73.06 236.89 73.89 C 237.71 74.71 238.17 75.83 238.17 77" class="ink"/>
+<path d="M 268.97 77 L 264.57 77" class="ink"/>
+<path d="M 224.97 77 L 229.37 77" class="ink"/>
+<path d="M 81.97 88 L 81.97 99" class="ink"/>
+<path d="M 92.97 77 C 92.97 83.07 88.05 88 81.97 88 C 75.9 88 70.97 83.07 70.97 77 C 70.97 70.93 75.9 66 81.97 66 C 88.05 66 92.97 70.93 92.97 77 Z" class="ink"/>
+<path d="M 81.97 55 L 81.97 66" class="ink"/>
+<path d="M 78.67 72.05 L 85.27 72.05" class="ink"/>
+<path d="M 81.97 68.75 L 81.97 75.35" class="ink"/>
+<path d="M 78.67 81.95 L 85.27 81.95" class="ink"/>
+<path d="M 312.97 82.5 L 312.97 101.2" class="ink"/>
+<path d="M 312.97 107.8 L 312.97 126.5" class="ink"/>
+<path d="M 301.97 101.2 L 323.97 101.2" class="ink"/>
+<path d="M 301.97 107.8 L 323.97 107.8" class="ink"/>
+<path d="M 367.97 126.5 L 367.97 115.5" class="ink"/>
+<path d="M 367.97 93.5 L 367.97 82.5" class="ink"/>
+<path d="M 362.47 104.5 L 362.47 93.5 L 373.47 93.5 L 373.47 115.5 L 362.47 115.5 L 362.47 104.5" class="ink"/>
+<circle cx="191.97" cy="77" r="3.3" class="s2f" style="stroke:none"/>
+<circle cx="191.97" cy="132" r="1.87" class="inkf" style="stroke:none"/>
+<circle cx="312.97" cy="77" r="1.87" class="inkf" style="stroke:none"/>
+<circle cx="312.97" cy="132" r="1.87" class="inkf" style="stroke:none"/>
+<text x="182.07" y="46.75" class="s secf" text-anchor="end">upper</text>
+<text x="182.07" y="112.75" class="s secf" text-anchor="end">lower</text>
+<text x="246.97" y="64.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="64.37" y="79.98" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">high</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="330.57" y="107.48" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<text x="380.07" y="107.48" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">low</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 </g>
-<g transform="translate(0 167.26)">
+<g transform="translate(0 145.26)">
 <circle cx="9.3" cy="12.69" r="2.44" class="s2f" style="stroke:none"/>
 <text x="16.27" y="15.03" class="s">switch node</text>
 </g>
