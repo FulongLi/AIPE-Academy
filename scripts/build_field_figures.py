@@ -69,8 +69,8 @@ def bar_row(fig: Figure, y: float, label: str, parts: list, scale: float, value:
 def fig_linkage() -> Figure:
     d = fields()
     volts, half, swing = v(d["inputs"]["voltage"]), 1e6 * v(d["inputs"]["half_period"]), 1e6 * v(d["flux_linkage"]["swing"])
-    fig = Figure(292, T(f"The area under the voltage of a coil is the flux it links: {swing:.0f} {MU}V·s up, then {swing:.0f} {MU}V·s down",
-                        f"线圈电压曲线下方的面积就是它交链的磁通：先增加 {swing:.0f} {MU}V·s，再减少 {swing:.0f} {MU}V·s"),
+    fig = Figure(292, T(f"The area under the voltage of a coil is the change of its flux linkage: {swing:.0f} {MU}V·s up, then {swing:.0f} {MU}V·s down",
+                        f"线圈电压曲线下方的面积就是磁链的变化量：先增加 {swing:.0f} {MU}V·s，再减少 {swing:.0f} {MU}V·s"),
                  T(f"Above: the voltage across the inductor, in volts. Below: the change of its flux linkage, in {MU}V·s",
                    f"上：电感两端的电压（V）。下：磁链的变化量（{MU}V·s）"),
                  T(f"Two curves over one period of {2 * half:.0f} microseconds. Above, the voltage across the inductor: plus {volts:.0f} V for "
@@ -147,9 +147,9 @@ def fig_ring() -> Figure:
                    "带绕组的环形磁芯；磁场强度等于安匝数除以路径长度"),
                  T(f"A sketch of a ring-shaped core seen from the front. A winding covers part of the ring at the left, drawn with a few turns; "
                    f"it has {turns:.0f} turns and carries {current:.1f} A. A dashed circle through the middle of the ring is the closed path, "
-                   f"{path:.0f} millimetres long. The field strength along it is {turns:.0f} times {current:.1f} A divided by that length: {h:.0f} amperes per metre.",
+                   f"{path:.0f} millimetres long, with an arrow that runs clockwise. An arrow on the upper lead shows the current entering there. The field strength along it is {turns:.0f} times {current:.1f} A divided by that length: {h:.0f} amperes per metre.",
                    f"环形磁芯的正面示意图。左侧一段磁环上绕有绕组（只画了几匝），共 {turns:.0f} 匝，电流 {current:.1f} A。穿过磁环中部的虚线圆是闭合路径，"
-                   f"长 {path:.0f} 毫米。沿这条路径的磁场强度等于 {turns:.0f} 乘以 {current:.1f} A 再除以路径长度：{h:.0f} A/m。"))
+                   f"长 {path:.0f} 毫米，箭头为顺时针方向；上方引线上的箭头表示电流从那里流入。沿这条路径的磁场强度等于 {turns:.0f} 乘以 {current:.1f} A 再除以路径长度：{h:.0f} A/m。"))
     cx, cy, outer, inner = 112.0, 98.0, 78.0, 46.0
     mean = (outer + inner) / 2
     fig.disc(cx, cy, outer, "neutral")
@@ -164,6 +164,11 @@ def fig_ring() -> Figure:
     for a in (angles[0], angles[-1]):
         x, y = cx + (outer + 6) * math.cos(a), cy - (outer + 6) * math.sin(a)
         fig.line(x, y, 8, y, "s1 thick")
+    # The current enters by the upper lead and crosses the front of the ring from its outer to its inner edge: by the
+    # right-hand rule the field then runs clockwise, as the arrow on the dashed path shows.
+    entry = cy - (outer + 6) * math.sin(angles[0])
+    fig.arrow(8, entry, 30, entry, "s1 thick", "s1f")
+    fig.text(10, entry - units(7), sym("i"), "", raw=True)
     column, y = 216.0, 30.0 + size("text") * 0.6
     for markup in (sym("N") + f" = {turns:.0f} " + T("turns", "匝"), sym("i") + f" = {current:.1f} A", sym("l") + f" = {path:.0f} mm",
                    sym("A") + f" = {area:.0f} mm{SQ}",
@@ -171,8 +176,8 @@ def fig_ring() -> Figure:
         fig.text(column, y, markup, "", raw=True)
         y += line_height(1.7)
     fig.cursor = size("small") * 0.6
-    fig.legend([("line", "s1", T("winding of N turns carrying the current i", "N 匝绕组，电流为 i")),
-                ("dash", "sec", T("closed path of length l through the core, of cross-section A", "磁芯内长度为 l 的闭合路径，截面积为 A"))])
+    fig.legend([("line", "s1", T("winding of N turns; the current i enters by the upper lead", "N 匝绕组；电流 i 从上方引线流入")),
+                ("dash", "sec", T("closed path of length l through the core, of cross-section A; its arrow is the direction of the field", "磁芯内长度为 l 的闭合路径，截面积为 A；箭头是磁场的方向"))])
     fig.note(T("The core and its figures are assumed and describe no product.", "磁芯及其数值为假设值，不对应任何产品。"))
     return fig
 
@@ -214,7 +219,7 @@ def fig_flux_current() -> Figure:
     rows = d["flux_linkage"]["curve"]
     fig = Figure(292, T(f"Flux and current rise and fall together: {1e6 * v(swing['flux']):.0f} {MU}Wb of flux for {v(swing['current']):.1f} A of current",
                         f"磁通与电流同升同降：电流变化 {v(swing['current']):.1f} A，磁通变化 {1e6 * v(swing['flux']):.0f} {MU}Wb"),
-                 T(f"Above: the flux in the core, in {MU}Wb. Below: the current of the winding, in amperes", f"上：磁芯中的磁通（{MU}Wb）。下：绕组电流（A）"),
+                 T(f"Above: the flux in the core, in {MU}Wb. Below: the current of the winding, in amperes. Neither axis starts at zero", f"上：磁芯中的磁通（{MU}Wb）。下：绕组电流（A）。两个纵轴都不从零开始"),
                  T(f"Two triangular curves of the same shape over one period of {2 * half:.0f} microseconds. Above, the flux in the core rises from "
                    f"{low_f:.2f} to {high_f:.2f} microwebers and falls back. Below, the current rises from {low_i:.1f} A to {high_i:.1f} A and falls "
                    f"back. At the average current of {v(d['inputs']['current']):.1f} A the flux is {1e6 * v(core['flux']):.2f} microwebers.",
@@ -280,7 +285,7 @@ def turns_step(secondary: int) -> dict:
                               f"plus and minus {out:.0f} V, against plus and minus {v(w['primary_voltage']):.0f} V of the primary.",
                               f"二次绕组 {secondary} 匝，一次绕组 {primary:.0f} 匝：二次侧的矩形电压为 ±{out:.0f} V，一次侧为 ±{v(w['primary_voltage']):.0f} V。")),
         "readouts": [
-            {"label": both(lambda: T("Turns, secondary : primary", "匝数，二次 : 一次")), "value": both(lambda: f"{secondary} : {primary:.0f}")},
+            {"label": both(lambda: T("Turns ratio, secondary : primary", "匝数比（二次 : 一次）")), "value": both(lambda: f"{secondary} : {primary:.0f}")},
             {"label": both(lambda: T("Secondary voltage", "二次电压")), "value": both(lambda: f"{PM}{out:.0f} V")},
             {"label": both(lambda: T("Voltage per turn", "每匝电压")), "value": both(lambda: f"{per_turn:.1f} V")},
         ],
@@ -295,13 +300,13 @@ def fig_gapped_core() -> Figure:
     path, area = 1e3 * v(magnetic()["inputs"]["path_length"]), 1e6 * v(magnetic()["inputs"]["area"])
     fig = Figure(214, T(f"{turns:.0f} turns and a gap of {gap:.2f} mm make {inductance:.0f} {MU}H", f"{turns:.0f} 匝加上 {gap:.2f} mm 的气隙，得到 {inductance:.0f} {MU}H"),
                  T(f"A core with a path of {path:.0f} mm and a cross-section of {area:.0f} mm{SQ}; the gap is drawn far wider than it is",
-                   f"磁芯：路径长 {path:.0f} mm，截面积 {area:.0f} mm{SQ}；图中的气隙比实际宽得多"),
+                   f"磁芯：磁路长度 {path:.0f} mm，截面积 {area:.0f} mm{SQ}；图中的气隙比实际宽得多"),
                  T(f"A sketch of a rectangular core with a window, seen from the front. A winding of {turns:.0f} turns sits on the left limb, drawn "
                    f"with a few turns. The right limb is cut by an air gap of {gap:.2f} millimetres, marked in yellow and drawn much wider than "
-                   f"to scale. A dashed line with an arrow runs once round the core through both limbs and across the gap: the path of the flux. "
+                   f"to scale. A dashed line with an arrow runs clockwise once round the core through both limbs and across the gap: the path of the flux. An arrow on the upper lead shows the current entering there. "
                    f"The inductance is {inductance:.0f} microhenries.",
                    f"带窗口的矩形磁芯的正面示意图。左柱上有 {turns:.0f} 匝绕组（只画了几匝）。右柱被 {gap:.2f} 毫米的气隙切断，用黄色标出，画得比实际宽得多。"
-                   f"带箭头的虚线沿两根磁柱绕磁芯一周并穿过气隙，表示磁通的路径。电感为 {inductance:.0f} 微亨。"))
+                   f"带箭头的虚线沿两根磁柱顺时针绕磁芯一周并穿过气隙，表示磁通的路径；上方引线上的箭头表示电流从那里流入。电感为 {inductance:.0f} 微亨。"))
     x0, y0, w, h, limb = 150.0, 14.0, 180.0, 160.0, 40.0
     fig.rect(x0, y0, w, h, "neutral f")
     fig.rect(x0 + limb, y0 + limb, w - 2 * limb, h - 2 * limb, "white f")
@@ -318,13 +323,17 @@ def fig_gapped_core() -> Figure:
         y = y0 + limb + 8 + k * (h - 2 * limb - 16) / 6
         fig.line(x0 - 6, y, x0 + limb + 6, y, "s1 thick")
     for y in (y0 + limb + 8, y0 + h - limb - 8):
-        fig.line(x0 - 6, y, x0 - 30, y, "s1 thick")
+        fig.line(x0 - 6, y, x0 - 34, y, "s1 thick")
+    # The current enters by the upper lead and crosses the front of the limb from left to right: by the right-hand rule
+    # the flux then runs upward in this limb and clockwise round the core, as the arrow on the dashed path shows.
+    fig.arrow(x0 - 34, y0 + limb + 8, x0 - 14, y0 + limb + 8, "s1 thick", "s1f")
+    fig.text(x0 - 32, y0 + limb + 8 - units(7), sym("i"), "", raw=True)
     fig.text(x0 - 12, middle - size("title") * 0.2, T(f"{turns:.0f} turns", f"{turns:.0f} 匝"), "t", "end")
     fig.text(x0 + w / 2, middle + size("title") * 0.35, f"{inductance:.0f} {MU}H", "t", "middle")
     fig.line(x0 + w + 2, middle, x0 + w + 10, middle, "sec thin")
     fig.text(x0 + w + 14, middle + size("title") * 0.35, f"{gap:.2f} mm", "t")
     fig.cursor = size("small") * 0.6
-    fig.legend([("line", "s1", T("winding", "绕组")), ("box", "accent", T("air gap", "气隙")), ("dash", "sec", T("path of the flux", "磁通的路径"))])
+    fig.legend([("line", "s1", T("winding; the current i enters by the upper lead", "绕组；电流 i 从上方引线流入")), ("box", "accent", T("air gap", "气隙")), ("dash", "sec", T("path and direction of the flux", "磁通的路径和方向"))])
     fig.note(T("The core and its figures are assumed and describe no product.", "磁芯及其数值为假设值，不对应任何产品。"))
     return fig
 
@@ -410,8 +419,8 @@ def fig_gap(gap: float | None = None) -> Figure:
     turns, wanted, b_sat, i_peak = v(m["design"]["turns"]), 1e6 * v(m["inputs"]["inductance"]), v(m["inputs"]["saturation_flux_density"]), v(m["design"]["peak_current"])
     fig = Figure(262, T("A longer gap lowers the inductance and the flux density together: the gap is chosen for both",
                         "气隙加长，电感和磁通密度一起下降：气隙要兼顾两者来选"),
-                 T(f"Above: inductance in {MU}H. Below: flux density at {i_peak:.1f} A in tesla. Both against the gap length in mm, with {turns:.0f} turns",
-                   f"上：电感（{MU}H）。下：{i_peak:.1f} A 时的磁通密度（T）。横轴为气隙长度（mm），匝数 {turns:.0f}"),
+                 T(f"Above: inductance in {MU}H. Below: flux density a linear core would need at {i_peak:.1f} A, in tesla. Both against the gap length in mm, with {turns:.0f} turns",
+                   f"上：电感（{MU}H）。下：线性磁芯在 {i_peak:.1f} A 时所需的磁通密度（T）。横轴为气隙长度（mm），匝数 {turns:.0f}"),
                  T(f"Two curves against the length of the air gap, from almost none to 1 millimetre, both falling steeply at first and then "
                    f"slowly. Above, the inductance, with a dashed line at the {wanted:.0f} microhenries wanted. Below, the flux density at the peak "
                    f"current of {i_peak:.1f} A, with a dashed line at the assumed saturation of {b_sat:.2f} tesla. A dot on each curve marks a gap of "
@@ -447,14 +456,13 @@ def gap_step(gap: float) -> dict:
     g, inductance, peak, margin = 1e3 * v(row["gap"]), 1e6 * v(row["inductance"]), v(row["peak_flux_density"]), v(row["margin_to_saturation"])
     i_peak, b_sat = v(m["design"]["peak_current"]), v(m["inputs"]["saturation_flux_density"])
     signed = f"{margin:+.2f} T".replace("-", MINUS)
-    verdict = T("below", "低于") if row["below_saturation"] else T("above", "高于")
     return {
         "number": round(g, 4),
         "value": both(lambda: f"{g:.2f} mm"),
         "alt": both(lambda: T(f"With a gap of {g:.2f} millimetres the inductance is {inductance:.0f} microhenries and the flux density at {i_peak:.1f} A is "
-                              f"{peak:.2f} tesla, {verdict} the assumed saturation of {b_sat:.2f} tesla.",
-                              f"气隙 {g:.2f} 毫米时，电感为 {inductance:.0f} 微亨，{i_peak:.1f} A 时的磁通密度为 {peak:.2f} T，"
-                              f"{verdict}假设的饱和磁通密度 {b_sat:.2f} T。")),
+                              f"{peak:.2f} tesla, {'below' if row['below_saturation'] else 'above'} the assumed saturation of {b_sat:.2f} tesla.",
+                              f"气隙 {g:.2f} mm 时，电感为 {inductance:.0f} {MU}H，{i_peak:.1f} A 时的磁通密度为 {peak:.2f} T，"
+                              f"{'低于' if row['below_saturation'] else '高于'}假设的饱和磁通密度 {b_sat:.2f} T。")),
         "readouts": [
             {"label": both(lambda: T("Inductance", "电感")), "value": both(lambda: f"{inductance:.0f} {MU}H")},
             {"label": both(lambda: T("Peak flux density", "峰值磁通密度")), "value": both(lambda: f"{peak:.2f} T")},
@@ -516,7 +524,7 @@ def fig_runaway() -> Figure:
     top.curve([(1e6 * v(r["time"]), v(r["current"])) for r in rows], "s1 thick")
     top.marker(t_stop, i_linear, "secf")
     top.marker(t_stop, i_stop, "s1f")
-    top.label(t_stop, i_linear, f"{i_linear:.1f} A", "end", dx=-units(9), dy=size("small") * 1.25)
+    top.label(t_stop, i_linear, f"{i_linear:.1f} A", "end", dx=-units(2), dy=size("small") * 1.7)
     top.label(t_stop, i_stop, f"{i_stop:.0f} A", "end", dx=-units(9), dy=size("small") * 0.35)
     top.xaxis()
     low = Plot(fig, 40, 166, 380, 84, (0.0, t_stop * 1.04), (0.0, wanted * 1.2))

@@ -14,7 +14,7 @@ An inductor is made, not only chosen by its value: so many turns, on such a core
 
 ![A rectangular core with a winding on its left limb and a short air gap, marked in yellow, in its right limb; a dashed line round the core is the path of the flux](../../../assets/foundations/fields-and-magnetics/m2-gapped-core.svg)
 
-*Figure 1. The inductor of the small converter on a core with an air gap (assumed, describes no product): 30 turns, a gap of 0.34 mm, 150 μH.*
+*Figure 1. The inductor of the small converter on a core with an air gap (assumed, describes no product): 30 turns, a gap of 0.34 mm, 150 μH. The arrows show the current and the direction of the flux it drives.*
 
 ## The magnetic circuit
 
@@ -50,7 +50,7 @@ The energy follows the reluctance: 89 % of $$\tfrac12 L i^2$$ is stored in the g
 
 ![Two falling curves against the gap length: the inductance above, with a line at the 150 microhenries wanted, and the flux density at 2.7 A below, with a line at the saturation of 0.35 tesla](../../../assets/foundations/fields-and-magnetics/m2-gap.svg)
 
-*Figure 4. Inductance, and flux density at 2.7 A, against the length of the gap, with 30 turns; on the website the gap can be changed.*
+*Figure 4. Inductance, and the flux density a linear core would need at 2.7 A, against the length of the gap, with 30 turns; on the website the gap can be changed.*
 
 At the peak current $$i_{pk}$$ the flux linkage is $$L\,i_{pk}$$. It is shared by $$N$$ turns and spread over the cross-section $$A$$:
 
@@ -68,7 +68,7 @@ A core material carries only so much flux density, its saturation flux density $
 
 So far $$B = \mu\,H$$ was a straight line. A real core follows it only at low flux density: then the curve bends over, and beyond the knee more field strength adds almost no flux. The lab uses a simple smooth curve for this, given in its header.
 
-For an inductor the slope of the curve is what counts. Where the curve flattens, the permeability of the core falls, its reluctance rises, and the inductance $$N^2/\mathcal{R}$$ falls with it.
+For an inductor the slope of the curve is what counts. Where the curve flattens, the permeability of the core falls, its reluctance rises, and the inductance $$N^2/\mathcal{R}$$ falls with it. From here on, inductance means the slope of the flux linkage against the current, $$\mathrm{d}\lambda/\mathrm{d}i$$, which is what sets the slope of the current.
 
 ## What saturation does to the current
 
@@ -78,7 +78,7 @@ For an inductor the slope of the curve is what counts. Where the curve flattens,
 
 Faraday's law still holds: 12 V make the flux linkage rise at a constant rate. While the inductance is 150 μH the current is a straight ramp. In this model the inductance has sagged to 132 μH at the peak current of the design and is down to 75 μH at 3.66 A.
 
-Soon after that only 0.7 μH are left, the inductance of the winding in air. The current is at 10 A when the linear ramp would be at 3.5 A, and in a converter that current flows through a switch. This is the picture to remember: an inductor is specified by its inductance and by the current up to which that inductance is there.
+Soon after that only 0.7 μH are left in this model: the core then guides the flux no better than air. The current is at 10 A when the linear ramp would be at 3.5 A, and in a converter that current flows through a switch. This is the picture to remember: an inductor is specified by its inductance and by the current up to which that inductance is there.
 
 ## Worked example
 
@@ -88,7 +88,7 @@ The inductor of the small converter: 150 μH with a peak current of 2.7 A. The c
 2. Reluctance needed: $$\mathcal{R} = N^2/L$$ = 6.00 MA/Wb.
 3. The core alone has $$l/(\mu A)$$ = 0.64 MA/Wb, so the gap has to add 5.36 MA/Wb.
 4. Gap length: $$g = \mathcal{R}_g\,\mu_0 A$$ = 0.34 mm.
-5. Peak flux density: $$L\,i_{pk}/(N\,A)$$ = 0.27 T, below 0.35 T.
+5. Peak flux density: $$L\,i_{pk}/(N\,A)$$ = 0.27 T, below 0.35 T. The margin is needed, because the inductance sags before saturation is reached.
 6. Of the energy at the peak current, 89 % is in the gap.
 
 A calculation on a model without fringing, leakage or loss, not a measurement.
