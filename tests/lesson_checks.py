@@ -146,7 +146,8 @@ class LessonChecks:
         # Chinese edition. Names (Buck, Bode), abbreviations (PWM, ESR) and units are not words in this sense.
         for name in self.INTERACTIVE:
             for string in chinese_texts(self.manifest(name)):
-                words = set(re.findall(r"(?<![A-Za-z])[a-z]{3,}(?![A-Za-z])", string)) - LATIN_IN_CHINESE - set(self.LATIN_ALLOWED)
+                words = {word for word in re.findall(r"(?<![A-Za-z])[a-z]{3,}(?![A-Za-z])", string)
+                         if not LATIN_IN_CHINESE.fullmatch(word) and word not in self.LATIN_ALLOWED}
                 self.assertFalse(words, f"{name}: untranslated {sorted(words)} in {string!r}; if it is a symbol, name it in LATIN_ALLOWED")
 
     def test_the_lesson_is_registered_in_the_picture_first_form(self):
@@ -165,8 +166,9 @@ class LessonChecks:
         self.assertIn("不是测量值", self.text(language="zh-CN"))
 
 
-# Lower-case Latin that is no English word left untranslated: functions, units and subscripts in common use.
-LATIN_IN_CHINESE = {"sin", "cos", "tan", "exp", "log", "max", "min", "rms", "avg", "var", "kvar", "rad", "deg", "ppm", "dec", "div"}
+# Lower-case Latin that is no English word left untranslated: functions and subscripts in common use, and units
+# written in lower case, with a prefix or without (krad/s, kvar).
+LATIN_IN_CHINESE = re.compile(r"sin|cos|tan|exp|log|max|min|rms|avg|[kmnpu]?(?:rad|var|deg|ppm|dec|div|bit)")
 
 
 def chinese_texts(node):

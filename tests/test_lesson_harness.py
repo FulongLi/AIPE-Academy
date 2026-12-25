@@ -136,7 +136,7 @@ class Harness(unittest.TestCase):
 
             Lesson("test_no_chinese_text_of_a_manifest_holds_an_english_word").test_no_chinese_text_of_a_manifest_holds_an_english_word()
 
-        for fine in ("Buck 变换器的 PWM 占空比为 0.4，纹波 3 kHz。", "sin 与 cos 的 rms 值，5 mm 气隙。"):
+        for fine in ("Buck 变换器的 PWM 占空比为 0.4，纹波 3 kHz。", "sin 与 cos 的 rms 值，5 mm 气隙，10 krad/s。"):
             check(fine)
         with self.assertRaisesRegex(AssertionError, r"untranslated \['above'\]"):
             check("磁通密度 above 饱和值。")
