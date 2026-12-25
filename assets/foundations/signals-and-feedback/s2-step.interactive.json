@@ -23,8 +23,8 @@
         "zh-CN": "10 krad/s"
       },
       "alt": {
-        "en": "With an integrator gain of 10 thousand radians per second the loop crosses over at 1.58 kilohertz with a phase margin of 75.8 degrees, and the step response passes the reference by 0.0 percent.",
-        "zh-CN": "积分增益为每秒 10 千弧度时，环路的穿越频率为 1.58 千赫，相位裕度 75.8 度，阶跃响应超过参考值 0.0 %。"
+        "en": "With an integrator gain of 10 thousand radians per second the loop crosses over at 1.58 kilohertz with a phase margin of 75.8 degrees, and the step response reaches the reference with no overshoot.",
+        "zh-CN": "积分增益为 10 krad/s 时，环路的穿越频率为 1.58 kHz，相位裕度 75.8°，阶跃响应没有超调。"
       },
       "readouts": [
         {
@@ -50,7 +50,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "0.0 %",
@@ -68,7 +68,7 @@
       },
       "alt": {
         "en": "With an integrator gain of 15 thousand radians per second the loop crosses over at 2.36 kilohertz with a phase margin of 68.8 degrees, and the step response passes the reference by 0.1 percent.",
-        "zh-CN": "积分增益为每秒 15 千弧度时，环路的穿越频率为 2.36 千赫，相位裕度 68.8 度，阶跃响应超过参考值 0.1 %。"
+        "zh-CN": "积分增益为 15 krad/s 时，环路的穿越频率为 2.36 kHz，相位裕度 68.8°，阶跃响应的超调量为 0.1 %。"
       },
       "readouts": [
         {
@@ -94,7 +94,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "0.1 %",
@@ -112,7 +112,7 @@
       },
       "alt": {
         "en": "With an integrator gain of 20 thousand radians per second the loop crosses over at 3.12 kilohertz with a phase margin of 62.0 degrees, and the step response passes the reference by 4.3 percent.",
-        "zh-CN": "积分增益为每秒 20 千弧度时，环路的穿越频率为 3.12 千赫，相位裕度 62.0 度，阶跃响应超过参考值 4.3 %。"
+        "zh-CN": "积分增益为 20 krad/s 时，环路的穿越频率为 3.12 kHz，相位裕度 62.0°，阶跃响应的超调量为 4.3 %。"
       },
       "readouts": [
         {
@@ -138,7 +138,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "4.3 %",
@@ -156,7 +156,7 @@
       },
       "alt": {
         "en": "With an integrator gain of 30 thousand radians per second the loop crosses over at 4.59 kilohertz with a phase margin of 49.1 degrees, and the step response passes the reference by 20.2 percent.",
-        "zh-CN": "积分增益为每秒 30 千弧度时，环路的穿越频率为 4.59 千赫，相位裕度 49.1 度，阶跃响应超过参考值 20.2 %。"
+        "zh-CN": "积分增益为 30 krad/s 时，环路的穿越频率为 4.59 kHz，相位裕度 49.1°，阶跃响应的超调量为 20.2 %。"
       },
       "readouts": [
         {
@@ -182,7 +182,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "20.2 %",
@@ -200,7 +200,7 @@
       },
       "alt": {
         "en": "With an integrator gain of 40 thousand radians per second the loop crosses over at 5.96 kilohertz with a phase margin of 37.3 degrees, and the step response passes the reference by 37.7 percent.",
-        "zh-CN": "积分增益为每秒 40 千弧度时，环路的穿越频率为 5.96 千赫，相位裕度 37.3 度，阶跃响应超过参考值 37.7 %。"
+        "zh-CN": "积分增益为 40 krad/s 时，环路的穿越频率为 5.96 kHz，相位裕度 37.3°，阶跃响应的超调量为 37.7 %。"
       },
       "readouts": [
         {
@@ -226,7 +226,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "37.7 %",
@@ -244,7 +244,7 @@
       },
       "alt": {
         "en": "With an integrator gain of 50 thousand radians per second the loop crosses over at 7.24 kilohertz with a phase margin of 26.4 degrees, and the step response passes the reference by 55.0 percent.",
-        "zh-CN": "积分增益为每秒 50 千弧度时，环路的穿越频率为 7.24 千赫，相位裕度 26.4 度，阶跃响应超过参考值 55.0 %。"
+        "zh-CN": "积分增益为 50 krad/s 时，环路的穿越频率为 7.24 kHz，相位裕度 26.4°，阶跃响应的超调量为 55.0 %。"
       },
       "readouts": [
         {
@@ -270,7 +270,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "55.0 %",
@@ -288,7 +288,7 @@
       },
       "alt": {
         "en": "With an integrator gain of 60 thousand radians per second the loop crosses over at 8.44 kilohertz with a phase margin of 16.5 degrees, and the step response passes the reference by 71.9 percent.",
-        "zh-CN": "积分增益为每秒 60 千弧度时，环路的穿越频率为 8.44 千赫，相位裕度 16.5 度，阶跃响应超过参考值 71.9 %。"
+        "zh-CN": "积分增益为 60 krad/s 时，环路的穿越频率为 8.44 kHz，相位裕度 16.5°，阶跃响应的超调量为 71.9 %。"
       },
       "readouts": [
         {
@@ -314,7 +314,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "71.9 %",

@@ -1,29 +1,19 @@
-"""Draw the figures of the lesson "Vectors, matrices and state space" (standard library only).
+"""Figures of the lesson "Vectors, matrices and state space" (a module of scripts/build_lesson_figures.py).
 
 Every curve, arrow and number is what labs/foundations/state_space.py computes with its default inputs. The figure
 v1-eigenvalues is interactive: one frame per load resistance, on one canvas. The circuit is the one of the lesson on
 RLC circuits and is not drawn again here.
-
-    python scripts/build_state_space_figures.py
-    python scripts/build_state_space_figures.py --check
 """
 from __future__ import annotations
 
 import functools
 import math
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(ROOT / "labs/foundations"))
-
-import lesson_figures as kit  # noqa: E402
-import state_space as lab_module  # noqa: E402
-from figure_style import Figure, Plot, size, units  # noqa: E402
-from lesson_figures import MINUS, MU, OMEGA, T, unit, v  # noqa: E402
+import state_space as lab_module
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, num, size, unit, units, v
 
 OUT = "assets/foundations/state-space"
+PREFIX = "v1-"
 DEFAULT_LOAD = 4.8
 ARROW_TIME = 25e-6   # seconds: an arrow of the field reaches where the state would be after this time at its rate
 
@@ -39,10 +29,6 @@ def ms(quantity: dict) -> float:
 
 def per_ms(quantity: dict) -> float:
     return 1e-3 * v(quantity)
-
-
-def num(value: float, digits: int) -> str:
-    return f"{value:.{digits}f}".replace("-", MINUS)
 
 
 def load_text(resistance: float) -> str:
@@ -229,20 +215,17 @@ def eigen_texts(resistance: float) -> dict:
         real = f"{num(per_ms(first['real']), 2)} /ms {T('(both)', '（两个）')}"
         ringing = f"{v(row['ringing_frequency']):.0f} Hz"
         constants = f"{taus[0]} ms {T('(both)', '（两个）')}"
-        second_line = T(f"time constant {taus[0]} ms, rings at {ringing}", f"时间常数 {taus[0]} ms，振荡频率 {ringing}")
     elif row["case"] == "critically damped":
         pair = f"{num(per_ms(first['real']), 2)} /ms{T(', twice', '，重根')}"
         real = f"{num(per_ms(first['real']), 2)} /ms {T('(both)', '（两个）')}"
         ringing = T("none", "无")
         constants = f"{taus[0]} ms {T('(both)', '（两个）')}"
-        second_line = T(f"time constant {taus[0]} ms, no ringing", f"时间常数 {taus[0]} ms，不振荡")
     else:
-        both = f"{num(per_ms(first['real']), 2)} {T('and', '和')} {num(per_ms(second['real']), 2)} /ms"
-        pair, real = both, both
+        both_parts = f"{num(per_ms(first['real']), 2)} {T('and', '和')} {num(per_ms(second['real']), 2)} /ms"
+        pair, real = both_parts, both_parts
         ringing = T("none", "无")
         constants = f"{taus[0]} {T('and', '和')} {taus[1]} ms"
-        second_line = T(f"time constants {constants}, no ringing", f"时间常数 {constants}，不振荡")
-    return {"pair": pair, "real": real, "ringing": ringing, "constants": constants, "second_line": second_line}
+    return {"pair": pair, "real": real, "ringing": ringing, "constants": constants}
 
 
 def fig_eigen(resistance: float = DEFAULT_LOAD) -> Figure:
@@ -251,7 +234,7 @@ def fig_eigen(resistance: float = DEFAULT_LOAD) -> Figure:
     radius = per_ms(lab()["eigen"]["natural_angular_frequency"])
     texts = eigen_texts(resistance)
     s = size("small")
-    top = 4.6 * s + 8.0
+    top = 6.05 * s + 8.0
     side = 140.0
     fig = Figure(top + side + 2.2 * s, T("The eigenvalues tell how the state comes to rest: in a spiral, or straight in",
                                          "特征值说明状态怎样静止下来：绕着螺旋线，还是直接走进去"),
@@ -263,9 +246,10 @@ def fig_eigen(resistance: float = DEFAULT_LOAD) -> Figure:
                    f"负载为 {load_text(DEFAULT_LOAD)} 欧时的两幅图。左边是复平面：两个特征值是两个圆点，一个在实轴上方、一个在下方，"
                    f"都在虚轴左侧不远处，落在绕原点的虚线半圆上。右边是电流和电压的平面：状态的路径沿螺旋线绕进静止点。"),
                  fixed=True)
-    fig.text(6.0, s * 1.0, T(f"load {load_text(resistance)} {OMEGA}: eigenvalues {texts['pair']}",
-                             f"负载 {load_text(resistance)} {OMEGA}：特征值 {texts['pair']}"), "s")
-    fig.text(6.0, s * 2.45, texts["second_line"], "s")
+    fig.text(6.0, s * 1.0, T(f"load {load_text(resistance)} {OMEGA}: real parts {texts['real']}",
+                             f"负载 {load_text(resistance)} {OMEGA}：实部 {texts['real']}"), "s")
+    fig.text(6.0, s * 2.45, T(f"ringing frequency: {texts['ringing']}", f"振荡频率：{texts['ringing']}"), "s")
+    fig.text(6.0, s * 3.9, T(f"time constants: {texts['constants']}", f"时间常数：{texts['constants']}"), "s")
     fig.text(58.0, top - s * 0.7, T("eigenvalues", "特征值"), "s secf")
     fig.text(250.0, top - s * 0.7, T("path of the state", "状态的路径"), "s secf")
 
@@ -315,12 +299,12 @@ def eigen_step(resistance: float) -> dict:
 
     return {
         "number": resistance,
-        "value": kit.both(lambda: f"{name} {OMEGA}"),
-        "alt": kit.both(alt),
+        "value": both(lambda: f"{name} {OMEGA}"),
+        "alt": both(alt),
         "readouts": [
-            {"label": kit.both(lambda: T("Real parts", "实部")), "value": kit.both(lambda: eigen_texts(resistance)["real"])},
-            {"label": kit.both(lambda: T("Ringing frequency", "振荡频率")), "value": kit.both(lambda: eigen_texts(resistance)["ringing"])},
-            {"label": kit.both(lambda: T("Time constants", "时间常数")), "value": kit.both(lambda: eigen_texts(resistance)["constants"])},
+            {"label": both(lambda: T("Real parts", "实部")), "value": both(lambda: eigen_texts(resistance)["real"])},
+            {"label": both(lambda: T("Ringing frequency", "振荡频率")), "value": both(lambda: eigen_texts(resistance)["ringing"])},
+            {"label": both(lambda: T("Time constants", "时间常数")), "value": both(lambda: eigen_texts(resistance)["constants"])},
         ],
     }
 
@@ -365,6 +349,7 @@ FIGURES = {
     "v1-components": fig_components,
     "v1-field": fig_field,
     "v1-rest": fig_rest,
+    "v1-eigenvalues": fig_eigen,
     "v1-stepping": fig_stepping,
 }
 
@@ -376,10 +361,3 @@ INTERACTIVE = {
     },
 }
 
-
-def build() -> dict[str, str]:
-    return kit.build(OUT, FIGURES, INTERACTIVE)
-
-
-if __name__ == "__main__":
-    kit.main(__doc__, OUT, FIGURES, INTERACTIVE, "scripts/build_state_space_figures.py")

@@ -1,28 +1,17 @@
-"""Draw the figures of the lesson "RLC circuits and resonance" (standard library only).
+"""Figures of the lesson "RLC circuits and resonance" (a module of scripts/build_lesson_figures.py).
 
 Every curve is what labs/foundations/rlc_resonance.py computes with its default inputs. The figure r1-load is
-interactive: one frame per load resistance, on one canvas. The circuit itself is held as a placeholder until it is
-drawn with the repository's drawing kit.
-
-    python scripts/build_resonance_figures.py
-    python scripts/build_resonance_figures.py --check
+interactive: one frame per load resistance, on one canvas. The circuit r1-circuit is drawn with the schematic kit.
 """
 from __future__ import annotations
 
 import functools
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(ROOT / "labs/foundations"))
-
-import lesson_figures as kit  # noqa: E402
-import rlc_resonance as lab_module  # noqa: E402
-from figure_style import Figure, Plot, size, sym, units  # noqa: E402
-from lesson_figures import MINUS, MU, OMEGA, T, unit, v  # noqa: E402
+import rlc_resonance as lab_module
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
 
 OUT = "assets/foundations/rlc-and-resonance"
+PREFIX = "r1-"
 DEFAULT_LOAD = 4.8
 
 
@@ -139,22 +128,47 @@ def fig_impedance() -> Figure:
 def fig_circuit() -> Figure:
     l, c, volts = givens()
     load = v(lab()["inputs"]["resistance"])
-    return kit.placeholder(
-        "r1-circuit",
-        T("A source, the inductor in series, and the capacitor with the load resistor across it",
-          "电源、串联的电感，以及并联着负载电阻的电容"),
-        T(f"The output filter of the small converter: the source steps from 0 to {volts:.0f} V",
-          f"小型变换器的输出滤波器：电源从 0 跳到 {volts:.0f} V"),
-        T(f"A voltage source that steps from zero to {volts:.0f} V feeds an inductor of {l:.0f} microhenries in series. Behind the "
-          f"inductor a capacitor of {c:.0f} microfarads and a load resistor of {load:.1f} ohms stand side by side between the output "
-          f"node and the return wire. The inductor current and the capacitor voltage are marked.",
-          f"一个从零跳到 {volts:.0f} V 的电压源，串联一只 {l:.0f} 微亨的电感。电感之后，{c:.0f} 微法的电容和 {load:.1f} 欧的负载电阻"
-          f"并排接在输出节点和回线之间。图中标出电感电流和电容电压。"),
-        [T(f"source: step from 0 to {volts:.0f} V", f"电源：从 0 跳到 {volts:.0f} V"),
-         T(f"inductor in series: {l:.0f} {MU}H", f"串联电感：{l:.0f} {MU}H"),
-         T(f"capacitor at the output: {c:.0f} {MU}F", f"输出端电容：{c:.0f} {MU}F"),
-         T(f"load beside the capacitor: {load:.1f} {OMEGA}", f"与电容并联的负载：{load:.1f} {OMEGA}")],
-        height=46.0 + size("text") * 7.9)
+    damping = lab()["damping"]
+    across, series = v(damping["quality_factor"]), v(damping["same_resistor_in_series_with_the_inductor"]["quality_factor"])
+    fig = Figure(420 if narrow() else 190,
+                 T("The same resistor damps differently across the capacitor and in series with the inductor",
+                   "同一只电阻并联在电容两端和与电感串联时，阻尼完全不同"),
+                 T(f"Two circuits with a source that steps to {volts:.0f} V, {l:.0f} {MU}H, {c:.0f} {MU}F and {load:.1f} {OMEGA}; this lesson uses the first",
+                   f"两个电路：跳变到 {volts:.0f} V 的电源、{l:.0f} {MU}H、{c:.0f} {MU}F 和 {load:.1f} {OMEGA}；本课用的是第一个"),
+                 T(f"Two circuits. In the first, a DC source that steps to {volts:.0f} V feeds an inductor L of {l:.0f} microhenries along "
+                   f"the upper wire; behind it a capacitor C of {c:.0f} microfarads and a highlighted load resistor R of {load:.1f} ohms "
+                   f"stand upright side by side between the upper and the lower wire. Its quality factor is {across:.2f}. In the second, "
+                   f"the same resistor, highlighted, lies in the upper wire in series with the inductor, and only the capacitor stands "
+                   f"across the output. Its quality factor is {series:.2f}.",
+                   f"两个电路。第一个电路中，跳变到 {volts:.0f} V 的直流电源沿上方导线接 {l:.0f} 微亨的电感 L；电感之后，{c:.0f} 微法的电容 C 和"
+                   f"高亮标出的 {load:.1f} 欧负载电阻 R 并排竖立在上下两条导线之间，品质因数为 {across:.2f}。第二个电路中，同一只电阻（高亮）"
+                   f"位于上方导线中、与电感串联，输出两端只有电容，品质因数为 {series:.2f}。"))
+    sch = Schematic(fig, y=18.0)
+    values = (f"{volts:.0f} V", f"{l:.0f} {MU}H", f"{c:.0f} {MU}F", f"{load:.1f} {OMEGA}")
+    # The second circuit stands beside the first, or below it where the canvas is narrow.
+    for k, (dx, dy) in enumerate(((0.0, 0.0), (0.0, 13.0) if narrow() else (25.0, 0.0))):
+        top, mid = 5.0 + dy, 7.0 + dy
+        source = sch.part("source_dc", (2 + dx, mid), label=sym("V"), value=values[0], side="left")
+        if k == 0:
+            coil = sch.part("inductor", (7 + dx, top), "left", label=sym("L"), value=values[1])
+            cap = sch.part("capacitor", (12 + dx, mid), label=sym("C"), value=values[2])
+            res = sch.part("resistor", (16 + dx, mid), label=sym("R"), value=values[3], accent=True)
+            sch.wire(source.pin("p"), coil.pin("a"))
+            sch.wire(coil.pin("b"), res.pin("a"))
+            sch.wire(res.pin("b"), source.pin("n"))
+            note = T("across the capacitor: ", "并联在电容两端：") + sym("Q") + " = " + sym("R") + "/" + sym("Z", "0") + f" = {across:.2f}"
+        else:
+            res = sch.part("resistor", (6 + dx, top), "left", label=sym("R"), value=values[3], accent=True)
+            coil = sch.part("inductor", (12 + dx, top), "left", label=sym("L"), value=values[1])
+            cap = sch.part("capacitor", (16 + dx, mid), label=sym("C"), value=values[2])
+            sch.wire(source.pin("p"), res.pin("a"))
+            sch.wire(res.pin("b"), coil.pin("a"))
+            sch.wire(coil.pin("b"), cap.pin("a"))
+            sch.wire(cap.pin("b"), source.pin("n"))
+            note = T("in series: ", "串联：") + sym("Q") + " = " + sym("Z", "0", "/") + sym("R") + f" = {series:.2f}"
+        sch.frame(-4.5 + dx, dy, 20.0 + dx, 10.0 + dy, note)
+    sch.draw()
+    return fig
 
 
 def fig_cases() -> Figure:
@@ -196,7 +210,7 @@ def load_row(resistance: float) -> dict:
 def load_readouts(resistance: float) -> tuple[str, str, str]:
     """Quality factor, overshoot and ringing frequency of a load, as the frame and the read-outs print them."""
     row = load_row(resistance)
-    ringing = f"{v(row['ringing_frequency']):.0f} Hz" if row["rings"] else T("none", "无")
+    ringing = f"{v(row['ringing_frequency']):.0f} Hz" if row["rings"] else T("no ringing", "不振荡")
     return f"{v(row['quality_factor']):.2f}", f"{100 * v(row['overshoot']):.0f} %", ringing
 
 
@@ -218,8 +232,8 @@ def fig_load(resistance: float = DEFAULT_LOAD) -> Figure:
                  fixed=True)
     fig.text(6.0, s * 1.0, T(f"load {load_text(resistance)} {OMEGA}: quality factor {quality}",
                              f"负载 {load_text(resistance)} {OMEGA}：品质因数 {quality}"), "s")
-    fig.text(6.0, s * 2.45, T(f"overshoot {overshoot}, ringing at {ringing}", f"超调 {overshoot}，振荡频率 {ringing}") if row["rings"] else
-             T(f"overshoot {overshoot}, no ringing", f"超调 {overshoot}，不振荡"), "s")
+    fig.text(6.0, s * 2.45, T(f"overshoot {overshoot}, ringing at {ringing}", f"超调量 {overshoot}，振荡频率 {ringing}") if row["rings"] else
+             T(f"overshoot {overshoot}, no ringing", f"超调量 {overshoot}，不振荡"), "s")
     until = ms(row["curve"][-1]["time"])
     plot = Plot(fig, 40, top, 380, 150, (0.0, until), (0.0, 26.0))
     plot.grid([6.0, 12.0, 18.0, 24.0], ["6", "12", "18", unit("24", "V")])
@@ -230,11 +244,13 @@ def fig_load(resistance: float = DEFAULT_LOAD) -> Figure:
     plot.curve([(ms(r["time"]), v(r["voltage"])) for r in row["curve"]], "s1 thick")
     if row["rings"]:
         plot.marker(ms(row["time_of_the_peak"]), v(row["peak_voltage"]))
+        at = row["curve"][lab_module.SAMPLES // 4]
+        plot.label(ms(at["time"]), v(at["envelope_upper"]), T("envelope through the peaks", "经过各峰值的包络线"), "start", dy=-units(7), cls="s secf")
     plot.xaxis()
     plot.xticks([0, 2, 4, 6], ["0", "2", "4", "6 ms"])
     fig.cursor = s * 0.6
     fig.legend([("line", "s1", T("capacitor voltage", "电容电压")),
-                ("dash", "sec", T("end value, and the envelope through the peaks", "终值，以及经过各峰值的包络线"))])
+                ("dash", "sec", T("end value", "终值"))])
     return fig
 
 
@@ -246,23 +262,23 @@ def load_step(resistance: float) -> dict:
     def alt() -> str:
         quality, overshoot, ringing = load_readouts(resistance)
         if row["rings"]:
-            return T(f"Load {name} ohms, quality factor {quality}: the voltage overshoots {volts:.0f} V by {overshoot}, to "
+            return T(f"Load {name} {OMEGA}, quality factor {quality}: the voltage overshoots {volts:.0f} V by {overshoot}, to "
                      f"{v(row['peak_voltage']):.1f} V, and rings at {ringing} inside an envelope that closes in on {volts:.0f} V.",
-                     f"负载 {name} 欧，品质因数 {quality}：电压超过 {volts:.0f} V 达 {overshoot}，最高 {v(row['peak_voltage']):.1f} V，"
+                     f"负载 {name} {OMEGA}，品质因数 {quality}：电压超过 {volts:.0f} V 达 {overshoot}，最高 {v(row['peak_voltage']):.1f} V，"
                      f"并以 {ringing} 的频率在向 {volts:.0f} V 收拢的包络线内振荡。")
-        return T(f"Load {name} ohms, quality factor {quality}, {row['case']}: the voltage rises to {volts:.0f} V without crossing it "
+        return T(f"Load {name} {OMEGA}, quality factor {quality}, {row['case']}: the voltage rises to {volts:.0f} V without crossing it "
                  f"and without ringing.",
-                 f"负载 {name} 欧，品质因数 {quality}，{'临界阻尼' if row['case'] == 'critically damped' else '过阻尼'}："
+                 f"负载 {name} {OMEGA}，品质因数 {quality}，{'临界阻尼' if row['case'] == 'critically damped' else '过阻尼'}："
                  f"电压上升到 {volts:.0f} V，不越过它，也不振荡。")
 
     return {
         "number": resistance,
-        "value": kit.both(lambda: f"{name} {OMEGA}"),
-        "alt": kit.both(alt),
+        "value": both(lambda: f"{name} {OMEGA}"),
+        "alt": both(alt),
         "readouts": [
-            {"label": kit.both(lambda: T("Quality factor", "品质因数")), "value": kit.both(lambda: load_readouts(resistance)[0])},
-            {"label": kit.both(lambda: T("Overshoot", "超调")), "value": kit.both(lambda: load_readouts(resistance)[1])},
-            {"label": kit.both(lambda: T("Ringing frequency", "振荡频率")), "value": kit.both(lambda: load_readouts(resistance)[2])},
+            {"label": both(lambda: T("Quality factor", "品质因数")), "value": both(lambda: load_readouts(resistance)[0])},
+            {"label": both(lambda: T("Overshoot", "超调量")), "value": both(lambda: load_readouts(resistance)[1])},
+            {"label": both(lambda: T("Ringing frequency", "振荡频率")), "value": both(lambda: load_readouts(resistance)[2])},
         ],
     }
 
@@ -275,8 +291,8 @@ def fig_build_up() -> Figure:
     until = ms(rows[-1]["time"])
     fig = Figure(240, T(f"Driven at its own frequency, the swing grows until it is {steady:.2f} times the drive",
                         f"按自身的频率驱动，摆动不断增大，直到达到驱动幅值的 {steady:.2f} 倍"),
-                 T(f"Source voltage and capacitor voltage in volts: a sine of {drive:.0f} V at {frequency:.0f} Hz switched on at rest, load {load} {OMEGA}",
-                   f"电源电压和电容电压（伏）：电路静止时接通 {drive:.0f} V、{frequency:.0f} Hz 的正弦电压，负载 {load} {OMEGA}"),
+                 T(f"Source voltage and capacitor voltage in volts: a sine of {drive:.0f} V peak at {frequency:.0f} Hz switched on at rest, load {load} {OMEGA}",
+                   f"电源电压和电容电压（伏）：电路静止时接通峰值 {drive:.0f} V、{frequency:.0f} Hz 的正弦电压，负载 {load} {OMEGA}"),
                  T(f"Two curves over eight periods. A small sine of {drive:.0f} V amplitude is the source. The capacitor voltage starts "
                    f"at zero, swings a little further in every period and levels off at an amplitude of {steady:.2f} V, marked by two "
                    f"dashed lines. Its peaks come a quarter of a period after those of the source.",
@@ -301,6 +317,7 @@ FIGURES = {
     "r1-impedance": fig_impedance,
     "r1-circuit": fig_circuit,
     "r1-cases": fig_cases,
+    "r1-load": fig_load,
     "r1-build-up": fig_build_up,
 }
 
@@ -311,11 +328,3 @@ INTERACTIVE = {
         "frame": fig_load, "describe": load_step,
     },
 }
-
-
-def build() -> dict[str, str]:
-    return kit.build(OUT, FIGURES, INTERACTIVE)
-
-
-if __name__ == "__main__":
-    kit.main(__doc__, OUT, FIGURES, INTERACTIVE, "scripts/build_resonance_figures.py")

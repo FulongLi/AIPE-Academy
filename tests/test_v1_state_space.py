@@ -1,43 +1,24 @@
-"""The lesson on vectors, matrices and state space: every number taught is computed by its lab, the statements the
-lesson makes about those numbers hold, it gives the numbers of the lesson on RLC circuits it continues, the English
-and Chinese editions are in step, the figures are current, safe to serve and referenced, and the interactive figure
-follows its contract and shows what the lab computes."""
-import json
+"""The lesson on vectors, matrices and state space: beside the common checks of the harness, the statements the
+lesson makes about its numbers hold, it gives the numbers of the lesson on RLC circuits it continues, the answers of
+the self-check are recomputed, and every frame of the interactive figure shows what the lab computes."""
 import math
 from pathlib import Path
 import re
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "labs/foundations"))
-sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from lesson_checks import ROOT, LessonChecks, catalogue, f, v  # noqa: E402
 
 import rlc_resonance as rlc  # noqa: E402
 import state_space as lab  # noqa: E402
-import build_state_space_figures as figures  # noqa: E402
-import interactive_figures as interactive  # noqa: E402
-import visual_lesson_checks as checks  # noqa: E402
+import v1_state_space as figures  # noqa: E402
 
-f = checks.f
 MU = "\u03bc"
-SLUG = "vectors-matrices-and-state-space"
-FOLDER = "curriculum/foundations/mathematics"
-LESSONS = (SLUG,)
-# The lesson states nothing that its lab does not compute (the example state, 5 A and 6 V, is two single digits).
-GIVEN = {SLUG: []}
 RLC = "curriculum/foundations/circuits/rlc-circuits-and-resonance.md"
 DQ = "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md"
 BUCK_LAB = "labs/power-electronics/buck_switching.py"
-
-
-def text(slug: str = SLUG, language: str = "en") -> str:
-    return (ROOT / FOLDER / f"{slug}{'.zh-CN' if language == 'zh-CN' else ''}.md").read_text(encoding="utf-8")
-
-
-def v(quantity: dict) -> float:
-    return quantity["value"]
 
 
 def per_ms(quantity: dict) -> float:
@@ -48,36 +29,37 @@ def load_text(resistance: float) -> str:
     return f"{resistance:.2f}".rstrip("0").rstrip(".")
 
 
-def quoted_numbers() -> dict[str, list[str]]:
-    """What the lab computes now, formatted as the lesson prints it. The lesson quotes some of these and the lab
-    prints them all; no other computed number may appear in the lesson."""
-    d = lab.analyse()
-    inputs, m, example, eigen = d["inputs"], d["matrices"], d["example_product"], d["eigen"]
-    a = m["a_per_millisecond"]
-    peak, rest = d["trajectory"]["first_voltage_peak"], d["resting_point"]
-    first = eigen["eigenvalues"][0]
-    fine, coarse = d["stepping"]["coarse"]
-    return {SLUG: [
-        f(1e6 * v(inputs["inductance"]), 0, MU + "H"), f(1e6 * v(inputs["capacitance"]), 0, MU + "F"),
-        f(v(inputs["resistance"]), 1, "Ω"), f(v(inputs["voltage"]), 0, "V"),
-        f(v(a[0][1]), 2, "A/(V·ms)"), f(v(a[1][0]), 0, "V/(A·ms)"), f(v(a[1][1]), 2, "/ms"),
-        f(v(m["b_per_millisecond"][0]), 2, "A/(V·ms)"), f(per_ms(m["b_times_input"][0]), 0, "A/ms"),
-        f(per_ms(example["a_times_state"][0]), 1, "A/ms"), f(per_ms(example["a_times_state"][1]), 1, "V/ms"),
-        f(per_ms(example["rate"][0]), 1, "A/ms"),
-        f(1e3 * v(peak["time"]), 2, "ms"), f(v(peak["current"]), 2, "A"), f(v(peak["voltage"]), 1, "V"),
-        f(v(rest["current"]), 1, "A"), f(1e-6 * v(eigen["determinant"]), 2, "/ms²"),
-        f(per_ms(first["real"]), 2, "/ms"), f(per_ms(first["imaginary"]), 2, "rad/ms"),
-        f(1e3 * v(eigen["envelope_time_constant"]), 2, "ms"), f(v(eigen["ringing_frequency"]), 0, "Hz"),
-        f(per_ms(eigen["natural_angular_frequency"]), 3, "rad/ms"),
-        f(v(d["rlc_formulas"]["critical_resistance"]), 2, "Ω"),
-        f(1e6 * v(fine["step"]), 0, MU + "s"), f(1e6 * v(coarse["step"]), 0, MU + "s"),
-        f(v(fine["highest_voltage"]), 1, "V"), f(v(coarse["highest_voltage"]), 1, "V"),
-    ]}
+class StateSpace(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = "vectors-matrices-and-state-space", "curriculum/foundations/mathematics", "f.linear-algebra"
+    FIGURES = figures
+    GIVEN = []  # the lesson states nothing its lab does not compute (the example state, 5 A and 6 V, is two single digits)
+    INTERACTIVE = ("v1-eigenvalues",)
 
-
-class WorkedExampleNumbers(unittest.TestCase):
-    def test_every_number_taught_is_what_the_lab_computes(self):
-        checks.numbers_come_from_the_lab(self, text, quoted_numbers(), GIVEN)
+    def quoted(self) -> list[str]:
+        """What the lab computes now, formatted as the lesson prints it. The lesson quotes some of these and the lab
+        prints them all; no other computed number may appear in the lesson."""
+        d = lab.analyse()
+        inputs, m, example, eigen = d["inputs"], d["matrices"], d["example_product"], d["eigen"]
+        a = m["a_per_millisecond"]
+        peak, rest = d["trajectory"]["first_voltage_peak"], d["resting_point"]
+        first = eigen["eigenvalues"][0]
+        fine, coarse = d["stepping"]["coarse"]
+        return [
+            f(1e6 * v(inputs["inductance"]), 0, MU + "H"), f(1e6 * v(inputs["capacitance"]), 0, MU + "F"),
+            f(v(inputs["resistance"]), 1, "Ω"), f(v(inputs["voltage"]), 0, "V"),
+            f(v(a[0][1]), 2, "A/(V·ms)"), f(v(a[1][0]), 0, "V/(A·ms)"), f(v(a[1][1]), 2, "/ms"),
+            f(v(m["b_per_millisecond"][0]), 2, "A/(V·ms)"), f(per_ms(m["b_times_input"][0]), 0, "A/ms"),
+            f(per_ms(example["a_times_state"][0]), 1, "A/ms"), f(per_ms(example["a_times_state"][1]), 1, "V/ms"),
+            f(per_ms(example["rate"][0]), 1, "A/ms"),
+            f(1e3 * v(peak["time"]), 2, "ms"), f(v(peak["current"]), 2, "A"), f(v(peak["voltage"]), 1, "V"),
+            f(v(rest["current"]), 1, "A"), f(1e-6 * v(eigen["determinant"]), 2, "/ms²"),
+            f(per_ms(first["real"]), 2, "/ms"), f(per_ms(first["imaginary"]), 2, "rad/ms"),
+            f(1e3 * v(eigen["envelope_time_constant"]), 2, "ms"), f(v(eigen["ringing_frequency"]), 0, "Hz"),
+            f(per_ms(eigen["natural_angular_frequency"]), 3, "rad/ms"),
+            f(v(d["rlc_formulas"]["critical_resistance"]), 2, "Ω"),
+            f(1e6 * v(fine["step"]), 0, MU + "s"), f(1e6 * v(coarse["step"]), 0, MU + "s"),
+            f(v(fine["highest_voltage"]), 1, "V"), f(v(coarse["highest_voltage"]), 1, "V"),
+        ]
 
     def test_statements_about_the_numbers_hold(self):
         d = lab.analyse()
@@ -155,15 +137,15 @@ class WorkedExampleNumbers(unittest.TestCase):
         for string in shared:
             self.assertIn(string, previous)
             for language in ("en", "zh-CN"):
-                self.assertIn(string, text(SLUG, language))
+                self.assertIn(string, self.text(language=language))
         self.assertIn(f(v(eigen["natural_angular_frequency"]), 0, "rad/s"), previous)
         # The natural frequency is printed here per millisecond with the same four digits.
         self.assertEqual(f(per_ms(eigen["natural_angular_frequency"]), 3, "rad/ms").replace(".", ""), f(v(eigen["natural_angular_frequency"]), 0, "rad/ms"))
         # The storage laws are written as the previous lesson writes them.
         for law in (r"L\,\mathrm{d}i/\mathrm{d}t = V - v", r"C\,\mathrm{d}v/\mathrm{d}t = i - v/R"):
             self.assertIn(law, previous)
-        self.assertIn(r"L\,\mathrm{d}i/\mathrm{d}t = u - v", text())
-        self.assertIn(r"C\,\mathrm{d}v/\mathrm{d}t = i - v/R", text())
+        self.assertIn(r"L\,\mathrm{d}i/\mathrm{d}t = u - v", self.text())
+        self.assertIn(r"C\,\mathrm{d}v/\mathrm{d}t = i - v/R", self.text())
 
     def test_self_check_answers(self):
         a = ((2.0, 1.0), (0.0, 3.0))
@@ -189,7 +171,7 @@ class WorkedExampleNumbers(unittest.TestCase):
                    f(trace_ms, 2, "/ms"), f(trace_ms / 2, 2, "/ms"), "±" + f(imaginary, 2, "rad/ms"),
                    f(-2 / trace_ms, 2, "ms"), f(imaginary / (2 * math.pi), 2, "kHz")]
         for language in ("en", "zh-CN"):
-            body = text(SLUG, language).partition("<details>")[2]
+            body = self.text(language=language).partition("<details>")[2]
             for string in answers:
                 self.assertIn(string, body, f"{language}: the answers do not hold {string!r}")
         row = next(row for row in d["against_load"] if v(row["resistance"]) == 1.2)
@@ -203,42 +185,6 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertEqual(f(7.02 / (2 * math.pi), 2), f(imaginary / (2 * math.pi), 2))
         self.assertEqual(f(1 / 4.17, 2), f(-2 / trace_ms, 2))
 
-
-class EditionsInStep(unittest.TestCase):
-    def test_english_and_chinese_have_the_same_structure_and_numbers(self):
-        checks.editions_in_step(self, text, LESSONS)
-
-    def test_figures_follow_the_language(self):
-        checks.figures_follow_the_language(self, text, LESSONS)
-
-
-class FigureTests(unittest.TestCase):
-    def test_committed_figures_are_what_the_script_draws(self):
-        outputs = figures.build()
-        for relative, content in outputs.items():
-            self.assertEqual((ROOT / relative).read_text(encoding="utf-8"), content, f"{relative} is stale: run scripts/build_state_space_figures.py")
-        self.assertEqual({p.name for p in (ROOT / figures.OUT).iterdir()}, {Path(r).name for r in outputs})
-
-    def test_every_figure_is_used_and_every_use_exists(self):
-        used = set()
-        for language in ("en", "zh-CN"):
-            used |= {Path(target).name for _, target in checks.catalogue.IMAGE.findall(text(SLUG, language))}
-        expected = used | {name[:-4] + ".narrow.svg" for name in used}
-        # The frames of the interactive figure are the only other pictures of the folder.
-        for manifest in (ROOT / figures.OUT).glob("*.interactive.json"):
-            data = json.loads(manifest.read_text(encoding="utf-8"))
-            for step in data["steps"]:
-                expected |= {file.name for file in interactive.variants(manifest.parent, step["frame"], data["languages"]).values()}
-        self.assertEqual(expected, {p.name for p in (ROOT / figures.OUT).glob("*.svg")})
-
-    def test_figures_are_static_accessible_vector_images(self):
-        checks.figures_are_static_accessible_vector_images(self, figures.OUT)
-
-    def test_no_figure_is_a_placeholder(self):
-        # The circuit is the one of the previous lesson and is not repeated here.
-        for path in sorted((ROOT / figures.OUT).glob("*.svg")):
-            content = path.read_text(encoding="utf-8")
-            self.assertFalse("Placeholder '" in content or "占位图" in content, path.name)
 
     def test_the_figures_show_what_the_lab_computes(self):
         d = lab.analyse()
@@ -273,14 +219,6 @@ class FigureTests(unittest.TestCase):
         self.assertEqual(marks, len(d["field"]))
 
 
-class InteractiveFigure(unittest.TestCase):
-    """The contract of docs/website-integration.md: frames beside the plain figure and one manifest."""
-
-    def setUp(self):
-        self.schema = json.loads((ROOT / interactive.SCHEMA_PATH).read_text(encoding="utf-8"))
-        self.folder = ROOT / figures.OUT
-        self.rows = lab.analyse()["against_load"]
-
     def expected(self, row: dict, language: str) -> tuple[str, str, str]:
         """Real parts, ringing frequency and time constants of a load, as the read-outs print them."""
         both, none, joiner = ("(both)", "none", "and") if language == "en" else ("（两个）", "无", "和")
@@ -291,64 +229,38 @@ class InteractiveFigure(unittest.TestCase):
         ringing = f(v(row["ringing_frequency"]), 0, "Hz") if row["rings"] else none
         return f"{f(per_ms(first['real']), 2, '/ms')} {both}", ringing, f"{taus[0]} ms {both}"
 
-    def test_the_figure_follows_the_contract(self):
-        data = interactive.check(self.folder / "v1-eigenvalues.interactive.json", self.schema)
-        self.assertEqual((data["parameter"]["kind"], data["parameter"]["id"], len(data["steps"])), ("range", "load", len(self.rows)))
-        self.assertTrue(6 <= len(data["steps"]) <= 9)
-        self.assertEqual(data["languages"], ["en", "zh-CN"])
-        self.assertEqual(data["steps"][data["default"]]["frame"], data["figure"])  # the default step is the plain figure
-        self.assertEqual(data["steps"][data["default"]]["number"], 4.8)
-        for step in data["steps"]:
-            self.assertLessEqual(len(step["readouts"]), interactive.MAX_READOUTS)
-            self.assertRegex(step["alt"]["zh-CN"], r"[\u4e00-\u9fff]")
-        # The lesson links one interactive figure, and links it as a plain figure.
-        linked = [Path(target).name for _, target in checks.catalogue.IMAGE.findall(text())]
-        self.assertEqual([name for name in linked if (self.folder / name.replace(".svg", ".interactive.json")).is_file()], ["v1-eigenvalues.svg"])
-        for language, clause in (("en", "on the website the load can be changed"), ("zh-CN", "网站上可调")):
-            self.assertIn(clause, text(SLUG, language))
 
     def test_every_frame_shows_what_the_lab_computes(self):
-        data = json.loads((self.folder / "v1-eigenvalues.interactive.json").read_text(encoding="utf-8"))
-        self.assertEqual([step["number"] for step in data["steps"]], [v(row["resistance"]) for row in self.rows])
-        self.assertEqual([step["value"]["en"] for step in data["steps"]], [f"{load_text(v(row['resistance']))} Ω" for row in self.rows])
+        rows = lab.analyse()["against_load"]
+        data = self.manifest("v1-eigenvalues")
+        self.assertEqual((data["parameter"]["kind"], data["parameter"]["id"]), ("range", "load"))
+        self.assertTrue(6 <= len(data["steps"]) <= 9)
+        self.assertEqual([step["number"] for step in data["steps"]], [v(row["resistance"]) for row in rows])
+        self.assertEqual(data["steps"][data["default"]]["number"], 4.8)
         # The steps hold the load of the lesson and the critically damped load of the RLC lab.
-        self.assertEqual([row["case"] for row in self.rows], ["overdamped", "critically damped"] + ["underdamped"] * (len(self.rows) - 2))
-        self.assertAlmostEqual(v(self.rows[1]["resistance"]), v(rlc.analyse()["damping"]["critical_resistance"]))
-        for step, row in zip(data["steps"], self.rows):
-            for language in ("en", "zh-CN"):
-                self.assertEqual([r["value"][language] for r in step["readouts"]], list(self.expected(row, language)))
+        self.assertEqual([row["case"] for row in rows], ["overdamped", "critically damped"] + ["underdamped"] * (len(rows) - 2))
+        self.assertAlmostEqual(v(rows[1]["resistance"]), v(rlc.analyse()["damping"]["critical_resistance"]))
+        self.frames_show("v1-eigenvalues", [f"{load_text(v(row['resistance']))} Ω" for row in rows],
+                         [{"readouts": {language: list(self.expected(row, language)) for language in ("en", "zh-CN")},
+                           "drawn": [f"{load_text(v(row['resistance']))} Ω"]} for row in rows])
+        for step, row in zip(data["steps"], rows):
             self.assertEqual([r["label"]["en"] for r in step["readouts"]], ["Real parts", "Ringing frequency", "Time constants"])
             self.assertEqual([r["label"]["zh-CN"] for r in step["readouts"]], ["实部", "振荡频率", "时间常数"])
-            first, second = row["eigenvalues"]
-            real = f(per_ms(first["real"]), 2)
-            taus = [f"{1e3 * v(q):.2f}" for q in row["time_constants"]]
-            if row["rings"]:
-                in_frame = [f"{real} ± j{per_ms(first['imaginary']):.2f} /ms", f"{taus[0]} ms", f(v(row["ringing_frequency"]), 0, "Hz")]
-            elif row["case"] == "critically damped":
-                in_frame = [f"{real} /ms", f"{taus[0]} ms"]
-            else:
-                in_frame = [real, f(per_ms(second["real"]), 2) + " /ms", taus[0], f"{taus[1]} ms"]
             for language in ("en", "zh-CN"):
-                self.assertIn(real, step["alt"][language])
+                self.assertIn(f(per_ms(row["eigenvalues"][0]["real"]), 2), step["alt"][language])
                 self.assertIn(f"{v(row['resting_point']['current']):.2f} A", step["alt"][language])
-            for name, file in interactive.variants(self.folder, step["frame"], data["languages"]).items():
-                content = re.sub(r"<[^>]+>", "", file.read_text(encoding="utf-8"))
-                for number in [f"{load_text(v(row['resistance']))} Ω"] + in_frame:
-                    self.assertIn(number, content, f"{file.name} does not show {number}")
-                if not row["rings"]:
-                    self.assertTrue("no ringing" in content or "不振荡" in content, file.name)
-        # The plain figure is the frame of the load of the lesson.
-        plain = re.sub(r"<[^>]+>", "", (self.folder / "v1-eigenvalues.svg").read_text(encoding="utf-8"))
+        # The plain figure is the frame of the load of the lesson, with the circle of the natural frequency.
+        plain = re.sub(r"<[^>]+>", "", (ROOT / figures.OUT / "v1-eigenvalues.svg").read_text(encoding="utf-8"))
         eigen = lab.analyse()["eigen"]
         for number in (f(per_ms(eigen["eigenvalues"][0]["real"]), 2), f(1e3 * v(eigen["envelope_time_constant"]), 2, "ms"),
                        f(v(eigen["ringing_frequency"]), 0, "Hz"), f(per_ms(eigen["natural_angular_frequency"]), 3, "rad/ms")):
             self.assertIn(number, plain)
 
     def test_the_marks_of_a_frame_stand_where_the_lab_puts_them(self):
-        data = json.loads((self.folder / "v1-eigenvalues.interactive.json").read_text(encoding="utf-8"))
+        data = self.manifest("v1-eigenvalues")
         polylines, dots = set(), set()
-        for step, row in zip(data["steps"], self.rows):
-            content = (self.folder / f"{step['frame']}.svg").read_text(encoding="utf-8")
+        for step, row in zip(data["steps"], lab.analyse()["against_load"]):
+            content = ((ROOT / figures.OUT) / f"{step['frame']}.svg").read_text(encoding="utf-8")
             longest = max(re.findall(r'<polyline points="([^"]+)"', content), key=len)
             self.assertEqual(len(longest.split()), lab.SAMPLES + 1)
             polylines.add(longest)
@@ -369,32 +281,25 @@ class InteractiveFigure(unittest.TestCase):
         self.assertEqual(len(dots), len(data["steps"]))
 
 
-class Registration(unittest.TestCase):
-    def test_the_lesson_is_registered_in_the_picture_first_form(self):
-        lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
-        for suffix, language in (("", "en"), ("-zh", "zh-CN")):
-            row = lessons[SLUG + suffix]
-            self.assertEqual((row["format"], row["language"], row["module"], row["track"]), ("aipe-lesson-v3", language, "f.linear-algebra", "mathematics"))
+    def test_the_lesson_is_registered_with_its_neighbours(self):
+        lessons = {row["slug"]: row for row in catalogue.build()[catalogue.LESSONS_OUT]["lessons"]}
+        for suffix in ("", "-zh"):
+            row = lessons[self.SLUG + suffix]
+            self.assertEqual((row["track"], row["level"]), ("mathematics", "undergraduate"))
             self.assertEqual(row["labs"], ["labs/foundations/state_space.py"])
-            self.assertEqual(row["status"], "draft")
-            self.assertEqual(row["level"], "undergraduate")
-            self.assertEqual(row["translations"], {"en": SLUG, "zh-CN": SLUG + "-zh"})
             self.assertEqual(row["prerequisites"], ["rlc-circuits-and-resonance" + suffix])
             self.assertEqual(row["next"], ["transfer-functions-and-bode-plots" + suffix])
             self.assertEqual(row["academic_references"], ["mit-18-06sc-2011"])
-        self.assertEqual(lessons[SLUG + "-zh"]["translation_status"], "machine-translation")
-        self.assertEqual(lessons[SLUG]["sources_verification"], "not-verified-online")
-        self.assertEqual(lessons[SLUG + "-zh"]["sources_verification"], "not-verified-online")
-
-    def test_the_lesson_says_what_kind_of_result_it_gives(self):
-        self.assertIn("not a measurement", text())
-        self.assertIn("不是测量值", text(SLUG, "zh-CN"))
+        for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
+            last = self.text(language=language).rstrip().splitlines()[-1]
+            self.assertIn("../circuits/rlc-circuits-and-resonance" + tail, last)
+            self.assertIn("../signals/transfer-functions-and-bode-plots" + tail, last)
 
     def test_lessons_that_are_not_written_are_named_without_a_link(self):
         for language, names in (("en", ("planned lesson on the numerical integration of circuit equations",
                                         "planned lesson on averaging and the small-signal model of the buck converter")),
                                 ("zh-CN", ("计划中“电路方程的数值积分”一课", "计划中“平均法与 Buck 变换器的小信号模型”一课"))):
-            body = text(SLUG, language)
+            body = self.text(language=language)
             for name in names:
                 self.assertIn(name, body)
             for slug in ("numerical-integration-of-circuit-equations", "averaging-and-the-buck-small-signal-model"):
@@ -410,10 +315,12 @@ class Registration(unittest.TestCase):
         self.assertIn(r"x_d = x_\alpha\cos\theta + x_\beta\sin\theta, \qquad x_q = -x_\alpha\sin\theta + x_\beta\cos\theta", dq)
         buck = " ".join((ROOT / BUCK_LAB).read_text(encoding="utf-8").split())
         self.assertIn("integrates the two state equations of a buck converter one switching interval at a time", buck)
-        self.assertIn("`labs/power-electronics/buck_switching.py` integrates the two state equations of a buck converter one switching interval at a time", text())
+        self.assertIn("`labs/power-electronics/buck_switching.py` integrates the two state equations of a buck converter one switching interval at a time", self.text())
         # The Bode lesson writes the denominator whose zeros the lab compares with the eigenvalues.
         bode = (ROOT / "curriculum/foundations/signals/transfer-functions-and-bode-plots.md").read_text(encoding="utf-8")
         self.assertIn("poles", bode)
+
+
 
 
 if __name__ == "__main__":

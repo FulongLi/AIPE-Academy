@@ -76,7 +76,7 @@ The number $$ad - bc$$ is the determinant. If it is zero the two lines are paral
 
 ![Left, the complex plane with two dots, one above and one below the real axis, on a dashed half circle; right, the path of the state spiralling into its resting point](../../../assets/foundations/state-space/v1-eigenvalues.svg)
 
-*Figure 5. The two eigenvalues and the path of the state for a load of 4.8 Ω; on the website the load can be changed.*
+*Figure 5. The two eigenvalues and the path of the state for a load of 4.8 Ω; on the AIPE website the load can be changed.*
 
 Measure the state from its resting point, and $$Bu$$ drops out. Is there a state that moves along itself, $$x(t) = x_0\,e^{\lambda t}$$? Its rate is $$\lambda x$$, so it needs $$Ax = \lambda x$$.
 

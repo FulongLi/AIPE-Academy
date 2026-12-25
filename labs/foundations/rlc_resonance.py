@@ -59,7 +59,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import foundation_core as fc  # noqa: E402
 
 MODEL = "aipe-academy-rlc-resonance-1"
-LOADS = (0.3, 1.2, 2.4, 4.8, 9.6, 19.2)  # ohms; the critically damped load is added to them
+LOADS = (1.2, 2.4, 4.8, 9.6, 19.2)  # ohms; the critically damped load and the overdamped example are added to them
 PERIODS = 8          # natural periods shown of a step response and of the build-up
 SAMPLES = 320        # points of such a curve
 STEPS_PER_SAMPLE = 25
@@ -244,7 +244,7 @@ def analyse(l: float = 150e-6, c: float = 100e-6, r: float = 4.8, v: float = 12.
         curve, balance = checked_step(v, l, c, load)
         cases.append({"name": name, **describe(v, l, c, load), "energy": balance, "curve": curve})
     against_load = []
-    for load in sorted({*LOADS, critical}):
+    for load in sorted({*LOADS, critical, z0 / (2.0 * OVERDAMPED_RATIO)}):
         if steps_needed(load / z0) * SAMPLES > MOST_STEPS:
             continue  # a load of the list that is too heavy for this pair of L and C is left out
         curve, _ = checked_step(v, l, c, load)

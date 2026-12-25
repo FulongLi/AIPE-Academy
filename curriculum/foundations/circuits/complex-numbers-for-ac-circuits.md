@@ -2,7 +2,7 @@
 
 > Module: `f.ac` · Waveforms and AC, lesson 2 of 3 · Level: beginner · Suggested time: 45 minutes · Lab: `labs/foundations/complex_numbers.py`
 
-A sine wave has a size and a position in time, and an ordinary number can hold only one of the two. A complex number holds both, and it is nothing more mysterious than an arrow drawn in a plane.
+A sine wave has a size and a position in time, and an ordinary number can hold only one of the two. A complex number holds both, and it is no more than an arrow drawn in a plane.
 
 ## What you will be able to do
 
@@ -22,15 +22,15 @@ A sine wave has a size and a position in time, and an ordinary number can hold o
 
 *Figure 2. Three arrows of length 5; the dashed one is where the ratio of the parts alone points.*
 
-In rectangular form a complex number is written by its two parts, $$z = a + jb$$: the real part $$a$$ along the horizontal axis and the imaginary part $$b$$ along the vertical axis. The letter $$j$$ only marks the vertical part; mathematicians write $$i$$, which engineers keep for current.
+In rectangular form a complex number is written by its two parts, $$z = a + jb$$: the real part $$a$$ along the horizontal axis and the imaginary part $$b$$ along the vertical axis. For now the letter $$j$$ only marks the vertical part; mathematicians write $$i$$, which engineers keep for current.
 
-In polar form the same arrow is given by its length $$\lvert z \rvert$$, the magnitude, and its angle $$\theta$$, counted anticlockwise from the horizontal axis. Pythagoras connects the two forms:
+In polar form the same arrow is given by its length $$\lvert z \rvert$$, the magnitude, and its angle $$\theta$$, counted anticlockwise from the horizontal axis:
 
 $$
 \lvert z \rvert = \sqrt{a^2 + b^2}, \qquad a = \lvert z \rvert\cos\theta, \qquad b = \lvert z \rvert\sin\theta
 $$
 
-The angle is the arctangent of $$b/a$$ only while $$a$$ is positive. For −3 + j4 the ratio gives −53.1°, the angle of the opposite arrow; the true angle is 180° further, 126.9°. The function `atan2(b, a)` looks at both signs and returns the right angle.
+The angle is the arctangent of $$b/a$$ only while $$a$$ is positive. For −3 + j4 the ratio gives −53.1°, the angle of the opposite arrow; the true angle is 180° away, 126.9°, added or subtracted so that the result stays between −180° and 180°. The function `atan2(b, a)` looks at both signs and does this by itself.
 
 ## Adding: head to tail
 
@@ -38,7 +38,7 @@ The angle is the arctangent of $$b/a$$ only while $$a$$ is positive. For −3 + 
 
 *Figure 3. Two voltages added: the second arrow starts where the first one ends.*
 
-Take two voltages of one frequency, given as RMS values. $$\underline{V}_1$$ is the 230.9 V from one line of the 400 V three-phase system to its neutral point, at 0°, and $$\underline{V}_2$$ is 100 V at 60°. The line under a letter marks a complex quantity; the next lesson will call such arrows phasors.
+Take two RMS voltages of one frequency. $$\underline{V}_1$$ is 230.9 V at 0°, the 400 V/$$\sqrt 3$$ from one line of a 400 V three-phase system to neutral, and $$\underline{V}_2$$ is 100 V at 60°. The underline marks a complex quantity; the next lesson calls such arrows phasors.
 
 To add two arrows, place the tail of the second at the head of the first. In numbers, the horizontal parts add and the vertical parts add:
 
@@ -46,7 +46,7 @@ $$
 (a + jb) + (c + jd) = (a + c) + j(b + d)
 $$
 
-So addition is done in rectangular form. The sum here is 294 V long, less than the 330.9 V of the two lengths together, because the arrows point in different directions.
+So addition is done in rectangular form. The sum here is 294 V long, less than the 330.9 V of the two lengths together.
 
 ## Multiplying: lengths multiply, angles add
 
@@ -54,13 +54,13 @@ So addition is done in rectangular form. The sum here is 294 V long, less than t
 
 *Figure 4. The voltage of 100 V at 60°, multiplied by $$j$$ once and twice.*
 
-Multiplication is easiest in polar form: the magnitudes multiply and the angles add. Division is the reverse: the magnitudes divide and the angles subtract. With $$\angle z$$ for the angle of $$z$$:
+In polar form, multiplying multiplies the magnitudes and adds the angles; dividing divides the magnitudes and subtracts the angles. With $$\angle z$$ for the angle of $$z$$:
 
 $$
 \lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert, \qquad \angle(z\,w) = \angle z + \angle w
 $$
 
-The number $$j$$ is the arrow of length 1 at 90°. Multiplying by it turns any arrow by 90° anticlockwise and leaves its length alone: 100 V at 60° becomes 100 V at 150°. Two such turns reverse the arrow, which is multiplying by −1, so $$j \cdot j = -1$$.
+The number $$j$$ is the arrow of length 1 at 90°, so multiplying by it turns any arrow by 90° anticlockwise and leaves its length alone: 100 V at 60° becomes 100 V at 150°. Two such turns reverse the arrow, which is multiplying by −1, so $$j \cdot j = -1$$. Dividing by $$j$$ turns an arrow 90° clockwise, so $$1/j = -j$$.
 
 The mirror image of $$z$$ in the horizontal axis, $$z^* = a - jb$$, is its conjugate. A number times its conjugate is its magnitude squared, $$z\,z^* = \lvert z \rvert^2$$.
 
@@ -76,7 +76,7 @@ $$
 e^{j\theta} = \cos\theta + j\sin\theta
 $$
 
-It is stated without proof; the lab checks it with numbers. The exponential function is the sum $$1 + x + x^2/2 + x^3/6 + \dots$$; put $$x = j\theta$$, with the angle in radians (a full turn is $$2\pi$$, so 60° is 1.047 rad). Every term is then turned 90° against the one before, and added one by one the terms walk in a shrinking spiral to 0.500 + j 0.866, which is cos 60° + j sin 60°.
+It is stated without proof; the lab checks it with numbers. The exponential function is the sum $$1 + x + x^2/2 + x^3/6 + \dots$$; put $$x = j\theta$$, with the angle in radians (a full turn is $$2\pi$$, so 60° is 1.047 rad). Every term is then turned 90° against the one before, and added one by one the terms spiral in to 0.500 + j 0.866, which is cos 60° + j sin 60°.
 
 Any complex number is its magnitude times such an arrow, $$z = \lvert z \rvert\,e^{j\theta}$$.
 
@@ -84,28 +84,30 @@ Any complex number is its magnitude times such an arrow, $$z = \lvert z \rvert\,
 
 ![Above, a circle with an arrow 326.6 V long turned 60 degrees and a thick line for its horizontal part; below, a cosine curve drawn sideways with time running downwards; a dotted line joins the tip of the arrow to the point reached on the curve after 3.33 ms, 163.3 V](../../../assets/foundations/complex-numbers/k1-rotating.svg)
 
-*Figure 6. An arrow 326.6 V long after 60° of its turn; on the website the angle can be changed in steps of 30°.*
+*Figure 6. An arrow 326.6 V long after 60° of its turn; on the AIPE website the angle can be changed in steps of 30°.*
 
-Let the angle grow steadily with time, $$\theta = \omega t$$, where $$\omega = 2\pi f$$ is the angular frequency in radians per second. The arrow $$e^{j\omega t}$$ then turns once per period, and its horizontal part is the cosine of the last lesson. Figure 6 shows an arrow as long as the peak of the 230.9 V sine, 326.6 V, at 50 Hz: after 3.33 ms it has turned 60° and its horizontal part is 163.3 V.
+Let the angle grow steadily with time, $$\theta = \omega t$$, where $$\omega = 2\pi f$$ is the angular frequency in radians per second. The arrow $$e^{j\omega t}$$ then turns once per period, and its horizontal part is a cosine wave: the sine of the last lesson, started 90° earlier. Figure 6 shows an arrow as long as the peak of the 230.9 V sine, 326.6 V, at 50 Hz: after 3.33 ms it has turned 60° and its horizontal part is 163.3 V.
 
-A sine of any peak value $$\hat{X}$$ and phase $$\varphi$$ is the horizontal part of one turning arrow, written $$\mathrm{Re}$$ for "the real part of":
+A sine wave of any peak value $$\hat{X}$$ and phase $$\varphi$$ is the horizontal part of one turning arrow, written $$\mathrm{Re}$$ for "the real part of":
 
 $$
 \hat{X}\cos(\omega t + \varphi) = \mathrm{Re}\left\{\hat{X}\,e^{j\varphi}\,e^{j\omega t}\right\}
 $$
 
-The factor $$e^{j\omega t}$$ is the same for every voltage and current of one frequency, so one sine differs from another only in the fixed complex number $$\hat{X}e^{j\varphi}$$. The vertical part would serve as well, being the same wave 90° behind; the next lesson reads that height.
+The factor $$e^{j\omega t}$$ is the same for every voltage and current of one frequency, so one sine wave differs from another only in the fixed complex number $$\hat{X}e^{j\varphi}$$. Divided by $$\sqrt 2$$ it is the RMS arrow used above; the next lesson makes that the rule.
+
+The next lesson reads the vertical part instead, the height of the tip: the same wave 90° behind. Every arrow of a circuit is read the same way, so the angles between arrows, all that a calculation uses, do not change.
 
 ## Worked example
 
-Two voltages of one frequency, as RMS values: $$\underline{V}_1$$ is 230.9 V at 0° and $$\underline{V}_2$$ is 100 V at 60°.
+Two RMS voltages: $$\underline{V}_1$$ is 230.9 V at 0° and $$\underline{V}_2$$ is 100 V at 60°.
 
 1. Rectangular form of $$\underline{V}_2$$: 100 V × cos 60° and 100 V × sin 60°, so $$\underline{V}_2$$ = (50.0 + j 86.6) V. $$\underline{V}_1$$ has no vertical part.
 2. Sum, part by part: $$\underline{V}_1 + \underline{V}_2$$ = (280.9 + j 86.6) V.
-3. Back to polar form: the length is $$\sqrt{280.9^2 + 86.6^2}$$ V = 294 V, and `atan2` gives 17.1°.
-4. Multiply $$\underline{V}_2$$ by $$j$$: the length stays and the angle grows by 90°, so the result is 100 V at 150°. In rectangular form the two parts change places and one changes sign: (−86.6 + j 50.0) V.
+3. Back to polar form: $$\sqrt{280.9^2 + 86.6^2}$$ V = 294 V, and `atan2` gives 17.1°.
+4. Multiply $$\underline{V}_2$$ by $$j$$: 90° more gives 100 V at 150°. The two parts change places and one changes sign: (−86.6 + j 50.0) V.
 5. Divide the sum by $$\underline{V}_2$$: 294 V/100 V = 2.94, and 17.1° − 60° = −42.9°.
-6. Rectangular form of the quotient, multiplying above and below by the conjugate of $$\underline{V}_2$$: 2.15 − j 2.00.
+6. The quotient in rectangular form, by way of the conjugate of $$\underline{V}_2$$: 2.15 − j 2.00.
 
 Exact arithmetic on two given numbers, not a measurement.
 
@@ -117,13 +119,13 @@ python labs/foundations/complex_numbers.py --second-angle 90
 python labs/foundations/complex_numbers.py --unit-angle 180
 ```
 
-The script needs only Python, and it checks its own arithmetic against Python's built-in complex numbers. Predict first: with the second voltage at 90°, is the sum longer or shorter than 294 V?
+The script needs only Python and checks its arithmetic against Python's built-in complex numbers. Predict first: with the second voltage at 90°, is the sum longer or shorter than 294 V?
 
 ## Check yourself
 
 1. Write a current of 5 A at −36.9° in rectangular form. What is its conjugate, in both forms?
 2. Convert −6 − j8 to polar form. Which angle does the arctangent of the ratio give, and what is the right one?
-3. Add 230.9 V at 0° and 12.6 V at 64.2°. Give the sum in both forms.
+3. Add 230.94 V at 0° and 12.6 V at 64.2°. Give the sum in both forms.
 4. Multiply 2 at 30° by 3 at 45°, then divide the first by the second. What is $$1/j$$?
 5. At 50 Hz, how long does the turning arrow need for 45° and for 90°? An arrow is 325 V long: what is its horizontal part at those two moments?
 
@@ -139,7 +141,7 @@ The script needs only Python, and it checks its own arithmetic against Python's 
 
 ## Where AIPE uses this
 
-[Phasors, impedance and AC power](phasors-impedance-and-ac-power.md) freezes the turning arrows of a circuit and computes with them; every $$j$$ in it is the 90° turn of this lesson. Later, the inverter lessons place three phase quantities in a plane as one rotating vector, the space vector, and [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) looks at it from axes that rotate with it, so that sines become constants. No AIPE tool is needed for this lesson.
+[Phasors, impedance and AC power](phasors-impedance-and-ac-power.md) freezes the turning arrows of a circuit and computes with them. Later, the inverter lessons combine three phase quantities into one rotating vector, the space vector, and [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) looks at it from axes that rotate with it, so that sines become constants. No AIPE tool is needed for this lesson.
 
 ## Sources
 

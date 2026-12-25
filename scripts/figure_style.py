@@ -155,6 +155,9 @@ class Figure:
         self.height, self.title, self.subtitle, self.desc = height, title, subtitle, desc
         # A frame of an interactive figure keeps the declared height, so that every frame has the same canvas.
         self.fixed = fixed
+        # A drawing whose extent is decided by a layout (a block diagram that runs top to bottom on a phone) may be
+        # taller than the declared height: the kit that draws it sets this.
+        self.grows = False
         self.items: list[str] = []
         self.below: list[str] = []
         self.cursor = 0.0  # height used below the drawing area
@@ -271,7 +274,8 @@ class Figure:
         top = y + size("small") * 0.9
         # The declared height is an upper bound used while drawing; the canvas is fitted to what was drawn.
         lift = 0.0 if self.fixed else max((self.first or 0.0) - units(4), 0.0)
-        drawn = self.height if self.fixed else (min(self.height, self.bottom + units(6)) if self.bottom else self.height) - lift
+        fitted = self.bottom + units(6) if self.grows else min(self.height, self.bottom + units(6))
+        drawn = self.height if self.fixed else (fitted if self.bottom else self.height) - lift
         total = top + drawn + self.cursor + units(6)
         shown_w = EDITIONS[EDITION]["display"]
         return (

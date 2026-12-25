@@ -146,7 +146,7 @@ class ClosedFormsAndStepping(unittest.TestCase):
 class TrendsAndLimits(unittest.TestCase):
     def test_a_lighter_load_rings_higher_and_nearer_to_the_natural_frequency(self):
         rows = lab.analyse()["against_load"]
-        self.assertEqual([round(v(r["resistance"]), 4) for r in rows], [0.3, 0.6124, 1.2, 2.4, 4.8, 9.6, 19.2])
+        self.assertEqual([round(v(r["resistance"]), 4) for r in rows], [0.3062, 0.6124, 1.2, 2.4, 4.8, 9.6, 19.2])
         self.assertEqual([r["case"] for r in rows], ["overdamped", "critically damped"] + ["underdamped"] * 5)
         ringing = [r for r in rows if r["rings"]]
         overshoots = [v(r["overshoot"]) for r in ringing]
@@ -214,7 +214,7 @@ class InvalidInputsAndCommandLine(unittest.TestCase):
 
     def test_a_load_of_the_list_that_cannot_be_stepped_is_left_out(self):
         rows = lab.analyse(l=1e-3, c=1e-9, r=5000.0)["against_load"]
-        self.assertTrue(0 < len(rows) < len(lab.LOADS) + 1)
+        self.assertTrue(0 < len(rows) < len(lab.LOADS) + 2)
 
     def test_cli_prints_json(self):
         result = run_cli()

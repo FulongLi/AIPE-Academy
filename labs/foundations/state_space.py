@@ -41,7 +41,10 @@ Validation performed by the script
     not the root -zeta w0 +/- j wd of the RLC lab (labs/foundations/rlc_resonance.py), if
     A v is not lambda v for an eigenvector, if an eigenvalue is not a zero of the denominator of
     the transfer function, or if the stepped state leaves the closed form of the RLC lab by more
-    than 0.2 % of the step.
+    than 0.2 % of the step. That allowance is wide on purpose: the stepping is forward Euler, the
+    rule the lesson teaches, whose error falls only in proportion to the step. With the step used
+    here (4e-5 of a radian of the natural frequency) a circuit that hardly decays is off by up to
+    about 0.1 % of the step at the end of the eight periods; the default circuit by 0.006 %.
 
 Limits
     A calculation on ideal elements, not a measurement. The stepping is the simplest rule there

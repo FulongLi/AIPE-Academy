@@ -14,7 +14,7 @@ Put a sine into a circuit of resistors, capacitors and inductors, and a sine of 
 
 ![Two sine curves of the same frequency over two periods: the input with a peak of 1 V, and the output, smaller and shifted to the right](../../../assets/foundations/signals-and-feedback/s1-sine.svg)
 
-*Figure 1. An RC low-pass of 4.8 Ω and 100 μF at 332 Hz, its corner frequency. For 1 V at the input the output is 0.71 V, and it comes 45° later.*
+*Figure 1. An RC low-pass of 4.8 Ω and 100 μF at 332 Hz. For 1 V at the input the output is 0.71 V, and it comes 45° later.*
 
 ## From jω to s
 
@@ -28,9 +28,9 @@ $$
 H(s) = \frac{1/(sC)}{R + 1/(sC)} = \frac{1}{1 + sRC}
 $$
 
-This is more than shorthand. The capacitor law $$i = C\,\mathrm{d}v/\mathrm{d}t$$ holds for any waveform, and taking a derivative becomes a multiplication by $$s$$: $$H(s)$$ is the differential equation of the circuit written as algebra. For a sine put $$s = j\omega$$, and the size of $$H$$ is the ratio of the amplitudes and its angle the phase shift, as with phasors.
+The capacitor law $$i = C\,\mathrm{d}v/\mathrm{d}t$$ holds for any waveform, and taking a derivative becomes a multiplication by $$s$$: $$H(s)$$ is the differential equation of the circuit written as algebra. For a sine put $$s = j\omega$$, and the size of $$H$$ is the ratio of the amplitudes and its angle the phase shift.
 
-A value of $$s$$ that makes the denominator zero is a pole. Here it lies at $$s = -1/(RC)$$, a number met before: the step response of the lesson on transients decays as $$e^{-t/RC}$$. A pole is the decay rate of the circuit's own transient.
+In general $$s$$ may be any complex number, and the signal it stands for is $$e^{st}$$: a steady sine for $$s = j\omega$$ on the imaginary axis, a decaying exponential for $$s$$ on the negative real axis. A value of $$s$$ that makes the denominator zero is a pole. Here it lies at $$s = -1/(RC)$$, and the step response of the lesson on transients decays as $$e^{-t/RC}$$: a pole is the decay rate of the circuit's own transient.
 
 ## Decibels and logarithmic axes
 
@@ -38,47 +38,47 @@ A value of $$s$$ that makes the denominator zero is a pole. Here it lies at $$s 
 
 *Figure 3. The gain of the same RC low-pass, drawn twice.*
 
-Gains and frequencies both span many powers of ten, and linear axes squeeze everything of interest into a corner. So the frequency axis is made logarithmic, with equal steps for equal ratios; a factor of ten is called a decade. The gain is given in decibels:
+Gains and frequencies span many powers of ten, which linear axes squeeze into a corner. So the frequency axis is made logarithmic, with equal steps for equal ratios; a factor of ten is called a decade. The gain is given in decibels:
 
 $$
 G_{\mathrm{dB}} = 20\,\log_{10}\lvert H \rvert
 $$
 
-The factor 20 belongs to ratios of voltages or of currents. Worth knowing: a ratio of 10 is 20 dB, 100 is 40 dB, 2 is 6.0 dB, and $$1/\sqrt{2}$$ is −3.0 dB. Multiplying gains adds their decibels, and a gain below one is negative in decibels.
+The factor 20 belongs to ratios of voltages or currents. Worth knowing: a ratio of 10 is 20 dB, 100 is 40 dB, 2 is 6.0 dB, and $$1/\sqrt{2}$$ is −3.0 dB. Multiplying gains adds their decibels; a gain below 1 is negative.
 
 ## The Bode plot of one pole
 
 ![Gain and phase of an RC low-pass over a logarithmic frequency axis, each with its straight-line asymptotes dashed and a dot at the corner frequency](../../../assets/foundations/signals-and-feedback/s1-corner.svg)
 
-*Figure 4. Gain and phase of the RC low-pass; on the website the resistance can be changed.*
+*Figure 4. Gain and phase of the RC low-pass; on the AIPE website the resistance can be changed.*
 
-Gain and phase against frequency, drawn this way, are a Bode plot. The size of $$1/(1 + j\omega RC)$$ is close to one while $$\omega RC$$ is small and close to $$1/(\omega RC)$$ once it is large: flat, then falling by 20 dB per decade. The two straight lines meet at the corner frequency
+Gain and phase drawn this way are a Bode plot. The size of $$1/(1 + j\omega RC)$$ is close to 1 while $$\omega RC$$ is small and close to $$1/(\omega RC)$$ once it is large: flat, then falling by 20 dB per decade. The two straight lines meet at the corner frequency
 
 $$
 f_c = \frac{1}{2\pi RC}
 $$
 
-which is 332 Hz here. At the corner the exact curve lies 3.0 dB below the lines, and nowhere is it farther from them. The phase goes from 0° to −90° and is −45° at the corner; a straight line from $$f_c/10$$ to $$10 f_c$$ is never more than 5.7° away from it.
+which is 332 Hz here. At the corner the exact curve lies 3.0 dB below the lines, its largest distance from them. The phase goes from 0° to −90° and is −45° at the corner; a straight line from $$f_c/10$$ to $$10 f_c$$ is never more than 5.7° away from it.
 
 ## Two poles
 
-![Gain and phase of an LC filter with its load: a peak near 1.3 kHz, then a straight fall along a dashed line, and a phase that turns from 0 to minus 180 degrees](../../../assets/foundations/signals-and-feedback/s1-damping.svg)
+![Gain and phase of an LC filter with its load: a peak near 1.3 kHz with a dot at the resonant frequency, then a straight fall along a dashed line, and a phase that turns from 0 to minus 180 degrees](../../../assets/foundations/signals-and-feedback/s1-damping.svg)
 
-*Figure 5. The output filter of the small converter, 150 μH and 100 μF, with a load of 4.8 Ω; on the website the load can be changed.*
+*Figure 5. The output filter of the small converter, 150 μH and 100 μF, with a load of 4.8 Ω; on the AIPE website the load can be changed.*
 
-The output filter of the small converter is an inductor in series and a capacitor across the load. It is a voltage divider again, with $$sL$$ above and the capacitor in parallel with the load $$R$$ below:
+The output filter of the small converter is again a voltage divider, with $$sL$$ above and the capacitor in parallel with the load $$R$$ below:
 
 $$
 H(s) = \frac{1}{1 + s\,\dfrac{L}{R} + s^2 LC}
 $$
 
-The denominator is zero for two values of $$s$$: two poles. Far above them the term with $$s^2$$ rules, so the gain falls by 40 dB per decade and the phase ends at −180°. In between stands a resonance, the subject of the lesson [RLC circuits and resonance](../circuits/rlc-circuits-and-resonance.md), with
+The denominator is zero for two values of $$s$$: two poles. Far above them the term with $$s^2$$ rules, so the gain falls by 40 dB per decade and the phase ends at −180°. In between stands the resonance of the lesson [RLC circuits and resonance](../circuits/rlc-circuits-and-resonance.md), with its natural frequency $$f_0$$, here called the resonant frequency, and its quality factor:
 
 $$
 f_0 = \frac{1}{2\pi\sqrt{LC}}, \qquad Q = R\,\sqrt{\frac{C}{L}}
 $$
 
-At $$f_0$$ the gain is exactly the quality factor $$Q$$. A light load, a large $$R$$, means little damping and a high peak.
+At $$f_0$$ the gain is exactly $$Q$$. The peak lies slightly below $$f_0$$ and slightly above $$Q$$; for $$Q$$ below $$1/\sqrt{2}$$ there is none. A light load means little damping and a high peak.
 
 ## A zero does the opposite of a pole
 
@@ -92,19 +92,19 @@ $$
 f_z = \frac{1}{2\pi rC}
 $$
 
-Above it this factor rises by 20 dB per decade and adds up to 90° of phase: it undoes one of the two poles. That is the rule behind every Bode plot. A transfer function is a product of such factors, so their decibels add and their degrees add, and each corner bends the slope by 20 dB per decade.
+Above it this factor rises by 20 dB per decade and adds up to 90° of phase: it undoes one of the two poles. A transfer function is a product of such factors, so their decibels and their degrees add, and each corner bends the slope by 20 dB per decade.
 
 ## Worked example
 
 The output filter of the small converter: 150 μH, 100 μF and a load of 4.8 Ω. Its input is a rectangle of 24 V at 100 kHz with a duty cycle of 0.5.
 
 1. Resonant frequency: $$f_0 = 1/(2\pi\sqrt{LC})$$ = 1.30 kHz.
-2. Quality factor: $$Q = R\sqrt{C/L}$$ = 3.92. The gain peaks at 11.9 dB.
+2. Quality factor: $$Q = R\sqrt{C/L}$$ = 3.92. That is the gain at $$f_0$$, 11.9 dB.
 3. The rectangle holds a sine at the switching frequency, its fundamental. For a high level $$V$$ and a duty cycle $$D$$ its peak is $$(2V/\pi)\sin(\pi D)$$ = 15.28 V.
 4. At 100 kHz the gain of the filter is −75.4 dB. Of the fundamental, a peak of 2.58 mV is left at the output.
 5. With 20 mΩ in series with the capacitor the zero stands at 79.6 kHz. The gain at 100 kHz rises to −71.4 dB, and a peak of 4.13 mV is left.
 
-Stepping the same circuits in time with a sine at the input, the lab finds the same amplitudes and phases. A calculation on ideal elements, not a measurement.
+Stepped in time by the lab, the same circuits give the same amplitudes and phases. A calculation on ideal elements, not a measurement.
 
 ## Try it
 
@@ -114,9 +114,9 @@ python labs/foundations/transfer_functions.py --resistance 9.6
 python labs/foundations/transfer_functions.py --esr 0.05
 ```
 
-The script needs only Python. The numbers of this lesson stand under `one_pole`, `two_poles`, `zero` and `switching`; `time_domain` compares the formulas with the circuits stepped in time.
+The numbers of this lesson stand under `one_pole`, `two_poles`, `zero` and `switching`, the comparison with the stepped circuits under `time_domain`.
 
-Predict first: with twice the load resistance, what happens to the resonant frequency, to the quality factor and to the gain at 100 kHz?
+Predict first, then run the second command: what does twice the load resistance do to the resonant frequency, the quality factor and the gain at 100 kHz?
 
 ## Check yourself
 
@@ -138,7 +138,7 @@ Predict first: with twice the load resistance, what happens to the resonant freq
 
 ## Where AIPE uses this
 
-The next lesson closes a loop around a transfer function and reads its stability from the same plot. [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) writes the inductor of the inverter as the one-pole transfer function $$1/(R + sL)$$ and gives its controller a zero that sits on that pole.
+The next lesson reads the stability of a loop from the same plot. [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) writes the inductor of the inverter as the one-pole transfer function $$1/(R + sL)$$ and gives its controller a zero that sits on that pole.
 
 Two planned lessons build on this one: *Averaging and the small-signal model of the buck converter* and *Voltage-mode control and compensator design*. No AIPE tool is needed for this lesson.
 
