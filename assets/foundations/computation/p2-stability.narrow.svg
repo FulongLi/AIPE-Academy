@@ -10,7 +10,7 @@
 <text x="6" y="149.52" class="s secf">Euler with one step length</text>
 <g transform="translate(0 164.54)">
 <text x="6" y="16.69" class="s" text-anchor="start">step 0.24 ms, 0.5 time constants: stable</text>
-<text x="6" y="40.89" class="s" text-anchor="start">each step multiplies the distance to 12 V by 0.5</text>
+<text x="6" y="40.89" class="s" text-anchor="start">each step scales the gap to 12 V by 0.5</text>
 <text x="6" y="65.09" class="s" text-anchor="start">largest error in the window: 1.41 V</text>
 <line x1="58" y1="205.27" x2="420" y2="205.27" class="grid thin"/>
 <text x="48.9" y="211.11" class="s secf num" text-anchor="end">0</text>

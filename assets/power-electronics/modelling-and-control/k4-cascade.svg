@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 119.99" width="720" height="196.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Two loops, one inside the other: the voltage controller commands a current, and that command is limited</title>
+<desc id="figure-desc">A block diagram. On one line from left to right: the voltage reference enters a summing junction, the error goes through the voltage PI controller and a limiter, whose output is the current reference. A second summing junction compares it with the inductor current; the current PI controller sets the duty cycle of the converter, whose inductor current feeds the load and capacitor, giving the output voltage. The inductor current returns to the second junction, the output voltage, one level lower, to the first.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Two loops, one inside the other: the voltage controller commands a current, and</text>
+<text x="6" y="23.83" class="t">that command is limited</text>
+<text x="6" y="34.47" class="s secf">Block diagram of the cascade on the buck converter; the limiter holds the current reference at 4 A or</text>
+<text x="6" y="45.1" class="s secf">less</text>
+<g transform="translate(0 9.18)">
+<line x1="24.47" y1="62" x2="46.69" y2="62" class="ink"/>
+<polygon points="50.97,62 46.69,60.2 46.69,63.8" class="inkf" style="stroke:none"/>
+<text x="35.88" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="61.97" y1="62" x2="71.13" y2="62" class="ink"/>
+<polygon points="75.41,62 71.13,60.2 71.13,63.8" class="inkf" style="stroke:none"/>
+<line x1="119.41" y1="62" x2="128.58" y2="62" class="ink"/>
+<polygon points="132.86,62 128.58,60.2 128.58,63.8" class="inkf" style="stroke:none"/>
+<line x1="169.52" y1="62" x2="189.91" y2="62" class="ink"/>
+<polygon points="194.19,62 189.91,60.2 189.91,63.8" class="inkf" style="stroke:none"/>
+<text x="180.02" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="205.19" y1="62" x2="214.35" y2="62" class="ink"/>
+<polygon points="218.63,62 214.35,60.2 214.35,63.8" class="inkf" style="stroke:none"/>
+<line x1="262.63" y1="62" x2="272.31" y2="62" class="ink"/>
+<polygon points="276.59,62 272.31,60.2 272.31,63.8" class="inkf" style="stroke:none"/>
+<text x="267.78" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
+<line x1="327.92" y1="62" x2="340.76" y2="62" class="ink"/>
+<polygon points="345.03,62 340.76,60.2 340.76,63.8" class="inkf" style="stroke:none"/>
+<text x="334.64" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="389.03" y1="62" x2="411.25" y2="62" class="ink"/>
+<polygon points="415.53,62 411.25,60.2 411.25,63.8" class="inkf" style="stroke:none"/>
+<text x="400.45" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="56.47" cy="62" r="5.5" class="ink white"/>
+<text x="48.52" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="59.52" y="74.47" class="s secf" text-anchor="start">−</text>
+<rect x="75.41" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="97.41" y="59.59" class="" text-anchor="middle">PI</text>
+<text x="97.41" y="69.49" class="s secf" text-anchor="middle">voltage</text>
+<rect x="132.86" y="44.97" width="36.67" height="34.07" rx="3.06" class="accent f"/>
+<polyline points="143.24,58.15 147.52,58.15 154.86,50.81 159.13,50.81" class="ink"/>
+<text x="151.19" y="69.49" class="s secf" text-anchor="middle">limit</text>
+<circle cx="199.69" cy="62" r="5.5" class="ink white"/>
+<text x="191.74" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="202.74" y="74.47" class="s secf" text-anchor="start">−</text>
+<rect x="218.63" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="240.63" y="59.59" class="" text-anchor="middle">PI</text>
+<text x="240.63" y="69.49" class="s secf" text-anchor="middle">current</text>
+<rect x="276.59" y="44.97" width="51.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="302.26" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">id</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="302.26" y="69.49" class="s secf" text-anchor="middle">converter</text>
+<rect x="345.03" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="367.03" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">R</tspan> ∥ <tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">C</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="367.03" y="69.49" class="s secf" text-anchor="middle">load</text>
+<circle cx="336.48" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="336.48,62 336.48,90.03 199.69,90.03" class="ink"/>
+<line x1="199.69" y1="90.03" x2="199.69" y2="71.78" class="ink"/>
+<polygon points="199.69,67.5 197.89,71.78 201.48,71.78" class="inkf" style="stroke:none"/>
+<circle cx="394.53" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="394.53,62 394.53,103.48 56.47,103.48" class="ink"/>
+<line x1="56.47" y1="103.48" x2="56.47" y2="71.78" class="ink"/>
+<polygon points="56.47,67.5 54.67,71.78 58.26,71.78" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 116.33)">
+
+</g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 560.3" width="290" height="369.29" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With the current loop closed, the plant has one pole and no resonance</title>
+<desc id="figure-desc">Two Bode plots. Under duty-cycle control the magnitude is flat at 21.6 dB, peaks at the resonance near 1.29 kHz and the phase drops towards minus 180 degrees. Under current-mode control the magnitude starts at 26.9 dB and falls from 354 Hz with a single slope, and the phase stays near minus 90 degrees; the measured dots follow it and lag behind the model above 5 kHz.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">With the current loop closed, the</text>
+<text x="6" y="51.28" class="t">plant has one pole and no resonance</text>
+<text x="6" y="75.48" class="s secf">Control voltage to output voltage: magnitude</text>
+<text x="6" y="99.68" class="s secf">in dB and phase in degrees against frequency;</text>
+<text x="6" y="123.88" class="s secf">lines are models, dots are measured on the</text>
+<text x="6" y="148.08" class="s secf">switched simulation</text>
+<g transform="translate(0 163.1)">
+<line x1="58" y1="124" x2="418" y2="124" class="grid thin"/>
+<text x="48.9" y="129.84" class="s secf num" text-anchor="end">−20</text>
+<line x1="58" y1="86.67" x2="418" y2="86.67" class="grid thin"/>
+<text x="48.9" y="92.51" class="s secf num" text-anchor="end">0 dB</text>
+<line x1="58" y1="49.33" x2="418" y2="49.33" class="grid thin"/>
+<text x="48.9" y="55.17" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="12" x2="418" y2="12" class="grid thin"/>
+<text x="48.9" y="17.84" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="86.67" x2="418" y2="86.67" class="zero thin"/>
+<line x1="58" y1="12" x2="58" y2="124" class="grid thin"/>
+<line x1="191.38" y1="12" x2="191.38" y2="124" class="grid thin"/>
+<line x1="324.77" y1="12" x2="324.77" y2="124" class="grid thin"/>
+<text x="58" y="144.86" class="s secf num" text-anchor="middle"></text>
+<text x="191.38" y="144.86" class="s secf num" text-anchor="middle"></text>
+<text x="324.77" y="144.86" class="s secf num" text-anchor="middle"></text>
+<polyline points="58,46.28 62,46.27 66,46.25 70,46.24 74,46.22 78,46.19 82,46.16 86,46.13 90,46.09 94,46.05 98,46 102,45.95 106,45.88 110,45.81 114,45.72 118,45.62 122,45.51 126,45.38 130,45.23 134,45.05 138,44.84 142,44.6 146,44.33 150,44 154,43.62 158,43.18 162,42.65 166,42.03 170,41.3 174,40.42 178,39.36 182,38.07 186,36.51 190,34.59 194,32.28 198,29.62 202,27.16 206,26.48 210,29.01 214,33.6 218,38.51 222,43.11 226,47.31 230,51.15 234,54.7 238,58.02 242,61.16 246,64.14 250,67.01 254,69.77 258,72.46 262,75.07 266,77.63 270,80.13 274,82.6 278,85.03 282,87.42 286,89.79 290,92.13 294,94.45 298,96.76 302,99.04 306,101.3 310,103.55 314,105.78 318,107.99 322,110.18 326,112.36 330,114.52 334,116.66 338,118.78 342,120.88 346,122.96 350,125.02 354,127.04 358,129.04 362,131.01 366,132.95 370,134.86 374,136.73 378,138.56 382,140.36 386,142.12 390,143.84 394,145.52 398,147.16 402,148.77 406,150.33 410,151.86 414,153.36 418,154.82" class="s2 thick"/>
+<polyline points="58,37.01 62,37.1 66,37.2 70,37.31 74,37.44 78,37.58 82,37.75 86,37.93 90,38.13 94,38.36 98,38.62 102,38.9 106,39.22 110,39.57 114,39.95 118,40.36 122,40.81 126,41.3 130,41.83 134,42.4 138,43 142,43.65 146,44.33 150,45.05 154,45.8 158,46.58 162,47.4 166,48.24 170,49.12 174,50.02 178,50.94 182,51.88 186,52.85 190,53.83 194,54.82 198,55.83 202,56.85 206,57.89 210,58.93 214,59.98 218,61.04 222,62.11 226,63.18 230,64.26 234,65.34 238,66.43 242,67.51 246,68.61 250,69.7 254,70.79 258,71.89 262,72.98 266,74.08 270,75.17 274,76.26 278,77.36 282,78.44 286,79.53 290,80.62 294,81.7 298,82.77 302,83.84 306,84.91 310,85.97 314,87.02 318,88.06 322,89.09 326,90.11 330,91.12 334,92.11 338,93.09 342,94.05 346,94.98 350,95.9 354,96.79 358,97.66 362,98.5 366,99.31 370,100.09 374,100.83 378,101.54 382,102.21 386,102.85 390,103.45 394,104 398,104.52 402,105 406,105.45 410,105.86 414,106.23 418,106.57" class="s1 thick"/>
+<line x1="58" y1="260.2" x2="418" y2="260.2" class="grid thin"/>
+<text x="48.9" y="266.04" class="s secf num" text-anchor="end">−180</text>
+<line x1="58" y1="213.4" x2="418" y2="213.4" class="grid thin"/>
+<text x="48.9" y="219.24" class="s secf num" text-anchor="end">−90</text>
+<line x1="58" y1="166.6" x2="418" y2="166.6" class="grid thin"/>
+<text x="48.9" y="172.44" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="164" x2="58" y2="268" class="grid thin"/>
+<line x1="191.38" y1="164" x2="191.38" y2="268" class="grid thin"/>
+<line x1="324.77" y1="164" x2="324.77" y2="268" class="grid thin"/>
+<text x="58" y="288.86" class="s secf num" text-anchor="middle">100 Hz</text>
+<text x="191.38" y="288.86" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="324.77" y="288.86" class="s secf num" text-anchor="middle">10 kHz</text>
+<polyline points="58,167.19 62,167.23 66,167.28 70,167.33 74,167.38 78,167.44 82,167.5 86,167.57 90,167.64 94,167.72 98,167.8 102,167.89 106,167.99 110,168.1 114,168.21 118,168.34 122,168.48 126,168.63 130,168.8 134,168.99 138,169.2 142,169.43 146,169.7 150,170 154,170.34 158,170.74 162,171.2 166,171.75 170,172.42 174,173.24 178,174.27 182,175.61 186,177.4 190,179.92 194,183.63 198,189.38 202,198.46 206,211.29 210,224.43 214,234.02 218,240.1 222,243.97 226,246.56 230,248.36 234,249.68 238,250.65 242,251.39 246,251.96 250,252.39 254,252.72 258,252.97 262,253.14 266,253.25 270,253.31 274,253.32 278,253.28 282,253.21 286,253.09 290,252.93 294,252.73 298,252.5 302,252.23 306,251.93 310,251.58 314,251.2 318,250.78 322,250.32 326,249.82 330,249.28 334,248.7 338,248.09 342,247.43 346,246.73 350,245.99 354,245.22 358,244.4 362,243.56 366,242.68 370,241.77 374,240.83 378,239.87 382,238.9 386,237.9 390,236.9 394,235.9 398,234.9 402,233.9 406,232.92 410,231.94 414,230.99 418,230.06" class="s2 thick"/>
+<polyline points="58,174.71 62,175.25 66,175.83 70,176.45 74,177.09 78,177.77 82,178.49 86,179.24 90,180.03 94,180.85 98,181.7 102,182.58 106,183.49 110,184.42 114,185.38 118,186.36 122,187.35 126,188.35 130,189.35 134,190.36 138,191.36 142,192.35 146,193.33 150,194.28 154,195.22 158,196.12 162,197 166,197.84 170,198.65 174,199.42 178,200.15 182,200.85 186,201.5 190,202.12 194,202.7 198,203.24 202,203.73 206,204.2 210,204.62 214,205.01 218,205.36 222,205.68 226,205.97 230,206.22 234,206.44 238,206.63 242,206.79 246,206.92 250,207.02 254,207.09 258,207.13 262,207.14 266,207.12 270,207.07 274,207 278,206.89 282,206.76 286,206.59 290,206.39 294,206.17 298,205.91 302,205.61 306,205.29 310,204.92 314,204.53 318,204.09 322,203.62 326,203.12 330,202.57 334,201.98 338,201.36 342,200.69 346,199.99 350,199.25 354,198.47 358,197.65 362,196.8 366,195.92 370,195 374,194.07 378,193.11 382,192.13 386,191.13 390,190.13 394,189.13 398,188.12 402,187.12 406,186.13 410,185.16 414,184.21 418,183.28" class="s1 thick"/>
+<circle cx="98.15" cy="38.63" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="98.15" cy="181.83" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="191.38" cy="54.17" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="191.38" cy="202.79" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="284.62" cy="79.08" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="284.62" cy="209" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="324.77" cy="89.47" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="324.77" cy="208.07" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="364.92" cy="97.74" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="364.92" cy="206.51" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="377.85" cy="99.42" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="377.85" cy="206.98" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 466.91)">
+<line x1="6" y1="20.53" x2="39.38" y2="20.53" class="s2 thick"/>
+<text x="48.48" y="25.87" class="s">duty-cycle control (voltage mode)</text>
+<line x1="6" y1="46.4" x2="39.38" y2="46.4" class="s1 thick"/>
+<text x="48.48" y="51.74" class="s">current-mode control, model</text>
+<circle cx="13.51" cy="72.27" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="77.61" class="s">current-mode control, measured</text>
+</g>
+</svg>

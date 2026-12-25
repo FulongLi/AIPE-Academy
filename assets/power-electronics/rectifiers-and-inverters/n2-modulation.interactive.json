@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "n2-modulation",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "modulation",
+    "kind": "range",
+    "label": {
+      "en": "Modulation index",
+      "zh-CN": "调制比"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "n2-modulation.f01",
+      "number": 0.2,
+      "value": {
+        "en": "0.20",
+        "zh-CN": "0.20"
+      },
+      "alt": {
+        "en": "Modulation index 0.20: the weighted distortion of the line voltage is 0.386 per cent with two levels and 0.414 per cent with three, whose line voltage uses 3 levels.",
+        "zh-CN": "调制比 0.20：线电压的加权畸变率，两电平为 0.386 %，三电平为 0.414 %；三电平的线电压用到 3 个电平。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Distortion, two-level",
+            "zh-CN": "畸变率，两电平"
+          },
+          "value": {
+            "en": "0.386 %",
+            "zh-CN": "0.386 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Distortion, three-level",
+            "zh-CN": "畸变率，三电平"
+          },
+          "value": {
+            "en": "0.414 %",
+            "zh-CN": "0.414 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Line-voltage levels",
+            "zh-CN": "线电压电平数"
+          },
+          "value": {
+            "en": "3",
+            "zh-CN": "3"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "n2-modulation.f02",
+      "number": 0.4,
+      "value": {
+        "en": "0.40",
+        "zh-CN": "0.40"
+      },
+      "alt": {
+        "en": "Modulation index 0.40: the weighted distortion of the line voltage is 0.329 per cent with two levels and 0.270 per cent with three, whose line voltage uses 3 levels.",
+        "zh-CN": "调制比 0.40：线电压的加权畸变率，两电平为 0.329 %，三电平为 0.270 %；三电平的线电压用到 3 个电平。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Distortion, two-level",
+            "zh-CN": "畸变率，两电平"
+          },
+          "value": {
+            "en": "0.329 %",
+            "zh-CN": "0.329 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Distortion, three-level",
+            "zh-CN": "畸变率，三电平"
+          },
+          "value": {
+            "en": "0.270 %",
+            "zh-CN": "0.270 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Line-voltage levels",
+            "zh-CN": "线电压电平数"
+          },
+          "value": {
+            "en": "3",
+            "zh-CN": "3"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "n2-modulation.f03",
+      "number": 0.6,
+      "value": {
+        "en": "0.60",
+        "zh-CN": "0.60"
+      },
+      "alt": {
+        "en": "Modulation index 0.60: the weighted distortion of the line voltage is 0.281 per cent with two levels and 0.154 per cent with three, whose line voltage uses 5 levels.",
+        "zh-CN": "调制比 0.60：线电压的加权畸变率，两电平为 0.281 %，三电平为 0.154 %；三电平的线电压用到 5 个电平。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Distortion, two-level",
+            "zh-CN": "畸变率，两电平"
+          },
+          "value": {
+            "en": "0.281 %",
+            "zh-CN": "0.281 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Distortion, three-level",
+            "zh-CN": "畸变率，三电平"
+          },
+          "value": {
+            "en": "0.154 %",
+            "zh-CN": "0.154 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Line-voltage levels",
+            "zh-CN": "线电压电平数"
+          },
+          "value": {
+            "en": "5",
+            "zh-CN": "5"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "n2-modulation",
+      "number": 0.8369,
+      "value": {
+        "en": "0.84",
+        "zh-CN": "0.84"
+      },
+      "alt": {
+        "en": "Modulation index 0.84: the weighted distortion of the line voltage is 0.245 per cent with two levels and 0.109 per cent with three, whose line voltage uses 5 levels.",
+        "zh-CN": "调制比 0.84：线电压的加权畸变率，两电平为 0.245 %，三电平为 0.109 %；三电平的线电压用到 5 个电平。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Distortion, two-level",
+            "zh-CN": "畸变率，两电平"
+          },
+          "value": {
+            "en": "0.245 %",
+            "zh-CN": "0.245 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Distortion, three-level",
+            "zh-CN": "畸变率，三电平"
+          },
+          "value": {
+            "en": "0.109 %",
+            "zh-CN": "0.109 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Line-voltage levels",
+            "zh-CN": "线电压电平数"
+          },
+          "value": {
+            "en": "5",
+            "zh-CN": "5"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "n2-modulation.f05",
+      "number": 1.0,
+      "value": {
+        "en": "1.00",
+        "zh-CN": "1.00"
+      },
+      "alt": {
+        "en": "Modulation index 1.00: the weighted distortion of the line voltage is 0.239 per cent with two levels and 0.117 per cent with three, whose line voltage uses 5 levels.",
+        "zh-CN": "调制比 1.00：线电压的加权畸变率，两电平为 0.239 %，三电平为 0.117 %；三电平的线电压用到 5 个电平。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Distortion, two-level",
+            "zh-CN": "畸变率，两电平"
+          },
+          "value": {
+            "en": "0.239 %",
+            "zh-CN": "0.239 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Distortion, three-level",
+            "zh-CN": "畸变率，三电平"
+          },
+          "value": {
+            "en": "0.117 %",
+            "zh-CN": "0.117 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Line-voltage levels",
+            "zh-CN": "线电压电平数"
+          },
+          "value": {
+            "en": "5",
+            "zh-CN": "5"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 327.38" width="720" height="535.71" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One nanosecond between the voltage and the current channel shifts each switching energy by several per cent</title>
+<desc id="figure-desc">Three nearly straight lines against the delay of the current channel from −5 to 5 ns. The turn-off energy of 314 μJ changes by +5.0 % per nanosecond, the turn-on energy of 565 μJ by −3.6 %, and their sum by −0.6 %.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One nanosecond between the voltage and the current channel shifts each switching</text>
+<text x="6" y="23.83" class="t">energy by several per cent</text>
+<text x="6" y="34.47" class="s secf">Error of the switching energy found from voltage times current, in per cent, against the delay of the</text>
+<text x="6" y="45.1" class="s secf">current channel; calculated from the circuit model, not measured</text>
+<g transform="translate(0 49.01)">
+<rect x="264.4" y="9.53" width="15.2" height="190" class="accent" style="stroke:none"/>
+<line x1="44" y1="167.87" x2="424" y2="167.87" class="grid thin"/>
+<text x="40.33" y="170.43" class="s secf num" text-anchor="end">−20</text>
+<line x1="44" y1="136.2" x2="424" y2="136.2" class="grid thin"/>
+<text x="40.33" y="138.77" class="s secf num" text-anchor="end">−10</text>
+<line x1="44" y1="104.53" x2="424" y2="104.53" class="grid thin"/>
+<text x="40.33" y="107.1" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="72.87" x2="424" y2="72.87" class="grid thin"/>
+<text x="40.33" y="75.43" class="s secf num" text-anchor="end">10</text>
+<line x1="44" y1="41.2" x2="424" y2="41.2" class="grid thin"/>
+<text x="40.33" y="43.77" class="s secf num" text-anchor="end">20 %</text>
+<line x1="44" y1="104.53" x2="424" y2="104.53" class="zero thin"/>
+<polyline points="44,178.36 82,164.43 120,150.07 158,135.27 196,120.07 234,104.53 272,88.84 310,73.07 348,57.19 386,41.15 424,24.9" class="s1 thick"/>
+<circle cx="272" cy="88.84" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,48.63 82,59.67 120,70.76 158,81.92 196,93.17 234,104.53 272,116.01 310,127.61 348,139.29 386,151.02 424,162.76" class="s2 thick"/>
+<circle cx="272" cy="116.01" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,94.92 82,97.05 120,99.06 158,100.96 196,102.77 234,104.53 272,106.32 310,108.15 348,109.99 386,111.82 424,113.57" class="s3 thick"/>
+<circle cx="272" cy="106.32" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="zero thin"/>
+<text x="82" y="208.7" class="s secf num" text-anchor="middle">−4</text>
+<text x="158" y="208.7" class="s secf num" text-anchor="middle">−2</text>
+<text x="234" y="208.7" class="s secf num" text-anchor="middle">0</text>
+<text x="310" y="208.7" class="s secf num" text-anchor="middle">2</text>
+<text x="386" y="208.7" class="s secf num" text-anchor="middle">4 ns</text>
+</g>
+<g transform="translate(0 263.21)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">turn-off, 314 μJ: +5.0 % per ns</text>
+<line x1="164.42" y1="20.75" x2="177.86" y2="20.75" class="s2 thick"/>
+<text x="181.53" y="23.1" class="s">turn-on, 565 μJ: −3.6 % per ns</text>
+<line x1="6" y1="32.12" x2="19.44" y2="32.12" class="s3 thick"/>
+<text x="23.11" y="34.47" class="s">sum of both: −0.6 % per ns</text>
+<rect x="143.88" y="28.82" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="154.15" y="34.47" class="s">current channel 1 ns late</text>
+<text x="6" y="48.03" class="s secf">Energies at the device terminals at 800 V and the peak load current; a positive delay means the current</text>
+<text x="6" y="58.67" class="s secf">channel is late.</text>
+</g>
+</svg>

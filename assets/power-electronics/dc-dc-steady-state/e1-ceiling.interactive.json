@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "e1-ceiling",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "duty",
+    "kind": "range",
+    "label": {
+      "en": "Duty cycle of the lower switch",
+      "zh-CN": "下管的占空比"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "e1-ceiling.f01",
+      "number": 0.1,
+      "value": {
+        "en": "0.1",
+        "zh-CN": "0.1"
+      },
+      "alt": {
+        "en": "Duty cycle 0.1: without loss the ratio would be 1.11; with the series resistance it is 1.10, and the efficiency is 99.0 percent.",
+        "zh-CN": "占空比 0.1：无损耗时变比应为 1.11；有串联电阻时为 1.10，效率 99.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "1.11",
+            "zh-CN": "1.11"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "1.10",
+            "zh-CN": "1.10"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.0 %",
+            "zh-CN": "99.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling.f02",
+      "number": 0.2,
+      "value": {
+        "en": "0.2",
+        "zh-CN": "0.2"
+      },
+      "alt": {
+        "en": "Duty cycle 0.2: without loss the ratio would be 1.25; with the series resistance it is 1.23, and the efficiency is 98.8 percent.",
+        "zh-CN": "占空比 0.2：无损耗时变比应为 1.25；有串联电阻时为 1.23，效率 98.8 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "1.25",
+            "zh-CN": "1.25"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "1.23",
+            "zh-CN": "1.23"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.8 %",
+            "zh-CN": "98.8 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling.f03",
+      "number": 0.3,
+      "value": {
+        "en": "0.3",
+        "zh-CN": "0.3"
+      },
+      "alt": {
+        "en": "Duty cycle 0.3: without loss the ratio would be 1.43; with the series resistance it is 1.41, and the efficiency is 98.4 percent.",
+        "zh-CN": "占空比 0.3：无损耗时变比应为 1.43；有串联电阻时为 1.41，效率 98.4 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "1.43",
+            "zh-CN": "1.43"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "1.41",
+            "zh-CN": "1.41"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.4 %",
+            "zh-CN": "98.4 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling.f04",
+      "number": 0.4,
+      "value": {
+        "en": "0.4",
+        "zh-CN": "0.4"
+      },
+      "alt": {
+        "en": "Duty cycle 0.4: without loss the ratio would be 1.67; with the series resistance it is 1.63, and the efficiency is 97.9 percent.",
+        "zh-CN": "占空比 0.4：无损耗时变比应为 1.67；有串联电阻时为 1.63，效率 97.9 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "1.67",
+            "zh-CN": "1.67"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "1.63",
+            "zh-CN": "1.63"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "97.9 %",
+            "zh-CN": "97.9 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling",
+      "number": 0.5,
+      "value": {
+        "en": "0.5",
+        "zh-CN": "0.5"
+      },
+      "alt": {
+        "en": "Duty cycle 0.5: without loss the ratio would be 2.00; with the series resistance it is 1.94, and the efficiency is 97.0 percent.",
+        "zh-CN": "占空比 0.5：无损耗时变比应为 2.00；有串联电阻时为 1.94，效率 97.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "2.00",
+            "zh-CN": "2.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "1.94",
+            "zh-CN": "1.94"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "97.0 %",
+            "zh-CN": "97.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling.f06",
+      "number": 0.6,
+      "value": {
+        "en": "0.6",
+        "zh-CN": "0.6"
+      },
+      "alt": {
+        "en": "Duty cycle 0.6: without loss the ratio would be 2.50; with the series resistance it is 2.38, and the efficiency is 95.3 percent.",
+        "zh-CN": "占空比 0.6：无损耗时变比应为 2.50；有串联电阻时为 2.38，效率 95.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "2.50",
+            "zh-CN": "2.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "2.38",
+            "zh-CN": "2.38"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "95.3 %",
+            "zh-CN": "95.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling.f07",
+      "number": 0.7,
+      "value": {
+        "en": "0.7",
+        "zh-CN": "0.7"
+      },
+      "alt": {
+        "en": "Duty cycle 0.7: without loss the ratio would be 3.33; with the series resistance it is 3.07, and the efficiency is 92.0 percent.",
+        "zh-CN": "占空比 0.7：无损耗时变比应为 3.33；有串联电阻时为 3.07，效率 92.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "3.33",
+            "zh-CN": "3.33"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "3.07",
+            "zh-CN": "3.07"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "92.0 %",
+            "zh-CN": "92.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling.f08",
+      "number": 0.8,
+      "value": {
+        "en": "0.8",
+        "zh-CN": "0.8"
+      },
+      "alt": {
+        "en": "Duty cycle 0.8: without loss the ratio would be 5.00; with the series resistance it is 4.18, and the efficiency is 83.7 percent.",
+        "zh-CN": "占空比 0.8：无损耗时变比应为 5.00；有串联电阻时为 4.18，效率 83.7 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "5.00",
+            "zh-CN": "5.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "4.18",
+            "zh-CN": "4.18"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "83.7 %",
+            "zh-CN": "83.7 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling.f09",
+      "number": 0.9,
+      "value": {
+        "en": "0.9",
+        "zh-CN": "0.9"
+      },
+      "alt": {
+        "en": "Duty cycle 0.9: without loss the ratio would be 10.00; with the series resistance it is 5.61, and the efficiency is 56.1 percent.",
+        "zh-CN": "占空比 0.9：无损耗时变比应为 10.00；有串联电阻时为 5.61，效率 56.1 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "10.00",
+            "zh-CN": "10.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "5.61",
+            "zh-CN": "5.61"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "56.1 %",
+            "zh-CN": "56.1 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-ceiling.f10",
+      "number": 0.95,
+      "value": {
+        "en": "0.95",
+        "zh-CN": "0.95"
+      },
+      "alt": {
+        "en": "Duty cycle 0.95: without loss the ratio would be 20.00; with the series resistance it is 4.85, and the efficiency is 24.2 percent.",
+        "zh-CN": "占空比 0.95：无损耗时变比应为 20.00；有串联电阻时为 4.85，效率 24.2 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Ratio without loss",
+            "zh-CN": "无损耗时的变比"
+          },
+          "value": {
+            "en": "20.00",
+            "zh-CN": "20.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Ratio with loss",
+            "zh-CN": "有损耗时的变比"
+          },
+          "value": {
+            "en": "4.85",
+            "zh-CN": "4.85"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "24.2 %",
+            "zh-CN": "24.2 %"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 293.64" width="720" height="480.51" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A probe is a circuit of its own: a capacitance at the tip, a ground lead that closes a loop, an earth at the instrument</title>
+<desc id="figure-desc">A half-bridge leg of two MOSFETs between the rails of the DC link. A passive probe measures across the lower device: its tip at the switch node, its input capacitance, and its ground lead, drawn as an inductance, back to the source of the lower device. Tip, capacitance and ground lead form a highlighted loop. The capacitance feeds an instrument, whose reference conductor is tied to protective earth, so that the ground lead earths the negative rail of the DC link.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A probe is a circuit of its own: a capacitance at the tip, a ground lead that</text>
+<text x="6" y="23.83" class="t">closes a loop, an earth at the instrument</text>
+<text x="6" y="34.47" class="s secf">One leg of the inverter with a passive probe across the lower device; schematic of the model, not of a</text>
+<text x="6" y="45.1" class="s secf">product</text>
+<g transform="translate(0 35.11)">
+<rect x="282.57" y="50" width="117" height="65" rx="2.44" class="neutral f"/>
+<text x="341.07" y="85.07" class="s" text-anchor="middle">instrument</text>
+<polyline points="100.57,76 100.57,102" class="ink"/>
+<polyline points="51.43,24 100.57,24" class="ink"/>
+<polyline points="51.43,154 100.57,154" class="ink"/>
+<polyline points="100.57,89 230.57,89" class="s2 thick"/>
+<polyline points="230.57,141 230.57,154 191.57,154" class="s2 thick"/>
+<polyline points="139.57,154 100.57,154" class="s2 thick"/>
+<polyline points="230.57,89 282.57,89" class="ink"/>
+<polyline points="230.57,154 334.57,154 334.57,115" class="ink"/>
+<polyline points="334.57,154 412.57,154 412.57,193" class="ink"/>
+<path d="M 113.57 43.5 L 120.07 56.5" class="ink"/>
+<path d="M 107.07 56.5 L 113.57 43.5" class="ink"/>
+<path d="M 120.07 56.5 L 107.07 56.5" class="ink"/>
+<path d="M 107.07 43.5 L 120.07 43.5" class="ink"/>
+<path d="M 100.57 69.5 L 113.57 69.5" class="ink"/>
+<path d="M 113.57 30.5 L 100.57 30.5" class="ink"/>
+<path d="M 100.57 24 L 100.57 40.9" class="ink"/>
+<path d="M 100.57 76 L 100.57 50" class="ink"/>
+<path d="M 113.57 69.5 L 113.57 30.5" class="ink"/>
+<path d="M 87.57 56.5 L 87.57 63" class="ink"/>
+<path d="M 83.67 63 L 83.67 37" class="ink"/>
+<path d="M 68.07 63 L 83.67 63" class="ink"/>
+<path d="M 87.57 59.1 L 100.57 59.1" class="ink"/>
+<path d="M 87.57 40.9 L 100.57 40.9" class="ink"/>
+<path d="M 91.47 50 L 100.57 50" class="ink"/>
+<path d="M 91.47 50 L 97.13 52.46 L 97.13 47.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 87.57 46.75 L 87.57 53.25" class="ink"/>
+<path d="M 87.57 37 L 87.57 43.5" class="ink"/>
+<path d="M 102.55 69.5 C 102.55 70.58 101.67 71.46 100.57 71.46 C 99.48 71.46 98.6 70.58 98.6 69.5 C 98.6 68.42 99.48 67.54 100.57 67.54 C 101.67 67.54 102.55 68.42 102.55 69.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 102.55 30.5 C 102.55 31.58 101.67 32.46 100.57 32.46 C 99.48 32.46 98.6 31.58 98.6 30.5 C 98.6 29.42 99.48 28.54 100.57 28.54 C 101.67 28.54 102.55 29.42 102.55 30.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 113.57 121.5 L 120.07 134.5" class="ink"/>
+<path d="M 107.07 134.5 L 113.57 121.5" class="ink"/>
+<path d="M 120.07 134.5 L 107.07 134.5" class="ink"/>
+<path d="M 107.07 121.5 L 120.07 121.5" class="ink"/>
+<path d="M 100.57 147.5 L 113.57 147.5" class="ink"/>
+<path d="M 113.57 108.5 L 100.57 108.5" class="ink"/>
+<path d="M 100.57 102 L 100.57 118.9" class="ink"/>
+<path d="M 100.57 154 L 100.57 128" class="ink"/>
+<path d="M 113.57 147.5 L 113.57 108.5" class="ink"/>
+<path d="M 87.57 134.5 L 87.57 141" class="ink"/>
+<path d="M 83.67 141 L 83.67 115" class="ink"/>
+<path d="M 68.07 141 L 83.67 141" class="ink"/>
+<path d="M 87.57 137.1 L 100.57 137.1" class="ink"/>
+<path d="M 87.57 118.9 L 100.57 118.9" class="ink"/>
+<path d="M 91.47 128 L 100.57 128" class="ink"/>
+<path d="M 91.47 128 L 97.13 130.46 L 97.13 125.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 87.57 124.75 L 87.57 131.25" class="ink"/>
+<path d="M 87.57 115 L 87.57 121.5" class="ink"/>
+<path d="M 102.55 147.5 C 102.55 148.58 101.67 149.46 100.57 149.46 C 99.48 149.46 98.6 148.58 98.6 147.5 C 98.6 146.42 99.48 145.54 100.57 145.54 C 101.67 145.54 102.55 146.42 102.55 147.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 102.55 108.5 C 102.55 109.58 101.67 110.46 100.57 110.46 C 99.48 110.46 98.6 109.58 98.6 108.5 C 98.6 107.42 99.48 106.54 100.57 106.54 C 101.67 106.54 102.55 107.42 102.55 108.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 230.57 89 L 230.57 111.1" class="ink"/>
+<path d="M 230.57 118.9 L 230.57 141" class="ink"/>
+<path d="M 217.57 111.1 L 243.57 111.1" class="ink"/>
+<path d="M 217.57 118.9 L 243.57 118.9" class="ink"/>
+<path d="M 175.97 154 C 175.97 152.62 176.52 151.3 177.49 150.32 C 178.47 149.35 179.8 148.8 181.17 148.8 C 182.55 148.8 183.88 149.35 184.85 150.32 C 185.83 151.3 186.37 152.62 186.37 154" class="s2 thick"/>
+<path d="M 165.57 154 C 165.57 151.13 167.9 148.8 170.77 148.8 C 173.65 148.8 175.97 151.13 175.97 154" class="s2 thick"/>
+<path d="M 155.17 154 C 155.17 151.13 157.5 148.8 160.37 148.8 C 163.25 148.8 165.57 151.13 165.57 154" class="s2 thick"/>
+<path d="M 144.77 154 C 144.77 151.13 147.1 148.8 149.97 148.8 C 151.35 148.8 152.68 149.35 153.65 150.32 C 154.63 151.3 155.17 152.62 155.17 154" class="s2 thick"/>
+<path d="M 191.57 154 L 186.37 154" class="s2 thick"/>
+<path d="M 139.57 154 L 144.77 154" class="s2 thick"/>
+<path d="M 406.07 206 L 419.07 206" class="ink"/>
+<path d="M 408.67 208.6 L 416.47 208.6" class="ink"/>
+<path d="M 411.27 211.2 L 413.87 211.2" class="ink"/>
+<path d="M 412.57 193 L 412.57 206" class="ink"/>
+<path d="M 420.37 206 C 420.37 210.3 416.88 213.8 412.57 213.8 C 408.26 213.8 404.77 210.3 404.77 206 C 404.77 201.7 408.26 198.2 412.57 198.2 C 416.88 198.2 420.37 201.7 420.37 206 Z" class="ink"/>
+<circle cx="100.57" cy="154" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="100.57" cy="89" r="2.21" class="s2f" style="stroke:none"/>
+<circle cx="230.57" cy="89" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="230.57" cy="154" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="334.57" cy="154" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="48.57" cy="24" r="2.86" class="ink white"/>
+<circle cx="48.57" cy="154" r="2.86" class="ink white"/>
+<text x="127.87" y="52.98" class="" text-anchor="start"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="127.87" y="130.98" class="" text-anchor="start"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="36.87" y="26.98" class="" text-anchor="end">DC+</text>
+<text x="36.87" y="156.98" class="" text-anchor="end">DC−</text>
+<text x="209.77" y="117.98" class="" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="165.57" y="169.74" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="87.57" y="91.75" class="s" text-anchor="end">switch node</text>
+<text x="165.57" y="81.32" class="s" text-anchor="middle">tip</text>
+<text x="282.57" y="167.18" class="s" text-anchor="middle">reference</text>
+</g>
+<g transform="translate(0 252.58)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s2 thick"/>
+<text x="23.11" y="11.37" class="s">loop of tip, input capacitance and ground lead</text>
+<text x="6" y="24.93" class="s secf">The reference is tied to protective earth in the instrument, and through the ground lead so is DC−:</text>
+<text x="6" y="35.57" class="s secf">allowed only where DC− may be earthed.</text>
+</g>
+</svg>

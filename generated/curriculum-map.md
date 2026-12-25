@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
-| Power Electronics | 22 | 2 | 35 | 5 | 29 | 38 |
+| Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 71 | 8 | 34 | 42 |
+| **All** | 71 | 5 | 147 | 8 | 34 | 4 |
 
 ## 1. Foundations
 
@@ -164,7 +164,7 @@ Requires: `f.dynamics`, `f.ac`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Transfer functions and Bode plots (`/academy/foundations/transfer-functions-and-bode-plots/`, en) | lesson | draft | Write the transfer function of a simple circuit with the variable s, and find its poles and zeros | `phasors-impedance-and-ac-power`, `rlc-circuits-and-resonance` |
-| 传递函数与 Bode 图 (`/academy/foundations/transfer-functions-and-bode-plots-zh/`, zh-CN) | lesson | draft | 用变量 s 写出简单电路的传递函数，并找出它的极点和零点 | `phasors-impedance-and-ac-power-zh`, `rlc-circuits-and-resonance-zh` |
+| 传递函数与波特图 (`/academy/foundations/transfer-functions-and-bode-plots-zh/`, zh-CN) | lesson | draft | 用变量 s 写出简单电路的传递函数，并找出它的极点和零点 | `phasors-impedance-and-ac-power-zh`, `rlc-circuits-and-resonance-zh` |
 | Feedback, loop gain and stability margins (`/academy/foundations/feedback-loop-gain-and-stability-margins/`, en) | lesson | draft | Find the loop gain of a feedback loop and say what it does to the error | `transfer-functions-and-bode-plots` |
 | 反馈、环路增益与稳定裕度 (`/academy/foundations/feedback-loop-gain-and-stability-margins-zh/`, zh-CN) | lesson | draft | 求出反馈环路的环路增益，并说明它对误差的作用 | `transfer-functions-and-bode-plots-zh` |
 
@@ -176,24 +176,20 @@ Why this order: The switching cell with ideal switches comes first, then the dev
 
 Requires: `f.dynamics`, `f.ac`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | The switching cell: buck, boost and the half-bridge (`/academy/power-electronics/switching-cells-and-steady-state-balance/`, en) | lesson | draft | Find the conversion ratio of the cell from volt-second balance, in both directions of power flow | `capacitors-inductors-and-rc-rl-transients`, `periodic-waveforms-average-rms-and-harmonics` |
 | 开关单元：Buck、Boost 与半桥 (`/academy/power-electronics/switching-cells-and-steady-state-balance-zh/`, zh-CN) | lesson | draft | 用伏秒平衡求出开关单元在两个功率方向上的变比 | `capacitors-inductors-and-rc-rl-transients-zh`, `periodic-waveforms-average-rms-and-harmonics-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- The steady-state equivalent circuit: conversion ratio with losses: Replace a converter in steady state by a DC equivalent circuit with an ideal conversion ratio and its loss elements, and read conversion ratio and efficiency off it.
-
-</details>
+| The steady-state equivalent circuit: conversion ratio with losses (`/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/`, en) | lesson | draft | Replace a converter in steady state by a DC circuit: an ideal transformer with the conversion ratio, and a resistance in series | `switching-cells-and-steady-state-balance` |
+| 稳态等效电路：计入损耗的变比 (`/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/`, zh-CN) | lesson | draft | 把稳态下的变换器换成一个直流电路：理想变压器加一只串联电阻 | `switching-cells-and-steady-state-balance-zh` |
 
 ### 2.2 Power semiconductor devices (`pe.devices`)
 
 Requires: `f.electronics`, `pe.topologies`.
 
-**3 of 6 lessons written** · 0 website articles · 3 planned
+**6 of 6 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -204,27 +200,23 @@ Requires: `f.electronics`, `pe.topologies`.
 | 读懂功率器件的数据手册 (`/academy/power-electronics/reading-a-power-device-datasheet-zh/`, zh-CN) | lesson | draft | 找到 MOSFET 的通态、电容、电荷和热参数，以及它们各自的测试条件 | `the-ideal-switch-and-real-devices-zh` |
 | Conduction and switching behaviour of MOSFETs and IGBTs (`/academy/power-electronics/conduction-and-switching-behaviour/`, en) | lesson | draft | Explain the order of events in a hard-switched turn-on and turn-off from the gate charge and the load current | `reading-a-power-device-datasheet` |
 | MOSFET 与 IGBT 的导通和开关行为 (`/academy/power-electronics/conduction-and-switching-behaviour-zh/`, zh-CN) | lesson | draft | 根据栅极电荷和负载电流，解释硬开关开通和关断过程中各事件的先后顺序 | `reading-a-power-device-datasheet-zh` |
-
-<details><summary>Planned, not written: 3</summary>
-
-- Power diodes and reverse recovery: Estimate from the recovery charge the extra turn-on loss and current peak in the opposite switch, and compare a PiN diode, a Schottky diode and a body diode.
-- Inside a power MOSFET and an IGBT: Relate on-resistance, blocking voltage, capacitances and the body diode of a power MOSFET, and the tail current of an IGBT, to the structure of the device.
-- Safe operating area: Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it.
-
-</details>
+| Power diodes and reverse recovery (`/academy/power-electronics/power-diodes-and-reverse-recovery/`, en) | lesson | draft | Find the peak of the recovery current and the recovery time from the recovery charge and the rate at which the current is taken over | `conduction-and-switching-behaviour` |
+| 功率二极管与反向恢复 (`/academy/power-electronics/power-diodes-and-reverse-recovery-zh/`, zh-CN) | lesson | draft | 由反向恢复电荷和电流的换流速率求出反向恢复电流的峰值和恢复时间 | `conduction-and-switching-behaviour-zh` |
+| Inside a power MOSFET and an IGBT (`/academy/power-electronics/mosfet-and-igbt-structure/`, en) | lesson | draft | Find the thickness of the drift region and its resistance for a rated voltage, in silicon and in silicon carbide | `reading-a-power-device-datasheet`, `power-diodes-and-reverse-recovery` |
+| 功率 MOSFET 与 IGBT 的内部结构 (`/academy/power-electronics/mosfet-and-igbt-structure-zh/`, zh-CN) | lesson | draft | 针对给定的额定电压，求出硅和碳化硅漂移区的厚度及其电阻 | `reading-a-power-device-datasheet-zh`, `power-diodes-and-reverse-recovery-zh` |
+| Safe operating area (`/academy/power-electronics/safe-operating-area/`, en) | lesson | draft | Name the four limits of a safe-operating-area diagram and say where each comes from | `conduction-and-switching-behaviour`, `mosfet-and-igbt-structure` |
+| 安全工作区 (`/academy/power-electronics/safe-operating-area-zh/`, zh-CN) | lesson | draft | 说出安全工作区图的四条界限，以及每一条的来历 | `conduction-and-switching-behaviour-zh`, `mosfet-and-igbt-structure-zh` |
 
 ### 2.3 Passive and magnetic components (`pe.passives`)
 
 Requires: `f.dynamics`, `f.ac`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Capacitors in power converters: Select a capacitor from ripple current, ESR, voltage derating and lifetime, as an output filter and as a DC link.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Capacitors in power converters (`/academy/power-electronics/capacitors-in-power-converters/`, en) | lesson | draft | Read the impedance curve of a capacitor and say what the part is at the switching frequency | `components`, `switching-cells-and-steady-state-balance` |
+| 功率变换器中的电容 (`/academy/power-electronics/capacitors-in-power-converters-zh/`, zh-CN) | lesson | draft | 读懂电容的阻抗曲线，说出它在开关频率下相当于什么元件 | `components`, `switching-cells-and-steady-state-balance-zh` |
 
 ### 2.4 Buck converter (`pe.buck`)
 
@@ -244,20 +236,17 @@ Requires: `pe.topologies`.
 
 Requires: `pe.buck`.
 
-**0 of 2 lessons written** · 3 website articles · 2 planned
+**2 of 2 lessons written** · 3 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| The boost converter: a higher voltage from a lower one (`/academy/power-electronics/boost-converter-fundamentals/`, en) | lesson | draft | Derive the conversion ratio of the boost converter from volt-second balance, and its inductor current from charge balance | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance` |
+| Boost 变换器：从低电压得到高电压 (`/academy/power-electronics/boost-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 用伏秒平衡推导 Boost 变换器的电压变换比，用电荷平衡求出电感电流 | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance-zh` |
+| Buck-boost converter fundamentals (`/academy/power-electronics/buck-boost-converter-fundamentals/`, en) | lesson | draft | Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor | `boost-converter-fundamentals` |
+| Buck-Boost 变换器基础 (`/academy/power-electronics/buck-boost-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压 | `boost-converter-fundamentals-zh` |
 | [Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/boost-converter-from-zero-to-everything/) | article | external | Design a boost converter from requirement to component values and explain why its control is harder than the buck's. | `buck-converter-fundamentals` |
 | [Buck–Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/buck-boost-converter-from-zero-to-everything/) | article | external | Compare the inverting and four-switch buck-boost converters and quantify the device stress paid for stepping both ways. | `boost-converter-from-zero-to-everything` |
 | [Ćuk, SEPIC and Zeta: The Fourth-Order Family](https://aipel.co.uk/resources/blog/cuk-sepic-zeta-converters/) | article | external | Choose between Cuk, SEPIC and Zeta converters from their port-current waveforms and capacitive energy transfer. | `buck-boost-converter-from-zero-to-everything` |
-
-<details><summary>Planned, not written: 2</summary>
-
-- Boost converter fundamentals: Derive the conversion ratio, the ripples and the device stresses of the boost converter and say why its output current is pulsed.
-- Buck-boost converter fundamentals: Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost.
-
-</details>
 
 ### 2.6 Gate driving and protection (`pe.gate-driving`)
 
@@ -278,63 +267,59 @@ Requires: `pe.devices`.
 
 Requires: `pe.gate-driving`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 3</summary>
-
-- Switching loops and PCB layout: Identify the commutation loop of a converter and lay it out for minimum inductance.
-- Conducted EMI and filter design: Separate differential- and common-mode noise and size a filter for a required attenuation.
-- Grounding and shielding: Trace common-mode current paths and choose grounding and shielding that keep them out of the signal circuits.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Switching loops and PCB layout (`/academy/power-electronics/switching-loops-and-pcb-layout/`, en) | lesson | draft | Find the commutation loop of a switching cell and explain why its inductance matters | `conduction-and-switching-behaviour` |
+| 换流回路与 PCB 布局 (`/academy/power-electronics/switching-loops-and-pcb-layout-zh/`, zh-CN) | lesson | draft | 找出开关单元的换流回路，并说明为什么它的电感很关键 | `conduction-and-switching-behaviour-zh` |
+| Conducted EMI and filter design (`/academy/power-electronics/conducted-emi-and-filter-design/`, en) | lesson | draft | Separate conducted noise into differential mode and common mode and name their sources | `switching-loops-and-pcb-layout` |
+| 传导 EMI 与滤波器设计 (`/academy/power-electronics/conducted-emi-and-filter-design-zh/`, zh-CN) | lesson | draft | 把传导噪声分成差模和共模，并说出各自的来源 | `switching-loops-and-pcb-layout-zh` |
+| Grounding and shielding (`/academy/power-electronics/grounding-and-shielding/`, en) | lesson | draft | Trace the common-mode current of a jumping node: source, capacitance and return path | `conducted-emi-and-filter-design` |
+| 接地与屏蔽 (`/academy/power-electronics/grounding-and-shielding-zh/`, zh-CN) | lesson | draft | 追踪跳变节点的共模电流：源头、电容和返回路径 | `conducted-emi-and-filter-design-zh` |
 
 ### 2.8 Magnetics design (`pe.magnetics`)
 
 Requires: `f.magnetism`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Inductor design step by step: Turn inductance, peak current and ripple into core, air gap, turns and wire, and check saturation and temperature rise.
-- Core loss and winding loss: Estimate core loss with a Steinmetz model and winding loss with skin and proximity effect.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Inductor design step by step (`/academy/power-electronics/inductor-design-step-by-step/`, en) | lesson | draft | Choose the number of turns from the peak current and the flux density the core material allows | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance` |
+| 电感设计：一步一步来 (`/academy/power-electronics/inductor-design-step-by-step-zh/`, zh-CN) | lesson | draft | 由峰值电流和磁芯材料允许的磁通密度选定匝数 | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance-zh` |
+| Core loss and winding loss (`/academy/power-electronics/core-loss-and-winding-loss/`, en) | lesson | draft | Estimate core loss from a Steinmetz model, for a sinusoidal and for a triangular flux | `inductor-design-step-by-step` |
+| 磁芯损耗与绕组损耗 (`/academy/power-electronics/core-loss-and-winding-loss-zh/`, zh-CN) | lesson | draft | 用 Steinmetz 模型估算正弦磁通和三角形磁通下的磁芯损耗 | `inductor-design-step-by-step-zh` |
 
 ### 2.9 Simulation (`pe.simulation`)
 
 Requires: `pe.topologies`, `f.computation`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Switching simulation with ngspice: Run an open-loop converter netlist, check steady state and compare it with the analytical model.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Switching simulation with ngspice (`/academy/power-electronics/switching-simulation-with-ngspice/`, en) | lesson | draft | Write an open-loop buck converter as a netlist for ngspice | `buck-open-lab` |
+| 用 ngspice 做开关仿真 (`/academy/power-electronics/switching-simulation-with-ngspice-zh/`, zh-CN) | lesson | draft | 把开环 Buck 变换器写成 ngspice 的网表 | `buck-open-lab` |
 
 ### 2.10 AC/DC rectifiers (`pe.rectifiers`)
 
 Requires: `pe.topologies`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Diode rectifiers, single- and three-phase: Predict DC voltage, ripple and input-current harmonics of diode bridges with capacitive and inductive load.
-- Power factor correction with a boost rectifier: Explain how a boost stage shapes the input current and what limits its power factor.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Diode rectifiers, single- and three-phase (`/academy/power-electronics/diode-rectifiers-single-and-three-phase/`, en) | lesson | draft | Find the DC voltage and its ripple behind a single-phase bridge with a capacitor, and behind a three-phase bridge with an inductor | `periodic-waveforms-average-rms-and-harmonics`, `switching-cells-and-steady-state-balance` |
+| 二极管整流：单相与三相 (`/academy/power-electronics/diode-rectifiers-single-and-three-phase-zh/`, zh-CN) | lesson | draft | 求出带电容的单相整流桥和带电感的三相整流桥后面的直流电压及其纹波 | `periodic-waveforms-average-rms-and-harmonics-zh`, `switching-cells-and-steady-state-balance-zh` |
+| Power factor correction with a boost rectifier (`/academy/power-electronics/power-factor-correction-boost-rectifier/`, en) | lesson | draft | Explain how the duty cycle of a boost stage makes the line current follow the line voltage | `diode-rectifiers-single-and-three-phase`, `boost-converter-fundamentals` |
+| 用 Boost 整流器校正功率因数 (`/academy/power-electronics/power-factor-correction-boost-rectifier-zh/`, zh-CN) | lesson | draft | 解释 Boost 级的占空比怎样使电网电流跟随电网电压 | `diode-rectifiers-single-and-three-phase-zh`, `boost-converter-fundamentals-zh` |
 
 ### 2.11 DC/AC inverters (`pe.inverters`)
 
 Requires: `pe.topologies`, `f.ac`, `ps.three-phase`.
 
-**4 of 7 lessons written** · 0 website articles · 3 planned
+**7 of 7 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -346,14 +331,12 @@ Requires: `pe.topologies`, `f.ac`, `ps.three-phase`.
 | 向同一条直流母线多要一点：三次谐波注入与空间矢量调制 (`/academy/power-electronics/third-harmonic-injection-and-svm-zh/`, zh-CN) | lesson | draft | 解释为什么同时加到三相调制波上的信号不改变任何线电压 | `sine-triangle-pwm-zh` |
 | What the switches and the DC link carry (`/academy/power-electronics/inverter-device-and-dc-link-currents/`, en) | lesson | draft | Decide from leg state and current direction whether a switch or a diode conducts | `third-harmonic-injection-and-svm` |
 | 开关和直流母线承受什么 (`/academy/power-electronics/inverter-device-and-dc-link-currents-zh/`, zh-CN) | lesson | draft | 根据桥臂状态和电流方向，判断导通的是开关还是二极管 | `third-harmonic-injection-and-svm-zh` |
-
-<details><summary>Planned, not written: 3</summary>
-
-- Single-phase half- and full-bridge inverter: Explain bipolar and unipolar PWM of an H-bridge and compare their output spectra.
-- Output filters: L, LC and LCL: Size an inverter output filter from ripple and harmonic limits and damp its resonance.
-- Multilevel inverters: NPC, flying capacitor and cascaded H-bridge: Explain how more voltage levels lower device stress and harmonic content and what must be balanced.
-
-</details>
+| Single-phase half- and full-bridge inverter (`/academy/power-electronics/single-phase-inverter-and-pwm/`, en) | lesson | draft | Say what a half bridge and a full bridge can put out, and what their switches must block | `sine-triangle-pwm` |
+| 单相半桥与全桥逆变器 (`/academy/power-electronics/single-phase-inverter-and-pwm-zh/`, zh-CN) | lesson | draft | 说出半桥和全桥能输出什么，以及它们的开关要阻断多高的电压 | `sine-triangle-pwm-zh` |
+| Output filters: L, LC and LCL (`/academy/power-electronics/output-filters-l-lc-lcl/`, en) | lesson | draft | Say where the harmonics of an inverter voltage lie and what an inductor does to them | `sine-triangle-pwm`, `single-phase-inverter-and-pwm` |
+| 输出滤波器：L、LC 与 LCL (`/academy/power-electronics/output-filters-l-lc-lcl-zh/`, zh-CN) | lesson | draft | 说出逆变器电压的谐波在哪里，以及电感对它们起什么作用 | `sine-triangle-pwm-zh`, `single-phase-inverter-and-pwm-zh` |
+| Multilevel inverters: NPC, flying capacitor and cascaded H-bridge (`/academy/power-electronics/multilevel-inverters/`, en) | lesson | draft | Say what a third output level does to the voltage a switch blocks and to the harmonics of the output | `third-harmonic-injection-and-svm`, `output-filters-l-lc-lcl` |
+| 多电平逆变器：中点钳位、飞跨电容与级联 H 桥 (`/academy/power-electronics/multilevel-inverters-zh/`, zh-CN) | lesson | draft | 说出第三个输出电平对开关的阻断电压和输出谐波的影响 | `third-harmonic-injection-and-svm-zh`, `output-filters-l-lc-lcl-zh` |
 
 ### 2.12 Switching losses and efficiency (`pe.losses`)
 
@@ -372,7 +355,7 @@ Requires: `pe.devices`, `pe.topologies`, `pe.gate-driving`, `pe.inverters`.
 
 Requires: `pe.losses`.
 
-**3 of 4 lessons written** · 0 website articles · 1 planned
+**4 of 4 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -382,130 +365,115 @@ Requires: `pe.losses`.
 | 瞬态热设计 (`/academy/power-electronics/transient-thermal-design-zh/`, zh-CN) | lesson | draft | 读懂热阻抗曲线和 Foster 网络 | `thermal-networks-and-heatsink-selection-zh` |
 | Electro-thermal iteration (`/academy/power-electronics/electro-thermal-iteration/`, en) | lesson | draft | Find the operating point where loss and cooling agree, by iteration | `transient-thermal-design` |
 | 电热迭代 (`/academy/power-electronics/electro-thermal-iteration-zh/`, zh-CN) | lesson | draft | 用迭代求出损耗与散热相一致的工作点 | `transient-thermal-design-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Cooling surface-mount devices through the board: Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.
-
-</details>
+| Cooling surface-mount devices through the board (`/academy/power-electronics/pcb-cooling-of-surface-mount-devices/`, en) | lesson | draft | Estimate the junction-to-ambient resistance of a device cooled by the copper of its board | `thermal-networks-and-heatsink-selection` |
+| 通过电路板为贴片器件散热 (`/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/`, zh-CN) | lesson | draft | 估算靠电路板铜箔散热的器件的结到环境热阻 | `thermal-networks-and-heatsink-selection-zh` |
 
 ### 2.14 Converter modelling (`pe.modelling`)
 
 Requires: `pe.topologies`, `f.signals`.
 
-**0 of 2 lessons written** · 1 website articles · 2 planned
+**2 of 2 lessons written** · 1 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Dynamics, transfer functions and control (`/academy/power-electronics/dynamics-and-control/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `converters` |
+| Averaging and the small-signal model of the buck converter (`/academy/power-electronics/averaging-and-the-buck-small-signal-model/`, en) | lesson | draft | Replace the switches of a buck converter by their average over one period and linearise the result around an operating point | `buck-converter-fundamentals`, `transfer-functions-and-bode-plots` |
+| 平均法与 Buck 变换器的小信号模型 (`/academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/`, zh-CN) | lesson | draft | 把 Buck 变换器的开关换成它们在一个周期内的平均值，并在工作点附近把结果线性化 | `buck-converter-fundamentals`, `transfer-functions-and-bode-plots-zh` |
+| Design-oriented analysis of transfer functions (`/academy/power-electronics/design-oriented-analysis-of-transfer-functions/`, en) | lesson | draft | Write a converter transfer function in factored form: a gain, zeros and poles | `averaging-and-the-buck-small-signal-model` |
+| 面向设计的传递函数分析 (`/academy/power-electronics/design-oriented-analysis-of-transfer-functions-zh/`, zh-CN) | lesson | draft | 把变换器的传递函数写成因式形式：增益、零点和极点 | `averaging-and-the-buck-small-signal-model-zh` |
 | [Small-Signal Modelling from First Principles: A Boost Converter Walkthrough](https://aipel.co.uk/resources/blog/small-signal-modelling-boost-converter/) | article | external | Derive a boost converter's averaged equations, operating point, transfer functions and right-half-plane zero from first principles. | `boost-converter-from-zero-to-everything` |
-
-<details><summary>Planned, not written: 2</summary>
-
-- Averaging and the small-signal model of the buck converter: Derive the control-to-output transfer function of a buck converter and validate it against a switched simulation.
-- Design-oriented analysis of transfer functions: Write a converter transfer function in factored form, sketch its Bode plot by asymptotes and say which component sets each corner frequency and each damping.
-
-</details>
 
 ### 2.15 Feedback and digital control (`pe.control`)
 
 Requires: `pe.modelling`.
 
-**1 of 6 lessons written** · 2 website articles · 5 planned
+**6 of 6 lessons written** · 2 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| Voltage-mode control and compensator design (`/academy/power-electronics/voltage-mode-control-and-compensator-design/`, en) | lesson | draft | Read from the converter's phase at the wanted crossover frequency how much phase a compensator must add | `averaging-and-the-buck-small-signal-model`, `feedback-loop-gain-and-stability-margins` |
+| 电压模式控制与补偿器设计 (`/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/`, zh-CN) | lesson | draft | 根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位 | `averaging-and-the-buck-small-signal-model-zh`, `feedback-loop-gain-and-stability-margins-zh` |
+| Current-mode control (`/academy/power-electronics/current-mode-control/`, en) | lesson | draft | Explain peak current-mode control and say when an error of the inductor current grows | `voltage-mode-control-and-compensator-design` |
+| 电流模式控制 (`/academy/power-electronics/current-mode-control-zh/`, zh-CN) | lesson | draft | 说明峰值电流模式控制，并判断电感电流的误差何时会增大 | `voltage-mode-control-and-compensator-design-zh` |
+| Input filter design and its interaction with the control loop (`/academy/power-electronics/input-filter-design-and-loop-interaction/`, en) | lesson | draft | Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does | `voltage-mode-control-and-compensator-design`, `conducted-emi-and-filter-design` |
+| 输入滤波器设计及其与控制环的相互作用 (`/academy/power-electronics/input-filter-design-and-loop-interaction-zh/`, zh-CN) | lesson | draft | 说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率 | `voltage-mode-control-and-compensator-design-zh`, `conducted-emi-and-filter-design-zh` |
+| Cascaded loops, limits and anti-windup (`/academy/power-electronics/cascaded-loops-limits-and-anti-windup/`, en) | lesson | draft | Design a PI current loop and a PI voltage loop around it, and say what separating their crossovers buys and costs | `current-mode-control` |
+| 级联环路、限幅与抗积分饱和 (`/academy/power-electronics/cascaded-loops-limits-and-anti-windup-zh/`, zh-CN) | lesson | draft | 设计 PI 电流环和套在它外面的 PI 电压环，并说出两者穿越频率拉开距离的好处和代价 | `current-mode-control-zh` |
+| Digital control: sampling, delay and discrete compensators (`/academy/power-electronics/digital-control-sampling-and-delay/`, en) | lesson | draft | Count the delay from a sample to the switching edge it moves, and the phase it costs at the crossover frequency | `current-mode-control` |
+| 数字控制：采样、延迟与离散补偿器 (`/academy/power-electronics/digital-control-sampling-and-delay-zh/`, zh-CN) | lesson | draft | 数出从一次采样到它所移动的开关边沿之间的延迟，以及这个延迟在穿越频率处造成的相位损失 | `current-mode-control-zh` |
 | The dq frame and the current loop (`/academy/power-electronics/dq-frame-and-current-loop/`, en) | lesson | draft | Transform three-phase quantities to dq and back, and compute power from them | `inverter-device-and-dc-link-currents` |
 | dq 坐标系与电流环 (`/academy/power-electronics/dq-frame-and-current-loop-zh/`, zh-CN) | lesson | draft | 把三相量变换到 dq 坐标系再变回来，并用 dq 量计算功率 | `inverter-device-and-dc-link-currents-zh` |
 | [Three-Phase dq Modelling: Coordinates, Power and Synchronisation](https://aipel.co.uk/resources/blog/three-phase-dq-modelling/) | article | external | Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL. | `dq-frame-and-current-loop` |
 | [The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control](https://aipel.co.uk/resources/blog/sst-dc-ac-output-stage/) | article | external | Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops. | `three-phase-dq-modelling` |
 
-<details><summary>Planned, not written: 5</summary>
-
-- Voltage-mode control and compensator design: Design a type-2 or type-3 compensator for a wanted crossover frequency and phase margin.
-- Current-mode control: Explain peak and average current-mode control, slope compensation and the plant the voltage loop then sees.
-- Input filter design and its interaction with the control loop: Say why a regulated converter looks like a negative resistance at its input, and design and damp an input filter that leaves the loop gain unchanged.
-- Cascaded loops, limits and anti-windup: Design an outer voltage loop around an inner current loop and handle limits and integrator wind-up.
-- Digital control: sampling, delay and discrete compensators: Account for sampling and computation delay in the loop and implement a discrete PI or 2P2Z compensator.
-
-</details>
-
 ### 2.16 Practical design (`pe.practical`)
 
 Requires: `pe.devices`, `pe.topologies`.
 
-**0 of 6 lessons written** · 0 website articles · 6 planned
+**6 of 6 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
-
-<details><summary>Planned, not written: 6</summary>
-
-- From schematic to prototype: a bring-up plan: Plan the staged power-up of a converter prototype with defined observations and stop conditions.
-- Current and voltage sensing: Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.
-- Probing switching waveforms: Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.
-- Measuring efficiency and loss: Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.
-- Pre-charge and converter protection: Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.
-- Insulation, creepage and clearance: Say what sets creepage and clearance, and place given distances on a board.
-
-</details>
+| From schematic to prototype: a bring-up plan (`/academy/power-electronics/from-schematic-to-prototype/`, en) | lesson | draft | Order the first power-up of a converter into stages, each of which adds one thing | `practical-design` |
+| 从原理图到样机：首次上电计划 (`/academy/power-electronics/from-schematic-to-prototype-zh/`, zh-CN) | lesson | draft | 把变换器的首次上电排成若干阶段，每个阶段只新增一样东西 | `practical-design` |
+| Current and voltage sensing (`/academy/power-electronics/current-and-voltage-sensing/`, en) | lesson | draft | Choose among shunt, current transformer and Hall sensor, and size a divider | `from-schematic-to-prototype` |
+| 电流与电压检测 (`/academy/power-electronics/current-and-voltage-sensing-zh/`, zh-CN) | lesson | draft | 在分流器、电流互感器和霍尔传感器之间做选择，并确定分压器的参数 | `from-schematic-to-prototype-zh` |
+| Probing switching waveforms (`/academy/power-electronics/probing-switching-waveforms/`, en) | lesson | draft | Choose the bandwidth of the measuring chain for an edge and its ringing | `dead-time-miller-turn-on-and-protection` |
+| 开关波形的探测 (`/academy/power-electronics/probing-switching-waveforms-zh/`, zh-CN) | lesson | draft | 针对开关沿及其振荡，选择测量链的带宽 | `dead-time-miller-turn-on-and-protection-zh` |
+| Measuring efficiency and loss (`/academy/power-electronics/measuring-efficiency-and-loss/`, en) | lesson | draft | Say why an efficiency near 99 % cannot be found from input and output power alone | `loss-breakdown-and-efficiency-curves` |
+| 效率与损耗的测量 (`/academy/power-electronics/measuring-efficiency-and-loss-zh/`, zh-CN) | lesson | draft | 说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得 | `loss-breakdown-and-efficiency-curves-zh` |
+| Pre-charge and converter protection (`/academy/power-electronics/precharge-and-converter-protection/`, en) | lesson | draft | Size a pre-charge resistor from peak current, charging time and absorbed energy | `dead-time-miller-turn-on-and-protection` |
+| 预充电与变换器保护 (`/academy/power-electronics/precharge-and-converter-protection-zh/`, zh-CN) | lesson | draft | 根据峰值电流、充电时间和吸收的能量选定预充电电阻 | `dead-time-miller-turn-on-and-protection-zh` |
+| Insulation, creepage and clearance (`/academy/power-electronics/insulation-creepage-and-clearance/`, en) | lesson | draft | Say what clearance and creepage guard against, and which inputs push each of them up | `high-side-driving-and-isolation` |
+| 绝缘、爬电距离与电气间隙 (`/academy/power-electronics/insulation-creepage-and-clearance-zh/`, zh-CN) | lesson | draft | 说出电气间隙和爬电距离各自防范什么，以及哪些因素会使它们增大 | `high-side-driving-and-isolation-zh` |
 
 ### 2.17 Isolated converters (`pe.isolated`)
 
 Requires: `pe.topologies`, `pe.magnetics`.
 
-**0 of 3 lessons written** · 6 website articles · 3 planned
+**3 of 3 lessons written** · 6 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| The transformer in a converter: model and design (`/academy/power-electronics/transformer-design-for-converters/`, en) | lesson | draft | Model a transformer by a turns ratio, a magnetising inductance and a leakage inductance | `core-loss-and-winding-loss` |
+| 变换器中的变压器：模型与设计 (`/academy/power-electronics/transformer-design-for-converters-zh/`, zh-CN) | lesson | draft | 用匝比、励磁电感和漏感三个元件为变压器建模 | `core-loss-and-winding-loss-zh` |
+| Flyback converter fundamentals (`/academy/power-electronics/flyback-converter-fundamentals/`, en) | lesson | draft | Explain how the two windings of a flyback converter take turns in carrying the current of one core | `transformer-design-for-converters` |
+| 反激变换器基础 (`/academy/power-electronics/flyback-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 解释反激变换器的两个绕组怎样轮流承载同一个磁芯的电流 | `transformer-design-for-converters-zh` |
 | [Flyback Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/flyback-converter-from-zero-to-everything/) | article | external | Size a flyback's coupled inductor and clamp and choose between CCM and DCM operation. | `buck-boost-converter-from-zero-to-everything` |
 | [Forward Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/forward-converter-from-zero-to-everything/) | article | external | Explain transformer reset in a forward converter and where its duty-cycle limit comes from. | `flyback-converter-from-zero-to-everything` |
 | [Push–Pull, Half-Bridge and Full-Bridge Converters](https://aipel.co.uk/resources/blog/push-pull-half-bridge-full-bridge/) | article | external | Compare push-pull, half-bridge and full-bridge converters by switch stress and core use, and explain flux walking. | `forward-converter-from-zero-to-everything` |
+| Dual active bridge fundamentals (`/academy/power-electronics/dual-active-bridge-fundamentals/`, en) | lesson | draft | Explain how the phase shift between two bridges sets the power that the series inductance carries | `flyback-converter-fundamentals` |
+| 双有源桥基础 (`/academy/power-electronics/dual-active-bridge-fundamentals-zh/`, zh-CN) | lesson | draft | 解释两个全桥之间的移相角怎样决定串联电感传输的功率 | `flyback-converter-fundamentals-zh` |
 | [The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control](https://aipel.co.uk/resources/blog/dab-converter-from-principles-to-control/) | article | external | Derive the phase-shift power transfer of a dual active bridge and its soft-switching range, and design a voltage loop. | `push-pull-half-bridge-full-bridge` |
 | [DAB Power Transfer and Small-Signal Modelling: A Step-by-Step Derivation](https://aipel.co.uk/resources/blog/dab-power-transfer-and-small-signal-model/) | article | external | Derive DAB current waveforms, RMS current and the low-frequency control plant step by step. | `dab-converter-from-principles-to-control`, `small-signal-modelling-boost-converter` |
 | [The SST High-Frequency Transformer: From Volt-Seconds to a Testable Design](https://aipel.co.uk/resources/blog/sst-high-frequency-transformer-design/) | article | external | Turn DAB waveforms into transformer turns, magnetising and leakage inductance, loss and insulation requirements. | `dab-converter-from-principles-to-control` |
-
-<details><summary>Planned, not written: 3</summary>
-
-- The transformer in a converter: model and design: Model a transformer by its turns ratio, magnetising and leakage inductance, and design a high-frequency transformer from volt-seconds, window area and leakage requirements.
-- Flyback converter fundamentals: Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage.
-- Dual active bridge fundamentals: Compute the power a dual active bridge transfers from the phase shift between its bridges and its series inductance, and say where soft switching is lost.
-
-</details>
 
 ### 2.18 Resonant and soft-switched converters (`pe.resonant`)
 
 Requires: `pe.isolated`, `f.signals`.
 
-**0 of 2 lessons written** · 1 website articles · 2 planned
+**2 of 2 lessons written** · 1 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| Soft switching: ZVS and ZCS (`/academy/power-electronics/soft-switching-zvs-and-zcs/`, en) | lesson | draft | Say what zero-voltage switching and zero-current switching are, and which loss each removes | `conduction-and-switching-loss-estimation` |
+| 软开关：零电压开关与零电流开关 (`/academy/power-electronics/soft-switching-zvs-and-zcs-zh/`, zh-CN) | lesson | draft | 说出什么是零电压开关和零电流开关，以及它们各自消除哪一种损耗 | `conduction-and-switching-loss-estimation-zh` |
+| LLC gain curve fundamentals (`/academy/power-electronics/llc-gain-curve-fundamentals/`, en) | lesson | draft | Name the three elements of the LLC tank and its two resonant frequencies | `soft-switching-zvs-and-zcs` |
+| LLC 增益曲线基础 (`/academy/power-electronics/llc-gain-curve-fundamentals-zh/`, zh-CN) | lesson | draft | 说出 LLC 谐振腔的三个元件和它的两个谐振频率 | `soft-switching-zvs-and-zcs-zh` |
 | [LLC Resonant Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/llc-resonant-converter/) | article | external | Read an LLC gain curve, keep the tank in its inductive region and design it for zero-voltage switching. | `push-pull-half-bridge-full-bridge` |
-
-<details><summary>Planned, not written: 2</summary>
-
-- Soft switching: ZVS and ZCS: State the energy condition for zero-voltage switching and check it for a half-bridge leg.
-- LLC gain curve fundamentals: Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance.
-
-</details>
 
 ### 2.19 Systems and applications (`pe.applications`)
 
 Requires: `pe.control`, `pe.practical`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Systems and applications (`/academy/power-electronics/systems-applications/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `practical-design` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- From specification to design review: Turn an application requirement into a converter specification and review a design against it.
-
-</details>
+| From specification to design review (`/academy/power-electronics/converter-specification-to-design-review/`, en) | lesson | draft | Turn an application requirement into specification rows: a quantity, a limit, a condition and a way to verify it | `systems-applications` |
+| 从规格到设计评审 (`/academy/power-electronics/converter-specification-to-design-review-zh/`, zh-CN) | lesson | draft | 把一条应用需求写成规格行：物理量、限值、条件和验证方法 | `systems-applications` |
 
 ### 2.20 Wireless power transfer (`pe.wireless-power`)
 

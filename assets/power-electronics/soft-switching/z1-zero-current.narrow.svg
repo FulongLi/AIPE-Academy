@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 398.52" width="290" height="262.66" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Zero-current switching pays where the loss sits in the turn-off or in the diode</title>
+<desc id="figure-desc">Three bars. The turn-off of the representative IGBT, with its tail, loses 1.21 mJ. The recovery of a PiN diode costs 1.82 mJ. The turn-off of the MOSFET loses 0.27 mJ.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Zero-current switching pays where the</text>
+<text x="6" y="51.28" class="t">loss sits in the turn-off or in the</text>
+<text x="6" y="76.92" class="t">diode</text>
+<text x="6" y="101.12" class="s secf">Energy per event at the load current that</text>
+<text x="6" y="125.32" class="s secf">switching at zero current avoids, in mJ;</text>
+<text x="6" y="149.52" class="s secf">representative devices</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="113.05" x2="420" y2="113.05" class="grid thin"/>
+<text x="48.9" y="118.89" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="82.1" x2="420" y2="82.1" class="grid thin"/>
+<text x="48.9" y="87.94" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="51.14" x2="420" y2="51.14" class="grid thin"/>
+<text x="48.9" y="56.98" class="s secf num" text-anchor="end">1.5</text>
+<line x1="58" y1="20.19" x2="420" y2="20.19" class="grid thin"/>
+<text x="48.9" y="26.03" class="s secf num" text-anchor="end">2 mJ</text>
+<line x1="58" y1="144" x2="420" y2="144" class="zero thin"/>
+<line x1="58" y1="144" x2="420" y2="144" class="zero thin"/>
+<rect x="93.33" y="69.12" width="50" height="74.88" class="s2f" style="stroke:none"/>
+<text x="118.33" y="64.12" class="s num" text-anchor="middle">1.21 mJ</text>
+<rect x="214" y="31.08" width="50" height="112.92" class="s4f" style="stroke:none"/>
+<text x="239" y="26.08" class="s num" text-anchor="middle">1.82 mJ</text>
+<rect x="334.67" y="127.43" width="50" height="16.57" class="s1f" style="stroke:none"/>
+<text x="359.67" y="122.43" class="s num" text-anchor="middle">0.27 mJ</text>
+</g>
+<g transform="translate(0 317.65)">
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="39.22" class="s">IGBT turn-off with its tail</text>
+<rect x="6" y="52.24" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="30.12" y="65.09" class="s">recovery of a PiN diode</text>
+<rect x="259.09" y="52.24" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="283.21" y="65.09" class="s">MOSFET turn-off</text>
+</g>
+</svg>

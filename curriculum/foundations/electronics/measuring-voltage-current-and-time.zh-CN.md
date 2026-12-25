@@ -70,7 +70,7 @@
 
 *图 6　10 % 到 90 % 上升时间为 10 ns 的边沿（假设值；斜线全程 12.5 ns），以及 200 MHz 和 20 MHz 的一阶仪器（假设值，不对应任何产品）显示的波形。*
 
-每台仪器都是一个低通滤波器。最简单的仪器对阶跃的响应，与[电容、电感与 RC/RL 暂态](../circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md)一课的 RC 电路相同，时间常数为 $$\tau$$。它的带宽 $$B = 1/(2\pi\tau)$$ 是这样一个频率：在这个频率上，它显示的正弦波幅值是实际幅值的 0.707 倍；后面的[传递函数与 Bode 图](../signals/transfer-functions-and-bode-plots.zh-CN.md)一课会说明原因。
+每台仪器都是一个低通滤波器。最简单的仪器对阶跃的响应，与[电容、电感与 RC/RL 暂态](../circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md)一课的 RC 电路相同，时间常数为 $$\tau$$。它的带宽 $$B = 1/(2\pi\tau)$$ 是这样一个频率：在这个频率上，它显示的正弦波幅值是实际幅值的 0.707 倍；后面的[传递函数与波特图](../signals/transfer-functions-and-bode-plots.zh-CN.md)一课会说明原因。
 
 它从阶跃的 10 % 上升到 90 % 需要的时间是 $$\tau \ln 9$$，这是仪器自身的上升时间：
 
@@ -132,7 +132,7 @@ python labs/foundations/measurement_basics.py --duty 0.25
 
 [MOSFET 与 IGBT 的导通和开关行为](../../power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md)一课讨论的边沿只持续几十纳秒。那一课的波形来自电路模型；至于开关能量怎样测量，它指向双脉冲测试。
 
-怎样用探头去测它们，包括地线、差分探头和共模电压，留给电力电子课程中计划的一课“开关波形的探测”。本课不需要任何 AIPE 工具。
+怎样用探头去测它们，包括地线、差分探头和共模电压，留给电力电子课程中的[开关波形的探测](../../power-electronics/practical-design/probing-switching-waveforms.zh-CN.md)一课。本课不需要任何 AIPE 工具。
 
 ## 参考资料
 

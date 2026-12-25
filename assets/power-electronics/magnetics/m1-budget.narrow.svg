@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 481.94" width="290" height="317.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In this inductor nearly all the loss is the average current in the winding resistance</title>
+<desc id="figure-desc">Three bars. The copper loss of the average current is 431 mW and towers over the other two: the copper loss of the ripple, 6.5 mW, and the core loss, 6.7 mW.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">In this inductor nearly all the loss</text>
+<text x="6" y="51.28" class="t">is the average current in the winding</text>
+<text x="6" y="76.92" class="t">resistance</text>
+<text x="6" y="101.12" class="s secf">Loss of the inductor of the switching cell by</text>
+<text x="6" y="125.32" class="s secf">cause, in mW; together 0.44 W and a rise of</text>
+<text x="6" y="149.52" class="s secf">13 K</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="130.67" x2="420" y2="130.67" class="grid thin"/>
+<text x="48.9" y="136.51" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="97.33" x2="420" y2="97.33" class="grid thin"/>
+<text x="48.9" y="103.17" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="64" x2="420" y2="64" class="grid thin"/>
+<text x="48.9" y="69.84" class="s secf num" text-anchor="end">300</text>
+<line x1="58" y1="30.67" x2="420" y2="30.67" class="grid thin"/>
+<text x="48.9" y="36.51" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<rect x="90.33" y="20.4" width="56" height="143.6" class="s2f" style="stroke:none"/>
+<text x="118.33" y="15.4" class="s num" text-anchor="middle">431 mW</text>
+<text x="118.33" y="184.86" class="s secf" text-anchor="middle">copper, average</text>
+<rect x="211" y="161.83" width="56" height="2.17" class="s4f" style="stroke:none"/>
+<text x="239" y="156.83" class="s num" text-anchor="middle">6.5 mW</text>
+<text x="239" y="184.86" class="s secf" text-anchor="middle">copper, ripple</text>
+<rect x="331.67" y="161.78" width="56" height="2.22" class="s1f" style="stroke:none"/>
+<text x="359.67" y="156.78" class="s num" text-anchor="middle">6.7 mW</text>
+<text x="359.67" y="184.86" class="s secf" text-anchor="middle">core</text>
+</g>
+<g transform="translate(0 364.35)">
+<text x="6" y="55.91" class="s secf">In a transformer, or in an inductor with a</text>
+<text x="6" y="80.11" class="s secf">large ripple, the other two are no longer</text>
+<text x="6" y="104.31" class="s secf">hidden.</text>
+</g>
+</svg>

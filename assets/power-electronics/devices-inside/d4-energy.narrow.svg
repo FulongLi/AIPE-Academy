@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 434.37" width="290" height="286.29" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The recovery charge is paid for at the full DC-link voltage, mostly in the switch</title>
+<desc id="figure-desc">Three stacked bars. Each starts with the same 0.61 mJ that the turn-on costs without recovery. On top of it: 0.06 mJ for the charge of the Schottky diode's capacitance, 0.32 mJ for the body diode and 1.82 mJ for the PiN diode; a thin top slice of the added part is the share lost in the diode itself.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The recovery charge is paid for at the</text>
+<text x="6" y="51.28" class="t">full DC-link voltage, mostly in the</text>
+<text x="6" y="76.92" class="t">switch</text>
+<text x="6" y="101.12" class="s secf">Energy of one turn-on at 800 V and 22.7 A</text>
+<text x="6" y="125.32" class="s secf">against three assumed diodes</text>
+<g transform="translate(0 140.34)">
+<line x1="58" y1="109.45" x2="420" y2="109.45" class="grid thin"/>
+<text x="48.9" y="115.3" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="54.91" x2="420" y2="54.91" class="grid thin"/>
+<text x="48.9" y="60.75" class="s secf num" text-anchor="end">2 mJ</text>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<rect x="90.33" y="130.67" width="56" height="33.33" class="s1f" style="stroke:none"/>
+<rect x="90.33" y="127.18" width="56" height="3.49" rx="0" class="s2f" style="stroke:none"/>
+<rect x="90.33" y="127.18" width="56" height="1" rx="0" class="s4f" style="stroke:none"/>
+<text x="118.33" y="122.18" class="s num" text-anchor="middle">0.68 mJ</text>
+<text x="118.33" y="184.86" class="s secf" text-anchor="middle">Schottky</text>
+<rect x="211" y="130.67" width="56" height="33.33" class="s1f" style="stroke:none"/>
+<rect x="211" y="114.09" width="56" height="16.58" rx="0" class="s2f" style="stroke:none"/>
+<rect x="211" y="113.36" width="56" height="1" rx="0" class="s4f" style="stroke:none"/>
+<text x="239" y="108.36" class="s num" text-anchor="middle">0.93 mJ</text>
+<text x="239" y="184.86" class="s secf" text-anchor="middle">body diode</text>
+<rect x="331.67" y="130.67" width="56" height="33.33" class="s1f" style="stroke:none"/>
+<rect x="331.67" y="38.45" width="56" height="92.22" rx="0" class="s2f" style="stroke:none"/>
+<rect x="331.67" y="31.17" width="56" height="7.27" rx="0" class="s4f" style="stroke:none"/>
+<text x="359.67" y="26.17" class="s num" text-anchor="middle">2.44 mJ</text>
+<text x="359.67" y="184.86" class="s secf" text-anchor="middle">PiN</text>
+</g>
+<g transform="translate(0 340.15)">
+<rect x="6" y="39.72" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="52.57" class="s">turn-on without recovery</text>
+<rect x="6" y="65.59" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="78.44" class="s">added in the switch</text>
+<rect x="221.7" y="65.59" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="245.83" y="78.44" class="s">lost in the diode</text>
+</g>
+</svg>

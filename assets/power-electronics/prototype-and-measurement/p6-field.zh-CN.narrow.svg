@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 387.39" width="290" height="255.33" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在给定的电气间隙下，场强远低于空气能承受的值</title>
+<desc id="figure-desc">三根横条。最长的一根是平板导体之间空气击穿的场强。假设的瞬态过电压加在隔离带给定间隙上的场强只是它的一小部分，关断尖峰加在直流母线给定间隙上的场强更小。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">在给定的电气间隙下，场强远低于空气能承受的</text>
+<text x="6" y="51.28" class="t">值</text>
+<text x="6" y="75.48" class="s secf">计算结果：给定电气间隙下平板导体之间的均匀场强，单</text>
+<text x="6" y="99.68" class="s secf">位 kV/mm，与海平面空气的粗略击穿值比较</text>
+<g transform="translate(0 114.7)">
+<text x="6" y="20.03" class="s" text-anchor="start">空气击穿</text>
+<rect x="6" y="27.54" width="300" height="11" rx="1.5" class="secf" style="stroke:none"/>
+<text x="315.1" y="38.88" class="s num" text-anchor="start">约 3 kV/mm</text>
+<text x="6" y="74.42" class="s" text-anchor="start">隔离带：2.7 kV 加在 6.7 mm 上</text>
+<rect x="6" y="81.93" width="40.3" height="11" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="55.4" y="93.27" class="s num" text-anchor="start">0.40 kV/mm</text>
+<text x="6" y="128.81" class="s" text-anchor="start">直流母线：842 V 加在 3.8 mm 上</text>
+<rect x="6" y="136.32" width="22.15" height="11" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="37.25" y="147.67" class="s num" text-anchor="start">0.22 kV/mm</text>
+</g>
+<g transform="translate(0 277.31)">
+<text x="6" y="24.2" class="s secf">尖锐的边缘会使电场集中，高海拔的稀薄空气更早击穿，</text>
+<text x="6" y="48.4" class="s secf">所以实际距离不能由这个数值算出。图中的电气间隙和瞬</text>
+<text x="6" y="72.6" class="s secf">态过电压为假设值，不取自任何标准。计算结果，不是测</text>
+<text x="6" y="96.8" class="s secf">量值。</text>
+</g>
+</svg>

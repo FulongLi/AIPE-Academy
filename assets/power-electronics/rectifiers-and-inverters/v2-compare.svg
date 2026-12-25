@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 224.14" width="720" height="366.78" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">What a switch must block and how far the output jumps</title>
+<desc id="figure-desc">Three pairs of bars. Half bridge: the switch blocks 800 V and the output steps by 800 V. Full bridge with bipolar PWM: 400 V and 800 V. Full bridge with unipolar PWM: 400 V and 400 V.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">What a switch must block and how far the output jumps</text>
+<text x="6" y="22.55" class="s secf">Blocking voltage of a switch and step of the output voltage for the same output of 231 V; half bridge,</text>
+<text x="6" y="33.18" class="s secf">and full bridge with bipolar and unipolar PWM</text>
+<g transform="translate(0 32.63)">
+<line x1="40" y1="115.74" x2="420" y2="115.74" class="grid thin"/>
+<text x="36.33" y="118.31" class="s secf num" text-anchor="end">200</text>
+<line x1="40" y1="87.48" x2="420" y2="87.48" class="grid thin"/>
+<text x="36.33" y="90.04" class="s secf num" text-anchor="end">400</text>
+<line x1="40" y1="59.22" x2="420" y2="59.22" class="grid thin"/>
+<text x="36.33" y="61.78" class="s secf num" text-anchor="end">600</text>
+<line x1="40" y1="30.96" x2="420" y2="30.96" class="grid thin"/>
+<text x="36.33" y="33.52" class="s secf num" text-anchor="end">800 V</text>
+<line x1="40" y1="144" x2="420" y2="144" class="zero thin"/>
+<line x1="40" y1="144" x2="420" y2="144" class="zero thin"/>
+<rect x="64.8" y="30.96" width="34" height="113.04" class="s1f" style="stroke:none"/>
+<text x="81.8" y="25.96" class="s num" text-anchor="middle">800</text>
+<rect x="107.87" y="30.96" width="34" height="113.04" class="s2f" style="stroke:none"/>
+<text x="124.87" y="25.96" class="s num" text-anchor="middle">800</text>
+<text x="103.33" y="153.17" class="s secf" text-anchor="middle">half bridge</text>
+<rect x="191.47" y="87.48" width="34" height="56.52" class="s1f" style="stroke:none"/>
+<text x="208.47" y="82.48" class="s num" text-anchor="middle">400</text>
+<rect x="234.53" y="30.96" width="34" height="113.04" class="s2f" style="stroke:none"/>
+<text x="251.53" y="25.96" class="s num" text-anchor="middle">800</text>
+<text x="230" y="153.17" class="s secf" text-anchor="middle">bipolar</text>
+<rect x="318.13" y="87.48" width="34" height="56.52" class="s1f" style="stroke:none"/>
+<text x="335.13" y="82.48" class="s num" text-anchor="middle">400</text>
+<rect x="361.2" y="87.48" width="34" height="56.52" class="s2f" style="stroke:none"/>
+<text x="378.2" y="82.48" class="s num" text-anchor="middle">400</text>
+<text x="356.67" y="153.17" class="s secf" text-anchor="middle">unipolar</text>
+</g>
+<g transform="translate(0 192.24)">
+<rect x="6" y="19.65" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="25.3" class="s">voltage a switch blocks</text>
+<rect x="124.72" y="19.65" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="134.99" y="25.3" class="s">step of the output voltage</text>
+</g>
+</svg>

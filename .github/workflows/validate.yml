@@ -55,6 +55,52 @@ jobs:
       - run: python labs/foundations/periodic_waveforms.py
       - run: python labs/foundations/phasors_ac_power.py
       - run: python labs/power-electronics/switching_cell.py
+      # The layout, EMI, sensing and probing labs: standard library only, on the labs of the running designs.
+      - run: python labs/power-electronics/layout_commutation_loop.py
+      - run: python labs/power-electronics/emi_conducted.py
+      - run: python labs/power-electronics/emi_grounding.py
+      - run: python labs/power-electronics/practice_sensing.py
+      - run: python labs/power-electronics/practice_probing.py
+      # The practice labs and the design review: standard library only, on the labs of the 10 kW inverter.
+      - run: python labs/power-electronics/practice_bring_up.py
+      - run: python labs/power-electronics/practice_efficiency.py
+      - run: python labs/power-electronics/practice_protection.py
+      - run: python labs/power-electronics/practice_insulation.py
+      - run: python labs/power-electronics/design_review.py
+      # The modelling and control labs: standard library only, on the shared model of the 24 V to 12 V converter.
+      - run: python labs/power-electronics/control_averaging.py
+      - run: python labs/power-electronics/control_corners.py
+      - run: python labs/power-electronics/control_voltage_mode.py
+      - run: python labs/power-electronics/control_current_mode.py
+      - run: python labs/power-electronics/control_input_filter.py
+      - run: python labs/power-electronics/control_cascaded.py
+      - run: python labs/power-electronics/control_digital.py
+      - run: python labs/power-electronics/simulation_netlist.py
+      - run: python labs/power-electronics/thermal_board.py
+      # Boost converter, equivalent circuit and capacitors: standard library only.
+      - run: python labs/power-electronics/converter_equivalent_circuit.py
+      - run: python labs/power-electronics/capacitor_selection.py
+      - run: python labs/power-electronics/boost_converter.py
+      # Diodes, device structure and safe operating area: standard library only, on the representative devices of device_core.py.
+      - run: python labs/power-electronics/diode_recovery.py
+      - run: python labs/power-electronics/device_structure.py
+      - run: python labs/power-electronics/device_soa.py
+      # Inductor design, magnetic losses and the transformer: standard library only, on the assumed core of magnetics_core.py.
+      - run: python labs/power-electronics/inductor_design.py
+      - run: python labs/power-electronics/magnetic_losses.py
+      - run: python labs/power-electronics/transformer_design.py
+      # Rectifiers, single-phase inverter, output filters and the three-level inverter: standard library only.
+      - run: python labs/power-electronics/rectifier_diode.py
+      - run: python labs/power-electronics/pfc_boost.py
+      - run: python labs/power-electronics/single_phase_inverter.py
+      - run: python labs/power-electronics/inverter_output_filter.py
+      - run: python labs/power-electronics/multilevel_inverter.py
+      # Soft switching: standard library only.
+      - run: python labs/power-electronics/soft_switching.py
+      - run: python labs/power-electronics/dual_active_bridge.py
+      - run: python labs/power-electronics/flyback_converter.py
+      - run: python labs/power-electronics/llc_gain_curve.py
+      - run: python labs/power-electronics/buck_boost_converter.py
       # The shared companion command used by the Codex skill and the Claude Code plugin.
       - run: python skills/aipe-academy/scripts/academy.py status --json
       - run: python skills/aipe-academy/scripts/academy.py onboarding --goal "power electronics" --json

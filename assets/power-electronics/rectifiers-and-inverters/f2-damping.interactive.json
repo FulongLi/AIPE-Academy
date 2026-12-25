@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "f2-damping",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "damping",
+    "kind": "range",
+    "label": {
+      "en": "Damping resistor",
+      "zh-CN": "阻尼电阻"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "f2-damping.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0.0 Ω",
+        "zh-CN": "0.0 Ω"
+      },
+      "alt": {
+        "en": "No damping resistor: the resonance peak is unbounded, nothing is lost and the grid current is distorted by 0.34 per cent.",
+        "zh-CN": "没有阻尼电阻：谐振峰无界，没有损耗，电网电流畸变率 0.34 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance peak",
+            "zh-CN": "谐振峰"
+          },
+          "value": {
+            "en": "unbounded",
+            "zh-CN": "无界"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "0.0 W",
+            "zh-CN": "0.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Current distortion",
+            "zh-CN": "电流畸变率"
+          },
+          "value": {
+            "en": "0.34 %",
+            "zh-CN": "0.34 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "f2-damping.f02",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 Ω",
+        "zh-CN": "0.5 Ω"
+      },
+      "alt": {
+        "en": "Damping resistor of 0.5 ohms: the resonance peak is 12.3 times the value of the plain inductance, the resistors lose 3.3 W and the grid current is distorted by 0.36 per cent.",
+        "zh-CN": "阻尼电阻 0.5 欧：谐振峰是纯电感曲线的 12.3 倍，电阻损耗 3.3 W，电网电流畸变率 0.36 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance peak",
+            "zh-CN": "谐振峰"
+          },
+          "value": {
+            "en": "12.3",
+            "zh-CN": "12.3"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "3.3 W",
+            "zh-CN": "3.3 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Current distortion",
+            "zh-CN": "电流畸变率"
+          },
+          "value": {
+            "en": "0.36 %",
+            "zh-CN": "0.36 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "f2-damping.f03",
+      "number": 1.0,
+      "value": {
+        "en": "1.0 Ω",
+        "zh-CN": "1.0 Ω"
+      },
+      "alt": {
+        "en": "Damping resistor of 1.0 ohms: the resonance peak is 6.3 times the value of the plain inductance, the resistors lose 6.6 W and the grid current is distorted by 0.41 per cent.",
+        "zh-CN": "阻尼电阻 1.0 欧：谐振峰是纯电感曲线的 6.3 倍，电阻损耗 6.6 W，电网电流畸变率 0.41 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance peak",
+            "zh-CN": "谐振峰"
+          },
+          "value": {
+            "en": "6.3",
+            "zh-CN": "6.3"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "6.6 W",
+            "zh-CN": "6.6 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Current distortion",
+            "zh-CN": "电流畸变率"
+          },
+          "value": {
+            "en": "0.41 %",
+            "zh-CN": "0.41 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "f2-damping",
+      "number": 2.0,
+      "value": {
+        "en": "2.0 Ω",
+        "zh-CN": "2.0 Ω"
+      },
+      "alt": {
+        "en": "Damping resistor of 2.0 ohms: the resonance peak is 3.4 times the value of the plain inductance, the resistors lose 13.2 W and the grid current is distorted by 0.56 per cent.",
+        "zh-CN": "阻尼电阻 2.0 欧：谐振峰是纯电感曲线的 3.4 倍，电阻损耗 13.2 W，电网电流畸变率 0.56 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance peak",
+            "zh-CN": "谐振峰"
+          },
+          "value": {
+            "en": "3.4",
+            "zh-CN": "3.4"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "13.2 W",
+            "zh-CN": "13.2 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Current distortion",
+            "zh-CN": "电流畸变率"
+          },
+          "value": {
+            "en": "0.56 %",
+            "zh-CN": "0.56 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "f2-damping.f05",
+      "number": 4.0,
+      "value": {
+        "en": "4.0 Ω",
+        "zh-CN": "4.0 Ω"
+      },
+      "alt": {
+        "en": "Damping resistor of 4.0 ohms: the resonance peak is 2.1 times the value of the plain inductance, the resistors lose 26.0 W and the grid current is distorted by 0.94 per cent.",
+        "zh-CN": "阻尼电阻 4.0 欧：谐振峰是纯电感曲线的 2.1 倍，电阻损耗 26.0 W，电网电流畸变率 0.94 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance peak",
+            "zh-CN": "谐振峰"
+          },
+          "value": {
+            "en": "2.1",
+            "zh-CN": "2.1"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "26.0 W",
+            "zh-CN": "26.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Current distortion",
+            "zh-CN": "电流畸变率"
+          },
+          "value": {
+            "en": "0.94 %",
+            "zh-CN": "0.94 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "f2-damping.f06",
+      "number": 8.0,
+      "value": {
+        "en": "8.0 Ω",
+        "zh-CN": "8.0 Ω"
+      },
+      "alt": {
+        "en": "Damping resistor of 8.0 ohms: the resonance peak is 1.4 times the value of the plain inductance, the resistors lose 49.4 W and the grid current is distorted by 1.71 per cent.",
+        "zh-CN": "阻尼电阻 8.0 欧：谐振峰是纯电感曲线的 1.4 倍，电阻损耗 49.4 W，电网电流畸变率 1.71 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance peak",
+            "zh-CN": "谐振峰"
+          },
+          "value": {
+            "en": "1.4",
+            "zh-CN": "1.4"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "49.4 W",
+            "zh-CN": "49.4 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Current distortion",
+            "zh-CN": "电流畸变率"
+          },
+          "value": {
+            "en": "1.71 %",
+            "zh-CN": "1.71 %"
+          }
+        }
+      ]
+    }
+  ]
+}

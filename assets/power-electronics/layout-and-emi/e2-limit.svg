@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 339.69" width="720" height="555.86" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Both modes lie above the assumed limit, and the lowest harmonic inside its range, at 300 kHz, asks for the most</title>
+<desc id="figure-desc">Two falling curves of the level on a supply line and a horizontal dashed limit at 52 dBμV from 250 kHz to 20 MHz. At 300 kHz the differential mode stands at 82.7 dBμV and needs 36.7 dB of attenuation to lie 6 dB below the limit; the common mode stands at 70.6 dBμV and needs 24.6 dB.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Both modes lie above the assumed limit, and the lowest harmonic inside its range,</text>
+<text x="6" y="23.83" class="t">at 300 kHz, asks for the most</text>
+<text x="6" y="34.47" class="s secf">Level on one supply line without a filter, in dBμV, against frequency: odd harmonics of each mode.</text>
+<text x="6" y="45.1" class="s secf">Model, not a measurement; the limit is assumed and taken from no standard</text>
+<g transform="translate(0 49.01)">
+<rect x="124.14" y="9.53" width="11.17" height="190" class="accent" style="stroke:none"/>
+<line x1="44" y1="157.31" x2="424" y2="157.31" class="grid thin"/>
+<text x="40.33" y="159.88" class="s secf num" text-anchor="end">40</text>
+<line x1="44" y1="115.09" x2="424" y2="115.09" class="grid thin"/>
+<text x="40.33" y="117.66" class="s secf num" text-anchor="end">60</text>
+<line x1="44" y1="72.87" x2="424" y2="72.87" class="grid thin"/>
+<text x="40.33" y="75.43" class="s secf num" text-anchor="end">80</text>
+<line x1="44" y1="30.64" x2="424" y2="30.64" class="grid thin"/>
+<text x="40.33" y="33.21" class="s secf num" text-anchor="end">100 dBμV</text>
+<line x1="53.58" y1="9.53" x2="53.58" y2="199.53" class="grid thin"/>
+<line x1="213.17" y1="9.53" x2="213.17" y2="199.53" class="grid thin"/>
+<line x1="372.77" y1="9.53" x2="372.77" y2="199.53" class="grid thin"/>
+<text x="53.58" y="208.7" class="s secf num" text-anchor="middle">100 kHz</text>
+<text x="213.17" y="208.7" class="s secf num" text-anchor="middle">1 MHz</text>
+<text x="372.77" y="208.7" class="s secf num" text-anchor="middle">10 MHz</text>
+<line x1="117.08" y1="131.98" x2="420.81" y2="131.98" class="sec dash"/>
+<polyline points="53.58,31.78 129.72,67.13 165.13,80.3 188.45,87.88 205.87,93.14 219.78,97.19 231.36,100.48 241.27,103.26 249.95,105.67 257.66,107.81 264.6,109.73 270.9,111.47 276.68,113.08 282.01,114.56 286.97,115.94 291.59,117.23 295.92,118.45 300,119.61 303.85,120.71 307.5,121.75 310.97,122.75 314.27,123.72 317.42,124.64 320.43,125.53 323.32,126.39 326.1,127.23 328.76,128.04 331.33,128.83 333.8,129.6 336.19,130.35 338.51,131.08 340.74,131.8 342.91,132.51 345.01,133.2 347.05,133.87 349.03,134.54 350.95,135.2 352.83,135.85 354.65,136.49 356.43,137.12 358.16,137.75 359.85,138.36 361.5,138.98 363.11,139.59 364.69,140.19 366.23,140.79 367.74,141.38 369.21,141.97 370.65,142.56 372.07,143.15 373.45,143.73 374.81,144.31 376.15,144.9 377.45,145.48 378.74,146.06 380,146.63 381.24,147.21 382.45,147.79 383.65,148.37 384.82,148.95 385.98,149.54 387.11,150.12 388.23,150.71 389.33,151.29 390.41,151.89 391.48,152.48 392.53,153.08 393.57,153.68 394.59,154.28 395.59,154.89 396.58,155.5 397.56,156.12 398.52,156.74 399.47,157.36 400.4,158 401.33,158.64 402.24,159.28 403.14,159.93 404.03,160.59 404.91,161.26 405.77,161.94 406.63,162.62 407.47,163.31 408.31,164.02 409.13,164.73 409.95,165.45 410.76,166.19 411.55,166.94 412.34,167.7 413.12,168.47 413.89,169.26 414.65,170.06 415.4,170.88 416.15,171.72 416.89,172.58 417.62,173.46 418.34,174.35 419.05,175.28 419.76,176.22 420.46,177.19" class="s1 thick"/>
+<line x1="128.04" y1="70.18" x2="128.04" y2="140.37" class="ink thin"/>
+<polygon points="128.04,144.64 129.84,140.37 126.24,140.37" class="inkf" style="stroke:none"/>
+<circle cx="129.72" cy="67.13" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="53.58,92.68 129.72,92.68 165.13,92.69 188.45,92.7 205.87,92.72 219.78,92.74 231.36,92.76 241.27,92.79 249.95,92.82 257.66,92.86 264.6,92.89 270.9,92.94 276.68,92.98 282.01,93.03 286.97,93.09 291.59,93.15 295.92,93.21 300,93.28 303.85,93.35 307.5,93.42 310.97,93.5 314.27,93.58 317.42,93.67 320.43,93.76 323.32,93.86 326.1,93.96 328.76,94.06 331.33,94.17 333.8,94.28 336.19,94.4 338.51,94.52 340.74,94.64 342.91,94.77 345.01,94.9 347.05,95.04 349.03,95.19 350.95,95.33 352.83,95.49 354.65,95.64 356.43,95.8 358.16,95.97 359.85,96.14 361.5,96.32 363.11,96.5 364.69,96.68 366.23,96.87 367.74,97.07 369.21,97.27 370.65,97.48 372.07,97.69 373.45,97.91 374.81,98.13 376.15,98.36 377.45,98.59 378.74,98.83 380,99.08 381.24,99.33 382.45,99.59 383.65,99.85 384.82,100.12 385.98,100.4 387.11,100.68 388.23,100.98 389.33,101.27 390.41,101.58 391.48,101.89 392.53,102.21 393.57,102.53 394.59,102.87 395.59,103.21 396.58,103.56 397.56,103.92 398.52,104.29 399.47,104.66 400.4,105.05 401.33,105.44 402.24,105.85 403.14,106.26 404.03,106.69 404.91,107.12 405.77,107.57 406.63,108.03 407.47,108.5 408.31,108.98 409.13,109.48 409.95,109.98 410.76,110.51 411.55,111.04 412.34,111.6 413.12,112.17 413.89,112.75 414.65,113.36 415.4,113.98 416.15,114.62 416.89,115.28 417.62,115.97 418.34,116.67 419.05,117.41 419.76,118.17 420.46,118.95" class="s2 thick"/>
+<line x1="131.4" y1="95.74" x2="131.4" y2="140.37" class="ink thin"/>
+<polygon points="131.4,144.64 133.2,140.37 129.61,140.37" class="inkf" style="stroke:none"/>
+<circle cx="129.72" cy="92.68" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="zero thin"/>
+</g>
+<g transform="translate(0 264.16)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">differential mode: 82.7 dBμV at 300 kHz, needs 36.7 dB</text>
+<line x1="6" y1="32.12" x2="19.44" y2="32.12" class="s2 thick"/>
+<text x="23.11" y="34.47" class="s">common mode: 70.6 dBμV at 300 kHz, needs 24.6 dB</text>
+<line x1="6" y1="43.49" x2="19.44" y2="43.49" class="sec dash thick"/>
+<text x="23.11" y="45.83" class="s">assumed limit: 52 dBμV from 250 kHz to 20 MHz</text>
+<text x="6" y="59.4" class="s secf">The arrows end 6 dB below the limit: the attenuation each mode needs, the longer arrow for the</text>
+<text x="6" y="70.03" class="s secf">differential mode. The even harmonics are lower and not drawn.</text>
+</g>
+</svg>

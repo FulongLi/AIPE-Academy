@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 249.36" width="720" height="408.04" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Left of the boundary the tank is capacitive and the bridge switches hard; a converter stays to the right</title>
+<desc id="figure-desc">The gain curve of the rated load. The region below 60 kHz is shaded: there the tank is capacitive. Three markers on the falling part of the curve show the operating points for three input voltages, to the right of the shaded region.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Left of the boundary the tank is capacitive and the bridge switches hard; a</text>
+<text x="6" y="23.83" class="t">converter stays to the right</text>
+<text x="6" y="34.47" class="s secf">Gain at the rated load, with the region in which the tank current leads the bridge voltage shaded;</text>
+<text x="6" y="45.1" class="s secf">boundary at 60 kHz</text>
+<g transform="translate(0 44.54)">
+<line x1="40" y1="124.83" x2="420" y2="124.83" class="grid thin"/>
+<text x="36.33" y="127.4" class="s secf num" text-anchor="end">0.5</text>
+<line x1="40" y1="95.67" x2="420" y2="95.67" class="grid thin"/>
+<text x="36.33" y="98.23" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="66.5" x2="420" y2="66.5" class="grid thin"/>
+<text x="36.33" y="69.07" class="s secf num" text-anchor="end">1.5</text>
+<line x1="40" y1="37.33" x2="420" y2="37.33" class="grid thin"/>
+<text x="36.33" y="39.9" class="s secf num" text-anchor="end">2</text>
+<line x1="40" y1="154" x2="420" y2="154" class="zero thin"/>
+<line x1="40" y1="154" x2="420" y2="154" class="zero thin"/>
+<text x="80" y="163.17" class="s secf num" text-anchor="middle">50</text>
+<text x="180" y="163.17" class="s secf num" text-anchor="middle">100</text>
+<text x="280" y="163.17" class="s secf num" text-anchor="middle">150</text>
+<text x="380" y="163.17" class="s secf num" text-anchor="middle">200 kHz</text>
+<rect x="40" y="14" width="60.09" height="140" class="accent" style="stroke:none"/>
+<line x1="185.47" y1="14" x2="185.47" y2="154" class="sec dash"/>
+<polyline points="47.11,111.14 49.51,107.57 51.92,103.98 54.32,100.43 56.73,96.97 59.13,93.67 61.54,90.59 63.95,87.79 66.35,85.3 68.76,83.17 71.16,81.4 73.57,79.98 75.97,78.89 78.38,78.12 80.79,77.63 83.19,77.37 85.6,77.32 88,77.44 90.41,77.7 92.82,78.06 95.22,78.51 97.63,79.02 100.03,79.57 102.44,80.16 104.84,80.77 107.25,81.39 109.66,82.01 112.06,82.63 114.47,83.25 116.87,83.86 119.28,84.45 121.68,85.04 124.09,85.6 126.5,86.16 128.9,86.7 131.31,87.22 133.71,87.73 136.12,88.22 138.53,88.7 140.93,89.16 143.34,89.61 145.74,90.04 148.15,90.46 150.55,90.87 152.96,91.27 155.37,91.65 157.77,92.02 160.18,92.39 162.58,92.74 164.99,93.08 167.39,93.42 169.8,93.74 172.21,94.06 174.61,94.37 177.02,94.67 179.42,94.96 181.83,95.25 184.23,95.53 186.64,95.8 189.05,96.07 191.45,96.33 193.86,96.58 196.26,96.83 198.67,97.08 201.08,97.32 203.48,97.56 205.89,97.79 208.29,98.02 210.7,98.24 213.1,98.46 215.51,98.68 217.92,98.89 220.32,99.1 222.73,99.31 225.13,99.51 227.54,99.71 229.94,99.91 232.35,100.1 234.76,100.29 237.16,100.48 239.57,100.67 241.97,100.86 244.38,101.04 246.79,101.22 249.19,101.4 251.6,101.57 254,101.75 256.41,101.92 258.81,102.09 261.22,102.26 263.63,102.43 266.03,102.59 268.44,102.76 270.84,102.92 273.25,103.08 275.65,103.24 278.06,103.4 280.47,103.56 282.87,103.72 285.28,103.87 287.68,104.02 290.09,104.18 292.49,104.33 294.9,104.48 297.31,104.63 299.71,104.77 302.12,104.92 304.52,105.07 306.93,105.21 309.34,105.36 311.74,105.5 314.15,105.64 316.55,105.78 318.96,105.92 321.36,106.06 323.77,106.2 326.18,106.34 328.58,106.48 330.99,106.62 333.39,106.75 335.8,106.89 338.2,107.02 340.61,107.16 343.02,107.29 345.42,107.42 347.83,107.55 350.23,107.68 352.64,107.81 355.05,107.94 357.45,108.07 359.86,108.2 362.26,108.33 364.67,108.46 367.07,108.58 369.48,108.71 371.89,108.83 374.29,108.96 376.7,109.08 379.1,109.21 381.51,109.33 383.91,109.45 386.32,109.58 388.73,109.7 391.13,109.82 393.54,109.94 395.94,110.06 398.35,110.18 400.75,110.3 403.16,110.42 405.57,110.54 407.97,110.65 410.38,110.77 412.78,110.89 415.19,111 417.6,111.12" class="s1 thick"/>
+<circle cx="156.17" cy="91.78" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="156.17" y="83.78" class="s" text-anchor="middle">360 V</text>
+<circle cx="208.11" cy="98" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="208.11" y="114" class="s" text-anchor="middle">400 V</text>
+<circle cx="239.51" cy="100.67" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="239.51" y="92.67" class="s" text-anchor="middle">420 V</text>
+</g>
+<g transform="translate(0 214.16)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">gain at the rated load</text>
+<rect x="127.46" y="11.59" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="137.72" y="17.23" class="s">capacitive</text>
+<line x1="192.79" y1="14.89" x2="206.24" y2="14.89" class="sec dash thick"/>
+<text x="209.9" y="17.23" class="s">series resonance</text>
+<circle cx="9.3" cy="26.25" r="2.44" class="s2f" style="stroke:none"/>
+<text x="16.27" y="28.6" class="s">operating points at 360, 400 and 420 V, left to right</text>
+</g>
+</svg>

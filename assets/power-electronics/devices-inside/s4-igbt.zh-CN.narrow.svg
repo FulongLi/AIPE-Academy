@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 377.07" width="290" height="248.52" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">IGBT 的底层是 p+，器件导通时它向漂移区注入大量空穴</title>
+<desc id="figure-desc">与 MOSFET 的剖面只有一处不同：底层是 p+ 而不是 n+，端子改称发射极和集电极。除了从栅极区域向下的电子箭头之外，还有一组箭头从底层向上穿过漂移区指向 p 体区：这是 p+ 层注入的空穴。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">IGBT 的底层是 p+，器件导通时它向漂移区注入</text>
+<text x="6" y="51.28" class="t">大量空穴</text>
+<text x="6" y="75.48" class="s secf">IGBT 一个元胞的剖面；示意图，未按比例</text>
+<g transform="translate(0 76.59)">
+<rect x="70" y="48" width="300" height="114" rx="0" class="neutral f"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="white" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="ink o thin"/>
+<rect x="70" y="184" width="300" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="white" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="ink o thin"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="ink o thin"/>
+<text x="132" y="65" class="s secf" text-anchor="middle">n+</text>
+<text x="118" y="88" class="s secf" text-anchor="middle">p 体区</text>
+<rect x="274" y="48" width="96" height="46" rx="0" class="white" style="stroke:none"/>
+<rect x="274" y="48" width="96" height="46" rx="0" class="t2" style="stroke:none"/>
+<rect x="274" y="48" width="96" height="46" rx="0" class="ink o thin"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="ink o thin"/>
+<text x="308" y="65" class="s secf" text-anchor="middle">n+</text>
+<text x="322" y="88" class="s secf" text-anchor="middle">p 体区</text>
+<rect x="70" y="40" width="62" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="308" y="40" width="62" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="150" y="30" width="140" height="14" rx="0" class="accent f"/>
+<line x1="150" y1="46" x2="290" y2="46" class="sec thin"/>
+<polyline points="142,50.5 170,50.5 178,70" class="s1 thick"/>
+<line x1="178" y1="70" x2="178" y2="123.38" class="s1 thick"/>
+<polygon points="178,134 182.46,123.38 173.54,123.38" class="s1f" style="stroke:none"/>
+<polyline points="298,50.5 270,50.5 262,70" class="s1 thick"/>
+<line x1="262" y1="70" x2="262" y2="123.38" class="s1 thick"/>
+<polygon points="262,134 266.46,123.38 257.54,123.38" class="s1f" style="stroke:none"/>
+<line x1="108" y1="158" x2="108" y2="110.62" class="s2 thick"/>
+<polygon points="108,100 103.54,110.62 112.46,110.62" class="s2f" style="stroke:none"/>
+<line x1="332" y1="158" x2="332" y2="110.62" class="s2 thick"/>
+<polygon points="332,100 327.54,110.62 336.46,110.62" class="s2f" style="stroke:none"/>
+<text x="220" y="41" class="s" text-anchor="middle">栅极</text>
+<text x="220" y="70" class="s secf" text-anchor="middle">沟道</text>
+<text x="101" y="35" class="s secf" text-anchor="middle">发射极</text>
+<text x="339" y="35" class="s secf" text-anchor="middle">发射极</text>
+<text x="220" y="154" class="s secf" text-anchor="middle">n− 漂移区</text>
+<text x="220" y="178" class="s secf" text-anchor="middle">p+ 层</text>
+<text x="220" y="208" class="s secf" text-anchor="middle">集电极</text>
+</g>
+<g transform="translate(0 299.54)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">电子</text>
+<line x1="95.86" y1="30.54" x2="129.24" y2="30.54" class="s2 thick"/>
+<text x="138.34" y="35.88" class="s">p+ 层注入的空穴</text>
+<rect x="280.52" y="23.03" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="304.65" y="35.88" class="s">栅极</text>
+<rect x="352.02" y="23.03" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="376.15" y="35.88" class="s">p 型</text>
+<rect x="6" y="48.9" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="30.12" y="61.75" class="s">n+</text>
+</g>
+</svg>

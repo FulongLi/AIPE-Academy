@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "a4-derating",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "case",
+    "kind": "range",
+    "label": {
+      "en": "Case temperature",
+      "zh-CN": "壳温"
+    }
+  },
+  "default": 0,
+  "steps": [
+    {
+      "frame": "a4-derating",
+      "number": 25.0,
+      "value": {
+        "en": "25 °C",
+        "zh-CN": "25 °C"
+      },
+      "alt": {
+        "en": "Case at 25 degrees Celsius: 2171 W are allowed for one millisecond and 300 W continuously. The pulse of 2000 W would end at a junction temperature of 163 degrees, inside the area.",
+        "zh-CN": "壳温 25 摄氏度：1 毫秒内允许 2171 W，连续允许 300 W。2000 W 的脉冲结束时结温为 163 °C，在安全工作区内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Allowed for 1 ms",
+            "zh-CN": "1 ms 内允许"
+          },
+          "value": {
+            "en": "2171 W",
+            "zh-CN": "2171 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Allowed continuously",
+            "zh-CN": "连续允许"
+          },
+          "value": {
+            "en": "300 W",
+            "zh-CN": "300 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction at the end of the pulse",
+            "zh-CN": "脉冲结束时的结温"
+          },
+          "value": {
+            "en": "163 °C",
+            "zh-CN": "163 °C"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-derating.f02",
+      "number": 50.0,
+      "value": {
+        "en": "50 °C",
+        "zh-CN": "50 °C"
+      },
+      "alt": {
+        "en": "Case at 50 degrees Celsius: 1809 W are allowed for one millisecond and 250 W continuously. The pulse of 2000 W would end at a junction temperature of 188 degrees, outside the area.",
+        "zh-CN": "壳温 50 摄氏度：1 毫秒内允许 1809 W，连续允许 250 W。2000 W 的脉冲结束时结温为 188 °C，超出安全工作区。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Allowed for 1 ms",
+            "zh-CN": "1 ms 内允许"
+          },
+          "value": {
+            "en": "1809 W",
+            "zh-CN": "1809 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Allowed continuously",
+            "zh-CN": "连续允许"
+          },
+          "value": {
+            "en": "250 W",
+            "zh-CN": "250 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction at the end of the pulse",
+            "zh-CN": "脉冲结束时的结温"
+          },
+          "value": {
+            "en": "188 °C",
+            "zh-CN": "188 °C"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-derating.f03",
+      "number": 75.0,
+      "value": {
+        "en": "75 °C",
+        "zh-CN": "75 °C"
+      },
+      "alt": {
+        "en": "Case at 75 degrees Celsius: 1447 W are allowed for one millisecond and 200 W continuously. The pulse of 2000 W would end at a junction temperature of 213 degrees, outside the area.",
+        "zh-CN": "壳温 75 摄氏度：1 毫秒内允许 1447 W，连续允许 200 W。2000 W 的脉冲结束时结温为 213 °C，超出安全工作区。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Allowed for 1 ms",
+            "zh-CN": "1 ms 内允许"
+          },
+          "value": {
+            "en": "1447 W",
+            "zh-CN": "1447 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Allowed continuously",
+            "zh-CN": "连续允许"
+          },
+          "value": {
+            "en": "200 W",
+            "zh-CN": "200 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction at the end of the pulse",
+            "zh-CN": "脉冲结束时的结温"
+          },
+          "value": {
+            "en": "213 °C",
+            "zh-CN": "213 °C"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-derating.f04",
+      "number": 100.0,
+      "value": {
+        "en": "100 °C",
+        "zh-CN": "100 °C"
+      },
+      "alt": {
+        "en": "Case at 100 degrees Celsius: 1086 W are allowed for one millisecond and 150 W continuously. The pulse of 2000 W would end at a junction temperature of 238 degrees, outside the area.",
+        "zh-CN": "壳温 100 摄氏度：1 毫秒内允许 1086 W，连续允许 150 W。2000 W 的脉冲结束时结温为 238 °C，超出安全工作区。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Allowed for 1 ms",
+            "zh-CN": "1 ms 内允许"
+          },
+          "value": {
+            "en": "1086 W",
+            "zh-CN": "1086 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Allowed continuously",
+            "zh-CN": "连续允许"
+          },
+          "value": {
+            "en": "150 W",
+            "zh-CN": "150 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction at the end of the pulse",
+            "zh-CN": "脉冲结束时的结温"
+          },
+          "value": {
+            "en": "238 °C",
+            "zh-CN": "238 °C"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-derating.f05",
+      "number": 125.0,
+      "value": {
+        "en": "125 °C",
+        "zh-CN": "125 °C"
+      },
+      "alt": {
+        "en": "Case at 125 degrees Celsius: 724 W are allowed for one millisecond and 100 W continuously. The pulse of 2000 W would end at a junction temperature of 263 degrees, outside the area.",
+        "zh-CN": "壳温 125 摄氏度：1 毫秒内允许 724 W，连续允许 100 W。2000 W 的脉冲结束时结温为 263 °C，超出安全工作区。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Allowed for 1 ms",
+            "zh-CN": "1 ms 内允许"
+          },
+          "value": {
+            "en": "724 W",
+            "zh-CN": "724 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Allowed continuously",
+            "zh-CN": "连续允许"
+          },
+          "value": {
+            "en": "100 W",
+            "zh-CN": "100 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction at the end of the pulse",
+            "zh-CN": "脉冲结束时的结温"
+          },
+          "value": {
+            "en": "263 °C",
+            "zh-CN": "263 °C"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-derating.f06",
+      "number": 150.0,
+      "value": {
+        "en": "150 °C",
+        "zh-CN": "150 °C"
+      },
+      "alt": {
+        "en": "Case at 150 degrees Celsius: 362 W are allowed for one millisecond and 50 W continuously. The pulse of 2000 W would end at a junction temperature of 288 degrees, outside the area.",
+        "zh-CN": "壳温 150 摄氏度：1 毫秒内允许 362 W，连续允许 50 W。2000 W 的脉冲结束时结温为 288 °C，超出安全工作区。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Allowed for 1 ms",
+            "zh-CN": "1 ms 内允许"
+          },
+          "value": {
+            "en": "362 W",
+            "zh-CN": "362 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Allowed continuously",
+            "zh-CN": "连续允许"
+          },
+          "value": {
+            "en": "50 W",
+            "zh-CN": "50 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction at the end of the pulse",
+            "zh-CN": "脉冲结束时的结温"
+          },
+          "value": {
+            "en": "288 °C",
+            "zh-CN": "288 °C"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 611.42" width="290" height="402.98" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A lead is a resistor at the switching frequency and an inductor at the frequencies of the edge; a path in a plane is far lower at both</title>
+<desc id="figure-desc">Two curves from 1 kHz to 100 MHz, each flat at its resistance and then rising in proportion to frequency. The lead has 98 milliohms and turns inductive above 122 kHz; at 10.9 MHz, the bandwidth the edge needs, it reaches 8.8 Ω. The plane path has 2.5 milliohms and reaches 0.09 Ω there.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A lead is a resistor at the switching</text>
+<text x="6" y="51.28" class="t">frequency and an inductor at the</text>
+<text x="6" y="76.92" class="t">frequencies of the edge; a path in a</text>
+<text x="6" y="102.57" class="t">plane is far lower at both</text>
+<text x="6" y="126.77" class="s secf">Impedance in Ω of a return 100 mm long, as a</text>
+<text x="6" y="150.97" class="s secf">trace 0.5 mm wide on its own and as a path</text>
+<text x="6" y="175.17" class="s secf">20 mm wide in a plane under its conductor,</text>
+<text x="6" y="199.37" class="s secf">against frequency in Hz; both axes</text>
+<text x="6" y="223.57" class="s secf">logarithmic; calculated</text>
+<g transform="translate(0 224.63)">
+<line x1="58" y1="223.39" x2="424" y2="223.39" class="grid thin"/>
+<line x1="58" y1="187.39" x2="424" y2="187.39" class="grid thin"/>
+<text x="48.9" y="193.23" class="s secf num" text-anchor="end">0.01</text>
+<line x1="58" y1="151.39" x2="424" y2="151.39" class="grid thin"/>
+<text x="48.9" y="157.23" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="115.39" x2="424" y2="115.39" class="grid thin"/>
+<text x="48.9" y="121.23" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="79.39" x2="424" y2="79.39" class="grid thin"/>
+<text x="48.9" y="85.23" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="43.39" x2="424" y2="43.39" class="grid thin"/>
+<text x="48.9" y="49.23" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="43.39" x2="58" y2="223.39" class="grid thin"/>
+<line x1="131.2" y1="43.39" x2="131.2" y2="223.39" class="grid thin"/>
+<line x1="204.4" y1="43.39" x2="204.4" y2="223.39" class="grid thin"/>
+<line x1="277.6" y1="43.39" x2="277.6" y2="223.39" class="grid thin"/>
+<line x1="350.8" y1="43.39" x2="350.8" y2="223.39" class="grid thin"/>
+<line x1="424" y1="43.39" x2="424" y2="223.39" class="grid thin"/>
+<text x="58" y="244.26" class="s secf num" text-anchor="middle">1 k</text>
+<text x="131.2" y="244.26" class="s secf num" text-anchor="middle">10 k</text>
+<text x="204.4" y="244.26" class="s secf num" text-anchor="middle">100 k</text>
+<text x="277.6" y="244.26" class="s secf num" text-anchor="middle">1 M</text>
+<text x="350.8" y="244.26" class="s secf num" text-anchor="middle">10 M</text>
+<text x="434.01" y="244.26" class="s secf num" text-anchor="end">100 M</text>
+<line x1="131.36" y1="43.39" x2="131.36" y2="223.39" class="sec dash"/>
+<text x="131.36" y="35.05" class="s secf" text-anchor="middle">switching</text>
+<line x1="353.61" y1="43.39" x2="353.61" y2="223.39" class="sec dash"/>
+<text x="353.61" y="35.05" class="s secf" text-anchor="middle">edge</text>
+<polyline points="58,151.66 76.3,151.66 94.6,151.66 112.9,151.65 131.2,151.61 149.5,151.5 167.8,151.15 186.1,150.15 204.4,147.63 222.7,142.74 241,135.66 259.3,127.38 277.6,118.63 295.9,109.7 314.2,100.73 332.5,91.74 350.8,82.74 369.1,73.74 387.4,64.74 405.7,55.74 424,46.74" class="s4 thick"/>
+<polyline points="58,209.34 76.3,209.34 94.6,209.34 112.9,209.34 131.2,209.33 149.5,209.31 167.8,209.26 186.1,209.09 204.4,208.57 222.7,207.13 241,203.79 259.3,198 277.6,190.36 295.9,181.85 314.2,173.01 332.5,164.06 350.8,155.08 369.1,146.08 387.4,137.09 405.7,128.09 424,119.09" class="ink thick"/>
+<circle cx="353.61" cy="81.36" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="342.99" y="73.01" class="s" text-anchor="end">8.8 Ω</text>
+<circle cx="353.61" cy="153.7" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="342.99" y="145.35" class="s" text-anchor="end">0.09 Ω</text>
+<line x1="58" y1="223.39" x2="424" y2="223.39" class="zero thin"/>
+</g>
+<g transform="translate(0 464.63)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s4 thick"/>
+<text x="48.48" y="52.57" class="s">lead on its own: inductive above 122 kHz</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="ink thick"/>
+<text x="48.48" y="78.44" class="s">path in a plane</text>
+<text x="6" y="109.32" class="s secf">Assumed dimensions; resistance at DC without</text>
+<text x="6" y="133.52" class="s secf">skin effect. Not a measurement.</text>
+</g>
+</svg>

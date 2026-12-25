@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 542.14" width="290" height="357.32" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A shield works when it leads the current back to its source, and does nothing when tied to the side it should protect</title>
+<desc id="figure-desc">Three horizontal bars. Without a shield 0.91 A flows into the heat sink. With a foil in the insulator tied to the DC link the foil carries most of that current back and 0.11 A still reaches the heat sink. With the foil tied to the heat sink the current is 0.91 A again.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A shield works when it leads the</text>
+<text x="6" y="51.28" class="t">current back to its source, and does</text>
+<text x="6" y="76.92" class="t">nothing when tied to the side it</text>
+<text x="6" y="102.57" class="t">should protect</text>
+<text x="6" y="126.77" class="s secf">Peak current into the earthed heat sink from</text>
+<text x="6" y="150.97" class="s secf">one device tab, in A, for three ways of</text>
+<text x="6" y="175.17" class="s secf">building the insulator; calculated, not</text>
+<text x="6" y="199.37" class="s secf">measured</text>
+<g transform="translate(0 214.39)">
+<text x="8" y="20.03" class="" text-anchor="start">No shield in the insulator</text>
+<rect x="8" y="28.37" width="330" height="12" rx="0" class="s2f" style="stroke:none"/>
+<text x="347.1" y="40.21" class="num" text-anchor="start">0.91 A</text>
+<rect x="2" y="56.23" width="436" height="43.03" rx="4" class="accent f"/>
+<text x="8" y="73.75" class="" text-anchor="start">Shield tied to the DC link, the source's side</text>
+<rect x="8" y="82.1" width="39.72" height="12" rx="0" class="s2f" style="stroke:none"/>
+<text x="56.82" y="93.94" class="num" text-anchor="start">0.11 A</text>
+<text x="8" y="127.48" class="" text-anchor="start">Shield tied to the heat sink</text>
+<rect x="8" y="135.82" width="330" height="12" rx="0" class="s2f" style="stroke:none"/>
+<text x="347.1" y="147.66" class="num" text-anchor="start">0.91 A</text>
+</g>
+<g transform="translate(0 376.99)">
+<text x="6" y="30.88" class="s secf">Each insulating layer as thick as the single</text>
+<text x="6" y="55.08" class="s secf">one; the shield's lead to the DC link has</text>
+<text x="6" y="79.28" class="s secf">10 nH, assumed. The lead and the two layers</text>
+<text x="6" y="103.48" class="s secf">ring at 189 MHz when the edge strikes them,</text>
+<text x="6" y="127.68" class="s secf">without damping in this model: that is what</text>
+<text x="6" y="151.88" class="s secf">lets 0.11 A through.</text>
+</g>
+</svg>

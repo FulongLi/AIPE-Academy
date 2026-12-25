@@ -323,11 +323,21 @@
         {
           "id": "02-components",
           "lesson_status": {
+            "capacitors-in-power-converters": "draft",
+            "capacitors-in-power-converters-zh": "draft",
             "components": "outline",
             "conduction-and-switching-behaviour": "draft",
             "conduction-and-switching-behaviour-zh": "draft",
+            "mosfet-and-igbt-structure": "draft",
+            "mosfet-and-igbt-structure-zh": "draft",
+            "power-diodes-and-reverse-recovery": "draft",
+            "power-diodes-and-reverse-recovery-zh": "draft",
             "reading-a-power-device-datasheet": "draft",
             "reading-a-power-device-datasheet-zh": "draft",
+            "safe-operating-area": "draft",
+            "safe-operating-area-zh": "draft",
+            "steady-state-equivalent-circuit-and-efficiency": "draft",
+            "steady-state-equivalent-circuit-and-efficiency-zh": "draft",
             "switching-cells-and-steady-state-balance": "draft",
             "switching-cells-and-steady-state-balance-zh": "draft",
             "the-ideal-switch-and-real-devices": "draft",
@@ -336,13 +346,23 @@
           "lessons": [
             "switching-cells-and-steady-state-balance",
             "switching-cells-and-steady-state-balance-zh",
+            "steady-state-equivalent-circuit-and-efficiency",
+            "steady-state-equivalent-circuit-and-efficiency-zh",
             "components",
             "the-ideal-switch-and-real-devices",
             "the-ideal-switch-and-real-devices-zh",
             "reading-a-power-device-datasheet",
             "reading-a-power-device-datasheet-zh",
             "conduction-and-switching-behaviour",
-            "conduction-and-switching-behaviour-zh"
+            "conduction-and-switching-behaviour-zh",
+            "power-diodes-and-reverse-recovery",
+            "power-diodes-and-reverse-recovery-zh",
+            "mosfet-and-igbt-structure",
+            "mosfet-and-igbt-structure-zh",
+            "safe-operating-area",
+            "safe-operating-area-zh",
+            "capacitors-in-power-converters",
+            "capacitors-in-power-converters-zh"
           ],
           "modules": [
             "pe.topologies",
@@ -358,26 +378,54 @@
           "gate": "G1",
           "id": "03-converters",
           "lesson_status": {
+            "boost-converter-fundamentals": "draft",
+            "boost-converter-fundamentals-zh": "draft",
+            "buck-boost-converter-fundamentals": "draft",
+            "buck-boost-converter-fundamentals-zh": "draft",
             "buck-converter": "draft",
             "buck-converter-fundamentals": "available",
             "buck-open-lab": "available",
+            "conducted-emi-and-filter-design": "draft",
+            "conducted-emi-and-filter-design-zh": "draft",
             "conduction-and-switching-loss-estimation": "draft",
             "conduction-and-switching-loss-estimation-zh": "draft",
             "converters": "outline",
+            "core-loss-and-winding-loss": "draft",
+            "core-loss-and-winding-loss-zh": "draft",
             "dead-time-miller-turn-on-and-protection": "draft",
             "dead-time-miller-turn-on-and-protection-zh": "draft",
+            "diode-rectifiers-single-and-three-phase": "draft",
+            "diode-rectifiers-single-and-three-phase-zh": "draft",
             "electro-thermal-iteration": "draft",
             "electro-thermal-iteration-zh": "draft",
             "gate-drive-requirements": "draft",
             "gate-drive-requirements-zh": "draft",
+            "grounding-and-shielding": "draft",
+            "grounding-and-shielding-zh": "draft",
             "high-side-driving-and-isolation": "draft",
             "high-side-driving-and-isolation-zh": "draft",
+            "inductor-design-step-by-step": "draft",
+            "inductor-design-step-by-step-zh": "draft",
             "inverter-device-and-dc-link-currents": "draft",
             "inverter-device-and-dc-link-currents-zh": "draft",
             "loss-breakdown-and-efficiency-curves": "draft",
             "loss-breakdown-and-efficiency-curves-zh": "draft",
+            "multilevel-inverters": "draft",
+            "multilevel-inverters-zh": "draft",
+            "output-filters-l-lc-lcl": "draft",
+            "output-filters-l-lc-lcl-zh": "draft",
+            "pcb-cooling-of-surface-mount-devices": "draft",
+            "pcb-cooling-of-surface-mount-devices-zh": "draft",
+            "power-factor-correction-boost-rectifier": "draft",
+            "power-factor-correction-boost-rectifier-zh": "draft",
             "sine-triangle-pwm": "draft",
             "sine-triangle-pwm-zh": "draft",
+            "single-phase-inverter-and-pwm": "draft",
+            "single-phase-inverter-and-pwm-zh": "draft",
+            "switching-loops-and-pcb-layout": "draft",
+            "switching-loops-and-pcb-layout-zh": "draft",
+            "switching-simulation-with-ngspice": "draft",
+            "switching-simulation-with-ngspice-zh": "draft",
             "thermal-networks-and-heatsink-selection": "draft",
             "thermal-networks-and-heatsink-selection-zh": "draft",
             "third-harmonic-injection-and-svm": "draft",
@@ -392,12 +440,32 @@
             "buck-converter-fundamentals",
             "buck-open-lab",
             "buck-converter",
+            "boost-converter-fundamentals",
+            "boost-converter-fundamentals-zh",
+            "buck-boost-converter-fundamentals",
+            "buck-boost-converter-fundamentals-zh",
             "gate-drive-requirements",
             "gate-drive-requirements-zh",
             "high-side-driving-and-isolation",
             "high-side-driving-and-isolation-zh",
             "dead-time-miller-turn-on-and-protection",
             "dead-time-miller-turn-on-and-protection-zh",
+            "switching-loops-and-pcb-layout",
+            "switching-loops-and-pcb-layout-zh",
+            "conducted-emi-and-filter-design",
+            "conducted-emi-and-filter-design-zh",
+            "grounding-and-shielding",
+            "grounding-and-shielding-zh",
+            "inductor-design-step-by-step",
+            "inductor-design-step-by-step-zh",
+            "core-loss-and-winding-loss",
+            "core-loss-and-winding-loss-zh",
+            "switching-simulation-with-ngspice",
+            "switching-simulation-with-ngspice-zh",
+            "diode-rectifiers-single-and-three-phase",
+            "diode-rectifiers-single-and-three-phase-zh",
+            "power-factor-correction-boost-rectifier",
+            "power-factor-correction-boost-rectifier-zh",
             "two-level-inverter-switching-states",
             "two-level-inverter-switching-states-zh",
             "sine-triangle-pwm",
@@ -406,6 +474,12 @@
             "third-harmonic-injection-and-svm-zh",
             "inverter-device-and-dc-link-currents",
             "inverter-device-and-dc-link-currents-zh",
+            "single-phase-inverter-and-pwm",
+            "single-phase-inverter-and-pwm-zh",
+            "output-filters-l-lc-lcl",
+            "output-filters-l-lc-lcl-zh",
+            "multilevel-inverters",
+            "multilevel-inverters-zh",
             "conduction-and-switching-loss-estimation",
             "conduction-and-switching-loss-estimation-zh",
             "loss-breakdown-and-efficiency-curves",
@@ -415,7 +489,9 @@
             "transient-thermal-design",
             "transient-thermal-design-zh",
             "electro-thermal-iteration",
-            "electro-thermal-iteration-zh"
+            "electro-thermal-iteration-zh",
+            "pcb-cooling-of-surface-mount-devices",
+            "pcb-cooling-of-surface-mount-devices-zh"
           ],
           "modules": [
             "pe.buck",
@@ -438,12 +514,40 @@
           "gate": "G2",
           "id": "04-modeling-and-control",
           "lesson_status": {
+            "averaging-and-the-buck-small-signal-model": "draft",
+            "averaging-and-the-buck-small-signal-model-zh": "draft",
+            "cascaded-loops-limits-and-anti-windup": "draft",
+            "cascaded-loops-limits-and-anti-windup-zh": "draft",
+            "current-mode-control": "draft",
+            "current-mode-control-zh": "draft",
+            "design-oriented-analysis-of-transfer-functions": "draft",
+            "design-oriented-analysis-of-transfer-functions-zh": "draft",
+            "digital-control-sampling-and-delay": "draft",
+            "digital-control-sampling-and-delay-zh": "draft",
             "dq-frame-and-current-loop": "draft",
             "dq-frame-and-current-loop-zh": "draft",
-            "dynamics-and-control": "outline"
+            "dynamics-and-control": "outline",
+            "input-filter-design-and-loop-interaction": "draft",
+            "input-filter-design-and-loop-interaction-zh": "draft",
+            "voltage-mode-control-and-compensator-design": "draft",
+            "voltage-mode-control-and-compensator-design-zh": "draft"
           },
           "lessons": [
             "dynamics-and-control",
+            "averaging-and-the-buck-small-signal-model",
+            "averaging-and-the-buck-small-signal-model-zh",
+            "design-oriented-analysis-of-transfer-functions",
+            "design-oriented-analysis-of-transfer-functions-zh",
+            "voltage-mode-control-and-compensator-design",
+            "voltage-mode-control-and-compensator-design-zh",
+            "current-mode-control",
+            "current-mode-control-zh",
+            "input-filter-design-and-loop-interaction",
+            "input-filter-design-and-loop-interaction-zh",
+            "cascaded-loops-limits-and-anti-windup",
+            "cascaded-loops-limits-and-anti-windup-zh",
+            "digital-control-sampling-and-delay",
+            "digital-control-sampling-and-delay-zh",
             "dq-frame-and-current-loop",
             "dq-frame-and-current-loop-zh"
           ],
@@ -459,10 +563,34 @@
         {
           "id": "05-practical-design",
           "lesson_status": {
-            "practical-design": "outline"
+            "current-and-voltage-sensing": "draft",
+            "current-and-voltage-sensing-zh": "draft",
+            "from-schematic-to-prototype": "draft",
+            "from-schematic-to-prototype-zh": "draft",
+            "insulation-creepage-and-clearance": "draft",
+            "insulation-creepage-and-clearance-zh": "draft",
+            "measuring-efficiency-and-loss": "draft",
+            "measuring-efficiency-and-loss-zh": "draft",
+            "practical-design": "outline",
+            "precharge-and-converter-protection": "draft",
+            "precharge-and-converter-protection-zh": "draft",
+            "probing-switching-waveforms": "draft",
+            "probing-switching-waveforms-zh": "draft"
           },
           "lessons": [
-            "practical-design"
+            "practical-design",
+            "from-schematic-to-prototype",
+            "from-schematic-to-prototype-zh",
+            "current-and-voltage-sensing",
+            "current-and-voltage-sensing-zh",
+            "probing-switching-waveforms",
+            "probing-switching-waveforms-zh",
+            "measuring-efficiency-and-loss",
+            "measuring-efficiency-and-loss-zh",
+            "precharge-and-converter-protection",
+            "precharge-and-converter-protection-zh",
+            "insulation-creepage-and-clearance",
+            "insulation-creepage-and-clearance-zh"
           ],
           "modules": [
             "pe.practical"
@@ -476,10 +604,34 @@
           "gate": "G3",
           "id": "06-systems-and-applications",
           "lesson_status": {
-            "systems-applications": "outline"
+            "converter-specification-to-design-review": "draft",
+            "converter-specification-to-design-review-zh": "draft",
+            "dual-active-bridge-fundamentals": "draft",
+            "dual-active-bridge-fundamentals-zh": "draft",
+            "flyback-converter-fundamentals": "draft",
+            "flyback-converter-fundamentals-zh": "draft",
+            "llc-gain-curve-fundamentals": "draft",
+            "llc-gain-curve-fundamentals-zh": "draft",
+            "soft-switching-zvs-and-zcs": "draft",
+            "soft-switching-zvs-and-zcs-zh": "draft",
+            "systems-applications": "outline",
+            "transformer-design-for-converters": "draft",
+            "transformer-design-for-converters-zh": "draft"
           },
           "lessons": [
-            "systems-applications"
+            "transformer-design-for-converters",
+            "transformer-design-for-converters-zh",
+            "flyback-converter-fundamentals",
+            "flyback-converter-fundamentals-zh",
+            "dual-active-bridge-fundamentals",
+            "dual-active-bridge-fundamentals-zh",
+            "soft-switching-zvs-and-zcs",
+            "soft-switching-zvs-and-zcs-zh",
+            "llc-gain-curve-fundamentals",
+            "llc-gain-curve-fundamentals-zh",
+            "systems-applications",
+            "converter-specification-to-design-review",
+            "converter-specification-to-design-review-zh"
           ],
           "modules": [
             "pe.isolated",
@@ -855,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 84,
+  "lesson_count": 160,
   "modules": [
     {
       "academic_references": [],
@@ -1428,8 +1580,14 @@
         "components",
         "conduction-and-switching-behaviour",
         "conduction-and-switching-behaviour-zh",
+        "mosfet-and-igbt-structure",
+        "mosfet-and-igbt-structure-zh",
+        "power-diodes-and-reverse-recovery",
+        "power-diodes-and-reverse-recovery-zh",
         "reading-a-power-device-datasheet",
         "reading-a-power-device-datasheet-zh",
+        "safe-operating-area",
+        "safe-operating-area-zh",
         "the-ideal-switch-and-real-devices",
         "the-ideal-switch-and-real-devices-zh"
       ],
@@ -1468,6 +1626,8 @@
         "stage": "02-components"
       },
       "lessons": [
+        "capacitors-in-power-converters",
+        "capacitors-in-power-converters-zh",
         "components"
       ],
       "related": [
@@ -1477,7 +1637,7 @@
         "f.dynamics",
         "f.ac"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Capacitors and inductors as real components: ESR, ESL, ripple-current ratings, saturation and tolerance.",
         "zh": "作为真实元件的电容与电感：ESR、ESL、纹波电流额定值、饱和与公差。"
@@ -1511,6 +1671,8 @@
       "lessons": [
         "buck-converter-fundamentals",
         "converters",
+        "steady-state-equivalent-circuit-and-efficiency",
+        "steady-state-equivalent-circuit-and-efficiency-zh",
         "switching-cells-and-steady-state-balance",
         "switching-cells-and-steady-state-balance-zh"
       ],
@@ -1595,6 +1757,10 @@
         "stage": "03-converters"
       },
       "lessons": [
+        "boost-converter-fundamentals",
+        "boost-converter-fundamentals-zh",
+        "buck-boost-converter-fundamentals",
+        "buck-boost-converter-fundamentals-zh",
         "converters"
       ],
       "parent": "pe.topologies",
@@ -1602,7 +1768,7 @@
       "requires": [
         "pe.buck"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Step-up and inverting converters, their conversion ratios, stresses and the right-half-plane zero.",
         "zh": "升压与反相变换器，它们的变比、应力以及右半平面零点。"
@@ -1634,7 +1800,11 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "converters"
+        "converters",
+        "diode-rectifiers-single-and-three-phase",
+        "diode-rectifiers-single-and-three-phase-zh",
+        "power-factor-correction-boost-rectifier",
+        "power-factor-correction-boost-rectifier-zh"
       ],
       "related": [
         "ps.three-phase"
@@ -1643,7 +1813,7 @@
         "pe.topologies",
         "f.ac"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Diode and controlled rectifiers, harmonics, power factor and power factor correction.",
         "zh": "二极管整流与可控整流、谐波、功率因数与功率因数校正。"
@@ -1680,8 +1850,14 @@
         "dq-frame-and-current-loop-zh",
         "inverter-device-and-dc-link-currents",
         "inverter-device-and-dc-link-currents-zh",
+        "multilevel-inverters",
+        "multilevel-inverters-zh",
+        "output-filters-l-lc-lcl",
+        "output-filters-l-lc-lcl-zh",
         "sine-triangle-pwm",
         "sine-triangle-pwm-zh",
+        "single-phase-inverter-and-pwm",
+        "single-phase-inverter-and-pwm-zh",
         "third-harmonic-injection-and-svm",
         "third-harmonic-injection-and-svm-zh",
         "two-level-inverter-switching-states",
@@ -1724,7 +1900,13 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "converters"
+        "converters",
+        "dual-active-bridge-fundamentals",
+        "dual-active-bridge-fundamentals-zh",
+        "flyback-converter-fundamentals",
+        "flyback-converter-fundamentals-zh",
+        "transformer-design-for-converters",
+        "transformer-design-for-converters-zh"
       ],
       "parent": "pe.topologies",
       "related": [
@@ -1734,7 +1916,7 @@
         "pe.topologies",
         "pe.magnetics"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Transformer-based converters such as flyback, forward, bridge and dual-active-bridge stages.",
         "zh": "基于变压器的变换器，例如反激、正激、桥式与双有源桥。"
@@ -1761,7 +1943,12 @@
       "legacy": {
         "stage": "03-converters"
       },
-      "lessons": [],
+      "lessons": [
+        "llc-gain-curve-fundamentals",
+        "llc-gain-curve-fundamentals-zh",
+        "soft-switching-zvs-and-zcs",
+        "soft-switching-zvs-and-zcs-zh"
+      ],
       "related": [
         "pe.losses"
       ],
@@ -1769,7 +1956,7 @@
         "pe.isolated",
         "f.signals"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Resonant tanks, LLC stages, zero-voltage and zero-current switching.",
         "zh": "谐振腔、LLC 变换器、零电压与零电流开关。"
@@ -1852,6 +2039,8 @@
       "lessons": [
         "electro-thermal-iteration",
         "electro-thermal-iteration-zh",
+        "pcb-cooling-of-surface-mount-devices",
+        "pcb-cooling-of-surface-mount-devices-zh",
         "practical-design",
         "reading-a-power-device-datasheet",
         "reading-a-power-device-datasheet-zh",
@@ -1902,7 +2091,11 @@
         "stage": "04-modeling-and-control"
       },
       "lessons": [
+        "averaging-and-the-buck-small-signal-model",
+        "averaging-and-the-buck-small-signal-model-zh",
         "buck-converter",
+        "design-oriented-analysis-of-transfer-functions",
+        "design-oriented-analysis-of-transfer-functions-zh",
         "dynamics-and-control"
       ],
       "related": [],
@@ -1947,9 +2140,19 @@
       },
       "lessons": [
         "buck-converter",
+        "cascaded-loops-limits-and-anti-windup",
+        "cascaded-loops-limits-and-anti-windup-zh",
+        "current-mode-control",
+        "current-mode-control-zh",
+        "digital-control-sampling-and-delay",
+        "digital-control-sampling-and-delay-zh",
         "dq-frame-and-current-loop",
         "dq-frame-and-current-loop-zh",
-        "dynamics-and-control"
+        "dynamics-and-control",
+        "input-filter-design-and-loop-interaction",
+        "input-filter-design-and-loop-interaction-zh",
+        "voltage-mode-control-and-compensator-design",
+        "voltage-mode-control-and-compensator-design-zh"
       ],
       "related": [],
       "requires": [
@@ -1983,7 +2186,9 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "dynamics-and-control"
+        "dynamics-and-control",
+        "switching-simulation-with-ngspice",
+        "switching-simulation-with-ngspice-zh"
       ],
       "related": [
         "pe.modelling"
@@ -1992,7 +2197,7 @@
         "pe.topologies",
         "f.computation"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Switching and averaged simulation with open tools, and checking a simulation result against hand analysis.",
         "zh": "使用开源工具进行开关模型与平均模型仿真，并用手算结果核对仿真。"
@@ -2020,6 +2225,10 @@
         "stage": "05-practical-design"
       },
       "lessons": [
+        "core-loss-and-winding-loss",
+        "core-loss-and-winding-loss-zh",
+        "inductor-design-step-by-step",
+        "inductor-design-step-by-step-zh",
         "practical-design"
       ],
       "related": [
@@ -2029,7 +2238,7 @@
         "f.magnetism",
         "f.ac"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Inductor and transformer design: saturation, core loss, copper loss and leakage.",
         "zh": "电感与变压器设计：饱和、磁芯损耗、铜损与漏感。"
@@ -2058,7 +2267,19 @@
       },
       "lessons": [
         "buck-converter",
-        "practical-design"
+        "current-and-voltage-sensing",
+        "current-and-voltage-sensing-zh",
+        "from-schematic-to-prototype",
+        "from-schematic-to-prototype-zh",
+        "insulation-creepage-and-clearance",
+        "insulation-creepage-and-clearance-zh",
+        "measuring-efficiency-and-loss",
+        "measuring-efficiency-and-loss-zh",
+        "practical-design",
+        "precharge-and-converter-protection",
+        "precharge-and-converter-protection-zh",
+        "probing-switching-waveforms",
+        "probing-switching-waveforms-zh"
       ],
       "related": [
         "pe.magnetics",
@@ -2137,14 +2358,20 @@
         "stage": "05-practical-design"
       },
       "lessons": [
-        "practical-design"
+        "conducted-emi-and-filter-design",
+        "conducted-emi-and-filter-design-zh",
+        "grounding-and-shielding",
+        "grounding-and-shielding-zh",
+        "practical-design",
+        "switching-loops-and-pcb-layout",
+        "switching-loops-and-pcb-layout-zh"
       ],
       "parent": "pe.practical",
       "related": [],
       "requires": [
         "pe.gate-driving"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Commutation loops, parasitic inductance, layout, filters and electromagnetic compatibility.",
         "zh": "换流回路、寄生电感、布局、滤波器与电磁兼容。"
@@ -2180,6 +2407,8 @@
         "stage": "06-systems-and-applications"
       },
       "lessons": [
+        "converter-specification-to-design-review",
+        "converter-specification-to-design-review-zh",
         "systems-applications"
       ],
       "related": [
@@ -2191,7 +2420,7 @@
         "pe.control",
         "pe.practical"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "How converters become products: chargers, server supplies, EV drives, solar inverters, requirements and trade-offs.",
         "zh": "变换器如何成为产品：充电器、服务器电源、电动汽车驱动、光伏逆变器，以及需求与权衡。"

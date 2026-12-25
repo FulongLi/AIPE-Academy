@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 408.99" width="290" height="269.56" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">采用单极性 PWM 时，同一只电感里的纹波电流小得多</title>
+<desc id="figure-desc">随调制比变化的两条曲线。双极性 PWM 的纹波几乎不变，而且很高。单极性 PWM 的纹波低得多：调制比到一半以前随之上升，之后持平。两条曲线上各有一个标记点表示所选的调制比。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">采用单极性 PWM 时，同一只电感里的纹波电流</text>
+<text x="6" y="51.28" class="t">小得多</text>
+<text x="6" y="75.48" class="s secf">2.5 mH 电感中纹波电流的最大峰峰值随调制比的变化</text>
+<g transform="translate(0 90.5)">
+<line x1="58" y1="175.17" x2="420" y2="175.17" class="grid thin"/>
+<text x="48.9" y="181.01" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="143.59" x2="420" y2="143.59" class="grid thin"/>
+<text x="48.9" y="149.43" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="112.01" x2="420" y2="112.01" class="grid thin"/>
+<text x="48.9" y="117.85" class="s secf num" text-anchor="end">6</text>
+<line x1="58" y1="80.43" x2="420" y2="80.43" class="grid thin"/>
+<text x="48.9" y="86.27" class="s secf num" text-anchor="end">8 A</text>
+<line x1="58" y1="206.74" x2="420" y2="206.74" class="zero thin"/>
+<line x1="58" y1="206.74" x2="420" y2="206.74" class="zero thin"/>
+<polyline points="98.22,81.06 178.67,81.06 259.11,81.06 346.19,81.06 399.89,81.06" class="s1 thick"/>
+<circle cx="178.67" cy="81.06" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="98.22,186.63 178.67,176.58 259.11,175.32 346.19,175.32 399.89,175.32" class="s3 thick"/>
+<circle cx="178.67" cy="176.58" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="98.22" y="227.61" class="s secf num" text-anchor="middle">0.2</text>
+<text x="178.67" y="227.61" class="s secf num" text-anchor="middle">0.4</text>
+<text x="259.11" y="227.61" class="s secf num" text-anchor="middle">0.6</text>
+<text x="339.56" y="227.61" class="s secf num" text-anchor="middle">0.8</text>
+<text x="420" y="227.61" class="s secf num" text-anchor="middle">1</text>
+<text x="6" y="16.69" class="s" text-anchor="start">调制比 0.40：双极性 7.96 A，单极性 1.91 A</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">最大谐波：460 V 和 130 V</text>
+</g>
+<g transform="translate(0 353.99)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">双极性</text>
+<line x1="112.55" y1="33.88" x2="145.93" y2="33.88" class="s3 thick"/>
+<text x="155.03" y="39.22" class="s">单极性</text>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 542.26" width="290" height="357.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Every ten kelvin less in the core doubles the life of an electrolytic capacitor</title>
+<desc id="figure-desc">A straight line on a logarithmic scale that falls from the upper left to the lower right: the lifetime against the temperature of the core from 40 degrees Celsius up to the rated 105 degrees, where it ends at 5000 hours and a dashed line marks the rating. A marked point shows the DC-link capacitor of the cell at the ambient temperature that is selected.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Every ten kelvin less in the core</text>
+<text x="6" y="51.28" class="t">doubles the life of an electrolytic</text>
+<text x="6" y="76.92" class="t">capacitor</text>
+<text x="6" y="101.12" class="s secf">Lifetime by the ten-kelvin rule against core</text>
+<text x="6" y="125.32" class="s secf">temperature, logarithmic scale; 5000 h at</text>
+<text x="6" y="149.52" class="s secf">105 °C, assumed</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="216.44" x2="420" y2="216.44" class="grid thin"/>
+<text x="48.9" y="222.28" class="s secf num" text-anchor="end">1 k</text>
+<line x1="58" y1="164.93" x2="420" y2="164.93" class="grid thin"/>
+<text x="48.9" y="170.77" class="s secf num" text-anchor="end">10 k</text>
+<line x1="58" y1="113.41" x2="420" y2="113.41" class="grid thin"/>
+<text x="48.9" y="119.25" class="s secf num" text-anchor="end">100 k</text>
+<line x1="58" y1="61.9" x2="420" y2="61.9" class="grid thin"/>
+<text x="48.9" y="67.74" class="s secf num" text-anchor="end">1 M</text>
+<line x1="58" y1="226.74" x2="420" y2="226.74" class="zero thin"/>
+<polyline points="58,79.63 384.81,180.43" class="s1 thick"/>
+<line x1="384.81" y1="56.74" x2="384.81" y2="226.74" class="sec dash"/>
+<text x="380.81" y="69.62" class="s secf" text-anchor="end">rated</text>
+<line x1="202.63" y1="124.24" x2="202.63" y2="226.74" class="sec dot"/>
+<circle cx="202.63" cy="124.24" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="247.61" class="s secf num" text-anchor="middle">40</text>
+<text x="158.56" y="247.61" class="s secf num" text-anchor="middle">60</text>
+<text x="259.11" y="247.61" class="s secf num" text-anchor="middle">80</text>
+<text x="384.81" y="247.61" class="s secf num" text-anchor="middle">105 °C</text>
+<text x="6" y="16.69" class="s" text-anchor="start">ambient 65 °C: core 68.8 °C</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">lifetime 61600 h, 7.0 years without a break</text>
+</g>
+<g transform="translate(0 451.37)">
+<line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>
+<text x="48.48" y="49.23" class="s">lifetime, in hours</text>
+<circle cx="13.51" cy="69.76" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="75.1" class="s">the DC-link capacitor</text>
+</g>
+</svg>

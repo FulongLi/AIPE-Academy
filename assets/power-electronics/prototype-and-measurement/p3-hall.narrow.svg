@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 518.33" width="290" height="341.63" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">An offset in the reading becomes a direct current in the output; the delay of this sensor costs the loop little</title>
+<desc id="figure-desc">Two panels. Above, two parallel lines through the zero crossing of the phase current: the upper one is the reading, which the controller holds on its reference, and the lower one the current that really flows, 0.25 A below it everywhere. Below, the phase lost at the crossover of the current loop falls as the bandwidth of the sensor rises: about 14 degrees at 2 kHz and 0.6 degrees at the assumed 50 kHz. A dashed line marks the 27.1 degrees that the sampling delay of the loop already costs.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">An offset in the reading becomes a</text>
+<text x="6" y="51.28" class="t">direct current in the output; the</text>
+<text x="6" y="76.92" class="t">delay of this sensor costs the loop</text>
+<text x="6" y="102.57" class="t">little</text>
+<text x="6" y="126.77" class="s secf">Above: phase current at its zero crossing, in</text>
+<text x="6" y="150.97" class="s secf">A. Below: phase a one-pole sensor takes from</text>
+<text x="6" y="175.17" class="s secf">the current loop, against its bandwidth. A</text>
+<text x="6" y="199.37" class="s secf">model, not a measurement</text>
+<g transform="translate(0 214.39)">
+<line x1="58" y1="110.39" x2="420" y2="110.39" class="grid thin"/>
+<text x="48.9" y="116.23" class="s secf num" text-anchor="end">−1</text>
+<line x1="58" y1="80.39" x2="420" y2="80.39" class="grid thin"/>
+<text x="48.9" y="86.23" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="50.39" x2="420" y2="50.39" class="grid thin"/>
+<text x="48.9" y="56.23" class="s secf num" text-anchor="end">1 A</text>
+<line x1="58" y1="80.39" x2="420" y2="80.39" class="zero thin"/>
+<polyline points="58,112.44 420,48.33" class="s2 thick"/>
+<polyline points="58,119.94 420,55.83" class="s1 thick"/>
+<text x="67.1" y="56.39" class="s" text-anchor="start">reading</text>
+<text x="410.9" y="108.89" class="s" text-anchor="end">current</text>
+<line x1="58" y1="122.39" x2="420" y2="122.39" class="zero thin"/>
+<text x="118.33" y="143.25" class="s secf num" text-anchor="middle">−0.1</text>
+<text x="239" y="143.25" class="s secf num" text-anchor="middle">0</text>
+<text x="359.67" y="143.25" class="s secf num" text-anchor="middle">0.1 ms</text>
+<line x1="58" y1="259.27" x2="420" y2="259.27" class="grid thin"/>
+<text x="48.9" y="265.11" class="s secf num" text-anchor="end">0°</text>
+<line x1="58" y1="235.27" x2="420" y2="235.27" class="grid thin"/>
+<text x="48.9" y="241.11" class="s secf num" text-anchor="end">10°</text>
+<line x1="58" y1="211.27" x2="420" y2="211.27" class="grid thin"/>
+<text x="48.9" y="217.11" class="s secf num" text-anchor="end">20°</text>
+<line x1="58" y1="187.27" x2="420" y2="187.27" class="grid thin"/>
+<text x="48.9" y="193.11" class="s secf num" text-anchor="end">30°</text>
+<line x1="58" y1="259.27" x2="420" y2="259.27" class="zero thin"/>
+<line x1="151.75" y1="182.47" x2="151.75" y2="266.47" class="grid thin"/>
+<line x1="285.87" y1="182.47" x2="285.87" y2="266.47" class="grid thin"/>
+<line x1="420" y1="182.47" x2="420" y2="266.47" class="grid thin"/>
+<text x="151.75" y="287.33" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="285.87" y="287.33" class="s secf num" text-anchor="middle">100 kHz</text>
+<text x="430.01" y="287.33" class="s secf num" text-anchor="end">1 MHz</text>
+<line x1="58" y1="194.17" x2="420" y2="194.17" class="sec dash"/>
+<text x="413.93" y="212.53" class="s secf" text-anchor="end">sampling delay of the loop: 27.1°</text>
+<polyline points="58,225.27 61.02,226.92 64.03,228.5 67.05,230.01 70.07,231.44 73.08,232.81 76.1,234.12 79.12,235.36 82.13,236.54 85.15,237.67 88.17,238.75 91.18,239.77 94.2,240.74 97.22,241.66 100.23,242.54 103.25,243.38 106.27,244.17 109.28,244.93 112.3,245.65 115.32,246.33 118.33,246.98 121.35,247.6 124.37,248.19 127.38,248.74 130.4,249.27 133.42,249.78 136.43,250.25 139.45,250.71 142.47,251.14 145.48,251.55 148.5,251.94 151.52,252.31 154.53,252.66 157.55,252.99 160.57,253.31 163.58,253.61 166.6,253.89 169.62,254.16 172.63,254.42 175.65,254.67 178.67,254.9 181.68,255.12 184.7,255.33 187.72,255.53 190.73,255.72 193.75,255.89 196.77,256.06 199.78,256.23 202.8,256.38 205.82,256.53 208.83,256.66 211.85,256.8 214.87,256.92 217.88,257.04 220.9,257.15 223.92,257.26 226.93,257.36 229.95,257.46 232.97,257.55 235.98,257.63 239,257.72 242.02,257.8 245.03,257.87 248.05,257.94 251.07,258.01 254.08,258.07 257.1,258.13 260.12,258.19 263.13,258.24 266.15,258.3 269.17,258.34 272.18,258.39 275.2,258.44 278.22,258.48 281.23,258.52 284.25,258.56 287.27,258.59 290.28,258.63 293.3,258.66 296.32,258.69 299.33,258.72 302.35,258.75 305.37,258.77 308.38,258.8 311.4,258.82 314.42,258.84 317.43,258.87 320.45,258.89 323.47,258.9 326.48,258.92 329.5,258.94 332.52,258.96 335.53,258.97 338.55,258.99 341.57,259 344.58,259.02 347.6,259.03 350.62,259.04 353.63,259.05 356.65,259.06 359.67,259.07 362.68,259.08 365.7,259.09 368.72,259.1 371.73,259.11 374.75,259.12 377.77,259.13 380.78,259.13 383.8,259.14 386.82,259.15 389.83,259.15 392.85,259.16 395.87,259.16 398.88,259.17 401.9,259.17 404.92,259.18 407.93,259.18 410.95,259.19 413.97,259.19 416.98,259.2 420,259.2" class="s4 thick"/>
+<circle cx="245.5" cy="257.88" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="245.5" y="242.86" class="s" text-anchor="middle">50 kHz: 0.58°</text>
+<line x1="58" y1="266.47" x2="420" y2="266.47" class="zero thin"/>
+<text x="6" y="16.69" class="s" text-anchor="start">offset 0.5 % of 50 A: lines 0.25 A apart</text>
+<text x="6" y="170.79" class="s" text-anchor="start">phase lost at 505 Hz against sensor bandwidth</text>
+</g>
+<g transform="translate(0 509.23)">
+
+</g>
+</svg>

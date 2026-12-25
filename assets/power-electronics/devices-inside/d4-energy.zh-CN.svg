@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 231.31" width="720" height="378.5" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">反向恢复电荷要按全部母线电压付出能量，而且大部分耗在开关里</title>
+<desc id="figure-desc">三根堆叠柱。每根的底部都是没有反向恢复时开通一次的 0.61 mJ。其上：肖特基二极管因电容充电增加 0.06 mJ，体二极管增加 0.32 mJ，PiN 二极管增加 1.82 mJ；增加部分顶上的一小段是耗在二极管自身的那一份。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">反向恢复电荷要按全部母线电压付出能量，而且大部分耗在开关里</text>
+<text x="6" y="22.55" class="s secf">800 V、22.7 A 下，续流管分别为三种假设的二极管时开通一次的能量</text>
+<g transform="translate(0 21.99)">
+<line x1="40" y1="109.45" x2="420" y2="109.45" class="grid thin"/>
+<text x="36.33" y="112.02" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="54.91" x2="420" y2="54.91" class="grid thin"/>
+<text x="36.33" y="57.48" class="s secf num" text-anchor="end">2 mJ</text>
+<line x1="40" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="40" y1="164" x2="420" y2="164" class="zero thin"/>
+<rect x="75.33" y="130.67" width="56" height="33.33" class="s1f" style="stroke:none"/>
+<rect x="75.33" y="127.18" width="56" height="3.49" rx="0" class="s2f" style="stroke:none"/>
+<rect x="75.33" y="127.18" width="56" height="1" rx="0" class="s4f" style="stroke:none"/>
+<text x="103.33" y="122.18" class="s num" text-anchor="middle">0.68 mJ</text>
+<text x="103.33" y="173.17" class="s secf" text-anchor="middle">肖特基</text>
+<rect x="202" y="130.67" width="56" height="33.33" class="s1f" style="stroke:none"/>
+<rect x="202" y="114.09" width="56" height="16.58" rx="0" class="s2f" style="stroke:none"/>
+<rect x="202" y="113.36" width="56" height="1" rx="0" class="s4f" style="stroke:none"/>
+<text x="230" y="108.36" class="s num" text-anchor="middle">0.93 mJ</text>
+<text x="230" y="173.17" class="s secf" text-anchor="middle">体二极管</text>
+<rect x="328.67" y="130.67" width="56" height="33.33" class="s1f" style="stroke:none"/>
+<rect x="328.67" y="38.45" width="56" height="92.22" rx="0" class="s2f" style="stroke:none"/>
+<rect x="328.67" y="31.17" width="56" height="7.27" rx="0" class="s4f" style="stroke:none"/>
+<text x="356.67" y="26.17" class="s num" text-anchor="middle">2.44 mJ</text>
+<text x="356.67" y="173.17" class="s secf" text-anchor="middle">PiN</text>
+</g>
+<g transform="translate(0 201.61)">
+<rect x="6" y="17.45" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="23.1" class="s">无反向恢复时的开通能量</text>
+<rect x="110.93" y="17.45" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="121.2" y="23.1" class="s">开关中增加的部分</text>
+<rect x="193.87" y="17.45" width="6.6" height="6.6" rx="1.22" class="s4f f"/>
+<text x="204.13" y="23.1" class="s">耗在二极管中的部分</text>
+</g>
+</svg>

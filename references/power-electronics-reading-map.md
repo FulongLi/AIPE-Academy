@@ -48,21 +48,21 @@ The table holds the areas above against the [curriculum map](../generated/curric
 | Knowledge area | Module | Lessons |
 | --- | --- | --- |
 | Introduction to power conversion | `pe.topologies` | `switching-cells-and-steady-state-balance` (written) |
-| Steady-state converter analysis | `pe.topologies`, `pe.buck`, `pe.boost` | `switching-cells-and-steady-state-balance` (written), `buck-converter-fundamentals` (written), `boost-converter-fundamentals` (planned) |
-| Losses, efficiency and equivalent circuits | `pe.topologies`, `pe.losses` | `steady-state-equivalent-circuit-and-efficiency` (planned), `conduction-and-switching-loss-estimation` (written), `loss-breakdown-and-efficiency-curves` (written) |
-| Practical switch realisation | `pe.devices` | `the-ideal-switch-and-real-devices` (written), `power-diodes-and-reverse-recovery` (planned) |
+| Steady-state converter analysis | `pe.topologies`, `pe.buck`, `pe.boost` | `switching-cells-and-steady-state-balance` (written), `buck-converter-fundamentals` (written), `boost-converter-fundamentals` (written), `buck-boost-converter-fundamentals` (written) |
+| Losses, efficiency and equivalent circuits | `pe.topologies`, `pe.losses` | `steady-state-equivalent-circuit-and-efficiency` (written), `conduction-and-switching-loss-estimation` (written), `loss-breakdown-and-efficiency-curves` (written) |
+| Practical switch realisation | `pe.devices` | `the-ideal-switch-and-real-devices` (written), `power-diodes-and-reverse-recovery` (written) |
 | Discontinuous conduction mode | `pe.buck` | `buck-converter-fundamentals` (written), which treats the boundary and the discontinuous mode of the buck converter |
 | Converter topologies | `pe.boost`, `pe.isolated` | `buck-boost-converter-from-zero-to-everything` (article), `cuk-sepic-zeta-converters` (article), `flyback-converter-from-zero-to-everything` (article), `forward-converter-from-zero-to-everything` (article), `push-pull-half-bridge-full-bridge` (article) |
-| Averaged modelling and AC equivalent circuits | `pe.modelling` | `averaging-and-the-buck-small-signal-model` (planned), `small-signal-modelling-boost-converter` (article) |
-| Converter transfer functions | `f.signals`, `pe.modelling` | `transfer-functions-and-bode-plots` (written), `averaging-and-the-buck-small-signal-model` (planned) |
-| Design-oriented analysis | `pe.modelling` | `design-oriented-analysis-of-transfer-functions` (planned) |
-| Controller design | `f.signals`, `pe.control` | `feedback-loop-gain-and-stability-margins` (written), `voltage-mode-control-and-compensator-design` (planned), `cascaded-loops-limits-and-anti-windup` (planned) |
-| Input filter design | `pe.control` | `input-filter-design-and-loop-interaction` (planned) |
-| Current-programmed control | `pe.control` | `current-mode-control` (planned) |
-| Digital control | `pe.control` | `digital-control-sampling-and-delay` (planned), `dq-frame-and-current-loop` (written) |
-| Magnetics and magnetic component design | `f.magnetism`, `pe.magnetics`, `pe.isolated` | `magnetic-circuits-and-inductance` (written), `inductor-design-step-by-step` (planned), `core-loss-and-winding-loss` (planned), `transformer-design-for-converters` (planned) |
-| Rectifiers and harmonics | `f.ac`, `pe.rectifiers` | `periodic-waveforms-average-rms-and-harmonics` (written), `diode-rectifiers-single-and-three-phase` (planned), `power-factor-correction-boost-rectifier` (planned) |
-| Resonant conversion and soft switching | `pe.resonant` | `soft-switching-zvs-and-zcs` (planned), `llc-resonant-converter` (article) |
+| Averaged modelling and AC equivalent circuits | `pe.modelling` | `averaging-and-the-buck-small-signal-model` (written), `small-signal-modelling-boost-converter` (article) |
+| Converter transfer functions | `f.signals`, `pe.modelling` | `transfer-functions-and-bode-plots` (written), `averaging-and-the-buck-small-signal-model` (written) |
+| Design-oriented analysis | `pe.modelling` | `design-oriented-analysis-of-transfer-functions` (written) |
+| Controller design | `f.signals`, `pe.control` | `feedback-loop-gain-and-stability-margins` (written), `voltage-mode-control-and-compensator-design` (written), `cascaded-loops-limits-and-anti-windup` (written) |
+| Input filter design | `pe.control` | `input-filter-design-and-loop-interaction` (written) |
+| Current-programmed control | `pe.control` | `current-mode-control` (written) |
+| Digital control | `pe.control` | `digital-control-sampling-and-delay` (written), `dq-frame-and-current-loop` (written) |
+| Magnetics and magnetic component design | `f.magnetism`, `pe.magnetics`, `pe.isolated` | `magnetic-circuits-and-inductance` (written), `inductor-design-step-by-step` (written), `core-loss-and-winding-loss` (written), `transformer-design-for-converters` (written) |
+| Rectifiers and harmonics | `f.ac`, `pe.rectifiers` | `periodic-waveforms-average-rms-and-harmonics` (written), `diode-rectifiers-single-and-three-phase` (written), `power-factor-correction-boost-rectifier` (written) |
+| Resonant conversion and soft switching | `pe.resonant` | `soft-switching-zvs-and-zcs` (written), `llc-gain-curve-fundamentals` (written), `llc-resonant-converter` (article) |
 
 Where AIPE Academy differs on purpose:
 

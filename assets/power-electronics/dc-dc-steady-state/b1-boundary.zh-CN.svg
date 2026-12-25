@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 225.62" width="720" height="369.2" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">轻载时电感电流降到零，输出电压高于仅由占空比决定的值</title>
+<desc id="figure-desc">两个周期内的三条电感电流曲线，开关导通时上升的斜率相同。负载为 19.2 欧时，三角波位于 2.5 A 附近。负载为 240 欧时，电流在每个周期结束时刚好降到零。负载为 500 欧时，电流提前降到零并保持为零，直到开关再次导通，输出电压为 31.2 V，而不是 24 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">轻载时电感电流降到零，输出电压高于仅由占空比决定的值</text>
+<text x="6" y="22.55" class="s secf">占空比 50 % 时三种负载下两个周期内的电感电流</text>
+<g transform="translate(0 28.18)">
+<line x1="40" y1="108" x2="420" y2="108" class="grid thin"/>
+<text x="36.33" y="110.57" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="58" x2="420" y2="58" class="grid thin"/>
+<text x="36.33" y="60.57" class="s secf num" text-anchor="end">2</text>
+<line x1="40" y1="8" x2="420" y2="8" class="grid thin"/>
+<text x="36.33" y="10.57" class="s secf num" text-anchor="end">3 A</text>
+<line x1="40" y1="158" x2="420" y2="158" class="zero thin"/>
+<polyline points="40,43 135,23 135,23 230,43 230,43 325,23 325,23 420,43 420,43" class="s1 thick"/>
+<polyline points="40,158 135,138 135,138 230,158 230,158 325,138 325,138 420,158 420,158" class="s2 thick"/>
+<polyline points="40,158 135,138 135,138 194.32,158 194.32,158 230,158 230,158 325,138 325,138 384.32,158 384.32,158 420,158 420,158" class="s3 thick"/>
+<line x1="40" y1="158" x2="420" y2="158" class="zero thin"/>
+<text x="40" y="167.17" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="167.17" class="s secf num" text-anchor="middle">5</text>
+<text x="230" y="167.17" class="s secf num" text-anchor="middle">10</text>
+<text x="325" y="167.17" class="s secf num" text-anchor="middle">15</text>
+<text x="420" y="167.17" class="s secf num" text-anchor="middle">20 μs</text>
+</g>
+<g transform="translate(0 201.79)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">19.2 Ω：24.0 V，连续</text>
+<line x1="115.72" y1="14.89" x2="129.17" y2="14.89" class="s2 thick"/>
+<text x="132.84" y="17.23" class="s">240 Ω：24.0 V，临界</text>
+<line x1="221.34" y1="14.89" x2="234.79" y2="14.89" class="s3 thick"/>
+<text x="238.45" y="17.23" class="s">500 Ω：31.2 V，断续</text>
+</g>
+</svg>

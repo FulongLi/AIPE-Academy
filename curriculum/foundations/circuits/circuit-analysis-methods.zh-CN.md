@@ -146,7 +146,7 @@ python labs/foundations/circuit_methods.py --wire 0.6 --load 9.6
 
 ## AIPE 中的应用
 
-计划中关于稳态等效电路的一课，把变换器换成一个直流等效电路，其中有理想变比和各个损耗元件。
+[稳态等效电路](../../power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.zh-CN.md)一课，把变换器换成一个直流等效电路，其中有理想变比和各个损耗元件。
 
 电路仿真器求解的就是节点方程：装有 ngspice 时，[开关和直流母线承受什么](../../power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md)一课的实验脚本还会用 ngspice 把它的电路再仿真一遍，作为可选的核对。本课不需要任何 AIPE 工具。
 

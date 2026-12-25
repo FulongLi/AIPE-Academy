@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 243.78" width="720" height="398.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">头几个过孔很有用；过了九个就所剩无几</title>
+<desc id="figure-desc">结到环境热阻随导热过孔数（0 到 25）变化的两条曲线。两面铜面积相同时曲线几乎是平的。器件一面只有 1 平方厘米铜时，曲线在头几个过孔处陡降，大约九个以后变平。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">头几个过孔很有用；过了九个就所剩无几</text>
+<text x="6" y="22.55" class="s secf">模型结果：结到环境热阻（K/W）与导热过孔数的关系；背面铜 8 cm²</text>
+<g transform="translate(0 28.66)">
+<line x1="44" y1="157.33" x2="424" y2="157.33" class="grid thin"/>
+<text x="40.33" y="159.9" class="s secf num" text-anchor="end">60</text>
+<line x1="44" y1="114.48" x2="424" y2="114.48" class="grid thin"/>
+<text x="40.33" y="117.04" class="s secf num" text-anchor="end">80</text>
+<line x1="44" y1="71.62" x2="424" y2="71.62" class="grid thin"/>
+<text x="40.33" y="74.19" class="s secf num" text-anchor="end">100</text>
+<line x1="44" y1="28.76" x2="424" y2="28.76" class="grid thin"/>
+<text x="40.33" y="31.33" class="s secf num" text-anchor="end">120 K/W</text>
+<line x1="44" y1="157.33" x2="424" y2="157.33" class="zero thin"/>
+<text x="44" y="166.5" class="s secf num" text-anchor="middle">0</text>
+<text x="59.2" y="166.5" class="s secf num" text-anchor="middle"></text>
+<text x="104.8" y="166.5" class="s secf num" text-anchor="middle">4</text>
+<text x="180.8" y="166.5" class="s secf num" text-anchor="middle">9</text>
+<text x="287.2" y="166.5" class="s secf num" text-anchor="middle">16</text>
+<text x="424" y="166.5" class="s secf num" text-anchor="middle">25 个</text>
+<polyline points="44,119.08 59.2,120.61 74.4,121.83 89.6,122.83 104.8,123.65 120,124.35 135.2,124.95 150.4,125.46 165.6,125.92 180.8,126.31 196,126.66 211.2,126.98 226.4,127.26 241.6,127.52 256.8,127.75 272,127.96 287.2,128.16 302.4,128.34 317.6,128.5 332.8,128.65 348,128.8 363.2,128.93 378.4,129.05 393.6,129.17 408.8,129.27 424,129.37" class="s1 thick"/>
+<circle cx="44" cy="119.08" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="59.2" cy="120.61" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="104.8" cy="123.65" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="180.8" cy="126.31" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="287.2" cy="128.16" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="424" cy="129.37" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,24.35 59.2,45.59 74.4,59.01 89.6,68.25 104.8,75 120,80.16 135.2,84.22 150.4,87.5 165.6,90.21 180.8,92.48 196,94.41 211.2,96.08 226.4,97.53 241.6,98.8 256.8,99.93 272,100.93 287.2,101.83 302.4,102.65 317.6,103.38 332.8,104.05 348,104.67 363.2,105.23 378.4,105.75 393.6,106.23 408.8,106.68 424,107.09" class="s2 thick"/>
+<circle cx="44" cy="24.35" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="59.2" cy="45.59" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="104.8" cy="75" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="180.8" cy="92.48" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="287.2" cy="101.83" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="424" cy="107.09" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="48.89" y="26.92" class="s num" text-anchor="start">122.1</text>
+<text x="424" y="102.69" class="s num" text-anchor="end">83.4</text>
+<text x="424" y="138.91" class="s num" text-anchor="end">73.0</text>
+</g>
+<g transform="translate(0 201.61)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">两面各 8 cm²</text>
+<line x1="83.75" y1="20.75" x2="97.2" y2="20.75" class="s2 thick"/>
+<text x="100.86" y="23.1" class="s">器件一面只有 1 cm²</text>
+<text x="6" y="36.67" class="s secf">单个过孔的铜壁：两面之间 190 K/W（假设的几何尺寸）。计算结果，不是测量值。</text>
+</g>
+</svg>

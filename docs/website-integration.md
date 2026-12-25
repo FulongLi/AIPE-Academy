@@ -124,6 +124,94 @@ No lesson was added or removed and no address changed. What a refresh will see:
 - **The map.** Seven planned lessons were added (55 planned entries): `complex-numbers-for-ac-circuits`, `measuring-voltage-current-and-time`, `current-and-voltage-sensing`, `buck-boost-converter-fundamentals`, `flyback-converter-fundamentals`, `dual-active-bridge-fundamentals`, `llc-gain-curve-fundamentals`. The planned entry `grounding-shielding-and-measurement` is now `grounding-and-shielding`; it was never a page.
 - **Third-party material.** `THIRD_PARTY_NOTICES.md` is new: the circuit symbols come from a CC0 sheet, and the notice records where from.
 
+## What changes for the website with the practice lessons and the design review
+
+Ten lesson pages are new under `/academy/power-electronics/` (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`: `from-schematic-to-prototype`, `measuring-efficiency-and-loss`, `precharge-and-converter-protection` and `insulation-creepage-and-clearance` (module `pe.practical`), with figures in `assets/academy/power-electronics/prototype-and-measurement/*.svg` (prefixes `p1-`, `p4-`, `p5-`, `p6-`), and `converter-specification-to-design-review` (module `pe.applications`), with figures in `assets/academy/power-electronics/design-review/*.svg` (prefix `a1-`) and its source in the new folder `curriculum/power-electronics/systems-integration/`. One figure of each lesson is interactive: `p1-energy`, `p4-instrument`, `p5-energy`, `p6-slot` and `a1-review`.
+
+The five were `planned` entries of the map and are now lessons; stages 05 and 06 of the seven-stage path list them. These are practice lessons: every figure is a calculation or a model and says so, and no page should present them as laboratory results or as compliance guidance.
+
+## What changes for the website with modelling and the first control lessons
+
+Eight lesson pages are new under `/academy/power-electronics/` (four English, four `-zh`), all `draft`, the Chinese editions `machine-translation`: `averaging-and-the-buck-small-signal-model`, `design-oriented-analysis-of-transfer-functions` (module `pe.modelling`), `voltage-mode-control-and-compensator-design` and `current-mode-control` (module `pe.control`). Their figures arrive as `assets/academy/power-electronics/modelling-and-control/*.svg` (prefixes `m1-`, `m2-`, `k1-`, `k2-`). Five of them are interactive, with frames and a manifest as described below: `m1-bode`, `m2-bode`, `k1-loop-gain`, `k1-load-step` and `k2-ramp`.
+
+The four were `planned` entries of the map and are now lessons. `next` changed on `electro-thermal-iteration` and its `-zh` twin, which now lead to the first of them; the last of them leads to `dq-frame-and-current-loop`. Stage 04 of the seven-stage path lists the new lessons. Two prerequisites that the map names are left out of the records until the Foundations lessons they point to exist: `transfer-functions-and-bode-plots` and `feedback-loop-gain-and-stability-margins`.
+
+## What changes for the website with the later control lessons, simulation and board cooling
+
+Ten lesson pages are new under `/academy/power-electronics/` (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`: `input-filter-design-and-loop-interaction`, `cascaded-loops-limits-and-anti-windup` and `digital-control-sampling-and-delay` (module `pe.control`; figures `k3-`, `k4-`, `k5-` in `assets/academy/power-electronics/modelling-and-control/`), `switching-simulation-with-ngspice` (module `pe.simulation`; figures `s1-` in `assets/academy/power-electronics/simulation/`) and `pcb-cooling-of-surface-mount-devices` (module `pe.thermal`; figures `t6-` in `assets/academy/power-electronics/board-cooling/`). Interactive: `k3-impedances`, `k4-separation`, `k4-windup`, `k5-delay`, `s1-settling` and `t6-area`.
+
+The five were `planned` entries of the map and are now lessons. The control lessons now follow one another without a gap, from `averaging-and-the-buck-small-signal-model` to `dq-frame-and-current-loop`, and `next` on the lessons between them changed accordingly. The simulation lesson shows a netlist in a code block; it was run with ngspice 42 while the lesson was written, and the page should not suggest that the website runs it.
+
+## What changes for the website with the boost converter, the equivalent circuit and capacitors
+
+Six lesson pages are new (three English, three `-zh`), all `draft`, the Chinese editions `machine-translation`, all under `/academy/power-electronics/`: `steady-state-equivalent-circuit-and-efficiency` (module `pe.topologies`), `capacitors-in-power-converters` (`pe.passives`) and `boost-converter-fundamentals` (`pe.boost`). Their figures arrive as `assets/academy/power-electronics/dc-dc-steady-state/*.svg`, with narrow twins.
+
+- **Four more interactive figures**, all of kind `range`, to the contract below: `e1-ceiling` (duty cycle, nine steps), `k1-ripple` (series resistance of a capacitor, six steps, unevenly spaced), `k1-lifetime` (ambient temperature, seven steps) and `b1-duty` (duty cycle, seven steps). `k1-ripple` and `k1-lifetime` belong to one lesson. Nothing in the contract changed.
+- `b1-circuit` and `e1-circuit` are circuit diagrams drawn with the schematic kit, like every schematic of the course.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 52 planned entries. `next` changed on `switching-cells-and-steady-state-balance`, `conduction-and-switching-behaviour` (and their `-zh` twins) and `buck-converter-fundamentals`. The text of the switching-cell lesson changed in its last section (what AIPE Electrical Design computes) and in its navigation line, so its `sha256` changed. Stage 02 and stage 03 of the seven-stage path list the new lessons.
+
+## What changes for the website with diodes, device structure and safe operating area
+
+Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`, all in module `pe.devices`: `power-diodes-and-reverse-recovery`, `mosfet-and-igbt-structure` and `safe-operating-area`. Their figures arrive as `assets/academy/power-electronics/devices-inside/*.svg`, with narrow twins.
+
+- **Three more interactive figures**, all of kind `range`: `d4-switch` (rate of rise of the current, five steps, unevenly spaced), `s4-resistance` (rated voltage, five steps, unevenly spaced) and `a4-derating` (case temperature, six steps).
+- **Two cross-sections of a device cell** (`s4-cell`, `s4-igbt`) are schematic drawings of layers made by the figure script; they are not circuit diagrams and do not wait for the drawing kit.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 49 planned entries. `next` changed on `conduction-and-switching-behaviour` and its `-zh` twin, whose navigation line changed with it, as did that of `capacitors-in-power-converters`. Stage 02 of the seven-stage path lists the new lessons.
+
+## What changes for the website with inductor design, magnetic losses and the transformer
+
+Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`: `inductor-design-step-by-step` and `core-loss-and-winding-loss` in module `pe.magnetics`, `transformer-design-for-converters` in module `pe.isolated`. Their figures arrive as `assets/academy/power-electronics/magnetics/*.svg`, with narrow twins.
+
+- **Two source folders are new**: `curriculum/power-electronics/magnetics-design/` and `curriculum/power-electronics/isolated-and-resonant/`, named after their tracks. The lesson URLs do not contain the folder.
+- **Three more interactive figures**, all of kind `range`: `i1-gap` (air gap, eight steps, unevenly spaced, the designed gap as default), `m1-diameter` (wire diameter, seven steps, unevenly spaced) and `t1-turns` (primary turns, six steps, unevenly spaced).
+- `t1-model`, the equivalent circuit of the transformer, is drawn with the schematic kit. The sections through the core and the winding windows (`i1-core`, `i1-window`, `t1-window`) are scale drawings made by the figure module, not circuit diagrams.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 46 planned entries. `next` changed on `dead-time-miller-turn-on-and-protection` and its `-zh` twin, whose navigation line now leads to the inductor lesson. Stage 03 of the seven-stage path lists the two magnetics lessons and stage 06 the transformer lesson.
+- `requirements-labs.txt` gained AIPE Magnetics Design at v0.8.0, which the lab of the loss lesson compares itself with when it is installed.
+
+## What changes for the website with rectifiers, the single-phase inverter, filters and multilevel inverters
+
+Ten more lesson pages (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`: `diode-rectifiers-single-and-three-phase` and `power-factor-correction-boost-rectifier` in module `pe.rectifiers`; `single-phase-inverter-and-pwm`, `output-filters-l-lc-lcl` and `multilevel-inverters` in module `pe.inverters`. Their figures arrive as `assets/academy/power-electronics/rectifiers-and-inverters/*.svg`, with narrow twins.
+
+- **Five more interactive figures**, all of kind `range`: `r2-single` (capacitor, seven steps), `p2-ripple` (load, six steps), `v2-ripple` (modulation index, five steps, the design point among them), `f2-damping` (damping resistor, six steps, the first without a resistor, where one read-out is the word "unbounded") and `n2-modulation` (modulation index, five steps). All are unevenly spaced.
+- **Five circuit diagrams** drawn with the schematic kit: `r2-circuits`, `p2-circuit`, `v2-bridges`, `f2-filters` and `n2-leg`. In the narrow edition `r2-circuits`, `v2-bridges` and `f2-filters` stack their circuits, and `p2-circuit` is drawn in two rows joined by the terminals *a* and *b*.
+- The five lessons were `planned` entries of the map and are now lessons, so the map holds 41 planned entries. `next` changed on `core-loss-and-winding-loss` and `inverter-device-and-dc-link-currents` (and their `-zh` twins); the navigation lines of `inverter-device-and-dc-link-currents` and `two-level-inverter-switching-states` changed with the order. Stage 03 of the seven-stage path lists the new lessons.
+
+## What changes for the website with the dual active bridge and soft switching
+
+Four more lesson pages (two English, two `-zh`), `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`: `dual-active-bridge-fundamentals` in module `pe.isolated` and `soft-switching-zvs-and-zcs` in module `pe.resonant`. Their figures arrive as `assets/academy/power-electronics/dual-active-bridge/*.svg` and `assets/academy/power-electronics/soft-switching/*.svg`, with narrow twins.
+
+- **Two more interactive figures** of kind `range`: `x1-waveforms` (phase shift, nine steps, unevenly spaced, the design point of 22.5 degrees among them) and `z1-transition` (inductor current, seven steps, unevenly spaced). Below the least current the curve of `z1-transition` stops short of the rail, and the read-outs give the voltage left and the energy lost if the switch turned on at that instant.
+- The narrow edition of `x1-circuit` draws the two bridges in two rows joined by the terminals *a* and *b*.
+- The two lessons were `planned` entries of the map and are now lessons, so the map holds 39 planned entries. `next` changed on `transformer-design-for-converters` and its `-zh` twin, whose navigation line now names the dual active bridge before the article on the website. Stage 06 of the seven-stage path lists both lessons.
+- The lab of the dual active bridge compares itself with AIPE Electrical Design (already in `requirements-labs.txt`) where that tool is installed.
+
+## What changes for the website with the flyback converter
+
+Two more lesson pages (English and `-zh`), `draft`, the Chinese edition `machine-translation`: `flyback-converter-fundamentals` in module `pe.isolated`, under `/academy/power-electronics/`. Its figures arrive as `assets/academy/power-electronics/flyback/*.svg`, with narrow twins.
+
+- **One more interactive figure** of kind `range`: `y1-waveforms` (load current, six steps, unevenly spaced; the lowest steps are in discontinuous conduction).
+- The lesson was a `planned` entry of the map and is now a lesson, so the map holds 38 planned entries. `next` changed on `transformer-design-for-converters`, and `prerequisites` on `dual-active-bridge-fundamentals` (and their `-zh` twins); their navigation lines follow. Stage 06 of the seven-stage path lists the lesson.
+
+## What changes for the website with the LLC gain curve
+
+Two more lesson pages (English and `-zh`), `draft`, the Chinese edition `machine-translation`: `llc-gain-curve-fundamentals` in module `pe.resonant`, under `/academy/power-electronics/`. Its figures arrive as `assets/academy/power-electronics/llc-gain/*.svg`, with narrow twins.
+
+- **One more interactive figure** of kind `range`: `g1-gain` (load, five steps, unevenly spaced). The gain axis ends at 2.4; the peaks of the two lightest loads lie above it, and their read-outs give the value.
+- The lesson was a `planned` entry of the map and is now a lesson, so the map holds 37 planned entries. `next` changed on `soft-switching-zvs-and-zcs` and its `-zh` twin, whose navigation line now names this lesson. Stage 06 of the seven-stage path lists the lesson.
+
+## What changes for the website with the buck-boost converter
+
+Two more lesson pages (English and `-zh`), `draft`, the Chinese edition `machine-translation`: `buck-boost-converter-fundamentals` in module `pe.boost`, under `/academy/power-electronics/`. Its figures arrive as `assets/academy/power-electronics/buck-boost/*.svg`, with narrow twins.
+
+- **One more interactive figure** of kind `range`: `u1-waveforms` (duty cycle, six steps from 0.2 to 0.7, evenly spaced).
+- The lesson was a `planned` entry of the map and is now a lesson, so the map holds 36 planned entries. `next` changed on `boost-converter-fundamentals` and its `-zh` twin, whose navigation line now names this lesson before the article on the website. Stage 03 of the seven-stage path lists the lesson.
+
+## What changes for the website with layout, EMI, sensing and probing
+
+Ten lesson pages are new under `/academy/power-electronics/` (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`: `switching-loops-and-pcb-layout`, `conducted-emi-and-filter-design` and `grounding-and-shielding` (module `pe.emi-pcb`), with figures in `assets/academy/power-electronics/layout-and-emi/*.svg` (prefixes `e1-`, `e2-`, `e3-`), and `current-and-voltage-sensing` and `probing-switching-waveforms` (module `pe.practical`), with figures in `assets/academy/power-electronics/prototype-and-measurement/*.svg` (prefixes `p3-`, `p2-`). One figure of each lesson is interactive: `e1-geometry`, `e2-filter`, `e3-return`, `p3-shunt` and `p2-bandwidth`.
+
+The five were `planned` entries of the map and are now lessons. These are practice lessons: every figure is a calculation or a model and says so, no instrument is imitated, and the assumed limit line of the EMI lesson is no standard's limit; no page should present them as measurements or as compliance guidance.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

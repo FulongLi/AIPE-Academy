@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 251.44" width="720" height="411.45" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">磁芯损耗随磁通密度和频率急剧上升</title>
+<desc id="figure-desc">双对数坐标上三条平行的直线，从左下升到右上，分别对应 50、100 和 200 kHz，频率越高位置越靠上。中间那条线上标出两个点：本课的电感，20.0 mT、1.7 kW/m³；以及材料的参考点，100 mT、100 kW/m³。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">磁芯损耗随磁通密度和频率急剧上升</text>
+<text x="6" y="22.55" class="s secf">正弦磁通密度下单位体积损耗随其幅值的变化，三种频率，双对数坐标；假设的材料，单位 kW/m³</text>
+<g transform="translate(0 25.99)">
+<line x1="74.71" y1="10" x2="74.71" y2="186" class="grid thin"/>
+<line x1="185.25" y1="10" x2="185.25" y2="186" class="grid thin"/>
+<line x1="268.87" y1="10" x2="268.87" y2="186" class="grid thin"/>
+<line x1="352.49" y1="10" x2="352.49" y2="186" class="grid thin"/>
+<line x1="401.4" y1="10" x2="401.4" y2="186" class="grid thin"/>
+<line x1="40" y1="165.05" x2="420" y2="165.05" class="grid thin"/>
+<text x="36.33" y="167.61" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="123.14" x2="420" y2="123.14" class="grid thin"/>
+<text x="36.33" y="125.71" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="81.24" x2="420" y2="81.24" class="grid thin"/>
+<text x="36.33" y="83.8" class="s secf num" text-anchor="end">100</text>
+<line x1="40" y1="39.33" x2="420" y2="39.33" class="grid thin"/>
+<text x="36.33" y="41.9" class="s secf num" text-anchor="end">1000</text>
+<text x="74.71" y="195.17" class="s secf num" text-anchor="middle">20</text>
+<text x="185.25" y="195.17" class="s secf num" text-anchor="middle">50</text>
+<text x="268.87" y="195.17" class="s secf num" text-anchor="middle">100</text>
+<text x="352.49" y="195.17" class="s secf num" text-anchor="middle"></text>
+<text x="401.4" y="195.17" class="s secf num" text-anchor="middle">300 mT</text>
+<polyline points="40,185.21 74.71,172.12 185.25,130.43 268.87,98.9 352.49,67.36 401.4,48.91" class="s3"/>
+<polyline points="40,167.55 74.71,154.46 185.25,112.77 268.87,81.24 352.49,49.7 401.4,31.25" class="s1 thick"/>
+<polyline points="40,149.89 74.71,136.8 185.25,95.11 268.87,63.58 352.49,32.04 401.4,13.59" class="s2"/>
+<circle cx="74.71" cy="155.74" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="268.87" cy="81.24" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 227.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s3 thick"/>
+<text x="23.11" y="17.23" class="s">50 kHz</text>
+<line x1="61.75" y1="14.89" x2="75.2" y2="14.89" class="s1 thick"/>
+<text x="78.86" y="17.23" class="s">100 kHz</text>
+<line x1="121.61" y1="14.89" x2="135.05" y2="14.89" class="s2 thick"/>
+<text x="138.72" y="17.23" class="s">200 kHz</text>
+<circle cx="184.77" cy="14.89" r="2.44" class="s4f" style="stroke:none"/>
+<text x="191.73" y="17.23" class="s">本课的电感（三角形磁通）</text>
+<circle cx="297.03" cy="14.89" r="2.44" class="inkf" style="stroke:none"/>
+<text x="304" y="17.23" class="s">参考点</text>
+</g>
+</svg>

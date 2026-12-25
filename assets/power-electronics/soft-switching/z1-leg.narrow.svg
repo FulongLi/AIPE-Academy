@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 405.58" width="290" height="267.31" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Before a switch turns on, the current must have emptied its capacitance and filled the other one</title>
+<desc id="figure-desc">A circuit. Two switches in series across the DC link, each with its diode and with a capacitor drawn across it, its output capacitance. From the midpoint an inductor leads away, and an arrow shows its current flowing into the midpoint. The lower switch has just turned off: the current charges the lower capacitance and discharges the upper one.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Before a switch turns on, the current</text>
+<text x="6" y="51.28" class="t">must have emptied its capacitance and</text>
+<text x="6" y="76.92" class="t">filled the other one</text>
+<text x="6" y="101.12" class="s secf">Leg on 800 V with the output capacitance of</text>
+<text x="6" y="125.32" class="s secf">each switch and an inductor of 10 μH at its</text>
+<text x="6" y="149.52" class="s secf">midpoint</text>
+<g transform="translate(0 133.61)">
+<polyline points="172.75,97 172.75,127" class="ink"/>
+<polyline points="67.75,82 67.75,37 247.75,37" class="ink"/>
+<polyline points="67.75,142 67.75,187 247.75,187" class="ink"/>
+<polyline points="247.75,97 247.75,127" class="ink"/>
+<polyline points="172.75,112 292.75,112" class="ink"/>
+<polyline points="352.75,112 379.45,112" class="ink"/>
+<path d="M 67.75 82 L 67.75 107.5" class="ink"/>
+<path d="M 67.75 116.5 L 67.75 142" class="ink"/>
+<path d="M 52.75 107.5 L 82.75 107.5" class="ink"/>
+<path d="M 52.75 116.5 L 82.75 116.5" class="ink"/>
+<path d="M 187.75 59.5 L 195.25 74.5" class="ink"/>
+<path d="M 180.25 74.5 L 187.75 59.5" class="ink"/>
+<path d="M 195.25 74.5 L 180.25 74.5" class="ink"/>
+<path d="M 180.25 59.5 L 195.25 59.5" class="ink"/>
+<path d="M 172.75 89.5 L 187.75 89.5" class="ink"/>
+<path d="M 187.75 44.5 L 172.75 44.5" class="ink"/>
+<path d="M 172.75 37 L 172.75 56.5" class="ink"/>
+<path d="M 172.75 97 L 172.75 67" class="ink"/>
+<path d="M 187.75 89.5 L 187.75 44.5" class="ink"/>
+<path d="M 157.75 74.5 L 157.75 82" class="ink"/>
+<path d="M 153.25 82 L 153.25 52" class="ink"/>
+<path d="M 135.25 82 L 153.25 82" class="ink"/>
+<path d="M 157.75 77.5 L 172.75 77.5" class="ink"/>
+<path d="M 157.75 56.5 L 172.75 56.5" class="ink"/>
+<path d="M 162.25 67 L 172.75 67" class="ink"/>
+<path d="M 162.25 67 L 168.77 69.84 L 168.77 64.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 157.75 63.25 L 157.75 70.75" class="ink"/>
+<path d="M 157.75 52 L 157.75 59.5" class="ink"/>
+<path d="M 175.03 89.5 C 175.03 90.75 174.01 91.77 172.75 91.77 C 171.49 91.77 170.47 90.75 170.47 89.5 C 170.47 88.25 171.49 87.23 172.75 87.23 C 174.01 87.23 175.03 88.25 175.03 89.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 175.03 44.5 C 175.03 45.75 174.01 46.77 172.75 46.77 C 171.49 46.77 170.47 45.75 170.47 44.5 C 170.47 43.25 171.49 42.23 172.75 42.23 C 174.01 42.23 175.03 43.25 175.03 44.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 187.75 149.5 L 195.25 164.5" class="ink"/>
+<path d="M 180.25 164.5 L 187.75 149.5" class="ink"/>
+<path d="M 195.25 164.5 L 180.25 164.5" class="ink"/>
+<path d="M 180.25 149.5 L 195.25 149.5" class="ink"/>
+<path d="M 172.75 179.5 L 187.75 179.5" class="ink"/>
+<path d="M 187.75 134.5 L 172.75 134.5" class="ink"/>
+<path d="M 172.75 127 L 172.75 146.5" class="ink"/>
+<path d="M 172.75 187 L 172.75 157" class="ink"/>
+<path d="M 187.75 179.5 L 187.75 134.5" class="ink"/>
+<path d="M 157.75 164.5 L 157.75 172" class="ink"/>
+<path d="M 153.25 172 L 153.25 142" class="ink"/>
+<path d="M 135.25 172 L 153.25 172" class="ink"/>
+<path d="M 157.75 167.5 L 172.75 167.5" class="ink"/>
+<path d="M 157.75 146.5 L 172.75 146.5" class="ink"/>
+<path d="M 162.25 157 L 172.75 157" class="ink"/>
+<path d="M 162.25 157 L 168.77 159.84 L 168.77 154.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 157.75 153.25 L 157.75 160.75" class="ink"/>
+<path d="M 157.75 142 L 157.75 149.5" class="ink"/>
+<path d="M 175.03 179.5 C 175.03 180.75 174.01 181.76 172.75 181.76 C 171.49 181.76 170.47 180.75 170.47 179.5 C 170.47 178.25 171.49 177.24 172.75 177.24 C 174.01 177.24 175.03 178.25 175.03 179.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 175.03 134.5 C 175.03 135.75 174.01 136.76 172.75 136.76 C 171.49 136.76 170.47 135.75 170.47 134.5 C 170.47 133.25 171.49 132.24 172.75 132.24 C 174.01 132.24 175.03 133.25 175.03 134.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 247.75 37 L 247.75 62.5" class="ink"/>
+<path d="M 247.75 71.5 L 247.75 97" class="ink"/>
+<path d="M 232.75 62.5 L 262.75 62.5" class="ink"/>
+<path d="M 232.75 71.5 L 262.75 71.5" class="ink"/>
+<path d="M 247.75 127 L 247.75 152.5" class="ink"/>
+<path d="M 247.75 161.5 L 247.75 187" class="ink"/>
+<path d="M 232.75 152.5 L 262.75 152.5" class="ink"/>
+<path d="M 232.75 161.5 L 262.75 161.5" class="ink"/>
+<path d="M 334.75 112 C 334.75 110.41 335.38 108.88 336.5 107.75 C 337.63 106.63 339.16 106 340.75 106 C 342.34 106 343.87 106.63 345 107.75 C 346.12 108.88 346.75 110.41 346.75 112" class="ink"/>
+<path d="M 322.75 112 C 322.75 108.69 325.44 106 328.75 106 C 332.06 106 334.75 108.69 334.75 112" class="ink"/>
+<path d="M 310.75 112 C 310.75 108.69 313.44 106 316.75 106 C 320.06 106 322.75 108.69 322.75 112" class="ink"/>
+<path d="M 298.75 112 C 298.75 108.69 301.44 106 304.75 106 C 306.34 106 307.87 106.63 309 107.75 C 310.12 108.88 310.75 110.41 310.75 112" class="ink"/>
+<path d="M 352.75 112 L 346.75 112" class="ink"/>
+<path d="M 292.75 112 L 298.75 112" class="ink"/>
+<line x1="367.75" y1="134.5" x2="288.37" y2="134.5" class="s2 thick"/>
+<polygon points="277.75,134.5 288.37,138.96 288.37,130.04" class="s2f" style="stroke:none"/>
+<circle cx="247.75" cy="112" r="4.5" class="s2f" style="stroke:none"/>
+<circle cx="172.75" cy="112" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="172.75" cy="37" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="172.75" cy="187" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="382.75" cy="112" r="3.3" class="ink white"/>
+<text x="91.75" y="118.26" class="" text-anchor="start">800 V</text>
+<text x="271.75" y="73.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">oss</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="271.75" y="163.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">oss</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="337.75" y="92.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="337.75" y="156.44" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 329.72)">
+<circle cx="13.51" cy="28.87" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="34.21" class="s">midpoint: its voltage must swing from one</text>
+<text x="30.12" y="60.08" class="s">rail to the other</text>
+</g>
+</svg>

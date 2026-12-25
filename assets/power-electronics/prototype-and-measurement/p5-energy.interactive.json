@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "p5-energy",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "precharge-resistance",
+    "kind": "range",
+    "label": {
+      "en": "Pre-charge resistance",
+      "zh-CN": "预充电电阻"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "p5-energy.f01",
+      "number": 10.0,
+      "value": {
+        "en": "10 Ω",
+        "zh-CN": "10 Ω"
+      },
+      "alt": {
+        "en": "Pre-charge resistance 10 ohms: peak current 80.0 amperes, closing threshold reached after 14.1 milliseconds, energy in the resistor 150.4 joules, the same as at every other resistance.",
+        "zh-CN": "预充电电阻 10 欧：峰值电流 80.0 安，14.1 毫秒后达到闭合阈值，电阻吸收的能量 150.4 焦，与其他阻值时相同。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "80.0 A",
+            "zh-CN": "80.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the closing threshold",
+            "zh-CN": "到闭合阈值的时间"
+          },
+          "value": {
+            "en": "14.1 ms",
+            "zh-CN": "14.1 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy in the resistor",
+            "zh-CN": "电阻吸收的能量"
+          },
+          "value": {
+            "en": "150.4 J",
+            "zh-CN": "150.4 J"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p5-energy.f02",
+      "number": 22.0,
+      "value": {
+        "en": "22 Ω",
+        "zh-CN": "22 Ω"
+      },
+      "alt": {
+        "en": "Pre-charge resistance 22 ohms: peak current 36.4 amperes, closing threshold reached after 31.0 milliseconds, energy in the resistor 150.4 joules, the same as at every other resistance.",
+        "zh-CN": "预充电电阻 22 欧：峰值电流 36.4 安，31.0 毫秒后达到闭合阈值，电阻吸收的能量 150.4 焦，与其他阻值时相同。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "36.4 A",
+            "zh-CN": "36.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the closing threshold",
+            "zh-CN": "到闭合阈值的时间"
+          },
+          "value": {
+            "en": "31.0 ms",
+            "zh-CN": "31.0 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy in the resistor",
+            "zh-CN": "电阻吸收的能量"
+          },
+          "value": {
+            "en": "150.4 J",
+            "zh-CN": "150.4 J"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p5-energy",
+      "number": 47.0,
+      "value": {
+        "en": "47 Ω",
+        "zh-CN": "47 Ω"
+      },
+      "alt": {
+        "en": "Pre-charge resistance 47 ohms: peak current 17.0 amperes, closing threshold reached after 66.2 milliseconds, energy in the resistor 150.4 joules, the same as at every other resistance.",
+        "zh-CN": "预充电电阻 47 欧：峰值电流 17.0 安，66.2 毫秒后达到闭合阈值，电阻吸收的能量 150.4 焦，与其他阻值时相同。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "17.0 A",
+            "zh-CN": "17.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the closing threshold",
+            "zh-CN": "到闭合阈值的时间"
+          },
+          "value": {
+            "en": "66.2 ms",
+            "zh-CN": "66.2 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy in the resistor",
+            "zh-CN": "电阻吸收的能量"
+          },
+          "value": {
+            "en": "150.4 J",
+            "zh-CN": "150.4 J"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p5-energy.f04",
+      "number": 100.0,
+      "value": {
+        "en": "100 Ω",
+        "zh-CN": "100 Ω"
+      },
+      "alt": {
+        "en": "Pre-charge resistance 100 ohms: peak current 8.0 amperes, closing threshold reached after 140.8 milliseconds, energy in the resistor 150.4 joules, the same as at every other resistance.",
+        "zh-CN": "预充电电阻 100 欧：峰值电流 8.0 安，140.8 毫秒后达到闭合阈值，电阻吸收的能量 150.4 焦，与其他阻值时相同。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "8.0 A",
+            "zh-CN": "8.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the closing threshold",
+            "zh-CN": "到闭合阈值的时间"
+          },
+          "value": {
+            "en": "140.8 ms",
+            "zh-CN": "140.8 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy in the resistor",
+            "zh-CN": "电阻吸收的能量"
+          },
+          "value": {
+            "en": "150.4 J",
+            "zh-CN": "150.4 J"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p5-energy.f05",
+      "number": 220.0,
+      "value": {
+        "en": "220 Ω",
+        "zh-CN": "220 Ω"
+      },
+      "alt": {
+        "en": "Pre-charge resistance 220 ohms: peak current 3.6 amperes, closing threshold reached after 309.8 milliseconds, energy in the resistor 150.4 joules, the same as at every other resistance.",
+        "zh-CN": "预充电电阻 220 欧：峰值电流 3.6 安，309.8 毫秒后达到闭合阈值，电阻吸收的能量 150.4 焦，与其他阻值时相同。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "3.6 A",
+            "zh-CN": "3.6 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the closing threshold",
+            "zh-CN": "到闭合阈值的时间"
+          },
+          "value": {
+            "en": "309.8 ms",
+            "zh-CN": "309.8 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy in the resistor",
+            "zh-CN": "电阻吸收的能量"
+          },
+          "value": {
+            "en": "150.4 J",
+            "zh-CN": "150.4 J"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p5-energy.f06",
+      "number": 470.0,
+      "value": {
+        "en": "470 Ω",
+        "zh-CN": "470 Ω"
+      },
+      "alt": {
+        "en": "Pre-charge resistance 470 ohms: peak current 1.7 amperes, closing threshold reached after 661.8 milliseconds, energy in the resistor 150.4 joules, the same as at every other resistance.",
+        "zh-CN": "预充电电阻 470 欧：峰值电流 1.7 安，661.8 毫秒后达到闭合阈值，电阻吸收的能量 150.4 焦，与其他阻值时相同。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak current",
+            "zh-CN": "峰值电流"
+          },
+          "value": {
+            "en": "1.7 A",
+            "zh-CN": "1.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the closing threshold",
+            "zh-CN": "到闭合阈值的时间"
+          },
+          "value": {
+            "en": "661.8 ms",
+            "zh-CN": "661.8 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy in the resistor",
+            "zh-CN": "电阻吸收的能量"
+          },
+          "value": {
+            "en": "150.4 J",
+            "zh-CN": "150.4 J"
+          }
+        }
+      ]
+    }
+  ]
+}

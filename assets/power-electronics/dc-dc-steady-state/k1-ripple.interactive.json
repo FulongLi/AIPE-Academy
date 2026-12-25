@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "k1-ripple",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "esr",
+    "kind": "range",
+    "label": {
+      "en": "Series resistance of the capacitor",
+      "zh-CN": "电容的串联电阻"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "k1-ripple.f01",
+      "number": 0.005,
+      "value": {
+        "en": "5 mΩ",
+        "zh-CN": "5 mΩ"
+      },
+      "alt": {
+        "en": "Series resistance 5 milliohms: the charge alone gives 5.0 mV, the resistance alone 2.0 mV, and the ripple voltage at the terminals is 5.2 mV peak to peak.",
+        "zh-CN": "串联电阻 5 毫欧：仅电荷部分引起 5.0 mV，仅电阻部分引起 2.0 mV，端子上的纹波电压峰峰值为 5.2 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Charge alone",
+            "zh-CN": "仅电荷部分"
+          },
+          "value": {
+            "en": "5.0 mV",
+            "zh-CN": "5.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Resistance alone",
+            "zh-CN": "仅电阻部分"
+          },
+          "value": {
+            "en": "2.0 mV",
+            "zh-CN": "2.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple voltage",
+            "zh-CN": "纹波电压"
+          },
+          "value": {
+            "en": "5.2 mV",
+            "zh-CN": "5.2 mV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-ripple.f02",
+      "number": 0.01,
+      "value": {
+        "en": "10 mΩ",
+        "zh-CN": "10 mΩ"
+      },
+      "alt": {
+        "en": "Series resistance 10 milliohms: the charge alone gives 5.0 mV, the resistance alone 4.0 mV, and the ripple voltage at the terminals is 5.8 mV peak to peak.",
+        "zh-CN": "串联电阻 10 毫欧：仅电荷部分引起 5.0 mV，仅电阻部分引起 4.0 mV，端子上的纹波电压峰峰值为 5.8 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Charge alone",
+            "zh-CN": "仅电荷部分"
+          },
+          "value": {
+            "en": "5.0 mV",
+            "zh-CN": "5.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Resistance alone",
+            "zh-CN": "仅电阻部分"
+          },
+          "value": {
+            "en": "4.0 mV",
+            "zh-CN": "4.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple voltage",
+            "zh-CN": "纹波电压"
+          },
+          "value": {
+            "en": "5.8 mV",
+            "zh-CN": "5.8 mV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-ripple.f03",
+      "number": 0.02,
+      "value": {
+        "en": "20 mΩ",
+        "zh-CN": "20 mΩ"
+      },
+      "alt": {
+        "en": "Series resistance 20 milliohms: the charge alone gives 5.0 mV, the resistance alone 8.0 mV, and the ripple voltage at the terminals is 8.2 mV peak to peak.",
+        "zh-CN": "串联电阻 20 毫欧：仅电荷部分引起 5.0 mV，仅电阻部分引起 8.0 mV，端子上的纹波电压峰峰值为 8.2 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Charge alone",
+            "zh-CN": "仅电荷部分"
+          },
+          "value": {
+            "en": "5.0 mV",
+            "zh-CN": "5.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Resistance alone",
+            "zh-CN": "仅电阻部分"
+          },
+          "value": {
+            "en": "8.0 mV",
+            "zh-CN": "8.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple voltage",
+            "zh-CN": "纹波电压"
+          },
+          "value": {
+            "en": "8.2 mV",
+            "zh-CN": "8.2 mV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-ripple.f04",
+      "number": 0.04,
+      "value": {
+        "en": "40 mΩ",
+        "zh-CN": "40 mΩ"
+      },
+      "alt": {
+        "en": "Series resistance 40 milliohms: the charge alone gives 5.0 mV, the resistance alone 16.0 mV, and the ripple voltage at the terminals is 16.0 mV peak to peak.",
+        "zh-CN": "串联电阻 40 毫欧：仅电荷部分引起 5.0 mV，仅电阻部分引起 16.0 mV，端子上的纹波电压峰峰值为 16.0 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Charge alone",
+            "zh-CN": "仅电荷部分"
+          },
+          "value": {
+            "en": "5.0 mV",
+            "zh-CN": "5.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Resistance alone",
+            "zh-CN": "仅电阻部分"
+          },
+          "value": {
+            "en": "16.0 mV",
+            "zh-CN": "16.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple voltage",
+            "zh-CN": "纹波电压"
+          },
+          "value": {
+            "en": "16.0 mV",
+            "zh-CN": "16.0 mV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-ripple",
+      "number": 0.06,
+      "value": {
+        "en": "60 mΩ",
+        "zh-CN": "60 mΩ"
+      },
+      "alt": {
+        "en": "Series resistance 60 milliohms: the charge alone gives 5.0 mV, the resistance alone 24.0 mV, and the ripple voltage at the terminals is 24.0 mV peak to peak.",
+        "zh-CN": "串联电阻 60 毫欧：仅电荷部分引起 5.0 mV，仅电阻部分引起 24.0 mV，端子上的纹波电压峰峰值为 24.0 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Charge alone",
+            "zh-CN": "仅电荷部分"
+          },
+          "value": {
+            "en": "5.0 mV",
+            "zh-CN": "5.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Resistance alone",
+            "zh-CN": "仅电阻部分"
+          },
+          "value": {
+            "en": "24.0 mV",
+            "zh-CN": "24.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple voltage",
+            "zh-CN": "纹波电压"
+          },
+          "value": {
+            "en": "24.0 mV",
+            "zh-CN": "24.0 mV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-ripple.f06",
+      "number": 0.1,
+      "value": {
+        "en": "100 mΩ",
+        "zh-CN": "100 mΩ"
+      },
+      "alt": {
+        "en": "Series resistance 100 milliohms: the charge alone gives 5.0 mV, the resistance alone 40.0 mV, and the ripple voltage at the terminals is 40.0 mV peak to peak.",
+        "zh-CN": "串联电阻 100 毫欧：仅电荷部分引起 5.0 mV，仅电阻部分引起 40.0 mV，端子上的纹波电压峰峰值为 40.0 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Charge alone",
+            "zh-CN": "仅电荷部分"
+          },
+          "value": {
+            "en": "5.0 mV",
+            "zh-CN": "5.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Resistance alone",
+            "zh-CN": "仅电阻部分"
+          },
+          "value": {
+            "en": "40.0 mV",
+            "zh-CN": "40.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Ripple voltage",
+            "zh-CN": "纹波电压"
+          },
+          "value": {
+            "en": "40.0 mV",
+            "zh-CN": "40.0 mV"
+          }
+        }
+      ]
+    }
+  ]
+}

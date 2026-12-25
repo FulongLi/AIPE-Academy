@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 522.39" width="290" height="344.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The switch that turns on carries the load current and the recovery current together</title>
+<desc id="figure-desc">Two curves of the switch current against time. The dashed one, without recovery, rises in a straight line to the load current and stays there. The solid one goes on rising beyond the load current to a peak, then falls back to the load current. The faster the current rises, the higher and the narrower the peak.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The switch that turns on carries the</text>
+<text x="6" y="51.28" class="t">load current and the recovery current</text>
+<text x="6" y="76.92" class="t">together</text>
+<text x="6" y="101.12" class="s secf">Current of the switch at turn-on against a</text>
+<text x="6" y="125.32" class="s secf">silicon PiN diode with 1.5 μC; load 22.7 A,</text>
+<text x="6" y="149.52" class="s secf">assumed diode</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="198.9" x2="420" y2="198.9" class="grid thin"/>
+<text x="48.9" y="204.74" class="s secf num" text-anchor="end">25</text>
+<line x1="58" y1="165.05" x2="420" y2="165.05" class="grid thin"/>
+<text x="48.9" y="170.89" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="131.21" x2="420" y2="131.21" class="grid thin"/>
+<text x="48.9" y="137.05" class="s secf num" text-anchor="end">75</text>
+<line x1="58" y1="97.36" x2="420" y2="97.36" class="grid thin"/>
+<text x="48.9" y="103.2" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="63.51" x2="420" y2="63.51" class="grid thin"/>
+<text x="48.9" y="69.36" class="s secf num" text-anchor="end">125</text>
+<line x1="58" y1="232.74" x2="420" y2="232.74" class="zero thin"/>
+<line x1="58" y1="232.74" x2="420" y2="232.74" class="zero thin"/>
+<polyline points="58,232.74 187.5,232.74 214.87,202.04 420,202.04" class="sec dash"/>
+<polyline points="58,232.74 187.5,232.74 214.87,202.04 268.83,141.49 295.81,202.04 420,202.04" class="s1 thick"/>
+<circle cx="268.83" cy="141.49" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="94.2" y="253.61" class="s secf num" text-anchor="middle">−100</text>
+<text x="154.53" y="253.61" class="s secf num" text-anchor="middle">−50</text>
+<text x="214.87" y="253.61" class="s secf num" text-anchor="middle">0</text>
+<text x="275.2" y="253.61" class="s secf num" text-anchor="middle">50</text>
+<text x="335.53" y="253.61" class="s secf num" text-anchor="middle">100</text>
+<text x="395.87" y="253.61" class="s secf num" text-anchor="middle">150 ns</text>
+<text x="6" y="16.69" class="s" text-anchor="start">rise at 1.0 kA/μs: recovery peak 44.7 A</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">switch peak 67.4 A, extra 2.01 mJ</text>
+</g>
+<g transform="translate(0 457.37)">
+<line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>
+<text x="48.48" y="49.23" class="s">with recovery</text>
+<line x1="183.98" y1="43.89" x2="217.36" y2="43.89" class="sec dash thick"/>
+<text x="226.47" y="49.23" class="s">without</text>
+<circle cx="313.4" cy="43.89" r="6.07" class="s2f" style="stroke:none"/>
+<text x="330.01" y="49.23" class="s">peak</text>
+</g>
+</svg>

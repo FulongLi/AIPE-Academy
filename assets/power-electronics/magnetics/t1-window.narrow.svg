@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 568.5" width="290" height="374.69" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Between the two windings their fields add, and the energy stored there is the leakage inductance</title>
+<desc id="figure-desc">Above, a long rectangle, the winding window, with a layer of 14 round primary wires along its upper edge and, after a small distance, a layer of 7 thicker secondary wires. Below, the magnetic field against the position across the window: it rises in a straight line through the primary layer, stays constant in the space between the layers, and falls to zero through the secondary layer.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Between the two windings their fields</text>
+<text x="6" y="51.28" class="t">add, and the energy stored there is</text>
+<text x="6" y="76.92" class="t">the leakage inductance</text>
+<text x="6" y="101.12" class="s secf">The window to scale with the primary above</text>
+<text x="6" y="125.32" class="s secf">the secondary, each spread over its long</text>
+<text x="6" y="149.52" class="s secf">side; below, the field per ampere of primary</text>
+<text x="6" y="173.72" class="s secf">current against the distance from the centre</text>
+<text x="6" y="197.92" class="s secf">leg (downwards in the drawing)</text>
+<g transform="translate(0 209.01)">
+<rect x="44" y="10" width="352" height="70.4" rx="0" class="white"/>
+<circle cx="56.57" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="81.71" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="106.86" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="132" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="157.14" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="182.29" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="207.43" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="232.57" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="257.71" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="282.86" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="308" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="333.14" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="358.29" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="383.43" cy="19.19" r="8.59" class="s1f" style="stroke:none"/>
+<circle cx="69.14" cy="47.99" r="12.4" class="s2f" style="stroke:none"/>
+<circle cx="119.43" cy="47.99" r="12.4" class="s2f" style="stroke:none"/>
+<circle cx="169.71" cy="47.99" r="12.4" class="s2f" style="stroke:none"/>
+<circle cx="220" cy="47.99" r="12.4" class="s2f" style="stroke:none"/>
+<circle cx="270.29" cy="47.99" r="12.4" class="s2f" style="stroke:none"/>
+<circle cx="320.57" cy="47.99" r="12.4" class="s2f" style="stroke:none"/>
+<circle cx="370.86" cy="47.99" r="12.4" class="s2f" style="stroke:none"/>
+<rect x="44" y="10" width="352" height="70.4" rx="0" class="ink o"/>
+<line x1="58" y1="112" x2="420" y2="112" class="grid thin"/>
+<text x="48.9" y="117.84" class="s secf num" text-anchor="end">875</text>
+<line x1="58" y1="160" x2="420" y2="160" class="zero thin"/>
+<line x1="58" y1="160" x2="420" y2="160" class="zero thin"/>
+<polygon points="58,160 58,160 152.54,112 186.48,112 320.18,160 320.18,160" class="t1" style="stroke:none"/>
+<polyline points="58,160 152.54,112 186.48,112 320.18,160 420,160" class="s3 thick"/>
+<text x="58" y="180.86" class="s secf num" text-anchor="middle">0</text>
+<text x="171.12" y="180.86" class="s secf num" text-anchor="middle">1</text>
+<text x="284.25" y="180.86" class="s secf num" text-anchor="middle">2</text>
+<text x="397.38" y="180.86" class="s secf num" text-anchor="middle">3 mm</text>
+<text x="420" y="201.72" class="s secf" text-anchor="end">distance from the centre leg</text>
+</g>
+<g transform="translate(0 405.01)">
+<circle cx="13.51" cy="63.92" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="69.26" class="s">primary</text>
+<circle cx="117.06" cy="63.92" r="6.07" class="s2f" style="stroke:none"/>
+<text x="133.67" y="69.26" class="s">secondary</text>
+<line x1="6" y1="89.79" x2="39.38" y2="89.79" class="s3 thick"/>
+<text x="48.48" y="95.13" class="s">field, in A/m per ampere</text>
+<text x="6" y="126.01" class="s secf">leakage inductance seen from the primary:</text>
+<text x="6" y="150.21" class="s secf">0.75 μH</text>
+</g>
+</svg>

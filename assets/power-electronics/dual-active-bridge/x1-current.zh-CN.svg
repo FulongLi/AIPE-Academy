@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 222.6" width="720" height="364.25" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两边电压不相等时，不传输功率也有电流</title>
+<desc id="figure-desc">三条电流随功率变化的曲线。400 V 的曲线从零开始，几乎沿直线上升。320 V 和 480 V 的曲线在功率为零时就明显高于零，到大功率时才与第一条靠拢。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">两边电压不相等时，不传输功率也有电流</text>
+<text x="6" y="22.55" class="s secf">端口 2 取三种电压时，电感电流有效值随功率的变化</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="122.18" x2="420" y2="122.18" class="grid thin"/>
+<text x="36.33" y="124.75" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="90.36" x2="420" y2="90.36" class="grid thin"/>
+<text x="36.33" y="92.93" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="58.55" x2="420" y2="58.55" class="grid thin"/>
+<text x="36.33" y="61.11" class="s secf num" text-anchor="end">15</text>
+<line x1="40" y1="26.73" x2="420" y2="26.73" class="grid thin"/>
+<text x="36.33" y="29.29" class="s secf num" text-anchor="end">20 A</text>
+<line x1="40" y1="154" x2="420" y2="154" class="zero thin"/>
+<line x1="40" y1="154" x2="420" y2="154" class="zero thin"/>
+<polyline points="40,112.01 50.24,111.86 60.36,111.4 70.37,110.65 80.26,109.63 90.04,108.35 99.71,106.85 109.26,105.15 118.69,103.26 128.02,101.22 137.22,99.04 146.32,96.74 155.29,94.33 164.16,91.84 172.91,89.27 181.54,86.63 190.07,83.94 198.47,81.2 206.77,78.42 214.94,75.6 223.01,72.76 230.96,69.89 238.79,67 246.51,64.09 254.12,61.17 261.61,58.24 268.99,55.3 276.25,52.36 283.4,49.4 290.43,46.45 297.35,43.5 304.16,40.54 310.85,37.59 317.43,34.64 323.89,31.69 330.24,28.75 336.47,25.81 342.59,22.88 348.6,19.96 354.49,17.04 360.26,14.13 365.93,11.23 371.47,8.34 376.91,5.46 382.22,2.58 387.43,-0.28 392.52,-3.13 397.49,-5.97 402.36,-8.8 407.1,-11.62 411.73,-14.42 416.25,-17.22" class="s4"/>
+<polyline points="40,112.01 55.36,111.78 70.54,111.09 85.55,109.98 100.39,108.48 115.06,106.63 129.56,104.48 143.89,102.06 158.04,99.41 172.02,96.58 185.83,93.59 199.47,90.46 212.94,87.23 226.24,83.9 239.36,80.49 252.32,77.02 265.1,73.5 277.71,69.93 290.15,66.32 302.42,62.69 314.51,59.03 326.44,55.36 338.19,51.67 349.77,47.97 361.18,44.26 372.42,40.54 383.48,36.82 394.38,33.1 405.1,29.39 415.65,25.67" class="s3"/>
+<polyline points="40,154 52.8,149.97 65.45,145.95 77.96,141.95 90.33,137.96 102.55,133.99 114.63,130.03 126.57,126.09 138.37,122.16 150.02,118.25 161.53,114.35 172.9,110.47 184.12,106.6 195.2,102.75 206.14,98.92 216.93,95.1 227.58,91.3 238.09,87.51 248.46,83.74 258.68,79.98 268.76,76.24 278.7,72.52 288.49,68.81 298.14,65.12 307.65,61.44 317.01,57.78 326.24,54.14 335.31,50.51 344.25,46.9 353.04,43.3 361.69,39.72 370.2,36.16 378.56,32.61 386.79,29.08 394.86,25.57 402.8,22.07 410.59,18.59 418.24,15.13" class="s1 thick"/>
+<circle cx="293.33" cy="66.96" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="301.33" y="80.96" class="s" text-anchor="start">13.7 A</text>
+<text x="40" y="163.17" class="s secf num" text-anchor="middle">0</text>
+<text x="166.67" y="163.17" class="s secf num" text-anchor="middle">5</text>
+<text x="293.33" y="163.17" class="s secf num" text-anchor="middle">10</text>
+<text x="420" y="163.17" class="s secf num" text-anchor="middle">15 kW</text>
+</g>
+<g transform="translate(0 198.76)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">400 V</text>
+<line x1="57.64" y1="14.89" x2="71.09" y2="14.89" class="s4 thick"/>
+<text x="74.76" y="17.23" class="s">320 V</text>
+<line x1="109.29" y1="14.89" x2="122.73" y2="14.89" class="s3 thick"/>
+<text x="126.4" y="17.23" class="s">480 V</text>
+<circle cx="164.23" cy="14.89" r="2.44" class="s2f" style="stroke:none"/>
+<text x="171.2" y="17.23" class="s">设计点</text>
+</g>
+</svg>

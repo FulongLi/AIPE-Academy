@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 405.58" width="290" height="267.31" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">An inductor is a core, a winding and an air gap, and each of the three is chosen for a reason</title>
+<desc id="figure-desc">A section through a core made of two E-shaped halves that face each other. The centre leg carries the winding, which fills the two windows at its left and right. The centre leg is cut by a narrow air gap. A dashed loop shows the path of the flux: down the centre leg, across the gap, and back through an outer leg.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">An inductor is a core, a winding and</text>
+<text x="6" y="51.28" class="t">an air gap, and each of the three is</text>
+<text x="6" y="76.92" class="t">chosen for a reason</text>
+<text x="6" y="101.12" class="s secf">A core of two E-shaped halves in section,</text>
+<text x="6" y="125.32" class="s secf">with the winding on its centre leg; assumed</text>
+<text x="6" y="149.52" class="s secf">core with 50 mm² and a path of 80 mm, not to</text>
+<text x="6" y="173.72" class="s secf">scale</text>
+<g transform="translate(0 180.81)">
+<rect x="120" y="14" width="200" height="26" rx="0" class="neutral f"/>
+<rect x="120" y="138" width="200" height="26" rx="0" class="neutral f"/>
+<rect x="120" y="40" width="28" height="98" rx="0" class="neutral f"/>
+<rect x="292" y="40" width="28" height="98" rx="0" class="neutral f"/>
+<rect x="196" y="40" width="48" height="46" rx="0" class="neutral f"/>
+<rect x="196" y="92" width="48" height="46" rx="0" class="neutral f"/>
+<rect x="196" y="86" width="48" height="6" rx="0" class="accent" style="stroke:none"/>
+<rect x="152" y="46" width="40" height="86" rx="0" class="t2" style="stroke:none"/>
+<rect x="152" y="46" width="40" height="86" rx="0" class="s2 o thin"/>
+<rect x="248" y="46" width="40" height="86" rx="0" class="t2" style="stroke:none"/>
+<rect x="248" y="46" width="40" height="86" rx="0" class="s2 o thin"/>
+<polyline points="220,27 306,27 306,151 220,151 220,27" class="s1 dash"/>
+<text x="328" y="93" class="s secf" text-anchor="start">flux path</text>
+<text x="112" y="93" class="s secf" text-anchor="end">air gap</text>
+<line x1="116" y1="89" x2="194" y2="89" class="sec dot"/>
+<text x="112" y="66" class="s secf" text-anchor="end">winding</text>
+<text x="112" y="30" class="s secf" text-anchor="end">core</text>
+</g>
+<g transform="translate(0 353.92)">
+<rect x="6" y="23.03" width="15.02" height="15.02" rx="3.03" class="neutral f"/>
+<text x="30.12" y="35.88" class="s">core</text>
+<rect x="81.51" y="23.03" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="105.63" y="35.88" class="s">winding</text>
+<rect x="185.06" y="23.03" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="209.18" y="35.88" class="s">air gap</text>
+<line x1="288.6" y1="30.54" x2="321.98" y2="30.54" class="s1 dash thick"/>
+<text x="331.09" y="35.88" class="s">flux path</text>
+</g>
+</svg>

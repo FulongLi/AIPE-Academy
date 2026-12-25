@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 472.54" width="290" height="311.45" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">壳温越高，留给温升的余量越小，所有功率界限都向内移</title>
+<desc id="figure-desc">双对数坐标上的安全工作区，画出其中两条功率界限：连续工作的一条和 1 毫秒脉冲的一条，另有一个代表该脉冲的标记点。壳温低时，这个点位于 1 毫秒界限之内；壳温升高后，两条界限都向下移动，这个点落到界限之外。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">壳温越高，留给温升的余量越小，所有功率界限</text>
+<text x="6" y="51.28" class="t">都向内移</text>
+<text x="6" y="75.48" class="s secf">代表性 MOSFET 的安全工作区，其中标出了 400 V、</text>
+<text x="6" y="99.68" class="s secf">5 A、持续 1 ms 的单个脉冲；模型曲线</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="56.74" x2="58" y2="232.74" class="grid thin"/>
+<line x1="171.98" y1="56.74" x2="171.98" y2="232.74" class="grid thin"/>
+<line x1="285.95" y1="56.74" x2="285.95" y2="232.74" class="grid thin"/>
+<line x1="399.93" y1="56.74" x2="399.93" y2="232.74" class="grid thin"/>
+<line x1="58" y1="232.74" x2="420" y2="232.74" class="grid thin"/>
+<text x="48.9" y="238.59" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="180.95" x2="420" y2="180.95" class="grid thin"/>
+<text x="48.9" y="186.79" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="129.15" x2="420" y2="129.15" class="grid thin"/>
+<text x="48.9" y="134.99" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="77.36" x2="420" y2="77.36" class="grid thin"/>
+<text x="48.9" y="83.2" class="s secf num" text-anchor="end">100</text>
+<text x="58" y="253.61" class="s secf num" text-anchor="middle">1</text>
+<text x="171.98" y="253.61" class="s secf num" text-anchor="middle">10</text>
+<text x="285.95" y="253.61" class="s secf num" text-anchor="middle">100</text>
+<text x="399.93" y="253.61" class="s secf num" text-anchor="middle">1000 V</text>
+<polyline points="58,118.34 125.77,87.54 408.95,216.23 408.95,232.74" class="s1 thick"/>
+<polyline points="58,118.34 148.19,77.36 201.32,77.36 408.95,171.71 408.95,232.74" class="s3"/>
+<circle cx="354.57" cy="144.74" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="6" y="16.69" class="s" text-anchor="start">壳温 50 °C：1 ms 内允许 1809 W，连续允许 250 W</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">2000 W 的脉冲结束时结温 188 °C：超出安全工作区</text>
+</g>
+<g transform="translate(0 407.53)">
+<line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>
+<text x="48.48" y="49.23" class="s">连续</text>
+<line x1="95.86" y1="43.89" x2="129.24" y2="43.89" class="s3 thick"/>
+<text x="138.34" y="49.23" class="s">1 ms 脉冲</text>
+<circle cx="239.97" cy="43.89" r="6.07" class="s2f" style="stroke:none"/>
+<text x="256.58" y="49.23" class="s">该脉冲</text>
+</g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 501.63" width="290" height="330.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A larger divider wastes less and is loaded more; the tolerance of its resistors stays whatever their value</title>
+<desc id="figure-desc">Two panels with logarithmic axes from 100 kilohms to 100 megohms. Above, the loss of the divider at 800 V falls in proportion as the resistance rises: 6.4 W at 100 kilohms, 0.32 W at the chosen 2 megohms. Below, the error caused by 100 nA flowing into the following stage rises in proportion: 0.2 V at 2 megohms, 10 V at 100 megohms. A dashed line at 15.9 V marks the worst-case error of resistors with a tolerance of 1 percent, which no choice of resistance changes.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A larger divider wastes less and is</text>
+<text x="6" y="51.28" class="t">loaded more; the tolerance of its</text>
+<text x="6" y="76.92" class="t">resistors stays whatever their value</text>
+<text x="6" y="101.12" class="s secf">Against the resistance of the upper string:</text>
+<text x="6" y="125.32" class="s secf">its loss in W, and below the error at the DC</text>
+<text x="6" y="149.52" class="s secf">link in V that the current into the following</text>
+<text x="6" y="173.72" class="s secf">stage causes. A calculation on assumed parts,</text>
+<text x="6" y="197.92" class="s secf">not a measurement</text>
+<g transform="translate(0 212.94)">
+<line x1="58" y1="114.39" x2="420" y2="114.39" class="grid thin"/>
+<line x1="58" y1="95.39" x2="420" y2="95.39" class="grid thin"/>
+<text x="48.9" y="101.23" class="s secf num" text-anchor="end">0.01</text>
+<line x1="58" y1="76.39" x2="420" y2="76.39" class="grid thin"/>
+<line x1="58" y1="57.39" x2="420" y2="57.39" class="grid thin"/>
+<text x="48.9" y="63.23" class="s secf num" text-anchor="end">1 W</text>
+<line x1="58" y1="38.39" x2="420" y2="38.39" class="grid thin"/>
+<line x1="58" y1="38.39" x2="58" y2="114.39" class="grid thin"/>
+<line x1="178.67" y1="38.39" x2="178.67" y2="114.39" class="grid thin"/>
+<line x1="299.33" y1="38.39" x2="299.33" y2="114.39" class="grid thin"/>
+<line x1="420" y1="38.39" x2="420" y2="114.39" class="grid thin"/>
+<text x="58" y="135.25" class="s secf num" text-anchor="middle"></text>
+<text x="178.67" y="135.25" class="s secf num" text-anchor="middle"></text>
+<text x="299.33" y="135.25" class="s secf num" text-anchor="middle"></text>
+<text x="420" y="135.25" class="s secf num" text-anchor="middle"></text>
+<polyline points="58,42.1 88.17,46.85 118.33,51.6 148.5,56.35 178.67,61.1 208.83,65.85 239,70.6 269.17,75.35 299.33,80.1 329.5,84.85 359.67,89.6 389.83,94.35 420,99.1" class="s1 thick"/>
+<circle cx="214.99" cy="66.82" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="228.65" y="61.81" class="s" text-anchor="start">2 MΩ: 0.32 W</text>
+<line x1="58" y1="114.39" x2="420" y2="114.39" class="zero thin"/>
+<line x1="58" y1="243.78" x2="420" y2="243.78" class="grid thin"/>
+<line x1="58" y1="222.28" x2="420" y2="222.28" class="grid thin"/>
+<text x="48.9" y="228.12" class="s secf num" text-anchor="end">0.1 V</text>
+<line x1="58" y1="200.78" x2="420" y2="200.78" class="grid thin"/>
+<line x1="58" y1="179.28" x2="420" y2="179.28" class="grid thin"/>
+<text x="48.9" y="185.12" class="s secf num" text-anchor="end">10 V</text>
+<line x1="58" y1="157.78" x2="420" y2="157.78" class="grid thin"/>
+<line x1="58" y1="174.92" x2="420" y2="174.92" class="sec dash"/>
+<text x="64.07" y="193.28" class="s secf" text-anchor="start">tolerance, first order: 15.9 V</text>
+<polyline points="58,243.78 88.17,238.4 118.33,233.03 148.5,227.65 178.67,222.28 208.83,216.9 239,211.53 269.17,206.15 299.33,200.78 329.5,195.4 359.67,190.03 389.83,184.65 420,179.28" class="s2 thick"/>
+<circle cx="214.99" cy="215.81" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="228.65" y="232.5" class="s" text-anchor="start">2 MΩ: 0.2 V</text>
+<line x1="58" y1="157.78" x2="58" y2="243.78" class="grid thin"/>
+<line x1="178.67" y1="157.78" x2="178.67" y2="243.78" class="grid thin"/>
+<line x1="299.33" y1="157.78" x2="299.33" y2="243.78" class="grid thin"/>
+<line x1="420" y1="157.78" x2="420" y2="243.78" class="grid thin"/>
+<text x="58" y="264.64" class="s secf num" text-anchor="middle">100 kΩ</text>
+<text x="178.67" y="264.64" class="s secf num" text-anchor="middle">1 MΩ</text>
+<text x="299.33" y="264.64" class="s secf num" text-anchor="middle">10 MΩ</text>
+<text x="430.01" y="264.64" class="s secf num" text-anchor="end">100 MΩ</text>
+<line x1="58" y1="243.78" x2="420" y2="243.78" class="zero thin"/>
+<text x="6" y="16.69" class="s" text-anchor="start">loss of the divider at 800 V</text>
+<text x="6" y="146.1" class="s" text-anchor="start">error from 100 nA into the following stage</text>
+</g>
+<g transform="translate(0 492.53)">
+
+</g>
+</svg>

@@ -136,4 +136,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Third-harmonic injection and space-vector modulation](third-harmonic-injection-and-svm.md). Next module: [Estimating conduction and switching loss](../losses-and-thermal/conduction-and-switching-loss-estimation.md).
+Previous: [Third-harmonic injection and space-vector modulation](third-harmonic-injection-and-svm.md). Next: [Single-phase half- and full-bridge inverter](single-phase-inverter-and-pwm.md).

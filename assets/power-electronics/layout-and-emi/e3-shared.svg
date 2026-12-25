@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 318.51" width="720" height="521.2" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A millimetre or two of shared trace turn the barrier current into more voltage than the signal itself</title>
+<desc id="figure-desc">A curve that rises with the shared length from 1 to 30 millimetres, a little faster than in proportion. At 10 mm it reads 0.74 V. A dashed line near the bottom marks the signal of the current-sense shunt at peak load current, 45.4 mV; the curve passes it at 1.2 mm.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A millimetre or two of shared trace turn the barrier current into more voltage than</text>
+<text x="6" y="23.83" class="t">the signal itself</text>
+<text x="6" y="34.47" class="s secf">Peak voltage along a trace 0.5 mm wide that carries the barrier current of 0.31 A, in V, against its</text>
+<text x="6" y="45.1" class="s secf">length in mm; calculated, not measured</text>
+<g transform="translate(0 49.19)">
+<line x1="44" y1="189.53" x2="424" y2="189.53" class="grid thin"/>
+<text x="40.33" y="192.1" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="129.53" x2="424" y2="129.53" class="grid thin"/>
+<text x="40.33" y="132.1" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="69.53" x2="424" y2="69.53" class="grid thin"/>
+<text x="40.33" y="72.1" class="s secf num" text-anchor="end">2</text>
+<line x1="44" y1="9.53" x2="424" y2="9.53" class="grid thin"/>
+<text x="40.33" y="12.1" class="s secf num" text-anchor="end">3 V</text>
+<line x1="44" y1="189.53" x2="424" y2="189.53" class="zero thin"/>
+<line x1="44" y1="186.81" x2="424" y2="186.81" class="sec dash"/>
+<polyline points="56.67,187.59 69.33,184.15 82,180.16 107.33,171.17 139,158.73 170.67,145.37 234,116.77 297.33,86.35 360.67,54.58 424,21.72" class="s3 thick"/>
+<circle cx="59.79" cy="186.81" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="170.67" cy="145.37" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="166.39" y="141.71" class="s" text-anchor="end">0.74 V</text>
+<line x1="44" y1="189.53" x2="424" y2="189.53" class="zero thin"/>
+<text x="44" y="198.7" class="s secf num" text-anchor="middle">0</text>
+<text x="170.67" y="198.7" class="s secf num" text-anchor="middle">10</text>
+<text x="297.33" y="198.7" class="s secf num" text-anchor="middle">20</text>
+<text x="424" y="198.7" class="s secf num" text-anchor="middle">30 mm</text>
+</g>
+<g transform="translate(0 254.34)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s3 thick"/>
+<text x="23.11" y="23.1" class="s">voltage along the shared trace</text>
+<line x1="6" y1="32.12" x2="19.44" y2="32.12" class="sec dash thick"/>
+<text x="23.11" y="34.47" class="s">signal of the shunt at peak load current, 45.4 mV: passed at 1.2 mm</text>
+<text x="6" y="48.03" class="s secf">Inductance of a flat conductor taken on its own, with assumed dimensions: an estimate for a length of</text>
+<text x="6" y="58.67" class="s secf">several widths.</text>
+</g>
+</svg>

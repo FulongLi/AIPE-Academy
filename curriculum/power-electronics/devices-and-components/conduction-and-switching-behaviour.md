@@ -144,4 +144,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Reading a power-device datasheet](reading-a-power-device-datasheet.md). Next written lesson: [Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md). This device is driven in [What a gate driver must do](../practical-design/gate-drive-requirements.md).
+Previous: [Reading a power-device datasheet](reading-a-power-device-datasheet.md). Next: [Power diodes and reverse recovery](power-diodes-and-reverse-recovery.md). This device is driven in [What a gate driver must do](../practical-design/gate-drive-requirements.md).

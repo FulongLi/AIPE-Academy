@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 497.59" width="290" height="327.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压通道与电流通道之间的延时，在功率因数低的地方影响最大</title>
+<desc id="figure-desc">功率误差随通道间延时（0.1 到 100 微秒）上升的两条平行直线。滤波电感的功率因数接近零，它的直线比功率因数为 0.9 的逆变器交流侧高出约五十倍。两条线都在 10 微秒处作了标记。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电压通道与电流通道之间的延时，在功率因数低</text>
+<text x="6" y="51.28" class="t">的地方影响最大</text>
+<text x="6" y="75.48" class="s secf">计算结果：50 Hz 下功率读数的误差（占该功率的百分</text>
+<text x="6" y="99.68" class="s secf">比）与通道间延时（μs）的关系；两轴均为对数坐标</text>
+<g transform="translate(0 114.1)">
+<line x1="58" y1="145.92" x2="424" y2="145.92" class="grid thin"/>
+<text x="48.9" y="151.76" class="s secf num" text-anchor="end">0.01</text>
+<line x1="58" y1="115.15" x2="424" y2="115.15" class="grid thin"/>
+<text x="48.9" y="120.99" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="84.38" x2="424" y2="84.38" class="grid thin"/>
+<text x="48.9" y="90.22" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="53.61" x2="424" y2="53.61" class="grid thin"/>
+<text x="48.9" y="59.45" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="22.84" x2="424" y2="22.84" class="grid thin"/>
+<text x="48.9" y="28.68" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="16.69" x2="58" y2="176.69" class="grid thin"/>
+<line x1="180" y1="16.69" x2="180" y2="176.69" class="grid thin"/>
+<line x1="302" y1="16.69" x2="302" y2="176.69" class="grid thin"/>
+<line x1="424" y1="16.69" x2="424" y2="176.69" class="grid thin"/>
+<text x="58" y="197.55" class="s secf num" text-anchor="middle">0.1</text>
+<text x="180" y="197.55" class="s secf num" text-anchor="middle">1</text>
+<text x="302" y="197.55" class="s secf num" text-anchor="middle">10</text>
+<text x="434.01" y="197.55" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="176.69" x2="424" y2="176.69" class="zero thin"/>
+<polyline points="58,119.02 424,26.71" class="s2 thick"/>
+<circle cx="302" cy="57.48" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="58,171.08 424,78.77" class="s1 thick"/>
+<circle cx="302" cy="109.54" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="291.38" y="49.14" class="s num" text-anchor="end">7.5 %</text>
+<text x="312.62" y="130.4" class="s num" text-anchor="start">0.15 %</text>
+</g>
+<g transform="translate(0 326.59)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s2 thick"/>
+<text x="48.48" y="52.57" class="s">滤波电感，功率因数 0.042</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s1 thick"/>
+<text x="48.48" y="78.44" class="s">交流侧，功率因数 0.9</text>
+<text x="6" y="109.32" class="s secf">标记处：假设的 10 μs 延时。在交流侧，它使 10 kW</text>
+<text x="6" y="133.52" class="s secf">的读数偏差 15.2 W。这是基波下的计算结果，不是测量</text>
+<text x="6" y="157.72" class="s secf">值。</text>
+</g>
+</svg>

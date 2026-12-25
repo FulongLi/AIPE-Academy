@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280.9" width="720" height="459.65" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The longer the switch is on, the larger the voltage the inductor needs against it to give the volt-seconds back</title>
+<desc id="figure-desc">Two curves over two switching periods. Above, the voltage across the inductor: the source voltage while the switch is on, and the source voltage less the output voltage, which is negative, while the diode conducts; the two shaded areas are equal. Below, the inductor current: a triangle that rises while the switch is on and falls while the diode conducts.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The longer the switch is on, the larger the voltage the inductor needs against it</text>
+<text x="6" y="23.83" class="t">to give the volt-seconds back</text>
+<text x="6" y="34.47" class="s secf">Inductor voltage and inductor current over two periods of 10 μs; source 12 V, load 19.2 Ω</text>
+<g transform="translate(0 41.07)">
+<line x1="40" y1="81.04" x2="420" y2="81.04" class="grid thin"/>
+<text x="36.33" y="83.6" class="s secf num" text-anchor="end">−24</text>
+<line x1="40" y1="60.47" x2="420" y2="60.47" class="grid thin"/>
+<text x="36.33" y="63.03" class="s secf num" text-anchor="end">−12</text>
+<line x1="40" y1="19.32" x2="420" y2="19.32" class="grid thin"/>
+<text x="36.33" y="21.89" class="s secf num" text-anchor="end">12 V</text>
+<line x1="40" y1="39.9" x2="420" y2="39.9" class="zero thin"/>
+<polygon points="40,39.9 40,19.32 97,19.32 97,39.9" class="t1" style="stroke:none"/>
+<polygon points="97,39.9 97,48.71 230,48.71 230,39.9" class="t2" style="stroke:none"/>
+<polygon points="230,39.9 230,19.32 287,19.32 287,39.9" class="t1" style="stroke:none"/>
+<polygon points="287,39.9 287,48.71 420,48.71 420,39.9" class="t2" style="stroke:none"/>
+<polyline points="40,19.32 97,19.32 97,48.71 230,48.71 230,19.32 287,19.32 287,48.71 420,48.71" class="s1 thick"/>
+<line x1="40" y1="181.53" x2="420" y2="181.53" class="grid thin"/>
+<text x="36.33" y="184.1" class="s secf num" text-anchor="end">2</text>
+<line x1="40" y1="159.53" x2="420" y2="159.53" class="grid thin"/>
+<text x="36.33" y="162.1" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="137.53" x2="420" y2="137.53" class="grid thin"/>
+<text x="36.33" y="140.1" class="s secf num" text-anchor="end">6 A</text>
+<line x1="40" y1="203.53" x2="420" y2="203.53" class="zero thin"/>
+<polyline points="40,190.82 97,188.18 230,190.82 287,188.18 420,190.82" class="s3 thick"/>
+<line x1="40" y1="203.53" x2="420" y2="203.53" class="zero thin"/>
+<text x="40" y="212.7" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="212.7" class="s secf num" text-anchor="middle">5</text>
+<text x="230" y="212.7" class="s secf num" text-anchor="middle">10</text>
+<text x="325" y="212.7" class="s secf num" text-anchor="middle">15</text>
+<text x="420" y="212.7" class="s secf num" text-anchor="middle">20 μs</text>
+<text x="6" y="7.33" class="s" text-anchor="start">duty cycle 30 %: output 17.1 V</text>
+<text x="6" y="110.4" class="s" text-anchor="start">inductor current 1.28 A, ripple 0.24 A</text>
+</g>
+<g transform="translate(0 260)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">inductor voltage</text>
+<rect x="102.82" y="8.65" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
+<text x="113.08" y="14.3" class="s">volt-seconds up</text>
+<rect x="188.68" y="8.65" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="198.95" y="14.3" class="s">volt-seconds down</text>
+<line x1="282.76" y1="11.95" x2="296.21" y2="11.95" class="s3 thick"/>
+<text x="299.88" y="14.3" class="s">inductor current</text>
+</g>
+</svg>

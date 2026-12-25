@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "p3-shunt",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "shunt",
+    "kind": "range",
+    "label": {
+      "en": "Resistance of the shunt",
+      "zh-CN": "分流器电阻"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "p3-shunt.f01",
+      "number": 0.2,
+      "value": {
+        "en": "0.2 mΩ",
+        "zh-CN": "0.2 mΩ"
+      },
+      "alt": {
+        "en": "Shunt of 0.2 mΩ: 4.8 mV at the peak of the current, 0.05 W at rated current. Its inductance over its resistance is 25 μs, the corner 6.4 kHz; the smaller the shunt, the larger the steps in the reading.",
+        "zh-CN": "分流器 0.2 mΩ：电流峰值处 4.8 mV，额定电流下损耗 0.05 W。电感除以电阻为 25 μs，转折频率 6.4 kHz；分流器越小，读数上的台阶越大。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Signal at the peak of the current",
+            "zh-CN": "电流峰值处的信号"
+          },
+          "value": {
+            "en": "4.8 mV",
+            "zh-CN": "4.8 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss at rated current",
+            "zh-CN": "额定电流下的损耗"
+          },
+          "value": {
+            "en": "0.05 W",
+            "zh-CN": "0.05 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner of the inductance",
+            "zh-CN": "电感的转折频率"
+          },
+          "value": {
+            "en": "6.4 kHz",
+            "zh-CN": "6.4 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p3-shunt.f02",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 mΩ",
+        "zh-CN": "0.5 mΩ"
+      },
+      "alt": {
+        "en": "Shunt of 0.5 mΩ: 11.9 mV at the peak of the current, 0.13 W at rated current. Its inductance over its resistance is 10 μs, the corner 15.9 kHz; the smaller the shunt, the larger the steps in the reading.",
+        "zh-CN": "分流器 0.5 mΩ：电流峰值处 11.9 mV，额定电流下损耗 0.13 W。电感除以电阻为 10 μs，转折频率 15.9 kHz；分流器越小，读数上的台阶越大。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Signal at the peak of the current",
+            "zh-CN": "电流峰值处的信号"
+          },
+          "value": {
+            "en": "11.9 mV",
+            "zh-CN": "11.9 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss at rated current",
+            "zh-CN": "额定电流下的损耗"
+          },
+          "value": {
+            "en": "0.13 W",
+            "zh-CN": "0.13 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner of the inductance",
+            "zh-CN": "电感的转折频率"
+          },
+          "value": {
+            "en": "15.9 kHz",
+            "zh-CN": "15.9 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p3-shunt",
+      "number": 1.0,
+      "value": {
+        "en": "1 mΩ",
+        "zh-CN": "1 mΩ"
+      },
+      "alt": {
+        "en": "Shunt of 1 mΩ: 23.8 mV at the peak of the current, 0.26 W at rated current. Its inductance over its resistance is 5 μs, the corner 31.8 kHz; the smaller the shunt, the larger the steps in the reading.",
+        "zh-CN": "分流器 1 mΩ：电流峰值处 23.8 mV，额定电流下损耗 0.26 W。电感除以电阻为 5 μs，转折频率 31.8 kHz；分流器越小，读数上的台阶越大。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Signal at the peak of the current",
+            "zh-CN": "电流峰值处的信号"
+          },
+          "value": {
+            "en": "23.8 mV",
+            "zh-CN": "23.8 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss at rated current",
+            "zh-CN": "额定电流下的损耗"
+          },
+          "value": {
+            "en": "0.26 W",
+            "zh-CN": "0.26 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner of the inductance",
+            "zh-CN": "电感的转折频率"
+          },
+          "value": {
+            "en": "31.8 kHz",
+            "zh-CN": "31.8 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p3-shunt.f04",
+      "number": 2.0,
+      "value": {
+        "en": "2 mΩ",
+        "zh-CN": "2 mΩ"
+      },
+      "alt": {
+        "en": "Shunt of 2 mΩ: 47.6 mV at the peak of the current, 0.52 W at rated current. Its inductance over its resistance is 2.5 μs, the corner 63.7 kHz; the smaller the shunt, the larger the steps in the reading.",
+        "zh-CN": "分流器 2 mΩ：电流峰值处 47.6 mV，额定电流下损耗 0.52 W。电感除以电阻为 2.5 μs，转折频率 63.7 kHz；分流器越小，读数上的台阶越大。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Signal at the peak of the current",
+            "zh-CN": "电流峰值处的信号"
+          },
+          "value": {
+            "en": "47.6 mV",
+            "zh-CN": "47.6 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss at rated current",
+            "zh-CN": "额定电流下的损耗"
+          },
+          "value": {
+            "en": "0.52 W",
+            "zh-CN": "0.52 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner of the inductance",
+            "zh-CN": "电感的转折频率"
+          },
+          "value": {
+            "en": "63.7 kHz",
+            "zh-CN": "63.7 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p3-shunt.f05",
+      "number": 5.0,
+      "value": {
+        "en": "5 mΩ",
+        "zh-CN": "5 mΩ"
+      },
+      "alt": {
+        "en": "Shunt of 5 mΩ: 119.1 mV at the peak of the current, 1.29 W at rated current. Its inductance over its resistance is 1 μs, the corner 159.2 kHz; the smaller the shunt, the larger the steps in the reading.",
+        "zh-CN": "分流器 5 mΩ：电流峰值处 119.1 mV，额定电流下损耗 1.29 W。电感除以电阻为 1 μs，转折频率 159.2 kHz；分流器越小，读数上的台阶越大。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Signal at the peak of the current",
+            "zh-CN": "电流峰值处的信号"
+          },
+          "value": {
+            "en": "119.1 mV",
+            "zh-CN": "119.1 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss at rated current",
+            "zh-CN": "额定电流下的损耗"
+          },
+          "value": {
+            "en": "1.29 W",
+            "zh-CN": "1.29 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner of the inductance",
+            "zh-CN": "电感的转折频率"
+          },
+          "value": {
+            "en": "159.2 kHz",
+            "zh-CN": "159.2 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p3-shunt.f06",
+      "number": 10.0,
+      "value": {
+        "en": "10 mΩ",
+        "zh-CN": "10 mΩ"
+      },
+      "alt": {
+        "en": "Shunt of 10 mΩ: 238.2 mV at the peak of the current, 2.58 W at rated current. Its inductance over its resistance is 0.5 μs, the corner 318.3 kHz; the smaller the shunt, the larger the steps in the reading.",
+        "zh-CN": "分流器 10 mΩ：电流峰值处 238.2 mV，额定电流下损耗 2.58 W。电感除以电阻为 0.5 μs，转折频率 318.3 kHz；分流器越小，读数上的台阶越大。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Signal at the peak of the current",
+            "zh-CN": "电流峰值处的信号"
+          },
+          "value": {
+            "en": "238.2 mV",
+            "zh-CN": "238.2 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss at rated current",
+            "zh-CN": "额定电流下的损耗"
+          },
+          "value": {
+            "en": "2.58 W",
+            "zh-CN": "2.58 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner of the inductance",
+            "zh-CN": "电感的转折频率"
+          },
+          "value": {
+            "en": "318.3 kHz",
+            "zh-CN": "318.3 kHz"
+          }
+        }
+      ]
+    }
+  ]
+}

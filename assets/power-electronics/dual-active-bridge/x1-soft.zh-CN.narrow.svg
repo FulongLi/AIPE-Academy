@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 349.51" width="290" height="230.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压偏离匹配值时，轻载下总有一个全桥的电流方向不对</title>
+<desc id="figure-desc">随端口 2 电压变化的五根柱。320 V：6.6 kW。360 V：3.9 kW。400 V：0.0 kW。440 V：4.4 kW。480 V：8.4 kW。匹配电压处的柱为零。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电压偏离匹配值时，轻载下总有一个全桥的电流</text>
+<text x="6" y="51.28" class="t">方向不对</text>
+<text x="6" y="75.48" class="s secf">低于此功率时，有一个全桥在开关时刻的电流方向不对；</text>
+<text x="6" y="99.68" class="s secf">单位 kW，随端口 2 电压变化</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="119.24" x2="420" y2="119.24" class="grid thin"/>
+<text x="48.9" y="125.08" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="94.48" x2="420" y2="94.48" class="grid thin"/>
+<text x="48.9" y="100.32" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="69.71" x2="420" y2="69.71" class="grid thin"/>
+<text x="48.9" y="75.56" class="s secf num" text-anchor="end">6</text>
+<line x1="58" y1="44.95" x2="420" y2="44.95" class="grid thin"/>
+<text x="48.9" y="50.79" class="s secf num" text-anchor="end">8</text>
+<line x1="58" y1="20.19" x2="420" y2="20.19" class="grid thin"/>
+<text x="48.9" y="26.03" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="144" x2="420" y2="144" class="zero thin"/>
+<line x1="58" y1="144" x2="420" y2="144" class="zero thin"/>
+<rect x="72.2" y="62.5" width="44" height="81.5" class="s2f" style="stroke:none"/>
+<text x="94.2" y="57.5" class="s num" text-anchor="middle">6.6</text>
+<rect x="144.6" y="95.61" width="44" height="48.39" class="s2f" style="stroke:none"/>
+<text x="166.6" y="90.61" class="s num" text-anchor="middle">3.9</text>
+<rect x="217" y="144" width="44" height="0.4" class="s1f" style="stroke:none"/>
+<text x="239" y="139" class="s num" text-anchor="middle">0.0</text>
+<rect x="289.4" y="89.97" width="44" height="54.03" class="s1f" style="stroke:none"/>
+<text x="311.4" y="84.97" class="s num" text-anchor="middle">4.4</text>
+<rect x="361.8" y="40.24" width="44" height="103.76" class="s1f" style="stroke:none"/>
+<text x="383.8" y="35.24" class="s num" text-anchor="middle">8.4</text>
+<text x="94.2" y="164.86" class="s secf num" text-anchor="middle">320</text>
+<text x="166.6" y="164.86" class="s secf num" text-anchor="middle">360</text>
+<text x="239" y="164.86" class="s secf num" text-anchor="middle">400</text>
+<text x="311.4" y="164.86" class="s secf num" text-anchor="middle">440</text>
+<text x="383.8" y="164.86" class="s secf num" text-anchor="middle">480 V</text>
+</g>
+<g transform="translate(0 294.51)">
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="39.22" class="s">全桥 2 方向不对</text>
+<rect x="172.3" y="26.37" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="196.42" y="39.22" class="s">全桥 1 方向不对</text>
+</g>
+</svg>

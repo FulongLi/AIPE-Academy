@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "m1-diameter",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "diameter",
+    "kind": "range",
+    "label": {
+      "en": "Wire diameter",
+      "zh-CN": "导线直径"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "m1-diameter.f01",
+      "number": 0.0002,
+      "value": {
+        "en": "0.2 mm",
+        "zh-CN": "0.2 mm"
+      },
+      "alt": {
+        "en": "Wire of 0.2 mm: the DC resistance is 1098 milliohms, the resistance at 100 kHz is 1.00 times that, and the winding loses 6.89 W.",
+        "zh-CN": "导线直径 0.2 mm：直流电阻 1098 毫欧，100 kHz 下的电阻是它的 1.00 倍，绕组损耗 6.89 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "DC resistance",
+            "zh-CN": "直流电阻"
+          },
+          "value": {
+            "en": "1098 mΩ",
+            "zh-CN": "1098 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "AC over DC resistance",
+            "zh-CN": "交流与直流电阻之比"
+          },
+          "value": {
+            "en": "1.00",
+            "zh-CN": "1.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "6.89 W",
+            "zh-CN": "6.89 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-diameter.f02",
+      "number": 0.0003,
+      "value": {
+        "en": "0.3 mm",
+        "zh-CN": "0.3 mm"
+      },
+      "alt": {
+        "en": "Wire of 0.3 mm: the DC resistance is 488 milliohms, the resistance at 100 kHz is 1.04 times that, and the winding loses 3.17 W.",
+        "zh-CN": "导线直径 0.3 mm：直流电阻 488 毫欧，100 kHz 下的电阻是它的 1.04 倍，绕组损耗 3.17 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "DC resistance",
+            "zh-CN": "直流电阻"
+          },
+          "value": {
+            "en": "488 mΩ",
+            "zh-CN": "488 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "AC over DC resistance",
+            "zh-CN": "交流与直流电阻之比"
+          },
+          "value": {
+            "en": "1.04",
+            "zh-CN": "1.04"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "3.17 W",
+            "zh-CN": "3.17 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-diameter.f03",
+      "number": 0.0004,
+      "value": {
+        "en": "0.4 mm",
+        "zh-CN": "0.4 mm"
+      },
+      "alt": {
+        "en": "Wire of 0.4 mm: the DC resistance is 275 milliohms, the resistance at 100 kHz is 1.21 times that, and the winding loses 2.08 W.",
+        "zh-CN": "导线直径 0.4 mm：直流电阻 275 毫欧，100 kHz 下的电阻是它的 1.21 倍，绕组损耗 2.08 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "DC resistance",
+            "zh-CN": "直流电阻"
+          },
+          "value": {
+            "en": "275 mΩ",
+            "zh-CN": "275 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "AC over DC resistance",
+            "zh-CN": "交流与直流电阻之比"
+          },
+          "value": {
+            "en": "1.21",
+            "zh-CN": "1.21"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "2.08 W",
+            "zh-CN": "2.08 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-diameter.f04",
+      "number": 0.0005,
+      "value": {
+        "en": "0.5 mm",
+        "zh-CN": "0.5 mm"
+      },
+      "alt": {
+        "en": "Wire of 0.5 mm: the DC resistance is 176 milliohms, the resistance at 100 kHz is 1.77 times that, and the winding loses 1.94 W.",
+        "zh-CN": "导线直径 0.5 mm：直流电阻 176 毫欧，100 kHz 下的电阻是它的 1.77 倍，绕组损耗 1.94 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "DC resistance",
+            "zh-CN": "直流电阻"
+          },
+          "value": {
+            "en": "176 mΩ",
+            "zh-CN": "176 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "AC over DC resistance",
+            "zh-CN": "交流与直流电阻之比"
+          },
+          "value": {
+            "en": "1.77",
+            "zh-CN": "1.77"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "1.94 W",
+            "zh-CN": "1.94 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-diameter.f05",
+      "number": 0.0006,
+      "value": {
+        "en": "0.6 mm",
+        "zh-CN": "0.6 mm"
+      },
+      "alt": {
+        "en": "Wire of 0.6 mm: the DC resistance is 122 milliohms, the resistance at 100 kHz is 3.01 times that, and the winding loses 2.29 W.",
+        "zh-CN": "导线直径 0.6 mm：直流电阻 122 毫欧，100 kHz 下的电阻是它的 3.01 倍，绕组损耗 2.29 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "DC resistance",
+            "zh-CN": "直流电阻"
+          },
+          "value": {
+            "en": "122 mΩ",
+            "zh-CN": "122 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "AC over DC resistance",
+            "zh-CN": "交流与直流电阻之比"
+          },
+          "value": {
+            "en": "3.01",
+            "zh-CN": "3.01"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "2.29 W",
+            "zh-CN": "2.29 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-diameter",
+      "number": 0.0008,
+      "value": {
+        "en": "0.8 mm",
+        "zh-CN": "0.8 mm"
+      },
+      "alt": {
+        "en": "Wire of 0.8 mm: the DC resistance is 69 milliohms, the resistance at 100 kHz is 7.11 times that, and the winding loses 3.05 W.",
+        "zh-CN": "导线直径 0.8 mm：直流电阻 69 毫欧，100 kHz 下的电阻是它的 7.11 倍，绕组损耗 3.05 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "DC resistance",
+            "zh-CN": "直流电阻"
+          },
+          "value": {
+            "en": "69 mΩ",
+            "zh-CN": "69 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "AC over DC resistance",
+            "zh-CN": "交流与直流电阻之比"
+          },
+          "value": {
+            "en": "7.11",
+            "zh-CN": "7.11"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "3.05 W",
+            "zh-CN": "3.05 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m1-diameter.f07",
+      "number": 0.001,
+      "value": {
+        "en": "1.0 mm",
+        "zh-CN": "1.0 mm"
+      },
+      "alt": {
+        "en": "Wire of 1.0 mm: the DC resistance is 44 milliohms, the resistance at 100 kHz is 10.63 times that, and the winding loses 2.92 W.",
+        "zh-CN": "导线直径 1.0 mm：直流电阻 44 毫欧，100 kHz 下的电阻是它的 10.63 倍，绕组损耗 2.92 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "DC resistance",
+            "zh-CN": "直流电阻"
+          },
+          "value": {
+            "en": "44 mΩ",
+            "zh-CN": "44 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "AC over DC resistance",
+            "zh-CN": "交流与直流电阻之比"
+          },
+          "value": {
+            "en": "10.63",
+            "zh-CN": "10.63"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "2.92 W",
+            "zh-CN": "2.92 W"
+          }
+        }
+      ]
+    }
+  ]
+}

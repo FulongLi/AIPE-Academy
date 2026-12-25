@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 433.19" width="290" height="285.51" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">好处的大小取决于调制比：输出电压低时，第三个电平几乎用不上</title>
+<desc id="figure-desc">随调制比变化的两条曲线。两电平逆变桥从左到右缓慢下降。三电平逆变桥在调制比很小时高于它，随后降到它下面，调制比大时不到它的一半。两条曲线上各有一个标记点表示所选的调制比。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">好处的大小取决于调制比：输出电压低时，第三</text>
+<text x="6" y="51.28" class="t">个电平几乎用不上</text>
+<text x="6" y="75.48" class="s secf">线电压的加权畸变率随调制比的变化，单位 %；它衡量电</text>
+<text x="6" y="99.68" class="s secf">感中的纹波电流</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="174.14" x2="420" y2="174.14" class="grid thin"/>
+<text x="48.9" y="179.98" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="141.53" x2="420" y2="141.53" class="grid thin"/>
+<text x="48.9" y="147.37" class="s secf num" text-anchor="end">0.2</text>
+<line x1="58" y1="108.92" x2="420" y2="108.92" class="grid thin"/>
+<text x="48.9" y="114.76" class="s secf num" text-anchor="end">0.3</text>
+<line x1="58" y1="76.31" x2="420" y2="76.31" class="grid thin"/>
+<text x="48.9" y="82.15" class="s secf num" text-anchor="end">0.4</text>
+<line x1="58" y1="206.74" x2="420" y2="206.74" class="zero thin"/>
+<line x1="58" y1="206.74" x2="420" y2="206.74" class="zero thin"/>
+<polyline points="96.11,80.76 172.32,99.5 248.53,115.15 338.79,126.86 400.95,128.92" class="s1 thick"/>
+<circle cx="96.11" cy="80.76" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="96.11,71.84 172.32,118.66 248.53,156.69 338.79,171.06 400.95,168.65" class="s3 thick"/>
+<circle cx="96.11" cy="71.84" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="96.11" y="227.61" class="s secf num" text-anchor="middle">0.2</text>
+<text x="172.32" y="227.61" class="s secf num" text-anchor="middle">0.4</text>
+<text x="248.53" y="227.61" class="s secf num" text-anchor="middle">0.6</text>
+<text x="324.74" y="227.61" class="s secf num" text-anchor="middle">0.8</text>
+<text x="400.95" y="227.61" class="s secf num" text-anchor="middle">1</text>
+<text x="6" y="16.69" class="s" text-anchor="start">调制比 0.20：两电平 0.386 %，三电平 0.414 %</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">三电平线电压的电平数：3</text>
+</g>
+<g transform="translate(0 378.19)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">两电平</text>
+<line x1="112.55" y1="33.88" x2="145.93" y2="33.88" class="s3 thick"/>
+<text x="155.03" y="39.22" class="s">三电平</text>
+</g>
+</svg>

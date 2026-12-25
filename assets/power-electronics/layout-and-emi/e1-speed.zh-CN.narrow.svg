@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 555.35" width="290" height="366.03" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">回路短，开关沿才可以快；回路长，就只能放慢</title>
+<desc id="figure-desc">峰值电压随回路电感（5 到 120 nH）上升的两条曲线。栅极电阻为 5 欧时，回路电感 20.0 nH 下峰值为 862 V，96.0 nH 下为 1027 V，超过 960 V 的设计限值。采用选定的 17.7 欧时，分别为 842 V 和 943 V，都低于限值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">回路短，开关沿才可以快；回路长，就只能放慢</text>
+<text x="6" y="49.84" class="s secf">关断时器件两端的峰值电压（V）随回路电感（nH）的变</text>
+<text x="6" y="74.04" class="s secf">化，两种栅极电阻；电路模型</text>
+<g transform="translate(0 83.45)">
+<rect x="110.7" y="21.7" width="11.71" height="190" class="accent" style="stroke:none"/>
+<rect x="333.26" y="21.7" width="11.71" height="190" class="accent" style="stroke:none"/>
+<line x1="58" y1="211.7" x2="424" y2="211.7" class="grid thin"/>
+<text x="48.9" y="217.54" class="s secf num" text-anchor="end">800</text>
+<line x1="58" y1="148.36" x2="424" y2="148.36" class="grid thin"/>
+<text x="48.9" y="154.2" class="s secf num" text-anchor="end">900</text>
+<line x1="58" y1="85.03" x2="424" y2="85.03" class="grid thin"/>
+<text x="48.9" y="90.87" class="s secf num" text-anchor="end">1000</text>
+<line x1="58" y1="21.7" x2="424" y2="21.7" class="grid thin"/>
+<text x="48.9" y="27.54" class="s secf num" text-anchor="end">1100</text>
+<line x1="58" y1="110.36" x2="424" y2="110.36" class="sec dash"/>
+<text x="64.07" y="102.85" class="s secf" text-anchor="start">设计限值 960 V</text>
+<polyline points="72.64,198.72 87.28,189.56 101.92,180.64 116.56,172.31 145.84,156.3 175.12,143.51 204.4,129.7 233.68,114.67 262.96,99.91 292.24,86.36 321.52,74.29 339.11,67.73 350.8,63.62 380.08,54.11 409.36,45.5" class="s2 thick"/>
+<circle cx="116.56" cy="172.31" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="339.11" cy="67.73" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="72.64,202.86 87.28,196.55 101.92,190.78 116.56,185.38 145.84,175.34 175.12,166.04 204.4,157.23 233.68,148.88 262.96,140.9 292.24,133.12 321.52,125.56 339.11,121.12 350.8,118.23 380.08,111.13 409.36,104.25" class="s1 thick"/>
+<circle cx="116.56" cy="185.38" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="339.11" cy="121.12" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="211.7" x2="424" y2="211.7" class="zero thin"/>
+<text x="58" y="232.56" class="s secf num" text-anchor="middle">0</text>
+<text x="116.56" y="232.56" class="s secf num" text-anchor="middle">20</text>
+<text x="175.12" y="232.56" class="s secf num" text-anchor="middle">40</text>
+<text x="233.68" y="232.56" class="s secf num" text-anchor="middle">60</text>
+<text x="292.24" y="232.56" class="s secf num" text-anchor="middle">80</text>
+<text x="350.8" y="232.56" class="s secf num" text-anchor="middle">100</text>
+<text x="409.36" y="232.56" class="s secf num" text-anchor="middle">120</text>
+</g>
+<g transform="translate(0 330.95)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">17.7 Ω（按 20 V/ns 选定）：每次关断沟道耗能</text>
+<text x="48.48" y="78.44" class="s">268 μJ</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="s2 thick"/>
+<text x="48.48" y="104.31" class="s">栅极电阻 5 Ω：每次关断沟道耗能 46 μJ</text>
+<rect x="6" y="117.33" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="130.18" class="s">有去耦电容的回路（20.0 nH）和没有去耦电容的回路</text>
+<text x="30.12" y="156.05" class="s">（96.0 nH）</text>
+<text x="6" y="186.92" class="s secf">针对假设的器件和布局的模型结果，不是测量值；关断能</text>
+<text x="6" y="211.12" class="s secf">量取自带去耦电容的回路。</text>
+</g>
+</svg>

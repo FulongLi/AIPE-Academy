@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 391.15" width="290" height="257.8" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">During the pulse the junction heats quickly at first; the limit is its temperature at the end</title>
+<desc id="figure-desc">The junction temperature against time. It starts at the case temperature, rises steeply and then more slowly during the pulse, and reaches 163.2 degrees Celsius when the pulse ends after 1 millisecond. Then it falls again. A dashed line at 175 degrees marks the limit of the junction, just above the peak.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">During the pulse the junction heats</text>
+<text x="6" y="51.28" class="t">quickly at first; the limit is its</text>
+<text x="6" y="76.92" class="t">temperature at the end</text>
+<text x="6" y="101.12" class="s secf">Junction temperature during and after a pulse</text>
+<text x="6" y="125.32" class="s secf">of 2000 W for 1 ms, case at 25 °C</text>
+<g transform="translate(0 140.34)">
+<line x1="58" y1="121.54" x2="420" y2="121.54" class="grid thin"/>
+<text x="48.9" y="127.38" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="83.08" x2="420" y2="83.08" class="grid thin"/>
+<text x="48.9" y="88.92" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="44.62" x2="420" y2="44.62" class="grid thin"/>
+<text x="48.9" y="50.46" class="s secf num" text-anchor="end">150</text>
+<line x1="58" y1="160" x2="420" y2="160" class="zero thin"/>
+<line x1="58" y1="160" x2="420" y2="160" class="zero thin"/>
+<rect x="58" y="10" width="120.67" height="150" class="t2" style="stroke:none"/>
+<line x1="58" y1="25.38" x2="420" y2="25.38" class="sec dash"/>
+<text x="413.97" y="18.38" class="s secf" text-anchor="end">limit 175 °C</text>
+<polyline points="58,140.77 60.41,136.67 62.83,132.71 65.24,128.9 67.65,125.23 70.07,121.69 72.48,118.28 74.89,114.98 77.31,111.79 79.72,108.72 82.13,105.74 84.55,102.86 86.96,100.08 89.37,97.39 91.79,94.78 94.2,92.25 96.61,89.79 99.03,87.42 101.44,85.11 103.85,82.87 106.27,80.69 108.68,78.57 111.09,76.51 113.51,74.51 115.92,72.56 118.33,70.66 120.75,68.81 123.16,67 125.57,65.24 127.99,63.52 130.4,61.84 132.81,60.2 135.23,58.59 137.64,57.02 140.05,55.49 142.47,53.98 144.88,52.51 147.29,51.07 149.71,49.65 152.12,48.26 154.53,46.9 156.95,45.56 159.36,44.25 161.77,42.96 164.19,41.69 166.6,40.44 169.01,39.21 171.43,38 173.84,36.81 176.25,35.63 178.67,34.47 181.08,37.44 183.49,40.26 185.91,42.96 188.32,45.54 190.73,48 193.15,50.35 195.56,52.59 197.97,54.73 200.39,56.78 202.8,58.73 205.21,60.6 207.63,62.39 210.04,64.1 212.45,65.73 214.87,67.29 217.28,68.79 219.69,70.22 222.11,71.59 224.52,72.9 226.93,74.15 229.35,75.35 231.76,76.5 234.17,77.61 236.59,78.67 239,79.68 241.41,80.65 243.83,81.59 246.24,82.48 248.65,83.34 251.07,84.17 253.48,84.97 255.89,85.73 258.31,86.46 260.72,87.17 263.13,87.85 265.55,88.5 267.96,89.13 270.37,89.74 272.79,90.32 275.2,90.89 277.61,91.43 280.03,91.95 282.44,92.46 284.85,92.95 287.27,93.42 289.68,93.88 292.09,94.32 294.51,94.75 296.92,95.16 299.33,95.57 301.75,95.96 304.16,96.33 306.57,96.7 308.99,97.05 311.4,97.4 313.81,97.73 316.23,98.06 318.64,98.37 321.05,98.68 323.47,98.98 325.88,99.27 328.29,99.56 330.71,99.84 333.12,100.11 335.53,100.37 337.95,100.63 340.36,100.88 342.77,101.13 345.19,101.37 347.6,101.61 350.01,101.84 352.43,102.06 354.84,102.28 357.25,102.5 359.67,102.71 362.08,102.92 364.49,103.13 366.91,103.33 369.32,103.53 371.73,103.72 374.15,103.91 376.56,104.1 378.97,104.28 381.39,104.47 383.8,104.65 386.21,104.82 388.63,105 391.04,105.17 393.45,105.34 395.87,105.5 398.28,105.67 400.69,105.83 403.11,105.99 405.52,106.15 407.93,106.31 410.35,106.46 412.76,106.61 415.17,106.76 417.59,106.91 420,107.06" class="s1 thick"/>
+<circle cx="178.67" cy="34.47" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="190.67" y="32.47" class="s" text-anchor="start">163.2 °C</text>
+<text x="58" y="180.86" class="s secf num" text-anchor="middle">0</text>
+<text x="178.67" y="180.86" class="s secf num" text-anchor="middle">1</text>
+<text x="299.33" y="180.86" class="s secf num" text-anchor="middle">2</text>
+<text x="430.01" y="180.86" class="s secf num" text-anchor="end">3 ms</text>
+</g>
+<g transform="translate(0 336.15)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">junction temperature</text>
+<rect x="249.41" y="26.37" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="273.53" y="39.22" class="s">the pulse</text>
+</g>
+</svg>

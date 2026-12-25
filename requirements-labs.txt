@@ -5,3 +5,5 @@ aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Des
 # The loss and thermal labs against the AIPE Semiconductor Database and AIPE Thermal Design at their release tags.
 aipe-devices @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.6.0
 aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2
+# The magnetic-loss lab against AIPE Magnetics Design (the closed form of the generalised Steinmetz equation for a triangular flux).
+aipe-magnetics-design @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0

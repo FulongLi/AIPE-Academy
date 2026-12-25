@@ -315,7 +315,8 @@ def estimate_rows() -> list[tuple[str, str, float]]:
     """Name, 'estimate / exact' and the ratio of every estimate, as the figure prints them."""
     results = lab()["estimates"]["results"]
     names = [T("energy of the inductor", "电感的能量"), T("energy of the capacitor", "电容的能量"),
-             T("charge in one switching period", "一个开关周期通过的电荷"), T("running time from the battery", "电池供电的时间")]
+             T("charge in one period" if narrow() else "charge in one switching period", "一个开关周期通过的电荷"),
+             T("running time on battery" if narrow() else "running time from the battery", "电池供电的时间")]
     digits = [(0, 0), (0, 1), (0, 0), (1, 1)]
     rows = []
     for row, name, (de, dx) in zip(results, names, digits):
@@ -402,7 +403,7 @@ def fig_efficiency(efficiency: float = DEFAULT_EFFICIENCY) -> Figure:
                    f"效率为 {100 * DEFAULT_EFFICIENCY:.0f} % 时的两条横条。上面一条是输入功率：很长的一段是到达输出的 {output:.0f} kW，末端很短的一段是损耗。"
                    f"下面一条用更细的刻度单独画出损耗，刻度到 {worst:.1f} kW 为止。上方两行文字给出输入功率、损耗和一小时的热量。"),
                  fixed=True)
-    fig.text(6, e * 1.1, T(f"efficiency {percent}: input power {power}, loss {loss}", f"效率 {percent}：输入功率 {power}，损耗 {loss}"), "s")
+    fig.text(6, e * 1.1, T(f"efficiency {percent}: input {power}, loss {loss}" if narrow() else f"efficiency {percent}: input power {power}, loss {loss}", f"效率 {percent}：输入功率 {power}，损耗 {loss}"), "s")
     fig.text(6, e * 2.5, T(f"heat in one hour: {heat}", f"一小时的热量：{heat}"), "s")
     top = Plot(fig, 14, y1, 412, bar, (0.0, largest), (0.0, 1.0))
     fig.text(6, y1 - e * 0.6, T("input power = output power + loss", "输入功率 = 输出功率 + 损耗"), "s secf")

@@ -248,9 +248,9 @@ class Measurement(LessonChecks, unittest.TestCase):
         self.assertIn("from the circuit model", devices)
         self.assertIn("[Double-Pulse Testing](https://aipel.co.uk/resources/blog/double-pulse-testing/) on the AIPE website describes how these energies are measured.", devices)
         planned = [entry for entry in catalogue.read_json(ROOT / "curriculum/map.json")["entries"] if entry["slug"] == "probing-switching-waveforms"]
-        self.assertEqual([(entry["kind"], entry["title"]) for entry in planned], [("planned", "Probing switching waveforms")])
-        for language, names in (("en", ('planned lesson "Probing switching waveforms"', "No AIPE tool is needed for this lesson.")),
-                                ("zh-CN", ("计划的一课“开关波形的探测”", "本课不需要任何 AIPE 工具。"))):
+        self.assertEqual(planned, [])  # the lesson on probing is written now, and linked
+        for language, names in (("en", ("practical-design/probing-switching-waveforms.md)", "No AIPE tool is needed for this lesson.")),
+                                ("zh-CN", ("practical-design/probing-switching-waveforms.zh-CN.md)", "本课不需要任何 AIPE 工具。"))):
             body = self.text(language=language)
             for name in names:
                 self.assertIn(name, body)
@@ -260,8 +260,7 @@ class Measurement(LessonChecks, unittest.TestCase):
             for linked in ("../circuits/periodic-waveforms-average-rms-and-harmonics", "../circuits/capacitors-inductors-and-rc-rl-transients",
                            "../signals/transfer-functions-and-bode-plots", "devices-and-components/conduction-and-switching-behaviour"):
                 self.assertIn(linked + tail, body)
-            # A planned lesson is named, never linked.
-            self.assertNotIn("probing-switching-waveforms", body)
+            self.assertIn("practical-design/probing-switching-waveforms" + tail, body)
             # The footer follows the map: the lesson on switches before, the magnetic circuit after.
             footer = body.splitlines()[-1]
             self.assertIn("(diodes-and-transistors-as-switches" + tail + ")", footer)

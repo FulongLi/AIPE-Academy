@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 466.77" width="290" height="307.65" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">通交流电流时，导线并不是越粗损耗越小</title>
+<desc id="figure-desc">导线直径从 0.2 到 1.0 mm 时的两条曲线。虚线是同样大小的直流电流引起的损耗，随导线变粗持续下降。实线是 100 kHz 下的损耗：先下降，在 0.5 mm 附近有一个最小值，然后回升，超过 0.8 mm 后基本持平。标记点表示所选的直径。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">通交流电流时，导线并不是越粗损耗越小</text>
+<text x="6" y="49.84" class="s secf">分两层绕制的绕组通过 100 kHz、2.5 A 交流电流时的</text>
+<text x="6" y="74.04" class="s secf">损耗随导线直径的变化</text>
+<g transform="translate(0 89.06)">
+<line x1="58" y1="175.23" x2="420" y2="175.23" class="grid thin"/>
+<text x="48.9" y="181.07" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="123.71" x2="420" y2="123.71" class="grid thin"/>
+<text x="48.9" y="129.56" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="72.2" x2="420" y2="72.2" class="grid thin"/>
+<text x="48.9" y="78.04" class="s secf num" text-anchor="end">6 W</text>
+<line x1="58" y1="226.74" x2="420" y2="226.74" class="zero thin"/>
+<line x1="58" y1="226.74" x2="420" y2="226.74" class="zero thin"/>
+<polyline points="78.11,49.96 118.33,148.17 158.56,182.55 198.78,198.46 239,207.1 319.44,215.7 399.89,219.67" class="sec dash"/>
+<polyline points="78.11,49.36 118.33,145.15 158.56,173.15 198.78,176.75 239,167.72 319.44,148.18 399.89,151.57" class="s1 thick"/>
+<circle cx="78.11" cy="49.36" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="118.33" cy="145.15" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="158.56" cy="173.15" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="198.78" cy="176.75" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="239" cy="167.72" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="319.44" cy="148.18" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="399.89" cy="151.57" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="78.11" cy="49.36" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="78.11" y="247.61" class="s secf num" text-anchor="middle">0.2</text>
+<text x="158.56" y="247.61" class="s secf num" text-anchor="middle">0.4</text>
+<text x="239" y="247.61" class="s secf num" text-anchor="middle">0.6</text>
+<text x="319.44" y="247.61" class="s secf num" text-anchor="middle">0.8</text>
+<text x="399.89" y="247.61" class="s secf num" text-anchor="middle">1 mm</text>
+<text x="6" y="16.69" class="s" text-anchor="start">导线 0.2 mm：损耗 6.89 W</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">直流电阻 1098 mΩ，交流与直流电阻之比 1.00</text>
+</g>
+<g transform="translate(0 375.89)">
+<line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>
+<text x="48.48" y="49.23" class="s">100 kHz 下的损耗</text>
+<line x1="204.01" y1="43.89" x2="237.39" y2="43.89" class="sec dash thick"/>
+<text x="246.49" y="49.23" class="s">同样大小的直流电流</text>
+<circle cx="13.51" cy="69.76" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="75.1" class="s">所选导线</text>
+</g>
+</svg>

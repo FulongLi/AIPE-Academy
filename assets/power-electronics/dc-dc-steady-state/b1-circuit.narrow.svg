@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 308.67" width="290" height="203.44" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The boost converter: the inductor sits at the input, and a diode feeds the output</title>
+<desc id="figure-desc">A circuit. A voltage source at the left feeds an inductor. The far end of the inductor is the switch node. From the switch node a transistor goes down to the return line, and a diode goes on to the right, to a capacitor and a load resistor that both return to the same line.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The boost converter: the inductor sits</text>
+<text x="6" y="51.28" class="t">at the input, and a diode feeds the</text>
+<text x="6" y="76.92" class="t">output</text>
+<text x="6" y="101.12" class="s secf">12 V in at the left, 24 V out at the right</text>
+<g transform="translate(0 107.58)">
+<polyline points="28.75,67 28.75,52 88.75,52" class="ink"/>
+<polyline points="148.75,52 193.75,52 238.75,52" class="ink"/>
+<polyline points="193.75,52 193.75,67" class="ink"/>
+<polyline points="298.75,52 418.75,52 418.75,67" class="ink"/>
+<polyline points="343.75,52 343.75,67" class="ink"/>
+<polyline points="28.75,127 28.75,142 418.75,142 418.75,127" class="ink"/>
+<polyline points="193.75,127 193.75,142" class="ink"/>
+<polyline points="343.75,127 343.75,142" class="ink"/>
+<path d="M 28.75 112 L 28.75 127" class="ink"/>
+<path d="M 43.75 97 C 43.75 105.28 37.03 112 28.75 112 C 20.47 112 13.75 105.28 13.75 97 C 13.75 88.72 20.47 82 28.75 82 C 37.03 82 43.75 88.72 43.75 97 Z" class="ink"/>
+<path d="M 28.75 67 L 28.75 82" class="ink"/>
+<path d="M 24.25 90.25 L 33.25 90.25" class="ink"/>
+<path d="M 28.75 85.75 L 28.75 94.75" class="ink"/>
+<path d="M 24.25 103.75 L 33.25 103.75" class="ink"/>
+<path d="M 130.75 52 C 130.75 50.41 131.38 48.88 132.5 47.76 C 133.63 46.63 135.16 46 136.75 46 C 138.34 46 139.87 46.63 141 47.76 C 142.12 48.88 142.75 50.41 142.75 52" class="ink"/>
+<path d="M 118.75 52 C 118.75 48.69 121.44 46 124.75 46 C 128.06 46 130.75 48.69 130.75 52" class="ink"/>
+<path d="M 106.75 52 C 106.75 48.69 109.43 46 112.75 46 C 116.06 46 118.75 48.69 118.75 52" class="ink"/>
+<path d="M 94.75 52 C 94.75 48.69 97.44 46 100.75 46 C 102.34 46 103.87 46.63 105 47.76 C 106.12 48.88 106.75 50.41 106.75 52" class="ink"/>
+<path d="M 148.75 52 L 142.75 52" class="ink"/>
+<path d="M 88.75 52 L 94.75 52" class="ink"/>
+<path d="M 208.75 89.5 L 216.25 104.5" class="ink"/>
+<path d="M 201.25 104.5 L 208.75 89.5" class="ink"/>
+<path d="M 216.25 104.5 L 201.25 104.5" class="ink"/>
+<path d="M 201.25 89.5 L 216.25 89.5" class="ink"/>
+<path d="M 193.75 119.5 L 208.75 119.5" class="ink"/>
+<path d="M 208.75 74.5 L 193.75 74.5" class="ink"/>
+<path d="M 193.75 67 L 193.75 86.5" class="ink"/>
+<path d="M 193.75 127 L 193.75 97" class="ink"/>
+<path d="M 208.75 119.5 L 208.75 74.5" class="ink"/>
+<path d="M 178.75 104.5 L 178.75 112" class="ink"/>
+<path d="M 174.25 112 L 174.25 82" class="ink"/>
+<path d="M 156.25 112 L 174.25 112" class="ink"/>
+<path d="M 178.75 107.5 L 193.75 107.5" class="ink"/>
+<path d="M 178.75 86.5 L 193.75 86.5" class="ink"/>
+<path d="M 183.25 97 L 193.75 97" class="ink"/>
+<path d="M 183.25 97 L 189.77 99.84 L 189.77 94.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 178.75 93.25 L 178.75 100.75" class="ink"/>
+<path d="M 178.75 82 L 178.75 89.5" class="ink"/>
+<path d="M 196.03 119.5 C 196.03 120.75 195.01 121.77 193.75 121.77 C 192.49 121.77 191.47 120.75 191.47 119.5 C 191.47 118.25 192.49 117.23 193.75 117.23 C 195.01 117.23 196.03 118.25 196.03 119.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 196.03 74.5 C 196.03 75.75 195.01 76.77 193.75 76.77 C 192.49 76.77 191.47 75.75 191.47 74.5 C 191.47 73.25 192.49 72.23 193.75 72.23 C 195.01 72.23 196.03 73.25 196.03 74.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 276.25 52 L 261.25 59.5" class="ink"/>
+<path d="M 261.25 44.5 L 276.25 52" class="ink"/>
+<path d="M 261.25 59.5 L 261.25 44.5" class="ink"/>
+<path d="M 276.25 44.5 L 276.25 59.5" class="ink"/>
+<path d="M 298.75 52 L 238.75 52" class="ink"/>
+<path d="M 343.75 67 L 343.75 92.5" class="ink"/>
+<path d="M 343.75 101.5 L 343.75 127" class="ink"/>
+<path d="M 328.75 92.5 L 358.75 92.5" class="ink"/>
+<path d="M 328.75 101.5 L 358.75 101.5" class="ink"/>
+<path d="M 418.75 127 L 418.75 112" class="ink"/>
+<path d="M 418.75 82 L 418.75 67" class="ink"/>
+<path d="M 411.25 97 L 411.25 82 L 426.25 82 L 426.25 112 L 411.25 112 L 411.25 97" class="ink"/>
+<circle cx="193.75" cy="52" r="4.5" class="s2f" style="stroke:none"/>
+<circle cx="343.75" cy="52" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="193.75" cy="142" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="343.75" cy="142" r="2.55" class="inkf" style="stroke:none"/>
+<text x="52.75" y="103.26" class="" text-anchor="start">12 V</text>
+<text x="118.75" y="32.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="225.25" y="103.26" class="" text-anchor="start"><tspan font-style="italic">Q</tspan></text>
+<text x="268.75" y="31.33" class="" text-anchor="middle"><tspan font-style="italic">D</tspan></text>
+<text x="367.75" y="103.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<text x="402.25" y="73.26" class="" text-anchor="end">24 V</text>
+</g>
+<g transform="translate(0 258.68)">
+<circle cx="13.51" cy="28.87" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="34.21" class="s">switch node</text>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 261.85" width="720" height="428.48" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A delay costs phase in proportion to frequency, and so costs margin</title>
+<desc id="figure-desc">One plot of phase against frequency from 2 kHz to 50 kHz. A dashed curve is the phase of the loop without delay. A solid curve is the phase with the delay, which leaves the dashed one more and more as frequency rises. A dashed horizontal line marks minus 180 degrees and a dashed vertical line the crossover frequency; a highlighted bar there shows the phase margin that is left.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A delay costs phase in proportion to frequency, and so costs margin</text>
+<text x="6" y="22.55" class="s secf">Phase of the loop gain of the analogue design in degrees, with and without a delay, against frequency</text>
+<g transform="translate(0 29.15)">
+<text x="6" y="7.33" class="s" text-anchor="start">delay 1.0 periods (10 μs); phase lost at 10 kHz: 36.0°</text>
+<text x="6" y="17.6" class="s" text-anchor="start">phase margin 30.2°; stable</text>
+<line x1="40" y1="28.6" x2="420" y2="28.6" class="grid thin"/>
+<text x="36.33" y="31.17" class="s secf num" text-anchor="end">−90</text>
+<line x1="40" y1="101.46" x2="420" y2="101.46" class="grid thin"/>
+<text x="36.33" y="104.02" class="s secf num" text-anchor="end">−180</text>
+<line x1="40" y1="174.31" x2="420" y2="174.31" class="grid thin"/>
+<text x="36.33" y="176.88" class="s secf num" text-anchor="end">−270°</text>
+<line x1="40" y1="28.6" x2="40" y2="198.6" class="grid thin"/>
+<line x1="148.17" y1="28.6" x2="148.17" y2="198.6" class="grid thin"/>
+<line x1="230" y1="28.6" x2="230" y2="198.6" class="grid thin"/>
+<line x1="311.83" y1="28.6" x2="311.83" y2="198.6" class="grid thin"/>
+<line x1="420" y1="28.6" x2="420" y2="198.6" class="grid thin"/>
+<text x="40" y="207.77" class="s secf num" text-anchor="middle">2 kHz</text>
+<text x="148.17" y="207.77" class="s secf num" text-anchor="middle">5 kHz</text>
+<text x="230" y="207.77" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="311.83" y="207.77" class="s secf num" text-anchor="middle">20 kHz</text>
+<text x="420" y="207.77" class="s secf num" text-anchor="middle">50 kHz</text>
+<line x1="230" y1="28.6" x2="230" y2="198.6" class="sec dash"/>
+<line x1="40" y1="101.46" x2="420" y2="101.46" class="sec dash"/>
+<rect x="227.56" y="77.03" width="4.89" height="24.43" rx="1.22" class="accent f"/>
+<polyline points="40,69.03 44.52,68.68 49.05,68.21 53.57,67.63 58.1,66.99 62.62,66.29 67.14,65.55 71.67,64.78 76.19,64 80.71,63.21 85.24,62.41 89.76,61.62 94.29,60.84 98.81,60.06 103.33,59.3 107.86,58.56 112.38,57.84 116.9,57.13 121.43,56.45 125.95,55.79 130.48,55.16 135,54.55 139.52,53.96 144.05,53.4 148.57,52.87 153.1,52.37 157.62,51.89 162.14,51.44 166.67,51.01 171.19,50.62 175.71,50.25 180.24,49.9 184.76,49.59 189.29,49.3 193.81,49.04 198.33,48.8 202.86,48.59 207.38,48.41 211.9,48.25 216.43,48.12 220.95,48.02 225.48,47.94 230,47.89 234.52,47.86 239.05,47.86 243.57,47.89 248.1,47.94 252.62,48.01 257.14,48.12 261.67,48.24 266.19,48.4 270.71,48.57 275.24,48.78 279.76,49.01 284.29,49.26 288.81,49.54 293.33,49.85 297.86,50.18 302.38,50.53 306.9,50.91 311.43,51.31 315.95,51.74 320.48,52.19 325,52.67 329.52,53.17 334.05,53.69 338.57,54.24 343.1,54.81 347.62,55.4 352.14,56.01 356.67,56.64 361.19,57.29 365.71,57.96 370.24,58.65 374.76,59.35 379.29,60.07 383.81,60.81 388.33,61.55 392.86,62.32 397.38,63.09 401.9,63.87 406.43,64.66 410.95,65.46 415.48,66.26 420,67.07" class="s1 dash"/>
+<polyline points="40,74.86 44.52,74.74 49.05,74.5 53.57,74.17 58.1,73.78 62.62,73.35 67.14,72.89 71.67,72.41 76.19,71.92 80.71,71.44 85.24,70.97 89.76,70.51 94.29,70.07 98.81,69.66 103.33,69.27 107.86,68.92 112.38,68.6 116.9,68.31 121.43,68.07 125.95,67.86 130.48,67.7 135,67.58 139.52,67.5 144.05,67.47 148.57,67.49 153.1,67.56 157.62,67.67 162.14,67.84 166.67,68.06 171.19,68.32 175.71,68.65 180.24,69.02 184.76,69.45 189.29,69.94 193.81,70.48 198.33,71.09 202.86,71.75 207.38,72.47 211.9,73.25 216.43,74.1 220.95,75.01 225.48,75.99 230,77.03 234.52,78.14 239.05,79.32 243.57,80.58 248.1,81.91 252.62,83.31 257.14,84.79 261.67,86.35 266.19,87.99 270.71,89.72 275.24,91.53 279.76,93.43 284.29,95.42 288.81,97.5 293.33,99.68 297.86,101.96 302.38,104.33 306.9,106.81 311.43,109.4 315.95,112.1 320.48,114.91 325,117.84 329.52,120.88 334.05,124.05 338.57,127.34 343.1,130.77 347.62,134.32 352.14,138.02 356.67,141.85 361.19,145.83 365.71,149.96 370.24,154.24 374.76,158.68 379.29,163.28 383.81,168.05 388.33,172.99 392.86,178.1 397.38,183.4 401.9,188.88 406.43,194.55" class="s2 thick"/>
+<circle cx="230" cy="77.03" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="40" y1="198.6" x2="420" y2="198.6" class="zero thin"/>
+</g>
+<g transform="translate(0 240.95)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 dash thick"/>
+<text x="23.11" y="14.3" class="s">no delay</text>
+<line x1="69.96" y1="11.95" x2="83.41" y2="11.95" class="s2 thick"/>
+<text x="87.08" y="14.3" class="s">with the delay</text>
+<rect x="158.57" y="8.65" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="168.84" y="14.3" class="s">phase margin</text>
+<line x1="232.12" y1="11.95" x2="245.56" y2="11.95" class="sec dash thick"/>
+<text x="249.23" y="14.3" class="s">crossover</text>
+</g>
+</svg>

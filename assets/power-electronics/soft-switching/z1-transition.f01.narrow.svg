@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 544.77" width="290" height="359.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With enough current the voltage reaches the other rail; with too little it stops short</title>
+<desc id="figure-desc">A curve of voltage against time that starts at zero, rises slowly at first, then steeply and then slowly again. A dashed horizontal line marks the link voltage and a dashed vertical line the end of the dead time. With enough current the curve reaches the dashed line and stays there; with too little it ends below it, at the point where the current is used up.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">With enough current the voltage</text>
+<text x="6" y="51.28" class="t">reaches the other rail; with too</text>
+<text x="6" y="76.92" class="t">little it stops short</text>
+<text x="6" y="101.12" class="s secf">Voltage across the lower switch after it has</text>
+<text x="6" y="125.32" class="s secf">turned off, driven by the current of a 10 μH</text>
+<text x="6" y="149.52" class="s secf">inductor</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="181.19" x2="420" y2="181.19" class="grid thin"/>
+<text x="48.9" y="187.03" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="145.63" x2="420" y2="145.63" class="grid thin"/>
+<text x="48.9" y="151.48" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="110.08" x2="420" y2="110.08" class="grid thin"/>
+<text x="48.9" y="115.92" class="s secf num" text-anchor="end">600</text>
+<line x1="58" y1="74.52" x2="420" y2="74.52" class="grid thin"/>
+<text x="48.9" y="80.36" class="s secf num" text-anchor="end">800</text>
+<line x1="58" y1="216.74" x2="420" y2="216.74" class="zero thin"/>
+<line x1="58" y1="216.74" x2="420" y2="216.74" class="zero thin"/>
+<line x1="58" y1="74.52" x2="420" y2="74.52" class="sec dash"/>
+<line x1="377.41" y1="56.74" x2="377.41" y2="216.74" class="s2 dash"/>
+<polyline points="58,216.74 58.87,216.68 59.73,216.62 60.6,216.54 61.46,216.46 62.33,216.38 63.19,216.29 64.06,216.19 64.92,216.09 65.79,215.99 66.65,215.88 67.52,215.76 68.38,215.64 69.25,215.52 70.12,215.39 70.98,215.25 71.85,215.11 72.71,214.97 73.58,214.82 74.44,214.66 75.31,214.51 76.17,214.34 77.04,214.18 77.9,214.01 78.77,213.83 79.63,213.65 80.5,213.47 81.37,213.28 82.23,213.09 83.1,212.9 83.96,212.7 84.83,212.5 85.69,212.29 86.56,212.08 87.42,211.87 88.29,211.65 89.15,211.43 90.02,211.2 90.89,210.98 91.75,210.74 92.62,210.51 93.48,210.27 94.35,210.03 95.21,209.79 96.08,209.54 96.94,209.29 97.81,209.03 98.67,208.78 99.54,208.52 100.4,208.26 101.27,207.99 102.14,207.72 103,207.45 103.87,207.18 104.73,206.9 105.6,206.62 106.46,206.34 107.33,206.06 108.19,205.77 109.06,205.49 109.92,205.19 110.79,204.9 111.65,204.61 112.52,204.31 113.39,204.01 114.25,203.71 115.12,203.4 115.98,203.1 116.85,202.79 117.71,202.48 118.58,202.17 119.44,201.86 120.31,201.54 121.17,201.22 122.04,200.91 122.9,200.59 123.77,200.27 124.64,199.94 125.5,199.62 126.37,199.29 127.23,198.96 128.1,198.64 128.96,198.31 129.83,197.98 130.69,197.64 131.56,197.31 132.42,196.98 133.29,196.64 134.15,196.3 135.02,195.97 135.89,195.63 136.75,195.29 137.62,194.95 138.48,194.61 139.35,194.27 140.21,193.92 141.08,193.58 141.94,193.24 142.81,192.89 143.67,192.55 144.54,192.21 145.4,191.86 146.27,191.51 147.14,191.17 148,190.82 148.87,190.48 149.73,190.13 150.6,189.78 151.46,189.44 152.33,189.09 153.19,188.74 154.06,188.4 154.92,188.05 155.79,187.7 156.66,187.36 157.52,187.01 158.39,186.67 159.25,186.32 160.12,185.98 160.98,185.63 161.85,185.29 162.71,184.94 163.58,184.6 164.44,184.26 165.31,183.92 166.17,183.58 167.04,183.23 167.91,182.89 168.77,182.56 169.64,182.22 170.5,181.88 171.37,181.54 172.23,181.21 173.1,180.87 173.96,180.54 174.83,180.21 175.69,179.87 176.56,179.54 177.42,179.21 178.29,178.89 179.16,178.56 180.02,178.23 180.89,177.91 181.75,177.58 182.62,177.26 183.48,176.94 184.35,176.62 185.21,176.31 186.08,175.99 186.94,175.67 187.81,175.36 188.67,175.05 189.54,174.74 190.41,174.43 191.27,174.13 192.14,173.82 193,173.52 193.87,173.22 194.73,172.92 195.6,172.62 196.46,172.32 197.33,172.03 198.19,171.74 199.06,171.45 199.92,171.16 200.79,170.87 201.66,170.59 202.52,170.31 203.39,170.03 204.25,169.75 205.12,169.48 205.98,169.2 206.85,168.93 207.71,168.66 208.58,168.4 209.44,168.13 210.31,167.87 211.17,167.61 212.04,167.36 212.91,167.1 213.77,166.85 214.64,166.6 215.5,166.35 216.37,166.11 217.23,165.86 218.1,165.62 218.96,165.39 219.83,165.15 220.69,164.92 221.56,164.69 222.43,164.46 223.29,164.24 224.16,164.02 225.02,163.8 225.89,163.58 226.75,163.37 227.62,163.16 228.48,162.95 229.35,162.74 230.21,162.54 231.08,162.34 231.94,162.14 232.81,161.95 233.68,161.76 234.54,161.57 235.41,161.39 236.27,161.2 237.14,161.02 238,160.85 238.87,160.67 239.73,160.5 240.6,160.33 241.46,160.17 242.33,160.01 243.19,159.85 244.06,159.69 244.93,159.54 245.79,159.39 246.66,159.24 247.52,159.1 248.39,158.96 249.25,158.82 250.12,158.69 250.98,158.56 251.85,158.43 252.71,158.3 253.58,158.18 254.44,158.06 255.31,157.95 256.18,157.84 257.04,157.73 257.91,157.62 258.77,157.52 259.64,157.42 260.5,157.32 261.37,157.23 262.23,157.14 263.1,157.05 263.96,156.97 264.83,156.89 265.69,156.81 266.56,156.74 267.43,156.67 268.29,156.6 269.16,156.54 270.02,156.48 270.89,156.42 271.75,156.37 272.62,156.32 273.48,156.27 274.35,156.23 275.21,156.18 276.08,156.15 276.94,156.11 277.81,156.08 278.68,156.05 279.54,156.03 280.41,156.01 281.27,155.99 282.14,155.98 283,155.97 283.87,155.96 284.73,155.95 285.44,155.95" class="s1 thick"/>
+<circle cx="285.44" cy="155.95" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="237.61" class="s secf num" text-anchor="middle">0</text>
+<text x="164.47" y="237.61" class="s secf num" text-anchor="middle">50</text>
+<text x="270.94" y="237.61" class="s secf num" text-anchor="middle">100</text>
+<text x="377.41" y="237.61" class="s secf num" text-anchor="middle">150 ns</text>
+<text x="6" y="16.69" class="s" text-anchor="start">2 A: stops after 107 ns, 458 V left</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">turn-on at that instant loses 33.99 μJ</text>
+</g>
+<g transform="translate(0 438.03)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">voltage across the lower switch</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="sec dash thick"/>
+<text x="48.48" y="65.09" class="s">link voltage</text>
+<line x1="6" y1="85.62" x2="39.38" y2="85.62" class="s2 dash thick"/>
+<text x="48.48" y="90.96" class="s">end of the dead time, 150 ns</text>
+</g>
+</svg>

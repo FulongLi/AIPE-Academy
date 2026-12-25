@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 215.44" width="720" height="352.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">占空比高，电流和电压都要付出代价</title>
+<desc id="figure-desc">一条从 1 出发、随占空比越升越陡的曲线：占空比 0.2 时为 1.25，占空比 0.4 时为 1.67，占空比 0.6 时为 2.50。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">占空比高，电流和电压都要付出代价</text>
+<text x="6" y="22.55" class="s secf">电感电流与负载电流之比（也等于阻断电压与输入电压之比）随占空比的变化</text>
+<g transform="translate(0 21.99)">
+<line x1="40" y1="128.55" x2="420" y2="128.55" class="grid thin"/>
+<text x="36.33" y="131.11" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="103.09" x2="420" y2="103.09" class="grid thin"/>
+<text x="36.33" y="105.66" class="s secf num" text-anchor="end">2</text>
+<line x1="40" y1="77.64" x2="420" y2="77.64" class="grid thin"/>
+<text x="36.33" y="80.2" class="s secf num" text-anchor="end">3</text>
+<line x1="40" y1="52.18" x2="420" y2="52.18" class="grid thin"/>
+<text x="36.33" y="54.75" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="26.73" x2="420" y2="26.73" class="grid thin"/>
+<text x="36.33" y="29.29" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="154" x2="420" y2="154" class="zero thin"/>
+<line x1="40" y1="154" x2="420" y2="154" class="zero thin"/>
+<polyline points="40,128.55 44.47,128.29 48.94,128.03 53.41,127.76 57.88,127.48 62.35,127.21 66.82,126.92 71.29,126.63 75.76,126.33 80.24,126.03 84.71,125.72 89.18,125.4 93.65,125.07 98.12,124.74 102.59,124.4 107.06,124.05 111.53,123.7 116,123.33 120.47,122.96 124.94,122.57 129.41,122.18 133.88,121.78 138.35,121.37 142.82,120.94 147.29,120.51 151.76,120.06 156.24,119.6 160.71,119.13 165.18,118.65 169.65,118.15 174.12,117.64 178.59,117.11 183.06,116.57 187.53,116.01 192,115.43 196.47,114.84 200.94,114.23 205.41,113.6 209.88,112.94 214.35,112.27 218.82,111.58 223.29,110.86 227.76,110.11 232.24,109.34 236.71,108.55 241.18,107.72 245.65,106.86 250.12,105.97 254.59,105.05 259.06,104.09 263.53,103.09 268,102.05 272.47,100.97 276.94,99.84 281.41,98.66 285.88,97.43 290.35,96.15 294.82,94.8 299.29,93.39 303.76,91.92 308.24,90.36 312.71,88.73 317.18,87.01 321.65,85.2 326.12,83.29 330.59,81.27 335.06,79.13 339.53,76.87 344,74.45 348.47,71.89 352.94,69.15 357.41,66.23 361.88,63.09 366.35,59.72 370.82,56.1 375.29,52.18 379.76,47.94 384.24,43.33 388.71,38.3 393.18,32.79 397.65,26.73 402.12,20.03" class="s1 thick"/>
+<circle cx="129.41" cy="122.18" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="174.12" cy="117.64" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="218.82" cy="111.58" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="263.53" cy="103.09" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="308.24" cy="90.36" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="352.94" cy="69.15" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="189.02" cy="115.82" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="189.02" y="105.82" class="s" text-anchor="middle">1.5</text>
+<text x="40" y="163.17" class="s secf num" text-anchor="middle">0</text>
+<text x="129.41" y="163.17" class="s secf num" text-anchor="middle">0.2</text>
+<text x="218.82" y="163.17" class="s secf num" text-anchor="middle">0.4</text>
+<text x="308.24" y="163.17" class="s secf num" text-anchor="middle">0.6</text>
+<text x="397.65" y="163.17" class="s secf num" text-anchor="middle">0.8</text>
+</g>
+<g transform="translate(0 191.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">两个比值</text>
+<circle cx="69.74" cy="14.89" r="2.44" class="s1f" style="stroke:none"/>
+<text x="76.71" y="17.23" class="s">图 2 的各档</text>
+<circle cx="135.66" cy="14.89" r="2.44" class="s2f" style="stroke:none"/>
+<text x="142.63" y="17.23" class="s">设计点</text>
+</g>
+</svg>

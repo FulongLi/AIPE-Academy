@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 293.59" width="720" height="480.42" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">足够宽的槽加长爬电距离；凸筋把两个距离都加长</title>
+<desc id="figure-desc">板上两个导体的四个剖面。表面平整时，电气间隙与爬电距离是同一条直线。窄槽对两者都没有影响。宽槽让电气间隙仍是直线，而爬电距离要沿槽壁下去再上来。立在导体之间的凸筋使空气路径从其顶部越过，表面路径则沿其整个轮廓走。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">足够宽的槽加长爬电距离；凸筋把两个距离都加长</text>
+<text x="6" y="22.55" class="s secf">电路板剖面，按比例绘制的模型图（铜厚放大）：两个导体相距 5.0 mm</text>
+<g transform="translate(0 26.98)">
+<text x="30" y="11.77" class="s" text-anchor="start">平整表面</text>
+<rect x="30" y="22.27" width="160" height="32" rx="0" class="neutral f"/>
+<rect x="30" y="17.27" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<rect x="160" y="17.27" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<polyline points="60,22.27 160,22.27" class="s2 thick"/>
+<polyline points="60,19.27 160,19.27" class="s1 thick"/>
+<text x="30" y="63.8" class="s num" text-anchor="start">电气间隙 5.0 mm</text>
+<text x="30" y="73.7" class="s num" text-anchor="start">爬电距离 5.0 mm</text>
+<text x="248" y="11.77" class="s" text-anchor="start">窄槽</text>
+<rect x="248" y="22.27" width="160" height="32" rx="0" class="neutral f"/>
+<rect x="320" y="21.27" width="16" height="21" rx="0" class="white" style="stroke:none"/>
+<polyline points="320,22.27 320,42.27 336,42.27 336,22.27" class="sec thin"/>
+<rect x="248" y="17.27" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<rect x="378" y="17.27" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<polyline points="278,22.27 378,22.27" class="s2 thick"/>
+<polyline points="278,19.27 378,19.27" class="s1 thick"/>
+<text x="248" y="63.8" class="s num" text-anchor="start">电气间隙 5.0 mm</text>
+<text x="248" y="73.7" class="s num" text-anchor="start">爬电距离 5.0 mm</text>
+<text x="30" y="154.97" class="s" text-anchor="start">宽槽</text>
+<rect x="30" y="165.47" width="160" height="32" rx="0" class="neutral f"/>
+<rect x="90" y="164.47" width="40" height="21" rx="0" class="white" style="stroke:none"/>
+<polyline points="90,165.47 90,185.47 130,185.47 130,165.47" class="sec thin"/>
+<rect x="30" y="160.47" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<rect x="160" y="160.47" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<polyline points="60,165.47 90,165.47 90,185.47 130,185.47 130,165.47 160,165.47" class="s2 thick"/>
+<polyline points="60,162.47 160,162.47" class="s1 thick"/>
+<text x="30" y="207" class="s num" text-anchor="start">电气间隙 5.0 mm</text>
+<text x="30" y="216.9" class="s num" text-anchor="start">爬电距离 7.0 mm</text>
+<text x="248" y="94.97" class="s" text-anchor="start">粘接的凸筋</text>
+<rect x="248" y="165.47" width="160" height="32" rx="0" class="neutral f"/>
+<rect x="312" y="105.47" width="32" height="60.5" rx="0" class="neutral f"/>
+<rect x="248" y="160.47" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<rect x="378" y="160.47" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
+<polyline points="278,165.47 312,165.47 312,105.47 344,105.47 344,165.47 378,165.47" class="s2 thick"/>
+<polyline points="278,162.47 312,102.47 344,102.47 378,162.47" class="s1 thick"/>
+<text x="248" y="207" class="s num" text-anchor="start">电气间隙 8.5 mm</text>
+<text x="248" y="216.9" class="s num" text-anchor="start">爬电距离 11.0 mm</text>
+</g>
+<g transform="translate(0 250.32)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">电气间隙：穿过空气的最短路径</text>
+<line x1="139.78" y1="11.22" x2="153.22" y2="11.22" class="s2 thick"/>
+<text x="156.89" y="13.57" class="s">爬电距离：沿绝缘表面的最短路径</text>
+<text x="6" y="27.13" class="s secf">假设：槽宽 0.8 mm 和 2.0 mm，深 1.0 mm；凸筋宽 1.6 mm、高 3.0 mm；槽宽达到 1.3 mm 才计入（假设值，不取自任何标</text>
+<text x="6" y="37.77" class="s secf">准）。不是测量值。</text>
+</g>
+</svg>

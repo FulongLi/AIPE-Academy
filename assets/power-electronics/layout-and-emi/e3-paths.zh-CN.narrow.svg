@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 488.8" width="290" height="322.16" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">经寄生电容流出的电流总要回到桥臂：要么经它旁边的电容，要么绕道大地和电源</title>
+<desc id="figure-desc">一幅电路图。由两只 MOSFET 组成的半桥桥臂接在直流母线的正、负母线之间，左边是直流母线电容。开关节点引出两只虚线电容：一只向上跨过栅极驱动的隔离栅到控制侧，控制侧画有信号参考点符号；另一只向右接到机壳。从机壳出发，一只突出显示的电容直接回到负母线：这是就近返回的路径。另一条路向右经过保护接地符号，穿过代表电源的电阻，再从电路下方绕一大圈回到负母线。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">经寄生电容流出的电流总要回到桥臂：要么经它</text>
+<text x="6" y="51.28" class="t">旁边的电容，要么绕道大地和电源</text>
+<text x="6" y="75.48" class="s secf">一个半桥桥臂、开关节点的寄生电容（虚线）以及机壳电</text>
+<text x="6" y="99.68" class="s secf">流返回的两条路径；电路模型，不按比例</text>
+<g transform="translate(0 96.77)">
+<rect x="233.77" y="241.5" width="66.7" height="29" rx="6.07" class="accent f"/>
+<rect x="151.12" y="24" width="101.5" height="43.5" rx="6.07" class="neutral f"/>
+<text x="201.88" y="51.59" class="s" text-anchor="middle">控制侧</text>
+<polyline points="122.12,169 122.12,198" class="ink"/>
+<polyline points="35.12,154.5 35.12,111 122.12,111" class="ink"/>
+<polyline points="35.12,212.5 35.12,256 122.12,256" class="ink"/>
+<polyline points="122.12,183.5 194.62,183.5 238.12,183.5" class="sec dash"/>
+<polyline points="194.62,183.5 194.62,154.5" class="sec dash"/>
+<polyline points="194.62,96.5 194.62,67.5" class="sec dash"/>
+<polyline points="252.62,45.75 281.62,45.75" class="ink"/>
+<polyline points="296.12,183.5 325.12,183.5" class="sec dash"/>
+<polyline points="122.12,256 238.12,256" class="ink"/>
+<polyline points="296.12,256 325.12,256 325.12,183.5" class="ink"/>
+<polyline points="325.12,256 325.12,277.75" class="ink"/>
+<polyline points="325.12,183.5 426.62,183.5 426.62,190.75" class="ink"/>
+<polyline points="426.62,248.75 426.62,321.25 6.12,321.25 6.12,256 35.12,256" class="ink"/>
+<path d="M 35.12 154.5 L 35.12 179.15" class="ink"/>
+<path d="M 35.12 187.85 L 35.12 212.5" class="ink"/>
+<path d="M 20.62 179.15 L 49.62 179.15" class="ink"/>
+<path d="M 20.62 187.85 L 49.62 187.85" class="ink"/>
+<path d="M 136.62 132.75 L 143.88 147.25" class="ink"/>
+<path d="M 129.38 147.25 L 136.62 132.75" class="ink"/>
+<path d="M 143.88 147.25 L 129.38 147.25" class="ink"/>
+<path d="M 129.38 132.75 L 143.88 132.75" class="ink"/>
+<path d="M 122.12 161.75 L 136.62 161.75" class="ink"/>
+<path d="M 136.62 118.25 L 122.12 118.25" class="ink"/>
+<path d="M 122.12 111 L 122.12 129.85" class="ink"/>
+<path d="M 122.12 169 L 122.12 140" class="ink"/>
+<path d="M 136.62 161.75 L 136.62 118.25" class="ink"/>
+<path d="M 107.62 147.25 L 107.62 154.5" class="ink"/>
+<path d="M 103.28 154.5 L 103.28 125.5" class="ink"/>
+<path d="M 85.88 154.5 L 103.28 154.5" class="ink"/>
+<path d="M 107.62 150.15 L 122.12 150.15" class="ink"/>
+<path d="M 107.62 129.85 L 122.12 129.85" class="ink"/>
+<path d="M 111.97 140 L 122.12 140" class="ink"/>
+<path d="M 111.97 140 L 118.28 142.74 L 118.28 137.26 Z" class="inkf" style="stroke:none"/>
+<path d="M 107.62 136.38 L 107.62 143.62" class="ink"/>
+<path d="M 107.62 125.5 L 107.62 132.75" class="ink"/>
+<path d="M 124.33 161.75 C 124.33 162.95 123.34 163.94 122.12 163.94 C 120.91 163.94 119.92 162.95 119.92 161.75 C 119.92 160.55 120.91 159.56 122.12 159.56 C 123.34 159.56 124.33 160.55 124.33 161.75 Z" class="inkf" style="stroke:none"/>
+<path d="M 124.33 118.25 C 124.33 119.45 123.34 120.44 122.12 120.44 C 120.91 120.44 119.92 119.45 119.92 118.25 C 119.92 117.05 120.91 116.06 122.12 116.06 C 123.34 116.06 124.33 117.05 124.33 118.25 Z" class="inkf" style="stroke:none"/>
+<path d="M 136.62 219.75 L 143.88 234.25" class="ink"/>
+<path d="M 129.38 234.25 L 136.62 219.75" class="ink"/>
+<path d="M 143.88 234.25 L 129.38 234.25" class="ink"/>
+<path d="M 129.38 219.75 L 143.88 219.75" class="ink"/>
+<path d="M 122.12 248.75 L 136.62 248.75" class="ink"/>
+<path d="M 136.62 205.25 L 122.12 205.25" class="ink"/>
+<path d="M 122.12 198 L 122.12 216.85" class="ink"/>
+<path d="M 122.12 256 L 122.12 227" class="ink"/>
+<path d="M 136.62 248.75 L 136.62 205.25" class="ink"/>
+<path d="M 107.62 234.25 L 107.62 241.5" class="ink"/>
+<path d="M 103.28 241.5 L 103.28 212.5" class="ink"/>
+<path d="M 85.88 241.5 L 103.28 241.5" class="ink"/>
+<path d="M 107.62 237.15 L 122.12 237.15" class="ink"/>
+<path d="M 107.62 216.85 L 122.12 216.85" class="ink"/>
+<path d="M 111.97 227 L 122.12 227" class="ink"/>
+<path d="M 111.97 227 L 118.28 229.74 L 118.28 224.26 Z" class="inkf" style="stroke:none"/>
+<path d="M 107.62 223.38 L 107.62 230.62" class="ink"/>
+<path d="M 107.62 212.5 L 107.62 219.75" class="ink"/>
+<path d="M 124.33 248.75 C 124.33 249.95 123.34 250.94 122.12 250.94 C 120.91 250.94 119.92 249.95 119.92 248.75 C 119.92 247.55 120.91 246.56 122.12 246.56 C 123.34 246.56 124.33 247.55 124.33 248.75 Z" class="inkf" style="stroke:none"/>
+<path d="M 124.33 205.25 C 124.33 206.45 123.34 207.44 122.12 207.44 C 120.91 207.44 119.92 206.45 119.92 205.25 C 119.92 204.05 120.91 203.06 122.12 203.06 C 123.34 203.06 124.33 204.05 124.33 205.25 Z" class="inkf" style="stroke:none"/>
+<path d="M 238.12 183.5 L 262.77 183.5" class="sec dash"/>
+<path d="M 271.48 183.5 L 296.12 183.5" class="sec dash"/>
+<path d="M 262.77 198 L 262.77 169" class="sec dash"/>
+<path d="M 271.48 198 L 271.48 169" class="sec dash"/>
+<path d="M 194.62 96.5 L 194.62 121.15" class="sec dash"/>
+<path d="M 194.62 129.85 L 194.62 154.5" class="sec dash"/>
+<path d="M 180.12 121.15 L 209.12 121.15" class="sec dash"/>
+<path d="M 180.12 129.85 L 209.12 129.85" class="sec dash"/>
+<path d="M 281.62 53 L 281.62 45.75" class="ink"/>
+<path d="M 274.38 53 L 288.88 53" class="ink"/>
+<path d="M 281.62 60.25 L 288.88 53" class="ink"/>
+<path d="M 274.38 53 L 281.62 60.25" class="ink"/>
+<path d="M 238.12 256 L 262.77 256" class="ink"/>
+<path d="M 271.48 256 L 296.12 256" class="ink"/>
+<path d="M 262.77 270.5 L 262.77 241.5" class="ink"/>
+<path d="M 271.48 270.5 L 271.48 241.5" class="ink"/>
+<path d="M 317.88 285 L 332.38 285" class="ink"/>
+<path d="M 328.02 292.25 L 332.38 285" class="ink"/>
+<path d="M 320.77 292.25 L 325.12 285" class="ink"/>
+<path d="M 313.52 292.25 L 317.88 285" class="ink"/>
+<path d="M 325.12 277.75 L 325.12 285" class="ink"/>
+<path d="M 426.62 248.75 L 426.62 234.25" class="ink"/>
+<path d="M 426.62 205.25 L 426.62 190.75" class="ink"/>
+<path d="M 419.38 219.75 L 419.38 205.25 L 433.88 205.25 L 433.88 234.25 L 419.38 234.25 L 419.38 219.75" class="ink"/>
+<path d="M 354.12 198 L 368.62 198" class="ink"/>
+<path d="M 357.02 200.9 L 365.73 200.9" class="ink"/>
+<path d="M 359.92 203.8 L 362.83 203.8" class="ink"/>
+<path d="M 361.38 183.5 L 361.38 198" class="ink"/>
+<path d="M 370.08 198 C 370.08 202.8 366.17 206.7 361.38 206.7 C 356.56 206.7 352.67 202.8 352.67 198 C 352.67 193.2 356.56 189.3 361.38 189.3 C 366.17 189.3 370.08 193.2 370.08 198 Z" class="ink"/>
+<line x1="317.88" y1="198" x2="317.88" y2="230.88" class="s1 thick"/>
+<polygon points="317.88,241.5 322.34,230.88 313.41,230.88" class="s1f" style="stroke:none"/>
+<line x1="339.62" y1="176.25" x2="401.5" y2="176.25" class="s2 thick"/>
+<polygon points="412.12,176.25 401.5,171.79 401.5,180.71" class="s2f" style="stroke:none"/>
+<circle cx="122.12" cy="183.5" r="4.35" class="s2f" style="stroke:none"/>
+<circle cx="35.12" cy="256" r="2.47" class="inkf" style="stroke:none"/>
+<circle cx="122.12" cy="256" r="2.47" class="inkf" style="stroke:none"/>
+<circle cx="194.62" cy="183.5" r="2.47" class="secf" style="stroke:none"/>
+<circle cx="325.12" cy="183.5" r="2.47" class="inkf" style="stroke:none"/>
+<circle cx="325.12" cy="256" r="2.47" class="inkf" style="stroke:none"/>
+<circle cx="361.38" cy="183.5" r="2.47" class="inkf" style="stroke:none"/>
+<text x="58.33" y="189.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="267.12" y="156.13" class="" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="217.82" y="117.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">iso</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="297.58" y="59.26" class="" text-anchor="start">信号参考</text>
+<text x="267.12" y="295.89" class="" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">ret</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="341.08" y="291.26" class="" text-anchor="start">机壳</text>
+<text x="410.67" y="226.01" class="" text-anchor="end"><tspan font-style="italic">R</tspan></text>
+<text x="361.38" y="232.09" class="" text-anchor="middle">PE</text>
+<text x="312.8" y="226.01" class="s secf" text-anchor="end">就近</text>
+<text x="375.88" y="167" class="s secf" text-anchor="middle">经大地</text>
+</g>
+<g transform="translate(0 427.13)">
+<text x="6" y="24.2" class="s secf">PE：保护接地。R：从保护接地导体看到的电源。图中只</text>
+<text x="6" y="48.4" class="s secf">追踪机壳电流；信号参考点与功率电路的连接没有画出。</text>
+</g>
+</svg>
