@@ -1966,6 +1966,110 @@
       "url": "/academy/foundations/magnetic-circuits-and-inductance-zh/"
     },
     {
+      "academic_references": [
+        "mit-18-03sc-2011"
+      ],
+      "concept": "numerical-integration-of-circuit-equations",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/numerical_integration.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Step a circuit equation forward in time with a fixed step, by forward Euler and by the midpoint rule",
+        "Predict how the error changes when the step is halved, and recognise a step that is too long",
+        "Check a stepped result by halving the step, against a closed form and with an energy balance"
+      ],
+      "level": "beginner",
+      "module": "f.computation",
+      "next": [
+        "fields-flux-and-induction"
+      ],
+      "prerequisites": [
+        "python-for-engineering-calculations",
+        "rates-areas-and-first-order-equations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "325d5c2195cd51399bf8e860b728ec56bc8c1ca0cd20cb10660325557d33b52e",
+      "slug": "numerical-integration-of-circuit-equations",
+      "source": "curriculum/foundations/computation/numerical-integration-of-circuit-equations.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Numerical integration of circuit equations",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "computation",
+      "translation_status": "original",
+      "translations": {
+        "en": "numerical-integration-of-circuit-equations",
+        "zh-CN": "numerical-integration-of-circuit-equations-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/numerical-integration-of-circuit-equations/"
+    },
+    {
+      "academic_references": [
+        "mit-18-03sc-2011"
+      ],
+      "concept": "numerical-integration-of-circuit-equations",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/numerical_integration.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用固定步长把电路方程在时间上逐步推进，会用前向欧拉法和中点法",
+        "预测步长减半时误差怎样变化，并认出过长的步长",
+        "用三种办法检查逐步求得的结果：把步长减半、与解析解对比、核对能量平衡"
+      ],
+      "level": "beginner",
+      "module": "f.computation",
+      "next": [
+        "fields-flux-and-induction-zh"
+      ],
+      "prerequisites": [
+        "python-for-engineering-calculations-zh",
+        "rates-areas-and-first-order-equations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "bb5b1d5c2c5947f6c501ed87bc7a32dabd2061eea6dbd1aeee1fa14f7851d66d",
+      "slug": "numerical-integration-of-circuit-equations-zh",
+      "source": "curriculum/foundations/computation/numerical-integration-of-circuit-equations.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电路方程的数值积分",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "computation",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "numerical-integration-of-circuit-equations",
+        "zh-CN": "numerical-integration-of-circuit-equations-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/numerical-integration-of-circuit-equations-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "orientation",
       "covers": [],
@@ -2294,6 +2398,106 @@
       },
       "type": "guide",
       "url": "/academy/foundations/prerequisite-path-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "python-for-engineering-calculations",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/engineering_calculation.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Keep a calculation in SI units and convert only where a value enters or leaves the program",
+        "Write a function with named arguments that returns values together with their units",
+        "Add checks that stop a wrong result, and compare computed numbers with a tolerance"
+      ],
+      "level": "beginner",
+      "module": "f.computation",
+      "next": [
+        "numerical-integration-of-circuit-equations"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "c323e96c2db1c324c84afabe1527dbeaf8e216d5a141c53a44a7cb64525ccead",
+      "slug": "python-for-engineering-calculations",
+      "source": "curriculum/foundations/computation/python-for-engineering-calculations.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Python for engineering calculations",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "computation",
+      "translation_status": "original",
+      "translations": {
+        "en": "python-for-engineering-calculations",
+        "zh-CN": "python-for-engineering-calculations-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/python-for-engineering-calculations/"
+    },
+    {
+      "academic_references": [],
+      "concept": "python-for-engineering-calculations",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/engineering_calculation.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "让计算全程使用国际单位，只在数值进入或离开程序的地方换算",
+        "编写带命名参数的函数，让它返回带单位的数值",
+        "加上能叫停错误结果的校验，并用容差来比较算出的数"
+      ],
+      "level": "beginner",
+      "module": "f.computation",
+      "next": [
+        "numerical-integration-of-circuit-equations-zh"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "de32f85c7c9d2afda7004716c3632816bbcd7daaf540f09a0062a3f5a6c4bdba",
+      "slug": "python-for-engineering-calculations-zh",
+      "source": "curriculum/foundations/computation/python-for-engineering-calculations.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "用 Python 做工程计算",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "computation",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "python-for-engineering-calculations",
+        "zh-CN": "python-for-engineering-calculations-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/python-for-engineering-calculations-zh/"
     },
     {
       "academic_references": [

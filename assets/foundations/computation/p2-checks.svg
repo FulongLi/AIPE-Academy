@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 242.07" width="720" height="396.12" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Three checks, two steps: with the finer step all three residuals shrink</title>
+<desc id="figure-desc">Three pairs of bars on a logarithmic axis, one pair for each check: how far the answer moves when the step is halved, how far it lies from the closed form, and how much energy is not accounted for. In every pair the bar of the coarse step, 12.0 μs, is taller than the bar of the fine step, 1.2 μs, by about two decades or more.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Three checks, two steps: with the finer step all three residuals shrink</text>
+<text x="6" y="22.55" class="s secf">What each check leaves over for the filter with its load, relative to the step voltage or to the energy</text>
+<text x="6" y="33.18" class="s secf">from the source; logarithmic axis</text>
+<g transform="translate(0 32.63)">
+<line x1="40" y1="133.72" x2="420" y2="133.72" class="grid thin"/>
+<text x="36.33" y="136.29" class="s secf num" text-anchor="end">10⁻⁸</text>
+<line x1="40" y1="97.44" x2="420" y2="97.44" class="grid thin"/>
+<text x="36.33" y="100.01" class="s secf num" text-anchor="end">10⁻⁶</text>
+<line x1="40" y1="61.16" x2="420" y2="61.16" class="grid thin"/>
+<text x="36.33" y="63.73" class="s secf num" text-anchor="end">10⁻⁴</text>
+<line x1="40" y1="24.88" x2="420" y2="24.88" class="grid thin"/>
+<text x="36.33" y="27.45" class="s secf num" text-anchor="end">10⁻²</text>
+<rect x="70.6" y="33.08" width="30" height="136.92" rx="0" class="s1f" style="stroke:none"/>
+<rect x="106.07" y="69.42" width="30" height="100.58" rx="0" class="s2f" style="stroke:none"/>
+<rect x="197.27" y="30.83" width="30" height="139.17" rx="0" class="s1f" style="stroke:none"/>
+<rect x="232.73" y="67.16" width="30" height="102.84" rx="0" class="s2f" style="stroke:none"/>
+<rect x="323.93" y="66.89" width="30" height="103.11" rx="0" class="s1f" style="stroke:none"/>
+<rect x="359.4" y="154.06" width="30" height="15.94" rx="0" class="s2f" style="stroke:none"/>
+<line x1="40" y1="170" x2="420" y2="170" class="zero thin"/>
+<text x="103.33" y="179.17" class="s secf num" text-anchor="middle">step halved</text>
+<text x="230" y="179.17" class="s secf num" text-anchor="middle">closed form</text>
+<text x="356.67" y="179.17" class="s secf num" text-anchor="middle">energy</text>
+</g>
+<g transform="translate(0 218.24)">
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="17.23" class="s">coarse step, 12.0 μs</text>
+<rect x="112.4" y="11.59" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="122.67" y="17.23" class="s">fine step, 1.2 μs</text>
+</g>
+</svg>

@@ -801,7 +801,7 @@
       }
     }
   ],
-  "lesson_count": 69,
+  "lesson_count": 73,
   "modules": [
     {
       "academic_references": [],
@@ -1249,7 +1249,12 @@
         "foundation_module": "F03",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "numerical-integration-of-circuit-equations",
+        "numerical-integration-of-circuit-equations-zh",
+        "python-for-engineering-calculations",
+        "python-for-engineering-calculations-zh"
+      ],
       "related": [
         "f.linear-algebra"
       ],
@@ -1257,7 +1262,7 @@
         "f.quantities",
         "f.dynamics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Scripts, plots and simulation models; numerical integration, step sizes and numerical error.",
         "zh": "脚本、绘图与仿真模型；数值积分、仿真步长与数值误差。"

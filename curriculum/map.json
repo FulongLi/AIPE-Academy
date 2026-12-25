@@ -69,7 +69,9 @@
           "id": "f.computation",
           "lessons": [
             "python-for-engineering-calculations",
-            "numerical-integration-of-circuit-equations"
+            "python-for-engineering-calculations-zh",
+            "numerical-integration-of-circuit-equations",
+            "numerical-integration-of-circuit-equations-zh"
           ]
         },
         {
@@ -560,28 +562,6 @@
       "learning_objective": "Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis.",
       "prerequisites": [
         "dc-circuit-fundamentals"
-      ]
-    },
-    {
-      "slug": "python-for-engineering-calculations",
-      "kind": "planned",
-      "title": "Python for engineering calculations",
-      "module": "f.computation",
-      "language": "en",
-      "learning_objective": "Write a short, checked Python calculation with units, assertions and a plot.",
-      "prerequisites": [
-        "dc-circuit-fundamentals"
-      ]
-    },
-    {
-      "slug": "numerical-integration-of-circuit-equations",
-      "kind": "planned",
-      "title": "Numerical integration of circuit equations",
-      "module": "f.computation",
-      "language": "en",
-      "learning_objective": "Integrate a circuit's differential equations with a fixed step and recognise step-size error.",
-      "prerequisites": [
-        "python-for-engineering-calculations"
       ]
     },
     {
