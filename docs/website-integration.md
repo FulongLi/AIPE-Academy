@@ -220,9 +220,9 @@ Each of these twenty-one lessons has one interactive figure (the lesson on the s
 | `t2-efficiency-curve` | `range` | load | 10 | 10 % … 100 % | 100 % |
 | `t3-ladder` | `range` | thermal resistance of the heat sink | 7 | 0.6 K/W … 1.8 K/W | 1.2 K/W |
 | `t4-overload` | `range` | duration of the overload | 8 | 1 s … 1000 s | 10 s |
-| `t5-iteration` | `range` | thermal resistance of the heat sink | 8 | 0.6 K/W … 2.7 K/W | 1.2 K/W |
+| `t5-iteration` | `range` | thermal resistance of the heat sink | 7 | 0.6 K/W … 2.7 K/W | 1.2 K/W |
 
-What changed for the plain figures: each is now the frame of its default step, drawn on a canvas of fixed height and on axes that hold every step, and carries the read-outs of its step as drawn text. Their files and hashes change; their names, their alt texts in the lessons and the numbers they showed do not. `t5-iteration`, `d3-turn-on`, `d4-gate-current`, `d5-bootstrap-voltage`, `a2-balance`, `a3-spectrum` and `l5-step-response` got wider axes for it. The lessons written on the common harness state their interactive figures in their figure modules (`scripts/lesson_figures/`), by the same contract.
+What changed for the plain figures: each is now the frame of its default step, drawn on a canvas of fixed height and on axes that hold every step, and carries the read-outs of its step as drawn text. Their files and hashes change; their names, their alt texts in the lessons and the numbers they showed do not. `d3-turn-on`, `d4-gate-current`, `d5-bootstrap-voltage`, `a2-balance`, `a3-spectrum` and `l5-step-response` got wider axes for it. The lessons written on the common harness state their interactive figures in their figure modules (`scripts/lesson_figures/`), by the same contract.
 
 ## URL contract
 
