@@ -115,13 +115,22 @@ Ten lesson pages are new (five English, five `-zh`), all `draft`, the Chinese ed
 
 The five lessons were `planned` entries of the map and are now lessons, so the map holds 48 planned entries. `next` changed on `dc-circuit-fundamentals`, and `prerequisites` on `the-ideal-switch-and-real-devices` and its `-zh` twin. Stage 01 and stage 02 of the seven-stage path list the new lessons.
 
+## What changes for the website with the drawing kits
+
+No lesson was added or removed and no address changed. What a refresh will see:
+
+- **Redrawn figures.** The schematics and block diagrams of the written lessons are drawn again through `scripts/schematic_kit.py` and `scripts/block_kit.py`, so the files and their hashes change: `c1-cell`, `c1-states` (with its frame `f02`), `c1-boost`, `l1-bridge-state`, `l1-pole-voltage`, `l1-voltage-definitions`, `l4-commutation`, `l5-loop-block-diagram`, `d3-circuit`, `d4-gate-loop`, `d5-bootstrap-circuit`, `d5-isolated-circuit`, `t3-analogy`, `t3-shared-sink`, `t4-foster`, `t5-loop`, each in its four editions. No schematic or block diagram of a written lesson is drawn by hand any more. They are static images as before and pass the same checks. A block diagram too long for a phone now runs top to bottom in its narrow edition, so a narrow file can be taller than its wide twin is wide.
+- **The Buck tutorial.** `assets/migrated/buck/circuit-buck.svg` and `feedback-loop.svg` are no longer the migrated files: both are drawn here, wide and narrow. `references/website-migration.json` gives for each the hash of the file as it is now (`sha256`), the hash of the migrated original (`migrated_sha256`) and a note (`redrawn`). `buck-waveforms.svg` and the two downloads are as migrated.
+- **The map.** Seven planned lessons were added (55 planned entries): `complex-numbers-for-ac-circuits`, `measuring-voltage-current-and-time`, `current-and-voltage-sensing`, `buck-boost-converter-fundamentals`, `flyback-converter-fundamentals`, `dual-active-bridge-fundamentals`, `llc-gain-curve-fundamentals`. The planned entry `grounding-shielding-and-measurement` is now `grounding-and-shielding`; it was never a page.
+- **Third-party material.** `THIRD_PARTY_NOTICES.md` is new: the circuit symbols come from a CC0 sheet, and the notice records where from.
+
 ## What changes for the website with the boost converter, the equivalent circuit and capacitors
 
 Six lesson pages are new (three English, three `-zh`), all `draft`, the Chinese editions `machine-translation`, all under `/academy/power-electronics/`: `steady-state-equivalent-circuit-and-efficiency` (module `pe.topologies`), `capacitors-in-power-converters` (`pe.passives`) and `boost-converter-fundamentals` (`pe.boost`). Their figures arrive as `assets/academy/power-electronics/dc-dc-steady-state/*.svg`, with narrow twins.
 
 - **Four more interactive figures**, all of kind `range`, to the contract below: `e1-ceiling` (duty cycle, nine steps), `k1-ripple` (series resistance of a capacitor, six steps, unevenly spaced), `k1-lifetime` (ambient temperature, seven steps) and `b1-duty` (duty cycle, seven steps). `k1-ripple` and `k1-lifetime` belong to one lesson. Nothing in the contract changed.
-- **Two placeholder figures.** `b1-circuit` and `e1-circuit` are circuit diagrams that wait for the repository's drawing kit. Until then each is a panel that names what will be drawn, and says so in its `<desc>`; the file names will not change when the diagrams are drawn.
-- The three lessons were `planned` entries of the map and are now lessons, so the map holds 45 planned entries. `next` changed on `switching-cells-and-steady-state-balance`, `conduction-and-switching-behaviour` (and their `-zh` twins) and `buck-converter-fundamentals`. The text of the switching-cell lesson changed in its last section (what AIPE Electrical Design computes) and in its navigation line, so its `sha256` changed. Stage 02 and stage 03 of the seven-stage path list the new lessons.
+- `b1-circuit` and `e1-circuit` are circuit diagrams drawn with the schematic kit, like every schematic of the course.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 52 planned entries. `next` changed on `switching-cells-and-steady-state-balance`, `conduction-and-switching-behaviour` (and their `-zh` twins) and `buck-converter-fundamentals`. The text of the switching-cell lesson changed in its last section (what AIPE Electrical Design computes) and in its navigation line, so its `sha256` changed. Stage 02 and stage 03 of the seven-stage path list the new lessons.
 
 ## What changes for the website with diodes, device structure and safe operating area
 
@@ -129,7 +138,7 @@ Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese edi
 
 - **Three more interactive figures**, all of kind `range`: `d4-switch` (rate of rise of the current, five steps, unevenly spaced), `s4-resistance` (rated voltage, five steps, unevenly spaced) and `a4-derating` (case temperature, six steps).
 - **Two cross-sections of a device cell** (`s4-cell`, `s4-igbt`) are schematic drawings of layers made by the figure script; they are not circuit diagrams and do not wait for the drawing kit.
-- The three lessons were `planned` entries of the map and are now lessons, so the map holds 42 planned entries. `next` changed on `conduction-and-switching-behaviour` and its `-zh` twin, whose navigation line changed with it, as did that of `capacitors-in-power-converters`. Stage 02 of the seven-stage path lists the new lessons.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 49 planned entries. `next` changed on `conduction-and-switching-behaviour` and its `-zh` twin, whose navigation line changed with it, as did that of `capacitors-in-power-converters`. Stage 02 of the seven-stage path lists the new lessons.
 
 ## What changes for the website with inductor design, magnetic losses and the transformer
 
@@ -137,8 +146,8 @@ Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese edi
 
 - **Two source folders are new**: `curriculum/power-electronics/magnetics-design/` and `curriculum/power-electronics/isolated-and-resonant/`, named after their tracks. The lesson URLs do not contain the folder.
 - **Three more interactive figures**, all of kind `range`: `i1-gap` (air gap, eight steps, unevenly spaced, the designed gap as default), `m1-diameter` (wire diameter, seven steps, unevenly spaced) and `t1-turns` (primary turns, six steps, unevenly spaced).
-- **One placeholder figure.** `t1-model`, the equivalent circuit of the transformer, waits for the repository's drawing kit; the panel names what will be drawn and the file name will not change. The sections through the core and the winding windows (`i1-core`, `i1-window`, `t1-window`) are scale drawings made by the figure script, not circuit diagrams.
-- The three lessons were `planned` entries of the map and are now lessons, so the map holds 39 planned entries. `next` changed on `dead-time-miller-turn-on-and-protection` and its `-zh` twin, whose navigation line now leads to the inductor lesson. Stage 03 of the seven-stage path lists the two magnetics lessons and stage 06 the transformer lesson.
+- `t1-model`, the equivalent circuit of the transformer, is drawn with the schematic kit. The sections through the core and the winding windows (`i1-core`, `i1-window`, `t1-window`) are scale drawings made by the figure module, not circuit diagrams.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 46 planned entries. `next` changed on `dead-time-miller-turn-on-and-protection` and its `-zh` twin, whose navigation line now leads to the inductor lesson. Stage 03 of the seven-stage path lists the two magnetics lessons and stage 06 the transformer lesson.
 - `requirements-labs.txt` gained AIPE Magnetics Design at v0.8.0, which the lab of the loss lesson compares itself with when it is installed.
 
 ## Interactive figures

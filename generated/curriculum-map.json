@@ -17,7 +17,7 @@
     "draft": 61,
     "external": 34,
     "outline": 8,
-    "planned": 39
+    "planned": 46
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -27,7 +27,7 @@
         "draft": 8,
         "external": 1,
         "outline": 3,
-        "planned": 11
+        "planned": 13
       },
       "domain": "foundations",
       "modules": [
@@ -390,6 +390,20 @@
               "url": "/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/"
             },
             {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Add, multiply and turn complex numbers in rectangular and polar form, and read the exponential with an imaginary exponent as a turn of an arrow."
+              ],
+              "prerequisites": [
+                "periodic-waveforms-average-rms-and-harmonics"
+              ],
+              "slug": "complex-numbers-for-ac-circuits",
+              "title": "Complex numbers for AC circuits"
+            },
+            {
               "availability": "draft",
               "estimated_time": 50,
               "format": "aipe-lesson-v3",
@@ -549,6 +563,20 @@
               ],
               "slug": "diodes-and-transistors-as-switches",
               "title": "Diodes and transistors as switches"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out."
+              ],
+              "prerequisites": [
+                "periodic-waveforms-average-rms-and-harmonics"
+              ],
+              "slug": "measuring-voltage-current-and-time",
+              "title": "Measuring voltage, current and time"
             }
           ],
           "requires": [
@@ -733,7 +761,7 @@
         "draft": 53,
         "external": 29,
         "outline": 5,
-        "planned": 24
+        "planned": 29
       },
       "domain": "power-electronics",
       "modules": [
@@ -1436,6 +1464,20 @@
               "url": "/academy/power-electronics/boost-converter-fundamentals-zh/"
             },
             {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost."
+              ],
+              "prerequisites": [
+                "boost-converter-fundamentals"
+              ],
+              "slug": "buck-boost-converter-fundamentals",
+              "title": "Buck-boost converter fundamentals"
+            },
+            {
               "availability": "external",
               "covers": [],
               "estimated_time": 20,
@@ -1710,7 +1752,7 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
-                "Separate differential- and common-mode noise and size a filter for a conducted-emission limit."
+                "Separate differential- and common-mode noise and size a filter for a required attenuation."
               ],
               "prerequisites": [
                 "switching-loops-and-pcb-layout"
@@ -1729,7 +1771,7 @@
               "prerequisites": [
                 "conducted-emi-and-filter-design"
               ],
-              "slug": "grounding-shielding-and-measurement",
+              "slug": "grounding-and-shielding",
               "title": "Grounding and shielding"
             }
           ],
@@ -2816,6 +2858,20 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
+                "Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings."
+              ],
+              "prerequisites": [
+                "from-schematic-to-prototype"
+              ],
+              "slug": "current-and-voltage-sensing",
+              "title": "Current and voltage sensing"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
                 "Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds."
               ],
               "prerequisites": [
@@ -2858,7 +2914,7 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
-                "Find creepage and clearance distances from working voltage and pollution degree and place them on a board."
+                "Say what sets creepage and clearance, and place given distances on a board."
               ],
               "prerequisites": [
                 "high-side-driving-and-isolation"
@@ -2934,6 +2990,21 @@
               "url": "/academy/power-electronics/transformer-design-for-converters-zh/"
             },
             {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage."
+              ],
+              "prerequisites": [
+                "transformer-design-for-converters",
+                "buck-boost-converter-fundamentals"
+              ],
+              "slug": "flyback-converter-fundamentals",
+              "title": "Flyback converter fundamentals"
+            },
+            {
               "availability": "external",
               "covers": [],
               "estimated_time": 15,
@@ -3007,6 +3078,20 @@
                 }
               },
               "url": "https://aipel.co.uk/resources/blog/push-pull-half-bridge-full-bridge/"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Compute the power a dual active bridge transfers from the phase shift between its bridges and its series inductance, and say where soft switching is lost."
+              ],
+              "prerequisites": [
+                "push-pull-half-bridge-full-bridge"
+              ],
+              "slug": "dual-active-bridge-fundamentals",
+              "title": "Dual active bridge fundamentals"
             },
             {
               "availability": "external",
@@ -3120,6 +3205,20 @@
               ],
               "slug": "soft-switching-zvs-and-zcs",
               "title": "Soft switching: ZVS and ZCS"
+            },
+            {
+              "availability": "planned",
+              "covers": [],
+              "kind": "planned",
+              "language": "en",
+              "learning_objectives": [
+                "Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance."
+              ],
+              "prerequisites": [
+                "soft-switching-zvs-and-zcs"
+              ],
+              "slug": "llc-gain-curve-fundamentals",
+              "title": "LLC gain curve fundamentals"
             },
             {
               "availability": "external",

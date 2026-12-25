@@ -12,7 +12,7 @@
 
 ## 核心图
 
-![一个电路：电压源接到电感；从电感的另一端向下经一只开关接到公共地线，向右经一只二极管接到电容和负载](../../../assets/power-electronics/dc-dc-steady-state/b1-circuit.zh-CN.svg)
+![一个电路：电压源接到电感；从电感的另一端向下经一只晶体管接到公共地线，向右经一只二极管接到电容和负载](../../../assets/power-electronics/dc-dc-steady-state/b1-circuit.zh-CN.svg)
 
 *图 1　Boost 变换器：把电源接在低压端口、上面的位置换成二极管的开关单元。*
 

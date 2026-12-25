@@ -12,9 +12,9 @@ A transformer lets a converter change voltage by a fixed ratio and separates its
 
 ## The key picture
 
-![Placeholder for a diagram still to be drawn, an equivalent circuit seen from the primary: a leakage inductance in series, a magnetising inductance in parallel, and an ideal transformer with the turns ratio](../../../assets/power-electronics/magnetics/t1-model.svg)
+![An equivalent circuit seen from the primary: a leakage inductance in series, a magnetising inductance in parallel, and an ideal transformer with the turns ratio](../../../assets/power-electronics/magnetics/t1-model.svg)
 
-*Figure 1. Three elements describe a transformer in a converter. The diagram waits for the drawing kit of this repository; until then the panel names its parts.*
+*Figure 1. Three elements describe a transformer in a converter, seen from the primary.*
 
 An ideal transformer with $$N_1$$ primary and $$N_2$$ secondary turns scales voltage by $$n = N_1/N_2$$ and current by its inverse. A real one adds two inductances.
 
@@ -78,11 +78,11 @@ Leakage delays every reversal of the current and stores energy that the switches
 
 A transformer from a square wave of 24 V at 100 kHz to 12 V and 30 W, on the ungapped core of the inductor lessons. Core and material are assumed and describe no product.
 
-1. Turns: 12 on the primary, where the total loss is lowest, and half as many on the secondary.
-2. Flux density: a peak of 83 mT.
-3. Magnetising inductance: 434 μH, so the magnetising current peaks at 0.14 A, beside a load current of 1.25 A seen from the primary.
-4. Losses: 0.18 W in the core and 0.25 W in the copper, together 0.43 W and a temperature rise of 12.8 K.
-5. Leakage inductance: 0.58 μH seen from the primary.
+1. Turns: 14 on the primary, where the total loss is lowest, and half as many on the secondary.
+2. Flux density: a peak of 86 mT.
+3. Magnetising inductance: 308 μH, so the magnetising current peaks at 0.19 A, beside a load current of 1.25 A seen from the primary.
+4. Losses: 0.25 W in the core and 0.33 W in the copper, together 0.58 W and a temperature rise of 17.4 K.
+5. Leakage inductance: 0.75 μH seen from the primary.
 
 These are results of models with an assumed core and material, not a measurement. The copper loss counts the harmonics of the square-wave current. Insulation between the windings is not designed here, and it takes window area that this example gives to copper.
 
@@ -96,7 +96,7 @@ python labs/power-electronics/transformer_design.py --spacing 0.6e-3
 
 The script needs only Python and uses no AIPE tool. It finds the leakage inductance twice, from the formula above and from the energy of the field in the window, and checks that the two agree.
 
-Predict first: the primary gets 16 turns instead of 12. Which loss falls, which rises, and what happens to the leakage inductance?
+Predict first: the primary gets 16 turns instead of 14. Which loss falls, which rises, and what happens to the leakage inductance?
 
 ## Check yourself
 

@@ -1,52 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 287.67" width="290" height="189.6" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 305.67" width="290" height="201.46" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">同一个开关单元，把电源接在低压端口：功率流向电压更高的一侧</title>
 <desc id="figure-desc">图 1 的电路，把电源和负载对调。12 V 的电源在右边、电感之后；电容和负载电阻在左边、两条母线之间，电压为 24 V。导线下方、电感右侧的箭头从右指向左：电流和功率现在流向电压更高的一侧。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">同一个开关单元，把电源接在低压端口：功率流</text>
 <text x="6" y="51.28" class="t">向电压更高的一侧</text>
 <text x="6" y="75.48" class="s secf">右边输入 12 V，左边输出 24 V；受控的是下管</text>
-<g transform="translate(0 70.57)">
-<line x1="54" y1="26" x2="168" y2="26" class="ink"/>
-<line x1="54" y1="158" x2="168" y2="158" class="ink"/>
-<line x1="168" y1="158" x2="380" y2="158" class="ink"/>
-<line x1="168" y1="26" x2="168" y2="45.8" class="ink"/>
-<line x1="168" y1="72.2" x2="168" y2="92" class="ink"/>
-<line x1="168" y1="72.2" x2="181.2" y2="47.8" class="ink"/>
-<circle cx="168" cy="45.8" r="3.94" class="inkf" style="stroke:none"/>
-<circle cx="168" cy="72.2" r="3.94" class="inkf" style="stroke:none"/>
-<line x1="168" y1="92" x2="168" y2="111.8" class="ink"/>
-<line x1="168" y1="138.2" x2="168" y2="158" class="ink"/>
-<line x1="168" y1="138.2" x2="181.2" y2="113.8" class="ink"/>
-<circle cx="168" cy="111.8" r="3.94" class="inkf" style="stroke:none"/>
-<circle cx="168" cy="138.2" r="3.94" class="inkf" style="stroke:none"/>
-<line x1="168" y1="92" x2="213" y2="92" class="ink"/>
-<line x1="261" y1="92" x2="306" y2="92" class="ink"/>
-<path d="M213 92 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" class="ink"/>
-<line x1="306" y1="92" x2="380" y2="92" class="ink"/>
-<circle cx="168" cy="92" r="6.37" class="s2f" style="stroke:none"/>
-<line x1="92" y1="26" x2="92" y2="89" class="ink"/>
-<line x1="92" y1="95" x2="92" y2="158" class="ink"/>
-<line x1="83" y1="89" x2="101" y2="89" class="ink"/>
-<line x1="83" y1="95" x2="101" y2="95" class="ink"/>
-<circle cx="92" cy="26" r="3.94" class="inkf" style="stroke:none"/>
-<circle cx="92" cy="158" r="3.94" class="inkf" style="stroke:none"/>
-<line x1="54" y1="26" x2="54" y2="79" class="ink"/>
-<line x1="54" y1="105" x2="54" y2="158" class="ink"/>
-<rect x="48" y="79" width="12" height="26" rx="2" class="neutral f"/>
-<line x1="380" y1="92" x2="380" y2="121" class="ink"/>
-<line x1="380" y1="129" x2="380" y2="158" class="ink"/>
-<line x1="370" y1="121" x2="390" y2="121" class="ink"/>
-<line x1="375" y1="129" x2="385" y2="129" class="ink thick"/>
-<text x="158" y="63" class="s secf" text-anchor="end">上管</text>
-<text x="158" y="129" class="s secf" text-anchor="end">下管</text>
-<text x="237" y="78" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
-<text x="39" y="96" class="" text-anchor="end">24 V</text>
-<text x="396" y="129" class="" text-anchor="start">12 V</text>
-<line x1="366" y1="112" x2="292.62" y2="112" class="s2 thick"/>
-<polygon points="282,112 292.62,116.46 292.62,107.54" class="s2f" style="stroke:none"/>
-<text x="324" y="133.7" class="s secf" text-anchor="middle">功率流向</text>
+<g transform="translate(0 74.57)">
+<polyline points="208.75,82 208.75,97" class="ink"/>
+<polyline points="208.75,97 208.75,112" class="ink"/>
+<polyline points="208.75,97 253.75,97" class="ink"/>
+<polyline points="43.75,67 43.75,22 208.75,22" class="ink"/>
+<polyline points="43.75,127 43.75,172 208.75,172" class="ink"/>
+<polyline points="103.75,67 103.75,22" class="ink"/>
+<polyline points="103.75,127 103.75,172" class="ink"/>
+<polyline points="313.75,97 388.75,97 388.75,104.5" class="ink"/>
+<polyline points="388.75,164.5 388.75,172 208.75,172" class="ink"/>
+<path d="M 208.75 22 L 208.75 37" class="ink"/>
+<path d="M 208.75 82 L 208.75 67" class="ink"/>
+<path d="M 208.75 67 L 223 40.75" class="ink"/>
+<circle cx="208.75" cy="37" r="2.1" class="inkf" style="stroke:none"/>
+<circle cx="208.75" cy="67" r="2.1" class="inkf" style="stroke:none"/>
+<path d="M 208.75 112 L 208.75 127" class="ink"/>
+<path d="M 208.75 172 L 208.75 157" class="ink"/>
+<path d="M 208.75 157 L 223 130.75" class="ink"/>
+<circle cx="208.75" cy="127" r="2.1" class="inkf" style="stroke:none"/>
+<circle cx="208.75" cy="157" r="2.1" class="inkf" style="stroke:none"/>
+<path d="M 295.75 97 C 295.75 95.41 296.38 93.88 297.5 92.75 C 298.63 91.63 300.16 91 301.75 91 C 303.34 91 304.87 91.63 306 92.75 C 307.12 93.88 307.75 95.41 307.75 97" class="ink"/>
+<path d="M 283.75 97 C 283.75 93.69 286.44 91 289.75 91 C 293.06 91 295.75 93.69 295.75 97" class="ink"/>
+<path d="M 271.75 97 C 271.75 93.69 274.44 91 277.75 91 C 281.07 91 283.75 93.69 283.75 97" class="ink"/>
+<path d="M 259.75 97 C 259.75 93.69 262.44 91 265.75 91 C 267.34 91 268.87 91.63 270 92.75 C 271.12 93.88 271.75 95.41 271.75 97" class="ink"/>
+<path d="M 313.75 97 L 307.75 97" class="ink"/>
+<path d="M 253.75 97 L 259.75 97" class="ink"/>
+<path d="M 43.75 127 L 43.75 112" class="ink"/>
+<path d="M 43.75 82 L 43.75 67" class="ink"/>
+<path d="M 36.25 97 L 36.25 82 L 51.25 82 L 51.25 112 L 36.25 112 L 36.25 97" class="ink"/>
+<path d="M 103.75 67 L 103.75 92.5" class="ink"/>
+<path d="M 103.75 101.5 L 103.75 127" class="ink"/>
+<path d="M 88.75 92.5 L 118.75 92.5" class="ink"/>
+<path d="M 88.75 101.5 L 118.75 101.5" class="ink"/>
+<path d="M 388.75 149.5 L 388.75 164.5" class="ink"/>
+<path d="M 403.75 134.5 C 403.75 142.78 397.03 149.5 388.75 149.5 C 380.47 149.5 373.75 142.78 373.75 134.5 C 373.75 126.22 380.47 119.5 388.75 119.5 C 397.03 119.5 403.75 126.22 403.75 134.5 Z" class="ink"/>
+<path d="M 388.75 104.5 L 388.75 119.5" class="ink"/>
+<path d="M 384.25 127.75 L 393.25 127.75" class="ink"/>
+<path d="M 388.75 123.25 L 388.75 132.25" class="ink"/>
+<path d="M 384.25 141.25 L 393.25 141.25" class="ink"/>
+<line x1="366.25" y1="119.5" x2="271.87" y2="119.5" class="s2 thick"/>
+<polygon points="261.25,119.5 271.87,123.96 271.87,115.04" class="s2f" style="stroke:none"/>
+<circle cx="208.75" cy="97" r="4.5" class="s2f" style="stroke:none"/>
+<circle cx="208.75" cy="172" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="103.75" cy="22" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="103.75" cy="172" r="2.55" class="inkf" style="stroke:none"/>
+<text x="195.25" y="58.26" class="s secf" text-anchor="end">上管</text>
+<text x="195.25" y="148.26" class="s secf" text-anchor="end">下管</text>
+<text x="283.75" y="77.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="73.75" y="53.83" class="" text-anchor="middle">24 V</text>
+<text x="364.75" y="140.76" class="" text-anchor="end">12 V</text>
+<text x="283.75" y="141.44" class="s secf" text-anchor="middle">功率流向</text>
 </g>
-<g transform="translate(0 237.68)">
+<g transform="translate(0 255.68)">
 <circle cx="13.51" cy="28.87" r="6.07" class="s2f" style="stroke:none"/>
 <text x="30.12" y="34.21" class="s">开关节点</text>
 </g>

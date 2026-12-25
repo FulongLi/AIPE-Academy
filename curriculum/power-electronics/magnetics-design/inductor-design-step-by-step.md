@@ -22,7 +22,7 @@ $$
 \mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}, \qquad L = \frac{N^2}{\mathcal{R}}
 $$
 
-Here $$A_e$$ is the cross-section of the core, $$l_e$$ the length of the path in it, $$l_g$$ the length of the gap and $$\mu_r$$ the relative permeability of the material. The assumed core has a path of 50 mm and a relative permeability of 2000.
+Here $$A_e$$ is the cross-section of the core, $$l_e$$ the length of the path in it, $$l_g$$ the length of the gap and $$\mu_r$$ the relative permeability of the material. The assumed core has a path of 80 mm and a relative permeability of 2000. It is the core on which [Magnetic circuits, inductance and saturation](../../foundations/electromagnetism/magnetic-circuits-and-inductance.md) sketched this inductor; here it is designed completely.
 
 Three things are to be chosen: $$N$$, $$l_g$$ and the wire.
 
@@ -58,7 +58,7 @@ $$
 l_g = \mu_0\,A_e\left(\frac{N^2}{L} - \frac{l_e}{\mu_0\,\mu_r\,A_e}\right)
 $$
 
-A wider gap lowers the inductance and raises the saturation current in the same measure. The energy $$\tfrac{1}{2}L\,i^2$$ that the inductor must store sits almost entirely in the gap, not in the material.
+A wider gap lowers the inductance and raises the saturation current in the same measure. The energy $$\tfrac{1}{2}L\,i^2$$ that the inductor must store sits mostly in the gap, not in the material.
 
 ## Wire: fit it into the window
 
@@ -86,13 +86,13 @@ When the current passes the saturation current, the inductance collapses to that
 
 ## Worked example
 
-The inductor of the switching cell: 150 μH for an average current of 2.5 A with a peak-to-peak ripple of 0.4 A. The core is assumed, with a cross-section of 60 mm² and a design limit of 0.25 T; it describes no product.
+The inductor of the switching cell: 150 μH for an average current of 2.5 A with a peak-to-peak ripple of 0.4 A. The core is assumed, with a cross-section of 50 mm² and a design limit of 0.27 T; it describes no product.
 
 1. Peak current: 2.7 A.
-2. Turns: 27, which puts the peak current exactly at the design limit.
-3. Gap: 0.34 mm. The core then saturates at 3.78 A.
-4. Wire: a diameter of 0.80 mm. The turns lie in two layers and their copper fills 26 % of the window.
-5. Checks: a winding resistance of 62 mΩ, a copper loss of 0.39 W and a temperature rise of 11.7 K.
+2. Turns: 30, which puts the peak current exactly at the design limit.
+3. Gap: 0.34 mm. The core then saturates at 3.50 A.
+4. Wire: a diameter of 0.80 mm. The turns lie in two layers and their copper fills 29 % of the window.
+5. Checks: a winding resistance of 69 mΩ, a copper loss of 0.43 W and a temperature rise of 13.0 K.
 
 These are results of a reluctance model without fringing at the gap, not a measurement. The core loss is left for the next lesson.
 

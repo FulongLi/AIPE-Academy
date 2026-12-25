@@ -13,7 +13,7 @@ import device_core as dev  # noqa: E402
 import device_soa as soa_lab  # noqa: E402
 import device_structure as structure_lab  # noqa: E402
 import diode_recovery as diode_lab  # noqa: E402
-import picture_lesson_suite as suite  # noqa: E402
+import lesson_checks as suite  # noqa: E402
 
 v, no_nan = suite.v, suite.no_nan
 

@@ -22,6 +22,10 @@ Two sentences: the engineering question this lesson answers and why it matters. 
 
 *Figure 2. Caption.*
 
+<!-- A circuit is drawn with scripts/schematic_kit.py and a block diagram with scripts/block_kit.py, never by hand
+     (docs/curriculum-guide.md, "Schematics and block diagrams"). One figure of the lesson should be interactive where
+     a quantity is worth exploring; its caption then ends: "On the AIPE website the <quantity> can be changed." -->
+
 One idea, built around this one figure. Short paragraphs: three sentences at most. Define every symbol where it first appears. Display mathematics in kramdown/MathJax form, with `\lvert x \rvert` for an absolute value (a bare `|` inside mathematics is refused, because the website would read the line as a table row):
 
 $$

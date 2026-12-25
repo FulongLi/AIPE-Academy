@@ -10,18 +10,19 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "labs/power-electronics"))
 sys.path.insert(0, str(ROOT / "labs/foundations"))
-sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import inductor_design as inductor_lab  # noqa: E402
 import magnetic_losses as loss_lab  # noqa: E402
 import magnetics_core as mag  # noqa: E402
 import transformer_design as transformer_lab  # noqa: E402
-import build_magnetics_figures as figures  # noqa: E402
-import picture_lesson_suite as suite  # noqa: E402
-import visual_lesson_checks as checks  # noqa: E402
+import lesson_checks  # noqa: E402
+from lesson_checks import LessonChecks, f, v  # noqa: E402
+import i1_inductor_design  # noqa: E402
+import m1_magnetic_losses  # noqa: E402
+import t1_transformer_design  # noqa: E402
 
-f, v = checks.f, suite.v
+checks = lesson_checks.checks
 MU, OHM = "\u03bc", "\u03a9"
 INDUCTOR, LOSSES, TRANSFORMER = "inductor-design-step-by-step", "core-loss-and-winding-loss", "transformer-design-for-converters"
 LESSONS = (INDUCTOR, LOSSES, TRANSFORMER)
@@ -29,7 +30,7 @@ FOLDER = {INDUCTOR: "curriculum/power-electronics/magnetics-design", LOSSES: "cu
           TRANSFORMER: "curriculum/power-electronics/isolated-and-resonant"}
 MODULE = {INDUCTOR: "pe.magnetics", LOSSES: "pe.magnetics", TRANSFORMER: "pe.isolated"}
 GIVEN = {INDUCTOR: [], LOSSES: [], TRANSFORMER: []}
-INTERACTIVE = {INDUCTOR: {"i1-gap": ("range", 8)}, LOSSES: {"m1-diameter": ("range", 7)}, TRANSFORMER: {"t1-turns": ("range", 6)}}
+FOLDER_OF = FOLDER
 
 
 def text(slug: str, language: str = "en") -> str:
@@ -79,9 +80,6 @@ def quoted_numbers() -> dict[str, list[str]]:
 
 
 class WorkedExampleNumbers(unittest.TestCase):
-    def test_every_number_taught_is_what_the_lab_computes(self):
-        checks.numbers_come_from_the_lab(self, text, quoted_numbers(), GIVEN)
-
     def test_statements_about_the_inductor_hold(self):
         d = inductor_lab.analyse()
         chk, core = d["checks"], mag.CORE
@@ -90,9 +88,9 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertGreater(150e-6 * 2.7 / ((turns - 1) * core.area), core.b_design)
         self.assertLessEqual(v(chk["peak_flux_density"]), core.b_design + 1e-12)
         self.assertAlmostEqual(turns * turns / (core.reluctance() + gap / (mag.MU0 * core.area)), 150e-6, places=12)
-        # "The energy sits almost entirely in the gap"; "an ungapped core gives far too much inductance".
-        self.assertGreater(v(chk["share_of_the_energy_in_the_gap"]), 0.9)
-        self.assertGreater(turns * turns * v(d["core"]["inductance_factor_without_gap"]), 10 * 150e-6)
+        # "The energy sits mostly in the gap"; "an ungapped core gives far too much inductance".
+        self.assertGreater(v(chk["share_of_the_energy_in_the_gap"]), 0.85)
+        self.assertGreater(turns * turns * v(d["core"]["inductance_factor_without_gap"]), 5 * 150e-6)
         # A wider gap lowers the inductance and raises the saturation current in the same measure.
         rows = d["against_gap"]
         for a, b in zip(rows, rows[1:]):
@@ -153,10 +151,10 @@ class WorkedExampleNumbers(unittest.TestCase):
         t = transformer_lab.analyse()
         des, core = t["design"], mag.CORE
         # The formulas of the lesson: flux density, magnetising current, leakage inductance.
-        self.assertAlmostEqual(v(des["peak_flux_density"]), 24.0 / (4 * 12 * core.area * 100e3), places=12)
+        self.assertAlmostEqual(v(des["peak_flux_density"]), 24.0 / (4 * 14 * core.area * 100e3), places=12)
         self.assertAlmostEqual(v(t["currents"]["magnetising_peak"]), 24.0 / (4 * v(des["magnetising_inductance"]) * 100e3), places=12)
         w = t["window"]
-        closed = mag.MU0 * 144 * core.mean_turn / core.window_height * (v(w["spacing"]) + (v(w["primary_thickness"]) + v(w["secondary_thickness"])) / 3.0)
+        closed = mag.MU0 * 196 * core.mean_turn / core.window_height * (v(w["spacing"]) + (v(w["primary_thickness"]) + v(w["secondary_thickness"])) / 3.0)
         self.assertAlmostEqual(v(des["leakage_inductance"]), closed, places=15)
         self.assertAlmostEqual(v(t["model_elements"]["leakage_by_field_energy"]), closed, delta=1e-4 * closed)
         self.assertEqual(des["secondary_turns"] * 2, des["primary_turns"])
@@ -203,8 +201,26 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertAlmostEqual(v(m["core_loss"]["flux_swing_amplitude"]), v(d["checks"]["flux_swing_amplitude"]), places=15)
         t = transformer_lab.analyse()
         self.assertAlmostEqual(v(t["inputs"]["power"]), v(t["inputs"]["secondary_voltage"]) * v(d["inputs"]["current"]), places=12)
-        ten = next(r for r in t["against_turns"] if r["primary_turns"] == 10)     # 10 turns swing the flux by 100 mT
-        self.assertAlmostEqual(v(ten["core_loss"]), v(m["core_loss"]["with_a_swing_of_100_mT"]["loss_triangle"]), places=12)
+        twelve = next(r for r in t["against_turns"] if r["primary_turns"] == 12)     # 12 turns swing the flux by 100 mT
+        self.assertAlmostEqual(v(twelve["core_loss"]), v(m["core_loss"]["with_a_swing_of_100_mT"]["loss_triangle"]), places=12)
+
+    def test_the_inductor_is_the_one_the_foundations_lesson_sketched(self):
+        # Same core, same turns, same gap and the same peak flux density as labs/foundations/magnetic_circuits.py,
+        # once that lab is in the tree (it arrives with the Foundations lessons).
+        path = ROOT / "labs/foundations/magnetic_circuits.py"
+        d, core = inductor_lab.analyse(), mag.CORE
+        self.assertEqual((core.area, core.path, core.mu_r, core.b_sat), (50e-6, 0.08, 2000.0, 0.35))
+        self.assertEqual(d["steps"]["turns"]["value"], 30)
+        self.assertAlmostEqual(v(d["checks"]["peak_flux_density"]), 0.27, places=12)
+        if not path.is_file():
+            self.skipTest("labs/foundations/magnetic_circuits.py is not in this tree yet")
+        import magnetic_circuits  # noqa: E402
+        sketch = magnetic_circuits.analyse()
+        self.assertEqual(v(sketch["inputs"]["turns"]), d["steps"]["turns"]["value"])
+        for key, mine in (("area", core.area), ("path_length", core.path), ("relative_permeability", core.mu_r), ("saturation_flux_density", core.b_sat)):
+            self.assertEqual(v(sketch["inputs"][key]), mine, key)
+        self.assertAlmostEqual(v(sketch["design"]["peak_flux_density"]), v(d["checks"]["peak_flux_density"]), places=12)
+        self.assertAlmostEqual(v(sketch["design"]["gap"]), v(d["steps"]["gap"]["value"]), places=12)
 
     def test_the_tool_comparison_agrees_when_the_tool_is_installed(self):
         section = loss_lab.analyse()["aipe_magnetics_design"]
@@ -229,17 +245,8 @@ class WorkedExampleNumbers(unittest.TestCase):
 
 
 class Registration(unittest.TestCase):
-    def test_the_lessons_are_registered_in_the_picture_first_form(self):
+    def test_the_lessons_follow_each_other(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
-        for slug in LESSONS:
-            for suffix, language in (("", "en"), ("-zh", "zh-CN")):
-                row = lessons[slug + suffix]
-                self.assertEqual((row["format"], row["language"], row["module"]), ("aipe-lesson-v3", language, MODULE[slug]))
-                self.assertTrue(row["labs"])
-                self.assertEqual(row["status"], "draft")
-                self.assertEqual(row["translations"], {"en": slug, "zh-CN": slug + "-zh"})
-            self.assertEqual(lessons[slug + "-zh"]["translation_status"], "machine-translation")
-            self.assertEqual(lessons[slug]["sources_verification"], "not-verified-online")
         chain = ["dead-time-miller-turn-on-and-protection", *LESSONS]
         for before, after in zip(chain, chain[1:]):
             self.assertIn(after, lessons[before]["next"], f"{before} does not lead to {after}")
@@ -257,71 +264,64 @@ class Registration(unittest.TestCase):
             for language in ("en", "zh-CN"):
                 self.assertNotRegex(text(slug, language), r"(?i)\btdk\b|epcos|ferroxcube|magnetics inc|fair-rite|\bN87\b|\b3C9\d\b|\bN49\b|\bPC\d\d\b|\bETD ?\d|\bE ?\d\d/", slug)
 
-    def test_the_placeholder_is_named_as_one(self):
-        # The equivalent circuit of the transformer waits for the drawing kit; lesson and figure both say so.
-        self.assertIn("waits for the drawing kit", text(TRANSFORMER))
-        self.assertIn("绘图工具", text(TRANSFORMER, "zh-CN"))
-        self.assertIn("transformer-model", (ROOT / figures.OUT / "t1-model.svg").read_text(encoding="utf-8"))
 
-
-class EditionsInStep(unittest.TestCase):
-    def test_english_and_chinese_have_the_same_structure_and_numbers(self):
-        checks.editions_in_step(self, text, LESSONS, least_delimiters=10)
-
-    def test_figures_follow_the_language(self):
-        checks.figures_follow_the_language(self, text, LESSONS)
-
-
-class FigureTests(unittest.TestCase):
-    def test_committed_figures_are_what_the_script_draws(self):
-        suite.figures_are_current(self, figures, "scripts/build_magnetics_figures.py")
-
-    def test_every_figure_is_used_and_every_use_exists(self):
-        suite.every_figure_is_used(self, text, LESSONS, figures.OUT)
-
-    def test_figures_are_static_accessible_vector_images(self):
-        checks.figures_are_static_accessible_vector_images(self, figures.OUT)
-
-    def test_no_text_is_cut_off_at_the_edge_of_a_figure(self):
-        suite.text_stays_on_the_canvas(self, figures.OUT, slack=12.0)
-
+class FigureDetails(unittest.TestCase):
     def test_the_windows_are_drawn_to_scale(self):
         # Every wire of the two window drawings lies inside the window, and the inductor shows all its turns.
         import re
-        content = (ROOT / figures.OUT / "i1-window.svg").read_text(encoding="utf-8")
+        content = (ROOT / i1_inductor_design.OUT / "i1-window.svg").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r"<circle ", content)), inductor_lab.analyse()["steps"]["turns"]["value"] + 1)   # and one legend dot
-        content = (ROOT / figures.OUT / "t1-window.svg").read_text(encoding="utf-8")
+        content = (ROOT / i1_inductor_design.OUT / "t1-window.svg").read_text(encoding="utf-8")
         design = transformer_lab.analyse()["design"]
         self.assertEqual(len(re.findall(r"<circle ", content)), design["primary_turns"] + design["secondary_turns"] + 2)
 
 
-class InteractiveFigures(unittest.TestCase):
-    def setUp(self):
-        self.manifests = suite.interactive_figures_follow_the_contract(self, text, figures.OUT, INTERACTIVE)
+class InductorDesign(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = INDUCTOR, FOLDER_OF[INDUCTOR], "pe.magnetics"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = i1_inductor_design, GIVEN[INDUCTOR], 8, 5, ('i1-gap',)
+
+    def quoted(self):
+        return quoted_numbers()[INDUCTOR]
 
     def test_gap_frames_show_what_the_lab_computes(self):
         rows = []
         for row in inductor_lab.analyse()["against_gap"]:
             wanted = [f"{1e6 * v(row['inductance']):.0f} {MU}H", f"{v(row['saturation_current']):.2f} A", f"{1e3 * v(row['energy_at_saturation']):.2f} mJ"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["i1-gap"], [f"{1e3 * g:.2f} mm" for g in figures.GAP_STEPS], rows)
+        self.frames_show("i1-gap", [f"{1e3 * g:.2f} mm" for g in i1_inductor_design.GAP_STEPS], rows)
         # The default frame is the designed gap, which returns the inductance asked for.
-        manifest = self.manifests["i1-gap"]
+        manifest = self.manifest("i1-gap")
         self.assertEqual(manifest["steps"][manifest["default"]]["readouts"][0]["value"]["en"], f"150 {MU}H")
+
+
+class MagneticLosses(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = LOSSES, FOLDER_OF[LOSSES], "pe.magnetics"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = m1_magnetic_losses, GIVEN[LOSSES], 8, 5, ('m1-diameter',)
+
+    def quoted(self):
+        return quoted_numbers()[LOSSES]
 
     def test_diameter_frames_show_what_the_lab_computes(self):
         rows = []
         for row in loss_lab.analyse()["against_diameter"]:
             wanted = [f"{1e3 * v(row['dc_resistance']):.0f} m{OHM}", f"{v(row['ac_factor']):.2f}", f"{v(row['loss']):.2f} W"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["m1-diameter"], [f"{1e3 * d:.1f} mm" for d in loss_lab.DIAMETERS], rows)
+        self.frames_show("m1-diameter", [f"{1e3 * d:.1f} mm" for d in loss_lab.DIAMETERS], rows)
+
+
+class TransformerDesign(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = TRANSFORMER, FOLDER_OF[TRANSFORMER], "pe.isolated"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = t1_transformer_design, GIVEN[TRANSFORMER], 8, 5, ('t1-turns',)
+
+    def quoted(self):
+        return quoted_numbers()[TRANSFORMER]
 
     def test_turns_frames_show_what_the_lab_computes(self):
         rows = []
         for row in transformer_lab.analyse()["against_turns"]:
             wanted = [f"{1e3 * v(row['peak_flux_density']):.0f} mT", f"{v(row['core_loss']):.2f} W", f"{v(row['copper_loss']):.2f} W"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted + [f"{v(row['total_loss']):.2f} W"]})
-        suite.frames_show(self, figures.OUT, self.manifests["t1-turns"], [f"{n} turns" for n in transformer_lab.TURNS], rows)
+        self.frames_show("t1-turns", [f"{n} turns" for n in transformer_lab.TURNS], rows)
 
 
 if __name__ == "__main__":

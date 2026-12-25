@@ -9,18 +9,19 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "labs/power-electronics"))
-sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import boost_converter as boost_lab  # noqa: E402
 import capacitor_selection as cap_lab  # noqa: E402
 import converter_equivalent_circuit as eq_lab  # noqa: E402
 import switching_cell as cell_lab  # noqa: E402
-import build_dcdc_figures as figures  # noqa: E402
-import picture_lesson_suite as suite  # noqa: E402
-import visual_lesson_checks as checks  # noqa: E402
+import lesson_checks  # noqa: E402
+from lesson_checks import LessonChecks, f, v  # noqa: E402
+import b1_boost_converter  # noqa: E402
+import e1_equivalent_circuit  # noqa: E402
+import k1_capacitors  # noqa: E402
 
-f, v = checks.f, suite.v
+checks = lesson_checks.checks
 MU, OHM, DEG = "\u03bc", "\u03a9", "\u00b0C"
 FOLDERS = {
     "steady-state-equivalent-circuit-and-efficiency": "curriculum/power-electronics/dc-dc-conversion",
@@ -32,11 +33,6 @@ EQ, CAP, BOOST = LESSONS
 # What a lesson states and does not compute. The capacitor lesson: the 10 K of the lifetime rule and the 12 under the
 # root of a triangle's RMS value, both inside formulas.
 GIVEN = {EQ: [], CAP: ["10", "12"], BOOST: []}
-INTERACTIVE = {
-    EQ: {"e1-ceiling": ("range", 10)},
-    CAP: {"k1-ripple": ("range", 6), "k1-lifetime": ("range", 6)},
-    BOOST: {"b1-duty": ("range", 7)},
-}
 
 
 def hours(value: float) -> str:
@@ -85,9 +81,6 @@ def quoted_numbers() -> dict[str, list[str]]:
 
 
 class WorkedExampleNumbers(unittest.TestCase):
-    def test_every_number_taught_is_what_the_lab_computes(self):
-        checks.numbers_come_from_the_lab(self, text, quoted_numbers(), GIVEN)
-
     def test_statements_about_the_numbers_hold(self):
         # Equivalent circuit: the same efficiency in both directions; the ceiling is half the root of load over series
         # resistance and half the power is lost there; more resistance lowers the ceiling.
@@ -158,17 +151,8 @@ class WorkedExampleNumbers(unittest.TestCase):
 class Registration(unittest.TestCase):
     MODULES = {EQ: "pe.topologies", CAP: "pe.passives", BOOST: "pe.boost"}
 
-    def test_the_lessons_are_registered_in_the_picture_first_form(self):
+    def test_the_lessons_follow_each_other(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
-        for slug in LESSONS:
-            for suffix, language in (("", "en"), ("-zh", "zh-CN")):
-                row = lessons[slug + suffix]
-                self.assertEqual((row["format"], row["language"], row["module"]), ("aipe-lesson-v3", language, self.MODULES[slug]))
-                self.assertTrue(row["labs"])
-                self.assertEqual(row["status"], "draft")
-                self.assertEqual(row["translations"], {"en": slug, "zh-CN": slug + "-zh"})
-            self.assertEqual(lessons[slug + "-zh"]["translation_status"], "machine-translation")
-            self.assertEqual(lessons[slug]["sources_verification"], "not-verified-online")
         self.assertIn(EQ, lessons["switching-cells-and-steady-state-balance"]["next"])
         self.assertIn(CAP, lessons["safe-operating-area"]["next"])   # the last lesson on devices leads to the capacitors
         self.assertIn(BOOST, lessons["buck-converter-fundamentals"]["next"])
@@ -194,54 +178,27 @@ class Registration(unittest.TestCase):
             self.assertIn("AIPE-Electrical-Design/blob/v0.6.0/", text(slug), slug)
 
 
-class EditionsInStep(unittest.TestCase):
-    def test_english_and_chinese_have_the_same_structure_and_numbers(self):
-        checks.editions_in_step(self, text, LESSONS, least_delimiters=10)
+class EquivalentCircuit(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = EQ, FOLDERS[EQ], "pe.topologies"
+    FIGURES, GIVEN, LEAST_DELIMITERS, INTERACTIVE = e1_equivalent_circuit, GIVEN[EQ], 10, ("e1-ceiling",)
 
-    def test_figures_follow_the_language(self):
-        checks.figures_follow_the_language(self, text, LESSONS)
-
-
-class FigureTests(unittest.TestCase):
-    def test_committed_figures_are_what_the_script_draws(self):
-        suite.figures_are_current(self, figures, "scripts/build_dcdc_figures.py")
-
-    def test_every_figure_is_used_and_every_use_exists(self):
-        suite.every_figure_is_used(self, text, LESSONS, figures.OUT)
-
-    def test_figures_are_static_accessible_vector_images(self):
-        checks.figures_are_static_accessible_vector_images(self, figures.OUT)
-
-    def test_no_text_is_cut_off_at_the_edge_of_a_figure(self):
-        suite.text_stays_on_the_canvas(self, figures.OUT, slack=12.0)
-
-    def test_placeholders_say_that_they_are_placeholders(self):
-        # A circuit diagram that waits for the drawing kit is a panel that says so, in the picture and in its description.
-        for name in ("b1-circuit", "e1-circuit"):
-            for tail, phrase in ((".svg", "Diagram to follow"), (".zh-CN.svg", "此处的图待绘制")):
-                content = (ROOT / figures.OUT / f"{name}{tail}").read_text(encoding="utf-8")
-                self.assertIn(phrase, content, name)
-                self.assertRegex(content, r"<desc[^>]*>(Placeholder|占位图)", name)
-
-
-class InteractiveFigures(unittest.TestCase):
-    def setUp(self):
-        self.manifests = suite.interactive_figures_follow_the_contract(self, text, figures.OUT, INTERACTIVE)
-
-    def test_boost_duty_frames_show_what_the_lab_computes(self):
-        rows = []
-        for row in boost_lab.analyse(simulate=False)["against_duty"]:
-            op = row["operating_point"]
-            wanted = [f"{v(op['output_voltage']):.1f} V", f"{v(op['inductor_current']):.2f} A", f"{v(op['inductor_ripple']):.2f} A"]
-            rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["b1-duty"], [f"{100 * d:.0f} %" for d in boost_lab.DUTIES], rows)
+    def quoted(self):
+        return quoted_numbers()[EQ]
 
     def test_ceiling_frames_show_what_the_lab_computes(self):
         rows = []
         for row in eq_lab.analyse(simulate_circuit=False)["against_duty"]:
             wanted = [f"{v(row['ideal_ratio']):.2f}", f"{v(row['ratio']):.2f}", f"{100 * v(row['efficiency']):.1f} %"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["e1-ceiling"], [f"{d:g}" for d in eq_lab.DUTIES], rows)
+        self.frames_show("e1-ceiling", [f"{d:g}" for d in eq_lab.DUTIES], rows)
+
+
+class Capacitors(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = CAP, FOLDERS[CAP], "pe.passives"
+    FIGURES, GIVEN, LEAST_DELIMITERS, INTERACTIVE = k1_capacitors, GIVEN[CAP], 10, ("k1-ripple", "k1-lifetime")
+
+    def quoted(self):
+        return quoted_numbers()[CAP]
 
     def test_capacitor_frames_show_what_the_lab_computes(self):
         c = cap_lab.analyse()
@@ -249,13 +206,29 @@ class InteractiveFigures(unittest.TestCase):
         for row in c["against_esr"]:
             wanted = [f"{1e3 * v(row[key]):.1f} mV" for key in ("ripple_of_the_charge_alone", "ripple_of_the_esr_alone", "ripple_voltage")]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["k1-ripple"], [f"{1e3 * r:.0f} m{OHM}" for r in cap_lab.ESR_STEPS], rows)
+        self.frames_show("k1-ripple", [f"{1e3 * r:.0f} m{OHM}" for r in cap_lab.ESR_STEPS], rows)
         rows = []
         for row in c["against_ambient"]:
             core, life, years = f"{v(row['core_temperature']):.1f} {DEG}", hours(v(row["lifetime"])), f"{v(row['lifetime_years']):.1f}"
             self.assertTrue(row["within_rated_temperature"])   # no step of the figure lies beyond the rating
             rows.append({"readouts": {"en": [core, life, f"{years} years"], "zh-CN": [core, life, f"{years} 年"]}, "drawn": [core, life, years]})
-        suite.frames_show(self, figures.OUT, self.manifests["k1-lifetime"], [f"{t:.0f} {DEG}" for t in cap_lab.AMBIENT_STEPS], rows)
+        self.frames_show("k1-lifetime", [f"{t:.0f} {DEG}" for t in cap_lab.AMBIENT_STEPS], rows)
+
+
+class Boost(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = BOOST, FOLDERS[BOOST], "pe.boost"
+    FIGURES, GIVEN, LEAST_DELIMITERS, INTERACTIVE = b1_boost_converter, GIVEN[BOOST], 10, ("b1-duty",)
+
+    def quoted(self):
+        return quoted_numbers()[BOOST]
+
+    def test_boost_duty_frames_show_what_the_lab_computes(self):
+        rows = []
+        for row in boost_lab.analyse(simulate=False)["against_duty"]:
+            op = row["operating_point"]
+            wanted = [f"{v(op['output_voltage']):.1f} V", f"{v(op['inductor_current']):.2f} A", f"{v(op['inductor_ripple']):.2f} A"]
+            rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
+        self.frames_show("b1-duty", [f"{100 * d:.0f} %" for d in boost_lab.DUTIES], rows)
 
 
 if __name__ == "__main__":

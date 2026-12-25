@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 8 | 3 | 1 | 11 |
-| Power Electronics | 22 | 2 | 53 | 5 | 29 | 24 |
+| Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
+| Power Electronics | 22 | 2 | 53 | 5 | 29 | 29 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 61 | 8 | 34 | 39 |
+| **All** | 71 | 6 | 61 | 8 | 34 | 46 |
 
 ## 1. Foundations
 
@@ -94,7 +94,7 @@ Requires: `f.dc-circuits`, `f.calculus`.
 
 Requires: `f.quantities`, `f.dynamics`.
 
-**2 of 2 lessons written** · 0 website articles · 0 planned
+**2 of 3 lessons written** · 0 website articles · 1 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -102,6 +102,12 @@ Requires: `f.quantities`, `f.dynamics`.
 | 周期波形：平均值、有效值与谐波 (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/`, zh-CN) | lesson | draft | 计算矩形波、三角波和正弦波的平均值与有效值 | `capacitors-inductors-and-rc-rl-transients-zh` |
 | Phasors, impedance and AC power (`/academy/foundations/phasors-impedance-and-ac-power/`, en) | lesson | draft | Replace a sinusoidal voltage or current by a phasor, and add phasors | `periodic-waveforms-average-rms-and-harmonics` |
 | 相量、阻抗与交流功率 (`/academy/foundations/phasors-impedance-and-ac-power-zh/`, zh-CN) | lesson | draft | 用相量表示正弦电压或电流，并做相量加法 | `periodic-waveforms-average-rms-and-harmonics-zh` |
+
+<details><summary>Planned, not written: 1</summary>
+
+- Complex numbers for AC circuits: Add, multiply and turn complex numbers in rectangular and polar form, and read the exponential with an imaginary exponent as a turn of an arrow.
+
+</details>
 
 ### 1.7 Computation and numerics (`f.computation`)
 
@@ -134,12 +140,13 @@ Requires: `f.quantities`, `f.calculus`.
 
 Requires: `f.dc-circuits`, `f.dynamics`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**0 of 2 lessons written** · 0 website articles · 2 planned
 
 
-<details><summary>Planned, not written: 1</summary>
+<details><summary>Planned, not written: 2</summary>
 
 - Diodes and transistors as switches: Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.
+- Measuring voltage, current and time: Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out.
 
 </details>
 
@@ -251,7 +258,7 @@ Requires: `pe.topologies`.
 
 Requires: `pe.buck`.
 
-**1 of 1 lessons written** · 3 website articles · 0 planned
+**1 of 2 lessons written** · 3 website articles · 1 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -260,6 +267,12 @@ Requires: `pe.buck`.
 | [Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/boost-converter-from-zero-to-everything/) | article | external | Design a boost converter from requirement to component values and explain why its control is harder than the buck's. | `buck-converter-fundamentals` |
 | [Buck–Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/buck-boost-converter-from-zero-to-everything/) | article | external | Compare the inverting and four-switch buck-boost converters and quantify the device stress paid for stepping both ways. | `boost-converter-from-zero-to-everything` |
 | [Ćuk, SEPIC and Zeta: The Fourth-Order Family](https://aipel.co.uk/resources/blog/cuk-sepic-zeta-converters/) | article | external | Choose between Cuk, SEPIC and Zeta converters from their port-current waveforms and capacitive energy transfer. | `buck-boost-converter-from-zero-to-everything` |
+
+<details><summary>Planned, not written: 1</summary>
+
+- Buck-boost converter fundamentals: Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost.
+
+</details>
 
 ### 2.6 Gate driving and protection (`pe.gate-driving`)
 
@@ -286,7 +299,7 @@ Requires: `pe.gate-driving`.
 <details><summary>Planned, not written: 3</summary>
 
 - Switching loops and PCB layout: Identify the commutation loop of a converter and lay it out for minimum inductance.
-- Conducted EMI and filter design: Separate differential- and common-mode noise and size a filter for a conducted-emission limit.
+- Conducted EMI and filter design: Separate differential- and common-mode noise and size a filter for a required attenuation.
 - Grounding and shielding: Trace common-mode current paths and choose grounding and shielding that keep them out of the signal circuits.
 
 </details>
@@ -435,19 +448,20 @@ Requires: `pe.modelling`.
 
 Requires: `pe.devices`, `pe.topologies`.
 
-**0 of 5 lessons written** · 0 website articles · 5 planned
+**0 of 6 lessons written** · 0 website articles · 6 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
 
-<details><summary>Planned, not written: 5</summary>
+<details><summary>Planned, not written: 6</summary>
 
 - From schematic to prototype: a bring-up plan: Plan the staged power-up of a converter prototype with defined observations and stop conditions.
+- Current and voltage sensing: Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.
 - Probing switching waveforms: Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.
 - Measuring efficiency and loss: Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.
 - Pre-charge and converter protection: Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.
-- Insulation, creepage and clearance: Find creepage and clearance distances from working voltage and pollution degree and place them on a board.
+- Insulation, creepage and clearance: Say what sets creepage and clearance, and place given distances on a board.
 
 </details>
 
@@ -455,7 +469,7 @@ Requires: `pe.devices`, `pe.topologies`.
 
 Requires: `pe.topologies`, `pe.magnetics`.
 
-**1 of 1 lessons written** · 6 website articles · 0 planned
+**1 of 3 lessons written** · 6 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -468,19 +482,27 @@ Requires: `pe.topologies`, `pe.magnetics`.
 | [DAB Power Transfer and Small-Signal Modelling: A Step-by-Step Derivation](https://aipel.co.uk/resources/blog/dab-power-transfer-and-small-signal-model/) | article | external | Derive DAB current waveforms, RMS current and the low-frequency control plant step by step. | `dab-converter-from-principles-to-control`, `small-signal-modelling-boost-converter` |
 | [The SST High-Frequency Transformer: From Volt-Seconds to a Testable Design](https://aipel.co.uk/resources/blog/sst-high-frequency-transformer-design/) | article | external | Turn DAB waveforms into transformer turns, magnetising and leakage inductance, loss and insulation requirements. | `dab-converter-from-principles-to-control` |
 
+<details><summary>Planned, not written: 2</summary>
+
+- Flyback converter fundamentals: Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage.
+- Dual active bridge fundamentals: Compute the power a dual active bridge transfers from the phase shift between its bridges and its series inductance, and say where soft switching is lost.
+
+</details>
+
 ### 2.18 Resonant and soft-switched converters (`pe.resonant`)
 
 Requires: `pe.isolated`, `f.signals`.
 
-**0 of 1 lessons written** · 1 website articles · 1 planned
+**0 of 2 lessons written** · 1 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | [LLC Resonant Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/llc-resonant-converter/) | article | external | Read an LLC gain curve, keep the tank in its inductive region and design it for zero-voltage switching. | `push-pull-half-bridge-full-bridge` |
 
-<details><summary>Planned, not written: 1</summary>
+<details><summary>Planned, not written: 2</summary>
 
 - Soft switching: ZVS and ZCS: State the energy condition for zero-voltage switching and check it for a half-bridge leg.
+- LLC gain curve fundamentals: Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance.
 
 </details>
 
