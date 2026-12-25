@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 193.84" width="720" height="317.2" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A magnetic circuit is solved like an electric one, but a reluctance stores energy where a resistance loses it</title>
+<desc id="figure-desc">A comparison in two columns. In an electric circuit a voltage drives a current through a resistance. In a magnetic circuit the ampere-turns of a winding drive a flux through a reluctance. The last row is where the likeness ends: a resistance turns energy into heat, a reluctance stores it and gives it back. For the inductor of this lesson, 81 ampere-turns drive 13.5 microwebers through 6.00 million amperes per weber.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A magnetic circuit is solved like an electric one, but a reluctance stores energy</text>
+<text x="6" y="23.83" class="t">where a resistance loses it</text>
+<text x="6" y="34.47" class="s secf">The two circuits side by side, quantity by quantity</text>
+<g transform="translate(0 41.07)">
+<rect x="6" y="2" width="3" height="126.76" rx="0" class="s1f" style="stroke:none"/>
+<rect x="226" y="2" width="3" height="126.76" rx="0" class="s2f" style="stroke:none"/>
+<text x="12" y="9.17" class="t" text-anchor="start">Electric circuit</text>
+<text x="232" y="9.17" class="t" text-anchor="start">Magnetic circuit</text>
+<text x="12" y="21.08" class="s secf" text-anchor="start">what drives</text>
+<text x="232" y="21.08" class="s secf" text-anchor="start">what drives</text>
+<text x="12" y="31.99" class="" text-anchor="start">voltage V, in V</text>
+<text x="232" y="31.99" class="" text-anchor="start">ampere-turns N·i, in A</text>
+<text x="12" y="44.89" class="s secf" text-anchor="start">what flows</text>
+<text x="232" y="44.89" class="s secf" text-anchor="start">what flows</text>
+<text x="12" y="55.79" class="" text-anchor="start">current I, in A</text>
+<text x="232" y="55.79" class="" text-anchor="start">flux Φ, in Wb</text>
+<text x="12" y="68.69" class="s secf" text-anchor="start">what opposes</text>
+<text x="232" y="68.69" class="s secf" text-anchor="start">what opposes</text>
+<text x="12" y="79.6" class="" text-anchor="start">resistance R, in Ω</text>
+<text x="232" y="79.6" class="" text-anchor="start">reluctance ℛ, in A/Wb</text>
+<text x="12" y="92.49" class="s secf" text-anchor="start">the law</text>
+<text x="232" y="92.49" class="s secf" text-anchor="start">the law</text>
+<text x="12" y="103.4" class="" text-anchor="start">V = R·I</text>
+<text x="232" y="103.4" class="" text-anchor="start">N·i = ℛ·Φ</text>
+<rect x="229" y="118.86" width="208" height="11.92" rx="3" class="accent f"/>
+<text x="12" y="116.29" class="s secf" text-anchor="start">the energy</text>
+<text x="232" y="116.29" class="s secf" text-anchor="start">the energy</text>
+<text x="12" y="127.2" class="" text-anchor="start">becomes heat</text>
+<text x="232" y="127.2" class="" text-anchor="start">is stored and returned</text>
+</g>
+<g transform="translate(0 175.51)">
+<text x="6" y="12.83" class="s secf">This inductor at its peak current: 81 A = 6.00 MA/Wb × 13.5 μWb.</text>
+</g>
+</svg>

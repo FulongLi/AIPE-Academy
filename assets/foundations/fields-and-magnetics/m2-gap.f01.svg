@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 317.37" width="720" height="519.33" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A longer gap lowers the inductance and the flux density together: the gap is chosen for both</title>
+<desc id="figure-desc">Two curves against the length of the air gap, from almost none to 1 millimetre, both falling steeply at first and then slowly. Above, the inductance, with a dashed line at the 150 microhenries wanted. Below, the flux density at the peak current of 2.7 A, with a dashed line at the assumed saturation of 0.35 tesla. A dot on each curve marks a gap of 0.05 millimetres: 628 microhenries and 1.13 tesla.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A longer gap lowers the inductance and the flux density together: the gap is chosen</text>
+<text x="6" y="23.83" class="t">for both</text>
+<text x="6" y="34.47" class="s secf">Above: inductance in μH. Below: flux density a linear core would need at 2.7 A, in tesla. Both against</text>
+<text x="6" y="45.1" class="s secf">the gap length in mm, with 30 turns</text>
+<g transform="translate(0 51.7)">
+<line x1="40" y1="76.57" x2="420" y2="76.57" class="grid thin"/>
+<text x="36.33" y="79.14" class="s secf num" text-anchor="end">200</text>
+<line x1="40" y1="49.14" x2="420" y2="49.14" class="grid thin"/>
+<text x="36.33" y="51.71" class="s secf num" text-anchor="end">400</text>
+<line x1="40" y1="21.71" x2="420" y2="21.71" class="grid thin"/>
+<text x="36.33" y="24.28" class="s secf num" text-anchor="end">600 μH</text>
+<line x1="40" y1="104" x2="420" y2="104" class="zero thin"/>
+<polyline points="56.71,14 59.63,21.72 62.56,28.22 65.48,33.76 68.41,38.55 71.33,42.73 74.26,46.41 77.19,49.67 80.11,52.58 83.04,55.2 85.96,57.56 88.89,59.71 91.81,61.66 94.74,63.45 97.66,65.09 100.59,66.61 103.51,68.01 106.44,69.31 109.37,70.52 112.29,71.65 115.22,72.71 118.14,73.7 121.07,74.62 123.99,75.5 126.92,76.32 129.84,77.1 132.77,77.83 135.69,78.52 138.62,79.18 141.54,79.81 144.47,80.4 147.4,80.97 150.32,81.51 153.25,82.03 156.17,82.52 159.1,82.99 162.02,83.44 164.95,83.87 167.87,84.28 170.8,84.68 173.72,85.06 176.65,85.43 179.57,85.78 182.5,86.12 185.43,86.45 188.35,86.76 191.28,87.07 194.2,87.36 197.13,87.64 200.05,87.92 202.98,88.18 205.9,88.44 208.83,88.69 211.75,88.93 214.68,89.16 217.6,89.39 220.53,89.61 223.46,89.82 226.38,90.03 229.31,90.23 232.23,90.42 235.16,90.61 238.08,90.8 241.01,90.98 243.93,91.15 246.86,91.32 249.78,91.48 252.71,91.65 255.63,91.8 258.56,91.96 261.49,92.11 264.41,92.25 267.34,92.39 270.26,92.53 273.19,92.67 276.11,92.8 279.04,92.93 281.96,93.06 284.89,93.18 287.81,93.3 290.74,93.42 293.67,93.53 296.59,93.65 299.52,93.76 302.44,93.86 305.37,93.97 308.29,94.07 311.22,94.18 314.14,94.28 317.07,94.37 319.99,94.47 322.92,94.56 325.84,94.65 328.77,94.74 331.7,94.83 334.62,94.92 337.55,95 340.47,95.09 343.4,95.17 346.32,95.25 349.25,95.33 352.17,95.41 355.1,95.48 358.02,95.56 360.95,95.63 363.87,95.7 366.8,95.78 369.73,95.85 372.65,95.91 375.58,95.98 378.5,96.05 381.43,96.11 384.35,96.18 387.28,96.24 390.2,96.3 393.13,96.37 396.05,96.43 398.98,96.48 401.9,96.54" class="s1 thick"/>
+<line x1="40" y1="104" x2="420" y2="104" class="zero thin"/>
+<rect x="40" y="132" width="380" height="68" rx="0" class="t2" style="stroke:none"/>
+<line x1="40" y1="196" x2="420" y2="196" class="grid thin"/>
+<text x="36.33" y="198.57" class="s secf num" text-anchor="end">0.4</text>
+<line x1="40" y1="164" x2="420" y2="164" class="grid thin"/>
+<text x="36.33" y="166.57" class="s secf num" text-anchor="end">0.8</text>
+<line x1="40" y1="132" x2="420" y2="132" class="grid thin"/>
+<text x="36.33" y="134.57" class="s secf num" text-anchor="end">1.2 T</text>
+<line x1="40" y1="228" x2="420" y2="228" class="zero thin"/>
+<polyline points="56.71,133.5 59.63,141.6 62.56,148.43 65.48,154.25 68.41,159.28 71.33,163.67 74.26,167.53 77.19,170.96 80.11,174.01 83.04,176.76 85.96,179.24 88.89,181.49 91.81,183.54 94.74,185.42 97.66,187.15 100.59,188.74 103.51,190.21 106.44,191.58 109.37,192.85 112.29,194.04 115.22,195.14 118.14,196.18 121.07,197.16 123.99,198.07 126.92,198.94 129.84,199.75 132.77,200.52 135.69,201.25 138.62,201.94 141.54,202.6 144.47,203.22 147.4,203.82 150.32,204.39 153.25,204.93 156.17,205.44 159.1,205.94 162.02,206.41 164.95,206.86 167.87,207.3 170.8,207.71 173.72,208.11 176.65,208.5 179.57,208.87 182.5,209.23 185.43,209.57 188.35,209.9 191.28,210.22 194.2,210.53 197.13,210.83 200.05,211.11 202.98,211.39 205.9,211.66 208.83,211.92 211.75,212.18 214.68,212.42 217.6,212.66 220.53,212.89 223.46,213.11 226.38,213.33 229.31,213.54 232.23,213.74 235.16,213.94 238.08,214.14 241.01,214.32 243.93,214.51 246.86,214.69 249.78,214.86 252.71,215.03 255.63,215.19 258.56,215.35 261.49,215.51 264.41,215.66 267.34,215.81 270.26,215.96 273.19,216.1 276.11,216.24 279.04,216.38 281.96,216.51 284.89,216.64 287.81,216.76 290.74,216.89 293.67,217.01 296.59,217.13 299.52,217.24 302.44,217.36 305.37,217.47 308.29,217.58 311.22,217.68 314.14,217.79 317.07,217.89 319.99,217.99 322.92,218.09 325.84,218.19 328.77,218.28 331.7,218.37 334.62,218.47 337.55,218.56 340.47,218.64 343.4,218.73 346.32,218.81 349.25,218.9 352.17,218.98 355.1,219.06 358.02,219.14 360.95,219.21 363.87,219.29 366.8,219.36 369.73,219.44 372.65,219.51 375.58,219.58 378.5,219.65 381.43,219.72 384.35,219.79 387.28,219.85 390.2,219.92 393.13,219.98 396.05,220.05 398.98,220.11 401.9,220.17" class="s2 thick"/>
+<line x1="40" y1="228" x2="420" y2="228" class="zero thin"/>
+<text x="40" y="237.17" class="s secf num" text-anchor="middle">0</text>
+<text x="220.95" y="237.17" class="s secf num" text-anchor="middle">0.5</text>
+<text x="401.9" y="237.17" class="s secf num" text-anchor="middle">1.0 mm</text>
+<line x1="40" y1="83.43" x2="420" y2="83.43" class="sec dash"/>
+<text x="417.56" y="80.13" class="s secf" text-anchor="end">wanted: 150 μH</text>
+<line x1="40" y1="200" x2="420" y2="200" class="sec dash"/>
+<text x="417.56" y="196.7" class="s secf" text-anchor="end">saturation: 0.35 T</text>
+<circle cx="58.1" cy="17.83" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="58.1" cy="137.52" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="417.56" y="15.94" class="num" text-anchor="end">gap 0.05 mm: 628 μH</text>
+<text x="417.56" y="139.94" class="num" text-anchor="end">at 2.7 A: 1.13 T, margin −0.78 T</text>
+</g>
+<g transform="translate(0 313.7)">
+
+</g>
+</svg>
