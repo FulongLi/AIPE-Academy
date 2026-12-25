@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "a1-stepping",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "steps",
+    "kind": "range",
+    "label": {
+      "en": "Number of steps",
+      "zh-CN": "步数"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "a1-stepping.f01",
+      "number": 2,
+      "value": {
+        "en": "2 steps",
+        "zh-CN": "2 步"
+      },
+      "alt": {
+        "en": "2 steps of 60 seconds: the chain of straight pieces ends at 41.2 degrees, the exact curve at 48.9; the chain is 7.7 kelvin too low.",
+        "zh-CN": "每步 60 秒、共 2 步：折线的末端在 41.2 °C，精确曲线在 48.9 °C，折线低了 7.7 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stepped",
+            "zh-CN": "逐步计算"
+          },
+          "value": {
+            "en": "41.2 °C",
+            "zh-CN": "41.2 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Exact",
+            "zh-CN": "精确解"
+          },
+          "value": {
+            "en": "48.9 °C",
+            "zh-CN": "48.9 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Off by",
+            "zh-CN": "偏差"
+          },
+          "value": {
+            "en": "−7.7 K",
+            "zh-CN": "−7.7 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a1-stepping.f02",
+      "number": 5,
+      "value": {
+        "en": "5 steps",
+        "zh-CN": "5 步"
+      },
+      "alt": {
+        "en": "5 steps of 24 seconds: the chain of straight pieces ends at 46.3 degrees, the exact curve at 48.9; the chain is 2.6 kelvin too low.",
+        "zh-CN": "每步 24 秒、共 5 步：折线的末端在 46.3 °C，精确曲线在 48.9 °C，折线低了 2.6 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stepped",
+            "zh-CN": "逐步计算"
+          },
+          "value": {
+            "en": "46.3 °C",
+            "zh-CN": "46.3 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Exact",
+            "zh-CN": "精确解"
+          },
+          "value": {
+            "en": "48.9 °C",
+            "zh-CN": "48.9 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Off by",
+            "zh-CN": "偏差"
+          },
+          "value": {
+            "en": "−2.6 K",
+            "zh-CN": "−2.6 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a1-stepping",
+      "number": 10,
+      "value": {
+        "en": "10 steps",
+        "zh-CN": "10 步"
+      },
+      "alt": {
+        "en": "10 steps of 12 seconds: the chain of straight pieces ends at 47.7 degrees, the exact curve at 48.9; the chain is 1.2 kelvin too low.",
+        "zh-CN": "每步 12 秒、共 10 步：折线的末端在 47.7 °C，精确曲线在 48.9 °C，折线低了 1.2 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stepped",
+            "zh-CN": "逐步计算"
+          },
+          "value": {
+            "en": "47.7 °C",
+            "zh-CN": "47.7 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Exact",
+            "zh-CN": "精确解"
+          },
+          "value": {
+            "en": "48.9 °C",
+            "zh-CN": "48.9 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Off by",
+            "zh-CN": "偏差"
+          },
+          "value": {
+            "en": "−1.2 K",
+            "zh-CN": "−1.2 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a1-stepping.f04",
+      "number": 20,
+      "value": {
+        "en": "20 steps",
+        "zh-CN": "20 步"
+      },
+      "alt": {
+        "en": "20 steps of 6 seconds: the chain of straight pieces ends at 48.3 degrees, the exact curve at 48.9; the chain is 0.6 kelvin too low.",
+        "zh-CN": "每步 6 秒、共 20 步：折线的末端在 48.3 °C，精确曲线在 48.9 °C，折线低了 0.6 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stepped",
+            "zh-CN": "逐步计算"
+          },
+          "value": {
+            "en": "48.3 °C",
+            "zh-CN": "48.3 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Exact",
+            "zh-CN": "精确解"
+          },
+          "value": {
+            "en": "48.9 °C",
+            "zh-CN": "48.9 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Off by",
+            "zh-CN": "偏差"
+          },
+          "value": {
+            "en": "−0.6 K",
+            "zh-CN": "−0.6 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a1-stepping.f05",
+      "number": 50,
+      "value": {
+        "en": "50 steps",
+        "zh-CN": "50 步"
+      },
+      "alt": {
+        "en": "50 steps of 2.4 seconds: the chain of straight pieces ends at 48.7 degrees, the exact curve at 48.9; the chain is 0.2 kelvin too low.",
+        "zh-CN": "每步 2.4 秒、共 50 步：折线的末端在 48.7 °C，精确曲线在 48.9 °C，折线低了 0.2 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stepped",
+            "zh-CN": "逐步计算"
+          },
+          "value": {
+            "en": "48.7 °C",
+            "zh-CN": "48.7 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Exact",
+            "zh-CN": "精确解"
+          },
+          "value": {
+            "en": "48.9 °C",
+            "zh-CN": "48.9 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Off by",
+            "zh-CN": "偏差"
+          },
+          "value": {
+            "en": "−0.2 K",
+            "zh-CN": "−0.2 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a1-stepping.f06",
+      "number": 100,
+      "value": {
+        "en": "100 steps",
+        "zh-CN": "100 步"
+      },
+      "alt": {
+        "en": "100 steps of 1.2 seconds: the chain of straight pieces ends at 48.8 degrees, the exact curve at 48.9; the chain is 0.1 kelvin too low.",
+        "zh-CN": "每步 1.2 秒、共 100 步：折线的末端在 48.8 °C，精确曲线在 48.9 °C，折线低了 0.1 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Stepped",
+            "zh-CN": "逐步计算"
+          },
+          "value": {
+            "en": "48.8 °C",
+            "zh-CN": "48.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Exact",
+            "zh-CN": "精确解"
+          },
+          "value": {
+            "en": "48.9 °C",
+            "zh-CN": "48.9 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Off by",
+            "zh-CN": "偏差"
+          },
+          "value": {
+            "en": "−0.1 K",
+            "zh-CN": "−0.1 K"
+          }
+        }
+      ]
+    }
+  ]
+}

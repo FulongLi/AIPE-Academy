@@ -34,6 +34,7 @@ import inverter_spwm as spwm_lab  # noqa: E402
 import inverter_switching_states as states_lab  # noqa: E402
 import inverter_zero_sequence as zero_lab  # noqa: E402
 import figure_style as lib  # noqa: E402
+import interactive_figures as interactive  # noqa: E402
 from figure_style import Figure, Plot, size, sym, units  # noqa: E402
 from block_kit import MINUS, BlockDiagram  # noqa: E402
 from schematic_kit import Schematic  # noqa: E402
@@ -887,8 +888,29 @@ FIGURES = {
 }
 
 
+def set_language(code: str) -> str:
+    """Set the language the figures are drawn in; returns the one it was."""
+    global LANG
+    kept, LANG = LANG, code
+    return kept
+
+
+def both(function) -> dict[str, str]:
+    """The value a function returns in each language, for the texts of a manifest."""
+    return interactive.both(function, set_language)
+
+
+def render_all(draw) -> dict[str, str]:
+    return interactive.render_all(draw, set_language)
+
+
+# The figures that can be stepped through on the website: name -> parameter, steps, default, frame and describe
+# (scripts/interactive_figures.py, outputs). The plain figure is the frame of the default step.
+INTERACTIVE: dict[str, dict] = {}
+
+
 def build() -> dict[str, str]:
-    """Every figure in both languages and both editions: relative path -> SVG text."""
+    """Every file of the folder, in both languages and both editions: relative path -> text (figures, frames, manifests)."""
     global LANG
     outputs = {}
     for language, suffix in (("en", ""), ("zh-CN", ".zh-CN")):
@@ -899,6 +921,8 @@ def build() -> dict[str, str]:
                 outputs[f"{OUT}/{name}{suffix}{tail}.svg"] = function().render()
     LANG = "en"
     lib.set_edition("wide")
+    for name, spec in INTERACTIVE.items():
+        outputs.update(interactive.outputs(OUT, name, spec, render_all, both))
     return outputs
 
 
@@ -917,10 +941,10 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8", newline="\n")
     expected = {Path(r).name for r in outputs}
-    extra = sorted(p.name for p in (ROOT / OUT).glob("*.svg") if p.name not in expected)
+    extra = sorted(p.name for p in (ROOT / OUT).glob("*") if p.is_file() and p.name not in expected)
     if args.check and (stale or extra):
         parser.error(f"Stale or unexpected figures: {', '.join(stale + extra)}; run python scripts/build_inverter_figures.py")
-    print(f"{len(outputs)} figures in {OUT}")
+    print(f"{sum(1 for r in outputs if r.endswith('.svg'))} figures and {len(INTERACTIVE)} manifests in {OUT}")
 
 
 if __name__ == "__main__":

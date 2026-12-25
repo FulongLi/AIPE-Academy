@@ -28,6 +28,7 @@ import phasors_ac_power as phasor_lab  # noqa: E402
 import rates_and_areas as rates_lab  # noqa: E402
 import storage_transients as storage_lab  # noqa: E402
 import figure_style as lib  # noqa: E402
+import interactive_figures as interactive  # noqa: E402
 from figure_style import Figure, Plot, size, sym, units  # noqa: E402
 
 OUT = "assets/foundations/storage-and-waveforms"
@@ -63,6 +64,11 @@ def waves() -> dict:
 @functools.lru_cache(maxsize=None)
 def phasors() -> dict:
     return phasor_lab.analyse()
+
+
+def signed(value: float, digits: int) -> str:
+    """A number with its sign, the minus as a real minus sign."""
+    return f"{value:+.{digits}f}".replace("-", MINUS)
 
 
 def unit(text: str, name: str) -> str:
@@ -243,34 +249,57 @@ def fig_time_constant() -> Figure:
     return fig
 
 
-def fig_stepping() -> Figure:
-    f = rates()["first_order"]
+def stepping_row(count: int) -> dict:
+    return {round(v(row["steps"])): row for row in rates()["first_order"]["stepped"]["against_step_count"]}[count]
+
+
+def fig_stepping(count: int = 10) -> Figure:
+    """The stepped solution with `count` steps over one time constant; one frame of the interactive figure."""
+    f, row = rates()["first_order"], stepping_row(count)
     start, end, tau = v(rates()["inputs"]["start"]), v(rates()["inputs"]["end"]), v(rates()["inputs"]["time_constant"])
-    coarse, exact = v(f["stepped"]["ten_steps"]), v(f["after_one_time_constant"])
+    reached, error, exact, step = v(row["value"]), v(row["error"]), v(f["after_one_time_constant"]), v(row["step"])
     fig = Figure(226, T("The equation is a recipe: move by rate times step, then look again", "这个方程就是一套做法：按“斜率 × 步长”走一步，再重新看"),
-                 T(f"Ten steps of {tau / 10:.0f} s against the exact curve, over one time constant",
-                   f"每步 {tau / 10:.0f} s、共十步的结果与精确曲线的对比，时间为一个时间常数"),
-                 T(f"The first {tau:.0f} seconds of the cooling. A smooth curve is the exact solution. A chain of ten straight pieces "
-                   f"follows it downward, slightly below it: each piece keeps the slope found at its beginning. After ten steps the "
-                   f"chain is at {coarse:.1f} degrees, the exact curve at {exact:.1f}.",
-                   f"冷却过程的前 {tau:.0f} 秒。光滑曲线是精确解；由十段直线连成的折线跟着它下降，每一段都保持该段起点处的斜率。"
-                   f"十步之后折线在 {coarse:.1f} °C，精确曲线在 {exact:.1f} °C。"))
+                 T(f"{count} steps of {step:g} s against the exact curve, over one time constant",
+                   f"每步 {step:g} s、共 {count} 步的结果与精确曲线的对比，时间为一个时间常数"),
+                 T(f"The first {tau:.0f} seconds of the cooling. A smooth curve is the exact solution. A chain of {count} straight pieces "
+                   f"follows it downward, below it: each piece keeps the slope found at its beginning. After {count} steps the "
+                   f"chain is at {reached:.1f} degrees, the exact curve at {exact:.1f}.",
+                   f"冷却过程的前 {tau:.0f} 秒。光滑曲线是精确解；由 {count} 段直线连成的折线跟着它下降，位于它的下方，每一段都保持该段起点处的斜率。"
+                   f"{count} 步之后折线在 {reached:.1f} °C，精确曲线在 {exact:.1f} °C。"), fixed=True)
     plot = Plot(fig, 40, 10, 380, 162, (0.0, tau), (40.0, 95.0))
     plot.grid([50.0, 70.0, 90.0], ["50", "70", unit("90", "°C")], zero=False)
     plot.curve([(tau * k / 60, rates_lab.settle(tau * k / 60, start, end, tau)) for k in range(61)], "s1 thick")
     points, x = [(0.0, start)], start
-    for k in range(10):
-        x += -(x - end) / tau * (tau / 10)
-        points.append((tau * (k + 1) / 10, x))
+    for k in range(count):
+        x += -(x - end) / tau * step
+        points.append((step * (k + 1), x))
     plot.curve(points, "s2")
-    for t, value in points:
-        fig.disc(plot.px(t), plot.py(value), units(2.6), "s2f")
+    if count <= 20:  # a dot where the slope is looked up again; beyond twenty they would run into one another
+        for t, value in points:
+            fig.disc(plot.px(t), plot.py(value), units(2.6), "s2f")
     plot.xaxis()
     plot.xticks([0, tau / 2, tau], ["0", f"{tau / 2:.0f}", f"{tau:.0f} s"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T(f"exact: {exact:.1f} °C at the end", f"精确解：末端 {exact:.1f} °C")),
-                ("line", "s2", T(f"ten steps: {coarse:.1f} °C", f"十步：{coarse:.1f} °C"))])
+                ("line", "s2", T(f"{count} steps: {reached:.1f} °C, off by {signed(error, 1)} K", f"{count} 步：{reached:.1f} °C，偏差 {signed(error, 1)} K"))])
     return fig
+
+
+def stepping_step(count: int) -> dict:
+    f, row = rates()["first_order"], stepping_row(count)
+    reached, error, exact, step = v(row["value"]), v(row["error"]), v(f["after_one_time_constant"]), v(row["step"])
+    return {
+        "number": count,
+        "value": both(lambda: T(f"{count} steps", f"{count} 步")),
+        "alt": both(lambda: T(f"{count} steps of {step:g} seconds: the chain of straight pieces ends at {reached:.1f} degrees, the exact curve "
+                              f"at {exact:.1f}; the chain is {abs(error):.1f} kelvin too low.",
+                              f"每步 {step:g} 秒、共 {count} 步：折线的末端在 {reached:.1f} °C，精确曲线在 {exact:.1f} °C，折线低了 {abs(error):.1f} K。")),
+        "readouts": [
+            {"label": both(lambda: T("Stepped", "逐步计算")), "value": both(lambda: f"{reached:.1f} °C")},
+            {"label": both(lambda: T("Exact", "精确解")), "value": both(lambda: f"{exact:.1f} °C")},
+            {"label": both(lambda: T("Off by", "偏差")), "value": both(lambda: f"{signed(error, 1)} K")},
+        ],
+    }
 
 
 # ----------------------------------------------------------------------------- lesson 2: storage elements
@@ -853,8 +882,34 @@ FIGURES = {
 }
 
 
+def set_language(code: str) -> str:
+    """Set the language the figures are drawn in; returns the one it was."""
+    global LANG
+    kept, LANG = LANG, code
+    return kept
+
+
+def both(function) -> dict[str, str]:
+    """The value a function returns in each language, for the texts of a manifest."""
+    return interactive.both(function, set_language)
+
+
+def render_all(draw) -> dict[str, str]:
+    return interactive.render_all(draw, set_language)
+
+
+# The figures that can be stepped through on the website: name -> parameter, steps, default, frame and describe
+# (scripts/interactive_figures.py, outputs). The plain figure is the frame of the default step.
+INTERACTIVE: dict[str, dict] = {
+    "a1-stepping": {
+        "parameter": {"id": "steps", "kind": "range", "label": lambda: T("Number of steps", "步数")},
+        "steps": rates_lab.STEP_COUNTS, "default": 10, "frame": fig_stepping, "describe": stepping_step,
+    },
+}
+
+
 def build() -> dict[str, str]:
-    """Every figure in both languages and both editions: relative path -> SVG text."""
+    """Every file of the folder, in both languages and both editions: relative path -> text (figures, frames, manifests)."""
     global LANG
     outputs = {}
     for language, suffix in (("en", ""), ("zh-CN", ".zh-CN")):
@@ -865,6 +920,8 @@ def build() -> dict[str, str]:
                 outputs[f"{OUT}/{name}{suffix}{tail}.svg"] = function().render()
     LANG = "en"
     lib.set_edition("wide")
+    for name, spec in INTERACTIVE.items():
+        outputs.update(interactive.outputs(OUT, name, spec, render_all, both))
     return outputs
 
 
@@ -883,10 +940,10 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8", newline="\n")
     expected = {Path(r).name for r in outputs}
-    extra = sorted(p.name for p in (ROOT / OUT).glob("*.svg") if p.name not in expected)
+    extra = sorted(p.name for p in (ROOT / OUT).glob("*") if p.is_file() and p.name not in expected)
     if args.check and (stale or extra):
         parser.error(f"Stale or unexpected figures: {', '.join(stale + extra)}; run python scripts/build_foundation_figures.py")
-    print(f"{len(outputs)} figures in {OUT}")
+    print(f"{sum(1 for r in outputs if r.endswith('.svg'))} figures and {len(INTERACTIVE)} manifests in {OUT}")
 
 
 if __name__ == "__main__":

@@ -80,7 +80,7 @@ After five time constants less than 1 % is left, which for most purposes is the 
 
 ![The first 120 seconds of the cooling: the exact curve and a chain of ten straight pieces that follows it slightly below](../../../assets/foundations/storage-and-waveforms/a1-stepping.svg)
 
-*Figure 6. Ten steps against the exact curve.*
+*Figure 6. Ten steps against the exact curve. On the AIPE website the number of steps can be changed.*
 
 The equation can also be taken at its word. Compute the slope now, move along it for a short step, and repeat. The shorter the step, the closer the chain of straight pieces comes to the exact curve; this is how a circuit simulator works.
 

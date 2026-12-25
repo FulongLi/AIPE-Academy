@@ -208,6 +208,32 @@ class FigureTests(unittest.TestCase):
         checks.figures_are_static_accessible_vector_images(self, cell_figures.OUT)
 
 
+# The interactive figures of the four Foundations lessons, in the order each lesson links them.
+STEPPED = {LESSONS[0]: ["a1-stepping"], LESSONS[1]: [], LESSONS[2]: [], LESSONS[3]: []}
+
+
+class FoundationInteractiveFigures(unittest.TestCase):
+    """One figure of each lesson can be stepped through on the website; every frame shows what the lab computes."""
+
+    def test_they_follow_the_contract(self):
+        checks.interactive_figures_follow_the_contract(self, text, figures.OUT, STEPPED)
+
+    def test_the_stepped_solution_shows_the_lab_values_for_every_number_of_steps(self):
+        first = rates_lab.analyse()["first_order"]
+        rows, exact = first["stepped"]["against_step_count"], f(v(first["after_one_time_constant"]), 1, "°C")
+        self.assertEqual([round(v(r["steps"])) for r in rows], list(rates_lab.STEP_COUNTS))
+        wanted = []
+        for row in rows:
+            self.assertAlmostEqual(v(row["value"]), rates_lab.stepped(90.0, 25.0, 120.0, 120.0, round(v(row["steps"]))))
+            readouts = [f(v(row["value"]), 1, "°C"), exact, f(v(row["error"]), 1, "K", sign=True)]
+            wanted.append({"readouts": {"en": readouts, "zh-CN": readouts}, "drawn": readouts + [f"{v(row['step']):g} s"]})
+        checks.frames_show(self, figures.OUT, "a1-stepping", [f"{n} steps" for n in rates_lab.STEP_COUNTS], wanted)
+        # More steps come closer, and the default step is the one the worked example computes.
+        errors = [abs(v(r["error"])) for r in rows]
+        self.assertEqual(errors, sorted(errors, reverse=True))
+        self.assertEqual(v(rows[2]["value"]), v(first["stepped"]["ten_steps"]))
+
+
 class InteractiveFigures(unittest.TestCase):
     """The contract of docs/website-integration.md: frames beside the plain figure and one manifest."""
 
