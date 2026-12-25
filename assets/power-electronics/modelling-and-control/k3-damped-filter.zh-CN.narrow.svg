@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 379.06" width="290" height="249.83" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在滤波电容两端并联一条“电阻串联大电容”的支路，既给滤波器加阻尼，又不流过直流</title>
+<desc id="figure-desc">电源与变换器之间带阻尼支路的输入滤波器，变换器画成一个方框。本文件是占位图，列出最终图中包含的内容。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">在滤波电容两端并联一条“电阻串联大电容”的支</text>
+<text x="6" y="51.28" class="t">路，既给滤波器加阻尼，又不流过直流</text>
+<text x="6" y="75.48" class="s secf">占位图：电路原理图，待用绘图工具绘制</text>
+<g transform="translate(0 90.5)">
+<rect x="8" y="6" width="424" height="264.34" rx="6" class="accent f"/>
+<text x="20" y="31.03" class="" text-anchor="start">电源与变换器之间带阻尼支路的输入滤波器，变换器</text>
+<text x="20" y="56.07" class="" text-anchor="start">画成一个方框。</text>
+<text x="28" y="81.1" class="s secf" text-anchor="start">• 左侧为电压源 v_s</text>
+<text x="28" y="106.14" class="s secf" text-anchor="start">• 上母线上的串联电感 L_f</text>
+<text x="28" y="131.17" class="s secf" text-anchor="start">• 并联电容 C_f 及其串联电阻 r_f</text>
+<text x="28" y="156.21" class="s secf" text-anchor="start">• 阻尼支路：R_d 串联 C_d（强调色）</text>
+<text x="28" y="181.24" class="s secf" text-anchor="start">• 右侧方框：带控制环的变换器</text>
+<text x="28" y="206.28" class="s secf" text-anchor="start">• 箭头 Z_o：向左看入滤波器</text>
+<text x="28" y="231.31" class="s secf" text-anchor="start">• 箭头 Z_in：向右看入方框</text>
+<text x="28" y="256.34" class="s secf" text-anchor="start">• 只标符号，不标数值</text>
+</g>
+<g transform="translate(0 369.95)">
+
+</g>
+</svg>
