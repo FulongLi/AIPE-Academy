@@ -8,7 +8,7 @@ import functools
 
 import device_core as dev
 import practice_probing as lab
-from course_figure_kit import MINUS, MU, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
+from figure_tools import MINUS, MU, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p2-"
