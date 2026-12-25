@@ -289,6 +289,7 @@
             "transformer-design-for-converters",
             "transformer-design-for-converters-zh",
             "flyback-converter-fundamentals",
+            "flyback-converter-fundamentals-zh",
             "flyback-converter-from-zero-to-everything",
             "forward-converter-from-zero-to-everything",
             "push-pull-half-bridge-full-bridge",
@@ -1021,18 +1022,6 @@
       ],
       "source_path": "_posts/2026-09-10-sst-high-frequency-transformer-design.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "flyback-converter-fundamentals",
-      "kind": "planned",
-      "title": "Flyback converter fundamentals",
-      "module": "pe.isolated",
-      "language": "en",
-      "learning_objective": "Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage.",
-      "prerequisites": [
-        "transformer-design-for-converters",
-        "buck-boost-converter-fundamentals"
-      ]
     },
     {
       "slug": "llc-resonant-converter",

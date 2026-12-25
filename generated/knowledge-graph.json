@@ -476,6 +476,8 @@
           "lesson_status": {
             "dual-active-bridge-fundamentals": "draft",
             "dual-active-bridge-fundamentals-zh": "draft",
+            "flyback-converter-fundamentals": "draft",
+            "flyback-converter-fundamentals-zh": "draft",
             "soft-switching-zvs-and-zcs": "draft",
             "soft-switching-zvs-and-zcs-zh": "draft",
             "systems-applications": "outline",
@@ -485,6 +487,8 @@
           "lessons": [
             "transformer-design-for-converters",
             "transformer-design-for-converters-zh",
+            "flyback-converter-fundamentals",
+            "flyback-converter-fundamentals-zh",
             "dual-active-bridge-fundamentals",
             "dual-active-bridge-fundamentals-zh",
             "soft-switching-zvs-and-zcs",
@@ -865,7 +869,7 @@
       }
     }
   ],
-  "lesson_count": 89,
+  "lesson_count": 91,
   "modules": [
     {
       "academic_references": [],
@@ -1725,6 +1729,8 @@
         "converters",
         "dual-active-bridge-fundamentals",
         "dual-active-bridge-fundamentals-zh",
+        "flyback-converter-fundamentals",
+        "flyback-converter-fundamentals-zh",
         "transformer-design-for-converters",
         "transformer-design-for-converters-zh"
       ],

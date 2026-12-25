@@ -167,6 +167,13 @@ Four more lesson pages (two English, two `-zh`), `draft`, the Chinese editions `
 - The two lessons were `planned` entries of the map and are now lessons, so the map holds 39 planned entries. `next` changed on `transformer-design-for-converters` and its `-zh` twin, whose navigation line now names the dual active bridge before the article on the website. Stage 06 of the seven-stage path lists both lessons.
 - The lab of the dual active bridge compares itself with AIPE Electrical Design (already in `requirements-labs.txt`) where that tool is installed.
 
+## What changes for the website with the flyback converter
+
+Two more lesson pages (English and `-zh`), `draft`, the Chinese edition `machine-translation`: `flyback-converter-fundamentals` in module `pe.isolated`, under `/academy/power-electronics/`. Its figures arrive as `assets/academy/power-electronics/flyback/*.svg`, with narrow twins.
+
+- **One more interactive figure** of kind `range`: `y1-waveforms` (load current, six steps, unevenly spaced; the lowest steps are in discontinuous conduction).
+- The lesson was a `planned` entry of the map and is now a lesson, so the map holds 38 planned entries. `next` changed on `transformer-design-for-converters`, and `prerequisites` on `dual-active-bridge-fundamentals` (and their `-zh` twins); their navigation lines follow. Stage 06 of the seven-stage path lists the lesson.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

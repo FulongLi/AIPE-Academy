@@ -1329,13 +1329,13 @@
         "soft-switching-zvs-and-zcs"
       ],
       "prerequisites": [
-        "transformer-design-for-converters"
+        "flyback-converter-fundamentals"
       ],
       "references": [
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "68bad9cef3a5397dc3d76560cf1a6c70d3c7e0d642f69edc56e2a6f6a6fa2c56",
+      "sha256": "d9850a4ac426d2603c877652971fa6af4d4ba140c6263f4ceef2b32d3d8cf4fb",
       "slug": "dual-active-bridge-fundamentals",
       "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md",
       "sources_verification": "not-verified-online",
@@ -1381,13 +1381,13 @@
         "soft-switching-zvs-and-zcs-zh"
       ],
       "prerequisites": [
-        "transformer-design-for-converters-zh"
+        "flyback-converter-fundamentals-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "28f465b3a5b5adaaf3684c9fd1704de0931774e7a36076cbbc0dcf09c97f3d30",
+      "sha256": "040ea4a4cfc88ffffc1264642f80d4f4b9b0cde6e878876782388b047ab971c3",
       "slug": "dual-active-bridge-fundamentals-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1604,6 +1604,110 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/first-circuit-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "flyback-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/flyback_converter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the two windings of a flyback converter take turns in carrying the current of one core",
+        "Compute the output voltage, the magnetising current and the voltages the switch and the diode must block",
+        "Say what the leakage inductance does at turn-off and what a clamp costs"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "dual-active-bridge-fundamentals"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "c36740ead0c2e1af8bf1c95481b513d89a692862ada7ac1224fee9220af03eae",
+      "slug": "flyback-converter-fundamentals",
+      "source": "curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Flyback converter fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "flyback-converter-fundamentals",
+        "zh-CN": "flyback-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/flyback-converter-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "flyback-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/flyback_converter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释反激变换器的两个绕组怎样轮流承载同一个磁芯的电流",
+        "计算输出电压、励磁电流，以及开关和二极管要阻断的电压",
+        "说出关断时漏感起什么作用，以及钳位电路的代价"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "dual-active-bridge-fundamentals-zh"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "eb6bad9eecb186b135c73e69d8d42946d5e6ac8c863f4f19b6d8c824399bdfff",
+      "slug": "flyback-converter-fundamentals-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "反激变换器基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "flyback-converter-fundamentals",
+        "zh-CN": "flyback-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/flyback-converter-fundamentals-zh/"
     },
     {
       "academic_references": [],
@@ -4355,7 +4459,7 @@
       "level": "undergraduate",
       "module": "pe.isolated",
       "next": [
-        "dual-active-bridge-fundamentals"
+        "flyback-converter-fundamentals"
       ],
       "prerequisites": [
         "core-loss-and-winding-loss"
@@ -4364,7 +4468,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "937d410061f51e43b9b1e686ddd6c9c6ab2a3bf4f063eb4b6efad375f82f1b8e",
+      "sha256": "8dfe3b1f901c43aa0e5b7b8685d0dd65d54450607c34b50c86304b4d3b38ebb1",
       "slug": "transformer-design-for-converters",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.md",
       "sources_verification": "not-verified-online",
@@ -4407,7 +4511,7 @@
       "level": "undergraduate",
       "module": "pe.isolated",
       "next": [
-        "dual-active-bridge-fundamentals-zh"
+        "flyback-converter-fundamentals-zh"
       ],
       "prerequisites": [
         "core-loss-and-winding-loss-zh"
@@ -4416,7 +4520,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "618f3ad1b6656e3ff20b935b42acba60483b3b9789b8b36e8f2ab9a100e8accf",
+      "sha256": "da0cbb67ee8d0afa953fe5249faf234b5b3887a7875f89e7348377731bd1dc72",
       "slug": "transformer-design-for-converters-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.zh-CN.md",
       "sources_verification": "not-verified-online",

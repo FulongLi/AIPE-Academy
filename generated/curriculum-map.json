@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 75,
+    "draft": 77,
     "external": 34,
     "outline": 8,
-    "planned": 39
+    "planned": 38
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -758,10 +758,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 67,
+        "draft": 69,
         "external": 29,
         "outline": 5,
-        "planned": 22
+        "planned": 21
       },
       "domain": "power-electronics",
       "modules": [
@@ -3166,19 +3166,52 @@
               "url": "/academy/power-electronics/transformer-design-for-converters-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/flyback_converter.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage."
+                "Explain how the two windings of a flyback converter take turns in carrying the current of one core",
+                "Compute the output voltage, the magnetising current and the voltages the switch and the diode must block",
+                "Say what the leakage inductance does at turn-off and what a clamp costs"
               ],
               "prerequisites": [
-                "transformer-design-for-converters",
-                "buck-boost-converter-fundamentals"
+                "transformer-design-for-converters"
               ],
               "slug": "flyback-converter-fundamentals",
-              "title": "Flyback converter fundamentals"
+              "title": "Flyback converter fundamentals",
+              "translations": {
+                "zh-CN": "flyback-converter-fundamentals-zh"
+              },
+              "url": "/academy/power-electronics/flyback-converter-fundamentals/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/flyback_converter.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "解释反激变换器的两个绕组怎样轮流承载同一个磁芯的电流",
+                "计算输出电压、励磁电流，以及开关和二极管要阻断的电压",
+                "说出关断时漏感起什么作用，以及钳位电路的代价"
+              ],
+              "prerequisites": [
+                "transformer-design-for-converters-zh"
+              ],
+              "slug": "flyback-converter-fundamentals-zh",
+              "title": "反激变换器基础",
+              "translations": {
+                "en": "flyback-converter-fundamentals"
+              },
+              "url": "/academy/power-electronics/flyback-converter-fundamentals-zh/"
             },
             {
               "availability": "external",
@@ -3270,7 +3303,7 @@
                 "Say when the current has the direction that zero-voltage switching needs, and why that alone is not enough"
               ],
               "prerequisites": [
-                "transformer-design-for-converters"
+                "flyback-converter-fundamentals"
               ],
               "slug": "dual-active-bridge-fundamentals",
               "title": "Dual active bridge fundamentals",
@@ -3294,7 +3327,7 @@
                 "说出电流方向何时符合零电压开关的要求，以及为什么只有方向对还不够"
               ],
               "prerequisites": [
-                "transformer-design-for-converters-zh"
+                "flyback-converter-fundamentals-zh"
               ],
               "slug": "dual-active-bridge-fundamentals-zh",
               "title": "双有源桥基础",

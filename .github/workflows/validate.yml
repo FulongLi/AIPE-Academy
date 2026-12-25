@@ -76,6 +76,7 @@ jobs:
       # Soft switching: standard library only.
       - run: python labs/power-electronics/soft_switching.py
       - run: python labs/power-electronics/dual_active_bridge.py
+      - run: python labs/power-electronics/flyback_converter.py
       # The shared companion command used by the Codex skill and the Claude Code plugin.
       - run: python skills/aipe-academy/scripts/academy.py status --json
       - run: python skills/aipe-academy/scripts/academy.py onboarding --goal "power electronics" --json

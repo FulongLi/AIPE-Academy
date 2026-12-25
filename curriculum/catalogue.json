@@ -3307,7 +3307,7 @@
       "core-loss-and-winding-loss"
     ],
     "next": [
-      "dual-active-bridge-fundamentals"
+      "flyback-converter-fundamentals"
     ],
     "learning_objectives": [
       "Model a transformer by a turns ratio, a magnetising inductance and a leakage inductance",
@@ -3352,7 +3352,7 @@
       "core-loss-and-winding-loss-zh"
     ],
     "next": [
-      "dual-active-bridge-fundamentals-zh"
+      "flyback-converter-fundamentals-zh"
     ],
     "learning_objectives": [
       "用匝比、励磁电感和漏感三个元件为变压器建模",
@@ -3380,6 +3380,96 @@
     "sources_verification": "not-verified-online"
   },
   {
+    "title": "Flyback converter fundamentals",
+    "slug": "flyback-converter-fundamentals",
+    "domain": "power-electronics",
+    "track": "isolated-and-resonant",
+    "module": "pe.isolated",
+    "concept": "flyback-converter-fundamentals",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.md",
+    "language": "en",
+    "prerequisites": [
+      "transformer-design-for-converters"
+    ],
+    "next": [
+      "dual-active-bridge-fundamentals"
+    ],
+    "learning_objectives": [
+      "Explain how the two windings of a flyback converter take turns in carrying the current of one core",
+      "Compute the output voltage, the magnetising current and the voltages the switch and the diode must block",
+      "Say what the leakage inductance does at turn-off and what a clamp costs"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/flyback_converter.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "反激变换器基础",
+    "slug": "flyback-converter-fundamentals-zh",
+    "domain": "power-electronics",
+    "track": "isolated-and-resonant",
+    "module": "pe.isolated",
+    "concept": "flyback-converter-fundamentals",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "transformer-design-for-converters-zh"
+    ],
+    "next": [
+      "dual-active-bridge-fundamentals-zh"
+    ],
+    "learning_objectives": [
+      "解释反激变换器的两个绕组怎样轮流承载同一个磁芯的电流",
+      "计算输出电压、励磁电流，以及开关和二极管要阻断的电压",
+      "说出关断时漏感起什么作用，以及钳位电路的代价"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/flyback_converter.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
     "title": "Dual active bridge fundamentals",
     "slug": "dual-active-bridge-fundamentals",
     "domain": "power-electronics",
@@ -3394,7 +3484,7 @@
     "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md",
     "language": "en",
     "prerequisites": [
-      "transformer-design-for-converters"
+      "flyback-converter-fundamentals"
     ],
     "next": [
       "soft-switching-zvs-and-zcs"
@@ -3439,7 +3529,7 @@
     "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "transformer-design-for-converters-zh"
+      "flyback-converter-fundamentals-zh"
     ],
     "next": [
       "soft-switching-zvs-and-zcs-zh"

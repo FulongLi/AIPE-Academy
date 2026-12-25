@@ -1,6 +1,6 @@
 # 双有源桥基础
 
-> 模块：`pe.isolated` · 隔离型变换器，第 2 课 · 难度：本科 · 建议用时：50 分钟 · 实验：`labs/power-electronics/dual_active_bridge.py`
+> 模块：`pe.isolated` · 隔离型变换器，第 3 课 · 难度：本科 · 建议用时：50 分钟 · 实验：`labs/power-electronics/dual_active_bridge.py`
 
 变压器两侧各一个全桥，中间一只电感：这种变换器可以双向传输功率，而控制它的只是一个全桥相对另一个全桥的延迟。
 
@@ -129,4 +129,4 @@ python labs/power-electronics/dual_active_bridge.py --v2 360
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[变换器中的变压器：模型与设计](transformer-design-for-converters.zh-CN.md)。下一课：[软开关：零电压开关与零电流开关](soft-switching-zvs-and-zcs.zh-CN.md)。
+上一课：[反激变换器基础](flyback-converter-fundamentals.zh-CN.md)。下一课：[软开关：零电压开关与零电流开关](soft-switching-zvs-and-zcs.zh-CN.md)。

@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "y1-waveforms",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load-current",
+    "kind": "range",
+    "label": {
+      "en": "Load current",
+      "zh-CN": "负载电流"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "y1-waveforms.f01",
+      "number": 0.1,
+      "value": {
+        "en": "0.1 A",
+        "zh-CN": "0.1 A"
+      },
+      "alt": {
+        "en": "Load current of 0.1 A: discontinuous conduction with a duty cycle of 0.25; the primary current peaks at 0.40 A and the secondary current at 0.80 A.",
+        "zh-CN": "负载电流 0.1 A：断续导通，占空比 0.25；原边电流峰值 0.40 A，副边电流峰值 0.80 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Duty cycle",
+            "zh-CN": "占空比"
+          },
+          "value": {
+            "en": "0.25",
+            "zh-CN": "0.25"
+          }
+        },
+        {
+          "label": {
+            "en": "Primary peak",
+            "zh-CN": "原边峰值"
+          },
+          "value": {
+            "en": "0.40 A",
+            "zh-CN": "0.40 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary peak",
+            "zh-CN": "副边峰值"
+          },
+          "value": {
+            "en": "0.80 A",
+            "zh-CN": "0.80 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "y1-waveforms.f02",
+      "number": 0.2,
+      "value": {
+        "en": "0.2 A",
+        "zh-CN": "0.2 A"
+      },
+      "alt": {
+        "en": "Load current of 0.2 A: discontinuous conduction with a duty cycle of 0.35; the primary current peaks at 0.57 A and the secondary current at 1.13 A.",
+        "zh-CN": "负载电流 0.2 A：断续导通，占空比 0.35；原边电流峰值 0.57 A，副边电流峰值 1.13 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Duty cycle",
+            "zh-CN": "占空比"
+          },
+          "value": {
+            "en": "0.35",
+            "zh-CN": "0.35"
+          }
+        },
+        {
+          "label": {
+            "en": "Primary peak",
+            "zh-CN": "原边峰值"
+          },
+          "value": {
+            "en": "0.57 A",
+            "zh-CN": "0.57 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary peak",
+            "zh-CN": "副边峰值"
+          },
+          "value": {
+            "en": "1.13 A",
+            "zh-CN": "1.13 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "y1-waveforms.f03",
+      "number": 0.4,
+      "value": {
+        "en": "0.4 A",
+        "zh-CN": "0.4 A"
+      },
+      "alt": {
+        "en": "Load current of 0.4 A: continuous conduction with a duty cycle of 0.50; the primary current peaks at 0.80 A and the secondary current at 1.60 A.",
+        "zh-CN": "负载电流 0.4 A：连续导通，占空比 0.50；原边电流峰值 0.80 A，副边电流峰值 1.60 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Duty cycle",
+            "zh-CN": "占空比"
+          },
+          "value": {
+            "en": "0.50",
+            "zh-CN": "0.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Primary peak",
+            "zh-CN": "原边峰值"
+          },
+          "value": {
+            "en": "0.80 A",
+            "zh-CN": "0.80 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary peak",
+            "zh-CN": "副边峰值"
+          },
+          "value": {
+            "en": "1.60 A",
+            "zh-CN": "1.60 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "y1-waveforms.f04",
+      "number": 0.8,
+      "value": {
+        "en": "0.8 A",
+        "zh-CN": "0.8 A"
+      },
+      "alt": {
+        "en": "Load current of 0.8 A: continuous conduction with a duty cycle of 0.50; the primary current peaks at 1.20 A and the secondary current at 2.40 A.",
+        "zh-CN": "负载电流 0.8 A：连续导通，占空比 0.50；原边电流峰值 1.20 A，副边电流峰值 2.40 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Duty cycle",
+            "zh-CN": "占空比"
+          },
+          "value": {
+            "en": "0.50",
+            "zh-CN": "0.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Primary peak",
+            "zh-CN": "原边峰值"
+          },
+          "value": {
+            "en": "1.20 A",
+            "zh-CN": "1.20 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary peak",
+            "zh-CN": "副边峰值"
+          },
+          "value": {
+            "en": "2.40 A",
+            "zh-CN": "2.40 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "y1-waveforms.f05",
+      "number": 1.5,
+      "value": {
+        "en": "1.5 A",
+        "zh-CN": "1.5 A"
+      },
+      "alt": {
+        "en": "Load current of 1.5 A: continuous conduction with a duty cycle of 0.50; the primary current peaks at 1.90 A and the secondary current at 3.80 A.",
+        "zh-CN": "负载电流 1.5 A：连续导通，占空比 0.50；原边电流峰值 1.90 A，副边电流峰值 3.80 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Duty cycle",
+            "zh-CN": "占空比"
+          },
+          "value": {
+            "en": "0.50",
+            "zh-CN": "0.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Primary peak",
+            "zh-CN": "原边峰值"
+          },
+          "value": {
+            "en": "1.90 A",
+            "zh-CN": "1.90 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary peak",
+            "zh-CN": "副边峰值"
+          },
+          "value": {
+            "en": "3.80 A",
+            "zh-CN": "3.80 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "y1-waveforms",
+      "number": 2.5,
+      "value": {
+        "en": "2.5 A",
+        "zh-CN": "2.5 A"
+      },
+      "alt": {
+        "en": "Load current of 2.5 A: continuous conduction with a duty cycle of 0.50; the primary current peaks at 2.90 A and the secondary current at 5.80 A.",
+        "zh-CN": "负载电流 2.5 A：连续导通，占空比 0.50；原边电流峰值 2.90 A，副边电流峰值 5.80 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Duty cycle",
+            "zh-CN": "占空比"
+          },
+          "value": {
+            "en": "0.50",
+            "zh-CN": "0.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Primary peak",
+            "zh-CN": "原边峰值"
+          },
+          "value": {
+            "en": "2.90 A",
+            "zh-CN": "2.90 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Secondary peak",
+            "zh-CN": "副边峰值"
+          },
+          "value": {
+            "en": "5.80 A",
+            "zh-CN": "5.80 A"
+          }
+        }
+      ]
+    }
+  ]
+}
