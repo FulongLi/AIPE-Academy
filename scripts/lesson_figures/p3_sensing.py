@@ -10,7 +10,7 @@ import math
 
 import practice_sensing as lab
 from figure_style import wrap
-from figure_tools import DEGREE, MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, log_ticks, size, sym, unit, units, v
+from figure_tools import DEGREE, MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, log_ticks, narrow, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p3-"
@@ -226,7 +226,7 @@ def fig_hall() -> Figure:
     low.label(math.log10(bandwidth), lost, T(f"{bandwidth / 1e3:.0f} kHz: {lost:.2f}{DEGREE}", f"{bandwidth / 1e3:.0f} kHz：{lost:.2f}{DEGREE}"),
               "middle", dy=-s * 0.9)
     fig.line(low.x, low.y + low.h, low.x + low.w, low.y + low.h, "zero thin")
-    fig.text(6.0, s * 1.0, T(f"offset {percent(v(h['offset_as_share_of_full_scale']))} of {v(h['full_scale_current']):.0f} A: the lines lie {offset:.2f} A apart",
+    fig.text(6.0, s * 1.0, T(f"offset {percent(v(h['offset_as_share_of_full_scale']))} of {v(h['full_scale_current']):.0f} A: {'lines' if narrow() else 'the lines lie'} {offset:.2f} A apart",
                              f"失调为 {v(h['full_scale_current']):.0f} A 的 {percent(v(h['offset_as_share_of_full_scale']))}：两条线相差 {offset:.2f} A"), "s")
     fig.text(6.0, second, T(f"phase lost at {crossover:.0f} Hz against sensor bandwidth", f"{crossover:.0f} Hz 处损失的相位，横轴为传感器带宽"), "s")
     return fig
