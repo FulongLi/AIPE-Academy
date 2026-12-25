@@ -150,6 +150,14 @@ Six lesson pages are new (three English, three `-zh`), all `draft`, the Chinese 
 - `b1-circuit` and `e1-circuit` are circuit diagrams drawn with the schematic kit, like every schematic of the course.
 - The three lessons were `planned` entries of the map and are now lessons, so the map holds 45 planned entries. `next` changed on `switching-cells-and-steady-state-balance`, `conduction-and-switching-behaviour` (and their `-zh` twins) and `buck-converter-fundamentals`. The text of the switching-cell lesson changed in its last section (what AIPE Electrical Design computes) and in its navigation line, so its `sha256` changed. Stage 02 and stage 03 of the seven-stage path list the new lessons.
 
+## What changes for the website with diodes, device structure and safe operating area
+
+Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`, all in module `pe.devices`: `power-diodes-and-reverse-recovery`, `mosfet-and-igbt-structure` and `safe-operating-area`. Their figures arrive as `assets/academy/power-electronics/devices-inside/*.svg`, with narrow twins.
+
+- **Three more interactive figures**, all of kind `range`: `d4-switch` (rate of rise of the current, five steps, unevenly spaced), `s4-resistance` (rated voltage, five steps, unevenly spaced) and `a4-derating` (case temperature, six steps).
+- **Two cross-sections of a device cell** (`s4-cell`, `s4-igbt`) are schematic drawings of layers made by the figure script; they are not circuit diagrams and do not wait for the drawing kit.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 42 planned entries. `next` changed on `conduction-and-switching-behaviour` and its `-zh` twin, whose navigation line changed with it, as did that of `capacitors-in-power-converters`. Stage 02 of the seven-stage path lists the new lessons.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

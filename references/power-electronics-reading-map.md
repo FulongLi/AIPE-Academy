@@ -50,7 +50,7 @@ The table holds the areas above against the [curriculum map](../generated/curric
 | Introduction to power conversion | `pe.topologies` | `switching-cells-and-steady-state-balance` (written) |
 | Steady-state converter analysis | `pe.topologies`, `pe.buck`, `pe.boost` | `switching-cells-and-steady-state-balance` (written), `buck-converter-fundamentals` (written), `boost-converter-fundamentals` (written) |
 | Losses, efficiency and equivalent circuits | `pe.topologies`, `pe.losses` | `steady-state-equivalent-circuit-and-efficiency` (written), `conduction-and-switching-loss-estimation` (written), `loss-breakdown-and-efficiency-curves` (written) |
-| Practical switch realisation | `pe.devices` | `the-ideal-switch-and-real-devices` (written), `power-diodes-and-reverse-recovery` (planned) |
+| Practical switch realisation | `pe.devices` | `the-ideal-switch-and-real-devices` (written), `power-diodes-and-reverse-recovery` (written) |
 | Discontinuous conduction mode | `pe.buck` | `buck-converter-fundamentals` (written), which treats the boundary and the discontinuous mode of the buck converter |
 | Converter topologies | `pe.boost`, `pe.isolated` | `buck-boost-converter-from-zero-to-everything` (article), `cuk-sepic-zeta-converters` (article), `flyback-converter-from-zero-to-everything` (article), `forward-converter-from-zero-to-everything` (article), `push-pull-half-bridge-full-bridge` (article) |
 | Averaged modelling and AC equivalent circuits | `pe.modelling` | `averaging-and-the-buck-small-signal-model` (written), `small-signal-modelling-boost-converter` (article) |

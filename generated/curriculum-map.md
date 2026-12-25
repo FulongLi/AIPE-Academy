@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
-| Power Electronics | 22 | 2 | 69 | 5 | 29 | 21 |
+| Power Electronics | 22 | 2 | 75 | 5 | 29 | 18 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 105 | 8 | 34 | 25 |
+| **All** | 71 | 5 | 111 | 8 | 34 | 22 |
 
 ## 1. Foundations
 
@@ -189,7 +189,7 @@ Requires: `f.dynamics`, `f.ac`.
 
 Requires: `f.electronics`, `pe.topologies`.
 
-**3 of 6 lessons written** · 0 website articles · 3 planned
+**6 of 6 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -200,14 +200,12 @@ Requires: `f.electronics`, `pe.topologies`.
 | 读懂功率器件的数据手册 (`/academy/power-electronics/reading-a-power-device-datasheet-zh/`, zh-CN) | lesson | draft | 找到 MOSFET 的通态、电容、电荷和热参数，以及它们各自的测试条件 | `the-ideal-switch-and-real-devices-zh` |
 | Conduction and switching behaviour of MOSFETs and IGBTs (`/academy/power-electronics/conduction-and-switching-behaviour/`, en) | lesson | draft | Explain the order of events in a hard-switched turn-on and turn-off from the gate charge and the load current | `reading-a-power-device-datasheet` |
 | MOSFET 与 IGBT 的导通和开关行为 (`/academy/power-electronics/conduction-and-switching-behaviour-zh/`, zh-CN) | lesson | draft | 根据栅极电荷和负载电流，解释硬开关开通和关断过程中各事件的先后顺序 | `reading-a-power-device-datasheet-zh` |
-
-<details><summary>Planned, not written: 3</summary>
-
-- Power diodes and reverse recovery: Estimate from the recovery charge the extra turn-on loss and current peak in the opposite switch, and compare a PiN diode, a Schottky diode and a body diode.
-- Inside a power MOSFET and an IGBT: Relate on-resistance, blocking voltage, capacitances and the body diode of a power MOSFET, and the tail current of an IGBT, to the structure of the device.
-- Safe operating area: Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it.
-
-</details>
+| Power diodes and reverse recovery (`/academy/power-electronics/power-diodes-and-reverse-recovery/`, en) | lesson | draft | Find the peak of the recovery current and the recovery time from the recovery charge and the rate at which the current is taken over | `conduction-and-switching-behaviour` |
+| 功率二极管与反向恢复 (`/academy/power-electronics/power-diodes-and-reverse-recovery-zh/`, zh-CN) | lesson | draft | 由反向恢复电荷和电流的换流速率求出反向恢复电流的峰值和恢复时间 | `conduction-and-switching-behaviour-zh` |
+| Inside a power MOSFET and an IGBT (`/academy/power-electronics/mosfet-and-igbt-structure/`, en) | lesson | draft | Find the thickness of the drift region and its resistance for a rated voltage, in silicon and in silicon carbide | `reading-a-power-device-datasheet`, `power-diodes-and-reverse-recovery` |
+| 功率 MOSFET 与 IGBT 的内部结构 (`/academy/power-electronics/mosfet-and-igbt-structure-zh/`, zh-CN) | lesson | draft | 针对给定的额定电压，求出硅和碳化硅漂移区的厚度及其电阻 | `reading-a-power-device-datasheet-zh`, `power-diodes-and-reverse-recovery-zh` |
+| Safe operating area (`/academy/power-electronics/safe-operating-area/`, en) | lesson | draft | Name the four limits of a safe-operating-area diagram and say where each comes from | `conduction-and-switching-behaviour`, `mosfet-and-igbt-structure` |
+| 安全工作区 (`/academy/power-electronics/safe-operating-area-zh/`, zh-CN) | lesson | draft | 说出安全工作区图的四条界限，以及每一条的来历 | `conduction-and-switching-behaviour-zh`, `mosfet-and-igbt-structure-zh` |
 
 ### 2.3 Passive and magnetic components (`pe.passives`)
 

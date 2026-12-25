@@ -144,8 +144,11 @@
             "conduction-and-switching-behaviour",
             "conduction-and-switching-behaviour-zh",
             "power-diodes-and-reverse-recovery",
+            "power-diodes-and-reverse-recovery-zh",
             "mosfet-and-igbt-structure",
-            "safe-operating-area"
+            "mosfet-and-igbt-structure-zh",
+            "safe-operating-area",
+            "safe-operating-area-zh"
           ]
         },
         {
@@ -572,28 +575,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "mosfet-and-igbt-structure",
-      "kind": "planned",
-      "title": "Inside a power MOSFET and an IGBT",
-      "module": "pe.devices",
-      "language": "en",
-      "learning_objective": "Relate on-resistance, blocking voltage, capacitances and the body diode of a power MOSFET, and the tail current of an IGBT, to the structure of the device.",
-      "prerequisites": [
-        "the-ideal-switch-and-real-devices"
-      ]
-    },
-    {
-      "slug": "safe-operating-area",
-      "kind": "planned",
-      "title": "Safe operating area",
-      "module": "pe.devices",
-      "language": "en",
-      "learning_objective": "Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it.",
-      "prerequisites": [
-        "conduction-and-switching-behaviour"
-      ]
     },
     {
       "slug": "buck-converter-from-zero-to-everything",
@@ -1566,17 +1547,6 @@
       "learning_objective": "Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost.",
       "prerequisites": [
         "boost-converter-fundamentals"
-      ]
-    },
-    {
-      "slug": "power-diodes-and-reverse-recovery",
-      "kind": "planned",
-      "title": "Power diodes and reverse recovery",
-      "module": "pe.devices",
-      "language": "en",
-      "learning_objective": "Estimate from the recovery charge the extra turn-on loss and current peak in the opposite switch, and compare a PiN diode, a Schottky diode and a body diode.",
-      "prerequisites": [
-        "conduction-and-switching-behaviour"
       ]
     },
     {

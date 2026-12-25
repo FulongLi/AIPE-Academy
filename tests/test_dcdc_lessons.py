@@ -154,7 +154,7 @@ class Registration(unittest.TestCase):
     def test_the_lessons_follow_each_other(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
         self.assertIn(EQ, lessons["switching-cells-and-steady-state-balance"]["next"])
-        self.assertIn(CAP, lessons["conduction-and-switching-behaviour"]["next"])
+        self.assertIn(CAP, lessons["safe-operating-area"]["next"])   # the last lesson on devices leads to the capacitors
         self.assertIn(BOOST, lessons["buck-converter-fundamentals"]["next"])
 
     def test_every_lesson_says_what_kind_of_result_it_gives(self):

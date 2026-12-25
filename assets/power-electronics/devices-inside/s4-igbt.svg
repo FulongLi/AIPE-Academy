@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 252.47" width="720" height="413.14" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In an IGBT the bottom layer is p-plus, and it floods the drift region with holes while the device is on</title>
+<desc id="figure-desc">The cross-section of the MOSFET with one change: the bottom layer is p-plus instead of n-plus, and the terminals are called emitter and collector. Besides the arrows of the electrons, which go down from the gate region, a second set of arrows points upwards from the bottom layer through the drift region to the p body: holes that the p-plus layer injects.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">In an IGBT the bottom layer is p-plus, and it floods the drift region with holes</text>
+<text x="6" y="23.83" class="t">while the device is on</text>
+<text x="6" y="34.47" class="s secf">One cell of an IGBT in cross-section; a schematic drawing, not to scale</text>
+<g transform="translate(0 15.66)">
+<rect x="70" y="48" width="300" height="114" rx="0" class="neutral f"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="white" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="162" width="300" height="22" rx="0" class="ink o thin"/>
+<rect x="70" y="184" width="300" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="white" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="46" rx="0" class="ink o thin"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="108" y="48" width="48" height="20" rx="0" class="ink o thin"/>
+<text x="132" y="65" class="s secf" text-anchor="middle">n+</text>
+<text x="118" y="88" class="s secf" text-anchor="middle">p body</text>
+<rect x="274" y="48" width="96" height="46" rx="0" class="white" style="stroke:none"/>
+<rect x="274" y="48" width="96" height="46" rx="0" class="t2" style="stroke:none"/>
+<rect x="274" y="48" width="96" height="46" rx="0" class="ink o thin"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="t1" style="stroke:none"/>
+<rect x="284" y="48" width="48" height="20" rx="0" class="ink o thin"/>
+<text x="308" y="65" class="s secf" text-anchor="middle">n+</text>
+<text x="322" y="88" class="s secf" text-anchor="middle">p body</text>
+<rect x="70" y="40" width="62" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="308" y="40" width="62" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="150" y="30" width="140" height="14" rx="0" class="accent f"/>
+<line x1="150" y1="46" x2="290" y2="46" class="sec thin"/>
+<polyline points="142,50.5 170,50.5 178,70" class="s1 thick"/>
+<line x1="178" y1="70" x2="178" y2="129.72" class="s1 thick"/>
+<polygon points="178,134 179.8,129.72 176.2,129.72" class="s1f" style="stroke:none"/>
+<polyline points="298,50.5 270,50.5 262,70" class="s1 thick"/>
+<line x1="262" y1="70" x2="262" y2="129.72" class="s1 thick"/>
+<polygon points="262,134 263.8,129.72 260.2,129.72" class="s1f" style="stroke:none"/>
+<line x1="108" y1="158" x2="108" y2="104.28" class="s2 thick"/>
+<polygon points="108,100 106.2,104.28 109.8,104.28" class="s2f" style="stroke:none"/>
+<line x1="332" y1="158" x2="332" y2="104.28" class="s2 thick"/>
+<polygon points="332,100 330.2,104.28 333.8,104.28" class="s2f" style="stroke:none"/>
+<text x="220" y="41" class="s" text-anchor="middle">gate</text>
+<text x="220" y="70" class="s secf" text-anchor="middle">channel</text>
+<text x="101" y="35" class="s secf" text-anchor="middle">emitter</text>
+<text x="339" y="35" class="s secf" text-anchor="middle">emitter</text>
+<text x="220" y="154" class="s secf" text-anchor="middle">n− drift region</text>
+<text x="220" y="178" class="s secf" text-anchor="middle">p+ layer</text>
+<text x="220" y="208" class="s secf" text-anchor="middle">collector</text>
+</g>
+<g transform="translate(0 230.11)">
+<line x1="6" y1="13.42" x2="19.44" y2="13.42" class="s1 thick"/>
+<text x="23.11" y="15.77" class="s">electrons</text>
+<line x1="74.07" y1="13.42" x2="87.52" y2="13.42" class="s2 thick"/>
+<text x="91.18" y="15.77" class="s">holes from the p+ layer</text>
+<rect x="199.64" y="10.12" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="209.9" y="15.77" class="s">gate</text>
+<rect x="240.33" y="10.12" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="250.6" y="15.77" class="s">p-type</text>
+<rect x="289.24" y="10.12" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
+<text x="299.5" y="15.77" class="s">n-plus</text>
+</g>
+</svg>
