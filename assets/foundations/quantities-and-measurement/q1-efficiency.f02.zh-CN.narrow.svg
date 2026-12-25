@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 387.73" width="290" height="255.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">效率差几个百分点，就决定了要带走多少热量</title>
+<desc id="figure-desc">效率为 98 % 时的两条横条。上面一条是输入功率：很长的一段是到达输出的 10 kW，末端很短的一段是损耗。下面一条用更细的刻度单独画出损耗，刻度到 2.5 kW 为止。上方两行文字给出输入功率、损耗和一小时的热量。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">效率差几个百分点，就决定了要带走多少热量</text>
+<text x="6" y="49.84" class="s secf">逆变器输出 10 kW 时的输入功率、输出功率和损耗，对</text>
+<text x="6" y="74.04" class="s secf">应一个效率</text>
+<g transform="translate(0 89.06)">
+<text x="6" y="18.36" class="s" text-anchor="start">效率 85 %：输入功率 11.76 kW，损耗 1765 W</text>
+<text x="6" y="41.72" class="s" text-anchor="start">一小时的热量：1.76 kWh</text>
+<text x="6" y="83.45" class="s secf" text-anchor="start">输入功率 = 输出功率 + 损耗</text>
+<rect x="14" y="93.46" width="329.6" height="25.03" rx="0" class="s1f" style="stroke:none"/>
+<rect x="343.6" y="93.46" width="58.16" height="25.03" rx="0" class="s2f" style="stroke:none"/>
+<text x="14" y="139.36" class="s secf num" text-anchor="middle">0</text>
+<text x="96.4" y="139.36" class="s secf num" text-anchor="middle">2.5</text>
+<text x="178.8" y="139.36" class="s secf num" text-anchor="middle">5</text>
+<text x="261.2" y="139.36" class="s secf num" text-anchor="middle">7.5</text>
+<text x="343.6" y="139.36" class="s secf num" text-anchor="middle">10</text>
+<text x="436.01" y="139.36" class="s secf num" text-anchor="end">12.5 kW</text>
+<text x="6" y="180.25" class="s secf" text-anchor="start">单独画出损耗，刻度更细</text>
+<rect x="14" y="190.26" width="412" height="25.03" rx="0" class="neutral f"/>
+<rect x="14" y="190.26" width="290.82" height="25.03" rx="0" class="s2f" style="stroke:none"/>
+<text x="14" y="236.16" class="s secf num" text-anchor="middle">0</text>
+<text x="96.4" y="236.16" class="s secf num" text-anchor="middle">0.5</text>
+<text x="178.8" y="236.16" class="s secf num" text-anchor="middle">1</text>
+<text x="261.2" y="236.16" class="s secf num" text-anchor="middle">1.5</text>
+<text x="343.6" y="236.16" class="s secf num" text-anchor="middle">2</text>
+<text x="436.01" y="236.16" class="s secf num" text-anchor="end">2.5 kW</text>
+</g>
+<g transform="translate(0 337.74)">
+<rect x="6" y="21.36" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="34.21" class="s">输出功率 10 kW</text>
+<rect x="166.96" y="21.36" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="191.08" y="34.21" class="s">损耗，以热的形式散出</text>
+</g>
+</svg>

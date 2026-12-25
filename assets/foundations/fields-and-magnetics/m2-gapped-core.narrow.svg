@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 470.05" width="290" height="309.8" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">30 turns and a gap of 0.34 mm make 150 μH</title>
+<desc id="figure-desc">A sketch of a rectangular core with a window, seen from the front. A winding of 30 turns sits on the left limb, drawn with a few turns. The right limb is cut by an air gap of 0.34 millimetres, marked in yellow and drawn much wider than to scale. A dashed line with an arrow runs clockwise once round the core through both limbs and across the gap: the path of the flux. An arrow on the upper lead shows the current entering there. The inductance is 150 microhenries.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">30 turns and a gap of 0.34 mm make</text>
+<text x="6" y="51.28" class="t">150 μH</text>
+<text x="6" y="75.48" class="s secf">A core with a path of 80 mm and a</text>
+<text x="6" y="99.68" class="s secf">cross-section of 50 mm²; the gap is drawn far</text>
+<text x="6" y="123.88" class="s secf">wider than it is</text>
+<g transform="translate(0 130.97)">
+<rect x="150" y="14" width="180" height="160" rx="0" class="neutral f"/>
+<rect x="190" y="54" width="100" height="80" rx="0" class="white f"/>
+<line x1="150" y1="14" x2="330" y2="14" class="ink thin"/>
+<line x1="150" y1="174" x2="330" y2="174" class="ink thin"/>
+<line x1="150" y1="14" x2="150" y2="174" class="ink thin"/>
+<line x1="330" y1="14" x2="330" y2="174" class="ink thin"/>
+<rect x="190" y="54" width="100" height="80" rx="0" class="ink thin o"/>
+<rect x="289" y="89" width="42" height="10" rx="0" class="accent f"/>
+<rect x="170" y="34" width="140" height="120" rx="8" class="sec dash o"/>
+<line x1="232" y1="34" x2="237.38" y2="34" class="sec"/>
+<polygon points="248,34 237.38,29.54 237.38,38.46" class="secf" style="stroke:none"/>
+<line x1="144" y1="62" x2="196" y2="62" class="s1 thick"/>
+<line x1="144" y1="72.67" x2="196" y2="72.67" class="s1 thick"/>
+<line x1="144" y1="83.33" x2="196" y2="83.33" class="s1 thick"/>
+<line x1="144" y1="94" x2="196" y2="94" class="s1 thick"/>
+<line x1="144" y1="104.67" x2="196" y2="104.67" class="s1 thick"/>
+<line x1="144" y1="115.33" x2="196" y2="115.33" class="s1 thick"/>
+<line x1="144" y1="126" x2="196" y2="126" class="s1 thick"/>
+<line x1="144" y1="62" x2="116" y2="62" class="s1 thick"/>
+<line x1="144" y1="126" x2="116" y2="126" class="s1 thick"/>
+<line x1="116" y1="62" x2="125.38" y2="62" class="s1 thick"/>
+<polygon points="136,62 125.38,57.54 125.38,66.46" class="s1f" style="stroke:none"/>
+<text x="118" y="51.38" class="" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="138" y="90.06" class="t" text-anchor="end">30 turns</text>
+<text x="240" y="100.9" class="t" text-anchor="middle">150 μH</text>
+<line x1="332" y1="94" x2="340" y2="94" class="sec thin"/>
+<text x="344" y="100.9" class="t" text-anchor="start">0.34 mm</text>
+</g>
+<g transform="translate(0 314.08)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">winding; the current i enters by the</text>
+<text x="48.48" y="61.75" class="s">upper lead</text>
+<rect x="6" y="74.77" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="87.62" class="s">air gap</text>
+<line x1="109.55" y1="82.28" x2="142.93" y2="82.28" class="sec dash thick"/>
+<text x="152.03" y="87.62" class="s">path and direction of the flux</text>
+<text x="6" y="118.5" class="s secf">The core and its figures are assumed and</text>
+<text x="6" y="142.7" class="s secf">describe no product.</text>
+</g>
+</svg>

@@ -55,6 +55,22 @@ jobs:
       - run: python labs/foundations/periodic_waveforms.py
       - run: python labs/foundations/phasors_ac_power.py
       - run: python labs/power-electronics/switching_cell.py
+      # The practice labs and the design review: standard library only, on the labs of the 10 kW inverter.
+      - run: python labs/power-electronics/practice_bring_up.py
+      - run: python labs/power-electronics/practice_efficiency.py
+      - run: python labs/power-electronics/practice_protection.py
+      - run: python labs/power-electronics/practice_insulation.py
+      - run: python labs/power-electronics/design_review.py
+      # The modelling and control labs: standard library only, on the shared model of the 24 V to 12 V converter.
+      - run: python labs/power-electronics/control_averaging.py
+      - run: python labs/power-electronics/control_corners.py
+      - run: python labs/power-electronics/control_voltage_mode.py
+      - run: python labs/power-electronics/control_current_mode.py
+      - run: python labs/power-electronics/control_input_filter.py
+      - run: python labs/power-electronics/control_cascaded.py
+      - run: python labs/power-electronics/control_digital.py
+      - run: python labs/power-electronics/simulation_netlist.py
+      - run: python labs/power-electronics/thermal_board.py
       # Boost converter, equivalent circuit and capacitors: standard library only.
       - run: python labs/power-electronics/converter_equivalent_circuit.py
       - run: python labs/power-electronics/capacitor_selection.py

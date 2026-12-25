@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 416.91" width="290" height="274.78" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">补偿斜坡决定电流误差能否消失</title>
+<desc id="figure-desc">图中补偿斜坡为电感电流下降斜率的 50 %：阈值在每个周期内下降，带误差的电流更早、在更高处碰到它，误差逐周期变小。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">补偿斜坡决定电流误差能否消失</text>
+<text x="6" y="49.84" class="s secf">输入为 19 V（占空比 0.63）时的电感电流（单位</text>
+<text x="6" y="74.04" class="s secf">A）：稳态波形和加入 0.06 A 误差后的波形，以及比较</text>
+<text x="6" y="98.24" class="s secf">器逐渐下降的阈值（仿真）</text>
+<g transform="translate(0 113.26)">
+<text x="6" y="23.37" class="" text-anchor="start">斜坡：75 %（占下降斜率的比例）</text>
+<text x="6" y="46.73" class="" text-anchor="start">每周期乘以：−0.19</text>
+<text x="6" y="70.1" class="" text-anchor="start">降到 1 % 以下需要：3 个周期</text>
+<line x1="58" y1="238.6" x2="418" y2="238.6" class="grid thin"/>
+<text x="48.9" y="244.44" class="s secf num" text-anchor="end">2.0</text>
+<line x1="58" y1="192.45" x2="418" y2="192.45" class="grid thin"/>
+<text x="48.9" y="198.29" class="s secf num" text-anchor="end">2.4</text>
+<line x1="58" y1="146.3" x2="418" y2="146.3" class="grid thin"/>
+<text x="48.9" y="152.14" class="s secf num" text-anchor="end">2.8</text>
+<line x1="58" y1="100.14" x2="418" y2="100.14" class="grid thin"/>
+<text x="48.9" y="105.98" class="s secf num" text-anchor="end">3.2</text>
+<line x1="58" y1="94.37" x2="58" y2="244.37" class="grid thin"/>
+<line x1="178" y1="94.37" x2="178" y2="244.37" class="grid thin"/>
+<line x1="298" y1="94.37" x2="298" y2="244.37" class="grid thin"/>
+<line x1="418" y1="94.37" x2="418" y2="244.37" class="grid thin"/>
+<text x="58" y="265.23" class="s secf num" text-anchor="middle">0</text>
+<text x="178" y="265.23" class="s secf num" text-anchor="middle"><tspan font-style="italic">T</tspan></text>
+<text x="298" y="265.23" class="s secf num" text-anchor="middle">2<tspan font-style="italic">T</tspan></text>
+<text x="418" y="265.23" class="s secf num" text-anchor="middle">3<tspan font-style="italic">T</tspan></text>
+<polyline points="58,120.18 178,189.41 178,120.18 298,189.41 298,120.18 418,189.41" class="sec dash"/>
+<polyline points="58,197.92 133.79,163.91 178,197.92 253.79,163.91 298,197.92 373.79,163.91 418,197.92" class="sec thin"/>
+<polyline points="58,191 127.06,160.02 178,199.23 255.08,164.65 298,197.68 373.57,163.78 418,197.97" class="s1 thick"/>
+<line x1="58" y1="197.92" x2="58" y2="191" class="s2 thick"/>
+<line x1="178" y1="197.92" x2="178" y2="199.23" class="s2 thick"/>
+<line x1="298" y1="197.92" x2="298" y2="197.68" class="s2 thick"/>
+<line x1="418" y1="197.92" x2="418" y2="197.97" class="s2 thick"/>
+</g>
+<g transform="translate(0 375.26)">
+<line x1="6" y1="20.53" x2="39.38" y2="20.53" class="sec dash thick"/>
+<text x="48.48" y="25.87" class="s">阈值</text>
+<line x1="95.86" y1="20.53" x2="129.24" y2="20.53" class="sec thick"/>
+<text x="138.34" y="25.87" class="s">稳态</text>
+<line x1="185.72" y1="20.53" x2="219.1" y2="20.53" class="s1 thick"/>
+<text x="228.21" y="25.87" class="s">加入误差后</text>
+<line x1="325.66" y1="20.53" x2="359.03" y2="20.53" class="s2 thick"/>
+<text x="368.14" y="25.87" class="s">误差</text>
+</g>
+</svg>

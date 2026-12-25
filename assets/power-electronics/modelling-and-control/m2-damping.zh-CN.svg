@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 277.63" width="720" height="454.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">谐振有两个阻尼来源，较强的一个决定 Q：重载时是负载，轻载时是串联电阻</title>
+<desc id="figure-desc">品质因数随负载电阻（1 到 100 欧）的变化。上升的直线是只有负载时的 Q，水平线是只有电容串联电阻时的 Q。实际的 Q 在两者之下：电阻小时贴着上升直线，电阻大时弯向水平线。圆点标出本设计。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">谐振有两个阻尼来源，较强的一个决定 Q：重载时是负载，轻载时是串联电阻</text>
+<text x="6" y="22.55" class="s secf">极点对的 Q 随负载电阻的变化，两轴均为对数刻度；150 μH、100 μF，串联电阻 0.05 Ω</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="157.28" x2="428" y2="157.28" class="grid thin"/>
+<text x="36.33" y="159.85" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="112.82" x2="428" y2="112.82" class="grid thin"/>
+<text x="36.33" y="115.39" class="s secf num" text-anchor="end">3</text>
+<line x1="40" y1="64.1" x2="428" y2="64.1" class="grid thin"/>
+<text x="36.33" y="66.67" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="19.64" x2="428" y2="19.64" class="grid thin"/>
+<text x="36.33" y="22.21" class="s secf num" text-anchor="end">30</text>
+<line x1="40" y1="8" x2="40" y2="206" class="grid thin"/>
+<line x1="98.4" y1="8" x2="98.4" y2="206" class="grid thin"/>
+<line x1="175.6" y1="8" x2="175.6" y2="206" class="grid thin"/>
+<line x1="234" y1="8" x2="234" y2="206" class="grid thin"/>
+<line x1="292.4" y1="8" x2="292.4" y2="206" class="grid thin"/>
+<line x1="369.6" y1="8" x2="369.6" y2="206" class="grid thin"/>
+<line x1="428" y1="8" x2="428" y2="206" class="grid thin"/>
+<text x="40" y="215.17" class="s secf num" text-anchor="middle">1</text>
+<text x="98.4" y="215.17" class="s secf num" text-anchor="middle">2</text>
+<text x="175.6" y="215.17" class="s secf num" text-anchor="middle">5</text>
+<text x="234" y="215.17" class="s secf num" text-anchor="middle">10</text>
+<text x="292.4" y="215.17" class="s secf num" text-anchor="middle">20</text>
+<text x="369.6" y="215.17" class="s secf num" text-anchor="middle">50</text>
+<text x="432.4" y="215.17" class="s secf num" text-anchor="end">100 Ω</text>
+<line x1="40" y1="206" x2="428" y2="206" class="zero thin"/>
+<polyline points="40,165.48 367.88,8" class="s2 thick"/>
+<polyline points="40,27.85 428,27.85" class="s3 thick"/>
+<polyline points="40,165.82 44.85,163.62 49.7,161.43 54.55,159.23 59.4,157.04 64.25,154.85 69.1,152.66 73.95,150.48 78.8,148.3 83.65,146.13 88.5,143.96 93.35,141.79 98.2,139.63 103.05,137.48 107.9,135.34 112.75,133.2 117.6,131.07 122.45,128.94 127.3,126.83 132.15,124.73 137,122.63 141.85,120.55 146.7,118.47 151.55,116.41 156.4,114.37 161.25,112.33 166.1,110.31 170.95,108.3 175.8,106.31 180.65,104.33 185.5,102.37 190.35,100.43 195.2,98.5 200.05,96.6 204.9,94.71 209.75,92.85 214.6,91 219.45,89.18 224.3,87.38 229.15,85.6 234,83.84 238.85,82.12 243.7,80.41 248.55,78.74 253.4,77.09 258.25,75.46 263.1,73.87 267.95,72.3 272.8,70.77 277.65,69.26 282.5,67.79 287.35,66.34 292.2,64.93 297.05,63.55 301.9,62.2 306.75,60.89 311.6,59.61 316.45,58.36 321.3,57.14 326.15,55.96 331,54.81 335.85,53.7 340.7,52.61 345.55,51.56 350.4,50.55 355.25,49.57 360.1,48.61 364.95,47.7 369.8,46.81 374.65,45.95 379.5,45.13 384.35,44.33 389.2,43.57 394.05,42.84 398.9,42.13 403.75,41.45 408.6,40.8 413.45,40.17 418.3,39.58 423.15,39 428,38.45" class="s1 thick"/>
+<line x1="40" y1="185.33" x2="428" y2="185.33" class="sec dash"/>
+<text x="425.56" y="182.27" class="s secf" text-anchor="end">Q 0.5：低于此值，分成两个转折</text>
+<circle cx="172.16" cy="107.8" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="177.05" y="115.13" class="s" text-anchor="start">Q 3.40</text>
+</g>
+<g transform="translate(0 248.66)">
+<line x1="6" y1="20.02" x2="19.44" y2="20.02" class="s1 thick"/>
+<text x="23.11" y="22.37" class="s">电路的 Q</text>
+<line x1="67.32" y1="20.02" x2="80.77" y2="20.02" class="s2 thick"/>
+<text x="84.44" y="22.37" class="s">只有负载</text>
+<line x1="127.77" y1="20.02" x2="141.21" y2="20.02" class="s3 thick"/>
+<text x="144.88" y="22.37" class="s">只有串联电阻：24.5</text>
+</g>
+</svg>

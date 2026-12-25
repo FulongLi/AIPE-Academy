@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 169.98" width="720" height="278.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">到了最坏情况，裕量缩小，三者中最宽的一个消失了</title>
+<desc id="figure-desc">三组成对的水平条。关断电压峰值和调制比在最坏情况下的条比标称略长；结温的条越过了限值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">到了最坏情况，裕量缩小，三者中最宽的一个消失了</text>
+<text x="6" y="22.55" class="s secf">三行在标称条件（灰色）和所述最坏情况（彩色）下占限值的份额；计算值，不是测量值</text>
+<g transform="translate(0 28.36)">
+<text x="6" y="10.39" class="" text-anchor="start">关断电压峰值：直流母线 840 V</text>
+<text x="6" y="21.51" class="s secf num" text-anchor="start">842 → 882 V，裕量 12.3 % → 8.2 %</text>
+<rect x="6" y="24.57" width="342.4" height="9.78" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="24.57" width="300.15" height="4.28" rx="0" class="secf" style="stroke:none"/>
+<rect x="6" y="30.07" width="314.41" height="4.28" rx="0" class="s1f" style="stroke:none"/>
+<line x1="348.4" y1="23.34" x2="348.4" y2="35.57" class="sec thin"/>
+<text x="6" y="47.18" class="" text-anchor="start">调制比：直流母线 760 V</text>
+<text x="6" y="58.3" class="s secf num" text-anchor="start">0.837 → 0.881，裕量 16.3 % → 11.9 %</text>
+<rect x="6" y="61.36" width="342.4" height="9.78" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="61.36" width="286.54" height="4.28" rx="0" class="secf" style="stroke:none"/>
+<rect x="6" y="66.86" width="301.62" height="4.28" rx="0" class="s1f" style="stroke:none"/>
+<line x1="348.4" y1="60.13" x2="348.4" y2="72.36" class="sec thin"/>
+<text x="6" y="83.97" class="" text-anchor="start">稳态结温：环境 55 °C，导通电阻 × 1.3</text>
+<text x="6" y="95.09" class="s secf num" text-anchor="start">113.2 → 153.5 °C，裕量 33.4 % → −3.6 %</text>
+<rect x="6" y="98.14" width="342.4" height="9.78" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="98.14" width="227.9" height="4.28" rx="0" class="secf" style="stroke:none"/>
+<rect x="6" y="103.64" width="354.88" height="4.28" rx="0" class="s2f" style="stroke:none"/>
+<line x1="348.4" y1="96.92" x2="348.4" y2="109.14" class="sec thin"/>
+<text x="348.4" y="117.21" class="s secf num" text-anchor="middle">100 %：限值</text>
+</g>
+<g transform="translate(0 152.01)">
+<rect x="6" y="5.72" width="6.6" height="6.6" rx="1.22" class="secf f"/>
+<text x="16.27" y="11.37" class="s">标称</text>
+<rect x="44.93" y="5.72" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="55.2" y="11.37" class="s">最坏情况，满足限值</text>
+<rect x="135.2" y="5.72" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="145.47" y="11.37" class="s">最坏情况，不满足限值</text>
+</g>
+</svg>

@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "s2-step",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "gain",
+    "kind": "range",
+    "label": {
+      "en": "Integrator gain",
+      "zh-CN": "积分增益"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "s2-step.f01",
+      "number": 10000.0,
+      "value": {
+        "en": "10 krad/s",
+        "zh-CN": "10 krad/s"
+      },
+      "alt": {
+        "en": "With an integrator gain of 10 thousand radians per second the loop crosses over at 1.58 kilohertz with a phase margin of 75.8 degrees, and the step response reaches the reference with no overshoot.",
+        "zh-CN": "积分增益为 10 krad/s 时，环路的穿越频率为 1.58 kHz，相位裕度 75.8°，阶跃响应没有超调。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Crossover frequency",
+            "zh-CN": "穿越频率"
+          },
+          "value": {
+            "en": "1.58 kHz",
+            "zh-CN": "1.58 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "75.8°",
+            "zh-CN": "75.8°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调量"
+          },
+          "value": {
+            "en": "0.0 %",
+            "zh-CN": "0.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s2-step.f02",
+      "number": 15000.0,
+      "value": {
+        "en": "15 krad/s",
+        "zh-CN": "15 krad/s"
+      },
+      "alt": {
+        "en": "With an integrator gain of 15 thousand radians per second the loop crosses over at 2.36 kilohertz with a phase margin of 68.8 degrees, and the step response passes the reference by 0.1 percent.",
+        "zh-CN": "积分增益为 15 krad/s 时，环路的穿越频率为 2.36 kHz，相位裕度 68.8°，阶跃响应的超调量为 0.1 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Crossover frequency",
+            "zh-CN": "穿越频率"
+          },
+          "value": {
+            "en": "2.36 kHz",
+            "zh-CN": "2.36 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "68.8°",
+            "zh-CN": "68.8°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调量"
+          },
+          "value": {
+            "en": "0.1 %",
+            "zh-CN": "0.1 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s2-step",
+      "number": 20000.0,
+      "value": {
+        "en": "20 krad/s",
+        "zh-CN": "20 krad/s"
+      },
+      "alt": {
+        "en": "With an integrator gain of 20 thousand radians per second the loop crosses over at 3.12 kilohertz with a phase margin of 62.0 degrees, and the step response passes the reference by 4.3 percent.",
+        "zh-CN": "积分增益为 20 krad/s 时，环路的穿越频率为 3.12 kHz，相位裕度 62.0°，阶跃响应的超调量为 4.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Crossover frequency",
+            "zh-CN": "穿越频率"
+          },
+          "value": {
+            "en": "3.12 kHz",
+            "zh-CN": "3.12 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "62.0°",
+            "zh-CN": "62.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调量"
+          },
+          "value": {
+            "en": "4.3 %",
+            "zh-CN": "4.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s2-step.f04",
+      "number": 30000.0,
+      "value": {
+        "en": "30 krad/s",
+        "zh-CN": "30 krad/s"
+      },
+      "alt": {
+        "en": "With an integrator gain of 30 thousand radians per second the loop crosses over at 4.59 kilohertz with a phase margin of 49.1 degrees, and the step response passes the reference by 20.2 percent.",
+        "zh-CN": "积分增益为 30 krad/s 时，环路的穿越频率为 4.59 kHz，相位裕度 49.1°，阶跃响应的超调量为 20.2 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Crossover frequency",
+            "zh-CN": "穿越频率"
+          },
+          "value": {
+            "en": "4.59 kHz",
+            "zh-CN": "4.59 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "49.1°",
+            "zh-CN": "49.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调量"
+          },
+          "value": {
+            "en": "20.2 %",
+            "zh-CN": "20.2 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s2-step.f05",
+      "number": 40000.0,
+      "value": {
+        "en": "40 krad/s",
+        "zh-CN": "40 krad/s"
+      },
+      "alt": {
+        "en": "With an integrator gain of 40 thousand radians per second the loop crosses over at 5.96 kilohertz with a phase margin of 37.3 degrees, and the step response passes the reference by 37.7 percent.",
+        "zh-CN": "积分增益为 40 krad/s 时，环路的穿越频率为 5.96 kHz，相位裕度 37.3°，阶跃响应的超调量为 37.7 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Crossover frequency",
+            "zh-CN": "穿越频率"
+          },
+          "value": {
+            "en": "5.96 kHz",
+            "zh-CN": "5.96 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "37.3°",
+            "zh-CN": "37.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调量"
+          },
+          "value": {
+            "en": "37.7 %",
+            "zh-CN": "37.7 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s2-step.f06",
+      "number": 50000.0,
+      "value": {
+        "en": "50 krad/s",
+        "zh-CN": "50 krad/s"
+      },
+      "alt": {
+        "en": "With an integrator gain of 50 thousand radians per second the loop crosses over at 7.24 kilohertz with a phase margin of 26.4 degrees, and the step response passes the reference by 55.0 percent.",
+        "zh-CN": "积分增益为 50 krad/s 时，环路的穿越频率为 7.24 kHz，相位裕度 26.4°，阶跃响应的超调量为 55.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Crossover frequency",
+            "zh-CN": "穿越频率"
+          },
+          "value": {
+            "en": "7.24 kHz",
+            "zh-CN": "7.24 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "26.4°",
+            "zh-CN": "26.4°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调量"
+          },
+          "value": {
+            "en": "55.0 %",
+            "zh-CN": "55.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s2-step.f07",
+      "number": 60000.0,
+      "value": {
+        "en": "60 krad/s",
+        "zh-CN": "60 krad/s"
+      },
+      "alt": {
+        "en": "With an integrator gain of 60 thousand radians per second the loop crosses over at 8.44 kilohertz with a phase margin of 16.5 degrees, and the step response passes the reference by 71.9 percent.",
+        "zh-CN": "积分增益为 60 krad/s 时，环路的穿越频率为 8.44 kHz，相位裕度 16.5°，阶跃响应的超调量为 71.9 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Crossover frequency",
+            "zh-CN": "穿越频率"
+          },
+          "value": {
+            "en": "8.44 kHz",
+            "zh-CN": "8.44 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "16.5°",
+            "zh-CN": "16.5°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调量"
+          },
+          "value": {
+            "en": "71.9 %",
+            "zh-CN": "71.9 %"
+          }
+        }
+      ]
+    }
+  ]
+}

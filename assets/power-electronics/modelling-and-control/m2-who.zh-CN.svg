@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 238.48" width="720" height="390.25" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每个转折只由少数元件决定：把某个元件加倍，只移动它所决定的量</title>
+<desc id="figure-desc">对数频率轴上的五行。每行用蓝点标出谐振频率，橙点标出零点，右侧写出品质因数。电感加倍使谐振频率和 Q 降低。电容加倍使谐振频率和零点降低、Q 升高。负载电阻加倍只使 Q 升高。电容串联电阻加倍使零点和 Q 降低。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">每个转折只由少数元件决定：把某个元件加倍，只移动它所决定的量</text>
+<text x="6" y="22.55" class="s secf">频率轴上的谐振频率（蓝）和零点（橙）以及 Q：原设计，以及每次把一个元件加倍</text>
+<g transform="translate(0 29.15)">
+<line x1="8" y1="0" x2="8" y2="191" class="grid thin"/>
+<line x1="149.33" y1="0" x2="149.33" y2="191" class="grid thin"/>
+<line x1="290.67" y1="0" x2="290.67" y2="191" class="grid thin"/>
+<line x1="432" y1="0" x2="432" y2="191" class="grid thin"/>
+<text x="8" y="7.33" class="s" text-anchor="start">原设计</text>
+<text x="432" y="7.33" class="s num" text-anchor="end">Q 3.40</text>
+<line x1="8" y1="13.93" x2="432" y2="13.93" class="zero thin"/>
+<circle cx="165.1" cy="13.93" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="165.1" y="24.57" class="s secf num" text-anchor="middle">1.29 kHz</text>
+<circle cx="361.74" cy="13.93" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="361.74" y="24.57" class="s secf num" text-anchor="middle">31.8 kHz</text>
+<text x="8" y="45.53" class="s" text-anchor="start">电感加倍</text>
+<text x="432" y="45.53" class="s num" text-anchor="end">Q 2.58</text>
+<line x1="8" y1="52.13" x2="432" y2="52.13" class="zero thin"/>
+<circle cx="165.1" cy="52.13" r="2.44" class="sec thin"/>
+<line x1="162.04" y1="52.13" x2="151.77" y2="52.13" class="sec"/>
+<polygon points="147.49,52.13 151.77,53.93 151.77,50.34" class="secf" style="stroke:none"/>
+<circle cx="143.82" cy="52.13" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="143.82" y="62.77" class="s secf num" text-anchor="middle">0.91 kHz</text>
+<circle cx="361.74" cy="52.13" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="361.74" y="62.77" class="s secf num" text-anchor="middle">31.8 kHz</text>
+<text x="8" y="83.73" class="s" text-anchor="start">电容加倍</text>
+<text x="432" y="83.73" class="s num" text-anchor="end">Q 4.22</text>
+<line x1="8" y1="90.33" x2="432" y2="90.33" class="zero thin"/>
+<circle cx="165.1" cy="90.33" r="2.44" class="sec thin"/>
+<line x1="162.04" y1="90.33" x2="151.77" y2="90.33" class="sec"/>
+<polygon points="147.49,90.33 151.77,92.13 151.77,88.54" class="secf" style="stroke:none"/>
+<circle cx="143.82" cy="90.33" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="143.82" y="100.97" class="s secf num" text-anchor="middle">0.91 kHz</text>
+<circle cx="361.74" cy="90.33" r="2.44" class="sec thin"/>
+<line x1="358.68" y1="90.33" x2="327.14" y2="90.33" class="sec"/>
+<polygon points="322.86,90.33 327.14,92.13 327.14,88.54" class="secf" style="stroke:none"/>
+<circle cx="319.19" cy="90.33" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="319.19" y="100.97" class="s secf num" text-anchor="middle">15.9 kHz</text>
+<text x="8" y="121.93" class="s" text-anchor="start">负载电阻加倍</text>
+<text x="432" y="121.93" class="s num" text-anchor="end">Q 5.95</text>
+<line x1="8" y1="128.53" x2="432" y2="128.53" class="zero thin"/>
+<circle cx="165.25" cy="128.53" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="165.25" y="139.17" class="s secf num" text-anchor="middle">1.30 kHz</text>
+<circle cx="361.74" cy="128.53" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="361.74" y="139.17" class="s secf num" text-anchor="middle">31.8 kHz</text>
+<text x="8" y="160.13" class="s" text-anchor="start">串联电阻加倍</text>
+<text x="432" y="160.13" class="s num" text-anchor="end">Q 3.00</text>
+<line x1="8" y1="166.73" x2="432" y2="166.73" class="zero thin"/>
+<circle cx="164.78" cy="166.73" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="164.78" y="177.37" class="s secf num" text-anchor="middle">1.29 kHz</text>
+<circle cx="361.74" cy="166.73" r="2.44" class="sec thin"/>
+<line x1="358.68" y1="166.73" x2="327.14" y2="166.73" class="sec"/>
+<polygon points="322.86,166.73 327.14,168.53 327.14,164.94" class="secf" style="stroke:none"/>
+<circle cx="319.19" cy="166.73" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="319.19" y="177.37" class="s secf num" text-anchor="middle">15.9 kHz</text>
+<text x="8" y="200.17" class="s secf num" text-anchor="start">100 Hz</text>
+<text x="149.33" y="200.17" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="290.67" y="200.17" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="432" y="200.17" class="s secf num" text-anchor="end">100 kHz</text>
+</g>
+<g transform="translate(0 234.82)">
+
+</g>
+</svg>

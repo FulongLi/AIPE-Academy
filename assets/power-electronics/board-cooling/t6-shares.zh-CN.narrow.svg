@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300.74" width="290" height="198.21" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">温升的大部分落在板面与空气之间</title>
+<desc id="figure-desc">小开关管热路径上温升的三根横条：结到焊盘的一根很短，板内扩散的一根稍长，板面到空气的一根最长。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">温升的大部分落在板面与空气之间</text>
+<text x="6" y="49.84" class="s secf">模型结果：损耗 0.60 W、每面铜 8 cm² 时，路径各段</text>
+<text x="6" y="74.04" class="s secf">上的温升（K）</text>
+<g transform="translate(0 89.06)">
+<text x="6" y="20.03" class="s" text-anchor="start">结到焊盘: 2.0 K/W</text>
+<rect x="6" y="27.54" width="9.45" height="11" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="24.55" y="38.88" class="s num" text-anchor="start">1.2 K</text>
+<text x="6" y="74.42" class="s" text-anchor="start">在板内扩散: 9.0 K/W</text>
+<rect x="6" y="81.93" width="42.45" height="11" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="57.55" y="93.27" class="s num" text-anchor="start">5.4 K</text>
+<text x="6" y="128.81" class="s" text-anchor="start">板面到空气: 63.5 K/W</text>
+<rect x="6" y="136.32" width="300" height="11" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="315.1" y="147.67" class="s num" text-anchor="start">38.1 K</text>
+</g>
+<g transform="translate(0 239.06)">
+<text x="6" y="24.2" class="s secf">合计比 40 °C 的环境温度高 44.7 K：结温为</text>
+<text x="6" y="48.4" class="s secf">84.7 °C。这是用假设值算出的结果，不是测量值。</text>
+</g>
+</svg>

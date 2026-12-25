@@ -220,7 +220,7 @@ class WorkedExampleNumbers(unittest.TestCase):
         for key, mine in (("area", core.area), ("path_length", core.path), ("relative_permeability", core.mu_r), ("saturation_flux_density", core.b_sat)):
             self.assertEqual(v(sketch["inputs"][key]), mine, key)
         self.assertAlmostEqual(v(sketch["design"]["peak_flux_density"]), v(d["checks"]["peak_flux_density"]), places=12)
-        self.assertAlmostEqual(v(sketch["design"]["gap"]), v(d["steps"]["gap"]["value"]), places=12)
+        self.assertAlmostEqual(v(sketch["design"]["gap_length"]), v(d["steps"]["gap"]["value"]), places=12)
 
     def test_the_tool_comparison_agrees_when_the_tool_is_installed(self):
         section = loss_lab.analyse()["aipe_magnetics_design"]
