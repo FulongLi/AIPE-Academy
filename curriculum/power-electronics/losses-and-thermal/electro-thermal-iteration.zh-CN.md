@@ -135,4 +135,4 @@ python labs/power-electronics/thermal_electro.py --steep --load 1.2
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[瞬态热设计](transient-thermal-design.zh-CN.md)。下一节已写成的课：[dq 坐标系与电流环](../ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)。
+上一课：[瞬态热设计](transient-thermal-design.zh-CN.md)。下一课：[平均法与 Buck 变换器的小信号模型](../modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md)。

@@ -254,7 +254,9 @@
           "lessons": [
             "dynamics-and-control",
             "averaging-and-the-buck-small-signal-model",
+            "averaging-and-the-buck-small-signal-model-zh",
             "design-oriented-analysis-of-transfer-functions",
+            "design-oriented-analysis-of-transfer-functions-zh",
             "small-signal-modelling-boost-converter"
           ]
         },
@@ -262,7 +264,9 @@
           "id": "pe.control",
           "lessons": [
             "voltage-mode-control-and-compensator-design",
+            "voltage-mode-control-and-compensator-design-zh",
             "current-mode-control",
+            "current-mode-control-zh",
             "input-filter-design-and-loop-interaction",
             "cascaded-loops-limits-and-anti-windup",
             "digital-control-sampling-and-delay",
@@ -853,41 +857,6 @@
       "estimated_time": 15,
       "source_path": "_posts/2026-09-10-small-signal-modelling-boost-converter.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "averaging-and-the-buck-small-signal-model",
-      "kind": "planned",
-      "title": "Averaging and the small-signal model of the buck converter",
-      "module": "pe.modelling",
-      "language": "en",
-      "learning_objective": "Derive the control-to-output transfer function of a buck converter and validate it against a switched simulation.",
-      "prerequisites": [
-        "buck-converter-fundamentals",
-        "transfer-functions-and-bode-plots"
-      ]
-    },
-    {
-      "slug": "voltage-mode-control-and-compensator-design",
-      "kind": "planned",
-      "title": "Voltage-mode control and compensator design",
-      "module": "pe.control",
-      "language": "en",
-      "learning_objective": "Design a type-2 or type-3 compensator for a wanted crossover frequency and phase margin.",
-      "prerequisites": [
-        "averaging-and-the-buck-small-signal-model",
-        "feedback-loop-gain-and-stability-margins"
-      ]
-    },
-    {
-      "slug": "current-mode-control",
-      "kind": "planned",
-      "title": "Current-mode control",
-      "module": "pe.control",
-      "language": "en",
-      "learning_objective": "Explain peak and average current-mode control, slope compensation and the plant the voltage loop then sees.",
-      "prerequisites": [
-        "voltage-mode-control-and-compensator-design"
-      ]
     },
     {
       "slug": "digital-control-sampling-and-delay",
@@ -1699,17 +1668,6 @@
       "learning_objective": "Replace a converter in steady state by a DC equivalent circuit with an ideal conversion ratio and its loss elements, and read conversion ratio and efficiency off it.",
       "prerequisites": [
         "switching-cells-and-steady-state-balance"
-      ]
-    },
-    {
-      "slug": "design-oriented-analysis-of-transfer-functions",
-      "kind": "planned",
-      "title": "Design-oriented analysis of transfer functions",
-      "module": "pe.modelling",
-      "language": "en",
-      "learning_objective": "Write a converter transfer function in factored form, sketch its Bode plot by asymptotes and say which component sets each corner frequency and each damping.",
-      "prerequisites": [
-        "averaging-and-the-buck-small-signal-model"
       ]
     },
     {

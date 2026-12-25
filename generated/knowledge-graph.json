@@ -438,12 +438,28 @@
           "gate": "G2",
           "id": "04-modeling-and-control",
           "lesson_status": {
+            "averaging-and-the-buck-small-signal-model": "draft",
+            "averaging-and-the-buck-small-signal-model-zh": "draft",
+            "current-mode-control": "draft",
+            "current-mode-control-zh": "draft",
+            "design-oriented-analysis-of-transfer-functions": "draft",
+            "design-oriented-analysis-of-transfer-functions-zh": "draft",
             "dq-frame-and-current-loop": "draft",
             "dq-frame-and-current-loop-zh": "draft",
-            "dynamics-and-control": "outline"
+            "dynamics-and-control": "outline",
+            "voltage-mode-control-and-compensator-design": "draft",
+            "voltage-mode-control-and-compensator-design-zh": "draft"
           },
           "lessons": [
             "dynamics-and-control",
+            "averaging-and-the-buck-small-signal-model",
+            "averaging-and-the-buck-small-signal-model-zh",
+            "design-oriented-analysis-of-transfer-functions",
+            "design-oriented-analysis-of-transfer-functions-zh",
+            "voltage-mode-control-and-compensator-design",
+            "voltage-mode-control-and-compensator-design-zh",
+            "current-mode-control",
+            "current-mode-control-zh",
             "dq-frame-and-current-loop",
             "dq-frame-and-current-loop-zh"
           ],
@@ -875,7 +891,7 @@
       }
     }
   ],
-  "lesson_count": 94,
+  "lesson_count": 102,
   "modules": [
     {
       "academic_references": [],
@@ -1922,7 +1938,11 @@
         "stage": "04-modeling-and-control"
       },
       "lessons": [
+        "averaging-and-the-buck-small-signal-model",
+        "averaging-and-the-buck-small-signal-model-zh",
         "buck-converter",
+        "design-oriented-analysis-of-transfer-functions",
+        "design-oriented-analysis-of-transfer-functions-zh",
         "dynamics-and-control"
       ],
       "related": [],
@@ -1967,9 +1987,13 @@
       },
       "lessons": [
         "buck-converter",
+        "current-mode-control",
+        "current-mode-control-zh",
         "dq-frame-and-current-loop",
         "dq-frame-and-current-loop-zh",
-        "dynamics-and-control"
+        "dynamics-and-control",
+        "voltage-mode-control-and-compensator-design",
+        "voltage-mode-control-and-compensator-design-zh"
       ],
       "related": [],
       "requires": [
