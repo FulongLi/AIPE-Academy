@@ -2230,6 +2230,106 @@
     },
     {
       "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "measuring-voltage-current-and-time",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/measurement_basics.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform",
+        "Compute how much a voltmeter or a shunt changes the circuit it measures",
+        "Read period and amplitude from an oscilloscope grid, and judge whether a sample rate and a bandwidth are enough"
+      ],
+      "level": "beginner",
+      "module": "f.electronics",
+      "next": [],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "96157536ac8a3bc097f3d9c75746a4d486b5eda578d9c760af9a48f66611650c",
+      "slug": "measuring-voltage-current-and-time",
+      "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Measuring voltage, current and time",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "electronics",
+      "translation_status": "original",
+      "translations": {
+        "en": "measuring-voltage-current-and-time",
+        "zh-CN": "measuring-voltage-current-and-time-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/measuring-voltage-current-and-time/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "measuring-voltage-current-and-time",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/measurement_basics.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出直流电压表、真有效值表和平均值响应电表对同一个波形各显示哪个数",
+        "计算电压表或分流器对被测电路的影响",
+        "从示波器的网格上读出周期和幅值，并判断采样率和带宽是否足够"
+      ],
+      "level": "beginner",
+      "module": "f.electronics",
+      "next": [],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "c82e9ad5e181a4dac1c027c35e6c89586da5f31931b4ae441fe2733bc3201a7c",
+      "slug": "measuring-voltage-current-and-time-zh",
+      "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电压、电流和时间的测量",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "electronics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "measuring-voltage-current-and-time",
+        "zh-CN": "measuring-voltage-current-and-time-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/measuring-voltage-current-and-time-zh/"
+    },
+    {
+      "academic_references": [
         "mit-18-03sc-2011"
       ],
       "concept": "numerical-integration-of-circuit-equations",
@@ -2761,6 +2861,96 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/python-for-engineering-calculations-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "quantities-units-and-estimation",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/quantities_estimation.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Carry SI units and prefixes through a calculation, and use the units to check a formula",
+        "Estimate a result before computing it, and give it only the digits its inputs support",
+        "Keep the books of power and energy: input, output, loss and heat"
+      ],
+      "level": "beginner",
+      "module": "f.quantities",
+      "next": [
+        "dc-circuit-fundamentals"
+      ],
+      "prerequisites": [],
+      "references": [],
+      "sha256": "24bd47504547b221836a1820a7e5975984f582033c4e5d2147aa5af5fa51f527",
+      "slug": "quantities-units-and-estimation",
+      "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Quantities, units and engineering estimation",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "mathematics",
+      "translation_status": "original",
+      "translations": {
+        "en": "quantities-units-and-estimation",
+        "zh-CN": "quantities-units-and-estimation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/quantities-units-and-estimation/"
+    },
+    {
+      "academic_references": [],
+      "concept": "quantities-units-and-estimation",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/quantities_estimation.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把 SI 单位和词头一路带进计算，并用单位检验公式",
+        "在计算之前先估算结果，并且只保留输入数据撑得起的位数",
+        "记清功率和能量的账：输入、输出、损耗和热量"
+      ],
+      "level": "beginner",
+      "module": "f.quantities",
+      "next": [
+        "dc-circuit-fundamentals"
+      ],
+      "prerequisites": [],
+      "references": [],
+      "sha256": "43667952cebaafeb7b84bb56a3214bc80527b6a7e1d23f9b070cab1063ca5dad",
+      "slug": "quantities-units-and-estimation-zh",
+      "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "物理量、单位与工程估算",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "mathematics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "quantities-units-and-estimation",
+        "zh-CN": "quantities-units-and-estimation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/quantities-units-and-estimation-zh/"
     },
     {
       "academic_references": [

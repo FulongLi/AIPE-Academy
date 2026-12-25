@@ -841,7 +841,7 @@
       }
     }
   ],
-  "lesson_count": 80,
+  "lesson_count": 84,
   "modules": [
     {
       "academic_references": [],
@@ -887,7 +887,9 @@
       "lessons": [
         "dc-circuit-fundamentals",
         "dc-circuit-fundamentals-zh",
-        "first-circuit-zh"
+        "first-circuit-zh",
+        "quantities-units-and-estimation",
+        "quantities-units-and-estimation-zh"
       ],
       "related": [],
       "requires": [],
@@ -1195,7 +1197,9 @@
       },
       "lessons": [
         "diodes-and-transistors-as-switches",
-        "diodes-and-transistors-as-switches-zh"
+        "diodes-and-transistors-as-switches-zh",
+        "measuring-voltage-current-and-time",
+        "measuring-voltage-current-and-time-zh"
       ],
       "related": [],
       "requires": [

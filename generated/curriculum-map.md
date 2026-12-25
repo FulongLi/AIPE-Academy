@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 1 | 32 | 3 | 1 | 2 |
+| Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 38 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 67 | 8 | 34 | 44 |
+| **All** | 71 | 5 | 71 | 8 | 34 | 42 |
 
 ## 1. Foundations
 
@@ -36,14 +36,12 @@ Requires: none.
 
 Requires: none.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Quantities, units and engineering estimation: Carry SI units and prefixes through a calculation and judge whether a result has a plausible order of magnitude.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Quantities, units and engineering estimation (`/academy/foundations/quantities-units-and-estimation/`, en) | lesson | draft | Carry SI units and prefixes through a calculation, and use the units to check a formula | - |
+| 物理量、单位与工程估算 (`/academy/foundations/quantities-units-and-estimation-zh/`, zh-CN) | lesson | draft | 把 SI 单位和词头一路带进计算，并用单位检验公式 | - |
 
 ### 1.3 DC circuits (`f.dc-circuits`)
 
@@ -126,18 +124,14 @@ Requires: `f.quantities`, `f.calculus`.
 
 Requires: `f.dc-circuits`, `f.dynamics`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Diodes and transistors as switches (`/academy/foundations/diodes-and-transistors-as-switches/`, en) | lesson | draft | Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
 | 用作开关的二极管与晶体管 (`/academy/foundations/diodes-and-transistors-as-switches-zh/`, zh-CN) | lesson | draft | 读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替 | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Measuring voltage, current and time: Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out.
-
-</details>
+| Measuring voltage, current and time (`/academy/foundations/measuring-voltage-current-and-time/`, en) | lesson | draft | Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform | `periodic-waveforms-average-rms-and-harmonics`, `capacitors-inductors-and-rc-rl-transients` |
+| 电压、电流和时间的测量 (`/academy/foundations/measuring-voltage-current-and-time-zh/`, zh-CN) | lesson | draft | 说出直流电压表、真有效值表和平均值响应电表对同一个波形各显示哪个数 | `periodic-waveforms-average-rms-and-harmonics-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.10 Magnetism and measurement (`f.magnetism`)
 
