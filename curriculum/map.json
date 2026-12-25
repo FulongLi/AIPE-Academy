@@ -84,7 +84,9 @@
         {
           "id": "f.electronics",
           "lessons": [
-            "diodes-and-transistors-as-switches"
+            "diodes-and-transistors-as-switches",
+            "diodes-and-transistors-as-switches-zh",
+            "measuring-voltage-current-and-time"
           ]
         },
         {
@@ -97,7 +99,8 @@
         {
           "id": "f.linear-algebra",
           "lessons": [
-            "vectors-matrices-and-state-space"
+            "vectors-matrices-and-state-space",
+            "vectors-matrices-and-state-space-zh"
           ]
         },
         {
@@ -160,6 +163,7 @@
           "id": "pe.boost",
           "lessons": [
             "boost-converter-fundamentals",
+            "buck-boost-converter-fundamentals",
             "boost-converter-from-zero-to-everything",
             "buck-boost-converter-from-zero-to-everything",
             "cuk-sepic-zeta-converters"
@@ -181,7 +185,7 @@
           "lessons": [
             "switching-loops-and-pcb-layout",
             "conducted-emi-and-filter-design",
-            "grounding-shielding-and-measurement"
+            "grounding-and-shielding"
           ]
         },
         {
@@ -269,6 +273,7 @@
           "lessons": [
             "practical-design",
             "from-schematic-to-prototype",
+            "current-and-voltage-sensing",
             "probing-switching-waveforms",
             "measuring-efficiency-and-loss",
             "precharge-and-converter-protection",
@@ -279,9 +284,11 @@
           "id": "pe.isolated",
           "lessons": [
             "transformer-design-for-converters",
+            "flyback-converter-fundamentals",
             "flyback-converter-from-zero-to-everything",
             "forward-converter-from-zero-to-everything",
             "push-pull-half-bridge-full-bridge",
+            "dual-active-bridge-fundamentals",
             "dab-converter-from-principles-to-control",
             "dab-power-transfer-and-small-signal-model",
             "sst-high-frequency-transformer-design"
@@ -291,6 +298,7 @@
           "id": "pe.resonant",
           "lessons": [
             "soft-switching-zvs-and-zcs",
+            "llc-gain-curve-fundamentals",
             "llc-resonant-converter"
           ]
         },
@@ -565,14 +573,14 @@
       ]
     },
     {
-      "slug": "diodes-and-transistors-as-switches",
+      "slug": "measuring-voltage-current-and-time",
       "kind": "planned",
-      "title": "Diodes and transistors as switches",
+      "title": "Measuring voltage, current and time",
       "module": "f.electronics",
       "language": "en",
-      "learning_objective": "Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.",
+      "learning_objective": "Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out.",
       "prerequisites": [
-        "capacitors-inductors-and-rc-rl-transients"
+        "periodic-waveforms-average-rms-and-harmonics"
       ]
     },
     {
@@ -1054,6 +1062,29 @@
       "objective_basis": "headings-and-description"
     },
     {
+      "slug": "flyback-converter-fundamentals",
+      "kind": "planned",
+      "title": "Flyback converter fundamentals",
+      "module": "pe.isolated",
+      "language": "en",
+      "learning_objective": "Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage.",
+      "prerequisites": [
+        "transformer-design-for-converters",
+        "buck-boost-converter-fundamentals"
+      ]
+    },
+    {
+      "slug": "dual-active-bridge-fundamentals",
+      "kind": "planned",
+      "title": "Dual active bridge fundamentals",
+      "module": "pe.isolated",
+      "language": "en",
+      "learning_objective": "Compute the power a dual active bridge transfers from the phase shift between its bridges and its series inductance, and say where soft switching is lost.",
+      "prerequisites": [
+        "push-pull-half-bridge-full-bridge"
+      ]
+    },
+    {
       "slug": "llc-resonant-converter",
       "kind": "article",
       "title": "LLC Resonant Converter: From Zero to Everything",
@@ -1084,6 +1115,17 @@
       "learning_objective": "State the energy condition for zero-voltage switching and check it for a half-bridge leg.",
       "prerequisites": [
         "conduction-and-switching-loss-estimation"
+      ]
+    },
+    {
+      "slug": "llc-gain-curve-fundamentals",
+      "kind": "planned",
+      "title": "LLC gain curve fundamentals",
+      "module": "pe.resonant",
+      "language": "en",
+      "learning_objective": "Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance.",
+      "prerequisites": [
+        "soft-switching-zvs-and-zcs"
       ]
     },
     {
@@ -1180,13 +1222,13 @@
       "title": "Conducted EMI and filter design",
       "module": "pe.emi-pcb",
       "language": "en",
-      "learning_objective": "Separate differential- and common-mode noise and size a filter for a conducted-emission limit.",
+      "learning_objective": "Separate differential- and common-mode noise and size a filter for a required attenuation.",
       "prerequisites": [
         "switching-loops-and-pcb-layout"
       ]
     },
     {
-      "slug": "grounding-shielding-and-measurement",
+      "slug": "grounding-and-shielding",
       "kind": "planned",
       "title": "Grounding and shielding",
       "module": "pe.emi-pcb",
@@ -1627,6 +1669,17 @@
       ]
     },
     {
+      "slug": "buck-boost-converter-fundamentals",
+      "kind": "planned",
+      "title": "Buck-boost converter fundamentals",
+      "module": "pe.boost",
+      "language": "en",
+      "learning_objective": "Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost.",
+      "prerequisites": [
+        "boost-converter-fundamentals"
+      ]
+    },
+    {
       "slug": "power-diodes-and-reverse-recovery",
       "kind": "planned",
       "title": "Power diodes and reverse recovery",
@@ -1687,9 +1740,20 @@
       "title": "Insulation, creepage and clearance",
       "module": "pe.practical",
       "language": "en",
-      "learning_objective": "Find creepage and clearance distances from working voltage and pollution degree and place them on a board.",
+      "learning_objective": "Say what sets creepage and clearance, and place given distances on a board.",
       "prerequisites": [
         "high-side-driving-and-isolation"
+      ]
+    },
+    {
+      "slug": "current-and-voltage-sensing",
+      "kind": "planned",
+      "title": "Current and voltage sensing",
+      "module": "pe.practical",
+      "language": "en",
+      "learning_objective": "Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.",
+      "prerequisites": [
+        "from-schematic-to-prototype"
       ]
     },
     {
@@ -1701,17 +1765,6 @@
       "learning_objective": "Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.",
       "prerequisites": [
         "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
-      "slug": "vectors-matrices-and-state-space",
-      "kind": "planned",
-      "title": "Vectors, matrices and state space",
-      "module": "f.linear-algebra",
-      "language": "en",
-      "learning_objective": "Write a circuit as a state-space model and read its eigenvalues as time constants.",
-      "prerequisites": [
-        "rlc-circuits-and-resonance"
       ]
     },
     {

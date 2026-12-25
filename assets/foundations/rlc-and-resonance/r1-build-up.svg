@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 233.44" width="720" height="382" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 244.07" width="720" height="399.4" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Driven at its own frequency, the swing grows until it is 3.92 times the drive</title>
 <desc id="figure-desc">Two curves over eight periods. A small sine of 1 V amplitude is the source. The capacitor voltage starts at zero, swings a little further in every period and levels off at an amplitude of 3.92 V, marked by two dashed lines. Its peaks come a quarter of a period after those of the source.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">Driven at its own frequency, the swing grows until it is 3.92 times the drive</text>
-<text x="6" y="22.55" class="s secf">Source voltage and capacitor voltage in volts: a sine of 1 V at 1299 Hz switched on at rest, load 4.8 Ω</text>
-<g transform="translate(0 23.99)">
+<text x="6" y="22.55" class="s secf">Source voltage and capacitor voltage in volts: a sine of 1 V peak at 1299 Hz switched on at rest, load</text>
+<text x="6" y="33.18" class="s secf">4.8 Ω</text>
+<g transform="translate(0 34.63)">
 <line x1="40" y1="107.13" x2="420" y2="107.13" class="grid thin"/>
 <text x="36.33" y="109.69" class="s secf num" text-anchor="end">−1</text>
 <line x1="40" y1="74.87" x2="420" y2="74.87" class="grid thin"/>
@@ -20,7 +21,7 @@
 <text x="286.9" y="179.17" class="s secf num" text-anchor="middle">4</text>
 <text x="410.36" y="179.17" class="s secf num" text-anchor="middle">6 ms</text>
 </g>
-<g transform="translate(0 209.61)">
+<g transform="translate(0 220.24)">
 <line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s2 thick"/>
 <text x="23.11" y="17.23" class="s">source: 1 V peak</text>
 <line x1="102.82" y1="14.89" x2="116.26" y2="14.89" class="s1 thick"/>

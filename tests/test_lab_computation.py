@@ -192,11 +192,12 @@ class NumericalIntegration(unittest.TestCase):
             ratio = v(row["step_ratio"])
             self.assertEqual(row["stable"], ratio < 2.0)
             self.assertAlmostEqual(v(row["factor_per_step"]), 1.0 - ratio)
-            values = [v(p["voltage"]) for p in row["points"]]
+            values = row["points"]["voltage"]["values"]
+            self.assertEqual((row["points"]["voltage"]["unit"], row["points"]["time"]["unit"], len(row["points"]["time"]["values"])), ("V", "s", len(values)))
             # The distance to the end value is multiplied by the same factor at every step.
             for n, value in enumerate(values):
                 self.assertAlmostEqual(value - 12.0, -12.0 * (1.0 - ratio) ** n, places=6)
-            self.assertLessEqual(v(row["points"][-1]["time"]), v(d["stability"]["window"]) * (1 + 1e-9))
+            self.assertLessEqual(row["points"]["time"]["values"][-1], v(d["stability"]["window"]) * (1 + 1e-9))
             if not row["stable"]:
                 self.assertGreater(abs(values[-1] - 12.0), abs(values[1] - 12.0))
         # With another time constant the limit moves with it.
@@ -210,8 +211,14 @@ class NumericalIntegration(unittest.TestCase):
         self.assertEqual(scales["steps_if_the_filter_were_alone"], math.ceil(5e-3 / (v(scales["filter_period"]) / 100)))
         self.assertAlmostEqual(v(scales["last_period"]["ripple_stepped"]), 0.4, delta=0.01)
         self.assertAlmostEqual(v(scales["last_period"]["average_voltage"]), 12.0, delta=0.1)
-        self.assertEqual(len(scales["per_period"]), 500)
-        self.assertEqual(len(scales["last_periods"]), steps_lab.ZOOM_PERIODS * 100 + 1)
+        # The long curves are lists with one unit: every fourth of the 500 periods, and every step of the last three.
+        rows, zoom = scales["per_period"], scales["last_periods"]
+        self.assertEqual((rows["every"], len(rows["time"]["values"]), len(rows["highest_current"]["values"])), (4, 125, 125))
+        self.assertAlmostEqual(rows["time"]["values"][-1], 5e-3)
+        self.assertAlmostEqual(rows["highest_current"]["values"][-1] - rows["lowest_current"]["values"][-1], v(scales["last_period"]["ripple_stepped"]))
+        self.assertLessEqual(max(rows["highest_current"]["values"]), v(scales["highest_current"]))
+        self.assertEqual(len(zoom["current"]["values"]), steps_lab.ZOOM_PERIODS * 100 + 1)
+        self.assertAlmostEqual(max(zoom["current"]["values"][-101:]) - min(zoom["current"]["values"][-101:]), v(scales["last_period"]["ripple_stepped"]))
         # Fewer steps in a period change the ripple of straight pieces very little; the count of steps falls in proportion.
         coarse = steps_lab.analyse(steps_per_period=20)["two_time_scales"]
         self.assertEqual(coarse["steps"], 10000)
@@ -253,6 +260,7 @@ class CommandLine(unittest.TestCase):
         for script in SCRIPTS:
             done = run_cli(script)
             self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertLess(len(done.stdout), 100000, f"{script} prints more than a reader will scroll through")
             data = json.loads(done.stdout)
             self.assertIn("model", data)
             self.assertIn("not a measurement", " ".join(data["limitations"]))

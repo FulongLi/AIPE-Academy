@@ -58,7 +58,7 @@ That exponent is the order of a method: with order $$p$$ the error is proportion
 
 ![The exact curve rising to its end value and a chain of straight pieces by forward Euler that runs slightly above it and settles at the same value](../../../assets/foundations/computation/p2-stability.svg)
 
-*Figure 4. Forward Euler with a step of 0.24 ms, which is 0.5 time constants; on the website the step can be changed.*
+*Figure 4. Forward Euler with a step of 0.24 ms, which is 0.5 time constants; on the AIPE website the step can be changed.*
 
 Write the distance to the end value as $$d_n = v_n - V$$. One step of forward Euler multiplies it by a fixed factor:
 
@@ -68,7 +68,7 @@ $$
 
 For a short step the factor lies just below 1 and the distance shrinks smoothly. With a step longer than $$\tau$$ the factor is negative, and the numbers jump from one side of the end value to the other. Beyond $$\Delta t = 2\tau$$, here 0.96 ms, the factor is larger than 1 in size and every step lands further away than the last.
 
-Nothing in the circuit swings or grows: a resistor and a capacitor cannot do that. The swing belongs to the method, and it is the first thing to suspect when a simulation oscillates from one step to the next.
+Nothing in the circuit swings or grows: a resistor and a capacitor cannot. The swing belongs to the method, and it is the first thing to suspect when a simulation oscillates from one step to the next.
 
 ## Two time scales
 
@@ -76,7 +76,7 @@ Nothing in the circuit swings or grows: a resistor and a capacitor cannot do tha
 
 *Figure 5. The inductor current of the small converter from rest, stepped by the lab, at two magnifications.*
 
-A converter has fast and slow parts. The small converter switches every 10 μs, while its filter swings with a period of 770 μs and its load discharges the capacitor with the time constant of 0.48 ms. The step has to resolve the switching, and the run has to last until the filter has settled.
+The small converter switches every 10 μs, while its filter swings with a period of 770 μs and its load discharges the capacitor with the time constant of 0.48 ms. The step has to resolve the switching, and the run has to last until the filter has settled.
 
 The lab steps the converter through 5 ms with 100 steps in every switching period, which makes 50000 steps. For the filter alone, with 100 steps in each of its own periods, 650 would do.
 
@@ -101,7 +101,7 @@ The RC step of Figure 1: 12 V and $$\tau$$ = 0.48 ms. The exact voltage at $$t =
 1. Forward Euler with $$\Delta t = \tau/10$$ arrives at 7.82 V, an error of +0.23 V.
 2. Forward Euler with $$\Delta t = \tau/20$$ arrives at 7.70 V, an error of +0.11 V. The step was halved, and the error fell by the factor 2.04.
 3. The midpoint rule with $$\Delta t = \tau/10$$ has an error of −0.008 V. It needs a second evaluation of the slope in every step.
-4. Stability: forward Euler fails beyond $$\Delta t = 2\tau$$ = 0.96 ms. The lab finds the same limit by trying steps.
+4. Stability: forward Euler fails beyond $$\Delta t = 2\tau$$ = 0.96 ms. The lab finds the same limit by trying.
 5. The converter: 5 ms with 100 steps in each period of 10 μs is 50000 steps.
 
 A calculation on ideal elements, not a measurement.
@@ -114,7 +114,7 @@ python labs/foundations/numerical_integration.py --steps-per-period 20
 python labs/foundations/numerical_integration.py --resistance 48
 ```
 
-The script needs only Python. Its output is long because it carries the curves; the numbers of this lesson stand in `at_one_time_constant`, `convergence`, `stability`, `two_time_scales` and `trust`.
+The script needs only Python; the numbers of this lesson stand in `at_one_time_constant`, `convergence`, `stability`, `two_time_scales` and `trust`.
 
 It stops with an error if one of its own checks fails: the observed orders, the stability limit, or the three checks of Figure 6. Predict first: with 20 steps in a switching period, as in the second command, does the ripple in `last_period` change much?
 
@@ -139,6 +139,8 @@ It stops with an error if one of its own checks fails: the observed orders, the 
 ## Where AIPE uses this
 
 The simulation lab [`labs/power-electronics/buck_switching.py`](../../../labs/power-electronics/buck_switching.py) of [Buck converter fundamentals](../../power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) steps a buck converter in time. Its documentation names its method, a fixed-step, explicit, first-order rule of the Euler family, and it refuses a step above 0.5 times its stability limit. Like every lab it follows section 4 of the [curriculum guide](../../../docs/curriculum-guide.md), modelled on [`labs/buck_open.py`](../../../labs/buck_open.py).
+
+[Vectors, matrices and state space](../mathematics/vectors-matrices-and-state-space.md) steps this filter again, as a model with two states.
 
 The labs of the inverter lessons, such as [Sine-triangle PWM](../../power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.md), also compare their numbers with an AIPE tool when it is installed. No AIPE tool is needed for this lesson.
 

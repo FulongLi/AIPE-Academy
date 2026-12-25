@@ -28,7 +28,7 @@ Outputs (JSON)
                         the largest error of the straight-line asymptotes, curve
     against_resistance  time constant, corner frequency and pole for a list of resistances
     two_poles           resonant frequency, quality factor, peak, slopes, curve
-    against_load        quality factor and peak for a list of load resistances
+    against_load        quality factor, gain at the resonant frequency and peak for a list of load resistances
     zero                frequency of the zero, the filter with and without it, the sum of the factors
     switching           what is left of the fundamental of the rectangle after the filter
     time_domain         the same circuits stepped in time with a sine at the input
@@ -279,6 +279,7 @@ def analyse(r: float = 4.8, c: float = 100e-6, l: float = 150e-6, esr: float = 0
             "phase_far_above_the_resonance": fc.q(phase_lc(1000.0 * f0, l, c, r), "deg"),
         },
         "against_load": [{"load": fc.q(x, "Ohm"), "quality_factor": fc.q(quality(l, c, x), "1"),
+                          "gain_at_the_resonant_frequency_db": fc.q(db(quality(l, c, x)), "dB"),
                           "peak_db": fc.q(db(peak(l, c, x)[0]), "dB"), "peak_frequency": fc.q(peak(l, c, x)[1], "Hz")} for x in LOADS],
         "zero": {
             "frequency": fc.q(f_zero, "Hz"),

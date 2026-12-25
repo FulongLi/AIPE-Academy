@@ -99,7 +99,7 @@ AssertionError: balance broken: up 0.8 A, down 0.4 A
 
 ![Above, the inductor current as a triangle wave around its average at one switching frequency; below, the ripple for eight frequencies, falling as the frequency rises](../../../assets/foundations/computation/p1-sweep.svg)
 
-*Figure 6. The inductor current at one switching frequency, and the ripple of the whole sweep; on the website the frequency can be changed.*
+*Figure 6. The inductor current at one switching frequency, and the ripple of the whole sweep; on the AIPE website the frequency can be changed.*
 
 A function can be called in a loop. Computing one quantity for a list of values is a sweep, and it shows a trend that no single number shows.
 

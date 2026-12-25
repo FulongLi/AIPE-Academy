@@ -50,21 +50,21 @@ $$
 Z_0 = \sqrt{\frac{L}{C}} = \frac{\hat{v}}{\hat{\imath}}
 $$
 
-For the loop of Figure 1 it is 1.22 Ω, so 12 V swing against 9.80 A. With 600 μH and 25 μF the frequency is the same, but $$Z_0$$ is 4.90 Ω and the current only 2.45 A. $$Z_0$$ makes no heat: it is not a resistor but the yardstick against which a resistor is large or small.
+For the loop of Figure 1 it is 1.22 Ω, so 12 V swing against 9.80 A. With 600 μH and 25 μF the frequency is the same, but $$Z_0$$ is 4.90 Ω and the current only 2.45 A. $$Z_0$$ makes no heat: it is the yardstick against which a resistor is large or small.
 
 ## A resistor takes the energy out
 
-![A placeholder for the circuit: a voltage source that steps to 12 V, an inductor in series, and behind it a capacitor with a load resistor in parallel](../../../assets/foundations/rlc-and-resonance/r1-circuit.svg)
+![Two circuits. In the first, a source that steps to 12 V feeds an inductor in series, and behind it a capacitor and a highlighted load resistor stand side by side across the output. In the second, the same resistor lies in series with the inductor and only the capacitor stands across the output](../../../assets/foundations/rlc-and-resonance/r1-circuit.svg)
 
-*Figure 4. The output filter of the small converter: a source that steps to 12 V, the inductor, the capacitor and a load of 4.8 Ω.*
+*Figure 4. First circuit: the output filter of the small converter, a source that steps to 12 V, the inductor, the capacitor and a load of 4.8 Ω across it. Second circuit: the same resistor in series.*
 
-A resistor turns some of the energy into heat in every cycle. Here the load $$R$$ lies across the capacitor, a source $$V$$ feeds the inductor, and $$i$$ is the inductor current towards the capacitor, so $$L\,\mathrm{d}i/\mathrm{d}t = V - v$$ and $$C\,\mathrm{d}v/\mathrm{d}t = i - v/R$$. How strongly the load damps the swing is told by the quality factor $$Q$$, or by the damping ratio $$\zeta$$:
+A resistor turns some of the energy into heat in every cycle. Here the load $$R$$ lies across the capacitor, a source $$V$$ feeds the inductor, and $$i$$ is now counted towards the capacitor, so $$L\,\mathrm{d}i/\mathrm{d}t = V - v$$ and $$C\,\mathrm{d}v/\mathrm{d}t = i - v/R$$. How strongly the load damps the swing is told by the quality factor $$Q$$, or by the damping ratio $$\zeta$$:
 
 $$
 Q = \frac{R}{Z_0}, \qquad \zeta = \frac{1}{2Q}
 $$
 
-A high $$Q$$ means little damping: a large load resistance takes little energy. This form belongs to a resistor across the capacitor. A resistor in series with the inductor, without a load, gives the reciprocal, $$Q = Z_0/R$$.
+A high $$Q$$ means little damping: a light load, a large resistance, takes little energy. This form belongs to a resistor across the capacitor. A resistor in series with the inductor, without a load, gives the reciprocal, $$Q = Z_0/R$$.
 
 The same 4.8 Ω gives 3.92 across the capacitor and 0.26 in series. Before using a formula for $$Q$$, look where the resistor is.
 
@@ -78,15 +78,15 @@ All three end at 12 V, because at rest the inductor is a wire. How they get ther
 
 At $$\zeta = 1$$ it is critically damped, the fastest approach that does not cross the end value. That needs $$R = Z_0/2$$, here 0.61 Ω. Above 1 it is overdamped: no crossing either, but slower, as with 0.31 Ω.
 
-Here strong damping means a heavy load, so a converter's filter rings most at light load.
+Here strong damping means a heavy load, a small resistance, so a converter's filter rings most at light load.
 
 ## Reading a ringing response
 
 ![A step response that overshoots and rings, with two dashed curves that close in on the end value and pass through its peaks and troughs](../../../assets/foundations/rlc-and-resonance/r1-load.svg)
 
-*Figure 6. The step response for a load of 4.8 Ω, with its envelope; on the website the load can be changed.*
+*Figure 6. The step response for a load of 4.8 Ω, with its envelope; on the AIPE website the load can be changed.*
 
-An underdamped response is a sinusoid whose swing shrinks. Its peaks and troughs lie on an envelope that closes in on the end value as $$e^{-\zeta\omega_0 t}$$, and the ringing is a little slower than the natural frequency:
+The peaks and troughs of an underdamped response lie on an envelope that closes in on the end value as $$e^{-\zeta\omega_0 t}$$, and the ringing is a little slower than the natural frequency:
 
 $$
 \omega_\mathrm{d} = \omega_0\sqrt{1 - \zeta^2}
@@ -104,13 +104,13 @@ With 4.8 Ω it is 67 %: a step to 12 V first reaches 20.0 V.
 
 ![A small sine as the source and a capacitor voltage that swings further in every period until it levels off at several times the source](../../../assets/foundations/rlc-and-resonance/r1-build-up.svg)
 
-*Figure 7. A sine of 1 V at the natural frequency, 1299 Hz, switched on to the circuit of Figure 4.*
+*Figure 7. A sine of 1 V peak at the natural frequency, 1299 Hz, switched on to the first circuit of Figure 4.*
 
 Push a swing at its own rhythm and each push adds to the last. Here the source feeds in more energy per cycle than the resistor removes, so the swing grows.
 
 It stops growing when the heat per cycle equals the energy fed in. In this circuit that is at $$Q$$ times the drive: 3.92 V from 1 V. This is resonance.
 
-This is why a converter switches at 100 kHz, far above the 1299 Hz of its filter. Resonant converters, the subject of a planned lesson on soft switching, use resonance on purpose. How the filter answers every other frequency is left to the lesson on [transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md).
+The small converter switches at 100 kHz, far above the 1299 Hz of its filter, so its switching never pushes the filter at its own rhythm; a disturbance near 1299 Hz would. Resonant converters, the subject of a planned lesson on soft switching, use resonance on purpose. Other frequencies are left to the lesson on [transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md).
 
 ## Worked example
 
@@ -122,7 +122,7 @@ The output filter of the small converter: 150 μH, 100 μF, a load of 4.8 Ω acr
 4. Ringing frequency: $$f_0\sqrt{1 - \zeta^2}$$ = 1289 Hz.
 5. Overshoot: 67 % of the step, so the first peak is at 20.0 V.
 6. Envelope: its time constant is $$1/(\zeta\omega_0) = 2RC$$ = 0.96 ms, and it has fallen to 1 % after 4.42 ms.
-7. Resonance: a ripple of 1 V at 1299 Hz would grow to 3.92 V.
+7. Resonance: a disturbance of 1 V on the source at 1299 Hz would grow to 3.92 V.
 
 A calculation on ideal elements, not a measurement.
 
@@ -134,9 +134,9 @@ python labs/foundations/rlc_resonance.py --resistance 48
 python labs/foundations/rlc_resonance.py --resistance 0.3
 ```
 
-The script needs only Python. Its long output carries the curves; this lesson's numbers stand in `natural`, in `damping` and at the head of `driven`.
+The script needs only Python. Its long output carries the curves; this lesson's numbers stand in `natural`, `damping` and `driven`.
 
-It also steps the two circuit equations, and stops with an error if a stepped curve leaves its closed form or the energy balance does not close. Predict first: with ten times the load resistance, does the overshoot rise or fall?
+It also steps the two circuit equations and stops if a stepped curve leaves its closed form or the energy balance fails. Predict first: with ten times the load resistance, does the overshoot rise or fall?
 
 ## Check yourself
 
@@ -158,7 +158,7 @@ It also steps the two circuit equations, and stops with an error if a stepped cu
 
 ## Where AIPE uses this
 
-This inductor and capacitor are the output filter of [the switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md), which finds their ripple from the two balances. In [the buck converter](../../power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) a start-up without soft start peaks at 20.0 V, the overshoot computed here, and that lesson names the ringing of parasitic inductance and capacitance at the switch node as a loss. No AIPE tool is needed for this lesson.
+This inductor and capacitor are the output filter of [the switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md), which finds their ripple from the two balances. In [the buck converter](../../power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) a start-up without soft start peaks at 20.0 V, the peak computed here, and that lesson names the ringing of parasitic inductance and capacitance at the switch node as a loss. No AIPE tool is needed for this lesson.
 
 ## Sources
 

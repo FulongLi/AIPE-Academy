@@ -15,13 +15,16 @@
       "changes": [
         "Convert Jekyll includes to portable Markdown",
         "Copy attributed figure and download assets",
-        "Add open-source lab path and mark proprietary variants optional"
+        "Add open-source lab path and mark proprietary variants optional",
+        "Redraw the circuit and the feedback loop with the repository's drawing kits (2026-12-25); the waveforms and the downloads are as migrated"
       ],
       "assets": [
         {
           "source": "assets/blog/figures/circuit-buck.svg",
           "destination": "assets/migrated/buck/circuit-buck.svg",
-          "sha256": "5c68f09363f44f8fa142d0ef212c2e076d3673bdfb9d2ceb48b444511e1085ba"
+          "sha256": "0e6588f68452d979eb2940a68c699e3c076f11468ddf9c6fac34af6933632891",
+          "migrated_sha256": "5c68f09363f44f8fa142d0ef212c2e076d3673bdfb9d2ceb48b444511e1085ba",
+          "redrawn": "Drawn again on 2026-12-25 by scripts/build_buck_figures.py with the repository's drawing kits; sha256 is that of the file as it is now, migrated_sha256 that of the migrated original, which stays in the history of this repository."
         },
         {
           "source": "assets/blog/figures/buck-waveforms.svg",
@@ -31,7 +34,9 @@
         {
           "source": "assets/blog/figures/feedback-loop.svg",
           "destination": "assets/migrated/buck/feedback-loop.svg",
-          "sha256": "13b1e64fde8f95f246bf2ee3b0b40d68976b9f6762db16202972966e2cbd68fb"
+          "sha256": "91bd8edd509c30560ee879fe6a958b59231e623eb3b0b99e7cdd05c3d0aea7aa",
+          "migrated_sha256": "13b1e64fde8f95f246bf2ee3b0b40d68976b9f6762db16202972966e2cbd68fb",
+          "redrawn": "Drawn again on 2026-12-25 by scripts/build_buck_figures.py with the repository's drawing kits; sha256 is that of the file as it is now, migrated_sha256 that of the migrated original, which stays in the history of this repository."
         },
         {
           "source": "assets/downloads/buck-converter/buck_ccm_analysis.m",

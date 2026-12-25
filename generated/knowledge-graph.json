@@ -223,16 +223,28 @@
           "lesson_status": {
             "capacitors-inductors-and-rc-rl-transients": "draft",
             "capacitors-inductors-and-rc-rl-transients-zh": "draft",
+            "complex-numbers-for-ac-circuits": "draft",
+            "complex-numbers-for-ac-circuits-zh": "draft",
             "dc-circuit-fundamentals": "available",
+            "feedback-loop-gain-and-stability-margins": "draft",
+            "feedback-loop-gain-and-stability-margins-zh": "draft",
+            "fields-flux-and-induction": "draft",
+            "fields-flux-and-induction-zh": "draft",
             "first-circuit-zh": "available",
             "foundations": "outline",
+            "magnetic-circuits-and-inductance": "draft",
+            "magnetic-circuits-and-inductance-zh": "draft",
             "periodic-waveforms-average-rms-and-harmonics": "draft",
             "periodic-waveforms-average-rms-and-harmonics-zh": "draft",
             "phasors-impedance-and-ac-power": "draft",
             "phasors-impedance-and-ac-power-zh": "draft",
             "prerequisite-path-zh": "outline",
             "rates-areas-and-first-order-equations": "draft",
-            "rates-areas-and-first-order-equations-zh": "draft"
+            "rates-areas-and-first-order-equations-zh": "draft",
+            "rlc-circuits-and-resonance": "draft",
+            "rlc-circuits-and-resonance-zh": "draft",
+            "transfer-functions-and-bode-plots": "draft",
+            "transfer-functions-and-bode-plots-zh": "draft"
           },
           "lessons": [
             "foundations",
@@ -243,10 +255,22 @@
             "rates-areas-and-first-order-equations-zh",
             "capacitors-inductors-and-rc-rl-transients",
             "capacitors-inductors-and-rc-rl-transients-zh",
+            "rlc-circuits-and-resonance",
+            "rlc-circuits-and-resonance-zh",
             "periodic-waveforms-average-rms-and-harmonics",
             "periodic-waveforms-average-rms-and-harmonics-zh",
+            "complex-numbers-for-ac-circuits",
+            "complex-numbers-for-ac-circuits-zh",
             "phasors-impedance-and-ac-power",
-            "phasors-impedance-and-ac-power-zh"
+            "phasors-impedance-and-ac-power-zh",
+            "fields-flux-and-induction",
+            "fields-flux-and-induction-zh",
+            "magnetic-circuits-and-inductance",
+            "magnetic-circuits-and-inductance-zh",
+            "transfer-functions-and-bode-plots",
+            "transfer-functions-and-bode-plots-zh",
+            "feedback-loop-gain-and-stability-margins",
+            "feedback-loop-gain-and-stability-margins-zh"
           ],
           "modules": [
             "f.quantities",
@@ -801,7 +825,7 @@
       }
     }
   ],
-  "lesson_count": 73,
+  "lesson_count": 77,
   "modules": [
     {
       "academic_references": [],
@@ -924,7 +948,10 @@
         "foundation_module": "F09",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "vectors-matrices-and-state-space",
+        "vectors-matrices-and-state-space-zh"
+      ],
       "related": [
         "f.computation",
         "f.signals"
@@ -932,7 +959,7 @@
       "requires": [
         "f.quantities"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Systems of linear equations, matrices and state-space descriptions, introduced when node equations and dynamic models need them.",
         "zh": "线性方程组、矩阵与状态空间描述，在节点方程与动态模型需要时引入。"
@@ -1146,13 +1173,16 @@
         "foundation_module": "F06",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "diodes-and-transistors-as-switches",
+        "diodes-and-transistors-as-switches-zh"
+      ],
       "related": [],
       "requires": [
         "f.dc-circuits",
         "f.dynamics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Simplified models of diodes and MOSFETs, operating points, losses and ratings.",
         "zh": "二极管与 MOSFET 的简化模型、工作点、损耗与额定值。"

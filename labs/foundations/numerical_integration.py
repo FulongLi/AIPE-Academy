@@ -34,7 +34,8 @@ Outputs (JSON)
     convergence        error at t = tau against the step for both rules, and the observed orders
     stability          the limit of forward Euler, in theory and found by trying
     against_step_ratio the stepped curve for a list of steps (the steps of the lesson's figure)
-    two_time_scales    the converter stepped through its start-up, and the count of steps
+    two_time_scales    the converter stepped through its start-up, and the count of steps; the
+                       long curves are lists of values with one unit, every fourth period only
     trust              the three checks on the filter, for a coarse and for a fine step
 
 Validation performed by the script
@@ -74,6 +75,8 @@ STABILITY_WINDOW = 10.0                 # time constants shown for each of them
 TRUST_STEPS = (64, 640)                 # steps in one natural period of the filter: the coarse and the fine step
 TRUST_PERIODS = 5                       # natural periods of the filter that are stepped for them
 ZOOM_PERIODS = 3                        # switching periods given at full resolution
+PRINTED_EVERY = 4                       # of the periods of the converter, every fourth is printed
+EXACT_SAMPLES = 100                     # points of the exact curve of the RC step
 
 
 def euler_step(v: float, dt: float, target: float, tau: float) -> float:
@@ -85,6 +88,11 @@ def midpoint_step(v: float, dt: float, target: float, tau: float) -> float:
     """One step of the midpoint rule: half a step along the slope now, then the whole step along the slope found there."""
     half = v + 0.5 * dt * (target - v) / tau
     return v + dt * (target - half) / tau
+
+
+def series(values: list[float], unit: str) -> dict:
+    """A long curve as one list of values with their unit, which prints shorter than a quantity for every point."""
+    return {"unit": unit, "values": list(values)}
 
 
 def exact(t: float, target: float, tau: float) -> float:
@@ -185,9 +193,8 @@ def converter(v_in: float, share: float, l: float, c: float, r: float, period: f
                 zoom.append((k * period + (n + 1) * dt, i))
         if not (math.isfinite(i) and math.isfinite(v)) or abs(v) > 10.0 * v_in:
             raise ValueError(f"the stepped converter runs away with {per_period} steps per period: choose more steps")
-        rows.append({"time": fc.q((k + 1) * period, "s"), "lowest_current": fc.q(low, "A"), "highest_current": fc.q(high, "A"),
-                     "average_voltage": fc.q(total / per_period, "V")})
-    return {"rows": rows, "zoom": [{"time": fc.q(t, "s"), "current": fc.q(a, "A")} for t, a in zoom]}
+        rows.append(((k + 1) * period, low, high, total / per_period))
+    return {"rows": rows, "zoom": zoom}
 
 
 def analyse(voltage: float = 12.0, resistance: float = 4.8, capacitance: float = 100e-6, inductance: float = 150e-6,
@@ -211,7 +218,7 @@ def analyse(voltage: float = 12.0, resistance: float = 4.8, capacitance: float =
     tau = r * c
 
     # ---- the RC step: exact curve, three stepped curves, and the first two steps one by one
-    samples = 200
+    samples = EXACT_SAMPLES
     exact_curve = [{"time": fc.q(KEY_WINDOW * tau * k / samples, "s"), "voltage": fc.q(exact(KEY_WINDOW * tau * k / samples, v, tau), "V")}
                    for k in range(samples + 1)]
     curves = []
@@ -256,7 +263,7 @@ def analyse(voltage: float = 12.0, resistance: float = 4.8, capacitance: float =
             "step_ratio": fc.q(ratio, "1"), "step": fc.q(dt, "s"), "factor_per_step": fc.q(1.0 - ratio, "1"),
             "stable": abs(1.0 - ratio) < 1.0,
             "largest_error": fc.q(max(abs(a - exact(n * dt, v, tau)) for n, a in enumerate(values)), "V"),
-            "points": [{"time": fc.q(n * dt, "s"), "voltage": fc.q(a, "V")} for n, a in enumerate(values)],
+            "points": {"time": series([n * dt for n in range(len(values))], "s"), "voltage": series(values, "V")},
         })
 
     # ---- two time scales: the converter
@@ -264,7 +271,8 @@ def analyse(voltage: float = 12.0, resistance: float = 4.8, capacitance: float =
     run = converter(v_in, v / v_in, l, c, r, period, periods, steps_per_period)
     share = on_steps / steps_per_period
     last = run["rows"][-1]
-    ripple_stepped = last["highest_current"]["value"] - last["lowest_current"]["value"]
+    printed = run["rows"][PRINTED_EVERY - 1::PRINTED_EVERY]
+    ripple_stepped = last[2] - last[1]
     ripple_by_balance = (v_in - share * v_in) * share * period / l
     settled = periods * period > 5.0 * 2.0 * r * c  # the swing of the start-up has died away
     if settled and steps_per_period >= 50 and not math.isclose(ripple_stepped, ripple_by_balance, rel_tol=0.03):
@@ -300,9 +308,12 @@ def analyse(voltage: float = 12.0, resistance: float = 4.8, capacitance: float =
             "steps_if_the_filter_were_alone": math.ceil(periods * period / (natural_period / steps_per_period)),
             "duty_used": fc.q(share, "1"),
             "last_period": {"ripple_stepped": fc.q(ripple_stepped, "A"), "ripple_by_balance": fc.q(ripple_by_balance, "A"),
-                            "average_voltage": last["average_voltage"]},
-            "highest_current": fc.q(max(row["highest_current"]["value"] for row in run["rows"]), "A"),
-            "per_period": run["rows"], "last_periods": run["zoom"],
+                            "average_voltage": fc.q(last[3], "V")},
+            "highest_current": fc.q(max(row[2] for row in run["rows"]), "A"),
+            "per_period": {"every": PRINTED_EVERY, "time": series([row[0] for row in printed], "s"),
+                           "lowest_current": series([row[1] for row in printed], "A"),
+                           "highest_current": series([row[2] for row in printed], "A")},
+            "last_periods": {"time": series([t for t, _ in run["zoom"]], "s"), "current": series([a for _, a in run["zoom"]], "A")},
         },
         "trust": checks,
         "assumptions": ["Ideal source, resistor, inductor and capacitor; ideal switches that conduct both ways; everything starts at rest."],

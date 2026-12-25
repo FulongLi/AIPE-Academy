@@ -58,7 +58,7 @@ $$
 
 ![升向终值的精确曲线，以及前向欧拉法的折线，它略高于精确曲线并稳定在同一个值](../../../assets/foundations/computation/p2-stability.zh-CN.svg)
 
-*图 4　步长为 0.24 ms（时间常数的 0.5 倍）的前向欧拉法；步长在网站上可调。*
+*图 4　步长为 0.24 ms（时间常数的 0.5 倍）的前向欧拉法；步长在 AIPE 网站上可调。*
 
 把到终值的距离记为 $$d_n = v_n - V$$。前向欧拉法每走一步，就把它乘以一个固定的因子：
 
@@ -76,7 +76,7 @@ $$
 
 *图 5　小型变换器从静止开始的电感电流，由实验逐步求得，用两种放大倍率显示。*
 
-变换器里有快的部分，也有慢的部分。小型变换器每 10 μs 开关一次，而它的滤波器以 770 μs 的周期摆动，负载给电容放电的时间常数是 0.48 ms。步长必须分辨得出开关动作，仿真又必须持续到滤波器稳定下来。
+小型变换器每 10 μs 开关一次，而它的滤波器以 770 μs 的周期摆动，负载给电容放电的时间常数是 0.48 ms。步长必须分辨得出开关动作，仿真又必须持续到滤波器稳定下来。
 
 实验把变换器推进了 5 ms，每个开关周期 100 步，一共 50000 步。如果只有滤波器，按它自己的每个周期 100 步来算，650 步就够了。
 
@@ -114,7 +114,7 @@ python labs/foundations/numerical_integration.py --steps-per-period 20
 python labs/foundations/numerical_integration.py --resistance 48
 ```
 
-脚本只需要 Python。输出很长，因为其中带有曲线数据；本课的数值在 `at_one_time_constant`、`convergence`、`stability`、`two_time_scales` 和 `trust` 各段。
+脚本只需要 Python；本课的数值在 `at_one_time_constant`、`convergence`、`stability`、`two_time_scales` 和 `trust` 各段。
 
 只要它自己的某项校验不通过，脚本就报错停止：观测到的阶、稳定极限，或者图 6 的三项检查。先预测：像第二条命令那样每个开关周期只走 20 步，`last_period` 里的纹波会有明显变化吗？
 
@@ -139,6 +139,8 @@ python labs/foundations/numerical_integration.py --resistance 48
 ## AIPE 中的应用
 
 [Buck converter fundamentals](../../power-electronics/dc-dc-conversion/buck-converter-fundamentals.md)（英文）一课的仿真实验 [`labs/power-electronics/buck_switching.py`](../../../labs/power-electronics/buck_switching.py) 在时间上逐步推进一台 Buck 变换器。它的文档写明了所用的方法（固定步长、显式、一阶的欧拉类规则），并拒绝超过稳定极限 0.5 倍的步长。和每个实验一样，它遵守[课程编写指南](../../../docs/curriculum-guide.md)第 4 节的约定，范例是 [`labs/buck_open.py`](../../../labs/buck_open.py)。
+
+[向量、矩阵与状态空间](../mathematics/vectors-matrices-and-state-space.zh-CN.md)一课把本课的滤波器写成有两个状态的模型，再逐步推进一次。
 
 逆变器各课的实验，例如[正弦脉宽调制](../../power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md)，在装有 AIPE 工具时还会把自己的数与它对比。本课不需要任何 AIPE 工具。
 
