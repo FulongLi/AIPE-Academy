@@ -624,9 +624,11 @@ def fig_references(scheme: str = "thi") -> Figure:
     fig.cursor = size("small") * 0.8
     rows_below(fig, [
         [("dash", "sec", T(f"sine alone, peak {sine}", f"纯正弦，峰值 {sine}"))],
-        [("line", "s1", T(f"{words['reference']}, peak {texts['peak']}: {texts['range']}", f"{words['reference']}，峰值 {texts['peak']}：{texts['range']}"))],
+        [("line", "s1", T(f"{words['reference']}, peak {texts['peak']}", f"{words['reference']}，峰值 {texts['peak']}"))],
         [("line", "s4", T(f"signal added to all three legs: {words['signal']}, peak {texts['added']}", f"加到三个桥臂上的信号：{words['signal']}，峰值 {texts['added']}"))],
     ])
+    # On a line of its own, so that the words of the read-out stand unbroken in the narrow edition too.
+    fig.note(T(f"The reference is {texts['range']}.", f"调制波{texts['range']}。"))
     return fig
 
 

@@ -67,7 +67,7 @@ class LessonChecks:
     def frame_texts(self, name: str, step: dict) -> dict[str, str]:
         """The drawn text of every file of a step's frame, without markup: file name -> text."""
         data = self.manifest(name)
-        return {file.name: re.sub(r"<[^>]+>", "", file.read_text(encoding="utf-8"))
+        return {file.name: checks.visible_text(file.read_text(encoding="utf-8"))
                 for file in interactive.variants(ROOT / self.FIGURES.OUT, step["frame"], data["languages"]).values()}
 
     def frames_show(self, name: str, values: list[str], rows: list[dict]) -> None:

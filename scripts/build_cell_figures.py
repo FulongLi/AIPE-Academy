@@ -349,7 +349,7 @@ def state_step(state: str) -> dict:
         "readouts": [
             {"label": both(lambda: T("Switch node", "开关节点")), "value": both(lambda: f"{v(row['switch_node']):.0f} V")},
             {"label": both(lambda: T("Inductor voltage", "电感电压")), "value": both(lambda: f"{sign}{abs(across):.0f} V")},
-            {"label": both(lambda: T("Inductor current", "电感电流")), "value": both(lambda: T("rising", "上升") if across > 0 else T("falling", "下降"))},
+            {"label": both(lambda: T("Inductor current", "电感电流")), "value": both(lambda: T("rises", "上升") if across > 0 else T("falls", "下降"))},
         ],
     }
 

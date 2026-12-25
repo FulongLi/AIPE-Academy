@@ -179,13 +179,18 @@ def untranslated(data: dict, allowed=()) -> list[tuple[str, str]]:
             if not LATIN_IN_CHINESE.fullmatch(word) and word not in allowed]
 
 
+def visible_text(svg: str) -> str:
+    """What a reader sees drawn in a figure: its text without markup; title, description and style sheet left out."""
+    return re.sub(r"<[^>]+>", "", re.sub(r"<(title|desc|style)\b.*?</\1>", "", svg, flags=re.S))
+
+
 def manifest(out: str, name: str) -> dict:
     return json.loads((ROOT / out / f"{name}.interactive.json").read_text(encoding="utf-8"))
 
 
 def frame_texts(out: str, name: str, step: dict) -> dict[str, str]:
     """The drawn text of every file of a step's frame, without markup: file name -> text."""
-    return {file.name: re.sub(r"<[^>]+>", "", file.read_text(encoding="utf-8"))
+    return {file.name: visible_text(file.read_text(encoding="utf-8"))
             for file in interactive.variants(ROOT / out, step["frame"], manifest(out, name)["languages"]).values()}
 
 
