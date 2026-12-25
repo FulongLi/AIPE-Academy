@@ -194,6 +194,29 @@ class InteractiveFigures(unittest.TestCase):
             self.assertIn("on the website", text(slug))
             self.assertIn("网站上可调", text(slug, "zh-CN"))
 
+    def test_no_chinese_text_of_a_manifest_holds_a_latin_word(self):
+        # A text built outside the language being written would carry an English word ("above", "turns") into Chinese.
+        def texts(node):
+            if isinstance(node, dict):
+                if "zh-CN" in node and isinstance(node["zh-CN"], str):
+                    yield node["zh-CN"]
+                for value in node.values():
+                    yield from texts(value)
+            elif isinstance(node, list):
+                for value in node:
+                    yield from texts(value)
+
+        for name in ("m1-turns", "m2-gap"):
+            data = json.loads((self.folder / f"{name}.interactive.json").read_text(encoding="utf-8"))
+            found = list(texts(data))
+            self.assertGreater(len(found), 20, name)
+            for string in found:
+                self.assertIsNone(re.search(r"[A-Za-z]{3,}", string), f"{name}: an untranslated word in {string!r}")
+        gap = json.loads((self.folder / "m2-gap.interactive.json").read_text(encoding="utf-8"))
+        for step, row in zip(gap["steps"], magnetic_lab.analyse()["against_gap"]):
+            self.assertIn("低于" if row["below_saturation"] else "高于", step["alt"]["zh-CN"])
+            self.assertNotIn("高于" if row["below_saturation"] else "低于", step["alt"]["zh-CN"])
+
     def test_every_frame_of_the_turns_shows_what_the_lab_computes(self):
         w = fields_lab.analyse()["two_windings"]
         rows = w["against_secondary_turns"]
