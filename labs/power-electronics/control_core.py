@@ -360,7 +360,7 @@ def simulate(plant: Plant, compensator: Compensator | None, duration: float, eve
     periods = int(round(duration / plant.period))
     v_in, load, i_extra, reference = plant.v_in, plant.load, 0.0, plant.v_out * sense
     open_duty = plant.duty if duty is None else duty
-    i_l, v_c = plant.current, plant.v_out  # steady state of the averaged circuit (no ripple): a small start-up ripple settles in a period
+    i_l, v_c = plant.current, plant.v_out  # steady state of the averaged circuit, without ripple: the switched circuit starts slightly off its periodic state and rings at the resonance until that has died out
     state = None if compensator is None else compensator.start(open_duty * ramp)
     control = open_duty * ramp
     pending = sorted(events, key=lambda e: e.time)
@@ -428,7 +428,7 @@ def measure_switched(plant: Plant, frequency: float, amplitude: float = 0.02, se
     w = 2.0 * math.pi * frequency
     # Let the resonance die out first: at least several of its time constants, in whole periods of the test signal.
     decay = 2.0 * plant.quality / (2.0 * math.pi * plant.resonance)
-    settle = max(settle_periods, math.ceil(6.0 * decay * frequency))
+    settle = max(settle_periods, math.ceil(9.0 * decay * frequency))
     total = (settle + measure_periods) * per
     trace = simulate(plant, None, total * plant.period, switched=True, steps_per_period=steps_per_period,
                      duty_wave=lambda t: plant.duty + amplitude * math.sin(w * t), record_every=1)
