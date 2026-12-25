@@ -136,4 +136,4 @@ python labs/foundations/phasors_ac_power.py --inductance 10e-3
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[交流电路用到的复数](complex-numbers-for-ac-circuits.zh-CN.md)。下一课：[开关单元：Buck、Boost 与半桥](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)。
+上一课：[交流电路用到的复数](complex-numbers-for-ac-circuits.zh-CN.md)。下一课：[用 Python 做工程计算](../computation/python-for-engineering-calculations.zh-CN.md)。

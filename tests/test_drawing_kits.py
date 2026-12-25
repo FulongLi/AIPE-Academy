@@ -179,6 +179,7 @@ class MoreSymbols(unittest.TestCase):
         self.assertEqual(KINDS["opamp_plus_above"]["pins"]["p"], [-2.0, -1.0])
         self.assertNotIn("opamp_body", KINDS)
         self.assertEqual(len(KINDS["transformer"]["outline"]) - len(KINDS["transformer_ideal"]["outline"]), 2)
+        self.assertEqual(KINDS["source_step"]["pins"], KINDS["source_dc"]["pins"])
         for kind in ("source_controlled_v", "source_controlled_i", "fuse", "schottky", "zener", "thyristor", "npn", "ground_chassis", "ground_earth"):
             self.assertIn(kind, KINDS)
 
@@ -191,6 +192,50 @@ class MoreSymbols(unittest.TestCase):
         sch.wire((6, 0), (14, 0))
         sch.wire((6, 10), (14, 10))
         sch.draw()
+
+    def test_a_voltage_arrow_is_a_dimension_beside_the_wires(self):
+        fig = figure()
+        sch = Schematic(fig, 40, 20, 10)
+        top, bottom = sch.terminal((0, 0), "a", side="left"), sch.terminal((0, 6), "b", side="left")
+        load = sch.part("resistor", (8, 3))
+        sch.wire(top, (8, 0), load.pin("a"))
+        sch.wire(bottom, (8, 6), load.pin("b"))
+        sch.measure(bottom, top, "v", side="left", offset=(3, 0))      # upright, three steps beside the terminals
+        sch.measure((0, 6), (8, 0), "u", side="above", offset=(0, 4))  # at a slant, below the circuit: allowed for an arrow
+        sch.draw()
+        svg = fig.render()
+        self.assertEqual(len(sch.measures), 2)
+        self.assertTrue(all(m["leaders"] for m in sch.measures))
+        self.assertEqual(svg.count('class="sec dot"'), 4)              # two leaders for each
+        for name in (">v<", ">u<"):
+            self.assertIn(name, svg)
+
+    def test_a_ground_may_hang_close_to_a_part_and_a_leg_takes_a_class_for_each_switch(self):
+        sch = Schematic(figure(), y=20)
+        upper, lower, mid = sch.leg(6, 0, "switch_closed", "switch_open", cls=("s1 thick", "sec"))
+        self.assertEqual((upper.cls, lower.cls), ("s1 thick", "sec"))
+        sch.wire(sch.terminal((2, 0)), upper.pin("a"))
+        sch.wire(mid, sch.terminal((10, mid[1])))
+        sch.part("ground", (6, lower.pin("b")[1]))                     # no step of clearance asked of a reference symbol
+        sch.draw()
+
+    def test_a_block_too_narrow_for_its_text_is_refused(self):
+        sch = Schematic(figure(), y=20)
+        sch.box(0, 0, 3, 2, ["a driver with an isolated supply"])
+        with self.assertRaisesRegex(ValueError, "does not fit it; make the block wider"):
+            sch.draw()
+
+    def test_a_band_lies_behind_the_drawing_and_a_thin_arrow_is_a_signal(self):
+        fig = figure()
+        sch = Schematic(fig, y=20)
+        sch.band(5, -1, 7, 5)
+        sch.box(0, 0, 4, 2, ["one"])
+        sch.box(8, 0, 4, 2, ["two"])
+        sch.arrow((4, 1), (8, 1), cls="sec", thick=False)
+        sch.draw()
+        svg = fig.render()
+        self.assertLess(svg.index('class="accent f"'), svg.index(">one<"))
+        self.assertEqual(sch.arrows[0]["cls"], "sec")
 
     def test_a_compensator_and_an_averaged_model_are_drawn_and_pass_as_static_figures(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -263,6 +308,29 @@ class BlockDiagramRules(unittest.TestCase):
         self.assertEqual(len({b[1] for b in blocks[:4]}), 4)
         with self.assertRaisesRegex(ValueError, "fixed canvas"):
             self.loop(figure(fixed=True), 4).draw()
+
+    def test_a_glyph_stands_clear_of_the_line_under_it(self):
+        import block_kit
+
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            for name in block_kit.GLYPHS:
+                fig, seen = figure(), []
+                bd = BlockDiagram(fig, y=80)
+                bd.glyph = lambda glyph, cx, cy: seen.append(cy)
+                bd.signal("r")
+                bd.block(glyph=name, sub="one line")
+                bd.signal("y")
+                bd.draw()
+                top = min(float(y) for y in re.findall(r'<rect x="[0-9.]+" y="([0-9.]+)"', fig.render()))
+                baseline = float(re.search(r'<text x="[0-9.]+" y="([0-9.]+)"[^>]*>one line<', fig.render()).group(1))
+                half = lib.units(block_kit.GLYPH_HALF.get(name, 6.0))
+                self.assertGreaterEqual(seen[0] - half, top + lib.units(1.9), (edition, name))
+                self.assertLessEqual(seen[0] + half, baseline - lib.size("small") * 0.75 - lib.units(1.9), (edition, name))
+        bd = BlockDiagram(figure(), y=80)
+        bd.height = lib.units(10.0)
+        with self.assertRaisesRegex(ValueError, "too low for the glyph 'delay' and a line under it"):
+            bd.draw_block(0.0, 80.0, 60.0, {"glyph": "delay", "sub": "one line"})
 
     def test_a_local_return_runs_above_the_line_and_a_group_is_outlined(self):
         for edition in ("wide", "narrow"):

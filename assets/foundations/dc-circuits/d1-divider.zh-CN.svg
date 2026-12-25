@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 208.32" width="720" height="340.88" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">负载取用的电流越大，输出电压越低，而大部分功率都留在分压器里</title>
+<desc id="figure-desc">两条水平条，对应两只 2.4 欧电阻组成的分压器接 4.8 欧负载的情况。上面一条是输出电压：9.6 伏，没有到达 12 伏处的虚线，那是空载时的输出。下面一条是电源送出的功率 144 瓦，分成三段：负载 19.2 瓦，下电阻 38.4 瓦，上电阻 86.4 瓦。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">负载取用的电流越大，输出电压越低，而大部分功率都留在分压器里</text>
+<text x="6" y="22.55" class="s secf">分压器接一个负载时的输出电压（伏）和从 24 V 电源取用的功率（瓦）</text>
+<g transform="translate(0 29.15)">
+<text x="6" y="7.33" class="s" text-anchor="start">负载：4.8 Ω；输出 9.6 V，负载电流 2.00 A</text>
+<text x="6" y="17.97" class="s" text-anchor="start">效率 13.3 %：144 W 中有 19.2 W 到达负载</text>
+<text x="6" y="35.87" class="s secf" text-anchor="start">输出电压</text>
+<rect x="6" y="39.53" width="295.71" height="26" rx="1.22" class="s1f" style="stroke:none"/>
+<line x1="375.64" y1="37.09" x2="375.64" y2="67.98" class="sec dash"/>
+<line x1="6" y1="65.53" x2="420" y2="65.53" class="zero thin"/>
+<text x="6" y="74.7" class="s secf num" text-anchor="middle">0</text>
+<text x="98.41" y="74.7" class="s secf num" text-anchor="middle">3</text>
+<text x="190.82" y="74.7" class="s secf num" text-anchor="middle">6</text>
+<text x="283.23" y="74.7" class="s secf num" text-anchor="middle">9</text>
+<text x="375.64" y="74.7" class="s secf num" text-anchor="middle">12 V</text>
+<text x="6" y="92.67" class="s secf" text-anchor="start">电源送出的功率</text>
+<rect x="6" y="96.33" width="42.46" height="26" rx="0" class="s3f" style="stroke:none"/>
+<rect x="48.46" y="96.33" width="84.92" height="26" rx="0" class="s4f" style="stroke:none"/>
+<rect x="133.38" y="96.33" width="191.08" height="26" rx="0" class="s2f" style="stroke:none"/>
+<line x1="6" y1="122.33" x2="420" y2="122.33" class="zero thin"/>
+<text x="6" y="131.5" class="s secf num" text-anchor="middle">0</text>
+<text x="138.69" y="131.5" class="s secf num" text-anchor="middle">60</text>
+<text x="271.38" y="131.5" class="s secf num" text-anchor="middle">120</text>
+<text x="404.08" y="131.5" class="s secf num" text-anchor="middle">180 W</text>
+</g>
+<g transform="translate(0 185.95)">
+<rect x="6" y="10.12" width="6.6" height="6.6" rx="1.22" class="s3f f"/>
+<text x="16.27" y="15.77" class="s">负载</text>
+<rect x="44.93" y="10.12" width="6.6" height="6.6" rx="1.22" class="s4f f"/>
+<text x="55.2" y="15.77" class="s">下电阻的损耗</text>
+<rect x="113.2" y="10.12" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="123.47" y="15.77" class="s">上电阻的损耗</text>
+<line x1="181.47" y1="13.42" x2="194.91" y2="13.42" class="sec dash thick"/>
+<text x="198.58" y="15.77" class="s">空载输出</text>
+</g>
+</svg>

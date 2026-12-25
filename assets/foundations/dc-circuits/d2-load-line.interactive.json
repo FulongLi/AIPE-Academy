@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "d2-load-line",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load",
+    "kind": "range",
+    "label": {
+      "en": "Load resistance",
+      "zh-CN": "负载电阻"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "d2-load-line.f01",
+      "number": 0.3,
+      "value": {
+        "en": "0.3 Ω",
+        "zh-CN": "0.3 Ω"
+      },
+      "alt": {
+        "en": "Load 0.3 Ω, a heavy load, near the short-circuit current: the lines cross at 2.4 V and 8 A, and the load takes 19.2 W.",
+        "zh-CN": "负载 0.3 Ω，重载，接近短路电流：两线交于 2.4 V、8 A，负载得到 19.2 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Load voltage",
+            "zh-CN": "负载电压"
+          },
+          "value": {
+            "en": "2.4 V",
+            "zh-CN": "2.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "8 A",
+            "zh-CN": "8 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Load power",
+            "zh-CN": "负载功率"
+          },
+          "value": {
+            "en": "19.2 W",
+            "zh-CN": "19.2 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-load-line.f02",
+      "number": 0.6,
+      "value": {
+        "en": "0.6 Ω",
+        "zh-CN": "0.6 Ω"
+      },
+      "alt": {
+        "en": "Load 0.6 Ω, less than the resistance of the source, a heavier load: the lines cross at 4 V and 6.7 A, and the load takes 26.7 W.",
+        "zh-CN": "负载 0.6 Ω，小于电源的电阻，负载较重：两线交于 4 V、6.7 A，负载得到 26.7 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Load voltage",
+            "zh-CN": "负载电压"
+          },
+          "value": {
+            "en": "4 V",
+            "zh-CN": "4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "6.7 A",
+            "zh-CN": "6.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Load power",
+            "zh-CN": "负载功率"
+          },
+          "value": {
+            "en": "26.7 W",
+            "zh-CN": "26.7 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-load-line.f03",
+      "number": 1.2,
+      "value": {
+        "en": "1.2 Ω",
+        "zh-CN": "1.2 Ω"
+      },
+      "alt": {
+        "en": "Load 1.2 Ω, equal to the resistance of the source: the lines cross at 6 V and 5 A, half the open-circuit voltage, and the load takes 30 W, the most this source can give.",
+        "zh-CN": "负载 1.2 Ω，等于电源的电阻：两线交于 6 V、5 A，电压正好是开路电压的一半，负载得到 30 W，是这个电源能给出的最大功率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Load voltage",
+            "zh-CN": "负载电压"
+          },
+          "value": {
+            "en": "6 V",
+            "zh-CN": "6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "5 A",
+            "zh-CN": "5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Load power",
+            "zh-CN": "负载功率"
+          },
+          "value": {
+            "en": "30 W",
+            "zh-CN": "30 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-load-line.f04",
+      "number": 2.4,
+      "value": {
+        "en": "2.4 Ω",
+        "zh-CN": "2.4 Ω"
+      },
+      "alt": {
+        "en": "Load 2.4 Ω, more than the resistance of the source, a lighter load: the lines cross at 8 V and 3.3 A, and the load takes 26.7 W.",
+        "zh-CN": "负载 2.4 Ω，大于电源的电阻，负载较轻：两线交于 8 V、3.3 A，负载得到 26.7 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Load voltage",
+            "zh-CN": "负载电压"
+          },
+          "value": {
+            "en": "8 V",
+            "zh-CN": "8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "3.3 A",
+            "zh-CN": "3.3 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Load power",
+            "zh-CN": "负载功率"
+          },
+          "value": {
+            "en": "26.7 W",
+            "zh-CN": "26.7 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-load-line",
+      "number": 4.8,
+      "value": {
+        "en": "4.8 Ω",
+        "zh-CN": "4.8 Ω"
+      },
+      "alt": {
+        "en": "Load 4.8 Ω, more than the resistance of the source, a lighter load: the lines cross at 9.6 V and 2 A, and the load takes 19.2 W.",
+        "zh-CN": "负载 4.8 Ω，大于电源的电阻，负载较轻：两线交于 9.6 V、2 A，负载得到 19.2 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Load voltage",
+            "zh-CN": "负载电压"
+          },
+          "value": {
+            "en": "9.6 V",
+            "zh-CN": "9.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "2 A",
+            "zh-CN": "2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Load power",
+            "zh-CN": "负载功率"
+          },
+          "value": {
+            "en": "19.2 W",
+            "zh-CN": "19.2 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-load-line.f06",
+      "number": 9.6,
+      "value": {
+        "en": "9.6 Ω",
+        "zh-CN": "9.6 Ω"
+      },
+      "alt": {
+        "en": "Load 9.6 Ω, more than the resistance of the source, a lighter load: the lines cross at 10.7 V and 1.1 A, and the load takes 11.9 W.",
+        "zh-CN": "负载 9.6 Ω，大于电源的电阻，负载较轻：两线交于 10.7 V、1.1 A，负载得到 11.9 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Load voltage",
+            "zh-CN": "负载电压"
+          },
+          "value": {
+            "en": "10.7 V",
+            "zh-CN": "10.7 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "1.1 A",
+            "zh-CN": "1.1 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Load power",
+            "zh-CN": "负载功率"
+          },
+          "value": {
+            "en": "11.9 W",
+            "zh-CN": "11.9 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-load-line.f07",
+      "number": 19.2,
+      "value": {
+        "en": "19.2 Ω",
+        "zh-CN": "19.2 Ω"
+      },
+      "alt": {
+        "en": "Load 19.2 Ω, a light load, near the open-circuit voltage: the lines cross at 11.3 V and 0.6 A, and the load takes 6.6 W.",
+        "zh-CN": "负载 19.2 Ω，轻载，接近开路电压：两线交于 11.3 V、0.6 A，负载得到 6.6 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Load voltage",
+            "zh-CN": "负载电压"
+          },
+          "value": {
+            "en": "11.3 V",
+            "zh-CN": "11.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "0.6 A",
+            "zh-CN": "0.6 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Load power",
+            "zh-CN": "负载功率"
+          },
+          "value": {
+            "en": "6.6 W",
+            "zh-CN": "6.6 W"
+          }
+        }
+      ]
+    }
+  ]
+}

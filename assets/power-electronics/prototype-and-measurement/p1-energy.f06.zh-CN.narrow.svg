@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 397.54" width="290" height="262.01" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压加倍，故障时能释放的能量变为四倍</title>
+<desc id="figure-desc">对数坐标上储能随直流母线电压上升的一条直线，线上标出计划中的六个电压台阶。一条水平虚线表示假设的单个器件短路耐受能量；48 伏的台阶略高于它，800 伏的台阶约为它的三百倍。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电压加倍，故障时能释放的能量变为四倍</text>
+<text x="6" y="49.84" class="s secf">模型结果：470 μF 直流母线的储能（J）与其电压（V）</text>
+<text x="6" y="74.04" class="s secf">的关系，两轴均为对数坐标</text>
+<g transform="translate(0 89.06)">
+<line x1="58" y1="206.74" x2="424" y2="206.74" class="grid thin"/>
+<text x="48.9" y="212.59" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="165.1" x2="424" y2="165.1" class="grid thin"/>
+<text x="48.9" y="170.94" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="123.46" x2="424" y2="123.46" class="grid thin"/>
+<text x="48.9" y="129.3" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="81.82" x2="424" y2="81.82" class="grid thin"/>
+<text x="48.9" y="87.66" class="s secf num" text-anchor="end">100</text>
+<line x1="111.32" y1="56.74" x2="111.32" y2="206.74" class="grid thin"/>
+<line x1="183.67" y1="56.74" x2="183.67" y2="206.74" class="grid thin"/>
+<line x1="256.01" y1="56.74" x2="256.01" y2="206.74" class="grid thin"/>
+<line x1="328.36" y1="56.74" x2="328.36" y2="206.74" class="grid thin"/>
+<line x1="400.71" y1="56.74" x2="400.71" y2="206.74" class="grid thin"/>
+<text x="111.32" y="227.61" class="s secf num" text-anchor="middle">50</text>
+<text x="183.67" y="227.61" class="s secf num" text-anchor="middle">100</text>
+<text x="256.01" y="227.61" class="s secf num" text-anchor="middle">200</text>
+<text x="328.36" y="227.61" class="s secf num" text-anchor="middle">400</text>
+<text x="400.71" y="227.61" class="s secf num" text-anchor="middle">800</text>
+<line x1="58" y1="206.74" x2="424" y2="206.74" class="zero thin"/>
+<line x1="58" y1="178.06" x2="424" y2="178.06" class="sec dash"/>
+<text x="417.93" y="196.42" class="s secf" text-anchor="end">单个器件短路耐受 0.49 J</text>
+<polyline points="58,193.2 424,66.36" class="s1 thick"/>
+<circle cx="107.06" cy="176.2" r="4.86" class="s1f" style="stroke:none"/>
+<circle cx="183.67" cy="149.65" r="4.86" class="s1f" style="stroke:none"/>
+<circle cx="256.01" cy="124.58" r="4.86" class="s1f" style="stroke:none"/>
+<circle cx="328.36" cy="99.51" r="4.86" class="s1f" style="stroke:none"/>
+<circle cx="370.68" cy="84.84" r="4.86" class="s1f" style="stroke:none"/>
+<circle cx="400.71" cy="74.44" r="4.86" class="s1f" style="stroke:none"/>
+<circle cx="400.71" cy="74.44" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="6" y="16.69" class="s" text-anchor="start">直流母线 800 V：储能 150.4 J</text>
+<text x="6" y="39.22" class="s secf" text-anchor="start">器件峰值电压 805.8 V，电源电流 24 mA</text>
+</g>
+<g transform="translate(0 329.19)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">储能</text>
+<circle cx="103.37" cy="47.23" r="6.07" class="s2f" style="stroke:none"/>
+<text x="119.99" y="52.57" class="s">当前台阶</text>
+</g>
+</svg>

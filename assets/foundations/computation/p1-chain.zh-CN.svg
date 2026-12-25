@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 272.13" width="720" height="445.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一次计算是一条链：已知量、公式、结果，以及能叫停它的检查</title>
+<desc id="figure-desc">四个方框自上而下排列，用箭头相连。已知量：24 V、12 V、150 μH、100 μF、4.8 Ω、100 kHz。公式：占空比等于输出电压除以输入电压；电流的上升量等于电感两端电压乘以占空比，再除以电感与频率之积；电压纹波等于上升量除以八倍的频率与电容之积。结果：占空比 0.5，电流纹波 0.40 A，电压纹波 5.0 mV。检查：上升量等于下降量，累加的电荷给出同样的电压纹波，输入功率等于输出功率。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">一次计算是一条链：已知量、公式、结果，以及能叫停它的检查</text>
+<text x="6" y="22.55" class="s secf">小型变换器的纹波，按本课程序的算法；每个数值都带着单位</text>
+<g transform="translate(0 27.59)">
+<rect x="4" y="4" width="432" height="32.18" rx="5" class="neutral f"/>
+<text x="16" y="18.14" class="s secf" text-anchor="start">已知量，各带单位</text>
+<text x="16" y="30.06" class="" text-anchor="start">24 V、12 V、150 μH、100 μF、4.8 Ω、100 kHz</text>
+<line x1="220" y1="38.18" x2="220" y2="40.9" class="sec"/>
+<polygon points="220,45.18 221.8,40.9 218.2,40.9" class="secf" style="stroke:none"/>
+<rect x="4" y="47.18" width="432" height="56.01" rx="5" class="neutral f"/>
+<text x="16" y="61.32" class="s secf" text-anchor="start">公式，全程使用国际单位</text>
+<text x="16" y="73.23" class="" text-anchor="start">duty = v_out / v_in</text>
+<text x="16" y="85.15" class="" text-anchor="start">rise = (v_in − v_out) × duty / (inductance × frequency)</text>
+<text x="16" y="97.07" class="" text-anchor="start">电压纹波 = rise / (8 × frequency × capacitance)</text>
+<line x1="220" y1="105.18" x2="220" y2="107.91" class="sec"/>
+<polygon points="220,112.18 221.8,107.91 218.2,107.91" class="secf" style="stroke:none"/>
+<rect x="4" y="114.18" width="432" height="56.01" rx="5" class="accent f"/>
+<text x="16" y="128.32" class="s secf" text-anchor="start">结果，各带单位</text>
+<text x="16" y="140.24" class="" text-anchor="start">占空比 0.5</text>
+<text x="16" y="152.16" class="" text-anchor="start">电流纹波 0.40 A</text>
+<text x="16" y="164.07" class="" text-anchor="start">电压纹波 5.0 mV</text>
+<line x1="220" y1="172.19" x2="220" y2="174.91" class="sec"/>
+<polygon points="220,179.19 221.8,174.91 218.2,174.91" class="secf" style="stroke:none"/>
+<rect x="4" y="181.19" width="432" height="56.01" rx="5" class="neutral f"/>
+<text x="16" y="195.33" class="s secf" text-anchor="start">检查：用另一条路算出同一个数</text>
+<text x="16" y="207.25" class="" text-anchor="start">上升 0.40 A = 下降 0.40 A</text>
+<text x="16" y="219.17" class="" text-anchor="start">累加电荷得到 5.0 mV</text>
+<text x="16" y="231.08" class="" text-anchor="start">输入功率 30 W = 输出功率 30 W</text>
+</g>
+<g transform="translate(0 268.46)">
+
+</g>
+</svg>

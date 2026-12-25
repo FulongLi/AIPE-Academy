@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "figure": "q2-sampling",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "sample-rate",
+    "kind": "range",
+    "label": {
+      "en": "Sample rate",
+      "zh-CN": "采样率"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "q2-sampling.f01",
+      "number": 110.00000000000001,
+      "value": {
+        "en": "110 kHz",
+        "zh-CN": "110 kHz"
+      },
+      "alt": {
+        "en": "Sample rate 110 kHz, 1.1 samples per period: the line through the samples is a slow wave of 10 kHz, a frequency the signal does not have.",
+        "zh-CN": "采样率 110 kHz，每个周期 1.1 个采样点：连接采样点的曲线是 10 kHz 的慢波，信号里并没有这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Samples per period",
+            "zh-CN": "每周期采样点数"
+          },
+          "value": {
+            "en": "1.1",
+            "zh-CN": "1.1"
+          }
+        },
+        {
+          "label": {
+            "en": "Apparent frequency",
+            "zh-CN": "显示的频率"
+          },
+          "value": {
+            "en": "10 kHz",
+            "zh-CN": "10 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q2-sampling",
+      "number": 125.0,
+      "value": {
+        "en": "125 kHz",
+        "zh-CN": "125 kHz"
+      },
+      "alt": {
+        "en": "Sample rate 125 kHz, 1.25 samples per period: the line through the samples is a slow wave of 25 kHz, a frequency the signal does not have.",
+        "zh-CN": "采样率 125 kHz，每个周期 1.25 个采样点：连接采样点的曲线是 25 kHz 的慢波，信号里并没有这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Samples per period",
+            "zh-CN": "每周期采样点数"
+          },
+          "value": {
+            "en": "1.25",
+            "zh-CN": "1.25"
+          }
+        },
+        {
+          "label": {
+            "en": "Apparent frequency",
+            "zh-CN": "显示的频率"
+          },
+          "value": {
+            "en": "25 kHz",
+            "zh-CN": "25 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q2-sampling.f03",
+      "number": 150.0,
+      "value": {
+        "en": "150 kHz",
+        "zh-CN": "150 kHz"
+      },
+      "alt": {
+        "en": "Sample rate 150 kHz, 1.5 samples per period: the line through the samples is a slow wave of 50 kHz, a frequency the signal does not have.",
+        "zh-CN": "采样率 150 kHz，每个周期 1.5 个采样点：连接采样点的曲线是 50 kHz 的慢波，信号里并没有这个频率。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Samples per period",
+            "zh-CN": "每周期采样点数"
+          },
+          "value": {
+            "en": "1.5",
+            "zh-CN": "1.5"
+          }
+        },
+        {
+          "label": {
+            "en": "Apparent frequency",
+            "zh-CN": "显示的频率"
+          },
+          "value": {
+            "en": "50 kHz",
+            "zh-CN": "50 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q2-sampling.f04",
+      "number": 250.0,
+      "value": {
+        "en": "250 kHz",
+        "zh-CN": "250 kHz"
+      },
+      "alt": {
+        "en": "Sample rate 250 kHz, 2.5 samples per period: the line through the samples has one peak in every period of the signal, so 100 kHz can be counted, but the peaks are uneven and the shape is angular.",
+        "zh-CN": "采样率 250 kHz，每个周期 2.5 个采样点：连接采样点的曲线在信号的每个周期内有一个峰，所以能数出 100 kHz，但各个峰高低不一，形状带有棱角。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Samples per period",
+            "zh-CN": "每周期采样点数"
+          },
+          "value": {
+            "en": "2.5",
+            "zh-CN": "2.5"
+          }
+        },
+        {
+          "label": {
+            "en": "Apparent frequency",
+            "zh-CN": "显示的频率"
+          },
+          "value": {
+            "en": "100 kHz",
+            "zh-CN": "100 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q2-sampling.f05",
+      "number": 500.0,
+      "value": {
+        "en": "500 kHz",
+        "zh-CN": "500 kHz"
+      },
+      "alt": {
+        "en": "Sample rate 500 kHz, 5 samples per period: the line through the samples repeats at 100 kHz, the frequency of the signal, but its shape is angular.",
+        "zh-CN": "采样率 500 kHz，每个周期 5 个采样点：连接采样点的曲线以 100 kHz 重复，与信号的频率相同，但形状带有棱角。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Samples per period",
+            "zh-CN": "每周期采样点数"
+          },
+          "value": {
+            "en": "5",
+            "zh-CN": "5"
+          }
+        },
+        {
+          "label": {
+            "en": "Apparent frequency",
+            "zh-CN": "显示的频率"
+          },
+          "value": {
+            "en": "100 kHz",
+            "zh-CN": "100 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q2-sampling.f06",
+      "number": 1000.0,
+      "value": {
+        "en": "1 MHz",
+        "zh-CN": "1 MHz"
+      },
+      "alt": {
+        "en": "Sample rate 1 MHz, 10 samples per period: the line through the samples repeats at 100 kHz, the frequency of the signal.",
+        "zh-CN": "采样率 1 MHz，每个周期 10 个采样点：连接采样点的曲线以 100 kHz 重复，与信号的频率相同。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Samples per period",
+            "zh-CN": "每周期采样点数"
+          },
+          "value": {
+            "en": "10",
+            "zh-CN": "10"
+          }
+        },
+        {
+          "label": {
+            "en": "Apparent frequency",
+            "zh-CN": "显示的频率"
+          },
+          "value": {
+            "en": "100 kHz",
+            "zh-CN": "100 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q2-sampling.f07",
+      "number": 2000.0,
+      "value": {
+        "en": "2 MHz",
+        "zh-CN": "2 MHz"
+      },
+      "alt": {
+        "en": "Sample rate 2 MHz, 20 samples per period: the line through the samples repeats at 100 kHz, the frequency of the signal.",
+        "zh-CN": "采样率 2 MHz，每个周期 20 个采样点：连接采样点的曲线以 100 kHz 重复，与信号的频率相同。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Samples per period",
+            "zh-CN": "每周期采样点数"
+          },
+          "value": {
+            "en": "20",
+            "zh-CN": "20"
+          }
+        },
+        {
+          "label": {
+            "en": "Apparent frequency",
+            "zh-CN": "显示的频率"
+          },
+          "value": {
+            "en": "100 kHz",
+            "zh-CN": "100 kHz"
+          }
+        }
+      ]
+    }
+  ]
+}

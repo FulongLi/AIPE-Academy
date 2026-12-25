@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 457.54" width="290" height="301.56" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">持续的电压作用在表面上；偶发的尖峰要靠空气挡住</title>
+<desc id="figure-desc">在零与直流母线电压之间跳变的矩形电压，每个上升沿带一个小尖峰。虚线标出一直存在的工作电压。其中有一次，一个很窄的尖峰升到该电平的数倍：这是假设的瞬态过电压，短暂而少见。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">持续的电压作用在表面上；偶发的尖峰要靠空气</text>
+<text x="6" y="51.28" class="t">挡住</text>
+<text x="6" y="75.48" class="s secf">模型示意，时间不按比例：栅极驱动隔离带两侧的电压，</text>
+<text x="6" y="99.68" class="s secf">单位 kV</text>
+<g transform="translate(0 114.1)">
+<line x1="58" y1="166.69" x2="424" y2="166.69" class="grid thin"/>
+<text x="48.9" y="172.53" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="122.57" x2="424" y2="122.57" class="grid thin"/>
+<text x="48.9" y="128.41" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="78.45" x2="424" y2="78.45" class="grid thin"/>
+<text x="48.9" y="84.3" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="34.34" x2="424" y2="34.34" class="grid thin"/>
+<text x="48.9" y="40.18" class="s secf num" text-anchor="end">3 kV</text>
+<line x1="58" y1="166.69" x2="424" y2="166.69" class="zero thin"/>
+<line x1="58" y1="166.69" x2="424" y2="166.69" class="zero thin"/>
+<line x1="58" y1="131.4" x2="424" y2="131.4" class="sec dash"/>
+<polyline points="58,166.69 94.6,166.69 94.6,129.56 97.16,131.4 131.2,131.4 131.2,166.69 167.8,166.69 167.8,129.56 170.36,131.4 204.4,131.4 204.4,166.69 241,166.69 241,129.56 243.56,131.4 277.6,131.4 277.6,166.69 314.2,166.69 314.2,129.56 316.76,131.4 330.3,131.4 332.5,47.57 336.16,131.4 350.8,131.4 350.8,166.69 387.4,166.69 387.4,129.56 389.96,131.4 424,131.4 424,166.69" class="s1 thick"/>
+<circle cx="332.5" cy="47.57" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="318.84" y="53.41" class="s" text-anchor="end">瞬态 2.7 kV</text>
+</g>
+<g transform="translate(0 301.57)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">隔离带两侧的电压，每次关断达到 842 V</text>
+<line x1="6" y1="56.41" x2="39.38" y2="56.41" class="sec dash thick"/>
+<text x="48.48" y="61.75" class="s">工作电压 800 V：决定爬电距离</text>
+<circle cx="13.51" cy="82.28" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="87.62" class="s">假设的瞬态过电压：决定电气间隙</text>
+<text x="6" y="118.5" class="s secf">800 V 和 842 V 是逆变器的模型结果；瞬态过电压为假</text>
+<text x="6" y="142.7" class="s secf">设值，不取自任何标准。不是测量值。</text>
+</g>
+</svg>

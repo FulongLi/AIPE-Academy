@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 20 | 3 | 1 | 7 |
-| Power Electronics | 22 | 2 | 43 | 5 | 29 | 34 |
+| Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
+| Power Electronics | 22 | 2 | 53 | 5 | 29 | 29 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 63 | 8 | 34 | 45 |
+| **All** | 71 | 5 | 89 | 8 | 34 | 33 |
 
 ## 1. Foundations
 
@@ -36,31 +36,26 @@ Requires: none.
 
 Requires: none.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Quantities, units and engineering estimation: Carry SI units and prefixes through a calculation and judge whether a result has a plausible order of magnitude.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Quantities, units and engineering estimation (`/academy/foundations/quantities-units-and-estimation/`, en) | lesson | draft | Carry SI units and prefixes through a calculation, and use the units to check a formula | - |
+| 物理量、单位与工程估算 (`/academy/foundations/quantities-units-and-estimation-zh/`, zh-CN) | lesson | draft | 计算时始终带着国际单位制（SI）的单位和词头，并用单位检查公式 | - |
 
 ### 1.3 DC circuits (`f.dc-circuits`)
 
 Requires: `f.quantities`.
 
-**2 of 3 lessons written** · 0 website articles · 1 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | 一个简单电路用了多少电？ (`/academy/foundations/first-circuit-zh/`, zh-CN) | lesson | available | 区分电压、电流、功率和能量 | - |
-| DC circuit fundamentals: voltage, current, power and the circuit laws (`/academy/foundations/dc-circuit-fundamentals/`, en) | lesson | available | Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh | `orientation` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Node, mesh and equivalent-circuit methods: Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis.
-
-</details>
+| DC circuit fundamentals: voltage, current, power and the circuit laws (`/academy/foundations/dc-circuit-fundamentals/`, en) | lesson | draft | Mark a voltage and a current with reference directions and tell whether an element takes or delivers power | `orientation`, `quantities-units-and-estimation` |
+| 直流电路基础：电压、电流、功率与电路定律 (`/academy/foundations/dc-circuit-fundamentals-zh/`, zh-CN) | lesson | draft | 给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率 | `orientation`, `quantities-units-and-estimation-zh` |
+| Node, mesh and equivalent-circuit methods (`/academy/foundations/circuit-analysis-methods/`, en) | lesson | draft | Solve a resistor network by node analysis, and say when mesh analysis is the shorter route | `dc-circuit-fundamentals` |
+| 节点法、网孔法与等效电路 (`/academy/foundations/circuit-analysis-methods-zh/`, zh-CN) | lesson | draft | 用节点法求解电阻网络，并说出什么时候网孔法更省事 | `dc-circuit-fundamentals-zh` |
 
 ### 1.4 Calculus and differential equations (`f.calculus`)
 
@@ -71,7 +66,7 @@ Requires: `f.quantities`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Rates, areas and first-order equations (`/academy/foundations/rates-areas-and-first-order-equations/`, en) | lesson | draft | Read the slope of a waveform as a rate, with its unit | `dc-circuit-fundamentals` |
-| 变化率、面积与一阶方程 (`/academy/foundations/rates-areas-and-first-order-equations-zh/`, zh-CN) | lesson | draft | 把波形的斜率读成变化率，并带上单位 | `dc-circuit-fundamentals` |
+| 变化率、面积与一阶方程 (`/academy/foundations/rates-areas-and-first-order-equations-zh/`, zh-CN) | lesson | draft | 把波形的斜率读成变化率，并带上单位 | `dc-circuit-fundamentals-zh` |
 
 ### 1.5 Energy storage dynamics (`f.dynamics`)
 
@@ -82,7 +77,7 @@ Requires: `f.dc-circuits`, `f.calculus`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Capacitors, inductors and RC/RL transients (`/academy/foundations/capacitors-inductors-and-rc-rl-transients/`, en) | lesson | draft | Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations` |
-| 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations-zh` |
+| 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals-zh`, `rates-areas-and-first-order-equations-zh` |
 | RLC circuits and resonance (`/academy/foundations/rlc-circuits-and-resonance/`, en) | lesson | draft | Find the natural frequency and the characteristic impedance of an inductor and a capacitor | `capacitors-inductors-and-rc-rl-transients` |
 | RLC 电路与谐振 (`/academy/foundations/rlc-circuits-and-resonance-zh/`, zh-CN) | lesson | draft | 求出一只电感和一只电容的固有频率和特征阻抗 | `capacitors-inductors-and-rc-rl-transients-zh` |
 
@@ -105,15 +100,14 @@ Requires: `f.quantities`, `f.dynamics`.
 
 Requires: `f.quantities`, `f.dynamics`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Python for engineering calculations: Write a short, checked Python calculation with units, assertions and a plot.
-- Numerical integration of circuit equations: Integrate a circuit's differential equations with a fixed step and recognise step-size error.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Python for engineering calculations (`/academy/foundations/python-for-engineering-calculations/`, en) | lesson | draft | Keep a calculation in SI units and convert only where a value enters or leaves the program | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
+| 用 Python 做工程计算 (`/academy/foundations/python-for-engineering-calculations-zh/`, zh-CN) | lesson | draft | 让计算全程使用国际单位，只在数值进入或离开程序的地方换算 | `dc-circuit-fundamentals-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Numerical integration of circuit equations (`/academy/foundations/numerical-integration-of-circuit-equations/`, en) | lesson | draft | Step a circuit equation forward in time with a fixed step, by forward Euler and by the midpoint rule | `python-for-engineering-calculations`, `rates-areas-and-first-order-equations` |
+| 电路方程的数值积分 (`/academy/foundations/numerical-integration-of-circuit-equations-zh/`, zh-CN) | lesson | draft | 用固定步长把电路方程在时间上逐步推进，会用前向欧拉法和中点法 | `python-for-engineering-calculations-zh`, `rates-areas-and-first-order-equations-zh` |
 
 ### 1.8 Electricity and magnetism (`f.electromagnetism`)
 
@@ -130,15 +124,14 @@ Requires: `f.quantities`, `f.calculus`.
 
 Requires: `f.dc-circuits`, `f.dynamics`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Diodes and transistors as switches: Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.
-- Measuring voltage, current and time: Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Diodes and transistors as switches (`/academy/foundations/diodes-and-transistors-as-switches/`, en) | lesson | draft | Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
+| 用作开关的二极管与晶体管 (`/academy/foundations/diodes-and-transistors-as-switches-zh/`, zh-CN) | lesson | draft | 读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替 | `dc-circuit-fundamentals-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Measuring voltage, current and time (`/academy/foundations/measuring-voltage-current-and-time/`, en) | lesson | draft | Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform | `periodic-waveforms-average-rms-and-harmonics`, `capacitors-inductors-and-rc-rl-transients`, `diodes-and-transistors-as-switches` |
+| 电压、电流和时间的测量 (`/academy/foundations/measuring-voltage-current-and-time-zh/`, zh-CN) | lesson | draft | 说出直流电压表、真有效值表和平均值响应表对同一个波形各显示哪个数 | `periodic-waveforms-average-rms-and-harmonics-zh`, `capacitors-inductors-and-rc-rl-transients-zh`, `diodes-and-transistors-as-switches-zh` |
 
 ### 1.10 Magnetism and measurement (`f.magnetism`)
 
@@ -155,14 +148,12 @@ Requires: `f.dynamics`, `f.electronics`.
 
 Requires: `f.quantities`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Vectors, matrices and state space: Write a circuit as a state-space model and read its eigenvalues as time constants.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Vectors, matrices and state space (`/academy/foundations/vectors-matrices-and-state-space/`, en) | lesson | draft | Write a circuit's two storage laws as dx/dt = Ax + Bu and say what each entry of the matrix means | `rlc-circuits-and-resonance` |
+| 向量、矩阵与状态空间 (`/academy/foundations/vectors-matrices-and-state-space-zh/`, zh-CN) | lesson | draft | 把电路的两条储能定律写成 dx/dt = Ax + Bu，并说出矩阵每个元素的含义 | `rlc-circuits-and-resonance-zh` |
 
 ### 1.12 Signals and feedback (`f.signals`)
 
@@ -442,20 +433,24 @@ Requires: `pe.modelling`.
 
 Requires: `pe.devices`, `pe.topologies`.
 
-**0 of 6 lessons written** · 0 website articles · 6 planned
+**4 of 6 lessons written** · 0 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
+| From schematic to prototype: a bring-up plan (`/academy/power-electronics/from-schematic-to-prototype/`, en) | lesson | draft | Order the first power-up of a converter into stages, each of which adds one thing | `practical-design` |
+| 从原理图到样机：首次上电计划 (`/academy/power-electronics/from-schematic-to-prototype-zh/`, zh-CN) | lesson | draft | 把变换器的首次上电排成若干阶段，每个阶段只新增一样东西 | `practical-design` |
+| Measuring efficiency and loss (`/academy/power-electronics/measuring-efficiency-and-loss/`, en) | lesson | draft | Say why an efficiency near 99 % cannot be found from input and output power alone | `loss-breakdown-and-efficiency-curves` |
+| 效率与损耗的测量 (`/academy/power-electronics/measuring-efficiency-and-loss-zh/`, zh-CN) | lesson | draft | 说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得 | `loss-breakdown-and-efficiency-curves-zh` |
+| Pre-charge and converter protection (`/academy/power-electronics/precharge-and-converter-protection/`, en) | lesson | draft | Size a pre-charge resistor from peak current, charging time and absorbed energy | `dead-time-miller-turn-on-and-protection` |
+| 预充电与变换器保护 (`/academy/power-electronics/precharge-and-converter-protection-zh/`, zh-CN) | lesson | draft | 根据峰值电流、充电时间和吸收的能量选定预充电电阻 | `dead-time-miller-turn-on-and-protection-zh` |
+| Insulation, creepage and clearance (`/academy/power-electronics/insulation-creepage-and-clearance/`, en) | lesson | draft | Say what clearance and creepage guard against, and which inputs push each of them up | `high-side-driving-and-isolation` |
+| 绝缘、爬电距离与电气间隙 (`/academy/power-electronics/insulation-creepage-and-clearance-zh/`, zh-CN) | lesson | draft | 说出电气间隙和爬电距离各自防范什么，以及哪些因素会使它们增大 | `high-side-driving-and-isolation-zh` |
 
-<details><summary>Planned, not written: 6</summary>
+<details><summary>Planned, not written: 2</summary>
 
-- From schematic to prototype: a bring-up plan: Plan the staged power-up of a converter prototype with defined observations and stop conditions.
 - Current and voltage sensing: Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.
 - Probing switching waveforms: Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.
-- Measuring efficiency and loss: Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.
-- Pre-charge and converter protection: Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.
-- Insulation, creepage and clearance: Say what sets creepage and clearance, and place given distances on a board.
 
 </details>
 
@@ -503,17 +498,13 @@ Requires: `pe.isolated`, `f.signals`.
 
 Requires: `pe.control`, `pe.practical`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Systems and applications (`/academy/power-electronics/systems-applications/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `practical-design` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- From specification to design review: Turn an application requirement into a converter specification and review a design against it.
-
-</details>
+| From specification to design review (`/academy/power-electronics/converter-specification-to-design-review/`, en) | lesson | draft | Turn an application requirement into specification rows: a quantity, a limit, a condition and a way to verify it | `systems-applications` |
+| 从规格到设计评审 (`/academy/power-electronics/converter-specification-to-design-review-zh/`, zh-CN) | lesson | draft | 把一条应用需求写成规格行：物理量、限值、条件和验证方法 | `systems-applications` |
 
 ### 2.20 Wireless power transfer (`pe.wireless-power`)
 
