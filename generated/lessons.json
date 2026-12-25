@@ -21,7 +21,7 @@
       "level": "undergraduate",
       "module": "pe.boost",
       "next": [
-        "gate-drive-requirements"
+        "buck-boost-converter-fundamentals"
       ],
       "prerequisites": [
         "buck-converter-fundamentals",
@@ -31,7 +31,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "5b9b70e146c70c5df12807e9d2dc5ca9fe385c764e8e20db0bf5e84c2b6d9601",
+      "sha256": "93b727bb51a0bc3fbe15b35d064ffbcd1e384f9c6b071a9cd4e63290d16940ce",
       "slug": "boost-converter-fundamentals",
       "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.md",
       "sources_verification": "not-verified-online",
@@ -74,7 +74,7 @@
       "level": "undergraduate",
       "module": "pe.boost",
       "next": [
-        "gate-drive-requirements-zh"
+        "buck-boost-converter-fundamentals-zh"
       ],
       "prerequisites": [
         "buck-converter-fundamentals",
@@ -84,7 +84,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "325d667b1922deaa92b8df59135a1e651cad9c8e832adf7dc983034a85f716ef",
+      "sha256": "c2a8aaa941f8f4ee62a1ea10248b8ff598486e1343f4e6cbfd65335c4174fe94",
       "slug": "boost-converter-fundamentals-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -105,6 +105,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/boost-converter-fundamentals-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "buck-boost-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/buck_boost_converter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor",
+        "Find the inductor current and what the switch and the diode must block",
+        "Compare it with the buck and the boost converter and say what its wider range costs"
+      ],
+      "level": "undergraduate",
+      "module": "pe.boost",
+      "next": [
+        "gate-drive-requirements"
+      ],
+      "prerequisites": [
+        "boost-converter-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "bd964cef6f70ac3a3b6546e21bb6521f31e9cbe327b1bab0107c76286241a1b0",
+      "slug": "buck-boost-converter-fundamentals",
+      "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Buck-boost converter fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "original",
+      "translations": {
+        "en": "buck-boost-converter-fundamentals",
+        "zh-CN": "buck-boost-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/buck-boost-converter-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "buck-boost-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/buck_boost_converter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压",
+        "求出电感电流，以及开关和二极管要阻断的电压",
+        "把它与 Buck、Boost 变换器比较，说出更宽的范围要付出什么代价"
+      ],
+      "level": "undergraduate",
+      "module": "pe.boost",
+      "next": [
+        "gate-drive-requirements-zh"
+      ],
+      "prerequisites": [
+        "boost-converter-fundamentals-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "da8506d445ef61534e854a766d2b5d4ed26a2f2b2206ea4434c9d8ed27568c86",
+      "slug": "buck-boost-converter-fundamentals-zh",
+      "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Buck-Boost 变换器基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "buck-boost-converter-fundamentals",
+        "zh-CN": "buck-boost-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/buck-boost-converter-fundamentals-zh/"
     },
     {
       "academic_references": [

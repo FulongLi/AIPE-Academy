@@ -2764,7 +2764,7 @@
       "switching-cells-and-steady-state-balance"
     ],
     "next": [
-      "gate-drive-requirements"
+      "buck-boost-converter-fundamentals"
     ],
     "learning_objectives": [
       "Derive the conversion ratio of the boost converter from volt-second balance, and its inductor current from charge balance",
@@ -2810,7 +2810,7 @@
       "switching-cells-and-steady-state-balance-zh"
     ],
     "next": [
-      "gate-drive-requirements-zh"
+      "buck-boost-converter-fundamentals-zh"
     ],
     "learning_objectives": [
       "用伏秒平衡推导 Boost 变换器的电压变换比，用电荷平衡求出电感电流",
@@ -2826,6 +2826,96 @@
     ],
     "labs": [
       "labs/power-electronics/boost_converter.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Buck-boost converter fundamentals",
+    "slug": "buck-boost-converter-fundamentals",
+    "domain": "power-electronics",
+    "track": "dc-dc-conversion",
+    "module": "pe.boost",
+    "concept": "buck-boost-converter-fundamentals",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.md",
+    "language": "en",
+    "prerequisites": [
+      "boost-converter-fundamentals"
+    ],
+    "next": [
+      "gate-drive-requirements"
+    ],
+    "learning_objectives": [
+      "Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor",
+      "Find the inductor current and what the switch and the diode must block",
+      "Compare it with the buck and the boost converter and say what its wider range costs"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/buck_boost_converter.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Buck-Boost 变换器基础",
+    "slug": "buck-boost-converter-fundamentals-zh",
+    "domain": "power-electronics",
+    "track": "dc-dc-conversion",
+    "module": "pe.boost",
+    "concept": "buck-boost-converter-fundamentals",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "boost-converter-fundamentals-zh"
+    ],
+    "next": [
+      "gate-drive-requirements-zh"
+    ],
+    "learning_objectives": [
+      "由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压",
+      "求出电感电流，以及开关和二极管要阻断的电压",
+      "把它与 Buck、Boost 变换器比较，说出更宽的范围要付出什么代价"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/buck_boost_converter.py"
     ],
     "estimated_time": 45,
     "tools": [

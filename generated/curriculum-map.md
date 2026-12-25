@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
-| Power Electronics | 22 | 2 | 71 | 5 | 29 | 20 |
+| Power Electronics | 22 | 2 | 73 | 5 | 29 | 19 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 79 | 8 | 34 | 37 |
+| **All** | 71 | 6 | 81 | 8 | 34 | 36 |
 
 ## 1. Foundations
 
@@ -258,21 +258,17 @@ Requires: `pe.topologies`.
 
 Requires: `pe.buck`.
 
-**1 of 2 lessons written** · 3 website articles · 1 planned
+**2 of 2 lessons written** · 3 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | The boost converter: a higher voltage from a lower one (`/academy/power-electronics/boost-converter-fundamentals/`, en) | lesson | draft | Derive the conversion ratio of the boost converter from volt-second balance, and its inductor current from charge balance | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance` |
 | Boost 变换器：从低电压得到高电压 (`/academy/power-electronics/boost-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 用伏秒平衡推导 Boost 变换器的电压变换比，用电荷平衡求出电感电流 | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance-zh` |
+| Buck-boost converter fundamentals (`/academy/power-electronics/buck-boost-converter-fundamentals/`, en) | lesson | draft | Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor | `boost-converter-fundamentals` |
+| Buck-Boost 变换器基础 (`/academy/power-electronics/buck-boost-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压 | `boost-converter-fundamentals-zh` |
 | [Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/boost-converter-from-zero-to-everything/) | article | external | Design a boost converter from requirement to component values and explain why its control is harder than the buck's. | `buck-converter-fundamentals` |
 | [Buck–Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/buck-boost-converter-from-zero-to-everything/) | article | external | Compare the inverting and four-switch buck-boost converters and quantify the device stress paid for stepping both ways. | `boost-converter-from-zero-to-everything` |
 | [Ćuk, SEPIC and Zeta: The Fourth-Order Family](https://aipel.co.uk/resources/blog/cuk-sepic-zeta-converters/) | article | external | Choose between Cuk, SEPIC and Zeta converters from their port-current waveforms and capacitive energy transfer. | `buck-boost-converter-from-zero-to-everything` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Buck-boost converter fundamentals: Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost.
-
-</details>
 
 ### 2.6 Gate driving and protection (`pe.gate-driving`)
 

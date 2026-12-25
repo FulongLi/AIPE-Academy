@@ -181,6 +181,13 @@ Two more lesson pages (English and `-zh`), `draft`, the Chinese edition `machine
 - **One more interactive figure** of kind `range`: `g1-gain` (load, five steps, unevenly spaced). The gain axis ends at 2.4; the peaks of the two lightest loads lie above it, and their read-outs give the value.
 - The lesson was a `planned` entry of the map and is now a lesson, so the map holds 37 planned entries. `next` changed on `soft-switching-zvs-and-zcs` and its `-zh` twin, whose navigation line now names this lesson. Stage 06 of the seven-stage path lists the lesson.
 
+## What changes for the website with the buck-boost converter
+
+Two more lesson pages (English and `-zh`), `draft`, the Chinese edition `machine-translation`: `buck-boost-converter-fundamentals` in module `pe.boost`, under `/academy/power-electronics/`. Its figures arrive as `assets/academy/power-electronics/buck-boost/*.svg`, with narrow twins.
+
+- **One more interactive figure** of kind `range`: `u1-waveforms` (duty cycle, six steps from 0.2 to 0.7, evenly spaced).
+- The lesson was a `planned` entry of the map and is now a lesson, so the map holds 36 planned entries. `next` changed on `boost-converter-fundamentals` and its `-zh` twin, whose navigation line now names this lesson before the article on the website. Stage 03 of the seven-stage path lists the lesson.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

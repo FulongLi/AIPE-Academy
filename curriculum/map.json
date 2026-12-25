@@ -160,6 +160,7 @@
             "boost-converter-fundamentals",
             "boost-converter-fundamentals-zh",
             "buck-boost-converter-fundamentals",
+            "buck-boost-converter-fundamentals-zh",
             "boost-converter-from-zero-to-everything",
             "buck-boost-converter-from-zero-to-everything",
             "cuk-sepic-zeta-converters"
@@ -1574,17 +1575,6 @@
       "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
       "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "buck-boost-converter-fundamentals",
-      "kind": "planned",
-      "title": "Buck-boost converter fundamentals",
-      "module": "pe.boost",
-      "language": "en",
-      "learning_objective": "Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost.",
-      "prerequisites": [
-        "boost-converter-fundamentals"
-      ]
     },
     {
       "slug": "cascaded-loops-limits-and-anti-windup",

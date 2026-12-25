@@ -38,7 +38,7 @@ import inverter_core as core  # noqa: E402
 
 q, positive = core.q, core.positive
 MODEL = "aipe-academy-buck-boost-1"
-DUTIES = (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
+DUTIES = (0.2, 0.3, 0.4, 0.5, 0.6, 0.7)
 
 
 def operate(v_in: float, v_out: float, inductance: float, f: float, i_out: float) -> dict:
@@ -65,11 +65,10 @@ def operate(v_in: float, v_out: float, inductance: float, f: float, i_out: float
 def three_converters(duty: float) -> dict:
     """Ideal continuous conduction at one duty cycle: output over input voltage, inductor current over output
     current, and what the devices block over the input voltage."""
-    return {"buck": {"voltage_ratio": duty, "inductor_current_over_output_current": 1.0, "blocking_voltage_over_input_voltage": 1.0},
-            "boost": {"voltage_ratio": 1.0 / (1.0 - duty), "inductor_current_over_output_current": 1.0 / (1.0 - duty),
-                      "blocking_voltage_over_input_voltage": 1.0 / (1.0 - duty)},
-            "buck_boost": {"voltage_ratio": duty / (1.0 - duty), "inductor_current_over_output_current": 1.0 / (1.0 - duty),
-                           "blocking_voltage_over_input_voltage": 1.0 / (1.0 - duty)}}
+    rows = {"buck": (duty, 1.0, 1.0), "boost": (1.0 / (1.0 - duty), 1.0 / (1.0 - duty), 1.0 / (1.0 - duty)),
+            "buck_boost": (duty / (1.0 - duty), 1.0 / (1.0 - duty), 1.0 / (1.0 - duty))}
+    return {name: {"voltage_ratio": q(a, "1"), "inductor_current_over_output_current": q(b, "1"), "blocking_voltage_over_input_voltage": q(c, "1")}
+            for name, (a, b, c) in rows.items()}
 
 
 def analyse(v_in: float = 24.0, v_out: float = 12.0, inductance: float = 150e-6, capacitance: float = 100e-6, frequency: float = 100e3,
@@ -89,11 +88,10 @@ def analyse(v_in: float = 24.0, v_out: float = 12.0, inductance: float = 150e-6,
     ripple = charge / capacitance
     if ripple > 0.1 * v_out:
         raise ValueError(f"the output ripple would be {ripple:.2g} V: the model takes the output voltage as stiff, so capacitance and frequency must keep it below a tenth of v-out")
-    resistance = v_out / load_current
     rows = []
-    for duty in DUTIES:                                   # the same load resistor at other duty cycles, continuous conduction
+    for duty in DUTIES:                                   # the same load current at other duty cycles, continuous conduction
         out = v_in * duty / (1.0 - duty)
-        current = out / resistance
+        current = load_current
         swing = v_in * duty / (inductance * frequency)
         mean = current / (1.0 - duty)
         rows.append({"duty_cycle": q(duty, "1"), "output_voltage": q(out, "V"), "load_current": q(current, "A"), "inductor_current": q(mean, "A"),
@@ -128,7 +126,7 @@ def analyse(v_in: float = 24.0, v_out: float = 12.0, inductance: float = 150e-6,
         "against_duty_cycle": rows,
         "waveform": wave,
         "assumptions": ["Ideal switch and diode, no loss; stiff input and output voltages for the currents.",
-                        "The table against the duty cycle keeps the load resistor and assumes continuous conduction."],
+                        "The table against the duty cycle keeps the load current and assumes continuous conduction."],
         "limitations": ["A calculation on ideal elements, not a measurement. With loss the output voltage falls off at a high duty cycle."],
     }
 

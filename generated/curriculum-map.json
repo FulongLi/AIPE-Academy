@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 79,
+    "draft": 81,
     "external": 34,
     "outline": 8,
-    "planned": 37
+    "planned": 36
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -758,10 +758,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 71,
+        "draft": 73,
         "external": 29,
         "outline": 5,
-        "planned": 20
+        "planned": 19
       },
       "domain": "power-electronics",
       "modules": [
@@ -1464,18 +1464,52 @@
               "url": "/academy/power-electronics/boost-converter-fundamentals-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/buck_boost_converter.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost."
+                "Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor",
+                "Find the inductor current and what the switch and the diode must block",
+                "Compare it with the buck and the boost converter and say what its wider range costs"
               ],
               "prerequisites": [
                 "boost-converter-fundamentals"
               ],
               "slug": "buck-boost-converter-fundamentals",
-              "title": "Buck-boost converter fundamentals"
+              "title": "Buck-boost converter fundamentals",
+              "translations": {
+                "zh-CN": "buck-boost-converter-fundamentals-zh"
+              },
+              "url": "/academy/power-electronics/buck-boost-converter-fundamentals/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/buck_boost_converter.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压",
+                "求出电感电流，以及开关和二极管要阻断的电压",
+                "把它与 Buck、Boost 变换器比较，说出更宽的范围要付出什么代价"
+              ],
+              "prerequisites": [
+                "boost-converter-fundamentals-zh"
+              ],
+              "slug": "buck-boost-converter-fundamentals-zh",
+              "title": "Buck-Boost 变换器基础",
+              "translations": {
+                "en": "buck-boost-converter-fundamentals"
+              },
+              "url": "/academy/power-electronics/buck-boost-converter-fundamentals-zh/"
             },
             {
               "availability": "external",
