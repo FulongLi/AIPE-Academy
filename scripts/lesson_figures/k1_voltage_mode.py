@@ -95,7 +95,8 @@ def fig_modulator() -> Figure:
         saw += [(10 * k, 0.0), (10 * (k + 1), ramp), (10 * (k + 1), 0.0)]
     top.curve(saw, "s1 thick")
     fig.line(top.x, top.py(control), top.x + top.w, top.py(control), "s2 thick")
-    fig.text(6.0, s * 1.0, T(f"control voltage {num(control, 0)} V on a ramp of {num(ramp, 0)} V: duty cycle {num(duty, 1)}",
+    fig.text(6.0, s * 1.0, T((f"control {num(control, 0)} V, ramp {num(ramp, 0)} V: duty cycle {num(duty, 1)}" if narrow() else
+                              f"control voltage {num(control, 0)} V on a ramp of {num(ramp, 0)} V: duty cycle {num(duty, 1)}"),
                              f"控制电压 {num(control, 0)} V，锯齿波峰值 {num(ramp, 0)} V：占空比 {num(duty, 1)}"), "s")
     second = top.y + top.h + s * 2.0
     low = Plot(fig, 40, second + s * 0.6, 380, 34, (0.0, 30.0), (-0.15, 1.3))
