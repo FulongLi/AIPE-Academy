@@ -72,7 +72,7 @@ $$
 H(s) = \frac{1}{1 + s\,\dfrac{L}{R} + s^2 LC}
 $$
 
-The denominator is zero for two values of $$s$$: two poles. Far above them the term with $$s^2$$ rules, so the gain falls by 40 dB per decade and the phase ends at −180°. In between stands a resonance, the subject of the planned lesson *RLC circuits and resonance*, with
+The denominator is zero for two values of $$s$$: two poles. Far above them the term with $$s^2$$ rules, so the gain falls by 40 dB per decade and the phase ends at −180°. In between stands a resonance, the subject of the lesson [RLC circuits and resonance](../circuits/rlc-circuits-and-resonance.md), with
 
 $$
 f_0 = \frac{1}{2\pi\sqrt{LC}}, \qquad Q = R\,\sqrt{\frac{C}{L}}

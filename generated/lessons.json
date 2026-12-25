@@ -193,7 +193,8 @@
       "level": "beginner",
       "module": "f.dynamics",
       "next": [
-        "periodic-waveforms-average-rms-and-harmonics"
+        "periodic-waveforms-average-rms-and-harmonics",
+        "rlc-circuits-and-resonance"
       ],
       "prerequisites": [
         "dc-circuit-fundamentals",
@@ -202,7 +203,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "c81c17a80e4b14702c60b3b95d13106a75116a28c3a5a5031fbd8cd5e2ae68b8",
+      "sha256": "b78686f1174e857ca85261b0ce1bdb34e10c1e90ed66eae7d6e4d49d98069640",
       "slug": "capacitors-inductors-and-rc-rl-transients",
       "source": "curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.md",
       "sources_verification": "not-verified-online",
@@ -245,7 +246,8 @@
       "level": "beginner",
       "module": "f.dynamics",
       "next": [
-        "periodic-waveforms-average-rms-and-harmonics-zh"
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "rlc-circuits-and-resonance-zh"
       ],
       "prerequisites": [
         "dc-circuit-fundamentals",
@@ -254,7 +256,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "8992cac4fcdbf2c18f725479abb5ca6607be6543c5e38ef6dc3e024c6663b3c5",
+      "sha256": "78f08f8a74132b576f3fc36cfd851c71fa34547f33c1f70105e4286137f7a814",
       "slug": "capacitors-inductors-and-rc-rl-transients-zh",
       "source": "curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2021,7 +2023,8 @@
       "level": "beginner",
       "module": "f.ac",
       "next": [
-        "phasors-impedance-and-ac-power"
+        "phasors-impedance-and-ac-power",
+        "complex-numbers-for-ac-circuits"
       ],
       "prerequisites": [
         "capacitors-inductors-and-rc-rl-transients"
@@ -2029,7 +2032,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "b925d20928b15bd0ed0f6d9f3ece88cf3bcd5437d161b8d57736e9c4f45440c7",
+      "sha256": "310a24c93c08c55af949199572cea98c0b69c285ecf6060c8a3e2bc254ac07a7",
       "slug": "periodic-waveforms-average-rms-and-harmonics",
       "source": "curriculum/foundations/circuits/periodic-waveforms-average-rms-and-harmonics.md",
       "sources_verification": "not-verified-online",
@@ -2073,7 +2076,8 @@
       "level": "beginner",
       "module": "f.ac",
       "next": [
-        "phasors-impedance-and-ac-power-zh"
+        "phasors-impedance-and-ac-power-zh",
+        "complex-numbers-for-ac-circuits-zh"
       ],
       "prerequisites": [
         "capacitors-inductors-and-rc-rl-transients-zh"
@@ -2081,7 +2085,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "9a0de1a44656fdcf9e34c30c2c83446b2bd8e6bb5f1b5f36ce7f0a32566491d7",
+      "sha256": "4ea380cbee789bd5d05bb6735894c90226c09713357967750c7c9d13551c6743",
       "slug": "periodic-waveforms-average-rms-and-harmonics-zh",
       "source": "curriculum/foundations/circuits/periodic-waveforms-average-rms-and-harmonics.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2134,7 +2138,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "b610afb38c9d217d7dbe439f2da203c3812b1a99521cdb0c67c9b29e9d24fbfb",
+      "sha256": "95d591bbebdbacad7547aba9a2549a8e9a6feb07ea01da150a5182d98c9003b3",
       "slug": "phasors-impedance-and-ac-power",
       "source": "curriculum/foundations/circuits/phasors-impedance-and-ac-power.md",
       "sources_verification": "not-verified-online",
@@ -2187,7 +2191,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "0d74b1ad9cd42fe8c1d9eabe1db4ae8285c72069b5725cff0d2f96f73c3ac3f8",
+      "sha256": "f87ca210124a1e790a386ef11aee3020cb355a4d59ca391490eea803ad1a303a",
       "slug": "phasors-impedance-and-ac-power-zh",
       "source": "curriculum/foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2530,7 +2534,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "a20170fa59d0d8016622f233f8d2a35d430abc26012d03d2e9f5c9c89796c850",
+      "sha256": "e80ee7b1dc03ca3d7b002e482151e78a5fa8d9f0c6e9639a7fd4fd5c8621e58b",
       "slug": "rlc-circuits-and-resonance",
       "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.md",
       "sources_verification": "not-verified-online",
@@ -2581,7 +2585,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "e1b5dbba55b7236aedf30b0170da5d81d5106f8d8c7f1fdeead012adde08cd3b",
+      "sha256": "7d08f6890b5cfaeee0abaafa203f10d253e29f70afd02887c9ca179871421b74",
       "slug": "rlc-circuits-and-resonance-zh",
       "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3310,12 +3314,12 @@
       ],
       "prerequisites": [
         "phasors-impedance-and-ac-power",
-        "capacitors-inductors-and-rc-rl-transients"
+        "rlc-circuits-and-resonance"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "74836ac4d77cddd4f482dc603202232d5c1d8b240217aa1c055552744e0e6934",
+      "sha256": "354172c381d5cde87501009cb2a68a354892c4cd05f293eb80b42da8612570b7",
       "slug": "transfer-functions-and-bode-plots",
       "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.md",
       "sources_verification": "not-verified-online",
@@ -3362,12 +3366,12 @@
       ],
       "prerequisites": [
         "phasors-impedance-and-ac-power-zh",
-        "capacitors-inductors-and-rc-rl-transients-zh"
+        "rlc-circuits-and-resonance-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "ac41f9043135174cf22dfdfbbc7155412ca2a7bf98c115b40b1f7f20f8ce0554",
+      "sha256": "a47e109a5afbd44bbce947c978add0d09486848f080dab360b2d1eb022f3a3a8",
       "slug": "transfer-functions-and-bode-plots-zh",
       "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.zh-CN.md",
       "sources_verification": "not-verified-online",

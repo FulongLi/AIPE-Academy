@@ -364,7 +364,8 @@
       "rates-areas-and-first-order-equations"
     ],
     "next": [
-      "periodic-waveforms-average-rms-and-harmonics"
+      "periodic-waveforms-average-rms-and-harmonics",
+      "rlc-circuits-and-resonance"
     ],
     "learning_objectives": [
       "Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage",
@@ -409,7 +410,8 @@
       "rates-areas-and-first-order-equations-zh"
     ],
     "next": [
-      "periodic-waveforms-average-rms-and-harmonics-zh"
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "rlc-circuits-and-resonance-zh"
     ],
     "learning_objectives": [
       "由电流求电容电压的斜率，由电压求电感电流的斜率",
@@ -637,7 +639,8 @@
       "capacitors-inductors-and-rc-rl-transients"
     ],
     "next": [
-      "phasors-impedance-and-ac-power"
+      "phasors-impedance-and-ac-power",
+      "complex-numbers-for-ac-circuits"
     ],
     "learning_objectives": [
       "Compute the average and the RMS value of rectangular, triangular and sinusoidal waveforms",
@@ -682,7 +685,8 @@
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
-      "phasors-impedance-and-ac-power-zh"
+      "phasors-impedance-and-ac-power-zh",
+      "complex-numbers-for-ac-circuits-zh"
     ],
     "learning_objectives": [
       "计算矩形波、三角波和正弦波的平均值与有效值",
@@ -907,7 +911,7 @@
     "language": "en",
     "prerequisites": [
       "phasors-impedance-and-ac-power",
-      "capacitors-inductors-and-rc-rl-transients"
+      "rlc-circuits-and-resonance"
     ],
     "next": [
       "feedback-loop-gain-and-stability-margins"
@@ -952,7 +956,7 @@
     "language": "zh-CN",
     "prerequisites": [
       "phasors-impedance-and-ac-power-zh",
-      "capacitors-inductors-and-rc-rl-transients-zh"
+      "rlc-circuits-and-resonance-zh"
     ],
     "next": [
       "feedback-loop-gain-and-stability-margins-zh"

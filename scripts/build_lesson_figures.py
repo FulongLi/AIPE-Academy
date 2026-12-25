@@ -23,6 +23,7 @@ SCRIPTS = (
     "build_complex_figures",
     "build_resonance_figures",
     "build_field_figures",
+    "build_signal_figures",
 )
 
 

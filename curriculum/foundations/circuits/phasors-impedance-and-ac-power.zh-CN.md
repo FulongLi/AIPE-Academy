@@ -1,6 +1,6 @@
 # 相量、阻抗与交流功率
 
-> 模块：`f.ac` · 周期波形与交流，第 2 课（共 2 课）· 难度：入门 · 建议用时：50 分钟 · 实验：`labs/foundations/phasors_ac_power.py`
+> 模块：`f.ac` · 周期波形与交流，第 3 课（共 3 课）· 难度：入门 · 建议用时：50 分钟 · 实验：`labs/foundations/phasors_ac_power.py`
 
 由一个正弦源驱动的电路里，每个电压、每个电流都是同一频率的正弦量。它们之间只可能有两点不同：大小和时间上的先后，而一根箭头正好能同时表示这两点。
 
@@ -136,4 +136,4 @@ python labs/foundations/phasors_ac_power.py --inductance 10e-3
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[周期波形：平均值、有效值与谐波](periodic-waveforms-average-rms-and-harmonics.zh-CN.md)。下一课：[开关单元：Buck、Boost 与半桥](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)。
+上一课：[交流电路用到的复数](complex-numbers-for-ac-circuits.zh-CN.md)。下一课：[开关单元：Buck、Boost 与半桥](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)。

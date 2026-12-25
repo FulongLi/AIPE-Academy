@@ -1,6 +1,6 @@
 # Phasors, impedance and AC power
 
-> Module: `f.ac` · Waveforms and AC, lesson 2 of 2 · Level: beginner · Suggested time: 50 minutes · Lab: `labs/foundations/phasors_ac_power.py`
+> Module: `f.ac` · Waveforms and AC, lesson 3 of 3 · Level: beginner · Suggested time: 50 minutes · Lab: `labs/foundations/phasors_ac_power.py`
 
 In a circuit driven by one sine, every voltage and every current is a sine of the same frequency. Only two things can differ between them, a size and a shift in time, and an arrow holds both.
 
@@ -136,4 +136,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Periodic waveforms: average, RMS and harmonics](periodic-waveforms-average-rms-and-harmonics.md). Next: [The switching cell: buck, boost and the half-bridge](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md).
+Previous: [Complex numbers for AC circuits](complex-numbers-for-ac-circuits.md). Next: [The switching cell: buck, boost and the half-bridge](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md).

@@ -287,19 +287,19 @@ class Registration(unittest.TestCase):
             self.assertIn("不是测量值", text(slug, "zh-CN"), slug)
 
     def test_the_lessons_follow_one_another(self):
-        self.assertEqual(self.lessons[BODE]["prerequisites"], ["phasors-impedance-and-ac-power", "capacitors-inductors-and-rc-rl-transients"])
+        self.assertEqual(self.lessons[BODE]["prerequisites"], ["phasors-impedance-and-ac-power", "rlc-circuits-and-resonance"])
         self.assertEqual(self.lessons[BODE]["next"], [LOOP])
         self.assertEqual(self.lessons[LOOP]["prerequisites"], [BODE])
         self.assertEqual(self.lessons[BODE + "-zh"]["next"], [LOOP + "-zh"])
 
     def test_planned_lessons_are_named_and_not_linked(self):
-        planned = ("rlc-circuits-and-resonance", "averaging-and-the-buck-small-signal-model", "voltage-mode-control-and-compensator-design",
+        planned = ("averaging-and-the-buck-small-signal-model", "voltage-mode-control-and-compensator-design",
                    "digital-control-sampling-and-delay")
         for slug in LESSONS:
             for language in ("en", "zh-CN"):
                 for name in planned:
                     self.assertNotIn(name, text(slug, language), f"{slug} ({language}) links the planned lesson {name}")
-        self.assertIn("planned lesson *RLC circuits and resonance*", text(BODE))
+        self.assertIn("(../circuits/rlc-circuits-and-resonance.md)", text(BODE))
         self.assertIn("planned lesson *Voltage-mode control and compensator design*", text(LOOP))
 
     def test_assumed_values_are_called_assumed(self):

@@ -278,7 +278,7 @@ class Registration(unittest.TestCase):
             body = text(SLUG, language)
             for name in names:
                 self.assertIn(name, body)
-            self.assertNotIn("transfer-functions-and-bode-plots", body)
+            self.assertIn("../signals/transfer-functions-and-bode-plots" + (".md" if language == "en" else ".zh-CN.md"), body)
             self.assertNotIn("soft-switching-zvs-and-zcs", body)
             self.assertIn("No AIPE tool is needed for this lesson." if language == "en" else "本课不需要任何 AIPE 工具。", body)
 
