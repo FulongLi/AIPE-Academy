@@ -50,9 +50,9 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Modelling, Control and Simulation | `pe.control` Feedback and digital control | draft | `buck-converter` (draft); `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `dynamics-and-control` (outline) | MIT 6.302 (core); MIT 6.622 (core); MIT 6.334 (partial); MIT 6.003 (introductory) | `pe.modelling` |
 | Modelling, Control and Simulation | `pe.simulation` Simulation | outline | `dynamics-and-control` (outline) | MIT 6.012 (introductory); MIT 6.334 (introductory) | `pe.topologies`, `f.computation` |
 | Magnetics Design | `pe.magnetics` Magnetics design | outline | `practical-design` (outline) | MIT 6.334 (core); MIT 6.622 (core) | `f.magnetism`, `f.ac` |
-| Gate Driving, Protection, EMI and PCB Design | `pe.practical` Practical design | draft | `buck-converter` (draft); `practical-design` (outline) | MIT 6.334 (partial); MIT 6.622 (partial) | `pe.devices`, `pe.topologies` |
+| Gate Driving, Protection, EMI and PCB Design | `pe.practical` Practical design | draft | `buck-converter` (draft); `practical-design` (outline); `probing-switching-waveforms` (draft); `probing-switching-waveforms-zh` (draft) | MIT 6.334 (partial); MIT 6.622 (partial) | `pe.devices`, `pe.topologies` |
 | Gate Driving, Protection, EMI and PCB Design | `pe.gate-driving` Gate driving and protection | draft | `dead-time-miller-turn-on-and-protection` (draft); `dead-time-miller-turn-on-and-protection-zh` (draft); `gate-drive-requirements` (draft); `gate-drive-requirements-zh` (draft); `high-side-driving-and-isolation` (draft); `high-side-driving-and-isolation-zh` (draft); `practical-design` (outline) | MIT 6.334 (introductory); MIT 6.622 (introductory) | `pe.devices` |
-| Gate Driving, Protection, EMI and PCB Design | `pe.emi-pcb` EMI and PCB design | outline | `practical-design` (outline) | MIT 6.622 (core); MIT 6.334 (partial) | `pe.gate-driving` |
+| Gate Driving, Protection, EMI and PCB Design | `pe.emi-pcb` EMI and PCB design | draft | `conducted-emi-and-filter-design` (draft); `conducted-emi-and-filter-design-zh` (draft); `grounding-and-shielding` (draft); `grounding-and-shielding-zh` (draft); `practical-design` (outline); `switching-loops-and-pcb-layout` (draft); `switching-loops-and-pcb-layout-zh` (draft) | MIT 6.622 (core); MIT 6.334 (partial) | `pe.gate-driving` |
 | Converter Systems and Applications | `pe.applications` Systems and applications | outline | `systems-applications` (outline) | MIT 6.061 (introductory); MIT 6.334 (introductory); MIT 6.622 (introductory); MIT 6.685 (introductory) | `pe.control`, `pe.practical` |
 | Device Characterisation and Reliability | `pe.device-characterisation` Device characterisation | planned | — | — | `pe.devices`, `pe.losses` |
 | Device Characterisation and Reliability | `pe.reliability` Reliability and lifetime | planned | — | — | `pe.device-characterisation`, `pe.thermal` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 12 |
-| outline | 9 |
+| draft | 13 |
+| outline | 8 |
 | planned | 42 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

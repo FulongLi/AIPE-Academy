@@ -174,8 +174,11 @@
           "id": "pe.emi-pcb",
           "lessons": [
             "switching-loops-and-pcb-layout",
+            "switching-loops-and-pcb-layout-zh",
             "conducted-emi-and-filter-design",
-            "grounding-and-shielding"
+            "conducted-emi-and-filter-design-zh",
+            "grounding-and-shielding",
+            "grounding-and-shielding-zh"
           ]
         },
         {
@@ -265,6 +268,7 @@
             "from-schematic-to-prototype",
             "current-and-voltage-sensing",
             "probing-switching-waveforms",
+            "probing-switching-waveforms-zh",
             "measuring-efficiency-and-loss",
             "precharge-and-converter-protection",
             "insulation-creepage-and-clearance"
@@ -1275,39 +1279,6 @@
       ]
     },
     {
-      "slug": "switching-loops-and-pcb-layout",
-      "kind": "planned",
-      "title": "Switching loops and PCB layout",
-      "module": "pe.emi-pcb",
-      "language": "en",
-      "learning_objective": "Identify the commutation loop of a converter and lay it out for minimum inductance.",
-      "prerequisites": [
-        "conduction-and-switching-behaviour"
-      ]
-    },
-    {
-      "slug": "conducted-emi-and-filter-design",
-      "kind": "planned",
-      "title": "Conducted EMI and filter design",
-      "module": "pe.emi-pcb",
-      "language": "en",
-      "learning_objective": "Separate differential- and common-mode noise and size a filter for a required attenuation.",
-      "prerequisites": [
-        "switching-loops-and-pcb-layout"
-      ]
-    },
-    {
-      "slug": "grounding-and-shielding",
-      "kind": "planned",
-      "title": "Grounding and shielding",
-      "module": "pe.emi-pcb",
-      "language": "en",
-      "learning_objective": "Trace common-mode current paths and choose grounding and shielding that keep them out of the signal circuits.",
-      "prerequisites": [
-        "conducted-emi-and-filter-design"
-      ]
-    },
-    {
       "slug": "power-semiconductor-characterisation-guide",
       "kind": "article",
       "title": "Power Semiconductor Characterisation: Electrical, Thermal and Reliability Testing",
@@ -1768,17 +1739,6 @@
       "learning_objective": "Design an outer voltage loop around an inner current loop and handle limits and integrator wind-up.",
       "prerequisites": [
         "current-mode-control"
-      ]
-    },
-    {
-      "slug": "probing-switching-waveforms",
-      "kind": "planned",
-      "title": "Probing switching waveforms",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.",
-      "prerequisites": [
-        "dead-time-miller-turn-on-and-protection"
       ]
     },
     {

@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
-| Power Electronics | 22 | 2 | 35 | 5 | 29 | 38 |
+| Power Electronics | 22 | 2 | 43 | 5 | 29 | 34 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 43 | 8 | 34 | 55 |
+| **All** | 71 | 6 | 51 | 8 | 34 | 51 |
 
 ## 1. Foundations
 
@@ -300,16 +300,16 @@ Requires: `pe.devices`.
 
 Requires: `pe.gate-driving`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 3</summary>
-
-- Switching loops and PCB layout: Identify the commutation loop of a converter and lay it out for minimum inductance.
-- Conducted EMI and filter design: Separate differential- and common-mode noise and size a filter for a required attenuation.
-- Grounding and shielding: Trace common-mode current paths and choose grounding and shielding that keep them out of the signal circuits.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Switching loops and PCB layout (`/academy/power-electronics/switching-loops-and-pcb-layout/`, en) | lesson | draft | Find the commutation loop of a switching cell and explain why its inductance matters and that of the load path does not | `conduction-and-switching-behaviour` |
+| 换流回路与 PCB 布局 (`/academy/power-electronics/switching-loops-and-pcb-layout-zh/`, zh-CN) | lesson | draft | 找出开关单元的换流回路，并说明为什么它的电感要紧，而负载通路的电感不要紧 | `conduction-and-switching-behaviour-zh` |
+| Conducted EMI and filter design (`/academy/power-electronics/conducted-emi-and-filter-design/`, en) | lesson | draft | Separate conducted noise into differential mode and common mode and name their sources | `switching-loops-and-pcb-layout` |
+| 传导 EMI 与滤波器设计 (`/academy/power-electronics/conducted-emi-and-filter-design-zh/`, zh-CN) | lesson | draft | 把传导噪声分成差模和共模，并说出各自的来源 | `switching-loops-and-pcb-layout-zh` |
+| Grounding and shielding (`/academy/power-electronics/grounding-and-shielding/`, en) | lesson | draft | Trace the common-mode current of a jumping node: its source, the capacitance it crosses and the path by which it returns | `conducted-emi-and-filter-design` |
+| 接地与屏蔽 (`/academy/power-electronics/grounding-and-shielding-zh/`, zh-CN) | lesson | draft | 追踪跳变节点的共模电流：它的源头、它穿过的电容，以及它返回的路径 | `conducted-emi-and-filter-design-zh` |
 
 ### 2.8 Magnetics design (`pe.magnetics`)
 
@@ -456,17 +456,18 @@ Requires: `pe.modelling`.
 
 Requires: `pe.devices`, `pe.topologies`.
 
-**0 of 6 lessons written** · 0 website articles · 6 planned
+**1 of 6 lessons written** · 0 website articles · 5 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
+| Probing switching waveforms (`/academy/power-electronics/probing-switching-waveforms/`, en) | lesson | draft | Choose the bandwidth of probe and instrument for an edge and for the ringing after it | `dead-time-miller-turn-on-and-protection` |
+| 开关波形的探测 (`/academy/power-electronics/probing-switching-waveforms-zh/`, zh-CN) | lesson | draft | 针对开关沿及其后的振荡，选择探头和仪器的带宽 | `dead-time-miller-turn-on-and-protection-zh` |
 
-<details><summary>Planned, not written: 6</summary>
+<details><summary>Planned, not written: 5</summary>
 
 - From schematic to prototype: a bring-up plan: Plan the staged power-up of a converter prototype with defined observations and stop conditions.
 - Current and voltage sensing: Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.
-- Probing switching waveforms: Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.
 - Measuring efficiency and loss: Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.
 - Pre-charge and converter protection: Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.
 - Insulation, creepage and clearance: Say what sets creepage and clearance, and place given distances on a board.

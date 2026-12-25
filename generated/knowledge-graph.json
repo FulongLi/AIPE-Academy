@@ -307,6 +307,8 @@
             "buck-converter": "draft",
             "buck-converter-fundamentals": "available",
             "buck-open-lab": "available",
+            "conducted-emi-and-filter-design": "draft",
+            "conducted-emi-and-filter-design-zh": "draft",
             "conduction-and-switching-loss-estimation": "draft",
             "conduction-and-switching-loss-estimation-zh": "draft",
             "converters": "outline",
@@ -316,6 +318,8 @@
             "electro-thermal-iteration-zh": "draft",
             "gate-drive-requirements": "draft",
             "gate-drive-requirements-zh": "draft",
+            "grounding-and-shielding": "draft",
+            "grounding-and-shielding-zh": "draft",
             "high-side-driving-and-isolation": "draft",
             "high-side-driving-and-isolation-zh": "draft",
             "inverter-device-and-dc-link-currents": "draft",
@@ -324,6 +328,8 @@
             "loss-breakdown-and-efficiency-curves-zh": "draft",
             "sine-triangle-pwm": "draft",
             "sine-triangle-pwm-zh": "draft",
+            "switching-loops-and-pcb-layout": "draft",
+            "switching-loops-and-pcb-layout-zh": "draft",
             "thermal-networks-and-heatsink-selection": "draft",
             "thermal-networks-and-heatsink-selection-zh": "draft",
             "third-harmonic-injection-and-svm": "draft",
@@ -344,6 +350,12 @@
             "high-side-driving-and-isolation-zh",
             "dead-time-miller-turn-on-and-protection",
             "dead-time-miller-turn-on-and-protection-zh",
+            "switching-loops-and-pcb-layout",
+            "switching-loops-and-pcb-layout-zh",
+            "conducted-emi-and-filter-design",
+            "conducted-emi-and-filter-design-zh",
+            "grounding-and-shielding",
+            "grounding-and-shielding-zh",
             "two-level-inverter-switching-states",
             "two-level-inverter-switching-states-zh",
             "sine-triangle-pwm",
@@ -405,10 +417,14 @@
         {
           "id": "05-practical-design",
           "lesson_status": {
-            "practical-design": "outline"
+            "practical-design": "outline",
+            "probing-switching-waveforms": "draft",
+            "probing-switching-waveforms-zh": "draft"
           },
           "lessons": [
-            "practical-design"
+            "practical-design",
+            "probing-switching-waveforms",
+            "probing-switching-waveforms-zh"
           ],
           "modules": [
             "pe.practical"
@@ -801,7 +817,7 @@
       }
     }
   ],
-  "lesson_count": 57,
+  "lesson_count": 65,
   "modules": [
     {
       "academic_references": [],
@@ -1970,7 +1986,9 @@
       },
       "lessons": [
         "buck-converter",
-        "practical-design"
+        "practical-design",
+        "probing-switching-waveforms",
+        "probing-switching-waveforms-zh"
       ],
       "related": [
         "pe.magnetics",
@@ -2049,14 +2067,20 @@
         "stage": "05-practical-design"
       },
       "lessons": [
-        "practical-design"
+        "conducted-emi-and-filter-design",
+        "conducted-emi-and-filter-design-zh",
+        "grounding-and-shielding",
+        "grounding-and-shielding-zh",
+        "practical-design",
+        "switching-loops-and-pcb-layout",
+        "switching-loops-and-pcb-layout-zh"
       ],
       "parent": "pe.practical",
       "related": [],
       "requires": [
         "pe.gate-driving"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Commutation loops, parasitic inductance, layout, filters and electromagnetic compatibility.",
         "zh": "换流回路、寄生电感、布局、滤波器与电磁兼容。"
