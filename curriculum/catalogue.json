@@ -1070,6 +1070,168 @@
     "sources_verification": "not-verified-online"
   },
   {
+    "title": "Quantities, units and engineering estimation",
+    "slug": "quantities-units-and-estimation",
+    "domain": "foundations",
+    "track": "mathematics",
+    "module": "f.quantities",
+    "concept": "quantities-units-and-estimation",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.md",
+    "language": "en",
+    "prerequisites": [],
+    "next": [
+      "dc-circuit-fundamentals"
+    ],
+    "learning_objectives": [
+      "Carry SI units and prefixes through a calculation, and use the units to check a formula",
+      "Estimate a result before computing it, and give it only the digits its inputs support",
+      "Keep the books of power and energy: input, output, loss and heat"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/foundations/quantities_estimation.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "物理量、单位与工程估算",
+    "slug": "quantities-units-and-estimation-zh",
+    "domain": "foundations",
+    "track": "mathematics",
+    "module": "f.quantities",
+    "concept": "quantities-units-and-estimation",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [],
+    "next": [
+      "dc-circuit-fundamentals"
+    ],
+    "learning_objectives": [
+      "把 SI 单位和词头一路带进计算，并用单位检验公式",
+      "在计算之前先估算结果，并且只保留输入数据撑得起的位数",
+      "记清功率和能量的账：输入、输出、损耗和热量"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/foundations/quantities_estimation.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Measuring voltage, current and time",
+    "slug": "measuring-voltage-current-and-time",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "measuring-voltage-current-and-time",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.md",
+    "language": "en",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform",
+      "Compute how much a voltmeter or a shunt changes the circuit it measures",
+      "Read period and amplitude from an oscilloscope grid, and judge whether a sample rate and a bandwidth are enough"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/measurement_basics.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电压、电流和时间的测量",
+    "slug": "measuring-voltage-current-and-time-zh",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "measuring-voltage-current-and-time",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "说出直流电压表、真有效值表和平均值响应电表对同一个波形各显示哪个数",
+      "计算电压表或分流器对被测电路的影响",
+      "从示波器的网格上读出周期和幅值，并判断采样率和带宽是否足够"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/measurement_basics.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
     "title": "Devices and switching models",
     "slug": "components",
     "domain": "power-electronics",

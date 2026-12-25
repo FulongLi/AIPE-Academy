@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 512.37" width="290" height="337.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压表是并联的电阻：它会改变被测的电压</title>
+<desc id="figure-desc">两个结构相同的电路。24 V 的直流电源沿上方导线接电阻 R1；其后电阻 R2 竖立在上下两条导线之间，一个方框（10 MΩ 的电压表）并联在 R2 两端。第一个电路的两只电阻都是 1 MΩ，电压表显示 11.43 V；第二个电路的两只电阻都是 1 kΩ，电压表显示 12.00 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电压表是并联的电阻：它会改变被测的电压</text>
+<text x="6" y="49.84" class="s secf">接在 24 V 上的两个分压器，10 MΩ 的电压表并联在下</text>
+<text x="6" y="74.04" class="s secf">面的电阻上；不接电压表时两者都是 12 V</text>
+<g transform="translate(0 77.13)">
+<rect x="17.5" y="18" width="405" height="157.5" rx="7.59" class="sec dash o"/>
+<rect x="17.5" y="228" width="405" height="157.5" rx="7.59" class="sec dash o"/>
+<rect x="317.5" y="100.5" width="90" height="45" rx="6.07" class="accent f"/>
+<text x="362.5" y="118.41" class="s" text-anchor="middle">电压表</text>
+<text x="362.5" y="139.27" class="s secf" text-anchor="middle">10 MΩ</text>
+<rect x="317.5" y="310.5" width="90" height="45" rx="6.07" class="accent f"/>
+<text x="362.5" y="328.41" class="s" text-anchor="middle">电压表</text>
+<text x="362.5" y="349.27" class="s secf" text-anchor="middle">10 MΩ</text>
+<polyline points="115,93 160,93" class="ink"/>
+<polyline points="220,93 265,93" class="ink"/>
+<polyline points="265,153 115,153" class="ink"/>
+<polyline points="265,93 362.5,93 362.5,100.5" class="ink"/>
+<polyline points="265,153 362.5,153 362.5,145.5" class="ink"/>
+<polyline points="115,303 160,303" class="ink"/>
+<polyline points="220,303 265,303" class="ink"/>
+<polyline points="265,363 115,363" class="ink"/>
+<polyline points="265,303 362.5,303 362.5,310.5" class="ink"/>
+<polyline points="265,363 362.5,363 362.5,355.5" class="ink"/>
+<path d="M 115 138 L 115 153" class="ink"/>
+<path d="M 130 123 C 130 131.28 123.28 138 115 138 C 106.72 138 100 131.28 100 123 C 100 114.72 106.72 108 115 108 C 123.28 108 130 114.72 130 123 Z" class="ink"/>
+<path d="M 115 93 L 115 108" class="ink"/>
+<path d="M 110.5 116.25 L 119.5 116.25" class="ink"/>
+<path d="M 115 111.75 L 115 120.75" class="ink"/>
+<path d="M 110.5 129.75 L 119.5 129.75" class="ink"/>
+<path d="M 220 93 L 205 93" class="ink"/>
+<path d="M 175 93 L 160 93" class="ink"/>
+<path d="M 190 100.5 L 175 100.5 L 175 85.5 L 205 85.5 L 205 100.5 L 190 100.5" class="ink"/>
+<path d="M 265 153 L 265 138" class="ink"/>
+<path d="M 265 108 L 265 93" class="ink"/>
+<path d="M 257.5 123 L 257.5 108 L 272.5 108 L 272.5 138 L 257.5 138 L 257.5 123" class="ink"/>
+<path d="M 115 348 L 115 363" class="ink"/>
+<path d="M 130 333 C 130 341.28 123.28 348 115 348 C 106.72 348 100 341.28 100 333 C 100 324.72 106.72 318 115 318 C 123.28 318 130 324.72 130 333 Z" class="ink"/>
+<path d="M 115 303 L 115 318" class="ink"/>
+<path d="M 110.5 326.25 L 119.5 326.25" class="ink"/>
+<path d="M 115 321.75 L 115 330.75" class="ink"/>
+<path d="M 110.5 339.75 L 119.5 339.75" class="ink"/>
+<path d="M 220 303 L 205 303" class="ink"/>
+<path d="M 175 303 L 160 303" class="ink"/>
+<path d="M 190 310.5 L 175 310.5 L 175 295.5 L 205 295.5 L 205 310.5 L 190 310.5" class="ink"/>
+<path d="M 265 363 L 265 348" class="ink"/>
+<path d="M 265 318 L 265 303" class="ink"/>
+<path d="M 257.5 333 L 257.5 318 L 272.5 318 L 272.5 348 L 257.5 348 L 257.5 333" class="ink"/>
+<circle cx="265" cy="93" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="265" cy="153" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="265" cy="303" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="265" cy="363" r="2.55" class="inkf" style="stroke:none"/>
+<text x="91" y="118.83" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="91" y="139.69" class="secf" text-anchor="end">24 V</text>
+<text x="190" y="51.47" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="190" y="72.33" class="secf" text-anchor="middle">1 MΩ</text>
+<text x="265" y="58.97" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="265" y="79.83" class="secf" text-anchor="middle">1 MΩ</text>
+<text x="220" y="201.19" class="s secf" text-anchor="middle">电压表显示 11.43 V：−4.8 %</text>
+<text x="91" y="328.83" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="91" y="349.69" class="secf" text-anchor="end">24 V</text>
+<text x="190" y="261.47" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="190" y="282.33" class="secf" text-anchor="middle">1 kΩ</text>
+<text x="265" y="268.97" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="265" y="289.83" class="secf" text-anchor="middle">1 kΩ</text>
+<text x="220" y="411.19" class="s secf" text-anchor="middle">电压表显示 12.00 V：−0.005 %</text>
+</g>
+<g transform="translate(0 503.27)">
+
+</g>
+</svg>

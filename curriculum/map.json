@@ -27,7 +27,8 @@
         {
           "id": "f.quantities",
           "lessons": [
-            "quantities-units-and-estimation"
+            "quantities-units-and-estimation",
+            "quantities-units-and-estimation-zh"
           ]
         },
         {
@@ -83,7 +84,8 @@
           "id": "f.electronics",
           "lessons": [
             "diodes-and-transistors-as-switches",
-            "measuring-voltage-current-and-time"
+            "measuring-voltage-current-and-time",
+            "measuring-voltage-current-and-time-zh"
           ]
         },
         {
@@ -549,15 +551,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "quantities-units-and-estimation",
-      "kind": "planned",
-      "title": "Quantities, units and engineering estimation",
-      "module": "f.quantities",
-      "language": "en",
-      "learning_objective": "Carry SI units and prefixes through a calculation and judge whether a result has a plausible order of magnitude.",
-      "prerequisites": []
-    },
-    {
       "slug": "circuit-analysis-methods",
       "kind": "planned",
       "title": "Node, mesh and equivalent-circuit methods",
@@ -599,17 +592,6 @@
       "learning_objective": "Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.",
       "prerequisites": [
         "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "measuring-voltage-current-and-time",
-      "kind": "planned",
-      "title": "Measuring voltage, current and time",
-      "module": "f.electronics",
-      "language": "en",
-      "learning_objective": "Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out.",
-      "prerequisites": [
-        "periodic-waveforms-average-rms-and-harmonics"
       ]
     },
     {

@@ -825,7 +825,7 @@
       }
     }
   ],
-  "lesson_count": 69,
+  "lesson_count": 73,
   "modules": [
     {
       "academic_references": [],
@@ -870,7 +870,9 @@
       },
       "lessons": [
         "dc-circuit-fundamentals",
-        "first-circuit-zh"
+        "first-circuit-zh",
+        "quantities-units-and-estimation",
+        "quantities-units-and-estimation-zh"
       ],
       "related": [],
       "requires": [],
@@ -1170,13 +1172,16 @@
         "foundation_module": "F06",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "measuring-voltage-current-and-time",
+        "measuring-voltage-current-and-time-zh"
+      ],
       "related": [],
       "requires": [
         "f.dc-circuits",
         "f.dynamics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Simplified models of diodes and MOSFETs, operating points, losses and ratings.",
         "zh": "二极管与 MOSFET 的简化模型、工作点、损耗与额定值。"
