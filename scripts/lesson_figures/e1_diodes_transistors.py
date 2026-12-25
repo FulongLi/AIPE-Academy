@@ -1,31 +1,17 @@
-"""Draw the figures of the Foundations lesson on diodes and transistors as SVG, from the numbers its lab computes.
+"""Figures of the Foundations lesson "Diodes and transistors as switches" (labs/foundations/diodes_and_transistors.py).
 
-    diodes-and-transistors-as-switches    e1-*   labs/foundations/diodes_and_transistors.py
-
-Every figure is written in English and Chinese, wide (720 px) and narrow (290 px), in the shared AIPE figure style
-(scripts/figure_style.py). The figure e1-load-line is interactive: one frame per step of the gate voltage and a
-manifest. Original drawings: nothing here is traced or redrawn from a book, paper, datasheet or website, and the
-device values are assumed round figures that describe no product.
-
-    python scripts/build_switch_figures.py           write the figures
-    python scripts/build_switch_figures.py --check   fail if a committed figure differs from the drawing code
+The figure e1-load-line is interactive: one frame per step of the gate voltage. The device values are assumed round
+figures that describe no product; nothing here is traced or redrawn from a book, paper, datasheet or website.
 """
 from __future__ import annotations
 
 import functools
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "labs/foundations"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-import diodes_and_transistors as lab  # noqa: E402
-import lesson_figures as kit  # noqa: E402
-from figure_style import Figure, Plot, size, units  # noqa: E402
-from lesson_figures import MINUS, OMEGA, T, unit, v  # noqa: E402
+import diodes_and_transistors as lab
+from figure_tools import MINUS, OMEGA, Figure, Plot, Schematic, T, both, size, sym, unit, units, v
 
 OUT = "assets/foundations/diodes-and-transistors"
+PREFIX = "e1-"
 
 
 @functools.lru_cache(maxsize=None)
@@ -128,19 +114,29 @@ def fig_diode_load_line() -> Figure:
     c = result()["diode_circuit"]
     source, r, knee, r_d = given("voltage"), given("resistance"), given("knee"), given("diode_resistance")
     i_on, v_on = v(c["forward"]["current"]), v(c["forward"]["diode_voltage"])
-    fig = Figure(252, T(f"Forward, the diode takes {v_on:.2f} V and the resistor the rest; reversed, it takes all {source:.0f} V and nothing flows",
+    fig = Figure(420, T(f"Forward, the diode takes {v_on:.2f} V and the resistor the rest; reversed, it takes all {source:.0f} V and nothing flows",
                         f"正向时二极管只占 {v_on:.2f} V，其余落在电阻上；反向时它承受全部 {source:.0f} V，没有电流"),
-                 T(f"The diode characteristic and the load line of a {source:.0f} V source with {r:g} {OMEGA}, for both directions of the source",
-                   f"二极管特性和 {source:.0f} V 电源串 {r:g} {OMEGA} 的负载线，电源取两个方向"),
-                 T(f"The diode current against the diode voltage, from minus {source:.0f} to plus {source:.0f} volts: zero up to the knee, "
+                 T(f"The circuit with the source forward; below it the diode characteristic and the load line of {source:.0f} V with {r:g} {OMEGA}, for both directions of the source",
+                   f"电源正接时的电路；下面是二极管特性和 {source:.0f} V 串 {r:g} {OMEGA} 的负载线，电源取两个方向"),
+                 T(f"Above, the circuit: a source of {source:.0f} V, a resistor of {r:g} ohms and the diode in one loop, the diode "
+                   f"pointing the way the source drives current. Below, the diode current against the diode voltage, from minus {source:.0f} to plus {source:.0f} volts: zero up to the knee, "
                    f"then almost vertical. A straight load line falls from 5 A at zero volts to zero at {source:.0f} V and crosses the "
                    f"diode characteristic at {v_on:.2f} V and {i_on:.2f} A. With the source reversed the load line is shifted to the left "
                    f"and meets the characteristic at minus {source:.0f} V and zero current.",
-                   f"二极管电流随二极管电压的变化，范围从 {MINUS}{source:.0f} V 到 +{source:.0f} V：拐点以下为零，之后几乎垂直上升。"
+                   f"上面是电路：{source:.0f} V 电源、{r:g} 欧电阻和二极管串成一个回路，二极管的方向与电源驱动电流的方向一致。"
+                   f"下面是二极管电流随二极管电压的变化，范围从 {MINUS}{source:.0f} V 到 +{source:.0f} V：拐点以下为零，之后几乎垂直上升。"
                    f"一条负载线从 0 V 处的 5 A 下降到 {source:.0f} V 处的零，与二极管特性相交于 {v_on:.2f} V、{i_on:.2f} A。"
                    f"电源反接时负载线移到左边，与特性相交于 {MINUS}{source:.0f} V、电流为零处。"))
+    sch = Schematic(fig, y=16.0)
+    supply = sch.part("source_dc", (1, 4), label=f"{source:.0f} V", side="left")
+    resistor = sch.part("resistor", (5, 2), "left", label=f"{r:g} {OMEGA}")
+    diode = sch.part("diode", (9, 4), "down", label=T("diode", "二极管"), accent=True)
+    sch.wire(supply.pin("p"), resistor.pin("a"))
+    sch.wire(resistor.pin("b"), diode.pin("a"))
+    sch.wire(diode.pin("k"), supply.pin("n"))
+    sch.draw()
     top, low = 5.6, -1.2
-    plot = Plot(fig, 40, 26, 380, 170, (-27.0, 27.0), (low, top))
+    plot = Plot(fig, 40, fig.bottom + 14 + size("text") * 1.6, 380, 170, (-27.0, 27.0), (low, top))
     plot.grid([0.0, 2.5, 5.0], ["0", "2.5", unit("5", "A")])
     fig.line(plot.px(0.0), plot.y, plot.px(0.0), plot.y + plot.h, "zero thin")
     plot.curve([(source - r * top, top), (source - r * low * 0.5, low * 0.5)], "s2 thick")
@@ -249,14 +245,14 @@ def load_line_step(gate: float) -> dict:
     i, across, power = v(row["current"]), v(row["voltage"]), v(row["power"])
     return {
         "number": gate,
-        "value": kit.both(lambda: f"{gate:.2f} V"),
-        "alt": kit.both(lambda: T(f"Gate voltage {gate:.2f} V: the transistor characteristic meets the load line at {across:.2f} V and {i:.2f} A, "
+        "value": both(lambda: f"{gate:.2f} V"),
+        "alt": both(lambda: T(f"Gate voltage {gate:.2f} V: the transistor characteristic meets the load line at {across:.2f} V and {i:.2f} A, "
                                   f"and the transistor dissipates {power:.1f} W.",
                                   f"栅极电压 {gate:.2f} V：晶体管特性与负载线相交于 {across:.2f} V、{i:.2f} A，晶体管耗散 {power:.1f} W。")),
         "readouts": [
-            {"label": kit.both(lambda: T("Current", "电流")), "value": kit.both(lambda: f"{i:.2f} A")},
-            {"label": kit.both(lambda: T("Voltage across the transistor", "晶体管两端的电压")), "value": kit.both(lambda: f"{across:.2f} V")},
-            {"label": kit.both(lambda: T("Power in the transistor", "晶体管中的功率")), "value": kit.both(lambda: f"{power:.1f} W")},
+            {"label": both(lambda: T("Current", "电流")), "value": both(lambda: f"{i:.2f} A")},
+            {"label": both(lambda: T("Voltage across the transistor", "晶体管两端的电压")), "value": both(lambda: f"{across:.2f} V")},
+            {"label": both(lambda: T("Power in the transistor", "晶体管中的功率")), "value": both(lambda: f"{power:.1f} W")},
         ],
     }
 
@@ -313,6 +309,7 @@ FIGURES = {
     "e1-diode": fig_diode,
     "e1-diode-load-line": fig_diode_load_line,
     "e1-transistor": fig_transistor,
+    "e1-load-line": fig_load_line,
     "e1-conduction": fig_conduction,
 }
 
@@ -323,10 +320,3 @@ INTERACTIVE = {
     },
 }
 
-
-def build() -> dict[str, str]:
-    return kit.build(OUT, FIGURES, INTERACTIVE)
-
-
-if __name__ == "__main__":
-    kit.main(__doc__, OUT, FIGURES, INTERACTIVE, "scripts/build_switch_figures.py")

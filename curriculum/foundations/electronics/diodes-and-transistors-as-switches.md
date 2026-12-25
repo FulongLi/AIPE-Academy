@@ -42,7 +42,7 @@ with $$V_0$$ = 0.65 V and a small resistance $$r_D$$ = 0.04 Ω. At the 2.5 A of 
 
 ## Is it on or off?
 
-![The diode characteristic with two load lines. With the source forward the load line crosses it at 0.84 V and 4.82 A; with the source reversed the crossing is at minus 24 V and zero current](../../../assets/foundations/diodes-and-transistors/e1-diode-load-line.svg)
+![A source, a resistor and a diode in one loop, and below it the diode characteristic with two load lines. With the source forward the load line crosses it at 0.84 V and 4.82 A; with the source reversed the crossing is at minus 24 V and zero current](../../../assets/foundations/diodes-and-transistors/e1-diode-load-line.svg)
 
 *Figure 3. The diode in series with a source of 24 V and a resistor of 4.8 Ω, with the source forward and reversed.*
 
