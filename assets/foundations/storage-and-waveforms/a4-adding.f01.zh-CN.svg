@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 181.12" width="720" height="296.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压按箭头相加：230.9 V 加 11.5 V 得 232.8 V，而不是 242.4 V</title>
+<desc id="figure-desc">左边是从同一点出发的三根箭头：电源电压 E 指向右方，电流顺时针转过 8.1°，电感在变换器一侧的电压 U 几乎与 E 重合。右边是箭头顶端的放大图：从 E 的顶端出发，一根 11.5 V 的短箭头与电流垂直，指向 U 的顶端。U 长 232.8 V，比 E 超前 2.79°。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电压按箭头相加：230.9 V 加 11.5 V 得 232.8 V，而不是 242.4 V</text>
+<text x="6" y="22.55" class="s secf">左图按比例；右图把箭头顶端放大 12 倍</text>
+<g transform="translate(0 29.15)">
+<line x1="14" y1="48" x2="184" y2="48" class="zero thin"/>
+<line x1="14" y1="48" x2="163.21" y2="40.73" class="s3 thick"/>
+<polygon points="167.49,40.52 163.13,38.93 163.3,42.52" class="s3f" style="stroke:none"/>
+<line x1="14" y1="48" x2="162.14" y2="48" class="s1 thick"/>
+<polygon points="166.42,48 162.14,46.2 162.14,49.8" class="s1f" style="stroke:none"/>
+<line x1="14" y1="48" x2="57.27" y2="54.16" class="s2 thick"/>
+<polygon points="61.5,54.77 57.52,52.39 57.01,55.94" class="s2f" style="stroke:none"/>
+<text x="135.94" y="56.56" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
+<text x="41.44" y="62.31" class="" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<rect x="192" y="4" width="240" height="120.47" rx="4" class="neutral f"/>
+<line x1="202" y1="112" x2="235.72" y2="112" class="s1 thick"/>
+<polygon points="240,112 235.72,110.2 235.72,113.8" class="s1f" style="stroke:none"/>
+<line x1="240" y1="112" x2="252.19" y2="26.45" class="s4 thick"/>
+<polygon points="252.79,22.22 250.41,26.2 253.97,26.71" class="s4f" style="stroke:none"/>
+<line x1="202" y1="24.69" x2="248.52" y2="22.43" class="s3 thick"/>
+<polygon points="252.79,22.22 248.43,20.63 248.61,24.22" class="s3f" style="stroke:none"/>
+<text x="249.34" y="67.53" class="s" text-anchor="start">ω<tspan font-style="italic">L</tspan><tspan font-style="italic">I</tspan></text>
+<text x="206" y="120.07" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
+<text x="255.85" y="25.27" class="" text-anchor="start"><tspan font-style="italic">U</tspan></text>
+</g>
+<g transform="translate(0 157.28)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">E = 230.9 V</text>
+<line x1="82.28" y1="14.89" x2="95.73" y2="14.89" class="s4 thick"/>
+<text x="99.4" y="17.23" class="s">电感上的电压：11.5 V</text>
+<line x1="189.37" y1="14.89" x2="202.81" y2="14.89" class="s3 thick"/>
+<text x="206.48" y="17.23" class="s">U = 232.8 V</text>
+<line x1="265.65" y1="14.89" x2="279.1" y2="14.89" class="s2 thick"/>
+<text x="282.76" y="17.23" class="s">电流：14.58 A，滞后 8.1°</text>
+</g>
+</svg>

@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "a4-adding",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "lag",
+    "kind": "range",
+    "label": {
+      "en": "Angle by which the current lags",
+      "zh-CN": "电流滞后的角度"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "a4-adding.f01",
+      "number": 8.11,
+      "value": {
+        "en": "8.1° (power factor 0.99)",
+        "zh-CN": "8.1°（功率因数 0.99）"
+      },
+      "alt": {
+        "en": "The current of 14.58 A lags the source voltage E of 230.9 V by 8.1 degrees. The inductor voltage of 11.5 V, at a right angle to the current, leads from the tip of E to the tip of U: 232.8 V, 2.79 degrees ahead of E.",
+        "zh-CN": "14.58 A 的电流比 230.9 V 的电源电压 E 滞后 8.1°。11.5 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 232.8 V，比 E 超前 2.79°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "14.58 A",
+            "zh-CN": "14.58 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Across the inductor",
+            "zh-CN": "电感上的电压"
+          },
+          "value": {
+            "en": "11.5 V",
+            "zh-CN": "11.5 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Converter end, U",
+            "zh-CN": "变换器一侧的电压 U"
+          },
+          "value": {
+            "en": "232.8 V",
+            "zh-CN": "232.8 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-adding.f02",
+      "number": 18.19,
+      "value": {
+        "en": "18.2° (power factor 0.95)",
+        "zh-CN": "18.2°（功率因数 0.95）"
+      },
+      "alt": {
+        "en": "The current of 15.19 A lags the source voltage E of 230.9 V by 18.2 degrees. The inductor voltage of 11.9 V, at a right angle to the current, leads from the tip of E to the tip of U: 234.9 V, 2.77 degrees ahead of E.",
+        "zh-CN": "15.19 A 的电流比 230.9 V 的电源电压 E 滞后 18.2°。11.9 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 234.9 V，比 E 超前 2.77°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "15.19 A",
+            "zh-CN": "15.19 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Across the inductor",
+            "zh-CN": "电感上的电压"
+          },
+          "value": {
+            "en": "11.9 V",
+            "zh-CN": "11.9 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Converter end, U",
+            "zh-CN": "变换器一侧的电压 U"
+          },
+          "value": {
+            "en": "234.9 V",
+            "zh-CN": "234.9 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-adding",
+      "number": 25.84,
+      "value": {
+        "en": "25.8° (power factor 0.9)",
+        "zh-CN": "25.8°（功率因数 0.9）"
+      },
+      "alt": {
+        "en": "The current of 16.04 A lags the source voltage E of 230.9 V by 25.8 degrees. The inductor voltage of 12.6 V, at a right angle to the current, leads from the tip of E to the tip of U: 236.7 V, 2.75 degrees ahead of E.",
+        "zh-CN": "16.04 A 的电流比 230.9 V 的电源电压 E 滞后 25.8°。12.6 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 236.7 V，比 E 超前 2.75°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "16.04 A",
+            "zh-CN": "16.04 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Across the inductor",
+            "zh-CN": "电感上的电压"
+          },
+          "value": {
+            "en": "12.6 V",
+            "zh-CN": "12.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Converter end, U",
+            "zh-CN": "变换器一侧的电压 U"
+          },
+          "value": {
+            "en": "236.7 V",
+            "zh-CN": "236.7 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-adding.f04",
+      "number": 36.87,
+      "value": {
+        "en": "36.9° (power factor 0.8)",
+        "zh-CN": "36.9°（功率因数 0.8）"
+      },
+      "alt": {
+        "en": "The current of 18.04 A lags the source voltage E of 230.9 V by 36.9 degrees. The inductor voltage of 14.2 V, at a right angle to the current, leads from the tip of E to the tip of U: 239.7 V, 2.71 degrees ahead of E.",
+        "zh-CN": "18.04 A 的电流比 230.9 V 的电源电压 E 滞后 36.9°。14.2 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 239.7 V，比 E 超前 2.71°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "18.04 A",
+            "zh-CN": "18.04 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Across the inductor",
+            "zh-CN": "电感上的电压"
+          },
+          "value": {
+            "en": "14.2 V",
+            "zh-CN": "14.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Converter end, U",
+            "zh-CN": "变换器一侧的电压 U"
+          },
+          "value": {
+            "en": "239.7 V",
+            "zh-CN": "239.7 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-adding.f05",
+      "number": 45.57,
+      "value": {
+        "en": "45.6° (power factor 0.7)",
+        "zh-CN": "45.6°（功率因数 0.7）"
+      },
+      "alt": {
+        "en": "The current of 20.62 A lags the source voltage E of 230.9 V by 45.6 degrees. The inductor voltage of 16.2 V, at a right angle to the current, leads from the tip of E to the tip of U: 242.8 V, 2.68 degrees ahead of E.",
+        "zh-CN": "20.62 A 的电流比 230.9 V 的电源电压 E 滞后 45.6°。16.2 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 242.8 V，比 E 超前 2.68°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "20.62 A",
+            "zh-CN": "20.62 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Across the inductor",
+            "zh-CN": "电感上的电压"
+          },
+          "value": {
+            "en": "16.2 V",
+            "zh-CN": "16.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Converter end, U",
+            "zh-CN": "变换器一侧的电压 U"
+          },
+          "value": {
+            "en": "242.8 V",
+            "zh-CN": "242.8 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-adding.f06",
+      "number": 53.13,
+      "value": {
+        "en": "53.1° (power factor 0.6)",
+        "zh-CN": "53.1°（功率因数 0.6）"
+      },
+      "alt": {
+        "en": "The current of 24.06 A lags the source voltage E of 230.9 V by 53.1 degrees. The inductor voltage of 18.9 V, at a right angle to the current, leads from the tip of E to the tip of U: 246.3 V, 2.64 degrees ahead of E.",
+        "zh-CN": "24.06 A 的电流比 230.9 V 的电源电压 E 滞后 53.1°。18.9 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 246.3 V，比 E 超前 2.64°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "24.06 A",
+            "zh-CN": "24.06 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Across the inductor",
+            "zh-CN": "电感上的电压"
+          },
+          "value": {
+            "en": "18.9 V",
+            "zh-CN": "18.9 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Converter end, U",
+            "zh-CN": "变换器一侧的电压 U"
+          },
+          "value": {
+            "en": "246.3 V",
+            "zh-CN": "246.3 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a4-adding.f07",
+      "number": 60.0,
+      "value": {
+        "en": "60.0° (power factor 0.5)",
+        "zh-CN": "60.0°（功率因数 0.5）"
+      },
+      "alt": {
+        "en": "The current of 28.87 A lags the source voltage E of 230.9 V by 60.0 degrees. The inductor voltage of 22.7 V, at a right angle to the current, leads from the tip of E to the tip of U: 250.8 V, 2.59 degrees ahead of E.",
+        "zh-CN": "28.87 A 的电流比 230.9 V 的电源电压 E 滞后 60.0°。22.7 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 250.8 V，比 E 超前 2.59°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "28.87 A",
+            "zh-CN": "28.87 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Across the inductor",
+            "zh-CN": "电感上的电压"
+          },
+          "value": {
+            "en": "22.7 V",
+            "zh-CN": "22.7 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Converter end, U",
+            "zh-CN": "变换器一侧的电压 U"
+          },
+          "value": {
+            "en": "250.8 V",
+            "zh-CN": "250.8 V"
+          }
+        }
+      ]
+    }
+  ]
+}

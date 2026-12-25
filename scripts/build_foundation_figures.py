@@ -71,6 +71,19 @@ def signed(value: float, digits: int) -> str:
     return f"{value:+.{digits}f}".replace("-", MINUS)
 
 
+def change(value: float, digits: int) -> str:
+    """A change with its sign; without one where it rounds to zero."""
+    return f"{0.0:.{digits}f}" if round(value, digits) == 0 else signed(value, digits)
+
+
+def frame_height(lowest: float) -> float:
+    """The height of a drawing area that ends with the tick labels under a plot whose lower edge is at `lowest`.
+
+    A frame of an interactive figure keeps the height it declares, so the height is stated as the figure needs it
+    in the edition that is drawn, not as an upper bound under which the canvas is fitted."""
+    return lowest + size("small") * 1.25 + size("text") * 0.35 + units(6)
+
+
 def unit(text: str, name: str) -> str:
     """A tick label with its unit; without it in the narrow edition where the two would not fit in the margin."""
     return text if lib.EDITION == "narrow" and len(text) + 1 + len(name) > 4 else f"{text} {name}"
@@ -444,48 +457,101 @@ def fig_rl_step() -> Figure:
     return fig
 
 
-def fig_balance() -> Figure:
-    even = storage()["balance"]
-    odd = storage_lab.analyse(share=0.6)["balance"]
-    volt = v(storage()["inputs"]["voltage"])
-    ripple, climb = v(even["positive_part"]["change_of_current"]), v(odd["change_of_current_per_period"])
-    fig = Figure(262, T("The current repeats only if the positive and negative volt-seconds cancel",
-                        "只有正负伏秒相互抵消，电流才会周而复始"),
-                 T(f"\u00b1{volt:.0f} V on 150 {MU}H, over three periods of 10 {MU}s; left equal parts, right 6 {MU}s against 4 {MU}s",
-                   f"150 {MU}H 上加 \u00b1{volt:.0f} V，三个 10 {MU}s 的周期；左边正负各半，右边为 6 {MU}s 对 4 {MU}s"),
+def balance_row(share: float) -> dict:
+    return next(r for r in storage()["balance"]["against_positive_share"] if abs(v(r["positive_share"]) - share) < 1e-9)
+
+
+def balance_numbers(share: float) -> dict:
+    """What a frame of the balance figure says of one positive share, formatted once for the picture and the manifest."""
+    row = balance_row(share)
+    return {
+        "on": f'{1e6 * v(row["positive_duration"]):g}', "off": f'{1e6 * v(row["negative_duration"]):g}',
+        "positive": f'{signed(1e6 * v(row["positive_volt_seconds"]), 0)} {MU}V\u00b7s',
+        "negative": f'{signed(1e6 * v(row["negative_volt_seconds"]), 0)} {MU}V\u00b7s',
+        "change": f'{change(v(row["change_of_current_per_period"]), 2)} A',
+        "size": f'{abs(v(row["change_of_current_per_period"])):.2f}',
+        "sign": 0 if row["periodic"] else (1 if v(row["change_of_current_per_period"]) > 0 else -1),
+    }
+
+
+def fig_balance(share: float = 0.6) -> Figure:
+    """The balanced case at the left and, at the right, the case with the given positive share; one frame of the interactive figure."""
+    even, odd, say = balance_row(0.5), balance_row(share), balance_numbers(share)
+    volt, period = v(storage()["inputs"]["voltage"]), v(storage()["inputs"]["period"])
+    ripple = v(even["rise_in_the_positive_part"])
+    right = {
+        1: T(f"Right: the positive part lasts {say['on']} of the 10 microseconds; its area is larger, and the current ends each period "
+             f"{say['size']} A higher than it began.",
+             f"右边：正电压在 10 微秒中占 {say['on']} 微秒，面积更大，每个周期结束时电流比开始时高 {say['size']} A。"),
+        -1: T(f"Right: the positive part lasts {say['on']} of the 10 microseconds; its area is smaller, and the current ends each period "
+              f"{say['size']} A lower than it began.",
+              f"右边：正电压在 10 微秒中占 {say['on']} 微秒，面积更小，每个周期结束时电流比开始时低 {say['size']} A。"),
+        0: T("Right: the same case once more; the areas are equal and the current returns to its starting value.",
+             "右边：还是同一种情况，两块面积相等，电流回到起点。"),
+    }[say["sign"]]
+    low_y, low_h = 94.0, 140.0
+    fig = Figure(frame_height(low_y + low_h),
+                 T("The current repeats only if the positive and negative volt-seconds cancel",
+                   "只有正负伏秒相互抵消，电流才会周而复始"),
+                 T(f"\u00b1{volt:.0f} V on 150 {MU}H, over three periods of 10 {MU}s; left equal parts, right {say['on']} {MU}s against {say['off']} {MU}s",
+                   f"150 {MU}H 上加 \u00b1{volt:.0f} V，三个 10 {MU}s 的周期；左边正负各半，右边为 {say['on']} {MU}s 对 {say['off']} {MU}s"),
                  T(f"Two cases side by side, each with the inductor voltage above and its current below. Left: the voltage is positive "
                    f"for half of each period and negative for the other half; the two shaded areas are equal and the current is a "
-                   f"triangle of {ripple:.1f} A that returns to its starting value every period. Right: the positive part lasts 6 of the "
-                   f"10 microseconds; its area is larger, and the current ends each period {climb:.2f} A higher than it began.",
+                   f"triangle of {ripple:.1f} A that returns to its starting value every period. ",
                    f"并排的两种情况，上面是电感电压，下面是电感电流。左边：每个周期电压一半时间为正、一半时间为负，两块阴影面积相等，"
-                   f"电流是 {ripple:.1f} A 的三角波，每个周期回到起点。右边：正电压在 10 微秒中占 6 微秒，面积更大，"
-                   f"每个周期结束时电流比开始时高 {climb:.2f} A。"))
-    for x0, share in ((40.0, 0.5), (240.0, 0.6)):
-        width = 176.0
+                   f"电流是 {ripple:.1f} A 的三角波，每个周期回到起点。") + right, fixed=True)
+    for x0, row in ((40.0, even), (240.0, odd)):
+        width, part = 176.0, v(row["positive_share"])
         top = Plot(fig, x0, 8, width, 70, (0.0, 3.0), (-15.0, 15.0))
         if x0 == 40.0:
             top.grid([-12.0, 12.0], [f"{MINUS}12", unit("12", "V")])
         else:
             top.grid([-12.0, 12.0], None)
-        low = Plot(fig, x0, 108, width, 100, (0.0, 3.0), (-0.1, 0.9))
-        low.grid([0.4, 0.8], ["0.4", unit("0.8", "A")] if x0 == 40.0 else None)
-        steps, points, current = [], [(0.0, 0.0)], 0.0
+        # One scale for every positive share: the current of the largest and of the smallest share stays inside it.
+        low = Plot(fig, x0, low_y, width, low_h, (0.0, 3.0), (-1.2, 1.3))
+        low.grid([-1.2, -0.8, -0.4, 0.4, 0.8, 1.2], [None, f"{MINUS}0.8", None, "0.4", unit("0.8", "A"), None] if x0 == 40.0 else None)
+        steps = []
         for k in range(3):
-            top.area([(k, volt), (k + share, volt)], "t1")
-            top.area([(k + share, -volt), (k + 1, -volt)], "t2")
-            steps += [(k, volt), (k + share, -volt)]
-            current += volt * share * 10e-6 / 150e-6
-            points.append((k + share, current))
-            current -= volt * (1.0 - share) * 10e-6 / 150e-6
-            points.append((k + 1.0, current))
+            top.area([(k, volt), (k + part, volt)], "t1")
+            top.area([(k + part, -volt), (k + 1, -volt)], "t2")
+            steps += [(k, volt), (k + part, -volt)]
         top.steps(steps + [(3.0, -volt)], "s2 thick")
-        low.curve(points, "s1 thick")
-        low.xaxis()
+        low.curve([(v(turn["time"]) / period, v(turn["change_of_current"])) for turn in row["current_at_every_turn"]], "s1 thick")
         low.xticks([0, 1, 2, 3], ["0", "T", "2T", "3T"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s2", T("inductor voltage", "电感电压")), ("line", "s1", T("change of the inductor current, in A", "电感电流的变化量（A）")),
                 ("box", "t1", T("positive volt-seconds", "正伏秒")), ("box", "t2", T("negative volt-seconds", "负伏秒"))])
+    fig.note(T(f"Right: {say['positive']} and {say['negative']} in each period; the current changes by {say['change']} per period.",
+               f"右边：每个周期 {say['positive']} 和 {say['negative']}；电流每个周期变化 {say['change']}。"))
     return fig
+
+
+def balance_step(share: float) -> dict:
+    say = balance_numbers(share)
+    plus, minus = say["positive"].split(" ")[0], say["negative"].split(" ")[0]
+    alt = {
+        1: lambda: T(f"Left, equal parts and a current that repeats. Right, positive voltage for {say['on']} of the 10 microseconds: {plus} and "
+                     f"{minus} microvolt-seconds do not cancel, and the current ends each period {say['size']} A higher than it began.",
+                     f"左边正负各半，电流周而复始。右边正电压在 10 微秒中占 {say['on']} 微秒：{plus} 和 {minus} 微伏秒不能抵消，"
+                     f"每个周期结束时电流比开始时高 {say['size']} A。"),
+        -1: lambda: T(f"Left, equal parts and a current that repeats. Right, positive voltage for {say['on']} of the 10 microseconds: {plus} and "
+                      f"{minus} microvolt-seconds do not cancel, and the current ends each period {say['size']} A lower than it began.",
+                      f"左边正负各半，电流周而复始。右边正电压在 10 微秒中占 {say['on']} 微秒：{plus} 和 {minus} 微伏秒不能抵消，"
+                      f"每个周期结束时电流比开始时低 {say['size']} A。"),
+        0: lambda: T(f"Left and right show the same case: positive voltage for {say['on']} of the 10 microseconds, {plus} and {minus} "
+                     f"microvolt-seconds cancel, and the current returns to its starting value every period.",
+                     f"左右是同一种情况：正电压在 10 微秒中占 {say['on']} 微秒，{plus} 和 {minus} 微伏秒相互抵消，电流每个周期都回到起始值。"),
+    }[say["sign"]]
+    return {
+        "number": share,
+        "value": both(lambda: f"{100 * share:.0f} %"),
+        "alt": both(alt),
+        "readouts": [
+            {"label": both(lambda: T("Positive volt-seconds", "正伏秒")), "value": both(lambda: say["positive"])},
+            {"label": both(lambda: T("Negative volt-seconds", "负伏秒")), "value": both(lambda: say["negative"])},
+            {"label": both(lambda: T("Current per period", "每周期电流变化")), "value": both(lambda: say["change"])},
+        ],
+    }
 
 
 # ----------------------------------------------------------------------------- lesson 3: periodic waveforms
@@ -642,30 +708,88 @@ def fig_harmonic_sum() -> Figure:
     return fig
 
 
-def fig_spectrum() -> Figure:
-    r = waves()["rectangle"]
-    rows = r["harmonics"]
-    avg = v(r["average"])
-    fig = Figure(222, T("The same waveform as a spectrum: one bar for the average, one for each harmonic",
-                        "同一个波形的频谱：平均值一根柱，每次谐波一根柱"),
-                 T("Peak value of each component of the 24 V rectangle; the fundamental is at 100 kHz",
-                   "24 V 矩形波各分量的峰值；基波频率为 100 kHz"),
-                 T(f"A bar chart. At zero frequency a bar of {avg:.0f} V, the average. At the fundamental frequency a bar of "
-                   f"{v(rows[0]['peak']):.1f} V. At three times that frequency {v(rows[2]['peak']):.1f} V, at five times "
-                   f"{v(rows[4]['peak']):.1f} V, and so on, each bar smaller in proportion to its order. The even multiples are missing.",
-                   f"一幅柱状图。零频率处是 {avg:.0f} V 的平均值。基波频率处是 {v(rows[0]['peak']):.1f} V。3 倍频处是 {v(rows[2]['peak']):.1f} V，"
-                   f"5 倍频处是 {v(rows[4]['peak']):.1f} V，依此类推，柱高与次数成反比。偶数次谐波不存在。"))
-    plot = Plot(fig, 40, 10, 380, 150, (-0.8, 15.8), (0.0, 17.0))
-    plot.grid([5.0, 10.0, 15.0], ["5", "10", unit("15", "V")])
+def spectrum_row(duty: float) -> dict:
+    return next(r for r in waves()["rectangle"]["against_duty"] if abs(v(r["duty"]) - duty) < 1e-9)
+
+
+def spectrum_numbers(duty: float) -> dict:
+    """What a frame of the spectrum says of one duty cycle, formatted once for the picture and the manifest."""
+    row = spectrum_row(duty)
+    peaks = {h["order"]: v(h["peak"]) for h in row["harmonics"]}
+    return {"percent": f"{100 * duty:.0f}", "average": f'{v(row["average"]):.1f} V', "first": f"{peaks[1]:.2f} V", "second": f"{peaks[2]:.2f} V",
+            "missing": [order for order, peak in peaks.items() if peak == 0.0], "peaks": peaks}
+
+
+def missing_harmonics(orders: list[int]) -> str:
+    """One sentence on the harmonics a rectangle does not have."""
+    if not orders:
+        return T("No harmonic is missing.", "没有缺失的谐波。")
+    if orders == list(range(2, waves_lab.HARMONICS + 1, 2)):
+        return T("The even multiples are missing.", "偶数次谐波不存在。")
+    if len(orders) == 1:
+        return T(f"The harmonic of order {orders[0]} is missing.", f"{orders[0]} 次谐波不存在。")
+    return T(f"The harmonics of order {', '.join(map(str, orders[:-1]))} and {orders[-1]} are missing.",
+             f"{'、'.join(map(str, orders))} 次谐波不存在。")
+
+
+def fig_spectrum(duty: float = 0.5) -> Figure:
+    """The spectrum of the rectangle at one duty cycle, with the waveform as an inset; one frame of the interactive figure."""
+    row, say = spectrum_row(duty), spectrum_numbers(duty)
+    high, avg, peaks = v(waves()["inputs"]["high"]), v(row["average"]), say["peaks"]
+    plot_y, plot_h = 10.0, 150.0
+    fig = Figure(frame_height(plot_y + plot_h),
+                 T("The same waveform as a spectrum: one bar for the average, one for each harmonic",
+                   "同一个波形的频谱：平均值一根柱，每次谐波一根柱"),
+                 T(f"Peak value of each component of the {high:.0f} V rectangle; the fundamental is at 100 kHz",
+                   f"{high:.0f} V 矩形波各分量的峰值；基波频率为 100 kHz"),
+                 T(f"A bar chart of the rectangle at a duty cycle of {say['percent']} %, with a small drawing of two periods of the waveform. "
+                   f"At zero frequency a bar of {avg:.1f} V, the average. At the fundamental frequency a bar of {peaks[1]:.1f} V, at "
+                   f"three times that frequency {peaks[3]:.1f} V, at five times {peaks[5]:.1f} V, and so on up to the fifteenth harmonic. ",
+                   f"占空比 {say['percent']} % 时矩形波的柱状图，并附有两个周期波形的小图。零频率处是 {avg:.1f} V 的平均值。基波频率处是 "
+                   f"{peaks[1]:.1f} V，3 倍频处是 {peaks[3]:.1f} V，5 倍频处是 {peaks[5]:.1f} V，依此类推，直到 15 次谐波。") + missing_harmonics(say["missing"]),
+                 fixed=True)
+    # One scale for every duty cycle: the average reaches nine tenths of the top level.
+    plot = Plot(fig, 40, plot_y, 380, plot_h, (-0.8, 15.8), (0.0, 23.0))
+    plot.grid([5.0, 10.0, 15.0, 20.0], ["5", "10", "15", unit("20", "V")])
     plot.bar(0, avg, 12.0, "s2f")
-    for row in rows:
-        if v(row["peak"]) > 1e-6:
-            plot.bar(row["order"], v(row["peak"]), 12.0, "s1f")
+    for order, peak in peaks.items():
+        if peak > 1e-6:
+            plot.bar(order, peak, 12.0, "s1f")
     plot.xaxis()
     plot.xticks([0, 1, 3, 5, 7, 9, 11, 13, 15], ["0", "1", "3", "5", "7", "9", "11", "13", "15"])
-    fig.cursor = size("small") * 0.8
+    # The waveform itself, where no bar ever reaches: above the harmonics from the third on.
+    small = size("small")
+    left, right, top = plot.px(2.6), plot.px(15.6), plot_y + units(2)
+    wave = Plot(fig, left + units(8), top + small * 1.9, right - left - units(16), 30.0, (0.0, 20.0), (0.0, 27.0))
+    fig.rect(left, top, right - left, wave.y + wave.h + units(6) - top, "neutral f", 4)
+    fig.text(wave.x, top + small * 1.25, T(f"waveform, duty cycle {say['percent']} %", f"波形，占空比 {say['percent']} %"), "s")
+    for k in range(2):
+        wave.area([(10 * k, high), (10 * (k + duty), high)], "t1")
+    wave.xaxis()
+    wave.steps(rectangle_steps(high, duty, 2), "s1")
+    fig.line(wave.x, wave.py(avg), wave.x + wave.w, wave.py(avg), "s2 dash")
+    fig.cursor = small * 0.8
     fig.legend([("dot", "s2f", T("average (zero frequency)", "平均值（零频率）")), ("dot", "s1f", T("harmonics, by order", "各次谐波，横轴为次数"))])
+    fig.note(T(f"Average {say['average']}, fundamental {say['first']}, 2nd harmonic {say['second']}.",
+               f"平均值 {say['average']}，基波 {say['first']}，2 次谐波 {say['second']}。"))
     return fig
+
+
+def spectrum_step(duty: float) -> dict:
+    say = spectrum_numbers(duty)
+    return {
+        "number": duty,
+        "value": both(lambda: f"{say['percent']} %"),
+        "alt": both(lambda: T(f"Duty cycle {say['percent']} percent: the bar of the average is {say['average']} high, the fundamental "
+                              f"{say['first']} and the second harmonic {say['second']}. ",
+                              f"占空比 {say['percent']} %：平均值的柱高 {say['average']}，基波 {say['first']}，2 次谐波 {say['second']}。")
+                    + missing_harmonics(say["missing"])),
+        "readouts": [
+            {"label": both(lambda: T("Average", "平均值")), "value": both(lambda: say["average"])},
+            {"label": both(lambda: T("Fundamental", "基波")), "value": both(lambda: say["first"])},
+            {"label": both(lambda: T("2nd harmonic", "2 次谐波")), "value": both(lambda: say["second"])},
+        ],
+    }
 
 
 # ----------------------------------------------------------------------------- lesson 4: phasors and AC power
@@ -758,44 +882,85 @@ def fig_impedance() -> Figure:
     return fig
 
 
-def fig_adding() -> Figure:
-    d = phasors()
-    e, u, vl = v(d["phase"]["voltage_rms"]), v(d["sending_end"]["voltage_rms"]), v(d["inductor"]["voltage_rms"])
-    lead, lag = v(d["sending_end"]["leads_the_source_by"]), v(d["phase"]["current_lags_by"])
-    plain = v(d["sending_end"]["plain_sum_of_the_magnitudes"])
-    fig = Figure(216, T(f"Voltages add as arrows: {e:.1f} V and {vl:.1f} V give {u:.1f} V, not {plain:.1f} V",
-                        f"电压按箭头相加：{e:.1f} V 加 {vl:.1f} V 得 {u:.1f} V，而不是 {plain:.1f} V"),
+def adding_row(power_factor: float) -> dict:
+    return next(r for r in phasors()["sending_end"]["against_power_factor"] if abs(v(r["power_factor"]) - power_factor) < 1e-9)
+
+
+def adding_numbers(power_factor: float) -> dict:
+    """What a frame of the sum of arrows says of one power factor, formatted once for the picture and the manifest."""
+    row = adding_row(power_factor)
+    return {"lag": f'{v(row["current_lags_by"]):.1f}{DEG}', "factor": f"{power_factor:g}", "current": f'{v(row["current_rms"]):.2f} A',
+            "inductor": f'{v(row["inductor_voltage_rms"]):.1f} V', "sum": f'{v(row["sending_end_voltage_rms"]):.1f} V',
+            "lead": f'{v(row["sending_end_leads_the_source_by"]):.2f}', "plain": f'{v(row["plain_sum_of_the_magnitudes"]):.1f} V',
+            "source": f'{v(phasors()["phase"]["voltage_rms"]):.1f} V'}
+
+
+def fig_adding(power_factor: float = 0.9) -> Figure:
+    """The sum of the source voltage and the inductor voltage for one power factor at the source; one frame of the interactive figure."""
+    row, say = adding_row(power_factor), adding_numbers(power_factor)
+    e, u, lead, lag = v(phasors()["phase"]["voltage_rms"]), v(row["sending_end_voltage_rms"]), v(row["sending_end_leads_the_source_by"]), v(row["current_lags_by"])
+    small, scale, base = size("small"), 0.66, 112.0
+    fig = Figure(base + small * 1.7 + units(6),
+                 T(f"Voltages add as arrows: {say['source']} and {say['inductor']} give {say['sum']}, not {say['plain']}",
+                   f"电压按箭头相加：{say['source']} 加 {say['inductor']} 得 {say['sum']}，而不是 {say['plain']}"),
                  T("Left to scale; right, the tips of the arrows enlarged twelve times", "左图按比例；右图把箭头顶端放大 12 倍"),
-                 T(f"Left, three arrows from one point: the source voltage E to the right, the current turned {lag:.1f} degrees "
+                 T(f"Left, three arrows from one point: the source voltage E to the right, the current turned {say['lag'][:-1]} degrees "
                    f"clockwise, and the voltage U at the converter end of the inductor, which almost covers E. Right, an enlargement of the "
-                   f"tips: from the tip of E a short arrow of {vl:.1f} V, at a right angle to the current, leads to the tip of U. "
-                   f"U is {u:.1f} V long and {lead:.2f} degrees ahead of E.",
-                   f"左边是从同一点出发的三根箭头：电源电压 E 指向右方，电流顺时针转过 {lag:.1f}\u00b0，电感在变换器一侧的电压 U 几乎与 E 重合。"
-                   f"右边是箭头顶端的放大图：从 E 的顶端出发，一根 {vl:.1f} V 的短箭头与电流垂直，指向 U 的顶端。"
-                   f"U 长 {u:.1f} V，比 E 超前 {lead:.2f}\u00b0。"))
-    cx, cy, scale = 20.0, 120.0, 0.78
-    fig.line(cx, cy, cx + 190, cy, "zero thin")
-    arrow_polar(fig, cx, cy, 0.5 * 190, -lag, "s2")
+                   f"tips: from the tip of E a short arrow of {say['inductor']}, at a right angle to the current, leads to the tip of U. "
+                   f"U is {say['sum']} long and {say['lead']} degrees ahead of E.",
+                   f"左边是从同一点出发的三根箭头：电源电压 E 指向右方，电流顺时针转过 {say['lag']}，电感在变换器一侧的电压 U 几乎与 E 重合。"
+                   f"右边是箭头顶端的放大图：从 E 的顶端出发，一根 {say['inductor']} 的短箭头与电流垂直，指向 U 的顶端。"
+                   f"U 长 {say['sum']}，比 E 超前 {say['lead']}{DEG}。"), fixed=True)
+    # Left, to scale. The current arrow is as long as its current, the largest of all power factors being 95 units.
+    cx, cy = 14.0, 48.0
+    reach = 95.0 * v(row["current_rms"]) / max(v(r["current_rms"]) for r in phasors()["sending_end"]["against_power_factor"])
+    along, across = (math.cos(math.radians(lag)), math.sin(math.radians(lag))), (-math.sin(math.radians(lag)), math.cos(math.radians(lag)))
+    fig.line(cx, cy, cx + 170, cy, "zero thin")
     arrow_polar(fig, cx, cy, u * scale, lead, "s3")
     arrow_polar(fig, cx, cy, e * scale, 0.0, "s1")
-    fig.text(cx + e * scale * 0.55, cy + units(14), sym("E"), "", raw=True)
-    fig.text(cx + 52, cy + 48, sym("I"), "", raw=True)
-    # The tips, enlarged: twelve times the scale of the left part.
+    arrow_polar(fig, cx, cy, reach, -lag, "s2")
+    fig.text(cx + e * scale * 0.8, cy + units(14), sym("E"), "", raw=True)
+    # The name of the current stands beside its arrow, on the side away from E, wherever the arrow points.
+    fig.text(cx + 0.6 * reach * along[0] + 0.95 * size("text") * across[0],
+             cy + 0.6 * reach * along[1] + 0.95 * size("text") * across[1] + 0.35 * size("text"), sym("I"), "", "middle", raw=True)
+    # The tips, enlarged: twelve times the scale of the left part, the same for every power factor.
     zoom = 12.0 * scale
-    ox, oy = 262.0, 150.0
-    fig.rect(ox - 14, 18, 178, oy + size("small") * 1.7 - 18, "neutral f", 4)
-    ex = ox + 46.0
-    fig.arrow(ox - 10, oy, ex + 0.0, oy, "s1 thick", "s1f")
-    dx, dy = vl * math.cos(math.radians(90.0 - lag)) * zoom, vl * math.sin(math.radians(90.0 - lag)) * zoom
-    fig.arrow(ex, oy, ex + dx, oy - dy, "s4 thick", "s4f")
-    fig.arrow(ox - 10, oy - (dy * (ox - 10 - (ex - e * zoom)) / (e * zoom + dx)), ex + dx, oy - dy, "s3 thick", "s3f")
-    fig.text(ex + dx / 2 + units(8), oy - dy / 2 + units(6), f'\u03c9{sym("L")}{sym("I")}', "s", raw=True)
-    fig.text(ox - 6, oy + size("small") * 1.1, sym("E"), "", raw=True)
-    fig.text(ex + dx + units(5), oy - dy + units(5), sym("U"), "", raw=True)
-    fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T(f"E = {e:.1f} V", f"E = {e:.1f} V")), ("line", "s4", T(f"across the inductor: {vl:.1f} V", f"电感上的电压：{vl:.1f} V")),
-                ("line", "s3", T(f"U = {u:.1f} V", f"U = {u:.1f} V")), ("line", "s2", T("current", "电流"))])
+    ox = 202.0
+    ex = ox + 38.0
+    fig.rect(ox - 10, 4, 240, base + small * 1.7 - 4, "neutral f", 4)
+    fig.arrow(ox, base, ex, base, "s1 thick", "s1f")
+    dx, dy = v(row["inductor_voltage_along_the_source_voltage"]) * zoom, v(row["inductor_voltage_at_a_right_angle_to_it"]) * zoom
+    length = math.hypot(dx, dy)
+    fig.arrow(ex, base, ex + dx, base - dy, "s4 thick", "s4f")
+    fig.arrow(ox, base - (dy * (ox - (ex - e * zoom)) / (e * zoom + dx)), ex + dx, base - dy, "s3 thick", "s3f")
+    # The name of the short arrow stands at its right, clear of it however far the arrow leans.
+    clear = small * (0.3 + 0.75 * dx / length)
+    fig.text(ex + dx / 2 + clear * dy / length, base - dy / 2 + clear * dx / length, f'\u03c9{sym("L")}{sym("I")}', "s", raw=True)
+    fig.text(ox + 4, base + small * 1.1, sym("E"), "", raw=True)
+    fig.text(ex + dx + units(5), base - dy + units(5), sym("U"), "", raw=True)
+    fig.cursor = small * 0.8
+    fig.legend([("line", "s1", f"E = {say['source']}"), ("line", "s4", T(f"across the inductor: {say['inductor']}", f"电感上的电压：{say['inductor']}")),
+                ("line", "s3", f"U = {say['sum']}"),
+                ("line", "s2", T(f"current: {say['current']}, lagging by {say['lag']}", f"电流：{say['current']}，滞后 {say['lag']}"))])
     return fig
+
+
+def adding_step(power_factor: float) -> dict:
+    row, say = adding_row(power_factor), adding_numbers(power_factor)
+    return {
+        "number": round(v(row["current_lags_by"]), 2),
+        "value": both(lambda: T(f"{say['lag']} (power factor {say['factor']})", f"{say['lag']}（功率因数 {say['factor']}）")),
+        "alt": both(lambda: T(f"The current of {say['current']} lags the source voltage E of {say['source']} by {say['lag'][:-1]} degrees. The inductor "
+                              f"voltage of {say['inductor']}, at a right angle to the current, leads from the tip of E to the tip of U: "
+                              f"{say['sum']}, {say['lead']} degrees ahead of E.",
+                              f"{say['current']} 的电流比 {say['source']} 的电源电压 E 滞后 {say['lag']}。{say['inductor']} 的电感电压与电流垂直，"
+                              f"从 E 的顶端指向 U 的顶端：U 为 {say['sum']}，比 E 超前 {say['lead']}{DEG}。")),
+        "readouts": [
+            {"label": both(lambda: T("Current", "电流")), "value": both(lambda: say["current"])},
+            {"label": both(lambda: T("Across the inductor", "电感上的电压")), "value": both(lambda: say["inductor"])},
+            {"label": both(lambda: T("Converter end, U", "变换器一侧的电压 U")), "value": both(lambda: say["sum"])},
+        ],
+    }
 
 
 def fig_power_wave() -> Figure:
@@ -904,6 +1069,18 @@ INTERACTIVE: dict[str, dict] = {
     "a1-stepping": {
         "parameter": {"id": "steps", "kind": "range", "label": lambda: T("Number of steps", "步数")},
         "steps": rates_lab.STEP_COUNTS, "default": 10, "frame": fig_stepping, "describe": stepping_step,
+    },
+    "a2-balance": {
+        "parameter": {"id": "positive-share", "kind": "range", "label": lambda: T("Share of the period with positive voltage", "正电压在周期中所占的比例")},
+        "steps": storage_lab.POSITIVE_SHARES, "default": 0.6, "frame": fig_balance, "describe": balance_step,
+    },
+    "a3-spectrum": {
+        "parameter": {"id": "duty", "kind": "range", "label": lambda: T("Duty cycle of the rectangle", "矩形波的占空比")},
+        "steps": waves_lab.DUTIES, "default": 0.5, "frame": fig_spectrum, "describe": spectrum_step,
+    },
+    "a4-adding": {
+        "parameter": {"id": "lag", "kind": "range", "label": lambda: T("Angle by which the current lags", "电流滞后的角度")},
+        "steps": phasor_lab.POWER_FACTORS, "default": 0.9, "frame": fig_adding, "describe": adding_step,
     },
 }
 

@@ -76,7 +76,7 @@ Sharp edges need high harmonics. That is why a switched voltage disturbs circuit
 
 ![A bar chart of the 24 V rectangle: 12 V at zero frequency, 15.3 V at the fundamental, then smaller bars at the odd multiples](../../../assets/foundations/storage-and-waveforms/a3-spectrum.svg)
 
-*Figure 6. The rectangle of Figure 1 as a spectrum.*
+*Figure 6. The rectangle of Figure 1 as a spectrum. On the AIPE website the duty cycle can be changed.*
 
 A spectrum draws one bar per component: the average at zero frequency, then the harmonics. An inductor or a filter treats each bar separately, because it reacts differently at each frequency.
 

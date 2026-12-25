@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "a2-balance",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "positive-share",
+    "kind": "range",
+    "label": {
+      "en": "Share of the period with positive voltage",
+      "zh-CN": "正电压在周期中所占的比例"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "a2-balance.f01",
+      "number": 0.3,
+      "value": {
+        "en": "30 %",
+        "zh-CN": "30 %"
+      },
+      "alt": {
+        "en": "Left, equal parts and a current that repeats. Right, positive voltage for 3 of the 10 microseconds: +36 and −84 microvolt-seconds do not cancel, and the current ends each period 0.32 A lower than it began.",
+        "zh-CN": "左边正负各半，电流周而复始。右边正电压在 10 微秒中占 3 微秒：+36 和 −84 微伏秒不能抵消，每个周期结束时电流比开始时低 0.32 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive volt-seconds",
+            "zh-CN": "正伏秒"
+          },
+          "value": {
+            "en": "+36 μV·s",
+            "zh-CN": "+36 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative volt-seconds",
+            "zh-CN": "负伏秒"
+          },
+          "value": {
+            "en": "−84 μV·s",
+            "zh-CN": "−84 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Current per period",
+            "zh-CN": "每周期电流变化"
+          },
+          "value": {
+            "en": "−0.32 A",
+            "zh-CN": "−0.32 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a2-balance.f02",
+      "number": 0.4,
+      "value": {
+        "en": "40 %",
+        "zh-CN": "40 %"
+      },
+      "alt": {
+        "en": "Left, equal parts and a current that repeats. Right, positive voltage for 4 of the 10 microseconds: +48 and −72 microvolt-seconds do not cancel, and the current ends each period 0.16 A lower than it began.",
+        "zh-CN": "左边正负各半，电流周而复始。右边正电压在 10 微秒中占 4 微秒：+48 和 −72 微伏秒不能抵消，每个周期结束时电流比开始时低 0.16 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive volt-seconds",
+            "zh-CN": "正伏秒"
+          },
+          "value": {
+            "en": "+48 μV·s",
+            "zh-CN": "+48 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative volt-seconds",
+            "zh-CN": "负伏秒"
+          },
+          "value": {
+            "en": "−72 μV·s",
+            "zh-CN": "−72 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Current per period",
+            "zh-CN": "每周期电流变化"
+          },
+          "value": {
+            "en": "−0.16 A",
+            "zh-CN": "−0.16 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a2-balance.f03",
+      "number": 0.5,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "Left and right show the same case: positive voltage for 5 of the 10 microseconds, +60 and −60 microvolt-seconds cancel, and the current returns to its starting value every period.",
+        "zh-CN": "左右是同一种情况：正电压在 10 微秒中占 5 微秒，+60 和 −60 微伏秒相互抵消，电流每个周期都回到起始值。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive volt-seconds",
+            "zh-CN": "正伏秒"
+          },
+          "value": {
+            "en": "+60 μV·s",
+            "zh-CN": "+60 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative volt-seconds",
+            "zh-CN": "负伏秒"
+          },
+          "value": {
+            "en": "−60 μV·s",
+            "zh-CN": "−60 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Current per period",
+            "zh-CN": "每周期电流变化"
+          },
+          "value": {
+            "en": "0.00 A",
+            "zh-CN": "0.00 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a2-balance",
+      "number": 0.6,
+      "value": {
+        "en": "60 %",
+        "zh-CN": "60 %"
+      },
+      "alt": {
+        "en": "Left, equal parts and a current that repeats. Right, positive voltage for 6 of the 10 microseconds: +72 and −48 microvolt-seconds do not cancel, and the current ends each period 0.16 A higher than it began.",
+        "zh-CN": "左边正负各半，电流周而复始。右边正电压在 10 微秒中占 6 微秒：+72 和 −48 微伏秒不能抵消，每个周期结束时电流比开始时高 0.16 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive volt-seconds",
+            "zh-CN": "正伏秒"
+          },
+          "value": {
+            "en": "+72 μV·s",
+            "zh-CN": "+72 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative volt-seconds",
+            "zh-CN": "负伏秒"
+          },
+          "value": {
+            "en": "−48 μV·s",
+            "zh-CN": "−48 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Current per period",
+            "zh-CN": "每周期电流变化"
+          },
+          "value": {
+            "en": "+0.16 A",
+            "zh-CN": "+0.16 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a2-balance.f05",
+      "number": 0.7,
+      "value": {
+        "en": "70 %",
+        "zh-CN": "70 %"
+      },
+      "alt": {
+        "en": "Left, equal parts and a current that repeats. Right, positive voltage for 7 of the 10 microseconds: +84 and −36 microvolt-seconds do not cancel, and the current ends each period 0.32 A higher than it began.",
+        "zh-CN": "左边正负各半，电流周而复始。右边正电压在 10 微秒中占 7 微秒：+84 和 −36 微伏秒不能抵消，每个周期结束时电流比开始时高 0.32 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive volt-seconds",
+            "zh-CN": "正伏秒"
+          },
+          "value": {
+            "en": "+84 μV·s",
+            "zh-CN": "+84 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative volt-seconds",
+            "zh-CN": "负伏秒"
+          },
+          "value": {
+            "en": "−36 μV·s",
+            "zh-CN": "−36 μV·s"
+          }
+        },
+        {
+          "label": {
+            "en": "Current per period",
+            "zh-CN": "每周期电流变化"
+          },
+          "value": {
+            "en": "+0.32 A",
+            "zh-CN": "+0.32 A"
+          }
+        }
+      ]
+    }
+  ]
+}

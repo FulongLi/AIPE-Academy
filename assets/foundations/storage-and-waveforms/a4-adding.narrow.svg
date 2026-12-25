@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 396.99" width="290" height="261.65" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 396.79" width="290" height="261.52" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Voltages add as arrows: 230.9 V and 12.6 V give 236.7 V, not 243.5 V</title>
 <desc id="figure-desc">Left, three arrows from one point: the source voltage E to the right, the current turned 25.8 degrees clockwise, and the voltage U at the converter end of the inductor, which almost covers E. Right, an enlargement of the tips: from the tip of E a short arrow of 12.6 V, at a right angle to the current, leads to the tip of U. U is 236.7 V long and 2.75 degrees ahead of E.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -6,35 +6,35 @@
 <text x="6" y="51.28" class="t">12.6 V give 236.7 V, not 243.5 V</text>
 <text x="6" y="75.48" class="s secf">Left to scale; right, the tips of the arrows</text>
 <text x="6" y="99.68" class="s secf">enlarged twelve times</text>
-<g transform="translate(0 102.77)">
-<line x1="20" y1="120" x2="210" y2="120" class="zero thin"/>
-<line x1="20" y1="120" x2="95.94" y2="156.78" class="s2 thick"/>
-<polygon points="105.5,161.41 97.89,152.77 94,160.79" class="s2f" style="stroke:none"/>
-<line x1="20" y1="120" x2="193.81" y2="111.67" class="s3 thick"/>
-<polygon points="204.42,111.16 193.59,107.21 194.02,116.12" class="s3f" style="stroke:none"/>
-<line x1="20" y1="120" x2="189.51" y2="120" class="s1 thick"/>
-<polygon points="200.13,120 189.51,115.54 189.51,124.46" class="s1f" style="stroke:none"/>
-<text x="119.07" y="141.24" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
-<text x="72" y="168" class="" text-anchor="start"><tspan font-style="italic">I</tspan></text>
-<rect x="248" y="18" width="178" height="160.37" rx="4" class="neutral f"/>
-<line x1="252" y1="150" x2="297.38" y2="150" class="s1 thick"/>
-<polygon points="308,150 297.38,145.54 297.38,154.46" class="s1f" style="stroke:none"/>
-<line x1="308" y1="150" x2="354.76" y2="53.45" class="s4 thick"/>
-<polygon points="359.39,43.89 350.75,51.51 358.78,55.4" class="s4f" style="stroke:none"/>
-<line x1="252" y1="49.04" x2="348.78" y2="44.4" class="s3 thick"/>
-<polygon points="359.39,43.89 348.57,39.95 349,48.86" class="s3f" style="stroke:none"/>
-<text x="345.83" y="106.05" class="s" text-anchor="start">ω<tspan font-style="italic">L</tspan><tspan font-style="italic">I</tspan></text>
-<text x="256" y="168.36" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
-<text x="366.98" y="51.48" class="" text-anchor="start"><tspan font-style="italic">U</tspan></text>
+<g transform="translate(0 114.7)">
+<line x1="14" y1="48" x2="184" y2="48" class="zero thin"/>
+<line x1="14" y1="48" x2="159.44" y2="41.03" class="s3 thick"/>
+<polygon points="170.04,40.52 159.22,36.57 159.65,45.48" class="s3f" style="stroke:none"/>
+<line x1="14" y1="48" x2="155.8" y2="48" class="s1 thick"/>
+<polygon points="166.42,48 155.8,43.54 155.8,52.46" class="s1f" style="stroke:none"/>
+<line x1="14" y1="48" x2="51.94" y2="66.38" class="s2 thick"/>
+<polygon points="61.5,71.01 53.89,62.36 50,70.39" class="s2f" style="stroke:none"/>
+<text x="135.94" y="69.24" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
+<text x="35.59" y="81.91" class="" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<rect x="192" y="4" width="240" height="136.37" rx="4" class="neutral f"/>
+<line x1="202" y1="112" x2="229.38" y2="112" class="s1 thick"/>
+<polygon points="240,112 229.38,107.54 229.38,116.46" class="s1f" style="stroke:none"/>
+<line x1="240" y1="112" x2="278.85" y2="31.78" class="s4 thick"/>
+<polygon points="283.48,22.22 274.84,29.83 282.87,33.72" class="s4f" style="stroke:none"/>
+<line x1="202" y1="26.12" x2="272.88" y2="22.73" class="s3 thick"/>
+<polygon points="283.48,22.22 272.66,18.27 273.09,27.18" class="s3f" style="stroke:none"/>
+<text x="271.16" y="71.67" class="s" text-anchor="start">ω<tspan font-style="italic">L</tspan><tspan font-style="italic">I</tspan></text>
+<text x="206" y="130.36" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
+<text x="291.07" y="29.8" class="" text-anchor="start"><tspan font-style="italic">U</tspan></text>
 </g>
-<g transform="translate(0 290.25)">
+<g transform="translate(0 264.18)">
 <line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
 <text x="48.48" y="39.22" class="s">E = 230.9 V</text>
 <line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s4 thick"/>
 <text x="48.48" y="65.09" class="s">across the inductor: 12.6 V</text>
 <line x1="6" y1="85.62" x2="39.38" y2="85.62" class="s3 thick"/>
 <text x="48.48" y="90.96" class="s">U = 236.7 V</text>
-<line x1="165.29" y1="85.62" x2="198.67" y2="85.62" class="s2 thick"/>
-<text x="207.77" y="90.96" class="s">current</text>
+<line x1="6" y1="111.49" x2="39.38" y2="111.49" class="s2 thick"/>
+<text x="48.48" y="116.83" class="s">current: 16.04 A, lagging by 25.8°</text>
 </g>
 </svg>

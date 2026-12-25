@@ -48,7 +48,7 @@ The factor $$j$$ turns an arrow a quarter turn forward, and dividing by $$j$$ tu
 
 ![Left, the source voltage, the current and the voltage at the converter end of the inductor; right, the tips enlarged: a short arrow of 12.6 V at a right angle to the current joins the two voltage tips](../../../assets/foundations/storage-and-waveforms/a4-adding.svg)
 
-*Figure 4. Kirchhoff's voltage law with arrows.*
+*Figure 4. Kirchhoff's voltage law with arrows. On the AIPE website the angle by which the current lags can be changed.*
 
 Kirchhoff's laws hold for phasors as they hold for DC values, but the sums are sums of arrows. Impedances in series add in the same way, real parts and imaginary parts separately. Two voltages that are not in phase add up to less than the sum of their sizes.
 

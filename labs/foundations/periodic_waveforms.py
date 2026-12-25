@@ -19,7 +19,9 @@ Assumptions
     value, a pure sine. Harmonics are those of the rectangle.
 
 Outputs (JSON)
-    rectangle       average, RMS, RMS of the alternating part, harmonics up to the fifteenth
+    rectangle       average, RMS, RMS of the alternating part, harmonics up to the fifteenth;
+                    against_duty holds the average, the RMS value and the same harmonics for
+                    duty cycles from 0.1 to 0.9
     current         average and RMS of the current with ripple, and of the same current when
                     it flows only while the rectangle is high
     sine            peak, RMS and the average of its magnitude
@@ -28,7 +30,8 @@ Outputs (JSON)
 Validation performed by the script
     The sampled values agree with the closed forms. The DC value squared plus the squares of
     the harmonic RMS values approach the RMS value squared (Parseval): the script reports how
-    much the first fifteen harmonics carry.
+    much the first fifteen harmonics carry. The rows of against_duty are closed forms too,
+    compared with a coarser sampling of each rectangle.
 
 Limits
     A calculation on ideal shapes, not a measurement.
@@ -51,6 +54,8 @@ import foundation_core as fc  # noqa: E402
 MODEL = "aipe-academy-periodic-waveforms-1"
 SAMPLES = 20000
 HARMONICS = 15
+DUTIES = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)  # duty cycles for which the spectrum of the rectangle is also printed
+SWEEP_SAMPLES = 2000  # samples of a period with which each of those spectra is checked
 
 
 def mean(values) -> float:
@@ -67,6 +72,26 @@ def harmonic_peak(values, order: int) -> float:
     a = math.fsum(x * math.cos(2 * math.pi * order * k / count) for k, x in enumerate(values)) * 2 / count
     b = math.fsum(x * math.sin(2 * math.pi * order * k / count) for k, x in enumerate(values)) * 2 / count
     return math.hypot(a, b)
+
+
+def rectangle_row(high: float, duty: float) -> dict:
+    """Average, RMS value and harmonic peaks of the rectangle at one duty cycle: closed forms, checked by sampling."""
+    count = SWEEP_SAMPLES
+    wave = [(math.cos(2 * math.pi * k / count), math.sin(2 * math.pi * k / count)) for k in range(count)]
+    high_samples = [k for k in range(count) if (k + 0.5) / count < duty]  # where the sampled rectangle is at its top level
+    if abs(high * len(high_samples) / count - duty * high) > 2e-3 * high:
+        raise ValueError(f"internal check failed: the average of the rectangle sampled at a duty cycle of {duty} disagrees with the closed form")
+    rows = []
+    for order in range(1, HARMONICS + 1):
+        peak = 2 * high / (order * math.pi) * abs(math.sin(order * math.pi * duty))
+        if peak < 1e-12 * high:
+            peak = 0.0  # a harmonic that vanishes exactly, not the rounding of the sine
+        a = math.fsum(wave[order * k % count][0] for k in high_samples) * 2 * high / count
+        b = math.fsum(wave[order * k % count][1] for k in high_samples) * 2 * high / count
+        if abs(math.hypot(a, b) - peak) > 2e-3 * high:
+            raise ValueError(f"internal check failed: harmonic {order} of the rectangle sampled at a duty cycle of {duty} disagrees with the closed form")
+        rows.append({"order": order, "peak": fc.q(peak, "V")})
+    return {"duty": fc.q(duty, "1"), "average": fc.q(duty * high, "V"), "rms": fc.q(high * math.sqrt(duty), "V"), "harmonics": rows}
 
 
 def analyse(high: float = 24.0, duty: float = 0.5, frequency: float = 100e3, dc: float = 2.5, ripple: float = 0.4,
@@ -121,6 +146,7 @@ def analyse(high: float = 24.0, duty: float = 0.5, frequency: float = 100e3, dc:
             "harmonics_above_the_fundamental_relative_to_it": fc.q(
                 math.sqrt(max(closed["rect_ac"] ** 2 - fundamental ** 2, 0.0)) / fundamental, "1"),
             "harmonics": rows,
+            "against_duty": [rectangle_row(high, d) for d in DUTIES],
         },
         "current": {
             "average": fc.q(dc, "A"), "ripple_rms": fc.q(ripple / math.sqrt(12.0), "A"), "rms": fc.q(closed["tri_rms"], "A"),

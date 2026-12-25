@@ -26,7 +26,9 @@ Outputs (JSON)
     rc_step         time constant, values after one and five time constants, energy balance
     rl_step         time constant, final current, values after one and five time constants
     balance         volt-seconds of each part of a period, the change of current per period,
-                    and the ripple of a capacitor that takes the alternating part of the current
+                    and the ripple of a capacitor that takes the alternating part of the current;
+                    against_positive_share holds the same balance for positive shares from 0.3 to
+                    0.7, with the current over three periods
 
 Validation performed by the script
     Both steps are also solved by stepping the circuit equations; the stepped values agree
@@ -53,6 +55,8 @@ import foundation_core as fc  # noqa: E402
 
 MODEL = "aipe-academy-storage-transients-1"
 STEPS = 20000
+POSITIVE_SHARES = (0.3, 0.4, 0.5, 0.6, 0.7)  # shares of the period with +V for which the balance is also printed
+PERIODS_FOLLOWED = 3  # how many periods the current of each of those shares is followed
 
 
 def rc_voltage(t: float, v: float, r: float, c: float) -> float:
@@ -82,6 +86,27 @@ def step_rl(v: float, r: float, l: float, until: float) -> float:
         mid = current + 0.5 * dt * (v - r * current) / l
         current += dt * (v - r * mid) / l
     return current
+
+
+def balance_row(v: float, l: float, period: float, share: float) -> dict:
+    """The balance of one period for one positive share, and the current at every turn over a few periods."""
+    t_on, t_off = share * period, (1.0 - share) * period
+    up, down = v * t_on / l, -v * t_off / l
+    turns, current = [{"time": fc.q(0.0, "s"), "change_of_current": fc.q(0.0, "A")}], 0.0
+    for k in range(PERIODS_FOLLOWED):
+        for time, step in ((k * period + t_on, up), ((k + 1) * period, down)):
+            current += step
+            turns.append({"time": fc.q(time, "s"), "change_of_current": fc.q(current, "A")})
+    if abs(current - PERIODS_FOLLOWED * (up + down)) > 1e-9 * max(abs(up), 1.0):
+        raise ValueError("internal check failed: the current followed over the periods disagrees with the change per period")
+    return {
+        "positive_share": fc.q(share, "1"), "positive_duration": fc.q(t_on, "s"), "negative_duration": fc.q(t_off, "s"),
+        "positive_volt_seconds": fc.q(v * t_on, "V s"), "negative_volt_seconds": fc.q(-v * t_off, "V s"),
+        "net_volt_seconds": fc.q(v * (t_on - t_off), "V s"),
+        "rise_in_the_positive_part": fc.q(up, "A"), "fall_in_the_negative_part": fc.q(down, "A"),
+        "change_of_current_per_period": fc.q(up + down, "A"), "periodic": abs(up + down) < 1e-12 * max(abs(up), 1.0),
+        "current_at_every_turn": turns,
+    }
 
 
 def analyse(c: float = 100e-6, l: float = 150e-6, r: float = 4.8, v: float = 12.0, i: float = 0.5,
@@ -149,6 +174,7 @@ def analyse(c: float = 100e-6, l: float = 150e-6, r: float = 4.8, v: float = 12.
                 "voltage_ripple_peak_to_peak": fc.q(charge / c, "V"),
                 "note": "A triangular current around zero, whose half-wave charges the capacitor.",
             }} if balanced else {}),
+            "against_positive_share": [balance_row(v, l, period, s) for s in POSITIVE_SHARES],
         },
         "assumptions": ["Ideal capacitor, inductor, resistor and source."],
         "limitations": fc.LIMITATIONS,
