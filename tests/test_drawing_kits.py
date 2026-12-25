@@ -48,7 +48,8 @@ class Symbols(unittest.TestCase):
         for needed in (source["sha256"], "upb-lea/Inkscape_electric_Symbols", "CC0 1.0", "7e0539d68bff134b6f731efede46652e0966c9c9", "MIT License"):
             self.assertIn(needed, notice)
         self.assertEqual(set(data["symbols"]), {"mosfet", "igbt", "diode", "inductor", "capacitor", "resistor", "source", "transformer",
-                                                "ground", "ground_signal"})
+                                                "ground", "ground_signal", "opamp_body", "fuse", "schottky", "zener", "thyristor", "npn",
+                                                "ground_chassis", "ground_earth"})
 
     def test_symbols_follow_the_grid_of_the_sheet(self):
         for name, spec in KINDS.items():
@@ -163,10 +164,64 @@ class SchematicRules(unittest.TestCase):
 
     def test_an_unknown_symbol_or_terminal_is_named(self):
         sch = Schematic(figure(), 40, 20, 10)
-        with self.assertRaisesRegex(ValueError, "unknown symbol 'thyristor'"):
-            sch.part("thyristor", (2, 2))
+        with self.assertRaisesRegex(ValueError, "unknown symbol 'memristor'"):
+            sch.part("memristor", (2, 2))
         with self.assertRaisesRegex(ValueError, "has no terminal 'x'"):
             sch.part("diode", (2, 2)).pin("x")
+
+
+class MoreSymbols(unittest.TestCase):
+    def setUp(self):
+        lib.set_edition("wide")
+
+    def test_the_operational_amplifier_carries_its_signs_and_the_ideal_transformer_no_core(self):
+        self.assertEqual(KINDS["opamp"]["pins"], {"n": [-2.0, -1.0], "p": [-2.0, 1.0], "out": [2.0, 0.0]})
+        self.assertEqual(KINDS["opamp_plus_above"]["pins"]["p"], [-2.0, -1.0])
+        self.assertNotIn("opamp_body", KINDS)
+        self.assertEqual(len(KINDS["transformer"]["outline"]) - len(KINDS["transformer_ideal"]["outline"]), 2)
+        for kind in ("source_controlled_v", "source_controlled_i", "fuse", "schottky", "zener", "thyristor", "npn", "ground_chassis", "ground_earth"):
+            self.assertIn(kind, KINDS)
+
+    def test_a_leg_is_two_parts_in_series_with_a_midpoint(self):
+        sch = Schematic(figure(), y=20)
+        upper, lower, mid = sch.leg(6, 0, "mosfet", gap=2, labels=("Q1", "Q2"))
+        self.assertEqual((upper.pin("d"), upper.pin("s"), lower.pin("d"), lower.pin("s"), mid), ((6, 0), (6, 4), (6, 6), (6, 10), (6, 5.0)))
+        diode_up, diode_down, _ = sch.leg(14, 0, "diode", gap=2)
+        self.assertEqual((diode_up.pin("k"), diode_down.pin("a")), ((14, 0), (14, 10)))
+        sch.wire((6, 0), (14, 0))
+        sch.wire((6, 10), (14, 10))
+        sch.draw()
+
+    def test_a_compensator_and_an_averaged_model_are_drawn_and_pass_as_static_figures(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for edition in ("wide", "narrow"):
+                lib.set_edition(edition)
+                fig = figure()
+                sch = Schematic(fig, y=30)
+                op = sch.part("opamp", (12, 4), label="U")
+                r1 = sch.part("resistor", (5, 3), "left", label="R1")
+                r2 = sch.part("resistor", (12, -1), "left", label="R2")
+                source = sch.part("source_controlled_v", (22, 6), label="D v")
+                ideal = sch.part("transformer_ideal", (28.25, 6), label="1 : D")
+                stray = sch.part("capacitor", (34, 6), cls="sec dash", label="C")
+                sch.wire(sch.terminal((1, 3), "in", "left"), r1.pin("a"))
+                sch.wire(r1.pin("b"), op.pin("n"))
+                sch.wire((8.5, 3), (8.5, -1), r2.pin("a"))
+                sch.wire(r2.pin("b"), (15.5, -1), (15.5, 4), op.pin("out"))
+                sch.wire(op.pin("out"), sch.terminal((18, 4), "out"))
+                sch.wire(op.pin("p"), (9, 5), (9, 7))
+                sch.part("ground_signal", (9, 7))
+                sch.wire(source.pin("p"), (22, 3), (27, 3), ideal.pin("p1"))
+                sch.wire(source.pin("n"), (22, 9), (27, 9), ideal.pin("p2"))
+                sch.wire(ideal.pin("s1"), (29.5, 3), (34, 3), stray.pin("a"), cls="sec dash")
+                sch.wire(ideal.pin("s2"), (29.5, 9), (34, 9), stray.pin("b"), cls="sec dash")
+                sch.part("ground_chassis", (31.5, 9))
+                sch.draw()
+                path = Path(folder) / f"more.{edition}.svg"
+                path.write_text(fig.render(), encoding="utf-8")
+                interactive.check_frame(path, edition)
+                self.assertIn('class="sec dash"', path.read_text(encoding="utf-8"))
+        lib.set_edition("wide")
 
 
 class BlockDiagramRules(unittest.TestCase):
@@ -208,6 +263,38 @@ class BlockDiagramRules(unittest.TestCase):
         self.assertEqual(len({b[1] for b in blocks[:4]}), 4)
         with self.assertRaisesRegex(ValueError, "fixed canvas"):
             self.loop(figure(fixed=True), 4).draw()
+
+    def test_a_local_return_runs_above_the_line_and_a_group_is_outlined(self):
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            fig = figure()
+            bd = BlockDiagram(fig, y=80)
+            bd.signal("r")
+            error = bd.sum(below=MINUS)
+            windup = bd.sum(above=MINUS)
+            bd.block("PI")
+            limiter = bd.block(glyph="saturation", sub="limit")
+            bd.block(glyph="comparator", sub="PWM")
+            bd.block("G(s)", "plant")
+            bd.signal("y")
+            bd.feedback(to=windup, take=limiter, level=0, via=[("K", None)], label="anti-windup")
+            bd.feedback(to=error, via=[("H(s)", "sensor")])
+            bd.group(windup, limiter, "digital controller")
+            bd.draw()
+            svg = fig.render()
+            self.assertEqual(svg.count('class="sec dash o"'), 1, edition)
+            for word in ("anti-windup", "digital controller", "sensor"):
+                self.assertIn(word, svg, edition)
+            self.assertEqual(fig.grows, True)
+        lib.set_edition("wide")
+        bd = BlockDiagram(figure(), y=80)
+        bd.signal("r")
+        plain = bd.sum(below=MINUS)
+        block = bd.block("G")
+        with self.assertRaisesRegex(ValueError, "a sign for what comes from above"):
+            bd.feedback(to=plain, take=block, level=0)
+        with self.assertRaisesRegex(ValueError, "names the element after which it is taken"):
+            bd.feedback(to=bd.sum(above="+"), level=0)
 
     def test_a_path_too_long_for_the_wide_edition_is_refused(self):
         with self.assertRaisesRegex(ValueError, "does not fit one line"):
