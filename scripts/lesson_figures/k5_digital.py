@@ -12,7 +12,7 @@ import math
 import control_core as cc
 import control_digital as lab
 import figure_style as style
-from course_figure_kit import DEGREE, MINUS, MU, Figure, Plot, T, both, log_ticks, narrow, num, size, unit, units, v
+from figure_tools import DEGREE, MINUS, MU, Figure, Plot, T, both, log_ticks, narrow, num, size, unit, units, v
 
 OUT = "assets/power-electronics/modelling-and-control"
 PREFIX = "k5-"
