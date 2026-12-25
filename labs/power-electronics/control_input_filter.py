@@ -48,6 +48,8 @@ Validation performed by the script
     oscillation in time agrees with the unstable root. The input impedance measured on the averaged circuit
     agrees with the formula at every test frequency, and the one measured on the switched circuit up to a fiftieth
     of the switching frequency; above that the switched circuit is reported, not checked.
+    Without a filter the time stepping is that of control_core.simulate, step for step; tests/ asserts that the
+    numbers of the load step do not move when the time step is made five times finer.
 
 Limits
     A model result, not a measurement: an averaged small-signal model and a time-stepping simulation of ideal
@@ -88,10 +90,10 @@ STEP_LOAD = 4.0            # Ohm after the load step: 2.5 A becomes 3 A, as in t
 BAND = 5e-3                # V around the reference, for the recovery time
 SETTLE = 1.5e-3            # s a switched circuit runs before the step
 AFTER = 3e-3               # s simulated after the step
-INJECT = (500.0, 2e3, 5e3, 20e3)  # Hz, the frequencies of the sine on the input voltage
+INJECT = (500.0, 2e3, 20e3)  # Hz, the frequencies of the sine on the input voltage
 INJECT_AMPLITUDE = 0.5     # V
 AVERAGING_HOLDS = 0.02     # share of the switching frequency up to which the switched circuit is checked against the formula
-STEPS = 100                # time steps per switching period for the sine: the compensator's zeros need a fine step
+STEPS = 100                # time steps per switching period for the sine on the input voltage
 STEP_STEPS = 200           # and for the load step, as control_core.simulate takes them
 LOW, HIGH = 100.0, PLANT.frequency / 2.0  # Hz, the band the impedances are compared in
 ASSUMED = cc.ASSUMED + [
@@ -332,8 +334,10 @@ def run(source: Filter | None, periods: int, load_after: float | None = None, st
         plant: cc.Plant = PLANT, compensator: cc.Compensator = COMPENSATOR) -> dict:
     """The closed voltage loop with a filter at its input, from the steady state of the averaged circuit.
 
-    The converter is stepped with control_core.Plant.step and the compensator with Compensator.advance; the filter
-    adds its inductor current and its capacitor voltages. switched=True opens and closes the switch with a
+    The loop is that of control_core.simulate, step for step: the compensator is advanced with
+    Compensator.advance, the modulator finds the switching instant inside a step, and the circuit takes a
+    predictor and a corrector (second order) with the rates of control_core.Plant; the filter adds its inductor
+    current and its capacitor voltages to that step. switched=True opens and closes the switch with a
     trailing-edge modulator; otherwise the duty cycle acts as a continuous quantity (the averaged circuit).
     load_after replaces the load from step_period on. sine=(amplitude, frequency) adds a sine to the source
     voltage; from period measure_from on, the input voltage and current of the converter are correlated with it.
@@ -345,14 +349,31 @@ def run(source: Filter | None, periods: int, load_after: float | None = None, st
     load = plant.load
     i_l, v_c = plant.current, plant.v_out
     state = compensator.start(plant.duty * ramp)
+    control = plant.duty * ramp
     i_f, v_f, v_d = plant.duty * plant.current, plant.v_in, plant.v_in  # filter inductor current, capacitor voltages
     damped = source is not None and source.damped
     if source is not None:
         g_c = 0.0 if source.esr == 0.0 else 1.0 / source.esr
         g_d = 1.0 / source.damping_resistance if damped else 0.0
+        l_f, c_f = source.inductance, source.capacitance
+        c_d = source.damping_capacitance if damped else 1.0
+
+    def rates(i_f, v_f, v_d, i_l, v_c, share, v_source):
+        """Rates of change of the five states with the switch closed for the given share of the step, and the
+        converter's input voltage and current."""
+        i_in = share * i_l
+        if source is None:
+            v_g = v_source
+            d_f = d_vf = d_vd = 0.0
+        else:
+            v_g = v_f if g_c == 0.0 else (i_f - i_in + g_c * v_f + g_d * v_d) / (g_c + g_d)
+            i_d = g_d * (v_g - v_d)
+            d_f, d_vf, d_vd = (v_source - v_g) / l_f, (i_f - i_in - i_d) / c_f, i_d / c_d
+        d_l, d_vc = plant.rates(i_l, v_c, share * v_g, load, 0.0)
+        return d_f, d_vf, d_vd, d_l, d_vc, v_g, i_in
+
     w = 0.0 if sine is None else 2.0 * math.pi * sine[1]
     sums = [0.0] * 4  # input voltage and input current, each against sine and cosine
-    counted = 0
     means, control_low, control_high = [], math.inf, -math.inf
     for period in range(periods):
         if load_after is not None and period == step_period:
@@ -361,46 +382,37 @@ def run(source: Filter | None, periods: int, load_after: float | None = None, st
         total = 0.0
         for k in range(n):
             t = (period * n + k) * h
-            v_source = plant.v_in if sine is None else plant.v_in + sine[0] * math.sin(w * t)
             v_out = plant.output(i_l, v_c, load)
+            before = control
             control = compensator.advance(state, reference - cc.SENSE_GAIN * v_out, h, 0.0, ramp)
             if not switched:
                 share = control / ramp
-            else:
+            else:  # the control voltage moves from `before` to `control` over the step, the sawtooth from r0 to r1
                 r0, r1 = ramp * k / n, ramp * (k + 1) / n
-                if latched_off or control <= r0:
+                if latched_off or before <= r0:
                     share, latched_off = 0.0, True
                 elif control >= r1:
                     share = 1.0
                 else:
-                    share, latched_off = (control - r0) / (r1 - r0), True
-            i_in = share * i_l
-            if source is None:
-                v_g = v_source
+                    share, latched_off = (before - r0) / ((r1 - r0) - (control - before)), True
+            if sine is None:
+                v_0 = v_1 = plant.v_in
             else:
-                # The node at the converter's input, first with the old inductor current, to advance that current,
-                # then with the new one, to advance the capacitors.
-                for second in (False, True):
-                    net = i_f - i_in
-                    if g_c == 0.0:
-                        v_g = v_f
-                    else:
-                        v_g = (net + g_c * v_f + g_d * v_d) / (g_c + g_d)
-                    if not second:
-                        i_f += h * (v_source - v_g) / source.inductance
-                i_d = g_d * (v_g - v_d)
-                v_f += h * (i_f - i_in - i_d) / source.capacitance
-                if damped:
-                    v_d += h * i_d / source.damping_capacitance
-            i_l, v_c = plant.step(i_l, v_c, share * v_g, h, load)
+                v_0, v_1 = plant.v_in + sine[0] * math.sin(w * t), plant.v_in + sine[0] * math.sin(w * (t + h))
+            # Predictor and corrector, as control_core.Plant.step takes them, over all five states at once.
+            a = rates(i_f, v_f, v_d, i_l, v_c, share, v_0)
+            b = rates(i_f + h * a[0], v_f + h * a[1], v_d + h * a[2], i_l + h * a[3], v_c + h * a[4], share, v_1)
+            i_f, v_f, v_d = i_f + 0.5 * h * (a[0] + b[0]), v_f + 0.5 * h * (a[1] + b[1]), v_d + 0.5 * h * (a[2] + b[2])
+            i_l, v_c = i_l + 0.5 * h * (a[3] + b[3]), v_c + 0.5 * h * (a[4] + b[4])
+            v_g_mean, i_in_mean = 0.5 * (a[5] + b[5]), 0.5 * (a[6] + b[6])
             total += v_out
             if sine is not None and period >= measure_from:
-                sin, cos = math.sin(w * t), math.cos(w * t)
-                sums[0] += v_g * sin
-                sums[1] += v_g * cos
-                sums[2] += i_in * sin
-                sums[3] += i_in * cos
-                counted += 1
+                # Input voltage and current as their means over the step, against the sine at the middle of the step.
+                sin, cos = math.sin(w * (t + 0.5 * h)), math.cos(w * (t + 0.5 * h))
+                sums[0] += v_g_mean * sin
+                sums[1] += v_g_mean * cos
+                sums[2] += i_in_mean * sin
+                sums[3] += i_in_mean * cos
             if period >= step_period:
                 control_low, control_high = min(control_low, control), max(control_high, control)
         means.append(total / n)
@@ -446,17 +458,29 @@ def step_metrics(source: Filter | None, switched: bool, load: float = STEP_LOAD)
     return out
 
 
-def measure_input_impedance(frequency: float, switched: bool) -> complex:
+def measure_input_impedance(frequency: float, switched: bool, steps_per_period: int | None = None) -> complex:
     """Closed-loop input impedance from a time simulation without filter: a sine on the input voltage, the input
-    current correlated with it over whole periods of the sine after the loop has settled."""
+    current correlated with it over whole periods of the sine after the loop has settled.
+
+    The switched circuit is stepped with the compensator acting once per time step, which leaves an error that
+    falls in proportion to the step. It is therefore run with two step sizes, one half the other, and the two
+    results are extrapolated to a step of zero; steps_per_period gives one run as it is."""
     per = PLANT.frequency / frequency
     if abs(per - round(per)) > 1e-9:
         raise ValueError("the test frequency must divide the switching frequency")
     per = int(round(per))
     settle = max(1, math.ceil(2e-3 * frequency))
     measure = max(1, math.ceil(1e-3 * frequency))
-    trace = run(None, (settle + measure) * per, switched=switched, sine=(INJECT_AMPLITUDE, frequency), measure_from=settle * per)
-    return trace["impedance"]
+
+    def once(steps: int) -> complex:
+        return run(None, (settle + measure) * per, switched=switched, sine=(INJECT_AMPLITUDE, frequency), measure_from=settle * per,
+                   steps_per_period=steps)["impedance"]
+
+    if steps_per_period is not None:
+        return once(steps_per_period)
+    if not switched:
+        return once(STEPS)
+    return 2.0 * once(STEPS) - once(STEPS // 2)
 
 
 # ---- the result
@@ -589,7 +613,7 @@ def analyse(filter_inductance: float = FILTER_INDUCTANCE, filter_capacitance: fl
             row[name] = {**ohm_phase(measured), "relative_difference": q(difference, "")}
             # The averaged circuit must give the formula at every frequency (what is left is the time step); the
             # switched circuit must give it where averaging holds, a fiftieth of the switching frequency and below.
-            if (not switched and difference > 0.06) or (switched and f <= AVERAGING_HOLDS * PLANT.frequency and difference > 0.05):
+            if (not switched and difference > 0.02) or (switched and f <= AVERAGING_HOLDS * PLANT.frequency and difference > 0.05):
                 raise ValueError("internal check failed: the input impedance measured in time differs from the formula")
         rows.append(row)
     result["input_impedance_check"] = {"amplitude": q(INJECT_AMPLITUDE, "V"), "at": rows,

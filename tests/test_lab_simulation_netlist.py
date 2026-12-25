@@ -191,6 +191,19 @@ class DefaultCase(unittest.TestCase):
         self.assertLess(v(edge[4]["switch_node"]), 0.0)          # the lower switch carries the inductor current
 
 
+class StepSize(unittest.TestCase):
+    def test_the_numbers_do_not_move_with_a_step_five_times_finer(self):
+        coarse, fine = lab.default(), lab.analyse(time_step=10e-9, ngspice=False)
+        self.assertEqual(fine["inputs"]["steps_per_period"], 5 * coarse["inputs"]["steps_per_period"])
+        for name, tolerance in (("output_voltage", 1e-8), ("inductor_current", 1e-8), ("inductor_ripple", 1e-5), ("capacitor_ripple", 1e-5)):
+            a, b = v(coarse["steady_state"]["last_period"][name]), v(fine["steady_state"]["last_period"][name])
+            self.assertAlmostEqual(a, b, delta=tolerance * abs(a), msg=name)          # relative tolerance
+        for name in ("peak_output_voltage", "peak_inductor_current"):
+            a, b = v(coarse["startup"][name]), v(fine["startup"][name])
+            self.assertAlmostEqual(a, b, delta=1e-4 * abs(a), msg=name)
+        self.assertEqual(coarse["steady_state"]["settled_after_periods"], fine["steady_state"]["settled_after_periods"])
+
+
 class Trends(unittest.TestCase):
     def test_duty_cycle_and_load(self):
         r = lab.analyse(duty=0.25, ngspice=False)

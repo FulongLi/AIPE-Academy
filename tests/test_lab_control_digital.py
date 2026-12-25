@@ -273,11 +273,34 @@ class Sampling(unittest.TestCase):
 class LoadStep(unittest.TestCase):
     def test_the_analogue_loop_is_that_of_the_voltage_mode_lesson(self):
         row = RESULT["load_step"]["analogue"]
-        # The numbers the lesson on voltage-mode control prints for the same step: 61.3 mV and 420 us.
-        self.assertEqual(f"{1e3 * v(row['dip']):.1f}", "61.3")
-        self.assertEqual(f"{1e6 * v(row['recovery']):.0f}", "420")
+        # The numbers the lab of the lesson on voltage-mode control gives for the same step.
+        import control_voltage_mode
+        other = control_voltage_mode.analyse()["load_step"]["switched"]
+        self.assertAlmostEqual(v(row["dip"]), v(other["dip"]), places=12)
+        self.assertAlmostEqual(v(row["recovery"]), v(other["recovery"]), places=12)
+        self.assertEqual((f"{1e3 * v(row['dip']):.1f}", f"{1e6 * v(row['recovery']):.0f}"), ("60.6", "450"))
         direct = cc.simulate(cc.Plant(), cc.design_type3(cc.Plant(), 10e3), 3.0e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True)
         self.assertAlmostEqual(12.0 - min(direct.v_out), v(row["dip"]), places=12)
+
+    def test_the_digital_loops_do_not_move_with_the_step_size(self):
+        """The default (100 steps per period) against five times finer steps: dip and overshoot within 0.1 mV, the
+        same recovery, the same level before the step."""
+        for name in ("naive", "redesigned"):
+            difference = lab.loop_difference(name)
+            found = []
+            for steps in (lab.DIGITAL_STEPS, 5 * lab.DIGITAL_STEPS):
+                trace = lab.simulate_digital(difference, lab.SETTLE_DIGITAL + lab.AFTER, (cc.Event(lab.SETTLE_DIGITAL, "load", lab.STEP_LOAD),), steps=steps)
+                first = int(round(lab.SETTLE_DIGITAL / T))
+                before = trace.v_out[first - 10:first]
+                found.append(lab.step_metrics({"time": [(k + 1) * T for k in range(len(trace.v_out) - first)], "v_out": trace.v_out[first:],
+                                               "control": trace.control[first:], "level": 12.0 - lab.reading(0.0),
+                                               "mean_before": sum(before) / len(before), "swing_before": max(before) - min(before)}))
+            coarse, fine = found
+            self.assertAlmostEqual(v(coarse["dip"]), v(RESULT["load_step"][name]["dip"]), places=12)
+            for key in ("dip", "overshoot", "mean_before_the_step"):
+                self.assertAlmostEqual(v(coarse[key]), v(fine[key]), delta=0.1e-3, msg=f"{name}: {key}")
+            self.assertEqual(v(coarse["recovery"]), v(fine["recovery"]))
+            self.assertEqual(coarse["excursions_beyond_the_band"], fine["excursions_beyond_the_band"])
 
     def test_the_three_loops(self):
         step = RESULT["load_step"]

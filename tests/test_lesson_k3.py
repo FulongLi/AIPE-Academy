@@ -76,6 +76,8 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
             ohm(v(port["negative_resistance"])),
             khz(v(filt["corner"])),
             ohm(v(filt["characteristic_resistance"])),
+            khz(v(RESULT["loop_gain"]["unstable_root"]["frequency"])),
+            f(1e3 * v(RESULT["loop_gain"]["unstable_root"]["time_to_double"]), 2, "ms"),
             ohm(v(measured_at(500.0)["switched"]["magnitude"])),
             deg(v(measured_at(500.0)["switched"]["phase"])),
             ohm(v(converter_at(1e4)["closed_loop"]["magnitude"])),
@@ -85,7 +87,6 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
             ohm(v(filt["without_damping"]["peak"])),
             ohm(v(filt["without_damping"]["constant_duty_there"])),
             f(v(bare["largest_change_of_loop_gain"]["change"]), 1, "dB"),
-            deg(v(bare["phase_margin"])),
             ohm(v(filt["with_damping"]["peak"])),
             khz(v(filt["with_damping"]["peak_frequency"])),
             ohm(v(damping_row(0.1)["peak"])),
@@ -111,7 +112,7 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
 
     def test_the_values_of_the_brief(self):
         quoted = self.quoted()
-        for string in (MINUS + "19.2 " + OMEGA, "66.2" + DEGREE, "61.3 mV", "1.25 A"):
+        for string in (MINUS + "19.2 " + OMEGA, "66.2" + DEGREE, "60.6 mV", "450 " + MU + "s", "1.25 A"):
             self.assertIn(string, quoted)
         self.assertEqual(f(cc.Plant().resonance / 1e3, 2), "1.29")
 
@@ -156,8 +157,8 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
         self.assertGreater(v(cross["closed_loop"]["magnitude"]), 1.5 * abs(z_n))
         self.assertGreater(v(cross["closed_loop"]["phase"]), -110.0)
         # At 20 kHz the switched circuit has left the averaged formula.
-        self.assertGreater(v(high["switched"]["magnitude"]), 1.2 * v(high["formula"]["magnitude"]))
-        self.assertLess(v(high["averaged"]["relative_difference"]), 0.06)   # the averaged circuit in time still follows it
+        self.assertGreater(v(high["switched"]["magnitude"]), 1.15 * v(high["formula"]["magnitude"]))
+        self.assertLess(v(high["averaged"]["relative_difference"]), 0.02)   # the averaged circuit in time still follows it
         # The formula of the lesson, written out.
         for frequency in (500.0, 1e4, 2e4):
             s = 2j * math.pi * frequency
@@ -260,20 +261,46 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
         self.assertGreater(v(RESULT["load_step"]["growth"]["root_growth_rate"]), v(RESULT["loop_gain"]["unstable_root"]["growth_rate"]))
 
     # ---- the figures
-    def test_the_circuit_is_a_named_placeholder(self):
-        kit.PLACEHOLDERS.clear()
-        self.outputs()
-        self.assertEqual(list(kit.PLACEHOLDERS), ["k3-damped-filter"])
-        for tail in (".svg", ".narrow.svg", ".zh-CN.svg", ".zh-CN.narrow.svg"):
-            content = (ROOT / figures.OUT / f"k3-damped-filter{tail}").read_text(encoding="utf-8")
-            self.assertTrue("Placeholder" in content or "\u5360\u4f4d\u56fe" in content, tail)
+    def test_the_circuit_is_drawn_with_the_schematic_kit(self):
+        for tail, words in ((".svg", ("converter",)), (".zh-CN.svg", ("\u53d8\u6362\u5668",))):
+            content = re.sub(r"<[^>]+>", "", (ROOT / figures.OUT / f"k3-damped-filter{tail}").read_text(encoding="utf-8"))
+            for word in words:
+                self.assertIn(word, content)
+        for language in ("en", "zh-CN"):
+            self.assertNotIn("laceholder", self.text(language=language))
+            self.assertNotIn("\u5360\u4f4d", self.text(language=language))
+
+    def test_no_margin_is_quoted_for_the_bare_filter(self):
+        # The bare filter is unstable; what shows it is the unstable root and its growth in time, not a phase margin.
+        bare = case("filter without damping")
+        for language in ("en", "zh-CN"):
+            self.assertNotIn(deg(v(bare["phase_margin"])), self.text(language=language))
+        root = RESULT["loop_gain"]["unstable_root"]
+        self.assertGreater(v(root["growth_rate"]), 0.0)
+        self.assertEqual(bare["unstable_roots"], 2)
+        s = complex(v(root["growth_rate"]), 2.0 * math.pi * v(root["frequency"]))
+        self.assertLess(abs(1.0 + lab.loop_gain(s, lab.BARE)), 1e-6)
+
+    def test_the_time_stepping_has_converged(self):
+        # The lab's own loop: five times finer steps move the dip of the damped filter's load step by less than 0.3 %.
+        dips = []
+        for steps in (lab.STEP_STEPS, 5 * lab.STEP_STEPS):
+            trace = lab.run(lab.DAMPED, 150 + 60, load_after=4.0, step_period=150, switched=True, steps_per_period=steps)
+            dips.append(12.0 - min(trace["v_out"][150:]))
+        self.assertAlmostEqual(dips[0], v(RESULT["load_step"]["with_damping"]["switched"]["dip"]), places=12)
+        self.assertAlmostEqual(dips[1] / dips[0], 1.0, delta=0.003)
+        # The switched input impedance is extrapolated to a step of zero: two pairs of step sizes give the same value.
+        coarse = lab.measure_input_impedance(2e4, True)
+        fine = 2.0 * lab.measure_input_impedance(2e4, True, 400) - lab.measure_input_impedance(2e4, True, 200)
+        self.assertAlmostEqual(abs(coarse / fine - 1.0), 0.0, delta=0.01)
 
     def test_figures_show_the_numbers_of_the_lab(self):
         port, step = RESULT["input_port"], RESULT["load_step"]
         shown = {
             "k3-constant-power": [f(v(port["input_current"]), 2, "A"), ohm(v(port["negative_resistance"])), f(v(port["power"]), 0, "W")],
             "k3-input-impedance": [ohm(abs(v(RESULT["converter"]["output_held"]))), ohm(v(measured_at(500.0)["switched"]["magnitude"]))],
-            "k3-loop-gain": [deg(v(case(name)["phase_margin"])) for name in ("no filter", "filter without damping", "filter with damping")],
+            "k3-loop-gain": [deg(v(case(name)["phase_margin"])) for name in ("no filter", "filter with damping")]
+                            + [khz(v(RESULT["loop_gain"]["unstable_root"]["frequency"]))],
             "k3-load-step": [f(1e3 * v(step["with_damping"]["averaged"]["dip"]), 1, "mV"), khz(v(step["growth"]["root_frequency"])),
                              f(1e3 * v(step["growth"]["time_to_double"]), 2, "ms"), "2.5 A"],
         }

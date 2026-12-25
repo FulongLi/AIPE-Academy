@@ -14,7 +14,6 @@ from lesson_checks import ROOT, f  # noqa: E402
 
 import control_core as cc  # noqa: E402  (lesson_checks puts the labs and the figure modules on the path)
 import control_digital as lab  # noqa: E402
-import figure_tools as kit  # noqa: E402
 import k5_digital as figures  # noqa: E402
 import switching_cell  # noqa: E402
 
@@ -114,9 +113,15 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
         quoted = self.quoted()
         for string in ("15 " + MU + "s", "1.5", "54.0\u00b0", "66.2\u00b0", "12.2\u00b0", "1.29 kHz", "31.8 kHz", "60.0\u00b0"):
             self.assertIn(string, quoted)
-        # The load step of the lesson on voltage-mode control: its analogue loop dips 61.3 mV and is back within 5 mV after 420 us.
-        self.assertIn("61.3 mV", quoted)
-        self.assertEqual(us(v(RESULT["load_step"]["analogue"]["recovery"])), "420 " + MU + "s")
+        # The load step is that of the lesson on voltage-mode control: the analogue loop gives its dip and its recovery.
+        import control_voltage_mode
+        other = control_voltage_mode.analyse()["load_step"]["switched"]
+        mine = RESULT["load_step"]["analogue"]
+        self.assertEqual((mv(v(mine["dip"])), us(v(mine["recovery"]))), (mv(v(other["dip"])), us(v(other["recovery"]))))
+        self.assertEqual((mv(v(mine["dip"])), us(v(mine["recovery"]))), ("60.6 mV", "450 " + MU + "s"))
+        self.assertIn("60.6 mV", quoted)
+        self.assertIn("voltage-mode-control-and-compensator-design.md", self.text())
+        self.assertIn("voltage-mode-control-and-compensator-design.zh-CN.md", self.text(language="zh-CN"))
 
     # ---- what the lesson says about its numbers
     def test_the_givens_are_the_inputs_of_the_lab(self):
@@ -243,11 +248,6 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(abs(cc.loop_gain(cc.Plant(), lab.analogue_design(), 2j * math.pi * 1e3, ramp=1.0)) / base, 2.0, places=9)
 
     # ---- the figures
-    def test_no_figure_is_a_placeholder(self):
-        kit.PLACEHOLDERS.clear()
-        self.outputs()
-        self.assertEqual([name for name in kit.PLACEHOLDERS if name.startswith(figures.PREFIX)], [])
-
     def test_figures_show_the_numbers_of_the_lab(self):
         timing, step = RESULT["timing"], RESULT["load_step"]
         shown = {

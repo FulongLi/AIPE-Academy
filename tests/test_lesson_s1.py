@@ -226,10 +226,6 @@ class NgspiceLesson(lesson_checks.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(limit["inductor_ripple"]["simulated"]), v(cell["buck"]["inductor_ripple"]), delta=4e-4)
         self.assertAlmostEqual(v(limit["capacitor_ripple"]["simulated"]), v(cell["buck"]["capacitor_ripple"]), delta=5e-6)
 
-    def test_no_figure_is_a_placeholder(self):
-        self.outputs()
-        self.assertFalse([name for name in lesson_checks.builder.kit.PLACEHOLDERS if name.startswith(figures.PREFIX)])
-
 
 if __name__ == "__main__":
     unittest.main()

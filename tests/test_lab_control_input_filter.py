@@ -186,9 +186,9 @@ class Defaults(unittest.TestCase):
 
     def test_input_impedance_measured_in_time(self):
         check = RESULT["input_impedance_check"]
-        self.assertEqual([v(row["frequency"]) for row in check["at"]], [500.0, 2e3, 5e3, 20e3])
+        self.assertEqual([v(row["frequency"]) for row in check["at"]], [500.0, 2e3, 20e3])
         for row in check["at"]:
-            self.assertLess(v(row["averaged"]["relative_difference"]), 0.06)
+            self.assertLess(v(row["averaged"]["relative_difference"]), 0.02)
             if v(row["frequency"]) <= v(check["switched_circuit_checked_up_to"]):
                 self.assertLess(v(row["switched"]["relative_difference"]), 0.05)
         # At low frequency the port is the negative resistance; the switched circuit shows it.
@@ -196,7 +196,7 @@ class Defaults(unittest.TestCase):
         self.assertAlmostEqual(v(low["switched"]["magnitude"]), 19.2, delta=0.2)
         self.assertAlmostEqual(abs(v(low["switched"]["phase"])), 180.0, delta=8.0)
         # A fifth of the switching frequency is beyond the averaged model: the lab reports the gap and does not hide it.
-        self.assertGreater(v(check["at"][3]["switched"]["relative_difference"]), 0.2)
+        self.assertGreater(v(check["at"][2]["switched"]["relative_difference"]), 0.15)
 
     def test_a_finer_time_step_brings_the_averaged_circuit_to_the_formula(self):
         f = 5e3
@@ -211,10 +211,10 @@ class Defaults(unittest.TestCase):
     def test_load_step(self):
         step = RESULT["load_step"]
         self.assertEqual((v(step["current_before"]), v(step["current_after"]), v(step["band"])), (2.5, 3.0, 5e-3))
-        self.assertAlmostEqual(1e3 * v(step["no_filter"]["switched"]["dip"]), 61.3, delta=0.05)
-        self.assertAlmostEqual(1e6 * v(step["no_filter"]["switched"]["recovery"]), 420.0, delta=0.5)
-        self.assertAlmostEqual(1e3 * v(step["with_damping"]["switched"]["dip"]), 62.3, delta=0.05)
-        self.assertAlmostEqual(1e6 * v(step["with_damping"]["switched"]["recovery"]), 440.0, delta=0.5)
+        self.assertAlmostEqual(1e3 * v(step["no_filter"]["switched"]["dip"]), 60.6, delta=0.06)
+        self.assertAlmostEqual(1e6 * v(step["no_filter"]["switched"]["recovery"]), 450.0, delta=0.5)
+        self.assertAlmostEqual(1e3 * v(step["with_damping"]["switched"]["dip"]), 62.1, delta=0.05)
+        self.assertAlmostEqual(1e6 * v(step["with_damping"]["switched"]["recovery"]), 450.0, delta=0.5)
         for name in ("no_filter", "with_damping"):
             for kind in ("averaged", "switched"):
                 row = step[name][kind]

@@ -2,7 +2,7 @@
 
 > Module: `pe.control` · Feedback and digital control · Level: undergraduate · Suggested time: 60 minutes · Lab: `labs/power-electronics/control_digital.py`
 
-A processor can do a compensator's work with a few multiplications per switching period, but it acts late. This lesson asks how late, what that costs the loop, and how to design with it.
+The 66.2° of phase margin that [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md) reached belong to an analogue loop without delay. A processor can do that compensator's work with a few multiplications per switching period, but it acts late. This lesson asks how late, what that costs the loop, and how to design with it.
 
 ## What you will be able to do
 
@@ -16,7 +16,7 @@ A processor can do a compensator's work with a few multiplications per switching
 
 *Figure 1. One period of computing and the modulator's own wait: the first edge that the sample at time zero can move comes 15 μs later.*
 
-The converter is the one of this course, 24 V in, 12 V out, 100 kHz, with the voltage loop of the lesson on voltage-mode control. A processor now closes it: it samples the output voltage at the start of each switching period $$T_s$$ (s) and computes a new control value during the period (an assumed timing that describes no product).
+The converter is the one of this course, 24 V in, 12 V out, 100 kHz, with the voltage loop of that lesson. A processor now closes it: it samples the output voltage at the start of each switching period $$T_s$$ (s) and computes a new control value during the period (an assumed timing that describes no product).
 
 The modulator takes that value at the start of the next period, and its falling edge comes the share $$D$$ of a period later, $$D$$ being the duty cycle. From sample to edge the delay $$T_d$$ (s) is
 
@@ -94,7 +94,7 @@ The digital loop with the timing of Figure 1.
 2. At the 10 kHz crossover this costs 54.0° of 66.2°: 12.2° remain. The exact sampled loop has 11.6°.
 3. Redesign at 5 kHz: the delay costs 27.0°, and 60° of margin puts both zeros at 335 Hz.
 4. Check: both models give 60.0°.
-5. Load step: dips of 61.3 mV (analogue), 117.9 mV with ringing (discretised) and 144.9 mV (redesigned, with 2200 μs to stay within 5 mV).
+5. Load step: dips of 60.6 mV (analogue), 118.1 mV with ringing (discretised) and 145.2 mV (redesigned, with 2170 μs to stay within 5 mV).
 
 Model results, not a measurement: a delay in the averaged model, the exact sampled loop and a simulation with ideal switches, with no rounding in the processor.
 
@@ -106,7 +106,7 @@ python labs/power-electronics/control_digital.py --wanted-margin 45
 python labs/power-electronics/control_digital.py --sample-at 0.25
 ```
 
-Standard-library Python. With AIPE Electrical Design installed the script compares its 2P2Z coefficients with that package's `tustin_2p2z`; otherwise it says that it skipped this. Predict first: with 45° wanted instead of 60°, do the zeros move up or down, and what becomes of the 2200 μs?
+Standard-library Python. With AIPE Electrical Design installed the script compares its 2P2Z coefficients with that package's `tustin_2p2z`; otherwise it says that it skipped this. Predict first: with 45° wanted instead of 60°, do the zeros move up or down, and what becomes of the 2170 μs?
 
 ## Check yourself
 
@@ -143,4 +143,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous in the teaching order: Cascaded loops, limits and anti-windup, a planned lesson. Next: [The dq frame and the current loop](../ac-dc-and-dc-ac/dq-frame-and-current-loop.md), which meets the same 1.5 periods of delay in the current loop of the inverter. This lesson builds on the lesson on voltage-mode control and on the Foundations lesson on feedback, loop gain and stability margins.
+Previous in the teaching order: Cascaded loops, limits and anti-windup (planned). Next: [The dq frame and the current loop](../ac-dc-and-dc-ac/dq-frame-and-current-loop.md), which meets the same 1.5 periods of delay in the current loop of the inverter. This lesson builds on [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md) and [Current-mode control](current-mode-control.md).

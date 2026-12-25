@@ -1,8 +1,8 @@
 """Figures of the lesson "Input filter design and its interaction with the control loop", drawn from
 labs/power-electronics/control_input_filter.py.
 
-Original drawings in the shared AIPE figure style; the circuit of the damped filter is a named placeholder until the
-repository's drawing kit draws it. The key picture can be stepped through on the website: the damping resistance.
+Original drawings in the shared AIPE figure style; the circuit of the damped filter is drawn with the
+schematic kit. The key picture can be stepped through on the website: the damping resistance.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import math
 
 import control_core as cc
 import control_input_filter as lab
-from figure_tools import DEGREE, MINUS, OMEGA, Figure, Plot, T, both, log_ticks, narrow, num, placeholder, size, unit, units, v
+from figure_tools import DEGREE, MINUS, OMEGA, Figure, Plot, Schematic, T, both, log_ticks, narrow, num, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/modelling-and-control"
 PREFIX = "k3-"
@@ -245,7 +245,7 @@ def case(name: str) -> dict:
 def fig_loop_gain() -> Figure:
     data = result()
     crossover = v(data["inputs"]["crossover"])
-    margins = [deg(v(case(name)["phase_margin"])) for name in ("no filter", "filter without damping", "filter with damping")]
+    margins = [deg(v(case(name)["phase_margin"])) for name in ("no filter", "filter with damping")]
     bare = lab.Filter(v(data["inputs"]["filter_inductance"]), v(data["inputs"]["filter_capacitance"]), v(data["inputs"]["filter_esr"]))
     damped = bare.with_damping(v(data["inputs"]["damping_capacitance"]), v(data["inputs"]["damping_resistance"]))
     s = size("small")
@@ -260,8 +260,9 @@ def fig_loop_gain() -> Figure:
                    "两幅随频率（100 Hz 到 50 kHz）变化的图，各有三条曲线。上图是环路增益的幅值，三种情形都在 10 kHz 附近降到 1；"
                    "无阻尼滤波器时在 5 kHz 附近有一个尖锐的凹陷和尖峰。下图是相位：无滤波器和有阻尼滤波器的曲线几乎重合，始终远高于 −180°；"
                    "无阻尼滤波器时相位在 5 kHz 附近下跌 360° 并停在那里。"))
-    fig.text(6.0, s * 1.0, T(f"phase margin without filter {margins[0]}, with damping {margins[2]}", f"相位裕度：无滤波器 {margins[0]}，有阻尼 {margins[2]}"), "s")
-    fig.text(6.0, s * 2.4, T(f"without damping {margins[1]}: unstable", f"无阻尼 {margins[1]}：不稳定"), "s")
+    fig.text(6.0, s * 1.0, T(f"phase margin without filter {margins[0]}, with damping {margins[1]}", f"相位裕度：无滤波器 {margins[0]}，有阻尼 {margins[1]}"), "s")
+    root = khz(v(data["loop_gain"]["unstable_root"]["frequency"]))
+    fig.text(6.0, s * 2.4, T(f"without damping: unstable (root at {root})", f"无阻尼：不稳定（根在 {root}）"), "s")
     curves = [(lab.bode(lambda x: lab.loop_gain(x, source), LOW, HIGH, 40, FINE if source is bare else None), cls)
               for source, cls in ((bare, "s2 thick"), (None, "s1 thick"), (damped, "s3 dash"))]
     top = Plot(fig, 40, s * 3.4, 380, 90, XR, (-40.0, 60.0))
@@ -277,8 +278,7 @@ def fig_loop_gain() -> Figure:
     fig.line(low.x, low.py(-180.0), low.x + low.w, low.py(-180.0), "sec dash")
     for rows, cls in curves:
         low.curve(thinned(low, [(lx(r["frequency"]), r["phase_deg"]) for r in rows]), cls)
-    for name, cls in (("filter without damping", "s2f"), ("no filter", "s1f")):
-        low.marker(lx(v(case(name)["crossover"])), v(case(name)["phase_margin"]) - 180.0, cls)
+    low.marker(lx(v(case("no filter")["crossover"])), v(case("no filter")["phase_margin"]) - 180.0, "s1f")
     low.xaxis()
     fig.cursor = s * 0.4
     fig.legend([("line", "s1", T("no filter", "无滤波器")), ("line", "s2", T("filter without damping", "无阻尼的滤波器")),
@@ -287,21 +287,31 @@ def fig_loop_gain() -> Figure:
 
 
 def fig_damped_filter() -> Figure:
-    fig = placeholder(
-        "k3-damped-filter", "schematic",
-        ("A resistor in series with a large capacitor, across the filter capacitor, damps the filter and carries no direct current",
-         "在滤波电容两端并联一条“电阻串联大电容”的支路，既给滤波器加阻尼，又不流过直流"),
-        ("The input filter with its damping branch between the source and the converter, which is drawn as a block.",
-         "电源与变换器之间带阻尼支路的输入滤波器，变换器画成一个方框。"),
-        (("voltage source v_s at the left", "左侧为电压源 v_s"),
-         ("series inductor L_f in the upper rail", "上母线上的串联电感 L_f"),
-         ("shunt capacitor C_f with its resistance r_f", "并联电容 C_f 及其串联电阻 r_f"),
-         ("damping branch R_d in series with C_d (accent)", "阻尼支路：R_d 串联 C_d（强调色）"),
-         ("block: converter with its loop, at the right", "右侧方框：带控制环的变换器"),
-         ("arrow Z_o looking left into the filter", "箭头 Z_o：向左看入滤波器"),
-         ("arrow Z_in looking right into the block", "箭头 Z_in：向右看入方框"),
-         ("symbols only, no values", "只标符号，不标数值")))
-    fig.height = max(fig.height, fig.bottom + units(6))
+    fig = Figure(230.0, T("A resistor in series with a large capacitor, across the filter capacitor, damps the filter and carries no direct current",
+                          "在滤波电容两端并联一条“电阻串联大电容”的支路，既给滤波器加阻尼，又不流过直流"),
+                 T("The input filter with its damping branch, between the source and the converter", "电源与变换器之间带阻尼支路的输入滤波器"),
+                 T("A circuit. At the left a voltage source. From it the filter inductor leads along the top line to the input of the "
+                   "converter, which is drawn as a block at the right. Between the inductor and the block two branches go down to the "
+                   "return line: the filter capacitor in series with its small resistance, and, highlighted, the damping resistor in "
+                   "series with the damping capacitor. An arrow at the block points back into the filter: the output impedance of the filter.",
+                   "一个电路。左边是电压源。滤波电感从它沿上方的导线通向变换器的输入端，变换器画成右边的一个方框。电感与方框之间有两条支路接到回线："
+                   "滤波电容与其很小的串联电阻串联；以及用强调色标出的阻尼电阻与阻尼电容串联。方框旁的箭头指回滤波器：它表示滤波器的输出阻抗。"))
+    sch = Schematic(fig, y=30)
+    top, bottom = 1, 11
+    src = sch.part("source_dc", (2, 6), label=sym("v", "s"))
+    ind = sch.part("inductor", (8, top), "left", label=sym("L", "f"))
+    r_f = sch.part("resistor", (14, 3), label=sym("r", "f"))
+    c_f = sch.part("capacitor", (14, 9), label=sym("C", "f"))
+    r_d = sch.part("resistor", (20, 3), label=sym("R", "d"), accent=True)
+    c_d = sch.part("capacitor", (20, 9), label=sym("C", "d"), accent=True)
+    sch.box(27, 0, 7, 12, [T("converter", "变换器"), T("with its loop", "及其控制环")])
+    sch.wire(src.pin("p"), (2, top), ind.pin("a"))
+    sch.wire(ind.pin("b"), (14, top), (20, top), (27, top))
+    sch.wire(r_f.pin("b"), c_f.pin("a"))
+    sch.wire(r_d.pin("b"), c_d.pin("a"))
+    sch.wire(src.pin("n"), (2, bottom), (14, bottom), (20, bottom), (27, bottom))
+    sch.arrow((26.5, 6.5), (23.5, 6.5), sym("Z", "o"), side="below")
+    sch.draw()
     return fig
 
 

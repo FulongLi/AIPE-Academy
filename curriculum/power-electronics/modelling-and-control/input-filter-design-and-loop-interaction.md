@@ -16,7 +16,7 @@ Almost every converter has an L-C filter at its input, and a filter that is harm
 
 *Figure 1. The output impedance of the filter, bare and damped, against the two input impedances of the converter. On the AIPE website the damping resistance can be changed.*
 
-The converter is the one of this course, with the type-3 voltage loop that crosses at 10 kHz. Between source and converter sits one filter section, assumed and describing no product: an inductance $$L_f$$ of 47 μH and a capacitance $$C_f$$ of 22 μF, whose series resistance $$r_f$$ of 0.01 Ω is the only loss. Why a filter is there belongs to the lesson on conducted EMI.
+The converter is the one of this course, with the type-3 loop of [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md), which crosses at 10 kHz. Between source and converter sits one filter section, assumed and describing no product: an inductance $$L_f$$ of 47 μH and a capacitance $$C_f$$ of 22 μF, whose series resistance $$r_f$$ of 0.01 Ω is the only loss. Why a filter is there belongs to the lesson on conducted EMI and filter design (planned).
 
 Seen from the converter, with the source shorted, the filter shows its output impedance $$Z_o(s)$$ (Ω). It peaks at the corner frequency $$f_f = 1/(2\pi\sqrt{L_f C_f})$$, here 4.95 kHz, and that peak is the problem.
 
@@ -46,7 +46,7 @@ $$
 \frac{1}{Z_{in}(s)} = \frac{1}{Z_N}\,\frac{T(s)}{1+T(s)} + \frac{1}{Z_D(s)}\,\frac{1}{1+T(s)}
 $$
 
-At 500 Hz, where the loop gain is large, the switched circuit shows 19.1 Ω at −173.9°. At the crossover the formula gives 36.9 Ω at −101.2°: the negative resistance fades as the loop lets go. At 20 kHz the switched circuit gives 86.5 Ω against the formula's 63.7 Ω: averaging ends near the switching frequency.
+At 500 Hz, where the loop gain is large, the switched circuit shows 19.2 Ω at −173.7°. At the crossover the formula gives 36.9 Ω at −101.2°: the negative resistance fades as the loop lets go. At 20 kHz the switched circuit gives 75.4 Ω against the formula's 63.7 Ω: averaging ends near the switching frequency.
 
 ## What the filter does to the loop gain
 
@@ -60,13 +60,15 @@ $$
 T_f(s) = T(s)\,\frac{1 + Z_o(s)/Z_N}{1 + Z_o(s)/Z_D(s)}
 $$
 
-Where $$\lvert Z_o \rvert$$ lies far below both $$\lvert Z_N \rvert$$ and $$\lvert Z_D \rvert$$ the factor is one: the loop does not notice the filter. The bare filter peaks at 213.6 Ω, where $$\lvert Z_D \rvert$$ is 17.4 Ω. The loop gain changes by up to 21.8 dB, its phase falls by a whole turn, and the margin read at the crossover is −291.0°: unstable.
+Where $$\lvert Z_o \rvert$$ lies far below both $$\lvert Z_N \rvert$$ and $$\lvert Z_D \rvert$$ the factor is one: the loop does not notice the filter.
+
+The bare filter peaks at 213.6 Ω, where $$\lvert Z_D \rvert$$ is 17.4 Ω. The loop gain changes by up to 21.8 dB and its phase falls by a whole turn. No margin describes that: the closed loop has a pair of unstable roots, an oscillation at 4.85 kHz that doubles every 1.49 ms.
 
 ## Damping the filter
 
-![Placeholder for a circuit: a voltage source, a series inductor, a shunt capacitor with its series resistance, across it a branch of a resistor in series with a capacitor, and the converter as a block; arrows mark the impedance looking back into the filter and the impedance looking into the converter](../../../assets/power-electronics/modelling-and-control/k3-damped-filter.svg)
+![A circuit: a voltage source, a series inductor along the top line, then two branches to the return line, the filter capacitor with its series resistance and, highlighted, a resistor in series with a capacitor; at the right the converter as a block, with an arrow pointing back into the filter](../../../assets/power-electronics/modelling-and-control/k3-damped-filter.svg)
 
-*Figure 5. The damping branch: a resistor in series with a capacitor, across the filter capacitor.*
+*Figure 5. The damping branch, highlighted: a resistor in series with a capacitor, across the filter capacitor. The arrow marks the output impedance of the filter.*
 
 A resistor $$R_d$$ (Ω) across the filter capacitor would damp the resonance, but the input voltage would heat it all the time. In series with a capacitor $$C_d$$ (F) it carries no direct current. $$C_d$$ is several times $$C_f$$, so that near the corner the branch is mostly its resistor, and $$R_d$$ lies somewhat below the characteristic resistance $$\sqrt{L_f/C_f}$$, here 1.46 Ω.
 
@@ -80,17 +82,17 @@ The loop gain now changes by at most 2.6 dB, at 1.44 kHz: near the converter's o
 
 *Figure 6. The output voltage after the load current steps from 2.5 A to 3 A, with the bare and with the damped filter (averaged circuit).*
 
-With the bare filter the step starts an oscillation at 4.83 kHz that doubles every 1.00 ms: the unstable root of the frequency response, found again in time. With the damped filter the switched circuit dips by 62.3 mV and stays within 5 mV of its reference after 440 μs; without any filter the dip is 61.3 mV.
+With the bare filter the step starts an oscillation at 4.83 kHz that doubles every 1.00 ms: the unstable root, found again in time, and faster at the higher load. With the damped filter the switched circuit dips by 62.1 mV and stays within 5 mV of its reference after 450 μs; without any filter the dip is 60.6 mV.
 
 ## Worked example
 
 The converter and the loop of Figure 1; every filter value is assumed.
 
 1. Input port: −19.2 Ω.
-2. Filter of 47 μH and 22 μF: corner 4.95 kHz, characteristic resistance 1.46 Ω.
-3. Bare filter: peak 213.6 Ω, margin −291.0°: unstable.
+2. Filter of 47 μH and 22 μF: corner 4.95 kHz.
+3. Bare filter: peak 213.6 Ω. Unstable: a root at 4.85 kHz that doubles every 1.49 ms.
 4. Damping branch of 100 μF and 0.8 Ω: peak 1.16 Ω, margin 68.0° against 66.2° without filter.
-5. Load step: the oscillation of the bare filter doubles every 1.00 ms; with damping the dip is 62.3 mV.
+5. Load step to 3 A: the bare filter's oscillation doubles every 1.00 ms; with damping the dip is 62.1 mV.
 
 Results of a model and a simulation with ideal elements, not a measurement. The filter is sized for no attenuation, and nothing here is EMC guidance.
 
@@ -110,7 +112,7 @@ The script needs only Python. It checks its formulas against a direct solution o
 2. Why does the rule compare the filter's impedance with $$Z_D$$ as well, and not only with the negative resistance?
 3. With a damping resistance of 30 Ω the filter peaks at 26.3 Ω, above 19.2 Ω, and the lab still finds the loop stable. Does that contradict the rule?
 4. How much power does the damping resistor dissipate in steady state, and why must $$C_d$$ be larger than $$C_f$$?
-5. After the load step the converter delivers 3 A. What is the negative resistance now, and does the bare filter's oscillation grow faster or slower than at 2.5 A?
+5. After the load step the converter delivers 3 A. What is the negative resistance now, and why does the bare filter's oscillation grow faster than at 2.5 A?
 
 <details><summary>Answers</summary>
 
@@ -135,4 +137,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous in the teaching order: Current-mode control. Next: Cascaded loops, limits and anti-windup. This lesson builds on the lessons on voltage-mode control and compensator design and on conducted EMI and filter design.
+Previous lesson: [Current-mode control](current-mode-control.md). Next: Cascaded loops, limits and anti-windup (planned). This lesson builds on [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md) and on Conducted EMI and filter design (planned).
