@@ -4,8 +4,8 @@ figure shows what the lab computes for that step."""
 import math
 import unittest
 
-import course_lesson_checks as course
-from course_lesson_checks import f
+import lesson_checks as course
+from lesson_checks import f
 
 import device_core as dev  # noqa: E402
 import e3_grounding as figures  # noqa: E402

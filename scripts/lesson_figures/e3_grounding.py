@@ -8,7 +8,7 @@ import functools
 import math
 
 import emi_grounding as lab
-from course_figure_kit import MU, OMEGA, Figure, Plot, T, both, log_ticks, narrow, placeholder, size, sym, unit, units, v
+from figure_tools import MU, OMEGA, Figure, Plot, T, both, log_ticks, narrow, placeholder, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/layout-and-emi"
 PREFIX = "e3-"
