@@ -766,6 +766,96 @@
     },
     {
       "academic_references": [],
+      "concept": "converter-specification-to-design-review",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/design_review.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Turn an application requirement into specification rows: a quantity, a limit, a condition and a way to verify it",
+        "Review a design against those rows: margin, verdict and the class of evidence behind each",
+        "Find the tightest margin, recompute it at a worst case, and say what the review did not cover"
+      ],
+      "level": "undergraduate",
+      "module": "pe.applications",
+      "next": [],
+      "prerequisites": [
+        "systems-applications"
+      ],
+      "references": [],
+      "sha256": "761aefb5b570feb785f2d967369166892d18541396abb486cd58c1b4af203e21",
+      "slug": "converter-specification-to-design-review",
+      "source": "curriculum/power-electronics/systems-integration/converter-specification-to-design-review.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "From specification to design review",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "systems-integration",
+      "translation_status": "original",
+      "translations": {
+        "en": "converter-specification-to-design-review",
+        "zh-CN": "converter-specification-to-design-review-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/converter-specification-to-design-review/"
+    },
+    {
+      "academic_references": [],
+      "concept": "converter-specification-to-design-review",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/design_review.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把一条应用需求写成规格行：物理量、限值、条件和验证方法",
+        "按这些行评审一个设计：裕量、结论，以及每一行背后的证据类别",
+        "找出最紧的裕量，在最坏情况下重新计算，并说出评审没有覆盖什么"
+      ],
+      "level": "undergraduate",
+      "module": "pe.applications",
+      "next": [],
+      "prerequisites": [
+        "systems-applications"
+      ],
+      "references": [],
+      "sha256": "8e59d55ebd25b22b11c6d7f3bd3d019a165473c26d6d5b75f83b9f6ac688af2c",
+      "slug": "converter-specification-to-design-review-zh",
+      "source": "curriculum/power-electronics/systems-integration/converter-specification-to-design-review.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "从规格到设计评审",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "systems-integration",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "converter-specification-to-design-review",
+        "zh-CN": "converter-specification-to-design-review-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/converter-specification-to-design-review-zh/"
+    },
+    {
+      "academic_references": [],
       "concept": "converters-stage",
       "covers": [
         "pe.topologies",
@@ -1693,6 +1783,96 @@
       "url": "/academy/foundations/foundations/"
     },
     {
+      "academic_references": [],
+      "concept": "from-schematic-to-prototype",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/practice_bring_up.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Order the first power-up of a converter into stages, each of which adds one thing",
+        "Write the expected observation of a step as a number with a tolerance band and a stop condition",
+        "Say how much energy a fault can release at a step, and how long a temperature needs before it is read"
+      ],
+      "level": "undergraduate",
+      "module": "pe.practical",
+      "next": [],
+      "prerequisites": [
+        "practical-design"
+      ],
+      "references": [],
+      "sha256": "0a0f5ac60ec1c6c76f621fc60eb39e3fd5148444896f5800d86f1b71ecc6fe78",
+      "slug": "from-schematic-to-prototype",
+      "source": "curriculum/power-electronics/practical-design/from-schematic-to-prototype.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "From schematic to prototype: a bring-up plan",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "from-schematic-to-prototype",
+        "zh-CN": "from-schematic-to-prototype-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/from-schematic-to-prototype/"
+    },
+    {
+      "academic_references": [],
+      "concept": "from-schematic-to-prototype",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/practice_bring_up.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把变换器的首次上电排成若干阶段，每个阶段只新增一样东西",
+        "把某一步的期望观测写成带容差带的数值，并写出停止条件",
+        "说出某一步发生故障时能释放多少能量，以及温度要等多久才能读数"
+      ],
+      "level": "undergraduate",
+      "module": "pe.practical",
+      "next": [],
+      "prerequisites": [
+        "practical-design"
+      ],
+      "references": [],
+      "sha256": "962f49b18073bab258af88d79e06e751ecdb5db07cec15af7c012f6e12c6b3c7",
+      "slug": "from-schematic-to-prototype-zh",
+      "source": "curriculum/power-electronics/practical-design/from-schematic-to-prototype.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "从原理图到样机：首次上电计划",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "from-schematic-to-prototype",
+        "zh-CN": "from-schematic-to-prototype-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/from-schematic-to-prototype-zh/"
+    },
+    {
       "academic_references": [
         "mit-6-622-2023"
       ],
@@ -1895,6 +2075,96 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/high-side-driving-and-isolation-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "insulation-creepage-and-clearance",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/practice_insulation.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what clearance and creepage guard against, and which inputs push each of them up",
+        "Measure both distances on a board with grooves, ribs, slots and an isolator",
+        "Check a layout against given distances and state the margin"
+      ],
+      "level": "undergraduate",
+      "module": "pe.practical",
+      "next": [],
+      "prerequisites": [
+        "high-side-driving-and-isolation"
+      ],
+      "references": [],
+      "sha256": "854f7b308e39a71d896deb6ad4de2a28200797af1116860928e69b466b974b9e",
+      "slug": "insulation-creepage-and-clearance",
+      "source": "curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Insulation, creepage and clearance",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "insulation-creepage-and-clearance",
+        "zh-CN": "insulation-creepage-and-clearance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/insulation-creepage-and-clearance/"
+    },
+    {
+      "academic_references": [],
+      "concept": "insulation-creepage-and-clearance",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/practice_insulation.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出电气间隙和爬电距离各自防范什么，以及哪些因素会使它们增大",
+        "在带有槽、隔板、开槽和隔离器的电路板上量出这两个距离",
+        "对照给定距离检查布局，并给出裕量"
+      ],
+      "level": "undergraduate",
+      "module": "pe.practical",
+      "next": [],
+      "prerequisites": [
+        "high-side-driving-and-isolation-zh"
+      ],
+      "references": [],
+      "sha256": "edf6b07985181081f34cce2e77df461d7c0f28d7e634958a6cb2c3d002c41385",
+      "slug": "insulation-creepage-and-clearance-zh",
+      "source": "curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "绝缘、爬电距离与电气间隙",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "insulation-creepage-and-clearance",
+        "zh-CN": "insulation-creepage-and-clearance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/insulation-creepage-and-clearance-zh/"
     },
     {
       "academic_references": [
@@ -2229,6 +2499,100 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/magnetic-circuits-and-inductance-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "measuring-efficiency-and-loss",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/practice_efficiency.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say why an efficiency near 99 % cannot be found from input and output power alone",
+        "State the uncertainty of a loss measured as a difference and as heat",
+        "Choose between the difference and the heat"
+      ],
+      "level": "undergraduate",
+      "module": "pe.practical",
+      "next": [
+        "precharge-and-converter-protection"
+      ],
+      "prerequisites": [
+        "loss-breakdown-and-efficiency-curves"
+      ],
+      "references": [],
+      "sha256": "374c2dd6062fd64720d351555da75b72c412b6cc94ab56a8ea913a707f244b69",
+      "slug": "measuring-efficiency-and-loss",
+      "source": "curriculum/power-electronics/practical-design/measuring-efficiency-and-loss.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Measuring efficiency and loss",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "measuring-efficiency-and-loss",
+        "zh-CN": "measuring-efficiency-and-loss-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/measuring-efficiency-and-loss/"
+    },
+    {
+      "academic_references": [],
+      "concept": "measuring-efficiency-and-loss",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/practice_efficiency.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得",
+        "给出按差值和按热量测得的损耗各自的不确定度",
+        "在差值法和热量法之间作出选择"
+      ],
+      "level": "undergraduate",
+      "module": "pe.practical",
+      "next": [
+        "precharge-and-converter-protection-zh"
+      ],
+      "prerequisites": [
+        "loss-breakdown-and-efficiency-curves-zh"
+      ],
+      "references": [],
+      "sha256": "53bd6c7de2fa195857c4a7003293d573d46ed2d58492a1d2dea3c1edd9dc86d0",
+      "slug": "measuring-efficiency-and-loss-zh",
+      "source": "curriculum/power-electronics/practical-design/measuring-efficiency-and-loss.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "效率与损耗的测量",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "measuring-efficiency-and-loss",
+        "zh-CN": "measuring-efficiency-and-loss-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/measuring-efficiency-and-loss-zh/"
     },
     {
       "academic_references": [
@@ -2730,6 +3094,100 @@
       },
       "type": "stage",
       "url": "/academy/power-electronics/practical-design/"
+    },
+    {
+      "academic_references": [],
+      "concept": "precharge-and-converter-protection",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/practice_protection.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Size a pre-charge resistor from peak current, charging time and absorbed energy",
+        "Set overcurrent, overvoltage and overtemperature thresholds between normal operation and the hardware's limit",
+        "Compute what a detection delay adds to the value actually reached"
+      ],
+      "level": "undergraduate",
+      "module": "pe.practical",
+      "next": [
+        "insulation-creepage-and-clearance"
+      ],
+      "prerequisites": [
+        "dead-time-miller-turn-on-and-protection"
+      ],
+      "references": [],
+      "sha256": "82c4cbd5702ee6cc256e8a52cef1385150a9b0f622802e6a45d48c0eee0826b8",
+      "slug": "precharge-and-converter-protection",
+      "source": "curriculum/power-electronics/practical-design/precharge-and-converter-protection.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Pre-charge and converter protection",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "original",
+      "translations": {
+        "en": "precharge-and-converter-protection",
+        "zh-CN": "precharge-and-converter-protection-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/precharge-and-converter-protection/"
+    },
+    {
+      "academic_references": [],
+      "concept": "precharge-and-converter-protection",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/practice_protection.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "根据峰值电流、充电时间和吸收的能量选定预充电电阻",
+        "在正常运行与硬件极限之间设定过流、过压和过温阈值",
+        "计算检测延迟使实际达到的数值增加多少"
+      ],
+      "level": "undergraduate",
+      "module": "pe.practical",
+      "next": [
+        "insulation-creepage-and-clearance-zh"
+      ],
+      "prerequisites": [
+        "dead-time-miller-turn-on-and-protection-zh"
+      ],
+      "references": [],
+      "sha256": "9a73b51432d938cc3ec75b73d2ab3909ec8999ad7f00266648174589251a21df",
+      "slug": "precharge-and-converter-protection-zh",
+      "source": "curriculum/power-electronics/practical-design/precharge-and-converter-protection.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "预充电与变换器保护",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "practical-design",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "precharge-and-converter-protection",
+        "zh-CN": "precharge-and-converter-protection-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/precharge-and-converter-protection-zh/"
     },
     {
       "academic_references": [],

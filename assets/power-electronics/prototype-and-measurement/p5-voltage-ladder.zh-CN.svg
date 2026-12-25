@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 187.92" width="720" height="307.5" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">阈值位于正常运行的最高电压与器件在叠加过冲后仍能承受的电压之间</title>
+<desc id="figure-desc">一条 800 到 1200 伏的横轴上的七个电压水平：额定母线电压 800，正常运行的最高电压 840，过压阈值 880，逆变桥停止开关时的母线电压约 894，器件上的峰值约 935，设计限值 960，阻断电压 1200。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">阈值位于正常运行的最高电压与器件在叠加过冲后仍能承受的电压之间</text>
+<text x="6" y="22.55" class="s secf">模型结果：直流母线和器件的各个电压水平（V），横轴按比例</text>
+<g transform="translate(0 29.15)">
+<line x1="31.73" y1="2.2" x2="31.73" y2="132.37" class="grid thin"/>
+<text x="31.73" y="140.8" class="s secf num" text-anchor="middle">800</text>
+<line x1="120.36" y1="2.2" x2="120.36" y2="132.37" class="grid thin"/>
+<text x="120.36" y="140.8" class="s secf num" text-anchor="middle">900</text>
+<line x1="209" y1="2.2" x2="209" y2="132.37" class="grid thin"/>
+<text x="209" y="140.8" class="s secf num" text-anchor="middle">1000</text>
+<line x1="297.64" y1="2.2" x2="297.64" y2="132.37" class="grid thin"/>
+<text x="297.64" y="140.8" class="s secf num" text-anchor="middle">1100</text>
+<line x1="386.27" y1="2.2" x2="386.27" y2="132.37" class="grid thin"/>
+<text x="386.27" y="140.8" class="s secf num" text-anchor="end">1200 V</text>
+<text x="8" y="8.07" class="s" text-anchor="start">器件的阻断电压</text>
+<line x1="14" y1="14.3" x2="386.27" y2="14.3" class="zero thin"/>
+<circle cx="386.27" cy="14.3" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="389.94" y="8.07" class="s num" text-anchor="end">1200 V</text>
+<text x="8" y="26.77" class="s" text-anchor="start">器件的设计限值</text>
+<line x1="14" y1="33" x2="173.55" y2="33" class="zero thin"/>
+<circle cx="173.55" cy="33" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="178.43" y="35.57" class="s num" text-anchor="start">960 V</text>
+<text x="8" y="45.47" class="s" text-anchor="start">器件上的峰值，含关断过冲</text>
+<line x1="14" y1="51.7" x2="151.71" y2="51.7" class="zero thin"/>
+<circle cx="151.71" cy="51.7" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="156.6" y="54.27" class="s num" text-anchor="start">935.4 V</text>
+<text x="8" y="64.17" class="s" text-anchor="start">逆变桥停止开关时的母线电压</text>
+<line x1="14" y1="70.4" x2="114.88" y2="70.4" class="zero thin"/>
+<circle cx="114.88" cy="70.4" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="119.77" y="72.97" class="s num" text-anchor="start">893.8 V</text>
+<rect x="4" y="75.53" width="432" height="17.6" rx="3" class="accent f"/>
+<text x="8" y="82.87" class="s" text-anchor="start">过压阈值</text>
+<line x1="14" y1="89.1" x2="102.64" y2="89.1" class="zero thin"/>
+<circle cx="102.64" cy="89.1" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="107.53" y="91.67" class="s num" text-anchor="start">880 V</text>
+<text x="8" y="101.57" class="s" text-anchor="start">正常运行的最高母线电压</text>
+<line x1="14" y1="107.8" x2="67.18" y2="107.8" class="zero thin"/>
+<circle cx="67.18" cy="107.8" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="72.07" y="110.37" class="s num" text-anchor="start">840 V</text>
+<text x="8" y="120.27" class="s" text-anchor="start">额定母线电压</text>
+<line x1="14" y1="126.5" x2="31.73" y2="126.5" class="zero thin"/>
+<circle cx="31.73" cy="126.5" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="36.62" y="129.07" class="s num" text-anchor="start">800 V</text>
+</g>
+<g transform="translate(0 171.78)">
+<text x="6" y="10.63" class="s secf">41.6 V 的过冲叠加在母线电压之上。器件上的峰值距设计限值 24.6 V。阈值和延迟为假设值，不是测量值。</text>
+</g>
+</svg>

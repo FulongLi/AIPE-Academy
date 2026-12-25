@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 591" width="290" height="389.52" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Before each step: the expected value, its band, and the limit that stops the test</title>
+<desc id="figure-desc">The expected supply current at the six voltage steps, joined by a line, inside a shaded tolerance band, and above the band a dashed line of the current limit to set at each step. The current is largest at 48 volts, falls to a minimum near 400 volts and rises slightly towards 800 volts.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Before each step: the expected value,</text>
+<text x="6" y="51.28" class="t">its band, and the limit that stops the</text>
+<text x="6" y="76.92" class="t">test</text>
+<text x="6" y="101.12" class="s secf">Model result: DC supply current in mA against</text>
+<text x="6" y="125.32" class="s secf">DC-link voltage in V, with 5.67 A peak</text>
+<text x="6" y="149.52" class="s secf">circulating in the phase inductors</text>
+<g transform="translate(0 163.94)">
+<line x1="58" y1="176.69" x2="424" y2="176.69" class="grid thin"/>
+<text x="48.9" y="182.53" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="140.33" x2="424" y2="140.33" class="grid thin"/>
+<text x="48.9" y="146.17" class="s secf num" text-anchor="end">25</text>
+<line x1="58" y1="103.96" x2="424" y2="103.96" class="grid thin"/>
+<text x="48.9" y="109.8" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="67.6" x2="424" y2="67.6" class="grid thin"/>
+<text x="48.9" y="73.44" class="s secf num" text-anchor="end">75</text>
+<line x1="58" y1="31.24" x2="424" y2="31.24" class="grid thin"/>
+<text x="48.9" y="37.08" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="176.69" x2="424" y2="176.69" class="zero thin"/>
+<line x1="58" y1="176.69" x2="424" y2="176.69" class="zero thin"/>
+<text x="58" y="197.55" class="s secf num" text-anchor="middle">0</text>
+<text x="145.14" y="197.55" class="s secf num" text-anchor="middle">200</text>
+<text x="232.29" y="197.55" class="s secf num" text-anchor="middle">400</text>
+<text x="319.43" y="197.55" class="s secf num" text-anchor="middle">600</text>
+<text x="406.57" y="197.55" class="s secf num" text-anchor="middle">800</text>
+<polygon points="78.91,62.81 101.57,116.58 145.14,138.07 232.29,143.02 319.43,139.91 406.57,134.94 406.57,148.86 319.43,152.17 232.29,154.25 145.14,150.94 101.57,136.61 78.91,100.77" class="accent f"/>
+<polyline points="78.91,34.34 101.57,101.55 145.14,128.42 232.29,134.61 319.43,130.71 406.57,124.5" class="sec dash"/>
+<polyline points="78.91,81.79 101.57,126.6 145.14,144.51 232.29,148.63 319.43,146.04 406.57,141.9" class="s1 thick"/>
+<circle cx="78.91" cy="81.79" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="101.57" cy="126.6" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="145.14" cy="144.51" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="232.29" cy="148.63" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="319.43" cy="146.04" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="406.57" cy="141.9" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="136.43" y="39.96" class="s" text-anchor="start">at 48 V: expected 65 mA</text>
+<text x="136.43" y="63.33" class="s secf" text-anchor="start">current limit 98 mA</text>
+<text x="412.64" y="168.88" class="s num" text-anchor="end">24 mA</text>
+</g>
+<g transform="translate(0 369.94)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">expected supply current</text>
+<rect x="6" y="65.59" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="78.44" class="s">tolerance band, 20 % either side</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="sec dash thick"/>
+<text x="48.48" y="104.31" class="s">current limit of the supply</text>
+<text x="6" y="135.19" class="s secf">At 48 V the band runs from 52 mA to 78 mA.</text>
+<text x="6" y="159.39" class="s secf">The supply delivers only the loss; band and</text>
+<text x="6" y="183.59" class="s secf">limit are assumed. A calculation, not a</text>
+<text x="6" y="207.79" class="s secf">measurement.</text>
+</g>
+</svg>

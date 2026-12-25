@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 571.86" width="290" height="376.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Read too early, the heat sink reports too little loss</title>
+<desc id="figure-desc">A curve of the heat sink's temperature rise that climbs steeply at first and flattens towards a dashed final value near 73 kelvin. It is marked at one to six time constants of 150 seconds; above the first five marks stands the loss a reading at that time would report, from 38 watts after one time constant to 60 watts after five.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Read too early, the heat sink reports</text>
+<text x="6" y="51.28" class="t">too little loss</text>
+<text x="6" y="75.48" class="s secf">Model: rise of the heat sink in K against the</text>
+<text x="6" y="99.68" class="s secf">time in s after the loss is switched on;</text>
+<text x="6" y="123.88" class="s secf">above, the loss in W that a reading at that</text>
+<text x="6" y="148.08" class="s secf">time reports</text>
+<g transform="translate(0 162.5)">
+<line x1="58" y1="176.69" x2="424" y2="176.69" class="grid thin"/>
+<text x="48.9" y="182.53" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="138.59" x2="424" y2="138.59" class="grid thin"/>
+<text x="48.9" y="144.44" class="s secf num" text-anchor="end">25</text>
+<line x1="58" y1="100.5" x2="424" y2="100.5" class="grid thin"/>
+<text x="48.9" y="106.34" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="62.4" x2="424" y2="62.4" class="grid thin"/>
+<text x="48.9" y="68.25" class="s secf num" text-anchor="end">75 K</text>
+<line x1="58" y1="176.69" x2="424" y2="176.69" class="zero thin"/>
+<line x1="58" y1="176.69" x2="424" y2="176.69" class="zero thin"/>
+<line x1="119" y1="176.69" x2="119" y2="48.69" class="grid thin"/>
+<line x1="180" y1="176.69" x2="180" y2="48.69" class="grid thin"/>
+<line x1="241" y1="176.69" x2="241" y2="48.69" class="grid thin"/>
+<line x1="302" y1="176.69" x2="302" y2="48.69" class="grid thin"/>
+<line x1="363" y1="176.69" x2="363" y2="48.69" class="grid thin"/>
+<line x1="424" y1="176.69" x2="424" y2="48.69" class="grid thin"/>
+<text x="58" y="197.55" class="s secf num" text-anchor="middle">0</text>
+<text x="119" y="197.55" class="s secf num" text-anchor="middle">150</text>
+<text x="180" y="197.55" class="s secf num" text-anchor="middle">300</text>
+<text x="241" y="197.55" class="s secf num" text-anchor="middle">450</text>
+<text x="302" y="197.55" class="s secf num" text-anchor="middle">600</text>
+<text x="363" y="197.55" class="s secf num" text-anchor="middle">750</text>
+<text x="434.01" y="197.55" class="s secf num" text-anchor="end">900</text>
+<line x1="58" y1="65.82" x2="424" y2="65.82" class="sec dash"/>
+<polyline points="58,176.69 61.05,171.28 64.1,166.14 67.15,161.25 70.2,156.59 73.25,152.17 76.3,147.95 79.35,143.95 82.4,140.14 85.45,136.51 88.5,133.07 91.55,129.79 94.6,126.67 97.65,123.7 100.7,120.88 103.75,118.19 106.8,115.64 109.85,113.21 112.9,110.9 115.95,108.7 119,106.61 122.05,104.62 125.1,102.73 128.15,100.93 131.2,99.21 134.25,97.59 137.3,96.04 140.35,94.56 143.4,93.16 146.45,91.83 149.5,90.56 152.55,89.35 155.6,88.21 158.65,87.11 161.7,86.08 164.75,85.09 167.8,84.15 170.85,83.25 173.9,82.4 176.95,81.6 180,80.83 183.05,80.09 186.1,79.4 189.15,78.74 192.2,78.11 195.25,77.51 198.3,76.94 201.35,76.4 204.4,75.88 207.45,75.39 210.5,74.92 213.55,74.48 216.6,74.06 219.65,73.65 222.7,73.27 225.75,72.91 228.8,72.56 231.85,72.23 234.9,71.92 237.95,71.62 241,71.34 244.05,71.07 247.1,70.82 250.15,70.57 253.2,70.34 256.25,70.12 259.3,69.91 262.35,69.71 265.4,69.52 268.45,69.34 271.5,69.17 274.55,69.01 277.6,68.85 280.65,68.7 283.7,68.56 286.75,68.43 289.8,68.3 292.85,68.18 295.9,68.07 298.95,67.96 302,67.85 305.05,67.75 308.1,67.66 311.15,67.57 314.2,67.48 317.25,67.4 320.3,67.33 323.35,67.25 326.4,67.18 329.45,67.12 332.5,67.05 335.55,66.99 338.6,66.94 341.65,66.88 344.7,66.83 347.75,66.78 350.8,66.73 353.85,66.69 356.9,66.65 359.95,66.61 363,66.57 366.05,66.53 369.1,66.5 372.15,66.46 375.2,66.43 378.25,66.4 381.3,66.38 384.35,66.35 387.4,66.32 390.45,66.3 393.5,66.27 396.55,66.25 399.6,66.23 402.65,66.21 405.7,66.19 408.75,66.17 411.8,66.16 414.85,66.14 417.9,66.13 420.95,66.11 424,66.1" class="s1 thick"/>
+<circle cx="119" cy="106.61" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="119" y="42.34" class="s num" text-anchor="middle">38.3</text>
+<circle cx="180" cy="80.83" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="180" y="42.34" class="s num" text-anchor="middle">52.4</text>
+<circle cx="241" cy="71.34" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="241" y="42.34" class="s num" text-anchor="middle">57.6</text>
+<circle cx="302" cy="67.85" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="302" y="42.34" class="s num" text-anchor="middle">59.5</text>
+<circle cx="363" cy="66.57" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="363" y="42.34" class="s num" text-anchor="middle">60.2</text>
+<circle cx="424" cy="66.1" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="424" y="42.34" class="s secf" text-anchor="end">W</text>
+</g>
+<g transform="translate(0 374.99)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">rise of the heat sink</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="sec dash thick"/>
+<text x="48.48" y="78.44" class="s">final rise 72.8 K, which stands for</text>
+<text x="48.48" y="104.31" class="s">60.6 W</text>
+<text x="6" y="135.19" class="s secf">One time constant of 150 s from the thermal</text>
+<text x="6" y="159.39" class="s secf">lessons, an assumed value. A model, not a</text>
+<text x="6" y="183.59" class="s secf">measurement.</text>
+</g>
+</svg>

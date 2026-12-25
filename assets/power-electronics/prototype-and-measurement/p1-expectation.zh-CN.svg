@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 253.78" width="720" height="415.27" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每一步之前：期望值、容差带，以及使试验停止的限值</title>
+<desc id="figure-desc">六个电压台阶上的期望电源电流用折线相连，位于涂色的容差带之内；带的上方是每一步应设定的限流值虚线。电流在 48 伏时最大，在 400 伏附近降到最小，到 800 伏时略有回升。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">每一步之前：期望值、容差带，以及使试验停止的限值</text>
+<text x="6" y="22.55" class="s secf">模型结果：直流电源电流（mA）与直流母线电压（V）的关系，相电感中环流峰值 5.67 A</text>
+<g transform="translate(0 28.66)">
+<line x1="44" y1="167.33" x2="424" y2="167.33" class="grid thin"/>
+<text x="40.33" y="169.9" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="130.97" x2="424" y2="130.97" class="grid thin"/>
+<text x="40.33" y="133.54" class="s secf num" text-anchor="end">25</text>
+<line x1="44" y1="94.61" x2="424" y2="94.61" class="grid thin"/>
+<text x="40.33" y="97.17" class="s secf num" text-anchor="end">50</text>
+<line x1="44" y1="58.24" x2="424" y2="58.24" class="grid thin"/>
+<text x="40.33" y="60.81" class="s secf num" text-anchor="end">75</text>
+<line x1="44" y1="21.88" x2="424" y2="21.88" class="grid thin"/>
+<text x="40.33" y="24.45" class="s secf num" text-anchor="end">100 mA</text>
+<line x1="44" y1="167.33" x2="424" y2="167.33" class="zero thin"/>
+<line x1="44" y1="167.33" x2="424" y2="167.33" class="zero thin"/>
+<text x="44" y="176.5" class="s secf num" text-anchor="middle">0</text>
+<text x="134.48" y="176.5" class="s secf num" text-anchor="middle">200</text>
+<text x="224.95" y="176.5" class="s secf num" text-anchor="middle">400</text>
+<text x="315.43" y="176.5" class="s secf num" text-anchor="middle">600</text>
+<text x="405.9" y="176.5" class="s secf num" text-anchor="middle">800 V</text>
+<polygon points="65.71,53.45 89.24,107.22 134.48,128.71 224.95,133.67 315.43,130.55 405.9,125.58 405.9,139.5 315.43,142.81 224.95,144.89 134.48,141.59 89.24,127.26 65.71,91.41" class="accent f"/>
+<polyline points="65.71,24.98 89.24,92.19 134.48,119.06 224.95,125.25 315.43,121.35 405.9,115.15" class="sec dash"/>
+<polyline points="65.71,72.43 89.24,117.24 134.48,135.15 224.95,139.28 315.43,136.68 405.9,132.54" class="s1 thick"/>
+<circle cx="65.71" cy="72.43" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="89.24" cy="117.24" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="134.48" cy="135.15" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="224.95" cy="139.28" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="315.43" cy="136.68" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="405.9" cy="132.54" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="125.43" y="30.61" class="s" text-anchor="start">48 V 时：期望 65 mA</text>
+<text x="125.43" y="40.87" class="s secf" text-anchor="start">限流 98 mA</text>
+<text x="408.35" y="148.3" class="s num" text-anchor="end">24 mA</text>
+</g>
+<g transform="translate(0 211.61)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">期望电源电流</text>
+<rect x="81.11" y="17.45" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="91.38" y="23.1" class="s">容差带，上下各 20 %</text>
+<line x1="177.24" y1="20.75" x2="190.69" y2="20.75" class="sec dash thick"/>
+<text x="194.36" y="23.1" class="s">电源限流值</text>
+<text x="6" y="36.67" class="s secf">48 V 时容差带为 52 mA 至 78 mA。电源只提供损耗；容差带和限流值为假设。计算结果，不是测量值。</text>
+</g>
+</svg>
