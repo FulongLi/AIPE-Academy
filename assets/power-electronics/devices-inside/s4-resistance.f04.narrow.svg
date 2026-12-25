@@ -8,9 +8,10 @@
 <text x="6" y="99.68" class="s secf">against rated voltage, both on logarithmic</text>
 <text x="6" y="123.88" class="s secf">scales, in mΩ·cm²</text>
 <g transform="translate(0 138.9)">
-<line x1="58" y1="56.74" x2="58" y2="232.74" class="grid thin"/>
 <line x1="147.19" y1="56.74" x2="147.19" y2="232.74" class="grid thin"/>
+<line x1="199.36" y1="56.74" x2="199.36" y2="232.74" class="grid thin"/>
 <line x1="236.37" y1="56.74" x2="236.37" y2="232.74" class="grid thin"/>
+<line x1="281.19" y1="56.74" x2="281.19" y2="232.74" class="grid thin"/>
 <line x1="366.54" y1="56.74" x2="366.54" y2="232.74" class="grid thin"/>
 <line x1="58" y1="201.32" x2="420" y2="201.32" class="grid thin"/>
 <text x="48.9" y="207.16" class="s secf num" text-anchor="end">0.1</text>
@@ -22,17 +23,18 @@
 <text x="48.9" y="112.87" class="s secf num" text-anchor="end">100</text>
 <line x1="58" y1="75.6" x2="420" y2="75.6" class="grid thin"/>
 <text x="48.9" y="81.44" class="s secf num" text-anchor="end">1000</text>
-<text x="58" y="253.61" class="s secf num" text-anchor="middle">300</text>
 <text x="147.19" y="253.61" class="s secf num" text-anchor="middle">600</text>
+<text x="199.36" y="253.61" class="s secf num" text-anchor="middle"></text>
 <text x="236.37" y="253.61" class="s secf num" text-anchor="middle">1200</text>
+<text x="281.19" y="253.61" class="s secf num" text-anchor="middle"></text>
 <text x="366.54" y="253.61" class="s secf num" text-anchor="middle">3300 V</text>
 <polyline points="58,139.11 420,62.31" class="s1 thick"/>
 <polyline points="58,218.58 420,141.77" class="s2 thick"/>
 <line x1="281.19" y1="56.74" x2="281.19" y2="232.74" class="sec dot"/>
 <circle cx="281.19" cy="91.76" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <circle cx="281.19" cy="171.22" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
-<text x="6" y="16.69" class="s" text-anchor="start">rated 1700 V: silicon 306.1, silicon carbide 0.907 mΩ·cm²</text>
-<text x="6" y="40.06" class="s secf" text-anchor="start">drift layer 113 μm and 13.6 μm thick</text>
+<text x="6" y="16.69" class="s" text-anchor="start">1700 V: silicon 306.1 mΩ·cm², 113 μm thick</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">silicon carbide 0.907 mΩ·cm², 13.6 μm thick</text>
 </g>
 <g transform="translate(0 431.73)">
 <line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>

@@ -44,7 +44,8 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(pin["peak_switch_current"]), 1, "A"), f(1e3 * v(pin["energy_of_the_event"]), 2, "mJ"),
         f(1e3 * v(ref["turn_on_energy_without_recovery"]), 2, "mJ"), f(v(pin["overvoltage_at_snap_off"]), 0, "V"),
         f(v(pin["average_loss_per_position"]), 1, "W"), f(v(ref["switching_loss_per_position_hot"]), 1, "W"),
-        f(1e6 * v(body["recovery_charge"]), 2, MU + "C"), f(1e3 * v(body["energy_of_the_event"]), 2, "mJ"),
+        f(1e6 * v(body["recovery_charge"]), 2, MU + "C"), f(1e3 * v(body["energy_of_the_event"]), 2, "mJ"), f(v(d["inputs"]["softness"]), 1),
+        f(1e3 * v(d["diodes"]["schottky"]["energy_of_the_event"]), 2, "mJ"),
     ]
     s = structure_lab.analyse()
     si, sic, g = s["drift"]["silicon"], s["drift"]["silicon_carbide"], s["igbt"]
@@ -56,6 +57,8 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(1e4 * v(si["area_for_the_resistance"]), 2, "cm\u00b2"), f(1e6 * v(sic["area_for_the_resistance"]), 2, "mm\u00b2"),
         f(v(s["inputs"]["dc_link_voltage"]), 0, "V"), f(v(g["tail_current_at_start"]), 1, "A"), f(1e9 * v(s["inputs"]["tail_time"]), 0, "ns"),
         f(1e6 * v(g["tail_charge"]), 2, MU + "C"), f(1e3 * v(g["tail_energy"]), 2, "mJ"), f(1e3 * v(g["turn_off_energy_of_the_representative_igbt"]), 2, "mJ"),
+        f(1e4 * v(s["materials"]["silicon"]["mobility"]), 0), f(1e4 * v(s["materials"]["silicon_carbide"]["mobility"]), 0, "cm\u00b2/(V\u00b7s)"),
+        f(v(s["materials"]["silicon"]["relative_permittivity"]), 1), f(v(s["materials"]["silicon_carbide"]["relative_permittivity"]), 1),
     ]
     a = soa_lab.analyse()
     hot = soa_lab.analyse(case_temperature=100.0)["pulse"]
@@ -64,12 +67,12 @@ def quoted_numbers() -> dict[str, list[str]]:
     lesson_soa = [
         f(v(a["limits"]["junction_limit"]), 0, DEG), f(v(a["inputs"]["case_temperature"]), 0, DEG), f(v(lines["continuous"]["allowed_power"]), 0, "W"),
         f(v(a["limits"]["thermal_resistance_junction_to_case"]), 1), f(1e3 * v(a["inputs"]["pulse_duration"]), 0, "ms"),
-        f(v(lines["1 ms"]["thermal_impedance"]), 3, "K/W"), f(v(lines["1 ms"]["allowed_power"]), 0, "W"),
+        f(v(lines["1 ms"]["thermal_impedance"]), 4, "K/W"), f(v(lines["1 ms"]["allowed_power"]), 0, "W"),
         f(v(a["inputs"]["pulse_voltage"]), 0, "V"), f(v(a["inputs"]["pulse_current"]), 0, "A"), f(v(a["pulse"]["power"]), 0, "W"),
-        f(v(a["pulse"]["temperature_rise"]), 0, "K"), f(v(a["pulse"]["junction_at_the_end"]), 1, DEG),
+        f(v(a["pulse"]["temperature_rise"]), 1, "K"), f(v(a["pulse"]["junction_at_the_end"]), 1, DEG),
         f(v(hot["case_temperature"]), 0, DEG), f(v(hot["allowed_power_for_this_duration"]), 0, "W"), f(v(hot["junction_at_the_end"]), 0, DEG),
         f(v(on["peak_power"]) / 1e3, 1, "kW"), f(1e9 * v(on["duration"]), 0, "ns"), f(v(a["limits"]["largest_pulse_current"]), 0, "A"),
-        f(1e6 * v(lines["100 us"]["duration"]), 0, MU + "s"),
+        f(1e3 * v(a["limits"]["shortest_time_constant_of_the_network"]), 1, "ms"),
     ]
     return dict(zip(LESSONS, (lesson_diode, lesson_structure, lesson_soa)))
 
@@ -93,7 +96,9 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertAlmostEqual(v(pin["overvoltage_at_snap_off"]), v(d["diodes"]["body"]["overvoltage_at_snap_off"]), places=6)
         spikes = [v(r["overvoltage_at_snap_off"]) for r in d["against_softness"]]
         self.assertEqual(spikes, sorted(spikes, reverse=True))
-        self.assertEqual(v(d["diodes"]["schottky"]["energy_of_the_event"]), 0.0)
+        # A Schottky diode has no recovery; its capacitive charge crosses the DC link once.
+        self.assertEqual(v(d["diodes"]["schottky"]["peak_recovery_current"]), 0.0)
+        self.assertAlmostEqual(v(d["diodes"]["schottky"]["energy_of_the_event"]), 800.0 * 0.08e-6, places=12)
         drops = {k: v(x["forward_drop"]) for k, x in d["diodes"].items()}
         self.assertLess(drops["pin"], drops["schottky"])
         self.assertLess(drops["schottky"], 2.0)
@@ -203,6 +208,23 @@ class FigureTests(unittest.TestCase):
     def test_figures_are_static_accessible_vector_images(self):
         checks.figures_are_static_accessible_vector_images(self, figures.OUT)
 
+    def test_no_text_is_cut_off_at_the_edge_of_a_figure(self):
+        suite.text_stays_on_the_canvas(self, figures.OUT, slack=12.0)
+
+    def test_a_power_line_of_the_area_is_a_line_of_constant_power_in_every_frame(self):
+        # At a hot case the continuous line ends below the lowest current the figure shows: it is cut there, not bent.
+        for case in soa_lab.CASES:
+            data = soa_lab.analyse(case_temperature=case)
+            for line in data["lines"]:
+                points = [(math.log10(v(p["voltage"])), math.log10(v(p["current"]))) for p in line["boundary"]]
+                drawn = figures.clipped(points, figures.SOA_X[0], figures.SOA_Y[0])
+                power = math.log10(v(line["allowed_power"]))
+                for x, y in drawn:
+                    on_power = abs(x + y - power) < 1e-9
+                    on_other = (abs(y - 2.0) < 1e-9 or abs(x - math.log10(1200.0)) < 1e-9
+                                or abs(y - x + math.log10(v(data["limits"]["on_resistance_at_the_limit"]))) < 1e-9)
+                    self.assertTrue(on_power or on_other, (case, line["pulse"], x, y))
+
 
 class InteractiveFigures(unittest.TestCase):
     def setUp(self):
@@ -231,7 +253,7 @@ class InteractiveFigures(unittest.TestCase):
             wanted = [f"{v(row['allowed_power_for_this_duration']):.0f} W", f"{v(row['allowed_power_continuous']):.0f} W", f"{v(row['junction_at_the_end']):.0f} {DEG}"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
             # The verdict a frame prints is the lab's.
-            verdict = {"en": "inside the area" if row["allowed"] else "outside the area", "zh-CN": "在安全区内" if row["allowed"] else "超出安全区"}
+            verdict = {"en": "inside the area" if row["allowed"] else "outside the area", "zh-CN": "在安全工作区内" if row["allowed"] else "超出安全工作区"}
             step = self.manifests["a4-derating"]["steps"][len(rows) - 1]
             for language in ("en", "zh-CN"):
                 self.assertIn(verdict[language], step["alt"][language])

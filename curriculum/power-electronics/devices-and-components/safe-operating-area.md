@@ -12,11 +12,11 @@ A rated voltage and a rated current do not say whether a device may see both tog
 
 ## The key picture
 
-![A closed area on logarithmic axes of voltage and current, bounded by a rising line at the left, a horizontal line at the top, a vertical line at the right and four falling lines between them, one for each pulse length](../../../assets/power-electronics/devices-inside/a4-area.svg)
+![A closed area on logarithmic axes of voltage and current, bounded by a rising line at the left, a horizontal line at the top, a vertical line at the right and three falling lines between them, one for continuous operation and one for each pulse length](../../../assets/power-electronics/devices-inside/a4-area.svg)
 
 *Figure 1. Safe operating area of the representative MOSFET with the case at 25 °C; model lines.*
 
-Four limits enclose the area. At the left the device cannot hold less voltage than its on-resistance drops. At the top stands the largest pulse current, at the right the rated voltage.
+Four limits enclose the area. At the left, the voltage at a given current cannot be lower than the drop across the on-resistance, taken hot. At the top stands the largest pulse current, which bond wires and chip metal set; at the right the rated voltage, at which the junction breaks down.
 
 Between them runs a limit of power, and it is a different line for every pulse length.
 
@@ -50,9 +50,9 @@ The room left for heating, $$T_{j,max} - T_c$$, is then smaller, and every power
 
 ![The area with two paths across it from the on-state at the left to the off-state at the right; the path of the turn-on bulges above the load current, and both lie well outside the continuous power line](../../../assets/power-electronics/devices-inside/a4-edges.svg)
 
-*Figure 4. Turn-on and turn-off of the inverter leg over the area, from the circuit model.*
+*Figure 4. Turn-on and turn-off of the inverter leg over the area, from the circuit model. The limits are drawn for a hot junction and the paths for a cool one, so the on-state lies just left of the limit line.*
 
-During a hard-switched edge the device holds the full voltage and carries the full current together, as [the lesson on switching](conduction-and-switching-behaviour.md) showed. Its path crosses the plane far outside the continuous line. That is allowed because the edge is over within tens of nanoseconds, provided that the path stays below the rated voltage and the largest pulse current.
+During a hard-switched edge the device holds the full voltage and carries the full current together, as [the lesson on switching](conduction-and-switching-behaviour.md) showed. Its path crosses the plane far outside the continuous line. For a MOSFET that is allowed because the edge is over within tens of nanoseconds, provided that the path stays below the rated voltage and the largest pulse current.
 
 What limits repeated edges is not this diagram but their average loss, which heats the junction like a continuous power.
 
@@ -70,19 +70,19 @@ $$
 
 at its end. The pulse is inside the area when this stays below the limit.
 
-A diagram built from temperature alone is not the whole truth. At high voltage a MOSFET that holds current does not share it evenly over its cells, and a maker's diagram can lie lower there. Short-circuit withstand time and avalanche energy are separate ratings.
+A diagram built from temperature alone is not the whole truth. At high voltage a MOSFET that holds current does not share it evenly over its cells, because a hotter cell conducts more near the threshold; a maker's diagram can lie lower there, as it would for the pulse of Figure 3. Short-circuit withstand time and avalanche energy are separate ratings.
 
 ## Worked example
 
 The representative MOSFET of this module with a junction limit of 175 °C. Its figures and its thermal path are assumed and describe no product.
 
 1. Case at 25 °C, continuous operation: 300 W.
-2. A pulse of 1 ms: the thermal impedance is 0.069 K/W, which allows 2171 W.
-3. The pulse to check: 400 V and 5 A for 1 ms, which is 2000 W. It heats the junction by 138 K, to 163.2 °C: inside the area.
+2. A pulse of 1 ms: the thermal impedance is 0.0691 K/W, which allows 2171 W.
+3. The pulse to check: 400 V and 5 A for 1 ms, which is 2000 W. It heats the junction by 138.2 K, to 163.2 °C: inside the area.
 4. The same pulse with the case at 100 °C: only 1086 W are allowed, and the junction would reach 238 °C: outside.
 5. The turn-on of the inverter leg reaches 25.8 kW for an instant and lasts 70 ns. It stays below the rated voltage and below the largest pulse current of 100 A.
 
-Model lines from an assumed thermal network, not the diagram of a product and not a measurement. The network says nothing reliable about pulses much shorter than 100 μs.
+Model lines from an assumed thermal network, not the diagram of a product and not a measurement. The network says nothing reliable about pulses much shorter than 0.4 ms, so no line is drawn for them.
 
 ## Try it
 
@@ -101,7 +101,7 @@ Predict first: the pulse lasts 10 ms instead of 1 ms, with the case at 25 °C. I
 1. A device has a junction limit of 150 °C and 0.6 K/W from junction to case. The case is at 75 °C. What power may it dissipate continuously?
 2. Which current does that allow at 50 V?
 3. Its thermal impedance for a pulse of 1 ms is 0.075 K/W. What power may that pulse carry?
-4. A pulse of 300 V and 4 A lasts 1 ms. Where does the junction end, and is the pulse inside the area?
+4. A pulse of 300 V and 4 A lasts 1 ms, with the case still at 75 °C. Where does the junction end, and is the pulse inside the area?
 5. Why may the path of a switching edge leave the continuous area?
 
 <details><summary>Answers</summary>
@@ -116,7 +116,7 @@ Predict first: the pulse lasts 10 ms instead of 1 ms, with the case at 25 °C. I
 
 ## Where AIPE uses this
 
-[AIPE Thermal Design](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/v0.3.2/docs/models.md) computes junction temperature from a loss profile and a Foster or Cauer impedance; [Transient thermal design](../losses-and-thermal/transient-thermal-design.md) uses it for the repetitive loss of the inverter. No AIPE tool draws a safe operating area or checks a pulse against one today. The lab of this lesson uses the same thermal network and stands on its own.
+[AIPE Thermal Design](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/v0.3.2/docs/models.md) computes junction temperature from a loss profile and a Foster or Cauer impedance; [Transient thermal design](../losses-and-thermal/transient-thermal-design.md) uses it for the repetitive loss of the inverter. It has the transient calculation, but neither it nor any other AIPE tool draws a safe operating area or checks a pulse against one today. The lab of this lesson uses the same assumed thermal network as the thermal lessons, and no AIPE tool.
 
 ## Sources
 

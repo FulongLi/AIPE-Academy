@@ -22,11 +22,11 @@
 <text x="159.64" y="210.1" class="s secf num" text-anchor="middle">10</text>
 <text x="279.29" y="210.1" class="s secf num" text-anchor="middle">100</text>
 <text x="398.93" y="210.1" class="s secf num" text-anchor="middle">1000 V</text>
-<polyline points="40,86.53 69.33,73.83 408.41,200.93 408.41,200.93" class="s1 thick"/>
+<polyline points="40,86.53 69.33,73.83 362.92,200.93" class="s1 thick"/>
 <polyline points="40,86.53 120.75,51.57 408.41,176.11 408.41,200.93" class="s3"/>
 <circle cx="351.32" cy="112.93" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="6" y="7.33" class="s" text-anchor="start">case 150 °C: 362 W allowed for 1 ms, 50 W continuously</text>
-<text x="6" y="17.6" class="s secf" text-anchor="start">the pulse of 2000 W ends at 288 °C: outside the area</text>
+<text x="6" y="7.33" class="s" text-anchor="start">case 150 °C: 362 W for 1 ms, 50 W continuous</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">the pulse of 2000 W ends at 288 °C: outside</text>
 </g>
 <g transform="translate(0 267.12)">
 <line x1="6" y1="19.29" x2="19.44" y2="19.29" class="s1 thick"/>

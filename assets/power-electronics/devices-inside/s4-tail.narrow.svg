@@ -21,15 +21,14 @@
 <text x="89.48" y="180.86" class="s secf num" text-anchor="middle">0</text>
 <text x="168.17" y="180.86" class="s secf num" text-anchor="middle">250</text>
 <text x="246.87" y="180.86" class="s secf num" text-anchor="middle">500</text>
-<text x="325.57" y="180.86" class="s secf num" text-anchor="middle">750</text>
-<text x="404.26" y="180.86" class="s secf num" text-anchor="middle">1000 ns</text>
+<text x="325.57" y="180.86" class="s secf num" text-anchor="middle">750 ns</text>
 </g>
 <g transform="translate(0 360.35)">
-<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s2 thick"/>
-<text x="48.48" y="39.22" class="s">IGBT</text>
-<line x1="99.87" y1="33.88" x2="133.25" y2="33.88" class="sec dash thick"/>
-<text x="142.35" y="39.22" class="s">MOSFET</text>
-<rect x="212.43" y="26.37" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
-<text x="236.55" y="39.22" class="s">tail charge 0.85 μC</text>
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="30.12" y="39.22" class="s">tail charge 0.85 μC</text>
+<line x1="221.7" y1="33.88" x2="255.08" y2="33.88" class="s2 thick"/>
+<text x="264.18" y="39.22" class="s">IGBT</text>
+<line x1="315.57" y1="33.88" x2="348.95" y2="33.88" class="sec dash thick"/>
+<text x="358.05" y="39.22" class="s">MOSFET</text>
 </g>
 </svg>

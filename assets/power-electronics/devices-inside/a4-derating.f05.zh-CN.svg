@@ -21,11 +21,11 @@
 <text x="159.64" y="210.1" class="s secf num" text-anchor="middle">10</text>
 <text x="279.29" y="210.1" class="s secf num" text-anchor="middle">100</text>
 <text x="398.93" y="210.1" class="s secf num" text-anchor="middle">1000 V</text>
-<polyline points="40,86.53 87.34,66.04 408.41,200.93 408.41,200.93" class="s1 thick"/>
+<polyline points="40,86.53 87.34,66.04 398.93,200.93" class="s1 thick"/>
 <polyline points="40,86.53 134.67,45.55 142.84,45.55 408.41,160.51 408.41,200.93" class="s3"/>
 <circle cx="351.32" cy="112.93" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 <text x="6" y="7.33" class="s" text-anchor="start">壳温 125 °C：1 ms 内允许 724 W，连续允许 100 W</text>
-<text x="6" y="17.6" class="s secf" text-anchor="start">2000 W 的脉冲结束时结温 263 °C：超出安全区</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">2000 W 的脉冲结束时结温 263 °C：超出安全工作区</text>
 </g>
 <g transform="translate(0 256.48)">
 <line x1="6" y1="19.29" x2="19.44" y2="19.29" class="s1 thick"/>

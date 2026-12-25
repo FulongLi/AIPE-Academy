@@ -5,9 +5,10 @@
 <text x="6" y="11.92" class="t">要阻断更高的电压，电阻按电压的平方增加</text>
 <text x="6" y="22.55" class="s secf">漂移区的电阻与面积之积随额定电压的变化，双对数坐标，单位 mΩ·cm²</text>
 <g transform="translate(0 29.15)">
-<line x1="40" y1="24.93" x2="40" y2="200.93" class="grid thin"/>
 <line x1="133.62" y1="24.93" x2="133.62" y2="200.93" class="grid thin"/>
+<line x1="188.39" y1="24.93" x2="188.39" y2="200.93" class="grid thin"/>
 <line x1="227.24" y1="24.93" x2="227.24" y2="200.93" class="grid thin"/>
+<line x1="274.29" y1="24.93" x2="274.29" y2="200.93" class="grid thin"/>
 <line x1="363.88" y1="24.93" x2="363.88" y2="200.93" class="grid thin"/>
 <line x1="40" y1="169.5" x2="420" y2="169.5" class="grid thin"/>
 <text x="36.33" y="172.07" class="s secf num" text-anchor="end">0.1</text>
@@ -19,17 +20,18 @@
 <text x="36.33" y="77.79" class="s secf num" text-anchor="end">100</text>
 <line x1="40" y1="43.79" x2="420" y2="43.79" class="grid thin"/>
 <text x="36.33" y="46.36" class="s secf num" text-anchor="end">1000</text>
-<text x="40" y="210.1" class="s secf num" text-anchor="middle">300</text>
 <text x="133.62" y="210.1" class="s secf num" text-anchor="middle">600</text>
+<text x="188.39" y="210.1" class="s secf num" text-anchor="middle"></text>
 <text x="227.24" y="210.1" class="s secf num" text-anchor="middle">1200</text>
+<text x="274.29" y="210.1" class="s secf num" text-anchor="middle"></text>
 <text x="363.88" y="210.1" class="s secf num" text-anchor="middle">3300 V</text>
 <polyline points="40,107.3 420,30.5" class="s1 thick"/>
 <polyline points="40,186.76 420,109.96" class="s2 thick"/>
 <line x1="363.88" y1="24.93" x2="363.88" y2="200.93" class="sec dot"/>
 <circle cx="363.88" cy="41.84" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="363.88" cy="121.31" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="6" y="7.33" class="s" text-anchor="start">额定 3300 V：硅 1153.6，碳化硅 3.417 mΩ·cm²</text>
-<text x="6" y="17.6" class="s secf" text-anchor="start">漂移层厚度分别为 220 μm 和 26.4 μm</text>
+<text x="6" y="7.33" class="s" text-anchor="start">额定 3300 V：硅 1153.6 mΩ·cm²，厚 220 μm</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">碳化硅 3.417 mΩ·cm²，厚 26.4 μm</text>
 </g>
 <g transform="translate(0 256.48)">
 <line x1="6" y1="19.29" x2="19.44" y2="19.29" class="s1 thick"/>

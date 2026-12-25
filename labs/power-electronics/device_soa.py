@@ -21,10 +21,10 @@ Assumptions
 
 Outputs (JSON)
     limits        on-resistance at the temperature limit, largest pulse current, rated voltage, junction limit
-    lines         for continuous operation and for pulses of 10 ms, 1 ms and 100 us: thermal impedance, allowed
+    lines         for continuous operation and for pulses of 10 ms and 1 ms: thermal impedance, allowed
                   power, and the corner points of the boundary in the plane of voltage and current
     edges         turn-on and turn-off of the inverter leg from the circuit model: largest instantaneous power,
-                  energy, duration, the path of voltage and current, and the temperature rise of the junction
+                  energy, duration and the path of voltage and current
     pulse         the single pulse: power, temperature rise, junction temperature at its end, the power allowed for
                   that duration and case temperature, and the verdict
     against_case  the allowed powers and the verdict for case temperatures from 25 to 150 degrees Celsius
@@ -59,7 +59,7 @@ import loss_core  # noqa: E402
 MODEL = "aipe-academy-device-soa-1"
 q = dev.q
 I_PULSE_MAX = 100.0   # A, assumed
-PULSES = (("continuous", None), ("10 ms", 10e-3), ("1 ms", 1e-3), ("100 us", 100e-6))
+PULSES = (("continuous", None), ("10 ms", 10e-3), ("1 ms", 1e-3))
 CASES = (25.0, 50.0, 75.0, 100.0, 125.0, 150.0)
 STAGES = loss_core.FOSTER_JC
 
@@ -81,7 +81,7 @@ def boundary(power: float) -> list[tuple[float, float]]:
     else:
         points.append((math.sqrt(power * r_on), math.sqrt(power / r_on)))
     points.append((v_max, power / v_max))
-    points.append((v_max, 0.1))
+    points.append((v_max, min(0.1, power / v_max)))
     return points
 
 
@@ -108,7 +108,6 @@ def edge(kind: str) -> dict:
     return {
         "peak_power": q(max(power), "W"), "energy": q(event.metrics["e_channel"], "J"), "duration": q(event.metrics["duration"], "s"),
         "peak_voltage": q(max(event.v_ds), "V"), "peak_current": q(max(event.i_channel), "A"),
-        "temperature_rise": q(rise_by_convolution(list(event.time), power), "K"),
         "within_voltage_and_current_limits": max(event.v_ds) <= dev.MOSFET.v_rated and max(event.i_channel) <= I_PULSE_MAX,
         "path": [{"voltage": q(max(event.v_ds[k], 0.0), "V"), "current": q(max(event.i_channel[k], 0.0), "A")} for k in range(0, len(event.time), step)],
     }
@@ -161,6 +160,7 @@ def analyse(case_temperature: float = 25.0, pulse_voltage: float = 400.0, pulse_
         "limits": {"on_resistance_at_the_limit": q(device.r_on(device.t_j_max), "Ohm"), "largest_pulse_current": q(I_PULSE_MAX, "A"),
                    "rated_voltage": q(device.v_rated, "V"), "junction_limit": q(device.t_j_max, "degC"),
                    "thermal_resistance_junction_to_case": q(impedance(None), "K/W"),
+                   "shortest_time_constant_of_the_network": q(min(tau for _, tau in STAGES), "s"),
                    "short_circuit": {"current_at_full_gate_voltage": q(device.saturation_current(device.v_gs_on), "A"),
                                      "withstand_time": q(device.short_circuit_withstand, "s"),
                                      "note": "Far outside the area: a separate rating, for one event of a few microseconds."}},

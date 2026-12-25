@@ -9,27 +9,29 @@
 <text x="6" y="125.32" class="s secf">silicon PiN diode with 1.5 μC; load 22.7 A,</text>
 <text x="6" y="149.52" class="s secf">assumed diode</text>
 <g transform="translate(0 164.54)">
-<line x1="58" y1="197.54" x2="420" y2="197.54" class="grid thin"/>
-<text x="48.9" y="203.39" class="s secf num" text-anchor="end">25</text>
-<line x1="58" y1="162.34" x2="420" y2="162.34" class="grid thin"/>
-<text x="48.9" y="168.19" class="s secf num" text-anchor="end">50</text>
-<line x1="58" y1="127.14" x2="420" y2="127.14" class="grid thin"/>
-<text x="48.9" y="132.99" class="s secf num" text-anchor="end">75</text>
-<line x1="58" y1="91.94" x2="420" y2="91.94" class="grid thin"/>
-<text x="48.9" y="97.79" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="198.9" x2="420" y2="198.9" class="grid thin"/>
+<text x="48.9" y="204.74" class="s secf num" text-anchor="end">25</text>
+<line x1="58" y1="165.05" x2="420" y2="165.05" class="grid thin"/>
+<text x="48.9" y="170.89" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="131.21" x2="420" y2="131.21" class="grid thin"/>
+<text x="48.9" y="137.05" class="s secf num" text-anchor="end">75</text>
+<line x1="58" y1="97.36" x2="420" y2="97.36" class="grid thin"/>
+<text x="48.9" y="103.2" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="63.51" x2="420" y2="63.51" class="grid thin"/>
+<text x="48.9" y="69.36" class="s secf num" text-anchor="end">125</text>
 <line x1="58" y1="232.74" x2="420" y2="232.74" class="zero thin"/>
 <line x1="58" y1="232.74" x2="420" y2="232.74" class="zero thin"/>
-<polyline points="58,232.74 208.02,232.74 214.87,200.81 420,200.81" class="sec dash"/>
-<polyline points="58,232.74 208.02,232.74 214.87,200.81 241.85,74.88 255.34,200.81 420,200.81" class="s1 thick"/>
-<circle cx="241.85" cy="74.88" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="58,232.74 208.02,232.74 214.87,202.04 420,202.04" class="sec dash"/>
+<polyline points="58,232.74 208.02,232.74 214.87,202.04 241.85,80.95 255.34,202.04 420,202.04" class="s1 thick"/>
+<circle cx="241.85" cy="80.95" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="94.2" y="253.61" class="s secf num" text-anchor="middle">−100</text>
 <text x="154.53" y="253.61" class="s secf num" text-anchor="middle">−50</text>
 <text x="214.87" y="253.61" class="s secf num" text-anchor="middle">0</text>
 <text x="275.2" y="253.61" class="s secf num" text-anchor="middle">50</text>
 <text x="335.53" y="253.61" class="s secf num" text-anchor="middle">100</text>
 <text x="395.87" y="253.61" class="s secf num" text-anchor="middle">150 ns</text>
-<text x="6" y="16.69" class="s" text-anchor="start">current rises at 4.0 kA/μs: recovery peak 89.4 A</text>
-<text x="6" y="40.06" class="s secf" text-anchor="start">switch peak 112.1 A, extra energy 1.61 mJ</text>
+<text x="6" y="16.69" class="s" text-anchor="start">rise at 4.0 kA/μs: recovery peak 89.4 A</text>
+<text x="6" y="40.06" class="s secf" text-anchor="start">switch peak 112.1 A, extra 1.61 mJ</text>
 </g>
 <g transform="translate(0 457.37)">
 <line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>

@@ -32,13 +32,13 @@ $$
 V_B = \tfrac12\,E_c\,W
 $$
 
-Silicon stands about 0.3 MV/cm and silicon carbide about 2.5 MV/cm. For the same voltage the layer of silicon carbide is far thinner, and it can also be doped more heavily.
+Silicon stands about 0.3 MV/cm and silicon carbide about 2.5 MV/cm. For the same voltage the layer of silicon carbide is far thinner, and it can also be doped more heavily, because the field may fall more steeply in it.
 
 ## Resistance grows with the square
 
 ![Two parallel rising lines on logarithmic axes, silicon more than two decades above silicon carbide, each with a marked point at 1200 V](../../../assets/power-electronics/devices-inside/s4-resistance.svg)
 
-*Figure 3. Resistance times area of the drift region for a rated voltage of 1200 V. On the AIPE website the rated voltage can be changed.*
+*Figure 3. Resistance times area of the drift region against rated voltage, marked at 1200 V. On the AIPE website the rated voltage can be changed.*
 
 In the on-state the current crosses the same layer. A thicker and more lightly doped layer blocks more and conducts worse, and the two effects multiply. With the permittivity $$\varepsilon$$ and the electron mobility $$\mu_n$$ of the material, the resistance times the chip area is
 
@@ -47,6 +47,8 @@ R_{on}\,A = \frac{4\,V_B^2}{\varepsilon\,\mu_n\,E_c^3}
 $$
 
 The cube of the critical field is why silicon carbide took over the high-voltage MOSFET. A given on-resistance is bought with chip area, and chip area sets cost and capacitance.
+
+The critical field itself falls a little as the doping gets lighter, so real devices grow somewhat faster than the square. Super-junction MOSFETs and field-stop IGBTs shape the field differently and escape this simple triangle. The lab uses mobilities of 1350 and 950 cm²/(V·s) and relative permittivities of 11.7 and 9.7, for silicon and silicon carbide.
 
 ## Capacitance that shrinks
 
@@ -68,9 +70,9 @@ This is the falling curve of [the datasheet lesson](reading-a-power-device-datas
 
 *Figure 5. One cell of an IGBT; a schematic drawing, not to scale.*
 
-An IGBT has the gate structure of a MOSFET and one more layer at the bottom. That p-plus layer injects holes into the drift region while the device is on. The drift region then holds far more carriers than its doping provides, and its resistance collapses.
+An IGBT has the gate structure of a MOSFET, but its bottom layer is p-plus instead of n-plus. That layer injects holes into the drift region while the device is on. The drift region then holds far more carriers than its doping provides, and its resistance collapses.
 
-The price is a junction in the current path: the on-state voltage has a knee of about a volt, as [the first lesson of this module](the-ideal-switch-and-real-devices.md) showed. There is no body diode either, so a separate diode is added.
+The price is a junction in the current path: the on-state voltage has a knee of about a volt, as [the first lesson of this module](the-ideal-switch-and-real-devices.md) showed. There is no body diode either, so a separate diode is added in anti-parallel.
 
 ## The tail
 
@@ -78,13 +80,15 @@ The price is a junction in the current path: the on-state voltage has a knee of 
 
 *Figure 6. Current at turn-off of a MOSFET and of an IGBT.*
 
-When the gate turns off, the channel stops supplying electrons at once. The holes stored in the drift region remain, and they leave only by recombining. Until they are gone a tail current flows, while the device already holds the full voltage. Its charge $$Q_{tail}$$ costs
+When the gate turns off, the channel stops supplying electrons at once. The holes stored in the drift region remain: some are swept out as the voltage rises, and the rest disappear slowly, by recombination or through the collector. Until they are gone a tail current flows, while the device already holds the full voltage.
+
+A tail that starts at $$I_0$$ and decays with the time constant $$\tau$$ holds the charge $$Q_{tail} = I_0\,\tau$$, which costs
 
 $$
 E_{tail} = V_{dc}\,Q_{tail}
 $$
 
-at every turn-off. This is why an IGBT is switched more slowly and less often than a MOSFET of the same voltage.
+at every turn-off. This is why an IGBT is used at lower switching frequencies than a MOSFET of the same voltage.
 
 ## Worked example
 
@@ -92,8 +96,8 @@ A drift region for 1200 V, and the representative MOSFET of this module with its
 
 1. Silicon: a thickness of 80 μm, and a resistance times area of 152.5 mΩ·cm².
 2. Silicon carbide: 9.6 μm and 0.452 mΩ·cm².
-3. For 40 mΩ the drift region alone would need 3.81 cm² of silicon, a chip far too large, or 1.13 mm² of silicon carbide. Channel, substrate and package add to the resistance of a real device, so a real chip is larger than that.
-4. IGBT at 800 V: a tail that starts at 3.4 A and decays with 250 ns holds 0.85 μC.
+3. For 40 mΩ the drift region alone would need 3.81 cm² of silicon, a chip far too large, or 1.13 mm² of silicon carbide. Channel, substrate and package add to the resistance of a real device, so a real chip is several times larger than that.
+4. IGBT at 800 V: a tail that starts at 3.4 A and decays with a time constant of 250 ns holds 0.85 μC.
 5. Energy of the tail: 800 V × 0.85 μC = 0.68 mJ, out of the 1.21 mJ that the representative IGBT loses at turn-off.
 
 A one-dimensional sketch with round constants, not a device simulation and not a measurement.
@@ -115,7 +119,7 @@ Predict first: a drift region for 650 V instead of 1200 V. Is its resistance tim
 1. How thick is a drift region of silicon carbide that blocks 650 V, with the critical field of this lesson?
 2. By what factor does the resistance times area grow from 650 V to 1200 V?
 3. A junction capacitance is measured at 100 V. What is left of it at 400 V?
-4. The tail of an IGBT starts at 2 A and decays with 200 ns, at 600 V. What energy does it cost?
+4. The tail of an IGBT starts at 2 A and decays with a time constant of 200 ns, at 600 V. What energy does it cost?
 5. Why is a 1200 V switch of silicon usually an IGBT, and one of silicon carbide a MOSFET?
 
 <details><summary>Answers</summary>

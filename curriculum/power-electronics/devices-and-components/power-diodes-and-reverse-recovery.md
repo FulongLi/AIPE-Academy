@@ -14,7 +14,7 @@ A diode that has just carried current does not block at once. For a few tens of 
 
 ![The diode current falls in a straight line from the load current through zero to a negative peak and returns to zero; the triangle below zero is shaded](../../../assets/power-electronics/devices-inside/d4-recovery.svg)
 
-*Figure 1. Current of a silicon PiN diode while the switch below it turns on, with the recovery charge shaded.*
+*Figure 1. Current of a silicon PiN diode while the switch below it turns on, with the recovery charge shaded; $$t_a$$ and $$t_b$$ are the two parts of the recovery time.*
 
 A PiN diode conducts with a cloud of stored charge in its middle layer. That charge has to be removed before the junction can take voltage. Until then the diode carries current in the reverse direction: the charge under the zero line is the recovery charge $$Q_{rr}$$.
 
@@ -22,7 +22,7 @@ A PiN diode conducts with a cloud of stored charge in its middle layer. That cha
 
 ![Two curves of switch current: a dashed one that rises to the load current and stays, and a solid one that overshoots to a peak before it falls back to the load current](../../../assets/power-electronics/devices-inside/d4-switch.svg)
 
-*Figure 2. Current of the switch that turns on, with the current rising at 1.0 kA/μs. On the AIPE website the rate of rise can be changed.*
+*Figure 2. Current of the switch that turns on, with the current rising at 1.0 kA/μs; the worked example uses 1.69 kA/μs. On the AIPE website the rate of rise can be changed.*
 
 In a leg, the current the diode gives up is the current the switch takes over, at a rate $$di/dt$$ that the gate drive sets. The recovery current rises at that same rate for the time $$t_a$$ to its peak $$I_{rm}$$, and returns to zero in $$t_b$$. With the softness $$S = t_b/t_a$$, the triangle holds
 
@@ -41,10 +41,10 @@ The switch carries the load current and this peak together. A faster turn-on mak
 While the diode still conducts, during $$t_a$$, the switch holds the whole DC-link voltage $$V_{dc}$$ and carries the load current $$I$$ and the recovery current. The recovery charge therefore crosses the full voltage, and the load current does so for longer than it would without recovery:
 
 $$
-E_{rr} \approx V_{dc}\,\bigl(Q_{rr} + I\,t_a\bigr)
+\Delta E_{on} \approx V_{dc}\,\bigl(Q_{rr} + I\,t_a\bigr)
 $$
 
-Most of this energy is lost in the switch, not in the diode. A datasheet may list part of it as the recovery energy of the diode and include the rest in the turn-on energy of the switch.
+Most of this energy is lost in the switch; the diode itself takes only $$V_{dc}\,I_{rm}\,t_b/6$$ of it. A datasheet lists that small part as the recovery energy of the diode, and the rest is found in the turn-on energy of the switch.
 
 ## Soft or snappy
 
@@ -52,7 +52,7 @@ Most of this energy is lost in the switch, not in the diode. A datasheet may lis
 
 *Figure 4. The same recovery charge with three values of the softness.*
 
-When the stored charge is gone, the recovery current falls back to zero. It flows in the loop of the leg, whose inductance $$L_\sigma$$ answers the fall with a voltage on top of the DC link:
+When the stored charge is gone, the recovery current falls back to zero. It flows in the loop of the leg, whose inductance $$L_\sigma$$ answers the fall with a voltage across the diode, on top of the DC link:
 
 $$
 \Delta v = L_\sigma\,\frac{I_{rm}}{t_b}
@@ -66,18 +66,20 @@ A snappy diode, with a short $$t_b$$, gives a large spike and excites ringing. A
 
 *Figure 5. Forward voltage of three assumed diodes.*
 
-A silicon PiN diode has a low forward drop because of its stored charge, and that same charge is its recovery charge. A Schottky diode of silicon carbide conducts with majority carriers only: it stores no charge, and at turn-off only its capacitance has to be charged, which the turn-on energy of the earlier lessons already counts. The body diode of a silicon-carbide MOSFET stores little charge but drops much more, so it is used only during the dead time.
+A silicon PiN diode has a low forward drop because of its stored charge, and that same charge is its recovery charge. A Schottky diode of silicon carbide conducts with majority carriers only: it stores no charge, and at turn-off only its capacitance has to be charged, a small charge that adds to the capacitive part of the turn-on energy. The body diode of a silicon-carbide MOSFET stores little charge but drops much more, so it carries the current only during the dead time, until the channel is turned on.
+
+The body diode of a silicon MOSFET stores far more charge, and hard-switched legs avoid it.
 
 ## Worked example
 
-One leg of the inverter of the earlier lessons: 800 V, a load current of 22.7 A, a loop inductance of 20 nH, and the turn-on of the circuit model, at which the current rises at 1.69 kA/μs. The freewheeling diode is a silicon PiN diode with a recovery charge of 1.5 μC. All diode figures are assumed and describe no product.
+One leg of the inverter of the earlier lessons: 800 V, a load current of 22.7 A, and the turn-on of the circuit model, at which the current rises at 1.69 kA/μs. The freewheeling diode is a silicon PiN diode with a recovery charge of 1.5 μC. All diode figures are assumed and describe no product.
 
-1. Peak of the recovery current, with the shape the lab assumes: 58.1 A, reached 34 ns after the diode current crosses zero.
+1. Peak of the recovery current, with a softness of 0.5: 58.1 A, reached 34 ns after the diode current crosses zero.
 2. Peak current of the switch: 22.7 A + 58.1 A = 80.8 A.
 3. Energy of the event: 800 V × (1.5 μC + 22.7 A × 34 ns) = 1.82 mJ. Without recovery the same turn-on costs 0.61 mJ.
-4. Spike when the recovery ends: 68 V on top of the DC link.
-5. Averaged over a period of the phase current, recovery adds 5.6 W to one position, where switching without it costs 2.8 W.
-6. With the body diode of the MOSFET and its 0.15 μC, the event costs 0.32 mJ. With the Schottky diode it costs nothing extra.
+4. Spike when the recovery ends: 68 V across the diode, on top of the DC link.
+5. Averaged over a period of the phase current, recovery adds about 5.6 W to one position, where switching without it costs about 2.8 W.
+6. With the body diode of the MOSFET the event costs 0.32 mJ. With the Schottky diode there is no recovery; charging its capacitance costs 0.06 mJ.
 
 A model with straight edges and assumed charges, not a measurement. In a real diode the recovery charge itself grows with the rate of rise, the current and the temperature.
 

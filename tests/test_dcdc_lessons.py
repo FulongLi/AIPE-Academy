@@ -170,7 +170,7 @@ class Registration(unittest.TestCase):
             self.assertEqual(lessons[slug + "-zh"]["translation_status"], "machine-translation")
             self.assertEqual(lessons[slug]["sources_verification"], "not-verified-online")
         self.assertIn(EQ, lessons["switching-cells-and-steady-state-balance"]["next"])
-        self.assertIn(CAP, lessons["conduction-and-switching-behaviour"]["next"])
+        self.assertIn(CAP, lessons["safe-operating-area"]["next"])   # the last lesson on devices leads to the capacitors
         self.assertIn(BOOST, lessons["buck-converter-fundamentals"]["next"])
 
     def test_every_lesson_says_what_kind_of_result_it_gives(self):

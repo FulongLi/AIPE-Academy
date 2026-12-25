@@ -26,8 +26,10 @@ Assumptions
     phase current and a hot junction and is taken in proportion to the current. The recovery current is a triangle:
     it falls through zero at the rate di/dt to its peak during t_a, and returns to zero during t_b = softness x t_a.
     During t_a the diode still conducts, so the switch holds the whole DC-link voltage; during t_b the voltage moves
-    from the switch to the diode in a straight line. The capacitive charge of a diode is not stored charge: it is
-    returned, and the circuit model of the device lessons already counts it.
+    from the switch to the diode in a straight line. The Schottky diode has no stored charge, but it
+    lies in parallel with the upper MOSFET and adds its capacitive charge to the one the circuit model of the device
+    lessons already counts: the DC link supplies V_dc Q_c more at every turn-on, taken here as lost in the switch.
+    The energy stored in the loop inductance at the recovery peak, a few per cent of the event, is left out.
 
 Outputs (JSON)
     diodes          for each kind: forward drop at the load current, recovery times, peak recovery current, peak
@@ -108,13 +110,16 @@ def describe(key: str, di_dt: float, softness: float, current: float) -> dict:
     d = DIODES[key]
     share = current / dev.I_LOAD
     r = recovery(d["q_rr"] * share, di_dt, softness, current, dev.V_DC, dev.L_LOOP)
+    capacitive = dev.V_DC * d["q_c"]            # a diode added in parallel with the upper MOSFET: its charge crosses the DC link
     return {
         "name": d["name"], "forward_drop": q(d["v0"] + d["r"] * current, "V"), "recovery_charge": q(d["q_rr"] * share, "C"),
         "capacitive_charge": q(d["q_c"], "C"), "t_a": q(r["t_a"], "s"), "t_b": q(r["t_b"], "s"), "recovery_time": q(r["t_a"] + r["t_b"], "s"),
         "peak_recovery_current": q(r["i_rm"], "A"), "peak_switch_current": q(current + r["i_rm"], "A"),
-        "extra_energy_in_the_switch": q(r["e_switch"], "J"), "energy_in_the_diode": q(r["e_diode"], "J"), "energy_of_the_event": q(r["e_total"], "J"),
+        "extra_energy_in_the_switch": q(r["e_switch"] + capacitive, "J"), "energy_in_the_diode": q(r["e_diode"], "J"),
+        "energy_of_the_event": q(r["e_total"] + capacitive, "J"), "capacitive_energy": q(capacitive, "J"),
         "overvoltage_at_snap_off": q(r["overshoot"], "V"),
-        "average_loss_per_position": q(average_loss(d["q_rr"], di_dt, softness, dev.I_LOAD, dev.V_DC, dev.F_SW), "W"),
+        # Over a period of the rated phase current, whatever --current says; the capacitive charge does not depend on the current.
+        "average_loss_per_position": q(average_loss(d["q_rr"], di_dt, softness, dev.I_LOAD, dev.V_DC, dev.F_SW) + dev.F_SW * capacitive / 2.0, "W"),
     }
 
 

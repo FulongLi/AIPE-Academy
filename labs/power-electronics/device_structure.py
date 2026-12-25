@@ -99,11 +99,13 @@ def analyse(blocking_voltage: float = 1200.0, resistance: float = dev.MOSFET.r_o
             raise ValueError("internal check failed: the specific resistance differs from its closed form")
     sic = rows["silicon_carbide"]
     # Depletion layer of the silicon-carbide drift region against voltage: W(v) = W sqrt(v / V_B), C/A = eps / W(v).
-    shares = [k / 40.0 for k in range(1, 41)]
+    shares = [(k / 80.0) ** 2 for k in range(1, 81)]     # closer together at low voltage, where the curves bend
     capacitance = [{"voltage": q(s * blocking_voltage, "V"), "depletion_width": q(sic["thickness"] * math.sqrt(s), "m"),
                     "capacitance_per_area": q(sic["permittivity"] / (sic["thickness"] * math.sqrt(s)), "F/m^2")} for s in shares]
     # The capacitance law of the representative MOSFET, C0 / sqrt(1 + v / V0): between 400 V and 800 V both fall by the root of two.
     law = dev.MOSFET.c_ds(400.0) / dev.MOSFET.c_ds(800.0)
+    if abs(law / math.sqrt(2.0) - 1.0) > 0.02:
+        raise ValueError("internal check failed: the capacitance law of the representative MOSFET does not fall with the root of the voltage")
     # IGBT: the tail.
     current, v_dc = dev.I_LOAD, dev.V_DC
     tail_charge = tail_share * current * tail_time

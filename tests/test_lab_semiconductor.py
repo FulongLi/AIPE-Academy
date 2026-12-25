@@ -113,6 +113,7 @@ class SafeOperatingArea(unittest.TestCase):
         self.assertAlmostEqual(v(d["lines"][0]["allowed_power"]), (175.0 - 25.0) / 0.5)
         z = sum(r * (1.0 - math.exp(-1e-3 / tau)) for r, tau in soa_lab.STAGES)
         self.assertAlmostEqual(v(d["lines"][2]["thermal_impedance"]), z, places=15)
+        self.assertEqual([line["pulse"] for line in d["lines"]], ["continuous", "10 ms", "1 ms"])   # nothing shorter than the network can describe
         self.assertAlmostEqual(v(d["pulse"]["junction_at_the_end"]), 25.0 + 2000.0 * z, places=9)
         self.assertTrue(no_nan(d))
 
@@ -126,6 +127,12 @@ class SafeOperatingArea(unittest.TestCase):
                 on_a_limit = (abs(u * i - power) < 1e-6 * power or abs(i - 100.0) < 1e-9 or abs(u - 1200.0) < 1e-9 or abs(i - u / r_on) < 1e-9)
                 self.assertTrue(on_a_limit, (line["pulse"], u, i))
                 self.assertLessEqual(u * i, power * (1.0 + 1e-9))
+
+    def test_the_outline_never_turns_back_upwards(self):
+        for case in (25.0, 125.0, 150.0):
+            for line in soa_lab.analyse(case_temperature=case)["lines"]:
+                last, before = line["boundary"][-1], line["boundary"][-2]
+                self.assertLessEqual(v(last["current"]), v(before["current"]) + 1e-12, (case, line["pulse"]))
 
     def test_heating_curve(self):
         d = soa_lab.analyse()
