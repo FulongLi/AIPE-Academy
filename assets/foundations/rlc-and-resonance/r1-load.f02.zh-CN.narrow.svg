@@ -6,7 +6,7 @@
 <text x="6" y="49.84" class="s secf">12 V 阶跃之后的电容电压（伏），对应一个负载电阻</text>
 <g transform="translate(0 64.86)">
 <text x="6" y="16.69" class="s" text-anchor="start">负载 0.61 Ω：品质因数 0.50</text>
-<text x="6" y="40.89" class="s" text-anchor="start">超调 0 %，不振荡</text>
+<text x="6" y="40.89" class="s" text-anchor="start">超调量 0 %，不振荡</text>
 <line x1="58" y1="171.45" x2="420" y2="171.45" class="grid thin"/>
 <text x="48.9" y="177.29" class="s secf num" text-anchor="end">6</text>
 <line x1="58" y1="136.84" x2="420" y2="136.84" class="grid thin"/>
@@ -28,6 +28,6 @@
 <line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
 <text x="48.48" y="35.88" class="s">电容电压</text>
 <line x1="129.24" y1="30.54" x2="162.62" y2="30.54" class="sec dash thick"/>
-<text x="171.72" y="35.88" class="s">终值，以及经过各峰值的包络线</text>
+<text x="171.72" y="35.88" class="s">终值</text>
 </g>
 </svg>

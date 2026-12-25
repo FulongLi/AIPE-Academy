@@ -146,14 +146,14 @@ def fig_circuit() -> Figure:
         T(f"The output filter of the small converter: the source steps from 0 to {volts:.0f} V",
           f"小型变换器的输出滤波器：电源从 0 跳到 {volts:.0f} V"),
         T(f"A voltage source that steps from zero to {volts:.0f} V feeds an inductor of {l:.0f} microhenries in series. Behind the "
-          f"inductor a capacitor of {c:.0f} microfarads and a load resistor of {load:.1f} ohms stand side by side between the output "
+          f"inductor a capacitor of {c:.0f} microfarads and, across it, a load resistor of {load:.1f} ohms stand between the output "
           f"node and the return wire. The inductor current and the capacitor voltage are marked.",
           f"一个从零跳到 {volts:.0f} V 的电压源，串联一只 {l:.0f} 微亨的电感。电感之后，{c:.0f} 微法的电容和 {load:.1f} 欧的负载电阻"
           f"并排接在输出节点和回线之间。图中标出电感电流和电容电压。"),
         [T(f"source: step from 0 to {volts:.0f} V", f"电源：从 0 跳到 {volts:.0f} V"),
          T(f"inductor in series: {l:.0f} {MU}H", f"串联电感：{l:.0f} {MU}H"),
          T(f"capacitor at the output: {c:.0f} {MU}F", f"输出端电容：{c:.0f} {MU}F"),
-         T(f"load beside the capacitor: {load:.1f} {OMEGA}", f"与电容并联的负载：{load:.1f} {OMEGA}")],
+         T(f"load across the capacitor: {load:.1f} {OMEGA}", f"并联在电容两端的负载：{load:.1f} {OMEGA}")],
         height=46.0 + size("text") * 7.9)
 
 
@@ -218,8 +218,8 @@ def fig_load(resistance: float = DEFAULT_LOAD) -> Figure:
                  fixed=True)
     fig.text(6.0, s * 1.0, T(f"load {load_text(resistance)} {OMEGA}: quality factor {quality}",
                              f"负载 {load_text(resistance)} {OMEGA}：品质因数 {quality}"), "s")
-    fig.text(6.0, s * 2.45, T(f"overshoot {overshoot}, ringing at {ringing}", f"超调 {overshoot}，振荡频率 {ringing}") if row["rings"] else
-             T(f"overshoot {overshoot}, no ringing", f"超调 {overshoot}，不振荡"), "s")
+    fig.text(6.0, s * 2.45, T(f"overshoot {overshoot}, ringing at {ringing}", f"超调量 {overshoot}，振荡频率 {ringing}") if row["rings"] else
+             T(f"overshoot {overshoot}, no ringing", f"超调量 {overshoot}，不振荡"), "s")
     until = ms(row["curve"][-1]["time"])
     plot = Plot(fig, 40, top, 380, 150, (0.0, until), (0.0, 26.0))
     plot.grid([6.0, 12.0, 18.0, 24.0], ["6", "12", "18", unit("24", "V")])
@@ -230,11 +230,13 @@ def fig_load(resistance: float = DEFAULT_LOAD) -> Figure:
     plot.curve([(ms(r["time"]), v(r["voltage"])) for r in row["curve"]], "s1 thick")
     if row["rings"]:
         plot.marker(ms(row["time_of_the_peak"]), v(row["peak_voltage"]))
+        at = row["curve"][lab_module.SAMPLES // 4]
+        plot.label(ms(at["time"]), v(at["envelope_upper"]), T("envelope through the peaks", "经过各峰值的包络线"), "start", dy=-units(7), cls="s secf")
     plot.xaxis()
     plot.xticks([0, 2, 4, 6], ["0", "2", "4", "6 ms"])
     fig.cursor = s * 0.6
     fig.legend([("line", "s1", T("capacitor voltage", "电容电压")),
-                ("dash", "sec", T("end value, and the envelope through the peaks", "终值，以及经过各峰值的包络线"))])
+                ("dash", "sec", T("end value", "终值"))])
     return fig
 
 
@@ -246,13 +248,13 @@ def load_step(resistance: float) -> dict:
     def alt() -> str:
         quality, overshoot, ringing = load_readouts(resistance)
         if row["rings"]:
-            return T(f"Load {name} ohms, quality factor {quality}: the voltage overshoots {volts:.0f} V by {overshoot}, to "
+            return T(f"Load {name} {OMEGA}, quality factor {quality}: the voltage overshoots {volts:.0f} V by {overshoot}, to "
                      f"{v(row['peak_voltage']):.1f} V, and rings at {ringing} inside an envelope that closes in on {volts:.0f} V.",
-                     f"负载 {name} 欧，品质因数 {quality}：电压超过 {volts:.0f} V 达 {overshoot}，最高 {v(row['peak_voltage']):.1f} V，"
+                     f"负载 {name} {OMEGA}，品质因数 {quality}：电压超过 {volts:.0f} V 达 {overshoot}，最高 {v(row['peak_voltage']):.1f} V，"
                      f"并以 {ringing} 的频率在向 {volts:.0f} V 收拢的包络线内振荡。")
-        return T(f"Load {name} ohms, quality factor {quality}, {row['case']}: the voltage rises to {volts:.0f} V without crossing it "
+        return T(f"Load {name} {OMEGA}, quality factor {quality}, {row['case']}: the voltage rises to {volts:.0f} V without crossing it "
                  f"and without ringing.",
-                 f"负载 {name} 欧，品质因数 {quality}，{'临界阻尼' if row['case'] == 'critically damped' else '过阻尼'}："
+                 f"负载 {name} {OMEGA}，品质因数 {quality}，{'临界阻尼' if row['case'] == 'critically damped' else '过阻尼'}："
                  f"电压上升到 {volts:.0f} V，不越过它，也不振荡。")
 
     return {
@@ -261,7 +263,7 @@ def load_step(resistance: float) -> dict:
         "alt": kit.both(alt),
         "readouts": [
             {"label": kit.both(lambda: T("Quality factor", "品质因数")), "value": kit.both(lambda: load_readouts(resistance)[0])},
-            {"label": kit.both(lambda: T("Overshoot", "超调")), "value": kit.both(lambda: load_readouts(resistance)[1])},
+            {"label": kit.both(lambda: T("Overshoot", "超调量")), "value": kit.both(lambda: load_readouts(resistance)[1])},
             {"label": kit.both(lambda: T("Ringing frequency", "振荡频率")), "value": kit.both(lambda: load_readouts(resistance)[2])},
         ],
     }
@@ -275,8 +277,8 @@ def fig_build_up() -> Figure:
     until = ms(rows[-1]["time"])
     fig = Figure(240, T(f"Driven at its own frequency, the swing grows until it is {steady:.2f} times the drive",
                         f"按自身的频率驱动，摆动不断增大，直到达到驱动幅值的 {steady:.2f} 倍"),
-                 T(f"Source voltage and capacitor voltage in volts: a sine of {drive:.0f} V at {frequency:.0f} Hz switched on at rest, load {load} {OMEGA}",
-                   f"电源电压和电容电压（伏）：电路静止时接通 {drive:.0f} V、{frequency:.0f} Hz 的正弦电压，负载 {load} {OMEGA}"),
+                 T(f"Source voltage and capacitor voltage in volts: a sine of {drive:.0f} V peak at {frequency:.0f} Hz switched on at rest, load {load} {OMEGA}",
+                   f"电源电压和电容电压（伏）：电路静止时接通峰值 {drive:.0f} V、{frequency:.0f} Hz 的正弦电压，负载 {load} {OMEGA}"),
                  T(f"Two curves over eight periods. A small sine of {drive:.0f} V amplitude is the source. The capacitor voltage starts "
                    f"at zero, swings a little further in every period and levels off at an amplitude of {steady:.2f} V, marked by two "
                    f"dashed lines. Its peaks come a quarter of a period after those of the source.",

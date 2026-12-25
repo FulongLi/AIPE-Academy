@@ -219,17 +219,22 @@ class InteractiveFigure(unittest.TestCase):
         # The steps hold the load of the lesson and the critically damped load, from heavily to lightly damped.
         self.assertEqual([row["case"] for row in self.rows], ["overdamped", "critically damped"] + ["underdamped"] * (len(self.rows) - 2))
         self.assertAlmostEqual(v(self.rows[1]["resistance"]), v(lab.analyse()["damping"]["critical_resistance"]))
+        # The first step is the overdamped load of Figure 5.
+        self.assertEqual(v(self.rows[0]["resistance"]), v(lab.analyse()["step_response"]["cases"][2]["resistance"]))
         for step, row in zip(data["steps"], self.rows):
             quality, overshoot = f(v(row["quality_factor"]), 2), f(100 * v(row["overshoot"]), 0, "%")
             ringing = f(v(row["ringing_frequency"]), 0, "Hz") if row["rings"] else None
             self.assertEqual([r["value"]["en"] for r in step["readouts"]], [quality, overshoot, ringing or "none"])
             self.assertEqual([r["value"]["zh-CN"] for r in step["readouts"]], [quality, overshoot, ringing or "无"])
             self.assertEqual([r["label"]["en"] for r in step["readouts"]], ["Quality factor", "Overshoot", "Ringing frequency"])
+            self.assertEqual([r["label"]["zh-CN"] for r in step["readouts"]], ["品质因数", "超调量", "振荡频率"])
+            self.assertNotRegex(step["alt"]["zh-CN"] + step["alt"]["en"], "欧|ohms")
             self.assertIn(quality, step["alt"]["en"])
             self.assertIn(quality, step["alt"]["zh-CN"])
             for name, file in interactive.variants(self.folder, step["frame"], data["languages"]).items():
                 content = re.sub(r"<[^>]+>", "", file.read_text(encoding="utf-8"))
                 shown = [f"{load_text(v(row['resistance']))} Ω", quality, overshoot] + ([ringing] if ringing else [])
+                self.assertEqual("envelope through the peaks" in content or "经过各峰值的包络线" in content, row["rings"], file.name)
                 for number in shown:
                     self.assertIn(number, content, f"{file.name} does not show {number}")
                 if not ringing:
@@ -272,9 +277,9 @@ class Registration(unittest.TestCase):
         self.assertIn("not a measurement", text())
         self.assertIn("不是测量值", text(SLUG, "zh-CN"))
 
-    def test_lessons_that_are_not_written_are_named_without_a_link(self):
+    def test_the_bode_lesson_is_linked_and_the_planned_lesson_is_not(self):
         for language, names in (("en", ("transfer functions and Bode plots", "planned lesson on soft switching")),
-                                ("zh-CN", ("传递函数和伯德图", "计划中关于软开关"))):
+                                ("zh-CN", ("传递函数与 Bode 图", "计划中关于软开关"))):
             body = text(SLUG, language)
             for name in names:
                 self.assertIn(name, body)

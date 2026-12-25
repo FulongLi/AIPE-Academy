@@ -17,14 +17,14 @@
   "steps": [
     {
       "frame": "r1-load.f01",
-      "number": 0.3,
+      "number": 0.30618621784789724,
       "value": {
-        "en": "0.3 Ω",
-        "zh-CN": "0.3 Ω"
+        "en": "0.31 Ω",
+        "zh-CN": "0.31 Ω"
       },
       "alt": {
-        "en": "Load 0.3 ohms, quality factor 0.24, overdamped: the voltage rises to 12 V without crossing it and without ringing.",
-        "zh-CN": "负载 0.3 欧，品质因数 0.24，过阻尼：电压上升到 12 V，不越过它，也不振荡。"
+        "en": "Load 0.31 Ω, quality factor 0.25, overdamped: the voltage rises to 12 V without crossing it and without ringing.",
+        "zh-CN": "负载 0.31 Ω，品质因数 0.25，过阻尼：电压上升到 12 V，不越过它，也不振荡。"
       },
       "readouts": [
         {
@@ -33,14 +33,14 @@
             "zh-CN": "品质因数"
           },
           "value": {
-            "en": "0.24",
-            "zh-CN": "0.24"
+            "en": "0.25",
+            "zh-CN": "0.25"
           }
         },
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "0 %",
@@ -67,8 +67,8 @@
         "zh-CN": "0.61 Ω"
       },
       "alt": {
-        "en": "Load 0.61 ohms, quality factor 0.50, critically damped: the voltage rises to 12 V without crossing it and without ringing.",
-        "zh-CN": "负载 0.61 欧，品质因数 0.50，临界阻尼：电压上升到 12 V，不越过它，也不振荡。"
+        "en": "Load 0.61 Ω, quality factor 0.50, critically damped: the voltage rises to 12 V without crossing it and without ringing.",
+        "zh-CN": "负载 0.61 Ω，品质因数 0.50，临界阻尼：电压上升到 12 V，不越过它，也不振荡。"
       },
       "readouts": [
         {
@@ -84,7 +84,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "0 %",
@@ -111,8 +111,8 @@
         "zh-CN": "1.2 Ω"
       },
       "alt": {
-        "en": "Load 1.2 ohms, quality factor 0.98: the voltage overshoots 12 V by 16 %, to 13.9 V, and rings at 1118 Hz inside an envelope that closes in on 12 V.",
-        "zh-CN": "负载 1.2 欧，品质因数 0.98：电压超过 12 V 达 16 %，最高 13.9 V，并以 1118 Hz 的频率在向 12 V 收拢的包络线内振荡。"
+        "en": "Load 1.2 Ω, quality factor 0.98: the voltage overshoots 12 V by 16 %, to 13.9 V, and rings at 1118 Hz inside an envelope that closes in on 12 V.",
+        "zh-CN": "负载 1.2 Ω，品质因数 0.98：电压超过 12 V 达 16 %，最高 13.9 V，并以 1118 Hz 的频率在向 12 V 收拢的包络线内振荡。"
       },
       "readouts": [
         {
@@ -128,7 +128,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "16 %",
@@ -155,8 +155,8 @@
         "zh-CN": "2.4 Ω"
       },
       "alt": {
-        "en": "Load 2.4 ohms, quality factor 1.96: the voltage overshoots 12 V by 44 %, to 17.2 V, and rings at 1256 Hz inside an envelope that closes in on 12 V.",
-        "zh-CN": "负载 2.4 欧，品质因数 1.96：电压超过 12 V 达 44 %，最高 17.2 V，并以 1256 Hz 的频率在向 12 V 收拢的包络线内振荡。"
+        "en": "Load 2.4 Ω, quality factor 1.96: the voltage overshoots 12 V by 44 %, to 17.2 V, and rings at 1256 Hz inside an envelope that closes in on 12 V.",
+        "zh-CN": "负载 2.4 Ω，品质因数 1.96：电压超过 12 V 达 44 %，最高 17.2 V，并以 1256 Hz 的频率在向 12 V 收拢的包络线内振荡。"
       },
       "readouts": [
         {
@@ -172,7 +172,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "44 %",
@@ -199,8 +199,8 @@
         "zh-CN": "4.8 Ω"
       },
       "alt": {
-        "en": "Load 4.8 ohms, quality factor 3.92: the voltage overshoots 12 V by 67 %, to 20.0 V, and rings at 1289 Hz inside an envelope that closes in on 12 V.",
-        "zh-CN": "负载 4.8 欧，品质因数 3.92：电压超过 12 V 达 67 %，最高 20.0 V，并以 1289 Hz 的频率在向 12 V 收拢的包络线内振荡。"
+        "en": "Load 4.8 Ω, quality factor 3.92: the voltage overshoots 12 V by 67 %, to 20.0 V, and rings at 1289 Hz inside an envelope that closes in on 12 V.",
+        "zh-CN": "负载 4.8 Ω，品质因数 3.92：电压超过 12 V 达 67 %，最高 20.0 V，并以 1289 Hz 的频率在向 12 V 收拢的包络线内振荡。"
       },
       "readouts": [
         {
@@ -216,7 +216,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "67 %",
@@ -243,8 +243,8 @@
         "zh-CN": "9.6 Ω"
       },
       "alt": {
-        "en": "Load 9.6 ohms, quality factor 7.84: the voltage overshoots 12 V by 82 %, to 21.8 V, and rings at 1297 Hz inside an envelope that closes in on 12 V.",
-        "zh-CN": "负载 9.6 欧，品质因数 7.84：电压超过 12 V 达 82 %，最高 21.8 V，并以 1297 Hz 的频率在向 12 V 收拢的包络线内振荡。"
+        "en": "Load 9.6 Ω, quality factor 7.84: the voltage overshoots 12 V by 82 %, to 21.8 V, and rings at 1297 Hz inside an envelope that closes in on 12 V.",
+        "zh-CN": "负载 9.6 Ω，品质因数 7.84：电压超过 12 V 达 82 %，最高 21.8 V，并以 1297 Hz 的频率在向 12 V 收拢的包络线内振荡。"
       },
       "readouts": [
         {
@@ -260,7 +260,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "82 %",
@@ -287,8 +287,8 @@
         "zh-CN": "19.2 Ω"
       },
       "alt": {
-        "en": "Load 19.2 ohms, quality factor 15.68: the voltage overshoots 12 V by 90 %, to 22.9 V, and rings at 1299 Hz inside an envelope that closes in on 12 V.",
-        "zh-CN": "负载 19.2 欧，品质因数 15.68：电压超过 12 V 达 90 %，最高 22.9 V，并以 1299 Hz 的频率在向 12 V 收拢的包络线内振荡。"
+        "en": "Load 19.2 Ω, quality factor 15.68: the voltage overshoots 12 V by 90 %, to 22.9 V, and rings at 1299 Hz inside an envelope that closes in on 12 V.",
+        "zh-CN": "负载 19.2 Ω，品质因数 15.68：电压超过 12 V 达 90 %，最高 22.9 V，并以 1299 Hz 的频率在向 12 V 收拢的包络线内振荡。"
       },
       "readouts": [
         {
@@ -304,7 +304,7 @@
         {
           "label": {
             "en": "Overshoot",
-            "zh-CN": "超调"
+            "zh-CN": "超调量"
           },
           "value": {
             "en": "90 %",
