@@ -65,7 +65,7 @@ class Measurement(LessonChecks, unittest.TestCase):
             count(steps[20.0]), count(steps[10.0]), f(v(steps[1.25]["apparent_frequency"]) / 1e3, 0, "kHz"),
             f(v(s["least_sample_rate_for_the_frequency"]) / 1e3, 0, "kHz"),
             f(1e9 * v(b["edge"]), 0, "ns"), f(v(fast["bandwidth"]) / 1e6, 0, "MHz"), f(v(slow["bandwidth"]) / 1e6, 0, "MHz"),
-            f(v(b["gain_for_a_sine_at_the_bandwidth"]), 3), f(v(b["rise_time_times_bandwidth"]), 2), f(1e9 * v(slow["own_rise_time"]), 1, "ns"),
+            f(v(b["gain_for_a_sine_at_the_bandwidth"]), 3), f(v(b["rise_time_times_bandwidth"]), 2), f(1e9 * v(slow["own_rise_time"]), 2, "ns"), f(1e9 * v(b["ramp_from_zero_to_full"]), 1, "ns"),
             f(1e9 * v(slow["shown_rise_time_by_the_root_sum_of_squares"]), 1, "ns"), f(1e9 * v(fast["shown_rise_time_by_the_root_sum_of_squares"]), 1, "ns"),
             f(1e9 * v(slow["shown_rise_time_of_the_straight_ramp"]), 1, "ns"), f(1e9 * v(fast["shown_rise_time_of_the_straight_ramp"]), 1, "ns"),
             f(v(i["duty"]), 1),
@@ -110,6 +110,10 @@ class Measurement(LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(slow["bandwidth"]) * 2 * math.pi * v(slow["time_constant"]), 1.0)
         self.assertAlmostEqual(v(slow["own_rise_time"]), v(slow["time_constant"]) * math.log(9.0))
         self.assertGreater(v(slow["own_rise_time"]), v(d["bandwidth"]["edge"]))
+        # The printed own rise time and the printed edge give the printed result of the rule.
+        self.assertEqual(f(math.hypot(float(f(1e9 * v(slow["own_rise_time"]), 2)), 1e9 * v(d["bandwidth"]["edge"])), 1),
+                         f(1e9 * v(slow["shown_rise_time_by_the_root_sum_of_squares"]), 1))
+        self.assertAlmostEqual(v(d["bandwidth"]["ramp_from_zero_to_full"]), v(d["bandwidth"]["edge"]) / 0.8)
         self.assertLess(v(fast["own_rise_time"]), 0.2 * v(d["bandwidth"]["edge"]))
         for instrument in (slow, fast):
             self.assertAlmostEqual(v(instrument["rule_over_ramp"]), 1.0, delta=0.03)
@@ -211,6 +215,13 @@ class Measurement(LessonChecks, unittest.TestCase):
                 self.assertIn(f"{f(v(row['apparent_frequency']) / 1e3, 0, 'kHz')}{'：' if '.zh-CN' in file else ': '}{word}", content, file)
             for language in ("en", "zh-CN"):
                 self.assertIn(f(v(row["apparent_frequency"]) / 1e3, 0, "kHz"), step["alt"][language])
+            # Where the samples do not fall on the same places of every period, the line does not repeat with the
+            # signal, and the step says so: uneven peaks.
+            whole = v(row["samples_per_period"]) == int(v(row["samples_per_period"]))
+            if right:
+                self.assertEqual("uneven" in step["alt"]["en"], not whole, step["value"]["en"])
+                self.assertEqual("repeats at" in step["alt"]["en"], whole, step["value"]["en"])
+                self.assertEqual("高低不一" in step["alt"]["zh-CN"], not whole)
             for text in [step["alt"]["zh-CN"], step["value"]["zh-CN"], *[r["label"]["zh-CN"] for r in step["readouts"]]]:
                 self.assertEqual([w for w in re.findall(r"[A-Za-z]{3,}", text) if w not in ("kHz", "MHz")], [], text)
             # The frame holds one dot for each sample of the lab, and the line through them has as many points.
@@ -225,7 +236,9 @@ class Measurement(LessonChecks, unittest.TestCase):
             row = lessons[SLUG + suffix]
             self.assertEqual((row["level"], row["track"], row["estimated_time"]), ("beginner", "electronics", 50))
             self.assertEqual(row["labs"], ["labs/foundations/measurement_basics.py"])
-            self.assertEqual(row["prerequisites"], ["periodic-waveforms-average-rms-and-harmonics" + suffix, "capacitors-inductors-and-rc-rl-transients" + suffix])
+            self.assertEqual(row["prerequisites"], ["periodic-waveforms-average-rms-and-harmonics" + suffix, "capacitors-inductors-and-rc-rl-transients" + suffix,
+                                                    "diodes-and-transistors-as-switches" + suffix])
+            self.assertEqual(row["next"], ["magnetic-circuits-and-inductance" + suffix])
             self.assertEqual(row["academic_references"], ["mit-6-002-2007"])
 
     def test_links_and_what_the_lesson_says_of_other_lessons(self):
@@ -247,9 +260,12 @@ class Measurement(LessonChecks, unittest.TestCase):
             for linked in ("../circuits/periodic-waveforms-average-rms-and-harmonics", "../circuits/capacitors-inductors-and-rc-rl-transients",
                            "../signals/transfer-functions-and-bode-plots", "devices-and-components/conduction-and-switching-behaviour"):
                 self.assertIn(linked + tail, body)
-            # A planned lesson is named, never linked; the lesson written in parallel is not named at all.
+            # A planned lesson is named, never linked.
             self.assertNotIn("probing-switching-waveforms", body)
-            self.assertNotIn("diodes-and-transistors-as-switches", body)
+            # The footer follows the map: the lesson on switches before, the magnetic circuit after.
+            footer = body.splitlines()[-1]
+            self.assertIn("(diodes-and-transistors-as-switches" + tail + ")", footer)
+            self.assertIn("(../electromagnetism/magnetic-circuits-and-inductance" + tail + ")", footer)
 
 
 if __name__ == "__main__":

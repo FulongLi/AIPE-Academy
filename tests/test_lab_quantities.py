@@ -86,7 +86,7 @@ class DefaultValues(unittest.TestCase):
         self.assertAlmostEqual(v(lr["lowest"]), 150e-6 * 0.8 / (4.8 * 1.1))
         self.assertAlmostEqual(v(lr["highest"]), 150e-6 * 1.2 / (4.8 * 0.9))
         self.assertAlmostEqual(v(energy["lowest_relative"]), 0.8)
-        self.assertEqual({row["figures_that_mean_something"] for row in self.d["tolerance"]}, {2})
+        self.assertEqual({row["digits_at_most"] for row in self.d["tolerance"]}, {2})
 
     def test_power_budgets(self):
         c, i = self.d["converter"], self.d["inverter"]
@@ -101,7 +101,7 @@ class DefaultValues(unittest.TestCase):
 
     def test_rounding_too_early(self):
         r = self.d["rounding"]
-        self.assertAlmostEqual(v(r["input_power_rounded_to_two_figures"]), 32.0)
+        self.assertAlmostEqual(v(r["input_power_rounded_to_two_digits"]), 32.0)
         self.assertAlmostEqual(v(r["loss_from_the_rounded_input_power"]), 2.0)
         self.assertAlmostEqual(v(r["error_of_that_loss"]), 2.0 / (30.0 / 0.95 - 30.0) - 1.0)
 
@@ -125,12 +125,12 @@ class DefaultValues(unittest.TestCase):
 
 
 class TrendsAndLimits(unittest.TestCase):
-    def test_rounding_to_figures_rounds_a_five_up(self):
-        self.assertEqual(lab.round_figures(2.5, 1), 3.0)
-        self.assertEqual(lab.round_figures(150e-6, 1), 200e-6)
-        self.assertEqual(lab.round_figures(31.5789, 2), 32.0)
-        self.assertEqual(lab.round_figures(0.0449, 1), 0.04)
-        self.assertEqual(lab.round_figures(12.0, 1), 10.0)
+    def test_rounding_to_digits_rounds_a_five_up(self):
+        self.assertEqual(lab.round_digits(2.5, 1), 3.0)
+        self.assertEqual(lab.round_digits(150e-6, 1), 200e-6)
+        self.assertEqual(lab.round_digits(31.5789, 2), 32.0)
+        self.assertEqual(lab.round_digits(0.0449, 1), 0.04)
+        self.assertEqual(lab.round_digits(12.0, 1), 10.0)
 
     def test_the_loss_falls_as_the_efficiency_rises(self):
         rows = lab.analyse()["against_efficiency"]

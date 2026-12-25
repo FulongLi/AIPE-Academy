@@ -51,7 +51,7 @@ def fig_readings() -> Figure:
     average, rms = v(r["dc_voltmeter"]), v(r["true_rms_meter_with_the_dc_part"])
     fig = Figure(214, T("One waveform, three instruments, three different numbers", "同一个波形，三种仪器，三个不同的读数"),
                  T(f"A rectangular voltage in volts against time, {high:.0f} V for {on:.0f} {MU}s of every {period:.0f} {MU}s, and the readings of two meters",
-                   f"矩形电压（伏）随时间的变化：每 {period:.0f} {MU}s 中有 {on:.0f} {MU}s 为 {high:.0f} V；以及两种电表对它的读数"),
+                   f"矩形电压（伏）随时间的变化：每 {period:.0f} {MU}s 中有 {on:.0f} {MU}s 为 {high:.0f} V；以及两种仪表对它的读数"),
                  T(f"A rectangular waveform over two periods of {period:.0f} microseconds: {high:.0f} V for the first half of each "
                    f"period and zero for the second. This is what an oscilloscope shows. A dashed line at {average:.0f} V is the "
                    f"reading of a DC voltmeter, the average. A second dashed line at {rms:.2f} V is the reading of a true-RMS meter "
@@ -120,16 +120,16 @@ def fig_meters() -> Figure:
     plot_h = 54.0
     block = plot_h + e * 4.6
     fig = Figure((len(waves) * block if stacked else block) + 6.0,
-                 T("A meter that rectifies and averages is right for a sine only", "先整流再取平均的电表，只对正弦波读得准"),
+                 T("A meter that rectifies and averages is right for a sine only", "先整流再取平均的仪表，只对正弦波读得准"),
                  T("One period of three alternating waveforms, the true RMS value of each and what an average-responding meter shows",
-                   "三种交流波形的一个周期，各自的真有效值，以及平均值响应电表显示的数值"),
+                   "三种交流波形的一个周期，各自的真有效值，以及平均值响应表显示的数值"),
                  T(f"Three small waveforms, each with two numbers. A sine of {v(waves[0]['true_rms_of_the_alternating_part']):.0f} V RMS: "
                    f"the meter shows the same. A square wave of {v(waves[1]['true_rms_of_the_alternating_part']):.2f} V RMS: the meter "
                    f"shows {v(waves[1]['shown']):.2f} V, too much. A triangle of "
                    f"{1e3 * v(waves[2]['true_rms_of_the_alternating_part']):.1f} mA RMS: the meter shows {1e3 * v(waves[2]['shown']):.1f} mA, too little.",
-                   f"三个小波形，各带两个数。有效值 {v(waves[0]['true_rms_of_the_alternating_part']):.0f} V 的正弦波：电表显示相同的数值。"
-                   f"有效值 {v(waves[1]['true_rms_of_the_alternating_part']):.2f} V 的方波：电表显示 {v(waves[1]['shown']):.2f} V，偏大。"
-                   f"有效值 {1e3 * v(waves[2]['true_rms_of_the_alternating_part']):.1f} mA 的三角波：电表显示 {1e3 * v(waves[2]['shown']):.1f} mA，偏小。"))
+                   f"三个小波形，各带两个数。有效值 {v(waves[0]['true_rms_of_the_alternating_part']):.0f} V 的正弦波：仪表显示相同的数值。"
+                   f"有效值 {v(waves[1]['true_rms_of_the_alternating_part']):.2f} V 的方波：仪表显示 {v(waves[1]['shown']):.2f} V，偏大。"
+                   f"有效值 {1e3 * v(waves[2]['true_rms_of_the_alternating_part']):.1f} mA 的三角波：仪表显示 {1e3 * v(waves[2]['shown']):.1f} mA，偏小。"))
     for k, (wave, name) in enumerate(zip(waves, names)):
         x0 = 10.0 if stacked else 8.0 + k * 146.0
         y0 = 4.0 + (k * block if stacked else 0.0)
@@ -237,8 +237,8 @@ def fig_sampling(per_period: float = DEFAULT_SAMPLES) -> Figure:
     e = size("small")
     top = 3.0 * e + 6.0
     fig = Figure(top + 130.0 + 2.2 * e,
-                 T("Fewer than two samples per period show a frequency that is not there",
-                   "每个周期不足两个采样点时，画面显示的是一个并不存在的频率"),
+                 T("The samples show the signal only if there are more than 2 in every period",
+                   "每个周期多于 2 个采样点，采样点才能反映信号"),
                  T(f"A sine of {signal}, the samples taken of it at one sample rate, and the line an instrument draws through them",
                    f"{signal} 的正弦信号，仪器以某一采样率取得的采样点，以及仪器用这些点连成的曲线"),
                  T(f"A sine of {signal} over {window:.0f} microseconds, ten periods, drawn thin. Dots mark the samples taken "
@@ -275,13 +275,18 @@ def sampling_step(per_period: float) -> dict:
     def alt() -> str:
         count, apparent = sampling_readouts(per_period)
         if row["frequency_is_shown_right"]:
+            if per_period != int(per_period):  # the samples do not fall on the same places of every period
+                return T(f"Sample rate {khz(row['sample_rate'])}, {count} samples per period: the line through the samples has one "
+                         f"peak in every period of the signal, so {apparent} can be counted, but the peaks are uneven and the shape is angular.",
+                         f"采样率 {khz(row['sample_rate'])}，每个周期 {count} 个采样点：连接采样点的曲线在信号的每个周期内有一个峰，"
+                         f"所以能数出 {apparent}，但各个峰高低不一，形状带有棱角。")
             return T(f"Sample rate {khz(row['sample_rate'])}, {count} samples per period: the line through the samples repeats at "
                      f"{apparent}, the frequency of the signal" + ("." if per_period >= 10 else ", but its shape is angular."),
                      f"采样率 {khz(row['sample_rate'])}，每个周期 {count} 个采样点：连接采样点的曲线以 {apparent} 重复，与信号的频率相同"
                      + ("。" if per_period >= 10 else "，但形状带有棱角。"))
         return T(f"Sample rate {khz(row['sample_rate'])}, {count} samples per period: the line through the samples is a slow wave of "
                  f"{apparent}, a frequency the signal does not have.",
-                 f"采样率 {khz(row['sample_rate'])}，每个周期 {count} 个采样点：连接采样点的曲线是 {apparent} 的慢波，信号并没有这个频率。")
+                 f"采样率 {khz(row['sample_rate'])}，每个周期 {count} 个采样点：连接采样点的曲线是 {apparent} 的慢波，信号里并没有这个频率。")
 
     return {
         "number": v(row["sample_rate"]) / 1e3,
@@ -312,7 +317,7 @@ def fig_bandwidth() -> Figure:
                    f"{window:.0f} 纳秒内从 0 上升到 1 的三条曲线。边沿本身是一条斜线，从 10 % 到 90 % 用时 {edge:.0f} 纳秒。{names[1]} 的仪器紧跟着它，"
                    f"显示 {shown[1]}。{names[0]} 的仪器落在后面，把拐角变圆，显示 {shown[0]}。两条虚线标出 10 % 和 90 %。"))
     plot = Plot(fig, 40, 10, 380, 150, (0.0, window), (0.0, 1.12))
-    plot.grid([0.5, 1.0], ["50 %", "100 %"])
+    plot.grid([0.5, 1.0], ["0.5", "1"])
     for level in (0.1, 0.9):
         fig.line(plot.x, plot.py(level), plot.x + plot.w, plot.py(level), "sec dash")
         dy = -size("small") * 0.45 if level < 0.5 else size("small") * 1.1
@@ -321,7 +326,7 @@ def fig_bandwidth() -> Figure:
     plot.curve([(1e9 * v(p["time"]), v(p["shown"])) for p in fast["curve"]], "s3 thick")
     plot.curve([(1e9 * v(p["time"]), v(p["shown"])) for p in slow["curve"]], "s2 thick")
     plot.xaxis()
-    plot.xticks([0, 10, 20, 30, 40, 50, 60], ["0", "10", "20", "30", "40", "50", "60 ns"])
+    plot.xticks([0, 10, 20, 30, 40, 60], ["0", "10", "20", "30", "40", "60 ns"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T(f"the edge: {edge:.0f} ns", f"边沿本身：{edge:.0f} ns")),
                 ("line", "s3", T(f"shown with {names[1]}: {shown[1]}", f"{names[1]} 显示：{shown[1]}")),

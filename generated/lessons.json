@@ -2248,15 +2248,18 @@
       ],
       "level": "beginner",
       "module": "f.electronics",
-      "next": [],
+      "next": [
+        "magnetic-circuits-and-inductance"
+      ],
       "prerequisites": [
         "periodic-waveforms-average-rms-and-harmonics",
-        "capacitors-inductors-and-rc-rl-transients"
+        "capacitors-inductors-and-rc-rl-transients",
+        "diodes-and-transistors-as-switches"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "96157536ac8a3bc097f3d9c75746a4d486b5eda578d9c760af9a48f66611650c",
+      "sha256": "0bc3e68295a69f22dcc4e5a0d79e4cc5564180eea60ab2954749145d365c74fa",
       "slug": "measuring-voltage-current-and-time",
       "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.md",
       "sources_verification": "not-verified-online",
@@ -2298,15 +2301,18 @@
       ],
       "level": "beginner",
       "module": "f.electronics",
-      "next": [],
+      "next": [
+        "magnetic-circuits-and-inductance-zh"
+      ],
       "prerequisites": [
         "periodic-waveforms-average-rms-and-harmonics-zh",
-        "capacitors-inductors-and-rc-rl-transients-zh"
+        "capacitors-inductors-and-rc-rl-transients-zh",
+        "diodes-and-transistors-as-switches-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "c82e9ad5e181a4dac1c027c35e6c89586da5f31931b4ae441fe2733bc3201a7c",
+      "sha256": "fa0644352a1a57f4799f9abd5dec2b83ead0b2c97b90c33cfbc394f0824876af",
       "slug": "measuring-voltage-current-and-time-zh",
       "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2885,7 +2891,7 @@
       ],
       "prerequisites": [],
       "references": [],
-      "sha256": "24bd47504547b221836a1820a7e5975984f582033c4e5d2147aa5af5fa51f527",
+      "sha256": "a84c93b371ab74e067d2b22fcf2998dd43f3f74ce41b03864537a7ce528d552a",
       "slug": "quantities-units-and-estimation",
       "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.md",
       "sources_verification": "not-verified-online",
@@ -2926,11 +2932,11 @@
       "level": "beginner",
       "module": "f.quantities",
       "next": [
-        "dc-circuit-fundamentals"
+        "dc-circuit-fundamentals-zh"
       ],
       "prerequisites": [],
       "references": [],
-      "sha256": "43667952cebaafeb7b84bb56a3214bc80527b6a7e1d23f9b070cab1063ca5dad",
+      "sha256": "e3c66303f67d34acd548f165a0b0b3fbc45cc019103e7f479b33539e5d789802",
       "slug": "quantities-units-and-estimation-zh",
       "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.zh-CN.md",
       "sources_verification": "not-verified-online",

@@ -1617,7 +1617,7 @@
     "language": "zh-CN",
     "prerequisites": [],
     "next": [
-      "dc-circuit-fundamentals"
+      "dc-circuit-fundamentals-zh"
     ],
     "learning_objectives": [
       "把 SI 单位和词头一路带进计算，并用单位检验公式",
@@ -1655,9 +1655,12 @@
     "language": "en",
     "prerequisites": [
       "periodic-waveforms-average-rms-and-harmonics",
-      "capacitors-inductors-and-rc-rl-transients"
+      "capacitors-inductors-and-rc-rl-transients",
+      "diodes-and-transistors-as-switches"
     ],
-    "next": [],
+    "next": [
+      "magnetic-circuits-and-inductance"
+    ],
     "learning_objectives": [
       "Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform",
       "Compute how much a voltmeter or a shunt changes the circuit it measures",
@@ -1698,9 +1701,12 @@
     "language": "zh-CN",
     "prerequisites": [
       "periodic-waveforms-average-rms-and-harmonics-zh",
-      "capacitors-inductors-and-rc-rl-transients-zh"
+      "capacitors-inductors-and-rc-rl-transients-zh",
+      "diodes-and-transistors-as-switches-zh"
     ],
-    "next": [],
+    "next": [
+      "magnetic-circuits-and-inductance-zh"
+    ],
     "learning_objectives": [
       "说出直流电压表、真有效值表和平均值响应电表对同一个波形各显示哪个数",
       "计算电压表或分流器对被测电路的影响",

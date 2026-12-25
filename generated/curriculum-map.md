@@ -130,8 +130,8 @@ Requires: `f.dc-circuits`, `f.dynamics`.
 | --- | --- | --- | --- | --- |
 | Diodes and transistors as switches (`/academy/foundations/diodes-and-transistors-as-switches/`, en) | lesson | draft | Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
 | 用作开关的二极管与晶体管 (`/academy/foundations/diodes-and-transistors-as-switches-zh/`, zh-CN) | lesson | draft | 读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替 | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients-zh` |
-| Measuring voltage, current and time (`/academy/foundations/measuring-voltage-current-and-time/`, en) | lesson | draft | Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform | `periodic-waveforms-average-rms-and-harmonics`, `capacitors-inductors-and-rc-rl-transients` |
-| 电压、电流和时间的测量 (`/academy/foundations/measuring-voltage-current-and-time-zh/`, zh-CN) | lesson | draft | 说出直流电压表、真有效值表和平均值响应电表对同一个波形各显示哪个数 | `periodic-waveforms-average-rms-and-harmonics-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Measuring voltage, current and time (`/academy/foundations/measuring-voltage-current-and-time/`, en) | lesson | draft | Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform | `periodic-waveforms-average-rms-and-harmonics`, `capacitors-inductors-and-rc-rl-transients`, `diodes-and-transistors-as-switches` |
+| 电压、电流和时间的测量 (`/academy/foundations/measuring-voltage-current-and-time-zh/`, zh-CN) | lesson | draft | 说出直流电压表、真有效值表和平均值响应电表对同一个波形各显示哪个数 | `periodic-waveforms-average-rms-and-harmonics-zh`, `capacitors-inductors-and-rc-rl-transients-zh`, `diodes-and-transistors-as-switches-zh` |
 
 ### 1.10 Magnetism and measurement (`f.magnetism`)
 
