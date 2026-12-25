@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 498.98" width="290" height="328.87" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Two bridges, a transformer and one inductor between them</title>
+<desc id="figure-desc">A circuit. At the left a DC capacitor feeds a full bridge of four switches. Between the midpoints of its two legs lie an inductor and the primary winding of a transformer, in series. The secondary winding lies between the midpoints of a second full bridge of four switches, which feeds a second DC capacitor at the right.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Two bridges, a transformer and one</text>
+<text x="6" y="51.28" class="t">inductor between them</text>
+<text x="6" y="75.48" class="s secf">800 V at port 1, 400 V at port 2, turns ratio</text>
+<text x="6" y="99.68" class="s secf">2 : 1, 35 μH in series</text>
+<g transform="translate(0 83.77)">
+<polyline points="145,97 145,127" class="ink"/>
+<polyline points="220,97 220,127" class="ink"/>
+<polyline points="70,82 70,37 220,37" class="ink"/>
+<polyline points="70,142 70,187 220,187" class="ink"/>
+<polyline points="145,104.5 265,104.5 265,82 280,82" class="ink"/>
+<polyline points="340,82 366.7,82" class="ink"/>
+<polyline points="220,119.5 250,119.5 250,142 366.7,142" class="ink"/>
+<polyline points="73.3,292 85,292" class="ink"/>
+<polyline points="73.3,352 85,352" class="ink"/>
+<polyline points="235,307 235,337" class="ink"/>
+<polyline points="310,307 310,337" class="ink"/>
+<polyline points="122.5,292 160,292 160,314.5 235,314.5" class="ink"/>
+<polyline points="122.5,352 175,352 175,329.5 310,329.5" class="ink"/>
+<polyline points="235,247 370,247 370,292" class="ink"/>
+<polyline points="235,397 370,397 370,352" class="ink"/>
+<path d="M 70 82 L 70 107.5" class="ink"/>
+<path d="M 70 116.5 L 70 142" class="ink"/>
+<path d="M 55 107.5 L 85 107.5" class="ink"/>
+<path d="M 55 116.5 L 85 116.5" class="ink"/>
+<path d="M 160 59.5 L 167.5 74.5" class="ink"/>
+<path d="M 152.5 74.5 L 160 59.5" class="ink"/>
+<path d="M 167.5 74.5 L 152.5 74.5" class="ink"/>
+<path d="M 152.5 59.5 L 167.5 59.5" class="ink"/>
+<path d="M 145 89.5 L 160 89.5" class="ink"/>
+<path d="M 160 44.5 L 145 44.5" class="ink"/>
+<path d="M 145 37 L 145 56.5" class="ink"/>
+<path d="M 145 97 L 145 67" class="ink"/>
+<path d="M 160 89.5 L 160 44.5" class="ink"/>
+<path d="M 130 74.5 L 130 82" class="ink"/>
+<path d="M 125.5 82 L 125.5 52" class="ink"/>
+<path d="M 107.5 82 L 125.5 82" class="ink"/>
+<path d="M 130 77.5 L 145 77.5" class="ink"/>
+<path d="M 130 56.5 L 145 56.5" class="ink"/>
+<path d="M 134.5 67 L 145 67" class="ink"/>
+<path d="M 134.5 67 L 141.03 69.84 L 141.03 64.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 130 63.25 L 130 70.75" class="ink"/>
+<path d="M 130 52 L 130 59.5" class="ink"/>
+<path d="M 147.28 89.5 C 147.28 90.75 146.26 91.77 145 91.77 C 143.74 91.77 142.72 90.75 142.72 89.5 C 142.72 88.25 143.74 87.23 145 87.23 C 146.26 87.23 147.28 88.25 147.28 89.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 147.28 44.5 C 147.28 45.75 146.26 46.77 145 46.77 C 143.74 46.77 142.72 45.75 142.72 44.5 C 142.72 43.25 143.74 42.23 145 42.23 C 146.26 42.23 147.28 43.25 147.28 44.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 160 149.5 L 167.5 164.5" class="ink"/>
+<path d="M 152.5 164.5 L 160 149.5" class="ink"/>
+<path d="M 167.5 164.5 L 152.5 164.5" class="ink"/>
+<path d="M 152.5 149.5 L 167.5 149.5" class="ink"/>
+<path d="M 145 179.5 L 160 179.5" class="ink"/>
+<path d="M 160 134.5 L 145 134.5" class="ink"/>
+<path d="M 145 127 L 145 146.5" class="ink"/>
+<path d="M 145 187 L 145 157" class="ink"/>
+<path d="M 160 179.5 L 160 134.5" class="ink"/>
+<path d="M 130 164.5 L 130 172" class="ink"/>
+<path d="M 125.5 172 L 125.5 142" class="ink"/>
+<path d="M 107.5 172 L 125.5 172" class="ink"/>
+<path d="M 130 167.5 L 145 167.5" class="ink"/>
+<path d="M 130 146.5 L 145 146.5" class="ink"/>
+<path d="M 134.5 157 L 145 157" class="ink"/>
+<path d="M 134.5 157 L 141.03 159.84 L 141.03 154.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 130 153.25 L 130 160.75" class="ink"/>
+<path d="M 130 142 L 130 149.5" class="ink"/>
+<path d="M 147.28 179.5 C 147.28 180.75 146.26 181.76 145 181.76 C 143.74 181.76 142.72 180.75 142.72 179.5 C 142.72 178.25 143.74 177.24 145 177.24 C 146.26 177.24 147.28 178.25 147.28 179.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 147.28 134.5 C 147.28 135.75 146.26 136.76 145 136.76 C 143.74 136.76 142.72 135.75 142.72 134.5 C 142.72 133.25 143.74 132.24 145 132.24 C 146.26 132.24 147.28 133.25 147.28 134.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 235 59.5 L 242.5 74.5" class="ink"/>
+<path d="M 227.5 74.5 L 235 59.5" class="ink"/>
+<path d="M 242.5 74.5 L 227.5 74.5" class="ink"/>
+<path d="M 227.5 59.5 L 242.5 59.5" class="ink"/>
+<path d="M 220 89.5 L 235 89.5" class="ink"/>
+<path d="M 235 44.5 L 220 44.5" class="ink"/>
+<path d="M 220 37 L 220 56.5" class="ink"/>
+<path d="M 220 97 L 220 67" class="ink"/>
+<path d="M 235 89.5 L 235 44.5" class="ink"/>
+<path d="M 205 74.5 L 205 82" class="ink"/>
+<path d="M 200.5 82 L 200.5 52" class="ink"/>
+<path d="M 182.5 82 L 200.5 82" class="ink"/>
+<path d="M 205 77.5 L 220 77.5" class="ink"/>
+<path d="M 205 56.5 L 220 56.5" class="ink"/>
+<path d="M 209.5 67 L 220 67" class="ink"/>
+<path d="M 209.5 67 L 216.02 69.84 L 216.02 64.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 205 63.25 L 205 70.75" class="ink"/>
+<path d="M 205 52 L 205 59.5" class="ink"/>
+<path d="M 222.28 89.5 C 222.28 90.75 221.26 91.77 220 91.77 C 218.74 91.77 217.72 90.75 217.72 89.5 C 217.72 88.25 218.74 87.23 220 87.23 C 221.26 87.23 222.28 88.25 222.28 89.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 222.28 44.5 C 222.28 45.75 221.26 46.77 220 46.77 C 218.74 46.77 217.72 45.75 217.72 44.5 C 217.72 43.25 218.74 42.23 220 42.23 C 221.26 42.23 222.28 43.25 222.28 44.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 235 149.5 L 242.5 164.5" class="ink"/>
+<path d="M 227.5 164.5 L 235 149.5" class="ink"/>
+<path d="M 242.5 164.5 L 227.5 164.5" class="ink"/>
+<path d="M 227.5 149.5 L 242.5 149.5" class="ink"/>
+<path d="M 220 179.5 L 235 179.5" class="ink"/>
+<path d="M 235 134.5 L 220 134.5" class="ink"/>
+<path d="M 220 127 L 220 146.5" class="ink"/>
+<path d="M 220 187 L 220 157" class="ink"/>
+<path d="M 235 179.5 L 235 134.5" class="ink"/>
+<path d="M 205 164.5 L 205 172" class="ink"/>
+<path d="M 200.5 172 L 200.5 142" class="ink"/>
+<path d="M 182.5 172 L 200.5 172" class="ink"/>
+<path d="M 205 167.5 L 220 167.5" class="ink"/>
+<path d="M 205 146.5 L 220 146.5" class="ink"/>
+<path d="M 209.5 157 L 220 157" class="ink"/>
+<path d="M 209.5 157 L 216.02 159.84 L 216.02 154.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 205 153.25 L 205 160.75" class="ink"/>
+<path d="M 205 142 L 205 149.5" class="ink"/>
+<path d="M 222.28 179.5 C 222.28 180.75 221.26 181.76 220 181.76 C 218.74 181.76 217.72 180.75 217.72 179.5 C 217.72 178.25 218.74 177.24 220 177.24 C 221.26 177.24 222.28 178.25 222.28 179.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 222.28 134.5 C 222.28 135.75 221.26 136.76 220 136.76 C 218.74 136.76 217.72 135.75 217.72 134.5 C 217.72 133.25 218.74 132.24 220 132.24 C 221.26 132.24 222.28 133.25 222.28 134.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 322 82 C 322 80.41 322.63 78.88 323.75 77.75 C 324.88 76.63 326.41 76 328 76 C 329.59 76 331.12 76.63 332.25 77.75 C 333.37 78.88 334 80.41 334 82" class="ink"/>
+<path d="M 310 82 C 310 78.69 312.69 76 316 76 C 319.31 76 322 78.69 322 82" class="ink"/>
+<path d="M 298 82 C 298 78.69 300.69 76 304 76 C 307.31 76 310 78.69 310 82" class="ink"/>
+<path d="M 286 82 C 286 78.69 288.69 76 292 76 C 293.59 76 295.12 76.63 296.25 77.75 C 297.37 78.88 298 80.41 298 82" class="ink"/>
+<path d="M 340 82 L 334 82" class="ink"/>
+<path d="M 280 82 L 286 82" class="ink"/>
+<path d="M 99.98 352 L 99.98 292" class="ink"/>
+<path d="M 107.5 292 L 107.5 352" class="ink"/>
+<path d="M 117.52 296.5 C 117.52 297.88 116.39 299 115 299 C 113.61 299 112.48 297.88 112.48 296.5 C 112.48 295.12 113.61 294 115 294 C 116.39 294 117.52 295.12 117.52 296.5 Z" class="ink inkf"/>
+<path d="M 95.02 296.5 C 95.02 297.88 93.89 299 92.5 299 C 91.11 299 89.98 297.88 89.98 296.5 C 89.98 295.12 91.11 294 92.5 294 C 93.89 294 95.02 295.12 95.02 296.5 Z" class="ink inkf"/>
+<path d="M 85 334 C 86.59 334 88.12 334.63 89.25 335.75 C 90.37 336.88 91 338.41 91 340 C 91 341.59 90.37 343.12 89.25 344.25 C 88.12 345.37 86.59 346 85 346" class="ink"/>
+<path d="M 85 322 C 88.31 322 91 324.69 91 328 C 91 331.31 88.31 334 85 334" class="ink"/>
+<path d="M 85 310 C 88.31 310 91 312.69 91 316 C 91 319.31 88.31 322 85 322" class="ink"/>
+<path d="M 85 298 C 88.31 298 91 300.69 91 304 C 91 305.59 90.37 307.12 89.25 308.25 C 88.12 309.37 86.59 310 85 310" class="ink"/>
+<path d="M 85 352 L 85 346" class="ink"/>
+<path d="M 85 292 L 85 298" class="ink"/>
+<path d="M 122.5 310 C 120.91 310 119.38 309.37 118.25 308.25 C 117.13 307.12 116.5 305.59 116.5 304 C 116.5 302.41 117.13 300.88 118.25 299.75 C 119.38 298.63 120.91 298 122.5 298" class="ink"/>
+<path d="M 122.5 322 C 119.19 322 116.5 319.31 116.5 316 C 116.5 312.69 119.19 310 122.5 310" class="ink"/>
+<path d="M 122.5 334 C 119.19 334 116.5 331.31 116.5 328 C 116.5 324.69 119.19 322 122.5 322" class="ink"/>
+<path d="M 122.5 346 C 119.19 346 116.5 343.31 116.5 340 C 116.5 338.41 117.13 336.88 118.25 335.75 C 119.38 334.63 120.91 334 122.5 334" class="ink"/>
+<path d="M 122.5 292 L 122.5 298" class="ink"/>
+<path d="M 122.5 352 L 122.5 346" class="ink"/>
+<path d="M 250 269.5 L 257.5 284.5" class="ink"/>
+<path d="M 242.5 284.5 L 250 269.5" class="ink"/>
+<path d="M 257.5 284.5 L 242.5 284.5" class="ink"/>
+<path d="M 242.5 269.5 L 257.5 269.5" class="ink"/>
+<path d="M 235 299.5 L 250 299.5" class="ink"/>
+<path d="M 250 254.5 L 235 254.5" class="ink"/>
+<path d="M 235 247 L 235 266.5" class="ink"/>
+<path d="M 235 307 L 235 277" class="ink"/>
+<path d="M 250 299.5 L 250 254.5" class="ink"/>
+<path d="M 220 284.5 L 220 292" class="ink"/>
+<path d="M 215.5 292 L 215.5 262" class="ink"/>
+<path d="M 197.5 292 L 215.5 292" class="ink"/>
+<path d="M 220 287.5 L 235 287.5" class="ink"/>
+<path d="M 220 266.5 L 235 266.5" class="ink"/>
+<path d="M 224.5 277 L 235 277" class="ink"/>
+<path d="M 224.5 277 L 231.02 279.83 L 231.02 274.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 220 273.25 L 220 280.75" class="ink"/>
+<path d="M 220 262 L 220 269.5" class="ink"/>
+<path d="M 237.28 299.5 C 237.28 300.75 236.26 301.76 235 301.76 C 233.74 301.76 232.72 300.75 232.72 299.5 C 232.72 298.25 233.74 297.24 235 297.24 C 236.26 297.24 237.28 298.25 237.28 299.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 237.28 254.5 C 237.28 255.75 236.26 256.76 235 256.76 C 233.74 256.76 232.72 255.75 232.72 254.5 C 232.72 253.25 233.74 252.24 235 252.24 C 236.26 252.24 237.28 253.25 237.28 254.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 250 359.5 L 257.5 374.5" class="ink"/>
+<path d="M 242.5 374.5 L 250 359.5" class="ink"/>
+<path d="M 257.5 374.5 L 242.5 374.5" class="ink"/>
+<path d="M 242.5 359.5 L 257.5 359.5" class="ink"/>
+<path d="M 235 389.5 L 250 389.5" class="ink"/>
+<path d="M 250 344.5 L 235 344.5" class="ink"/>
+<path d="M 235 337 L 235 356.5" class="ink"/>
+<path d="M 235 397 L 235 367" class="ink"/>
+<path d="M 250 389.5 L 250 344.5" class="ink"/>
+<path d="M 220 374.5 L 220 382" class="ink"/>
+<path d="M 215.5 382 L 215.5 352" class="ink"/>
+<path d="M 197.5 382 L 215.5 382" class="ink"/>
+<path d="M 220 377.5 L 235 377.5" class="ink"/>
+<path d="M 220 356.5 L 235 356.5" class="ink"/>
+<path d="M 224.5 367 L 235 367" class="ink"/>
+<path d="M 224.5 367 L 231.02 369.83 L 231.02 364.17 Z" class="inkf" style="stroke:none"/>
+<path d="M 220 363.25 L 220 370.75" class="ink"/>
+<path d="M 220 352 L 220 359.5" class="ink"/>
+<path d="M 237.28 389.5 C 237.28 390.75 236.26 391.76 235 391.76 C 233.74 391.76 232.72 390.75 232.72 389.5 C 232.72 388.25 233.74 387.24 235 387.24 C 236.26 387.24 237.28 388.25 237.28 389.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 237.28 344.5 C 237.28 345.75 236.26 346.76 235 346.76 C 233.74 346.76 232.72 345.75 232.72 344.5 C 232.72 343.25 233.74 342.24 235 342.24 C 236.26 342.24 237.28 343.25 237.28 344.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 325 269.5 L 332.5 284.5" class="ink"/>
+<path d="M 317.5 284.5 L 325 269.5" class="ink"/>
+<path d="M 332.5 284.5 L 317.5 284.5" class="ink"/>
+<path d="M 317.5 269.5 L 332.5 269.5" class="ink"/>
+<path d="M 310 299.5 L 325 299.5" class="ink"/>
+<path d="M 325 254.5 L 310 254.5" class="ink"/>
+<path d="M 310 247 L 310 266.5" class="ink"/>
+<path d="M 310 307 L 310 277" class="ink"/>
+<path d="M 325 299.5 L 325 254.5" class="ink"/>
+<path d="M 295 284.5 L 295 292" class="ink"/>
+<path d="M 290.5 292 L 290.5 262" class="ink"/>
+<path d="M 272.5 292 L 290.5 292" class="ink"/>
+<path d="M 295 287.5 L 310 287.5" class="ink"/>
+<path d="M 295 266.5 L 310 266.5" class="ink"/>
+<path d="M 299.5 277 L 310 277" class="ink"/>
+<path d="M 299.5 277 L 306.02 279.83 L 306.02 274.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 295 273.25 L 295 280.75" class="ink"/>
+<path d="M 295 262 L 295 269.5" class="ink"/>
+<path d="M 312.28 299.5 C 312.28 300.75 311.26 301.76 310 301.76 C 308.74 301.76 307.72 300.75 307.72 299.5 C 307.72 298.25 308.74 297.24 310 297.24 C 311.26 297.24 312.28 298.25 312.28 299.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 312.28 254.5 C 312.28 255.75 311.26 256.76 310 256.76 C 308.74 256.76 307.72 255.75 307.72 254.5 C 307.72 253.25 308.74 252.24 310 252.24 C 311.26 252.24 312.28 253.25 312.28 254.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 325 359.5 L 332.5 374.5" class="ink"/>
+<path d="M 317.5 374.5 L 325 359.5" class="ink"/>
+<path d="M 332.5 374.5 L 317.5 374.5" class="ink"/>
+<path d="M 317.5 359.5 L 332.5 359.5" class="ink"/>
+<path d="M 310 389.5 L 325 389.5" class="ink"/>
+<path d="M 325 344.5 L 310 344.5" class="ink"/>
+<path d="M 310 337 L 310 356.5" class="ink"/>
+<path d="M 310 397 L 310 367" class="ink"/>
+<path d="M 325 389.5 L 325 344.5" class="ink"/>
+<path d="M 295 374.5 L 295 382" class="ink"/>
+<path d="M 290.5 382 L 290.5 352" class="ink"/>
+<path d="M 272.5 382 L 290.5 382" class="ink"/>
+<path d="M 295 377.5 L 310 377.5" class="ink"/>
+<path d="M 295 356.5 L 310 356.5" class="ink"/>
+<path d="M 299.5 367 L 310 367" class="ink"/>
+<path d="M 299.5 367 L 306.02 369.83 L 306.02 364.17 Z" class="inkf" style="stroke:none"/>
+<path d="M 295 363.25 L 295 370.75" class="ink"/>
+<path d="M 295 352 L 295 359.5" class="ink"/>
+<path d="M 312.28 389.5 C 312.28 390.75 311.26 391.76 310 391.76 C 308.74 391.76 307.72 390.75 307.72 389.5 C 307.72 388.25 308.74 387.24 310 387.24 C 311.26 387.24 312.28 388.25 312.28 389.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 312.28 344.5 C 312.28 345.75 311.26 346.76 310 346.76 C 308.74 346.76 307.72 345.75 307.72 344.5 C 307.72 343.25 308.74 342.24 310 342.24 C 311.26 342.24 312.28 343.25 312.28 344.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 370 292 L 370 317.5" class="ink"/>
+<path d="M 370 326.5 L 370 352" class="ink"/>
+<path d="M 355 317.5 L 385 317.5" class="ink"/>
+<path d="M 355 326.5 L 385 326.5" class="ink"/>
+<circle cx="145" cy="104.5" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="220" cy="119.5" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="235" cy="314.5" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="310" cy="329.5" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="145" cy="37" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="145" cy="187" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="310" cy="247" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="310" cy="397" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="370" cy="82" r="3.3" class="ink white"/>
+<circle cx="370" cy="142" r="3.3" class="ink white"/>
+<circle cx="70" cy="292" r="3.3" class="ink white"/>
+<circle cx="70" cy="352" r="3.3" class="ink white"/>
+<text x="40" y="68.83" class="" text-anchor="middle">800 V</text>
+<text x="310" y="62.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="103.75" y="278.83" class="" text-anchor="middle">2 : 1</text>
+<text x="383.5" y="88.26" class="" text-anchor="start"><tspan font-style="italic">a</tspan></text>
+<text x="383.5" y="148.26" class="" text-anchor="start"><tspan font-style="italic">b</tspan></text>
+<text x="56.5" y="298.26" class="" text-anchor="end"><tspan font-style="italic">a</tspan></text>
+<text x="56.5" y="358.26" class="" text-anchor="end"><tspan font-style="italic">b</tspan></text>
+<text x="400" y="278.83" class="" text-anchor="middle">400 V</text>
+</g>
+<g transform="translate(0 489.88)">
+
+</g>
+</svg>

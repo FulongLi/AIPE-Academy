@@ -474,6 +474,8 @@
           "gate": "G3",
           "id": "06-systems-and-applications",
           "lesson_status": {
+            "dual-active-bridge-fundamentals": "draft",
+            "dual-active-bridge-fundamentals-zh": "draft",
             "soft-switching-zvs-and-zcs": "draft",
             "soft-switching-zvs-and-zcs-zh": "draft",
             "systems-applications": "outline",
@@ -483,6 +485,8 @@
           "lessons": [
             "transformer-design-for-converters",
             "transformer-design-for-converters-zh",
+            "dual-active-bridge-fundamentals",
+            "dual-active-bridge-fundamentals-zh",
             "soft-switching-zvs-and-zcs",
             "soft-switching-zvs-and-zcs-zh",
             "systems-applications"
@@ -861,7 +865,7 @@
       }
     }
   ],
-  "lesson_count": 87,
+  "lesson_count": 89,
   "modules": [
     {
       "academic_references": [],
@@ -1719,6 +1723,8 @@
       },
       "lessons": [
         "converters",
+        "dual-active-bridge-fundamentals",
+        "dual-active-bridge-fundamentals-zh",
         "transformer-design-for-converters",
         "transformer-design-for-converters-zh"
       ],

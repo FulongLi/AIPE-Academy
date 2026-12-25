@@ -293,6 +293,7 @@
             "forward-converter-from-zero-to-everything",
             "push-pull-half-bridge-full-bridge",
             "dual-active-bridge-fundamentals",
+            "dual-active-bridge-fundamentals-zh",
             "dab-converter-from-principles-to-control",
             "dab-power-transfer-and-small-signal-model",
             "sst-high-frequency-transformer-design"
@@ -1031,17 +1032,6 @@
       "prerequisites": [
         "transformer-design-for-converters",
         "buck-boost-converter-fundamentals"
-      ]
-    },
-    {
-      "slug": "dual-active-bridge-fundamentals",
-      "kind": "planned",
-      "title": "Dual active bridge fundamentals",
-      "module": "pe.isolated",
-      "language": "en",
-      "learning_objective": "Compute the power a dual active bridge transfers from the phase shift between its bridges and its series inductance, and say where soft switching is lost.",
-      "prerequisites": [
-        "push-pull-half-bridge-full-bridge"
       ]
     },
     {

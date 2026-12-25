@@ -1306,6 +1306,110 @@
       "url": "/academy/power-electronics/dq-frame-and-current-loop-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "dual-active-bridge-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/dual_active_bridge.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the phase shift between two bridges sets the power that the series inductance carries",
+        "Compute the power, the largest power and the inductor current at the instants the bridges switch",
+        "Say when the current has the direction that zero-voltage switching needs, and why that alone is not enough"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "soft-switching-zvs-and-zcs"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "83caadf00f233f8aa035c3fd4823f03dca6c8d239bee0cd5b6b2c8954d6572ac",
+      "slug": "dual-active-bridge-fundamentals",
+      "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Dual active bridge fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "dual-active-bridge-fundamentals",
+        "zh-CN": "dual-active-bridge-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/dual-active-bridge-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "dual-active-bridge-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/dual_active_bridge.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释两个全桥之间的移相角怎样决定串联电感传输的功率",
+        "计算功率、最大功率，以及两个全桥开关时刻的电感电流",
+        "说出电流方向何时符合零电压开关的要求，以及为什么只有方向对还不够"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "soft-switching-zvs-and-zcs-zh"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "8148bf665c14142f4668a36c37be33daa5c01ea879255677d5e55f36628da2ac",
+      "slug": "dual-active-bridge-fundamentals-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "双有源桥基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dual-active-bridge-fundamentals",
+        "zh-CN": "dual-active-bridge-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/dual-active-bridge-fundamentals-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "dynamics-and-control-stage",
       "covers": [
@@ -3484,7 +3588,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "058510340069a2e06aade64d851ab4cac1a9acc8640d8784c1284cdc5619051d",
+      "sha256": "a5f05b9d8e6505f01abfdbfaa49a95537cf1adce0c84d63c4dc5c84d356fabcd",
       "slug": "soft-switching-zvs-and-zcs",
       "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md",
       "sources_verification": "not-verified-online",
@@ -3534,7 +3638,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "bc040a945f9132224b10c7531740213bf2ebf241b5053107ef72454d5b071dc9",
+      "sha256": "38bc44ad0fc2634a00e7b8576d4774bb198a2566a4cafd5492d0245c7676f4aa",
       "slug": "soft-switching-zvs-and-zcs-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -4251,7 +4355,7 @@
       "level": "undergraduate",
       "module": "pe.isolated",
       "next": [
-        "soft-switching-zvs-and-zcs"
+        "dual-active-bridge-fundamentals"
       ],
       "prerequisites": [
         "core-loss-and-winding-loss"
@@ -4260,7 +4364,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "f341990d1d8ed953dee2cfe794ac26b78706fa8f27cd55b166a6c6881008bdab",
+      "sha256": "937d410061f51e43b9b1e686ddd6c9c6ab2a3bf4f063eb4b6efad375f82f1b8e",
       "slug": "transformer-design-for-converters",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.md",
       "sources_verification": "not-verified-online",
@@ -4303,7 +4407,7 @@
       "level": "undergraduate",
       "module": "pe.isolated",
       "next": [
-        "soft-switching-zvs-and-zcs-zh"
+        "dual-active-bridge-fundamentals-zh"
       ],
       "prerequisites": [
         "core-loss-and-winding-loss-zh"
@@ -4312,7 +4416,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "74d903be1a050e73aa841a66b2e20e36419df02715880a7087d85e2b3d882084",
+      "sha256": "618f3ad1b6656e3ff20b935b42acba60483b3b9789b8b36e8f2ab9a100e8accf",
       "slug": "transformer-design-for-converters-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.zh-CN.md",
       "sources_verification": "not-verified-online",

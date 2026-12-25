@@ -3307,7 +3307,7 @@
       "core-loss-and-winding-loss"
     ],
     "next": [
-      "soft-switching-zvs-and-zcs"
+      "dual-active-bridge-fundamentals"
     ],
     "learning_objectives": [
       "Model a transformer by a turns ratio, a magnetising inductance and a leakage inductance",
@@ -3352,7 +3352,7 @@
       "core-loss-and-winding-loss-zh"
     ],
     "next": [
-      "soft-switching-zvs-and-zcs-zh"
+      "dual-active-bridge-fundamentals-zh"
     ],
     "learning_objectives": [
       "用匝比、励磁电感和漏感三个元件为变压器建模",
@@ -3368,6 +3368,96 @@
     ],
     "labs": [
       "labs/power-electronics/transformer_design.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Dual active bridge fundamentals",
+    "slug": "dual-active-bridge-fundamentals",
+    "domain": "power-electronics",
+    "track": "isolated-and-resonant",
+    "module": "pe.isolated",
+    "concept": "dual-active-bridge-fundamentals",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md",
+    "language": "en",
+    "prerequisites": [
+      "transformer-design-for-converters"
+    ],
+    "next": [
+      "soft-switching-zvs-and-zcs"
+    ],
+    "learning_objectives": [
+      "Explain how the phase shift between two bridges sets the power that the series inductance carries",
+      "Compute the power, the largest power and the inductor current at the instants the bridges switch",
+      "Say when the current has the direction that zero-voltage switching needs, and why that alone is not enough"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/dual_active_bridge.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "双有源桥基础",
+    "slug": "dual-active-bridge-fundamentals-zh",
+    "domain": "power-electronics",
+    "track": "isolated-and-resonant",
+    "module": "pe.isolated",
+    "concept": "dual-active-bridge-fundamentals",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "transformer-design-for-converters-zh"
+    ],
+    "next": [
+      "soft-switching-zvs-and-zcs-zh"
+    ],
+    "learning_objectives": [
+      "解释两个全桥之间的移相角怎样决定串联电感传输的功率",
+      "计算功率、最大功率，以及两个全桥开关时刻的电感电流",
+      "说出电流方向何时符合零电压开关的要求，以及为什么只有方向对还不够"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/dual_active_bridge.py"
     ],
     "estimated_time": 50,
     "tools": [

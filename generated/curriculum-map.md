@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
-| Power Electronics | 22 | 2 | 65 | 5 | 29 | 23 |
+| Power Electronics | 22 | 2 | 67 | 5 | 29 | 22 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 73 | 8 | 34 | 40 |
+| **All** | 71 | 6 | 75 | 8 | 34 | 39 |
 
 ## 1. Foundations
 
@@ -466,7 +466,7 @@ Requires: `pe.devices`, `pe.topologies`.
 
 Requires: `pe.topologies`, `pe.magnetics`.
 
-**1 of 3 lessons written** · 6 website articles · 2 planned
+**2 of 3 lessons written** · 6 website articles · 1 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -475,14 +475,15 @@ Requires: `pe.topologies`, `pe.magnetics`.
 | [Flyback Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/flyback-converter-from-zero-to-everything/) | article | external | Size a flyback's coupled inductor and clamp and choose between CCM and DCM operation. | `buck-boost-converter-from-zero-to-everything` |
 | [Forward Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/forward-converter-from-zero-to-everything/) | article | external | Explain transformer reset in a forward converter and where its duty-cycle limit comes from. | `flyback-converter-from-zero-to-everything` |
 | [Push–Pull, Half-Bridge and Full-Bridge Converters](https://aipel.co.uk/resources/blog/push-pull-half-bridge-full-bridge/) | article | external | Compare push-pull, half-bridge and full-bridge converters by switch stress and core use, and explain flux walking. | `forward-converter-from-zero-to-everything` |
+| Dual active bridge fundamentals (`/academy/power-electronics/dual-active-bridge-fundamentals/`, en) | lesson | draft | Explain how the phase shift between two bridges sets the power that the series inductance carries | `transformer-design-for-converters` |
+| 双有源桥基础 (`/academy/power-electronics/dual-active-bridge-fundamentals-zh/`, zh-CN) | lesson | draft | 解释两个全桥之间的移相角怎样决定串联电感传输的功率 | `transformer-design-for-converters-zh` |
 | [The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control](https://aipel.co.uk/resources/blog/dab-converter-from-principles-to-control/) | article | external | Derive the phase-shift power transfer of a dual active bridge and its soft-switching range, and design a voltage loop. | `push-pull-half-bridge-full-bridge` |
 | [DAB Power Transfer and Small-Signal Modelling: A Step-by-Step Derivation](https://aipel.co.uk/resources/blog/dab-power-transfer-and-small-signal-model/) | article | external | Derive DAB current waveforms, RMS current and the low-frequency control plant step by step. | `dab-converter-from-principles-to-control`, `small-signal-modelling-boost-converter` |
 | [The SST High-Frequency Transformer: From Volt-Seconds to a Testable Design](https://aipel.co.uk/resources/blog/sst-high-frequency-transformer-design/) | article | external | Turn DAB waveforms into transformer turns, magnetising and leakage inductance, loss and insulation requirements. | `dab-converter-from-principles-to-control` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
 - Flyback converter fundamentals: Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage.
-- Dual active bridge fundamentals: Compute the power a dual active bridge transfers from the phase shift between its bridges and its series inductance, and say where soft switching is lost.
 
 </details>
 

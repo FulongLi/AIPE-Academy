@@ -28,14 +28,14 @@ Outputs (JSON)
     stiff_current  time to move the charge at the load current, and the least current for the dead time
     energy_condition   least inductor current for the given inductance; the same for a range of inductances
     transition     the leg voltage against time for the given current: whether it reaches the other rail, when,
-                   the voltage left if it does not, and the energy lost at turn-on in that case
+                   the voltage left if it does not, and the energy lost if the switch turns on at that instant
     against_current    the same key figures for a range of currents
     zero_current   turn-off energy of the representative IGBT at the load current, which switching at zero current
                    avoids, and the recovery event of the diode lesson
 
 Validation performed by the script
-    The transition is integrated with the voltage-dependent capacitance; at the current of the energy condition
-    it reaches the rail with no current left (within the step), and the energy the inductor gave up equals the
+    The transition is integrated with the voltage-dependent capacitance; just above the current of the energy
+    condition it reaches the rail with only a few per cent of the current left, and the energy the inductor gave up equals the
     charge moved times the link voltage. With a stiff current the integrated time equals charge over current.
 
 Limits
@@ -102,16 +102,19 @@ def transition(inductance: float | None, current: float, v_dc: float, device: de
             break
         t, v, i = t + dt, v_next, i_next
         rows.append((t, v, i))
+    else:
+        raise ValueError("internal check failed: the transition neither reached the rail nor used up its current")
     left = v_dc - v
     # Turning the upper switch on with `left` across it: its own stored energy, and the charge it must still push
-    # into the lower capacitance from the link.
+    # into the lower capacitance from the link. This is the best case: the switch turns on at the peak of the
+    # voltage. A gate that waits for the end of the dead time finds the voltage on its way back and loses more.
     lost = 0.0 if reached else device.e_oss(left) + (device.q_oss(v_dc) - device.q_oss(v)) * v_dc - (device.e_oss(v_dc) - device.e_oss(v))
     return {"reached": reached, "time": t, "voltage": v, "left": left, "current_left": i, "lost": lost, "rows": rows}
 
 
 def describe(tr: dict, current: float) -> dict:
     return {"current": q(current, "A"), "reaches_the_rail": tr["reached"], "time": q(tr["time"], "s"), "voltage_reached": q(tr["voltage"], "V"),
-            "voltage_left": q(tr["left"], "V"), "current_left": q(tr["current_left"], "A"), "energy_lost_at_turn_on": q(tr["lost"], "J")}
+            "voltage_left": q(tr["left"], "V"), "current_left": q(tr["current_left"], "A"), "energy_lost_if_turned_on_at_the_peak": q(tr["lost"], "J")}
 
 
 def analyse(inductance: float = 10e-6, current: float = 8.0, dead_time: float = 150e-9) -> dict:
@@ -132,6 +135,8 @@ def analyse(inductance: float = 10e-6, current: float = 8.0, dead_time: float = 
         raise ValueError("internal check failed: the transition at the least current does not end at the rail with the inductor empty")
     tr = transition(inductance, current, v_dc, device)
     rows = [describe(transition(inductance, i, v_dc, device), i) for i in CURRENTS]
+    for row in rows:                                   # enough energy is not enough: the rail must be reached in time
+        row["within_the_dead_time"] = row["reaches_the_rail"] and row["time"]["value"] <= dead_time
     pin = diode_recovery.analyse()["diodes"]["pin"]
     igbt_off = dev.IGBT.switching_energy(v_dc, dev.I_LOAD)[1]
     step = max(len(tr["rows"]) // 240, 1)

@@ -59,7 +59,7 @@ class SoftSwitching(LessonChecks, unittest.TestCase):
         left = []
         for row in d["against_current"]:
             self.assertEqual(row["reaches_the_rail"], v(row["current"]) >= least, row["current"])
-            self.assertEqual(v(row["energy_lost_at_turn_on"]) == 0.0, row["reaches_the_rail"])
+            self.assertEqual(v(row["energy_lost_if_turned_on_at_the_peak"]) == 0.0, row["reaches_the_rail"])
             left.append(v(row["voltage_left"]))
         self.assertEqual(left, sorted(left, reverse=True))
         self.assertEqual([v(r["current"]) for r in d["against_current"]], list(lab.CURRENTS))
@@ -85,7 +85,30 @@ class SoftSwitching(LessonChecks, unittest.TestCase):
         zero = d["zero_current"]
         self.assertGreater(v(zero["igbt_turn_off_energy_at_the_load_current"]), v(zero["mosfet_turn_off_energy"]))
         self.assertGreater(v(zero["diode_recovery_event"]), v(zero["mosfet_turn_off_energy"]))
-        self.assertTrue(hasattr(dev, "Mosfet"))
+
+    def test_charge_and_best_case_loss_by_an_independent_quadrature(self):
+        d = lab.analyse()
+        device, v_dc, n = dev.MOSFET, v(d["inputs"]["dc_link_voltage"]), 200000
+
+        def integral(function, a, b):
+            h = (b - a) / n
+            return h * (0.5 * function(a) + sum(function(a + k * h) for k in range(1, n)) + 0.5 * function(b))
+
+        charge = lambda a, b: integral(device.c_oss, a, b)
+        energy = lambda a, b: integral(lambda x: x * device.c_oss(x), a, b)
+        self.assertAlmostEqual(v(d["charge"]["output_charge"]), charge(0.0, v_dc), delta=2e-4 * charge(0.0, v_dc))
+        row = next(r for r in d["against_current"] if v(r["current"]) == 4.0)
+        reached, left = v(row["voltage_reached"]), v(row["voltage_left"])
+        lost = energy(0.0, left) + charge(reached, v_dc) * v_dc - energy(reached, v_dc)
+        self.assertAlmostEqual(v(row["energy_lost_if_turned_on_at_the_peak"]), lost, delta=2e-3 * lost)
+
+    def test_enough_energy_is_not_enough_without_the_dead_time(self):
+        d = lab.analyse()
+        for row in d["against_current"]:
+            self.assertEqual(row["within_the_dead_time"], row["reaches_the_rail"] and v(row["time"]) <= v(d["inputs"]["dead_time"]))
+        slow = lab.analyse(inductance=50e-6, current=2.3)       # above the least current, and still too late
+        self.assertTrue(slow["energy_condition"]["satisfied"])
+        self.assertFalse(slow["transition"]["within_the_dead_time"])
 
     def test_statements_of_the_lesson(self):
         text = self.text()
@@ -106,7 +129,7 @@ class SoftSwitching(LessonChecks, unittest.TestCase):
     def test_transition_frames_show_what_the_lab_computes(self):
         rows = []
         for row in lab.analyse()["against_current"]:
-            wanted = [f"{v(row['voltage_left']):.0f} V", f"{1e9 * v(row['time']):.0f} ns", f"{1e6 * v(row['energy_lost_at_turn_on']):.1f} {MU}J"]
+            wanted = [f"{v(row['voltage_left']):.0f} V", f"{1e9 * v(row['time']):.0f} ns", f"{1e6 * v(row['energy_lost_if_turned_on_at_the_peak']):.2f} {MU}J"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
         self.frames_show("z1-transition", [f"{c:.0f} A" for c in lab.CURRENTS], rows)
 

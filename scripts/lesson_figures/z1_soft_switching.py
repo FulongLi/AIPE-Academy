@@ -23,7 +23,7 @@ def fig_leg() -> Figure:
           "开关开通之前，电流必须先把它自己的电容放空，把另一只的电容充满"),
         T(f"Leg on {v(d['inputs']['dc_link_voltage']):.0f} V with the output capacitance of each switch and an inductor of "
           f"{1e6 * v(d['inputs']['inductance']):.0f} {MU}H at its midpoint",
-          f"{v(d['inputs']['dc_link_voltage']):.0f} V 上的桥臂，画出每只开关的输出电容，中点接一只 {1e6 * v(d['inputs']['inductance']):.0f} {MU}H 的电感"),
+          f"{v(d['inputs']['dc_link_voltage']):.0f} V 母线上的桥臂，画出每只开关的输出电容，中点接一只 {1e6 * v(d['inputs']['inductance']):.0f} {MU}H 的电感"),
         T("A circuit. Two switches in series across the DC link, each with its diode and with a capacitor drawn across it, its "
           "output capacitance. From the midpoint an inductor leads away, and an arrow shows its current flowing into the midpoint. "
           "The lower switch has just turned off: the current charges the lower capacitance and discharges the upper one.",
@@ -33,7 +33,7 @@ def fig_leg() -> Figure:
     link = sch.part("capacitor", (2, 6), label=f"{v(d['inputs']['dc_link_voltage']):.0f} V", side="left")
     sch.leg(9, 1)
     upper = sch.part("capacitor", (14, 3), label=sym("C", "oss"))
-    lower = sch.part("capacitor", (14, 9), label=sym("C", "oss"), accent=True)
+    lower = sch.part("capacitor", (14, 9), label=sym("C", "oss"))
     coil = sch.part("inductor", (19, 6), "left", label=sym("L"))
     sch.wire(link.pin("a"), (2, 1), (14, 1))
     sch.wire(link.pin("b"), (2, 11), (14, 11))
@@ -52,8 +52,8 @@ def fig_charge() -> Figure:
     d = data()
     c = d["charge"]
     rows = c["curve"]
-    fig = Figure(246, T("The output capacitance is large at low voltage, so most of the charge moves near the rails",
-                        "输出电容在低电压下很大，所以大部分电荷是在靠近母线两端时搬动的"),
+    fig = Figure(246, T("The output capacitance is large at low voltage, so more of the charge moves near the rails than in the middle",
+                        "输出电容在低电压下很大，所以靠近母线两端时转移的电荷比中间多"),
                  T("Output capacitance of the representative MOSFET and the charge it holds, against the voltage across it",
                    "代表性 MOSFET 的输出电容及其储存的电荷，随器件两端电压的变化"),
                  T(f"Two panels against the voltage from zero to {v(d['inputs']['dc_link_voltage']):.0f} V. Above, the capacitance on a logarithmic "
@@ -87,32 +87,32 @@ def fig_transition(current: float = 8.0) -> Figure:
     s = size("small")
     dead = 1e9 * v(d["inputs"]["dead_time"])
     fig = Figure(s * 3.4 + 160.0 + s * 3.4,
-                 T("With enough current the voltage reaches the other rail; with too little it stops short and turns back",
-                   "电流够大，电压就能到达另一条母线；电流太小，电压半途停下并回落"),
+                 T("With enough current the voltage reaches the other rail; with too little it stops short",
+                   "电流够大，电压就能到达另一条母线；电流太小，电压半途停下"),
                  T(f"Voltage across the lower switch after it has turned off, driven by the current of a {1e6 * v(d['inputs']['inductance']):.0f} {MU}H inductor",
                    f"下面的开关关断以后它两端的电压，由 {1e6 * v(d['inputs']['inductance']):.0f} {MU}H 电感的电流推动"),
                  T("A curve of voltage against time that starts at zero, rises slowly at first, then steeply and then slowly again. A dashed "
-                   "horizontal line marks the link voltage and a dotted vertical line the end of the dead time. With enough current the "
+                   "horizontal line marks the link voltage and a dashed vertical line the end of the dead time. With enough current the "
                    "curve reaches the dashed line and stays there; with too little it ends below it, at the point where the current is used up.",
-                   "一条电压随时间变化的曲线：从零开始，起初上升很慢，然后变陡，最后又变慢。水平虚线标出母线电压，竖直点线标出死区结束的时刻。"
+                   "一条电压随时间变化的曲线：从零开始，起初上升很慢，然后变陡，最后又变慢。水平虚线标出母线电压，竖直虚线标出死区结束的时刻。"
                    "电流够大时，曲线到达虚线并停在那里；电流太小时，曲线在虚线以下结束，结束点就是电流耗尽的地方。"), fixed=True)
     plot = Plot(fig, 40, s * 3.4, 380, 160, (0.0, 170.0), (0.0, 900.0))
     plot.grid([200.0, 400.0, 600.0, 800.0], ["200", "400", "600", unit("800", "V")])
     plot.xaxis()
     fig.line(plot.x, plot.py(v(d["inputs"]["dc_link_voltage"])), plot.x + plot.w, plot.py(v(d["inputs"]["dc_link_voltage"])), "sec dash")
-    fig.line(plot.px(dead), plot.y, plot.px(dead), plot.y + plot.h, "s2 dot")
+    fig.line(plot.px(dead), plot.y, plot.px(dead), plot.y + plot.h, "s2 dash")
     points = [(1e9 * v(r["time"]), v(r["voltage"])) for r in tr["curve"]]
     if tr["reaches_the_rail"]:
         points.append((170.0, v(d["inputs"]["dc_link_voltage"])))
     plot.curve(points, "s1 thick")
     plot.marker(points[-1][0] if not tr["reaches_the_rail"] else 1e9 * v(tr["time"]), v(tr["voltage_reached"]), "s1f")
     plot.xticks([0, 50, 100, 150], ["0", "50", "100", "150 ns"])
-    left, time, lost = v(row["voltage_left"]), 1e9 * v(row["time"]), 1e6 * v(row["energy_lost_at_turn_on"])
+    left, time, lost = v(row["voltage_left"]), 1e9 * v(row["time"]), 1e6 * v(row["energy_lost_if_turned_on_at_the_peak"])
     if tr["reaches_the_rail"]:
         head = T(f"{current:.0f} A: at the rail after {time:.0f} ns, {left:.0f} V left", f"{current:.0f} A：{time:.0f} ns 后到达母线，还差 {left:.0f} V")
     else:
         head = T(f"{current:.0f} A: stops after {time:.0f} ns, {left:.0f} V left", f"{current:.0f} A：{time:.0f} ns 后停下，还差 {left:.0f} V")
-    tail = T(f"turn-on then loses {lost:.1f} {MU}J", f"此时开通损耗 {lost:.1f} {MU}J")
+    tail = T(f"turn-on at that instant loses {lost:.2f} {MU}J", f"在这一瞬间开通，损耗 {lost:.2f} {MU}J")
     fig.text(6.0, s * 1.0, head, "s")
     fig.text(6.0, s * 2.4, tail, "s secf")
     fig.cursor = s * 0.8
@@ -123,18 +123,18 @@ def fig_transition(current: float = 8.0) -> Figure:
 
 def transition_step(current: float) -> dict:
     row = current_row(current)
-    reached, left, time, lost = row["reaches_the_rail"], v(row["voltage_left"]), 1e9 * v(row["time"]), 1e6 * v(row["energy_lost_at_turn_on"])
+    reached, left, time, lost = row["reaches_the_rail"], v(row["voltage_left"]), 1e9 * v(row["time"]), 1e6 * v(row["energy_lost_if_turned_on_at_the_peak"])
     return {
         "number": current,
         "value": both(lambda: f"{current:.0f} A"),
         "alt": both(lambda: (T(f"Inductor current of {current:.0f} A: the voltage reaches the other rail after {time:.0f} ns and nothing is lost at turn-on.",
                                f"电感电流 {current:.0f} A：电压在 {time:.0f} ns 后到达另一条母线，开通时没有损耗。") if reached else
-                             T(f"Inductor current of {current:.0f} A: the voltage stops {left:.0f} V short of the other rail after {time:.0f} ns, and turn-on then loses {lost:.1f} microjoules.",
-                               f"电感电流 {current:.0f} A：电压在 {time:.0f} ns 后停下，离另一条母线还差 {left:.0f} V，此时开通损耗 {lost:.1f} 微焦。"))),
+                             T(f"Inductor current of {current:.0f} A: the voltage stops {left:.0f} V short of the other rail after {time:.0f} ns, and turn-on at that instant loses {lost:.2f} microjoules.",
+                               f"电感电流 {current:.0f} A：电压在 {time:.0f} ns 后停下，离另一条母线还差 {left:.0f} V，在这一瞬间开通损耗 {lost:.2f} 微焦。"))),
         "readouts": [
             {"label": both(lambda: T("Voltage left", "剩余电压")), "value": both(lambda: f"{left:.0f} V")},
-            {"label": both(lambda: T("Time", "用时")), "value": both(lambda: f"{time:.0f} ns")},
-            {"label": both(lambda: T("Lost at turn-on", "开通损耗")), "value": both(lambda: f"{lost:.1f} {MU}J")},
+            {"label": both(lambda: T("Time until the voltage stops rising", "电压停止上升的时刻")), "value": both(lambda: f"{time:.0f} ns")},
+            {"label": both(lambda: T("Lost if turned on at that instant", "此刻开通的损耗")), "value": both(lambda: f"{lost:.2f} {MU}J")},
         ],
     }
 
