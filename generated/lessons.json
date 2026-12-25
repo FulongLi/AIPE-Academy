@@ -1467,7 +1467,7 @@
       "language": "zh-CN",
       "learning_objectives": [
         "求出反馈环路的环路增益，并说明它对误差的作用",
-        "在环路增益的 Bode 图上读出穿越频率、相位裕度和增益裕度",
+        "在环路增益的波特图上读出穿越频率、相位裕度和增益裕度",
         "根据相位裕度预测闭环对阶跃的响应"
       ],
       "level": "undergraduate",
@@ -1479,7 +1479,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "e5bf2bd32adc1332446c2ae869564441d2fe62d939dd014493b0a288ce25ceef",
+      "sha256": "44b8c501f496152f7dd55a364d96bc807e8881bf82c81c2ac3774229171f5b3f",
       "slug": "feedback-loop-gain-and-stability-margins-zh",
       "source": "curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2314,7 +2314,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "fa0644352a1a57f4799f9abd5dec2b83ead0b2c97b90c33cfbc394f0824876af",
+      "sha256": "b659f28985f2fcca3d96dc38c09aba012dff37d4363c1240ae4fc6e329cc2046",
       "slug": "measuring-voltage-current-and-time-zh",
       "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3250,7 +3250,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "5c2fd91392fb553da73d54037e170e63fbb9b089c3cacce704c648264e328b51",
+      "sha256": "f0f1f18fd74acb57191118ab7d48cc12fcd514819315456b1a3ea8080d85398d",
       "slug": "rlc-circuits-and-resonance-zh",
       "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -4036,12 +4036,12 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "e376e0341e93b35bf44ee119687436a83637015661ad4fa283630e61e42ff990",
+      "sha256": "1f9cd080ddf26ab7391274e6f533ab65ae9ac3a82432818c29d926d3c998598d",
       "slug": "transfer-functions-and-bode-plots-zh",
       "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.zh-CN.md",
       "sources_verification": "not-verified-online",
       "status": "draft",
-      "title": "传递函数与 Bode 图",
+      "title": "传递函数与波特图",
       "tools": [
         {
           "id": "python",
@@ -4353,7 +4353,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "d25b591b097224c8e820ad6d61115163c3d4e904bfd35c37a0d9927625db6ca0",
+      "sha256": "3de192a87eb3665dc6d11aa4d54f8516b53a367342412935611a2aeff73aa9d8",
       "slug": "vectors-matrices-and-state-space-zh",
       "source": "curriculum/foundations/mathematics/vectors-matrices-and-state-space.zh-CN.md",
       "sources_verification": "not-verified-online",

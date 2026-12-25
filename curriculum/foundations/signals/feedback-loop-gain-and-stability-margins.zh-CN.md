@@ -7,7 +7,7 @@
 ## 学完能做什么
 
 - 求出反馈环路的环路增益，并说明它对误差的作用。
-- 在环路增益的 Bode 图上读出穿越频率、相位裕度和增益裕度。
+- 在环路增益的波特图上读出穿越频率、相位裕度和增益裕度。
 - 根据相位裕度预测闭环对阶跃的响应。
 
 ## 核心图
@@ -62,9 +62,9 @@ $$
 
 ![环路增益及其相位随对数频率的变化：穿越频率处有一段表示相位裕度的线段，相位为 −180 度处有一段表示增益裕度的线段](../../../assets/foundations/signals-and-feedback/s2-margins.zh-CN.svg)
 
-*图 5　环路增益的 Bode 图和两个裕度。*
+*图 5　环路增益的波特图和两个裕度。*
 
-两个裕度都从环路增益的 Bode 图上读，决不从闭环的 Bode 图上读。穿越频率是环路增益等于 1（0 dB）的频率。相位裕度表示该处的相位离 −180° 还有多远：
+两个裕度都从环路增益的波特图上读，决不从闭环的波特图上读。穿越频率是环路增益等于 1（0 dB）的频率。相位裕度表示该处的相位离 −180° 还有多远：
 
 $$
 \varphi_m = 180^\circ + \angle T(j\omega_c)
@@ -153,4 +153,4 @@ python labs/foundations/feedback_margins.py --pole 50e3
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[传递函数与 Bode 图](transfer-functions-and-bode-plots.zh-CN.md)。下一课：[开关单元：Buck、Boost 与半桥](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)。
+上一课：[传递函数与波特图](transfer-functions-and-bode-plots.zh-CN.md)。下一课：[开关单元：Buck、Boost 与半桥](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)。
