@@ -119,7 +119,7 @@ The output filter of the small converter: 150 μH, 100 μF, a load of 4.8 Ω acr
 1. Natural frequency: $$\omega_0 = 1/\sqrt{LC}$$ = 8165 rad/s, so $$f_0 = \omega_0/(2\pi)$$ = 1299 Hz.
 2. Characteristic impedance: $$Z_0 = \sqrt{L/C}$$ = 1.22 Ω.
 3. Damping: $$Q = R/Z_0$$ = 3.92 and $$\zeta = 1/(2Q)$$ = 0.128. Below 1: the filter rings.
-4. Ringing frequency: $$f_0\sqrt{1 - \zeta^2}$$ = 1289 Hz, hardly below $$f_0$$.
+4. Ringing frequency: $$f_0\sqrt{1 - \zeta^2}$$ = 1289 Hz.
 5. Overshoot: 67 % of the step, so the first peak is at 20.0 V.
 6. Envelope: its time constant is $$1/(\zeta\omega_0) = 2RC$$ = 0.96 ms, and it has fallen to 1 % after 4.42 ms.
 7. Resonance: a ripple of 1 V at 1299 Hz would grow to 3.92 V.
@@ -134,7 +134,7 @@ python labs/foundations/rlc_resonance.py --resistance 48
 python labs/foundations/rlc_resonance.py --resistance 0.3
 ```
 
-The script needs only Python. Its long output carries the curves; the numbers of this lesson stand in `natural`, in `damping` and at the head of `driven`.
+The script needs only Python. Its long output carries the curves; this lesson's numbers stand in `natural`, in `damping` and at the head of `driven`.
 
 It also steps the two circuit equations, and stops with an error if a stepped curve leaves its closed form or the energy balance does not close. Predict first: with ten times the load resistance, does the overshoot rise or fall?
 
