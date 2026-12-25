@@ -8,7 +8,7 @@ import functools
 
 import device_core as dev
 import layout_commutation_loop as lab
-from course_figure_kit import MU, OMEGA, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
+from figure_tools import MU, OMEGA, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
 
 OUT = "assets/power-electronics/layout-and-emi"
 PREFIX = "e1-"
