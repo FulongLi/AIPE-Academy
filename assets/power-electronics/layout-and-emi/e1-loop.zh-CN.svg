@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 148.26" width="720" height="242.61" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每次开关，负载电流都在两只器件之间换流：只有经过器件旁电容的那个回路感受到它</title>
+<desc id="figure-desc">一个半桥桥臂，连同直流母线电容、紧靠器件的去耦电容和接在开关节点上的负载电感；换流回路被突出显示。本文件是占位图，列出最终图中包含的内容。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">每次开关，负载电流都在两只器件之间换流：只有经过器件旁电容的那个回路感受到它</text>
+<text x="6" y="22.55" class="s secf">占位图：电路原理图，待用绘图工具绘制</text>
+<g transform="translate(0 25.59)">
+<rect x="8" y="6" width="424" height="109.33" rx="6" class="accent f"/>
+<text x="20" y="17.92" class="" text-anchor="start">一个半桥桥臂，连同直流母线电容、紧靠器件的去耦电容和接在开关节点上的负载电感；换流回路被突出显示。</text>
+<text x="28" y="29.83" class="s secf" text-anchor="start">• 一个桥臂的上、下两只 MOSFET</text>
+<text x="28" y="41.75" class="s secf" text-anchor="start">• 两者之间的开关节点</text>
+<text x="28" y="53.67" class="s secf" text-anchor="start">• 离桥臂较远的直流母线电容</text>
+<text x="28" y="65.58" class="s secf" text-anchor="start">• 紧靠器件的去耦电容</text>
+<text x="28" y="77.5" class="s secf" text-anchor="start">• 用强调色标出的换流回路</text>
+<text x="28" y="89.42" class="s secf" text-anchor="start">• 回路中标出的寄生电感</text>
+<text x="28" y="101.33" class="s secf" text-anchor="start">• 用细线画出的负载电感通路</text>
+</g>
+<g transform="translate(0 144.59)">
+
+</g>
+</svg>
