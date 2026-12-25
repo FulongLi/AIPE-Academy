@@ -262,7 +262,9 @@ def fig_damping(load: float = 4.8) -> Figure:
     top.marker(math.log10(f0), at_f0, "s1f")
     low.marker(math.log10(f0), -90.0, "s1f")
     decade_ticks(low, 2, 5)
-    fig.text(6.0, s * 1.0, T(f"load {load:.1f} {OMEGA}: quality factor {q:.2f}, gain at resonance {m(at_f0, 1)} dB",
+    fig.text(6.0, s * 1.0, T(f"{load:.1f} {OMEGA}: Q = {q:.2f}, gain at resonance {m(at_f0, 1)} dB" if narrow() else
+                             f"load {load:.1f} {OMEGA}: quality factor {q:.2f}, gain at resonance {m(at_f0, 1)} dB",
+                             f"{load:.1f} {OMEGA}：品质因数 {q:.2f}，谐振处增益 {m(at_f0, 1)} dB" if narrow() else
                              f"负载 {load:.1f} {OMEGA}：品质因数 {q:.2f}，谐振频率处增益 {m(at_f0, 1)} dB"), "s")
     fig.cursor = s * 0.4
     fig.legend([("line", "s1", T("exact curve", "精确曲线")), ("dash", "sec", T(f"asymptotes: 0 dB, then {MINUS}40 dB per decade", f"渐近线：0 dB，之后每十倍频程 {MINUS}40 dB"))])

@@ -124,6 +124,12 @@ No lesson was added or removed and no address changed. What a refresh will see:
 - **The map.** Seven planned lessons were added (55 planned entries): `complex-numbers-for-ac-circuits`, `measuring-voltage-current-and-time`, `current-and-voltage-sensing`, `buck-boost-converter-fundamentals`, `flyback-converter-fundamentals`, `dual-active-bridge-fundamentals`, `llc-gain-curve-fundamentals`. The planned entry `grounding-shielding-and-measurement` is now `grounding-and-shielding`; it was never a page.
 - **Third-party material.** `THIRD_PARTY_NOTICES.md` is new: the circuit symbols come from a CC0 sheet, and the notice records where from.
 
+## What changes for the website with the practice lessons and the design review
+
+Ten lesson pages are new under `/academy/power-electronics/` (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`: `from-schematic-to-prototype`, `measuring-efficiency-and-loss`, `precharge-and-converter-protection` and `insulation-creepage-and-clearance` (module `pe.practical`), with figures in `assets/academy/power-electronics/prototype-and-measurement/*.svg` (prefixes `p1-`, `p4-`, `p5-`, `p6-`), and `converter-specification-to-design-review` (module `pe.applications`), with figures in `assets/academy/power-electronics/design-review/*.svg` (prefix `a1-`) and its source in the new folder `curriculum/power-electronics/systems-integration/`. One figure of each lesson is interactive: `p1-energy`, `p4-instrument`, `p5-energy`, `p6-slot` and `a1-review`.
+
+The five were `planned` entries of the map and are now lessons; stages 05 and 06 of the seven-stage path list them. These are practice lessons: every figure is a calculation or a model and says so, and no page should present them as laboratory results or as compliance guidance.
+
 ## What changes for the website with modelling and the first control lessons
 
 Eight lesson pages are new under `/academy/power-electronics/` (four English, four `-zh`), all `draft`, the Chinese editions `machine-translation`: `averaging-and-the-buck-small-signal-model`, `design-oriented-analysis-of-transfer-functions` (module `pe.modelling`), `voltage-mode-control-and-compensator-design` and `current-mode-control` (module `pe.control`). Their figures arrive as `assets/academy/power-electronics/modelling-and-control/*.svg` (prefixes `m1-`, `m2-`, `k1-`, `k2-`). Five of them are interactive, with frames and a manifest as described below: `m1-bode`, `m2-bode`, `k1-loop-gain`, `k1-load-step` and `k2-ramp`.

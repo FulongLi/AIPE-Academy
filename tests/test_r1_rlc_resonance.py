@@ -194,7 +194,7 @@ class RlcResonance(LessonChecks, unittest.TestCase):
 
     def test_the_bode_lesson_is_linked_and_the_planned_lesson_is_not(self):
         for language, names in (("en", ("transfer functions and Bode plots", "planned lesson on soft switching")),
-                                ("zh-CN", ("传递函数与 Bode 图", "计划中关于软开关"))):
+                                ("zh-CN", ("传递函数与波特图", "计划中关于软开关"))):
             body = self.text(language=language)
             for name in names:
                 self.assertIn(name, body)

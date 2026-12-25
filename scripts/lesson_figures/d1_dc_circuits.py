@@ -212,8 +212,8 @@ def fig_divider(load: float | None = DEFAULT_LOAD) -> Figure:
                    f"{trim(v(default['bottom_power']))} 瓦，上电阻 {trim(v(default['top_power']))} 瓦。"),
                  fixed=True)
     name = load_name(load)
-    fig.text(6.0, s * 1.0, T(f"load: {name}; output {volts}, load current {amps}", f"负载：{name}；输出 {volts}，负载电流 {amps}"), "s")
-    fig.text(6.0, s * 2.45, T(f"efficiency {share}: {load_power} W of {source_power} W reach the load",
+    fig.text(6.0, s * 1.0, T(f"load {name}: output {volts}, {amps}" if narrow() else f"load: {name}; output {volts}, load current {amps}", f"负载：{name}；输出 {volts}，负载电流 {amps}"), "s")
+    fig.text(6.0, s * 2.45, T(f"efficiency {share}: {load_power} W of {source_power} W" if narrow() else f"efficiency {share}: {load_power} W of {source_power} W reach the load",
                               f"效率 {share}：{source_power} W 中有 {load_power} W 到达负载"), "s")
     # The output voltage.
     y1 = top + 1.3 * s

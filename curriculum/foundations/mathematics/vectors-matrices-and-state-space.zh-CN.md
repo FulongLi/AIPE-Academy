@@ -94,7 +94,7 @@ $$
 
 实部是包络线的衰减率，虚部是上一课的振荡频率 $$\omega_\mathrm{d}$$，$$\zeta$$ 和 $$\omega_0$$ 也是上一课的。行列式等于 $$\omega_0^2$$，所以这一对特征值落在半径为 $$\omega_0$$ 的圆上。$$\lambda$$ 为复数时，没有哪个实数状态能这样运动：实际的路径是两个复数解之和，绕成螺旋线。
 
-负载电阻减小时，这一对特征值沿着圆移动，到 0.61 Ω 时在实轴上相遇。再往下它们是实数：两个笔直的方向，两个时间常数 $$-1/\lambda$$，不再振荡。它们在[传递函数与 Bode 图](../signals/transfer-functions-and-bode-plots.zh-CN.md)一课中再次出现：这个电路传递函数的极点就是 $$A$$ 的特征值。
+负载电阻减小时，这一对特征值沿着圆移动，到 0.61 Ω 时在实轴上相遇。再往下它们是实数：两个笔直的方向，两个时间常数 $$-1/\lambda$$，不再振荡。它们在[传递函数与波特图](../signals/transfer-functions-and-bode-plots.zh-CN.md)一课中再次出现：这个电路传递函数的极点就是 $$A$$ 的特征值。
 
 ## 让模型一步步走
 
@@ -176,4 +176,4 @@ python labs/foundations/state_space.py --resistance 0.5
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[磁路、电感与饱和](../electromagnetism/magnetic-circuits-and-inductance.zh-CN.md)。下一课：[传递函数与 Bode 图](../signals/transfer-functions-and-bode-plots.zh-CN.md)。
+上一课：[磁路、电感与饱和](../electromagnetism/magnetic-circuits-and-inductance.zh-CN.md)。下一课：[传递函数与波特图](../signals/transfer-functions-and-bode-plots.zh-CN.md)。
