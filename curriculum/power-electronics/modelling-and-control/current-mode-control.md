@@ -60,17 +60,17 @@ $$
 
 The resonance is gone. One pole remains, at 328 Hz, set by capacitor and load, and the zero of the capacitor branch at 31.8 kHz. The phase of this model never passes −90°, where duty-cycle control fell towards −180°.
 
-The ramp makes the source imperfect, which the lab includes: the gain at zero frequency falls from 27.6 dB to 26.9 dB and the pole moves to 354 Hz. The model also leaves out that the current loop acts once per period: at 10 kHz the phase measured on the simulation lags it by 9.3°, and by more towards half the switching frequency.
+The ramp makes the source imperfect: the gain at zero frequency falls from 27.6 dB to 26.9 dB and the pole moves to 354 Hz. The model also leaves out that the current loop acts once per period: at 10 kHz the phase measured on the simulation lags it by 9.3°, and by more towards half the switching frequency.
 
 ## A type 2 is enough
 
-![Output voltage against time for a load step: the current-mode loop dips less and is back at 12 V within a tenth of a millisecond, the voltage-mode loop dips further and needs several times longer](../../../assets/power-electronics/modelling-and-control/k2-step.svg)
+![Output voltage against time for a load step: both loops dip by about the same amount within the first periods; the current-mode loop is back at 12 V in about half the time the voltage-mode loop needs](../../../assets/power-electronics/modelling-and-control/k2-step.svg)
 
-*Figure 5. Load step from 2.5 A to 5 A: the type-2 loop of this lesson and the type-3 voltage-mode loop.*
+*Figure 5. Load step from 2.5 A to 3 A: the type-2 loop of this lesson and the type-3 voltage-mode loop.*
 
-A plant with one pole needs no double phase lead. An integrator, a zero at 2.0 kHz and a pole on the zero of the capacitor branch form a type 2. The zero lies at a fifth of the 10 kHz crossover: low enough to return most of the integrator's phase, high enough that the integrator soon finishes its work.
+A plant with one pole needs no double phase lead. An integrator, a zero at 2.0 kHz and a pole on the zero of the capacitor branch form a type 2. The zero lies at a fifth of the 10 kHz crossover: low enough to return most of the integrator's phase, high enough for a quick recovery.
 
-The model gives a phase margin of 80.7°; with the plant point measured at the crossover it is 71.5°. After the step the output falls by 0.41 V and is back within 1 % after 0.09 ms. The voltage-mode loop with the same crossover gives 0.50 V and 0.37 ms.
+The model gives a phase margin of 80.7°; with the plant point measured at the crossover it is 71.5°. After the step the output dips by 62.7 mV and is back within 5 mV after 0.21 ms. The voltage-mode loop with the same crossover gives 61.3 mV and 0.42 ms: the capacitor sets the dip, the loop the recovery.
 
 ## Average current-mode control
 
@@ -91,7 +91,7 @@ The running converter with a compensating ramp of 40 A/ms, assumed and describin
 3. With the ramp the factor is −0.33 for the running design and −0.43 at 20 V.
 4. Plant: 26.9 dB at zero frequency, one pole at 354 Hz.
 5. Type 2 at the crossover of the voltage-mode loop: phase margin 80.7° in the model, 71.5° with the measured point.
-6. Load step: the largest deviation is −0.41 V, against −0.50 V for the voltage-mode loop.
+6. Load step: the largest deviation is −62.7 mV, against −61.3 mV for the voltage-mode loop.
 7. The commanded current lies 0.40 A above the average.
 
 A cycle-by-cycle simulation of ideal elements and a model, not a measurement. Limits and wind-up belong to the lesson on cascaded loops.

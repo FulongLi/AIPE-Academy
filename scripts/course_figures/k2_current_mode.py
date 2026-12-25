@@ -228,16 +228,17 @@ def fig_step() -> Figure:
     step = R()["load_step"]
     at = v(step["at"])
     cm, vm = step["current_mode"], step["voltage_mode"]
-    fig = Figure(214.0, T("The current-mode loop gives way less to a load step and recovers sooner", "负载阶跃时，电流模式环路的跌落更小、恢复更快"),
+    dip_c, dip_v = abs(v(cm["largest_deviation"])) * 1e3, abs(v(vm["largest_deviation"])) * 1e3
+    fig = Figure(214.0, T("Both loops dip alike at a load step; the current-mode loop recovers sooner", "负载阶跃时两个环路的跌落相近，电流模式环路恢复更快"),
                  T(f"Output voltage in V, mean over each switching period, for a load step from {v(step['from_current']):.1f} A to {v(step['to_current']):.1f} A at time zero (simulation)",
                    f"负载在零时刻由 {v(step['from_current']):.1f} A 阶跃到 {v(step['to_current']):.1f} A 时的输出电压（单位 V，每个开关周期的平均值；仿真）"),
-                 T(f"Two curves that leave 12 V at the load step. With current-mode control and a type 2 the output falls by {abs(v(cm['largest_deviation'])):.2f} V and is "
-                   f"back within 1 % after {v(cm['settling_time']) * 1e3:.2f} ms. With voltage-mode control and a type 3 it falls by {abs(v(vm['largest_deviation'])):.2f} V and "
+                 T(f"Two curves that leave 12 V at the load step. With current-mode control and a type 2 the output dips by {dip_c:.1f} mV and is "
+                   f"back within {v(step['band']) * 1e3:.0f} mV after {v(cm['settling_time']) * 1e3:.2f} ms. With voltage-mode control and a type 3 it dips by {dip_v:.1f} mV and "
                    f"needs {v(vm['settling_time']) * 1e3:.2f} ms.",
-                   f"两条曲线在负载阶跃时离开 12 V。电流模式控制加 2 型补偿器时输出跌落 {abs(v(cm['largest_deviation'])):.2f} V，{v(cm['settling_time']) * 1e3:.2f} ms 后回到 1 % 以内；"
-                   f"电压模式控制加 3 型补偿器时跌落 {abs(v(vm['largest_deviation'])):.2f} V，需要 {v(vm['settling_time']) * 1e3:.2f} ms。"))
-    plot = Plot(fig, 46, 12, 372, 150, (-0.1, 1.0), (11.4, 12.1))
-    plot.grid([11.4, 11.6, 11.8, 12.0], [unit(f"{x:.1f}", "V") for x in (11.4, 11.6, 11.8, 12.0)], zero=False)
+                   f"两条曲线在负载阶跃时离开 12 V。电流模式控制加 2 型补偿器时输出跌落 {dip_c:.1f} mV，{v(cm['settling_time']) * 1e3:.2f} ms 后回到 {v(step['band']) * 1e3:.0f} mV 以内；"
+                   f"电压模式控制加 3 型补偿器时跌落 {dip_v:.1f} mV，需要 {v(vm['settling_time']) * 1e3:.2f} ms。"))
+    plot = Plot(fig, 46, 12, 372, 150, (-0.1, 1.0), (11.92, 12.02))
+    plot.grid([11.92, 11.94, 11.96, 11.98, 12.0], [unit(f"{x:.2f}", "V") for x in (11.92, 11.94, 11.96, 11.98, 12.0)], zero=False)
     ticks = [0.0, 0.25, 0.5, 0.75, 1.0]
     for x in ticks:
         fig.line(plot.px(x), plot.y, plot.px(x), plot.y + plot.h, "grid thin")

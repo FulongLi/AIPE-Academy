@@ -188,22 +188,22 @@ class Defaults(unittest.TestCase):
     def test_load_step_and_the_voltage_mode_loop_of_the_shared_model(self):
         step = self.r["load_step"]
         self.assertTrue(step["executed"])
-        self.assertAlmostEqual(v(step["to_current"]), 2.0 * v(step["from_current"]))
+        self.assertAlmostEqual(v(step["to_current"]), 1.2 * v(step["from_current"]))
+        self.assertAlmostEqual(v(step["to_current"]), 3.0)
         plant = core.Plant()
-        trace = core.simulate(plant, core.design_type3(plant, 10e3), 250 * plant.period, (core.Event(100 * plant.period, "load", 2.4),))
+        trace = core.simulate(plant, core.design_type3(plant, 10e3), 300 * plant.period, (core.Event(150 * plant.period, "load", 4.0),))
         self.assertEqual(step["voltage_mode"]["trace"]["v_out"], trace.v_out)
-        after = trace.v_out[100:]
+        after = trace.v_out[150:]
         self.assertAlmostEqual(v(step["voltage_mode"]["largest_deviation"]), min(after) - 12.0)
         self.assertAlmostEqual(v(step["voltage_mode"]["time_of_largest_deviation"]), (after.index(min(after)) + 1) * plant.period)
-        outside = [k for k, value in enumerate(after) if abs(value - 12.0) > 0.12]
-        self.assertAlmostEqual(v(step["voltage_mode"]["settling_time"]), (outside[-1] + 1) * plant.period)
+        outside = [k for k, value in enumerate(after) if abs(value - 12.0) > 0.005]
+        self.assertAlmostEqual(v(step["voltage_mode"]["settling_time"]), (outside[-1] + 2) * plant.period)
         cm, vm = step["current_mode"], step["voltage_mode"]
-        self.assertLess(abs(v(cm["largest_deviation"])), abs(v(vm["largest_deviation"])))
         self.assertLess(v(cm["settling_time"]), v(vm["settling_time"]))
         self.assertLess(abs(v(cm["final_deviation"])), 1e-3)
         # Before the step both loops hold the output.
-        self.assertAlmostEqual(cm["trace"]["v_out"][99], 12.0, places=3)
-        self.assertAlmostEqual(vm["trace"]["v_out"][99], 12.0, places=3)
+        self.assertAlmostEqual(cm["trace"]["v_out"][149], 12.0, places=3)
+        self.assertAlmostEqual(vm["trace"]["v_out"][149], 12.0, places=3)
 
     def test_peak_to_average(self):
         gap = self.r["peak_to_average"]

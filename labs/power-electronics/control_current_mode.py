@@ -37,7 +37,7 @@ Outputs (JSON)
     plant              control voltage to output: the current-source model, its correction for the ramp, the
                        plant of duty-cycle control for comparison, and points measured on the switched circuit
     compensator        the type 2 for the wanted crossover with its margins
-    load_step          load step from the rated current to twice it, for this loop and for the voltage-mode loop
+    load_step          load step from the rated current to 1.2 times it (2.5 A to 3 A), for this loop and for the voltage-mode loop
                        of control_core.py
     peak_to_average    what lies between the commanded current and the average current, and how it moves with
                        the input voltage
@@ -85,7 +85,8 @@ PERTURBATION = 0.08      # A, the error of the inductor current the figures star
 PERIODS = 3              # periods the figures follow it for
 SMALL = 0.01             # an error counts as gone below this share of its start
 MEASURED = (200.0, 1e3, 5e3, 10e3, 20e3, 25e3)  # Hz, each divides the switching frequency
-SETTLE_BAND = 0.01       # share of the output voltage inside which a load step counts as settled
+STEP_FACTOR = 1.2        # the load current after the step over the current before it (2.5 A to 3 A)
+SETTLE_BAND = 0.005      # V, the band around the output voltage inside which a load step counts as settled
 ASSUMED = ["A current-sensing gain of 0.2 V/A and a compensating ramp of half the falling slope of the inductor current: assumed, describing no product.",
            "An ideal comparator and latch: no delay, no blanking time, no minimum on-time, no noise on the sensed current."] + core.ASSUMED
 LIMITATIONS = ["A model result: a cycle-by-cycle simulation of ideal elements and a current-source model of the plant, not a measurement.",
@@ -294,23 +295,25 @@ def design_type2(plant_function, crossover: float, pole: float, zero_share: floa
 
 
 def step_metrics(time: list[float], v_out: list[float], at: float, nominal: float, band: float = SETTLE_BAND) -> dict:
-    """Largest deviation after a step at time `at`, when it occurs and when the output last leaves the band."""
-    after = [(t - at, v - nominal) for t, v in zip(time, v_out) if t > at + 1e-12]
+    """Largest deviation of the per-period means after a step at time `at`, when it occurs, and the recovery time:
+    the end of the first period from which the mean stays inside the band."""
+    after = [(t - at, value - nominal) for t, value in zip(time, v_out) if t > at + 1e-12]
     worst = min(after, key=lambda row: row[1])
-    outside = [t for t, dv in after if abs(dv) > band * nominal]
+    outside = [k for k, (_, dv) in enumerate(after) if abs(dv) > band]
+    recovery = 0.0 if not outside else after[min(outside[-1] + 1, len(after) - 1)][0]
     return {"largest_deviation": q(worst[1], "V"), "time_of_largest_deviation": q(worst[0], "s"),
-            "settling_time": q(outside[-1] if outside else 0.0, "s"), "final_deviation": q(after[-1][1], "V")}
+            "settling_time": q(recovery, "s"), "final_deviation": q(after[-1][1], "V")}
 
 
 def load_step(plant: core.Plant, sense: float, ramp: float, compensator: core.Compensator, level: float, start: tuple[float, float],
-              before: int = 100, after: int = 150) -> dict:
-    """Load step to twice the current, with this loop and with the voltage-mode loop of control_core."""
-    at, heavy = before * plant.period, plant.load / 2.0
+              before: int = 150, after: int = 150) -> dict:
+    """Load step to 1.2 times the current, with this loop and with the voltage-mode loop of control_core."""
+    at, heavy = before * plant.period, plant.load / STEP_FACTOR
     current = run_peak(plant, sense, ramp, before + after, level, start, compensator=compensator, load_at=(before, heavy))
     type3 = core.design_type3(plant, CROSSOVER)
     voltage = core.simulate(plant, type3, (before + after) * plant.period, (core.Event(at, "load", heavy),))
     return {"from_current": q(plant.current, "A"), "to_current": q(plant.v_out / heavy, "A"), "at": q(at, "s"),
-            "band": q(SETTLE_BAND * plant.v_out, "V"),
+            "band": q(SETTLE_BAND, "V"),
             "current_mode": {**step_metrics(current["time"], current["v_out"], at, plant.v_out),
                              "trace": {"time": current["time"], "v_out": current["v_out"], "i_l": current["i_l"]}},
             "voltage_mode": {**step_metrics(voltage.time, voltage.v_out, at, plant.v_out), "compensator": "control_core.design_type3 at the same crossover",

@@ -53,8 +53,8 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
             f(v(comp["zero"]) / 1e3, 1, "kHz"),
             f(v(comp["phase_margin"]), 1) + "\u00b0",
             f(v(comp["phase_margin_from_measured_point"]), 1) + "\u00b0",
-            f(v(step["current_mode"]["largest_deviation"]), 2, "V"),
-            f(v(step["voltage_mode"]["largest_deviation"]), 2, "V"),
+            f(v(step["current_mode"]["largest_deviation"]) * 1e3, 1, "mV"),
+            f(v(step["voltage_mode"]["largest_deviation"]) * 1e3, 1, "mV"),
             f(v(step["current_mode"]["settling_time"]) * 1e3, 2, "ms"),
             f(v(step["voltage_mode"]["settling_time"]) * 1e3, 2, "ms"),
             f(v(gap["gap"]), 2, "A"),
@@ -63,7 +63,7 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
     def test_the_quoted_values_are_the_ones_printed_in_the_lesson(self):
         self.assertEqual(self.quoted(), ["80 A/ms", "40 A/ms", MINUS + "1.00", MINUS + "1.50", MINUS + "0.33", MINUS + "0.43", "0.08 A", "328 Hz",
                                          "31.8 kHz", "27.6 dB", "26.9 dB", "354 Hz", "9.3\u00b0", "2.0 kHz", "80.7\u00b0", "71.5\u00b0",
-                                         MINUS + "0.41 V", MINUS + "0.50 V", "0.09 ms", "0.37 ms", "0.40 A"])
+                                         MINUS + "62.7 mV", MINUS + "61.3 mV", "0.21 ms", "0.42 ms", "0.40 A"])
         text = self.text()
         for string in self.quoted():
             self.assertIn(string.lstrip(MINUS), text, string)
@@ -122,15 +122,21 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(comp["pole"]), plant.esr_zero)
         self.assertAlmostEqual(v(comp["crossover"]), 10e3, delta=1.0)
         self.assertLess(v(comp["phase_margin_from_measured_point"]), v(comp["phase_margin"]))
-        # The load step: "falls by 0.41 V and is back within 1 % after 0.09 ms. The voltage-mode loop ... 0.50 V and 0.37 ms."
+        # The load step: "dips by 62.7 mV and is back within 5 mV after 0.21 ms. The voltage-mode loop ... 61.3 mV and 0.42 ms."
         step = r["load_step"]
-        self.assertAlmostEqual(v(step["band"]), 0.01 * 12.0)
-        self.assertEqual((v(step["from_current"]), v(step["to_current"])), (2.5, 5.0))
-        self.assertLess(abs(v(step["current_mode"]["largest_deviation"])), abs(v(step["voltage_mode"]["largest_deviation"])))
+        self.assertEqual(v(step["band"]), 0.005)
+        self.assertEqual((v(step["from_current"]), v(step["to_current"])), (2.5, 3.0))
         self.assertLess(v(step["current_mode"]["settling_time"]), v(step["voltage_mode"]["settling_time"]))
-        # Figure 5's alternative text: back within a tenth of a millisecond; the other loop needs several times longer.
-        self.assertLess(v(step["current_mode"]["settling_time"]), 1e-4)
-        self.assertGreater(v(step["voltage_mode"]["settling_time"]), 3.0 * v(step["current_mode"]["settling_time"]))
+        # Figure 5: both loops dip by about the same amount within the first periods; recovery in about half the time.
+        dips = [abs(v(step[k]["largest_deviation"])) for k in ("current_mode", "voltage_mode")]
+        self.assertLess(abs(dips[0] / dips[1] - 1.0), 0.05)
+        for k in ("current_mode", "voltage_mode"):
+            self.assertLessEqual(v(step[k]["time_of_largest_deviation"]), 5e-5)
+        self.assertAlmostEqual(v(step["current_mode"]["settling_time"]) / v(step["voltage_mode"]["settling_time"]), 0.5, delta=0.1)
+        # The voltage-mode loop stays linear at this step: its control voltage keeps away from its limits.
+        plant_ = core.Plant()
+        control = core.simulate(plant_, core.design_type3(plant_, 10e3), 300 * plant_.period, (core.Event(150 * plant_.period, "load", 4.0),)).control
+        self.assertTrue(0.05 * core.V_RAMP < min(control) and max(control) < 0.95 * core.V_RAMP)
         # "lower by half the ripple, and the ramp takes its own share: 0.40 A in all, on a load current of 2.5 A."
         gap = r["peak_to_average"]
         self.assertAlmostEqual(v(gap["half_ripple"]), v(r["operating_point"]["ripple"]) / 2.0, places=3)
@@ -145,11 +151,11 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
 
     def test_the_voltage_mode_numbers_are_the_shared_model_s(self):
         plant = core.Plant()
-        trace = core.simulate(plant, core.design_type3(plant, 10e3), 250 * plant.period, (core.Event(100 * plant.period, "load", plant.load / 2.0),))
-        after = trace.v_out[100:]
-        self.assertEqual(f(min(after) - plant.v_out, 2, "V"), MINUS + "0.50 V")
-        outside = [k for k, value in enumerate(after) if abs(value - plant.v_out) > 0.01 * plant.v_out]
-        self.assertEqual(f((outside[-1] + 1) * plant.period * 1e3, 2, "ms"), "0.37 ms")
+        trace = core.simulate(plant, core.design_type3(plant, 10e3), 300 * plant.period, (core.Event(150 * plant.period, "load", 4.0),))
+        after = trace.v_out[150:]
+        self.assertEqual(f((min(after) - plant.v_out) * 1e3, 1, "mV"), MINUS + "61.3 mV")
+        outside = [k for k, value in enumerate(after) if abs(value - plant.v_out) > 0.005]
+        self.assertEqual(f((outside[-1] + 2) * plant.period * 1e3, 2, "ms"), "0.42 ms")
         # The type 3 of the shared model is the one the previous lesson states: crossover 10 kHz, 66.2 degrees.
         found = core.margins(lambda s: core.loop_gain(plant, core.design_type3(plant, 10e3), s))
         self.assertEqual(f(found["phase_margin"], 1), "66.2")
@@ -223,8 +229,8 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
         peak = outputs[f"{folder}/k2-peak.svg"]
         self.assertIn(f"{v(op['control_voltage_without_ramp']):.2f} V", peak)
         step = outputs[f"{folder}/k2-step.svg"]
-        self.assertIn(f"{abs(v(self.r['load_step']['voltage_mode']['largest_deviation'])):.2f} V", step)
-        self.assertIn(f"{abs(v(self.r['load_step']['current_mode']['largest_deviation'])):.2f} V", step)
+        self.assertIn(f"{abs(v(self.r['load_step']['voltage_mode']['largest_deviation'])) * 1e3:.1f} mV", step)
+        self.assertIn(f"{abs(v(self.r['load_step']['current_mode']['largest_deviation'])) * 1e3:.1f} mV", step)
         plant = outputs[f"{folder}/k2-plant.svg"]
         self.assertIn(f"{v(self.r['plant']['with_ramp']['pole']):.0f} Hz", plant)
 
