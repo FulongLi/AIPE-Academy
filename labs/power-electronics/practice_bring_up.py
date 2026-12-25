@@ -42,7 +42,7 @@ Outputs (JSON)
     auxiliary       stage 1: gate levels, dead time, gate charge and the expected supply currents
     voltage_stages  stages 2 and 3: stored energy, modulation index, loss, expected supply current
                     with its band and the current limit, and the peak voltage across a device;
-                    the same with the rated current at the starting voltage, where it can be driven
+                    the overshoot of the rated current at the starting voltage, where it can be driven
     energy          the stored energy against what a device withstands in a short circuit
     overshoot       turn-off overshoot against the switched current at the lowest and the full voltage
     power_stages    stage 4: loss, sink, case and junction temperature, the band of the sink
@@ -334,7 +334,9 @@ def analyse(c_link: float = C_LINK, v_start: float = V_START, test_current: floa
 
     # The rated current at the starting voltage, where that voltage can drive it: the overshoot of the full current, seen early.
     if lc.I_RATED * impedance <= v_start / 2.0:
-        full_current = voltage_stage(v_start, lc.I_RATED, c_link, t_ambient, tolerance, margin)
+        off = turn_off(v_start, lc.I_RATED, t_ambient)
+        full_current = {"modulation_index": q(lc.I_RATED * impedance / (v_start / 2.0), "1"),
+                        "turn_off_overshoot": q(off["overshoot"], "V"), "device_peak_voltage": q(off["peak"], "V")}
     else:
         full_current = {"skipped": f"{v_start:.0f} V cannot drive the rated current through the phase inductors"}
 
