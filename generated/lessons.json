@@ -3607,6 +3607,108 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/two-level-inverter-switching-states-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-18-06sc-2011"
+      ],
+      "concept": "vectors-matrices-and-state-space",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/state_space.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write a circuit's two storage laws as dx/dt = Ax + Bu and say what each entry of the matrix means",
+        "Find the resting point of the state from two equations with two unknowns",
+        "Read the eigenvalues of a 2×2 matrix as a decay rate and a ringing frequency, or as two time constants"
+      ],
+      "level": "undergraduate",
+      "module": "f.linear-algebra",
+      "next": [
+        "transfer-functions-and-bode-plots"
+      ],
+      "prerequisites": [
+        "rlc-circuits-and-resonance"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "0c8f38df94aeb6a08f61280e6d2f5030f115eec1928d477068ec2431b19b887d",
+      "slug": "vectors-matrices-and-state-space",
+      "source": "curriculum/foundations/mathematics/vectors-matrices-and-state-space.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Vectors, matrices and state space",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "mathematics",
+      "translation_status": "original",
+      "translations": {
+        "en": "vectors-matrices-and-state-space",
+        "zh-CN": "vectors-matrices-and-state-space-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/vectors-matrices-and-state-space/"
+    },
+    {
+      "academic_references": [
+        "mit-18-06sc-2011"
+      ],
+      "concept": "vectors-matrices-and-state-space",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/state_space.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把电路的两条储能定律写成 dx/dt = Ax + Bu，并说出矩阵每个元素的含义",
+        "解两个未知数的两个方程，求出状态的静止点",
+        "把 2×2 矩阵的特征值读成衰减率和振荡频率，或者两个时间常数"
+      ],
+      "level": "undergraduate",
+      "module": "f.linear-algebra",
+      "next": [
+        "transfer-functions-and-bode-plots-zh"
+      ],
+      "prerequisites": [
+        "rlc-circuits-and-resonance-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "750d1bb98943badf0327586ec942c781647b3a930bcdf96d7f411028296cb63f",
+      "slug": "vectors-matrices-and-state-space-zh",
+      "source": "curriculum/foundations/mathematics/vectors-matrices-and-state-space.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "向量、矩阵与状态空间",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "mathematics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "vectors-matrices-and-state-space",
+        "zh-CN": "vectors-matrices-and-state-space-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/vectors-matrices-and-state-space-zh/"
     }
   ],
   "schema_version": "0.2.0"

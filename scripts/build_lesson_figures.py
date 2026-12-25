@@ -24,6 +24,7 @@ SCRIPTS = (
     "build_resonance_figures",
     "build_field_figures",
     "build_signal_figures",
+    "build_state_space_figures",
 )
 
 

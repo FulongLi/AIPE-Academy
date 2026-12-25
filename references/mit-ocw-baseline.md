@@ -196,7 +196,7 @@ Scope (AIPE summary in its own words):
 | Available public resources | Lecture Videos, Lecture Notes, Problem-solving Videos, Instructor Insights, Problem Sets, Problem Set Solutions, Exams, Exam Solutions |
 | Main knowledge areas (AIPE tags) | linear-algebra, systems-of-linear-equations, matrix-factorization, vector-spaces-and-rank, orthogonality-and-least-squares, determinants, eigenvalues-and-eigenvectors, matrix-exponential-and-state-space, symmetric-and-positive-definite-matrices, singular-value-decomposition, incidence-matrices-and-networks, linear-transformations-and-change-of-basis, complex-matrices-fourier-series-and-fft |
 | Relevant AIPE modules | `f.linear-algebra` (core), `f.signals` (introductory) |
-| Lessons citing this course | — |
+| Lessons citing this course | `vectors-matrices-and-state-space`, `vectors-matrices-and-state-space-zh` |
 | Access limitations | pages/calendar/ is not retrievable: it answers HTTP 301 to resources/calendar/index.html, which itself answers HTTP 301 to the same URL (redirect loop, checked 2026-10-20); this OCW Scholar course has no readable calend…; Lecture notes exist only as per-session 'lecture summary' PDFs; problem sets, solutions and exams are PDFs; none were opened (metadata only).; Lecture and recitation videos were not viewed; only their titles as listed on HTML pages are recorded.; (+4 more in the JSON source) |
 | Verification | verified on 2026-10-20 (HTTP 200; syllabus HTTP 200) |
 

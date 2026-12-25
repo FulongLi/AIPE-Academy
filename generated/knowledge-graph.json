@@ -801,7 +801,7 @@
       }
     }
   ],
-  "lesson_count": 69,
+  "lesson_count": 71,
   "modules": [
     {
       "academic_references": [],
@@ -924,7 +924,10 @@
         "foundation_module": "F09",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "vectors-matrices-and-state-space",
+        "vectors-matrices-and-state-space-zh"
+      ],
       "related": [
         "f.computation",
         "f.signals"
@@ -932,7 +935,7 @@
       "requires": [
         "f.quantities"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Systems of linear equations, matrices and state-space descriptions, introduced when node equations and dynamic models need them.",
         "zh": "线性方程组、矩阵与状态空间描述，在节点方程与动态模型需要时引入。"

@@ -20,7 +20,7 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Learning with AI | `f.learning-with-ai` Learning with AI | outline | `orientation` (outline) | — | — |
 | Engineering Mathematics | `f.quantities` Quantities, units and algebra | available | `dc-circuit-fundamentals` (available); `first-circuit-zh` (available) | MIT 22.081J (introductory); MIT 8.21 (introductory) | — |
 | Engineering Mathematics | `f.calculus` Calculus and differential equations | draft | `rates-areas-and-first-order-equations` (draft); `rates-areas-and-first-order-equations-zh` (draft) | MIT 18.01SC (core); MIT 18.02SC (core); MIT 18.03SC (partial) | `f.quantities` |
-| Engineering Mathematics | `f.linear-algebra` Linear algebra and state space | planned | — | MIT 18.06SC (core); MIT 18.02SC (partial); MIT 18.03SC (partial) | `f.quantities` |
+| Engineering Mathematics | `f.linear-algebra` Linear algebra and state space | draft | `vectors-matrices-and-state-space` (draft); `vectors-matrices-and-state-space-zh` (draft) | MIT 18.06SC (core); MIT 18.02SC (partial); MIT 18.03SC (partial) | `f.quantities` |
 | Physics | `f.electromagnetism` Electricity and magnetism | draft | `fields-flux-and-induction` (draft); `fields-flux-and-induction-zh` (draft) | MIT 6.013 (core); MIT 8.02 (core); MIT 6.012 (partial); MIT 6.685 (partial); MIT 8.21 (introductory) | `f.quantities`, `f.calculus` |
 | Electrical Circuits | `f.dc-circuits` DC circuits | available | `dc-circuit-fundamentals` (available); `first-circuit-zh` (available) | MIT 6.002 (core); MIT 8.02 (introductory) | `f.quantities` |
 | Electrical Circuits | `f.dynamics` Energy storage dynamics | draft | `capacitors-inductors-and-rc-rl-transients` (draft); `capacitors-inductors-and-rc-rl-transients-zh` (draft); `rlc-circuits-and-resonance` (draft); `rlc-circuits-and-resonance-zh` (draft) | MIT 6.002 (core); MIT 18.03SC (partial); MIT 8.02 (partial); MIT 6.013 (introductory) | `f.dc-circuits`, `f.calculus` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 15 |
+| draft | 16 |
 | outline | 9 |
-| planned | 39 |
+| planned | 38 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.
