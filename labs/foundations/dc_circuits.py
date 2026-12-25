@@ -1,6 +1,6 @@
 """DC circuit fundamentals: Ohm's law, power and energy, series and parallel
-networks, the loaded voltage divider, a small nodal solver and conservation
-checks.
+networks, the loaded voltage divider with its power balance, a source with an
+internal resistance, a small nodal solver and conservation checks.
 
 Companion lab for the AIPE Academy lesson
 curriculum/foundations/circuits/dc-circuit-fundamentals.md.  Python 3.10+
@@ -25,6 +25,17 @@ branches         list of dicts {"type": "R" | "V" | "I", "nodes": [a, b],
                  solve_network() for the sign conventions
 branch_currents  signed currents in A at one node, positive when leaving it
 loop_voltages    signed voltages in V around one loop, drops positive
+loads            load resistances in Ohm for the divider; None stands for no load
+v_open, r_internal, i_load
+                 open-circuit voltage (V), internal resistance (Ohm, > 0) and
+                 load current (A, from 0 to the short-circuit current) of a
+                 source modelled as an ideal source in series with a resistance
+
+The default example uses the figures of the course's small converter: its
+load, 12 V across 4.8 Ohm (2.5 A, 30 W), and a 24 V source.  The divider that
+tries to make 12 V from 24 V has two resistors of 2.4 Ohm; the internal
+resistance of the source, 0.2 Ohm, is an assumed value and describes no
+product.
 
 Model assumptions
 -----------------
@@ -57,14 +68,17 @@ network with a floating node, a loop of ideal voltage sources, a branch whose
 two terminals are the same node, a duplicate branch name or an unknown element
 type; a conservation check with no values; and any input, result or
 intermediate sum that overflows the floating-point range (reported as a
-ValueError naming the inputs, never as a traceback).  No result ever contains
+ValueError naming the inputs, never as a traceback).  The divider's power
+balance raises if the power from the source is not the sum of the resistor
+powers or if the nodal solver finds another output voltage; the source model
+raises if the nodal solver finds another terminal voltage.  No result ever contains
 NaN or inf; the CLI serialises with json.dumps(..., allow_nan=False).
 
 Limits of the model
 -------------------
 All results are analytical or numerical teaching values, not validated
 hardware performance.  Real resistors have tolerance, temperature coefficients
-and power ratings; real sources have internal resistance and current limits;
+and power ratings; real sources have internal resistance (modelled only by real_source) and current limits;
 real wires have resistance; measured values carry instrument error.  The nodal
 solver is written for small networks (at most 50 unknowns), DC only, with
 independent sources and resistors; it has no controlled sources, no reactive
@@ -83,15 +97,19 @@ How to reproduce (run from the repository root)
 ----------------------------------------------
     python labs/foundations/dc_circuits.py                 # default example, JSON
     python labs/foundations/dc_circuits.py --json          # same, explicit flag
-    python labs/foundations/dc_circuits.py ohm --v 6 --r 300
-    python labs/foundations/dc_circuits.py power --v 6 --i 0.02 --hours 0.5
-    python labs/foundations/dc_circuits.py series 10000 10000
-    python labs/foundations/dc_circuits.py parallel 10000 10000
-    python labs/foundations/dc_circuits.py divider --v-in 12 --r-top 10000 --r-bottom 10000 --r-load 10000
+    python labs/foundations/dc_circuits.py ohm --v 12 --r 4.8
+    python labs/foundations/dc_circuits.py power --v 12 --i 2.5 --hours 0.5
+    python labs/foundations/dc_circuits.py series 2.4 2.4
+    python labs/foundations/dc_circuits.py parallel 2.4 4.8
+    python labs/foundations/dc_circuits.py divider --v-in 24 --r-top 2.4 --r-bottom 2.4 --r-load 4.8
+    python labs/foundations/dc_circuits.py balance --r-load 4.8
+    python labs/foundations/dc_circuits.py loading --loads 48 12 4.8 1.2
+    python labs/foundations/dc_circuits.py dropper --v-in 24 --v-out 12 --r-load 4.8
+    python labs/foundations/dc_circuits.py source --v-open 24 --r-internal 0.2 --i-load 2.5
     python labs/foundations/dc_circuits.py network --example two-source
-    python labs/foundations/dc_circuits.py network --branch V,in,0,12 --branch R,in,out,10000 --branch R,out,0,10000
-    python labs/foundations/dc_circuits.py check --currents -0.0008 0.0004 0.0004 --voltages -12 8 4
-    python labs/foundations/dc_circuits.py --plot --out loading.png divider --v-in 12 --r-top 10000 --r-bottom 10000 --r-load 10000
+    python labs/foundations/dc_circuits.py network --branch V,in,0,24 --branch R,in,out,2.4 --branch R,out,0,2.4
+    python labs/foundations/dc_circuits.py check --currents -6 4 2 --voltages -24 14.4 9.6
+    python labs/foundations/dc_circuits.py --plot --out loading.png divider --v-in 24 --r-top 2.4 --r-bottom 2.4 --r-load 4.8
 
 Exit code 0 on success; stdout then carries exactly one JSON document, and any
 notice (plot written, matplotlib missing, nothing to plot) goes to stderr.  On
@@ -106,10 +124,18 @@ import math
 import numbers
 import sys
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 OHM = "Ohm"
 MAX_UNKNOWNS = 50
+
+# The figures of the course's small converter, used by the default example.
+COURSE_SOURCE_VOLTAGE = 24.0       # V
+COURSE_LOAD_VOLTAGE = 12.0         # V
+COURSE_LOAD_RESISTANCE = 4.8       # Ohm, so 2.5 A and 30 W at 12 V
+DIVIDER_RESISTANCE = 2.4           # Ohm, each of the two equal resistors of the lesson's divider
+SOURCE_INTERNAL_RESISTANCE = 0.2   # Ohm, assumed; describes no product
+LOAD_STEPS = (None, 48.0, 24.0, 12.0, 4.8, 2.4, 1.2)  # Ohm; None is no load: the steps of the lesson's figure
 
 COMMON_ASSUMPTIONS = [
     "lumped ideal elements: resistors obey V = I R exactly at constant temperature",
@@ -122,20 +148,20 @@ COMMON_ASSUMPTIONS = [
 COMMON_LIMITATIONS = [
     "analytical/numerical teaching model, not validated hardware performance",
     "no resistor tolerance, temperature coefficient, power rating or self-heating",
-    "no source internal resistance, current limit or wiring resistance",
+    "sources are ideal except in real_source, which models one internal resistance; no current limit or wiring resistance",
     "no measurement error model",
 ]
 
 EXAMPLE_NETWORKS = {
     "single-resistor": [
-        {"name": "V1", "type": "V", "nodes": ["a", "0"], "value": 6.0},
-        {"name": "R1", "type": "R", "nodes": ["a", "0"], "value": 300.0},
+        {"name": "V1", "type": "V", "nodes": ["a", "0"], "value": COURSE_LOAD_VOLTAGE},
+        {"name": "R1", "type": "R", "nodes": ["a", "0"], "value": COURSE_LOAD_RESISTANCE},
     ],
     "loaded-divider": [
-        {"name": "V1", "type": "V", "nodes": ["in", "0"], "value": 12.0},
-        {"name": "Rtop", "type": "R", "nodes": ["in", "out"], "value": 10000.0},
-        {"name": "Rbottom", "type": "R", "nodes": ["out", "0"], "value": 10000.0},
-        {"name": "Rload", "type": "R", "nodes": ["out", "0"], "value": 10000.0},
+        {"name": "V1", "type": "V", "nodes": ["in", "0"], "value": COURSE_SOURCE_VOLTAGE},
+        {"name": "Rtop", "type": "R", "nodes": ["in", "out"], "value": DIVIDER_RESISTANCE},
+        {"name": "Rbottom", "type": "R", "nodes": ["out", "0"], "value": DIVIDER_RESISTANCE},
+        {"name": "Rload", "type": "R", "nodes": ["out", "0"], "value": COURSE_LOAD_RESISTANCE},
     ],
     "two-source": [
         {"name": "V1", "type": "V", "nodes": ["n1", "0"], "value": 12.0},
@@ -755,8 +781,8 @@ def solve_network(branches, ground="0"):
 def example_network(name="loaded-divider"):
     """Return a fresh copy of one of the built-in example branch lists.
 
-    Names: "single-resistor" (6 V across 300 Ohm), "loaded-divider" (12 V,
-    10 kOhm / 10 kOhm, 10 kOhm load) and "two-source" (12 V source, 2 kOhm,
+    Names: "single-resistor" (12 V across 4.8 Ohm), "loaded-divider" (24 V,
+    2.4 Ohm / 2.4 Ohm, 4.8 Ohm load) and "two-source" (12 V source, 2 kOhm,
     4 kOhm and a 1.5 mA current source meeting at one node).
     """
     try:
@@ -858,19 +884,227 @@ def kcl_kvl_check(branch_currents=None, loop_voltages=None, rel_tol=1e-9, abs_to
 # Default example and plotting
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# The divider's power balance and a source with an internal resistance
+# ---------------------------------------------------------------------------
+
+def _agree(name, a, b, scale):
+    """Raise if two results that must be equal differ by more than rounding."""
+    if abs(a - b) > 1e-9 * max(abs(scale), 1e-300):
+        raise ValueError(f"internal check failed: {name} differs between two calculations ({a!r} against {b!r})")
+
+
+def divider_power_balance(v_in, r_top, r_bottom, r_load=None):
+    """Where the power of the source goes in a two-resistor divider.
+
+    Arguments as for voltage_divider(); r_load None means no load.  Returns the
+    output voltage, the three currents (through the top resistor, the bottom
+    resistor and the load), the power taken by each resistor (p = v * i with
+    the passive sign convention, so positive), the power the source delivers,
+    their sum, the power lost in the divider itself (top plus bottom resistor)
+    and the efficiency, the share of the source's power that reaches the load.
+
+    Two checks raise ValueError on disagreement: the source power against the
+    sum of the resistor powers, and the output voltage against the nodal
+    solver, which solves the same circuit from Kirchhoff's current law.
+    """
+    base = voltage_divider(v_in, r_top, r_bottom, r_load)
+    v_in = base["input_voltage"]["value"]
+    r_top = base["r_top"]["value"]
+    r_bottom = base["r_bottom"]["value"]
+    v_out = base["output_loaded"]["value"]
+    i_top = (v_in - v_out) / r_top
+    i_bottom = v_out / r_bottom
+    i_load = 0.0 if r_load is None else v_out / base["load_resistance"]["value"]
+    p_top = (v_in - v_out) * i_top
+    p_bottom = v_out * i_bottom
+    p_load = v_out * i_load
+    p_source = v_in * i_top
+    p_sum = _fsum([p_top, p_bottom, p_load])
+    _agree("the power balance", p_source, p_sum, p_source)
+    _agree("Kirchhoff's current law at the output", i_top, i_bottom + i_load, i_top)
+    branches = [
+        {"name": "V1", "type": "V", "nodes": ["in", "0"], "value": v_in},
+        {"name": "Rtop", "type": "R", "nodes": ["in", "out"], "value": r_top},
+        {"name": "Rbottom", "type": "R", "nodes": ["out", "0"], "value": r_bottom},
+    ]
+    if r_load is not None:
+        branches.append({"name": "Rload", "type": "R", "nodes": ["out", "0"], "value": base["load_resistance"]["value"]})
+    nodal = solve_network(branches)["node_voltages"]["out"]["value"]
+    _agree("the output voltage (nodal solver)", v_out, nodal, v_in)
+    efficiency = 0.0 if p_source == 0.0 else p_load / p_source
+    return {
+        "model": "ideal-two-resistor-voltage-divider-power-balance",
+        "validation_status": "analytical-example",
+        "lab_version": __version__,
+        "assumptions": list(COMMON_ASSUMPTIONS) + ["the load is a pure resistance across r_bottom"],
+        "limitations": list(COMMON_LIMITATIONS),
+        "input_voltage": _quantity(v_in, "V"),
+        "r_top": _quantity(r_top, OHM),
+        "r_bottom": _quantity(r_bottom, OHM),
+        "load_resistance": base["load_resistance"],
+        "output_voltage": _quantity(v_out, "V"),
+        "top_voltage": _quantity(v_in - v_out, "V"),
+        "top_current": _quantity(i_top, "A"),
+        "bottom_current": _quantity(i_bottom, "A"),
+        "load_current": _quantity(i_load, "A"),
+        "top_power": _quantity(p_top, "W"),
+        "bottom_power": _quantity(p_bottom, "W"),
+        "load_power": _quantity(p_load, "W"),
+        "source_power": _quantity(p_source, "W"),
+        "sum_of_resistor_powers": _quantity(p_sum, "W"),
+        "power_lost_in_divider": _quantity(p_top + p_bottom, "W"),
+        "efficiency": _quantity(efficiency, "1"),
+        "output_voltage_nodal": _quantity(nodal, "V"),
+    }
+
+
+def divider_against_load(v_in, r_top, r_bottom, loads=LOAD_STEPS):
+    """The divider's power balance for a list of loads, from light to heavy.
+
+    loads: load resistances in Ohm in descending order; None (allowed only as
+    the first entry) stands for no load.  Returns a list of
+    divider_power_balance() results without their metadata.
+    """
+    if isinstance(loads, (str, bytes, dict)) or not hasattr(loads, "__iter__"):
+        raise ValueError("loads must be a list of load resistances in Ohm (None for no load)")
+    loads = list(loads)
+    if not loads:
+        raise ValueError("loads is empty: at least one load resistance in Ohm is needed")
+    rows, previous = [], math.inf
+    for k, load in enumerate(loads):
+        if load is None:
+            if k:
+                raise ValueError("no load (None) can only be the first entry of loads")
+        else:
+            load = _resistance(f"loads[{k}]", load)
+            if load >= previous:
+                raise ValueError("loads must be in descending order of resistance: from a light load to a heavy one")
+            previous = load
+        row = divider_power_balance(v_in, r_top, r_bottom, load)
+        rows.append({key: value for key, value in row.items()
+                     if key not in ("model", "validation_status", "lab_version", "assumptions", "limitations")})
+    return rows
+
+
+def series_dropper(v_in, v_out, r_load):
+    """The best a resistive divider can do: one series resistor chosen so that the load sees v_out.
+
+    v_in: source voltage in V (> 0).  v_out: wanted load voltage in V, above
+    0 and below v_in.  r_load: load resistance in Ohm (> 0).
+
+    A divider that gives v_out with the load connected drops v_in - v_out in
+    its upper resistor, which carries at least the load current; a lower
+    resistor only adds current and loss.  Without the lower resistor the upper
+    one is (v_in - v_out) * r_load / v_out, and the efficiency is v_out / v_in,
+    which no resistive divider for this output exceeds.  The result is checked
+    against divider_power_balance() with a lower resistor a million times the
+    load, and a disagreement raises ValueError.
+    """
+    v_in = _real("v_in", v_in)
+    v_out = _real("v_out", v_out)
+    if not 0.0 < v_out < v_in:
+        raise ValueError(f"v_out must lie between 0 V and v_in = {v_in} V, got {v_out} V")
+    r_load = _resistance("r_load", r_load)
+    i_load = v_out / r_load
+    r_series = (v_in - v_out) / i_load
+    p_series = (v_in - v_out) * i_load
+    p_load = v_out * i_load
+    check = divider_power_balance(v_in, r_series, 1.0e6 * r_load, r_load)
+    if abs(check["output_voltage"]["value"] - v_out) > 1e-5 * v_in or abs(check["efficiency"]["value"] - v_out / v_in) > 1e-5:
+        raise ValueError("internal check failed: the series resistor does not give the wanted output in the divider calculation")
+    return {
+        "model": "series-resistor-chosen-for-a-wanted-load-voltage",
+        "validation_status": "analytical-example",
+        "lab_version": __version__,
+        "assumptions": list(COMMON_ASSUMPTIONS) + ["the load is a pure resistance; the divider has no lower resistor"],
+        "limitations": list(COMMON_LIMITATIONS) + ["the output is right for this one load only: any other load changes it"],
+        "input_voltage": _quantity(v_in, "V"),
+        "output_voltage": _quantity(v_out, "V"),
+        "load_resistance": _quantity(r_load, OHM),
+        "series_resistance": _quantity(r_series, OHM),
+        "load_current": _quantity(i_load, "A"),
+        "series_power": _quantity(p_series, "W"),
+        "load_power": _quantity(p_load, "W"),
+        "source_power": _quantity(p_series + p_load, "W"),
+        "efficiency": _quantity(p_load / (p_series + p_load), "1"),
+    }
+
+
+def real_source(v_open, r_internal, i_load):
+    """A source with an internal resistance: an ideal source in series with a resistor.
+
+    v_open: voltage of the ideal source in V (> 0), which is the terminal
+    voltage when nothing is connected (open circuit).  r_internal: the series
+    resistance in Ohm (> 0).  i_load: current drawn from the terminals in A,
+    from 0 to the short-circuit current v_open / r_internal.
+
+    Returns the terminal voltage v_open - r_internal * i_load, the voltage
+    dropped inside, the short-circuit current, the power delivered at the
+    terminals and the power turned to heat inside.  The terminal voltage is
+    also found by the nodal solver (the load as a current source), and a
+    disagreement raises ValueError.
+    """
+    v_open = _real("v_open", v_open)
+    if v_open <= 0:
+        raise ValueError(f"v_open must be greater than 0 V, got {v_open} V")
+    r_internal = _resistance("r_internal", r_internal)
+    i_load = _real("i_load", i_load)
+    i_short = v_open / r_internal
+    if i_load < 0 or i_load > i_short:
+        raise ValueError(
+            f"i_load must lie between 0 A and the short-circuit current {i_short:g} A, got {i_load} A"
+        )
+    drop = r_internal * i_load
+    v_terminal = v_open - drop
+    nodal = solve_network([
+        {"name": "V1", "type": "V", "nodes": ["inside", "0"], "value": v_open},
+        {"name": "Rinternal", "type": "R", "nodes": ["inside", "terminal"], "value": r_internal},
+        {"name": "Iload", "type": "I", "nodes": ["terminal", "0"], "value": i_load},
+    ])["node_voltages"]["terminal"]["value"]
+    _agree("the terminal voltage (nodal solver)", v_terminal, nodal, v_open)
+    return {
+        "model": "ideal-source-in-series-with-an-internal-resistance",
+        "validation_status": "analytical-example",
+        "lab_version": __version__,
+        "assumptions": list(COMMON_ASSUMPTIONS) + [
+            "the source is an ideal voltage source in series with one constant resistance; the load draws a given current",
+        ],
+        "limitations": [
+            "analytical/numerical teaching model, not validated hardware performance",
+            "a real source is not a constant resistance: it has a current limit, and its voltage depends on temperature and state",
+            "no measurement error model",
+        ],
+        "open_circuit_voltage": _quantity(v_open, "V"),
+        "internal_resistance": _quantity(r_internal, OHM),
+        "short_circuit_current": _quantity(i_short, "A"),
+        "load_current": _quantity(i_load, "A"),
+        "internal_voltage_drop": _quantity(drop, "V"),
+        "terminal_voltage": _quantity(v_terminal, "V"),
+        "terminal_voltage_nodal": _quantity(nodal, "V"),
+        "power_delivered": _quantity(v_terminal * i_load, "W"),
+        "power_lost_inside": _quantity(drop * i_load, "W"),
+    }
+
+
+
 def default_example():
     """The lesson's default numbers in one dict.
 
-    6 V across 300 Ohm for 0.5 h; two 10 kOhm resistors in series and in
-    parallel; a 12 V divider of 10 kOhm / 10 kOhm loaded by 10 kOhm, solved
-    analytically and again by nodal analysis; and a KCL/KVL check on the nodal
-    result (currents at the output node, voltages around the source loop).
+    The load of the course's small converter, 12 V across 4.8 Ohm, for 0.5 h;
+    two 2.4 Ohm resistors in series and in parallel; a 24 V divider of
+    2.4 Ohm / 2.4 Ohm loaded by 4.8 Ohm, solved analytically and again by nodal
+    analysis, with a KCL/KVL check on the nodal result (currents at the output
+    node, voltages around the source loop); the divider's power balance without
+    and with the load and for the loads of the lesson's figure; and the 24 V
+    source with an assumed internal resistance of 0.2 Ohm delivering 2.5 A.
     """
-    ohm_result = ohm(v=6.0, r=300.0)
-    energy = power_energy(6.0, ohm_result["current"]["value"], 0.5)
-    series = series_parallel([10000.0, 10000.0], "series")
-    parallel = series_parallel([10000.0, 10000.0], "parallel")
-    divider = voltage_divider(12.0, 10000.0, 10000.0, 10000.0)
+    ohm_result = ohm(v=COURSE_LOAD_VOLTAGE, r=COURSE_LOAD_RESISTANCE)
+    energy = power_energy(COURSE_LOAD_VOLTAGE, ohm_result["current"]["value"], 0.5)
+    series = series_parallel([DIVIDER_RESISTANCE, DIVIDER_RESISTANCE], "series")
+    parallel = series_parallel([DIVIDER_RESISTANCE, DIVIDER_RESISTANCE], "parallel")
+    bottom_with_load = series_parallel([DIVIDER_RESISTANCE, COURSE_LOAD_RESISTANCE], "parallel")
+    divider = voltage_divider(COURSE_SOURCE_VOLTAGE, DIVIDER_RESISTANCE, DIVIDER_RESISTANCE, COURSE_LOAD_RESISTANCE)
     network = solve_network(example_network("loaded-divider"))
     by_name = {branch["name"]: branch for branch in network["branches"]}
     loop = [
@@ -891,6 +1125,7 @@ def default_example():
         "power_energy": energy,
         "series": series,
         "parallel": parallel,
+        "bottom_parallel_load": bottom_with_load,
         "voltage_divider": divider,
         "network": network,
         "kcl_kvl_check": check,
@@ -899,6 +1134,12 @@ def default_example():
             "divider_output_nodal": _quantity(numerical, "V"),
             "difference": _quantity(numerical - analytical, "V"),
         },
+        "power_balance_unloaded": divider_power_balance(COURSE_SOURCE_VOLTAGE, DIVIDER_RESISTANCE, DIVIDER_RESISTANCE),
+        "power_balance": divider_power_balance(COURSE_SOURCE_VOLTAGE, DIVIDER_RESISTANCE, DIVIDER_RESISTANCE, COURSE_LOAD_RESISTANCE),
+        "against_load": divider_against_load(COURSE_SOURCE_VOLTAGE, DIVIDER_RESISTANCE, DIVIDER_RESISTANCE),
+        "series_dropper": series_dropper(COURSE_SOURCE_VOLTAGE, COURSE_LOAD_VOLTAGE, COURSE_LOAD_RESISTANCE),
+        "real_source": real_source(COURSE_SOURCE_VOLTAGE, SOURCE_INTERNAL_RESISTANCE,
+                                   COURSE_LOAD_VOLTAGE / COURSE_LOAD_RESISTANCE),
     }
 
 
@@ -992,11 +1233,12 @@ def build_parser():
         description=(
             "AIPE Academy DC circuit fundamentals lab: Ohm's law, power and energy, series/parallel "
             "groups, the loaded voltage divider, a small nodal solver and KCL/KVL checks. Without a "
-            "subcommand it prints the lesson's default example (6 V across 300 Ohm; a 12 V divider of "
-            "10 kOhm / 10 kOhm loaded by 10 kOhm) as JSON. All inputs are SI (V, A, Ohm) except "
+            "subcommand it prints the lesson's default example (12 V across 4.8 Ohm; a 24 V divider of "
+            "2.4 Ohm / 2.4 Ohm loaded by 4.8 Ohm, with its power balance; a 24 V source with an internal "
+            "resistance) as JSON. All inputs are SI (V, A, Ohm) except "
             "--hours. Teaching model only: not validated hardware performance."
         ),
-        epilog="Examples:\n  dc_circuits.py ohm --v 6 --r 300\n  dc_circuits.py divider --v-in 12 --r-top 10000 --r-bottom 10000 --r-load 10000\n  dc_circuits.py network --example two-source",
+        epilog="Examples:\n  dc_circuits.py ohm --v 12 --r 4.8\n  dc_circuits.py divider --v-in 24 --r-top 2.4 --r-bottom 2.4 --r-load 4.8\n  dc_circuits.py loading --loads 48 12 4.8 1.2\n  dc_circuits.py network --example two-source",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--json", action="store_true", help="print JSON (always the case; accepted for consistency with other labs)")
@@ -1018,11 +1260,30 @@ def build_parser():
         p_mode = sub.add_parser(mode, help=f"equivalent resistance of resistors in {mode}")
         p_mode.add_argument("resistances", type=float, nargs="+", metavar="OHM", help="resistances in Ohm")
 
-    p_div = sub.add_parser("divider", help="two-resistor voltage divider, optionally loaded")
-    p_div.add_argument("--v-in", type=float, default=12.0, help="input voltage in V (default 12)")
-    p_div.add_argument("--r-top", type=float, default=10000.0, help="top resistor in Ohm (default 10000)")
-    p_div.add_argument("--r-bottom", type=float, default=10000.0, help="bottom resistor in Ohm (default 10000)")
-    p_div.add_argument("--r-load", type=float, default=None, help="load resistor in Ohm across the bottom resistor (default: none)")
+    for name, text in (("divider", "two-resistor voltage divider, optionally loaded"),
+                       ("balance", "where the source's power goes in the divider: each resistor's power and the efficiency")):
+        p_div = sub.add_parser(name, help=text)
+        p_div.add_argument("--v-in", type=float, default=COURSE_SOURCE_VOLTAGE, help="input voltage in V (default 24)")
+        p_div.add_argument("--r-top", type=float, default=DIVIDER_RESISTANCE, help="top resistor in Ohm (default 2.4)")
+        p_div.add_argument("--r-bottom", type=float, default=DIVIDER_RESISTANCE, help="bottom resistor in Ohm (default 2.4)")
+        p_div.add_argument("--r-load", type=float, default=None, help="load resistor in Ohm across the bottom resistor (default: none)")
+
+    p_loading = sub.add_parser("loading", help="the divider's power balance for a list of loads, from light to heavy")
+    p_loading.add_argument("--v-in", type=float, default=COURSE_SOURCE_VOLTAGE, help="input voltage in V (default 24)")
+    p_loading.add_argument("--r-top", type=float, default=DIVIDER_RESISTANCE, help="top resistor in Ohm (default 2.4)")
+    p_loading.add_argument("--r-bottom", type=float, default=DIVIDER_RESISTANCE, help="bottom resistor in Ohm (default 2.4)")
+    p_loading.add_argument("--loads", type=float, nargs="+", metavar="OHM", default=None,
+                           help="load resistances in Ohm in descending order (default: no load, then 48 24 12 4.8 2.4 1.2)")
+
+    p_drop = sub.add_parser("dropper", help="the series resistor that gives a wanted load voltage, and its efficiency")
+    p_drop.add_argument("--v-in", type=float, default=COURSE_SOURCE_VOLTAGE, help="input voltage in V (default 24)")
+    p_drop.add_argument("--v-out", type=float, default=COURSE_LOAD_VOLTAGE, help="wanted load voltage in V (default 12)")
+    p_drop.add_argument("--r-load", type=float, default=COURSE_LOAD_RESISTANCE, help="load resistor in Ohm (default 4.8)")
+
+    p_source = sub.add_parser("source", help="terminal voltage of a source with an internal resistance")
+    p_source.add_argument("--v-open", type=float, default=COURSE_SOURCE_VOLTAGE, help="open-circuit voltage in V (default 24)")
+    p_source.add_argument("--r-internal", type=float, default=SOURCE_INTERNAL_RESISTANCE, help="internal resistance in Ohm (default 0.2, an assumed value)")
+    p_source.add_argument("--i-load", type=float, default=COURSE_LOAD_VOLTAGE / COURSE_LOAD_RESISTANCE, help="load current in A (default 2.5)")
 
     p_net = sub.add_parser("network", help="solve a small DC resistive network by nodal analysis")
     p_net.add_argument("--branch", action="append", default=[], metavar="TYPE,A,B,VALUE[,NAME]",
@@ -1052,7 +1313,7 @@ def run(argv=None):
     try:
         if args.command is None:
             result = default_example()
-            plot_args = (12.0, 10000.0, 10000.0, 10000.0)
+            plot_args = (COURSE_SOURCE_VOLTAGE, DIVIDER_RESISTANCE, DIVIDER_RESISTANCE, COURSE_LOAD_RESISTANCE)
         elif args.command == "ohm":
             result = ohm(v=args.v, i=args.i, r=args.r)
         elif args.command == "power":
@@ -1062,6 +1323,22 @@ def run(argv=None):
         elif args.command == "divider":
             result = voltage_divider(args.v_in, args.r_top, args.r_bottom, args.r_load)
             plot_args = (args.v_in, args.r_top, args.r_bottom, args.r_load)
+        elif args.command == "balance":
+            result = divider_power_balance(args.v_in, args.r_top, args.r_bottom, args.r_load)
+        elif args.command == "loading":
+            rows = divider_against_load(args.v_in, args.r_top, args.r_bottom, LOAD_STEPS if args.loads is None else args.loads)
+            result = {
+                "model": "ideal-two-resistor-voltage-divider-against-load",
+                "validation_status": "analytical-example",
+                "lab_version": __version__,
+                "assumptions": list(COMMON_ASSUMPTIONS) + ["the load is a pure resistance across r_bottom"],
+                "limitations": list(COMMON_LIMITATIONS),
+                "against_load": rows,
+            }
+        elif args.command == "dropper":
+            result = series_dropper(args.v_in, args.v_out, args.r_load)
+        elif args.command == "source":
+            result = real_source(args.v_open, args.r_internal, args.i_load)
         elif args.command == "network":
             if args.example and args.branch:
                 raise ValueError("give either --example or --branch, not both")

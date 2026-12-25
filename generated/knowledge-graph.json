@@ -223,9 +223,12 @@
           "lesson_status": {
             "capacitors-inductors-and-rc-rl-transients": "draft",
             "capacitors-inductors-and-rc-rl-transients-zh": "draft",
+            "circuit-analysis-methods": "draft",
+            "circuit-analysis-methods-zh": "draft",
             "complex-numbers-for-ac-circuits": "draft",
             "complex-numbers-for-ac-circuits-zh": "draft",
-            "dc-circuit-fundamentals": "available",
+            "dc-circuit-fundamentals": "draft",
+            "dc-circuit-fundamentals-zh": "draft",
             "diodes-and-transistors-as-switches": "draft",
             "diodes-and-transistors-as-switches-zh": "draft",
             "feedback-loop-gain-and-stability-margins": "draft",
@@ -236,6 +239,8 @@
             "foundations": "outline",
             "magnetic-circuits-and-inductance": "draft",
             "magnetic-circuits-and-inductance-zh": "draft",
+            "measuring-voltage-current-and-time": "draft",
+            "measuring-voltage-current-and-time-zh": "draft",
             "numerical-integration-of-circuit-equations": "draft",
             "numerical-integration-of-circuit-equations-zh": "draft",
             "periodic-waveforms-average-rms-and-harmonics": "draft",
@@ -245,6 +250,8 @@
             "prerequisite-path-zh": "outline",
             "python-for-engineering-calculations": "draft",
             "python-for-engineering-calculations-zh": "draft",
+            "quantities-units-and-estimation": "draft",
+            "quantities-units-and-estimation-zh": "draft",
             "rates-areas-and-first-order-equations": "draft",
             "rates-areas-and-first-order-equations-zh": "draft",
             "rlc-circuits-and-resonance": "draft",
@@ -257,8 +264,13 @@
           "lessons": [
             "foundations",
             "prerequisite-path-zh",
+            "quantities-units-and-estimation",
+            "quantities-units-and-estimation-zh",
             "first-circuit-zh",
             "dc-circuit-fundamentals",
+            "dc-circuit-fundamentals-zh",
+            "circuit-analysis-methods",
+            "circuit-analysis-methods-zh",
             "rates-areas-and-first-order-equations",
             "rates-areas-and-first-order-equations-zh",
             "capacitors-inductors-and-rc-rl-transients",
@@ -279,6 +291,8 @@
             "fields-flux-and-induction-zh",
             "diodes-and-transistors-as-switches",
             "diodes-and-transistors-as-switches-zh",
+            "measuring-voltage-current-and-time",
+            "measuring-voltage-current-and-time-zh",
             "magnetic-circuits-and-inductance",
             "magnetic-circuits-and-inductance-zh",
             "vectors-matrices-and-state-space",
@@ -530,7 +544,7 @@
         {
           "id": "dc-circuits",
           "lesson_status": {
-            "dc-circuit-fundamentals": "available",
+            "dc-circuit-fundamentals": "draft",
             "first-circuit-zh": "available"
           },
           "lessons": [
@@ -588,7 +602,7 @@
         {
           "id": "ac-prerequisites",
           "lesson_status": {
-            "dc-circuit-fundamentals": "available"
+            "dc-circuit-fundamentals": "draft"
           },
           "lessons": [
             "dc-circuit-fundamentals"
@@ -841,7 +855,7 @@
       }
     }
   ],
-  "lesson_count": 77,
+  "lesson_count": 84,
   "modules": [
     {
       "academic_references": [],
@@ -886,7 +900,10 @@
       },
       "lessons": [
         "dc-circuit-fundamentals",
-        "first-circuit-zh"
+        "dc-circuit-fundamentals-zh",
+        "first-circuit-zh",
+        "quantities-units-and-estimation",
+        "quantities-units-and-estimation-zh"
       ],
       "related": [],
       "requires": [],
@@ -1056,7 +1073,10 @@
         "stage": "01-foundations"
       },
       "lessons": [
+        "circuit-analysis-methods",
+        "circuit-analysis-methods-zh",
         "dc-circuit-fundamentals",
+        "dc-circuit-fundamentals-zh",
         "first-circuit-zh"
       ],
       "related": [
@@ -1191,7 +1211,9 @@
       },
       "lessons": [
         "diodes-and-transistors-as-switches",
-        "diodes-and-transistors-as-switches-zh"
+        "diodes-and-transistors-as-switches-zh",
+        "measuring-voltage-current-and-time",
+        "measuring-voltage-current-and-time-zh"
       ],
       "related": [],
       "requires": [

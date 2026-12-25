@@ -164,4 +164,4 @@ python labs/foundations/diodes_and_transistors.py --on-resistance 0.1
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[电容、电感与 RC/RL 暂态](../circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md)。下一课：[开关单元：Buck、Boost 与半桥](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)。
+上一课：[电场、磁场、磁通与电磁感应](../electromagnetism/fields-flux-and-induction.zh-CN.md)。下一课：[电压、电流和时间的测量](measuring-voltage-current-and-time.zh-CN.md)。

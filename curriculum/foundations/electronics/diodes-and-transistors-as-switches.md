@@ -164,4 +164,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Capacitors, inductors and RC/RL transients](../circuits/capacitors-inductors-and-rc-rl-transients.md). Next: [The switching cell: buck, boost and the half-bridge](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md).
+Previous: [Electric and magnetic fields, flux and induction](../electromagnetism/fields-flux-and-induction.md). Next: [Measuring voltage, current and time](measuring-voltage-current-and-time.md).

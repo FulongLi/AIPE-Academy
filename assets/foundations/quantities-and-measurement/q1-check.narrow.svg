@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 559.16" width="290" height="368.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Carry the units through: what is left says what the result is</title>
+<desc id="figure-desc">Three calculations of units. A resistance times a capacitance: volts per ampere times ampere seconds per volt; the volts cancel, the amperes cancel, and seconds are left, so the result is a time. An inductance divided by a resistance: volt seconds per ampere times amperes per volt; again seconds are left. A resistance divided by an inductance leaves one over seconds, which is not a time: that formula cannot be a time constant.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Carry the units through: what is left</text>
+<text x="6" y="51.28" class="t">says what the result is</text>
+<text x="6" y="75.48" class="s secf">Three formulas with their units written as</text>
+<text x="6" y="99.68" class="s secf">volts, amperes and seconds; equal units above</text>
+<text x="6" y="123.88" class="s secf">and below a line cancel</text>
+<g transform="translate(0 138.9)">
+<rect x="4" y="4" width="428" height="113.49" rx="9.1" class="neutral f"/>
+<text x="14.68" y="27.37" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan font-style="italic">C</tspan> = 4.8 Ω × 100 μF</text>
+<text x="21.35" y="65.75" class="" text-anchor="middle">Ω</text>
+<text x="38.04" y="65.75" class="" text-anchor="middle">·</text>
+<text x="54.73" y="65.75" class="" text-anchor="middle">F</text>
+<text x="71.42" y="65.75" class="" text-anchor="middle">=</text>
+<text x="92.28" y="58.24" class="" text-anchor="middle">V</text>
+<line x1="85.27" y1="60.24" x2="99.29" y2="45.22" class="s1 thin"/>
+<text x="92.28" y="81.61" class="" text-anchor="middle">A</text>
+<line x1="85.27" y1="83.61" x2="99.29" y2="68.59" class="s2 thin"/>
+<line x1="81.43" y1="63.75" x2="103.13" y2="63.75" class="ink thin"/>
+<text x="113.98" y="65.75" class="" text-anchor="middle">·</text>
+<text x="135.68" y="58.24" class="" text-anchor="middle">A</text>
+<line x1="128.67" y1="60.24" x2="142.69" y2="45.22" class="s2 thin"/>
+<text x="149.03" y="58.24" class="" text-anchor="middle">·</text>
+<text x="162.38" y="58.24" class="" text-anchor="middle">s</text>
+<text x="149.03" y="81.61" class="" text-anchor="middle">V</text>
+<line x1="142.02" y1="83.61" x2="156.04" y2="68.59" class="s1 thin"/>
+<line x1="124.83" y1="63.75" x2="173.23" y2="63.75" class="ink thin"/>
+<text x="184.08" y="65.75" class="" text-anchor="middle">=</text>
+<rect x="194.92" y="46.56" width="24.4" height="26.7" rx="6.07" class="accent f"/>
+<text x="207.12" y="65.75" class="t" text-anchor="middle">s</text>
+<text x="14.68" y="105.81" class="s secf" text-anchor="start">a time: 480 μs</text>
+<rect x="4" y="127.5" width="428" height="113.49" rx="9.1" class="neutral f"/>
+<text x="14.68" y="150.87" class="" text-anchor="start"><tspan font-style="italic">L</tspan>/<tspan font-style="italic">R</tspan> = 150 μH / 4.8 Ω</text>
+<text x="21.35" y="189.26" class="" text-anchor="middle">H</text>
+<text x="38.04" y="189.26" class="" text-anchor="middle">/</text>
+<text x="54.73" y="189.26" class="" text-anchor="middle">Ω</text>
+<text x="71.42" y="189.26" class="" text-anchor="middle">=</text>
+<text x="92.28" y="181.74" class="" text-anchor="middle">V</text>
+<line x1="85.27" y1="183.75" x2="99.29" y2="168.73" class="s1 thin"/>
+<text x="105.63" y="181.74" class="" text-anchor="middle">·</text>
+<text x="118.99" y="181.74" class="" text-anchor="middle">s</text>
+<text x="105.63" y="205.11" class="" text-anchor="middle">A</text>
+<line x1="98.62" y1="207.11" x2="112.64" y2="192.09" class="s2 thin"/>
+<line x1="81.43" y1="187.25" x2="129.83" y2="187.25" class="ink thin"/>
+<text x="140.68" y="189.26" class="" text-anchor="middle">·</text>
+<text x="162.38" y="181.74" class="" text-anchor="middle">A</text>
+<line x1="155.37" y1="183.75" x2="169.39" y2="168.73" class="s2 thin"/>
+<text x="162.38" y="205.11" class="" text-anchor="middle">V</text>
+<line x1="155.37" y1="207.11" x2="169.39" y2="192.09" class="s1 thin"/>
+<line x1="151.53" y1="187.25" x2="173.23" y2="187.25" class="ink thin"/>
+<text x="184.08" y="189.26" class="" text-anchor="middle">=</text>
+<rect x="194.92" y="170.06" width="24.4" height="26.7" rx="6.07" class="accent f"/>
+<text x="207.12" y="189.26" class="t" text-anchor="middle">s</text>
+<text x="14.68" y="229.31" class="s secf" text-anchor="start">a time: 31.25 μs</text>
+<rect x="4" y="251.01" width="428" height="113.49" rx="9.1" class="neutral f"/>
+<text x="14.68" y="274.37" class="" text-anchor="start"><tspan font-style="italic">R</tspan>/<tspan font-style="italic">L</tspan> = 4.8 Ω / 150 μH</text>
+<text x="21.35" y="312.76" class="" text-anchor="middle">Ω</text>
+<text x="38.04" y="312.76" class="" text-anchor="middle">/</text>
+<text x="54.73" y="312.76" class="" text-anchor="middle">H</text>
+<text x="71.42" y="312.76" class="" text-anchor="middle">=</text>
+<text x="92.28" y="305.25" class="" text-anchor="middle">V</text>
+<line x1="85.27" y1="307.25" x2="99.29" y2="292.23" class="s1 thin"/>
+<text x="92.28" y="328.61" class="" text-anchor="middle">A</text>
+<line x1="85.27" y1="330.62" x2="99.29" y2="315.6" class="s2 thin"/>
+<line x1="81.43" y1="310.76" x2="103.13" y2="310.76" class="ink thin"/>
+<text x="113.98" y="312.76" class="" text-anchor="middle">·</text>
+<text x="149.03" y="305.25" class="" text-anchor="middle">A</text>
+<line x1="142.02" y1="307.25" x2="156.04" y2="292.23" class="s2 thin"/>
+<text x="135.68" y="328.61" class="" text-anchor="middle">V</text>
+<line x1="128.67" y1="330.62" x2="142.69" y2="315.6" class="s1 thin"/>
+<text x="149.03" y="328.61" class="" text-anchor="middle">·</text>
+<text x="162.38" y="328.61" class="" text-anchor="middle">s</text>
+<line x1="124.83" y1="310.76" x2="173.23" y2="310.76" class="ink thin"/>
+<text x="184.08" y="312.76" class="" text-anchor="middle">=</text>
+<text x="218.17" y="312.76" class="t" text-anchor="middle">1/s</text>
+<text x="14.68" y="352.81" class="s secf" text-anchor="start">not a time: the wrong formula</text>
+</g>
+<g transform="translate(0 512.5)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">volts cancel</text>
+<line x1="174.64" y1="25.54" x2="208.02" y2="25.54" class="s2 thick"/>
+<text x="217.12" y="30.88" class="s">amperes cancel</text>
+</g>
+</svg>

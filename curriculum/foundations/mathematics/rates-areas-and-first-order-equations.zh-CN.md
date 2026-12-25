@@ -141,4 +141,4 @@ AIPE 中做时域仿真的实验脚本，都按图 6 的方式把电路或热网
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[DC circuit fundamentals](../circuits/dc-circuit-fundamentals.md)（仅有英文版）。下一课：[电容、电感与 RC/RL 暂态](../circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md)。
+上一课：[节点法、网孔法与等效电路](../circuits/circuit-analysis-methods.zh-CN.md)。下一课：[电容、电感与 RC/RL 暂态](../circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md)。

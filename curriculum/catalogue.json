@@ -100,6 +100,7 @@
       "计算理想电阻电路并解释单位"
     ],
     "next": [
+      "dc-circuit-fundamentals-zh",
       "dc-circuit-fundamentals",
       "components"
     ],
@@ -126,24 +127,39 @@
       "f.quantities"
     ],
     "concept": "dc-circuit-fundamentals",
+    "translation_status": "original",
     "level": "beginner",
     "type": "lesson",
-    "format": "aipe-lesson-v2",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.md",
+    "language": "en",
     "prerequisites": [
-      "orientation"
-    ],
-    "learning_objectives": [
-      "Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh",
-      "Apply Ohm's law, KCL and KVL to series, parallel and loaded-divider circuits",
-      "Verify hand calculations with a reproducible Python lab and interpret model limits"
+      "orientation",
+      "quantities-units-and-estimation"
     ],
     "next": [
+      "circuit-analysis-methods",
       "rates-areas-and-first-order-equations",
       "components",
       "buck-converter-fundamentals",
       "three-phase-fundamentals"
     ],
-    "estimated_time": 90,
+    "learning_objectives": [
+      "Mark a voltage and a current with reference directions and tell whether an element takes or delivers power",
+      "Find the voltages, currents and powers of a small resistor circuit with Ohm's law and Kirchhoff's two laws",
+      "Explain why a resistive divider cannot make 12 V from 24 V efficiently"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/dc_circuits.py"
+    ],
+    "estimated_time": 50,
     "tools": [
       {
         "id": "python",
@@ -151,21 +167,147 @@
         "optional": false
       }
     ],
-    "status": "available",
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "直流电路基础：电压、电流、功率与电路定律",
+    "slug": "dc-circuit-fundamentals-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "covers": [
+      "f.quantities"
+    ],
+    "concept": "dc-circuit-fundamentals",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "orientation",
+      "quantities-units-and-estimation-zh"
+    ],
+    "next": [
+      "circuit-analysis-methods-zh",
+      "rates-areas-and-first-order-equations-zh",
+      "components",
+      "buck-converter-fundamentals",
+      "three-phase-fundamentals"
+    ],
+    "learning_objectives": [
+      "给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率",
+      "用欧姆定律和基尔霍夫的两条定律，求出一个小型电阻电路的各个电压、电流和功率",
+      "解释为什么电阻分压器不能高效地把 24 V 变成 12 V"
+    ],
     "references": [
-      "references/mit-ocw-catalogue.json",
-      "references/undergraduate-sources.json"
+      "references/mit-ocw-catalogue.json"
     ],
     "academic_references": [
-      "mit-6-002-2007",
-      "mit-8-02-2007",
-      "mit-18-01sc-2010"
+      "mit-6-002-2007"
     ],
     "labs": [
       "labs/foundations/dc_circuits.py"
     ],
-    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.md",
-    "language": "en"
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Node, mesh and equivalent-circuit methods",
+    "slug": "circuit-analysis-methods",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "concept": "circuit-analysis-methods",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/circuit-analysis-methods.md",
+    "language": "en",
+    "prerequisites": [
+      "dc-circuit-fundamentals"
+    ],
+    "next": [
+      "rates-areas-and-first-order-equations"
+    ],
+    "learning_objectives": [
+      "Solve a resistor network by node analysis, and say when mesh analysis is the shorter route",
+      "Replace a network seen from two terminals by its Thevenin or Norton equivalent, and find the voltage across any load",
+      "Use superposition for voltages and currents, and say why it fails for power"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/circuit_methods.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "节点法、网孔法与等效电路",
+    "slug": "circuit-analysis-methods-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "concept": "circuit-analysis-methods",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dc-circuit-fundamentals-zh"
+    ],
+    "next": [
+      "rates-areas-and-first-order-equations-zh"
+    ],
+    "learning_objectives": [
+      "用节点法求解电阻网络，并说出什么时候网孔法更省事",
+      "把从两个端子看进去的网络换成戴维南或诺顿等效电路，并求出任意负载两端的电压",
+      "对电压和电流使用叠加定理，并说明它为什么不适用于功率"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/circuit_methods.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
   },
   {
     "title": "RLC circuits and resonance",
@@ -321,7 +463,7 @@
     ],
     "learning_objectives": [
       "把电路的两条储能定律写成 dx/dt = Ax + Bu，并说出矩阵每个元素的含义",
-      "解两个未知数的两个方程，求出状态的静止点",
+      "解两个未知数的两个方程，求出状态的平衡点",
       "把 2×2 矩阵的特征值读成衰减率和振荡频率，或者两个时间常数"
     ],
     "references": [
@@ -403,7 +545,7 @@
     "source": "curriculum/foundations/mathematics/rates-areas-and-first-order-equations.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals"
+      "dc-circuit-fundamentals-zh"
     ],
     "next": [
       "capacitors-inductors-and-rc-rl-transients-zh"
@@ -493,7 +635,7 @@
     "source": "curriculum/foundations/electronics/diodes-and-transistors-as-switches.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals",
+      "dc-circuit-fundamentals-zh",
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
@@ -584,7 +726,7 @@
     "source": "curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals",
+      "dc-circuit-fundamentals-zh",
       "rates-areas-and-first-order-equations-zh"
     ],
     "next": [
@@ -1039,7 +1181,7 @@
     "source": "curriculum/foundations/computation/python-for-engineering-calculations.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals",
+      "dc-circuit-fundamentals-zh",
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
@@ -1048,7 +1190,7 @@
     "learning_objectives": [
       "让计算全程使用国际单位，只在数值进入或离开程序的地方换算",
       "编写带命名参数的函数，让它返回带单位的数值",
-      "加上能叫停错误结果的校验，并用容差来比较算出的数"
+      "加上能叫停错误结果的检查，并用容差来比较算出的数"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -1414,6 +1556,174 @@
       "labs/foundations/feedback_margins.py"
     ],
     "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Quantities, units and engineering estimation",
+    "slug": "quantities-units-and-estimation",
+    "domain": "foundations",
+    "track": "mathematics",
+    "module": "f.quantities",
+    "concept": "quantities-units-and-estimation",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.md",
+    "language": "en",
+    "prerequisites": [],
+    "next": [
+      "dc-circuit-fundamentals"
+    ],
+    "learning_objectives": [
+      "Carry SI units and prefixes through a calculation, and use the units to check a formula",
+      "Estimate a result before computing it, and give it only the digits its inputs support",
+      "Keep the books of power and energy: input, output, loss and heat"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/foundations/quantities_estimation.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "物理量、单位与工程估算",
+    "slug": "quantities-units-and-estimation-zh",
+    "domain": "foundations",
+    "track": "mathematics",
+    "module": "f.quantities",
+    "concept": "quantities-units-and-estimation",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [],
+    "next": [
+      "dc-circuit-fundamentals-zh"
+    ],
+    "learning_objectives": [
+      "计算时始终带着国际单位制（SI）的单位和词头，并用单位检查公式",
+      "在计算之前先估算结果，并且只保留输入数据能支持的位数（有效数字）",
+      "记清功率和能量的账：输入、输出、损耗和热量"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/foundations/quantities_estimation.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Measuring voltage, current and time",
+    "slug": "measuring-voltage-current-and-time",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "measuring-voltage-current-and-time",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.md",
+    "language": "en",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics",
+      "capacitors-inductors-and-rc-rl-transients",
+      "diodes-and-transistors-as-switches"
+    ],
+    "next": [
+      "magnetic-circuits-and-inductance"
+    ],
+    "learning_objectives": [
+      "Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform",
+      "Compute how much a voltmeter or a shunt changes the circuit it measures",
+      "Read period and amplitude from an oscilloscope grid, and judge whether a sample rate and a bandwidth are enough"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/measurement_basics.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电压、电流和时间的测量",
+    "slug": "measuring-voltage-current-and-time-zh",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "measuring-voltage-current-and-time",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh",
+      "diodes-and-transistors-as-switches-zh"
+    ],
+    "next": [
+      "magnetic-circuits-and-inductance-zh"
+    ],
+    "learning_objectives": [
+      "说出直流电压表、真有效值表和平均值响应表对同一个波形各显示哪个数",
+      "计算电压表或分流器对被测电路的影响",
+      "从示波器的网格上读出周期和幅值，并判断采样率和带宽是否足够"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/measurement_basics.py"
+    ],
+    "estimated_time": 50,
     "tools": [
       {
         "id": "python",
