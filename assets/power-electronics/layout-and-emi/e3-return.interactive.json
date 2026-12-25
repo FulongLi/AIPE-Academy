@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "figure": "e3-return",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "return-capacitance",
+    "kind": "range",
+    "label": {
+      "en": "Capacitance from the DC link to the chassis",
+      "zh-CN": "直流母线到机壳的电容"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "e3-return.f01",
+      "number": 0.1,
+      "value": {
+        "en": "0.1 nF",
+        "zh-CN": "0.1 nF"
+      },
+      "alt": {
+        "en": "With 0.1 nF from the DC link to the chassis the current through the earth conductor peaks at 4.76 A; 13 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 6 ns.",
+        "zh-CN": "直流母线到机壳接 0.1 nF 时，保护接地导体中的电流峰值为 4.76 A；此刻跳变电流的 13 % 经电容返回，机壳以 6 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "4.76 A",
+            "zh-CN": "4.76 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "13 %",
+            "zh-CN": "13 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "6 ns",
+            "zh-CN": "6 ns"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e3-return.f02",
+      "number": 0.22,
+      "value": {
+        "en": "0.22 nF",
+        "zh-CN": "0.22 nF"
+      },
+      "alt": {
+        "en": "With 0.22 nF from the DC link to the chassis the current through the earth conductor peaks at 4.28 A; 22 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 9 ns.",
+        "zh-CN": "直流母线到机壳接 0.22 nF 时，保护接地导体中的电流峰值为 4.28 A；此刻跳变电流的 22 % 经电容返回，机壳以 9 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "4.28 A",
+            "zh-CN": "4.28 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "22 %",
+            "zh-CN": "22 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "9 ns",
+            "zh-CN": "9 ns"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e3-return.f03",
+      "number": 0.47,
+      "value": {
+        "en": "0.47 nF",
+        "zh-CN": "0.47 nF"
+      },
+      "alt": {
+        "en": "With 0.47 nF from the DC link to the chassis the current through the earth conductor peaks at 3.47 A; 36 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 15 ns.",
+        "zh-CN": "直流母线到机壳接 0.47 nF 时，保护接地导体中的电流峰值为 3.47 A；此刻跳变电流的 36 % 经电容返回，机壳以 15 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "3.47 A",
+            "zh-CN": "3.47 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "36 %",
+            "zh-CN": "36 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "15 ns",
+            "zh-CN": "15 ns"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e3-return.f04",
+      "number": 1.0,
+      "value": {
+        "en": "1 nF",
+        "zh-CN": "1 nF"
+      },
+      "alt": {
+        "en": "With 1 nF from the DC link to the chassis the current through the earth conductor peaks at 2.45 A; 55 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 28 ns.",
+        "zh-CN": "直流母线到机壳接 1 nF 时，保护接地导体中的电流峰值为 2.45 A；此刻跳变电流的 55 % 经电容返回，机壳以 28 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "2.45 A",
+            "zh-CN": "2.45 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "55 %",
+            "zh-CN": "55 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "28 ns",
+            "zh-CN": "28 ns"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e3-return.f05",
+      "number": 2.2,
+      "value": {
+        "en": "2.2 nF",
+        "zh-CN": "2.2 nF"
+      },
+      "alt": {
+        "en": "With 2.2 nF from the DC link to the chassis the current through the earth conductor peaks at 1.46 A; 73 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 58 ns.",
+        "zh-CN": "直流母线到机壳接 2.2 nF 时，保护接地导体中的电流峰值为 1.46 A；此刻跳变电流的 73 % 经电容返回，机壳以 58 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "1.46 A",
+            "zh-CN": "1.46 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "73 %",
+            "zh-CN": "73 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "58 ns",
+            "zh-CN": "58 ns"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e3-return",
+      "number": 4.7,
+      "value": {
+        "en": "4.7 nF",
+        "zh-CN": "4.7 nF"
+      },
+      "alt": {
+        "en": "With 4.7 nF from the DC link to the chassis the current through the earth conductor peaks at 0.79 A; 85 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 121 ns.",
+        "zh-CN": "直流母线到机壳接 4.7 nF 时，保护接地导体中的电流峰值为 0.79 A；此刻跳变电流的 85 % 经电容返回，机壳以 121 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "0.79 A",
+            "zh-CN": "0.79 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "85 %",
+            "zh-CN": "85 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "121 ns",
+            "zh-CN": "121 ns"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e3-return.f07",
+      "number": 10.0,
+      "value": {
+        "en": "10 nF",
+        "zh-CN": "10 nF"
+      },
+      "alt": {
+        "en": "With 10 nF from the DC link to the chassis the current through the earth conductor peaks at 0.40 A; 93 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 253 ns.",
+        "zh-CN": "直流母线到机壳接 10 nF 时，保护接地导体中的电流峰值为 0.40 A；此刻跳变电流的 93 % 经电容返回，机壳以 253 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "0.40 A",
+            "zh-CN": "0.40 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "93 %",
+            "zh-CN": "93 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "253 ns",
+            "zh-CN": "253 ns"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e3-return.f08",
+      "number": 22.0,
+      "value": {
+        "en": "22 nF",
+        "zh-CN": "22 nF"
+      },
+      "alt": {
+        "en": "With 22 nF from the DC link to the chassis the current through the earth conductor peaks at 0.19 A; 97 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 553 ns.",
+        "zh-CN": "直流母线到机壳接 22 nF 时，保护接地导体中的电流峰值为 0.19 A；此刻跳变电流的 97 % 经电容返回，机壳以 553 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "0.19 A",
+            "zh-CN": "0.19 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "97 %",
+            "zh-CN": "97 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "553 ns",
+            "zh-CN": "553 ns"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e3-return.f09",
+      "number": 47.0,
+      "value": {
+        "en": "47 nF",
+        "zh-CN": "47 nF"
+      },
+      "alt": {
+        "en": "With 47 nF from the DC link to the chassis the current through the earth conductor peaks at 0.09 A; 98 % of the edge current returns through the capacitor at that moment, and the chassis discharges with a time constant of 1178 ns.",
+        "zh-CN": "直流母线到机壳接 47 nF 时，保护接地导体中的电流峰值为 0.09 A；此刻跳变电流的 98 % 经电容返回，机壳以 1178 ns 的时间常数放电。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak through earth",
+            "zh-CN": "经大地的峰值"
+          },
+          "value": {
+            "en": "0.09 A",
+            "zh-CN": "0.09 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Kept local at the peak",
+            "zh-CN": "峰值时就近返回"
+          },
+          "value": {
+            "en": "98 %",
+            "zh-CN": "98 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "1178 ns",
+            "zh-CN": "1178 ns"
+          }
+        }
+      ]
+    }
+  ]
+}

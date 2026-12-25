@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 779.99" width="290" height="514.08" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Current pushed through a stray capacitance returns to the leg: through a capacitor beside it, or out through earth and the supply</title>
+<desc id="figure-desc">One half-bridge leg on its DC link with the stray capacitances of the switch node drawn dashed, the two ways the chassis current returns, and the three reference symbols. This file is a placeholder that lists what the final drawing holds.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Current pushed through a stray</text>
+<text x="6" y="51.28" class="t">capacitance returns to the leg:</text>
+<text x="6" y="76.92" class="t">through a capacitor beside it, or out</text>
+<text x="6" y="102.57" class="t">through earth and the supply</text>
+<text x="6" y="126.77" class="s secf">Placeholder: schematic, to be drawn with the</text>
+<text x="6" y="150.97" class="s secf">drawing kit</text>
+<g transform="translate(0 165.99)">
+<rect x="8" y="6" width="424" height="589.79" rx="6" class="accent f"/>
+<text x="20" y="31.03" class="" text-anchor="start">One half-bridge leg on its DC link with</text>
+<text x="20" y="56.07" class="" text-anchor="start">the stray capacitances of the switch node</text>
+<text x="20" y="81.1" class="" text-anchor="start">drawn dashed, the two ways the chassis</text>
+<text x="20" y="106.14" class="" text-anchor="start">current returns, and the three reference</text>
+<text x="20" y="131.17" class="" text-anchor="start">symbols.</text>
+<text x="28" y="156.21" class="s secf" text-anchor="start">• DC link and one half-bridge leg</text>
+<text x="28" y="181.24" class="s secf" text-anchor="start">• switch node in the accent colour</text>
+<text x="28" y="206.28" class="s secf" text-anchor="start">• dashed capacitance: device tab to heat</text>
+<text x="37" y="231.31" class="s secf" text-anchor="start">sink</text>
+<text x="28" y="256.34" class="s secf" text-anchor="start">• dashed capacitance: load cable to its</text>
+<text x="37" y="281.38" class="s secf" text-anchor="start">screen</text>
+<text x="28" y="306.41" class="s secf" text-anchor="start">• dashed capacitance across the</text>
+<text x="37" y="331.45" class="s secf" text-anchor="start">gate-driver barrier</text>
+<text x="28" y="356.48" class="s secf" text-anchor="start">• heat sink and screen joined to the</text>
+<text x="37" y="381.52" class="s secf" text-anchor="start">chassis</text>
+<text x="28" y="406.55" class="s secf" text-anchor="start">• capacitor from the DC link to the</text>
+<text x="37" y="431.59" class="s secf" text-anchor="start">chassis</text>
+<text x="28" y="456.62" class="s secf" text-anchor="start">• earth conductor and supply, drawn as a</text>
+<text x="37" y="481.66" class="s secf" text-anchor="start">resistance</text>
+<text x="28" y="506.69" class="s secf" text-anchor="start">• local return and return through earth as</text>
+<text x="37" y="531.72" class="s secf" text-anchor="start">two loops</text>
+<text x="28" y="556.76" class="s secf" text-anchor="start">• symbols: signal reference, chassis,</text>
+<text x="37" y="581.79" class="s secf" text-anchor="start">protective earth</text>
+</g>
+<g transform="translate(0 770.88)">
+
+</g>
+</svg>
