@@ -208,7 +208,7 @@ class VoltageModeLesson(course.LessonChecks, unittest.TestCase):
         # The loop gain of this lesson holds no delay: its phase is that of compensator and converter alone.
         s = 2j * math.pi * 10e3
         self.assertAlmostEqual(abs(cc.loop_gain(lab.PLANT, lab.design("type 3"), s) - lab.design("type 3")(s) * lab.PLANT.control_to_output(s) / cc.V_RAMP), 0.0, places=12)
-        for language, words in (("en", ("without delay", "dq-frame-and-current-loop.md", "(planned)", "distance from")), ("zh-CN", ("没有延迟", "dq-frame-and-current-loop.zh-CN.md", "（计划中）", "的距离"))):
+        for language, words in (("en", ("without delay", "dq-frame-and-current-loop.md", "digital-control-sampling-and-delay.md", "distance from")), ("zh-CN", ("没有延迟", "dq-frame-and-current-loop.zh-CN.md", "digital-control-sampling-and-delay.zh-CN.md", "的距离"))):
             for word in words:
                 self.assertIn(word, self.text(language=language), word)
 
