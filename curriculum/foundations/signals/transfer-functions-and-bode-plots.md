@@ -50,7 +50,7 @@ The factor 20 belongs to ratios of voltages or currents. Worth knowing: a ratio 
 
 ![Gain and phase of an RC low-pass over a logarithmic frequency axis, each with its straight-line asymptotes dashed and a dot at the corner frequency](../../../assets/foundations/signals-and-feedback/s1-corner.svg)
 
-*Figure 4. Gain and phase of the RC low-pass; on the website the resistance can be changed.*
+*Figure 4. Gain and phase of the RC low-pass; on the AIPE website the resistance can be changed.*
 
 Gain and phase drawn this way are a Bode plot. The size of $$1/(1 + j\omega RC)$$ is close to 1 while $$\omega RC$$ is small and close to $$1/(\omega RC)$$ once it is large: flat, then falling by 20 dB per decade. The two straight lines meet at the corner frequency
 
@@ -64,7 +64,7 @@ which is 332 Hz here. At the corner the exact curve lies 3.0 dB below the lines,
 
 ![Gain and phase of an LC filter with its load: a peak near 1.3 kHz with a dot at the resonant frequency, then a straight fall along a dashed line, and a phase that turns from 0 to minus 180 degrees](../../../assets/foundations/signals-and-feedback/s1-damping.svg)
 
-*Figure 5. The output filter of the small converter, 150 μH and 100 μF, with a load of 4.8 Ω; on the website the load can be changed.*
+*Figure 5. The output filter of the small converter, 150 μH and 100 μF, with a load of 4.8 Ω; on the AIPE website the load can be changed.*
 
 The output filter of the small converter is again a voltage divider, with $$sL$$ above and the capacitor in parallel with the load $$R$$ below:
 
