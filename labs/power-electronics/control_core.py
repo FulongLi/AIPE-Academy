@@ -360,6 +360,24 @@ class Trace:
 
 def simulate(plant: Plant, compensator: Compensator | None, duration: float, events: tuple[Event, ...] = (), switched: bool = True,
              steps_per_period: int = 200, ramp: float = V_RAMP, sense: float = SENSE_GAIN, duty: float | None = None,
+             record_every: int | None = None, duty_wave=None, refine: bool = True) -> Trace:
+    """The converter in time (see _simulate_once for the model), with its per-period samples freed of the step size.
+
+    What is left of the time step in a result is of first order and small. With `refine` (the default) and samples
+    taken once per period, the run is made twice, at half the number of steps and at the full number, and each
+    sample is extrapolated to a step of zero from the two: twice the finer value less the coarser. A dip then keeps
+    its printed digits when the step is made finer. A trace recorded within the period (record_every) is one run.
+    """
+    if record_every or not refine or steps_per_period % 2:
+        return _simulate_once(plant, compensator, duration, events, switched, steps_per_period, ramp, sense, duty, record_every, duty_wave)
+    coarse = _simulate_once(plant, compensator, duration, events, switched, steps_per_period // 2, ramp, sense, duty, None, duty_wave)
+    fine = _simulate_once(plant, compensator, duration, events, switched, steps_per_period, ramp, sense, duty, None, duty_wave)
+    both = lambda a, b: [2.0 * y - x for x, y in zip(a, b)]
+    return Trace(time=fine.time, v_out=both(coarse.v_out, fine.v_out), i_l=both(coarse.i_l, fine.i_l), control=both(coarse.control, fine.control))
+
+
+def _simulate_once(plant: Plant, compensator: Compensator | None, duration: float, events: tuple[Event, ...] = (), switched: bool = True,
+             steps_per_period: int = 200, ramp: float = V_RAMP, sense: float = SENSE_GAIN, duty: float | None = None,
              record_every: int | None = None, duty_wave=None) -> Trace:
     """The converter in time, from its steady state, with the voltage loop closed (or open: compensator None).
 
@@ -397,7 +415,7 @@ def simulate(plant: Plant, compensator: Compensator | None, duration: float, eve
         sum_v = sum_i = 0.0
         for k in range(steps_per_period):
             v_out = plant.output(i_l, v_c, load, i_extra)
-            before = control
+            before, i_before = control, i_l
             if compensator is not None:
                 control = compensator.advance(state, reference - sense * v_out, h, 0.0, ramp)
             elif duty_wave is not None:
@@ -413,9 +431,15 @@ def simulate(plant: Plant, compensator: Compensator | None, duration: float, eve
                     share = 1.0
                 else:
                     share, latched_off = (before - r0) / ((r1 - r0) - (control - before)), True
-            i_l, v_c = plant.step(i_l, v_c, share * v_in, h, load, i_extra)
-            sum_v += v_out
-            sum_i += i_l
+            if switched and 0.0 < share < 1.0:
+                # The step that holds the switching instant is taken in its two parts, each with its own switch state.
+                i_l, v_c = plant.step(i_l, v_c, v_in, share * h, load, i_extra)
+                i_l, v_c = plant.step(i_l, v_c, 0.0, (1.0 - share) * h, load, i_extra)
+            else:
+                i_l, v_c = plant.step(i_l, v_c, share * v_in, h, load, i_extra)
+            # Period means by the trapezoidal rule: the value at the start and at the end of each step.
+            sum_v += 0.5 * (v_out + plant.output(i_l, v_c, load, i_extra))
+            sum_i += 0.5 * (i_before + i_l)
             if record_every and k % record_every == 0:
                 trace.time.append(t0 + k * h)
                 trace.v_out.append(v_out)

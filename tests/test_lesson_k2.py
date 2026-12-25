@@ -64,7 +64,7 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
     def test_the_quoted_values_are_the_ones_printed_in_the_lesson(self):
         self.assertEqual(self.quoted(), ["80 A/ms", "40 A/ms", MINUS + "1.00", MINUS + "1.71", "0.63", MINUS + "0.33", MINUS + "0.46", "0.06 A", "328 Hz",
                                          "31.8 kHz", "27.6 dB", "26.9 dB", "354 Hz", "9.2\u00b0", "2.0 kHz", "80.7\u00b0", "71.5\u00b0",
-                                         MINUS + "62.2 mV", MINUS + "60.6 mV", "0.22 ms", "0.45 ms", "0.40 A"])
+                                         MINUS + "62.2 mV", MINUS + "60.5 mV", "0.22 ms", "0.45 ms", "0.40 A"])
         text = self.text()
         for string in self.quoted():
             self.assertIn(string.lstrip(MINUS), text, string)
@@ -159,7 +159,7 @@ class CurrentModeControl(course.LessonChecks, unittest.TestCase):
         plant = core.Plant()
         trace = core.simulate(plant, core.design_type3(plant, 10e3), 300 * plant.period, (core.Event(150 * plant.period, "load", 4.0),))
         after = trace.v_out[150:]
-        self.assertEqual(f((min(after) - plant.v_out) * 1e3, 1, "mV"), MINUS + "60.6 mV")
+        self.assertEqual(f((min(after) - plant.v_out) * 1e3, 1, "mV"), MINUS + "60.5 mV")
         outside = [k for k, value in enumerate(after) if abs(value - plant.v_out) > 0.005]
         self.assertEqual(f((outside[-1] + 2) * plant.period * 1e3, 2, "ms"), "0.45 ms")
         # The type 3 of the shared model is the one the previous lesson states: crossover 10 kHz, 66.2 degrees.
