@@ -131,6 +131,16 @@ Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese edi
 - **Two cross-sections of a device cell** (`s4-cell`, `s4-igbt`) are schematic drawings of layers made by the figure script; they are not circuit diagrams and do not wait for the drawing kit.
 - The three lessons were `planned` entries of the map and are now lessons, so the map holds 42 planned entries. `next` changed on `conduction-and-switching-behaviour` and its `-zh` twin, whose navigation line changed with it, as did that of `capacitors-in-power-converters`. Stage 02 of the seven-stage path lists the new lessons.
 
+## What changes for the website with inductor design, magnetic losses and the transformer
+
+Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`: `inductor-design-step-by-step` and `core-loss-and-winding-loss` in module `pe.magnetics`, `transformer-design-for-converters` in module `pe.isolated`. Their figures arrive as `assets/academy/power-electronics/magnetics/*.svg`, with narrow twins.
+
+- **Two source folders are new**: `curriculum/power-electronics/magnetics-design/` and `curriculum/power-electronics/isolated-and-resonant/`, named after their tracks. The lesson URLs do not contain the folder.
+- **Three more interactive figures**, all of kind `range`: `i1-gap` (air gap, eight steps, unevenly spaced, the designed gap as default), `m1-diameter` (wire diameter, seven steps, unevenly spaced) and `t1-turns` (primary turns, six steps, unevenly spaced).
+- **One placeholder figure.** `t1-model`, the equivalent circuit of the transformer, waits for the repository's drawing kit; the panel names what will be drawn and the file name will not change. The sections through the core and the winding windows (`i1-core`, `i1-window`, `t1-window`) are scale drawings made by the figure script, not circuit diagrams.
+- The three lessons were `planned` entries of the map and are now lessons, so the map holds 39 planned entries. `next` changed on `dead-time-miller-turn-on-and-protection` and its `-zh` twin, whose navigation line now leads to the inductor lesson. Stage 03 of the seven-stage path lists the two magnetics lessons and stage 06 the transformer lesson.
+- `requirements-labs.txt` gained AIPE Magnetics Design at v0.8.0, which the lab of the loss lesson compares itself with when it is installed.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

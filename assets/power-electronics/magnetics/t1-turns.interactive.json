@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "t1-turns",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "turns",
+    "kind": "range",
+    "label": {
+      "en": "Primary turns",
+      "zh-CN": "原边匝数"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "t1-turns.f01",
+      "number": 8,
+      "value": {
+        "en": "8 turns",
+        "zh-CN": "8 匝"
+      },
+      "alt": {
+        "en": "8 primary turns: the flux density peaks at 125 mT, the core loses 0.49 W and the windings 0.12 W, 0.61 W together.",
+        "zh-CN": "原边 8 匝：磁通密度峰值 125 mT，磁芯损耗 0.49 W，绕组损耗 0.12 W，合计 0.61 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "磁通密度峰值"
+          },
+          "value": {
+            "en": "125 mT",
+            "zh-CN": "125 mT"
+          }
+        },
+        {
+          "label": {
+            "en": "Core loss",
+            "zh-CN": "磁芯损耗"
+          },
+          "value": {
+            "en": "0.49 W",
+            "zh-CN": "0.49 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Copper loss",
+            "zh-CN": "铜损"
+          },
+          "value": {
+            "en": "0.12 W",
+            "zh-CN": "0.12 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-turns.f02",
+      "number": 10,
+      "value": {
+        "en": "10 turns",
+        "zh-CN": "10 匝"
+      },
+      "alt": {
+        "en": "10 primary turns: the flux density peaks at 100 mT, the core loses 0.28 W and the windings 0.18 W, 0.46 W together.",
+        "zh-CN": "原边 10 匝：磁通密度峰值 100 mT，磁芯损耗 0.28 W，绕组损耗 0.18 W，合计 0.46 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "磁通密度峰值"
+          },
+          "value": {
+            "en": "100 mT",
+            "zh-CN": "100 mT"
+          }
+        },
+        {
+          "label": {
+            "en": "Core loss",
+            "zh-CN": "磁芯损耗"
+          },
+          "value": {
+            "en": "0.28 W",
+            "zh-CN": "0.28 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Copper loss",
+            "zh-CN": "铜损"
+          },
+          "value": {
+            "en": "0.18 W",
+            "zh-CN": "0.18 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-turns",
+      "number": 12,
+      "value": {
+        "en": "12 turns",
+        "zh-CN": "12 匝"
+      },
+      "alt": {
+        "en": "12 primary turns: the flux density peaks at 83 mT, the core loses 0.18 W and the windings 0.25 W, 0.43 W together.",
+        "zh-CN": "原边 12 匝：磁通密度峰值 83 mT，磁芯损耗 0.18 W，绕组损耗 0.25 W，合计 0.43 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "磁通密度峰值"
+          },
+          "value": {
+            "en": "83 mT",
+            "zh-CN": "83 mT"
+          }
+        },
+        {
+          "label": {
+            "en": "Core loss",
+            "zh-CN": "磁芯损耗"
+          },
+          "value": {
+            "en": "0.18 W",
+            "zh-CN": "0.18 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Copper loss",
+            "zh-CN": "铜损"
+          },
+          "value": {
+            "en": "0.25 W",
+            "zh-CN": "0.25 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-turns.f04",
+      "number": 14,
+      "value": {
+        "en": "14 turns",
+        "zh-CN": "14 匝"
+      },
+      "alt": {
+        "en": "14 primary turns: the flux density peaks at 71 mT, the core loses 0.12 W and the windings 0.33 W, 0.45 W together.",
+        "zh-CN": "原边 14 匝：磁通密度峰值 71 mT，磁芯损耗 0.12 W，绕组损耗 0.33 W，合计 0.45 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "磁通密度峰值"
+          },
+          "value": {
+            "en": "71 mT",
+            "zh-CN": "71 mT"
+          }
+        },
+        {
+          "label": {
+            "en": "Core loss",
+            "zh-CN": "磁芯损耗"
+          },
+          "value": {
+            "en": "0.12 W",
+            "zh-CN": "0.12 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Copper loss",
+            "zh-CN": "铜损"
+          },
+          "value": {
+            "en": "0.33 W",
+            "zh-CN": "0.33 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-turns.f05",
+      "number": 16,
+      "value": {
+        "en": "16 turns",
+        "zh-CN": "16 匝"
+      },
+      "alt": {
+        "en": "16 primary turns: the flux density peaks at 62 mT, the core loses 0.09 W and the windings 0.41 W, 0.50 W together.",
+        "zh-CN": "原边 16 匝：磁通密度峰值 62 mT，磁芯损耗 0.09 W，绕组损耗 0.41 W，合计 0.50 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "磁通密度峰值"
+          },
+          "value": {
+            "en": "62 mT",
+            "zh-CN": "62 mT"
+          }
+        },
+        {
+          "label": {
+            "en": "Core loss",
+            "zh-CN": "磁芯损耗"
+          },
+          "value": {
+            "en": "0.09 W",
+            "zh-CN": "0.09 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Copper loss",
+            "zh-CN": "铜损"
+          },
+          "value": {
+            "en": "0.41 W",
+            "zh-CN": "0.41 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-turns.f06",
+      "number": 20,
+      "value": {
+        "en": "20 turns",
+        "zh-CN": "20 匝"
+      },
+      "alt": {
+        "en": "20 primary turns: the flux density peaks at 50 mT, the core loses 0.05 W and the windings 0.60 W, 0.65 W together.",
+        "zh-CN": "原边 20 匝：磁通密度峰值 50 mT，磁芯损耗 0.05 W，绕组损耗 0.60 W，合计 0.65 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak flux density",
+            "zh-CN": "磁通密度峰值"
+          },
+          "value": {
+            "en": "50 mT",
+            "zh-CN": "50 mT"
+          }
+        },
+        {
+          "label": {
+            "en": "Core loss",
+            "zh-CN": "磁芯损耗"
+          },
+          "value": {
+            "en": "0.05 W",
+            "zh-CN": "0.05 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Copper loss",
+            "zh-CN": "铜损"
+          },
+          "value": {
+            "en": "0.60 W",
+            "zh-CN": "0.60 W"
+          }
+        }
+      ]
+    }
+  ]
+}

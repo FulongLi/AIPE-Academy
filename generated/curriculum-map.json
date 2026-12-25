@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 55,
+    "draft": 61,
     "external": 34,
     "outline": 8,
-    "planned": 42
+    "planned": 39
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -730,10 +730,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 47,
+        "draft": 53,
         "external": 29,
         "outline": 5,
-        "planned": 27
+        "planned": 24
       },
       "domain": "power-electronics",
       "modules": [
@@ -1751,33 +1751,102 @@
           "id": "pe.magnetics",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inductor_design.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Turn inductance, peak current and ripple into core, air gap, turns and wire, and check saturation and temperature rise."
+                "Choose the number of turns from the peak current and the flux density the core material allows",
+                "Set the air gap for the inductance, and say what the gap does to the current at which the core saturates",
+                "Choose the wire, and check the fill of the window, the copper loss and the temperature rise"
               ],
               "prerequisites": [
-                "magnetic-circuits-and-inductance",
-                "buck-converter-fundamentals"
+                "buck-converter-fundamentals",
+                "switching-cells-and-steady-state-balance"
               ],
               "slug": "inductor-design-step-by-step",
-              "title": "Inductor design step by step"
+              "title": "Inductor design step by step",
+              "translations": {
+                "zh-CN": "inductor-design-step-by-step-zh"
+              },
+              "url": "/academy/power-electronics/inductor-design-step-by-step/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/inductor_design.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由峰值电流和磁芯材料允许的磁通密度选定匝数",
+                "用气隙定出电感量，并说出气隙对磁芯饱和电流的影响",
+                "选定导线，校核窗口填充率、铜损和温升"
+              ],
+              "prerequisites": [
+                "buck-converter-fundamentals",
+                "switching-cells-and-steady-state-balance-zh"
+              ],
+              "slug": "inductor-design-step-by-step-zh",
+              "title": "电感设计：一步一步来",
+              "translations": {
+                "en": "inductor-design-step-by-step"
+              },
+              "url": "/academy/power-electronics/inductor-design-step-by-step-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/magnetic_losses.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Estimate core loss with a Steinmetz model and winding loss with skin and proximity effect."
+                "Estimate core loss from a Steinmetz model, for a sinusoidal and for a triangular flux",
+                "Find the skin depth and say why a winding has a higher resistance for alternating current",
+                "Add core loss and winding loss to a temperature rise, and say which of them matters in a given component"
               ],
               "prerequisites": [
                 "inductor-design-step-by-step"
               ],
               "slug": "core-loss-and-winding-loss",
-              "title": "Core loss and winding loss"
+              "title": "Core loss and winding loss",
+              "translations": {
+                "zh-CN": "core-loss-and-winding-loss-zh"
+              },
+              "url": "/academy/power-electronics/core-loss-and-winding-loss/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/magnetic_losses.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "用 Steinmetz 模型估算正弦磁通和三角形磁通下的磁芯损耗",
+                "求出集肤深度，并说出绕组对交流电流的电阻为什么更高",
+                "把磁芯损耗和绕组损耗加起来得到温升，并说出在给定的元件里哪一项更要紧"
+              ],
+              "prerequisites": [
+                "inductor-design-step-by-step-zh"
+              ],
+              "slug": "core-loss-and-winding-loss-zh",
+              "title": "磁芯损耗与绕组损耗",
+              "translations": {
+                "en": "core-loss-and-winding-loss"
+              },
+              "url": "/academy/power-electronics/core-loss-and-winding-loss-zh/"
             }
           ],
           "requires": [
@@ -2817,18 +2886,52 @@
           "id": "pe.isolated",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/transformer_design.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Model a transformer by its turns ratio, magnetising and leakage inductance, and design a high-frequency transformer from volt-seconds, window area and leakage requirements."
+                "Model a transformer by a turns ratio, a magnetising inductance and a leakage inductance",
+                "Find the flux density from the voltage, its duration and the turns, and choose the turns between core loss and copper loss",
+                "Say what sets the leakage inductance and why a converter cares about it"
               ],
               "prerequisites": [
                 "core-loss-and-winding-loss"
               ],
               "slug": "transformer-design-for-converters",
-              "title": "The transformer in a converter: model and design"
+              "title": "The transformer in a converter: model and design",
+              "translations": {
+                "zh-CN": "transformer-design-for-converters-zh"
+              },
+              "url": "/academy/power-electronics/transformer-design-for-converters/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/transformer_design.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "用匝比、励磁电感和漏感三个元件为变压器建模",
+                "由电压、电压持续的时间和匝数求出磁通密度，并在磁芯损耗和铜损之间选定匝数",
+                "说出漏感由什么决定，以及变换器为什么在意它"
+              ],
+              "prerequisites": [
+                "core-loss-and-winding-loss-zh"
+              ],
+              "slug": "transformer-design-for-converters-zh",
+              "title": "变换器中的变压器：模型与设计",
+              "translations": {
+                "en": "transformer-design-for-converters"
+              },
+              "url": "/academy/power-electronics/transformer-design-for-converters-zh/"
             },
             {
               "availability": "external",

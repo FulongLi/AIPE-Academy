@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 11 |
-| Power Electronics | 22 | 2 | 47 | 5 | 29 | 27 |
+| Power Electronics | 22 | 2 | 53 | 5 | 29 | 24 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 55 | 8 | 34 | 42 |
+| **All** | 71 | 6 | 61 | 8 | 34 | 39 |
 
 ## 1. Foundations
 
@@ -295,15 +295,14 @@ Requires: `pe.gate-driving`.
 
 Requires: `f.magnetism`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Inductor design step by step: Turn inductance, peak current and ripple into core, air gap, turns and wire, and check saturation and temperature rise.
-- Core loss and winding loss: Estimate core loss with a Steinmetz model and winding loss with skin and proximity effect.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Inductor design step by step (`/academy/power-electronics/inductor-design-step-by-step/`, en) | lesson | draft | Choose the number of turns from the peak current and the flux density the core material allows | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance` |
+| 电感设计：一步一步来 (`/academy/power-electronics/inductor-design-step-by-step-zh/`, zh-CN) | lesson | draft | 由峰值电流和磁芯材料允许的磁通密度选定匝数 | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance-zh` |
+| Core loss and winding loss (`/academy/power-electronics/core-loss-and-winding-loss/`, en) | lesson | draft | Estimate core loss from a Steinmetz model, for a sinusoidal and for a triangular flux | `inductor-design-step-by-step` |
+| 磁芯损耗与绕组损耗 (`/academy/power-electronics/core-loss-and-winding-loss-zh/`, zh-CN) | lesson | draft | 用 Steinmetz 模型估算正弦磁通和三角形磁通下的磁芯损耗 | `inductor-design-step-by-step-zh` |
 
 ### 2.9 Simulation (`pe.simulation`)
 
@@ -456,22 +455,18 @@ Requires: `pe.devices`, `pe.topologies`.
 
 Requires: `pe.topologies`, `pe.magnetics`.
 
-**0 of 1 lessons written** · 6 website articles · 1 planned
+**1 of 1 lessons written** · 6 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| The transformer in a converter: model and design (`/academy/power-electronics/transformer-design-for-converters/`, en) | lesson | draft | Model a transformer by a turns ratio, a magnetising inductance and a leakage inductance | `core-loss-and-winding-loss` |
+| 变换器中的变压器：模型与设计 (`/academy/power-electronics/transformer-design-for-converters-zh/`, zh-CN) | lesson | draft | 用匝比、励磁电感和漏感三个元件为变压器建模 | `core-loss-and-winding-loss-zh` |
 | [Flyback Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/flyback-converter-from-zero-to-everything/) | article | external | Size a flyback's coupled inductor and clamp and choose between CCM and DCM operation. | `buck-boost-converter-from-zero-to-everything` |
 | [Forward Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/forward-converter-from-zero-to-everything/) | article | external | Explain transformer reset in a forward converter and where its duty-cycle limit comes from. | `flyback-converter-from-zero-to-everything` |
 | [Push–Pull, Half-Bridge and Full-Bridge Converters](https://aipel.co.uk/resources/blog/push-pull-half-bridge-full-bridge/) | article | external | Compare push-pull, half-bridge and full-bridge converters by switch stress and core use, and explain flux walking. | `forward-converter-from-zero-to-everything` |
 | [The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control](https://aipel.co.uk/resources/blog/dab-converter-from-principles-to-control/) | article | external | Derive the phase-shift power transfer of a dual active bridge and its soft-switching range, and design a voltage loop. | `push-pull-half-bridge-full-bridge` |
 | [DAB Power Transfer and Small-Signal Modelling: A Step-by-Step Derivation](https://aipel.co.uk/resources/blog/dab-power-transfer-and-small-signal-model/) | article | external | Derive DAB current waveforms, RMS current and the low-frequency control plant step by step. | `dab-converter-from-principles-to-control`, `small-signal-modelling-boost-converter` |
 | [The SST High-Frequency Transformer: From Volt-Seconds to a Testable Design](https://aipel.co.uk/resources/blog/sst-high-frequency-transformer-design/) | article | external | Turn DAB waveforms into transformer turns, magnetising and leakage inductance, loss and insulation requirements. | `dab-converter-from-principles-to-control` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- The transformer in a converter: model and design: Model a transformer by its turns ratio, magnetising and leakage inductance, and design a high-frequency transformer from volt-seconds, window area and leakage requirements.
-
-</details>
 
 ### 2.18 Resonant and soft-switched converters (`pe.resonant`)
 

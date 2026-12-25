@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 442.89" width="290" height="291.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Beyond saturation the inductance collapses, and the current shoots up within the same switching period</title>
+<desc id="figure-desc">Two curves of inductor current over one period. The dashed one, an inductor that never saturates, is a small triangle around 3.8 A. The solid one, the designed inductor, runs just below it at the start and the end of the period but rises to a sharp peak of 8.3 A in the middle, where the current is above the saturation current of 3.78 A, marked by a dashed horizontal line in a second colour.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Beyond saturation the inductance</text>
+<text x="6" y="51.28" class="t">collapses, and the current shoots up</text>
+<text x="6" y="76.92" class="t">within the same switching period</text>
+<text x="6" y="101.12" class="s secf">Inductor current of the cell over one period</text>
+<text x="6" y="125.32" class="s secf">of 10 μs at a load current of 3.8 A</text>
+<g transform="translate(0 140.34)">
+<line x1="58" y1="134.14" x2="420" y2="134.14" class="grid thin"/>
+<text x="48.9" y="139.98" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="108.28" x2="420" y2="108.28" class="grid thin"/>
+<text x="48.9" y="114.12" class="s secf num" text-anchor="end">5</text>
+<line x1="58" y1="82.41" x2="420" y2="82.41" class="grid thin"/>
+<text x="48.9" y="88.26" class="s secf num" text-anchor="end">6</text>
+<line x1="58" y1="56.55" x2="420" y2="56.55" class="grid thin"/>
+<text x="48.9" y="62.39" class="s secf num" text-anchor="end">7</text>
+<line x1="58" y1="30.69" x2="420" y2="30.69" class="grid thin"/>
+<text x="48.9" y="36.53" class="s secf num" text-anchor="end">8 A</text>
+<line x1="58" y1="139.83" x2="420" y2="139.83" class="s2 dash"/>
+<polyline points="58,144.48 239,134.14 420,144.48" class="sec dash"/>
+<polyline points="58,149.32 61.62,149.11 65.24,148.9 68.86,148.7 72.48,148.49 76.1,148.28 79.72,148.08 83.34,147.87 86.96,147.66 90.58,147.45 94.2,147.25 97.82,147.04 101.44,146.83 105.06,146.63 108.68,146.42 112.3,146.21 115.92,146.01 119.54,145.8 123.16,145.59 126.78,145.39 130.4,145.18 134.02,144.97 137.64,144.76 141.26,144.56 144.88,144.35 148.5,144.14 152.12,143.94 155.74,143.73 159.36,143.52 162.98,143.32 166.6,143.11 170.22,142.9 173.84,142.7 177.46,142.49 181.08,142.28 184.7,142.08 188.32,141.87 191.94,141.66 195.56,141.45 199.18,141.25 202.8,141.04 206.42,140.83 210.04,140.63 213.66,140.42 217.28,140.21 220.9,140.01 224.52,135.93 228.14,107.51 231.76,79.08 235.38,50.66 239,22.24 242.62,50.66 246.24,79.08 249.86,107.51 253.48,135.93 257.1,140.01 260.72,140.21 264.34,140.42 267.96,140.63 271.58,140.83 275.2,141.04 278.82,141.25 282.44,141.45 286.06,141.66 289.68,141.87 293.3,142.08 296.92,142.28 300.54,142.49 304.16,142.7 307.78,142.9 311.4,143.11 315.02,143.32 318.64,143.52 322.26,143.73 325.88,143.94 329.5,144.14 333.12,144.35 336.74,144.56 340.36,144.76 343.98,144.97 347.6,145.18 351.22,145.39 354.84,145.59 358.46,145.8 362.08,146.01 365.7,146.21 369.32,146.42 372.94,146.63 376.56,146.83 380.18,147.04 383.8,147.25 387.42,147.45 391.04,147.66 394.66,147.87 398.28,148.08 401.9,148.28 405.52,148.49 409.14,148.7 412.76,148.9 416.38,149.11 420,149.32" class="s1 thick"/>
+<text x="58" y="180.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="180.86" class="s secf num" text-anchor="middle">2.5</text>
+<text x="239" y="180.86" class="s secf num" text-anchor="middle">5</text>
+<text x="329.5" y="180.86" class="s secf num" text-anchor="middle">7.5</text>
+<text x="430.01" y="180.86" class="s secf num" text-anchor="end">10 μs</text>
+</g>
+<g transform="translate(0 336.15)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">designed inductor: peak 8.3 A</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="sec dash thick"/>
+<text x="48.48" y="65.09" class="s">without saturation: peak 4.0 A</text>
+<line x1="6" y1="85.62" x2="39.38" y2="85.62" class="s2 dash thick"/>
+<text x="48.48" y="90.96" class="s">saturation current 3.78 A</text>
+</g>
+</svg>

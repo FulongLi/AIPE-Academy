@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 278.72" width="720" height="456.08" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">匝数增加，磁芯损耗下降，铜损上升；两者大小相近时总损耗最小</title>
+<desc id="figure-desc">原边匝数从 8 到 20 时的三条曲线。磁芯损耗随匝数增加急剧下降，铜损上升。粗线是两者之和：先下降，在 12 到 14 匝之间最低，然后回升。和曲线上的标记点表示所选的匝数。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">匝数增加，磁芯损耗下降，铜损上升；两者大小相近时总损耗最小</text>
+<text x="6" y="22.55" class="s secf">变压器损耗随原边匝数的变化；30 W，100 kHz，假设的磁芯</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="143.42" x2="420" y2="143.42" class="grid thin"/>
+<text x="36.33" y="145.98" class="s secf num" text-anchor="end">0.2</text>
+<line x1="40" y1="91.9" x2="420" y2="91.9" class="grid thin"/>
+<text x="36.33" y="94.47" class="s secf num" text-anchor="end">0.4</text>
+<line x1="40" y1="40.39" x2="420" y2="40.39" class="grid thin"/>
+<text x="36.33" y="42.95" class="s secf num" text-anchor="end">0.6 W</text>
+<line x1="40" y1="194.93" x2="420" y2="194.93" class="zero thin"/>
+<line x1="40" y1="194.93" x2="420" y2="194.93" class="zero thin"/>
+<polyline points="67.14,69.11 121.43,122.91 175.71,149.27 230,163.87 284.29,172.69 392.86,182.2" class="s1"/>
+<polyline points="67.14,163.06 121.43,148.13 175.71,130.75 230,111.08 284.29,89.24 392.86,39.41" class="s2"/>
+<polyline points="67.14,37.23 121.43,76.1 175.71,85.09 230,80.02 284.29,66.99 392.86,26.68" class="s3 thick"/>
+<line x1="230" y1="24.93" x2="230" y2="194.93" class="sec dot"/>
+<circle cx="230" cy="80.02" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="67.14" y="204.1" class="s secf num" text-anchor="middle">8</text>
+<text x="121.43" y="204.1" class="s secf num" text-anchor="middle">10</text>
+<text x="175.71" y="204.1" class="s secf num" text-anchor="middle">12</text>
+<text x="230" y="204.1" class="s secf num" text-anchor="middle">14</text>
+<text x="284.29" y="204.1" class="s secf num" text-anchor="middle">16</text>
+<text x="392.86" y="204.1" class="s secf num" text-anchor="middle">20</text>
+<text x="6" y="7.33" class="s" text-anchor="start">原边 14 匝：磁通密度峰值 71 mT，总损耗 0.45 W</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">磁芯 0.12 W，铜 0.33 W</text>
+</g>
+<g transform="translate(0 250.48)">
+<line x1="6" y1="19.29" x2="19.44" y2="19.29" class="s1 thick"/>
+<text x="23.11" y="21.63" class="s">磁芯损耗</text>
+<line x1="66.44" y1="19.29" x2="79.89" y2="19.29" class="s2 thick"/>
+<text x="83.56" y="21.63" class="s">铜损</text>
+<line x1="112.22" y1="19.29" x2="125.67" y2="19.29" class="s3 thick"/>
+<text x="129.33" y="21.63" class="s">总损耗</text>
+<circle cx="168.63" cy="19.29" r="2.44" class="s3f" style="stroke:none"/>
+<text x="175.6" y="21.63" class="s">所选匝数</text>
+</g>
+</svg>

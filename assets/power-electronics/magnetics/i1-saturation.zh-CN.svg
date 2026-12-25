@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 225.44" width="720" height="368.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一旦饱和，电感量骤降，电流在同一个开关周期内急剧上冲</title>
+<desc id="figure-desc">一个周期内电感电流的两条曲线。虚线是永不饱和的电感：围绕 3.8 A 的小三角波。实线是设计的电感：在周期开始和结束时略低于虚线，但在中间电流超过 3.78 A 的饱和电流（水平虚线）时，冲到 8.3 A 的尖峰。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">一旦饱和，电感量骤降，电流在同一个开关周期内急剧上冲</text>
+<text x="6" y="22.55" class="s secf">负载电流 3.8 A 时开关单元的电感电流，一个 10 μs 周期</text>
+<g transform="translate(0 25.99)">
+<line x1="40" y1="134.14" x2="420" y2="134.14" class="grid thin"/>
+<text x="36.33" y="136.7" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="108.28" x2="420" y2="108.28" class="grid thin"/>
+<text x="36.33" y="110.84" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="82.41" x2="420" y2="82.41" class="grid thin"/>
+<text x="36.33" y="84.98" class="s secf num" text-anchor="end">6</text>
+<line x1="40" y1="56.55" x2="420" y2="56.55" class="grid thin"/>
+<text x="36.33" y="59.12" class="s secf num" text-anchor="end">7</text>
+<line x1="40" y1="30.69" x2="420" y2="30.69" class="grid thin"/>
+<text x="36.33" y="33.26" class="s secf num" text-anchor="end">8 A</text>
+<line x1="40" y1="139.83" x2="420" y2="139.83" class="s2 dash"/>
+<polyline points="40,144.48 230,134.14 420,144.48" class="sec dash"/>
+<polyline points="40,149.32 43.8,149.11 47.6,148.9 51.4,148.7 55.2,148.49 59,148.28 62.8,148.08 66.6,147.87 70.4,147.66 74.2,147.45 78,147.25 81.8,147.04 85.6,146.83 89.4,146.63 93.2,146.42 97,146.21 100.8,146.01 104.6,145.8 108.4,145.59 112.2,145.39 116,145.18 119.8,144.97 123.6,144.76 127.4,144.56 131.2,144.35 135,144.14 138.8,143.94 142.6,143.73 146.4,143.52 150.2,143.32 154,143.11 157.8,142.9 161.6,142.7 165.4,142.49 169.2,142.28 173,142.08 176.8,141.87 180.6,141.66 184.4,141.45 188.2,141.25 192,141.04 195.8,140.83 199.6,140.63 203.4,140.42 207.2,140.21 211,140.01 214.8,135.93 218.6,107.51 222.4,79.08 226.2,50.66 230,22.24 233.8,50.66 237.6,79.08 241.4,107.51 245.2,135.93 249,140.01 252.8,140.21 256.6,140.42 260.4,140.63 264.2,140.83 268,141.04 271.8,141.25 275.6,141.45 279.4,141.66 283.2,141.87 287,142.08 290.8,142.28 294.6,142.49 298.4,142.7 302.2,142.9 306,143.11 309.8,143.32 313.6,143.52 317.4,143.73 321.2,143.94 325,144.14 328.8,144.35 332.6,144.56 336.4,144.76 340.2,144.97 344,145.18 347.8,145.39 351.6,145.59 355.4,145.8 359.2,146.01 363,146.21 366.8,146.42 370.6,146.63 374.4,146.83 378.2,147.04 382,147.25 385.8,147.45 389.6,147.66 393.4,147.87 397.2,148.08 401,148.28 404.8,148.49 408.6,148.7 412.4,148.9 416.2,149.11 420,149.32" class="s1 thick"/>
+<text x="40" y="169.17" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="169.17" class="s secf num" text-anchor="middle">2.5</text>
+<text x="230" y="169.17" class="s secf num" text-anchor="middle">5</text>
+<text x="325" y="169.17" class="s secf num" text-anchor="middle">7.5</text>
+<text x="420" y="169.17" class="s secf num" text-anchor="middle">10 μs</text>
+</g>
+<g transform="translate(0 201.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">设计的电感：峰值 8.3 A</text>
+<line x1="120.42" y1="14.89" x2="133.86" y2="14.89" class="sec dash thick"/>
+<text x="137.53" y="17.23" class="s">不饱和时：峰值 4.0 A</text>
+<line x1="227.5" y1="14.89" x2="240.95" y2="14.89" class="s2 dash thick"/>
+<text x="244.61" y="17.23" class="s">饱和电流 3.78 A</text>
+</g>
+</svg>

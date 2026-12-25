@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 298.05" width="720" height="487.72" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">气隙加宽，电感量下降，磁芯饱和前能承受的电流上升</title>
+<desc id="figure-desc">气隙长度从 0.05 到 1.1 mm 时的两条曲线。上面是电感量：气隙很小时很大，先急剧下降，然后缓慢下降。下面是饱和电流：随气隙上升的直线。两条曲线上各有一个标记点，表示所选的气隙。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">气隙加宽，电感量下降，磁芯饱和前能承受的电流上升</text>
+<text x="6" y="22.55" class="s secf">假设磁芯上绕 27 匝时，电感量和饱和电流随气隙的变化；不计边缘磁通</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="84.7" x2="420" y2="84.7" class="grid thin"/>
+<text x="36.33" y="87.27" class="s secf num" text-anchor="end">150</text>
+<line x1="40" y1="60.47" x2="420" y2="60.47" class="grid thin"/>
+<text x="36.33" y="63.04" class="s secf num" text-anchor="end">300</text>
+<line x1="40" y1="36.24" x2="420" y2="36.24" class="grid thin"/>
+<text x="36.33" y="38.81" class="s secf num" text-anchor="end">450 μH</text>
+<line x1="40" y1="108.93" x2="420" y2="108.93" class="zero thin"/>
+<polyline points="68.15,25.56 71.78,33.04 75.41,39.29 79.04,44.59 82.66,49.14 86.29,53.09 89.92,56.55 93.55,59.61 97.17,62.32 100.8,64.76 104.43,66.95 108.05,68.94 111.68,70.74 115.31,72.39 118.94,73.91 122.56,75.3 126.19,76.59 129.82,77.78 133.45,78.89 137.07,79.92 140.7,80.88 144.33,81.78 147.95,82.63 151.58,83.42 155.21,84.17 158.84,84.87 162.46,85.54 166.09,86.17 169.72,86.76 173.35,87.33 176.97,87.87 180.6,88.38 184.23,88.87 187.85,89.33 191.48,89.78 195.11,90.2 198.74,90.61 202.36,91 205.99,91.37 209.62,91.73 213.25,92.07 216.87,92.4 220.5,92.72 224.13,93.02 227.75,93.32 231.38,93.6 235.01,93.87 238.64,94.13 242.26,94.39 245.89,94.64 249.52,94.87 253.15,95.1 256.77,95.33 260.4,95.54 264.03,95.75 267.65,95.95 271.28,96.15 274.91,96.34 278.54,96.52 282.16,96.7 285.79,96.88 289.42,97.05 293.05,97.21 296.67,97.37 300.3,97.53 303.93,97.68 307.55,97.83 311.18,97.97 314.81,98.11 318.44,98.25 322.06,98.38 325.69,98.51 329.32,98.64 332.95,98.76 336.57,98.88 340.2,99 343.83,99.12 347.45,99.23 351.08,99.34 354.71,99.45 358.34,99.55 361.96,99.66 365.59,99.76 369.22,99.85 372.85,99.95 376.47,100.05 380.1,100.14 383.73,100.23 387.35,100.32 390.98,100.4 394.61,100.49 398.24,100.57 401.86,100.65 405.49,100.73 409.12,100.81 412.75,100.89 416.37,100.97 420,101.04" class="s1 thick"/>
+<line x1="40" y1="108.93" x2="420" y2="108.93" class="zero thin"/>
+<line x1="40" y1="180.05" x2="420" y2="180.05" class="grid thin"/>
+<text x="36.33" y="182.62" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="153.17" x2="420" y2="153.17" class="grid thin"/>
+<text x="36.33" y="155.74" class="s secf num" text-anchor="end">8</text>
+<line x1="40" y1="126.29" x2="420" y2="126.29" class="grid thin"/>
+<text x="36.33" y="128.86" class="s secf num" text-anchor="end">12 A</text>
+<line x1="40" y1="206.93" x2="420" y2="206.93" class="zero thin"/>
+<polyline points="57.27,201.73 420,128.95" class="s3 thick"/>
+<line x1="40" y1="206.93" x2="420" y2="206.93" class="zero thin"/>
+<text x="40" y="216.1" class="s secf num" text-anchor="middle">0</text>
+<text x="126.36" y="216.1" class="s secf num" text-anchor="middle">0.25</text>
+<text x="212.73" y="216.1" class="s secf num" text-anchor="middle">0.5</text>
+<text x="299.09" y="216.1" class="s secf num" text-anchor="middle">0.75</text>
+<text x="385.45" y="216.1" class="s secf num" text-anchor="middle">1 mm</text>
+<line x1="143.64" y1="24.93" x2="143.64" y2="206.93" class="sec dot"/>
+<circle cx="143.64" cy="81.61" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="143.64" cy="184.4" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="6" y="7.33" class="s" text-anchor="start">气隙 0.30 mm：电感量 169 μH，3.35 A 时饱和</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">饱和时储存的能量 0.95 mJ</text>
+</g>
+<g transform="translate(0 269.82)">
+<line x1="6" y1="19.29" x2="19.44" y2="19.29" class="s1 thick"/>
+<text x="23.11" y="21.63" class="s">电感量</text>
+<line x1="59.11" y1="19.29" x2="72.56" y2="19.29" class="s3 thick"/>
+<text x="76.22" y="21.63" class="s">饱和电流</text>
+<circle cx="122.86" cy="19.29" r="2.44" class="s2f" style="stroke:none"/>
+<text x="129.82" y="21.63" class="s">所选气隙</text>
+</g>
+</svg>
