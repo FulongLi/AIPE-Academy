@@ -3275,9 +3275,9 @@
       "digital-control-sampling-and-delay"
     ],
     "learning_objectives": [
-      "Design a PI current loop and a PI voltage loop around it, and say how far apart their crossovers must lie",
-      "Limit the inductor current through the current reference and predict what an overload then does",
-      "Explain integrator wind-up and choose between clamping and back-calculation"
+      "Design a PI current loop and a PI voltage loop around it, and say what separating their crossovers buys and costs",
+      "Limit the inductor current through its reference and predict what an overload then does",
+      "Explain integrator wind-up and compare clamping with back-calculation"
     ],
     "references": [],
     "academic_references": [],
@@ -3315,9 +3315,9 @@
       "digital-control-sampling-and-delay-zh"
     ],
     "learning_objectives": [
-      "设计 PI 电流环和套在它外面的 PI 电压环，并说出两者的穿越频率要相隔多远",
+      "设计 PI 电流环和套在它外面的 PI 电压环，并说出两者穿越频率拉开距离的好处和代价",
       "通过电流给定限制电感电流，并预测过载时会发生什么",
-      "解释积分饱和，并在停止积分与反算之间作出选择"
+      "解释积分饱和，并比较停止积分（遇限削弱积分）与反计算"
     ],
     "references": [],
     "academic_references": [],

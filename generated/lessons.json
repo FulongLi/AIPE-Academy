@@ -382,9 +382,9 @@
       ],
       "language": "en",
       "learning_objectives": [
-        "Design a PI current loop and a PI voltage loop around it, and say how far apart their crossovers must lie",
-        "Limit the inductor current through the current reference and predict what an overload then does",
-        "Explain integrator wind-up and choose between clamping and back-calculation"
+        "Design a PI current loop and a PI voltage loop around it, and say what separating their crossovers buys and costs",
+        "Limit the inductor current through its reference and predict what an overload then does",
+        "Explain integrator wind-up and compare clamping with back-calculation"
       ],
       "level": "undergraduate",
       "module": "pe.control",
@@ -395,7 +395,7 @@
         "current-mode-control"
       ],
       "references": [],
-      "sha256": "e38a7e1fe50b7027e0b25086f26638b8bef6f0f1975ace858bb162fea382aebd",
+      "sha256": "7f7e18b33f461da8fd7b7aec274817c0c740343c4786dcc0be900a7a1288d4ab",
       "slug": "cascaded-loops-limits-and-anti-windup",
       "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md",
       "sources_verification": "not-verified-online",
@@ -429,9 +429,9 @@
       ],
       "language": "zh-CN",
       "learning_objectives": [
-        "设计 PI 电流环和套在它外面的 PI 电压环，并说出两者的穿越频率要相隔多远",
+        "设计 PI 电流环和套在它外面的 PI 电压环，并说出两者穿越频率拉开距离的好处和代价",
         "通过电流给定限制电感电流，并预测过载时会发生什么",
-        "解释积分饱和，并在停止积分与反算之间作出选择"
+        "解释积分饱和，并比较停止积分（遇限削弱积分）与反计算"
       ],
       "level": "undergraduate",
       "module": "pe.control",
@@ -442,7 +442,7 @@
         "current-mode-control-zh"
       ],
       "references": [],
-      "sha256": "0652556a7ff1ba182fed9a2917c8d299d4692ba5ef3b3a2a6891e4b6b8de05d3",
+      "sha256": "6b8240eea5b4153c38c3a6a19c0bbfd8f3ce5a1d59524c02dcad8f1caba3b2db",
       "slug": "cascaded-loops-limits-and-anti-windup-zh",
       "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.zh-CN.md",
       "sources_verification": "not-verified-online",
