@@ -78,7 +78,8 @@
         {
           "id": "f.electronics",
           "lessons": [
-            "diodes-and-transistors-as-switches"
+            "diodes-and-transistors-as-switches",
+            "diodes-and-transistors-as-switches-zh"
           ]
         },
         {
@@ -586,17 +587,6 @@
       "learning_objective": "Integrate a circuit's differential equations with a fixed step and recognise step-size error.",
       "prerequisites": [
         "python-for-engineering-calculations"
-      ]
-    },
-    {
-      "slug": "diodes-and-transistors-as-switches",
-      "kind": "planned",
-      "title": "Diodes and transistors as switches",
-      "module": "f.electronics",
-      "language": "en",
-      "learning_objective": "Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.",
-      "prerequisites": [
-        "capacitors-inductors-and-rc-rl-transients"
       ]
     },
     {

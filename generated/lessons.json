@@ -766,6 +766,110 @@
     },
     {
       "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "diodes-and-transistors-as-switches",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/diodes_and_transistors.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model",
+        "Decide whether a diode in a circuit conducts by assuming a state, solving and checking",
+        "Compute the voltage drop and the conduction loss of a diode and a transistor that carry a rectangular current"
+      ],
+      "level": "beginner",
+      "module": "f.electronics",
+      "next": [
+        "switching-cells-and-steady-state-balance"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "2a4f5ba92229ec5593a61c57de4b70289d1ec65e3a5a458ff4ff131574eb9840",
+      "slug": "diodes-and-transistors-as-switches",
+      "source": "curriculum/foundations/electronics/diodes-and-transistors-as-switches.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Diodes and transistors as switches",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "electronics",
+      "translation_status": "original",
+      "translations": {
+        "en": "diodes-and-transistors-as-switches",
+        "zh-CN": "diodes-and-transistors-as-switches-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/diodes-and-transistors-as-switches/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "diodes-and-transistors-as-switches",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/diodes_and_transistors.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替",
+        "用“假设状态、求解、检验”的方法判断电路中的二极管是否导通",
+        "计算流过矩形电流的二极管和晶体管的压降与导通损耗"
+      ],
+      "level": "beginner",
+      "module": "f.electronics",
+      "next": [
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "85c9e93b77407f0f392fb5573c0b1756650c2be0a1e42c43983f1c1cbfb15322",
+      "slug": "diodes-and-transistors-as-switches-zh",
+      "source": "curriculum/foundations/electronics/diodes-and-transistors-as-switches.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "用作开关的二极管与晶体管",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "electronics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "diodes-and-transistors-as-switches",
+        "zh-CN": "diodes-and-transistors-as-switches-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/diodes-and-transistors-as-switches-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-302-2007",
         "mit-6-685-2013"
       ],

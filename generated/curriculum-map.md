@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 8 | 3 | 1 | 11 |
+| Foundations | 12 | 2 | 10 | 3 | 1 | 10 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 43 | 8 | 34 | 48 |
+| **All** | 71 | 6 | 45 | 8 | 34 | 47 |
 
 ## 1. Foundations
 
@@ -134,14 +134,12 @@ Requires: `f.quantities`, `f.calculus`.
 
 Requires: `f.dc-circuits`, `f.dynamics`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Diodes and transistors as switches: Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Diodes and transistors as switches (`/academy/foundations/diodes-and-transistors-as-switches/`, en) | lesson | draft | Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
+| 用作开关的二极管与晶体管 (`/academy/foundations/diodes-and-transistors-as-switches-zh/`, zh-CN) | lesson | draft | 读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替 | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.10 Magnetism and measurement (`f.magnetism`)
 

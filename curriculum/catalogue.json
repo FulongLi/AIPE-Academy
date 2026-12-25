@@ -258,6 +258,96 @@
     "sources_verification": "not-verified-online"
   },
   {
+    "title": "Diodes and transistors as switches",
+    "slug": "diodes-and-transistors-as-switches",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "diodes-and-transistors-as-switches",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/diodes-and-transistors-as-switches.md",
+    "language": "en",
+    "prerequisites": [
+      "dc-circuit-fundamentals",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "switching-cells-and-steady-state-balance"
+    ],
+    "learning_objectives": [
+      "Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model",
+      "Decide whether a diode in a circuit conducts by assuming a state, solving and checking",
+      "Compute the voltage drop and the conduction loss of a diode and a transistor that carry a rectangular current"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/diodes_and_transistors.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "用作开关的二极管与晶体管",
+    "slug": "diodes-and-transistors-as-switches-zh",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "diodes-and-transistors-as-switches",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/diodes-and-transistors-as-switches.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dc-circuit-fundamentals",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "switching-cells-and-steady-state-balance-zh"
+    ],
+    "learning_objectives": [
+      "读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替",
+      "用“假设状态、求解、检验”的方法判断电路中的二极管是否导通",
+      "计算流过矩形电流的二极管和晶体管的压降与导通损耗"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/diodes_and_transistors.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
     "title": "Capacitors, inductors and RC/RL transients",
     "slug": "capacitors-inductors-and-rc-rl-transients",
     "domain": "foundations",
