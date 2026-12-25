@@ -348,18 +348,19 @@ class NetworkSolverTests(unittest.TestCase):
         result = lab.solve_network(lab.example_network("loaded-divider"))
         metadata_ok(self, result, "numerical-simulation")
         self.assertEqual(result["unknowns"], 3)
-        self.assertAlmostEqual(result["node_voltages"]["in"]["value"], 12.0, places=12)
-        self.assertAlmostEqual(result["node_voltages"]["out"]["value"], 4.0, places=12)
+        # The course's figures: 24 V, 2.4 Ohm / 2.4 Ohm, loaded by 4.8 Ohm.
+        self.assertAlmostEqual(result["node_voltages"]["in"]["value"], 24.0, places=12)
+        self.assertAlmostEqual(result["node_voltages"]["out"]["value"], 9.6, places=12)
         self.assertEqual(result["node_voltages"]["0"]["value"], 0.0)
         by_name = {b["name"]: b for b in result["branches"]}
-        self.assertAlmostEqual(by_name["Rtop"]["current"]["value"], 0.0008, places=12)
-        self.assertAlmostEqual(by_name["Rbottom"]["current"]["value"], 0.0004, places=12)
-        self.assertAlmostEqual(by_name["Rload"]["current"]["value"], 0.0004, places=12)
-        self.assertAlmostEqual(by_name["V1"]["current"]["value"], -0.0008, places=12)
-        self.assertAlmostEqual(by_name["V1"]["power"]["value"], -0.0096, places=12)
-        self.assertAlmostEqual(result["checks"]["power_dissipated_by_resistors"]["value"], 0.0096, places=12)
-        self.assertAlmostEqual(result["checks"]["power_supplied_by_sources"]["value"], 0.0096, places=12)
-        self.assertLess(result["checks"]["max_kcl_residual"]["value"], 1.0e-15)
+        self.assertAlmostEqual(by_name["Rtop"]["current"]["value"], 6.0, places=12)
+        self.assertAlmostEqual(by_name["Rbottom"]["current"]["value"], 4.0, places=12)
+        self.assertAlmostEqual(by_name["Rload"]["current"]["value"], 2.0, places=12)
+        self.assertAlmostEqual(by_name["V1"]["current"]["value"], -6.0, places=12)
+        self.assertAlmostEqual(by_name["V1"]["power"]["value"], -144.0, places=10)
+        self.assertAlmostEqual(result["checks"]["power_dissipated_by_resistors"]["value"], 144.0, places=10)
+        self.assertAlmostEqual(result["checks"]["power_supplied_by_sources"]["value"], 144.0, places=10)
+        self.assertLess(result["checks"]["max_kcl_residual"]["value"], 1.0e-12)
         self.assertTrue(result["checks"]["passes"])
         quantity_ok(self, by_name["Rtop"]["value"], "Ohm")
         quantity_ok(self, by_name["V1"]["value"], "V")
@@ -398,8 +399,8 @@ class NetworkSolverTests(unittest.TestCase):
     def test_single_resistor_example(self):
         result = lab.solve_network(lab.example_network("single-resistor"))
         by_name = {b["name"]: b for b in result["branches"]}
-        self.assertAlmostEqual(by_name["R1"]["current"]["value"], 0.02, places=12)
-        self.assertAlmostEqual(by_name["R1"]["power"]["value"], 0.12, places=12)
+        self.assertAlmostEqual(by_name["R1"]["current"]["value"], 2.5, places=12)
+        self.assertAlmostEqual(by_name["R1"]["power"]["value"], 30.0, places=12)
 
     def test_current_source_sign_convention(self):
         forward = lab.solve_network([{"type": "I", "nodes": ["0", "a"], "value": 0.001}, {"type": "R", "nodes": ["a", "0"], "value": 1000.0}])
@@ -411,8 +412,8 @@ class NetworkSolverTests(unittest.TestCase):
         result = lab.solve_network([{"type": "V", "nodes": [1, 0], "value": 6.0}, {"type": "R", "nodes": [1, 0], "value": 300.0}], ground=0)
         self.assertAlmostEqual(result["node_voltages"]["1"]["value"], 6.0, places=12)
         shifted = lab.solve_network(lab.example_network("loaded-divider"), ground="in")
-        self.assertAlmostEqual(shifted["node_voltages"]["out"]["value"], -8.0, places=12)
-        self.assertAlmostEqual(shifted["node_voltages"]["0"]["value"], -12.0, places=12)
+        self.assertAlmostEqual(shifted["node_voltages"]["out"]["value"], -14.4, places=12)
+        self.assertAlmostEqual(shifted["node_voltages"]["0"]["value"], -24.0, places=12)
         self.assertTrue(shifted["checks"]["passes"])
 
     def test_ladder_network_is_monotonic_and_conservative(self):
@@ -431,10 +432,10 @@ class NetworkSolverTests(unittest.TestCase):
         checks = lab.solve_network(lab.example_network("loaded-divider"))["checks"]
         quantity_ok(self, checks["kcl_tolerance"], "A")
         quantity_ok(self, checks["power_tolerance"], "W")
-        # 1e-9 of the largest current (0.8 mA) plus a rounding floor far below it.
-        self.assertGreater(checks["kcl_tolerance"]["value"], 8.0e-13)
-        self.assertLess(checks["kcl_tolerance"]["value"], 1.0e-12)
-        self.assertLess(checks["power_tolerance"]["value"], 1.0e-11)
+        # 1e-9 of the largest current (6 A) plus a rounding floor far below it.
+        self.assertGreater(checks["kcl_tolerance"]["value"], 6.0e-9)
+        self.assertLess(checks["kcl_tolerance"]["value"], 7.0e-9)
+        self.assertLess(checks["power_tolerance"]["value"], 2.0e-7)
         self.assertGreaterEqual(checks["kcl_tolerance"]["value"], checks["max_kcl_residual"]["value"])
 
     def test_checks_pass_for_widely_spread_resistances(self):
@@ -484,8 +485,8 @@ class NetworkSolverTests(unittest.TestCase):
         result = lab.solve_network(lab.example_network("loaded-divider"))
         currents = lab.node_currents(result, "out")
         self.assertEqual(len(currents), 3)
-        self.assertAlmostEqual(sum(currents), 0.0, places=15)
-        self.assertAlmostEqual(min(currents), -0.0008, places=12)
+        self.assertAlmostEqual(sum(currents), 0.0, places=12)
+        self.assertAlmostEqual(min(currents), -6.0, places=12)
         with self.assertRaises(ValueError):
             lab.node_currents(result, "nowhere")
 
@@ -590,16 +591,123 @@ class ConservationCheckTests(unittest.TestCase):
             lab.kcl_kvl_check(branch_currents=[1.0e308, 1.0e308])
 
 
+class PowerBalanceTests(unittest.TestCase):
+    def test_loaded_divider_of_the_course(self):
+        result = lab.divider_power_balance(24.0, 2.4, 2.4, 4.8)
+        metadata_ok(self, result, "analytical-example")
+        expected = {"output_voltage": 9.6, "top_voltage": 14.4, "top_current": 6.0, "bottom_current": 4.0, "load_current": 2.0,
+                    "top_power": 86.4, "bottom_power": 38.4, "load_power": 19.2, "source_power": 144.0,
+                    "sum_of_resistor_powers": 144.0, "power_lost_in_divider": 124.8, "efficiency": 19.2 / 144.0}
+        for key, value in expected.items():
+            self.assertAlmostEqual(result[key]["value"], value, places=10, msg=key)
+        self.assertAlmostEqual(result["output_voltage_nodal"]["value"], result["output_voltage"]["value"], places=12)
+        quantity_ok(self, result["efficiency"], "1")
+        quantity_ok(self, result["load_power"], "W")
+
+    def test_unloaded_divider_wastes_everything(self):
+        result = lab.divider_power_balance(24.0, 2.4, 2.4)
+        self.assertIsNone(result["load_resistance"])
+        self.assertAlmostEqual(result["output_voltage"]["value"], 12.0, places=12)
+        self.assertAlmostEqual(result["source_power"]["value"], 120.0, places=10)
+        self.assertEqual(result["load_power"]["value"], 0.0)
+        self.assertEqual(result["efficiency"]["value"], 0.0)
+        self.assertAlmostEqual(result["top_current"]["value"], result["bottom_current"]["value"], places=12)
+
+    def test_balance_holds_for_many_values(self):
+        for v_in, top, bottom, load in ((24.0, 2.4, 2.4, 4.8), (5.0, 1000.0, 2200.0, 470.0), (-12.0, 3.3, 0.1, 1.0e6), (0.0, 1.0, 1.0, 1.0), (48.0, 0.01, 100.0, None)):
+            with self.subTest(v_in=v_in, load=load):
+                r = lab.divider_power_balance(v_in, top, bottom, load)
+                parts = r["top_power"]["value"] + r["bottom_power"]["value"] + r["load_power"]["value"]
+                self.assertAlmostEqual(parts, r["source_power"]["value"], delta=1e-9 * max(abs(parts), 1.0))
+                self.assertAlmostEqual(r["top_current"]["value"], r["bottom_current"]["value"] + r["load_current"]["value"], delta=1e-9 * max(abs(r["top_current"]["value"]), 1.0))
+                self.assertGreaterEqual(r["efficiency"]["value"], 0.0)
+                self.assertLess(r["efficiency"]["value"], 1.0)
+
+    def test_heavier_load_lowers_the_output_and_raises_the_source_power(self):
+        rows = lab.divider_against_load(24.0, 2.4, 2.4)
+        self.assertEqual(len(rows), 7)
+        self.assertIsNone(rows[0]["load_resistance"])
+        self.assertEqual([row["load_resistance"]["value"] for row in rows[1:]], [48.0, 24.0, 12.0, 4.8, 2.4, 1.2])
+        outputs = [row["output_voltage"]["value"] for row in rows]
+        self.assertEqual(outputs, sorted(outputs, reverse=True))
+        self.assertAlmostEqual(outputs[0], 12.0, places=12)
+        self.assertAlmostEqual(outputs[-1], 6.0, places=12)
+        powers = [row["source_power"]["value"] for row in rows]
+        self.assertEqual(powers, sorted(powers))
+        currents = [row["load_current"]["value"] for row in rows]
+        self.assertEqual(currents, sorted(currents))
+        # The divider never passes on more than a small share of what it draws, and never less than it wastes unloaded.
+        self.assertLess(max(row["efficiency"]["value"] for row in rows), 0.2)
+        self.assertGreaterEqual(min(row["power_lost_in_divider"]["value"] for row in rows), 120.0 - 1e-9)
+        for row in rows:
+            self.assertNotIn("model", row)
+
+    def test_stiffer_divider_sags_less_and_wastes_more(self):
+        soft = lab.divider_power_balance(24.0, 2.4, 2.4, 4.8)
+        stiff = lab.divider_power_balance(24.0, 0.24, 0.24, 4.8)
+        self.assertGreater(stiff["output_voltage"]["value"], soft["output_voltage"]["value"])
+        self.assertGreater(stiff["power_lost_in_divider"]["value"], 5.0 * soft["power_lost_in_divider"]["value"])
+
+    def test_invalid_inputs_raise(self):
+        for args in ((24.0, 0.0, 2.4, 4.8), (24.0, 2.4, -1.0, 4.8), (24.0, 2.4, 2.4, 0.0), (NAN, 2.4, 2.4, 4.8), ("24", 2.4, 2.4, 4.8)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                lab.divider_power_balance(*args)
+        for loads in ([], [4.8, 48.0], [4.8, None], [4.8, 4.8], "48", [-1.0], [NAN]):
+            with self.subTest(loads=loads), self.assertRaises(ValueError):
+                lab.divider_against_load(24.0, 2.4, 2.4, loads)
+
+
+class RealSourceTests(unittest.TestCase):
+    def test_course_source(self):
+        result = lab.real_source(24.0, 0.2, 2.5)
+        metadata_ok(self, result, "analytical-example")
+        self.assertAlmostEqual(result["terminal_voltage"]["value"], 23.5, places=12)
+        self.assertAlmostEqual(result["internal_voltage_drop"]["value"], 0.5, places=12)
+        self.assertAlmostEqual(result["short_circuit_current"]["value"], 120.0, places=10)
+        self.assertAlmostEqual(result["power_delivered"]["value"], 58.75, places=10)
+        self.assertAlmostEqual(result["power_lost_inside"]["value"], 1.25, places=10)
+        self.assertAlmostEqual(result["terminal_voltage_nodal"]["value"], 23.5, places=10)
+        quantity_ok(self, result["internal_resistance"], "Ohm")
+
+    def test_limits_open_circuit_and_short_circuit(self):
+        open_circuit = lab.real_source(24.0, 0.2, 0.0)
+        self.assertEqual(open_circuit["terminal_voltage"]["value"], 24.0)
+        self.assertEqual(open_circuit["power_delivered"]["value"], 0.0)
+        short = lab.real_source(24.0, 0.2, 120.0)
+        self.assertAlmostEqual(short["terminal_voltage"]["value"], 0.0, places=10)
+        self.assertAlmostEqual(short["power_lost_inside"]["value"], 24.0 * 120.0, places=6)
+
+    def test_terminal_voltage_falls_in_a_straight_line(self):
+        voltages = [lab.real_source(24.0, 0.2, i)["terminal_voltage"]["value"] for i in (0.0, 10.0, 20.0, 30.0)]
+        steps = [a - b for a, b in zip(voltages, voltages[1:])]
+        for step in steps:
+            self.assertAlmostEqual(step, 2.0, places=10)
+
+    def test_invalid_inputs_raise(self):
+        for args in ((0.0, 0.2, 1.0), (-24.0, 0.2, 1.0), (24.0, 0.0, 1.0), (24.0, -0.2, 1.0), (24.0, 0.2, -1.0), (24.0, 0.2, 121.0),
+                     (NAN, 0.2, 1.0), (24.0, INF, 1.0), (24.0, 0.2, "1"), (True, 0.2, 1.0)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                lab.real_source(*args)
+
+
 class DefaultExampleTests(unittest.TestCase):
     def test_default_example_values(self):
         result = lab.default_example()
         metadata_ok(self, result, "analytical-example")
-        self.assertAlmostEqual(result["ohm"]["current"]["value"], 0.02, places=12)
-        self.assertAlmostEqual(result["power_energy"]["energy"]["value"], 216.0, places=9)
-        self.assertAlmostEqual(result["series"]["equivalent_resistance"]["value"], 20000.0, places=9)
-        self.assertAlmostEqual(result["parallel"]["equivalent_resistance"]["value"], 5000.0, places=9)
-        self.assertAlmostEqual(result["voltage_divider"]["output_loaded"]["value"], 4.0, places=12)
-        self.assertAlmostEqual(result["network"]["node_voltages"]["out"]["value"], 4.0, places=12)
+        # The load of the course's small converter: 12 V across 4.8 Ohm, 2.5 A, 30 W, for half an hour.
+        self.assertAlmostEqual(result["ohm"]["current"]["value"], 2.5, places=12)
+        self.assertAlmostEqual(result["ohm"]["power"]["value"], 30.0, places=12)
+        self.assertAlmostEqual(result["power_energy"]["energy"]["value"], 54000.0, places=6)
+        self.assertAlmostEqual(result["series"]["equivalent_resistance"]["value"], 4.8, places=12)
+        self.assertAlmostEqual(result["parallel"]["equivalent_resistance"]["value"], 1.2, places=12)
+        self.assertAlmostEqual(result["bottom_parallel_load"]["equivalent_resistance"]["value"], 1.6, places=12)
+        self.assertAlmostEqual(result["voltage_divider"]["output_unloaded"]["value"], 12.0, places=12)
+        self.assertAlmostEqual(result["voltage_divider"]["output_loaded"]["value"], 9.6, places=12)
+        self.assertAlmostEqual(result["network"]["node_voltages"]["out"]["value"], 9.6, places=12)
+        self.assertAlmostEqual(result["power_balance"]["source_power"]["value"], 144.0, places=10)
+        self.assertAlmostEqual(result["power_balance_unloaded"]["source_power"]["value"], 120.0, places=10)
+        self.assertEqual(len(result["against_load"]), len(lab.LOAD_STEPS))
+        self.assertAlmostEqual(result["real_source"]["terminal_voltage"]["value"], 23.5, places=12)
         self.assertEqual(result["network"]["validation_status"], "numerical-simulation")
         self.assertLess(abs(result["cross_check"]["difference"]["value"]), 1.0e-12)
         self.assertTrue(result["kcl_kvl_check"]["passes"])
@@ -620,6 +728,8 @@ class DefaultExampleTests(unittest.TestCase):
             lab.solve_network(lab.example_network("loaded-divider")),
             lab.kcl_kvl_check(branch_currents=[-0.0008, 0.0004, 0.0004]),
             lab.default_example(),
+            lab.divider_power_balance(24.0, 2.4, 2.4, 4.8),
+            lab.real_source(24.0, 0.2, 2.5),
         ]
         for result in results:
             with self.subTest(model=result["model"]):
@@ -635,14 +745,14 @@ class CommandLineTests(unittest.TestCase):
         completed = self.run_cli()
         self.assertEqual(completed.returncode, 0, completed.stderr)
         payload = json.loads(completed.stdout)
-        self.assertAlmostEqual(payload["voltage_divider"]["output_loaded"]["value"], 4.0, places=12)
-        self.assertAlmostEqual(payload["ohm"]["current"]["value"], 0.02, places=12)
+        self.assertAlmostEqual(payload["voltage_divider"]["output_loaded"]["value"], 9.6, places=12)
+        self.assertAlmostEqual(payload["ohm"]["current"]["value"], 2.5, places=12)
         self.assertEqual(completed.stderr, "")
 
     def test_json_flag_and_subcommands(self):
         completed = self.run_cli("--json")
         self.assertEqual(completed.returncode, 0, completed.stderr)
-        self.assertAlmostEqual(json.loads(completed.stdout)["power_energy"]["energy_watt_hours"]["value"], 0.06, places=12)
+        self.assertAlmostEqual(json.loads(completed.stdout)["power_energy"]["energy_watt_hours"]["value"], 15.0, places=12)
         ohm = self.run_cli("ohm", "--v", "6", "--r", "300")
         self.assertEqual(ohm.returncode, 0, ohm.stderr)
         self.assertAlmostEqual(json.loads(ohm.stdout)["current"]["value"], 0.02, places=12)
@@ -656,6 +766,23 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(check.returncode, 0, check.stderr)
         self.assertTrue(json.loads(check.stdout)["passes"])
         self.assertEqual(check.stderr, "")
+
+    def test_new_subcommands(self):
+        balance = self.run_cli("balance", "--r-load", "4.8")
+        self.assertEqual(balance.returncode, 0, balance.stderr)
+        self.assertAlmostEqual(json.loads(balance.stdout)["efficiency"]["value"], 19.2 / 144.0, places=12)
+        loading = self.run_cli("loading", "--loads", "48", "4.8")
+        self.assertEqual(loading.returncode, 0, loading.stderr)
+        self.assertEqual(len(json.loads(loading.stdout)["against_load"]), 2)
+        self.assertEqual(len(json.loads(self.run_cli("loading").stdout)["against_load"]), 7)
+        source = self.run_cli("source")
+        self.assertEqual(source.returncode, 0, source.stderr)
+        self.assertAlmostEqual(json.loads(source.stdout)["terminal_voltage"]["value"], 23.5, places=12)
+        for args in (("source", "--i-load", "200"), ("loading", "--loads", "4.8", "48"), ("balance", "--r-top", "0")):
+            failed = self.run_cli(*args)
+            self.assertEqual(failed.returncode, 2, args)
+            self.assertTrue(failed.stderr.startswith("error:"), failed.stderr)
+            self.assertEqual(failed.stdout, "")
 
     def test_invalid_input_exits_with_code_2(self):
         completed = self.run_cli("ohm", "--v", "6", "--r", "0")
@@ -749,7 +876,7 @@ class CommandLineTests(unittest.TestCase):
             completed = self.run_cli("--plot", "--out", str(target))
             self.assertEqual(completed.returncode, 0, completed.stderr)
             payload = json.loads(completed.stdout)
-            self.assertAlmostEqual(payload["voltage_divider"]["output_loaded"]["value"], 4.0, places=12)
+            self.assertAlmostEqual(payload["voltage_divider"]["output_loaded"]["value"], 9.6, places=12)
             self.assertIn("plot written to", completed.stderr)
             self.assertGreater(target.stat().st_size, 0)
 
