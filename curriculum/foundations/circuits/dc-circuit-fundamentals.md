@@ -1,610 +1,169 @@
 # DC circuit fundamentals: voltage, current, power and the circuit laws
 
-> Module: `f.dc-circuits` · Also covers: `f.quantities` · Level: beginner · Status: available
-> Suggested time: 90 minutes · Labs: `labs/foundations/dc_circuits.py`
+> Module: `f.dc-circuits` · DC circuits, lesson 1 · Level: beginner · Suggested time: 50 minutes · Lab: `labs/foundations/dc_circuits.py`
 
-Connect a battery to a resistor and three questions follow: how much current
-flows, how quickly is energy converted, and what changes when a second
-component joins the circuit? This lesson answers them for ideal direct-current
-(DC) circuits, the starting point of every later analysis in power engineering.
+Every circuit of this course, however large, obeys the few rules of this lesson. It follows one small circuit, the load of the course's small converter and the source that must feed it, and ends with the question the whole course answers.
 
-## Learning Objectives
+## What you will be able to do
 
-After this lesson the learner can:
+- Mark a voltage and a current with reference directions and tell whether an element takes or delivers power.
+- Find the voltages, currents and powers of a small resistor circuit with Ohm's law and Kirchhoff's two laws.
+- Explain why a resistive divider cannot make 12 V from 24 V efficiently.
 
-- define voltage, current, resistance, power and energy with SI units, and
-  distinguish the watt from the watt-hour and the joule;
-- calculate any one of voltage, current and resistance from the other two for
-  an ideal resistor, stating the sign convention used;
-- apply Kirchhoff's current and voltage laws to a node and a loop with
-  consistent signs, and reduce series and parallel groups to an equivalent
-  resistance;
-- calculate a voltage divider's output with and without a load, explain why the
-  loaded output is lower, and predict it from the Thevenin equivalent;
-- write the current-law equation of a small network as a linear equation,
-  check a two-source result by superposition, and verify the lab's numerical
-  solution against a hand calculation.
+## The key picture
 
-## Prerequisites
+![A circuit with one loop: a source of 12 volts on the left, a resistor of 4.8 ohms on the right, an arrow for the current of 2.5 amperes along the upper wire, and a plus and a minus sign at the two ends of the resistor](../../../assets/foundations/dc-circuits/d1-loop.svg)
 
-- Decimal and fraction arithmetic, ratios, and rearranging a simple equation
-  such as $$a = b/c$$. Unit prefixes and unit checking (`f.quantities`) are
-  introduced below where first used; the Chinese outline
-  [先修课程路线](../../01-foundations/prerequisite-path.zh-CN.md) covers the
-  same ground.
-- No calculus is needed; the one calculus idea used (energy as the area under
-  a power-time graph) is explained in words.
-- Optional: the Chinese introductory lesson
-  [一个简单电路用了多少电？](../../01-foundations/first-lesson.zh-CN.md) covers
-  the first third of this material with the same 6 V / 300 Ω example (this
-  lesson is original English content, not a translation); `f.electromagnetism`
-  gives the physics of charge, field and potential.
+*Figure 1. The load of the small converter: 12 V across 4.8 Ω.*
 
-## Physical Intuition
+## Voltage across, current through
 
-Picture a bicycle chain. When the rider pushes the pedals, every link moves at
-once, all the way round; the chain is not consumed at the rear wheel, it
-delivers the rider's effort there and comes back for more. Charge in a closed
-circuit behaves the same way: current is how fast the chain moves, voltage is
-how hard the pedals push between two points, and a resistor is the stiff part
-where effort turns into heat. What a resistor uses up is energy, not charge.
+![A resistor and a source, each with a plus sign at its upper terminal and an arrow into that terminal; so counted, the resistor has a positive current and takes power, the source has a negative current and delivers power](../../../assets/foundations/dc-circuits/d1-directions.svg)
 
-Three predictions before reading on:
+*Figure 2. The same reference marks on the resistor and on the source of Figure 1.*
 
-1. A fixed 6 V source drives a 300 Ω resistor. Swap it for 600 Ω: does the
-   current double, halve or stay the same, and what happens to the heat?
-2. Two identical resistors are connected side by side across one source. Is the
-   total current larger or smaller than with one resistor?
-3. Two equal resistors in series across 12 V give 6 V at their junction. A third
-   resistor is connected from the junction to the return wire. Does the junction
-   stay at 6 V?
+A voltage $$v$$, in volts (V), is measured across an element, between its two terminals: the energy each unit of charge gives up on the way from one terminal to the other. A current $$i$$, in amperes (A), flows through an element: it is the charge that passes per second.
 
-Most beginners miss the third: the new resistor opens a second path, more
-current flows through the top resistor, its drop grows, and less voltage is
-left at the output.
+Neither has a sign until a reference direction is chosen. Mark one terminal with a plus sign: $$v$$ is positive when that terminal is the higher one. Draw an arrow: $$i$$ is positive when charge flows along it.
 
-## Fundamental Principles
-
-The lumped-element model underlies everything here: each component is a point
-where exactly one thing happens (a fixed voltage, a fixed current, or
-resistance), joined by wires that do nothing; exact for an idealised circuit
-and excellent at the bench.
-
-### Quantities and units
-
-- **Charge** $$q$$ in coulombs (C) is conserved in a circuit.
-- **Current** $$I$$ in amperes (A) is the rate at which charge passes a point,
-  $$1\ \text{A} = 1\ \text{C/s}$$; it carries a sign relative to a chosen arrow.
-- **Voltage** $$V$$ in volts (V) is energy per unit charge between two points,
-  $$1\ \text{V} = 1\ \text{J/C}$$. "The voltage at a node" means the voltage
-  between that node and the reference node (ground), defined as 0 V.
-- **Resistance** $$R$$ in ohms (Ω) is the fixed ratio of voltage to current for
-  a linear resistor; **conductance** $$G = 1/R$$ in siemens (S) suits parallel
-  circuits.
-- **Power** $$P$$ in watts (W) is the rate of energy conversion,
-  $$1\ \text{W} = 1\ \text{J/s}$$.
-- **Energy** $$E$$ in joules (J); battery labels use the watt-hour, the energy
-  converted at 1 W for one hour, $$1\ \text{Wh} = 3600\ \text{J}$$. A watt says
-  how fast; a joule or watt-hour says how much.
-
-Prefixes scale any unit by a power of ten: $$1\ \text{k}\Omega = 1000\ \Omega$$,
-$$1\ \text{mA} = 0.001\ \text{A}$$, $$1\ \text{mW} = 0.001\ \text{W}$$. Carry
-units through every calculation as a check:
-$$0.02\ \text{A} \times 300\ \Omega = 6\ \text{V}$$; a rearranged formula that
-yields anything but volts is wrong.
-
-### Ideal elements
-
-- **Ideal resistor**: $$V = IR$$ at every current, with $$R$$ constant. Real
-  resistors have tolerance, drift with temperature and carry a power rating.
-- **Ideal voltage source**: holds its voltage whatever current flows; a real
-  battery has internal resistance and sags under load.
-- **Ideal current source**: forces its current whatever voltage appears across
-  it.
-- **Ideal wire**: zero resistance, so two points joined by a wire are one node.
-
-```text
-            I -->
-     +---------------------+
-     |                     |
-    +|                    +-+
-   ( )  V = 6 V           | |  R = 300 Ohm
-    -|                    +-+
-     |                     |
-     +---------------------+
-```
-
-### The passive sign convention
-
-Every branch (one element between two nodes) gets an end $$a$$ and an end
-$$b$$. Its voltage is $$v = V_a - V_b$$ and its current $$i$$ flows from $$a$$
-to $$b$$ through the element, so $$p = v\,i$$ is positive when the element
-absorbs energy and negative when it supplies it. A resistor always absorbs; a
-source delivering energy shows negative power, which is not an error. The lab,
-like SPICE circuit simulators, uses this convention.
-
-### Kirchhoff's laws
-
-- **KCL (Kirchhoff's current law)**: at any node the signed currents sum to
-  zero. In the lumped model a junction stores no charge, so what flows in must
-  flow out at every instant; capacitors, met in `f.dynamics`, store charge
-  inside a branch, and KCL still holds at their terminals.
-- **KVL (Kirchhoff's voltage law)**: around any closed loop the signed voltage
-  drops sum to zero, as a walk round a hill returns to the same height. It
-  holds whenever no changing magnetic flux from outside the elements threads
-  the loop; a lumped inductor keeps its flux inside and appears as an ordinary
-  branch voltage in `f.dynamics`.
-
-Elements are **in series** when the same current must pass through each and
-**in parallel** when they connect between the same pair of nodes and share a
-voltage.
-
-## Mathematical Derivations
-
-### 1. Ohm's law, power and energy
+This course draws the arrow into the terminal marked plus. That is the passive sign convention, and with it the power, in watts (W),
 
 $$
-V = IR, \qquad I = \frac{V}{R}, \qquad R = \frac{V}{I}.
+p = v\,i
 $$
 
-Substituting into $$P = VI$$ gives two further forms:
+is positive when the element takes energy and negative when it delivers energy. The resistor of Figure 1 takes 30 W. The source, marked the same way, has a current of −2.5 A and a power of −30 W: it delivers what the resistor takes.
+
+## Ohm's law
+
+![Two straight lines through the origin, voltage against current, a steeper one for 4.8 ohms and a flatter one for 2.4 ohms; a dot at 2.5 amperes and 12 volts, and the rectangle under it shaded as the power](../../../assets/foundations/dc-circuits/d1-ohm.svg)
+
+*Figure 3. Voltage against current for 4.8 Ω and for 2.4 Ω.*
+
+A resistor ties its voltage to its current. With the passive sign convention,
 
 $$
-P = VI = I^2 R = \frac{V^2}{R}.
+v = R\,i
 $$
 
-The last form shows why halving the voltage across a fixed resistor quarters
-the power. At constant power for a time $$t$$,
+where $$R$$ is the resistance in ohms (Ω). The load of the small converter has 4.8 Ω, so 12 V across it drive 2.5 A.
+
+Put Ohm's law into $$p = v\,i$$:
 
 $$
-E = P\,t,
+p = R\,i^2 = \frac{v^2}{R}
 $$
 
-in joules when $$t$$ is in seconds and in watt-hours when $$t$$ is in hours.
-When power varies, energy is the area under the power-time graph (the only idea
-borrowed from calculus); constant power makes that area a rectangle.
+This is never negative: a resistor only takes, and what it takes becomes heat. The load takes 30 W, the shaded area of Figure 3.
 
-### 2. Series resistors and the voltage divider
+## Kirchhoff's two laws
 
-Series resistors carry the same current $$I$$, and by KVL the drops add:
-$$V = IR_1 + IR_2 = I(R_1 + R_2)$$, so $$R_{\text{eq}} = R_1 + R_2 + \dots + R_n$$.
-The voltage across the lower resistor of a pair is $$IR_2$$, which gives
+![A source of 24 volts feeds a resistor R1; behind it, at a marked node, a resistor R2 and a load resistor stand side by side. Arrows show 6 amperes arriving at the node and 4 amperes and 2 amperes leaving it](../../../assets/foundations/dc-circuits/d1-kirchhoff.svg)
 
-$$
-V_{\text{out}} = V_{\text{in}}\,\frac{R_{\text{bottom}}}{R_{\text{top}} + R_{\text{bottom}}}.
-$$
+*Figure 4. A source of 24 V, two resistors of 2.4 Ω and the load of 4.8 Ω.*
 
-### 3. Parallel resistors and the current divider
+A point where wires meet is a node. Charge does not pile up there, so the currents that arrive equal the currents that leave: Kirchhoff's current law. In Figure 4, 6 A arrive through $$R_1$$, and 4 A and 2 A leave.
 
-Parallel resistors share a voltage $$V$$, and by KCL the branch currents add:
-$$I = V/R_1 + V/R_2 = V(G_1 + G_2)$$, so conductances add and
+Walk round any closed loop and add the voltages, a rise as positive and a drop as negative. The sum is zero, because a charge that returns to its start has gained no energy: Kirchhoff's voltage law. Round the loop of the source, $$R_1$$ and $$R_2$$, the rise of 24 V equals the drops of 14.4 V and 9.6 V.
 
-$$
-\frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n}.
-$$
+Neither law is about resistors: they are the bookkeeping of charge at a node and of energy round a loop.
 
-For two resistors $$R_{\text{eq}} = R_1 R_2/(R_1 + R_2)$$; for $$n$$ equal
-resistors it is $$R/n$$. The equivalent is always below the smallest member.
-The share of the total current taken by $$R_1$$ is
+## Series, parallel and the divider
+
+![Two horizontal bars: the output voltage of the divider, 9.6 volts, short of a dashed mark at 12 volts; and the power from the source, 144 watts, of which a small part reaches the load and the rest is lost in the two resistors](../../../assets/foundations/dc-circuits/d1-divider.svg)
+
+*Figure 5. The divider of Figure 4 with its load of 4.8 Ω: the output voltage, and where the power of the source goes; on the AIPE website the load can be changed.*
+
+Resistors in series carry the same current, and their resistances add. Resistors in parallel share the same voltage, and their conductances $$1/R$$ add:
 
 $$
-I_1 = I\,\frac{R_2}{R_1 + R_2},
+R_\mathrm{series} = R_1 + R_2, \qquad R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
 $$
 
-the current divider: the larger share flows through the smaller resistor.
-
-### 4. The Thevenin equivalent, introductory level
-
-Seen from any two terminals, a network of resistors and independent sources
-behaves like one ideal voltage source $$V_{\text{th}}$$ in series with one
-resistor $$R_{\text{th}}$$: $$V_{\text{th}}$$ is the open-circuit voltage and
-$$R_{\text{th}}$$ the resistance seen looking in with
-every source switched off (a voltage source becomes a wire, a current source a
-gap; the proof is deferred to a later lesson). For a divider seen from its
-output, the source becomes a wire and the two resistors appear in parallel:
+Two resistors in series divide a voltage $$V$$:
 
 $$
-V_{\text{th}} = V_{\text{in}}\,\frac{R_{\text{bottom}}}{R_{\text{top}} + R_{\text{bottom}}},
-\qquad
-R_{\text{th}} = \frac{R_{\text{top}} R_{\text{bottom}}}{R_{\text{top}} + R_{\text{bottom}}}.
+v_\mathrm{out} = V\,\frac{R_2}{R_1 + R_2}
 $$
 
-### 5. The loaded divider and its loading error
+Two equal resistors of 2.4 Ω turn 24 V into 12 V, but only while nothing is connected. A load lies in parallel with $$R_2$$ and makes the lower part smaller: with 4.8 Ω the output sags to 9.6 V.
 
-A load $$R_L$$ across $$R_{\text{bottom}}$$ is in parallel with it, so one route
-replaces $$R_{\text{bottom}}$$ by $$R_{\text{bottom}} \parallel R_L$$ in the
-divider formula. The Thevenin route is quicker: the load sees $$V_{\text{th}}$$
-through $$R_{\text{th}}$$, itself a divider,
+And the divider wastes: 120 W of heat without any load. With the load, 144 W leave the source and 19.2 W arrive, an efficiency of 13.3 %.
 
-$$
-V_{\text{loaded}} = V_{\text{th}}\,\frac{R_L}{R_{\text{th}} + R_L},
-\qquad
-\frac{V_{\text{loaded}} - V_{\text{th}}}{V_{\text{th}}} = -\frac{R_{\text{th}}}{R_{\text{th}} + R_L}.
-$$
+Smaller resistors sag less and waste more. A resistive divider cannot make 12 V from 24 V efficiently; [a switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) can, and that is where this course is heading.
 
-The relative error depends only on $$R_L/R_{\text{th}}$$, not on
-$$V_{\text{in}}$$; keeping its magnitude at or below 1 % needs
-$$R_L \geq 99\,R_{\text{th}}$$ (strictly below 1 % needs $$R_L > 99\,R_{\text{th}}$$).
+## Real sources
 
-### 6. Nodal analysis: KCL as a linear equation
+![Inside a dashed outline, an ideal source of 24 volts in series with a resistor of 0.2 ohms; two terminals lead to a block that stands for a load drawing 2.5 amperes; the voltage between the terminals is 23.5 volts](../../../assets/foundations/dc-circuits/d1-source.svg)
 
-Take a 12 V source from node n1 to ground, $$R_1 = 2\ \text{k}\Omega$$ from n1
-to n2, $$R_2 = 4\ \text{k}\Omega$$ from n2 to ground, and a 1.5 mA current
-source pushing current from ground into n2. The source fixes
-$$V_1 = 12\ \text{V}$$, so the only unknown is $$V_2$$. KCL at n2, counting
-currents leaving the node as positive, gives
+*Figure 6. A source of 24 V with an internal resistance of 0.2 Ω (assumed, describes no product) that delivers 2.5 A.*
+
+The sources so far were ideal: they hold their voltage whatever the current. A real source sags under load, as the divider does, only far less, and is modelled as an ideal source $$V$$ in series with an internal resistance $$R_\mathrm{i}$$:
 
 $$
-\frac{V_2 - 12}{2000} + \frac{V_2}{4000} - 0.0015 = 0
-\quad\Rightarrow\quad
-2(V_2 - 12) + V_2 - 6 = 0
-\quad\Rightarrow\quad
-V_2 = 10\ \text{V}.
+v = V - R_\mathrm{i}\,i
 $$
 
-The recipe scales: one KCL equation per non-reference node, plus one extra
-unknown (the source current) and one equation per ideal voltage source. This is
-modified nodal analysis; the lab solves it by Gaussian elimination (theory in
-`f.linear-algebra`) and agrees with hand calculation to floating-point rounding,
-which is why its residuals are near $$10^{-19}$$ A rather than exactly zero.
+Here $$i$$ is the current the load draws, counted out of the plus terminal, as is usual for a source. With 0.2 Ω, a load that draws 2.5 A sees 23.5 V.
 
-Because these equations are linear, the **superposition principle** holds: the
-response to several independent sources is the sum of the responses to each
-source acting alone, the others switched off as in Derivation 4. It fails for
-non-linear elements such as diodes.
+Two points fix this straight line. With nothing connected, $$i = 0$$ and the terminals show the open-circuit voltage, 24 V. With the terminals joined by a wire, $$v = 0$$ and the short-circuit current $$V/R_\mathrm{i}$$ flows, 120 A.
 
-## Worked Examples
+## Worked example
 
-Examples 1 and 2 use the lab's default outputs; Example 3 uses its built-in
-`two-source` network.
+The divider of Figure 4: 24 V, two resistors of 2.4 Ω, and the load of 4.8 Ω.
 
-### Example 1: one resistor across an ideal source
+1. Without load: the two resistors in series are 4.8 Ω, so 24 V drive 5 A. The output is 12 V, and the source delivers 120 W.
+2. With the load: $$R_2$$ and the load in parallel are 1.6 Ω.
+3. The output: $$v_\mathrm{out}$$ = 24 V × 1.6 Ω/(2.4 Ω + 1.6 Ω) = 9.6 V.
+4. The currents: (24 V − 9.6 V)/2.4 Ω = 6 A in $$R_1$$, 4 A in $$R_2$$ and 2 A in the load.
+5. The powers, each $$v\,i$$: 86.4 W in $$R_1$$, 38.4 W in $$R_2$$ and 19.2 W in the load.
+6. The balance: 86.4 W + 38.4 W + 19.2 W = 144 W, the 24 V × 6 A of the source. Efficiency: 19.2 W/144 W = 13.3 %.
 
-An ideal 6 V source drives 300 Ω for 30 minutes.
+A calculation on ideal elements, not a measurement.
 
-$$
-I = \frac{6\ \text{V}}{300\ \Omega} = 0.02\ \text{A} = 20\ \text{mA}, \qquad
-P = VI = 6 \times 0.02 = 0.12\ \text{W} = I^2 R = 0.02^2 \times 300.
-$$
-
-Thirty minutes is 0.5 h or 1800 s, so
-
-$$
-E = 0.12 \times 0.5 = 0.06\ \text{Wh} = 0.12 \times 1800 = 216\ \text{J},
-$$
-
-and the two agree because $$0.06 \times 3600 = 216$$. Sanity check: 0.12 W is
-indicator-lamp scale, far below a phone charger's 5 W to 20 W. The lab prints
-exactly these values. Now try one before reading on: a 4 V source and a 200 Ω
-resistor for 2 hours (Knowledge Assessment question 2).
-
-### Example 2: the loaded voltage divider
-
-A 12 V source feeds two 10 kΩ resistors in series; the junction is the output.
-
-```text
-  in (12 V) o----[ R_top 10 kOhm ]----o out
-                                      |
-                              +-------+--------+
-                        [ R_bottom ]       [ R_load ]
-                          10 kOhm            10 kOhm
-                              |                |
-   0 (ground) o---------------+----------------+
-```
-
-Unloaded: $$V_{\text{out}} = 12 \times 10\,000/20\,000 = 6\ \text{V}$$. With a
-10 kΩ load,
-$$R_{\text{bottom}} \parallel R_L = 5000\ \Omega$$ and
-
-$$
-V_{\text{loaded}} = 12 \times \frac{5000}{10\,000 + 5000} = 4\ \text{V},
-$$
-
-a loading error of $$-2\ \text{V}$$ or $$-33.3\ \%$$. The Thevenin route agrees
-in one line: $$V_{\text{th}} = 6\ \text{V}$$, $$R_{\text{th}} = 5000\ \Omega$$,
-$$V_{\text{loaded}} = 6 \times 10\,000/15\,000 = 4\ \text{V}$$.
-
-KCL at the output: $$(12 - 4)/10\,000 = 0.8\ \text{mA}$$ arrives through the top
-resistor and $$4/10\,000 = 0.4\ \text{mA}$$ leaves through each of the bottom
-resistor and the load. Power: the source supplies
-$$12 \times 0.8\ \text{mA} = 9.6\ \text{mW}$$ and the resistors dissipate
-$$6.4 + 1.6 + 1.6 = 9.6\ \text{mW}$$. The lab reports `output_loaded` 4.0 V,
-`loading_error_percent` -33.33 % and `thevenin_resistance` 5000 Ω.
-
-### Example 3: a node with three branches, by hand and by the solver
-
-```text
-  n1 (12 V) o----[ R1 2 kOhm ]----o n2
-     |                             |
-   (V1 12 V)                 [ R2 4 kOhm ]    (I1 1.5 mA, driven from 0 into n2)
-     |                             |                  |
-   0 o-----------------------------+------------------+
-```
-
-Derivation 6 gave $$V_2 = 10\ \text{V}$$. Then $$I_{R1} = (12 - 10)/2000 = 1\ \text{mA}$$
-into n2 and $$I_{R2} = 10/4000 = 2.5\ \text{mA}$$ out, and KCL balances:
-$$1 + 1.5 = 2.5$$ mA. The resistors dissipate $$0.001^2 \times 2000 = 2\ \text{mW}$$
-and $$0.0025 \times 10 = 25\ \text{mW}$$, 27 mW in all; the voltage source
-supplies $$12 \times 1\ \text{mA} = 12\ \text{mW}$$ and the current source
-$$10 \times 1.5\ \text{mA} = 15\ \text{mW}$$, also 27 mW.
-
-`network --example two-source` reproduces this: n2 at 10.0 V, R1 current
-0.001 A, R2 current 0.0025 A, dissipation and supply both 0.027 W to rounding,
-`passes` true. The source powers are -0.012 W and -0.015 W to rounding:
-supplied power is negative in the passive convention.
-
-## Numerical or Simulation Lab
-
-- Lab script: [`labs/foundations/dc_circuits.py`](../../../labs/foundations/dc_circuits.py)
-  (Python 3.10+, standard library only; matplotlib optional, behind `--plot`).
-- Everything it computes is an analytical or numerical teaching model of ideal
-  elements, not validated hardware performance: no tolerance, temperature,
-  source resistance or measurement error is modelled, and no measurements exist
-  for this lesson. Closed-form results carry
-  `"validation_status": "analytical-example"`, the Gaussian-elimination solver
-  `"numerical-simulation"`.
-
-### Functions, inputs and outputs
-
-| Function | Inputs (SI unless stated) | Output |
-| --- | --- | --- |
-| `ohm(v, i, r)` | any two of voltage (V), current (A), resistance (Ω) | the third quantity and the power (W) |
-| `power_energy(v, i, hours)` | voltage (V), current (A), duration in hours (h) | power (W), energy (J and Wh), duration (s) |
-| `series_parallel(resistances, mode)` | resistances (Ω), `"series"` or `"parallel"` | equivalent resistance (Ω) and conductance (S) |
-| `voltage_divider(v_in, r_top, r_bottom, r_load)` | source (V), resistances (Ω), optional load (Ω) | unloaded and loaded output, loading error, Thevenin values |
-| `solve_network(branches, ground)` | `R`, `V`, `I` branches between named nodes | node voltages, branch currents and powers, conservation residuals and tolerances |
-| `kcl_kvl_check(branch_currents, loop_voltages)` | signed currents at a node (A), signed drops round a loop (V) | sums, tolerance and pass flags |
-
-### Commands and expected values
-
-Run from the repository root; the default run prints the lesson example as
-indented JSON.
+## Try it
 
 ```sh
 python labs/foundations/dc_circuits.py
-python labs/foundations/dc_circuits.py ohm --v 6 --r 300
-python labs/foundations/dc_circuits.py power --v 6 --i 0.02 --hours 0.5
-python labs/foundations/dc_circuits.py parallel 10000 10000
-python labs/foundations/dc_circuits.py divider --v-in 12 --r-top 10000 --r-bottom 10000 --r-load 10000
-python labs/foundations/dc_circuits.py network --example two-source
-python labs/foundations/dc_circuits.py check --currents -0.0008 0.0004 0.0004 --voltages -12 8 4
+python labs/foundations/dc_circuits.py balance --r-load 4.8
+python labs/foundations/dc_circuits.py balance --r-top 0.24 --r-bottom 0.24 --r-load 4.8
+python labs/foundations/dc_circuits.py source --i-load 10
 ```
 
-The `check` currents follow the lab's sign convention, positive when leaving
-the node. Default output, abbreviated (each quantity is a
-`{"value": ..., "unit": ...}` pair, printed to full floating-point precision,
-so 9.6 mW appears as 0.009600000000000001 W; the ohm is written `Ohm` for plain
-ASCII):
+The script needs only Python; `power_balance` holds the worked example and `against_load` the steps of Figure 5. It also solves the divider from Kirchhoff's current law at every node and stops if the results differ or the powers do not add up.
 
-```json
-{
-  "lab_version": "0.3.0",
-  "ohm": {"current": {"value": 0.02, "unit": "A"}, "power": {"value": 0.12, "unit": "W"}},
-  "power_energy": {"energy": {"value": 216.0, "unit": "J"}, "energy_watt_hours": {"value": 0.06, "unit": "Wh"}},
-  "series": {"equivalent_resistance": {"value": 20000.0, "unit": "Ohm"}},
-  "parallel": {"equivalent_resistance": {"value": 5000.0, "unit": "Ohm"}},
-  "voltage_divider": {
-    "output_unloaded": {"value": 6.0, "unit": "V"},
-    "output_loaded": {"value": 4.0, "unit": "V"},
-    "loading_error": {"value": -2.0, "unit": "V"},
-    "loading_error_percent": {"value": -33.33333333333333, "unit": "%"},
-    "thevenin_resistance": {"value": 5000.0, "unit": "Ohm"}
-  },
-  "network": {
-    "validation_status": "numerical-simulation",
-    "node_voltages": {"in": {"value": 12.0, "unit": "V"}, "0": {"value": 0.0, "unit": "V"}, "out": {"value": 4.0, "unit": "V"}},
-    "checks": {"power_dissipated_by_resistors": {"value": 0.009600000000000001, "unit": "W"}, "passes": true}
-  },
-  "kcl_kvl_check": {"passes": true},
-  "cross_check": {"difference": {"value": 0.0, "unit": "V"}}
-}
-```
+Predict first: with resistors of 0.24 Ω, how far does the output sag, and what does the divider cost?
 
-### Validation checks
+## Check yourself
 
-Each function raises `ValueError` with a specific message; the command line
-prints `error:` and the message to stderr and exits with code 2. Try
-`ohm --v 6` (under-determined), `ohm --v 6 --r 0` (an ideal source across an
-ideal wire has no finite current), `ohm --v 6 --r -300` (negative resistance),
-`ohm --v 6 --i 0.02 --r 400` (inconsistent), `parallel 100 0` (a 0 Ω branch
-short-circuits the group), `divider --r-load 0`, and
-`network --branch V,a,0,6 --branch V,a,0,5` (a loop of ideal voltage sources);
-`nan`, `inf`, values beyond the floating-point range and floating nodes are
-rejected too. No result ever contains `NaN` or infinity (`allow_nan=False`),
-and the solver's `checks` report the tolerances behind `passes`.
-
-### Reproducibility
-
-Record the command, the Python version, the `lab_version` printed in every
-result (0.3.0) and the output. The script uses no randomness and no clock, so
-results are identical on any operating system; keep records locally in
-`learning/`, not in the shared repository.
-
-## Parameter Exploration
-
-Each experiment changes one thing: predict first, run, then explain any
-difference.
-
-1. **Double the resistance.** Prediction: with 6 V fixed, current and power
-   both halve. `ohm --v 6 --r 600` gives 0.01 A and 0.06 W. This relies on the
-   fixed voltage; a battery that sags under load would not give exactly half.
-2. **Sweep the load on the divider.** Prediction: the error magnitude is
-   $$R_{\text{th}}/(R_{\text{th}} + R_L)$$ with $$R_{\text{th}} = 5\ \text{k}\Omega$$,
-   so 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ loads give about -83 %, -33 %, -4.8 %
-   and -0.5 %. `divider --v-in 12 --r-top 10000 --r-bottom 10000 --r-load R`
-   reports 1.0 V, 4.0 V, 5.714 V and 5.970 V with errors -83.33 %, -33.33 %,
-   -4.76 % and -0.50 %, approaching but never reaching 6 V. Adding
-   `--plot --out loading.png` before `divider` draws this curve (optional
-   matplotlib).
-3. **Make the divider stiffer.** Keep the 10 kΩ load but use 1 kΩ and 1 kΩ.
-   Prediction: $$R_{\text{th}}$$ falls to 500 Ω, so the error falls to
-   $$-500/10\,500 = -4.76\ \%$$, while the divider's own current rises tenfold.
-   `divider --v-in 12 --r-top 1000 --r-bottom 1000 --r-load 10000` gives
-   5.714 V and `source_power_loaded` 0.0754 W against 0.0096 W for the 10 kΩ
-   pair: accuracy traded for standing loss.
-4. **Switch one source off in the network.** Prediction from superposition:
-   8 V with the current source at zero (a plain 2 kΩ / 4 kΩ divider), 2 V with
-   the voltage source at zero (1.5 mA into $$2000 \parallel 4000 = 1333.3\ \Omega$$).
-   Run `network --branch V,n1,0,12 --branch R,n1,n2,2000 --branch R,n2,0,4000 --branch I,0,n2,0`,
-   then the same command with `V,n1,0,0` and `I,0,n2,0.0015`. The two results
-   add to the 10 V of the full circuit, as superposition requires.
-
-## Common Misconceptions
-
-- **"The resistor uses up the current."** The same current enters and leaves;
-  energy is what is converted. Check: the lab's `node_current_sums` are zero to
-  floating-point rounding (about $$10^{-19}$$ A) at every node.
-- **"Watts and watt-hours are the same kind of thing."** A watt is a rate, a
-  watt-hour an amount. Check: `power --v 6 --i 0.02 --hours 0.5` prints 0.12 W,
-  0.06 Wh and 216 J together.
-- **"A divider's output is fixed by its resistor ratio."** Only with nothing
-  connected. Check: run `divider` with and without `--r-load 10000` and watch
-  6 V become 4 V.
-- **"Adding a resistor always increases resistance."** In parallel it opens a
-  new path and lowers it. Check: `parallel 10000 10000` gives 5000 Ω.
-- **"A negative current or power means a mistake."** A sign reports direction
-  relative to the reference arrow, or supply rather than absorption. Check: in
-  the default network the source shows -0.0096 W (to rounding) while the
-  resistors' positive powers sum to 9.6 mW.
-- **"Ohm's law applies to every component."** It describes linear resistors;
-  diodes, lamps and transistors have no constant $$V/I$$ ratio. Check: the
-  lab's `assumptions` list states when its numbers hold.
-
-## AI Tutor Exercises
-
-Give these prompts to the tutor; each asks it to hear your reasoning first.
-
-1. **Diagnostic.** "Ask me to predict and justify what happens to current and
-   power when the resistor across a fixed 6 V source changes from 300 Ω to
-   600 Ω, before explaining anything or showing the lab's `ohm` output."
-2. **Explain back.** "Ask me to explain without formulas why a divider's output
-   falls when a load is connected, and which resistor carries the extra current.
-   Correct me only after I have tried."
-3. **Change one condition.** "Ask me to predict the 12 V, 10 kΩ / 10 kΩ
-   divider's output with a 100 kΩ load before I run `divider --r-load 100000`,
-   then what change would bring the error below 1 % and what it costs."
-4. **Debug my work.** "I will paste my KCL equation for node n2 of the
-   two-source network. Ask which sign convention I used for each branch before
-   saying whether it is right, and withhold the corrected equation until I have
-   attempted a fix."
-
-## Knowledge Assessment
-
-Questions 3, 5, 6 and 8 must be solved independently, without the answers or
-the lab, before `f.dc-circuits` counts as `demonstrated`; if an answer was
-shown, the tutor sets a fresh variant. The other questions may be worked with
-help.
-
-1. (Conceptual) A battery drives 20 mA through a resistor. Is the current
-   leaving smaller than the current entering? What is used up, and where does
-   it go?
-2. (Numerical) A 4 V source feeds 200 Ω for 2 hours. Find the current in mA,
-   the power in W and the energy in Wh.
-3. (Numerical, transfer) An 8 V source feeds 400 Ω for 15 minutes. Find the
-   current, the power and the energy in Wh and J; then halve the voltage with
-   the same resistor and state how current and power change.
-4. (Numerical) Find the equivalent resistance of three 10 kΩ resistors in
-   parallel, and of 3 kΩ in parallel with 6 kΩ.
-5. (Numerical) For the 12 V, 10 kΩ / 10 kΩ divider, what is the smallest load
-   that keeps the loading error magnitude at or below 1 %?
-6. (Numerical) In the two-source network the 1.5 mA source is reversed so that
-   it pulls current out of n2 towards ground. Find the node voltage by KCL and
-   confirm it by superposition.
-7. (Conceptual) One learner writes the KVL sum of the loaded divider's source
-   loop as $$+12 - 8 - 4 = 0$$, another as $$-12 + 8 + 4 = 0$$. Can both be
-   right?
-8. (Numerical) A divider has a 9 V source, 3 kΩ on top and 6 kΩ below. Find
-   $$V_{\text{th}}$$ and $$R_{\text{th}}$$, then the output with a 6 kΩ load
-   by both the Thevenin and the parallel-combination route.
+1. A resistor of 10 Ω carries 3 A. What are the voltage across it and its power?
+2. An element is marked by the passive sign convention. Its voltage is 12 V and its current −2 A. Does it take or deliver power, and how much?
+3. At a node, 5 A arrive through one wire and 1.5 A leave through a second. What flows in the third wire, and which way?
+4. A divider on 24 V has 3 Ω on top and 1 Ω below. What is its output without load, and with a load of 1 Ω?
+5. A source shows 24 V with nothing connected and 23 V when it delivers 4 A. What are its internal resistance and its short-circuit current?
 
 <details><summary>Answers</summary>
 
-1. No; current in equals current out. Energy is converted: electrical potential
-   energy carried by the charge becomes heat in the resistor.
-2. $$I = 4/200 = 20\ \text{mA}$$; $$P = 4 \times 0.02 = 0.08\ \text{W}$$;
-   $$E = 0.08 \times 2 = 0.16\ \text{Wh}$$.
-3. $$I = 8/400 = 20\ \text{mA}$$; $$P = 0.16\ \text{W}$$; 15 minutes is 0.25 h
-   or 900 s, so $$E = 0.04\ \text{Wh} = 144\ \text{J}$$. At 4 V the current halves
-   to 10 mA and the power quarters to 0.04 W, because $$P = V^2/R$$.
-4. $$10\,000/3 = 3333.3\ \Omega$$; $$3000 \times 6000/9000 = 2000\ \Omega$$.
-5. $$R_{\text{th}} = 5\ \text{k}\Omega$$ and $$R_{\text{th}}/(R_{\text{th}} + R_L) \leq 0.01$$
-   gives $$R_L \geq 99 \times 5000 = 495\ \text{k}\Omega$$.
-6. KCL with 1.5 mA now leaving the node:
-   $$(V_2 - 12)/2000 + V_2/4000 + 0.0015 = 0$$, so $$3V_2 = 18$$ and
-   $$V_2 = 6\ \text{V}$$; superposition gives $$8 - 2 = 6\ \text{V}$$. The lab's
-   `network` command with `--branch I,n2,0,0.0015` prints 6.000000000000001 V,
-   which is 6 V to rounding.
-7. Yes. They walked the loop in opposite directions, or one counted drops and
-   the other rises as positive; KVL needs only one consistent choice.
-8. $$V_{\text{th}} = 9 \times 6000/9000 = 6\ \text{V}$$,
-   $$R_{\text{th}} = 3000 \times 6000/9000 = 2\ \text{k}\Omega$$;
-   Thevenin: $$6 \times 6000/8000 = 4.5\ \text{V}$$; parallel:
-   $$6000 \parallel 6000 = 3\ \text{k}\Omega$$ and $$9 \times 3000/6000 = 4.5\ \text{V}$$.
+1. $$v = R\,i$$ = 10 Ω × 3 A = 30 V, and $$p = v\,i$$ = 30 V × 3 A = 90 W.
+2. $$p = v\,i$$ = 12 V × (−2 A) = −24 W. The power is negative, so the element delivers 24 W.
+3. What arrives equals what leaves: 5 A − 1.5 A = 3.5 A, leaving the node.
+4. Without load: 24 V × 1 Ω/(3 Ω + 1 Ω) = 6 V. With the load, the lower part is 1 Ω in parallel with 1 Ω, 0.5 Ω, and the output is 24 V × 0.5 Ω/(3 Ω + 0.5 Ω) = 3.43 V.
+5. The drop inside is 24 V − 23 V = 1 V at 4 A, so $$R_\mathrm{i}$$ = 1 V/4 A = 0.25 Ω. The short-circuit current is 24 V/0.25 Ω = 96 A.
 
 </details>
 
-## Academic References
+## Where AIPE uses this
 
-### MIT OpenCourseWare
+The 4.8 Ω load returns in [Rates, areas and first-order equations](../mathematics/rates-areas-and-first-order-equations.md), and [the switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) makes its 12 V from 24 V with switches, an inductor and a capacitor instead of resistors. No AIPE tool is needed for this lesson.
 
-Primary academic reference:
+## Sources
 
-- MIT 6.002 — Circuits and Electronics (Spring 2007)
-- https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
-  - Syllabus: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/syllabus/
-  - Lecture notes: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/
+Further reading; nothing below is reproduced here. The bibliographic details have not yet been verified online.
 
-Supporting physics reference:
+- A. Agarwal and J. H. Lang, *Foundations of Analog and Digital Electronic Circuits*, Morgan Kaufmann, 2005: the chapters on the circuit abstraction and on resistive networks.
+- J. W. Nilsson and S. A. Riedel, *Electric Circuits*, 11th edition, Pearson, 2019: the chapters on circuit variables, circuit elements and simple resistive circuits.
+- MIT 6.002 — Circuits and Electronics (Spring 2007), https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
 
-- MIT 8.02 — Physics II: Electricity and Magnetism (Spring 2007)
-- https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/
-  - Syllabus: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/pages/syllabus/
-  - Readings: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/pages/readings/
+This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Optional mathematics reference (slope and area ideas only):
-
-- MIT 18.01SC — Single Variable Calculus (Fall 2010)
-- https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
-  - Syllabus: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/
-
-Relevant subjects:
-
-- The lumped circuit abstraction, resistors, independent sources, Kirchhoff's
-  laws, series and parallel reduction, dividers, Thevenin equivalents and the
-  node method (6.002)
-- Charge, electric potential, current and resistance as physical quantities
-  (8.02)
-- The derivative as a rate and the integral as an accumulated area, used here
-  only to relate power to energy (18.01SC)
-
-This lesson has been independently developed by AIPE Academy with reference to
-the academic scope of the above courses. MIT OpenCourseWare is an external
-educational resource released under its own licence (generally CC BY-NC-SA 4.0).
-AIPE Academy is not affiliated with or endorsed by MIT.
-
-### Other references
-
-- Alexander and Sadiku, *Fundamentals of Electric Circuits*, McGraw Hill
-  publisher record: https://www.mheducation.com/highered/product/Fundamentals-of-Electric-Circuits-Alexander.html
-  (scope only; no content reproduced).
-
-## Further Learning
-
-- Next in the circuits track: energy storage dynamics, module `f.dynamics`
-  (capacitors, inductors, RC and RL responses), then waveforms and AC, module
-  `f.ac`; both are outlines at present. `f.computation` scripts such parameter
-  sweeps; `f.linear-algebra` covers the solver's theory.
-- Across domains, this lesson is a prerequisite of
-  [Buck converter fundamentals](../../power-electronics/dc-dc-conversion/buck-converter-fundamentals.md)
-  (module `pe.buck`), which reuses $$P = VI$$ and $$R = V^2/P$$, of
-  [Three-phase system fundamentals](../../power-systems/ac-power-networks/three-phase-fundamentals.md)
-  (module `ps.three-phase`), where KCL and KVL return with phasors, and of
-  [Solar PV fundamentals](../../renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md)
-  (module `re.pv`). The lab
-  [Predict and check an ideal buck converter](../../03-converters/buck-open-lab.md)
-  starts from the same formulas.
-- Validation status: no lesson here yet compares this model with a switching
-  simulation or a measurement; the ngspice workflow referenced from the buck
-  lab is the planned simulation check, and `f.magnetism` will examine the gap
-  between ideal numbers and a multimeter reading. Hands-on competence needs a
-  separate assessment.
+Previous in the course: Quantities, units and engineering estimation (planned, not yet written). Next: [Node, mesh and equivalent-circuit methods](circuit-analysis-methods.md).

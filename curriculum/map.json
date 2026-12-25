@@ -35,7 +35,9 @@
           "lessons": [
             "first-circuit-zh",
             "dc-circuit-fundamentals",
-            "circuit-analysis-methods"
+            "dc-circuit-fundamentals-zh",
+            "circuit-analysis-methods",
+            "circuit-analysis-methods-zh"
           ]
         },
         {
@@ -556,17 +558,6 @@
       "language": "en",
       "learning_objective": "Carry SI units and prefixes through a calculation and judge whether a result has a plausible order of magnitude.",
       "prerequisites": []
-    },
-    {
-      "slug": "circuit-analysis-methods",
-      "kind": "planned",
-      "title": "Node, mesh and equivalent-circuit methods",
-      "module": "f.dc-circuits",
-      "language": "en",
-      "learning_objective": "Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis.",
-      "prerequisites": [
-        "dc-circuit-fundamentals"
-      ]
     },
     {
       "slug": "python-for-engineering-calculations",
