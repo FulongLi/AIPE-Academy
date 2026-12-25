@@ -95,16 +95,19 @@ def placeholder(name: str, kind: str, title: tuple[str, str], what: tuple[str, s
         raise ValueError("a placeholder stands for a schematic or a block diagram")
     PLACEHOLDERS[name] = what[0]
     label = T("Placeholder: " + kind + ", to be drawn with the drawing kit", "占位图：" + ("电路原理图" if kind == "schematic" else "框图") + "，待用绘图工具绘制")
-    fig = Figure(60.0 + 16.0 * (len(parts) + 1), T(*title), label, T(what[0] + " This file is a placeholder that lists what the final drawing holds.",
-                                                               what[1] + "本文件是占位图，列出最终图中包含的内容。"))
+    step = size("text") * 1.5
     lines = lib.wrap(T(*what), "text", 400.0)
-    height = 14.0 + (len(lines) + len(parts)) * size("text") * 1.5
+    rows = [lib.wrap(T(*part), "small", 380.0) for part in parts]
+    height = 14.0 + (len(lines) + sum(len(row) for row in rows)) * step
+    fig = Figure(height + 12.0, T(*title), label, T(what[0] + " This file is a placeholder that lists what the final drawing holds.",
+                                                    what[1] + "本文件是占位图，列出最终图中包含的内容。"))
     fig.rect(8, 6, 424, height, "accent f", 6)
-    y = 6.0 + size("text") * 1.5
+    y = 6.0 + step
     for line in lines:
         fig.text(20, y, line)
-        y += size("text") * 1.5
-    for part in parts:
-        fig.text(28, y, "\u2022 " + T(*part), "s secf")
-        y += size("text") * 1.5
+        y += step
+    for row in rows:
+        for k, line in enumerate(row):
+            fig.text(28 if k == 0 else 37, y, ("\u2022 " if k == 0 else "") + line, "s secf")
+            y += step
     return fig
