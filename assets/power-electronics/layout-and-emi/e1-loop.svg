@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226.34" width="720" height="370.38" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">At every edge the load current changes over between the two devices: only the loop through the capacitor beside them sees it</title>
+<desc id="figure-desc">A circuit. At the left a DC-link capacitor between two rails; the upper rail leads through a dashed inductor, the stray inductance of the long connection, to a decoupling capacitor and then to a half-bridge leg of two MOSFETs. A thick line runs from the decoupling capacitor along the upper rail to the leg and from the leg along the lower rail back to the capacitor: the commutation loop. From the node between the two devices the load inductor leads away.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">At every edge the load current changes over between the two devices: only the loop</text>
+<text x="6" y="23.83" class="t">through the capacitor beside them sees it</text>
+<text x="6" y="34.47" class="s secf">One leg with its capacitors and its load; the commutation loop is drawn thick, the stray inductance of</text>
+<text x="6" y="45.1" class="s secf">the long path dashed</text>
+<g transform="translate(0 50.71)">
+<polyline points="280.83,76 280.83,102" class="ink"/>
+<polyline points="46.83,63 46.83,24 85.83,24" class="sec dash"/>
+<polyline points="137.83,24 189.83,24" class="sec dash"/>
+<polyline points="46.83,115 46.83,154 189.83,154" class="sec dash"/>
+<polyline points="189.83,63 189.83,24 280.83,24" class="s2 thick"/>
+<polyline points="280.83,154 189.83,154 189.83,115" class="s2 thick"/>
+<polyline points="280.83,89 319.83,89" class="ink"/>
+<polyline points="371.83,89 394.97,89" class="ink"/>
+<path d="M 46.83 63 L 46.83 85.1" class="ink"/>
+<path d="M 46.83 92.9 L 46.83 115" class="ink"/>
+<path d="M 33.83 85.1 L 59.83 85.1" class="ink"/>
+<path d="M 33.83 92.9 L 59.83 92.9" class="ink"/>
+<path d="M 122.23 24 C 122.23 22.62 122.77 21.3 123.75 20.32 C 124.72 19.35 126.05 18.8 127.43 18.8 C 128.8 18.8 130.13 19.35 131.1 20.32 C 132.08 21.3 132.63 22.62 132.63 24" class="sec dash"/>
+<path d="M 111.83 24 C 111.83 21.13 114.15 18.8 117.03 18.8 C 119.9 18.8 122.23 21.13 122.23 24" class="sec dash"/>
+<path d="M 101.43 24 C 101.43 21.13 103.75 18.8 106.63 18.8 C 109.5 18.8 111.83 21.13 111.83 24" class="sec dash"/>
+<path d="M 91.03 24 C 91.03 21.13 93.35 18.8 96.23 18.8 C 97.6 18.8 98.93 19.35 99.9 20.32 C 100.88 21.3 101.43 22.62 101.43 24" class="sec dash"/>
+<path d="M 137.83 24 L 132.63 24" class="sec dash"/>
+<path d="M 85.83 24 L 91.03 24" class="sec dash"/>
+<path d="M 189.83 63 L 189.83 85.1" class="ink"/>
+<path d="M 189.83 92.9 L 189.83 115" class="ink"/>
+<path d="M 176.83 85.1 L 202.83 85.1" class="ink"/>
+<path d="M 176.83 92.9 L 202.83 92.9" class="ink"/>
+<path d="M 293.83 43.5 L 300.33 56.5" class="ink"/>
+<path d="M 287.33 56.5 L 293.83 43.5" class="ink"/>
+<path d="M 300.33 56.5 L 287.33 56.5" class="ink"/>
+<path d="M 287.33 43.5 L 300.33 43.5" class="ink"/>
+<path d="M 280.83 69.5 L 293.83 69.5" class="ink"/>
+<path d="M 293.83 30.5 L 280.83 30.5" class="ink"/>
+<path d="M 280.83 24 L 280.83 40.9" class="ink"/>
+<path d="M 280.83 76 L 280.83 50" class="ink"/>
+<path d="M 293.83 69.5 L 293.83 30.5" class="ink"/>
+<path d="M 267.83 56.5 L 267.83 63" class="ink"/>
+<path d="M 263.93 63 L 263.93 37" class="ink"/>
+<path d="M 248.33 63 L 263.93 63" class="ink"/>
+<path d="M 267.83 59.1 L 280.83 59.1" class="ink"/>
+<path d="M 267.83 40.9 L 280.83 40.9" class="ink"/>
+<path d="M 271.73 50 L 280.83 50" class="ink"/>
+<path d="M 271.73 50 L 277.38 52.46 L 277.38 47.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 267.83 46.75 L 267.83 53.25" class="ink"/>
+<path d="M 267.83 37 L 267.83 43.5" class="ink"/>
+<path d="M 282.8 69.5 C 282.8 70.58 281.92 71.46 280.83 71.46 C 279.73 71.46 278.85 70.58 278.85 69.5 C 278.85 68.42 279.73 67.54 280.83 67.54 C 281.92 67.54 282.8 68.42 282.8 69.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 282.8 30.5 C 282.8 31.58 281.92 32.46 280.83 32.46 C 279.73 32.46 278.85 31.58 278.85 30.5 C 278.85 29.42 279.73 28.54 280.83 28.54 C 281.92 28.54 282.8 29.42 282.8 30.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 293.83 121.5 L 300.33 134.5" class="ink"/>
+<path d="M 287.33 134.5 L 293.83 121.5" class="ink"/>
+<path d="M 300.33 134.5 L 287.33 134.5" class="ink"/>
+<path d="M 287.33 121.5 L 300.33 121.5" class="ink"/>
+<path d="M 280.83 147.5 L 293.83 147.5" class="ink"/>
+<path d="M 293.83 108.5 L 280.83 108.5" class="ink"/>
+<path d="M 280.83 102 L 280.83 118.9" class="ink"/>
+<path d="M 280.83 154 L 280.83 128" class="ink"/>
+<path d="M 293.83 147.5 L 293.83 108.5" class="ink"/>
+<path d="M 267.83 134.5 L 267.83 141" class="ink"/>
+<path d="M 263.93 141 L 263.93 115" class="ink"/>
+<path d="M 248.33 141 L 263.93 141" class="ink"/>
+<path d="M 267.83 137.1 L 280.83 137.1" class="ink"/>
+<path d="M 267.83 118.9 L 280.83 118.9" class="ink"/>
+<path d="M 271.73 128 L 280.83 128" class="ink"/>
+<path d="M 271.73 128 L 277.38 130.46 L 277.38 125.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 267.83 124.75 L 267.83 131.25" class="ink"/>
+<path d="M 267.83 115 L 267.83 121.5" class="ink"/>
+<path d="M 282.8 147.5 C 282.8 148.58 281.92 149.46 280.83 149.46 C 279.73 149.46 278.85 148.58 278.85 147.5 C 278.85 146.42 279.73 145.54 280.83 145.54 C 281.92 145.54 282.8 146.42 282.8 147.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 282.8 108.5 C 282.8 109.58 281.92 110.46 280.83 110.46 C 279.73 110.46 278.85 109.58 278.85 108.5 C 278.85 107.42 279.73 106.54 280.83 106.54 C 281.92 106.54 282.8 107.42 282.8 108.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 356.23 89 C 356.23 87.62 356.77 86.3 357.75 85.32 C 358.72 84.35 360.05 83.8 361.43 83.8 C 362.8 83.8 364.13 84.35 365.1 85.32 C 366.08 86.3 366.63 87.62 366.63 89" class="ink"/>
+<path d="M 345.83 89 C 345.83 86.13 348.15 83.8 351.03 83.8 C 353.9 83.8 356.23 86.13 356.23 89" class="ink"/>
+<path d="M 335.43 89 C 335.43 86.13 337.75 83.8 340.63 83.8 C 343.5 83.8 345.83 86.13 345.83 89" class="ink"/>
+<path d="M 325.03 89 C 325.03 86.13 327.35 83.8 330.23 83.8 C 331.6 83.8 332.93 84.35 333.9 85.32 C 334.88 86.3 335.43 87.62 335.43 89" class="ink"/>
+<path d="M 371.83 89 L 366.63 89" class="ink"/>
+<path d="M 319.83 89 L 325.03 89" class="ink"/>
+<circle cx="189.83" cy="24" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="189.83" cy="154" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="280.83" cy="89" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="397.83" cy="89" r="2.86" class="ink white"/>
+<text x="26.03" y="91.98" class="" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="145.63" y="11.38" class="" text-anchor="start"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="169.03" y="91.98" class="" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dec</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="308.13" y="52.98" class="" text-anchor="start"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="308.13" y="130.98" class="" text-anchor="start"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="345.83" y="74.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="409.53" y="91.98" class="" text-anchor="start">load</text>
+</g>
+<g transform="translate(0 208.38)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s2 thick"/>
+<text x="23.11" y="11.37" class="s">commutation loop, inductance <tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">σ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="164.42" y1="9.02" x2="177.86" y2="9.02" class="sec dash thick"/>
+<text x="181.53" y="11.37" class="s">long path to the DC-link capacitor, with its stray inductance</text>
+</g>
+</svg>

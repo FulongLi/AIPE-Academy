@@ -195,8 +195,11 @@
           "id": "pe.emi-pcb",
           "lessons": [
             "switching-loops-and-pcb-layout",
+            "switching-loops-and-pcb-layout-zh",
             "conducted-emi-and-filter-design",
-            "grounding-and-shielding"
+            "conducted-emi-and-filter-design-zh",
+            "grounding-and-shielding",
+            "grounding-and-shielding-zh"
           ]
         },
         {
@@ -302,7 +305,9 @@
             "from-schematic-to-prototype",
             "from-schematic-to-prototype-zh",
             "current-and-voltage-sensing",
+            "current-and-voltage-sensing-zh",
             "probing-switching-waveforms",
+            "probing-switching-waveforms-zh",
             "measuring-efficiency-and-loss",
             "measuring-efficiency-and-loss-zh",
             "precharge-and-converter-protection",
@@ -975,39 +980,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "switching-loops-and-pcb-layout",
-      "kind": "planned",
-      "title": "Switching loops and PCB layout",
-      "module": "pe.emi-pcb",
-      "language": "en",
-      "learning_objective": "Identify the commutation loop of a converter and lay it out for minimum inductance.",
-      "prerequisites": [
-        "conduction-and-switching-behaviour"
-      ]
-    },
-    {
-      "slug": "conducted-emi-and-filter-design",
-      "kind": "planned",
-      "title": "Conducted EMI and filter design",
-      "module": "pe.emi-pcb",
-      "language": "en",
-      "learning_objective": "Separate differential- and common-mode noise and size a filter for a required attenuation.",
-      "prerequisites": [
-        "switching-loops-and-pcb-layout"
-      ]
-    },
-    {
-      "slug": "grounding-and-shielding",
-      "kind": "planned",
-      "title": "Grounding and shielding",
-      "module": "pe.emi-pcb",
-      "language": "en",
-      "learning_objective": "Trace common-mode current paths and choose grounding and shielding that keep them out of the signal circuits.",
-      "prerequisites": [
-        "conducted-emi-and-filter-design"
-      ]
-    },
-    {
       "slug": "power-semiconductor-characterisation-guide",
       "kind": "article",
       "title": "Power Semiconductor Characterisation: Electrical, Thermal and Reliability Testing",
@@ -1414,28 +1386,6 @@
       "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
       "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "probing-switching-waveforms",
-      "kind": "planned",
-      "title": "Probing switching waveforms",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.",
-      "prerequisites": [
-        "dead-time-miller-turn-on-and-protection"
-      ]
-    },
-    {
-      "slug": "current-and-voltage-sensing",
-      "kind": "planned",
-      "title": "Current and voltage sensing",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.",
-      "prerequisites": [
-        "from-schematic-to-prototype"
-      ]
     }
   ]
 }

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 553.96" width="290" height="365.11" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The same two conductors enclose far less field on two layers than side by side</title>
+<desc id="figure-desc">Two cross-sections drawn to scale. Above, two flat conductors side by side on one layer with a gap of 2 mm: together they have 23.2 nH. Below, the same two conductors one above the other on two layers; at a spacing of 2.4 mm they have 8.4 nH. Beside it the values of the leg with that spacing: loop inductance 22.4 nH, peak voltage 846 V, ringing frequency 103 MHz.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The same two conductors enclose far</text>
+<text x="6" y="51.28" class="t">less field on two layers than side by</text>
+<text x="6" y="76.92" class="t">side</text>
+<text x="6" y="101.12" class="s secf">Cross-sections to scale of a forward and a</text>
+<text x="6" y="125.32" class="s secf">return conductor, each 10 mm wide and 36 mm</text>
+<text x="6" y="149.52" class="s secf">long; inductance of the pair calculated for</text>
+<text x="6" y="173.72" class="s secf">flat sheets</text>
+<g transform="translate(0 188.74)">
+<text x="6" y="16.69" class="" text-anchor="start">Side by side, gap 2 mm</text>
+<rect x="14" y="25.69" width="140" height="4" rx="0" class="s1f" style="stroke:none"/>
+<rect x="182" y="25.69" width="140" height="4" rx="0" class="s2f" style="stroke:none"/>
+<text x="332" y="33.03" class="num" text-anchor="start">23.2 nH</text>
+<line x1="84" y1="36.69" x2="252" y2="36.69" class="sec thin"/>
+<line x1="84" y1="33.69" x2="84" y2="39.69" class="sec thin"/>
+<line x1="252" y1="33.69" x2="252" y2="39.69" class="sec thin"/>
+<text x="168" y="58.39" class="s secf" text-anchor="middle">12 mm between centres</text>
+<text x="6" y="91.77" class="" text-anchor="start">On two layers, 2.4 mm apart</text>
+<rect x="14" y="104.77" width="140" height="33.6" rx="0" class="accent f"/>
+<rect x="14" y="100.77" width="140" height="4" rx="0" class="s1f" style="stroke:none"/>
+<rect x="14" y="138.37" width="140" height="4" rx="0" class="s2f" style="stroke:none"/>
+<text x="176" y="114.12" class="num" text-anchor="start">board 8.4 nH</text>
+<text x="176" y="138.32" class="num" text-anchor="start">loop 22.4 nH</text>
+<text x="176" y="162.52" class="num" text-anchor="start">peak 846 V</text>
+<text x="176" y="186.72" class="num" text-anchor="start">ringing 103 MHz</text>
+</g>
+<g transform="translate(0 402.99)">
+<rect x="6" y="19.69" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="32.54" class="s">forward conductor</text>
+<rect x="203.01" y="19.69" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="227.13" y="32.54" class="s">return conductor</text>
+<rect x="6" y="45.56" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="58.41" class="s">space between them, which the field fills</text>
+<text x="6" y="89.29" class="s secf">A calculation on assumed dimensions, not a</text>
+<text x="6" y="113.49" class="s secf">measurement; copper thickness is not to scale</text>
+<text x="6" y="137.69" class="s secf">and not modelled.</text>
+</g>
+</svg>

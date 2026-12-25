@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 688.62" width="290" height="453.86" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Only the current transformer misses direct current; the others differ in error, loss and isolation</title>
+<desc id="figure-desc">Four horizontal bars on a logarithmic frequency axis from direct current to 10 MHz, with the 50 Hz of the output and the 10.05 kHz of the switching marked. The shunt with its amplifier passes direct current up to 200 kHz, with an error of 1.4 percent and 0.26 W. The current transformer passes 79.6 Hz to 3.2 MHz, reports at most 53.2 percent of a 50 Hz current, and its assumed core saturates on it. The Hall sensor passes direct current up to 50 kHz with 2.1 percent. The divider passes direct current up to 2.4 kHz with 2.0 percent and 0.32 W, and is not isolated.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Only the current transformer misses</text>
+<text x="6" y="51.28" class="t">direct current; the others differ in</text>
+<text x="6" y="76.92" class="t">error, loss and isolation</text>
+<text x="6" y="101.12" class="s secf">Band each sensor passes, with its error at</text>
+<text x="6" y="125.32" class="s secf">the operating point before calibration and</text>
+<text x="6" y="149.52" class="s secf">its loss; computed from assumed parts, not</text>
+<text x="6" y="173.72" class="s secf">measured</text>
+<g transform="translate(0 178.96)">
+<text x="6" y="30.88" class="s" text-anchor="start">Shunt of 1 mΩ: isolated only by its amplifier</text>
+<rect x="40" y="40.06" width="299.3" height="10" rx="2" class="s1f" style="stroke:none"/>
+<text x="6" y="74.26" class="s secf" text-anchor="start">DC to 200 kHz; error 1.4 %, loss 0.26 W</text>
+<text x="6" y="110.14" class="s" text-anchor="start">Current transformer: isolated</text>
+<rect x="177.79" y="119.32" width="218.6" height="10" rx="2" class="s2f" style="stroke:none"/>
+<text x="6" y="153.52" class="s secf" text-anchor="start">79.6 Hz to 3.2 MHz; at 50 Hz at most 53.2 %</text>
+<text x="6" y="177.72" class="s secf" text-anchor="start">of the current, and the assumed core</text>
+<text x="6" y="201.92" class="s secf" text-anchor="start">saturates; loss 0.07 W</text>
+<text x="6" y="237.8" class="s" text-anchor="start">Hall sensor: isolated</text>
+<rect x="40" y="246.98" width="270.7" height="10" rx="2" class="s1f" style="stroke:none"/>
+<text x="6" y="281.18" class="s secf" text-anchor="start">DC to 50 kHz; error 2.1 %, supply 75 mW</text>
+<text x="6" y="317.06" class="s" text-anchor="start">Divider on the DC link: not isolated</text>
+<rect x="40" y="326.24" width="208.16" height="10" rx="2" class="s1f" style="stroke:none"/>
+<text x="6" y="360.44" class="s secf" text-anchor="start">DC to 2.4 kHz; error 2.0 %, loss 0.32 W</text>
+<line x1="168.2" y1="37.06" x2="168.2" y2="53.06" class="sec thin"/>
+<line x1="168.2" y1="116.32" x2="168.2" y2="132.32" class="sec thin"/>
+<line x1="168.2" y1="243.98" x2="168.2" y2="259.98" class="sec thin"/>
+<line x1="168.2" y1="323.24" x2="168.2" y2="339.24" class="sec thin"/>
+<line x1="168.2" y1="374.13" x2="168.2" y2="377.13" class="sec thin"/>
+<line x1="277.6" y1="37.06" x2="277.6" y2="53.06" class="sec thin"/>
+<line x1="277.6" y1="116.32" x2="277.6" y2="132.32" class="sec thin"/>
+<line x1="277.6" y1="243.98" x2="277.6" y2="259.98" class="sec thin"/>
+<line x1="277.6" y1="323.24" x2="277.6" y2="339.24" class="sec thin"/>
+<line x1="277.6" y1="374.13" x2="277.6" y2="377.13" class="sec thin"/>
+<line x1="40" y1="377.13" x2="420" y2="377.13" class="zero thin"/>
+<text x="40" y="397.99" class="s secf num" text-anchor="start">DC</text>
+<text x="168.2" y="397.99" class="s secf num" text-anchor="middle">50 Hz</text>
+<text x="168.2" y="420.52" class="s secf" text-anchor="middle">output</text>
+<text x="277.6" y="397.99" class="s secf num" text-anchor="middle">10.05 kHz</text>
+<text x="277.6" y="420.52" class="s secf" text-anchor="middle">switching</text>
+<text x="420" y="397.99" class="s secf num" text-anchor="end">10 MHz</text>
+</g>
+<g transform="translate(0 614.43)">
+<rect x="6" y="19.69" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="32.54" class="s">passes direct current</text>
+<rect x="6" y="45.56" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="58.41" class="s">alternating current only</text>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 327.96" width="720" height="536.66" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A short loop leaves room for a fast edge; a long loop forces a slow one</title>
+<desc id="figure-desc">Two rising curves of the peak voltage against loop inductance from 5 to 120 nH. With 5 ohms at the gate the peak is 862 V at 20.0 nH and 1027 V at 96.0 nH, above the design limit of 960 V. With the sized resistance of 17.7 ohms it is 842 V and 943 V, both below the limit.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A short loop leaves room for a fast edge; a long loop forces a slow one</text>
+<text x="6" y="22.55" class="s secf">Peak voltage across the device at turn-off, in V, against loop inductance in nH, for two gate</text>
+<text x="6" y="33.18" class="s secf">resistances; circuit model</text>
+<g transform="translate(0 37.28)">
+<rect x="98.72" y="9.53" width="12.16" height="190" class="accent" style="stroke:none"/>
+<rect x="329.79" y="9.53" width="12.16" height="190" class="accent" style="stroke:none"/>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="grid thin"/>
+<text x="40.33" y="202.1" class="s secf num" text-anchor="end">800</text>
+<line x1="44" y1="136.2" x2="424" y2="136.2" class="grid thin"/>
+<text x="40.33" y="138.77" class="s secf num" text-anchor="end">900</text>
+<line x1="44" y1="72.87" x2="424" y2="72.87" class="grid thin"/>
+<text x="40.33" y="75.43" class="s secf num" text-anchor="end">1000</text>
+<line x1="44" y1="9.53" x2="424" y2="9.53" class="grid thin"/>
+<text x="40.33" y="12.1" class="s secf num" text-anchor="end">1100 V</text>
+<line x1="44" y1="98.2" x2="424" y2="98.2" class="sec dash"/>
+<text x="46.44" y="94.9" class="s secf" text-anchor="start">design limit 960 V</text>
+<polyline points="59.2,186.55 74.4,177.4 89.6,168.48 104.8,160.14 135.2,144.13 165.6,131.34 196,117.54 226.4,102.51 256.8,87.74 287.2,74.2 317.6,62.13 335.87,55.57 348,51.45 378.4,41.95 408.8,33.34" class="s2 thick"/>
+<circle cx="104.8" cy="160.14" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="335.87" cy="55.57" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="59.2,190.7 74.4,184.39 89.6,178.62 104.8,173.22 135.2,163.18 165.6,153.87 196,145.07 226.4,136.71 256.8,128.73 287.2,120.96 317.6,113.39 335.87,108.96 348,106.06 378.4,98.97 408.8,92.08" class="s1 thick"/>
+<circle cx="104.8" cy="173.22" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="335.87" cy="108.96" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="zero thin"/>
+<text x="44" y="208.7" class="s secf num" text-anchor="middle">0</text>
+<text x="104.8" y="208.7" class="s secf num" text-anchor="middle">20</text>
+<text x="165.6" y="208.7" class="s secf num" text-anchor="middle">40</text>
+<text x="226.4" y="208.7" class="s secf num" text-anchor="middle">60</text>
+<text x="287.2" y="208.7" class="s secf num" text-anchor="middle">80</text>
+<text x="348" y="208.7" class="s secf num" text-anchor="middle">100</text>
+<text x="408.8" y="208.7" class="s secf num" text-anchor="middle">120 nH</text>
+</g>
+<g transform="translate(0 252.42)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">17.7 Ω, sized for 20 V/ns: 268 μJ in the channel per turn-off</text>
+<line x1="6" y1="32.12" x2="19.44" y2="32.12" class="s2 thick"/>
+<text x="23.11" y="34.47" class="s">5 Ω at the gate: 46 μJ in the channel per turn-off</text>
+<rect x="6" y="40.19" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="16.27" y="45.83" class="s">the loop with its decoupling capacitor (20.0 nH) and without it (96.0 nH)</text>
+<text x="6" y="59.4" class="s secf">Model results for an assumed device and layout, not measurements; turn-off energy at the loop with the</text>
+<text x="6" y="70.03" class="s secf">decoupling capacitor.</text>
+</g>
+</svg>

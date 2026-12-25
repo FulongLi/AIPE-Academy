@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 684.47" width="290" height="451.12" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Differential-mode current goes out on one supply line and back on the other; common-mode current goes out on both and back through the chassis</title>
+<desc id="figure-desc">A schematic. Two supply lines run from the supply on the left to the converter on the right. From each line a resistor of 50 Ω goes down to a chassis conductor, and a dashed stray capacitance joins the converter to the same chassis. Blue arrows show the differential-mode current: out of the converter on the upper line, through the two resistors one after the other, and back on the lower line. Orange arrows show the common-mode current: out on both lines and back along the chassis through the stray capacitance.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Differential-mode current goes out on</text>
+<text x="6" y="51.28" class="t">one supply line and back on the other;</text>
+<text x="6" y="76.92" class="t">common-mode current goes out on both</text>
+<text x="6" y="102.57" class="t">and back through the chassis</text>
+<text x="6" y="126.77" class="s secf">Circuit of the model: the converter, its two</text>
+<text x="6" y="150.97" class="s secf">supply lines, a measuring resistance from</text>
+<text x="6" y="175.17" class="s secf">each line to chassis and the stray</text>
+<text x="6" y="199.37" class="s secf">capacitance to chassis; the supply side is</text>
+<text x="6" y="223.57" class="s secf">taken as open for the noise; values assumed</text>
+<g transform="translate(0 238.59)">
+<rect x="292.14" y="11.5" width="137.5" height="87.5" rx="6.07" class="neutral f"/>
+<text x="360.89" y="50.66" class="s" text-anchor="middle">converter</text>
+<text x="360.89" y="71.52" class="s secf" text-anchor="middle">(noise)</text>
+<polyline points="19.89,36.5 292.14,36.5" class="ink"/>
+<polyline points="19.89,86.5 292.14,86.5" class="ink"/>
+<polyline points="67.14,36.5 67.14,99" class="ink"/>
+<polyline points="129.64,86.5 129.64,99" class="ink"/>
+<polyline points="67.14,149 67.14,161.5 360.89,161.5" class="ink"/>
+<polyline points="129.64,149 129.64,161.5" class="ink"/>
+<polyline points="360.89,99 360.89,111.5" class="sec dash"/>
+<path d="M 67.14 149 L 67.14 136.5" class="ink"/>
+<path d="M 67.14 111.5 L 67.14 99" class="ink"/>
+<path d="M 60.89 124 L 60.89 111.5 L 73.39 111.5 L 73.39 136.5 L 60.89 136.5 L 60.89 124" class="ink"/>
+<path d="M 129.64 149 L 129.64 136.5" class="ink"/>
+<path d="M 129.64 111.5 L 129.64 99" class="ink"/>
+<path d="M 123.39 124 L 123.39 111.5 L 135.89 111.5 L 135.89 136.5 L 123.39 136.5 L 123.39 124" class="ink"/>
+<path d="M 360.89 111.5 L 360.89 132.75" class="sec dash"/>
+<path d="M 360.89 140.25 L 360.89 161.5" class="sec dash"/>
+<path d="M 348.39 132.75 L 373.39 132.75" class="sec dash"/>
+<path d="M 348.39 140.25 L 373.39 140.25" class="sec dash"/>
+<path d="M 198.39 167.75 L 210.89 167.75" class="ink"/>
+<path d="M 207.14 174 L 210.89 167.75" class="ink"/>
+<path d="M 200.89 174 L 204.64 167.75" class="ink"/>
+<path d="M 194.64 174 L 198.39 167.75" class="ink"/>
+<path d="M 204.64 161.5 L 204.64 167.75" class="ink"/>
+<line x1="273.39" y1="30.25" x2="209.02" y2="30.25" class="s1 thick"/>
+<polygon points="198.39,30.25 209.02,34.71 209.02,25.79" class="s1f" style="stroke:none"/>
+<line x1="85.89" y1="155.25" x2="100.27" y2="155.25" class="s1 thick"/>
+<polygon points="110.89,155.25 100.27,150.79 100.27,159.71" class="s1f" style="stroke:none"/>
+<line x1="198.39" y1="80.25" x2="262.77" y2="80.25" class="s1 thick"/>
+<polygon points="273.39,80.25 262.77,75.79 262.77,84.71" class="s1f" style="stroke:none"/>
+<line x1="273.39" y1="42.75" x2="209.02" y2="42.75" class="s2 thick"/>
+<polygon points="198.39,42.75 209.02,47.21 209.02,38.29" class="s2f" style="stroke:none"/>
+<line x1="273.39" y1="92.75" x2="209.02" y2="92.75" class="s2 thick"/>
+<polygon points="198.39,92.75 209.02,97.21 209.02,88.29" class="s2f" style="stroke:none"/>
+<line x1="85.89" y1="105.25" x2="85.89" y2="132.13" class="s2 thick"/>
+<polygon points="85.89,142.75 90.36,132.13 81.43,132.13" class="s2f" style="stroke:none"/>
+<line x1="148.39" y1="105.25" x2="148.39" y2="132.13" class="s2 thick"/>
+<polygon points="148.39,142.75 152.86,132.13 143.93,132.13" class="s2f" style="stroke:none"/>
+<line x1="235.89" y1="155.25" x2="300.27" y2="155.25" class="s2 thick"/>
+<polygon points="310.89,155.25 300.27,150.79 300.27,159.71" class="s2f" style="stroke:none"/>
+<circle cx="67.14" cy="36.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="129.64" cy="86.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="129.64" cy="161.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="204.64" cy="161.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="17.14" cy="36.5" r="2.75" class="ink white"/>
+<circle cx="17.14" cy="86.5" r="2.75" class="ink white"/>
+<text x="42.14" y="21.08" class="" text-anchor="middle">supply</text>
+<text x="53.39" y="130.26" class="" text-anchor="end">50 Ω</text>
+<text x="154.64" y="130.26" class="" text-anchor="start">50 Ω</text>
+<text x="380.89" y="142.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="202.77" y="198.19" class="" text-anchor="middle">chassis</text>
+</g>
+<g transform="translate(0 451.72)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">differential-mode current: out on one</text>
+<text x="48.48" y="61.75" class="s">line and back on the other, the two</text>
+<text x="48.48" y="87.62" class="s">resistors in series</text>
+<line x1="6" y1="108.15" x2="39.38" y2="108.15" class="s2 thick"/>
+<text x="48.48" y="113.49" class="s">common-mode current: out on both lines</text>
+<text x="48.48" y="139.36" class="s">and back along the chassis, the two</text>
+<text x="48.48" y="165.23" class="s">resistors in parallel</text>
+<line x1="6" y1="185.76" x2="39.38" y2="185.76" class="sec dash thick"/>
+<text x="48.48" y="191.1" class="s">stray capacitance from the switch node to</text>
+<text x="48.48" y="216.97" class="s">chassis</text>
+</g>
+</svg>

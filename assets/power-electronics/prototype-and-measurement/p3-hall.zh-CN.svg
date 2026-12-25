@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 256.55" width="720" height="419.81" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">读数里的失调变成输出中的直流；这只传感器的延迟对环路影响很小</title>
+<desc id="figure-desc">两幅图。上图：相电流过零点处的两条平行线，一条是控制器保持在给定值上的读数，另一条是实际流过的电流，处处比读数低 0.25 A。下图：电流环穿越频率处损失的相位随传感器带宽升高而减小：2 kHz 时约 14°，假设的 50 kHz 时为 0.6°。虚线标出环路采样延迟本身已经占去的 27.1°。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">读数里的失调变成输出中的直流；这只传感器的延迟对环路影响很小</text>
+<text x="6" y="22.55" class="s secf">上：过零点附近的相电流（A）。下：单极点传感器使电流环损失的相位，横轴为其带宽。模型，不是测量值</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="88.87" x2="420" y2="88.87" class="grid thin"/>
+<text x="36.33" y="91.43" class="s secf num" text-anchor="end">−1</text>
+<line x1="40" y1="58.87" x2="420" y2="58.87" class="grid thin"/>
+<text x="36.33" y="61.43" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="28.87" x2="420" y2="28.87" class="grid thin"/>
+<text x="36.33" y="31.43" class="s secf num" text-anchor="end">1 A</text>
+<line x1="40" y1="58.87" x2="420" y2="58.87" class="zero thin"/>
+<polyline points="40,90.92 420,26.81" class="s2 thick"/>
+<polyline points="40,98.42 420,34.31" class="s1 thick"/>
+<text x="43.67" y="34.87" class="s" text-anchor="start">读数</text>
+<text x="416.33" y="87.37" class="s" text-anchor="end">电流</text>
+<line x1="40" y1="100.87" x2="420" y2="100.87" class="zero thin"/>
+<text x="103.33" y="110.03" class="s secf num" text-anchor="middle">−0.1</text>
+<text x="230" y="110.03" class="s secf num" text-anchor="middle">0</text>
+<text x="356.67" y="110.03" class="s secf num" text-anchor="middle">0.1 ms</text>
+<line x1="40" y1="204.07" x2="420" y2="204.07" class="grid thin"/>
+<text x="36.33" y="206.63" class="s secf num" text-anchor="end">0°</text>
+<line x1="40" y1="180.07" x2="420" y2="180.07" class="grid thin"/>
+<text x="36.33" y="182.63" class="s secf num" text-anchor="end">10°</text>
+<line x1="40" y1="156.07" x2="420" y2="156.07" class="grid thin"/>
+<text x="36.33" y="158.63" class="s secf num" text-anchor="end">20°</text>
+<line x1="40" y1="132.07" x2="420" y2="132.07" class="grid thin"/>
+<text x="36.33" y="134.63" class="s secf num" text-anchor="end">30°</text>
+<line x1="40" y1="204.07" x2="420" y2="204.07" class="zero thin"/>
+<line x1="138.41" y1="127.27" x2="138.41" y2="211.27" class="grid thin"/>
+<line x1="279.21" y1="127.27" x2="279.21" y2="211.27" class="grid thin"/>
+<line x1="420" y1="127.27" x2="420" y2="211.27" class="grid thin"/>
+<text x="138.41" y="220.43" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="279.21" y="220.43" class="s secf num" text-anchor="middle">100 kHz</text>
+<text x="420" y="220.43" class="s secf num" text-anchor="middle">1 MHz</text>
+<line x1="40" y1="138.97" x2="420" y2="138.97" class="sec dash"/>
+<text x="417.56" y="147.04" class="s secf" text-anchor="end">环路的采样延迟：27.1°</text>
+<polyline points="40,170.07 43.17,171.72 46.33,173.3 49.5,174.8 52.67,176.24 55.83,177.61 59,178.91 62.17,180.16 65.33,181.34 68.5,182.47 71.67,183.54 74.83,184.56 78,185.54 81.17,186.46 84.33,187.34 87.5,188.18 90.67,188.97 93.83,189.73 97,190.45 100.17,191.13 103.33,191.78 106.5,192.4 109.67,192.98 112.83,193.54 116,194.07 119.17,194.57 122.33,195.05 125.5,195.5 128.67,195.94 131.83,196.35 135,196.73 138.17,197.1 141.33,197.45 144.5,197.79 147.67,198.1 150.83,198.4 154,198.69 157.17,198.96 160.33,199.22 163.5,199.46 166.67,199.7 169.83,199.92 173,200.13 176.17,200.32 179.33,200.51 182.5,200.69 185.67,200.86 188.83,201.02 192,201.18 195.17,201.32 198.33,201.46 201.5,201.59 204.67,201.72 207.83,201.84 211,201.95 214.17,202.06 217.33,202.16 220.5,202.25 223.67,202.35 226.83,202.43 230,202.51 233.17,202.59 236.33,202.67 239.5,202.74 242.67,202.8 245.83,202.87 249,202.93 252.17,202.99 255.33,203.04 258.5,203.09 261.67,203.14 264.83,203.19 268,203.23 271.17,203.28 274.33,203.31 277.5,203.35 280.67,203.39 283.83,203.42 287,203.46 290.17,203.49 293.33,203.52 296.5,203.54 299.67,203.57 302.83,203.6 306,203.62 309.17,203.64 312.33,203.66 315.5,203.68 318.67,203.7 321.83,203.72 325,203.74 328.17,203.75 331.33,203.77 334.5,203.79 337.67,203.8 340.83,203.81 344,203.83 347.17,203.84 350.33,203.85 353.5,203.86 356.67,203.87 359.83,203.88 363,203.89 366.17,203.9 369.33,203.91 372.5,203.92 375.67,203.92 378.83,203.93 382,203.94 385.17,203.94 388.33,203.95 391.5,203.96 394.67,203.96 397.83,203.97 401,203.97 404.17,203.98 407.33,203.98 410.5,203.99 413.67,203.99 416.83,203.99 420,204" class="s4 thick"/>
+<circle cx="236.82" cy="202.68" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="236.82" y="196.08" class="s" text-anchor="middle">50 kHz：0.58°</text>
+<line x1="40" y1="211.27" x2="420" y2="211.27" class="zero thin"/>
+<text x="6" y="7.33" class="s" text-anchor="start">失调为 50 A 的 0.5 %：两条线相差 0.25 A</text>
+<text x="6" y="122.13" class="s" text-anchor="start">505 Hz 处损失的相位，横轴为传感器带宽</text>
+</g>
+<g transform="translate(0 252.88)">
+
+</g>
+</svg>

@@ -132,7 +132,7 @@ Predict first: at a duty cycle of 0.25, does the average-responding meter show t
 
 [Conduction and switching behaviour of MOSFETs and IGBTs](../../power-electronics/devices-and-components/conduction-and-switching-behaviour.md) follows edges that last some tens of nanoseconds. Its waveforms come from a circuit model; for how the switching energies are measured it points to the double-pulse test.
 
-Probing them, with ground leads, differential probes and common-mode voltage, is left to the planned lesson "Probing switching waveforms" of the power-electronics course. No AIPE tool is needed for this lesson.
+Probing them, with ground leads, differential probes and common-mode voltage, is left to [Probing switching waveforms](../../power-electronics/practical-design/probing-switching-waveforms.md) in the power-electronics course. No AIPE tool is needed for this lesson.
 
 ## Sources
 

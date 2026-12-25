@@ -16,7 +16,7 @@ Almost every converter has an L-C filter at its input, and a filter that is harm
 
 *Figure 1. The output impedance of the filter, bare and damped, against the two input impedances of the converter. On the AIPE website the damping resistance can be changed.*
 
-The converter is the one of this course, with the type-3 loop of [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md), which crosses at 10 kHz. Between source and converter sits one filter section, assumed and describing no product: an inductance $$L_f$$ of 47 μH and a capacitance $$C_f$$ of 22 μF, whose series resistance $$r_f$$ of 0.01 Ω is the only loss. Why a filter is there belongs to the lesson on conducted EMI and filter design (planned).
+The converter is the one of this course, with the type-3 loop of [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md), which crosses at 10 kHz. Between source and converter sits one filter section, assumed and describing no product: an inductance $$L_f$$ of 47 μH and a capacitance $$C_f$$ of 22 μF, whose series resistance $$r_f$$ of 0.01 Ω is the only loss. Why a filter is there belongs to [Conducted EMI and filter design](../practical-design/conducted-emi-and-filter-design.md).
 
 Seen from the converter, with the source shorted, the filter shows its output impedance $$Z_o(s)$$ (Ω). It peaks at the corner frequency $$f_f = 1/(2\pi\sqrt{L_f C_f})$$, here 4.95 kHz.
 

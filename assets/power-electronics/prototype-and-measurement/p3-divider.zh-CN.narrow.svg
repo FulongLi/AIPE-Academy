@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 427.59" width="290" height="281.82" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">分压器阻值越大，损耗越小，受负载影响越大；电阻容差带来的误差则与阻值无关</title>
+<desc id="figure-desc">两幅对数坐标图，横轴从 100 kΩ 到 100 MΩ。上图：800 V 下分压器的损耗随电阻增大成比例下降：100 kΩ 时 6.4 W，所选的 2 MΩ 时 0.32 W。下图：流入后级的 100 nA 造成的误差成比例上升：2 MΩ 时 0.2 V，100 MΩ 时 10 V。15.9 V 处的虚线是容差 1% 的电阻在最坏情况下的误差，改变阻值不能改变它。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">分压器阻值越大，损耗越小，受负载影响越大；</text>
+<text x="6" y="51.28" class="t">电阻容差带来的误差则与阻值无关</text>
+<text x="6" y="75.48" class="s secf">横轴为上臂电阻：上图是它的损耗（W），下图是后级输入</text>
+<text x="6" y="99.68" class="s secf">电流在直流母线读数上造成的误差（V）。对假设元件的计</text>
+<text x="6" y="123.88" class="s secf">算，不是测量值</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="114.39" x2="420" y2="114.39" class="grid thin"/>
+<line x1="58" y1="95.39" x2="420" y2="95.39" class="grid thin"/>
+<text x="48.9" y="101.23" class="s secf num" text-anchor="end">0.01</text>
+<line x1="58" y1="76.39" x2="420" y2="76.39" class="grid thin"/>
+<line x1="58" y1="57.39" x2="420" y2="57.39" class="grid thin"/>
+<text x="48.9" y="63.23" class="s secf num" text-anchor="end">1 W</text>
+<line x1="58" y1="38.39" x2="420" y2="38.39" class="grid thin"/>
+<line x1="58" y1="38.39" x2="58" y2="114.39" class="grid thin"/>
+<line x1="178.67" y1="38.39" x2="178.67" y2="114.39" class="grid thin"/>
+<line x1="299.33" y1="38.39" x2="299.33" y2="114.39" class="grid thin"/>
+<line x1="420" y1="38.39" x2="420" y2="114.39" class="grid thin"/>
+<text x="58" y="135.25" class="s secf num" text-anchor="middle"></text>
+<text x="178.67" y="135.25" class="s secf num" text-anchor="middle"></text>
+<text x="299.33" y="135.25" class="s secf num" text-anchor="middle"></text>
+<text x="420" y="135.25" class="s secf num" text-anchor="middle"></text>
+<polyline points="58,42.1 88.17,46.85 118.33,51.6 148.5,56.35 178.67,61.1 208.83,65.85 239,70.6 269.17,75.35 299.33,80.1 329.5,84.85 359.67,89.6 389.83,94.35 420,99.1" class="s1 thick"/>
+<circle cx="214.99" cy="66.82" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="228.65" y="61.81" class="s" text-anchor="start">2 MΩ: 0.32 W</text>
+<line x1="58" y1="114.39" x2="420" y2="114.39" class="zero thin"/>
+<line x1="58" y1="243.78" x2="420" y2="243.78" class="grid thin"/>
+<line x1="58" y1="222.28" x2="420" y2="222.28" class="grid thin"/>
+<text x="48.9" y="228.12" class="s secf num" text-anchor="end">0.1 V</text>
+<line x1="58" y1="200.78" x2="420" y2="200.78" class="grid thin"/>
+<line x1="58" y1="179.28" x2="420" y2="179.28" class="grid thin"/>
+<text x="48.9" y="185.12" class="s secf num" text-anchor="end">10 V</text>
+<line x1="58" y1="157.78" x2="420" y2="157.78" class="grid thin"/>
+<line x1="58" y1="174.92" x2="420" y2="174.92" class="sec dash"/>
+<text x="64.07" y="193.28" class="s secf" text-anchor="start">容差（一阶）：15.9 V</text>
+<polyline points="58,243.78 88.17,238.4 118.33,233.03 148.5,227.65 178.67,222.28 208.83,216.9 239,211.53 269.17,206.15 299.33,200.78 329.5,195.4 359.67,190.03 389.83,184.65 420,179.28" class="s2 thick"/>
+<circle cx="214.99" cy="215.81" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="228.65" y="232.5" class="s" text-anchor="start">2 MΩ: 0.2 V</text>
+<line x1="58" y1="157.78" x2="58" y2="243.78" class="grid thin"/>
+<line x1="178.67" y1="157.78" x2="178.67" y2="243.78" class="grid thin"/>
+<line x1="299.33" y1="157.78" x2="299.33" y2="243.78" class="grid thin"/>
+<line x1="420" y1="157.78" x2="420" y2="243.78" class="grid thin"/>
+<text x="58" y="264.64" class="s secf num" text-anchor="middle">100 kΩ</text>
+<text x="178.67" y="264.64" class="s secf num" text-anchor="middle">1 MΩ</text>
+<text x="299.33" y="264.64" class="s secf num" text-anchor="middle">10 MΩ</text>
+<text x="430.01" y="264.64" class="s secf num" text-anchor="end">100 MΩ</text>
+<line x1="58" y1="243.78" x2="420" y2="243.78" class="zero thin"/>
+<text x="6" y="16.69" class="s" text-anchor="start">800 V 下分压器的损耗</text>
+<text x="6" y="146.1" class="s" text-anchor="start">100 nA 流入后级造成的误差</text>
+</g>
+<g transform="translate(0 418.49)">
+
+</g>
+</svg>

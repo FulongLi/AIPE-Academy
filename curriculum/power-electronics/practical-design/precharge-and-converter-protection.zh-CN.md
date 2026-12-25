@@ -82,7 +82,7 @@ $$
 
 相电感为 2.5 mH 时，斜率是 0.32 A/μs。阈值设在 40 A，保护最迟在 42.1 A 时动作。在 8 μs 内动作的比较器使电流止于 44.7 A；由采样控制来判断则要晚两个周期，即 199 μs，电流到 105.8 A。
 
-桥臂直通时电流上升快得多，那是栅极驱动器的任务：见[死区、米勒误导通与保护](dead-time-miller-turn-on-and-protection.zh-CN.md)。传感器见“电流与电压检测”一课（计划中）。
+桥臂直通时电流上升快得多，那是栅极驱动器的任务：见[死区、米勒误导通与保护](dead-time-miller-turn-on-and-protection.zh-CN.md)。传感器见[电流与电压检测](current-and-voltage-sensing.zh-CN.md)一课。
 
 ## 过压：从母线到器件的电压阶梯
 

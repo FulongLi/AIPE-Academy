@@ -5846,7 +5846,8 @@
     "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.md",
     "language": "en",
     "prerequisites": [
-      "voltage-mode-control-and-compensator-design"
+      "voltage-mode-control-and-compensator-design",
+      "conducted-emi-and-filter-design"
     ],
     "next": [
       "cascaded-loops-limits-and-anti-windup"
@@ -5890,7 +5891,8 @@
     "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "voltage-mode-control-and-compensator-design-zh"
+      "voltage-mode-control-and-compensator-design-zh",
+      "conducted-emi-and-filter-design-zh"
     ],
     "next": [
       "cascaded-loops-limits-and-anti-windup-zh"
@@ -6278,7 +6280,9 @@
     "prerequisites": [
       "practical-design"
     ],
-    "next": [],
+    "next": [
+      "current-and-voltage-sensing"
+    ],
     "learning_objectives": [
       "Order the first power-up of a converter into stages, each of which adds one thing",
       "Write the expected observation of a step as a number with a tolerance band and a stop condition",
@@ -6316,7 +6320,9 @@
     "prerequisites": [
       "practical-design"
     ],
-    "next": [],
+    "next": [
+      "current-and-voltage-sensing-zh"
+    ],
     "learning_objectives": [
       "把变换器的首次上电排成若干阶段，每个阶段只新增一样东西",
       "把某一步的期望观测写成带容差带的数值，并写出停止条件",
@@ -6638,6 +6644,412 @@
     "academic_references": [],
     "labs": [
       "labs/power-electronics/design_review.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Conducted EMI and filter design",
+    "slug": "conducted-emi-and-filter-design",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.emi-pcb",
+    "concept": "conducted-emi-and-filter-design",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.md",
+    "language": "en",
+    "prerequisites": [
+      "switching-loops-and-pcb-layout"
+    ],
+    "next": [
+      "grounding-and-shielding"
+    ],
+    "learning_objectives": [
+      "Separate conducted noise into differential mode and common mode and name their sources",
+      "Estimate the level of a harmonic on a supply line",
+      "Size an L-C filter for a required attenuation and say where parasitics end its effect"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/emi_conducted.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "传导 EMI 与滤波器设计",
+    "slug": "conducted-emi-and-filter-design-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.emi-pcb",
+    "concept": "conducted-emi-and-filter-design",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "switching-loops-and-pcb-layout-zh"
+    ],
+    "next": [
+      "grounding-and-shielding-zh"
+    ],
+    "learning_objectives": [
+      "把传导噪声分成差模和共模，并说出各自的来源",
+      "估算电源线上某次谐波的电平",
+      "按所需衰减选定 L-C 滤波器的参数，并说出寄生参数在哪里使它失效"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/emi_conducted.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Current and voltage sensing",
+    "slug": "current-and-voltage-sensing",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "current-and-voltage-sensing",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/current-and-voltage-sensing.md",
+    "language": "en",
+    "prerequisites": [
+      "from-schematic-to-prototype"
+    ],
+    "next": [
+      "probing-switching-waveforms"
+    ],
+    "learning_objectives": [
+      "Choose among shunt, current transformer and Hall sensor, and size a divider",
+      "Compute signal and loss, and read the error budget from the lab",
+      "Say which band each passes and what its delay costs a loop"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_sensing.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电流与电压检测",
+    "slug": "current-and-voltage-sensing-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "current-and-voltage-sensing",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/current-and-voltage-sensing.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "from-schematic-to-prototype-zh"
+    ],
+    "next": [
+      "probing-switching-waveforms-zh"
+    ],
+    "learning_objectives": [
+      "在分流器、电流互感器和霍尔传感器之间做选择，并确定分压器的参数",
+      "计算信号和损耗，并从实验脚本读出误差预算",
+      "说出每一种的通带，以及它的延迟给环路带来的代价"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_sensing.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Grounding and shielding",
+    "slug": "grounding-and-shielding",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.emi-pcb",
+    "concept": "grounding-and-shielding",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/grounding-and-shielding.md",
+    "language": "en",
+    "prerequisites": [
+      "conducted-emi-and-filter-design"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Trace the common-mode current of a jumping node: source, capacitance and return path",
+      "Estimate the error voltage it raises in a signal that shares a conductor with it",
+      "Choose where to join a reference and where to tie a shield"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/emi_grounding.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "接地与屏蔽",
+    "slug": "grounding-and-shielding-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.emi-pcb",
+    "concept": "grounding-and-shielding",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/grounding-and-shielding.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "conducted-emi-and-filter-design-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "追踪跳变节点的共模电流：源头、电容和返回路径",
+      "估算它在与它共用一段导体的信号中造成的误差电压",
+      "选择参考点在哪里连接、屏蔽层接到哪里"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/emi_grounding.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Probing switching waveforms",
+    "slug": "probing-switching-waveforms",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "probing-switching-waveforms",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/probing-switching-waveforms.md",
+    "language": "en",
+    "prerequisites": [
+      "dead-time-miller-turn-on-and-protection"
+    ],
+    "next": [
+      "measuring-efficiency-and-loss"
+    ],
+    "learning_objectives": [
+      "Choose the bandwidth of the measuring chain for an edge and its ringing",
+      "Recognise ringing added by a probe's ground lead and estimate its frequency",
+      "Choose reference point and probe for a voltage riding on a switch node"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_probing.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "开关波形的探测",
+    "slug": "probing-switching-waveforms-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "probing-switching-waveforms",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/probing-switching-waveforms.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dead-time-miller-turn-on-and-protection-zh"
+    ],
+    "next": [
+      "measuring-efficiency-and-loss-zh"
+    ],
+    "learning_objectives": [
+      "针对开关沿及其振荡，选择测量链的带宽",
+      "认出由探头地线添加的振荡，并估算它的频率",
+      "为浮在开关节点上的电压选择参考点和探头"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_probing.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Switching loops and PCB layout",
+    "slug": "switching-loops-and-pcb-layout",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.emi-pcb",
+    "concept": "switching-loops-and-pcb-layout",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/switching-loops-and-pcb-layout.md",
+    "language": "en",
+    "prerequisites": [
+      "conduction-and-switching-behaviour"
+    ],
+    "next": [
+      "conducted-emi-and-filter-design"
+    ],
+    "learning_objectives": [
+      "Find the commutation loop of a switching cell and explain why its inductance matters",
+      "Estimate the inductance of a pair of conductors from its geometry, and state the limits of the estimate",
+      "Predict the overshoot and the ringing frequency at turn-off"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-013-2005",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/layout_commutation_loop.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "换流回路与 PCB 布局",
+    "slug": "switching-loops-and-pcb-layout-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.emi-pcb",
+    "concept": "switching-loops-and-pcb-layout",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/switching-loops-and-pcb-layout.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "conduction-and-switching-behaviour-zh"
+    ],
+    "next": [
+      "conducted-emi-and-filter-design-zh"
+    ],
+    "learning_objectives": [
+      "找出开关单元的换流回路，并说明为什么它的电感很关键",
+      "由几何尺寸估算一对导体的电感，并说出这个估算的适用范围",
+      "预测关断时的过冲和振荡频率"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-013-2005",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/layout_commutation_loop.py"
     ],
     "estimated_time": 50,
     "tools": [

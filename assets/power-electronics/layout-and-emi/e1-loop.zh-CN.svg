@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 203.79" width="720" height="333.48" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每次开关，负载电流都在两只器件之间换流：只有经过器件旁电容的那个回路感受到它</title>
+<desc id="figure-desc">一幅电路图。左边是接在两条母线之间的直流母线电容；上母线经过一只用虚线画出的电感（长连线的杂散电感）通到去耦电容，再通到由两只 MOSFET 组成的半桥桥臂。粗线从去耦电容沿上母线到桥臂，再从桥臂沿下母线回到电容：这就是换流回路。负载电感从两只器件之间的节点引出。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">每次开关，负载电流都在两只器件之间换流：只有经过器件旁电容的那个回路感受到它</text>
+<text x="6" y="22.55" class="s secf">一个桥臂及其电容和负载；换流回路用粗线画出，长路径的杂散电感用虚线画出</text>
+<g transform="translate(0 28.16)">
+<polyline points="281.78,76 281.78,102" class="ink"/>
+<polyline points="47.78,63 47.78,24 86.78,24" class="sec dash"/>
+<polyline points="138.78,24 190.78,24" class="sec dash"/>
+<polyline points="47.78,115 47.78,154 190.78,154" class="sec dash"/>
+<polyline points="190.78,63 190.78,24 281.78,24" class="s2 thick"/>
+<polyline points="281.78,154 190.78,154 190.78,115" class="s2 thick"/>
+<polyline points="281.78,89 320.78,89" class="ink"/>
+<polyline points="372.78,89 395.92,89" class="ink"/>
+<path d="M 47.78 63 L 47.78 85.1" class="ink"/>
+<path d="M 47.78 92.9 L 47.78 115" class="ink"/>
+<path d="M 34.78 85.1 L 60.78 85.1" class="ink"/>
+<path d="M 34.78 92.9 L 60.78 92.9" class="ink"/>
+<path d="M 123.18 24 C 123.18 22.62 123.72 21.3 124.7 20.32 C 125.67 19.35 127 18.8 128.38 18.8 C 129.76 18.8 131.08 19.35 132.06 20.32 C 133.03 21.3 133.58 22.62 133.58 24" class="sec dash"/>
+<path d="M 112.78 24 C 112.78 21.13 115.11 18.8 117.98 18.8 C 120.85 18.8 123.18 21.13 123.18 24" class="sec dash"/>
+<path d="M 102.38 24 C 102.38 21.13 104.71 18.8 107.58 18.8 C 110.45 18.8 112.78 21.13 112.78 24" class="sec dash"/>
+<path d="M 91.98 24 C 91.98 21.13 94.31 18.8 97.18 18.8 C 98.56 18.8 99.88 19.35 100.86 20.32 C 101.83 21.3 102.38 22.62 102.38 24" class="sec dash"/>
+<path d="M 138.78 24 L 133.58 24" class="sec dash"/>
+<path d="M 86.78 24 L 91.98 24" class="sec dash"/>
+<path d="M 190.78 63 L 190.78 85.1" class="ink"/>
+<path d="M 190.78 92.9 L 190.78 115" class="ink"/>
+<path d="M 177.78 85.1 L 203.78 85.1" class="ink"/>
+<path d="M 177.78 92.9 L 203.78 92.9" class="ink"/>
+<path d="M 294.78 43.5 L 301.28 56.5" class="ink"/>
+<path d="M 288.28 56.5 L 294.78 43.5" class="ink"/>
+<path d="M 301.28 56.5 L 288.28 56.5" class="ink"/>
+<path d="M 288.28 43.5 L 301.28 43.5" class="ink"/>
+<path d="M 281.78 69.5 L 294.78 69.5" class="ink"/>
+<path d="M 294.78 30.5 L 281.78 30.5" class="ink"/>
+<path d="M 281.78 24 L 281.78 40.9" class="ink"/>
+<path d="M 281.78 76 L 281.78 50" class="ink"/>
+<path d="M 294.78 69.5 L 294.78 30.5" class="ink"/>
+<path d="M 268.78 56.5 L 268.78 63" class="ink"/>
+<path d="M 264.88 63 L 264.88 37" class="ink"/>
+<path d="M 249.28 63 L 264.88 63" class="ink"/>
+<path d="M 268.78 59.1 L 281.78 59.1" class="ink"/>
+<path d="M 268.78 40.9 L 281.78 40.9" class="ink"/>
+<path d="M 272.68 50 L 281.78 50" class="ink"/>
+<path d="M 272.68 50 L 278.33 52.46 L 278.33 47.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 268.78 46.75 L 268.78 53.25" class="ink"/>
+<path d="M 268.78 37 L 268.78 43.5" class="ink"/>
+<path d="M 283.75 69.5 C 283.75 70.58 282.87 71.46 281.78 71.46 C 280.69 71.46 279.8 70.58 279.8 69.5 C 279.8 68.42 280.69 67.54 281.78 67.54 C 282.87 67.54 283.75 68.42 283.75 69.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 283.75 30.5 C 283.75 31.58 282.87 32.46 281.78 32.46 C 280.69 32.46 279.8 31.58 279.8 30.5 C 279.8 29.42 280.69 28.54 281.78 28.54 C 282.87 28.54 283.75 29.42 283.75 30.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 294.78 121.5 L 301.28 134.5" class="ink"/>
+<path d="M 288.28 134.5 L 294.78 121.5" class="ink"/>
+<path d="M 301.28 134.5 L 288.28 134.5" class="ink"/>
+<path d="M 288.28 121.5 L 301.28 121.5" class="ink"/>
+<path d="M 281.78 147.5 L 294.78 147.5" class="ink"/>
+<path d="M 294.78 108.5 L 281.78 108.5" class="ink"/>
+<path d="M 281.78 102 L 281.78 118.9" class="ink"/>
+<path d="M 281.78 154 L 281.78 128" class="ink"/>
+<path d="M 294.78 147.5 L 294.78 108.5" class="ink"/>
+<path d="M 268.78 134.5 L 268.78 141" class="ink"/>
+<path d="M 264.88 141 L 264.88 115" class="ink"/>
+<path d="M 249.28 141 L 264.88 141" class="ink"/>
+<path d="M 268.78 137.1 L 281.78 137.1" class="ink"/>
+<path d="M 268.78 118.9 L 281.78 118.9" class="ink"/>
+<path d="M 272.68 128 L 281.78 128" class="ink"/>
+<path d="M 272.68 128 L 278.33 130.46 L 278.33 125.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 268.78 124.75 L 268.78 131.25" class="ink"/>
+<path d="M 268.78 115 L 268.78 121.5" class="ink"/>
+<path d="M 283.75 147.5 C 283.75 148.58 282.87 149.46 281.78 149.46 C 280.69 149.46 279.8 148.58 279.8 147.5 C 279.8 146.42 280.69 145.54 281.78 145.54 C 282.87 145.54 283.75 146.42 283.75 147.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 283.75 108.5 C 283.75 109.58 282.87 110.46 281.78 110.46 C 280.69 110.46 279.8 109.58 279.8 108.5 C 279.8 107.42 280.69 106.54 281.78 106.54 C 282.87 106.54 283.75 107.42 283.75 108.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 357.18 89 C 357.18 87.62 357.72 86.3 358.7 85.32 C 359.67 84.35 361 83.8 362.38 83.8 C 363.76 83.8 365.08 84.35 366.06 85.32 C 367.03 86.3 367.58 87.62 367.58 89" class="ink"/>
+<path d="M 346.78 89 C 346.78 86.13 349.11 83.8 351.98 83.8 C 354.85 83.8 357.18 86.13 357.18 89" class="ink"/>
+<path d="M 336.38 89 C 336.38 86.13 338.71 83.8 341.58 83.8 C 344.45 83.8 346.78 86.13 346.78 89" class="ink"/>
+<path d="M 325.98 89 C 325.98 86.13 328.31 83.8 331.18 83.8 C 332.56 83.8 333.88 84.35 334.86 85.32 C 335.83 86.3 336.38 87.62 336.38 89" class="ink"/>
+<path d="M 372.78 89 L 367.58 89" class="ink"/>
+<path d="M 320.78 89 L 325.98 89" class="ink"/>
+<circle cx="190.78" cy="24" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="190.78" cy="154" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="281.78" cy="89" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="398.78" cy="89" r="2.86" class="ink white"/>
+<text x="26.98" y="91.98" class="" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="146.58" y="11.38" class="" text-anchor="start"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="169.98" y="91.98" class="" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dec</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="309.08" y="52.98" class="" text-anchor="start"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="309.08" y="130.98" class="" text-anchor="start"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="346.78" y="74.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="410.48" y="91.98" class="" text-anchor="start">负载</text>
+</g>
+<g transform="translate(0 185.83)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s2 thick"/>
+<text x="23.11" y="11.37" class="s">换流回路，电感 <tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">σ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="100.76" y1="9.02" x2="114.21" y2="9.02" class="sec dash thick"/>
+<text x="117.88" y="11.37" class="s">通往直流母线电容的长路径及其杂散电感</text>
+</g>
+</svg>

@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
-| Power Electronics | 22 | 2 | 101 | 5 | 29 | 5 |
+| Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 137 | 8 | 34 | 9 |
+| **All** | 71 | 5 | 147 | 8 | 34 | 4 |
 
 ## 1. Foundations
 
@@ -267,16 +267,16 @@ Requires: `pe.devices`.
 
 Requires: `pe.gate-driving`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 3</summary>
-
-- Switching loops and PCB layout: Identify the commutation loop of a converter and lay it out for minimum inductance.
-- Conducted EMI and filter design: Separate differential- and common-mode noise and size a filter for a required attenuation.
-- Grounding and shielding: Trace common-mode current paths and choose grounding and shielding that keep them out of the signal circuits.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Switching loops and PCB layout (`/academy/power-electronics/switching-loops-and-pcb-layout/`, en) | lesson | draft | Find the commutation loop of a switching cell and explain why its inductance matters | `conduction-and-switching-behaviour` |
+| 换流回路与 PCB 布局 (`/academy/power-electronics/switching-loops-and-pcb-layout-zh/`, zh-CN) | lesson | draft | 找出开关单元的换流回路，并说明为什么它的电感很关键 | `conduction-and-switching-behaviour-zh` |
+| Conducted EMI and filter design (`/academy/power-electronics/conducted-emi-and-filter-design/`, en) | lesson | draft | Separate conducted noise into differential mode and common mode and name their sources | `switching-loops-and-pcb-layout` |
+| 传导 EMI 与滤波器设计 (`/academy/power-electronics/conducted-emi-and-filter-design-zh/`, zh-CN) | lesson | draft | 把传导噪声分成差模和共模，并说出各自的来源 | `switching-loops-and-pcb-layout-zh` |
+| Grounding and shielding (`/academy/power-electronics/grounding-and-shielding/`, en) | lesson | draft | Trace the common-mode current of a jumping node: source, capacitance and return path | `conducted-emi-and-filter-design` |
+| 接地与屏蔽 (`/academy/power-electronics/grounding-and-shielding-zh/`, zh-CN) | lesson | draft | 追踪跳变节点的共模电流：源头、电容和返回路径 | `conducted-emi-and-filter-design-zh` |
 
 ### 2.8 Magnetics design (`pe.magnetics`)
 
@@ -395,8 +395,8 @@ Requires: `pe.modelling`.
 | 电压模式控制与补偿器设计 (`/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/`, zh-CN) | lesson | draft | 根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位 | `averaging-and-the-buck-small-signal-model-zh`, `feedback-loop-gain-and-stability-margins-zh` |
 | Current-mode control (`/academy/power-electronics/current-mode-control/`, en) | lesson | draft | Explain peak current-mode control and say when an error of the inductor current grows | `voltage-mode-control-and-compensator-design` |
 | 电流模式控制 (`/academy/power-electronics/current-mode-control-zh/`, zh-CN) | lesson | draft | 说明峰值电流模式控制，并判断电感电流的误差何时会增大 | `voltage-mode-control-and-compensator-design-zh` |
-| Input filter design and its interaction with the control loop (`/academy/power-electronics/input-filter-design-and-loop-interaction/`, en) | lesson | draft | Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does | `voltage-mode-control-and-compensator-design` |
-| 输入滤波器设计及其与控制环的相互作用 (`/academy/power-electronics/input-filter-design-and-loop-interaction-zh/`, zh-CN) | lesson | draft | 说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率 | `voltage-mode-control-and-compensator-design-zh` |
+| Input filter design and its interaction with the control loop (`/academy/power-electronics/input-filter-design-and-loop-interaction/`, en) | lesson | draft | Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does | `voltage-mode-control-and-compensator-design`, `conducted-emi-and-filter-design` |
+| 输入滤波器设计及其与控制环的相互作用 (`/academy/power-electronics/input-filter-design-and-loop-interaction-zh/`, zh-CN) | lesson | draft | 说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率 | `voltage-mode-control-and-compensator-design-zh`, `conducted-emi-and-filter-design-zh` |
 | Cascaded loops, limits and anti-windup (`/academy/power-electronics/cascaded-loops-limits-and-anti-windup/`, en) | lesson | draft | Design a PI current loop and a PI voltage loop around it, and say what separating their crossovers buys and costs | `current-mode-control` |
 | 级联环路、限幅与抗积分饱和 (`/academy/power-electronics/cascaded-loops-limits-and-anti-windup-zh/`, zh-CN) | lesson | draft | 设计 PI 电流环和套在它外面的 PI 电压环，并说出两者穿越频率拉开距离的好处和代价 | `current-mode-control-zh` |
 | Digital control: sampling, delay and discrete compensators (`/academy/power-electronics/digital-control-sampling-and-delay/`, en) | lesson | draft | Count the delay from a sample to the switching edge it moves, and the phase it costs at the crossover frequency | `current-mode-control` |
@@ -410,26 +410,23 @@ Requires: `pe.modelling`.
 
 Requires: `pe.devices`, `pe.topologies`.
 
-**4 of 6 lessons written** · 0 website articles · 2 planned
+**6 of 6 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
 | From schematic to prototype: a bring-up plan (`/academy/power-electronics/from-schematic-to-prototype/`, en) | lesson | draft | Order the first power-up of a converter into stages, each of which adds one thing | `practical-design` |
 | 从原理图到样机：首次上电计划 (`/academy/power-electronics/from-schematic-to-prototype-zh/`, zh-CN) | lesson | draft | 把变换器的首次上电排成若干阶段，每个阶段只新增一样东西 | `practical-design` |
+| Current and voltage sensing (`/academy/power-electronics/current-and-voltage-sensing/`, en) | lesson | draft | Choose among shunt, current transformer and Hall sensor, and size a divider | `from-schematic-to-prototype` |
+| 电流与电压检测 (`/academy/power-electronics/current-and-voltage-sensing-zh/`, zh-CN) | lesson | draft | 在分流器、电流互感器和霍尔传感器之间做选择，并确定分压器的参数 | `from-schematic-to-prototype-zh` |
+| Probing switching waveforms (`/academy/power-electronics/probing-switching-waveforms/`, en) | lesson | draft | Choose the bandwidth of the measuring chain for an edge and its ringing | `dead-time-miller-turn-on-and-protection` |
+| 开关波形的探测 (`/academy/power-electronics/probing-switching-waveforms-zh/`, zh-CN) | lesson | draft | 针对开关沿及其振荡，选择测量链的带宽 | `dead-time-miller-turn-on-and-protection-zh` |
 | Measuring efficiency and loss (`/academy/power-electronics/measuring-efficiency-and-loss/`, en) | lesson | draft | Say why an efficiency near 99 % cannot be found from input and output power alone | `loss-breakdown-and-efficiency-curves` |
 | 效率与损耗的测量 (`/academy/power-electronics/measuring-efficiency-and-loss-zh/`, zh-CN) | lesson | draft | 说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得 | `loss-breakdown-and-efficiency-curves-zh` |
 | Pre-charge and converter protection (`/academy/power-electronics/precharge-and-converter-protection/`, en) | lesson | draft | Size a pre-charge resistor from peak current, charging time and absorbed energy | `dead-time-miller-turn-on-and-protection` |
 | 预充电与变换器保护 (`/academy/power-electronics/precharge-and-converter-protection-zh/`, zh-CN) | lesson | draft | 根据峰值电流、充电时间和吸收的能量选定预充电电阻 | `dead-time-miller-turn-on-and-protection-zh` |
 | Insulation, creepage and clearance (`/academy/power-electronics/insulation-creepage-and-clearance/`, en) | lesson | draft | Say what clearance and creepage guard against, and which inputs push each of them up | `high-side-driving-and-isolation` |
 | 绝缘、爬电距离与电气间隙 (`/academy/power-electronics/insulation-creepage-and-clearance-zh/`, zh-CN) | lesson | draft | 说出电气间隙和爬电距离各自防范什么，以及哪些因素会使它们增大 | `high-side-driving-and-isolation-zh` |
-
-<details><summary>Planned, not written: 2</summary>
-
-- Current and voltage sensing: Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.
-- Probing switching waveforms: Choose probe, bandwidth and reference point for a switching waveform and recognise ringing that the measurement itself adds.
-
-</details>
 
 ### 2.17 Isolated converters (`pe.isolated`)
 

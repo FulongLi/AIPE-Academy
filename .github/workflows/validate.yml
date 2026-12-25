@@ -55,6 +55,12 @@ jobs:
       - run: python labs/foundations/periodic_waveforms.py
       - run: python labs/foundations/phasors_ac_power.py
       - run: python labs/power-electronics/switching_cell.py
+      # The layout, EMI, sensing and probing labs: standard library only, on the labs of the running designs.
+      - run: python labs/power-electronics/layout_commutation_loop.py
+      - run: python labs/power-electronics/emi_conducted.py
+      - run: python labs/power-electronics/emi_grounding.py
+      - run: python labs/power-electronics/practice_sensing.py
+      - run: python labs/power-electronics/practice_probing.py
       # The practice labs and the design review: standard library only, on the labs of the 10 kW inverter.
       - run: python labs/power-electronics/practice_bring_up.py
       - run: python labs/power-electronics/practice_efficiency.py

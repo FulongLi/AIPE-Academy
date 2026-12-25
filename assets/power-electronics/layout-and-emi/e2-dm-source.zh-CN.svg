@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 329.24" width="720" height="538.76" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">输入电流是一串脉冲：谐波先缓慢下降，过了由开关沿决定的转折频率后下降加倍</title>
+<desc id="figure-desc">上图是一串脉冲：每 10 微秒中有 5 微秒电流从 2.3 A 升到 2.7 A，其余时间为零。下图是它从 100 kHz 到 20 MHz 的各次谐波，画成竖线，上方是虚线包络：到 63.7 kHz 为止是平的，到 7.96 MHz 为止每十倍频程下降 20 dB，此后每十倍频程下降 40 dB。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">输入电流是一串脉冲：谐波先缓慢下降，过了由开关沿决定的转折频率后下降加倍</text>
+<text x="6" y="22.55" class="s secf">上：上管电流（A）随时间（μs）的变化。下：其各次谐波的幅值（A）随频率的变化，双对数坐标。计算结果，不是测量值</text>
+<g transform="translate(0 26.46)">
+<line x1="44" y1="71.53" x2="424" y2="71.53" class="grid thin"/>
+<text x="40.33" y="74.1" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="52.16" x2="424" y2="52.16" class="grid thin"/>
+<line x1="44" y1="32.78" x2="424" y2="32.78" class="grid thin"/>
+<line x1="44" y1="13.41" x2="424" y2="13.41" class="grid thin"/>
+<text x="40.33" y="15.97" class="s secf num" text-anchor="end">3 A</text>
+<line x1="44" y1="71.53" x2="424" y2="71.53" class="zero thin"/>
+<polyline points="44,71.53 44.76,26.91 139,19.22 139.76,71.53 234,71.53 234.76,26.91 329,19.22 329.76,71.53 424,71.53" class="s1 thick"/>
+<text x="44" y="80.7" class="s secf num" text-anchor="middle">0</text>
+<text x="139" y="80.7" class="s secf num" text-anchor="middle">5</text>
+<text x="234" y="80.7" class="s secf num" text-anchor="middle">10</text>
+<text x="329" y="80.7" class="s secf num" text-anchor="middle">15</text>
+<text x="424" y="80.7" class="s secf num" text-anchor="middle">20 μs</text>
+<line x1="44" y1="213.75" x2="424" y2="213.75" class="grid thin"/>
+<text x="40.33" y="216.32" class="s secf num" text-anchor="end">0.001</text>
+<line x1="44" y1="182.5" x2="424" y2="182.5" class="grid thin"/>
+<text x="40.33" y="185.07" class="s secf num" text-anchor="end">0.01</text>
+<line x1="44" y1="151.25" x2="424" y2="151.25" class="grid thin"/>
+<text x="40.33" y="153.82" class="s secf num" text-anchor="end">0.1</text>
+<line x1="44" y1="120" x2="424" y2="120" class="grid thin"/>
+<text x="40.33" y="122.57" class="s secf num" text-anchor="end">1 A</text>
+<line x1="111.35" y1="95" x2="111.35" y2="245" class="grid thin"/>
+<line x1="246.05" y1="95" x2="246.05" y2="245" class="grid thin"/>
+<line x1="380.76" y1="95" x2="380.76" y2="245" class="grid thin"/>
+<text x="111.35" y="254.17" class="s secf num" text-anchor="middle">100 kHz</text>
+<text x="246.05" y="254.17" class="s secf num" text-anchor="middle">1 MHz</text>
+<text x="380.76" y="254.17" class="s secf num" text-anchor="middle">10 MHz</text>
+<line x1="111.35" y1="245" x2="111.35" y2="113.67" class="s1 thin"/>
+<line x1="151.9" y1="245" x2="151.9" y2="157.38" class="s1 thin"/>
+<line x1="175.62" y1="245" x2="175.62" y2="128.6" class="s1 thin"/>
+<line x1="192.45" y1="245" x2="192.45" y2="166.79" class="s1 thin"/>
+<line x1="205.5" y1="245" x2="205.5" y2="135.54" class="s1 thin"/>
+<line x1="216.17" y1="245" x2="216.17" y2="172.3" class="s1 thin"/>
+<line x1="225.19" y1="245" x2="225.19" y2="140.11" class="s1 thin"/>
+<line x1="233" y1="245" x2="233" y2="176.22" class="s1 thin"/>
+<line x1="239.89" y1="245" x2="239.89" y2="143.53" class="s1 thin"/>
+<line x1="246.05" y1="245" x2="246.05" y2="179.26" class="s1 thin"/>
+<line x1="251.63" y1="245" x2="251.63" y2="146.27" class="s1 thin"/>
+<line x1="256.72" y1="245" x2="256.72" y2="181.75" class="s1 thin"/>
+<line x1="261.4" y1="245" x2="261.4" y2="148.56" class="s1 thin"/>
+<line x1="265.74" y1="245" x2="265.74" y2="183.86" class="s1 thin"/>
+<line x1="269.77" y1="245" x2="269.77" y2="150.52" class="s1 thin"/>
+<line x1="273.55" y1="245" x2="273.55" y2="185.69" class="s1 thin"/>
+<line x1="277.1" y1="245" x2="277.1" y2="152.24" class="s1 thin"/>
+<line x1="280.44" y1="245" x2="280.44" y2="187.31" class="s1 thin"/>
+<line x1="283.6" y1="245" x2="283.6" y2="153.77" class="s1 thin"/>
+<line x1="286.6" y1="245" x2="286.6" y2="188.77" class="s1 thin"/>
+<line x1="289.46" y1="245" x2="289.46" y2="155.16" class="s1 thin"/>
+<line x1="292.18" y1="245" x2="292.18" y2="190.1" class="s1 thin"/>
+<line x1="294.78" y1="245" x2="294.78" y2="156.43" class="s1 thin"/>
+<line x1="297.27" y1="245" x2="297.27" y2="191.31" class="s1 thin"/>
+<line x1="299.66" y1="245" x2="299.66" y2="157.59" class="s1 thin"/>
+<line x1="301.95" y1="245" x2="301.95" y2="192.43" class="s1 thin"/>
+<line x1="304.16" y1="245" x2="304.16" y2="158.68" class="s1 thin"/>
+<line x1="306.29" y1="245" x2="306.29" y2="193.48" class="s1 thin"/>
+<line x1="308.34" y1="245" x2="308.34" y2="159.69" class="s1 thin"/>
+<line x1="310.32" y1="245" x2="310.32" y2="194.45" class="s1 thin"/>
+<line x1="312.24" y1="245" x2="312.24" y2="160.63" class="s1 thin"/>
+<line x1="314.1" y1="245" x2="314.1" y2="195.38" class="s1 thin"/>
+<line x1="315.9" y1="245" x2="315.9" y2="161.53" class="s1 thin"/>
+<line x1="317.65" y1="245" x2="317.65" y2="196.25" class="s1 thin"/>
+<line x1="319.34" y1="245" x2="319.34" y2="162.38" class="s1 thin"/>
+<line x1="320.99" y1="245" x2="320.99" y2="197.07" class="s1 thin"/>
+<line x1="322.59" y1="245" x2="322.59" y2="163.18" class="s1 thin"/>
+<line x1="324.15" y1="245" x2="324.15" y2="197.86" class="s1 thin"/>
+<line x1="325.67" y1="245" x2="325.67" y2="163.95" class="s1 thin"/>
+<line x1="327.15" y1="245" x2="327.15" y2="198.61" class="s1 thin"/>
+<line x1="328.6" y1="245" x2="328.6" y2="164.69" class="s1 thin"/>
+<line x1="330.01" y1="245" x2="330.01" y2="199.33" class="s1 thin"/>
+<line x1="331.38" y1="245" x2="331.38" y2="165.4" class="s1 thin"/>
+<line x1="332.73" y1="245" x2="332.73" y2="200.03" class="s1 thin"/>
+<line x1="334.04" y1="245" x2="334.04" y2="166.08" class="s1 thin"/>
+<line x1="335.33" y1="245" x2="335.33" y2="200.7" class="s1 thin"/>
+<line x1="336.59" y1="245" x2="336.59" y2="166.74" class="s1 thin"/>
+<line x1="337.82" y1="245" x2="337.82" y2="201.34" class="s1 thin"/>
+<line x1="339.03" y1="245" x2="339.03" y2="167.37" class="s1 thin"/>
+<line x1="340.21" y1="245" x2="340.21" y2="201.97" class="s1 thin"/>
+<line x1="341.37" y1="245" x2="341.37" y2="167.99" class="s1 thin"/>
+<line x1="342.5" y1="245" x2="342.5" y2="202.58" class="s1 thin"/>
+<line x1="343.62" y1="245" x2="343.62" y2="168.59" class="s1 thin"/>
+<line x1="344.71" y1="245" x2="344.71" y2="203.17" class="s1 thin"/>
+<line x1="345.78" y1="245" x2="345.78" y2="169.17" class="s1 thin"/>
+<line x1="346.84" y1="245" x2="346.84" y2="203.74" class="s1 thin"/>
+<line x1="347.87" y1="245" x2="347.87" y2="169.74" class="s1 thin"/>
+<line x1="348.89" y1="245" x2="348.89" y2="204.3" class="s1 thin"/>
+<line x1="349.89" y1="245" x2="349.89" y2="170.29" class="s1 thin"/>
+<line x1="350.87" y1="245" x2="350.87" y2="204.85" class="s1 thin"/>
+<line x1="351.84" y1="245" x2="351.84" y2="170.83" class="s1 thin"/>
+<line x1="352.79" y1="245" x2="352.79" y2="205.39" class="s1 thin"/>
+<line x1="353.73" y1="245" x2="353.73" y2="171.36" class="s1 thin"/>
+<line x1="354.65" y1="245" x2="354.65" y2="205.91" class="s1 thin"/>
+<line x1="355.56" y1="245" x2="355.56" y2="171.88" class="s1 thin"/>
+<line x1="356.45" y1="245" x2="356.45" y2="206.43" class="s1 thin"/>
+<line x1="357.33" y1="245" x2="357.33" y2="172.39" class="s1 thin"/>
+<line x1="358.19" y1="245" x2="358.19" y2="206.93" class="s1 thin"/>
+<line x1="359.05" y1="245" x2="359.05" y2="172.89" class="s1 thin"/>
+<line x1="359.89" y1="245" x2="359.89" y2="207.43" class="s1 thin"/>
+<line x1="360.72" y1="245" x2="360.72" y2="173.39" class="s1 thin"/>
+<line x1="361.54" y1="245" x2="361.54" y2="207.92" class="s1 thin"/>
+<line x1="362.35" y1="245" x2="362.35" y2="173.87" class="s1 thin"/>
+<line x1="363.14" y1="245" x2="363.14" y2="208.4" class="s1 thin"/>
+<line x1="363.93" y1="245" x2="363.93" y2="174.35" class="s1 thin"/>
+<line x1="364.7" y1="245" x2="364.7" y2="208.88" class="s1 thin"/>
+<line x1="365.47" y1="245" x2="365.47" y2="174.83" class="s1 thin"/>
+<line x1="366.22" y1="245" x2="366.22" y2="209.35" class="s1 thin"/>
+<line x1="366.97" y1="245" x2="366.97" y2="175.29" class="s1 thin"/>
+<line x1="367.7" y1="245" x2="367.7" y2="209.81" class="s1 thin"/>
+<line x1="368.43" y1="245" x2="368.43" y2="175.75" class="s1 thin"/>
+<line x1="369.15" y1="245" x2="369.15" y2="210.27" class="s1 thin"/>
+<line x1="369.86" y1="245" x2="369.86" y2="176.21" class="s1 thin"/>
+<line x1="370.56" y1="245" x2="370.56" y2="210.73" class="s1 thin"/>
+<line x1="371.25" y1="245" x2="371.25" y2="176.67" class="s1 thin"/>
+<line x1="371.93" y1="245" x2="371.93" y2="211.18" class="s1 thin"/>
+<line x1="372.61" y1="245" x2="372.61" y2="177.11" class="s1 thin"/>
+<line x1="373.28" y1="245" x2="373.28" y2="211.63" class="s1 thin"/>
+<line x1="373.94" y1="245" x2="373.94" y2="177.56" class="s1 thin"/>
+<line x1="374.59" y1="245" x2="374.59" y2="212.07" class="s1 thin"/>
+<line x1="375.24" y1="245" x2="375.24" y2="178" class="s1 thin"/>
+<line x1="375.88" y1="245" x2="375.88" y2="212.51" class="s1 thin"/>
+<line x1="376.51" y1="245" x2="376.51" y2="178.44" class="s1 thin"/>
+<line x1="377.14" y1="245" x2="377.14" y2="212.95" class="s1 thin"/>
+<line x1="377.76" y1="245" x2="377.76" y2="178.88" class="s1 thin"/>
+<line x1="378.37" y1="245" x2="378.37" y2="213.39" class="s1 thin"/>
+<line x1="378.97" y1="245" x2="378.97" y2="179.32" class="s1 thin"/>
+<line x1="379.57" y1="245" x2="379.57" y2="213.82" class="s1 thin"/>
+<line x1="380.17" y1="245" x2="380.17" y2="179.75" class="s1 thin"/>
+<line x1="380.76" y1="245" x2="380.76" y2="214.25" class="s1 thin"/>
+<line x1="381.34" y1="245" x2="381.34" y2="180.18" class="s1 thin"/>
+<line x1="381.91" y1="245" x2="381.91" y2="214.68" class="s1 thin"/>
+<line x1="382.49" y1="245" x2="382.49" y2="180.61" class="s1 thin"/>
+<line x1="383.05" y1="245" x2="383.05" y2="215.11" class="s1 thin"/>
+<line x1="383.61" y1="245" x2="383.61" y2="181.04" class="s1 thin"/>
+<line x1="384.17" y1="245" x2="384.17" y2="215.54" class="s1 thin"/>
+<line x1="384.71" y1="245" x2="384.71" y2="181.47" class="s1 thin"/>
+<line x1="385.26" y1="245" x2="385.26" y2="215.97" class="s1 thin"/>
+<line x1="385.8" y1="245" x2="385.8" y2="181.9" class="s1 thin"/>
+<line x1="386.33" y1="245" x2="386.33" y2="216.4" class="s1 thin"/>
+<line x1="386.86" y1="245" x2="386.86" y2="182.33" class="s1 thin"/>
+<line x1="387.39" y1="245" x2="387.39" y2="216.83" class="s1 thin"/>
+<line x1="387.91" y1="245" x2="387.91" y2="182.76" class="s1 thin"/>
+<line x1="388.42" y1="245" x2="388.42" y2="217.26" class="s1 thin"/>
+<line x1="388.93" y1="245" x2="388.93" y2="183.19" class="s1 thin"/>
+<line x1="389.44" y1="245" x2="389.44" y2="217.69" class="s1 thin"/>
+<line x1="389.94" y1="245" x2="389.94" y2="183.62" class="s1 thin"/>
+<line x1="390.44" y1="245" x2="390.44" y2="218.12" class="s1 thin"/>
+<line x1="390.93" y1="245" x2="390.93" y2="184.05" class="s1 thin"/>
+<line x1="391.42" y1="245" x2="391.42" y2="218.55" class="s1 thin"/>
+<line x1="391.91" y1="245" x2="391.91" y2="184.48" class="s1 thin"/>
+<line x1="392.39" y1="245" x2="392.39" y2="218.98" class="s1 thin"/>
+<line x1="392.87" y1="245" x2="392.87" y2="184.91" class="s1 thin"/>
+<line x1="393.34" y1="245" x2="393.34" y2="219.41" class="s1 thin"/>
+<line x1="393.81" y1="245" x2="393.81" y2="185.34" class="s1 thin"/>
+<line x1="394.28" y1="245" x2="394.28" y2="219.85" class="s1 thin"/>
+<line x1="394.74" y1="245" x2="394.74" y2="185.78" class="s1 thin"/>
+<line x1="395.2" y1="245" x2="395.2" y2="220.28" class="s1 thin"/>
+<line x1="395.65" y1="245" x2="395.65" y2="186.21" class="s1 thin"/>
+<line x1="396.1" y1="245" x2="396.1" y2="220.72" class="s1 thin"/>
+<line x1="396.55" y1="245" x2="396.55" y2="186.65" class="s1 thin"/>
+<line x1="397" y1="245" x2="397" y2="221.16" class="s1 thin"/>
+<line x1="397.44" y1="245" x2="397.44" y2="187.09" class="s1 thin"/>
+<line x1="397.88" y1="245" x2="397.88" y2="221.6" class="s1 thin"/>
+<line x1="398.31" y1="245" x2="398.31" y2="187.54" class="s1 thin"/>
+<line x1="398.74" y1="245" x2="398.74" y2="222.05" class="s1 thin"/>
+<line x1="399.17" y1="245" x2="399.17" y2="187.98" class="s1 thin"/>
+<line x1="399.6" y1="245" x2="399.6" y2="222.5" class="s1 thin"/>
+<line x1="400.02" y1="245" x2="400.02" y2="188.43" class="s1 thin"/>
+<line x1="400.44" y1="245" x2="400.44" y2="222.95" class="s1 thin"/>
+<line x1="400.86" y1="245" x2="400.86" y2="188.89" class="s1 thin"/>
+<line x1="401.27" y1="245" x2="401.27" y2="223.4" class="s1 thin"/>
+<line x1="401.68" y1="245" x2="401.68" y2="189.34" class="s1 thin"/>
+<line x1="402.09" y1="245" x2="402.09" y2="223.86" class="s1 thin"/>
+<line x1="402.49" y1="245" x2="402.49" y2="189.8" class="s1 thin"/>
+<line x1="402.9" y1="245" x2="402.9" y2="224.32" class="s1 thin"/>
+<line x1="403.29" y1="245" x2="403.29" y2="190.27" class="s1 thin"/>
+<line x1="403.69" y1="245" x2="403.69" y2="224.79" class="s1 thin"/>
+<line x1="404.09" y1="245" x2="404.09" y2="190.74" class="s1 thin"/>
+<line x1="404.48" y1="245" x2="404.48" y2="225.26" class="s1 thin"/>
+<line x1="404.87" y1="245" x2="404.87" y2="191.21" class="s1 thin"/>
+<line x1="405.25" y1="245" x2="405.25" y2="225.73" class="s1 thin"/>
+<line x1="405.63" y1="245" x2="405.63" y2="191.69" class="s1 thin"/>
+<line x1="406.02" y1="245" x2="406.02" y2="226.21" class="s1 thin"/>
+<line x1="406.39" y1="245" x2="406.39" y2="192.17" class="s1 thin"/>
+<line x1="406.77" y1="245" x2="406.77" y2="226.7" class="s1 thin"/>
+<line x1="407.14" y1="245" x2="407.14" y2="192.66" class="s1 thin"/>
+<line x1="407.52" y1="245" x2="407.52" y2="227.19" class="s1 thin"/>
+<line x1="407.89" y1="245" x2="407.89" y2="193.15" class="s1 thin"/>
+<line x1="408.25" y1="245" x2="408.25" y2="227.69" class="s1 thin"/>
+<line x1="408.62" y1="245" x2="408.62" y2="193.65" class="s1 thin"/>
+<line x1="408.98" y1="245" x2="408.98" y2="228.19" class="s1 thin"/>
+<line x1="409.34" y1="245" x2="409.34" y2="194.16" class="s1 thin"/>
+<line x1="409.7" y1="245" x2="409.7" y2="228.7" class="s1 thin"/>
+<line x1="410.05" y1="245" x2="410.05" y2="194.67" class="s1 thin"/>
+<line x1="410.41" y1="245" x2="410.41" y2="229.22" class="s1 thin"/>
+<line x1="410.76" y1="245" x2="410.76" y2="195.19" class="s1 thin"/>
+<line x1="411.11" y1="245" x2="411.11" y2="229.74" class="s1 thin"/>
+<line x1="411.45" y1="245" x2="411.45" y2="195.72" class="s1 thin"/>
+<line x1="411.8" y1="245" x2="411.8" y2="230.27" class="s1 thin"/>
+<line x1="412.14" y1="245" x2="412.14" y2="196.25" class="s1 thin"/>
+<line x1="412.48" y1="245" x2="412.48" y2="230.81" class="s1 thin"/>
+<line x1="412.82" y1="245" x2="412.82" y2="196.8" class="s1 thin"/>
+<line x1="413.16" y1="245" x2="413.16" y2="231.36" class="s1 thin"/>
+<line x1="413.49" y1="245" x2="413.49" y2="197.35" class="s1 thin"/>
+<line x1="413.83" y1="245" x2="413.83" y2="231.92" class="s1 thin"/>
+<line x1="414.16" y1="245" x2="414.16" y2="197.91" class="s1 thin"/>
+<line x1="414.49" y1="245" x2="414.49" y2="232.49" class="s1 thin"/>
+<line x1="414.82" y1="245" x2="414.82" y2="198.49" class="s1 thin"/>
+<line x1="415.14" y1="245" x2="415.14" y2="233.06" class="s1 thin"/>
+<line x1="415.47" y1="245" x2="415.47" y2="199.07" class="s1 thin"/>
+<line x1="415.79" y1="245" x2="415.79" y2="233.65" class="s1 thin"/>
+<line x1="416.11" y1="245" x2="416.11" y2="199.67" class="s1 thin"/>
+<line x1="416.43" y1="245" x2="416.43" y2="234.26" class="s1 thin"/>
+<line x1="416.75" y1="245" x2="416.75" y2="200.27" class="s1 thin"/>
+<line x1="417.06" y1="245" x2="417.06" y2="234.87" class="s1 thin"/>
+<line x1="417.37" y1="245" x2="417.37" y2="200.89" class="s1 thin"/>
+<line x1="417.69" y1="245" x2="417.69" y2="235.5" class="s1 thin"/>
+<line x1="418" y1="245" x2="418" y2="201.53" class="s1 thin"/>
+<line x1="418.31" y1="245" x2="418.31" y2="236.14" class="s1 thin"/>
+<line x1="418.61" y1="245" x2="418.61" y2="202.18" class="s1 thin"/>
+<line x1="418.92" y1="245" x2="418.92" y2="236.79" class="s1 thin"/>
+<line x1="419.22" y1="245" x2="419.22" y2="202.84" class="s1 thin"/>
+<line x1="419.52" y1="245" x2="419.52" y2="237.47" class="s1 thin"/>
+<line x1="419.82" y1="245" x2="419.82" y2="203.52" class="s1 thin"/>
+<line x1="420.12" y1="245" x2="420.12" y2="238.16" class="s1 thin"/>
+<line x1="420.42" y1="245" x2="420.42" y2="204.22" class="s1 thin"/>
+<line x1="420.72" y1="245" x2="420.72" y2="238.87" class="s1 thin"/>
+<line x1="421.01" y1="245" x2="421.01" y2="204.94" class="s1 thin"/>
+<line x1="421.31" y1="245" x2="421.31" y2="239.6" class="s1 thin"/>
+<polyline points="44,106.52 84.93,106.52 367.39,172.05 421.31,197.06" class="sec dash"/>
+<circle cx="84.93" cy="106.52" r="2.44" class="secf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="367.39" cy="172.05" r="2.44" class="secf" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="245" x2="424" y2="245" class="zero thin"/>
+</g>
+<g transform="translate(0 287.07)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">上管电流的各次谐波</text>
+<line x1="103.11" y1="20.75" x2="116.56" y2="20.75" class="sec dash thick"/>
+<text x="120.22" y="23.1" class="s">包络：先平，自 63.7 kHz 起 −20 dB/十倍频程，自 7.96 MHz 起 −40 dB/十倍频程</text>
+<text x="6" y="36.67" class="s secf">24 V 开关单元的模型，开关沿时间假设为 40 ns；两个转折频率分别为 1/(π t_on) 和 1/(π t_e)。</text>
+</g>
+</svg>

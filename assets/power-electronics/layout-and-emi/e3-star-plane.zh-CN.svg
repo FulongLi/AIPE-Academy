@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290.83" width="720" height="475.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一段引线在开关频率下是电阻，在跳变沿的频率下是电感；平面中的路径在两处都低得多</title>
+<desc id="figure-desc">1 kHz 到 100 MHz 的两条曲线，各自先平直（等于其电阻），随后与频率成正比上升。引线电阻 98 毫欧，高于 122 kHz 后呈感性；在跳变沿所需的带宽 10.9 MHz 处达到 8.8 Ω。平面路径电阻 2.5 毫欧，在该频率处为 0.09 Ω。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">一段引线在开关频率下是电阻，在跳变沿的频率下是电感；平面中的路径在两处都低得多</text>
+<text x="6" y="22.55" class="s secf">长 100 mm 的回流路径的阻抗（Ω）随频率的变化：一条宽 0.5 mm 的单独走线，以及导体正下方平面中宽 20 mm 的路径，横轴</text>
+<text x="6" y="33.18" class="s secf">为频率（Hz）；双对数坐标；计算结果</text>
+<g transform="translate(0 33.98)">
+<line x1="44" y1="199.07" x2="424" y2="199.07" class="grid thin"/>
+<line x1="44" y1="163.07" x2="424" y2="163.07" class="grid thin"/>
+<text x="40.33" y="165.63" class="s secf num" text-anchor="end">0.01</text>
+<line x1="44" y1="127.07" x2="424" y2="127.07" class="grid thin"/>
+<text x="40.33" y="129.63" class="s secf num" text-anchor="end">0.1</text>
+<line x1="44" y1="91.07" x2="424" y2="91.07" class="grid thin"/>
+<text x="40.33" y="93.63" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="55.07" x2="424" y2="55.07" class="grid thin"/>
+<text x="40.33" y="57.63" class="s secf num" text-anchor="end">10</text>
+<line x1="44" y1="19.07" x2="424" y2="19.07" class="grid thin"/>
+<text x="40.33" y="21.63" class="s secf num" text-anchor="end">100 Ω</text>
+<line x1="44" y1="19.07" x2="44" y2="199.07" class="grid thin"/>
+<line x1="120" y1="19.07" x2="120" y2="199.07" class="grid thin"/>
+<line x1="196" y1="19.07" x2="196" y2="199.07" class="grid thin"/>
+<line x1="272" y1="19.07" x2="272" y2="199.07" class="grid thin"/>
+<line x1="348" y1="19.07" x2="348" y2="199.07" class="grid thin"/>
+<line x1="424" y1="19.07" x2="424" y2="199.07" class="grid thin"/>
+<text x="44" y="208.23" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="120" y="208.23" class="s secf num" text-anchor="middle">10 kHz</text>
+<text x="196" y="208.23" class="s secf num" text-anchor="middle">100 kHz</text>
+<text x="272" y="208.23" class="s secf num" text-anchor="middle">1 MHz</text>
+<text x="348" y="208.23" class="s secf num" text-anchor="middle">10 MHz</text>
+<text x="428.4" y="208.23" class="s secf num" text-anchor="end">100 MHz</text>
+<line x1="120.16" y1="19.07" x2="120.16" y2="199.07" class="sec dash"/>
+<text x="120.16" y="15.4" class="s secf" text-anchor="middle">开关频率</text>
+<line x1="350.92" y1="19.07" x2="350.92" y2="199.07" class="sec dash"/>
+<text x="350.92" y="15.4" class="s secf" text-anchor="middle">跳变沿</text>
+<polyline points="44,127.34 63,127.34 82,127.33 101,127.32 120,127.28 139,127.17 158,126.83 177,125.83 196,123.31 215,118.41 234,111.33 253,103.06 272,94.3 291,85.38 310,76.4 329,67.41 348,58.41 367,49.41 386,40.41 405,31.41 424,22.41" class="s4 thick"/>
+<polyline points="44,185.01 63,185.01 82,185.01 101,185.01 120,185 139,184.99 158,184.93 177,184.76 196,184.24 215,182.8 234,179.47 253,173.67 272,166.04 291,157.52 310,148.69 329,139.74 348,130.75 367,121.76 386,112.76 405,103.76 424,94.76" class="ink thick"/>
+<circle cx="350.92" cy="57.03" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="346.64" y="53.36" class="s" text-anchor="end">8.8 Ω</text>
+<circle cx="350.92" cy="129.37" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="346.64" y="125.7" class="s" text-anchor="end">0.09 Ω</text>
+<line x1="44" y1="199.07" x2="424" y2="199.07" class="zero thin"/>
+</g>
+<g transform="translate(0 248.66)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s4 thick"/>
+<text x="23.11" y="23.1" class="s">单独的引线：高于 122 kHz 后呈感性</text>
+<line x1="162.07" y1="20.75" x2="175.52" y2="20.75" class="ink thick"/>
+<text x="179.18" y="23.1" class="s">平面中的路径</text>
+<text x="6" y="36.67" class="s secf">尺寸为假设值；电阻按直流计，不含趋肤效应。不是测量值。</text>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 492.7" width="290" height="324.73" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A capacitor beside the devices closes the loop before the long path to the DC link</title>
+<desc id="figure-desc">Two stacked bars. Without a capacitor at the devices the loop holds the two device packages, the board conductors and the DC-link capacitor with its connection, 96.0 nH in all, and the model peaks at 943 V. With a decoupling capacitor the long path is replaced by the capacitor's own inductance: 20.0 nH and a peak of 842 V.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A capacitor beside the devices closes</text>
+<text x="6" y="51.28" class="t">the loop before the long path to the</text>
+<text x="6" y="76.92" class="t">DC link</text>
+<text x="6" y="101.12" class="s secf">Inductance of the loop that sees the edge, in</text>
+<text x="6" y="125.32" class="s secf">nH, by its parts; calculated on an assumed</text>
+<text x="6" y="149.52" class="s secf">layout</text>
+<g transform="translate(0 163.1)">
+<text x="8" y="22.53" class="" text-anchor="start">DC-link capacitor only: peak 943 V</text>
+<rect x="8" y="30.88" width="34" height="14" rx="0" class="s1f" style="stroke:none"/>
+<rect x="42" y="30.88" width="20.43" height="14" rx="0" class="s2f" style="stroke:none"/>
+<rect x="62.43" y="30.88" width="272" height="14" rx="0" class="s4f" style="stroke:none"/>
+<text x="343.53" y="43.72" class="num" text-anchor="start">96.0 nH</text>
+<rect x="2" y="61.57" width="436" height="47.54" rx="4" class="accent f"/>
+<text x="8" y="82.43" class="" text-anchor="start">With a capacitor at the devices: peak 842 V</text>
+<rect x="8" y="90.77" width="34" height="14" rx="0" class="s1f" style="stroke:none"/>
+<rect x="42" y="90.77" width="20.43" height="14" rx="0" class="s2f" style="stroke:none"/>
+<rect x="62.43" y="90.77" width="13.57" height="14" rx="0" class="s3f" style="stroke:none"/>
+<text x="85.1" y="103.61" class="num" text-anchor="start">20.0 nH</text>
+<line x1="8" y1="114.79" x2="348" y2="114.79" class="zero thin"/>
+<line x1="8" y1="114.79" x2="8" y2="117.79" class="zero thin"/>
+<text x="8" y="134.48" class="s secf num" text-anchor="start">0</text>
+<line x1="76" y1="114.79" x2="76" y2="117.79" class="zero thin"/>
+<text x="76" y="134.48" class="s secf num" text-anchor="middle">20</text>
+<line x1="144" y1="114.79" x2="144" y2="117.79" class="zero thin"/>
+<text x="144" y="134.48" class="s secf num" text-anchor="middle">40</text>
+<line x1="212" y1="114.79" x2="212" y2="117.79" class="zero thin"/>
+<text x="212" y="134.48" class="s secf num" text-anchor="middle">60</text>
+<line x1="280" y1="114.79" x2="280" y2="117.79" class="zero thin"/>
+<text x="280" y="134.48" class="s secf num" text-anchor="middle">80</text>
+<line x1="348" y1="114.79" x2="348" y2="117.79" class="zero thin"/>
+<text x="348" y="134.48" class="s secf num" text-anchor="middle">100</text>
+</g>
+<g transform="translate(0 312.52)">
+<rect x="6" y="23.03" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="35.88" class="s">two device packages</text>
+<rect x="221.7" y="23.03" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="245.83" y="35.88" class="s">board conductors</text>
+<rect x="6" y="48.9" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="30.12" y="61.75" class="s">decoupling capacitor</text>
+<rect x="6" y="74.77" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="30.12" y="87.62" class="s">DC-link capacitor and its connection</text>
+<text x="6" y="118.5" class="s secf">All inductances are assumed or calculated</text>
+<text x="6" y="142.7" class="s secf">from assumed dimensions; peaks from the</text>
+<text x="6" y="166.9" class="s secf">circuit model, not measured.</text>
+</g>
+</svg>

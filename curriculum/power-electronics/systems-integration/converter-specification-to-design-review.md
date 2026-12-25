@@ -66,7 +66,7 @@ A finding has five parts: requirement, evidence, gap, action, owner. For the jun
 
 The review also lists what it left out:
 
-- EMC, for the lesson on conducted EMI (planned), and insulation distances ([Insulation, creepage and clearance](../practical-design/insulation-creepage-and-clearance.md));
+- EMC ([Conducted EMI and filter design](../practical-design/conducted-emi-and-filter-design.md)), and insulation distances ([Insulation, creepage and clearance](../practical-design/insulation-creepage-and-clearance.md));
 - protection thresholds ([Pre-charge and converter protection](../practical-design/precharge-and-converter-protection.md)): the worst case here is normal operation, not a fault;
 - synchronisation with the grid, beyond the [current loop](../ac-dc-and-dc-ac/dq-frame-and-current-loop.md);
 - pulsed-current ratings, mechanics, cost and lifetime.

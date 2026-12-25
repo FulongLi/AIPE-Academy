@@ -206,6 +206,12 @@ Two more lesson pages (English and `-zh`), `draft`, the Chinese edition `machine
 - **One more interactive figure** of kind `range`: `u1-waveforms` (duty cycle, six steps from 0.2 to 0.7, evenly spaced).
 - The lesson was a `planned` entry of the map and is now a lesson, so the map holds 36 planned entries. `next` changed on `boost-converter-fundamentals` and its `-zh` twin, whose navigation line now names this lesson before the article on the website. Stage 03 of the seven-stage path lists the lesson.
 
+## What changes for the website with layout, EMI, sensing and probing
+
+Ten lesson pages are new under `/academy/power-electronics/` (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`: `switching-loops-and-pcb-layout`, `conducted-emi-and-filter-design` and `grounding-and-shielding` (module `pe.emi-pcb`), with figures in `assets/academy/power-electronics/layout-and-emi/*.svg` (prefixes `e1-`, `e2-`, `e3-`), and `current-and-voltage-sensing` and `probing-switching-waveforms` (module `pe.practical`), with figures in `assets/academy/power-electronics/prototype-and-measurement/*.svg` (prefixes `p3-`, `p2-`). One figure of each lesson is interactive: `e1-geometry`, `e2-filter`, `e3-return`, `p3-shunt` and `p2-bandwidth`.
+
+The five were `planned` entries of the map and are now lessons. These are practice lessons: every figure is a calculation or a model and says so, no instrument is imitated, and the assumed limit line of the EMI lesson is no standard's limit; no page should present them as measurements or as compliance guidance.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

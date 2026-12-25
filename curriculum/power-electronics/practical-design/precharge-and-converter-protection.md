@@ -82,7 +82,7 @@ $$
 
 The 2.5 mH phase inductor gives 0.32 A/μs. Set at 40 A, the trip comes by 42.1 A. A comparator acting within 8 μs then stops at 44.7 A; the sampled control, two periods or 199 μs late, at 105.8 A.
 
-A shoot-through rises far faster and belongs to the gate driver: see [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Sensors: the lesson on current and voltage sensing (planned).
+A shoot-through rises far faster and belongs to the gate driver: see [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Sensors: [Current and voltage sensing](current-and-voltage-sensing.md).
 
 ## Overvoltage: the ladder up to the device
 

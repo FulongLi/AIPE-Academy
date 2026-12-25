@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "e1-geometry",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "spacing",
+    "kind": "range",
+    "label": {
+      "en": "Spacing between forward and return conductor",
+      "zh-CN": "去、回导体之间的间距"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "e1-geometry.f01",
+      "number": 0.2,
+      "value": {
+        "en": "0.2 mm",
+        "zh-CN": "0.2 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 0.2 mm apart: the pair has 0.9 nH, the loop 14.9 nH, the peak voltage at turn-off is 833 V and the ringing frequency 127 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.2 mm：这对导体的电感为 0.9 nH，回路电感 14.9 nH，关断峰值电压 833 V，振荡频率 127 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "14.9 nH",
+            "zh-CN": "14.9 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
+          },
+          "value": {
+            "en": "833 V",
+            "zh-CN": "833 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "127 MHz",
+            "zh-CN": "127 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f02",
+      "number": 0.4,
+      "value": {
+        "en": "0.4 mm",
+        "zh-CN": "0.4 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 0.4 mm apart: the pair has 1.7 nH, the loop 15.7 nH, the peak voltage at turn-off is 834 V and the ringing frequency 123 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.4 mm：这对导体的电感为 1.7 nH，回路电感 15.7 nH，关断峰值电压 834 V，振荡频率 123 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "15.7 nH",
+            "zh-CN": "15.7 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
+          },
+          "value": {
+            "en": "834 V",
+            "zh-CN": "834 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "123 MHz",
+            "zh-CN": "123 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f03",
+      "number": 0.8,
+      "value": {
+        "en": "0.8 mm",
+        "zh-CN": "0.8 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 0.8 mm apart: the pair has 3.2 nH, the loop 17.2 nH, the peak voltage at turn-off is 837 V and the ringing frequency 118 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.8 mm：这对导体的电感为 3.2 nH，回路电感 17.2 nH，关断峰值电压 837 V，振荡频率 118 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "17.2 nH",
+            "zh-CN": "17.2 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
+          },
+          "value": {
+            "en": "837 V",
+            "zh-CN": "837 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "118 MHz",
+            "zh-CN": "118 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f04",
+      "number": 1.2,
+      "value": {
+        "en": "1.2 mm",
+        "zh-CN": "1.2 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 1.2 mm apart: the pair has 4.7 nH, the loop 18.7 nH, the peak voltage at turn-off is 839 V and the ringing frequency 113 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 1.2 mm：这对导体的电感为 4.7 nH，回路电感 18.7 nH，关断峰值电压 839 V，振荡频率 113 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "18.7 nH",
+            "zh-CN": "18.7 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
+          },
+          "value": {
+            "en": "839 V",
+            "zh-CN": "839 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "113 MHz",
+            "zh-CN": "113 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry",
+      "number": 1.6,
+      "value": {
+        "en": "1.6 mm",
+        "zh-CN": "1.6 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 1.6 mm apart: the pair has 6.0 nH, the loop 20.0 nH, the peak voltage at turn-off is 842 V and the ringing frequency 109 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 1.6 mm：这对导体的电感为 6.0 nH，回路电感 20.0 nH，关断峰值电压 842 V，振荡频率 109 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "20.0 nH",
+            "zh-CN": "20.0 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
+          },
+          "value": {
+            "en": "842 V",
+            "zh-CN": "842 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "109 MHz",
+            "zh-CN": "109 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f06",
+      "number": 2.4,
+      "value": {
+        "en": "2.4 mm",
+        "zh-CN": "2.4 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 2.4 mm apart: the pair has 8.4 nH, the loop 22.4 nH, the peak voltage at turn-off is 846 V and the ringing frequency 103 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 2.4 mm：这对导体的电感为 8.4 nH，回路电感 22.4 nH，关断峰值电压 846 V，振荡频率 103 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "22.4 nH",
+            "zh-CN": "22.4 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
+          },
+          "value": {
+            "en": "846 V",
+            "zh-CN": "846 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "103 MHz",
+            "zh-CN": "103 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f07",
+      "number": 3.2,
+      "value": {
+        "en": "3.2 mm",
+        "zh-CN": "3.2 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 3.2 mm apart: the pair has 10.6 nH, the loop 24.6 nH, the peak voltage at turn-off is 849 V and the ringing frequency 98 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 3.2 mm：这对导体的电感为 10.6 nH，回路电感 24.6 nH，关断峰值电压 849 V，振荡频率 98 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "24.6 nH",
+            "zh-CN": "24.6 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
+          },
+          "value": {
+            "en": "849 V",
+            "zh-CN": "849 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "98 MHz",
+            "zh-CN": "98 MHz"
+          }
+        }
+      ]
+    }
+  ]
+}

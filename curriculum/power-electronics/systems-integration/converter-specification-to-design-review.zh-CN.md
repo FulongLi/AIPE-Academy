@@ -66,7 +66,7 @@ $$
 
 评审还要列出没有评审的内容：
 
-- 电磁兼容（由传导 EMI 一课讲授，计划中）和绝缘距离（见[绝缘、爬电距离与电气间隙](../practical-design/insulation-creepage-and-clearance.zh-CN.md)）；
+- 电磁兼容（见[传导 EMI 与滤波器设计](../practical-design/conducted-emi-and-filter-design.zh-CN.md)）和绝缘距离（见[绝缘、爬电距离与电气间隙](../practical-design/insulation-creepage-and-clearance.zh-CN.md)）；
 - 保护阈值（见[预充电与变换器保护](../practical-design/precharge-and-converter-protection.zh-CN.md)）：这里的最坏情况是正常运行，不是故障；
 - [电流环](../ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)之外的并网同步；
 - 脉冲电流额定值、机械结构、成本和寿命。

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 450.01" width="290" height="296.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">差模电流从一条电源线流出、从另一条流回；共模电流从两条线同时流出、经机壳流回</title>
+<desc id="figure-desc">电路原理图。两条电源线从左边的电源通到右边的变换器。每条线各经一只 50 Ω 的电阻向下接到机壳导体，一只用虚线画出的寄生电容把变换器接到同一机壳。蓝色箭头表示差模电流：从变换器沿上面的线流出，先后经过两只电阻，沿下面的线流回。橙色箭头表示共模电流：沿两条线同时流出，再沿机壳经寄生电容流回。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">差模电流从一条电源线流出、从另一条流回；共</text>
+<text x="6" y="51.28" class="t">模电流从两条线同时流出、经机壳流回</text>
+<text x="6" y="75.48" class="s secf">模型的电路：变换器、两条电源线、每条线到机壳的测量</text>
+<text x="6" y="99.68" class="s secf">电阻以及到机壳的寄生电容；对噪声而言电源侧视为开</text>
+<text x="6" y="123.88" class="s secf">路；数值为假设值</text>
+<g transform="translate(0 133.47)">
+<rect x="291.19" y="11.5" width="137.5" height="87.5" rx="6.07" class="neutral f"/>
+<text x="359.94" y="50.66" class="s" text-anchor="middle">变换器</text>
+<text x="359.94" y="71.52" class="s secf" text-anchor="middle">（噪声源）</text>
+<polyline points="18.94,36.5 291.19,36.5" class="ink"/>
+<polyline points="18.94,86.5 291.19,86.5" class="ink"/>
+<polyline points="66.19,36.5 66.19,99" class="ink"/>
+<polyline points="128.69,86.5 128.69,99" class="ink"/>
+<polyline points="66.19,149 66.19,161.5 359.94,161.5" class="ink"/>
+<polyline points="128.69,149 128.69,161.5" class="ink"/>
+<polyline points="359.94,99 359.94,111.5" class="sec dash"/>
+<path d="M 66.19 149 L 66.19 136.5" class="ink"/>
+<path d="M 66.19 111.5 L 66.19 99" class="ink"/>
+<path d="M 59.94 124 L 59.94 111.5 L 72.44 111.5 L 72.44 136.5 L 59.94 136.5 L 59.94 124" class="ink"/>
+<path d="M 128.69 149 L 128.69 136.5" class="ink"/>
+<path d="M 128.69 111.5 L 128.69 99" class="ink"/>
+<path d="M 122.44 124 L 122.44 111.5 L 134.94 111.5 L 134.94 136.5 L 122.44 136.5 L 122.44 124" class="ink"/>
+<path d="M 359.94 111.5 L 359.94 132.75" class="sec dash"/>
+<path d="M 359.94 140.25 L 359.94 161.5" class="sec dash"/>
+<path d="M 347.44 132.75 L 372.44 132.75" class="sec dash"/>
+<path d="M 347.44 140.25 L 372.44 140.25" class="sec dash"/>
+<path d="M 197.44 167.75 L 209.94 167.75" class="ink"/>
+<path d="M 206.19 174 L 209.94 167.75" class="ink"/>
+<path d="M 199.94 174 L 203.69 167.75" class="ink"/>
+<path d="M 193.69 174 L 197.44 167.75" class="ink"/>
+<path d="M 203.69 161.5 L 203.69 167.75" class="ink"/>
+<line x1="272.44" y1="30.25" x2="208.06" y2="30.25" class="s1 thick"/>
+<polygon points="197.44,30.25 208.06,34.71 208.06,25.79" class="s1f" style="stroke:none"/>
+<line x1="84.94" y1="155.25" x2="99.32" y2="155.25" class="s1 thick"/>
+<polygon points="109.94,155.25 99.32,150.79 99.32,159.71" class="s1f" style="stroke:none"/>
+<line x1="197.44" y1="80.25" x2="261.82" y2="80.25" class="s1 thick"/>
+<polygon points="272.44,80.25 261.82,75.79 261.82,84.71" class="s1f" style="stroke:none"/>
+<line x1="272.44" y1="42.75" x2="208.06" y2="42.75" class="s2 thick"/>
+<polygon points="197.44,42.75 208.06,47.21 208.06,38.29" class="s2f" style="stroke:none"/>
+<line x1="272.44" y1="92.75" x2="208.06" y2="92.75" class="s2 thick"/>
+<polygon points="197.44,92.75 208.06,97.21 208.06,88.29" class="s2f" style="stroke:none"/>
+<line x1="84.94" y1="105.25" x2="84.94" y2="132.13" class="s2 thick"/>
+<polygon points="84.94,142.75 89.4,132.13 80.48,132.13" class="s2f" style="stroke:none"/>
+<line x1="147.44" y1="105.25" x2="147.44" y2="132.13" class="s2 thick"/>
+<polygon points="147.44,142.75 151.9,132.13 142.98,132.13" class="s2f" style="stroke:none"/>
+<line x1="234.94" y1="155.25" x2="299.32" y2="155.25" class="s2 thick"/>
+<polygon points="309.94,155.25 299.32,150.79 299.32,159.71" class="s2f" style="stroke:none"/>
+<circle cx="66.19" cy="36.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="128.69" cy="86.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="128.69" cy="161.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="203.69" cy="161.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="16.19" cy="36.5" r="2.75" class="ink white"/>
+<circle cx="16.19" cy="86.5" r="2.75" class="ink white"/>
+<text x="27.44" y="67.76" class="" text-anchor="start">电源</text>
+<text x="52.44" y="130.26" class="" text-anchor="end">50 Ω</text>
+<text x="153.69" y="130.26" class="" text-anchor="start">50 Ω</text>
+<text x="379.94" y="142.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="201.82" y="198.19" class="" text-anchor="middle">机壳</text>
+</g>
+<g transform="translate(0 346.61)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">差模电流：一条线去、另一条线回，两只电阻串联</text>
+<line x1="6" y1="56.41" x2="39.38" y2="56.41" class="s2 thick"/>
+<text x="48.48" y="61.75" class="s">共模电流：两条线同去、沿机壳返回，两只电阻并联</text>
+<line x1="6" y1="82.28" x2="39.38" y2="82.28" class="sec dash thick"/>
+<text x="48.48" y="87.62" class="s">开关节点到机壳的寄生电容</text>
+</g>
+</svg>

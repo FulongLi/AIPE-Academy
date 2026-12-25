@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 192.24" width="720" height="314.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">同样两条导体，上下叠放时包围的磁场远小于并排放置</title>
+<desc id="figure-desc">两幅按比例绘制的截面。上面是同一层上并排的两条扁平导体，间隙 2 mm，合计 23.2 nH。下面是同样两条导体分在两层、上下叠放；间距 0.2 mm 时为 0.9 nH。旁边是该间距下桥臂的数值：回路电感 14.9 nH，峰值电压 833 V，振荡频率 127 MHz。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">同样两条导体，上下叠放时包围的磁场远小于并排放置</text>
+<text x="6" y="22.55" class="s secf">去、回两条导体的截面，按比例绘制，每条宽 10 mm、长 36 mm；按薄片导体计算的这对导体的电感</text>
+<g transform="translate(0 29.15)">
+<text x="6" y="7.94" class="" text-anchor="start">并排，间隙 2 mm</text>
+<rect x="14" y="16.94" width="140" height="4" rx="0" class="s1f" style="stroke:none"/>
+<rect x="182" y="16.94" width="140" height="4" rx="0" class="s2f" style="stroke:none"/>
+<text x="332" y="22.53" class="num" text-anchor="start">23.2 nH</text>
+<line x1="84" y1="27.94" x2="252" y2="27.94" class="sec thin"/>
+<line x1="84" y1="24.94" x2="84" y2="30.94" class="sec thin"/>
+<line x1="252" y1="24.94" x2="252" y2="30.94" class="sec thin"/>
+<text x="168" y="38.27" class="s secf" text-anchor="middle">中心相距 12 mm</text>
+<text x="6" y="54.16" class="" text-anchor="start">分在两层，相距 0.2 mm</text>
+<rect x="14" y="67.16" width="140" height="2.8" rx="0" class="accent f"/>
+<rect x="14" y="63.16" width="140" height="4" rx="0" class="s1f" style="stroke:none"/>
+<rect x="14" y="69.96" width="140" height="4" rx="0" class="s2f" style="stroke:none"/>
+<text x="214" y="69.52" class="num" text-anchor="start">电路板 0.9 nH</text>
+<text x="214" y="81.04" class="num" text-anchor="start">回路 14.9 nH</text>
+<text x="214" y="92.56" class="num" text-anchor="start">峰值 833 V</text>
+<text x="214" y="104.07" class="num" text-anchor="start">振荡 127 MHz</text>
+</g>
+<g transform="translate(0 158.88)">
+<rect x="6" y="8.65" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="14.3" class="s">去程导体</text>
+<rect x="59.6" y="8.65" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="69.87" y="14.3" class="s">回程导体</text>
+<rect x="113.2" y="8.65" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="123.47" y="14.3" class="s">两者之间被磁场充满的空间</text>
+<text x="6" y="27.87" class="s secf">按假设尺寸所做的计算，不是测量值；铜厚未按比例绘制，也未计入模型。</text>
+</g>
+</svg>

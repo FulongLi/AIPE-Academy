@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 564.51" width="290" height="372.06" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">只有电流互感器测不了直流；其余几种的差别在误差、损耗和隔离</title>
+<desc id="figure-desc">对数频率轴上的四条横条，从直流到 10 MHz，并标出 50 Hz 的输出频率和 10.05 kHz 的开关频率。分流器加放大器从直流通到 200 kHz，误差 1.4%，损耗 0.26 W。电流互感器通过 79.6 Hz 到 3.2 MHz，对 50 Hz 电流最多报出 53.2%，而且假设的磁芯会饱和。霍尔传感器从直流通到 50 kHz，误差 2.1%。分压器从直流通到 2.4 kHz，误差 2.0%，损耗 0.32 W，且不隔离。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">只有电流互感器测不了直流；其余几种的差别在</text>
+<text x="6" y="51.28" class="t">误差、损耗和隔离</text>
+<text x="6" y="75.48" class="s secf">各传感器的通带，以及校准前在工作点的误差和损耗；由</text>
+<text x="6" y="99.68" class="s secf">假设元件算出，不是测量值</text>
+<g transform="translate(0 104.92)">
+<text x="6" y="30.88" class="s" text-anchor="start">1 mΩ 分流器：靠放大器才隔离</text>
+<rect x="40" y="40.06" width="299.3" height="10" rx="2" class="s1f" style="stroke:none"/>
+<text x="6" y="74.26" class="s secf" text-anchor="start">直流至 200 kHz；误差 1.4 %，损耗 0.26 W</text>
+<text x="6" y="110.14" class="s" text-anchor="start">电流互感器：隔离</text>
+<rect x="177.79" y="119.32" width="218.6" height="10" rx="2" class="s2f" style="stroke:none"/>
+<text x="6" y="153.52" class="s secf" text-anchor="start">79.6 Hz 至 3.2 MHz；50 Hz 时最多报出电流的</text>
+<text x="6" y="177.72" class="s secf" text-anchor="start">53.2 %，且假设的磁芯会饱和；损耗 0.07 W</text>
+<text x="6" y="213.6" class="s" text-anchor="start">霍尔传感器：隔离</text>
+<rect x="40" y="222.78" width="270.7" height="10" rx="2" class="s1f" style="stroke:none"/>
+<text x="6" y="256.98" class="s secf" text-anchor="start">直流至 50 kHz；误差 2.1 %，供电 75 mW</text>
+<text x="6" y="292.86" class="s" text-anchor="start">直流母线分压器：不隔离</text>
+<rect x="40" y="302.04" width="208.16" height="10" rx="2" class="s1f" style="stroke:none"/>
+<text x="6" y="336.24" class="s secf" text-anchor="start">直流至 2.4 kHz；误差 2.0 %，损耗 0.32 W</text>
+<line x1="168.2" y1="37.06" x2="168.2" y2="53.06" class="sec thin"/>
+<line x1="168.2" y1="116.32" x2="168.2" y2="132.32" class="sec thin"/>
+<line x1="168.2" y1="219.78" x2="168.2" y2="235.78" class="sec thin"/>
+<line x1="168.2" y1="299.04" x2="168.2" y2="315.04" class="sec thin"/>
+<line x1="168.2" y1="349.93" x2="168.2" y2="352.93" class="sec thin"/>
+<line x1="277.6" y1="37.06" x2="277.6" y2="53.06" class="sec thin"/>
+<line x1="277.6" y1="116.32" x2="277.6" y2="132.32" class="sec thin"/>
+<line x1="277.6" y1="219.78" x2="277.6" y2="235.78" class="sec thin"/>
+<line x1="277.6" y1="299.04" x2="277.6" y2="315.04" class="sec thin"/>
+<line x1="277.6" y1="349.93" x2="277.6" y2="352.93" class="sec thin"/>
+<line x1="40" y1="352.93" x2="420" y2="352.93" class="zero thin"/>
+<text x="40" y="373.79" class="s secf num" text-anchor="start">直流</text>
+<text x="168.2" y="373.79" class="s secf num" text-anchor="middle">50 Hz</text>
+<text x="168.2" y="396.32" class="s secf" text-anchor="middle">输出</text>
+<text x="277.6" y="373.79" class="s secf num" text-anchor="middle">10.05 kHz</text>
+<text x="277.6" y="396.32" class="s secf" text-anchor="middle">开关</text>
+<text x="420" y="373.79" class="s secf num" text-anchor="end">10 MHz</text>
+</g>
+<g transform="translate(0 516.19)">
+<rect x="6" y="19.69" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="32.54" class="s">能通过直流</text>
+<rect x="127.57" y="19.69" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="151.7" y="32.54" class="s">只通过交流</text>
+</g>
+</svg>

@@ -165,4 +165,4 @@ Semiconductor Database 还定义了一种[测量记录格式](https://github.com
 - J. R. Taylor, *An Introduction to Error Analysis*, 2nd edition, University Science Books, 1997：不确定度传播一章。
 - R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020：损耗与效率各章。
 
-上一课：探测开关波形（计划中）；本课建立在[损耗预算与效率曲线](../losses-and-thermal/loss-breakdown-and-efficiency-curves.zh-CN.md)之上。下一课：[预充电与变换器保护](precharge-and-converter-protection.zh-CN.md)。
+上一课：[开关波形的探测](probing-switching-waveforms.zh-CN.md)；本课建立在[损耗预算与效率曲线](../losses-and-thermal/loss-breakdown-and-efficiency-curves.zh-CN.md)之上。下一课：[预充电与变换器保护](precharge-and-converter-protection.zh-CN.md)。

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 392.79" width="290" height="258.88" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">器件旁的电容让回路提前闭合，不再绕过通往直流母线的长路径</title>
+<desc id="figure-desc">两条堆叠条形。器件旁没有电容时，回路包含两只器件的封装、电路板导体以及直流母线电容及其连线，合计 96.0 nH，模型峰值为 943 V。加上去耦电容后，长路径被电容自身的电感取代：20.0 nH，峰值 842 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">器件旁的电容让回路提前闭合，不再绕过通往直</text>
+<text x="6" y="51.28" class="t">流母线的长路径</text>
+<text x="6" y="75.48" class="s secf">感受到开关沿的回路的电感（nH），按组成部分列出；按</text>
+<text x="6" y="99.68" class="s secf">假设的布局计算</text>
+<g transform="translate(0 113.26)">
+<text x="8" y="22.53" class="" text-anchor="start">只有直流母线电容：峰值 943 V</text>
+<rect x="8" y="30.88" width="34" height="14" rx="0" class="s1f" style="stroke:none"/>
+<rect x="42" y="30.88" width="20.43" height="14" rx="0" class="s2f" style="stroke:none"/>
+<rect x="62.43" y="30.88" width="272" height="14" rx="0" class="s4f" style="stroke:none"/>
+<text x="343.53" y="43.72" class="num" text-anchor="start">96.0 nH</text>
+<rect x="2" y="61.57" width="436" height="47.54" rx="4" class="accent f"/>
+<text x="8" y="82.43" class="" text-anchor="start">器件旁加电容：峰值 842 V</text>
+<rect x="8" y="90.77" width="34" height="14" rx="0" class="s1f" style="stroke:none"/>
+<rect x="42" y="90.77" width="20.43" height="14" rx="0" class="s2f" style="stroke:none"/>
+<rect x="62.43" y="90.77" width="13.57" height="14" rx="0" class="s3f" style="stroke:none"/>
+<text x="85.1" y="103.61" class="num" text-anchor="start">20.0 nH</text>
+<line x1="8" y1="114.79" x2="348" y2="114.79" class="zero thin"/>
+<line x1="8" y1="114.79" x2="8" y2="117.79" class="zero thin"/>
+<text x="8" y="134.48" class="s secf num" text-anchor="start">0</text>
+<line x1="76" y1="114.79" x2="76" y2="117.79" class="zero thin"/>
+<text x="76" y="134.48" class="s secf num" text-anchor="middle">20</text>
+<line x1="144" y1="114.79" x2="144" y2="117.79" class="zero thin"/>
+<text x="144" y="134.48" class="s secf num" text-anchor="middle">40</text>
+<line x1="212" y1="114.79" x2="212" y2="117.79" class="zero thin"/>
+<text x="212" y="134.48" class="s secf num" text-anchor="middle">60</text>
+<line x1="280" y1="114.79" x2="280" y2="117.79" class="zero thin"/>
+<text x="280" y="134.48" class="s secf num" text-anchor="middle">80</text>
+<line x1="348" y1="114.79" x2="348" y2="117.79" class="zero thin"/>
+<text x="348" y="134.48" class="s secf num" text-anchor="middle">100</text>
+</g>
+<g transform="translate(0 262.68)">
+<rect x="6" y="23.03" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="35.88" class="s">两只器件的封装</text>
+<rect x="160.95" y="23.03" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="185.08" y="35.88" class="s">电路板导体</text>
+<rect x="282.52" y="23.03" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="306.65" y="35.88" class="s">去耦电容</text>
+<rect x="6" y="48.9" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="30.12" y="61.75" class="s">直流母线电容及其连线</text>
+<text x="6" y="92.63" class="s secf">所有电感均为假设值或按假设尺寸计算；峰值来自电路模</text>
+<text x="6" y="116.83" class="s secf">型，不是测量值。</text>
+</g>
+</svg>

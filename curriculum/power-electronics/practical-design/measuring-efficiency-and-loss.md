@@ -165,4 +165,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - J. R. Taylor, *An Introduction to Error Analysis*, 2nd edition, University Science Books, 1997: the chapter on the propagation of uncertainties.
 - R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapter on steady-state equivalent circuits, losses and efficiency.
 
-Previous: Probing switching waveforms (planned); this lesson builds on [Loss budget and the efficiency curve](../losses-and-thermal/loss-breakdown-and-efficiency-curves.md). Next: [Pre-charge and converter protection](precharge-and-converter-protection.md).
+Previous: [Probing switching waveforms](probing-switching-waveforms.md); this lesson builds on [Loss budget and the efficiency curve](../losses-and-thermal/loss-breakdown-and-efficiency-curves.md). Next: [Pre-charge and converter protection](precharge-and-converter-protection.md).

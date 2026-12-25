@@ -132,7 +132,7 @@ python labs/foundations/measurement_basics.py --duty 0.25
 
 [MOSFET 与 IGBT 的导通和开关行为](../../power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md)一课讨论的边沿只持续几十纳秒。那一课的波形来自电路模型；至于开关能量怎样测量，它指向双脉冲测试。
 
-怎样用探头去测它们，包括地线、差分探头和共模电压，留给电力电子课程中计划的一课“开关波形的探测”。本课不需要任何 AIPE 工具。
+怎样用探头去测它们，包括地线、差分探头和共模电压，留给电力电子课程中的[开关波形的探测](../../power-electronics/practical-design/probing-switching-waveforms.zh-CN.md)一课。本课不需要任何 AIPE 工具。
 
 ## 参考资料
 
