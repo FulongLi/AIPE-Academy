@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 249.55" width="720" height="408.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A higher crossover makes the dip after a load step smaller and shorter</title>
+<desc id="figure-desc">One plot against time for the first millisecond after a load step, for one crossover frequency of the type-3 loop. The output voltage dips at once, turns after a few switching periods, overshoots slightly and returns to its reference. The switched circuit and the averaged model lie almost on each other.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A higher crossover makes the dip after a load step smaller and shorter</text>
+<text x="6" y="22.55" class="s secf">Deviation of the output voltage from 12 V in mV after the load current steps from 2.5 A to 3 A; means</text>
+<text x="6" y="33.18" class="s secf">over each switching period</text>
+<g transform="translate(0 39.78)">
+<text x="6" y="7.33" class="s" text-anchor="start">crossover 20 kHz, phase margin 61.9°</text>
+<text x="6" y="17.6" class="s" text-anchor="start">dip 38.1 mV, within 5 mV after 300 μs</text>
+<line x1="40" y1="155.26" x2="420" y2="155.26" class="grid thin"/>
+<text x="36.33" y="157.83" class="s secf num" text-anchor="end">−150</text>
+<line x1="40" y1="130.67" x2="420" y2="130.67" class="grid thin"/>
+<text x="36.33" y="133.24" class="s secf num" text-anchor="end">−100</text>
+<line x1="40" y1="106.08" x2="420" y2="106.08" class="grid thin"/>
+<text x="36.33" y="108.65" class="s secf num" text-anchor="end">−50</text>
+<line x1="40" y1="81.49" x2="420" y2="81.49" class="grid thin"/>
+<text x="36.33" y="84.06" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="56.9" x2="420" y2="56.9" class="grid thin"/>
+<text x="36.33" y="59.47" class="s secf num" text-anchor="end">50</text>
+<line x1="40" y1="32.31" x2="420" y2="32.31" class="grid thin"/>
+<text x="36.33" y="34.88" class="s secf num" text-anchor="end">100 mV</text>
+<line x1="40" y1="81.49" x2="420" y2="81.49" class="zero thin"/>
+<text x="58.1" y="184.1" class="s secf num" text-anchor="middle">0</text>
+<text x="148.57" y="184.1" class="s secf num" text-anchor="middle">0.25</text>
+<text x="239.05" y="184.1" class="s secf num" text-anchor="middle">0.5</text>
+<text x="329.52" y="184.1" class="s secf num" text-anchor="middle">0.75</text>
+<text x="420" y="184.1" class="s secf num" text-anchor="middle">1 ms</text>
+<line x1="166.67" y1="24.93" x2="166.67" y2="174.93" class="sec dash"/>
+<polyline points="40,81.49 58.1,81.49 61.71,100.25 65.33,98.94 68.95,95.04 72.57,92.2 76.19,90.04 79.81,88.2 83.43,86.63 87.05,85.26 90.67,84.09 94.29,83.09 97.9,82.25 101.52,81.53 105.14,80.93 108.76,80.43 112.38,80.02 116,79.69 119.62,79.42 123.24,79.21 126.86,79.04 130.48,78.92 134.1,78.84 137.71,78.79 141.33,78.76 144.95,78.76 148.57,78.77 152.19,78.8 155.81,78.85 159.43,78.92 163.05,78.99 166.67,79.09 170.29,79.19 173.9,79.31 177.52,79.44 181.14,79.58 184.76,79.73 188.38,79.88 192,80.03 195.62,80.15 199.24,80.27 202.86,80.37 206.48,80.47 210.1,80.56 213.71,80.63 217.33,80.71 220.95,80.77 224.57,80.83 228.19,80.89 231.81,80.94 235.43,80.98 239.05,81.02 242.67,81.06 246.29,81.09 249.9,81.13 253.52,81.15 257.14,81.18 260.76,81.2 264.38,81.23 268,81.25 271.62,81.27 275.24,81.28 278.86,81.3 282.48,81.31 286.1,81.33 289.71,81.34 293.33,81.35 296.95,81.36 300.57,81.37 304.19,81.38 307.81,81.39 311.43,81.39 315.05,81.4 318.67,81.41 322.29,81.41 325.9,81.42 329.52,81.42 333.14,81.43 336.76,81.43 340.38,81.44 344,81.44 347.62,81.44 351.24,81.45 354.86,81.45 358.48,81.45 362.1,81.46 365.71,81.46 369.33,81.46 372.95,81.46 376.57,81.46 380.19,81.47 383.81,81.47 387.43,81.47 391.05,81.47 394.67,81.47 398.29,81.47 401.9,81.47 405.52,81.48 409.14,81.48 412.76,81.48 416.38,81.48 420,81.48" class="s1 thick"/>
+<polyline points="40,81.49 58.1,81.49 61.71,99.19 65.33,98.4 68.95,94.41 72.57,91.67 76.19,89.57 79.81,87.78 83.43,86.23 87.05,84.91 90.67,83.79 94.29,82.84 97.9,82.04 101.52,81.37 105.14,80.81 108.76,80.35 112.38,79.97 116,79.67 119.62,79.43 123.24,79.25 126.86,79.11 130.48,79.01 134.1,78.95 137.71,78.91 141.33,78.9 144.95,78.91 148.57,78.93 152.19,78.97 155.81,79.01 159.43,79.07 163.05,79.14 166.67,79.21 170.29,79.28 173.9,79.36 177.52,79.43 181.14,79.51 184.76,79.59 188.38,79.67 192,79.75 195.62,79.83 199.24,79.9 202.86,79.98 206.48,80.05 210.1,80.12 213.71,80.19 217.33,80.25 220.95,80.31 224.57,80.37 228.19,80.43 231.81,80.49 235.43,80.54 239.05,80.59 242.67,80.64 246.29,80.69 249.9,80.73 253.52,80.77 257.14,80.81 260.76,80.85 264.38,80.88 268,80.92 271.62,80.95 275.24,80.98 278.86,81.01 282.48,81.04 286.1,81.06 289.71,81.09 293.33,81.11 296.95,81.13 300.57,81.15 304.19,81.17 307.81,81.19 311.43,81.21 315.05,81.23 318.67,81.24 322.29,81.26 325.9,81.27 329.52,81.28 333.14,81.29 336.76,81.31 340.38,81.32 344,81.33 347.62,81.34 351.24,81.35 354.86,81.35 358.48,81.36 362.1,81.37 365.71,81.38 369.33,81.38 372.95,81.39 376.57,81.4 380.19,81.4 383.81,81.41 387.43,81.41 391.05,81.42 394.67,81.42 398.29,81.43 401.9,81.43 405.52,81.43 409.14,81.44 412.76,81.44 416.38,81.44 420,81.45" class="s2 dash"/>
+</g>
+<g transform="translate(0 228.65)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">switched circuit</text>
+<line x1="102.82" y1="11.95" x2="116.26" y2="11.95" class="s2 dash thick"/>
+<text x="119.93" y="14.3" class="s">averaged model</text>
+<line x1="191.42" y1="11.95" x2="204.87" y2="11.95" class="sec dash thick"/>
+<text x="208.53" y="14.3" class="s">back within 5 mV</text>
+</g>
+</svg>

@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "k1-load-step",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "crossover",
+    "kind": "range",
+    "label": {
+      "en": "Crossover frequency",
+      "zh-CN": "穿越频率"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "k1-load-step.f01",
+      "number": 3000.0,
+      "value": {
+        "en": "3 kHz",
+        "zh-CN": "3 kHz"
+      },
+      "alt": {
+        "en": "Type-3 loop crossing at 3 kHz with a phase margin of 48.8 degrees. After the load step the output dips by 169.0 mV and stays within 5 mV of its reference after 850 microseconds.",
+        "zh-CN": "3 型环路在 3 kHz 穿越，相位裕度 48.8°。负载阶跃后输出电压跌落 169.0 mV，850 μs 后保持在参考值的 5 mV 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "48.8°",
+            "zh-CN": "48.8°"
+          }
+        },
+        {
+          "label": {
+            "en": "Dip",
+            "zh-CN": "电压跌落"
+          },
+          "value": {
+            "en": "169.0 mV",
+            "zh-CN": "169.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Back within 5 mV after",
+            "zh-CN": "回到 5 mV 以内所需时间"
+          },
+          "value": {
+            "en": "850 μs",
+            "zh-CN": "850 μs"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-load-step.f02",
+      "number": 5000.0,
+      "value": {
+        "en": "5 kHz",
+        "zh-CN": "5 kHz"
+      },
+      "alt": {
+        "en": "Type-3 loop crossing at 5 kHz with a phase margin of 60.0 degrees. After the load step the output dips by 106.9 mV and stays within 5 mV of its reference after 570 microseconds.",
+        "zh-CN": "3 型环路在 5 kHz 穿越，相位裕度 60.0°。负载阶跃后输出电压跌落 106.9 mV，570 μs 后保持在参考值的 5 mV 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "60.0°",
+            "zh-CN": "60.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Dip",
+            "zh-CN": "电压跌落"
+          },
+          "value": {
+            "en": "106.9 mV",
+            "zh-CN": "106.9 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Back within 5 mV after",
+            "zh-CN": "回到 5 mV 以内所需时间"
+          },
+          "value": {
+            "en": "570 μs",
+            "zh-CN": "570 μs"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-load-step.f03",
+      "number": 7000.0,
+      "value": {
+        "en": "7 kHz",
+        "zh-CN": "7 kHz"
+      },
+      "alt": {
+        "en": "Type-3 loop crossing at 7 kHz with a phase margin of 64.3 degrees. After the load step the output dips by 81.0 mV and stays within 5 mV of its reference after 490 microseconds.",
+        "zh-CN": "3 型环路在 7 kHz 穿越，相位裕度 64.3°。负载阶跃后输出电压跌落 81.0 mV，490 μs 后保持在参考值的 5 mV 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "64.3°",
+            "zh-CN": "64.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Dip",
+            "zh-CN": "电压跌落"
+          },
+          "value": {
+            "en": "81.0 mV",
+            "zh-CN": "81.0 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Back within 5 mV after",
+            "zh-CN": "回到 5 mV 以内所需时间"
+          },
+          "value": {
+            "en": "490 μs",
+            "zh-CN": "490 μs"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-load-step",
+      "number": 10000.0,
+      "value": {
+        "en": "10 kHz",
+        "zh-CN": "10 kHz"
+      },
+      "alt": {
+        "en": "Type-3 loop crossing at 10 kHz with a phase margin of 66.2 degrees. After the load step the output dips by 61.3 mV and stays within 5 mV of its reference after 420 microseconds.",
+        "zh-CN": "3 型环路在 10 kHz 穿越，相位裕度 66.2°。负载阶跃后输出电压跌落 61.3 mV，420 μs 后保持在参考值的 5 mV 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "66.2°",
+            "zh-CN": "66.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Dip",
+            "zh-CN": "电压跌落"
+          },
+          "value": {
+            "en": "61.3 mV",
+            "zh-CN": "61.3 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Back within 5 mV after",
+            "zh-CN": "回到 5 mV 以内所需时间"
+          },
+          "value": {
+            "en": "420 μs",
+            "zh-CN": "420 μs"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-load-step.f05",
+      "number": 15000.0,
+      "value": {
+        "en": "15 kHz",
+        "zh-CN": "15 kHz"
+      },
+      "alt": {
+        "en": "Type-3 loop crossing at 15 kHz with a phase margin of 64.9 degrees. After the load step the output dips by 45.7 mV and stays within 5 mV of its reference after 350 microseconds.",
+        "zh-CN": "3 型环路在 15 kHz 穿越，相位裕度 64.9°。负载阶跃后输出电压跌落 45.7 mV，350 μs 后保持在参考值的 5 mV 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "64.9°",
+            "zh-CN": "64.9°"
+          }
+        },
+        {
+          "label": {
+            "en": "Dip",
+            "zh-CN": "电压跌落"
+          },
+          "value": {
+            "en": "45.7 mV",
+            "zh-CN": "45.7 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Back within 5 mV after",
+            "zh-CN": "回到 5 mV 以内所需时间"
+          },
+          "value": {
+            "en": "350 μs",
+            "zh-CN": "350 μs"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-load-step.f06",
+      "number": 20000.0,
+      "value": {
+        "en": "20 kHz",
+        "zh-CN": "20 kHz"
+      },
+      "alt": {
+        "en": "Type-3 loop crossing at 20 kHz with a phase margin of 61.9 degrees. After the load step the output dips by 38.1 mV and stays within 5 mV of its reference after 300 microseconds.",
+        "zh-CN": "3 型环路在 20 kHz 穿越，相位裕度 61.9°。负载阶跃后输出电压跌落 38.1 mV，300 μs 后保持在参考值的 5 mV 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "61.9°",
+            "zh-CN": "61.9°"
+          }
+        },
+        {
+          "label": {
+            "en": "Dip",
+            "zh-CN": "电压跌落"
+          },
+          "value": {
+            "en": "38.1 mV",
+            "zh-CN": "38.1 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Back within 5 mV after",
+            "zh-CN": "回到 5 mV 以内所需时间"
+          },
+          "value": {
+            "en": "300 μs",
+            "zh-CN": "300 μs"
+          }
+        }
+      ]
+    }
+  ]
+}
