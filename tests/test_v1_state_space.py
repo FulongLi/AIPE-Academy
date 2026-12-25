@@ -308,7 +308,8 @@ class StateSpace(LessonChecks, unittest.TestCase):
             self.assertEqual(row["academic_references"], ["mit-18-06sc-2011"])
         for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
             last = self.text(language=language).rstrip().splitlines()[-1]
-            self.assertIn("../circuits/rlc-circuits-and-resonance" + tail, last)
+            # The footer follows the order of the curriculum map, not the prerequisite.
+            self.assertIn("../electromagnetism/magnetic-circuits-and-inductance" + tail, last)
             self.assertIn("../signals/transfer-functions-and-bode-plots" + tail, last)
 
     def test_a_planned_lesson_is_named_without_a_link_and_a_written_one_is_linked(self):

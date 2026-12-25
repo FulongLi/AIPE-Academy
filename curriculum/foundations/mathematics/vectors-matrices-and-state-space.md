@@ -176,4 +176,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [RLC circuits and resonance](../circuits/rlc-circuits-and-resonance.md). Next: [Transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md).
+Previous: [Magnetic circuits, inductance and saturation](../electromagnetism/magnetic-circuits-and-inductance.md). Next: [Transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md).

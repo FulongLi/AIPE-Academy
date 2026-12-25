@@ -154,4 +154,4 @@ python labs/foundations/fields_and_induction.py --secondary-turns 60
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[电容、电感与 RC/RL 暂态](../circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md)。下一课：[磁路、电感与饱和](magnetic-circuits-and-inductance.zh-CN.md)。
+上一课：[电路方程的数值积分](../computation/numerical-integration-of-circuit-equations.zh-CN.md)。下一课：[用作开关的二极管与晶体管](../electronics/diodes-and-transistors-as-switches.zh-CN.md)。

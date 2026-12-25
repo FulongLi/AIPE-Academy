@@ -153,4 +153,4 @@ python labs/foundations/transfer_functions.py --esr 0.05
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[相量、阻抗与交流功率](../circuits/phasors-impedance-and-ac-power.zh-CN.md)。下一课：[反馈、环路增益与稳定裕度](feedback-loop-gain-and-stability-margins.zh-CN.md)。
+上一课：[向量、矩阵与状态空间](../mathematics/vectors-matrices-and-state-space.zh-CN.md)。下一课：[反馈、环路增益与稳定裕度](feedback-loop-gain-and-stability-margins.zh-CN.md)。
