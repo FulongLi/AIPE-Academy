@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 22 | 3 | 1 | 6 |
+| Foundations | 12 | 2 | 24 | 3 | 1 | 5 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 38 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 57 | 8 | 34 | 48 |
+| **All** | 71 | 6 | 59 | 8 | 34 | 47 |
 
 ## 1. Foundations
 
