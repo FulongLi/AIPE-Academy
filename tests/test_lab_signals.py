@@ -130,6 +130,8 @@ class TransferFunctions(unittest.TestCase):
         self.assertEqual((v(loads[0]["peak_db"]), v(loads[0]["peak_frequency"])), (0.0, 0.0))
         self.assertLess(v(loads[0]["quality_factor"]), math.sqrt(0.5))
         self.assertAlmostEqual(v(loads[3]["peak_db"]), v(base["two_poles"]["peak"]["gain_db"]))
+        self.assertAlmostEqual(v(loads[3]["gain_at_the_resonant_frequency_db"]), v(base["two_poles"]["at_the_resonant_frequency"]["gain_db"]))
+        self.assertLess(v(loads[0]["gain_at_the_resonant_frequency_db"]), 0.0)
 
     def test_invalid_inputs(self):
         for kwargs in ({"r": 0.0}, {"c": -1e-6}, {"l": float("nan")}, {"esr": 0.0}, {"v_in": float("inf")}, {"duty": 0.0}, {"duty": 1.0}, {"f_sw": -1.0}):

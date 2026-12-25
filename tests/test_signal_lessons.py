@@ -58,7 +58,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(two["at_the_resonant_frequency"]["phase"]), 0) + DEG, f(-v(two["slope_far_above_the_resonance"]), 0, "dB"),
         f(v(two["phase_far_above_the_resonance"]), 0) + DEG, f(-v(d["zero"]["phase_far_above_the_zero"]), 0) + DEG,
         f(v(inputs["input_voltage"]), 0, "V"), f(v(inputs["switching_frequency"]) / 1e3, 0, "kHz"), f(v(inputs["duty"]), 1),
-        f(v(two["resonant_frequency"]) / 1e3, 2, "kHz"), f(v(two["quality_factor"]), 2), f(v(two["peak"]["gain_db"]), 1, "dB"),
+        f(v(two["resonant_frequency"]) / 1e3, 2, "kHz"), f(v(two["quality_factor"]), 2), f(v(two["at_the_resonant_frequency"]["gain_db"]), 1, "dB"),
         f(v(sw["fundamental_peak"]), 2, "V"), f(v(sw["without_series_resistance"]["gain_db"]), 1, "dB"),
         f(1e3 * v(sw["without_series_resistance"]["residual_peak"]), 2, "mV"), f(1e3 * v(inputs["esr"]), 0, "m" + OMEGA),
         f(v(d["zero"]["frequency"]) / 1e3, 1, "kHz"), f(v(sw["with_series_resistance"]["gain_db"]), 1, "dB"),
@@ -71,6 +71,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(inputs["integrator_gain"]) / 1e3, 0, "krad/s"), f(v(inputs["pole"]) / 1e3, 0, "krad/s"), f(1e6 * v(inputs["delay"]), 0, MU + "s"),
         f(v(inputs["amplifier_gain"]), 0), f(v(amplifier["wanted_gain"]), 0), f(v(inputs["feedback_fraction"]), 1),
         f(v(amplifier["loop_gain"]), 0), f(v(amplifier["closed_loop_gain"]), 3),
+        f(v(amplifier["closed_loop_gain_with_half_the_amplifier_gain"]), 3),
         f(v(loop["sine_of_50_hz"]["loop_gain"]), 0), f(100 * v(loop["sine_of_50_hz"]["error"]), 1, "%"),
         f(v(loop["frequency_of_minus_180_degrees"]) / 1e3, 1, "kHz"),
         f(v(loop["crossover_angular_frequency"]) / 1e3, 1, "krad/s"), f(v(loop["crossover_frequency"]) / 1e3, 2, "kHz"),
@@ -95,6 +96,12 @@ class WorkedExampleNumbers(unittest.TestCase):
         # At the resonant frequency the gain is the quality factor; a lighter load gives a higher peak.
         self.assertAlmostEqual(v(two["at_the_resonant_frequency"]["gain"]), v(two["quality_factor"]))
         self.assertGreater(v(tf_lab.analyse(r=9.6)["two_poles"]["peak"]["gain_db"]), v(two["peak"]["gain_db"]))
+        # The peak lies slightly below f0 and slightly above Q; below Q = 1/sqrt(2) there is none.
+        self.assertTrue(0.98 * v(two["resonant_frequency"]) < v(two["peak"]["frequency"]) < v(two["resonant_frequency"]))
+        self.assertTrue(v(two["quality_factor"]) < v(two["peak"]["gain"]) < 1.01 * v(two["quality_factor"]))
+        for row in d["against_load"]:
+            self.assertEqual(v(row["peak_frequency"]) > 0.0, v(row["quality_factor"]) > math.sqrt(0.5))
+            self.assertAlmostEqual(v(row["gain_at_the_resonant_frequency_db"]), 20.0 * math.log10(v(row["quality_factor"])))
         # The zero lifts the gain at the switching frequency; decibels and degrees of the factors add.
         self.assertGreater(v(sw["with_series_resistance"]["gain_db"]), v(sw["without_series_resistance"]["gain_db"]))
         at = d["zero"]["at_the_switching_frequency"]
@@ -227,7 +234,7 @@ class InteractiveFigures(unittest.TestCase):
         self.assertEqual([step["value"]["en"] for step in data["steps"]], [f(r, 1, OMEGA) for r in tf_lab.LOADS])
         self.assertEqual(data["steps"][data["default"]]["number"], 4.8)
         for step, row in zip(data["steps"], rows):
-            wanted = [f(v(row["quality_factor"]), 2), f(v(row["peak_db"]), 1, "dB")]
+            wanted = [f(v(row["quality_factor"]), 2), f(v(row["gain_at_the_resonant_frequency_db"]), 1, "dB")]
             for language in ("en", "zh-CN"):
                 self.assertEqual([r["value"][language] for r in step["readouts"]], wanted)
             for name, content in self.frames(data, step):
@@ -235,6 +242,7 @@ class InteractiveFigures(unittest.TestCase):
                     self.assertIn(number, content, f"{name} does not show {number}")
         # The step without a peak says so.
         self.assertIn("no peak", data["steps"][0]["alt"]["en"])
+        self.assertEqual(data["steps"][0]["readouts"][1]["label"]["en"], "Gain at resonance")
 
     def test_the_step_response_moves_with_the_gain_as_the_lab_computes(self):
         data = interactive.check(self.folder / "s2-step.interactive.json", self.schema)
@@ -250,6 +258,10 @@ class InteractiveFigures(unittest.TestCase):
                 for number in wanted:
                     self.assertIn(number, content, f"{name} does not show {number}")
             margins.append(v(row["phase_margin"]))
+            # A step without overshoot says so in words; units in the Chinese texts are symbols.
+            self.assertEqual("no overshoot" in step["alt"]["en"], v(row["overshoot"]) < 0.0005)
+            self.assertEqual("没有超调" in step["alt"]["zh-CN"], v(row["overshoot"]) < 0.0005)
+            self.assertIn("krad/s", step["alt"]["zh-CN"])
         # From a large phase margin to a small one.
         self.assertEqual(margins, sorted(margins, reverse=True))
         self.assertGreater(margins[0], 70.0)
@@ -300,7 +312,7 @@ class Registration(unittest.TestCase):
                 for name in planned:
                     self.assertNotIn(name, text(slug, language), f"{slug} ({language}) links the planned lesson {name}")
         self.assertIn("(../circuits/rlc-circuits-and-resonance.md)", text(BODE))
-        self.assertIn("planned lesson *Voltage-mode control and compensator design*", text(LOOP))
+        self.assertIn("Two planned lessons build on this one: *Averaging and the small-signal model of the buck converter*", text(LOOP))
 
     def test_assumed_values_are_called_assumed(self):
         self.assertIn("assumed, describes no product", text(BODE))
