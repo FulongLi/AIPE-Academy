@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
-| Power Electronics | 22 | 2 | 43 | 5 | 29 | 34 |
+| Power Electronics | 22 | 2 | 49 | 5 | 29 | 31 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 51 | 8 | 34 | 51 |
+| **All** | 71 | 6 | 57 | 8 | 34 | 48 |
 
 ## 1. Foundations
 
@@ -329,14 +329,12 @@ Requires: `f.magnetism`, `f.ac`.
 
 Requires: `pe.topologies`, `f.computation`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Switching simulation with ngspice: Run an open-loop converter netlist, check steady state and compare it with the analytical model.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Switching simulation with ngspice (`/academy/power-electronics/switching-simulation-with-ngspice/`, en) | lesson | draft | Write an open-loop buck converter as a netlist for ngspice | `buck-open-lab` |
+| 用 ngspice 做开关仿真 (`/academy/power-electronics/switching-simulation-with-ngspice-zh/`, zh-CN) | lesson | draft | 把开环 Buck 变换器写成 ngspice 的网表 | `buck-open-lab` |
 
 ### 2.10 AC/DC rectifiers (`pe.rectifiers`)
 
@@ -430,7 +428,7 @@ Requires: `pe.topologies`, `f.signals`.
 
 Requires: `pe.modelling`.
 
-**3 of 6 lessons written** · 2 website articles · 3 planned
+**5 of 6 lessons written** · 2 website articles · 1 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -438,16 +436,18 @@ Requires: `pe.modelling`.
 | 电压模式控制与补偿器设计 (`/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/`, zh-CN) | lesson | draft | 根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位 | `averaging-and-the-buck-small-signal-model-zh` |
 | Current-mode control (`/academy/power-electronics/current-mode-control/`, en) | lesson | draft | Explain peak current-mode control and say when an error of the inductor current grows | `voltage-mode-control-and-compensator-design` |
 | 电流模式控制 (`/academy/power-electronics/current-mode-control-zh/`, zh-CN) | lesson | draft | 说明峰值电流模式控制，并判断电感电流的误差何时会增大 | `voltage-mode-control-and-compensator-design-zh` |
+| Input filter design and its interaction with the control loop (`/academy/power-electronics/input-filter-design-and-loop-interaction/`, en) | lesson | draft | Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does | `voltage-mode-control-and-compensator-design` |
+| 输入滤波器设计及其与控制环的相互作用 (`/academy/power-electronics/input-filter-design-and-loop-interaction-zh/`, zh-CN) | lesson | draft | 说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率 | `voltage-mode-control-and-compensator-design-zh` |
+| Digital control: sampling, delay and discrete compensators (`/academy/power-electronics/digital-control-sampling-and-delay/`, en) | lesson | draft | Count the delay from a sample to the switching edge it moves, and the phase this delay costs at the crossover frequency | `current-mode-control` |
+| 数字控制：采样、延迟与离散补偿器 (`/academy/power-electronics/digital-control-sampling-and-delay-zh/`, zh-CN) | lesson | draft | 数出从一次采样到它所移动的开关沿之间的延迟，以及这个延迟在穿越频率处损失的相位 | `current-mode-control-zh` |
 | The dq frame and the current loop (`/academy/power-electronics/dq-frame-and-current-loop/`, en) | lesson | draft | Transform three-phase quantities to dq and back, and compute power from them | `inverter-device-and-dc-link-currents` |
 | dq 坐标系与电流环 (`/academy/power-electronics/dq-frame-and-current-loop-zh/`, zh-CN) | lesson | draft | 把三相量变换到 dq 坐标系再变回来，并用 dq 量计算功率 | `inverter-device-and-dc-link-currents-zh` |
 | [Three-Phase dq Modelling: Coordinates, Power and Synchronisation](https://aipel.co.uk/resources/blog/three-phase-dq-modelling/) | article | external | Derive the amplitude-invariant Clarke and Park transforms with their coupling terms and power conventions, and obtain a basic synchronous-frame PLL. | `dq-frame-and-current-loop` |
 | [The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control](https://aipel.co.uk/resources/blog/sst-dc-ac-output-stage/) | article | external | Build a three-phase AC output from a two-level bridge with an LC filter and design cascaded dq current and voltage loops. | `three-phase-dq-modelling` |
 
-<details><summary>Planned, not written: 3</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Input filter design and its interaction with the control loop: Say why a regulated converter looks like a negative resistance at its input, and design and damp an input filter that leaves the loop gain unchanged.
 - Cascaded loops, limits and anti-windup: Design an outer voltage loop around an inner current loop and handle limits and integrator wind-up.
-- Digital control: sampling, delay and discrete compensators: Account for sampling and computation delay in the loop and implement a discrete PI or 2P2Z compensator.
 
 </details>
 

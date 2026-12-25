@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 51,
+    "draft": 57,
     "external": 34,
     "outline": 8,
-    "planned": 51
+    "planned": 48
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -758,10 +758,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 43,
+        "draft": 49,
         "external": 29,
         "outline": 5,
-        "planned": 34
+        "planned": 31
       },
       "domain": "power-electronics",
       "modules": [
@@ -1629,18 +1629,52 @@
           "id": "pe.simulation",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/simulation_netlist.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Run an open-loop converter netlist, check steady state and compare it with the analytical model."
+                "Write an open-loop buck converter as a netlist for ngspice",
+                "Decide whether a transient run is in steady state and whether its time step is fine enough",
+                "Compare the simulated result with the analytical model and explain the difference"
               ],
               "prerequisites": [
                 "buck-open-lab"
               ],
               "slug": "switching-simulation-with-ngspice",
-              "title": "Switching simulation with ngspice"
+              "title": "Switching simulation with ngspice",
+              "translations": {
+                "zh-CN": "switching-simulation-with-ngspice-zh"
+              },
+              "url": "/academy/power-electronics/switching-simulation-with-ngspice/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/simulation_netlist.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把开环 Buck 变换器写成 ngspice 的网表",
+                "判断瞬态仿真是否已到稳态、时间步长是否够细",
+                "把仿真结果与解析模型对比，并解释差别"
+              ],
+              "prerequisites": [
+                "buck-open-lab"
+              ],
+              "slug": "switching-simulation-with-ngspice-zh",
+              "title": "用 ngspice 做开关仿真",
+              "translations": {
+                "en": "switching-simulation-with-ngspice"
+              },
+              "url": "/academy/power-electronics/switching-simulation-with-ngspice-zh/"
             }
           ],
           "requires": [
@@ -2513,19 +2547,52 @@
               "url": "/academy/power-electronics/current-mode-control-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_input_filter.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Say why a regulated converter looks like a negative resistance at its input, and design and damp an input filter that leaves the loop gain unchanged."
+                "Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does",
+                "Predict from three impedances what an input filter does to the loop gain",
+                "Damp the filter with a resistor and a capacitor, and check the result in time"
               ],
               "prerequisites": [
-                "voltage-mode-control-and-compensator-design",
-                "conducted-emi-and-filter-design"
+                "voltage-mode-control-and-compensator-design"
               ],
               "slug": "input-filter-design-and-loop-interaction",
-              "title": "Input filter design and its interaction with the control loop"
+              "title": "Input filter design and its interaction with the control loop",
+              "translations": {
+                "zh-CN": "input-filter-design-and-loop-interaction-zh"
+              },
+              "url": "/academy/power-electronics/input-filter-design-and-loop-interaction/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_input_filter.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率",
+                "根据三个阻抗预测输入滤波器对环路增益的影响",
+                "用一个电阻和一个电容给滤波器加阻尼，并在时域中检验结果"
+              ],
+              "prerequisites": [
+                "voltage-mode-control-and-compensator-design-zh"
+              ],
+              "slug": "input-filter-design-and-loop-interaction-zh",
+              "title": "输入滤波器设计及其与控制环的相互作用",
+              "translations": {
+                "en": "input-filter-design-and-loop-interaction"
+              },
+              "url": "/academy/power-electronics/input-filter-design-and-loop-interaction-zh/"
             },
             {
               "availability": "planned",
@@ -2542,18 +2609,52 @@
               "title": "Cascaded loops, limits and anti-windup"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_digital.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Account for sampling and computation delay in the loop and implement a discrete PI or 2P2Z compensator."
+                "Count the delay from a sample to the switching edge it moves, and the phase this delay costs at the crossover frequency",
+                "Choose the sampling instant, knowing what a sample of a rippling voltage reads",
+                "Turn a compensator into a difference equation and design it with the delay counted"
               ],
               "prerequisites": [
                 "current-mode-control"
               ],
               "slug": "digital-control-sampling-and-delay",
-              "title": "Digital control: sampling, delay and discrete compensators"
+              "title": "Digital control: sampling, delay and discrete compensators",
+              "translations": {
+                "zh-CN": "digital-control-sampling-and-delay-zh"
+              },
+              "url": "/academy/power-electronics/digital-control-sampling-and-delay/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/control_digital.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "数出从一次采样到它所移动的开关沿之间的延迟，以及这个延迟在穿越频率处损失的相位",
+                "知道对带纹波的电压采样会读到什么，并据此选择采样时刻",
+                "把补偿器变成差分方程，并在计入延迟的前提下设计它"
+              ],
+              "prerequisites": [
+                "current-mode-control-zh"
+              ],
+              "slug": "digital-control-sampling-and-delay-zh",
+              "title": "数字控制：采样、延迟与离散补偿器",
+              "translations": {
+                "en": "digital-control-sampling-and-delay"
+              },
+              "url": "/academy/power-electronics/digital-control-sampling-and-delay-zh/"
             },
             {
               "availability": "draft",

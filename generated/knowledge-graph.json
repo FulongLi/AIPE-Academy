@@ -324,6 +324,8 @@
             "loss-breakdown-and-efficiency-curves-zh": "draft",
             "sine-triangle-pwm": "draft",
             "sine-triangle-pwm-zh": "draft",
+            "switching-simulation-with-ngspice": "draft",
+            "switching-simulation-with-ngspice-zh": "draft",
             "thermal-networks-and-heatsink-selection": "draft",
             "thermal-networks-and-heatsink-selection-zh": "draft",
             "third-harmonic-injection-and-svm": "draft",
@@ -344,6 +346,8 @@
             "high-side-driving-and-isolation-zh",
             "dead-time-miller-turn-on-and-protection",
             "dead-time-miller-turn-on-and-protection-zh",
+            "switching-simulation-with-ngspice",
+            "switching-simulation-with-ngspice-zh",
             "two-level-inverter-switching-states",
             "two-level-inverter-switching-states-zh",
             "sine-triangle-pwm",
@@ -390,9 +394,13 @@
             "current-mode-control-zh": "draft",
             "design-oriented-analysis-of-transfer-functions": "draft",
             "design-oriented-analysis-of-transfer-functions-zh": "draft",
+            "digital-control-sampling-and-delay": "draft",
+            "digital-control-sampling-and-delay-zh": "draft",
             "dq-frame-and-current-loop": "draft",
             "dq-frame-and-current-loop-zh": "draft",
             "dynamics-and-control": "outline",
+            "input-filter-design-and-loop-interaction": "draft",
+            "input-filter-design-and-loop-interaction-zh": "draft",
             "voltage-mode-control-and-compensator-design": "draft",
             "voltage-mode-control-and-compensator-design-zh": "draft"
           },
@@ -406,6 +414,10 @@
             "voltage-mode-control-and-compensator-design-zh",
             "current-mode-control",
             "current-mode-control-zh",
+            "input-filter-design-and-loop-interaction",
+            "input-filter-design-and-loop-interaction-zh",
+            "digital-control-sampling-and-delay",
+            "digital-control-sampling-and-delay-zh",
             "dq-frame-and-current-loop",
             "dq-frame-and-current-loop-zh"
           ],
@@ -817,7 +829,7 @@
       }
     }
   ],
-  "lesson_count": 65,
+  "lesson_count": 71,
   "modules": [
     {
       "academic_references": [],
@@ -1881,9 +1893,13 @@
         "buck-converter",
         "current-mode-control",
         "current-mode-control-zh",
+        "digital-control-sampling-and-delay",
+        "digital-control-sampling-and-delay-zh",
         "dq-frame-and-current-loop",
         "dq-frame-and-current-loop-zh",
         "dynamics-and-control",
+        "input-filter-design-and-loop-interaction",
+        "input-filter-design-and-loop-interaction-zh",
         "voltage-mode-control-and-compensator-design",
         "voltage-mode-control-and-compensator-design-zh"
       ],
@@ -1919,7 +1935,9 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "dynamics-and-control"
+        "dynamics-and-control",
+        "switching-simulation-with-ngspice",
+        "switching-simulation-with-ngspice-zh"
       ],
       "related": [
         "pe.modelling"
@@ -1928,7 +1946,7 @@
         "pe.topologies",
         "f.computation"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Switching and averaged simulation with open tools, and checking a simulation result against hand analysis.",
         "zh": "使用开源工具进行开关模型与平均模型仿真，并用手算结果核对仿真。"

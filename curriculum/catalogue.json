@@ -2832,7 +2832,7 @@
       "voltage-mode-control-and-compensator-design"
     ],
     "next": [
-      "dq-frame-and-current-loop"
+      "input-filter-design-and-loop-interaction"
     ],
     "learning_objectives": [
       "Explain peak current-mode control and say when an error of the inductor current grows",
@@ -2876,7 +2876,7 @@
       "voltage-mode-control-and-compensator-design-zh"
     ],
     "next": [
-      "dq-frame-and-current-loop-zh"
+      "input-filter-design-and-loop-interaction-zh"
     ],
     "learning_objectives": [
       "说明峰值电流模式控制，并判断电感电流的误差何时会增大",
@@ -2898,6 +2898,280 @@
         "id": "python",
         "licence_class": "open_source",
         "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Input filter design and its interaction with the control loop",
+    "slug": "input-filter-design-and-loop-interaction",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "input-filter-design-and-loop-interaction",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.md",
+    "language": "en",
+    "prerequisites": [
+      "voltage-mode-control-and-compensator-design"
+    ],
+    "next": [
+      "digital-control-sampling-and-delay"
+    ],
+    "learning_objectives": [
+      "Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does",
+      "Predict from three impedances what an input filter does to the loop gain",
+      "Damp the filter with a resistor and a capacitor, and check the result in time"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_input_filter.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "输入滤波器设计及其与控制环的相互作用",
+    "slug": "input-filter-design-and-loop-interaction-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "input-filter-design-and-loop-interaction",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "voltage-mode-control-and-compensator-design-zh"
+    ],
+    "next": [
+      "digital-control-sampling-and-delay-zh"
+    ],
+    "learning_objectives": [
+      "说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率",
+      "根据三个阻抗预测输入滤波器对环路增益的影响",
+      "用一个电阻和一个电容给滤波器加阻尼，并在时域中检验结果"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_input_filter.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Digital control: sampling, delay and discrete compensators",
+    "slug": "digital-control-sampling-and-delay",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "digital-control-sampling-and-delay",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "translation_status": "original",
+    "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.md",
+    "language": "en",
+    "prerequisites": [
+      "current-mode-control"
+    ],
+    "next": [
+      "dq-frame-and-current-loop"
+    ],
+    "learning_objectives": [
+      "Count the delay from a sample to the switching edge it moves, and the phase this delay costs at the crossover frequency",
+      "Choose the sampling instant, knowing what a sample of a rippling voltage reads",
+      "Turn a compensator into a difference equation and design it with the delay counted"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011",
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/power-electronics/control_digital.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-electrical",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "数字控制：采样、延迟与离散补偿器",
+    "slug": "digital-control-sampling-and-delay-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "digital-control-sampling-and-delay",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "translation_status": "machine-translation",
+    "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "current-mode-control-zh"
+    ],
+    "next": [
+      "dq-frame-and-current-loop-zh"
+    ],
+    "learning_objectives": [
+      "数出从一次采样到它所移动的开关沿之间的延迟，以及这个延迟在穿越频率处损失的相位",
+      "知道对带纹波的电压采样会读到什么，并据此选择采样时刻",
+      "把补偿器变成差分方程，并在计入延迟的前提下设计它"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011",
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/power-electronics/control_digital.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-electrical",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Switching simulation with ngspice",
+    "slug": "switching-simulation-with-ngspice",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.simulation",
+    "concept": "switching-simulation-with-ngspice",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.md",
+    "language": "en",
+    "prerequisites": [
+      "buck-open-lab"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Write an open-loop buck converter as a netlist for ngspice",
+      "Decide whether a transient run is in steady state and whether its time step is fine enough",
+      "Compare the simulated result with the analytical model and explain the difference"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/simulation_netlist.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "ngspice",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "用 ngspice 做开关仿真",
+    "slug": "switching-simulation-with-ngspice-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.simulation",
+    "concept": "switching-simulation-with-ngspice",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "buck-open-lab"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "把开环 Buck 变换器写成 ngspice 的网表",
+      "判断瞬态仿真是否已到稳态、时间步长是否够细",
+      "把仿真结果与解析模型对比，并解释差别"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/simulation_netlist.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "ngspice",
+        "licence_class": "open_source",
+        "optional": true
       }
     ],
     "sources_verification": "not-verified-online"
