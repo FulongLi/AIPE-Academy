@@ -40,12 +40,12 @@ class NumericalIntegration(LessonChecks, unittest.TestCase):
             f(v(first["after_one_step"]["error"]), 2, "V"), f(v(first["after_two_steps"]["error"]), 2, "V"),
             f(v(s["convergence"]["observed_order"]["forward_euler"]), 2), f(v(s["convergence"]["observed_order"]["midpoint"]), 2),
             f(1e3 * v(default["step"]), 2, "ms"), f(v(default["step_ratio"]), 1),
-            f(1e3 * v(s["stability"]["limit"]), 2, "ms"),
+            f(1e3 * v(s["stability"]["limit"]), 2, "ms"), f(1e6 * v(s["stability"]["forward_euler_on_the_filter"]["limit"]), 2, MU + "s"),
             f(1e6 * v(scales["switching_period"]), 0, MU + "s"), f(1e6 * v(scales["filter_period"]), 0, MU + "s"),
             str(s["inputs"]["steps_per_period"]), str(scales["steps"]), str(scales["steps_if_the_filter_were_alone"]),
             f(v(one["exact"]), 2, "V"),
-            str(one["forward_euler"][0]["steps"]), f(v(one["forward_euler"][0]["value"]), 2, "V"), f(v(one["forward_euler"][0]["error"]), 2, "V", sign=True),
-            str(one["forward_euler"][1]["steps"]), f(v(one["forward_euler"][1]["value"]), 2, "V"), f(v(one["forward_euler"][1]["error"]), 2, "V", sign=True),
+            str(one["forward_euler"][0]["steps"]), f(v(one["forward_euler"][0]["value"]), 2, "V"), f(v(one["forward_euler"][0]["error"]), 3, "V", sign=True),
+            str(one["forward_euler"][1]["steps"]), f(v(one["forward_euler"][1]["value"]), 2, "V"), f(v(one["forward_euler"][1]["error"]), 3, "V", sign=True),
             f(v(one["error_ratio"]), 2), f(v(one["midpoint"]["error"]), 3, "V", sign=True),
         ]
 
@@ -55,11 +55,25 @@ class NumericalIntegration(LessonChecks, unittest.TestCase):
         # "The step was halved, and the error fell by the factor 2.04."
         self.assertEqual(one["forward_euler"][1]["steps"], 2 * one["forward_euler"][0]["steps"])
         self.assertAlmostEqual(v(one["error_ratio"]), 2.0, delta=0.1)
+        # The two errors as printed give the ratio as printed.
+        printed = [float(f(v(row["error"]), 3)) for row in one["forward_euler"]]
+        self.assertEqual(f(printed[0] / printed[1], 2), f(v(one["error_ratio"]), 2))
         self.assertEqual(one["midpoint"]["steps"], one["forward_euler"][0]["steps"])
         self.assertLess(abs(v(one["midpoint"]["error"])), 0.1 * abs(v(one["forward_euler"][1]["error"])))
         # The limit is twice the time constant, and the lab finds it by trying.
         self.assertAlmostEqual(v(d["stability"]["limit"]), 2 * v(d["rc"]["time_constant"]))
         self.assertAlmostEqual(v(d["stability"]["limit_found_by_trying"]), v(d["stability"]["limit"]), delta=1e-9)
+        # The limit 2 tau belongs to the one equation: forward Euler on the filter with its load is stable only below
+        # L/R, far shorter, and the lab finds that by stepping too. The steps of the lesson on state space, 5 and
+        # 20 microseconds, lie below it: there the peak is too high, and the run still settles.
+        on_filter = d["stability"]["forward_euler_on_the_filter"]
+        self.assertAlmostEqual(v(on_filter["limit"]), 150e-6 / 4.8)
+        self.assertAlmostEqual(v(on_filter["limit_found_by_trying"]), v(on_filter["limit"]), delta=2e-3 * v(on_filter["limit"]))
+        self.assertLess(v(on_filter["limit"]), v(d["stability"]["limit"]) / 20)
+        self.assertLess(20e-6, v(on_filter["limit"]))
+        # The slopes of Figure 3 are "close to 1 and 2", a little above both.
+        for name, order in (("forward_euler", 1.0), ("midpoint", 2.0)):
+            self.assertTrue(order < v(d["convergence"]["observed_order"][name]) < order + 0.05)
         # 5 ms at 100 steps in each period of 10 us; the load time constant is that of the RC step.
         self.assertAlmostEqual(v(d["inputs"]["simulated_time"]), 5e-3)
         self.assertEqual(scales["steps"], round(5e-3 / v(scales["switching_period"])) * d["inputs"]["steps_per_period"])
@@ -70,11 +84,17 @@ class NumericalIntegration(LessonChecks, unittest.TestCase):
         for key in ("moved_when_the_step_is_halved", "distance_from_the_closed_form", "energy_not_accounted_for"):
             self.assertLess(v(fine[key]), v(coarse[key]) / 20)
         # The key picture: the shorter the step, the smaller the largest error.
+        # "The energy residual is far smaller than the error of the voltage."
+        for run in (coarse, fine):
+            self.assertLess(v(run["energy_not_accounted_for"]), v(run["distance_from_the_closed_form"]) / 50)
         errors = [v(curve["largest_error"]) for curve in d["rc"]["stepped"]]
         self.assertEqual(errors, sorted(errors, reverse=True))
         # "Try it" asks whether 20 steps in a period change the ripple much: they do not.
         self.assertAlmostEqual(v(lab.analyse(steps_per_period=20)["two_time_scales"]["last_period"]["ripple_stepped"]),
                                v(scales["last_period"]["ripple_stepped"]), delta=1e-3)
+        # ... and says that with the third command 5 ms is too short for the filter to settle.
+        light = lab.analyse(resistance=48.0)["two_time_scales"]["last_period"]
+        self.assertGreater(abs(v(light["ripple_stepped"]) - v(light["ripple_by_balance"])), 0.1)
 
     def test_what_the_lesson_says_about_the_other_labs_and_lessons_is_so(self):
         doc = (ROOT / "labs/power-electronics/buck_switching.py").read_text(encoding="utf-8")
@@ -92,14 +112,18 @@ class NumericalIntegration(LessonChecks, unittest.TestCase):
             other = (ROOT / (STATE_SPACE + tail)).read_text(encoding="utf-8")
             self.assertIn("x_{k+1} = x_k + \\Delta t\\,(A x_k + B u)", other)
             self.assertTrue("numerical integration of circuit equations" in other.lower() or "电路方程的数值积分" in other)
-        self.assertIn("this course does not treat implicit methods yet", self.text())
+        self.assertIn("This course does not treat implicit methods yet", self.text())
+        for language, words in (("en", ("they do not make a long step accurate", "belongs to this one equation and this rule")),
+                                ("zh-CN", ("并不能让大步长变得准确", "只属于这一个方程和这一种方法"))):
+            for phrase in words:
+                self.assertIn(phrase, self.text(language=language))
         self.assertIn("本课程目前还没有讲隐式方法", self.text(language="zh-CN"))
         # The only code the lesson shows is the commands of "Try it".
         self.assertEqual(re.findall(r"^```(\w+)", self.text(), flags=re.M), ["sh"])
 
     def test_self_check_answers(self):
-        tau = 150e-6 / 4.8
-        answers = [f(1e6 * tau, 2, MU + "s"), f(2e6 * tau, 1, MU + "s"), f(40 / (10 / 2.5), 0, "mV"), f(40 / (10 / 2.5) ** 2, 1, "mV"),
+        tau = 150e-6 / 2.4
+        answers = [f(1e6 * tau, 1, MU + "s"), f(2e6 * tau, 0, MU + "s"), f(40 / (10 / 2.5), 0, "mV"), f(40 / (10 / 2.5) ** 2, 1, "mV"),
                    f((12 - 6) / 0.48, 1, "V/ms"), f((12 - 6) / 0.48 * 0.12, 1, "V"), f(6 + (12 - 6) / 0.48 * 0.12, 1, "V")]
         for language in ("en", "zh-CN"):
             body = self.text(language=language).partition("<details>")[2]
@@ -147,7 +171,13 @@ class NumericalIntegration(LessonChecks, unittest.TestCase):
             expected.append({"readouts": {"en": [length, error, "stable" if row["stable"] else "unstable"],
                                           "zh-CN": [length, error, "稳定" if row["stable"] else "不稳定"]},
                              "drawn": [length, error]})
-        self.frames_show("p2-stability", [f"{short(v(row['step_ratio']))} time constants" for row in rows], expected)
+        self.frames_show("p2-stability", [figures.constants(v(row["step_ratio"])) for row in rows], expected)
+        self.assertEqual(figures.constants(1.0), "1 time constant")
+        for step, row in zip(data["steps"], rows):
+            # A curve that leaves the plot is said to do so.
+            outside = any(not -6.0 <= volt <= 30.0 for volt in row["points"]["voltage"]["values"])
+            self.assertEqual("off the scale" in step["alt"]["en"], outside)
+            self.assertEqual("超出图的范围" in step["alt"]["zh-CN"], outside)
         for step, row, want in zip(data["steps"], rows, expected):
             self.assertEqual([r["label"]["en"] for r in step["readouts"]], ["Step", "Largest error", "Forward Euler is"])
             self.assertEqual("unstable" in step["alt"]["en"], not row["stable"])
