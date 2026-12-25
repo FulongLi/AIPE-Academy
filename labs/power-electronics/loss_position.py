@@ -29,8 +29,9 @@ Outputs (JSON)
     loss            conduction, switching, dead-time and total loss of the position, cold and
                     at --t-j, with the share of each
     against_temperature, against_frequency
-                    the same against junction temperature and switching frequency, and the
-                    frequency at which switching loss equals conduction loss
+                    the same against junction temperature and switching frequency, the
+                    frequency at which switching loss equals conduction loss, and a sweep
+                    of the switching frequency in the steps of the lesson's figure
     igbt            the representative IGBT with diode in the same position
     aipe_chain      the same position computed by the AIPE tools for a device record of the
                     AIPE Semiconductor Database, if those tools are installed
@@ -60,6 +61,7 @@ import loss_core as lc
 MODEL = "loss-position-v1"
 RECORD = "wolfspeed_c3m0040120k"
 RECORD_TAG = "v3.6.0"
+FREQUENCY_STEPS = (2e3, 5e3, lc.F_SW, 15e3, 20e3, 25e3, 30e3, 40e3)   # Hz, the sweep of the switching frequency
 
 
 def block(i_peak: float, t_j: float, f_sw: float) -> dict:
@@ -198,6 +200,7 @@ def analyse(load: float = 1.0, t_j: float = 150.0, f_sw: float = lc.F_SW, fit: b
             "rows": [dict(block(i_peak, t_j, f), switching_frequency=lc.q(f, "Hz")) for f in (2e3, 5e3, lc.F_SW, 20e3, 30e3, 50e3)],
             "frequency_where_switching_equals_conduction": lc.q(hot["conduction"] / energy_term, "Hz"),
             "loss_per_kilohertz": lc.q(1e3 * (hot["switching"] + hot["dead_time"]) / f_sw, "W"),
+            "sweep": [dict(block(i_peak, t_j, f), switching_frequency=lc.q(f, "Hz")) for f in FREQUENCY_STEPS],
             "note": "Switching and dead-time loss are both proportional to the switching frequency.",
         },
         "with_current_ripple": {

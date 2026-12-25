@@ -31,8 +31,9 @@ Outputs (JSON)
     standstill      loss and junction temperature of the most loaded device at 0 Hz, and the
                     current at which it reaches the design limit
     overload        mean junction temperature at the end of the overload, the peak of the
-                    ripple on top of it, the time to the design limit for both, and the mean
-                    if the overload lasted
+                    ripple on top of it, the time to the design limit for both, the mean
+                    if the overload lasted, and mean and peak for overloads of 1 s to
+                    1000 s, in the steps of the lesson's figure
     aipe_thermal    comparison of the ripple with AIPE Thermal Design, if installed
 
 Validation performed by the script
@@ -61,6 +62,7 @@ WINDOWS = 144
 SAMPLES = 8          # samples inside each window
 T_LOSS = lc.T_J_DESIGN
 DEVICE_STAGES = lc.FOSTER_JC + ((lc.R_CS, lc.TAU_CS),)
+OVERLOAD_TIMES = (1.0, 3.0, 10.0, 30.0, 60.0, 100.0, 300.0, 1000.0)   # s, the sweep of the duration of the overload
 SHIFTS = (0, WINDOWS // 3, 2 * WINDOWS // 3, WINDOWS // 2, WINDOWS // 3 + WINDOWS // 2, 2 * WINDOWS // 3 + WINDOWS // 2)
 
 
@@ -238,6 +240,11 @@ def analyse(f_out: float = lc.OP.f_out, load: float = 1.0, overload: float = 1.2
             "peak_at_end": lc.q(overload_junction(overload_time) + swing_up, "degC"),
             "time_until_the_peak_reaches_the_design_limit": lc.q(peak_to_limit, "s") if peak_to_limit is not None else None,
             "note": "junction_before, junction_at_end and junction_if_it_lasted are means over the output period.",
+            "against_duration": [{
+                "time": lc.q(t, "s"), "junction": lc.q(overload_junction(t), "degC"), "rise": lc.q(overload_junction(t) - steady, "K"),
+                "peak": lc.q(overload_junction(t) + swing_up, "degC"),
+                "peak_margin_to_design_limit": lc.q(lc.T_J_DESIGN - overload_junction(t) - swing_up, "K"),
+                "peak_within_design_limit": overload_junction(t) + swing_up <= lc.T_J_DESIGN} for t in OVERLOAD_TIMES],
         },
         "aipe_thermal": aipe_comparison(profile, f_out, own),
         "assumptions": [lc.DEVICE_NOTE, lc.COOLING_NOTE,

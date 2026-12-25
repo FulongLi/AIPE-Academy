@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "t3-ladder",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "sink-resistance",
+    "kind": "range",
+    "label": {
+      "en": "Thermal resistance of the heat sink",
+      "zh-CN": "散热器热阻"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "t3-ladder.f01",
+      "number": 0.6,
+      "value": {
+        "en": "0.6 K/W",
+        "zh-CN": "0.6 K/W"
+      },
+      "alt": {
+        "en": "With a heat sink of 0.6 K/W: junction 84.0, case 78.9, heat sink 76.4 and ambient 40 degrees Celsius. The junction is 66.0 kelvin below the design limit of 150 degrees.",
+        "zh-CN": "散热器热阻 0.6 K/W 时：结 84.0 °C、壳 78.9 °C、散热器 76.4 °C、环境 40 °C。结温比 150 °C 的设计上限低 66.0 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "84.0 °C",
+            "zh-CN": "84.0 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat sink",
+            "zh-CN": "散热器温度"
+          },
+          "value": {
+            "en": "76.4 °C",
+            "zh-CN": "76.4 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction against the design limit",
+            "zh-CN": "结温相对设计上限"
+          },
+          "value": {
+            "en": "66.0 K below",
+            "zh-CN": "低 66.0 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t3-ladder.f02",
+      "number": 0.8,
+      "value": {
+        "en": "0.8 K/W",
+        "zh-CN": "0.8 K/W"
+      },
+      "alt": {
+        "en": "With a heat sink of 0.8 K/W: junction 96.1, case 91.0, heat sink 88.5 and ambient 40 degrees Celsius. The junction is 53.9 kelvin below the design limit of 150 degrees.",
+        "zh-CN": "散热器热阻 0.8 K/W 时：结 96.1 °C、壳 91.0 °C、散热器 88.5 °C、环境 40 °C。结温比 150 °C 的设计上限低 53.9 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "96.1 °C",
+            "zh-CN": "96.1 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat sink",
+            "zh-CN": "散热器温度"
+          },
+          "value": {
+            "en": "88.5 °C",
+            "zh-CN": "88.5 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction against the design limit",
+            "zh-CN": "结温相对设计上限"
+          },
+          "value": {
+            "en": "53.9 K below",
+            "zh-CN": "低 53.9 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t3-ladder.f03",
+      "number": 1.0,
+      "value": {
+        "en": "1.0 K/W",
+        "zh-CN": "1.0 K/W"
+      },
+      "alt": {
+        "en": "With a heat sink of 1.0 K/W: junction 108.2, case 103.2, heat sink 100.6 and ambient 40 degrees Celsius. The junction is 41.8 kelvin below the design limit of 150 degrees.",
+        "zh-CN": "散热器热阻 1.0 K/W 时：结 108.2 °C、壳 103.2 °C、散热器 100.6 °C、环境 40 °C。结温比 150 °C 的设计上限低 41.8 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "108.2 °C",
+            "zh-CN": "108.2 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat sink",
+            "zh-CN": "散热器温度"
+          },
+          "value": {
+            "en": "100.6 °C",
+            "zh-CN": "100.6 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction against the design limit",
+            "zh-CN": "结温相对设计上限"
+          },
+          "value": {
+            "en": "41.8 K below",
+            "zh-CN": "低 41.8 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t3-ladder",
+      "number": 1.2,
+      "value": {
+        "en": "1.2 K/W",
+        "zh-CN": "1.2 K/W"
+      },
+      "alt": {
+        "en": "With a heat sink of 1.2 K/W: junction 120.3, case 115.3, heat sink 112.8 and ambient 40 degrees Celsius. The junction is 29.7 kelvin below the design limit of 150 degrees.",
+        "zh-CN": "散热器热阻 1.2 K/W 时：结 120.3 °C、壳 115.3 °C、散热器 112.8 °C、环境 40 °C。结温比 150 °C 的设计上限低 29.7 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "120.3 °C",
+            "zh-CN": "120.3 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat sink",
+            "zh-CN": "散热器温度"
+          },
+          "value": {
+            "en": "112.8 °C",
+            "zh-CN": "112.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction against the design limit",
+            "zh-CN": "结温相对设计上限"
+          },
+          "value": {
+            "en": "29.7 K below",
+            "zh-CN": "低 29.7 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t3-ladder.f05",
+      "number": 1.4,
+      "value": {
+        "en": "1.4 K/W",
+        "zh-CN": "1.4 K/W"
+      },
+      "alt": {
+        "en": "With a heat sink of 1.4 K/W: junction 132.5, case 127.4, heat sink 124.9 and ambient 40 degrees Celsius. The junction is 17.5 kelvin below the design limit of 150 degrees.",
+        "zh-CN": "散热器热阻 1.4 K/W 时：结 132.5 °C、壳 127.4 °C、散热器 124.9 °C、环境 40 °C。结温比 150 °C 的设计上限低 17.5 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "132.5 °C",
+            "zh-CN": "132.5 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat sink",
+            "zh-CN": "散热器温度"
+          },
+          "value": {
+            "en": "124.9 °C",
+            "zh-CN": "124.9 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction against the design limit",
+            "zh-CN": "结温相对设计上限"
+          },
+          "value": {
+            "en": "17.5 K below",
+            "zh-CN": "低 17.5 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t3-ladder.f06",
+      "number": 1.6,
+      "value": {
+        "en": "1.6 K/W",
+        "zh-CN": "1.6 K/W"
+      },
+      "alt": {
+        "en": "With a heat sink of 1.6 K/W: junction 144.6, case 139.5, heat sink 137.0 and ambient 40 degrees Celsius. The junction is 5.4 kelvin below the design limit of 150 degrees.",
+        "zh-CN": "散热器热阻 1.6 K/W 时：结 144.6 °C、壳 139.5 °C、散热器 137.0 °C、环境 40 °C。结温比 150 °C 的设计上限低 5.4 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "144.6 °C",
+            "zh-CN": "144.6 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat sink",
+            "zh-CN": "散热器温度"
+          },
+          "value": {
+            "en": "137.0 °C",
+            "zh-CN": "137.0 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction against the design limit",
+            "zh-CN": "结温相对设计上限"
+          },
+          "value": {
+            "en": "5.4 K below",
+            "zh-CN": "低 5.4 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t3-ladder.f07",
+      "number": 1.8,
+      "value": {
+        "en": "1.8 K/W",
+        "zh-CN": "1.8 K/W"
+      },
+      "alt": {
+        "en": "With a heat sink of 1.8 K/W: junction 156.7, case 151.7, heat sink 149.1 and ambient 40 degrees Celsius. The junction is 6.7 kelvin above the design limit of 150 degrees.",
+        "zh-CN": "散热器热阻 1.8 K/W 时：结 156.7 °C、壳 151.7 °C、散热器 149.1 °C、环境 40 °C。结温比 150 °C 的设计上限高 6.7 K。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Junction",
+            "zh-CN": "结温"
+          },
+          "value": {
+            "en": "156.7 °C",
+            "zh-CN": "156.7 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat sink",
+            "zh-CN": "散热器温度"
+          },
+          "value": {
+            "en": "149.1 °C",
+            "zh-CN": "149.1 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Junction against the design limit",
+            "zh-CN": "结温相对设计上限"
+          },
+          "value": {
+            "en": "6.7 K above",
+            "zh-CN": "高 6.7 K"
+          }
+        }
+      ]
+    }
+  ]
+}

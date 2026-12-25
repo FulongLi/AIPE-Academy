@@ -23,6 +23,8 @@ Outputs (JSON)
     curve           loss and efficiency from 5 % to 120 % load
     shape           loss fitted as a + b x + c x^2 in the load share x, the load of best
                     efficiency sqrt(a / c) and the best efficiency, against the curve itself
+    against_load    efficiency, loss and the three parts of the fitted loss from 10 % to
+                    100 % load, in the steps of the lesson's figure
     weighted        the efficiency weighted over six loads as used for photovoltaic inverters
                     ("European efficiency")
     variants        the curve's peak and the rated efficiency of the design of the lessons,
@@ -56,6 +58,7 @@ import loss_core as lc
 MODEL = "loss-budget-v1"
 P_RATED = lc.OP.power
 LOADS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2)
+LOAD_STEPS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)   # the sweep of the load along the efficiency curve
 EUROPEAN_WEIGHTS = ((0.05, 0.03), (0.10, 0.06), (0.20, 0.13), (0.30, 0.10), (0.50, 0.48), (1.00, 0.20))
 
 
@@ -166,6 +169,10 @@ def analyse(load: float = 1.0, t_j: float = 150.0, f_sw: float = lc.F_SW, parall
             "load_of_best_efficiency_on_curve": lc.q(s["peak_load"], "1"), "best_efficiency_on_curve": lc.q(s["peak"], "1"),
             "constant_and_quadratic_loss_at_the_peak": lc.q(s["c"] * s["peak_load"] ** 2, "W"),
         },
+        "against_load": [{"load_share": lc.q(x, "1"), "output_power": lc.q(r["output"], "W"), "total_loss": lc.q(r["total"], "W"),
+                          "efficiency": lc.q(r["efficiency"], "1"), "constant_loss": lc.q(s["a"], "W"),
+                          "proportional_loss": lc.q(s["b"] * x, "W"), "quadratic_loss": lc.q(s["c"] * x * x, "W")}
+                         for x, r in ((x, budget(x, t_j, f_sw, parallel)) for x in LOAD_STEPS)],
         "weighted": {"weights": [{"load_share": lc.q(x, "1"), "weight": lc.q(w, "1"),
                                   "efficiency": lc.q(budget(x, t_j, f_sw, parallel)["efficiency"], "1")} for x, w in EUROPEAN_WEIGHTS],
                      "weighted_efficiency": lc.q(weighted(t_j, f_sw, parallel), "1")},

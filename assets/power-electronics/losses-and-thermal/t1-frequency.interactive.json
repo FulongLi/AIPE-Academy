@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "t1-frequency",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "switching-frequency",
+    "kind": "range",
+    "label": {
+      "en": "Switching frequency",
+      "zh-CN": "开关频率"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "t1-frequency.f01",
+      "number": 2.0,
+      "value": {
+        "en": "2 kHz",
+        "zh-CN": "2 kHz"
+      },
+      "alt": {
+        "en": "At 2 kHz the position loses 7.8 W: 7.20 W of conduction, 93 percent of it, and 0.57 W of switching, 7 percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+        "zh-CN": "开关频率 2 kHz 时，该位置损耗 7.8 W：导通损耗 7.20 W，占 93%；开关损耗 0.57 W，占 7%。导通损耗不随频率变化，开关损耗与频率成正比。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total loss",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "7.8 W",
+            "zh-CN": "7.8 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Conduction",
+            "zh-CN": "导通损耗"
+          },
+          "value": {
+            "en": "7.20 W (93 %)",
+            "zh-CN": "7.20 W（93%）"
+          }
+        },
+        {
+          "label": {
+            "en": "Switching",
+            "zh-CN": "开关损耗"
+          },
+          "value": {
+            "en": "0.57 W (7 %)",
+            "zh-CN": "0.57 W（7%）"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-frequency.f02",
+      "number": 5.0,
+      "value": {
+        "en": "5 kHz",
+        "zh-CN": "5 kHz"
+      },
+      "alt": {
+        "en": "At 5 kHz the position loses 8.6 W: 7.20 W of conduction, 83 percent of it, and 1.42 W of switching, 16 percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+        "zh-CN": "开关频率 5 kHz 时，该位置损耗 8.6 W：导通损耗 7.20 W，占 83%；开关损耗 1.42 W，占 16%。导通损耗不随频率变化，开关损耗与频率成正比。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total loss",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "8.6 W",
+            "zh-CN": "8.6 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Conduction",
+            "zh-CN": "导通损耗"
+          },
+          "value": {
+            "en": "7.20 W (83 %)",
+            "zh-CN": "7.20 W（83%）"
+          }
+        },
+        {
+          "label": {
+            "en": "Switching",
+            "zh-CN": "开关损耗"
+          },
+          "value": {
+            "en": "1.42 W (16 %)",
+            "zh-CN": "1.42 W（16%）"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-frequency",
+      "number": 10.05,
+      "value": {
+        "en": "10.05 kHz",
+        "zh-CN": "10.05 kHz"
+      },
+      "alt": {
+        "en": "At 10.05 kHz the position loses 10.1 W: 7.20 W of conduction, 71 percent of it, and 2.85 W of switching, 28 percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+        "zh-CN": "开关频率 10.05 kHz 时，该位置损耗 10.1 W：导通损耗 7.20 W，占 71%；开关损耗 2.85 W，占 28%。导通损耗不随频率变化，开关损耗与频率成正比。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total loss",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "10.1 W",
+            "zh-CN": "10.1 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Conduction",
+            "zh-CN": "导通损耗"
+          },
+          "value": {
+            "en": "7.20 W (71 %)",
+            "zh-CN": "7.20 W（71%）"
+          }
+        },
+        {
+          "label": {
+            "en": "Switching",
+            "zh-CN": "开关损耗"
+          },
+          "value": {
+            "en": "2.85 W (28 %)",
+            "zh-CN": "2.85 W（28%）"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-frequency.f04",
+      "number": 15.0,
+      "value": {
+        "en": "15 kHz",
+        "zh-CN": "15 kHz"
+      },
+      "alt": {
+        "en": "At 15 kHz the position loses 11.5 W: 7.20 W of conduction, 62 percent of it, and 4.25 W of switching, 37 percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+        "zh-CN": "开关频率 15 kHz 时，该位置损耗 11.5 W：导通损耗 7.20 W，占 62%；开关损耗 4.25 W，占 37%。导通损耗不随频率变化，开关损耗与频率成正比。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total loss",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "11.5 W",
+            "zh-CN": "11.5 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Conduction",
+            "zh-CN": "导通损耗"
+          },
+          "value": {
+            "en": "7.20 W (62 %)",
+            "zh-CN": "7.20 W（62%）"
+          }
+        },
+        {
+          "label": {
+            "en": "Switching",
+            "zh-CN": "开关损耗"
+          },
+          "value": {
+            "en": "4.25 W (37 %)",
+            "zh-CN": "4.25 W（37%）"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-frequency.f05",
+      "number": 20.0,
+      "value": {
+        "en": "20 kHz",
+        "zh-CN": "20 kHz"
+      },
+      "alt": {
+        "en": "At 20 kHz the position loses 13.0 W: 7.20 W of conduction, 55 percent of it, and 5.67 W of switching, 44 percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+        "zh-CN": "开关频率 20 kHz 时，该位置损耗 13.0 W：导通损耗 7.20 W，占 55%；开关损耗 5.67 W，占 44%。导通损耗不随频率变化，开关损耗与频率成正比。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total loss",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "13.0 W",
+            "zh-CN": "13.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Conduction",
+            "zh-CN": "导通损耗"
+          },
+          "value": {
+            "en": "7.20 W (55 %)",
+            "zh-CN": "7.20 W（55%）"
+          }
+        },
+        {
+          "label": {
+            "en": "Switching",
+            "zh-CN": "开关损耗"
+          },
+          "value": {
+            "en": "5.67 W (44 %)",
+            "zh-CN": "5.67 W（44%）"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-frequency.f06",
+      "number": 25.0,
+      "value": {
+        "en": "25 kHz",
+        "zh-CN": "25 kHz"
+      },
+      "alt": {
+        "en": "At 25 kHz the position loses 14.4 W: 7.20 W of conduction, 50 percent of it, and 7.09 W of switching, 49 percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+        "zh-CN": "开关频率 25 kHz 时，该位置损耗 14.4 W：导通损耗 7.20 W，占 50%；开关损耗 7.09 W，占 49%。导通损耗不随频率变化，开关损耗与频率成正比。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total loss",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "14.4 W",
+            "zh-CN": "14.4 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Conduction",
+            "zh-CN": "导通损耗"
+          },
+          "value": {
+            "en": "7.20 W (50 %)",
+            "zh-CN": "7.20 W（50%）"
+          }
+        },
+        {
+          "label": {
+            "en": "Switching",
+            "zh-CN": "开关损耗"
+          },
+          "value": {
+            "en": "7.09 W (49 %)",
+            "zh-CN": "7.09 W（49%）"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-frequency.f07",
+      "number": 30.0,
+      "value": {
+        "en": "30 kHz",
+        "zh-CN": "30 kHz"
+      },
+      "alt": {
+        "en": "At 30 kHz the position loses 15.9 W: 7.20 W of conduction, 45 percent of it, and 8.50 W of switching, 54 percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+        "zh-CN": "开关频率 30 kHz 时，该位置损耗 15.9 W：导通损耗 7.20 W，占 45%；开关损耗 8.50 W，占 54%。导通损耗不随频率变化，开关损耗与频率成正比。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total loss",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "15.9 W",
+            "zh-CN": "15.9 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Conduction",
+            "zh-CN": "导通损耗"
+          },
+          "value": {
+            "en": "7.20 W (45 %)",
+            "zh-CN": "7.20 W（45%）"
+          }
+        },
+        {
+          "label": {
+            "en": "Switching",
+            "zh-CN": "开关损耗"
+          },
+          "value": {
+            "en": "8.50 W (54 %)",
+            "zh-CN": "8.50 W（54%）"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t1-frequency.f08",
+      "number": 40.0,
+      "value": {
+        "en": "40 kHz",
+        "zh-CN": "40 kHz"
+      },
+      "alt": {
+        "en": "At 40 kHz the position loses 18.8 W: 7.20 W of conduction, 38 percent of it, and 11.34 W of switching, 60 percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+        "zh-CN": "开关频率 40 kHz 时，该位置损耗 18.8 W：导通损耗 7.20 W，占 38%；开关损耗 11.34 W，占 60%。导通损耗不随频率变化，开关损耗与频率成正比。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total loss",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "18.8 W",
+            "zh-CN": "18.8 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Conduction",
+            "zh-CN": "导通损耗"
+          },
+          "value": {
+            "en": "7.20 W (38 %)",
+            "zh-CN": "7.20 W（38%）"
+          }
+        },
+        {
+          "label": {
+            "en": "Switching",
+            "zh-CN": "开关损耗"
+          },
+          "value": {
+            "en": "11.34 W (60 %)",
+            "zh-CN": "11.34 W（60%）"
+          }
+        }
+      ]
+    }
+  ]
+}

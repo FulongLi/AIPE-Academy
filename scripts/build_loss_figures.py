@@ -86,6 +86,32 @@ def unit(text: str, name: str) -> str:
     return text if lib.EDITION == "narrow" and len(text) + 1 + len(name) > 4 else f"{text} {name}"
 
 
+def fitted(base: float, lines: int = 1) -> float:
+    """Height of the drawing area of a frame whose lowest plot has its axis at `base`: room for the tick labels under
+    it (in `lines` lines) and no more, which is what a figure that is not a frame is fitted to in this edition."""
+    return base + size("small") * (1.25 + 1.35 * (lines - 1)) + size("text") * 0.35 + units(6)
+
+
+def percent(share: float) -> str:
+    """A share as a whole percentage, as each language writes it: 59 % and 59%."""
+    return f"{100 * share:.0f}" + T(" %", "%")
+
+
+def against_limit(margin: float) -> str:
+    """Where a temperature stands against a limit, in words: 29.7 K below, 6.7 K above."""
+    return T(f"{abs(margin):.1f} K {'below' if margin >= 0.0 else 'above'}", f"{'低' if margin >= 0.0 else '高'} {abs(margin):.1f} K")
+
+
+def seconds(duration: float) -> str:
+    """A duration in words, for a description: 1 second, 10 seconds."""
+    return f"{duration:g} second{'' if duration == 1.0 else 's'}"
+
+
+def dropline(plot: Plot, x_value: float, y_value: float) -> None:
+    """A dotted line from a point of a plot down to its axis: where the parameter of an interactive figure stands."""
+    plot.fig.line(plot.px(x_value), plot.py(y_value), plot.px(x_value), plot.y + plot.h, "sec dot")
+
+
 def note_model(fig: Figure, extra_en: str = "", extra_zh: str = "") -> None:
     fig.note(T((extra_en + " " if extra_en else "") + "Representative device with assumed figures; model result.",
                (extra_zh if extra_zh else "") + "代表性器件，参数为假设值；模型计算结果。"))
@@ -263,34 +289,70 @@ def fig_loss_temperature() -> Figure:
     return fig
 
 
-def fig_loss_frequency() -> Figure:
-    freq = position()["against_frequency"]
+def frequency_row(f_sw: float) -> dict:
+    return {v(row["switching_frequency"]): row for row in position()["against_frequency"]["sweep"]}[f_sw]
+
+
+def khz(f_sw: float) -> str:
+    return f"{f_sw / 1000:g} kHz"
+
+
+def fig_loss_frequency(f_sw: float = lc.F_SW) -> Figure:
+    """Loss against switching frequency, with one frequency marked; one frame of the interactive figure."""
+    freq, row = position()["against_frequency"], frequency_row(f_sw)
     cross = v(freq["frequency_where_switching_equals_conduction"])
-    hot = position()["loss"]["at_junction_temperature"]
-    fig = Figure(226, T(f"Every kilohertz costs {v(freq['loss_per_kilohertz']):.2f} W; at {cross / 1000:.1f} kHz switching loss equals conduction loss",
-                        f"每提高 1 kHz 多损耗 {v(freq['loss_per_kilohertz']):.2f} W；{cross / 1000:.1f} kHz 时开关损耗等于导通损耗"),
+    conduction, switching, total = v(row["conduction"]), v(row["switching"]), v(row["total"])
+    design = f_sw == lc.F_SW
+    fig = Figure(fitted(174.0), T(f"Every kilohertz costs {v(freq['loss_per_kilohertz']):.2f} W; at {cross / 1000:.1f} kHz switching loss equals conduction loss",
+                                  f"每提高 1 kHz 多损耗 {v(freq['loss_per_kilohertz']):.2f} W；{cross / 1000:.1f} kHz 时开关损耗等于导通损耗"),
                  T("Loss of one position in watts against switching frequency, at rated current and 150 \u00b0C",
                    "一个位置的损耗（瓦）与开关频率，额定电流、150 \u00b0C"),
-                 T(f"Conduction loss is a horizontal line at {v(hot['conduction']):.1f} W. Switching loss is a straight line through "
-                   f"zero that reaches the conduction loss at {cross / 1000:.1f} kHz. The design at {lc.F_SW / 1000:.2f} kHz is marked on the total.",
-                   f"导通损耗是 {v(hot['conduction']):.1f} W 处的一条水平线；开关损耗是过原点的直线，在 {cross / 1000:.1f} kHz 处与导通损耗相等。"
-                   f"总损耗曲线上标出了 {lc.F_SW / 1000:.2f} kHz 的设计点。"))
+                 T(f"Conduction loss is a horizontal line at {conduction:.1f} W. Switching loss is a straight line through "
+                   f"zero that reaches the conduction loss at {cross / 1000:.1f} kHz. "
+                   + (f"The design at {khz(f_sw)} is marked on the total." if design else f"A frequency of {khz(f_sw)} is marked on the total, at {total:.1f} W."),
+                   f"导通损耗是 {conduction:.1f} W 处的一条水平线；开关损耗是过原点的直线，在 {cross / 1000:.1f} kHz 处与导通损耗相等。"
+                   + (f"总损耗曲线上标出了 {khz(f_sw)} 的设计点。" if design else f"总损耗曲线上标出了 {khz(f_sw)} 这一点，为 {total:.1f} W。")), fixed=True)
     plot = Plot(fig, 40, 8, 380, 166, (0.0, 40.0), (0.0, 20.0))
     plot.grid([5, 10, 15, 20], ["5", "10", "15", "20 W"], zero=False)
     plot.xaxis()
     fs = [0.5 * k for k in range(81)]
+    dropline(plot, f_sw / 1000.0, total)
     plot.curve([(f, lc.conduction_loss(I_PEAK, T_HOT)) for f in fs], "s2")
     plot.curve([(f, lc.switching_loss(I_PEAK, T_HOT, 1000.0 * f)) for f in fs], "s3")
     plot.curve([(f, lc.position_loss(I_PEAK, T_HOT, 1000.0 * f)["total"] if f else lc.conduction_loss(I_PEAK, T_HOT)) for f in fs], "s1 thick")
-    plot.marker(cross / 1000.0, v(hot["conduction"]), "inkf")
-    plot.marker(lc.F_SW / 1000.0, v(hot["total"]), "s1f")
+    plot.marker(cross / 1000.0, conduction, "inkf")
+    plot.marker(f_sw / 1000.0, total, "s1f")
     plot.xticks([0, 10, 20, 30, 40], ["0", "10", "20", "30", "40 kHz"])
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("total", "总损耗")), ("line", "s2", T("conduction", "导通损耗")), ("line", "s3", T("switching", "开关损耗")),
-                ("dot", "s1f", T(f"this design: {v(hot['total']):.1f} W at {lc.F_SW / 1000:.2f} kHz", f"本设计：{lc.F_SW / 1000:.2f} kHz、{v(hot['total']):.1f} W")),
+    fig.legend([("line", "s1", T("total", "总损耗")),
+                ("line", "s2", T(f"conduction: {conduction:.2f} W ({percent(v(row['conduction_share']))})",
+                                 f"导通损耗：{conduction:.2f} W（{percent(v(row['conduction_share']))}）")),
+                ("line", "s3", T(f"switching: {switching:.2f} W ({percent(v(row['switching_share']))})",
+                                 f"开关损耗：{switching:.2f} W（{percent(v(row['switching_share']))}）"))])
+    fig.legend([("dot", "s1f", T(f"{'this design' if design else 'here'}: {total:.1f} W at {khz(f_sw)}",
+                                 f"{'本设计' if design else '此处'}：{khz(f_sw)}、{total:.1f} W")),
                 ("dot", "inkf", T(f"switching = conduction at {cross / 1000:.1f} kHz", f"{cross / 1000:.1f} kHz 时开关损耗 = 导通损耗"))])
     note_model(fig)
     return fig
+
+
+def frequency_step(f_sw: float) -> dict:
+    row = frequency_row(f_sw)
+    conduction, switching, total = v(row["conduction"]), v(row["switching"]), v(row["total"])
+    c_share, s_share = v(row["conduction_share"]), v(row["switching_share"])
+    return {
+        "number": f_sw / 1000.0,
+        "value": both(lambda: khz(f_sw)),
+        "alt": both(lambda: T(f"At {khz(f_sw)} the position loses {total:.1f} W: {conduction:.2f} W of conduction, {100 * c_share:.0f} percent of it, and "
+                              f"{switching:.2f} W of switching, {100 * s_share:.0f} percent. Conduction does not move with the frequency; switching grows in proportion to it.",
+                              f"开关频率 {khz(f_sw)} 时，该位置损耗 {total:.1f} W：导通损耗 {conduction:.2f} W，占 {100 * c_share:.0f}%；"
+                              f"开关损耗 {switching:.2f} W，占 {100 * s_share:.0f}%。导通损耗不随频率变化，开关损耗与频率成正比。")),
+        "readouts": [
+            {"label": both(lambda: T("Total loss", "总损耗")), "value": both(lambda: f"{total:.1f} W")},
+            {"label": both(lambda: T("Conduction", "导通损耗")), "value": both(lambda: T(f"{conduction:.2f} W ({percent(c_share)})", f"{conduction:.2f} W（{percent(c_share)}）"))},
+            {"label": both(lambda: T("Switching", "开关损耗")), "value": both(lambda: T(f"{switching:.2f} W ({percent(s_share)})", f"{switching:.2f} W（{percent(s_share)}）"))},
+        ],
+    }
 
 
 # ----------------------------------------------------------------------------- lesson 2: budget and efficiency
@@ -368,28 +430,58 @@ def efficiency_rows(f_sw: float = lc.F_SW, parallel: int = 1) -> list[tuple[floa
     return [(x, 100.0 * budget_lab.budget(x, T_HOT, f_sw, parallel)["efficiency"]) for x in loads]
 
 
-def fig_efficiency_curve() -> Figure:
-    s, b = budget()["shape"], budget()["budget"]
+def load_row(load: float) -> dict:
+    return {v(row["load_share"]): row for row in budget()["against_load"]}[load]
+
+
+def fig_efficiency_curve(load: float = 1.0) -> Figure:
+    """The efficiency curve with one load marked on it; one frame of the interactive figure."""
+    s, row = budget()["shape"], load_row(load)
     best_x, best = v(s["load_of_best_efficiency_on_curve"]), 100.0 * v(s["best_efficiency_on_curve"])
-    rated = 100.0 * v(b["efficiency"])
-    fig = Figure(226, T(f"Efficiency peaks at {100 * best_x:.0f} % of rated power, not at full load",
-                        f"效率在 {100 * best_x:.0f}% 负载处最高，而不是在满载"),
+    rated, here = 100.0 * v(load_row(1.0)["efficiency"]), 100.0 * v(row["efficiency"])
+    constant, square = v(row["constant_loss"]), v(row["quadratic_loss"])
+    fig = Figure(fitted(174.0), T(f"Efficiency peaks at {100 * best_x:.0f} % of rated power, not at full load",
+                                  f"效率在 {100 * best_x:.0f}% 负载处最高，而不是在满载"),
                  T("Efficiency in percent against load as a share of rated power", "效率（%）与负载率"),
                  T(f"The efficiency rises steeply at light load, reaches {best:.2f} percent at {100 * best_x:.0f} percent load and falls "
-                   f"slowly to {rated:.2f} percent at rated power.",
-                   f"效率在轻载时迅速上升，在 {100 * best_x:.0f}% 负载处达到 {best:.2f}%，之后缓慢下降，额定功率时为 {rated:.2f}%。"))
+                   f"slowly to {rated:.2f} percent at rated power."
+                   + ("" if load == 1.0 else f" The point at {100 * load:.0f} percent load is marked: {here:.2f} percent."),
+                   f"效率在轻载时迅速上升，在 {100 * best_x:.0f}% 负载处达到 {best:.2f}%，之后缓慢下降，额定功率时为 {rated:.2f}%。"
+                   + ("" if load == 1.0 else f"图中标出了 {100 * load:.0f}% 负载这一点：{here:.2f}%。")), fixed=True)
     plot = Plot(fig, 40, 8, 380, 166, (0.0, 1.25), (95.0, 99.5))
     plot.grid([95, 96, 97, 98, 99], ["95", "96", "97", "98", "99 %"], zero=False)
     plot.xaxis()
+    dropline(plot, load, here)
     plot.curve([(x, e) for x, e in efficiency_rows() if e >= 95.0], "s1 thick")
     plot.marker(best_x, best, "inkf")
-    plot.marker(1.0, rated, "s1f")
+    plot.marker(load, here, "s1f")
     load_ticks(plot)
     fig.cursor = size("small") * 0.8
     fig.legend([("dot", "inkf", T(f"best: {best:.2f} % at {100 * best_x:.0f} % load", f"最高：{100 * best_x:.0f}% 负载时 {best:.2f}%")),
-                ("dot", "s1f", T(f"rated power: {rated:.2f} %", f"额定功率：{rated:.2f}%"))])
+                ("dot", "s1f", T(f"rated power: {here:.2f} %", f"额定功率：{here:.2f}%") if load == 1.0
+                 else T(f"{100 * load:.0f} % load: {here:.2f} %", f"{100 * load:.0f}% 负载：{here:.2f}%"))])
+    fig.note(T(f"At this load: constant loss {constant:.1f} W, square-law loss {square:.1f} W.", f"此负载下：恒定损耗 {constant:.1f} W，平方项损耗 {square:.1f} W。"))
     note_model(fig)
     return fig
+
+
+def load_step(load: float) -> dict:
+    s, row = budget()["shape"], load_row(load)
+    best_x, best = v(s["load_of_best_efficiency_on_curve"]), 100.0 * v(s["best_efficiency_on_curve"])
+    here, constant, square = 100.0 * v(row["efficiency"]), v(row["constant_loss"]), v(row["quadratic_loss"])
+    return {
+        "number": load,
+        "value": both(lambda: percent(load)),
+        "alt": both(lambda: T(f"At {100 * load:.0f} percent load the efficiency is {here:.2f} percent. The constant loss is {constant:.1f} W and the loss that "
+                              f"grows with the square of the load is {square:.1f} W. The best efficiency, {best:.2f} percent, lies at {100 * best_x:.0f} percent load.",
+                              f"{100 * load:.0f}% 负载时效率为 {here:.2f}%。恒定损耗 {constant:.1f} W，随负载平方增长的损耗 {square:.1f} W。"
+                              f"最高效率 {best:.2f}% 出现在 {100 * best_x:.0f}% 负载处。")),
+        "readouts": [
+            {"label": both(lambda: T("Efficiency", "效率")), "value": both(lambda: T(f"{here:.2f} %", f"{here:.2f}%"))},
+            {"label": both(lambda: T("Constant loss", "恒定损耗")), "value": both(lambda: f"{constant:.1f} W")},
+            {"label": both(lambda: T("Square-law loss", "平方项损耗")), "value": both(lambda: f"{square:.1f} W")},
+        ],
+    }
 
 
 def fig_peak_condition() -> Figure:
@@ -478,33 +570,67 @@ def fig_variants() -> Figure:
 
 # ----------------------------------------------------------------------------- lesson 3: steady thermal chain
 
-def fig_ladder() -> Figure:
-    t, cool = chain()["temperatures"], chain()["cooling"]
+def ladder_row(r_sa: float) -> dict:
+    return {v(row["sink_to_ambient"]): row for row in chain()["against_sink_resistance"]}[r_sa]
+
+
+def fig_ladder(r_sa: float = lc.R_SA) -> Figure:
+    """The four temperatures along the heat path with one heat sink; one frame of the interactive figure."""
+    t, cool = ladder_row(r_sa), chain()["cooling"]
+    design, device, margin = v(cool["junction_design_limit"]), v(cool["junction_device_limit"]), v(t["margin_to_design_limit"])
     steps = [(T("junction", "结"), v(t["junction"])), (T("case", "壳"), v(t["case"])), (T("heat sink", "散热器"), v(t["sink"])),
              (T("ambient", "环境"), v(t["ambient"]))]
-    fig = Figure(280, T(f"Heat flows downhill: from {v(t['junction']):.0f} \u00b0C at the junction to {v(t['ambient']):.0f} \u00b0C in the air",
-                        f"热量从高温流向低温：从结的 {v(t['junction']):.0f} \u00b0C 到空气的 {v(t['ambient']):.0f} \u00b0C"),
+    fig = Figure(fitted(224.0, 2), T(f"Heat flows downhill: from {v(t['junction']):.0f} \u00b0C at the junction to {v(t['ambient']):.0f} \u00b0C in the air",
+                                  f"热量从高温流向低温：从结的 {v(t['junction']):.0f} \u00b0C 到空气的 {v(t['ambient']):.0f} \u00b0C"),
                  T("Temperature in degrees Celsius along the heat path, at rated power", "额定功率下沿散热路径的温度（\u00b0C）"),
                  T(f"A staircase of four temperatures: junction {v(t['junction']):.1f}, case {v(t['case']):.1f}, heat sink {v(t['sink']):.1f} "
                    f"and ambient {v(t['ambient']):.0f} degrees Celsius. The step between heat sink and ambient is by far the largest, "
-                   f"{v(t['rise_sink_to_ambient']):.1f} kelvin. The design limit of {v(cool['junction_design_limit']):.0f} and the device limit of "
-                   f"{v(cool['junction_device_limit']):.0f} degrees lie above the junction.",
+                   f"{v(t['rise_sink_to_ambient']):.1f} kelvin. "
+                   + (f"The design limit of {design:.0f} and the device limit of {device:.0f} degrees lie above the junction." if margin >= 0.0
+                      else f"The junction lies above the design limit of {design:.0f} degrees and below the device limit of {device:.0f} degrees."),
                    f"四级温度台阶：结 {v(t['junction']):.1f} \u00b0C、壳 {v(t['case']):.1f} \u00b0C、散热器 {v(t['sink']):.1f} \u00b0C、环境 {v(t['ambient']):.0f} \u00b0C。"
-                   f"散热器到环境的一级最大，为 {v(t['rise_sink_to_ambient']):.1f} K。{v(cool['junction_design_limit']):.0f} \u00b0C 的设计上限和 "
-                   f"{v(cool['junction_device_limit']):.0f} \u00b0C 的器件上限都在结温之上。"))
+                   f"散热器到环境的一级最大，为 {v(t['rise_sink_to_ambient']):.1f} K。"
+                   + (f"{design:.0f} \u00b0C 的设计上限和 {device:.0f} \u00b0C 的器件上限都在结温之上。" if margin >= 0.0
+                      else f"结温高于 {design:.0f} \u00b0C 的设计上限，低于 {device:.0f} \u00b0C 的器件上限。")), fixed=True)
     plot = Plot(fig, 40, 8, 380, 216, (0.0, 4.0), (0.0, 190.0))
     plot.grid([50, 100, 150], ["50", "100", unit("150", "\u00b0C")], zero=False)
     plot.xaxis()
-    plot.reference(v(cool["junction_device_limit"]), T(f"device limit {v(cool['junction_device_limit']):.0f} \u00b0C", f"器件上限 {v(cool['junction_device_limit']):.0f} \u00b0C"))
-    plot.reference(v(cool["junction_design_limit"]), T(f"design limit {v(cool['junction_design_limit']):.0f} \u00b0C", f"设计上限 {v(cool['junction_design_limit']):.0f} \u00b0C"))
+    # With another heat sink a bar reaches a limit. So the limits are named at their right end, above the ambient
+    # temperature, which no heat sink moves, and each temperature stands under the name of its bar, not on top of it.
+    for limit, name in ((device, T("device limit", "器件上限")), (design, T("design limit", "设计上限"))):
+        plot.reference(limit)
+        fig.text(plot.x + plot.w - units(4), plot.py(limit) - size("small") * 0.45, f"{name} {limit:.0f} \u00b0C", "s secf", "end")
     for k, (_, temp) in enumerate(steps):
         fig.fill_rect(plot.px(k + 0.12), plot.py(temp), plot.px(k + 0.88) - plot.px(k + 0.12), plot.py(0.0) - plot.py(temp), "s1f" if k < 3 else "secf", 2)
-        fig.text(plot.px(k + 0.5), plot.py(temp) - units(5), f"{temp:.1f}" if k < 3 else f"{temp:.0f}", "s", "middle")
+        fig.text(plot.px(k + 0.5), plot.y + plot.h + size("small") * 2.6, f"{temp:.1f} \u00b0C" if k < 3 else f"{temp:.0f} \u00b0C", "s num", "middle")
     plot.xticks([k + 0.5 for k in range(4)], [name for name, _ in steps])
     fig.cursor = size("small") * 0.8
-    note_cooling(fig, f"Steps: {v(t['rise_junction_to_case']):.1f} K, {v(t['rise_case_to_sink']):.1f} K and {v(t['rise_sink_to_ambient']):.1f} K.",
-                 f"三级温差：{v(t['rise_junction_to_case']):.1f} K、{v(t['rise_case_to_sink']):.1f} K、{v(t['rise_sink_to_ambient']):.1f} K。")
+    fig.legend([("box", "s1f", T(f"junction {against_limit(margin)} the design limit", f"结温比设计上限{against_limit(margin)}"))])
+    # Two notes, so that a longer number in the first cannot move the line breaks of the second.
+    fig.note(T(f"Heat sink of {r_sa:.1f} K/W. Steps: {v(t['rise_junction_to_case']):.1f} K, {v(t['rise_case_to_sink']):.1f} K and "
+               f"{v(t['rise_sink_to_ambient']):.1f} K. Loss taken at 150 \u00b0C.",
+               f"散热器 {r_sa:.1f} K/W。三级温差：{v(t['rise_junction_to_case']):.1f} K、{v(t['rise_case_to_sink']):.1f} K、"
+               f"{v(t['rise_sink_to_ambient']):.1f} K。损耗按 150 \u00b0C 取值。"))
+    note_cooling(fig)
     return fig
+
+
+def ladder_step(r_sa: float) -> dict:
+    t, design = ladder_row(r_sa), v(chain()["cooling"]["junction_design_limit"])
+    junction, case, sink, ambient, margin = v(t["junction"]), v(t["case"]), v(t["sink"]), v(t["ambient"]), v(t["margin_to_design_limit"])
+    return {
+        "number": r_sa,
+        "value": both(lambda: f"{r_sa:.1f} K/W"),
+        "alt": both(lambda: T(f"With a heat sink of {r_sa:.1f} K/W: junction {junction:.1f}, case {case:.1f}, heat sink {sink:.1f} and ambient {ambient:.0f} degrees "
+                              f"Celsius. The junction is {abs(margin):.1f} kelvin {'below' if margin >= 0.0 else 'above'} the design limit of {design:.0f} degrees.",
+                              f"散热器热阻 {r_sa:.1f} K/W 时：结 {junction:.1f} \u00b0C、壳 {case:.1f} \u00b0C、散热器 {sink:.1f} \u00b0C、环境 {ambient:.0f} \u00b0C。"
+                              f"结温比 {design:.0f} \u00b0C 的设计上限{'低' if margin >= 0.0 else '高'} {abs(margin):.1f} K。")),
+        "readouts": [
+            {"label": both(lambda: T("Junction", "结温")), "value": both(lambda: f"{junction:.1f} \u00b0C")},
+            {"label": both(lambda: T("Heat sink", "散热器温度")), "value": both(lambda: f"{sink:.1f} \u00b0C")},
+            {"label": both(lambda: T("Junction against the design limit", "结温相对设计上限")), "value": both(lambda: against_limit(margin))},
+        ],
+    }
 
 
 def fig_analogy() -> Figure:
@@ -826,39 +952,69 @@ def fig_standstill() -> Figure:
     return fig
 
 
-def fig_overload() -> Figure:
-    o, cool = transient()["overload"], transient()["cooling"]
+def overload_row(duration: float) -> dict:
+    return {v(row["time"]): row for row in transient()["overload"]["against_duration"]}[duration]
+
+
+def fig_overload(duration: float = 10.0) -> Figure:
+    """Mean and peak junction temperature during the overload, read at one duration; one frame of the interactive figure."""
+    o, cool, row = transient()["overload"], transient()["cooling"], overload_row(duration)
     before, extra, swing = v(o["junction_before"]), v(o["extra_loss_per_device"]), v(o["peak_above_mean_during_overload"])
     t_mean, t_peak = v(o["time_to_design_limit"]), v(o["time_until_the_peak_reaches_the_design_limit"])
+    mean, peak, margin, limit = v(row["junction"]), v(row["peak"]), v(row["peak_margin_to_design_limit"]), v(cool["junction_design_limit"])
     curve = lambda t: before + extra * z_ambient(t)
-    fig = Figure(236, T(f"An overload of 125 % stays below the limit for 10 s; the peak reaches it after {t_peak:.0f} s",
-                        f"125% 过载持续 10 s 仍低于上限；峰值结温在 {t_peak:.0f} s 后到达上限"),
+    # The title states what the lesson teaches, the overload of 10 s, in every frame; the legend reads the frame's own duration.
+    fig = Figure(fitted(184.0), T(f"An overload of 125 % stays below the limit for 10 s; the peak reaches it after {t_peak:.0f} s",
+                                  f"125% 过载持续 10 s 仍低于上限；峰值结温在 {t_peak:.0f} s 后到达上限"),
                  T("Junction temperature in degrees Celsius against the time since the overload began (logarithmic)", "结温（\u00b0C）随过载开始后时间的变化（对数坐标）"),
                  T(f"Two curves, the mean of the junction temperature over the output period and the peak of its ripple, {swing:.1f} kelvin "
                    f"higher. The mean starts at {before:.1f} degrees, has risen by {v(o['rise_after_one_second']):.1f} kelvin after one second "
-                   f"and stands at {v(o['junction_at_end']):.1f} degrees after 10 seconds, with the peak at {v(o['peak_at_end']):.1f} degrees. "
-                   f"The peak crosses the design limit of {v(cool['junction_design_limit']):.0f} degrees after {t_peak:.0f} seconds, the mean "
+                   f"and stands at {mean:.1f} degrees after {seconds(duration)}, with the peak at {peak:.1f} degrees. "
+                   f"The peak crosses the design limit of {limit:.0f} degrees after {t_peak:.0f} seconds, the mean "
                    f"after {t_mean:.0f} seconds. The mean would settle at {v(o['junction_if_it_lasted']):.1f} degrees.",
                    f"两条曲线：输出周期内结温的平均值，以及比它高 {swing:.1f} K 的波动峰值。平均值从 {before:.1f} \u00b0C 开始，1 s 后升高 "
-                   f"{v(o['rise_after_one_second']):.1f} K，10 s 后为 {v(o['junction_at_end']):.1f} \u00b0C，此时峰值为 {v(o['peak_at_end']):.1f} \u00b0C。"
-                   f"峰值在 {t_peak:.0f} s 后越过 {v(cool['junction_design_limit']):.0f} \u00b0C 的设计上限，平均值在 {t_mean:.0f} s 后越过；"
-                   f"若一直持续，平均值将稳定在 {v(o['junction_if_it_lasted']):.1f} \u00b0C。"))
+                   f"{v(o['rise_after_one_second']):.1f} K，{duration:g} s 后为 {mean:.1f} \u00b0C，此时峰值为 {peak:.1f} \u00b0C。"
+                   f"峰值在 {t_peak:.0f} s 后越过 {limit:.0f} \u00b0C 的设计上限，平均值在 {t_mean:.0f} s 后越过；"
+                   f"若一直持续，平均值将稳定在 {v(o['junction_if_it_lasted']):.1f} \u00b0C。"), fixed=True)
     plot = Plot(fig, 40, 8, 380, 176, (-2.0, 3.0), (115.0, 165.0))
     plot.grid([120, 130, 140, 150, 160], ["120", "130", "140", "150", unit("160", "\u00b0C")], zero=False)
     plot.xaxis()
-    plot.reference(v(cool["junction_design_limit"]), T("design limit", "设计上限"))
+    plot.reference(limit, T("design limit", "设计上限"))
     ts = [10.0 ** (-2.0 + 5.0 * k / 250.0) for k in range(251)]
+    dropline(plot, math.log10(duration), peak)
     plot.curve([(math.log10(t), curve(t) + swing) for t in ts if curve(t) + swing <= 165.0], "s2")
     plot.curve([(math.log10(t), curve(t)) for t in ts], "s1 thick")
-    plot.marker(1.0, v(o["peak_at_end"]), "s2f")
-    plot.marker(math.log10(t_peak), v(cool["junction_design_limit"]), "inkf")
+    plot.marker(math.log10(t_peak), limit, "inkf")
+    plot.marker(math.log10(duration), mean, "s1f")
+    plot.marker(math.log10(duration), peak, "s2f")
     plot.xticks([-2, -1, 0, 1, 2], ["10 ms", "0.1 s", "1 s", "10 s", "100 s"])
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("mean over the output period", "输出周期内的平均值")), ("line", "s2", T("peak of the ripple", "波动的峰值")),
-                ("dot", "s2f", T(f"after 10 s: peak {v(o['peak_at_end']):.1f} \u00b0C", f"10 s 后：峰值 {v(o['peak_at_end']):.1f} \u00b0C")),
+    fig.legend([("line", "s1", T("mean over the output period", "输出周期内的平均值")), ("line", "s2", T("peak of the ripple", "波动的峰值"))])
+    fig.legend([("dot", "s1f", T(f"mean after {duration:g} s: {mean:.1f} \u00b0C", f"{duration:g} s 后平均：{mean:.1f} \u00b0C")),
+                ("dot", "s2f", T(f"peak: {peak:.1f} \u00b0C, {against_limit(margin)} the limit", f"峰值：{peak:.1f} \u00b0C，比上限{against_limit(margin)}")),
                 ("dot", "inkf", T(f"limit after {t_peak:.0f} s", f"{t_peak:.0f} s 后到达上限"))])
     note_cooling(fig, "Loss taken at 150 \u00b0C.", "损耗按 150 \u00b0C 取值。")
     return fig
+
+
+def overload_step(duration: float) -> dict:
+    o, row = transient()["overload"], overload_row(duration)
+    mean, peak, margin = v(row["junction"]), v(row["peak"]), v(row["peak_margin_to_design_limit"])
+    limit, t_peak = v(transient()["cooling"]["junction_design_limit"]), v(o["time_until_the_peak_reaches_the_design_limit"])
+    return {
+        "number": duration,
+        "value": both(lambda: f"{duration:g} s"),
+        "alt": both(lambda: T(f"After {seconds(duration)} of overload the mean junction temperature is {mean:.1f} degrees Celsius and the peak of its ripple "
+                              f"{peak:.1f} degrees, {abs(margin):.1f} kelvin {'below' if margin >= 0.0 else 'above'} the design limit of {limit:.0f} degrees. "
+                              f"The peak reaches the limit after {t_peak:.0f} seconds.",
+                              f"过载 {duration:g} s 后，结温的平均值为 {mean:.1f} \u00b0C，波动峰值为 {peak:.1f} \u00b0C，"
+                              f"比 {limit:.0f} \u00b0C 的设计上限{'低' if margin >= 0.0 else '高'} {abs(margin):.1f} K。峰值在 {t_peak:.0f} s 后到达上限。")),
+        "readouts": [
+            {"label": both(lambda: T("Mean junction temperature", "结温平均值")), "value": both(lambda: f"{mean:.1f} \u00b0C")},
+            {"label": both(lambda: T("Peak of the ripple", "波动峰值")), "value": both(lambda: f"{peak:.1f} \u00b0C")},
+            {"label": both(lambda: T("Peak against the design limit", "峰值相对设计上限")), "value": both(lambda: against_limit(margin))},
+        ],
+    }
 
 
 # ----------------------------------------------------------------------------- lesson 5: electro-thermal loop
@@ -913,28 +1069,89 @@ def fig_loop() -> Figure:
     return fig
 
 
-def fig_iteration() -> Figure:
-    loop = electro()["loop"]
-    iterates = loop["iterates"]["value"] if isinstance(loop["iterates"], dict) else loop["iterates"]
-    shown = iterates[:7]
-    final = v(loop["junction_temperature"])
-    fig = Figure(226, T(f"Three passes round the loop bring the temperature within one kelvin", "绕回路三圈，温度就收敛到 1 K 以内"),
+def iteration_row(r_sa: float) -> dict:
+    return {v(row["sink_to_ambient"]): row for row in electro()["against_sink_resistance"]}[r_sa]
+
+
+def fig_iteration(r_sa: float = lc.R_SA) -> Figure:
+    """The first passes of the iteration with one heat sink; one frame of the interactive figure.
+
+    With the last heat sink of the sweep the lab finds no temperature at which the loop settles: that frame says so in
+    words and shows no settled value, because there is none."""
+    row, cool = iteration_row(r_sa), electro()["cooling"]
+    shown, device = v(row["iterates"]), v(cool["junction_device_limit"])
+    listed = ", ".join(f"{t:.1f}" for t in shown)
+    if row["settles"]:
+        final, passes, gain = v(row["junction_temperature"]), row["iterations_to_within_one_kelvin"], v(row["loop_gain"])
+        title = T(f"{passes} pass{' round the loop brings' if passes == 1 else 'es round the loop bring'} the temperature within one kelvin",
+                  f"绕回路 {passes} 圈，温度就收敛到 1 K 以内")
+        desc = T(f"Dots joined by a line: {listed} degrees Celsius. The values close in on {final:.1f} degrees.",
+                 "用线连起来的点：" + "、".join(f"{t:.1f}" for t in shown) + f" \u00b0C，逐步逼近 {final:.1f} \u00b0C。")
+    else:
+        title = T("With this heat sink the temperature never settles: it runs away", "用这个散热器，温度永远不会稳定：热失控")
+        desc = T(f"Dots joined by a line: {listed} degrees Celsius. The values close in on no temperature: every pass adds to the last, "
+                 "and the line leaves the range of the model.",
+                 "用线连起来的点：" + "、".join(f"{t:.1f}" for t in shown) + " \u00b0C。这些数值不向任何温度收敛：每一圈都比上一圈更高，曲线越出了模型的范围。")
+    fig = Figure(fitted(204.0), title,
                  T("Junction temperature in degrees Celsius after each pass, starting from the ambient temperature", "从环境温度出发，每一圈之后的结温（\u00b0C）"),
-                 T("Dots joined by a line: " + ", ".join(f"{t:.1f}" for t in shown) + f" degrees Celsius. The values close in on {final:.1f} degrees.",
-                   "用线连起来的点：" + "、".join(f"{t:.1f}" for t in shown) + f" \u00b0C，逐步逼近 {final:.1f} \u00b0C。"))
-    plot = Plot(fig, 40, 8, 380, 166, (-0.3, 6.3), (30.0, 125.0))
-    plot.grid([40, 60, 80, 100, 120], ["40", "60", "80", "100", unit("120", "\u00b0C")], zero=False)
+                 desc, fixed=True)
+    top = 420.0
+    plot = Plot(fig, 40, 8, 380, 196, (-0.3, electro_lab.PASSES + 0.3), (0.0, top))
+    plot.grid([100, 200, 300, 400], ["100", "200", "300", unit("400", "\u00b0C")], zero=False)
     plot.xaxis()
-    plot.reference(final)
-    plot.curve([(k, t) for k, t in enumerate(shown)], "s1")
+    fig.line(plot.x, plot.py(device), plot.x + plot.w, plot.py(device), "ink dash")
+    if row["settles"]:
+        plot.reference(final)
+    plot.curve(clip_top(list(enumerate(shown)), top), "s1")
     for k, t in enumerate(shown):
-        plot.marker(k, t, "s1f")
-    plot.xticks(list(range(7)), [str(k) for k in range(7)])
+        if t <= top:
+            plot.marker(k, t, "s1f")
+    plot.xticks(list(range(electro_lab.PASSES + 1)), [str(k) for k in range(electro_lab.PASSES + 1)])
     fig.cursor = size("small") * 0.8
-    fig.legend([("dash", "sec", T(f"settles at {final:.1f} \u00b0C", f"稳定在 {final:.1f} \u00b0C"))])
+    fig.legend([("dash", "sec", T(f"settles at {final:.1f} \u00b0C", f"稳定在 {final:.1f} \u00b0C")) if row["settles"]
+                else ("line", "s1", T("does not settle: it runs away", "不会稳定：温度一直上升"))])
+    fig.legend([("dash", "ink", T(f"device limit {device:.0f} \u00b0C: beyond it the model is only a sketch", f"器件上限 {device:.0f} \u00b0C：超过它，模型只能示意"))])
+    fig.note(T(f"Heat sink of {r_sa:.1f} K/W: " + (f"loop gain {gain:.2f}." if row["settles"] else "no operating point."),
+               f"散热器 {r_sa:.1f} K/W：" + (f"环路增益 {gain:.2f}。" if row["settles"] else "没有工作点。")))
     fig.note(T("Model result. Passes 0 to 4: " + ", ".join(f"{t:.1f}" for t in shown[:5]) + " \u00b0C.",
                "模型计算结果。第 0～4 圈依次为 " + "、".join(f"{t:.1f}" for t in shown[:5]) + " \u00b0C。"))
     return fig
+
+
+def iteration_step(r_sa: float) -> dict:
+    row, device = iteration_row(r_sa), v(electro()["cooling"]["junction_device_limit"])
+    shown = v(row["iterates"])
+    if not row["settles"]:
+        return {
+            "number": r_sa,
+            "value": both(lambda: f"{r_sa:.1f} K/W"),
+            "alt": both(lambda: T(f"With a heat sink of {r_sa:.1f} K/W the iteration does not settle: {shown[1]:.1f}, {shown[2]:.1f} and {shown[3]:.1f} degrees "
+                                  f"Celsius after the first passes, and it keeps rising. No operating point is left: thermal runaway, far above the device "
+                                  f"limit of {device:.0f} degrees.",
+                                  f"散热器热阻 {r_sa:.1f} K/W 时迭代不会稳定：前几圈之后为 {shown[1]:.1f} \u00b0C、{shown[2]:.1f} \u00b0C、{shown[3]:.1f} \u00b0C，"
+                                  f"并且一直上升。已经没有工作点：这就是热失控，温度远高于 {device:.0f} \u00b0C 的器件上限。")),
+            "readouts": [
+                {"label": both(lambda: T("Junction temperature", "结温")), "value": both(lambda: T("does not settle", "不会稳定"))},
+                {"label": both(lambda: T("Within one kelvin after", "收敛到 1 K 以内需要")), "value": both(lambda: T("never", "永远不会"))},
+                {"label": both(lambda: T("Loop gain", "环路增益")), "value": both(lambda: T("no operating point", "没有工作点"))},
+            ],
+        }
+    final, passes, gain = v(row["junction_temperature"]), row["iterations_to_within_one_kelvin"], v(row["loop_gain"])
+    beyond = row["outside_the_fitted_range"]
+    return {
+        "number": r_sa,
+        "value": both(lambda: f"{r_sa:.1f} K/W"),
+        "alt": both(lambda: T(f"With a heat sink of {r_sa:.1f} K/W the junction temperature settles at {final:.1f} degrees Celsius. It is within one kelvin "
+                              f"of that after {passes} pass{'' if passes == 1 else 'es'}; the loop gain is {gain:.2f}."
+                              + (f" That is above the device limit of {device:.0f} degrees, where the model is only a sketch." if beyond else ""),
+                              f"散热器热阻 {r_sa:.1f} K/W 时，结温稳定在 {final:.1f} \u00b0C，绕回路 {passes} 圈后进入 1 K 以内，环路增益为 {gain:.2f}。"
+                              + (f"这已高于 {device:.0f} \u00b0C 的器件上限，模型在那里只能示意。" if beyond else ""))),
+        "readouts": [
+            {"label": both(lambda: T("Junction temperature", "结温")), "value": both(lambda: T(f"settles at {final:.1f} \u00b0C", f"稳定在 {final:.1f} \u00b0C"))},
+            {"label": both(lambda: T("Within one kelvin after", "收敛到 1 K 以内需要")), "value": both(lambda: T(f"{passes} pass{'' if passes == 1 else 'es'}", f"{passes} 圈"))},
+            {"label": both(lambda: T("Loop gain", "环路增益")), "value": both(lambda: f"{gain:.2f}")},
+        ],
+    }
 
 
 def fig_pessimism() -> Figure:
@@ -1094,7 +1311,28 @@ def render_all(draw) -> dict[str, str]:
 
 # The figures that can be stepped through on the website: name -> parameter, steps, default, frame and describe
 # (scripts/interactive_figures.py, outputs). The plain figure is the frame of the default step.
-INTERACTIVE: dict[str, dict] = {}
+INTERACTIVE: dict[str, dict] = {
+    "t1-frequency": {
+        "parameter": {"id": "switching-frequency", "kind": "range", "label": lambda: T("Switching frequency", "开关频率")},
+        "steps": position_lab.FREQUENCY_STEPS, "default": lc.F_SW, "frame": fig_loss_frequency, "describe": frequency_step,
+    },
+    "t2-efficiency-curve": {
+        "parameter": {"id": "load", "kind": "range", "label": lambda: T("Load", "负载率")},
+        "steps": budget_lab.LOAD_STEPS, "default": 1.0, "frame": fig_efficiency_curve, "describe": load_step,
+    },
+    "t3-ladder": {
+        "parameter": {"id": "sink-resistance", "kind": "range", "label": lambda: T("Thermal resistance of the heat sink", "散热器热阻")},
+        "steps": chain_lab.SINK_STEPS, "default": lc.R_SA, "frame": fig_ladder, "describe": ladder_step,
+    },
+    "t4-overload": {
+        "parameter": {"id": "overload-duration", "kind": "range", "label": lambda: T("Duration of the overload", "过载持续时间")},
+        "steps": transient_lab.OVERLOAD_TIMES, "default": 10.0, "frame": fig_overload, "describe": overload_step,
+    },
+    "t5-iteration": {
+        "parameter": {"id": "sink-resistance", "kind": "range", "label": lambda: T("Thermal resistance of the heat sink", "散热器热阻")},
+        "steps": electro_lab.SINK_STEPS, "default": lc.R_SA, "frame": fig_iteration, "describe": iteration_step,
+    },
+}
 
 
 def build() -> dict[str, str]:

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 557.19" width="290" height="367.24" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Heat flows downhill: from 96 °C at the junction to 40 °C in the air</title>
+<desc id="figure-desc">A staircase of four temperatures: junction 96.1, case 91.0, heat sink 88.5 and ambient 40 degrees Celsius. The step between heat sink and ambient is by far the largest, 48.5 kelvin. The design limit of 150 and the device limit of 175 degrees lie above the junction.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Heat flows downhill: from 96 °C at the</text>
+<text x="6" y="51.28" class="t">junction to 40 °C in the air</text>
+<text x="6" y="75.48" class="s secf">Temperature in degrees Celsius along the heat</text>
+<text x="6" y="99.68" class="s secf">path, at rated power</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="167.16" x2="420" y2="167.16" class="grid thin"/>
+<text x="48.9" y="173" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="110.32" x2="420" y2="110.32" class="grid thin"/>
+<text x="48.9" y="116.16" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="53.47" x2="420" y2="53.47" class="grid thin"/>
+<text x="48.9" y="59.32" class="s secf num" text-anchor="end">150</text>
+<line x1="58" y1="224" x2="420" y2="224" class="zero thin"/>
+<line x1="58" y1="25.05" x2="420" y2="25.05" class="sec dash"/>
+<text x="413.93" y="17.54" class="s secf" text-anchor="end">device limit 175 °C</text>
+<line x1="58" y1="53.47" x2="420" y2="53.47" class="sec dash"/>
+<text x="413.93" y="45.96" class="s secf" text-anchor="end">design limit 150 °C</text>
+<rect x="68.86" y="114.77" width="68.78" height="109.23" rx="2" class="s1f" style="stroke:none"/>
+<text x="103.25" y="267.39" class="s num" text-anchor="middle">96.1 °C</text>
+<rect x="159.36" y="120.51" width="68.78" height="103.49" rx="2" class="s1f" style="stroke:none"/>
+<text x="193.75" y="267.39" class="s num" text-anchor="middle">91.0 °C</text>
+<rect x="249.86" y="123.38" width="68.78" height="100.62" rx="2" class="s1f" style="stroke:none"/>
+<text x="284.25" y="267.39" class="s num" text-anchor="middle">88.5 °C</text>
+<rect x="340.36" y="178.53" width="68.78" height="45.47" rx="2" class="secf" style="stroke:none"/>
+<text x="374.75" y="267.39" class="s num" text-anchor="middle">40 °C</text>
+<text x="103.25" y="244.86" class="s secf num" text-anchor="middle">junction</text>
+<text x="193.75" y="244.86" class="s secf num" text-anchor="middle">case</text>
+<text x="284.25" y="244.86" class="s secf num" text-anchor="middle">heat sink</text>
+<text x="374.75" y="244.86" class="s secf num" text-anchor="middle">ambient</text>
+</g>
+<g transform="translate(0 397.04)">
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="39.22" class="s">junction 53.9 K below the design limit</text>
+<text x="6" y="70.1" class="s secf">Heat sink of 0.8 K/W. Steps: 5.1 K, 2.5 K and</text>
+<text x="6" y="94.3" class="s secf">48.5 K. Loss taken at 150 °C.</text>
+<text x="6" y="122.67" class="s secf">Device and cooling path with assumed figures;</text>
+<text x="6" y="146.87" class="s secf">model result.</text>
+</g>
+</svg>

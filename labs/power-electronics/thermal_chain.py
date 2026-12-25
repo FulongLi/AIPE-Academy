@@ -24,6 +24,9 @@ Outputs (JSON)
     temperatures    ambient, sink, case and junction, and the rise across each element
     heat_sink       the largest sink resistance for the design limit and for the device limit,
                     and the margin of the chosen one
+    against_sink_resistance
+                    the temperatures along the path and the margin to the design limit for
+                    heat sinks from 0.6 to 1.8 K/W, in the steps of the lesson's figure
     interface       the same with thermal grease instead of the insulating pad
     ambient         junction temperature at other ambient temperatures and the highest ambient
     aipe_thermal    comparison with AIPE Thermal Design, if installed
@@ -49,6 +52,7 @@ import loss_core as lc
 
 MODEL = "thermal-chain-v1"
 R_CS_GREASE = 0.10   # K/W, thermal grease without insulation (assumed)
+SINK_STEPS = (0.6, 0.8, 1.0, lc.R_SA, 1.4, 1.6, 1.8)   # K/W, the sweep of the heat sink
 
 
 def ladder(loss: float, r_sa: float, r_cs: float, t_ambient: float) -> dict:
@@ -60,6 +64,13 @@ def ladder(loss: float, r_sa: float, r_cs: float, t_ambient: float) -> dict:
         "rise_junction_to_case": lc.q(t["junction"] - t["case"], "K"),
         "share_of_the_sink_in_the_rise": lc.q((t["sink"] - t_ambient) / (t["junction"] - t_ambient), "1"),
     }
+
+
+def sink_row(loss: float, r_sa: float, r_cs: float, t_ambient: float) -> dict:
+    """The ladder with another heat sink and the same loss, and where the junction then stands against its design limit."""
+    row = ladder(loss, r_sa, r_cs, t_ambient)
+    margin = lc.T_J_DESIGN - row["junction"]["value"]
+    return dict(row, sink_to_ambient=lc.q(r_sa, "K/W"), margin_to_design_limit=lc.q(margin, "K"), within_design_limit=margin >= 0.0)
 
 
 def largest_sink_resistance(loss: float, t_limit: float, r_cs: float, t_ambient: float) -> float:
@@ -119,6 +130,7 @@ def analyse(load: float = 1.0, r_sa: float = lc.R_SA, r_cs: float = lc.R_CS, t_a
             "chosen_resistance": lc.q(r_sa, "K/W"), "margin_to_design_limit": lc.q(lc.T_J_DESIGN - junction, "K"),
             "margin_to_device_limit": lc.q(lc.MOSFET.t_j_max - junction, "K"), "within_design_limit": junction <= lc.T_J_DESIGN,
         },
+        "against_sink_resistance": [sink_row(loss, r, r_cs, t_ambient) for r in SINK_STEPS],
         "interface": {"case_to_sink_with_grease": lc.q(R_CS_GREASE, "K/W"), "junction_with_grease": grease["junction"],
                       "junction_lower_by": lc.q(junction - grease["junction"]["value"], "K"),
                       "largest_sink_resistance_with_grease": lc.q(largest_sink_resistance(
