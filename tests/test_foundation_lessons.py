@@ -1,6 +1,6 @@
 """The picture-first Foundations lessons and the lesson on the switching cell: every number taught is computed by its
 lab, the statements the lessons make about those numbers hold, the English and Chinese editions are in step, the
-figures are current, safe to serve and referenced, and the two interactive figures follow their contract."""
+figures are current, safe to serve and referenced, and the interactive figures follow their contract."""
 import json
 import math
 from pathlib import Path

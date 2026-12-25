@@ -271,7 +271,7 @@ def fig_stepping(count: int = 10) -> Figure:
     f, row = rates()["first_order"], stepping_row(count)
     start, end, tau = v(rates()["inputs"]["start"]), v(rates()["inputs"]["end"]), v(rates()["inputs"]["time_constant"])
     reached, error, exact, step = v(row["value"]), v(row["error"]), v(f["after_one_time_constant"]), v(row["step"])
-    fig = Figure(226, T("The equation is a recipe: move by rate times step, then look again", "这个方程就是一套做法：按“斜率 × 步长”走一步，再重新看"),
+    fig = Figure(frame_height(10 + 162), T("The equation is a recipe: move by rate times step, then look again", "这个方程就是一套做法：按“斜率 × 步长”走一步，再重新看"),
                  T(f"{count} steps of {step:g} s against the exact curve, over one time constant",
                    f"每步 {step:g} s、共 {count} 步的结果与精确曲线的对比，时间为一个时间常数"),
                  T(f"The first {tau:.0f} seconds of the cooling. A smooth curve is the exact solution. A chain of {count} straight pieces "
