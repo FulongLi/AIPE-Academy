@@ -1,10 +1,14 @@
 """The lesson on fields, flux and induction: the statements it makes about its numbers hold, its answers are
 recomputed, and every frame of the interactive figure shows what the lab computes. The common checks are inherited."""
 import re
+from pathlib import Path
+import sys
 import unittest
 
-import lesson_checks
-from lesson_checks import LessonChecks, f, v
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import lesson_checks  # noqa: E402
+from lesson_checks import LessonChecks, f, v  # noqa: E402
 
 import fields_and_induction as fields_lab  # noqa: E402
 import magnetic_circuits as magnetic_lab  # noqa: E402
