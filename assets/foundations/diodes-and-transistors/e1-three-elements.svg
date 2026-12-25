@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 241.25" width="720" height="394.77" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 251.88" width="720" height="412.17" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">A resistor is one line, a diode a knee, a transistor two lines that its gate chooses between</title>
 <desc id="figure-desc">Three small plots of current against voltage. Left, a resistor of 4.8 ohms: one straight line through the origin. Middle, a diode: no current for negative voltage and up to about 0.65 V, then a steep rise. Right, a transistor: a steep line through the origin when its gate is at 10 V and a flat line at zero current when the gate is below 2 V.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">A resistor is one line, a diode a knee, a transistor two lines that its gate</text>
 <text x="6" y="23.83" class="t">chooses between</text>
-<text x="6" y="34.47" class="s secf">Current in amperes against voltage in volts; assumed device values that describe no product</text>
-<g transform="translate(0 41.07)">
+<text x="6" y="34.47" class="s secf">Current in amperes against voltage in volts; the resistor is drawn up to 24 V, the two devices up to</text>
+<text x="6" y="45.1" class="s secf">1 V. Assumed device values that describe no product</text>
+<g transform="translate(0 51.7)">
 <line x1="34" y1="128.31" x2="138" y2="128.31" class="grid thin"/>
 <text x="30.33" y="130.88" class="s secf num" text-anchor="end">0</text>
 <line x1="34" y1="77.58" x2="138" y2="77.58" class="grid thin"/>
@@ -42,7 +43,7 @@
 <text x="346.8" y="161.83" class="s secf num" text-anchor="middle">0</text>
 <text x="430" y="161.83" class="s secf num" text-anchor="middle">1 V</text>
 </g>
-<g transform="translate(0 209.35)">
+<g transform="translate(0 219.98)">
 <line x1="6" y1="22.95" x2="19.44" y2="22.95" class="s1 thick"/>
 <text x="23.11" y="25.3" class="s">conducting (the transistor: gate at 10 V)</text>
 <line x1="205.48" y1="22.95" x2="218.93" y2="22.95" class="s2 thick"/>

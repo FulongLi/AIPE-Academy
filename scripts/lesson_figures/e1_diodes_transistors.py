@@ -8,7 +8,7 @@ from __future__ import annotations
 import functools
 
 import diodes_and_transistors as lab
-from figure_tools import MINUS, OMEGA, Figure, Plot, Schematic, T, both, size, sym, unit, units, v
+from figure_tools import MINUS, OMEGA, Figure, Plot, Schematic, T, both, narrow, size, unit, units, v
 
 OUT = "assets/foundations/diodes-and-transistors"
 PREFIX = "e1-"
@@ -48,13 +48,13 @@ def fig_three_elements() -> Figure:
     r, r_on, gate_on, threshold = given("resistance"), given("on_resistance"), given("gate_on"), given("threshold")
     fig = Figure(196, T("A resistor is one line, a diode a knee, a transistor two lines that its gate chooses between",
                         "电阻是一条直线，二极管是一个拐点，晶体管是由栅极选择的两条线"),
-                 T("Current in amperes against voltage in volts; assumed device values that describe no product",
-                   "电流（安）随电压（伏）的变化；器件参数为假设值，不对应任何产品"),
+                 T("Current in amperes against voltage in volts; the resistor is drawn up to 24 V, the two devices up to 1 V. Assumed device values that describe no product",
+                   "电流（安）随电压（伏）的变化；电阻画到 24 V，两个器件只画到 1 V。器件参数为假设值，不对应任何产品"),
                  T(f"Three small plots of current against voltage. Left, a resistor of {r:g} ohms: one straight line through the origin. "
                    f"Middle, a diode: no current for negative voltage and up to about {given('knee'):g} V, then a steep rise. Right, a "
                    f"transistor: a steep line through the origin when its gate is at {gate_on:g} V and a flat line at zero current when "
                    f"the gate is below {threshold:g} V.",
-                   f"三幅电流随电压变化的小图。左：{r:g} 欧的电阻，是一条过原点的直线。中：二极管，电压为负以及低于约 {given('knee'):g} V 时没有电流，"
+                   f"三幅电流随电压变化的小图。左：{r:g} {OMEGA} 的电阻，是一条过原点的直线。中：二极管，电压为负以及低于约 {given('knee'):g} V 时没有电流，"
                    f"之后电流陡升。右：晶体管，栅极为 {gate_on:g} V 时是一条过原点的陡线，栅极低于 {threshold:g} V 时是电流为零的平线。"))
     s, top = size("small"), 5.6
     panels = []
@@ -91,7 +91,7 @@ def fig_diode() -> Figure:
                    f"and rises steeply. The straight-line model is zero up to {knee:.2f} V and then a straight line with a slope of one "
                    f"ampere per {1e3 * r_d:.0f} millivolts. At {i:g} A the curve is at {curve:.2f} V and the line at {line:.2f} V.",
                    f"两条曲线。指数模型在电压为负以及低于约半伏时电流为零，然后向上弯曲并陡升。折线模型在 {knee:.2f} V 以下为零，"
-                   f"之后是一条直线，每 {1e3 * r_d:.0f} 毫伏增加 1 A。在 {i:g} A 处，曲线为 {curve:.2f} V，直线为 {line:.2f} V。"))
+                   f"之后是一条直线，每 {1e3 * r_d:.0f} mV 增加 1 A。在 {i:g} A 处，曲线为 {curve:.2f} V，直线为 {line:.2f} V。"))
     top = 5.6
     plot = Plot(fig, 40, 10, 380, 170, (-0.6, 1.0), (-0.6, top))
     plot.grid([0.0, 2.5, 5.0], ["0", "2.5", unit("5", "A")])
@@ -101,11 +101,11 @@ def fig_diode() -> Figure:
     plot.curve([(x, y) for x, y in diode_points("exponential", top) if x >= -0.6], "s1 thick")
     plot.marker(curve, i)
     plot.label(curve, i, T(f"{i:g} A: {curve:.2f} V and {line:.2f} V", f"{i:g} A：{curve:.2f} V 和 {line:.2f} V"), "end", dx=-units(10), dy=-units(7))
-    plot.label(-0.3, 0.0, T("blocking", "阻断"), "middle", dy=-units(7), cls="s secf")
+    plot.label(-0.3, 0.0, T("blocking", "关断"), "middle", dy=-units(7), cls="s secf")
     plot.xticks([-0.5, 0.0, 0.5, 1.0], [f"{MINUS}0.5", "0", "0.5", "1 V"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("exponential model", "指数模型")),
-                ("line", "s2", T(f"straight line: knee {knee:.2f} V, then {r_d:.2f} {OMEGA}", f"折线模型：拐点 {knee:.2f} V，之后 {r_d:.2f} {OMEGA}"))])
+                ("line", "s2", T(f"straight line: knee {knee:.2f} V, then {r_d:.2f} {OMEGA}", f"折线模型：门槛电压 {knee:.2f} V，之后 {r_d:.2f} {OMEGA}"))])
     fig.note(T("Assumed values; they describe no product.", "假设值，不对应任何产品。"))
     return fig
 
@@ -123,8 +123,8 @@ def fig_diode_load_line() -> Figure:
                    f"then almost vertical. A straight load line falls from 5 A at zero volts to zero at {source:.0f} V and crosses the "
                    f"diode characteristic at {v_on:.2f} V and {i_on:.2f} A. With the source reversed the load line is shifted to the left "
                    f"and meets the characteristic at minus {source:.0f} V and zero current.",
-                   f"上面是电路：{source:.0f} V 电源、{r:g} 欧电阻和二极管串成一个回路，二极管的方向与电源驱动电流的方向一致。"
-                   f"下面是二极管电流随二极管电压的变化，范围从 {MINUS}{source:.0f} V 到 +{source:.0f} V：拐点以下为零，之后几乎垂直上升。"
+                   f"上面是电路：{source:.0f} V 电源、{r:g} {OMEGA} 电阻和二极管串成一个回路，二极管的方向与电源驱动电流的方向一致。"
+                   f"下面是二极管电流随二极管电压的变化，范围从 {MINUS}{source:.0f} V 到 +{source:.0f} V：门槛电压以下为零，之后几乎垂直上升。"
                    f"一条负载线从 0 V 处的 5 A 下降到 {source:.0f} V 处的零，与二极管特性相交于 {v_on:.2f} V、{i_on:.2f} A。"
                    f"电源反接时负载线移到左边，与特性相交于 {MINUS}{source:.0f} V、电流为零处。"))
     sch = Schematic(fig, y=16.0)
@@ -144,7 +144,11 @@ def fig_diode_load_line() -> Figure:
     plot.curve([(-27.0, 0.0), (knee, 0.0), (knee + r_d * top, top)], "s1 thick")
     plot.marker(v_on, i_on)
     plot.marker(-source, 0.0)
-    plot.label(27.0, top, T(f"on: {v_on:.2f} V, {i_on:.2f} A", f"导通：{v_on:.2f} V，{i_on:.2f} A"), "end", dy=-units(7))
+    on_label = T(f"on: {v_on:.2f} V, {i_on:.2f} A", f"导通：{v_on:.2f} V，{i_on:.2f} A")
+    if narrow():  # no room beside the point: the label stands above the plot, at its right end
+        plot.label(27.0, top, on_label, "end", dy=-units(7))
+    else:
+        plot.label(v_on, i_on, on_label, "start", dx=units(12), dy=-units(9))
     plot.label(-source, 0.0, T(f"off: {MINUS}{source:.0f} V, 0 A", f"关断：{MINUS}{source:.0f} V，0 A"), "start", dx=units(2), dy=-units(26))
     plot.xticks([-24.0, 0.0, 24.0], [f"{MINUS}24", "0", "24 V"])
     fig.cursor = size("small") * 0.8
@@ -164,8 +168,8 @@ def fig_transistor() -> Figure:
                  T(f"A family of curves. Each rises from the origin, bends over and becomes flat: at a gate voltage of 3 V at 1.25 A, at "
                    f"3.5 V at about 2.8 A, at 4 V at 5 A. At {gate_on:g} V the curve is a steep, almost straight line, a resistance of "
                    f"{r_on:g} ohms. A dashed curve joins the points where the curves become flat. Below {threshold:g} V the current is zero.",
-                   f"一族曲线。每条都从原点上升，然后弯曲并变平：栅极电压 3 V 时平在 1.25 A，3.5 V 时约 2.8 A，4 V 时 5 A。{gate_on:g} V 时曲线是一条"
-                   f"陡峭、近似笔直的线，相当于 {r_on:g} 欧的电阻。一条虚线连接各曲线开始变平的点。栅极低于 {threshold:g} V 时电流为零。"))
+                   f"一族曲线。每条都从原点上升，然后弯曲并变平：栅极电压 3 V 时在 1.25 A 处变平，3.5 V 时约 2.8 A，4 V 时 5 A。{gate_on:g} V 时曲线是一条"
+                   f"陡峭、近似笔直的线，相当于 {r_on:g} {OMEGA} 的电阻。一条虚线连接各曲线开始变平的点。栅极低于 {threshold:g} V 时电流为零。"))
     plot = Plot(fig, 40, 10, 340, 172, (0.0, span), (0.0, top))
     plot.grid([2.5, 5.0], ["2.5", unit("5", "A")])
     plot.curve(clipped([(span * k / 120, 0.5 * gain * (span * k / 120) ** 2) for k in range(121)], top), "sec dash")
@@ -264,8 +268,8 @@ def fig_conduction() -> Figure:
     p_t, p_d = v(tr["power_while_on"]), v(di["power_while_on"])
     loss_t, loss_d = v(tr["conduction_loss"]), v(di["conduction_loss"])
     s = size("small")
-    fig = Figure(84.0 + 96.0 + s * 6.6, T(f"While it conducts, the diode loses more than the transistor: {loss_d:.2f} W against {loss_t:.2f} W on average",
-                                         f"导通时二极管的损耗比晶体管大：平均 {loss_d:.2f} W 对 {loss_t:.2f} W"),
+    fig = Figure(84.0 + 96.0 + s * 6.6, T(f"Averaged over the period the diode loses {loss_d:.2f} W and the transistor {loss_t:.2f} W",
+                                         f"按周期平均，二极管损耗 {loss_d:.2f} W，晶体管损耗 {loss_t:.2f} W"),
                  T(f"Current in each device and the power lost in it over two switching periods, at a duty cycle of {duty:g}",
                    f"占空比为 {duty:g} 时，两个开关周期内各器件的电流和其中损耗的功率"),
                  T(f"Two plots over two switching periods. Above, the current: {i:g} A in the transistor during the first part of each "

@@ -24,7 +24,7 @@ A converter needs elements that conduct at one moment and block at the next. A d
 
 A diode has two terminals, the anode and the cathode, and lets current pass from the first to the second only. Count the voltage $$v$$ positive at the anode and the current $$i$$ into it.
 
-A common model of the curve is an exponential:
+A common model is an exponential:
 
 $$
 i = I_S\left(e^{v/V_S} - 1\right)
@@ -38,7 +38,7 @@ $$
 v = V_0 + r_D\,i
 $$
 
-with $$V_0$$ = 0.65 V and a small resistance $$r_D$$ = 0.04 Ω. At the 2.5 A of the small converter the line gives 0.75 V and the exponential 0.74 V.
+with $$V_0$$ = 0.65 V and a small resistance $$r_D$$ = 0.04 Ω. At 2.5 A, the current of this course's small converter, the line gives 0.75 V and the exponential 0.74 V. It is set to fit there; at 5 A it reads 0.08 V high.
 
 ## Is it on or off?
 
@@ -61,11 +61,11 @@ Source and resistor allow only the points of the load line $$i = (V - v)/R$$, th
 
 *Figure 4. A transistor at gate voltages of 3 V, 3.5 V, 4 V and 10 V, and below its threshold of 2 V.*
 
-The transistor of this course is the MOSFET. Its current flows between two terminals, the drain and the source, and a third, the gate, decides whether it may flow.
+The transistor of this course is the MOSFET. Its current flows between drain and source, and a third terminal, the gate, decides whether it may flow.
 
-What counts is the gate voltage $$v_{GS}$$, from gate to source. Below a threshold $$V_{th}$$, here 2 V, no current flows. Above it each gate voltage gives one curve of an assumed square-law model: it rises from the origin, then flattens at a current that the gate voltage sets.
+What counts is the gate-to-source voltage $$v_{GS}$$. Below a threshold $$V_{th}$$, here 2 V, no current flows. Above it each gate voltage gives one curve of an assumed square-law model: it rises from the origin, then flattens at a current set by the gate voltage.
 
-At 10 V the flat part lies far above any current of the circuit. What remains is the steep start, a straight line through the origin: a small on-resistance $$R_{on}$$, here 0.05 Ω.
+At 10 V the flat part lies far above any current of the circuit, and what remains is almost a straight line through the origin: a small on-resistance $$R_{on}$$, here 0.05 Ω.
 
 ## Fully on, fully off, never in between
 
@@ -73,15 +73,15 @@ At 10 V the flat part lies far above any current of the circuit. What remains is
 
 *Figure 5. The transistor in series with 4.8 Ω at a source of 24 V, at the gate voltage of its largest dissipation. On the AIPE website the gate voltage can be changed.*
 
-Put the transistor in the place of the diode and raise the gate voltage. The operating point climbs the load line, from 24 V without current to almost no voltage at nearly the full current. The power turned to heat in the transistor is
+Put the transistor in the place of the diode and raise the gate voltage: the operating point climbs the load line, from 24 V without current to almost no voltage. The power turned to heat in the transistor is
 
 $$
 p = v\,i
 $$
 
-the area of the shaded rectangle.
+the area of the shaded rectangle. On the load line $$p = v\,(V - v)/R$$, which is largest at $$v = V/2$$.
 
-At both ends the rectangle is thin. Off, the power is zero; fully on, at 10 V, it is 0.25 V times 4.95 A, or 1.2 W, while the resistor receives 117.5 W. In between, at 3.41 V, the transistor takes 12 V at 2.5 A and dissipates 30 W, as much as the resistor receives.
+Off, the power is zero; fully on, at 10 V, it is 0.25 V times 4.95 A, or 1.2 W, while the resistor receives 117.5 W. In between, at 3.41 V, the transistor takes 12 V at 2.5 A and dissipates 30 W.
 
 This is why power electronics switches. A transistor held in between controls power by turning it to heat; one that is only fully on or fully off controls it by timing.
 
@@ -91,7 +91,9 @@ This is why power electronics switches. A transistor held in between controls po
 
 *Figure 6. Currents and conduction losses in the small converter at a duty cycle of 0.5.*
 
-In the small converter the transistor carries 2.5 A while it is on, and the diode carries it for the rest of the period. Each current is a rectangle, with the average $$I_{avg}$$ and the RMS value $$I_{rms}$$ of [the lesson on periodic waveforms](../circuits/periodic-waveforms-average-rms-and-harmonics.md).
+The small converter is another circuit than Figure 5: its inductor holds the current at 2.5 A, whichever device conducts. The transistor carries it while on, the diode for the rest of the period.
+
+Each current is a rectangle, with the average $$I_{avg}$$ and the RMS value $$I_{rms}$$ of [the lesson on periodic waveforms](../circuits/periodic-waveforms-average-rms-and-harmonics.md).
 
 A knee voltage costs power in proportion to the average current, a resistance in proportion to the square of the RMS current:
 
@@ -105,11 +107,11 @@ A transistor and a diode together form the switching cell of the next lesson. Ch
 
 ## Worked example
 
-The devices of this lesson, with assumed values that describe no product, at the 2.5 A of the small converter.
+Assumed device values that describe no product; steps 1, 2, 4 and 5 at the 2.5 A of the small converter, step 3 on the load line of Figure 5.
 
 1. Diode drop from the exponential model: 0.74 V. From the straight line: 0.65 V + 0.04 Ω × 2.5 A = 0.75 V.
-2. Transistor fully on: 0.05 Ω × 2.5 A = 0.125 V, and 0.125 V × 2.5 A = 0.31 W while it conducts.
-3. The worst point of the load line of Figure 5: 12 V at 2.5 A, so 30 W in the transistor.
+2. Transistor fully on: 0.05 Ω × 2.5 A = 0.125 V, and 0.125 V × 2.5 A = 0.31 W.
+3. The worst point of that load line: 12 V at 2.5 A, so 30 W in the transistor.
 4. At a duty cycle of 0.5: 1.25 A average and 1.77 A RMS in each device.
 5. Conduction loss: diode $$V_0 I_{avg} + r_D I_{rms}^2$$ = 0.94 W, transistor $$R_{on} I_{rms}^2$$ = 0.16 W.
 
@@ -123,15 +125,15 @@ python labs/foundations/diodes_and_transistors.py --duty 0.25
 python labs/foundations/diodes_and_transistors.py --on-resistance 0.1
 ```
 
-The script needs only Python. In its long output the numbers of this lesson stand in `diode`, `diode_circuit`, `worst_point` and `on_state`.
+The script needs only Python; this lesson's numbers stand in `diode`, `diode_circuit`, `worst_point` and `on_state` of its output.
 
-It finds every operating point by bisection and checks the power balance of the circuit. Predict first: at a duty cycle of 0.25, which device loses more and which less?
+Predict first: at a duty cycle of 0.25, which device loses more and which less?
 
 ## Check yourself
 
 1. A diode with a knee voltage of 0.8 V and a resistance of 0.02 Ω carries a constant 10 A. What is its voltage, and what power does it turn to heat?
 2. A source of 12 V, a resistor of 100 Ω and a diode with a knee voltage of 0.65 V and negligible resistance are in series, the diode forward. Find the current, and the current when the diode is turned round.
-3. A source of 3 V charges a battery of 2.6 V through 10 Ω and a diode with a knee voltage of 0.65 V. Does the diode conduct? Use the method of this lesson.
+3. A source of 3 V charges a battery of 2.6 V through 10 Ω and a diode with a knee voltage of 0.65 V, the diode forward. Does the diode conduct? Use the method of this lesson.
 4. A transistor with an on-resistance of 0.02 Ω carries 10 A for 30 % of each period and nothing otherwise. What is its conduction loss?
 5. A source of 48 V feeds a load of 12 Ω through a transistor. What is the most the transistor can dissipate when its gate voltage is held in between, and what does it dissipate fully on with 0.02 Ω?
 
@@ -147,7 +149,7 @@ It finds every operating point by bisection and checks the power balance of the 
 
 ## Where AIPE uses this
 
-[The switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) puts two such switches into one circuit, and [The ideal switch and the devices that approximate it](../../power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md) compares device classes with the two models met here.
+[The switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) puts two such switches into one circuit, and [The ideal switch and the devices that approximate it](../../power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md) compares device classes with the two models met here, writing $$R_{DS(on)}$$ for the on-resistance.
 
 Real device data are kept in the [AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/tree/v3.6.0), which the later device lessons use; this lesson uses assumed values and no data from it. No AIPE tool is needed for this lesson.
 

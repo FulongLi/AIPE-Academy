@@ -32,6 +32,7 @@ class DiodesAndTransistors(LessonChecks, unittest.TestCase):
             f(v(inputs["knee"]), 2, "V"), f(v(inputs["diode_resistance"]), 2, "Ω"), f(v(inputs["threshold"]), 0, "V"),
             f(v(inputs["gate_on"]), 0, "V"), f(v(inputs["on_resistance"]), 2, "Ω"),
             f(v(diode["drop_exponential"]), 2, "V"), f(v(diode["drop_straight_line"]), 2, "V"),
+            f(v(diode["largest_difference_in_the_range"]), 2, "V"), f(v(diode["against_current"][-1]["current"]), 0, "A"),
             f(v(circuit["forward"]["current"]), 2, "A"), f(v(circuit["forward"]["diode_voltage"]), 2, "V"),
             f(v(circuit["reversed"]["diode_voltage"]), 0, "V"),
             *[f(v(row["gate_voltage"]), 0 if v(row["gate_voltage"]).is_integer() else 1, "V") for row in d["transistor"]["curves"]],
@@ -60,6 +61,16 @@ class DiodesAndTransistors(LessonChecks, unittest.TestCase):
         # The current multiplies by e with every slope voltage, and backwards it is the negligible scale current.
         self.assertAlmostEqual(lab.diode_current(0.70, 1e-6, 0.05) / lab.diode_current(0.65, 1e-6, 0.05), math.e, places=4)
         self.assertLess(v(diode["reverse_current_exponential"]), 1e-5)
+        # The line is set to fit at the converter current; it is farthest off at the end of the range, at twice that current.
+        last = diode["against_current"][-1]
+        self.assertAlmostEqual(v(last["current"]), 2 * v(d["inputs"]["current"]))
+        self.assertAlmostEqual(v(last["difference"]), v(diode["largest_difference_in_the_range"]))
+        self.assertGreater(v(last["difference"]), 0.0)  # the line reads high there
+        # On the load line p = v (V - v) / R, largest where the transistor takes half the source voltage.
+        source, r = v(d["inputs"]["voltage"]), v(d["inputs"]["resistance"])
+        best = max((x * (source - x) / r, x) for x in (source * k / 1000 for k in range(1001)))
+        self.assertAlmostEqual(best[1], source / 2)
+        self.assertAlmostEqual(best[0], v(worst["power"]), places=5)
         # Forward the assumption "on" holds, reversed the assumption "off"; reversed and assumed on the current is negative.
         self.assertTrue(circuit["forward"]["consistent"] and circuit["reversed"]["consistent"])
         self.assertLess(v(circuit["reversed"]["if_assumed_on"]["current"]), 0.0)

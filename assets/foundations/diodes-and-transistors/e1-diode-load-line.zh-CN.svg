@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 343.98" width="720" height="562.88" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">正向时二极管只占 0.84 V，其余落在电阻上；反向时它承受全部 24 V，没有电流</title>
-<desc id="figure-desc">上面是电路：24 V 电源、4.8 欧电阻和二极管串成一个回路，二极管的方向与电源驱动电流的方向一致。下面是二极管电流随二极管电压的变化，范围从 −24 V 到 +24 V：拐点以下为零，之后几乎垂直上升。一条负载线从 0 V 处的 5 A 下降到 24 V 处的零，与二极管特性相交于 0.84 V、4.82 A。电源反接时负载线移到左边，与特性相交于 −24 V、电流为零处。</desc>
+<desc id="figure-desc">上面是电路：24 V 电源、4.8 Ω 电阻和二极管串成一个回路，二极管的方向与电源驱动电流的方向一致。下面是二极管电流随二极管电压的变化，范围从 −24 V 到 +24 V：门槛电压以下为零，之后几乎垂直上升。一条负载线从 0 V 处的 5 A 下降到 24 V 处的零，与二极管特性相交于 0.84 V、4.82 A。电源反接时负载线移到左边，与特性相交于 −24 V、电流为零处。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">正向时二极管只占 0.84 V，其余落在电阻上；反向时它承受全部 24 V，没有电流</text>
 <text x="6" y="22.55" class="s secf">电源正接时的电路；下面是二极管特性和 24 V 串 4.8 Ω 的负载线，电源取两个方向</text>
@@ -39,7 +39,7 @@
 <polyline points="40,260.71 234.57,260.71 236.15,120.71" class="s1 thick"/>
 <circle cx="235.93" cy="140.1" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="61.11" cy="260.71" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="420" y="116.43" class="s" text-anchor="end">导通：0.84 V，4.82 A</text>
+<text x="243.27" y="134.6" class="s" text-anchor="start">导通：0.84 V，4.82 A</text>
 <text x="62.33" y="244.82" class="s" text-anchor="start">关断：−24 V，0 A</text>
 <text x="61.11" y="299.88" class="s secf num" text-anchor="middle">−24</text>
 <text x="230" y="299.88" class="s secf num" text-anchor="middle">0</text>
