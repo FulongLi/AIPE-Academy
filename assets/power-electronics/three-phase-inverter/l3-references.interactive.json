@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "figure": "l3-references",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "added-signal",
+    "kind": "steps",
+    "label": {
+      "en": "Signal added to all three references",
+      "zh-CN": "加到三相调制波上的信号"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "l3-references.f01",
+      "value": {
+        "en": "Sine alone",
+        "zh-CN": "纯正弦"
+      },
+      "alt": {
+        "en": "Sine alone at a modulation index of 1.08: the reference of leg a has a peak of 1.08, beyond the carrier range. The signal added to all three legs has a peak of 0.",
+        "zh-CN": "纯正弦，调制比 1.08：a 相调制波峰值 1.08，超出载波范围。加到三个桥臂上的信号峰值为 0。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the reference",
+            "zh-CN": "调制波峰值"
+          },
+          "value": {
+            "en": "1.08",
+            "zh-CN": "1.08"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the added signal",
+            "zh-CN": "加入信号的峰值"
+          },
+          "value": {
+            "en": "0",
+            "zh-CN": "0"
+          }
+        },
+        {
+          "label": {
+            "en": "Reference against the carrier",
+            "zh-CN": "调制波与载波相比"
+          },
+          "value": {
+            "en": "beyond the carrier range",
+            "zh-CN": "超出载波范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l3-references",
+      "value": {
+        "en": "One-sixth third harmonic",
+        "zh-CN": "六分之一三次谐波"
+      },
+      "alt": {
+        "en": "One-sixth third harmonic at a modulation index of 1.08: the reference of leg a has a peak of 0.94, inside the carrier range. The signal added to all three legs has a peak of 0.18.",
+        "zh-CN": "六分之一三次谐波，调制比 1.08：a 相调制波峰值 0.94，在载波范围之内。加到三个桥臂上的信号峰值为 0.18。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the reference",
+            "zh-CN": "调制波峰值"
+          },
+          "value": {
+            "en": "0.94",
+            "zh-CN": "0.94"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the added signal",
+            "zh-CN": "加入信号的峰值"
+          },
+          "value": {
+            "en": "0.18",
+            "zh-CN": "0.18"
+          }
+        },
+        {
+          "label": {
+            "en": "Reference against the carrier",
+            "zh-CN": "调制波与载波相比"
+          },
+          "value": {
+            "en": "inside the carrier range",
+            "zh-CN": "在载波范围之内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l3-references.f03",
+      "value": {
+        "en": "Min-max (space-vector)",
+        "zh-CN": "min-max（空间矢量）"
+      },
+      "alt": {
+        "en": "Min-max (space-vector) at a modulation index of 1.08: the reference of leg a has a peak of 0.94, inside the carrier range. The signal added to all three legs has a peak of 0.27.",
+        "zh-CN": "min-max（空间矢量），调制比 1.08：a 相调制波峰值 0.94，在载波范围之内。加到三个桥臂上的信号峰值为 0.27。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Peak of the reference",
+            "zh-CN": "调制波峰值"
+          },
+          "value": {
+            "en": "0.94",
+            "zh-CN": "0.94"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the added signal",
+            "zh-CN": "加入信号的峰值"
+          },
+          "value": {
+            "en": "0.27",
+            "zh-CN": "0.27"
+          }
+        },
+        {
+          "label": {
+            "en": "Reference against the carrier",
+            "zh-CN": "调制波与载波相比"
+          },
+          "value": {
+            "en": "inside the carrier range",
+            "zh-CN": "在载波范围之内"
+          }
+        }
+      ]
+    }
+  ]
+}

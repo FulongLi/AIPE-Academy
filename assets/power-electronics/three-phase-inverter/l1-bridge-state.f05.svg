@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 297.43" width="720" height="486.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">State (0, 1, 1): legs b and c to the positive rail, a to the negative</title>
+<desc id="figure-desc">Three half-bridge legs between the DC rails feed a star-connected load. Legs b and c are connected to the positive rail, leg a to the negative rail. With an 800 V DC link the line voltages a to b, b to c and c to a are −800 V, 0 V and +800 V; the phase voltages of a, b and c are −533 V, +267 V and +267 V; the star point of the load is at +133 V against the midpoint O.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">State (0, 1, 1): legs b and c to the positive rail, a to the negative</text>
+<text x="6" y="22.55" class="s secf">Two-level bridge, DC link 800 V, star-connected load without neutral</text>
+<g transform="translate(0 29.15)">
+<polyline points="25,34 25,8 285,8" class="ink"/>
+<polyline points="25,86 25,138" class="ink"/>
+<polyline points="25,190 25,216 285,216" class="ink"/>
+<polyline points="129,60 129,164" class="s1"/>
+<polyline points="129,86 363,86" class="s1"/>
+<polyline points="207,60 207,164" class="s2"/>
+<polyline points="207,112 363,112" class="s2"/>
+<polyline points="285,60 285,164" class="s3"/>
+<polyline points="285,138 363,138" class="s3"/>
+<polyline points="415,86 415,138" class="ink"/>
+<path d="M 25 73 L 25 86" class="ink"/>
+<path d="M 38 60 C 38 67.18 32.18 73 25 73 C 17.82 73 12 67.18 12 60 C 12 52.82 17.82 47 25 47 C 32.18 47 38 52.82 38 60 Z" class="ink"/>
+<path d="M 25 34 L 25 47" class="ink"/>
+<path d="M 21.1 54.15 L 28.9 54.15" class="ink"/>
+<path d="M 25 50.25 L 25 58.05" class="ink"/>
+<path d="M 21.1 65.85 L 28.9 65.85" class="ink"/>
+<path d="M 25 177 L 25 190" class="ink"/>
+<path d="M 38 164 C 38 171.18 32.18 177 25 177 C 17.82 177 12 171.18 12 164 C 12 156.82 17.82 151 25 151 C 32.18 151 38 156.82 38 164 Z" class="ink"/>
+<path d="M 25 138 L 25 151" class="ink"/>
+<path d="M 21.1 158.15 L 28.9 158.15" class="ink"/>
+<path d="M 25 154.25 L 25 162.05" class="ink"/>
+<path d="M 21.1 169.85 L 28.9 169.85" class="ink"/>
+<path d="M 129 8 L 129 21" class="s1"/>
+<path d="M 129 60 L 129 47" class="s1"/>
+<path d="M 129 47 L 141.35 24.25" class="s1"/>
+<circle cx="129" cy="21" r="1.82" class="s1f" style="stroke:none"/>
+<circle cx="129" cy="47" r="1.82" class="s1f" style="stroke:none"/>
+<path d="M 129 164 L 129 177" class="s1 thick"/>
+<path d="M 129 216 L 129 203" class="s1 thick"/>
+<path d="M 129 203 L 129 177" class="s1 thick"/>
+<circle cx="129" cy="177" r="1.82" class="s1f" style="stroke:none"/>
+<circle cx="129" cy="203" r="1.82" class="s1f" style="stroke:none"/>
+<path d="M 415 86 L 402 86" class="s1"/>
+<path d="M 376 86 L 363 86" class="s1"/>
+<path d="M 389 92.5 L 376 92.5 L 376 79.5 L 402 79.5 L 402 92.5 L 389 92.5" class="s1"/>
+<path d="M 207 8 L 207 21" class="s2 thick"/>
+<path d="M 207 60 L 207 47" class="s2 thick"/>
+<path d="M 207 47 L 207 21" class="s2 thick"/>
+<circle cx="207" cy="21" r="1.82" class="s2f" style="stroke:none"/>
+<circle cx="207" cy="47" r="1.82" class="s2f" style="stroke:none"/>
+<path d="M 207 164 L 207 177" class="s2"/>
+<path d="M 207 216 L 207 203" class="s2"/>
+<path d="M 207 203 L 219.35 180.25" class="s2"/>
+<circle cx="207" cy="177" r="1.82" class="s2f" style="stroke:none"/>
+<circle cx="207" cy="203" r="1.82" class="s2f" style="stroke:none"/>
+<path d="M 415 112 L 402 112" class="s2"/>
+<path d="M 376 112 L 363 112" class="s2"/>
+<path d="M 389 118.5 L 376 118.5 L 376 105.5 L 402 105.5 L 402 118.5 L 389 118.5" class="s2"/>
+<path d="M 285 8 L 285 21" class="s3 thick"/>
+<path d="M 285 60 L 285 47" class="s3 thick"/>
+<path d="M 285 47 L 285 21" class="s3 thick"/>
+<circle cx="285" cy="21" r="1.82" class="s3f" style="stroke:none"/>
+<circle cx="285" cy="47" r="1.82" class="s3f" style="stroke:none"/>
+<path d="M 285 164 L 285 177" class="s3"/>
+<path d="M 285 216 L 285 203" class="s3"/>
+<path d="M 285 203 L 297.35 180.25" class="s3"/>
+<circle cx="285" cy="177" r="1.82" class="s3f" style="stroke:none"/>
+<circle cx="285" cy="203" r="1.82" class="s3f" style="stroke:none"/>
+<path d="M 415 138 L 402 138" class="s3"/>
+<path d="M 376 138 L 363 138" class="s3"/>
+<path d="M 389 144.5 L 376 144.5 L 376 131.5 L 402 131.5 L 402 144.5 L 389 144.5" class="s3"/>
+<circle cx="129" cy="86" r="2.21" class="s1f" style="stroke:none"/>
+<circle cx="207" cy="112" r="2.21" class="s2f" style="stroke:none"/>
+<circle cx="285" cy="138" r="2.21" class="s3f" style="stroke:none"/>
+<circle cx="129" cy="8" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="129" cy="216" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="207" cy="8" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="207" cy="216" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="415" cy="112" r="2.21" class="inkf" style="stroke:none"/>
+<text x="19.15" y="114.98" class="" text-anchor="end">O</text>
+<text x="149.8" y="36.75" class="s secf" text-anchor="start">S1</text>
+<text x="149.8" y="192.75" class="s secf" text-anchor="start">S4</text>
+<text x="123.15" y="75.98" class="" text-anchor="end">a</text>
+<text x="227.8" y="36.75" class="s secf" text-anchor="start">S3</text>
+<text x="227.8" y="192.75" class="s secf" text-anchor="start">S6</text>
+<text x="201.15" y="101.98" class="" text-anchor="end">b</text>
+<text x="305.8" y="36.75" class="s secf" text-anchor="start">S5</text>
+<text x="305.8" y="192.75" class="s secf" text-anchor="start">S2</text>
+<text x="279.15" y="127.98" class="" text-anchor="end">c</text>
+<text x="420.85" y="101.98" class="" text-anchor="start">n</text>
+<text x="389" y="71.82" class="s secf" text-anchor="middle">load</text>
+<circle cx="8.44" cy="233.09" r="2.44" class="inkf" style="stroke:none"/>
+<text x="14.56" y="235.43" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ab</tspan><tspan dy="-0.21em"> = −800 V</tspan></text>
+<circle cx="112.44" cy="233.09" r="2.44" class="inkf" style="stroke:none"/>
+<text x="118.56" y="235.43" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">bc</tspan><tspan dy="-0.21em"> = 0 V</tspan></text>
+<circle cx="216.44" cy="233.09" r="2.44" class="inkf" style="stroke:none"/>
+<text x="222.56" y="235.43" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ca</tspan><tspan dy="-0.21em"> = +800 V</tspan></text>
+<circle cx="8.44" cy="244.45" r="2.44" class="s1f" style="stroke:none"/>
+<text x="14.56" y="246.8" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">an</tspan><tspan dy="-0.21em"> = −533 V</tspan></text>
+<circle cx="112.44" cy="244.45" r="2.44" class="s2f" style="stroke:none"/>
+<text x="118.56" y="246.8" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">bn</tspan><tspan dy="-0.21em"> = +267 V</tspan></text>
+<circle cx="216.44" cy="244.45" r="2.44" class="s3f" style="stroke:none"/>
+<text x="222.56" y="246.8" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">cn</tspan><tspan dy="-0.21em"> = +267 V</tspan></text>
+<circle cx="8.44" cy="255.82" r="2.44" class="secf" style="stroke:none"/>
+<text x="14.56" y="258.17" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">nO</tspan><tspan dy="-0.21em"> = +133 V: star point against midpoint O</tspan></text>
+</g>
+<g transform="translate(0 293.76)">
+
+</g>
+</svg>

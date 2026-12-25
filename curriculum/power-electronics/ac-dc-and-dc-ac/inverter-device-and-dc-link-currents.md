@@ -14,7 +14,7 @@ A device is not chosen on the output current but on the share of it that the dev
 
 ![The phase current over one period and the part of it carried by the upper position of leg a: the switch while the current is positive, the diode while it is negative](../../../assets/power-electronics/three-phase-inverter/l4-who-conducts.svg)
 
-*Figure 1. Phase current (dashed) and what the upper position of leg a carries, averaged over each carrier period, at the 10 kW point.*
+*Figure 1. Phase current (dashed) and what the upper position of leg a carries, averaged over each carrier period, at the 10 kW point. On the AIPE website the angle by which the current lags can be changed.*
 
 ## The current direction decides
 

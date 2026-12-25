@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 339.36" width="720" height="555.32" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">10% 阶跃超调 49%：相位裕度为 35°</title>
+<desc id="figure-desc">d 轴电流给定阶跃 10%（18.4 A → 20.4 A）的仿真响应，穿越频率为开关频率的 1/10。电流在一个采样周期后开始变化，从 10% 升到 90% 用时 0.1 ms，超调 49%，1.59 ms 后保持在给定的 ±2% 以内。有解耦时 q 轴电流扰动 0.11 A，无解耦时为 0.19 A。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">10% 阶跃超调 49%：相位裕度为 35°</text>
+<text x="6" y="22.55" class="s secf">d 轴给定阶跃仿真，穿越频率为开关频率的 1/10。上：d 轴电流（安），虚线为给定。下：q 轴电流变化量</text>
+<g transform="translate(0 29.15)">
+<line x1="46" y1="119" x2="386" y2="119" class="grid thin"/>
+<text x="42.33" y="121.57" class="s secf num" text-anchor="end">18.5</text>
+<line x1="46" y1="89" x2="386" y2="89" class="grid thin"/>
+<text x="42.33" y="91.57" class="s secf num" text-anchor="end">19.5</text>
+<line x1="46" y1="59" x2="386" y2="59" class="grid thin"/>
+<text x="42.33" y="61.57" class="s secf num" text-anchor="end">20.5</text>
+<line x1="46" y1="29" x2="386" y2="29" class="grid thin"/>
+<text x="42.33" y="31.57" class="s secf num" text-anchor="end">21.5</text>
+<line x1="46" y1="61.63" x2="386" y2="61.63" class="sec dash"/>
+<polyline points="46,122.86 57.33,122.86 68.67,84.38 80,45.93 91.33,31.7 102.67,41.58 114,60.31 125.33,72.79 136.67,73.55 148,66.56 159.33,59.15 170.67,56.13 182,57.71 193.33,61.12 204.67,63.53 216,63.81 227.33,62.63 238.67,61.28 250,60.68 261.33,60.91 272.67,61.49 284,61.92 295.33,62 306.67,61.82 318,61.59 329.33,61.48 340.67,61.51 352,61.6 363.33,61.67 374.67,61.69 386,61.66" class="s1 thick"/>
+<circle cx="386" cy="61.66" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="390.89" y="64.23" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="46" y1="238.29" x2="386" y2="238.29" class="grid thin"/>
+<text x="42.33" y="240.85" class="s secf num" text-anchor="end">−0.4</text>
+<line x1="46" y1="215.43" x2="386" y2="215.43" class="grid thin"/>
+<text x="42.33" y="218" class="s secf num" text-anchor="end">−0.2</text>
+<line x1="46" y1="192.57" x2="386" y2="192.57" class="grid thin"/>
+<text x="42.33" y="195.14" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="169.71" x2="386" y2="169.71" class="grid thin"/>
+<text x="42.33" y="172.28" class="s secf num" text-anchor="end">+0.2</text>
+<polyline points="46,192.57 57.33,192.57 68.67,194.86 80,201.73 91.33,210.29 102.67,214.77 114,212.13 125.33,204.79 136.67,198.32 148,196.85 159.33,200.34 170.67,205.4 182,208.32 193.33,207.73 204.67,204.93 216,202.31 227.33,201.53 238.67,202.56 250,204.22 261.33,205.23 272.67,205.14 284,204.32 295.33,203.52 306.67,203.25 318,203.5 329.33,203.95 340.67,204.24 352,204.23 363.33,204.01 374.67,203.79 386,203.7" class="sec dash"/>
+<polyline points="46,192.57 57.33,192.57 68.67,194.86 80,201.73 91.33,205.71 102.67,201.04 114,190.48 125.33,182.17 136.67,181.95 148,188.8 159.33,196.75 170.67,200.17 182,197.8 193.33,192.62 204.67,188.78 216,188.43 227.33,190.85 238.67,193.66 250,194.93 261.33,194.3 272.67,192.74 284,191.55 295.33,191.38 306.67,192.01 318,192.79 329.33,193.16 340.67,193.03 352,192.64 363.33,192.33 374.67,192.27 386,192.41" class="s4 thick"/>
+<text x="390.89" y="195.14" class="s" text-anchor="start"><tspan font-style="italic">Δi</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="46" y="253.17" class="s secf num" text-anchor="middle">0</text>
+<text x="159.9" y="253.17" class="s secf num" text-anchor="middle">1 ms</text>
+<text x="273.8" y="253.17" class="s secf num" text-anchor="middle">2 ms</text>
+<text x="387.7" y="253.17" class="s secf num" text-anchor="middle">3 ms</text>
+</g>
+<g transform="translate(0 288.76)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">相位裕度 35.0°，超调 49%</text>
+<text x="6" y="30.8" class="s secf">1.59 ms 后保持在给定的 ±2% 以内</text>
+<line x1="6" y1="41.65" x2="19.44" y2="41.65" class="s4 thick"/>
+<text x="23.11" y="44" class="s">有解耦</text>
+<line x1="59.11" y1="41.65" x2="72.56" y2="41.65" class="sec dash thick"/>
+<text x="76.22" y="44" class="s">无解耦：按 L/R = 125 ms 衰减</text>
+</g>
+</svg>

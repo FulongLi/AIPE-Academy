@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "figure": "l1-bridge-state",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "state",
+    "kind": "steps",
+    "label": {
+      "en": "Switching state",
+      "zh-CN": "开关状态"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "l1-bridge-state.f01",
+      "value": {
+        "en": "V0 (0, 0, 0)",
+        "zh-CN": "V0 (0, 0, 0)"
+      },
+      "alt": {
+        "en": "State V0 (0, 0, 0). All three legs are connected to the negative rail, so the load sees no voltage. Line voltage a to b 0 V, phase voltage of a 0 V, star point against the midpoint −400 V.",
+        "zh-CN": "状态 V0 (0, 0, 0)。三个桥臂都接负母线，负载上没有电压。线电压 ab 为 0 V，a 相相电压 0 V，中性点相对中点为 −400 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Line voltage a to b",
+            "zh-CN": "线电压 ab"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase voltage of a",
+            "zh-CN": "a 相相电压"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Star point against midpoint O",
+            "zh-CN": "中性点相对中点 O"
+          },
+          "value": {
+            "en": "−400 V",
+            "zh-CN": "−400 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l1-bridge-state",
+      "value": {
+        "en": "V1 (1, 0, 0)",
+        "zh-CN": "V1 (1, 0, 0)"
+      },
+      "alt": {
+        "en": "State V1 (1, 0, 0). Leg a is connected to the positive rail, legs b and c to the negative rail. Line voltage a to b +800 V, phase voltage of a +533 V, star point against the midpoint −133 V.",
+        "zh-CN": "状态 V1 (1, 0, 0)。a 相接正母线，b、c 相接负母线。线电压 ab 为 +800 V，a 相相电压 +533 V，中性点相对中点为 −133 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Line voltage a to b",
+            "zh-CN": "线电压 ab"
+          },
+          "value": {
+            "en": "+800 V",
+            "zh-CN": "+800 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase voltage of a",
+            "zh-CN": "a 相相电压"
+          },
+          "value": {
+            "en": "+533 V",
+            "zh-CN": "+533 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Star point against midpoint O",
+            "zh-CN": "中性点相对中点 O"
+          },
+          "value": {
+            "en": "−133 V",
+            "zh-CN": "−133 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l1-bridge-state.f03",
+      "value": {
+        "en": "V2 (1, 1, 0)",
+        "zh-CN": "V2 (1, 1, 0)"
+      },
+      "alt": {
+        "en": "State V2 (1, 1, 0). Legs a and b are connected to the positive rail, leg c to the negative rail. Line voltage a to b 0 V, phase voltage of a +267 V, star point against the midpoint +133 V.",
+        "zh-CN": "状态 V2 (1, 1, 0)。a、b 相接正母线，c 相接负母线。线电压 ab 为 0 V，a 相相电压 +267 V，中性点相对中点为 +133 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Line voltage a to b",
+            "zh-CN": "线电压 ab"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase voltage of a",
+            "zh-CN": "a 相相电压"
+          },
+          "value": {
+            "en": "+267 V",
+            "zh-CN": "+267 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Star point against midpoint O",
+            "zh-CN": "中性点相对中点 O"
+          },
+          "value": {
+            "en": "+133 V",
+            "zh-CN": "+133 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l1-bridge-state.f04",
+      "value": {
+        "en": "V3 (0, 1, 0)",
+        "zh-CN": "V3 (0, 1, 0)"
+      },
+      "alt": {
+        "en": "State V3 (0, 1, 0). Leg b is connected to the positive rail, legs a and c to the negative rail. Line voltage a to b −800 V, phase voltage of a −267 V, star point against the midpoint −133 V.",
+        "zh-CN": "状态 V3 (0, 1, 0)。b 相接正母线，a、c 相接负母线。线电压 ab 为 −800 V，a 相相电压 −267 V，中性点相对中点为 −133 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Line voltage a to b",
+            "zh-CN": "线电压 ab"
+          },
+          "value": {
+            "en": "−800 V",
+            "zh-CN": "−800 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase voltage of a",
+            "zh-CN": "a 相相电压"
+          },
+          "value": {
+            "en": "−267 V",
+            "zh-CN": "−267 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Star point against midpoint O",
+            "zh-CN": "中性点相对中点 O"
+          },
+          "value": {
+            "en": "−133 V",
+            "zh-CN": "−133 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l1-bridge-state.f05",
+      "value": {
+        "en": "V4 (0, 1, 1)",
+        "zh-CN": "V4 (0, 1, 1)"
+      },
+      "alt": {
+        "en": "State V4 (0, 1, 1). Legs b and c are connected to the positive rail, leg a to the negative rail. Line voltage a to b −800 V, phase voltage of a −533 V, star point against the midpoint +133 V.",
+        "zh-CN": "状态 V4 (0, 1, 1)。b、c 相接正母线，a 相接负母线。线电压 ab 为 −800 V，a 相相电压 −533 V，中性点相对中点为 +133 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Line voltage a to b",
+            "zh-CN": "线电压 ab"
+          },
+          "value": {
+            "en": "−800 V",
+            "zh-CN": "−800 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase voltage of a",
+            "zh-CN": "a 相相电压"
+          },
+          "value": {
+            "en": "−533 V",
+            "zh-CN": "−533 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Star point against midpoint O",
+            "zh-CN": "中性点相对中点 O"
+          },
+          "value": {
+            "en": "+133 V",
+            "zh-CN": "+133 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l1-bridge-state.f06",
+      "value": {
+        "en": "V5 (0, 0, 1)",
+        "zh-CN": "V5 (0, 0, 1)"
+      },
+      "alt": {
+        "en": "State V5 (0, 0, 1). Leg c is connected to the positive rail, legs a and b to the negative rail. Line voltage a to b 0 V, phase voltage of a −267 V, star point against the midpoint −133 V.",
+        "zh-CN": "状态 V5 (0, 0, 1)。c 相接正母线，a、b 相接负母线。线电压 ab 为 0 V，a 相相电压 −267 V，中性点相对中点为 −133 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Line voltage a to b",
+            "zh-CN": "线电压 ab"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase voltage of a",
+            "zh-CN": "a 相相电压"
+          },
+          "value": {
+            "en": "−267 V",
+            "zh-CN": "−267 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Star point against midpoint O",
+            "zh-CN": "中性点相对中点 O"
+          },
+          "value": {
+            "en": "−133 V",
+            "zh-CN": "−133 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l1-bridge-state.f07",
+      "value": {
+        "en": "V6 (1, 0, 1)",
+        "zh-CN": "V6 (1, 0, 1)"
+      },
+      "alt": {
+        "en": "State V6 (1, 0, 1). Legs a and c are connected to the positive rail, leg b to the negative rail. Line voltage a to b +800 V, phase voltage of a +267 V, star point against the midpoint +133 V.",
+        "zh-CN": "状态 V6 (1, 0, 1)。a、c 相接正母线，b 相接负母线。线电压 ab 为 +800 V，a 相相电压 +267 V，中性点相对中点为 +133 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Line voltage a to b",
+            "zh-CN": "线电压 ab"
+          },
+          "value": {
+            "en": "+800 V",
+            "zh-CN": "+800 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase voltage of a",
+            "zh-CN": "a 相相电压"
+          },
+          "value": {
+            "en": "+267 V",
+            "zh-CN": "+267 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Star point against midpoint O",
+            "zh-CN": "中性点相对中点 O"
+          },
+          "value": {
+            "en": "+133 V",
+            "zh-CN": "+133 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l1-bridge-state.f08",
+      "value": {
+        "en": "V7 (1, 1, 1)",
+        "zh-CN": "V7 (1, 1, 1)"
+      },
+      "alt": {
+        "en": "State V7 (1, 1, 1). All three legs are connected to the positive rail, so the load sees no voltage. Line voltage a to b 0 V, phase voltage of a 0 V, star point against the midpoint +400 V.",
+        "zh-CN": "状态 V7 (1, 1, 1)。三个桥臂都接正母线，负载上没有电压。线电压 ab 为 0 V，a 相相电压 0 V，中性点相对中点为 +400 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Line voltage a to b",
+            "zh-CN": "线电压 ab"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase voltage of a",
+            "zh-CN": "a 相相电压"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Star point against midpoint O",
+            "zh-CN": "中性点相对中点 O"
+          },
+          "value": {
+            "en": "+400 V",
+            "zh-CN": "+400 V"
+          }
+        }
+      ]
+    }
+  ]
+}

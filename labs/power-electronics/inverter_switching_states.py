@@ -48,11 +48,12 @@ MODEL = "three-phase-two-level-bridge-switching-states"
 SIX_STEP_SEQUENCE = ((1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1), (1, 0, 1))
 STATE_NAMES = {(0, 0, 0): "V0", (1, 0, 0): "V1", (1, 1, 0): "V2", (0, 1, 0): "V3", (0, 1, 1): "V4",
                (0, 0, 1): "V5", (1, 0, 1): "V6", (1, 1, 1): "V7"}
+STATES = tuple(sorted(STATE_NAMES, key=lambda s: int(STATE_NAMES[s][1])))  # V0 to V7, the order of the state table
 
 
 def state_table(v_dc: float) -> list[dict]:
     rows = []
-    for state in sorted(STATE_NAMES, key=lambda s: int(STATE_NAMES[s][1])):
+    for state in STATES:
         pole, line, phase = core.pole_voltages(state, v_dc), core.line_voltages(state, v_dc), core.phase_voltages(state, v_dc)
         if abs(sum(line)) > 1e-9 * v_dc or abs(sum(phase)) > 1e-9 * v_dc:
             raise ValueError("internal check failed: line or phase voltages do not sum to zero")

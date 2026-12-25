@@ -63,7 +63,7 @@ places its zero on the plant pole. The loop gain becomes $$\omega_c/s$$: crossov
 
 ![Simulated step of the d-axis current reference from 18.4 A to 20.4 A, and the disturbance it causes on the q axis with and without decoupling](../../../assets/power-electronics/three-phase-inverter/l5-step-response.svg)
 
-*Figure 4. A 10 % step with the crossover at a twentieth of the switching frequency.*
+*Figure 4. A 10 % step with the crossover at a twentieth of the switching frequency. On the AIPE website the crossover frequency can be changed.*
 
 The new voltage is applied one period after the step, and the controller sees the first changed current sample one period later still. Then it rises in about 0.3 ms.
 

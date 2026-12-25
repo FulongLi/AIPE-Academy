@@ -14,7 +14,7 @@ Sine-triangle PWM stops at 78.5 % of the six-step fundamental. A signal that the
 
 ![A plain sinusoidal reference of amplitude 1.08 leaves the carrier range near its peaks; with a third harmonic added the flattened reference stays inside](../../../assets/power-electronics/three-phase-inverter/l3-references.svg)
 
-*Figure 1. The same fundamental with and without one-sixth third harmonic, at $$M$$ = 1.08.*
+*Figure 1. The same fundamental with and without one-sixth third harmonic, at $$M$$ = 1.08. On the AIPE website the added signal can be changed.*
 
 ## A common signal cancels between the legs
 

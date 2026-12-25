@@ -241,8 +241,10 @@ def carrier(x: float) -> float:
 
 
 def _crossing(func, lo: float, hi: float) -> float:
-    """Root of func in [lo, hi] by bisection; func(lo) and func(hi) have opposite signs."""
+    """Root of func in [lo, hi] by bisection; func(lo) and func(hi) have opposite signs, or func(lo) is the root."""
     f_lo = func(lo)
+    if f_lo == 0.0:  # the reference touches the carrier at its vertex (M = 1 exactly): the crossing is there
+        return lo
     for _ in range(60):
         mid = 0.5 * (lo + hi)
         f_mid = func(mid)

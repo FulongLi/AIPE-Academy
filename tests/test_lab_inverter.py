@@ -96,6 +96,19 @@ class CoreTests(unittest.TestCase):
             self.assertAlmostEqual((off - on) * 201, core.duty_cycle(reference), delta=0.01)
         self.assertLessEqual(previous, 1.0)
 
+    def test_a_reference_that_touches_the_carrier_gives_no_pulse_there(self):
+        # M = 1 with the peak of the reference on a vertex of the carrier: at the trough the on-window has no width,
+        # at the peak it runs through the end of the period, and the fundamental is still M V_dc / 2.
+        windows = core.gate_windows(1.0, 0.0, 9, 0)
+        self.assertEqual(windows[4], (4.5 / 9.0, 4.5 / 9.0))
+        self.assertEqual((windows[0][0], windows[-1][1]), (0.0, 1.0))
+        for k, (on, off) in enumerate(windows):
+            self.assertLessEqual(k / 9.0, on)
+            self.assertLessEqual(on, off)
+            self.assertLessEqual(off, (k + 1) / 9.0)
+        self.assertAlmostEqual(sum(off - on for on, off in windows), 0.5, places=9)
+        self.assertAlmostEqual(abs(core.pole_harmonic(windows, 800.0, 1)), 400.0, delta=0.01)
+
     def test_fundamental_and_sidebands_match_closed_forms(self):
         windows = core.gate_windows(0.7, 0.4, 201, 0)
         self.assertAlmostEqual(abs(core.pole_harmonic(windows, 800.0, 1)), 0.7 * 400.0, places=6)
@@ -180,6 +193,11 @@ class SwitchingStatesLabTests(unittest.TestCase):
             self.assertAlmostEqual(by_order[order]["line_voltage_rms"]["value"], by_order[1]["line_voltage_rms"]["value"] / order)
         self.assertTrue(no_nan(result))
 
+    def test_the_state_table_follows_the_exported_order(self):
+        self.assertEqual([states_lab.STATE_NAMES[state] for state in states_lab.STATES], [f"V{k}" for k in range(8)])
+        rows = states_lab.analyse()["states"]
+        self.assertEqual([tuple(row["state"][leg] for leg in "abc") for row in rows], list(states_lab.STATES))
+
     def test_everything_scales_with_the_dc_link(self):
         base, lower = states_lab.analyse(800.0), states_lab.analyse(600.0)
         self.assertAlmostEqual(lower["six_step"]["line_voltage_fundamental_rms"]["value"] / base["six_step"]["line_voltage_fundamental_rms"]["value"], 0.75)
@@ -214,6 +232,25 @@ class SpwmLabTests(unittest.TestCase):
         self.assertEqual(result["harmonics"]["largest_line_voltage_harmonic_below_half_the_carrier"]["value"], 0.0)
         self.assertAlmostEqual(result["current_ripple"]["ripple_rms"]["value"], 0.7385, places=4)
         self.assertTrue(no_nan(result))
+
+    def test_the_sweep_over_the_modulation_index(self):
+        result = spwm_lab.analyse()
+        rows = result["against_modulation_index"]
+        indices = [row["modulation_index"]["value"] for row in rows]
+        self.assertEqual(indices, sorted({*spwm_lab.MODULATION_STEPS, OP.modulation_index}))
+        self.assertEqual([row["is_the_operating_point"] for row in rows], [m == OP.modulation_index for m in indices])
+        for row in rows:
+            m_index = row["modulation_index"]["value"]
+            self.assertAlmostEqual(row["pole_voltage_fundamental_peak"]["value"], m_index * 400.0, places=6)
+            self.assertAlmostEqual(row["line_voltage_fundamental_rms"]["value"], m_index * 800.0 * math.sqrt(3.0 / 8.0), places=6)
+            self.assertAlmostEqual(row["duty_cycle_smallest"]["value"] + row["duty_cycle_largest"]["value"], 1.0)
+            self.assertAlmostEqual(row["duty_cycle_largest"]["value"], core.duty_cycle(m_index))
+        own = next(row for row in rows if row["is_the_operating_point"])
+        self.assertAlmostEqual(own["line_voltage_fundamental_rms"]["value"], result["fundamental"]["line_voltage_rms_from_switching_instants"]["value"], places=9)
+        self.assertAlmostEqual(rows[-1]["line_voltage_fundamental_rms"]["value"], result["linear_range"]["line_voltage_rms_at_limit"]["value"], places=6)
+        # Another operating point is one row of its own sweep, in its place.
+        lower_bus = spwm_lab.modulation_sweep(dataclasses.replace(OP, v_dc=700.0))
+        self.assertEqual([row["is_the_operating_point"] for row in lower_bus], [False, False, False, True, False])
 
     def test_line_voltage_rms_equals_the_sum_of_its_harmonics(self):
         low = dataclasses.replace(OP, pulses=21)
@@ -276,6 +313,22 @@ class ZeroSequenceLabTests(unittest.TestCase):
         self.assertFalse(result["aipe_electrical"]["available"])
         self.assertTrue(no_nan(result))
 
+    def test_the_three_references_at_the_lower_dc_link(self):
+        sag = zero_lab.analyse()["sagging_dc_link"]
+        rows, needed = sag["by_scheme"], sag["modulation_index_needed"]["value"]
+        self.assertEqual([row["scheme"] for row in rows], list(zero_lab.SCHEMES))
+        for row in rows:
+            self.assertEqual(row["reference_peak"]["value"], sag["reference_peak"][row["scheme"]]["value"])
+            self.assertEqual(row["inside_carrier_range"], sag["reachable"][row["scheme"]])
+            self.assertEqual(row["inside_carrier_range"], row["reference_peak"]["value"] <= 1.0)
+        sine, third, minmax = rows
+        self.assertAlmostEqual(sine["reference_peak"]["value"], needed)
+        self.assertEqual(sine["injected_signal_peak"]["value"], 0.0)
+        self.assertAlmostEqual(third["injected_signal_peak"]["value"], needed / 6.0)
+        self.assertAlmostEqual(minmax["injected_signal_peak"]["value"], needed / 4.0)
+        for row in (third, minmax):  # both signals lower the peak to sqrt(3)/2 of the sine
+            self.assertAlmostEqual(row["reference_peak"]["value"], math.sqrt(3.0) / 2.0 * needed, places=6)
+
     def test_space_vector_dwell_times(self):
         for degrees in (5, 20, 59, 61, 100, 185, 250, 331):
             theta = math.radians(degrees)
@@ -330,6 +383,41 @@ class CurrentsLabTests(unittest.TestCase):
                                1.0 * position["forward_current_avg"]["value"] + 0.030 * position["forward_current_rms"]["value"] ** 2
                                + 1.2 * position["reverse_current_avg"]["value"] + 0.025 * position["reverse_current_rms"]["value"] ** 2)
         self.assertTrue(no_nan(result))
+
+    def test_the_sweep_over_the_angle_of_lag(self):
+        result = currents_lab.analyse(run_ngspice=False)
+        rows = result["against_current_angle"]
+        angles = [row["current_lag_angle"]["value"] for row in rows]
+        self.assertEqual(angles, sorted({*currents_lab.LAG_ANGLES_DEG, math.degrees(OP.phi)}))
+        own = next(row for row in rows if row["is_the_operating_point"])
+        position = result["switched_model"]["high_side_position"]
+        for key in ("forward_current_avg", "forward_current_rms", "reverse_current_avg", "reverse_current_rms"):
+            self.assertEqual(own[key]["value"], position[key]["value"])
+        for row in rows:
+            # The same current amplitude at every angle; the power follows the cosine.
+            self.assertAlmostEqual(row["phase_current_peak_fundamental"]["value"], OP.current_peak)
+            self.assertAlmostEqual(row["power_factor_at_source"]["value"], math.cos(math.radians(row["current_lag_angle"]["value"])))
+            self.assertAlmostEqual(row["power"]["value"], OP.power * row["power_factor_at_source"]["value"] / OP.power_factor, places=6)
+            # Switch and diode together carry the rectified half wave; their difference is what M cos(phi) says.
+            product = row["modulation_index_times_displacement_factor"]["value"]
+            self.assertAlmostEqual(row["forward_current_avg"]["value"] + row["reverse_current_avg"]["value"], OP.current_peak / math.pi, delta=0.02)
+            self.assertAlmostEqual(row["forward_current_avg"]["value"] - row["reverse_current_avg"]["value"], OP.current_peak * product / 4.0, delta=0.02)
+        switch = [row["forward_current_avg"]["value"] for row in rows]
+        diode = [row["reverse_current_avg"]["value"] for row in rows]
+        self.assertEqual(switch, sorted(switch, reverse=True))
+        self.assertEqual(diode, sorted(diode))
+        self.assertLess(switch[-1] - diode[-1], 0.5)  # nearly reactive current: the two share almost equally
+
+    def test_an_angle_outside_the_linear_range_is_skipped_not_refused(self):
+        # At 676 V the operating point still fits; with the current further behind, the bridge voltage does not.
+        rows = currents_lab.analyse(dataclasses.replace(OP, v_dc=676.0), run_ngspice=False)["against_current_angle"]
+        self.assertNotIn("skipped", rows[1])
+        self.assertIn("linear range", rows[-1]["skipped"])
+        self.assertNotIn("forward_current_avg", rows[-1])
+        self.assertGreater(rows[-1]["modulation_index"]["value"], 1.0)
+        leading = currents_lab.angle_sweep(dataclasses.replace(OP, leading=True))
+        self.assertTrue(leading[0]["is_the_operating_point"])
+        self.assertLess(leading[0]["current_lag_angle"]["value"], 0.0)
 
     def test_trends(self):
         base = currents_lab.analyse(run_ngspice=False)["switched_model"]["high_side_position"]
@@ -428,6 +516,31 @@ class DqCurrentLoopLabTests(unittest.TestCase):
         self.assertIsNone(sweep[-1]["step_overshoot"]["value"])
         for row in sweep[:3]:
             self.assertAlmostEqual(row["phase_margin"]["value"], row["phase_margin_delay_estimate"]["value"], delta=1.5)
+
+    def test_step_response_sweep(self):
+        result = dq_lab.analyse()
+        rows = result["step_response_sweep"]
+        self.assertEqual([row["crossover_target"] for row in rows], [f"f_sw / {n:g}" for n in dq_lab.STEP_DIVISORS])
+        self.assertEqual([row["crossover_over_switching_frequency"]["value"] for row in rows], [1.0 / n for n in dq_lab.STEP_DIVISORS])
+        default = next(row for row in rows if row["crossover_target"] == "f_sw / 20")
+        for key in ("overshoot", "rise_time_10_90", "settling_time_2_percent", "i_q_peak_deviation_with_decoupling", "i_q_peak_deviation_without_decoupling"):
+            self.assertEqual(default[key]["value"], result["step_response"][key]["value"], key)
+        self.assertAlmostEqual(default["phase_margin"]["value"], result["margins"]["phase_margin"]["value"])
+        self.assertAlmostEqual(default["kp"]["value"], result["controller"]["kp"]["value"])
+        # Where the two sweeps meet they agree.
+        bandwidth = {row["crossover_target"]: row for row in result["bandwidth_sweep"]}
+        for row in rows:
+            self.assertNotIn("skipped", row)
+            if row["crossover_target"] in bandwidth:
+                self.assertEqual(row["phase_margin"]["value"], bandwidth[row["crossover_target"]]["phase_margin"]["value"])
+                self.assertEqual(row["overshoot"]["value"], bandwidth[row["crossover_target"]]["step_overshoot"]["value"])
+        margins = [row["phase_margin"]["value"] for row in rows]
+        overshoots = [row["overshoot"]["value"] for row in rows]
+        self.assertEqual(margins, sorted(margins, reverse=True))
+        self.assertEqual(overshoots, sorted(overshoots))
+        rises = [row["rise_time_10_90"]["value"] for row in rows]
+        self.assertEqual(rises, sorted(rises, reverse=True))
+        self.assertTrue(no_nan(rows))
 
     def test_step_reaches_the_reference(self):
         w_c = 2.0 * math.pi * OP.f_sw / 20.0
