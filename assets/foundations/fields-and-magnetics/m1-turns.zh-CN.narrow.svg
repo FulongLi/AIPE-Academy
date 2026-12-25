@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 313.61" width="290" height="206.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">磁芯上每一匝得到的电压相同，所以两个绕组的电压之比等于匝数之比</title>
+<desc id="figure-desc">一个 10 微秒周期内的两个矩形电压，前半周期为正，后半周期为负。20 匝的一次绕组电压为 ±12 V；二次绕组（图中为 10 匝）电压为 ±6 V：每匝 0.6 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">磁芯上每一匝得到的电压相同，所以两个绕组的</text>
+<text x="6" y="51.28" class="t">电压之比等于匝数之比</text>
+<text x="6" y="75.48" class="s secf">同一磁芯上 20 匝的一次绕组和二次绕组的电压（V）</text>
+<g transform="translate(0 90.5)">
+<line x1="58" y1="168.88" x2="420" y2="168.88" class="grid thin"/>
+<text x="48.9" y="174.72" class="s secf num" text-anchor="end">−36</text>
+<line x1="58" y1="144.59" x2="420" y2="144.59" class="grid thin"/>
+<text x="48.9" y="150.43" class="s secf num" text-anchor="end">−24</text>
+<line x1="58" y1="120.29" x2="420" y2="120.29" class="grid thin"/>
+<text x="48.9" y="126.14" class="s secf num" text-anchor="end">−12</text>
+<line x1="58" y1="71.71" x2="420" y2="71.71" class="grid thin"/>
+<text x="48.9" y="77.55" class="s secf num" text-anchor="end">12</text>
+<line x1="58" y1="47.41" x2="420" y2="47.41" class="grid thin"/>
+<text x="48.9" y="53.25" class="s secf num" text-anchor="end">24</text>
+<line x1="58" y1="23.12" x2="420" y2="23.12" class="grid thin"/>
+<text x="48.9" y="28.96" class="s secf num" text-anchor="end">36 V</text>
+<line x1="58" y1="96" x2="420" y2="96" class="zero thin"/>
+<polyline points="58,83.85 239,83.85 239,108.15 420,108.15" class="s2 thick"/>
+<polyline points="58,71.71 239,71.71 239,120.29 420,120.29" class="s1 dash thick"/>
+<text x="58" y="202.86" class="s secf num" text-anchor="middle">0</text>
+<text x="239" y="202.86" class="s secf num" text-anchor="middle">5</text>
+<text x="430.01" y="202.86" class="s secf num" text-anchor="end">10 μs</text>
+<line x1="254.17" y1="26.36" x2="287.55" y2="26.36" class="s1 dash thick"/>
+<text x="296.66" y="31.7" class="s num" text-anchor="start">20 匝：±12 V</text>
+<line x1="254.17" y1="51.39" x2="287.55" y2="51.39" class="s2 thick"/>
+<text x="296.66" y="56.73" class="s num" text-anchor="start">10 匝：±6 V</text>
+<text x="223.83" y="162.58" class="s secf" text-anchor="end">每匝 0.6 V</text>
+<text x="223.83" y="137.54" class="s secf num" text-anchor="end">匝数比 10 : 20</text>
+</g>
+<g transform="translate(0 304.5)">
+
+</g>
+</svg>

@@ -767,6 +767,8 @@
         "Exam Solutions"
       ],
       "lessons": [
+        "complex-numbers-for-ac-circuits",
+        "complex-numbers-for-ac-circuits-zh",
         "rates-areas-and-first-order-equations",
         "rates-areas-and-first-order-equations-zh"
       ],
@@ -1764,12 +1766,16 @@
         "buck-converter-fundamentals",
         "capacitors-inductors-and-rc-rl-transients",
         "capacitors-inductors-and-rc-rl-transients-zh",
+        "complex-numbers-for-ac-circuits",
+        "complex-numbers-for-ac-circuits-zh",
         "dc-circuit-fundamentals",
         "first-circuit-zh",
         "periodic-waveforms-average-rms-and-harmonics",
         "periodic-waveforms-average-rms-and-harmonics-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
+        "rlc-circuits-and-resonance",
+        "rlc-circuits-and-resonance-zh",
         "three-phase-fundamentals"
       ],
       "level": [
@@ -2021,7 +2027,9 @@
         "digital-control-sampling-and-delay",
         "digital-control-sampling-and-delay-zh",
         "periodic-waveforms-average-rms-and-harmonics",
-        "periodic-waveforms-average-rms-and-harmonics-zh"
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "transfer-functions-and-bode-plots",
+        "transfer-functions-and-bode-plots-zh"
       ],
       "level": [
         "Undergraduate"
@@ -2432,7 +2440,12 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "fields-flux-and-induction",
+        "fields-flux-and-induction-zh",
+        "magnetic-circuits-and-inductance",
+        "magnetic-circuits-and-inductance-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -2620,6 +2633,8 @@
         "Open Textbooks"
       ],
       "lessons": [
+        "magnetic-circuits-and-inductance",
+        "magnetic-circuits-and-inductance-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
         "three-phase-fundamentals"
@@ -2932,6 +2947,8 @@
         "digital-control-sampling-and-delay-zh",
         "dq-frame-and-current-loop",
         "dq-frame-and-current-loop-zh",
+        "feedback-loop-gain-and-stability-margins",
+        "feedback-loop-gain-and-stability-margins-zh",
         "voltage-mode-control-and-compensator-design",
         "voltage-mode-control-and-compensator-design-zh"
       ],
@@ -4336,7 +4353,9 @@
         "Lecture Notes"
       ],
       "lessons": [
-        "dc-circuit-fundamentals"
+        "dc-circuit-fundamentals",
+        "fields-flux-and-induction",
+        "fields-flux-and-induction-zh"
       ],
       "level": [
         "Undergraduate"

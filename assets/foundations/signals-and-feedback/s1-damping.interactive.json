@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "figure": "s1-damping",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load",
+    "kind": "range",
+    "label": {
+      "en": "Load resistance",
+      "zh-CN": "负载电阻"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "s1-damping.f01",
+      "number": 0.6,
+      "value": {
+        "en": "0.6 Ω",
+        "zh-CN": "0.6 Ω"
+      },
+      "alt": {
+        "en": "With a load of 0.6 ohms the quality factor is 0.49: the filter is so heavily damped that the gain has no peak and never rises above 0 decibels; at the resonant frequency it is −6.2 decibels.",
+        "zh-CN": "负载为 0.6 Ω 时，品质因数为 0.49：滤波器阻尼很大，增益没有尖峰，始终不超过 0 dB；谐振频率处为 −6.2 dB。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "0.49",
+            "zh-CN": "0.49"
+          }
+        },
+        {
+          "label": {
+            "en": "Gain at resonance",
+            "zh-CN": "谐振频率处增益"
+          },
+          "value": {
+            "en": "−6.2 dB",
+            "zh-CN": "−6.2 dB"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-damping.f02",
+      "number": 1.2,
+      "value": {
+        "en": "1.2 Ω",
+        "zh-CN": "1.2 Ω"
+      },
+      "alt": {
+        "en": "With a load of 1.2 ohms the quality factor is 0.98: at the resonant frequency the gain is −0.2 decibels, close to the top of a peak, before it falls by 40 decibels per decade.",
+        "zh-CN": "负载为 1.2 Ω 时，品质因数为 0.98：谐振频率处的增益为 −0.2 dB，接近尖峰的顶点，之后每十倍频程下降 40 dB。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "0.98",
+            "zh-CN": "0.98"
+          }
+        },
+        {
+          "label": {
+            "en": "Gain at resonance",
+            "zh-CN": "谐振频率处增益"
+          },
+          "value": {
+            "en": "−0.2 dB",
+            "zh-CN": "−0.2 dB"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-damping.f03",
+      "number": 2.4,
+      "value": {
+        "en": "2.4 Ω",
+        "zh-CN": "2.4 Ω"
+      },
+      "alt": {
+        "en": "With a load of 2.4 ohms the quality factor is 1.96: at the resonant frequency the gain is 5.8 decibels, close to the top of a peak, before it falls by 40 decibels per decade.",
+        "zh-CN": "负载为 2.4 Ω 时，品质因数为 1.96：谐振频率处的增益为 5.8 dB，接近尖峰的顶点，之后每十倍频程下降 40 dB。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "1.96",
+            "zh-CN": "1.96"
+          }
+        },
+        {
+          "label": {
+            "en": "Gain at resonance",
+            "zh-CN": "谐振频率处增益"
+          },
+          "value": {
+            "en": "5.8 dB",
+            "zh-CN": "5.8 dB"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-damping",
+      "number": 4.8,
+      "value": {
+        "en": "4.8 Ω",
+        "zh-CN": "4.8 Ω"
+      },
+      "alt": {
+        "en": "With a load of 4.8 ohms the quality factor is 3.92: at the resonant frequency the gain is 11.9 decibels, close to the top of a peak, before it falls by 40 decibels per decade.",
+        "zh-CN": "负载为 4.8 Ω 时，品质因数为 3.92：谐振频率处的增益为 11.9 dB，接近尖峰的顶点，之后每十倍频程下降 40 dB。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "3.92",
+            "zh-CN": "3.92"
+          }
+        },
+        {
+          "label": {
+            "en": "Gain at resonance",
+            "zh-CN": "谐振频率处增益"
+          },
+          "value": {
+            "en": "11.9 dB",
+            "zh-CN": "11.9 dB"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-damping.f05",
+      "number": 9.6,
+      "value": {
+        "en": "9.6 Ω",
+        "zh-CN": "9.6 Ω"
+      },
+      "alt": {
+        "en": "With a load of 9.6 ohms the quality factor is 7.84: at the resonant frequency the gain is 17.9 decibels, close to the top of a peak, before it falls by 40 decibels per decade.",
+        "zh-CN": "负载为 9.6 Ω 时，品质因数为 7.84：谐振频率处的增益为 17.9 dB，接近尖峰的顶点，之后每十倍频程下降 40 dB。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "7.84",
+            "zh-CN": "7.84"
+          }
+        },
+        {
+          "label": {
+            "en": "Gain at resonance",
+            "zh-CN": "谐振频率处增益"
+          },
+          "value": {
+            "en": "17.9 dB",
+            "zh-CN": "17.9 dB"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-damping.f06",
+      "number": 19.2,
+      "value": {
+        "en": "19.2 Ω",
+        "zh-CN": "19.2 Ω"
+      },
+      "alt": {
+        "en": "With a load of 19.2 ohms the quality factor is 15.68: at the resonant frequency the gain is 23.9 decibels, close to the top of a peak, before it falls by 40 decibels per decade.",
+        "zh-CN": "负载为 19.2 Ω 时，品质因数为 15.68：谐振频率处的增益为 23.9 dB，接近尖峰的顶点，之后每十倍频程下降 40 dB。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "15.68",
+            "zh-CN": "15.68"
+          }
+        },
+        {
+          "label": {
+            "en": "Gain at resonance",
+            "zh-CN": "谐振频率处增益"
+          },
+          "value": {
+            "en": "23.9 dB",
+            "zh-CN": "23.9 dB"
+          }
+        }
+      ]
+    }
+  ]
+}

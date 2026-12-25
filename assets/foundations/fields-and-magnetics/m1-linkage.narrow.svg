@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 547.09" width="290" height="360.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The area under the voltage of a coil is the change of its flux linkage: 60 μV·s up, then 60 μV·s down</title>
+<desc id="figure-desc">Two curves over one period of 10 microseconds. Above, the voltage across the inductor: plus 12 V for 5 microseconds, then minus 12 V. Below, the flux linkage of the coil, counted from its value at the start: it rises in a straight line by 60 microvolt-seconds and falls back to where it began.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The area under the voltage of a coil</text>
+<text x="6" y="51.28" class="t">is the change of its flux linkage: 60</text>
+<text x="6" y="76.92" class="t">μV·s up, then 60 μV·s down</text>
+<text x="6" y="101.12" class="s secf">Above: the voltage across the inductor, in</text>
+<text x="6" y="125.32" class="s secf">volts. Below: the change of its flux linkage,</text>
+<text x="6" y="149.52" class="s secf">in μV·s</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="90.29" x2="420" y2="90.29" class="grid thin"/>
+<text x="48.9" y="96.13" class="s secf num" text-anchor="end">−12</text>
+<line x1="58" y1="21.71" x2="420" y2="21.71" class="grid thin"/>
+<text x="48.9" y="27.56" class="s secf num" text-anchor="end">12 V</text>
+<line x1="58" y1="56" x2="420" y2="56" class="zero thin"/>
+<polygon points="58,56 58,21.71 239,21.71 239,56" class="t1" style="stroke:none"/>
+<polygon points="239,56 239,90.29 420,90.29 420,56" class="t2" style="stroke:none"/>
+<polyline points="58,21.71 239,21.71 239,90.29 420,90.29" class="s1 thick"/>
+<text x="148.5" y="44.7" class="s" text-anchor="middle">+60 μV·s</text>
+<text x="329.5" y="78.98" class="s" text-anchor="middle">−60 μV·s</text>
+<line x1="58" y1="200" x2="420" y2="200" class="grid thin"/>
+<text x="48.9" y="205.84" class="s secf num" text-anchor="end">30</text>
+<line x1="58" y1="160" x2="420" y2="160" class="grid thin"/>
+<text x="48.9" y="165.84" class="s secf num" text-anchor="end">60</text>
+<line x1="58" y1="240" x2="420" y2="240" class="zero thin"/>
+<polyline points="58,240 67.05,236 76.1,232 85.15,228 94.2,224 103.25,220 112.3,216 121.35,212 130.4,208 139.45,204 148.5,200 157.55,196 166.6,192 175.65,188 184.7,184 193.75,180 202.8,176 211.85,172 220.9,168 229.95,164 239,160 248.05,164 257.1,168 266.15,172 275.2,176 284.25,180 293.3,184 302.35,188 311.4,192 320.45,196 329.5,200 338.55,204 347.6,208 356.65,212 365.7,216 374.75,220 383.8,224 392.85,228 401.9,232 410.95,236 420,240" class="s2 thick"/>
+<circle cx="239" cy="160" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="240" x2="420" y2="240" class="zero thin"/>
+<text x="58" y="260.86" class="s secf num" text-anchor="middle">0</text>
+<text x="239" y="260.86" class="s secf num" text-anchor="middle">5</text>
+<text x="430.01" y="260.86" class="s secf num" text-anchor="end">10 μs</text>
+<line x1="239" y1="8" x2="239" y2="240" class="sec dot"/>
+</g>
+<g transform="translate(0 440.35)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">voltage across the coil</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s2 thick"/>
+<text x="48.48" y="65.09" class="s">flux linkage: the area under the voltage</text>
+<text x="48.48" y="90.96" class="s">so far</text>
+</g>
+</svg>
