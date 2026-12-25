@@ -7,7 +7,7 @@ import functools
 
 import design_review as lab
 import figure_style as lib
-from course_figure_kit import DEGREE, MINUS, MU, Figure, Plot, T, both, size, units, v
+from figure_tools import DEGREE, MINUS, MU, Figure, Plot, T, both, size, units, v
 
 OUT = "assets/power-electronics/design-review"
 PREFIX = "a1-"

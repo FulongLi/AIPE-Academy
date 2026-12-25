@@ -5,8 +5,8 @@ import dataclasses
 import re
 import unittest
 
-import course_lesson_checks as course
-from course_lesson_checks import f
+import lesson_checks as course
+from lesson_checks import f
 
 import design_review as lab  # noqa: E402
 import device_core as dev  # noqa: E402
