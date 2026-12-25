@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 403.47" width="290" height="265.92" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 427.59" width="290" height="281.82" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">分压器阻值越大，损耗越小，受负载影响越大；电阻容差带来的误差则与阻值无关</title>
 <desc id="figure-desc">两幅对数坐标图，横轴从 100 kΩ 到 100 MΩ。上图：800 V 下分压器的损耗随电阻增大成比例下降：100 kΩ 时 6.4 W，所选的 2 MΩ 时 0.32 W。下图：流入后级的 100 nA 造成的误差成比例上升：2 MΩ 时 0.2 V，100 MΩ 时 10 V。15.9 V 处的虚线是容差 1% 的电阻在最坏情况下的误差，改变阻值不能改变它。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -35,7 +35,7 @@
 <text x="48.9" y="185.12" class="s secf num" text-anchor="end">10 V</text>
 <line x1="58" y1="157.78" x2="420" y2="157.78" class="grid thin"/>
 <line x1="58" y1="174.92" x2="420" y2="174.92" class="sec dash"/>
-<text x="64.07" y="167.41" class="s secf" text-anchor="start">容差，最坏情况：15.9 V</text>
+<text x="64.07" y="193.28" class="s secf" text-anchor="start">容差（一阶）：15.9 V</text>
 <polyline points="58,243.78 88.17,238.4 118.33,233.03 148.5,227.65 178.67,222.28 208.83,216.9 239,211.53 269.17,206.15 299.33,200.78 329.5,195.4 359.67,190.03 389.83,184.65 420,179.28" class="s2 thick"/>
 <circle cx="214.99" cy="215.81" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="228.65" y="232.5" class="s" text-anchor="start">2 MΩ: 0.2 V</text>
@@ -51,7 +51,7 @@
 <text x="6" y="16.69" class="s" text-anchor="start">800 V 下分压器的损耗</text>
 <text x="6" y="146.1" class="s" text-anchor="start">100 nA 流入后级造成的误差</text>
 </g>
-<g transform="translate(0 394.37)">
+<g transform="translate(0 418.49)">
 
 </g>
 </svg>

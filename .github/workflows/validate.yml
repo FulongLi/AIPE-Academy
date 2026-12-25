@@ -55,6 +55,12 @@ jobs:
       - run: python labs/foundations/periodic_waveforms.py
       - run: python labs/foundations/phasors_ac_power.py
       - run: python labs/power-electronics/switching_cell.py
+      # The layout, EMI, sensing and probing labs: standard library only, on the labs of the running designs.
+      - run: python labs/power-electronics/layout_commutation_loop.py
+      - run: python labs/power-electronics/emi_conducted.py
+      - run: python labs/power-electronics/emi_grounding.py
+      - run: python labs/power-electronics/practice_sensing.py
+      - run: python labs/power-electronics/practice_probing.py
       # The shared companion command used by the Codex skill and the Claude Code plugin.
       - run: python skills/aipe-academy/scripts/academy.py status --json
       - run: python skills/aipe-academy/scripts/academy.py onboarding --goal "power electronics" --json

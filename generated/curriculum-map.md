@@ -304,12 +304,12 @@ Requires: `pe.gate-driving`.
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
-| Switching loops and PCB layout (`/academy/power-electronics/switching-loops-and-pcb-layout/`, en) | lesson | draft | Find the commutation loop of a switching cell and explain why its inductance matters and that of the load path does not | `conduction-and-switching-behaviour` |
-| 换流回路与 PCB 布局 (`/academy/power-electronics/switching-loops-and-pcb-layout-zh/`, zh-CN) | lesson | draft | 找出开关单元的换流回路，并说明为什么它的电感要紧，而负载通路的电感不要紧 | `conduction-and-switching-behaviour-zh` |
+| Switching loops and PCB layout (`/academy/power-electronics/switching-loops-and-pcb-layout/`, en) | lesson | draft | Find the commutation loop of a switching cell and explain why its inductance matters | `conduction-and-switching-behaviour` |
+| 换流回路与 PCB 布局 (`/academy/power-electronics/switching-loops-and-pcb-layout-zh/`, zh-CN) | lesson | draft | 找出开关单元的换流回路，并说明为什么它的电感很关键 | `conduction-and-switching-behaviour-zh` |
 | Conducted EMI and filter design (`/academy/power-electronics/conducted-emi-and-filter-design/`, en) | lesson | draft | Separate conducted noise into differential mode and common mode and name their sources | `switching-loops-and-pcb-layout` |
 | 传导 EMI 与滤波器设计 (`/academy/power-electronics/conducted-emi-and-filter-design-zh/`, zh-CN) | lesson | draft | 把传导噪声分成差模和共模，并说出各自的来源 | `switching-loops-and-pcb-layout-zh` |
-| Grounding and shielding (`/academy/power-electronics/grounding-and-shielding/`, en) | lesson | draft | Trace the common-mode current of a jumping node: its source, the capacitance it crosses and the path by which it returns | `conducted-emi-and-filter-design` |
-| 接地与屏蔽 (`/academy/power-electronics/grounding-and-shielding-zh/`, zh-CN) | lesson | draft | 追踪跳变节点的共模电流：它的源头、它穿过的电容，以及它返回的路径 | `conducted-emi-and-filter-design-zh` |
+| Grounding and shielding (`/academy/power-electronics/grounding-and-shielding/`, en) | lesson | draft | Trace the common-mode current of a jumping node: source, capacitance and return path | `conducted-emi-and-filter-design` |
+| 接地与屏蔽 (`/academy/power-electronics/grounding-and-shielding-zh/`, zh-CN) | lesson | draft | 追踪跳变节点的共模电流：源头、电容和返回路径 | `conducted-emi-and-filter-design-zh` |
 
 ### 2.8 Magnetics design (`pe.magnetics`)
 
@@ -461,10 +461,10 @@ Requires: `pe.devices`, `pe.topologies`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
-| Current and voltage sensing (`/academy/power-electronics/current-and-voltage-sensing/`, en) | lesson | draft | Choose a shunt, a current transformer or a Hall sensor for a current, and a divider for a voltage | - |
-| 电流与电压检测 (`/academy/power-electronics/current-and-voltage-sensing-zh/`, zh-CN) | lesson | draft | 为电流选择分流器、电流互感器或霍尔传感器，为电压选择分压器 | - |
-| Probing switching waveforms (`/academy/power-electronics/probing-switching-waveforms/`, en) | lesson | draft | Choose the bandwidth of probe and instrument for an edge and for the ringing after it | `dead-time-miller-turn-on-and-protection` |
-| 开关波形的探测 (`/academy/power-electronics/probing-switching-waveforms-zh/`, zh-CN) | lesson | draft | 针对开关沿及其后的振荡，选择探头和仪器的带宽 | `dead-time-miller-turn-on-and-protection-zh` |
+| Current and voltage sensing (`/academy/power-electronics/current-and-voltage-sensing/`, en) | lesson | draft | Choose among shunt, current transformer and Hall sensor, and size a divider | - |
+| 电流与电压检测 (`/academy/power-electronics/current-and-voltage-sensing-zh/`, zh-CN) | lesson | draft | 在分流器、电流互感器和霍尔传感器之间做选择，并确定分压器的参数 | - |
+| Probing switching waveforms (`/academy/power-electronics/probing-switching-waveforms/`, en) | lesson | draft | Choose the bandwidth of the measuring chain for an edge and its ringing | `dead-time-miller-turn-on-and-protection` |
+| 开关波形的探测 (`/academy/power-electronics/probing-switching-waveforms-zh/`, zh-CN) | lesson | draft | 针对开关沿及其振荡，选择测量链的带宽 | `dead-time-miller-turn-on-and-protection-zh` |
 
 <details><summary>Planned, not written: 4</summary>
 

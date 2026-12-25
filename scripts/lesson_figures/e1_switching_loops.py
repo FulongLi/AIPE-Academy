@@ -46,7 +46,7 @@ def fig_loop() -> Figure:
                    "一幅电路图。左边是接在两条母线之间的直流母线电容；上母线经过一只用虚线画出的电感（长连线的杂散电感）通到去耦电容，"
                    "再通到由两只 MOSFET 组成的半桥桥臂。粗线从去耦电容沿上母线到桥臂，再从桥臂沿下母线回到电容：这就是换流回路。"
                    "负载电感从两只器件之间的节点引出。"))
-    sch = Schematic(fig, y=24)
+    sch = Schematic(fig, y=44 if narrow() else 24)
     link = sch.part("capacitor", (0, 5), label=sym("C", "dc"), side="left")
     stray = sch.part("inductor", (5, 0), "left", label=sym("L", "dc"), cls="sec dash")
     dec = sch.part("capacitor", (11, 5), label=sym("C", "dec"), side="left")
@@ -57,10 +57,10 @@ def fig_loop() -> Figure:
     sch.wire(link.pin("b"), (0, 10), (11, 10), cls="sec dash")
     sch.wire(dec.pin("a"), (11, 0), upper.pin("d"), cls="s2 thick")
     sch.wire(lower.pin("s"), (11, 10), dec.pin("b"), cls="s2 thick")
-    sch.wire(sch.node(mid), load.pin("a"))
+    sch.wire(mid, load.pin("a"))
     sch.wire(load.pin("b"), sch.terminal((27, 5), T("load", "负载")))
     sch.draw()
-    fig.legend([("line", "s2", T("commutation loop: its current is switched at every edge", "换流回路：每次开关，其中的电流都被切换")),
+    fig.legend([("line", "s2", T("commutation loop, inductance ", "换流回路，电感 ") + sym("L", "\u03c3")),
                 ("dash", "sec", T("long path to the DC-link capacitor, with its stray inductance", "通往直流母线电容的长路径及其杂散电感"))])
     return fig
 
@@ -90,8 +90,8 @@ def fig_overshoot() -> Figure:
     limit, rated, v_dc = v(run["design_limit"]), v(run["blocking_voltage"]), v(run["dc_link_voltage"])
     fig = Figure(250, T("The loop inductance adds to the DC-link voltage at turn-off, and then rings with the capacitance of the device",
                         "关断时回路电感在直流母线电压之上再加一段电压，随后与器件的电容一起振荡"),
-                 T("Voltage across the lower device at turn-off, in V, against time after the gate command; circuit model, not a measurement",
-                   "关断时下管两端的电压（V）随栅极指令之后时间的变化；电路模型的结果，不是测量值"),
+                 T("Voltage across the lower device at turn-off, in V, against time after the gate command in ns; circuit model, not a measurement",
+                   "关断时下管两端的电压（V）随栅极指令之后时间（ns）的变化；电路模型的结果，不是测量值"),
                  T(f"Two model curves of the drain voltage of a device that turns off {v(run['switched_current']):.1f} A on {v_dc:.0f} V. "
                    f"With a loop of {nh(design['loop_inductance'])} the voltage rises to {volts(design['peak_voltage'])} and settles with a small "
                    f"oscillation. With a loop of {nh(without['loop_inductance'])} it rises to {volts(without['peak_voltage'])} and keeps "
@@ -134,7 +134,7 @@ def spacing_row(spacing: float) -> dict:
 def readouts(spacing: float) -> list[tuple[tuple[str, str], str]]:
     row = spacing_row(spacing)
     return [(("Loop inductance", "回路电感"), nh(row["loop_inductance"])),
-            (("Overshoot", "过冲"), f"{v(row['overshoot']):.1f} V"),
+            (("Peak voltage", "峰值电压"), volts(row["peak_voltage"])),
             (("Ringing frequency", "振荡频率"), mhz(row["ringing_frequency"]))]
 
 
@@ -153,11 +153,13 @@ def fig_geometry(spacing: float = lab.SPACING) -> Figure:
                    f"去、回两条导体的截面，按比例绘制，每条宽 {width:.0f} mm、长 {1e3 * v(r['inputs']['length']):.0f} mm；按薄片导体计算的这对导体的电感"),
                  T(f"Two cross-sections drawn to scale. Above, two flat conductors side by side on one layer with a gap of {gap:.0f} mm: "
                    f"together they have {nh(side['board_inductance'])}. Below, the same two conductors one above the other on two layers; "
-                   f"at a spacing of {1e3 * lab.SPACING:.1f} mm they have {nh(r['geometry']['on_two_layers']['board_inductance'])}. "
-                   "Beside it the loop inductance, the overshoot and the ringing frequency of the leg with that spacing.",
+                   f"at a spacing of {mm} they have {nh(row['board_inductance'])}. "
+                   f"Beside it the values of the leg with that spacing: loop inductance {nh(row['loop_inductance'])}, peak voltage "
+                   f"{volts(row['peak_voltage'])}, ringing frequency {mhz(row['ringing_frequency'])}.",
                    f"两幅按比例绘制的截面。上面是同一层上并排的两条扁平导体，间隙 {gap:.0f} mm，合计 {nh(side['board_inductance'])}。"
-                   f"下面是同样两条导体分在两层、上下叠放；间距 {1e3 * lab.SPACING:.1f} mm 时为 {nh(r['geometry']['on_two_layers']['board_inductance'])}。"
-                   "旁边是该间距下桥臂的回路电感、过冲和振荡频率。"), fixed=True)
+                   f"下面是同样两条导体分在两层、上下叠放；间距 {mm} 时为 {nh(row['board_inductance'])}。"
+                   f"旁边是该间距下桥臂的数值：回路电感 {nh(row['loop_inductance'])}，峰值电压 {volts(row['peak_voltage'])}，"
+                   f"振荡频率 {mhz(row['ringing_frequency'])}。"), fixed=True)
     x0, bar = 14.0, 4.0
     w = MM * width
     # side by side
@@ -166,7 +168,7 @@ def fig_geometry(spacing: float = lab.SPACING) -> Figure:
     y += 9.0
     fig.fill_rect(x0, y, w, bar, "s1f")
     fig.fill_rect(x0 + w + MM * gap, y, w, bar, "s2f")
-    fig.text(434.0, y + bar + st * 0.2, nh(side["board_inductance"]), "num", "end")
+    fig.text(x0 + 2 * MM * width + MM * gap + 10.0, y + bar + st * 0.2, nh(side["board_inductance"]), "num")
     centre = y + bar + 7.0
     fig.line(x0 + w / 2, centre, x0 + 1.5 * w + MM * gap, centre, "sec thin")
     for x in (x0 + w / 2, x0 + 1.5 * w + MM * gap):
@@ -184,7 +186,7 @@ def fig_geometry(spacing: float = lab.SPACING) -> Figure:
     column = x0 + w + (22.0 if narrow() else 60.0)
     texts = [T(f"board {nh(row['board_inductance'])}", f"电路板 {nh(row['board_inductance'])}"),
              T(f"loop {nh(row['loop_inductance'])}", f"回路 {nh(row['loop_inductance'])}"),
-             T(f"overshoot {v(row['overshoot']):.1f} V", f"过冲 {v(row['overshoot']):.1f} V"),
+             T(f"peak {volts(row['peak_voltage'])}", f"峰值 {volts(row['peak_voltage'])}"),
              T(f"ringing {mhz(row['ringing_frequency'])}", f"振荡 {mhz(row['ringing_frequency'])}")]
     for k, line in enumerate(texts):
         fig.text(column, y + st * (0.8 + 1.45 * k), line, "num")
@@ -205,10 +207,10 @@ def geometry_step(spacing: float) -> dict:
         "number": round(1e3 * spacing, 3),
         "value": both(lambda: mm),
         "alt": both(lambda: T(f"Forward and return conductor on two layers, {mm} apart: the pair has {nh(row['board_inductance'])}, the loop "
-                              f"{values[0][1]}, the overshoot at turn-off is {values[1][1]} and the ringing frequency {values[2][1]}. "
+                              f"{values[0][1]}, the peak voltage at turn-off is {values[1][1]} and the ringing frequency {values[2][1]}. "
                               f"Side by side the same pair has {nh(result()['geometry']['side_by_side']['board_inductance'])}.",
                               f"去、回导体分在两层，相距 {mm}：这对导体的电感为 {nh(row['board_inductance'])}，回路电感 {values[0][1]}，"
-                              f"关断过冲 {values[1][1]}，振荡频率 {values[2][1]}。并排放置时同一对导体为 "
+                              f"关断峰值电压 {values[1][1]}，振荡频率 {values[2][1]}。并排放置时同一对导体为 "
                               f"{nh(result()['geometry']['side_by_side']['board_inductance'])}。")),
         "readouts": [{"label": both(lambda label=label: T(*label)), "value": both(lambda value=value: value)} for label, value in values],
     }
@@ -241,9 +243,9 @@ def fig_decoupling() -> Figure:
     x0, scale, bar = 8.0, 3.4, 14.0
     y = 0.0
     for label, parts, total, accent in rows:
-        y += st * 1.1
+        y += st * 1.35
         if accent:
-            fig.rect(2.0, y - st * 1.0, 436.0, st * 1.4 + bar + 6.0, "accent f", 4)
+            fig.rect(2.0, y - st * 1.25, 436.0, st * 1.65 + bar + 6.0, "accent f", 4)
         fig.text(x0, y, label)
         y += st * 0.5
         x = x0
@@ -280,8 +282,8 @@ def fig_speed() -> Figure:
     fast_r, sized_r = v(speed["fast"]["external_gate_resistance"]), v(speed["sized"]["external_gate_resistance"])
     fig = Figure(250, T("A short loop leaves room for a fast edge; a long loop forces a slow one",
                         "回路短，开关沿才可以快；回路长，就只能放慢"),
-                 T("Peak voltage across the device at turn-off, in V, against loop inductance, for two gate resistances; circuit model",
-                   "关断时器件两端的峰值电压（V）随回路电感的变化，两种栅极电阻；电路模型"),
+                 T("Peak voltage across the device at turn-off, in V, against loop inductance in nH, for two gate resistances; circuit model",
+                   "关断时器件两端的峰值电压（V）随回路电感（nH）的变化，两种栅极电阻；电路模型"),
                  T(f"Two rising curves of the peak voltage against loop inductance from 5 to 120 nH. With {fast_r:.0f} ohms at the gate the peak "
                    f"is {volts(speed['fast']['peak_voltage'])} at {nh(r['budget']['loop'])} and {volts(speed['fast_without_decoupling']['peak_voltage'])} "
                    f"at {nh(r['decoupling']['without']['loop_inductance'])}, above the design limit of {limit:.0f} V. With the sized resistance of "
@@ -305,12 +307,12 @@ def fig_speed() -> Figure:
     plot.xticks([0, 20, 40, 60, 80, 100, 120], ["0", "20", "40", "60", "80", "100", unit("120", "nH")])
     fig.cursor = size("small") * 1.6
     uj = lambda q: f"{1e6 * v(q):.0f} {MU}J"
-    fig.legend([("line", "s2", T(f"{fast_r:.0f} {OMEGA} at the gate: {uj(speed['fast']['turn_off_energy'])} per turn-off",
-                                 f"栅极电阻 {fast_r:.0f} {OMEGA}：每次关断 {uj(speed['fast']['turn_off_energy'])}")),
-                ("line", "s1", T(f"{sized_r:.1f} {OMEGA}, sized for {v(speed['sized']['voltage_slope_10_90']) / 1e9:.0f} V/ns: "
-                                 f"{uj(speed['sized']['turn_off_energy'])} per turn-off",
-                                 f"{sized_r:.1f} {OMEGA}（按 {v(speed['sized']['voltage_slope_10_90']) / 1e9:.0f} V/ns 选定）：每次关断 "
+    fig.legend([("line", "s1", T(f"{sized_r:.1f} {OMEGA}, sized for {v(speed['sized']['voltage_slope_10_90']) / 1e9:.0f} V/ns: "
+                                 f"{uj(speed['sized']['turn_off_energy'])} in the channel per turn-off",
+                                 f"{sized_r:.1f} {OMEGA}（按 {v(speed['sized']['voltage_slope_10_90']) / 1e9:.0f} V/ns 选定）：每次关断沟道耗能 "
                                  f"{uj(speed['sized']['turn_off_energy'])}")),
+                ("line", "s2", T(f"{fast_r:.0f} {OMEGA} at the gate: {uj(speed['fast']['turn_off_energy'])} in the channel per turn-off",
+                                 f"栅极电阻 {fast_r:.0f} {OMEGA}：每次关断沟道耗能 {uj(speed['fast']['turn_off_energy'])}")),
                 ("box", "accent", T(f"the loop with its decoupling capacitor ({nh(r['budget']['loop'])}) and without it "
                                     f"({nh(r['decoupling']['without']['loop_inductance'])})",
                                     f"有去耦电容的回路（{nh(r['budget']['loop'])}）和没有去耦电容的回路（{nh(r['decoupling']['without']['loop_inductance'])}）"))])

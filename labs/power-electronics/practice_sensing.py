@@ -29,7 +29,9 @@ Outputs (JSON)
     signals                 what is to be sensed, taken from the other labs of the running design
     shunt                   signal, loss, corner of its inductance, the reading at an edge with and without a matched
                             RC filter, gain errors, the common-mode error of a plain difference amplifier, a sweep
-    current_transformer     gain, high-pass corner, droop of a pulse, time to saturation with a DC part
+    current_transformer     gain, high-pass corner, droop of a pulse, time to saturation with a DC part and on the
+                            50 Hz current, and a train of switch-current pulses with the burden alone and with a
+                            diode and a clamp that reset the core
     hall                    offset as a current, the DC current a current loop then makes, delay and phase lost
     divider                 ratio, resistors, power, ratio error from tolerances, loading error, RC corner, a sweep
     adc                     volts and amperes per count, and what one sample per switching period reads of the ripple
@@ -40,7 +42,8 @@ Validation performed by the script
     The reading of the shunt behind an RC filter with the time constant L/R is integrated exactly over the
     piecewise-linear current of the switched inverter model and must equal R times the current; the root-sum-square
     error of the divider must not exceed the worst case; the ratio of the divider must return the chosen full
-    scale; the flux of the current transformer at the returned saturation time must equal its limit.
+    scale; the flux of the current transformer at the returned saturation time must equal its limit; with the
+    clamp the simulated pulse train must return to zero flux in every period.
 
 Limits
     Model values of assumed parts, not measurements. No noise, no thermal model of the shunt, no hysteresis or
@@ -79,6 +82,8 @@ CT_MAGNETISING_INDUCTANCE = 20e-3     # H, seen from the secondary
 CT_LEAKAGE_INDUCTANCE = 0.5e-6        # H, seen from the secondary
 CT_CORE_AREA = 20e-6             # m2
 CT_SATURATION_FLUX_DENSITY = 0.3      # T
+CT_CLAMP_VOLTAGE = 6.0           # V across the secondary while the core resets behind a diode
+CT_PULSE_DUTY = 0.5              # duty cycle of the train of switch-current pulses that is simulated
 HALL_GAIN_ERROR = 0.01           # share
 HALL_SUPPLY_POWER = 0.075        # W
 DIVIDER_FULL_SCALE = 1000.0      # V, the DC-link voltage that fills the converter's range
@@ -94,7 +99,7 @@ ASSUMED = [
     "shunt: series inductance 5 nH, tolerance 0.5 %, temperature coefficient 50 ppm/K, 40 K above the calibration temperature",
     "isolated amplifier behind the shunt: gain error 0.5 %, input offset 50 uV, bandwidth 200 kHz",
     "plain difference amplifier, for comparison: common-mode rejection 80 dB",
-    "current transformer: 1:100, burden 10 Ohm, magnetising inductance 20 mH and leakage inductance 0.5 uH seen from the secondary, core 20 mm2 that saturates at 0.3 T",
+    "current transformer: 1:100, burden 10 Ohm, magnetising inductance 20 mH and leakage inductance 0.5 uH seen from the secondary, core 20 mm2 that saturates at 0.3 T; for the reset a diode and a clamp of 6 V; the pulse train has a duty cycle of 0.5",
     "Hall sensor: offset 0.5 % of full scale, gain error 1 %, one pole at 50 kHz, supply 75 mW",
     "divider: full scale 1000 V into 3.3 V, upper string 2 MOhm of resistors that carry 200 V each, tolerance 1 %, 100 nA into what follows, 10 nF at the tap",
     "analogue-to-digital converter: 12 bits",
@@ -140,7 +145,7 @@ def signals() -> dict:
         "op": op, "solution": solution,
         "rms": metrics["rms"], "peak": metrics["peak"], "fundamental_peak": op.current_peak, "fundamental_rms": metrics["fundamental_rms"],
         "ripple_peak": metrics["ripple_peak"], "largest_slope": max(abs(s) for s in slopes),
-        "crossover": loop["margins"]["gain_crossover"]["value"], "phase_margin": loop["margins"]["phase_margin"]["value"],
+        "crossover": loop["margins"]["gain_crossover"]["value"], "crossover_target": loop["inputs"]["crossover_target"]["value"], "phase_margin": loop["margins"]["phase_margin"]["value"],
         "sampling_period": loop["plant"]["sampling_period"]["value"], "loop_delay": loop["plant"]["loop_delay_estimate_1p5_Ts"]["value"],
         "dv_dt": drive["switch_node"]["steepest_dv_dt"]["value"],
         "barrier_capacitance": drive["isolated"]["barrier_capacitance_signal_isolator"]["value"],
@@ -270,6 +275,60 @@ def ct_saturation_time(current: float, turns: float, burden: float, l_m: float, 
     return -(l_m / burden) * math.log(1.0 - flux_limit / final)
 
 
+def ct_pulse_train(amplitude: float, frequency: float, duty: float, turns: float, burden: float, l_m: float, flux_limit: float,
+                   clamp: float | None, stop: float) -> dict:
+    """Flux linkage of the secondary while the primary carries rectangular current pulses, stepped exactly.
+
+    On-time: the secondary current I/N divides between burden and magnetising inductance, L_m di_m/dt = R_b (I/N - i_m).
+    Off-time with the burden alone (`clamp` None): the magnetising current goes on through the burden and decays with
+    L_m/R_b, so the secondary sees only i_m R_b in reverse. Off-time with a diode and a clamp: the burden is cut off
+    and the magnetising current falls against the clamp voltage, L_m di_m/dt = -V_clamp, until it is zero."""
+    tau, period, target = l_m / burden, 1.0 / frequency, amplitude / turns
+    limit = flux_limit / l_m
+    i_m, t, points, saturated, peak = 0.0, 0.0, [(0.0, 0.0)], None, 0.0
+    while t < stop - 1e-15 and saturated is None:
+        on = duty * period
+        end = target + (i_m - target) * math.exp(-on / tau)
+        if end >= limit:
+            saturated = t - tau * math.log((target - limit) / (target - i_m))
+            points.append((saturated, flux_limit))
+            break
+        pieces = 8
+        points += [(t + on * k / pieces, l_m * (target + (i_m - target) * math.exp(-on * k / pieces / tau))) for k in range(1, pieces + 1)]
+        i_m, peak = end, max(peak, end)
+        off = period - on
+        if clamp is None:
+            i_m *= math.exp(-off / tau)
+            points.append((t + period, l_m * i_m))
+        else:
+            fall = l_m * i_m / clamp
+            if fall < off:
+                points += [(t + on + fall, 0.0), (t + period, 0.0)]
+                i_m = 0.0
+            else:
+                i_m -= clamp * off / l_m
+                points.append((t + period, l_m * i_m))
+        t += period
+    return {"points": points, "time_to_saturation": saturated, "peak_flux_linkage": l_m * peak if saturated is None else flux_limit}
+
+
+def ct_sine_saturation(peak_secondary: float, omega: float, tau: float, limit: float) -> float | None:
+    """Time after a zero crossing of a sinusoidal current at which the magnetising current first reaches `limit`.
+
+    tau i_m' + i_m = I sin(w t) with i_m(0) = 0 gives i_m = I (sin wt - x cos wt + x exp(-t/tau)) / (1 + x^2), x = w tau."""
+    x = omega * tau
+    i_m = lambda t: peak_secondary * (math.sin(omega * t) - x * math.cos(omega * t) + x * math.exp(-t / tau)) / (1.0 + x * x)
+    steps = 2000
+    for k in range(steps):
+        t0, t1 = math.pi / omega * k / steps, math.pi / omega * (k + 1) / steps
+        if i_m(t1) >= limit:
+            for _ in range(60):
+                mid = 0.5 * (t0 + t1)
+                t0, t1 = (mid, t1) if i_m(mid) < limit else (t0, mid)
+            return 0.5 * (t0 + t1)
+    return None
+
+
 def current_transformer(s: dict, turns: float, burden: float) -> dict:
     l_m, op = CT_MAGNETISING_INDUCTANCE, s["op"]
     tau = l_m / burden
@@ -285,6 +344,13 @@ def current_transformer(s: dict, turns: float, burden: float) -> dict:
     x = 2.0 * math.pi * op.f_out * tau
     magnetising_at_fundamental = step / turns / math.sqrt(1.0 + x * x)
     buck_on_time = s["buck_on_time"]
+    reported = x / math.sqrt(1.0 + x * x)
+    sine_saturation = ct_sine_saturation(step / turns, 2.0 * math.pi * op.f_out, tau, saturation_current)
+    train = lambda clamp: ct_pulse_train(step, op.f_sw, CT_PULSE_DUTY, turns, burden, l_m, flux_limit, clamp, 0.05)
+    alone, clamped = train(None), train(CT_CLAMP_VOLTAGE)
+    on_voltage = burden * step / turns
+    if not clamped["time_to_saturation"] and CT_CLAMP_VOLTAGE * (1.0 - CT_PULSE_DUTY) > on_voltage * CT_PULSE_DUTY and clamped["points"][-1][1] != 0.0:
+        raise ValueError("internal check failed: the clamp does not reset the core although its volt-seconds suffice")
     return {
         "turns": q(turns, "1"), "burden": q(burden, "Ohm"),
         "magnetising_inductance_assumed": q(l_m, "H"),
@@ -301,6 +367,25 @@ def current_transformer(s: dict, turns: float, burden: float) -> dict:
             "error": q(x / math.sqrt(1.0 + x * x) - 1.0, "1"),
             "phase_lead": q(math.degrees(math.atan(1.0 / x)), "deg"),
             "saturates": magnetising_at_fundamental > saturation_current,
+            "time_to_saturation_from_a_zero_crossing": q(sine_saturation, "s"),
+            "burden_loss_at_what_it_reports": q(burden * (reported * s["fundamental_rms"] / turns) ** 2, "W"),
+        },
+        "pulse_train": {
+            "amplitude": q(step, "A"), "frequency": q(op.f_sw, "Hz"), "duty": q(CT_PULSE_DUTY, "1"),
+            "volt_seconds_of_one_pulse": q(on_voltage * CT_PULSE_DUTY * op.t_sw, "V s"),
+            "burden_alone": {
+                "reset_voltage_at_most": q(saturation_current * burden, "V"),
+                "magnetising_current_it_would_settle_near": q(CT_PULSE_DUTY * step / turns, "A"),
+                "time_to_saturation": q(alone["time_to_saturation"], "s"),
+                "saturates": alone["time_to_saturation"] is not None,
+            },
+            "reset_voltage_needed": q(on_voltage * CT_PULSE_DUTY / (1.0 - CT_PULSE_DUTY), "V"),
+            "with_diode_and_clamp": {
+                "clamp_voltage_assumed": q(CT_CLAMP_VOLTAGE, "V"),
+                "saturates": clamped["time_to_saturation"] is not None,
+                "largest_flux_linkage": q(clamped["peak_flux_linkage"], "V s"),
+                "largest_duty_cycle_that_resets": q(CT_CLAMP_VOLTAGE / (CT_CLAMP_VOLTAGE + on_voltage), "1"),
+            },
         },
         "droop": {
             "over_one_switching_period": q(1.0 - math.exp(-op.t_sw / tau), "1"),
@@ -352,7 +437,7 @@ def hall(s: dict, offset_share: float, bandwidth: float) -> dict:
         "error_at_operating_point": q(HALL_GAIN_ERROR + offset / s["fundamental_peak"], "1"),
         "bandwidth": q(bandwidth, "Hz"),
         "delay": q(delay, "s"),
-        "loop_crossover": q(s["crossover"], "Hz"),
+        "loop_crossover": q(s["crossover"], "Hz"), "loop_crossover_target": q(s["crossover_target"], "Hz"),
         "phase_lost_at_crossover": q(lost, "deg"),
         "phase_lost_delay_estimate": q(360.0 * s["crossover"] * delay, "deg"),
         "phase_margin_of_the_loop": q(s["phase_margin"], "deg"),
@@ -389,6 +474,7 @@ def divider(s: dict, top: float, tolerance: float) -> dict:
     rss = sensitivity * tolerance * math.sqrt(1.0 + 1.0 / count)
     if rss > worst + 1e-15:
         raise ValueError("internal check failed: the root-sum-square error exceeds the worst case")
+    exact = max(abs((bottom * (1.0 + a * tolerance)) / (top * (1.0 - a * tolerance) + bottom * (1.0 + a * tolerance)) / ratio - 1.0) for a in (1.0, -1.0))
     source = ratio * top
     tau = source * FILTER_CAPACITANCE
     corner = 1.0 / (2.0 * math.pi * tau)
@@ -408,6 +494,8 @@ def divider(s: dict, top: float, tolerance: float) -> dict:
         "tolerance": q(tolerance, "1"),
         "sensitivity_of_the_ratio": q(sensitivity, "1"),
         "ratio_error_worst_case": q(worst, "1"), "ratio_error_root_sum_square": q(rss, "1"),
+        "ratio_error_worst_case_exact": q(exact, "1"), "error_worst_case_exact_at_the_link": q(exact * v_dc, "V"),
+        "root_sum_square_takes_as_independent": count + 1,
         "error_worst_case_at_the_link": q(worst * v_dc, "V"), "error_root_sum_square_at_the_link": q(rss * v_dc, "V"),
         "source_resistance_at_the_tap": q(source, "Ohm"),
         "leakage_current_assumed": q(LEAKAGE_CURRENT, "A"),
@@ -456,7 +544,7 @@ def analyse(shunt_resistance: float = 1e-3, shunt_inductance: float = 5e-9, ct_t
             "phase_current_ripple_peak": q(s["ripple_peak"], "A"),
             "phase_current_largest_slope": q(s["largest_slope"], "A/s"),
             "dc_link_voltage": q(op.v_dc, "V"), "switching_frequency": q(op.f_sw, "Hz"), "output_frequency": q(op.f_out, "Hz"),
-            "rated_power": q(op.power, "W"),
+            "rated_power": q(op.power, "W"), "phase_inductance": q(op.l_phase, "H"),
             "switch_node_steepest_dv_dt": q(s["dv_dt"], "V/s"),
             "current_loop_crossover": q(s["crossover"], "Hz"), "current_loop_phase_margin": q(s["phase_margin"], "deg"),
             "current_loop_sampling_period": q(s["sampling_period"], "s"),
@@ -481,7 +569,8 @@ def analyse(shunt_resistance: float = 1e-3, shunt_inductance: float = 5e-9, ct_t
              "isolates": "only with its amplifier"},
             {"sensor": "current transformer", "passes_dc": False, "lower_corner": ct["high_pass_corner"],
              "upper_corner": ct["upper_corner_from_leakage"], "upper_corner_set_by": "leakage inductance and burden (assumed)",
-             "error_at_operating_point": ct["at_the_fundamental"]["error"], "loss": ct["loss_at_rated_current"], "isolates": "yes"},
+             "error_at_operating_point": ct["at_the_fundamental"]["error"], "loss": ct["at_the_fundamental"]["burden_loss_at_what_it_reports"],
+             "isolates": "yes"},
             {"sensor": "Hall sensor", "passes_dc": True, "lower_corner": q(0.0, "Hz"), "upper_corner": ha["bandwidth"],
              "upper_corner_set_by": "the sensor (assumed)", "error_at_operating_point": ha["error_at_operating_point"],
              "loss": ha["supply_power_assumed"], "isolates": "yes"},

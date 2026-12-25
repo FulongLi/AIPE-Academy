@@ -73,9 +73,9 @@
 <path d="M 325.98 89 C 325.98 86.13 328.31 83.8 331.18 83.8 C 332.56 83.8 333.88 84.35 334.86 85.32 C 335.83 86.3 336.38 87.62 336.38 89" class="ink"/>
 <path d="M 372.78 89 L 367.58 89" class="ink"/>
 <path d="M 320.78 89 L 325.98 89" class="ink"/>
-<circle cx="281.78" cy="89" r="3.9" class="s2f" style="stroke:none"/>
 <circle cx="190.78" cy="24" r="2.21" class="secf" style="stroke:none"/>
 <circle cx="190.78" cy="154" r="2.21" class="secf" style="stroke:none"/>
+<circle cx="281.78" cy="89" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="398.78" cy="89" r="2.86" class="ink white"/>
 <text x="26.98" y="91.98" class="" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="146.58" y="11.38" class="" text-anchor="start"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
@@ -87,8 +87,8 @@
 </g>
 <g transform="translate(0 185.83)">
 <line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s2 thick"/>
-<text x="23.11" y="11.37" class="s">换流回路：每次开关，其中的电流都被切换</text>
-<line x1="176.44" y1="9.02" x2="189.89" y2="9.02" class="sec dash thick"/>
-<text x="193.56" y="11.37" class="s">通往直流母线电容的长路径及其杂散电感</text>
+<text x="23.11" y="11.37" class="s">换流回路，电感 <tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">σ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="100.76" y1="9.02" x2="114.21" y2="9.02" class="sec dash thick"/>
+<text x="117.88" y="11.37" class="s">通往直流母线电容的长路径及其杂散电感</text>
 </g>
 </svg>

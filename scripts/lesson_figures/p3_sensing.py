@@ -46,15 +46,16 @@ def fig_places() -> Figure:
                  T("A circuit. At the left the DC-link capacitor stands between the upper and the lower rail, and beside it two resistors "
                    "in series form a divider whose tap leads to the converter that reads the voltage. Two switches in series form the leg. "
                    "A current sensor can sit in three places: in the phase output between the middle of the leg and the inductor, "
-                   "which is highlighted; between the lower switch and the lower rail; and in the lower rail between capacitor and leg.",
-                   "一个电路。左边直流母线电容接在上、下母线之间，旁边两只串联电阻组成分压器，抽头通向读取电压的模数转换器。"
+                   "which is highlighted; between the lower switch and the lower rail; and in the lower rail between capacitor and leg. "
+                   "A reference symbol on the lower rail marks the potential of the controller.",
+                   "一个电路。左边直流母线电容接在上、下母线之间，旁边两只串联电阻组成分压器，抽头通向读取电压的模数转换器（ADC）。"
                    "两只串联的开关构成桥臂。电流传感器可以放在三个位置：桥臂中点与电感之间的相线上（图中突出显示）；"
-                   "下管与下母线之间；以及电容与桥臂之间的下母线上。"))
+                   "下管与负母线之间；以及电容与桥臂之间的负母线上。负母线上的参考地符号标出控制器的电位。"))
     sch = Schematic(fig, y=26)
     top, bottom = 0, 16
     cap = sch.part("capacitor", (2, 8), label=sym("C", "dc"), side="left")
-    upper_r = sch.part("resistor", (8, 3), label=sym("R", "t"), side="left")
-    lower_r = sch.part("resistor", (8, 12), label=sym("R", "b"), side="left")
+    upper_r = sch.part("resistor", (8, 3), label=sym("R", "1"), side="left")
+    lower_r = sch.part("resistor", (8, 12), label=sym("R", "2"), side="left")
     upper = sch.part("mosfet", (22, 2))
     lower = sch.part("mosfet", (22, 8))
     low_side = sch.part("resistor", (22, 13), label="2", value=T("low side", "下管"))
@@ -72,7 +73,8 @@ def fig_places() -> Figure:
     sch.wire(lower.pin("s"), low_side.pin("a"))
     sch.wire((22, 5), phase.pin("a"))
     sch.wire(phase.pin("b"), choke.pin("a"))
-    sch.wire(choke.pin("b"), sch.terminal((37, 5), T("phase a", "a 相"), "above"))
+    sch.wire(choke.pin("b"), sch.terminal((37, 5), "a", "right"))
+    sch.part("ground_signal", (5, bottom))
     sch.label((2, top), sym("V", "dc"), "above")
     sch.draw()
     return fig
@@ -99,12 +101,12 @@ def fig_shunt(resistance: float = 1e-3) -> Figure:
                    "分流器的电感在每个开关沿上叠加一个台阶；与之匹配的 RC 滤波器把台阶消掉"),
                  T(f"Phase current round its peak and what the shunt reports, as a current, in A; a model with an assumed {henry}, not a measurement",
                    f"相电流峰值附近的电流和分流器的读数（折算为电流，A）；假设电感为 {henry} 的模型，不是测量值"),
-                 T("One plot over two switching periods round the peak of the phase current. The current is a triangle wave near 22 A. "
-                   "The voltage across the shunt, divided by its resistance, follows the triangle but is shifted up while the current "
+                 T("One plot over two switching periods round the peak of the phase current. The current is a ripple of straight pieces near 22 A. "
+                   "The voltage across the shunt, divided by its resistance, follows it but is shifted up while the current "
                    "rises and down while it falls, so it jumps at every switching instant. Behind an RC filter whose time constant equals "
                    "the inductance over the resistance, the reading lies on the current again. Drawn for 1 milliohm: 23.8 mV at the peak, "
                    "0.26 W, corner at 31.8 kHz.",
-                   "一幅图，画出相电流峰值附近两个开关周期。电流是 22 A 附近的三角波。分流器两端电压除以其电阻后跟着三角波走，"
+                   "一幅图，画出相电流峰值附近两个开关周期。电流是 22 A 附近由直线段组成的纹波。分流器两端电压除以其电阻后跟着它走，"
                    "但电流上升时偏高、下降时偏低，因此在每个开关时刻都有跳变。经过时间常数等于电感除以电阻的 RC 滤波器后，读数又落回电流上。"
                    "图中为 1 mΩ：峰值处 23.8 mV，损耗 0.26 W，转折频率 31.8 kHz。"), fixed=True)
     s = size("small")
@@ -116,13 +118,12 @@ def fig_shunt(resistance: float = 1e-3) -> Figure:
     plot.grid([18.0, 20.0, 22.0, 24.0, 26.0, 28.0], ["18", "20", "22", "24", "26", unit("28", "A")], zero=False)
     micro = lambda points: [(1e6 * t, y) for t, y in points]
     plot.curve(micro(trace["raw"]), "s2")
-    plot.curve(micro(trace["true"]), "s1 thick")
-    plot.curve(micro(trace["filtered"]), "s3 dash")
+    plot.curve(micro(trace["filtered"]), "s1 thick")   # the lab checks that it lies on the current: one line for both
     plot.xaxis()
     plot.xticks([-span, -span / 2, 0.0, span / 2, span], [MINUS + "100", MINUS + "50", "0", "50", f"100 {MU}s"])
     fig.cursor = s * 0.4
-    fig.legend([("line", "s1", T("current", "电流")), ("line", "s2", T("reading without filter", "未滤波的读数")),
-                ("dash", "s3", T("behind the matched RC filter: on the current", "经匹配 RC 滤波后：与电流重合"))])
+    fig.legend([("line", "s1", T("current, and the reading behind the matched RC filter", "电流，以及经匹配 RC 滤波后的读数")),
+                ("line", "s2", T("reading without filter", "未滤波的读数"))])
     return fig
 
 
@@ -133,8 +134,8 @@ def shunt_step(resistance: float) -> dict:
     return {
         "number": 1e3 * resistance,
         "value": both(lambda: milliohm(resistance)),
-        "alt": both(lambda: T(f"Shunt of {1e3 * resistance:g} milliohms: {signal} at the peak of the current, {loss} at rated current. Its inductance over "
-                              f"its resistance is {ratio} microseconds, the corner {corner}; the smaller the shunt, the larger the steps in the reading.",
+        "alt": both(lambda: T(f"Shunt of {milliohm(resistance)}: {signal} at the peak of the current, {loss} at rated current. Its inductance over "
+                              f"its resistance is {ratio} {MU}s, the corner {corner}; the smaller the shunt, the larger the steps in the reading.",
                               f"分流器 {1e3 * resistance:g} mΩ：电流峰值处 {signal}，额定电流下损耗 {loss}。电感除以电阻为 {ratio} μs，转折频率 {corner}；"
                               "分流器越小，读数上的台阶越大。")),
         "readouts": [
@@ -187,20 +188,20 @@ def fig_hall() -> Figure:
     offset, lost, sampling = v(h["offset_as_current"]), v(h["phase_lost_at_crossover"]), v(h["phase_the_sampling_delay_costs"])
     peak, omega = signals()["fundamental_peak"], signals()["op"].omega
     crossover, bandwidth = v(h["loop_crossover"]), v(h["bandwidth"])
-    fig = Figure(84.0 + 84.0 + size("small") * 7.4,
+    fig = Figure(84.0 + 84.0 + size("small") * 7.6,
                  T("An offset in the reading becomes a direct current in the output; the delay of this sensor costs the loop little",
                    "读数里的失调变成输出中的直流；这只传感器的延迟对环路影响很小"),
                  T("Above: phase current at its zero crossing, in A. Below: phase a one-pole sensor takes from the current loop, "
                    "against its bandwidth. A model, not a measurement",
-                   "上：过零点附近的相电流（A）。下：单极点传感器从电流环吃掉的相位，横轴为其带宽。模型，不是测量值"),
-                 T("Two panels. Above, two parallel lines through the zero crossing of the phase current: the reading, which the "
-                   "controller holds on its reference, and the current that really flows, which lies 0.25 A below it everywhere. "
+                   "上：过零点附近的相电流（A）。下：单极点传感器使电流环损失的相位，横轴为其带宽。模型，不是测量值"),
+                 T("Two panels. Above, two parallel lines through the zero crossing of the phase current: the upper one is the reading, which the "
+                   "controller holds on its reference, and the lower one the current that really flows, 0.25 A below it everywhere. "
                    "Below, the phase lost at the crossover of the current loop falls as the bandwidth of the sensor rises: about "
-                   "27 degrees at 1 kHz and 0.6 degrees at the assumed 50 kHz. A dashed line marks the 27.1 degrees that the "
+                   "14 degrees at 2 kHz and 0.6 degrees at the assumed 50 kHz. A dashed line marks the 27.1 degrees that the "
                    "sampling delay of the loop already costs.",
                    "两幅图。上图：相电流过零点处的两条平行线，一条是控制器保持在给定值上的读数，另一条是实际流过的电流，处处比读数低 0.25 A。"
-                   "下图：电流环穿越频率处损失的相位随传感器带宽升高而减小：1 kHz 时约 27°，假设的 50 kHz 时为 0.6°。"
-                   "虚线标出环路采样延迟本身已经吃掉的 27.1°。"))
+                   "下图：电流环穿越频率处损失的相位随传感器带宽升高而减小：2 kHz 时约 14°，假设的 50 kHz 时为 0.6°。"
+                   "虚线标出环路采样延迟本身已经占去的 27.1°。"))
     s = size("small")
     span = 0.15e-3
     top = Plot(fig, 40, s * 2.3, 380, 84, (-1e3 * span, 1e3 * span), (-1.4, 1.4))
@@ -208,27 +209,26 @@ def fig_hall() -> Figure:
     reading = [(1e3 * t, peak * math.sin(omega * t)) for t in (-span, span)]
     top.curve(reading, "s2 thick")
     top.curve([(t, y - offset) for t, y in reading], "s1 thick")
-    top.label(0.0, -offset, T(f"{offset:.2f} A apart", f"相差 {offset:.2f} A"), dx=units(10), dy=s * 1.2)
+    top.label(-1e3 * span, 0.8, T("reading", "读数"), dx=units(6))
+    top.label(1e3 * span, -0.95, T("current", "电流"), "end", dx=-units(6))
     top.xaxis()
     top.xticks([-0.1, 0.0, 0.1], [MINUS + "0.1", "0", "0.1 ms"])
     second = top.y + top.h + s * 2.9
-    xr = (3.0, 6.0)
-    low = Plot(fig, 40, second + s * 0.7, 380, 84, xr, (0.0, 32.0))
+    xr = (math.log10(2e3), 6.0)
+    low = Plot(fig, 40, second + s * 0.7, 380, 84, xr, (-3.0, 32.0))
     low.grid([0.0, 10.0, 20.0, 30.0], ["0" + DEGREE, "10" + DEGREE, "20" + DEGREE, "30" + DEGREE])
-    log_ticks(low, [3.0, 4.0, 5.0, 6.0], ["1 kHz", "10 kHz", "100 kHz", "1 MHz"])
+    log_ticks(low, [4.0, 5.0, 6.0], ["10 kHz", "100 kHz", "1 MHz"])
     low.reference(sampling)
     low.label(xr[1], sampling, T(f"sampling delay of the loop: {sampling:.1f}{DEGREE}", f"环路的采样延迟：{sampling:.1f}{DEGREE}"), "end",
               dx=-units(4), dy=s * 1.1, cls="s secf")
-    low.curve([(x, lab.phase_lost(crossover, 10.0 ** x)) for x in (xr[0] + (xr[1] - xr[0]) * k / 120 for k in range(121))], "s1 thick")
-    low.marker(math.log10(bandwidth), lost, "s1f")
+    low.curve([(x, lab.phase_lost(crossover, 10.0 ** x)) for x in (xr[0] + (xr[1] - xr[0]) * k / 120 for k in range(121))], "s4 thick")
+    low.marker(math.log10(bandwidth), lost, "s4f")
     low.label(math.log10(bandwidth), lost, T(f"{bandwidth / 1e3:.0f} kHz: {lost:.2f}{DEGREE}", f"{bandwidth / 1e3:.0f} kHz：{lost:.2f}{DEGREE}"),
               "middle", dy=-s * 0.9)
-    low.xaxis()
-    fig.text(6.0, s * 1.0, T(f"offset of {percent(v(h['offset_as_share_of_full_scale']))} of {v(h['full_scale_current']):.0f} A",
-                             f"失调为 {v(h['full_scale_current']):.0f} A 的 {percent(v(h['offset_as_share_of_full_scale']))}"), "s")
-    fig.text(6.0, second, T(f"phase lost at the crossover of {crossover:.0f} Hz", f"在 {crossover:.0f} Hz 穿越频率处损失的相位"), "s")
-    fig.cursor = s * 0.4
-    fig.legend([("line", "s2", T("reading, held on the reference", "读数，被保持在给定值上")), ("line", "s1", T("current that flows", "实际流过的电流"))])
+    fig.line(low.x, low.y + low.h, low.x + low.w, low.y + low.h, "zero thin")
+    fig.text(6.0, s * 1.0, T(f"offset {percent(v(h['offset_as_share_of_full_scale']))} of {v(h['full_scale_current']):.0f} A: the lines lie {offset:.2f} A apart",
+                             f"失调为 {v(h['full_scale_current']):.0f} A 的 {percent(v(h['offset_as_share_of_full_scale']))}：两条线相差 {offset:.2f} A"), "s")
+    fig.text(6.0, second, T(f"phase lost at {crossover:.0f} Hz against sensor bandwidth", f"{crossover:.0f} Hz 处损失的相位，横轴为传感器带宽"), "s")
     return fig
 
 
@@ -242,7 +242,7 @@ def fig_divider() -> Figure:
     rows = d["sweep"]
     chosen = v(d["upper_string"])
     worst = v(d["error_worst_case_at_the_link"])
-    fig = Figure(76.0 + 86.0 + size("small") * 5.6,
+    fig = Figure(76.0 + 86.0 + size("small") * 7.4,
                  T("A larger divider wastes less and is loaded more; the tolerance of its resistors stays whatever their value",
                    "分压器阻值越大，损耗越小，受负载影响越大；电阻容差带来的误差则与阻值无关"),
                  T("Against the resistance of the upper string: its loss in W, and below the error at the DC link in V that the current "
@@ -268,7 +268,7 @@ def fig_divider() -> Figure:
     second = top.y + top.h + s * 1.9
     low = Plot(fig, 40, second + s * 0.7, 380, 86, xr, (-2.0, 2.0))
     low.grid([-2.0, -1.0, 0.0, 1.0, 2.0], ["", "0.1 V", "", "10 V", ""], zero=False)
-    low.reference(math.log10(worst), T(f"tolerance, worst case: {worst:.1f} V", f"容差，最坏情况：{worst:.1f} V"))
+    low.reference(math.log10(worst), T(f"tolerance, first order: {worst:.1f} V", f"容差（一阶）：{worst:.1f} V"), above=False)
     low.curve([(x, math.log10(v(row["loading_error_at_the_link"]))) for x, row in zip(xs, rows)], "s2 thick")
     low.marker(math.log10(chosen), math.log10(v(d["loading_error_at_the_link"])), "s2f")
     low.label(math.log10(chosen), math.log10(v(d["loading_error_at_the_link"])), f"{megohm(chosen)}: {v(d['loading_error_at_the_link']):.1f} V",
@@ -302,10 +302,10 @@ def comparison_rows() -> list[dict]:
     details = [
         T(f"error {percent(v(shunt['error_at_operating_point']))}, loss {v(shunt['loss']):.2f} W",
           f"误差 {percent(v(shunt['error_at_operating_point']))}，损耗 {v(shunt['loss']):.2f} W"),
-        T(f"reports {percent(v(r['current_transformer']['at_the_fundamental']['share_of_the_current_reported']))} of a "
-          f"{v(r['signals']['output_frequency']):.0f} Hz current, loss {v(ct['loss']):.2f} W",
-          f"对 {v(r['signals']['output_frequency']):.0f} Hz 电流只报出 {percent(v(r['current_transformer']['at_the_fundamental']['share_of_the_current_reported']))}，"
-          f"损耗 {v(ct['loss']):.2f} W"),
+        T(f"at {v(r['signals']['output_frequency']):.0f} Hz at most {percent(v(r['current_transformer']['at_the_fundamental']['share_of_the_current_reported']))} "
+          f"of the current, and the assumed core saturates; loss {v(ct['loss']):.2f} W",
+          f"{v(r['signals']['output_frequency']):.0f} Hz 时最多报出电流的 {percent(v(r['current_transformer']['at_the_fundamental']['share_of_the_current_reported']))}，"
+          f"且假设的磁芯会饱和；损耗 {v(ct['loss']):.2f} W"),
         T(f"error {percent(v(hall['error_at_operating_point']))}, supply {1e3 * v(hall['loss']):.0f} mW",
           f"误差 {percent(v(hall['error_at_operating_point']))}，供电 {1e3 * v(hall['loss']):.0f} mW"),
         T(f"error {percent(v(divider['error_at_operating_point']))}, loss {v(divider['loss']):.2f} W",
@@ -328,11 +328,11 @@ def fig_comparison() -> Figure:
                    "各传感器的通带，以及校准前在工作点的误差和损耗；由假设元件算出，不是测量值"),
                  T("Four horizontal bars on a logarithmic frequency axis from direct current to 10 MHz, with the 50 Hz of the output and "
                    "the 10.05 kHz of the switching marked. The shunt with its amplifier passes direct current up to 200 kHz, with an "
-                   "error of 1.4 percent and 0.26 W. The current transformer passes 79.6 Hz to 3.2 MHz and reports only 53.2 percent "
-                   "of a 50 Hz current. The Hall sensor passes direct current up to 50 kHz with 2.1 percent. The divider passes direct "
+                   "error of 1.4 percent and 0.26 W. The current transformer passes 79.6 Hz to 3.2 MHz, reports at most 53.2 percent "
+                   "of a 50 Hz current, and its assumed core saturates on it. The Hall sensor passes direct current up to 50 kHz with 2.1 percent. The divider passes direct "
                    "current up to 2.4 kHz with 2.0 percent and 0.32 W, and is not isolated.",
                    "对数频率轴上的四条横条，从直流到 10 MHz，并标出 50 Hz 的输出频率和 10.05 kHz 的开关频率。"
-                   "分流器加放大器从直流通到 200 kHz，误差 1.4%，损耗 0.26 W。电流互感器通过 79.6 Hz 到 3.2 MHz，对 50 Hz 电流只报出 53.2%。"
+                   "分流器加放大器从直流通到 200 kHz，误差 1.4%，损耗 0.26 W。电流互感器通过 79.6 Hz 到 3.2 MHz，对 50 Hz 电流最多报出 53.2%，而且假设的磁芯会饱和。"
                    "霍尔传感器从直流通到 50 kHz，误差 2.1%。分压器从直流通到 2.4 kHz，误差 2.0%，损耗 0.32 W，且不隔离。"))
     left, right, x0, x1 = 0.0, 7.0, 40.0, 420.0
     px = lambda decade: x0 + (x1 - x0) * (decade - left + 1.0) / (right - left + 1.0)   # one decade of room at the left stands for DC
@@ -361,9 +361,12 @@ def fig_comparison() -> Figure:
             fig.line(x, bar_top - 3.0, x, bar_bottom + 3.0, "sec thin")
         fig.line(x, axis - 3.0, x, axis, "sec thin")
     fig.line(x0, axis, x1, axis, "zero thin")
-    for decade, label in ((-1.0, T("DC", "直流")), (math.log10(fundamental), f"{fundamental:.0f} Hz"), (math.log10(switching), f"{switching / 1e3:.2f} kHz"),
-                          (7.0, "10 MHz")):
-        fig.text(px(decade), axis + s * 1.25, label, "s secf num", "start" if decade < 0 else ("end" if decade > 6 else "middle"))
+    for decade, label, name in ((-1.0, T("DC", "直流"), ""), (math.log10(fundamental), f"{fundamental:.0f} Hz", T("output", "输出")),
+                                (math.log10(switching), f"{switching / 1e3:.2f} kHz", T("switching", "开关")), (7.0, "10 MHz", "")):
+        anchor = "start" if decade < 0 else ("end" if decade > 6 else "middle")
+        fig.text(px(decade), axis + s * 1.25, label, "s secf num", anchor)
+        if name:
+            fig.text(px(decade), axis + s * 2.6, name, "s secf", anchor)
     fig.cursor = s * 0.4
     fig.legend([("box", "s1f", T("passes direct current", "能通过直流")), ("box", "s2f", T("alternating current only", "只通过交流"))])
     return fig

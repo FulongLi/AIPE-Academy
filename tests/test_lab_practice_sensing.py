@@ -113,6 +113,40 @@ class DefaultValues(unittest.TestCase):
         self.assertAlmostEqual(v(sat["time_to_saturation_without_droop"]), n * area * b_sat / (burden * step / n), places=12)
         self.assertAlmostEqual(v(ct["loss_at_rated_current"]), v(self.r["shunt"]["loss_at_rated_current"]), places=12)
 
+    def test_the_transformer_on_the_sine_and_on_a_pulse_train(self):
+        ct, s = self.r["current_transformer"], self.r["signals"]
+        n, burden, l_m, limit = 100.0, 10.0, 20e-3, 100.0 * 20e-6 * 0.3
+        peak = v(s["phase_current_fundamental_peak"])
+        # The 50 Hz current from a zero crossing, stepped without the lab's closed form.
+        i_m, t, dt = 0.0, 0.0, 2e-8
+        while l_m * i_m < limit:
+            i_m += dt * burden * (peak / n * math.sin(2.0 * math.pi * 50.0 * (t + 0.5 * dt)) - i_m) / l_m
+            t += dt
+        self.assertAlmostEqual(t, v(ct["at_the_fundamental"]["time_to_saturation_from_a_zero_crossing"]), delta=2e-7)
+        self.assertAlmostEqual(v(ct["at_the_fundamental"]["burden_loss_at_what_it_reports"]),
+                               burden * (v(ct["at_the_fundamental"]["share_of_the_current_reported"]) * peak / math.sqrt(2.0) / n) ** 2, places=12)
+        # The pulse train with the burden alone, stepped: on-time fed by I/N, off-time the magnetising current decays through the burden.
+        train = ct["pulse_train"]
+        period = 1.0 / 10050.0
+        i_m, t, dt = 0.0, 0.0, 1e-8
+        while l_m * i_m < limit and t < 5e-3:
+            source = peak / n if (t % period) < 0.5 * period else 0.0
+            i_m += dt * burden * (source - i_m) / l_m
+            t += dt
+        self.assertAlmostEqual(t, v(train["burden_alone"]["time_to_saturation"]), delta=2e-7)
+        self.assertAlmostEqual(v(train["burden_alone"]["reset_voltage_at_most"]), limit / l_m * burden)
+        self.assertAlmostEqual(v(train["reset_voltage_needed"]), burden * peak / n, places=12)      # duty cycle 0.5: as much as the on-time voltage
+        # With the clamp every period ends at zero flux and the peak is the volt-seconds of one pulse at most.
+        clamped = lab.ct_pulse_train(peak, 10050.0, 0.5, n, burden, l_m, limit, lab.CT_CLAMP_VOLTAGE, 2e-3)
+        self.assertIsNone(clamped["time_to_saturation"])
+        self.assertEqual(clamped["points"][-1][1], 0.0)
+        self.assertLessEqual(clamped["peak_flux_linkage"], v(train["volt_seconds_of_one_pulse"]))
+        self.assertLess(v(train["volt_seconds_of_one_pulse"]), limit)
+        # A clamp too weak for the duty cycle lets the flux walk up to the limit.
+        weak = lab.ct_pulse_train(peak, 10050.0, 0.9, n, burden, l_m, limit, lab.CT_CLAMP_VOLTAGE, 0.05)
+        self.assertGreater(0.9, v(train["with_diode_and_clamp"]["largest_duty_cycle_that_resets"]))
+        self.assertIsNotNone(weak["time_to_saturation"])
+
     def test_the_step_response_of_the_transformer(self):
         response = lab.ct_step_response(self.r, 4e-3)
         t_sat = v(self.r["current_transformer"]["saturation"]["time_to_saturation"])
@@ -158,6 +192,8 @@ class DefaultValues(unittest.TestCase):
         # Worst case exactly: the upper string 1 % high and the lower resistor 1 % low, to first order.
         exact = 1.0 - ratio(top * 1.01, bottom * 0.99) / k
         self.assertAlmostEqual(exact, v(d["ratio_error_worst_case"]), delta=3e-4)
+        self.assertAlmostEqual(v(d["ratio_error_worst_case_exact"]), ratio(top * 0.99, bottom * 1.01) / k - 1.0, places=12)
+        self.assertGreater(v(d["ratio_error_worst_case_exact"]), exact)
         self.assertLess(v(d["ratio_error_root_sum_square"]), v(d["ratio_error_worst_case"]))
         self.assertAlmostEqual(v(d["ratio_error_root_sum_square"]), (1.0 - k) * 0.01 * math.sqrt(1.0 + 1.0 / 5.0), places=12)
 

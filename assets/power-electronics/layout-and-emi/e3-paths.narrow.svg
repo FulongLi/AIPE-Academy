@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 636.88" width="290" height="419.76" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 661.08" width="290" height="435.71" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Current pushed through a stray capacitance returns to the leg: through a capacitor beside it, or out through earth and the supply</title>
 <desc id="figure-desc">A circuit. A half-bridge leg of two MOSFETs stands between the rails of the DC link, with the DC-link capacitor at its left. From the switch node two dashed capacitors lead away: one upwards across the barrier of the gate driver to the control side, which carries the signal-reference symbol, and one to the right to the chassis. From the chassis one capacitor, highlighted, leads straight back to the lower rail: the local return. The other way leads to the right past the protective-earth symbol, through a resistor that stands for the supply, and all the way round below the circuit back to the lower rail.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -95,11 +95,11 @@
 <path d="M 426.62 248.75 L 426.62 234.25" class="ink"/>
 <path d="M 426.62 205.25 L 426.62 190.75" class="ink"/>
 <path d="M 419.38 219.75 L 419.38 205.25 L 433.88 205.25 L 433.88 234.25 L 419.38 234.25 L 419.38 219.75" class="ink"/>
-<path d="M 368.62 198 L 383.12 198" class="ink"/>
-<path d="M 371.52 200.9 L 380.23 200.9" class="ink"/>
-<path d="M 374.42 203.8 L 377.33 203.8" class="ink"/>
-<path d="M 375.88 183.5 L 375.88 198" class="ink"/>
-<path d="M 384.58 198 C 384.58 202.8 380.67 206.7 375.88 206.7 C 371.06 206.7 367.17 202.8 367.17 198 C 367.17 193.2 371.06 189.3 375.88 189.3 C 380.67 189.3 384.58 193.2 384.58 198 Z" class="ink"/>
+<path d="M 354.12 198 L 368.62 198" class="ink"/>
+<path d="M 357.02 200.9 L 365.73 200.9" class="ink"/>
+<path d="M 359.92 203.8 L 362.83 203.8" class="ink"/>
+<path d="M 361.38 183.5 L 361.38 198" class="ink"/>
+<path d="M 370.08 198 C 370.08 202.8 366.17 206.7 361.38 206.7 C 356.56 206.7 352.67 202.8 352.67 198 C 352.67 193.2 356.56 189.3 361.38 189.3 C 366.17 189.3 370.08 193.2 370.08 198 Z" class="ink"/>
 <line x1="317.88" y1="198" x2="317.88" y2="230.88" class="s1 thick"/>
 <polygon points="317.88,241.5 322.34,230.88 313.41,230.88" class="s1f" style="stroke:none"/>
 <line x1="339.62" y1="176.25" x2="401.5" y2="176.25" class="s2 thick"/>
@@ -110,7 +110,7 @@
 <circle cx="194.62" cy="183.5" r="2.47" class="secf" style="stroke:none"/>
 <circle cx="325.12" cy="183.5" r="2.47" class="secf" style="stroke:none"/>
 <circle cx="325.12" cy="256" r="2.47" class="inkf" style="stroke:none"/>
-<circle cx="375.88" cy="183.5" r="2.47" class="inkf" style="stroke:none"/>
+<circle cx="361.38" cy="183.5" r="2.47" class="inkf" style="stroke:none"/>
 <text x="58.33" y="189.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="267.12" y="156.13" class="" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="217.82" y="117.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">iso</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
@@ -118,14 +118,15 @@
 <text x="267.12" y="295.89" class="" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">ret</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="341.08" y="291.26" class="" text-anchor="start">chassis</text>
 <text x="410.67" y="226.01" class="" text-anchor="end"><tspan font-style="italic">R</tspan></text>
-<text x="375.88" y="232.09" class="" text-anchor="middle">PE</text>
+<text x="361.38" y="232.09" class="" text-anchor="middle">PE</text>
 <text x="312.8" y="226.01" class="s secf" text-anchor="end">local</text>
 <text x="361.38" y="167" class="s secf" text-anchor="middle">through earth</text>
 </g>
 <g transform="translate(0 526.81)">
 <text x="6" y="24.2" class="s secf">PE: protective earth. R: the supply as the</text>
-<text x="6" y="48.4" class="s secf">earth conductor sees it. The connection of</text>
-<text x="6" y="72.6" class="s secf">the signal reference to the power circuit is</text>
-<text x="6" y="96.8" class="s secf">not drawn.</text>
+<text x="6" y="48.4" class="s secf">earth conductor sees it. Only the chassis</text>
+<text x="6" y="72.6" class="s secf">current is followed; the connection of the</text>
+<text x="6" y="96.8" class="s secf">signal reference to the power circuit is not</text>
+<text x="6" y="121" class="s secf">drawn.</text>
 </g>
 </svg>

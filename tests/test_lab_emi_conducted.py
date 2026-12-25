@@ -181,12 +181,13 @@ class Defaults(unittest.TestCase):
         self.assertAlmostEqual(v(dm["least_inductance"]), 1.0 / ((2.0 * math.pi * v(r["limit"]["differential_mode"]["required_corner"])) ** 2 * 2.2e-6), places=12)
         self.assertGreaterEqual(v(dm["inductance"]), v(dm["least_inductance"]))
         self.assertLess(lab.DM_INDUCTANCES[lab.DM_INDUCTANCES.index(v(dm["inductance"])) - 1], v(dm["least_inductance"]))
-        # The capacitors to chassis: the largest available pair within the permitted current.
-        total = 0.2e-3 / (2.0 * math.pi * 50.0 * 230.0)
-        self.assertAlmostEqual(v(cm["largest_total_capacitance_to_chassis"]), total, places=15)
+        # The capacitors to chassis: the largest available pair within the assumed allowance of the equipment.
+        total = 2.4e-9
+        self.assertEqual(v(cm["largest_total_capacitance_to_chassis"]), total)
+        self.assertEqual(v(cm["total_capacitance_to_chassis"]), 2e-9)
+        self.assertEqual([v(q) for q in r["parasitics"].values() if isinstance(q, dict)], [10e-12, 10e-12, 10e3, 30e3, 5e-9, 0.01])
         self.assertLessEqual(2.0 * v(cm["capacitance_per_line"]), total)
         self.assertGreater(2.0 * lab.CHASSIS_CAPACITANCES[lab.CHASSIS_CAPACITANCES.index(v(cm["capacitance_per_line"])) + 1], total)
-        self.assertLess(v(cm["leakage_current"]), v(cm["permitted_leakage_current"]))
         self.assertGreaterEqual(v(cm["inductance"]), v(cm["least_inductance"]))
         self.assertLess(lab.CM_INDUCTANCES[lab.CM_INDUCTANCES.index(v(cm["inductance"])) - 1], v(cm["least_inductance"]))
         for block in (dm, cm):

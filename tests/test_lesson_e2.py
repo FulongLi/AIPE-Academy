@@ -31,7 +31,7 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
     # 100 and 25; an edge of 40 ns; 20 pF of stray capacitance; an input capacitor of 10 uF with 50 mOhm; the limit of
     # 52 dB(uV) from 250 kHz to 20 MHz; a filter capacitor of 2.2 uF. And the round figures of the rules: 20 and 40 dB
     # per decade, 20 log10.
-    GIVEN = ["24", "12", "2.5", "100", "50", "25", "40", "20", "10", "52", "250", "2.2"]
+    GIVEN = ["24", "12", "2.5", "100", "50", "25", "40", "20", "10", "52", "250", "2.2", "2.4"]
 
     @classmethod
     def setUpClass(cls):
@@ -51,7 +51,7 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
             f(1e3 * v(dm["input_capacitor_impedance_at_deciding_harmonic"]), 1, "m" + OMEGA),
             f(v(lim["differential_mode"]["level"]), 1, DBUV), f(v(lim["common_mode"]["level"]), 1, DBUV),
             db(lim["differential_mode"]["required_attenuation"]), db(lim["common_mode"]["required_attenuation"]),
-            khz(lim["differential_mode"]["required_corner"]),
+            f(1e6 * v(cm["harmonics"][2]["current_rms"]), 0, MU + "A"),
             f(1e6 * v(flt["differential_mode"]["inductance"]), 0, MU + "H"), khz(flt["differential_mode"]["corner_frequency"]),
             f(1e3 * v(flt["common_mode"]["inductance"]), 1, "mH"),
             db(after["dm"]["smallest_margin"]), db(after["cm"]["smallest_margin"]),
@@ -67,8 +67,13 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
         self.assertEqual(v(self.r["filter"]["differential_mode"]["capacitance"]), 2.2e-6)
         self.assertEqual([v(self.r["differential_mode"]["path_impedance"]), v(self.r["common_mode"]["path_impedance"])], [100.0, 25.0])
         self.assertEqual(v(self.r["filter"]["common_mode"]["capacitance_per_line"]), 1e-9)
-        self.assertEqual((lab.LEAKAGE_CURRENT, lab.LINE_VOLTAGE, lab.LINE_FREQUENCY), (0.2e-3, 230.0, 50.0))
-        for value in ("40 ns", "20 pF", "10 uF", "0.05 Ohm", "50 Ohm", "52 dB(uV)", "250 kHz", "20 MHz", "2.2 uF", "0.2 mA", "230 V"):
+        self.assertEqual(lab.CHASSIS_ALLOWANCE, 2.4e-9)
+        self.assertEqual(v(self.r["filter"]["common_mode"]["largest_total_capacitance_to_chassis"]), 2.4e-9)
+        # The parasitics the lesson states: 10 pF across each inductor, 5 nH in series with each capacitor.
+        para = self.r["parasitics"]
+        self.assertEqual([v(para["capacitance_across_the_dm_inductor"]), v(para["capacitance_across_the_choke"]),
+                          v(para["inductance_in_series_with_each_capacitor"])], [10e-12, 10e-12, 5e-9])
+        for value in ("40 ns", "20 pF", "10 uF", "0.05 Ohm", "50 Ohm", "52 dB(uV)", "250 kHz", "20 MHz", "2.2 uF", "2.4 nF", "10 pF", "5 nH"):
             self.assertTrue(any(value in line for line in lab.ASSUMED), value)
         self.assertTrue(any("no standard" in line for line in lab.ASSUMED))
 
@@ -184,10 +189,12 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
         self.assertEqual([f(1e-3 / (math.pi * 2e-6), 0, "kHz"), f(1e-6 / (math.pi * 25e-9), 1, "MHz")], ["159 kHz", "12.7 MHz"])
         corner = 450e3 / 10.0 ** (30.0 / 40.0)
         self.assertEqual([f(corner / 1e3, 1, "kHz"), f(1e6 / ((2.0 * math.pi * corner) ** 2 * 1e-6), 2, MU + "H")], ["80.0 kHz", "3.96 " + MU + "H"])
-        self.assertEqual(f(1e9 * v(self.r["filter"]["common_mode"]["largest_total_capacitance_to_chassis"]), 2, "nF"), "2.77 nF")
-        self.assertAlmostEqual(0.2e-3 / (2.0 * math.pi * 50.0 * 230.0), v(self.r["filter"]["common_mode"]["largest_total_capacitance_to_chassis"]), places=15)
+        # Answer 5: of 0.68, 1 and 1.5 nF the pair of 1 nF is the largest within 2.4 nF, as the lab chooses; 3.52 mH for 60 kHz.
+        self.assertEqual(max(c for c in (0.68e-9, 1e-9, 1.5e-9) if 2.0 * c <= 2.4e-9), v(self.r["filter"]["common_mode"]["capacitance_per_line"]))
+        self.assertTrue({0.68e-9, 1e-9, 1.5e-9} <= set(lab.CHASSIS_CAPACITANCES))
+        self.assertEqual(f(1e3 / ((2.0 * math.pi * 60e3) ** 2 * 2e-9), 2, "mH"), "3.52 mH")
         for language in ("en", "zh-CN"):
-            for string in ("66.0 " + DBUV, "159 kHz", "12.7 MHz", "80.0 kHz", "3.96 " + MU + "H", "2.77 nF"):
+            for string in ("66.0 " + DBUV, "159 kHz", "12.7 MHz", "80.0 kHz", "3.96 " + MU + "H", "3.52 mH"):
                 self.assertIn(string, self.text(language=language))
 
     # ---- the interactive figure, frame by frame
@@ -203,7 +210,7 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
             self.assertAlmostEqual(step["number"], 1e6 * v(row["dm_inductance"]))
             corner = f(v(row["corner_frequency"]) / 1e3, 1, "kHz")
             wanted = [f(v(row["attenuation_at_deciding_harmonic"]), 1, "dB"), f(v(row["smallest_margin"]), 1, "dB")]
-            self.assertEqual([readout["label"]["en"] for readout in step["readouts"]], ["Attenuation at 300 kHz", "Margin to the assumed limit", "Verdict"])
+            self.assertEqual([readout["label"]["en"] for readout in step["readouts"]], ["Attenuation at 300 kHz", "Below the assumed limit", "Verdict"])
             for language in ("en", "zh-CN"):
                 self.assertEqual([readout["value"][language] for readout in step["readouts"][:2]], wanted)
                 for string in wanted + [corner, step["value"]["en"]]:
@@ -243,7 +250,7 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
             self.assertIn(string, strip("e2-cm-source.svg"))
         self.assertIn("50 " + OMEGA, strip("e2-paths.svg"))
         # The key picture is a drawn circuit: both modes, the chassis and the stray capacitance are named in it.
-        for name, words in (("e2-paths.svg", ("differential mode", "common mode", "chassis", "converter")), ("e2-paths.zh-CN.narrow.svg", ("差模", "共模", "机壳", "变换器"))):
+        for name, words in (("e2-paths.svg", ("differential-mode current: out on one line and back on the other", "common-mode current: out on both lines", "chassis", "converter")), ("e2-paths.zh-CN.narrow.svg", ("差模", "共模", "机壳", "变换器"))):
             for word in words:
                 self.assertIn(word, strip(name), name)
             self.assertEqual(strip(name).count("50 " + OMEGA), 3, name)  # two resistors and the description
@@ -280,10 +287,13 @@ class ConductedEmi(course.LessonChecks, unittest.TestCase):
             for slug in ("switching-loops-and-pcb-layout", "grounding-and-shielding"):
                 self.assertIn(f"]({slug}{tail})", self.text(language=language))
                 self.assertTrue((course.ROOT / self.FOLDER / f"{slug}{tail}").is_file())
-        # The cap on the chassis capacitors is motivated: the supply is taken to be a mains adapter.
-        self.assertIn("assumed to be a mains adapter", self.text())
-        self.assertIn("电网适配器", self.text(language="zh-CN"))
-        self.assertTrue(any("mains adapter" in line for line in lab.ASSUMED))
+        # The cap on the chassis capacitors is an assumed allowance of the equipment, not a mains figure.
+        self.assertIn("2.4 nF in all (assumed, taken from no standard)", self.text())
+        self.assertIn("2.4 nF（假设值，不取自任何标准）", self.text(language="zh-CN"))
+        for text in (self.text(), self.text(language="zh-CN")):
+            self.assertIsNone(re.search(r"230|0\.2 mA|adapter|适配器", text))
+        # In Chinese "一次谐波" is the fundamental: the lesson does not use it for "a harmonic".
+        self.assertNotIn("一次谐波", self.text(language="zh-CN").replace("某一次谐波", ""))
 
 
 if __name__ == "__main__":

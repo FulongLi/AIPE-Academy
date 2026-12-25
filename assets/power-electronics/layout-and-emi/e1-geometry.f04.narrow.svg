@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 553.96" width="290" height="365.11" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The same two conductors enclose far less field on two layers than side by side</title>
-<desc id="figure-desc">Two cross-sections drawn to scale. Above, two flat conductors side by side on one layer with a gap of 2 mm: together they have 23.2 nH. Below, the same two conductors one above the other on two layers; at a spacing of 1.6 mm they have 6.0 nH. Beside it the loop inductance, the overshoot and the ringing frequency of the leg with that spacing.</desc>
+<desc id="figure-desc">Two cross-sections drawn to scale. Above, two flat conductors side by side on one layer with a gap of 2 mm: together they have 23.2 nH. Below, the same two conductors one above the other on two layers; at a spacing of 1.2 mm they have 4.7 nH. Beside it the values of the leg with that spacing: loop inductance 18.7 nH, peak voltage 839 V, ringing frequency 113 MHz.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The same two conductors enclose far</text>
 <text x="6" y="51.28" class="t">less field on two layers than side by</text>
@@ -13,7 +13,7 @@
 <text x="6" y="16.69" class="" text-anchor="start">Side by side, gap 2 mm</text>
 <rect x="14" y="25.69" width="140" height="4" rx="0" class="s1f" style="stroke:none"/>
 <rect x="182" y="25.69" width="140" height="4" rx="0" class="s2f" style="stroke:none"/>
-<text x="434" y="33.03" class="num" text-anchor="end">23.2 nH</text>
+<text x="332" y="33.03" class="num" text-anchor="start">23.2 nH</text>
 <line x1="84" y1="36.69" x2="252" y2="36.69" class="sec thin"/>
 <line x1="84" y1="33.69" x2="84" y2="39.69" class="sec thin"/>
 <line x1="252" y1="33.69" x2="252" y2="39.69" class="sec thin"/>
@@ -24,7 +24,7 @@
 <rect x="14" y="121.57" width="140" height="4" rx="0" class="s2f" style="stroke:none"/>
 <text x="176" y="114.12" class="num" text-anchor="start">board 4.7 nH</text>
 <text x="176" y="138.32" class="num" text-anchor="start">loop 18.7 nH</text>
-<text x="176" y="162.52" class="num" text-anchor="start">overshoot 39.3 V</text>
+<text x="176" y="162.52" class="num" text-anchor="start">peak 839 V</text>
 <text x="176" y="186.72" class="num" text-anchor="start">ringing 113 MHz</text>
 </g>
 <g transform="translate(0 402.99)">

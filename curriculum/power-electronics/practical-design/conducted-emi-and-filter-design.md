@@ -1,6 +1,6 @@
 # Conducted EMI and filter design
 
-> Module: `pe.emi-pcb` · EMI and PCB design, lesson 2 · Level: undergraduate · Suggested time: 55 minutes · Lab: `labs/power-electronics/emi_conducted.py`
+> Module: `pe.emi-pcb` · EMI and PCB design, lesson 2 of 3 · Level: undergraduate · Suggested time: 55 minutes · Lab: `labs/power-electronics/emi_conducted.py`
 
 A converter that works can still disturb everything else on its supply, through the two wires that feed it. This lesson estimates that noise and sizes a first filter against it; it prepares for the laboratory and does not replace it.
 
@@ -16,19 +16,19 @@ A converter that works can still disturb everything else on its supply, through 
 
 *Figure 1. The two noise paths: differential mode between the supply lines, common mode through the chassis and the stray capacitance.*
 
-Conducted noise is read as a voltage across a defined impedance on each supply line. Real set-ups and limits are defined by EMC standards such as CISPR, and none is reproduced here: this model assumes 50 Ω from each line to chassis.
+Conducted noise is read as a voltage across a defined measuring impedance on each supply line. Real set-ups and limits are defined by EMC standards such as CISPR, and none is reproduced here: this model assumes 50 Ω from each line to chassis.
 
-Differential-mode current returns on the other line and meets the two impedances in series, 100 Ω. Common-mode current returns through the chassis and meets them in parallel, 25 Ω.
+Differential-mode current returns on the other line: the two impedances in series, 100 Ω. Common-mode current returns through the chassis: the two in parallel, 25 Ω.
 
 ## The differential-mode source
 
-![Above, a pulse train: during 5 microseconds of every 10 the current rises from 2.3 to 2.7 A, otherwise it is zero. Below, its harmonics from 100 kHz to 20 MHz under an envelope that is flat, then falls by 20 dB per decade, then by 40 dB per decade](../../../assets/power-electronics/layout-and-emi/e2-dm-source.svg)
+![Above, a pulse train: during 5 microseconds of every 10 the current rises from 2.3 to 2.7 A, otherwise it is zero. Below, its harmonics from 100 kHz to 20 MHz under an envelope that falls by 20 dB per decade, then by 40 dB per decade](../../../assets/power-electronics/layout-and-emi/e2-dm-source.svg)
 
 *Figure 2. The current of the upper switch and its harmonics, with the envelope that bounds them; a calculation.*
 
 The running design is the [switching cell](../dc-dc-conversion/switching-cells-and-steady-state-balance.md): 24 V to 12 V, 2.5 A, 100 kHz. Its input current is that of the upper switch: a train of pulses, and so a sum of harmonics, as the lesson on [periodic waveforms](../../foundations/circuits/periodic-waveforms-average-rms-and-harmonics.md) showed.
 
-Take a pulse of height $$I$$, in A, that lasts $$t_{on}$$ of the period $$T$$ with edges of duration $$t_e$$, all in s. The amplitude $$\hat{I}$$ of its harmonic at the frequency $$f$$, in Hz, stays below
+Take a pulse of largest value $$I$$, in A, that lasts $$t_{on}$$ of the period $$T$$ with edges of duration $$t_e$$, all in s. The amplitude $$\hat{I}$$ of its harmonic at the frequency $$f$$, in Hz, stays below
 
 $$
 \hat{I}(f) \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
@@ -58,16 +58,16 @@ where $$v_{sw}$$ is the switch-node voltage, in V. With an assumed 20 pF that is
 
 *Figure 4. Both modes without a filter against the assumed limit; the arrows show the attenuation needed at the lowest harmonic inside the range of the limit.*
 
-A level $$L$$ is the RMS voltage $$V$$ of one harmonic in decibels above one microvolt:
+A level $$N$$ is the RMS voltage $$V$$ of one harmonic in decibels above one microvolt:
 
 $$
-L = 20\log_{10}\frac{V}{1\ \mathrm{\mu V}}\ \ \mathrm{dB\mu V}
+N = 20\log_{10}\frac{V}{1\ \mathrm{\mu V}}\ \ \mathrm{dB\mu V}
 $$
 
-The limit $$L_{lim}$$ of this lesson is assumed and taken from no standard: 52 dBμV, flat, from 250 kHz to 20 MHz. A filter must attenuate a harmonic by
+The limit $$N_{lim}$$ of this lesson is assumed and taken from no standard: 52 dBμV, flat, from 250 kHz to 20 MHz. A filter must attenuate a harmonic by
 
 $$
-A = L - L_{lim} + M
+A = N - N_{lim} + M
 $$
 
 The margin $$M$$ is 6 dB here, because two equal contributions in phase add up to 6 dB more than one.
@@ -86,9 +86,9 @@ $$
 
 A harmonic at $$f_h$$ that needs $$A$$ asks for $$f_c \le f_h / 10^{A/40}$$. Noise falls with frequency while attenuation rises, so the lowest harmonic inside the range decides.
 
-For the common mode the inductor is a choke and the capacitors go from each line to chassis. They must stay small: any alternating voltage between line and chassis drives a current through them, which safety standards limit. Here the 24 V supply is assumed to be a mains adapter, behind which the lines can stand at the mains voltage against chassis.
+For the common mode the inductor is a choke and the capacitors go from each line to chassis. They must stay small: in mains-fed equipment the mains voltage drives a current through them, which safety standards limit. At 24 V the cap is an allowance of the equipment the converter is built into, here 2.4 nF in all (assumed, taken from no standard).
 
-Above its self-resonance an inductor is a capacitor and a capacitor an inductor, so the attenuation stops rising. At its corner an undamped filter amplifies and can disturb the control loop, which the lesson on input-filter design (planned) treats.
+A real inductor has stray capacitance and a real capacitor stray inductance: above their self-resonance each acts as the other, and the attenuation stops rising. The lab assumes 10 pF across each inductor and 5 nH in series with each capacitor; its `ASSUMED` list holds the loss terms. At its corner an undamped filter amplifies and can disturb the control loop, which the lesson on input-filter design (planned) treats.
 
 ## Before and after
 
@@ -96,20 +96,20 @@ Above its self-resonance an inductor is a capacitor and a capacitor an inductor,
 
 *Figure 6. Both modes before and after filtering, with the assumed parasitics, against the assumed limit; a model.*
 
-With both filters every harmonic inside the range lies below the assumed limit, the lowest one closest to it. At 20 MHz the common-mode filter attenuates by 46.9 dB where ideal parts would give 100.4 dB.
+With both filters every harmonic inside the range lies below the assumed limit. At 20 MHz the common-mode filter attenuates by 46.9 dB where ideal parts would give 100.4 dB.
 
-This is a model for sizing a first filter, not a prediction of a measured spectrum and not compliance guidance. A real spectrum is measured in an EMC laboratory, and layout, the subject of the [lesson before this one](switching-loops-and-pcb-layout.md), decides much of it.
+This is a model for sizing a first filter, not a prediction of a measured spectrum and not compliance guidance. A real spectrum is measured in an EMC laboratory, and the layout of the [previous lesson](switching-loops-and-pcb-layout.md) decides much of it.
 
 ## Worked example
 
 The running design with the lab's assumed values, which describe no product.
 
 1. Differential mode: the third harmonic, at 300 kHz, is the lowest inside the range. Its 0.375 A RMS across the 72.9 mΩ of the input capacitor leave 82.7 dBμV on a line.
-2. Common mode: the current through the stray capacitance gives 70.6 dBμV there.
-3. Against 52 dBμV with the margin, the two modes need 36.7 dB and 24.6 dB.
-4. Differential-mode filter: the corner must lie at or below 36.2 kHz. With an assumed 2.2 μF the next available inductor is 10 μH, a corner of 33.9 kHz.
-5. Common-mode filter: the assumed permitted current, with the lines at the mains voltage, allows 1 nF from each line to chassis; the choke then is 3.3 mH.
-6. With assumed parasitics the modes stay 7.3 dB and 9.4 dB below the limit at 300 kHz.
+2. Common mode: 136 μA RMS through 25 Ω give 70.6 dBμV there.
+3. To lie below the limit by the margin, the two modes need 36.7 dB and 24.6 dB.
+4. Differential-mode filter: with an assumed 2.2 μF the smallest available inductor that gives 36.7 dB is 10 μH, a corner of 33.9 kHz.
+5. Common-mode filter: the assumed allowance permits 1 nF from each line to chassis, and the two act in parallel. Sized the same way, the choke is 3.3 mH.
+6. With the lab's assumed parasitics the modes stay 7.3 dB and 9.4 dB below the limit at 300 kHz.
 
 A model with assumed values, not a measurement and not compliance guidance.
 
@@ -121,7 +121,7 @@ python labs/power-electronics/emi_conducted.py --edge-time 10e-9
 python labs/power-electronics/emi_conducted.py --dm-inductance 2.2e-6 --no-sweep
 ```
 
-The script needs only Python. It checks its Fourier series against a sampled waveform and its pulse train against the switching-cell lab, and says that it skipped the comparison with an AIPE tool, because none models conducted noise.
+The script needs only Python. It checks its Fourier series against a sampled waveform and its pulse train against the switching-cell lab, and reports the comparison with an AIPE tool as skipped: none models conducted noise.
 
 Predict first: the second command makes the edges four times faster. Which harmonics rise, and must a filter change?
 
@@ -131,7 +131,7 @@ Predict first: the second command makes the edges four times faster. Which harmo
 2. A harmonic has 2 mV RMS on a supply line. What is its level?
 3. A pulse train has an on-time of 2 μs and edges of 25 ns. Where are the two corners of its envelope?
 4. A harmonic at 450 kHz needs 30 dB of attenuation. Where must the corner of an L-C filter lie, and which inductance goes with 1 μF?
-5. The capacitors to chassis may carry 0.2 mA when the lines stand at 230 V, 50 Hz against chassis, the worst case behind the assumed mains adapter. How much capacitance is that in all, and what follows for the choke?
+5. Assume the equipment allows 2.4 nF from the supply lines to chassis in all, and capacitors come as 0.68 nF, 1 nF and 1.5 nF. Which pair fits, and which inductance puts the corner at 60 kHz?
 
 <details><summary>Answers</summary>
 
@@ -139,7 +139,7 @@ Predict first: the second command makes the edges four times faster. Which harmo
 2. $$20\log_{10}(2\ \mathrm{mV}/1\ \mathrm{\mu V})$$ = 66.0 dBμV.
 3. $$1/(\pi t_{on})$$ = 159 kHz and $$1/(\pi t_e)$$ = 12.7 MHz.
 4. At or below 450 kHz/10^(30/40) = 80.0 kHz. Then $$L_f = 1/((2\pi f_c)^2 C_f)$$ = 3.96 μH, and the next larger available value is taken.
-5. $$C = I/(2\pi f V)$$ = 2.77 nF in all. The capacitance cannot grow, so a low corner needs a large inductance: millihenries where the differential-mode filter needs microhenries.
+5. Two of 1 nF, 2 nF in all; two of 1.5 nF would exceed the allowance. Then $$L = 1/((2\pi f_c)^2 C)$$ = 3.52 mH. The capacitance cannot grow, so a low corner needs millihenries where the differential-mode filter needs microhenries.
 
 </details>
 

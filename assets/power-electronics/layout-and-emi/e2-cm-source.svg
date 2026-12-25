@@ -5,8 +5,8 @@
 <text x="6" y="11.92" class="t">Every edge of the switch node pushes a pulse of current through the stray</text>
 <text x="6" y="23.83" class="t">capacitance: its harmonics do not fall until the edge corner</text>
 <text x="6" y="34.47" class="s secf">Above: one rising edge of the switch-node voltage, in V, and the current through the stray capacitance,</text>
-<text x="6" y="45.1" class="s secf">in mA. Below: harmonics of that current against frequency, both scales logarithmic. A calculation, not a</text>
-<text x="6" y="55.73" class="s secf">measurement</text>
+<text x="6" y="45.1" class="s secf">in mA, against time in ns. Below: harmonics of that current against frequency, both scales logarithmic.</text>
+<text x="6" y="55.73" class="s secf">A calculation, not a measurement</text>
 <g transform="translate(0 57.26)">
 <text x="44" y="14.67" class="s" text-anchor="start">switch-node voltage</text>
 <text x="268" y="14.67" class="s" text-anchor="start">current to chassis</text>

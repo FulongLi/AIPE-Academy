@@ -103,6 +103,16 @@ class SwitchingLoops(course.LessonChecks, unittest.TestCase):
         self.assertGreater(v(d["without"]["peak_voltage"]), v(t["peak_voltage"]) + 90.0)
         self.assertAlmostEqual(v(d["slow_oscillation"]["voltage_swing_bound"]),
                                dev.I_LOAD * math.sqrt((80e-9 + v(b["decoupling_capacitor"])) / 100e-9), places=9)
+        # "the model, whose slope is then lower": the formula with the slope of the short loop would give far more.
+        self.assertLess(v(d["without"]["loop_current_slope_at_peak"]), 0.8 * v(t["loop_current_slope_at_peak"]))
+        # After its peak the short loop rings on by a few volts (alternative text of Figure 2).
+        event = lab.turn_off(v(b["loop"]))["event"]
+        late = [u for time, u in zip(event.time, event.v_ds) if time > 130e-9]
+        self.assertTrue(2.0 < max(late) - v(r["running_design"]["dc_link_voltage"]) < 12.0)
+        # The limit is the assumed 80 % of the blocking voltage; the turn-off energies are those of the channel.
+        self.assertEqual(v(t["turn_off_energy"]), dev.design_event("off").metrics["e_channel"])
+        # The current falls within tens of nanoseconds.
+        self.assertTrue(20e-9 < 0.8 * dev.I_LOAD / v(t["current_slope_10_90"]) < 50e-9)
         # A short loop buys speed.
         self.assertLess(v(s["fast"]["peak_voltage"]), limit)
         self.assertGreater(v(s["fast_without_decoupling"]["peak_voltage"]), limit)
@@ -143,12 +153,17 @@ class SwitchingLoops(course.LessonChecks, unittest.TestCase):
         side = f(1e9 * v(self.r["geometry"]["side_by_side"]["board_inductance"]), 1, "nH")
         for step, row in zip(data["steps"], self.r["against_spacing"]):
             self.assertAlmostEqual(step["number"], 1e3 * v(row["spacing"]))
-            wanted = [f(1e9 * v(row["loop_inductance"]), 1, "nH"), f(v(row["overshoot"]), 1, "V"), f(v(row["ringing_frequency"]) / 1e6, 0, "MHz")]
+            wanted = [f(1e9 * v(row["loop_inductance"]), 1, "nH"), f(v(row["peak_voltage"]), 0, "V"), f(v(row["ringing_frequency"]) / 1e6, 0, "MHz")]
             board = f(1e9 * v(row["board_inductance"]), 1, "nH")
             for language in ("en", "zh-CN"):
                 self.assertEqual([readout["value"][language] for readout in step["readouts"]], wanted)
                 for string in wanted + [board, side, step["value"]["en"]]:
                     self.assertIn(string, step["alt"][language])
+            # The description inside each frame is that of its own step.
+            for file in course.interactive.variants(course.ROOT / figures.OUT, step["frame"], data["languages"]).values():
+                desc = re.search(r"<desc[^>]*>(.*?)</desc>", file.read_text(encoding="utf-8"), re.S).group(1)
+                for string in wanted + [board, step["value"]["en"]]:
+                    self.assertIn(string, desc, file.name)
             for name, content in self.frame_texts("e1-geometry", step).items():
                 for string in wanted + [board, side, step["value"]["en"]]:
                     self.assertIn(string, content, name)

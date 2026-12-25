@@ -7,7 +7,7 @@ import functools
 
 import device_core as dev
 import practice_probing as lab
-from figure_tools import MINUS, MU, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
+from figure_tools import DEGREE, MINUS, MU, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p2-"
@@ -68,29 +68,32 @@ def fig_arrangement() -> Figure:
                  T("A half-bridge leg of two MOSFETs between the rails of the DC link. A passive probe measures across the lower device: "
                    "its tip at the switch node, its input capacitance, and its ground lead, drawn as an inductance, back to the source of "
                    "the lower device. Tip, capacitance and ground lead form a highlighted loop. The capacitance feeds an instrument, "
-                   "which is connected to protective earth.",
+                   "whose reference conductor is tied to protective earth, so that the ground lead earths the negative rail of the DC link.",
                    "直流母线两条母排之间由两只 MOSFET 组成的半桥桥臂。无源探头测量下管两端的电压：探针接开关节点，经过探头的输入电容，"
-                   "再由画成电感的地线回到下管的源极。探针、电容和地线构成一个突出显示的回路。电容两端接到仪器，仪器接保护地。"))
+                   "再由画成电感的地线回到下管的源极。探针、电容和地线构成一个突出显示的回路。电容两端接到仪器，仪器的参考端与保护地相连，于是地线把直流母线的负母排接了地。"))
     sch = Schematic(fig, y=24)
     upper, lower, mid = sch.leg(4, 0, "mosfet", gap=2, labels=(sym("Q", "1"), sym("Q", "2")))
-    sch.wire(sch.terminal((0, 0), T("DC+", "DC+"), "left"), upper.pin("d"))
-    sch.wire(sch.terminal((0, 10), T("DC" + MINUS, "DC" + MINUS), "left"), lower.pin("s"))
+    sch.wire(sch.terminal((0, 0), "DC+", "left"), upper.pin("d"))
+    sch.wire(sch.terminal((0, 10), "DC" + MINUS, "left"), lower.pin("s"))
     cap = sch.part("capacitor", (14, 7), label=sym("C", "p"), side="left")
     lead = sch.part("inductor", (9, 10), "left", label=sym("L", "g"), side="below", cls="s2 thick")
-    sch.node(mid)
     sch.wire(mid, cap.pin("a"), cls="s2 thick")
     sch.wire(cap.pin("b"), (14, 10), lead.pin("b"), cls="s2 thick")
     sch.wire(lead.pin("a"), lower.pin("s"), cls="s2 thick")
-    sch.box(18, 4, 6, 7, [T("instrument", "仪器")])
+    sch.box(18, 2, 7, 5, [T("instrument", "仪器")])
     sch.wire((14, 5), (18, 5))
-    sch.wire((14, 9), (18, 9))
-    earth = sch.part("ground_earth", (21, 13))
-    sch.wire((21, 11), earth.pin("t"))
-    sch.label(mid, T("switch node", "开关节点"), "above")
+    # The reference conductor runs on from the ground lead into the instrument, where it is tied to protective earth.
+    earth = sch.part("ground_earth", (26, 13))
+    sch.wire((14, 10), (22, 10), (22, 7))
+    sch.wire((22, 10), (26, 10), earth.pin("t"))
+    sch.label(mid, T("switch node", "开关节点"), "left")
+    sch.label((9, 5), T("tip", "探针"), "above")
+    sch.label((18, 10), T("reference", "参考端"), "below")
     sch.draw()
     fig.legend([("line", "s2", T("loop of tip, input capacitance and ground lead", "探针、输入电容和地线构成的回路"))])
-    fig.note(T("The ground lead joins the source of the lower device; the reference of the instrument is tied to protective earth.",
-               "地线接在下管的源极上；仪器的参考端与保护地相连。"))
+    fig.note(T("The reference is tied to protective earth in the instrument, and through the ground lead so is DC" + MINUS
+               + ": allowed only where DC" + MINUS + " may be earthed.",
+               "参考端在仪器内与保护地相连，DC" + MINUS + " 也就经地线接了地：只有在 DC" + MINUS + " 允许接地时才可以这样测量。"))
     return fig
 
 
@@ -111,9 +114,9 @@ def fig_bandwidth(bandwidth: float = lab.CHAIN_BANDWIDTH) -> Figure:
     fig = Figure(s * 3.3 + 190.0,
                  T("A narrow measuring chain shows the edge and hides the overshoot and the ringing",
                    "带宽不足的测量链能显示开关沿，却掩盖过冲和振荡"),
-                 T("Voltage across the lower device at turn-off, in V, against time: circuit model, and the same curve behind a "
+                 T("Voltage across the lower device at turn-off, in V, against time in ns: circuit model, and the same curve behind a "
                    "first-order low-pass; a calculation, not a measurement",
-                   "关断时下管两端的电压（V）随时间的变化：电路模型的曲线，以及它通过一阶低通之后的曲线；计算结果，不是测量值"),
+                   "关断时下管两端的电压（V）随时间（ns）的变化：电路模型的曲线，以及它通过一阶低通之后的曲线；计算结果，不是测量值"),
                  T(f"Two curves of the drain voltage at turn-off. The circuit model rises in {ns(r['true_rise_time_10_90'])} to a peak of "
                    f"{volts(r['true_peak_voltage'])} and rings at {mhz(r['circuit_ringing_frequency'])}. Behind a measuring chain of "
                    f"{band(bandwidth)}, modelled as a first-order low-pass, the displayed rise time is {values[0][1]}, the displayed peak "
@@ -131,7 +134,7 @@ def fig_bandwidth(bandwidth: float = lab.CHAIN_BANDWIDTH) -> Figure:
     plot.xticks([60, 80, 100, 120, 140, 160], ["60", "80", "100", "120", "140", unit("160", "ns")])
     # The numbers of the step, in the empty corner under the settled voltage.
     lines = [T(f"chain of {band(bandwidth)}", f"测量链带宽 {band(bandwidth)}"),
-             T(f"rise time {values[0][1]} (true {ns(r['true_rise_time_10_90'])})", f"上升时间 {values[0][1]}（真实 {ns(r['true_rise_time_10_90'])}）"),
+             T(f"rise time {values[0][1]} (true {ns(r['true_rise_time_10_90'])})", f"上升 {values[0][1]}（真实 {ns(r['true_rise_time_10_90'])}）"),
              T(f"peak {values[1][1]} (true {volts(r['true_peak_voltage'], 1)})", f"峰值 {values[1][1]}（真实 {volts(r['true_peak_voltage'], 1)}）"),
              T(f"error of the peak {values[2][1]}", f"峰值误差 {values[2][1]}"),
              T(f"ringing shown: {share}", f"显示出的振荡：{share}")]
@@ -171,9 +174,9 @@ def fig_ground_lead() -> Figure:
     fig = Figure(s * 3.3 + 190.0,
                  T("A long ground lead adds ringing of its own; a short spring tip does not",
                    "长地线会添加它自己的振荡，短的弹簧接地针不会"),
-                 T("Top of the turn-off edge, in V, against time: circuit model, and what a passive probe displays with two ground "
+                 T("Top of the turn-off edge, in V, against time in ns: circuit model, and what a passive probe displays with two ground "
                    "connections; a calculation, not a measurement",
-                   "关断沿的顶部（V）随时间的变化：电路模型的曲线，以及无源探头在两种接地方式下显示的曲线；计算结果，不是测量值"),
+                   "关断沿的顶部（V）随时间（ns）的变化：电路模型的曲线，以及无源探头在两种接地方式下显示的曲线；计算结果，不是测量值"),
                  T(f"Three curves of the top of the turn-off edge. The circuit model peaks at {volts(run['true_peak_voltage'])} and rings at "
                    f"{mhz(run['circuit_ringing_frequency'])}. A probe whose ground lead closes a loop of {cm} has {nh(long['inductance'])} in "
                    f"that loop, resonates at {mhz(long['resonance'])} with its input capacitance and displays a peak of "
@@ -223,9 +226,9 @@ def fig_reference() -> Figure:
     fig = Figure(s * 3.3 + 190.0,
                  T("On a node that jumps 800 V, the probe's common-mode error can look like a gate signal",
                    "在跳变 800 V 的节点上，探头的共模误差看上去可能像一个栅极信号"),
-                 T("Displayed gate voltage of the upper switch, held off, in V, while the switch node rises; models of three ways "
+                 T("Displayed gate voltage of the upper switch, held off, in V, against time in ns while the switch node rises; models of three ways "
                    "to measure it, not measurements",
-                   "开关节点上升期间，保持关断的上管栅极电压的显示值（V）；三种测量方式的模型，不是测量值"),
+                   "开关节点上升期间，保持关断的上管栅极电压的显示值（V）随时间（ns）的变化；三种测量方式的模型，不是测量值"),
                  T(f"Three curves of the displayed gate voltage of the upper switch, which in truth stays at {volts(run['gate_voltage_off'])}, "
                    f"while the switch node rises by {volts(ref['common_mode_swing'])}. An assumed differential probe shows a bump of "
                    f"{volts(diff['largest_error'], 1)} during the edge. The difference of two single-ended channels ends "
@@ -239,7 +242,7 @@ def fig_reference() -> Figure:
     plot = Plot(fig, 44, s * 1.3, 380, 190, (t0, t1), (-6.0, 7.0))
     plot.grid([-4.0, 0.0, 4.0], [MINUS + "4", "0", unit("4", "V")])
     plot.reference(threshold)
-    for error, cls in ((lab.two_channel_error(), "s4 thick"), (lab.common_mode_error(lab.DIFFERENTIAL), "s2 thick"),
+    for error, cls in ((lab.two_channel_error(), "s3 thick"), (lab.common_mode_error(lab.DIFFERENTIAL), "s2 thick"),
                        (lab.common_mode_error(lab.ISOLATED), "s1 thick")):
         plot.curve([(t, level + e) for t, e in points(error, t0, t1)], cls)
     plot.xaxis()
@@ -248,9 +251,9 @@ def fig_reference() -> Figure:
     fig.legend([("line", "s1", T(f"optically isolated probe: off by {1e3 * v(iso['largest_error']):.1f} mV, on the true {volts(run['gate_voltage_off'])}",
                                  f"光隔离探头：偏差 {1e3 * v(iso['largest_error']):.1f} mV，与真实的 {volts(run['gate_voltage_off'])} 重合")),
                 ("line", "s2", T(f"differential probe: bump of {volts(diff['largest_error'], 1)}", f"差分探头：凸起 {volts(diff['largest_error'], 1)}")),
-                ("line", "s4", T(f"two channels subtracted: {volts(two['error_after_the_edge'], 1)} too high after the edge",
+                ("line", "s3", T(f"two channels subtracted: {volts(two['error_after_the_edge'], 1)} too high after the edge",
                                  f"两个通道相减：开关沿之后偏高 {volts(two['error_after_the_edge'], 1)}")),
-                ("dash", "sec", T(f"threshold of the device, {threshold:.1f} V", f"器件的阈值 {threshold:.1f} V"))])
+                ("dash", "sec", T(f"threshold of the device at 25 {DEGREE}C, {threshold:.1f} V", f"器件在 25 {DEGREE}C 时的阈值 {threshold:.1f} V"))])
     fig.note(T("Rejection figures are assumed and describe no product; the gate is taken as held at its off level.",
                "各抑制比均为假设值，不对应任何产品；栅极按保持在关断电平处理。"))
     return fig

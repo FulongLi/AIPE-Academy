@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 581.75" width="290" height="383.43" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 605.95" width="290" height="399.38" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">输入电流是一串脉冲：谐波先缓慢下降，过了由开关沿决定的转折频率后下降加倍</title>
-<desc id="figure-desc">上图是一串脉冲：每 10 微秒中有 5 微秒电流从 2.3 A 升到 2.7 A，其余时间为零。下图是它从 100 kHz 到 20 MHz 的各次谐波，画成竖线，上方是虚线包络：到 63.7 kHz 为止是平的，到 7.96 MHz 为止每十倍频下降 20 dB，此后每十倍频下降 40 dB。</desc>
+<desc id="figure-desc">上图是一串脉冲：每 10 微秒中有 5 微秒电流从 2.3 A 升到 2.7 A，其余时间为零。下图是它从 100 kHz 到 20 MHz 的各次谐波，画成竖线，上方是虚线包络：到 63.7 kHz 为止是平的，到 7.96 MHz 为止每十倍频程下降 20 dB，此后每十倍频程下降 40 dB。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">输入电流是一串脉冲：谐波先缓慢下降，过了由</text>
 <text x="6" y="51.28" class="t">开关沿决定的转折频率后下降加倍</text>
-<text x="6" y="75.48" class="s secf">上：上管电流的两个周期（A）。下：其各次谐波的幅值（</text>
-<text x="6" y="99.68" class="s secf">A）随频率的变化，双对数坐标。计算结果，不是测量值</text>
-<g transform="translate(0 109.09)">
+<text x="6" y="75.48" class="s secf">上：上管电流（A）随时间（μs）的变化。下：其各次谐</text>
+<text x="6" y="99.68" class="s secf">波的幅值（A）随频率的变化，双对数坐标。计算结果，不</text>
+<text x="6" y="123.88" class="s secf">是测量值</text>
+<g transform="translate(0 133.29)">
 <line x1="58" y1="83.7" x2="424" y2="83.7" class="grid thin"/>
 <text x="48.9" y="89.54" class="s secf num" text-anchor="end">0</text>
 <line x1="58" y1="64.32" x2="424" y2="64.32" class="grid thin"/>
@@ -239,12 +240,12 @@
 <circle cx="369.48" cy="214.15" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
 <line x1="58" y1="287.1" x2="424" y2="287.1" class="zero thin"/>
 </g>
-<g transform="translate(0 409.09)">
+<g transform="translate(0 433.29)">
 <line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
 <text x="48.48" y="52.57" class="s">上管电流的各次谐波</text>
 <line x1="6" y1="73.1" x2="39.38" y2="73.1" class="sec dash thick"/>
-<text x="48.48" y="78.44" class="s">包络：先平，自 63.7 kHz 起 −20 dB/十倍频，自</text>
-<text x="48.48" y="104.31" class="s">7.96 MHz 起 −40 dB/十倍频</text>
+<text x="48.48" y="78.44" class="s">包络：先平，自 63.7 kHz 起 −20 dB/十倍频程，</text>
+<text x="48.48" y="104.31" class="s">自 7.96 MHz 起 −40 dB/十倍频程</text>
 <text x="6" y="135.19" class="s secf">24 V 开关单元的模型，开关沿时间假设为 40 ns；两个</text>
 <text x="6" y="159.39" class="s secf">转折频率分别为 1/(π t_on) 和 1/(π t_e)。</text>
 </g>

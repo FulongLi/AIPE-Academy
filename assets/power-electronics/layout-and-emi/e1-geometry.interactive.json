@@ -23,8 +23,8 @@
         "zh-CN": "0.2 mm"
       },
       "alt": {
-        "en": "Forward and return conductor on two layers, 0.2 mm apart: the pair has 0.9 nH, the loop 14.9 nH, the overshoot at turn-off is 32.8 V and the ringing frequency 127 MHz. Side by side the same pair has 23.2 nH.",
-        "zh-CN": "去、回导体分在两层，相距 0.2 mm：这对导体的电感为 0.9 nH，回路电感 14.9 nH，关断过冲 32.8 V，振荡频率 127 MHz。并排放置时同一对导体为 23.2 nH。"
+        "en": "Forward and return conductor on two layers, 0.2 mm apart: the pair has 0.9 nH, the loop 14.9 nH, the peak voltage at turn-off is 833 V and the ringing frequency 127 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.2 mm：这对导体的电感为 0.9 nH，回路电感 14.9 nH，关断峰值电压 833 V，振荡频率 127 MHz。并排放置时同一对导体为 23.2 nH。"
       },
       "readouts": [
         {
@@ -39,12 +39,12 @@
         },
         {
           "label": {
-            "en": "Overshoot",
-            "zh-CN": "过冲"
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
           },
           "value": {
-            "en": "32.8 V",
-            "zh-CN": "32.8 V"
+            "en": "833 V",
+            "zh-CN": "833 V"
           }
         },
         {
@@ -67,8 +67,8 @@
         "zh-CN": "0.4 mm"
       },
       "alt": {
-        "en": "Forward and return conductor on two layers, 0.4 mm apart: the pair has 1.7 nH, the loop 15.7 nH, the overshoot at turn-off is 34.2 V and the ringing frequency 123 MHz. Side by side the same pair has 23.2 nH.",
-        "zh-CN": "去、回导体分在两层，相距 0.4 mm：这对导体的电感为 1.7 nH，回路电感 15.7 nH，关断过冲 34.2 V，振荡频率 123 MHz。并排放置时同一对导体为 23.2 nH。"
+        "en": "Forward and return conductor on two layers, 0.4 mm apart: the pair has 1.7 nH, the loop 15.7 nH, the peak voltage at turn-off is 834 V and the ringing frequency 123 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.4 mm：这对导体的电感为 1.7 nH，回路电感 15.7 nH，关断峰值电压 834 V，振荡频率 123 MHz。并排放置时同一对导体为 23.2 nH。"
       },
       "readouts": [
         {
@@ -83,12 +83,12 @@
         },
         {
           "label": {
-            "en": "Overshoot",
-            "zh-CN": "过冲"
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
           },
           "value": {
-            "en": "34.2 V",
-            "zh-CN": "34.2 V"
+            "en": "834 V",
+            "zh-CN": "834 V"
           }
         },
         {
@@ -111,8 +111,8 @@
         "zh-CN": "0.8 mm"
       },
       "alt": {
-        "en": "Forward and return conductor on two layers, 0.8 mm apart: the pair has 3.2 nH, the loop 17.2 nH, the overshoot at turn-off is 36.9 V and the ringing frequency 118 MHz. Side by side the same pair has 23.2 nH.",
-        "zh-CN": "去、回导体分在两层，相距 0.8 mm：这对导体的电感为 3.2 nH，回路电感 17.2 nH，关断过冲 36.9 V，振荡频率 118 MHz。并排放置时同一对导体为 23.2 nH。"
+        "en": "Forward and return conductor on two layers, 0.8 mm apart: the pair has 3.2 nH, the loop 17.2 nH, the peak voltage at turn-off is 837 V and the ringing frequency 118 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.8 mm：这对导体的电感为 3.2 nH，回路电感 17.2 nH，关断峰值电压 837 V，振荡频率 118 MHz。并排放置时同一对导体为 23.2 nH。"
       },
       "readouts": [
         {
@@ -127,12 +127,12 @@
         },
         {
           "label": {
-            "en": "Overshoot",
-            "zh-CN": "过冲"
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
           },
           "value": {
-            "en": "36.9 V",
-            "zh-CN": "36.9 V"
+            "en": "837 V",
+            "zh-CN": "837 V"
           }
         },
         {
@@ -155,8 +155,8 @@
         "zh-CN": "1.2 mm"
       },
       "alt": {
-        "en": "Forward and return conductor on two layers, 1.2 mm apart: the pair has 4.7 nH, the loop 18.7 nH, the overshoot at turn-off is 39.3 V and the ringing frequency 113 MHz. Side by side the same pair has 23.2 nH.",
-        "zh-CN": "去、回导体分在两层，相距 1.2 mm：这对导体的电感为 4.7 nH，回路电感 18.7 nH，关断过冲 39.3 V，振荡频率 113 MHz。并排放置时同一对导体为 23.2 nH。"
+        "en": "Forward and return conductor on two layers, 1.2 mm apart: the pair has 4.7 nH, the loop 18.7 nH, the peak voltage at turn-off is 839 V and the ringing frequency 113 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 1.2 mm：这对导体的电感为 4.7 nH，回路电感 18.7 nH，关断峰值电压 839 V，振荡频率 113 MHz。并排放置时同一对导体为 23.2 nH。"
       },
       "readouts": [
         {
@@ -171,12 +171,12 @@
         },
         {
           "label": {
-            "en": "Overshoot",
-            "zh-CN": "过冲"
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
           },
           "value": {
-            "en": "39.3 V",
-            "zh-CN": "39.3 V"
+            "en": "839 V",
+            "zh-CN": "839 V"
           }
         },
         {
@@ -199,8 +199,8 @@
         "zh-CN": "1.6 mm"
       },
       "alt": {
-        "en": "Forward and return conductor on two layers, 1.6 mm apart: the pair has 6.0 nH, the loop 20.0 nH, the overshoot at turn-off is 41.6 V and the ringing frequency 109 MHz. Side by side the same pair has 23.2 nH.",
-        "zh-CN": "去、回导体分在两层，相距 1.6 mm：这对导体的电感为 6.0 nH，回路电感 20.0 nH，关断过冲 41.6 V，振荡频率 109 MHz。并排放置时同一对导体为 23.2 nH。"
+        "en": "Forward and return conductor on two layers, 1.6 mm apart: the pair has 6.0 nH, the loop 20.0 nH, the peak voltage at turn-off is 842 V and the ringing frequency 109 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 1.6 mm：这对导体的电感为 6.0 nH，回路电感 20.0 nH，关断峰值电压 842 V，振荡频率 109 MHz。并排放置时同一对导体为 23.2 nH。"
       },
       "readouts": [
         {
@@ -215,12 +215,12 @@
         },
         {
           "label": {
-            "en": "Overshoot",
-            "zh-CN": "过冲"
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
           },
           "value": {
-            "en": "41.6 V",
-            "zh-CN": "41.6 V"
+            "en": "842 V",
+            "zh-CN": "842 V"
           }
         },
         {
@@ -243,8 +243,8 @@
         "zh-CN": "2.4 mm"
       },
       "alt": {
-        "en": "Forward and return conductor on two layers, 2.4 mm apart: the pair has 8.4 nH, the loop 22.4 nH, the overshoot at turn-off is 45.5 V and the ringing frequency 103 MHz. Side by side the same pair has 23.2 nH.",
-        "zh-CN": "去、回导体分在两层，相距 2.4 mm：这对导体的电感为 8.4 nH，回路电感 22.4 nH，关断过冲 45.5 V，振荡频率 103 MHz。并排放置时同一对导体为 23.2 nH。"
+        "en": "Forward and return conductor on two layers, 2.4 mm apart: the pair has 8.4 nH, the loop 22.4 nH, the peak voltage at turn-off is 846 V and the ringing frequency 103 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 2.4 mm：这对导体的电感为 8.4 nH，回路电感 22.4 nH，关断峰值电压 846 V，振荡频率 103 MHz。并排放置时同一对导体为 23.2 nH。"
       },
       "readouts": [
         {
@@ -259,12 +259,12 @@
         },
         {
           "label": {
-            "en": "Overshoot",
-            "zh-CN": "过冲"
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
           },
           "value": {
-            "en": "45.5 V",
-            "zh-CN": "45.5 V"
+            "en": "846 V",
+            "zh-CN": "846 V"
           }
         },
         {
@@ -287,8 +287,8 @@
         "zh-CN": "3.2 mm"
       },
       "alt": {
-        "en": "Forward and return conductor on two layers, 3.2 mm apart: the pair has 10.6 nH, the loop 24.6 nH, the overshoot at turn-off is 49.0 V and the ringing frequency 98 MHz. Side by side the same pair has 23.2 nH.",
-        "zh-CN": "去、回导体分在两层，相距 3.2 mm：这对导体的电感为 10.6 nH，回路电感 24.6 nH，关断过冲 49.0 V，振荡频率 98 MHz。并排放置时同一对导体为 23.2 nH。"
+        "en": "Forward and return conductor on two layers, 3.2 mm apart: the pair has 10.6 nH, the loop 24.6 nH, the peak voltage at turn-off is 849 V and the ringing frequency 98 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 3.2 mm：这对导体的电感为 10.6 nH，回路电感 24.6 nH，关断峰值电压 849 V，振荡频率 98 MHz。并排放置时同一对导体为 23.2 nH。"
       },
       "readouts": [
         {
@@ -303,12 +303,12 @@
         },
         {
           "label": {
-            "en": "Overshoot",
-            "zh-CN": "过冲"
+            "en": "Peak voltage",
+            "zh-CN": "峰值电压"
           },
           "value": {
-            "en": "49.0 V",
-            "zh-CN": "49.0 V"
+            "en": "849 V",
+            "zh-CN": "849 V"
           }
         },
         {

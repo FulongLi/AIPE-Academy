@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 328.12" width="720" height="536.92" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">电感越大，转折频率越低、衰减越大；寄生参数则在高频处把衰减封顶</title>
-<desc id="figure-desc">课中所选滤波器（10 μH 和 2.2 微法）从 10 kHz 到 20 MHz 的两条衰减曲线。采用理想元件时，它在转折频率 33.9 kHz 处跌到零以下，此后每十倍频上升 40 dB，到 20 MHz 处为 110.8 dB。计入寄生参数后，它在约 1 MHz 以下与理想曲线重合，此后停在 70.6 dB 附近。虚线标出 300 kHz 处所需的 36.7 dB。</desc>
+<desc id="figure-desc">电感为 47 μH、电容为 2.2 微法的滤波器从 10 kHz 到 20 MHz 的两条衰减曲线。采用理想元件时，它在转折频率 15.7 kHz 处跌到零以下，此后每十倍频程上升 40 dB。计入寄生参数后，它在几百千赫以下与理想曲线重合，此后不再上升。在 300 kHz 处它的衰减为 51.6 dB；虚线标出该处所需的 36.7 dB。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">电感越大，转折频率越低、衰减越大；寄生参数则在高频处把衰减封顶</text>
 <text x="6" y="22.55" class="s secf">差模滤波器的衰减（dB）随频率的变化，电容为 2.2 μF。按带假设寄生参数的电路模型计算，不是测量值</text>
@@ -30,7 +30,7 @@
 <line x1="44" y1="209.53" x2="424" y2="209.53" class="zero thin"/>
 <text x="6" y="235.87" class="num" text-anchor="start">47 μH：转折频率 15.7 kHz</text>
 <text x="6" y="247.79" class="num" text-anchor="start">300 kHz 处的衰减：51.6 dB</text>
-<text x="6" y="259.71" class="num" text-anchor="start">距假设限值的裕量：20.9 dB</text>
+<text x="6" y="259.71" class="num" text-anchor="start">低于假设限值：20.9 dB</text>
 <text x="6" y="271.62" class="num" text-anchor="start">限值和裕量都满足</text>
 </g>
 <g transform="translate(0 307.95)">

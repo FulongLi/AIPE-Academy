@@ -45,6 +45,7 @@ Outputs (JSON)
                       capacitance, the level on a supply line
     limit             the assumed line, and for each mode the deciding harmonic, the attenuation
                       it needs and the filter corner that gives it
+    parasitics        the assumed parasitics of the filter parts
     filter            the chosen parts, their corner frequencies, the attenuation with ideal parts
                       and with parasitics at named frequencies, the self-resonances
     after             levels and margins after filtering, per mode and for both modes adding in phase
@@ -105,9 +106,7 @@ DM_CAPACITANCE = 2.2e-6           # F, capacitor of the differential-mode filter
 DM_INDUCTANCES = (1e-6, 1.5e-6, 2.2e-6, 3.3e-6, 4.7e-6, 6.8e-6, 10e-6, 15e-6, 22e-6, 33e-6, 47e-6)   # H, available
 CM_INDUCTANCES = (0.47e-3, 0.68e-3, 1e-3, 1.5e-3, 2.2e-3, 3.3e-3, 4.7e-3, 6.8e-3, 10e-3)              # H, available
 CHASSIS_CAPACITANCES = (0.22e-9, 0.33e-9, 0.47e-9, 0.68e-9, 1e-9, 1.5e-9, 2.2e-9, 3.3e-9, 4.7e-9)       # F, available
-LEAKAGE_CURRENT = 0.2e-3          # A RMS, permitted through the capacitors to chassis
-LINE_VOLTAGE = 230.0              # V RMS, alternating voltage of the lines against chassis for that current
-LINE_FREQUENCY = 50.0             # Hz, of that voltage
+CHASSIS_ALLOWANCE = 2.4e-9        # F, capacitance from the supply lines to chassis that the equipment allows this converter in all
 INDUCTOR_CAPACITANCE = 10e-12     # F, parasitic, across the differential-mode inductor
 CHOKE_CAPACITANCE = 10e-12        # F, parasitic, across the common-mode choke
 INDUCTOR_LOSS = 10e3              # Ohm, across the differential-mode inductor: its loss at self-resonance
@@ -126,9 +125,9 @@ ASSUMED = [
     "Limit: 52 dB(uV), flat, from 250 kHz to 20 MHz; margin kept below it: 6 dB. Taken from no standard.",
     "Differential-mode filter: a capacitor of 2.2 uF; inductances available: 1, 1.5, 2.2, 3.3, 4.7, 6.8, 10, 15, 22, 33, 47 uH.",
     "Common-mode filter: chokes available from 0.47 mH to 10 mH and capacitors to chassis from 0.22 nF to 4.7 nF, in the same steps.",
-    "Permitted current through the capacitors to chassis: 0.2 mA RMS when the supply lines stand at 230 V, 50 Hz against chassis: the 24 V "
-    "supply is taken to be a mains adapter, behind which the lines can stand at the mains voltage against chassis in the worst case. "
-    "The value of the current is taken from no standard.",
+    "Capacitance from the supply lines to chassis: at most 2.4 nF in all, an allowance of the equipment the converter is built into. "
+    "Taken from no standard. (In mains-fed equipment the mains voltage drives a current through such capacitors, which safety standards "
+    "limit; at 24 V that is not what limits them.)",
     "Parasitics: 10 pF across the differential-mode inductor and across the choke, with 10 kOhm and 30 kOhm across them for their loss at "
     "self-resonance; 5 nH in series with each filter capacitor, 0.01 Ohm in series with the differential-mode capacitor.",
 ]
@@ -399,11 +398,11 @@ def analyse(v_high: float = 24.0, duty: float = 0.5, load: float = 4.8, frequenc
     if worst_check > 1e-6:
         raise ValueError("internal check failed: the Fourier series and the sampled waveform differ")
 
-    # ---- capacitors to chassis: capped by the permitted current at the line frequency
-    chassis_total = LEAKAGE_CURRENT / (2.0 * math.pi * LINE_FREQUENCY * LINE_VOLTAGE)
+    # ---- capacitors to chassis: capped by the assumed allowance of the equipment
+    chassis_total = CHASSIS_ALLOWANCE
     fitting = [value for value in CHASSIS_CAPACITANCES if value <= chassis_total / 2.0]
     if not fitting:
-        raise ValueError("internal check failed: no available capacitor to chassis stays within the permitted current")
+        raise ValueError("internal check failed: no available capacitor to chassis stays within the allowance")
     chassis_capacitance = fitting[-1]
 
     # ---- before the filter, and what the limit asks for
@@ -502,12 +501,17 @@ def analyse(v_high: float = 24.0, duty: float = 0.5, load: float = 4.8, frequenc
             },
             "common_mode": {
                 "largest_total_capacitance_to_chassis": q(chassis_total, "F"), "capacitance_per_line": q(chassis_capacitance, "F"),
-                "leakage_current": q(2.0 * math.pi * LINE_FREQUENCY * LINE_VOLTAGE * 2.0 * chassis_capacitance, "A"),
-                "permitted_leakage_current": q(LEAKAGE_CURRENT, "A"),
+                "total_capacitance_to_chassis": q(2.0 * chassis_capacitance, "F"),
                 "least_inductance": q(cm_least, "H"), "inductance": q(parts["cm_inductance"], "H"), "corner_frequency": q(cm_corner, "Hz"),
                 "choke_self_resonance": q(corner(parts["cm_inductance"], CHOKE_CAPACITANCE), "Hz"),
                 "capacitor_self_resonance": q(corner(CAPACITOR_INDUCTANCE / 2.0, 2.0 * chassis_capacitance), "Hz"), "attenuation": named("cm"),
             },
+        },
+        "parasitics": {
+            "note": "Assumed; used where a result says 'with parasitics'.",
+            "capacitance_across_the_dm_inductor": q(INDUCTOR_CAPACITANCE, "F"), "capacitance_across_the_choke": q(CHOKE_CAPACITANCE, "F"),
+            "loss_resistance_across_the_dm_inductor": q(INDUCTOR_LOSS, "Ohm"), "loss_resistance_across_the_choke": q(CHOKE_LOSS, "Ohm"),
+            "inductance_in_series_with_each_capacitor": q(CAPACITOR_INDUCTANCE, "H"), "resistance_in_series_with_the_dm_capacitor": q(CAPACITOR_ESR, "Ohm"),
         },
         "after": {
             "before_filtering": after["before"], "ideal_parts": after["ideal"], "with_parasitics": after["real"],

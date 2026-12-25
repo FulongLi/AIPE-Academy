@@ -23,8 +23,8 @@
         "zh-CN": "1 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 1 μH: corner at 107.3 kHz, attenuation at 300 kHz with parasitics 16.8 dB, margin to the assumed limit −13.9 dB: above the assumed limit.",
-        "zh-CN": "差模滤波器取 1 μH：转折频率 107.3 kHz，计入寄生参数后 300 kHz 处的衰减为 16.8 dB，距假设限值的裕量 −13.9 dB：高于假设的限值。"
+        "en": "Differential-mode filter with 1 μH: corner at 107.3 kHz, attenuation at 300 kHz with parasitics 16.8 dB, below the assumed limit by −13.9 dB: above the assumed limit.",
+        "zh-CN": "差模滤波器取 1 μH：转折频率 107.3 kHz，计入寄生参数后 300 kHz 处的衰减为 16.8 dB，低于假设限值 −13.9 dB：高于假设的限值。"
       },
       "readouts": [
         {
@@ -39,8 +39,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "−13.9 dB",
@@ -67,8 +67,8 @@
         "zh-CN": "1.5 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 1.5 μH: corner at 87.6 kHz, attenuation at 300 kHz with parasitics 20.8 dB, margin to the assumed limit −9.9 dB: above the assumed limit.",
-        "zh-CN": "差模滤波器取 1.5 μH：转折频率 87.6 kHz，计入寄生参数后 300 kHz 处的衰减为 20.8 dB，距假设限值的裕量 −9.9 dB：高于假设的限值。"
+        "en": "Differential-mode filter with 1.5 μH: corner at 87.6 kHz, attenuation at 300 kHz with parasitics 20.8 dB, below the assumed limit by −9.9 dB: above the assumed limit.",
+        "zh-CN": "差模滤波器取 1.5 μH：转折频率 87.6 kHz，计入寄生参数后 300 kHz 处的衰减为 20.8 dB，低于假设限值 −9.9 dB：高于假设的限值。"
       },
       "readouts": [
         {
@@ -83,8 +83,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "−9.9 dB",
@@ -111,8 +111,8 @@
         "zh-CN": "2.2 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 2.2 μH: corner at 72.3 kHz, attenuation at 300 kHz with parasitics 24.4 dB, margin to the assumed limit −6.3 dB: above the assumed limit.",
-        "zh-CN": "差模滤波器取 2.2 μH：转折频率 72.3 kHz，计入寄生参数后 300 kHz 处的衰减为 24.4 dB，距假设限值的裕量 −6.3 dB：高于假设的限值。"
+        "en": "Differential-mode filter with 2.2 μH: corner at 72.3 kHz, attenuation at 300 kHz with parasitics 24.4 dB, below the assumed limit by −6.3 dB: above the assumed limit.",
+        "zh-CN": "差模滤波器取 2.2 μH：转折频率 72.3 kHz，计入寄生参数后 300 kHz 处的衰减为 24.4 dB，低于假设限值 −6.3 dB：高于假设的限值。"
       },
       "readouts": [
         {
@@ -127,8 +127,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "−6.3 dB",
@@ -155,8 +155,8 @@
         "zh-CN": "3.3 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 3.3 μH: corner at 59.1 kHz, attenuation at 300 kHz with parasitics 28.2 dB, margin to the assumed limit −2.6 dB: above the assumed limit.",
-        "zh-CN": "差模滤波器取 3.3 μH：转折频率 59.1 kHz，计入寄生参数后 300 kHz 处的衰减为 28.2 dB，距假设限值的裕量 −2.6 dB：高于假设的限值。"
+        "en": "Differential-mode filter with 3.3 μH: corner at 59.1 kHz, attenuation at 300 kHz with parasitics 28.2 dB, below the assumed limit by −2.6 dB: above the assumed limit.",
+        "zh-CN": "差模滤波器取 3.3 μH：转折频率 59.1 kHz，计入寄生参数后 300 kHz 处的衰减为 28.2 dB，低于假设限值 −2.6 dB：高于假设的限值。"
       },
       "readouts": [
         {
@@ -171,8 +171,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "−2.6 dB",
@@ -199,8 +199,8 @@
         "zh-CN": "4.7 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 4.7 μH: corner at 49.5 kHz, attenuation at 300 kHz with parasitics 31.4 dB, margin to the assumed limit 0.6 dB: limit met, margin not.",
-        "zh-CN": "差模滤波器取 4.7 μH：转折频率 49.5 kHz，计入寄生参数后 300 kHz 处的衰减为 31.4 dB，距假设限值的裕量 0.6 dB：满足限值，裕量不足。"
+        "en": "Differential-mode filter with 4.7 μH: corner at 49.5 kHz, attenuation at 300 kHz with parasitics 31.4 dB, below the assumed limit by 0.6 dB: limit met, margin not.",
+        "zh-CN": "差模滤波器取 4.7 μH：转折频率 49.5 kHz，计入寄生参数后 300 kHz 处的衰减为 31.4 dB，低于假设限值 0.6 dB：满足限值，裕量不足。"
       },
       "readouts": [
         {
@@ -215,8 +215,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "0.6 dB",
@@ -243,8 +243,8 @@
         "zh-CN": "6.8 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 6.8 μH: corner at 41.1 kHz, attenuation at 300 kHz with parasitics 34.7 dB, margin to the assumed limit 3.9 dB: limit met, margin not.",
-        "zh-CN": "差模滤波器取 6.8 μH：转折频率 41.1 kHz，计入寄生参数后 300 kHz 处的衰减为 34.7 dB，距假设限值的裕量 3.9 dB：满足限值，裕量不足。"
+        "en": "Differential-mode filter with 6.8 μH: corner at 41.1 kHz, attenuation at 300 kHz with parasitics 34.7 dB, below the assumed limit by 3.9 dB: limit met, margin not.",
+        "zh-CN": "差模滤波器取 6.8 μH：转折频率 41.1 kHz，计入寄生参数后 300 kHz 处的衰减为 34.7 dB，低于假设限值 3.9 dB：满足限值，裕量不足。"
       },
       "readouts": [
         {
@@ -259,8 +259,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "3.9 dB",
@@ -287,8 +287,8 @@
         "zh-CN": "10 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 10 μH: corner at 33.9 kHz, attenuation at 300 kHz with parasitics 38.1 dB, margin to the assumed limit 7.3 dB: limit and margin met.",
-        "zh-CN": "差模滤波器取 10 μH：转折频率 33.9 kHz，计入寄生参数后 300 kHz 处的衰减为 38.1 dB，距假设限值的裕量 7.3 dB：限值和裕量都满足。"
+        "en": "Differential-mode filter with 10 μH: corner at 33.9 kHz, attenuation at 300 kHz with parasitics 38.1 dB, below the assumed limit by 7.3 dB: limit and margin met.",
+        "zh-CN": "差模滤波器取 10 μH：转折频率 33.9 kHz，计入寄生参数后 300 kHz 处的衰减为 38.1 dB，低于假设限值 7.3 dB：限值和裕量都满足。"
       },
       "readouts": [
         {
@@ -303,8 +303,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "7.3 dB",
@@ -331,8 +331,8 @@
         "zh-CN": "15 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 15 μH: corner at 27.7 kHz, attenuation at 300 kHz with parasitics 41.6 dB, margin to the assumed limit 10.9 dB: limit and margin met.",
-        "zh-CN": "差模滤波器取 15 μH：转折频率 27.7 kHz，计入寄生参数后 300 kHz 处的衰减为 41.6 dB，距假设限值的裕量 10.9 dB：限值和裕量都满足。"
+        "en": "Differential-mode filter with 15 μH: corner at 27.7 kHz, attenuation at 300 kHz with parasitics 41.6 dB, below the assumed limit by 10.9 dB: limit and margin met.",
+        "zh-CN": "差模滤波器取 15 μH：转折频率 27.7 kHz，计入寄生参数后 300 kHz 处的衰减为 41.6 dB，低于假设限值 10.9 dB：限值和裕量都满足。"
       },
       "readouts": [
         {
@@ -347,8 +347,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "10.9 dB",
@@ -375,8 +375,8 @@
         "zh-CN": "22 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 22 μH: corner at 22.9 kHz, attenuation at 300 kHz with parasitics 45.0 dB, margin to the assumed limit 14.3 dB: limit and margin met.",
-        "zh-CN": "差模滤波器取 22 μH：转折频率 22.9 kHz，计入寄生参数后 300 kHz 处的衰减为 45.0 dB，距假设限值的裕量 14.3 dB：限值和裕量都满足。"
+        "en": "Differential-mode filter with 22 μH: corner at 22.9 kHz, attenuation at 300 kHz with parasitics 45.0 dB, below the assumed limit by 14.3 dB: limit and margin met.",
+        "zh-CN": "差模滤波器取 22 μH：转折频率 22.9 kHz，计入寄生参数后 300 kHz 处的衰减为 45.0 dB，低于假设限值 14.3 dB：限值和裕量都满足。"
       },
       "readouts": [
         {
@@ -391,8 +391,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "14.3 dB",
@@ -419,8 +419,8 @@
         "zh-CN": "33 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 33 μH: corner at 18.7 kHz, attenuation at 300 kHz with parasitics 48.5 dB, margin to the assumed limit 17.8 dB: limit and margin met.",
-        "zh-CN": "差模滤波器取 33 μH：转折频率 18.7 kHz，计入寄生参数后 300 kHz 处的衰减为 48.5 dB，距假设限值的裕量 17.8 dB：限值和裕量都满足。"
+        "en": "Differential-mode filter with 33 μH: corner at 18.7 kHz, attenuation at 300 kHz with parasitics 48.5 dB, below the assumed limit by 17.8 dB: limit and margin met.",
+        "zh-CN": "差模滤波器取 33 μH：转折频率 18.7 kHz，计入寄生参数后 300 kHz 处的衰减为 48.5 dB，低于假设限值 17.8 dB：限值和裕量都满足。"
       },
       "readouts": [
         {
@@ -435,8 +435,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "17.8 dB",
@@ -463,8 +463,8 @@
         "zh-CN": "47 μH"
       },
       "alt": {
-        "en": "Differential-mode filter with 47 μH: corner at 15.7 kHz, attenuation at 300 kHz with parasitics 51.6 dB, margin to the assumed limit 20.9 dB: limit and margin met.",
-        "zh-CN": "差模滤波器取 47 μH：转折频率 15.7 kHz，计入寄生参数后 300 kHz 处的衰减为 51.6 dB，距假设限值的裕量 20.9 dB：限值和裕量都满足。"
+        "en": "Differential-mode filter with 47 μH: corner at 15.7 kHz, attenuation at 300 kHz with parasitics 51.6 dB, below the assumed limit by 20.9 dB: limit and margin met.",
+        "zh-CN": "差模滤波器取 47 μH：转折频率 15.7 kHz，计入寄生参数后 300 kHz 处的衰减为 51.6 dB，低于假设限值 20.9 dB：限值和裕量都满足。"
       },
       "readouts": [
         {
@@ -479,8 +479,8 @@
         },
         {
           "label": {
-            "en": "Margin to the assumed limit",
-            "zh-CN": "距假设限值的裕量"
+            "en": "Below the assumed limit",
+            "zh-CN": "低于假设限值"
           },
           "value": {
             "en": "20.9 dB",

@@ -510,6 +510,9 @@ def analyse(bandwidth: float = CHAIN_BANDWIDTH, lead_loop: float = LONG_LOOP, pr
         },
         "skew": {
             "turn_off_energy_at_terminals": dev.q(product_energy("off"), "J"), "turn_on_energy_at_terminals": dev.q(product_energy("on"), "J"),
+            # At the terminals the turn-off also counts the energy stored in the output capacitance; the channel dissipates less.
+            "turn_off_energy_dissipated_in_channel": dev.q(off.metrics["e_channel"], "J"),
+            "turn_on_energy_dissipated_in_channel": dev.q(on.metrics["e_channel"], "J"),
             "turn_off_energy_of_circuit_model": dev.q(off.metrics["e_terminal"], "J"),
             "turn_on_energy_of_circuit_model": dev.q(on.metrics["e_terminal"], "J"),
             "voltage_times_current": dev.q(dev.V_DC * dev.I_LOAD, "W"),

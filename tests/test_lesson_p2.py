@@ -27,7 +27,7 @@ class ProbingSwitchingWaveforms(course.LessonChecks, unittest.TestCase):
     INTERACTIVE = ("p2-bandwidth",)
     # Stated and assumed figures: the 10 % and 90 % of a rise time, a chain of 50 MHz, a loop of 15 cm, a probe of
     # 10 pF, a rejection of 80 dB up to 100 kHz.
-    GIVEN = ["10", "90", "50", "15", "80", "100"]
+    GIVEN = ["10", "90", "50", "15", "80", "100", "0.5", "40"]
 
     @classmethod
     def setUpClass(cls):
@@ -53,6 +53,7 @@ class ProbingSwitchingWaveforms(course.LessonChecks, unittest.TestCase):
             f(1e6 * v(s["voltage_times_current"]) * 1e-9, 1, MU + "J"), f(1e6 * v(s["turn_off_energy_at_terminals"]), 0, MU + "J"),
             f(100.0 * v(one["turn_off_error_relative"]), 1, "%", sign=True), f(100.0 * v(one["turn_on_error_relative"]), 1, "%", sign=True),
             f(100.0 * v(one["sum_error_relative"]), 1, "%", sign=True),
+            f(1e6 * v(s["turn_off_energy_dissipated_in_channel"]), 0, MU + "J"), f(v(run["true_steepest_slope"]) / 1e9, 1, "V/ns"),
         ]
 
     # ---- the givens are the lab's defaults
@@ -62,6 +63,25 @@ class ProbingSwitchingWaveforms(course.LessonChecks, unittest.TestCase):
         self.assertEqual(v(self.r["reference"]["differential_probe"]["rejection_at_dc"]), 80.0)
         self.assertEqual(v(self.r["bandwidth"]["ringing_tolerance"]), 0.05)
         self.assertEqual(v(self.r["inputs"]["skew"]), 1e-9)
+        self.assertEqual((lab.LONG_WIRE, lab.DAMPING_RESISTANCE), (0.5e-3, 40.0))
+
+    def test_terminal_energy_against_channel_energy(self):
+        # "At the terminals a turn-off also counts the energy stored in the output capacitance": more than the channel
+        # dissipates at turn-off, less at turn-on, and the same over both (the layout lesson quotes the channel's 268 uJ).
+        s, off, on = self.r["skew"], dev.design_event("off"), dev.design_event("on")
+        self.assertEqual(v(s["turn_off_energy_dissipated_in_channel"]), off.metrics["e_channel"])
+        self.assertGreater(v(s["turn_off_energy_at_terminals"]), v(s["turn_off_energy_dissipated_in_channel"]) + 40e-6)
+        self.assertLess(v(s["turn_on_energy_at_terminals"]), v(s["turn_on_energy_dissipated_in_channel"]))
+        self.assertAlmostEqual((v(s["turn_off_energy_at_terminals"]) + v(s["turn_on_energy_at_terminals"]))
+                               / (off.metrics["e_channel"] + on.metrics["e_channel"]), 1.0, places=2)
+        layout = (course.ROOT / self.FOLDER / "switching-loops-and-pcb-layout.md").read_text(encoding="utf-8")
+        self.assertIn(f(1e6 * off.metrics["e_channel"], 0, MU + "J"), layout)
+        # "A little less than the rule": the filtered edge against the quadrature rule at 50 MHz.
+        now = self.r["bandwidth"]["now"]
+        self.assertTrue(0.0 < v(now["rise_time_by_quadrature"]) - v(now["displayed_rise_time"]) < 1e-9)
+        # The key picture says what the reference clip does.
+        for language, words in (("en", "may be earthed"), ("zh-CN", "允许接地")):
+            self.assertIn(words, self.text(language=language))
 
     # ---- one design: the device and gate-drive labs
     def test_the_true_waveform_is_that_of_the_device_and_gate_drive_labs(self):
@@ -133,10 +153,6 @@ class ProbingSwitchingWaveforms(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(by_formula / v(diff["largest_error"]), 1.0, delta=0.05)
         # "A bump": the error is there during the edge and nearly gone after it.
         self.assertLess(abs(v(diff["error_after_the_edge"])), 0.2 * v(diff["largest_error"]))
-        # "It looks like the Miller bump": several volts on a gate held at -4 V, of the size the dead-time lab computes.
-        import gate_drive_dead_time as miller
-        rises = [v(row["rise_above_off_level"]) for row in miller.analyse()["induced_gate_voltage"]]
-        self.assertTrue(min(rises) < v(diff["largest_error"]) < max(rises))
         # Two channels matched to 1 %: a hundredth of the step stays, above the threshold; the isolated probe shows millivolts.
         self.assertAlmostEqual(v(two["error_after_the_edge"]), 0.01 * v(ref["common_mode_swing"]), places=9)
         self.assertTrue(two["displayed_above_threshold"])
@@ -265,10 +281,11 @@ class ProbingSwitchingWaveforms(course.LessonChecks, unittest.TestCase):
         self.assertIn("Safety instruction comes from the laboratory", en)
         self.assertIn("assumed** and describes no product", en)
         self.assertIn("https://aipel.co.uk/resources/blog/double-pulse-testing/", en)
-        self.assertIn("https://aipel.co.uk/resources/blog/double-pulse-testing/", zh)
+        self.assertIn("https://aipel.co.uk/zh/resources/blog/double-pulse-testing/", zh)
+        self.assertNotIn("Double-Pulse Testing", zh)
         # Planned lessons are named without a link, and no product or maker is named.
         for text in (en, zh):
-            for slug in ("measuring-efficiency-and-loss", "from-schematic-to-prototype", "current-and-voltage-sensing"):
+            for slug in ("measuring-efficiency-and-loss", "from-schematic-to-prototype"):
                 self.assertNotIn(slug, text)
 
 

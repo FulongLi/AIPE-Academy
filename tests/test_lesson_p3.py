@@ -34,8 +34,8 @@ class SensingLesson(lesson_checks.LessonChecks, unittest.TestCase):
     FIGURES = figures
     INTERACTIVE = ("p3-shunt",)
     # Assumed parts and givens of the design: rejection 80 dB; 100 turns, 10 Ohm, 20 mH; offset 0.5 % of 50 A;
-    # 1000 V into 3.3 V, 200 V per resistor, 100 nA, 10 nF; 12 bits; the 360 degrees of a full turn.
-    GIVEN = ["80", "100", "10", "20", "0.5", "50", "1000", "3.3", "200", "12", "360"]
+    # a core of 20 mm2 and 0.3 T, pulses at a duty cycle of 0.5; 1000 V into 3.3 V, 200 V per resistor, 100 nA, 10 nF; 12 bits; the 360 degrees of a full turn.
+    GIVEN = ["80", "100", "10", "20", "0.3", "0.5", "50", "1000", "3.3", "200", "12", "360"]
 
     def quoted(self) -> list[str]:
         r = lab.analyse()
@@ -44,14 +44,17 @@ class SensingLesson(lesson_checks.LessonChecks, unittest.TestCase):
         return [
             *shunt_strings(sh),
             f(v(s["phase_current_rms"]), 1, "A"), f(v(sh["edge"]["largest_step_without_filter"]), 1, "A"),
-            f(v(s["dc_link_voltage"]), 0, "V"), f(v(s["switch_node_steepest_dv_dt"]) / 1e9, 1, "kV/μs"),
+            f(v(s["dc_link_voltage"]), 0, "V"), f(v(s["switch_node_steepest_dv_dt"]) / 1e9, 1, "V/ns"),
             f(1e3 * v(sh["common_mode"]["difference_amplifier_error_at_input"]), 0, "mV"),
             f(v(ct["gain"]), 1, "V/A"), f(v(ct["high_pass_corner"]), 1, "Hz"), f(v(s["output_frequency"]), 0, "Hz"),
             f(100.0 * v(ct["at_the_fundamental"]["share_of_the_current_reported"]), 1, "%"),
             f(v(s["phase_current_fundamental_peak"]), 1, "A"), f(1e3 * v(ct["saturation"]["time_to_saturation"]), 2, "ms"),
-            f(v(ct["saturation"]["smallest_dc_primary_current_that_saturates"]), 1, "A"),
+            f(1e3 * v(ct["at_the_fundamental"]["time_to_saturation_from_a_zero_crossing"]), 2, "ms"),
+            f(v(ct["pulse_train"]["burden_alone"]["reset_voltage_at_most"]), 1, "V"),
+            f(1e3 * v(ct["pulse_train"]["burden_alone"]["time_to_saturation"]), 2, "ms"),
+            f(v(ct["pulse_train"]["reset_voltage_needed"]), 1, "V"),
             f(v(h["offset_as_current"]), 2, "A"), f(v(h["loop_crossover"]), 0, "Hz"), f(v(h["phase_margin_of_the_loop"]), 1) + "°",
-            f(v(h["bandwidth"]) / 1e3, 0, "kHz"), f(v(h["phase_lost_at_crossover"]), 2) + "°", f(v(h["phase_the_sampling_delay_costs"]), 1) + "°",
+            f(v(h["bandwidth"]) / 1e3, 0, "kHz"), f(v(h["phase_lost_at_crossover"]), 2) + "°",
             f(v(d["power"]), 2, "W"), f(v(d["loading_error_at_the_link"]), 1, "V"), f(v(d["error_worst_case_at_the_link"]), 1, "V"),
             f(v(d["error_root_sum_square_at_the_link"]), 1, "V"), f(v(d["filter_corner"]) / 1e3, 1, "kHz"),
             f(100.0 * v(shunt["error_at_operating_point"]), 1, "%"), f(100.0 * v(hall["error_at_operating_point"]), 1, "%"),
@@ -77,6 +80,16 @@ class SensingLesson(lesson_checks.LessonChecks, unittest.TestCase):
         self.assertGreater(v(ct["high_pass_corner"]), v(s["output_frequency"]))
         self.assertTrue(ct["at_the_fundamental"]["saturates"])
         self.assertEqual(v(ct["saturation"]["step_of_primary_current"]), v(s["phase_current_fundamental_peak"]))
+        # "Even unsaturated ... 53.2 %", and the 50 Hz current saturates the core within its first quarter period.
+        self.assertLess(v(ct["at_the_fundamental"]["time_to_saturation_from_a_zero_crossing"]), 0.25 / v(s["output_frequency"]))
+        # Pulses: the burden alone offers far less than the reset needs and the core saturates; a diode and a clamp
+        # above the needed voltage reset it in every period. 22.7 A pulses at a duty cycle of 0.5.
+        train = ct["pulse_train"]
+        self.assertEqual((v(train["amplitude"]), v(train["duty"])), (v(s["phase_current_fundamental_peak"]), 0.5))
+        self.assertLess(5.0 * v(train["burden_alone"]["reset_voltage_at_most"]), v(train["reset_voltage_needed"]))
+        self.assertTrue(train["burden_alone"]["saturates"])
+        self.assertGreater(v(train["with_diode_and_clamp"]["clamp_voltage_assumed"]), v(train["reset_voltage_needed"]))
+        self.assertFalse(train["with_diode_and_clamp"]["saturates"])
         # The Hall sensor: 0.5 % of 50 A; the direct current in the output is the offset; the sensor costs far less
         # phase than the sampling delay.
         self.assertEqual((v(h["offset_as_share_of_full_scale"]), v(h["full_scale_current"]), v(h["bandwidth"])), (0.005, 50.0, 50e3))
@@ -88,10 +101,17 @@ class SensingLesson(lesson_checks.LessonChecks, unittest.TestCase):
         self.assertLessEqual(v(d["voltage_per_upper_resistor_at_full_scale"]), 200.0)
         self.assertEqual((v(d["leakage_current_assumed"]), v(d["tolerance"]), lab.FILTER_CAPACITANCE), (100e-9, 0.01, 10e-9))
         self.assertLess(v(d["error_root_sum_square_at_the_link"]), v(d["error_worst_case_at_the_link"]))
+        self.assertEqual(d["root_sum_square_takes_as_independent"], 6)                      # "six independent resistors"
+        self.assertGreater(v(d["error_worst_case_exact_at_the_link"]), v(d["error_worst_case_at_the_link"]))   # "to first order"
+        self.assertLess(v(d["error_worst_case_exact_at_the_link"]) / v(d["error_worst_case_at_the_link"]), 1.02)
         self.assertLess(v(d["filter_corner"]), v(s["switching_frequency"]))
         # Choosing: shunt and Hall sensor pass direct current and the transformer does not; 12 bits; a sample where
         # the carrier turns reads the average of the ripple.
         self.assertEqual([row["passes_dc"] for row in r["comparison"]], [True, False, True, True])
+        self.assertEqual(r["comparison"][1]["loss"], ct["at_the_fundamental"]["burden_loss_at_what_it_reports"])
+        # "505 Hz in the sampled loop": the target of the loop lesson is the twentieth of the switching frequency.
+        self.assertEqual(v(h["loop_crossover_target"]), v(s["switching_frequency"]) / 20.0)
+        self.assertLess(abs(v(h["loop_crossover"]) / v(h["loop_crossover_target"]) - 1.0), 0.01)
         self.assertEqual(adc["bits"], 12)
         self.assertLess(100.0 * v(adc["sample_where_the_carrier_turns_differs_from_the_fundamental_by"]), v(s["phase_current_ripple_peak"]))
         self.assertGreater(v(adc["sample_a_quarter_period_later_differs_by"]), 0.9 * v(s["phase_current_ripple_peak"]))
@@ -139,7 +159,7 @@ class SensingLesson(lesson_checks.LessonChecks, unittest.TestCase):
         rows = figures.comparison_rows()
         self.assertEqual([row["dc"] for row in rows], [True, False, True, True])
         drawn = self.outputs()[f"{figures.OUT}/p3-comparison.svg"]
-        for text in ("1.4\u00a0%", "53.2\u00a0%", "2.1\u00a0%", "2.0\u00a0%", "0.26 W", "0.32 W", "75 mW", "200 kHz", "79.6 Hz", "3.2 MHz", "50 kHz", "2.4 kHz", "10.05 kHz"):
+        for text in ("1.4\u00a0%", "53.2\u00a0%", "2.1\u00a0%", "2.0\u00a0%", "0.26 W", "0.07 W", "0.32 W", "75 mW", "200 kHz", "79.6 Hz", "3.2 MHz", "50 kHz", "2.4 kHz", "10.05 kHz"):
             self.assertIn(text, drawn)
 
     def test_one_design(self):

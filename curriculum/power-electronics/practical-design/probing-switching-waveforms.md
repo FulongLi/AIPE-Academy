@@ -12,13 +12,13 @@ A probe is part of the circuit it touches and part of the picture it shows. This
 
 ## The key picture
 
-![Schematic of one half-bridge leg with a passive probe across the lower device: the tip at the switch node, the input capacitance of the probe and the ground lead, drawn as an inductance, form a highlighted loop back to the source of the lower device; the capacitance feeds an instrument that is tied to protective earth](../../../assets/power-electronics/prototype-and-measurement/p2-arrangement.svg)
+![Schematic of one half-bridge leg with a passive probe across the lower device: the tip at the switch node, the input capacitance of the probe and the ground lead, drawn as an inductance, form a highlighted loop back to the source of the lower device; the reference conductor runs on into the instrument, where it is tied to protective earth, so the negative rail is earthed too](../../../assets/power-electronics/prototype-and-measurement/p2-arrangement.svg)
 
-*Figure 1. A passive probe on the lower device of one leg: its input capacitance, the loop its ground lead closes, and the earth of the instrument; a schematic of the model.*
+*Figure 1. A passive probe on the lower device of one leg: its input capacitance, the loop its ground lead closes, and the earth that its reference brings to the negative rail; a schematic of the model.*
 
-No figure here is a measurement: each passes the turn-off computed in the lesson on [gate-drive requirements](gate-drive-requirements.md), taken as true, through a model of a measurement. Every probe figure is **assumed** and describes no product.
+No figure here is a measurement: each passes the turn-off computed in the lesson on [gate-drive requirements](gate-drive-requirements.md) through a model of a measurement. Every probe figure is **assumed** and describes no product.
 
-First check that the probe is rated for the voltage, and know where the instrument is earthed. Safety instruction comes from the laboratory, not from this lesson.
+First check that the probe is rated for the voltage and that the negative rail may be earthed: the ground lead ties it to protective earth through the instrument. Otherwise use a differential or isolated probe. Safety instruction comes from the laboratory.
 
 ## Bandwidth: what the chain hides
 
@@ -26,7 +26,7 @@ First check that the probe is rated for the voltage, and know where the instrume
 
 *Figure 2. The turn-off edge from the circuit model and what a measuring chain of 50 MHz displays; a calculation. On the AIPE website the bandwidth of the chain can be changed.*
 
-Probe and instrument weaken fast changes. Take each as a first-order low-pass of bandwidth $$B$$, in Hz, with time constant $$\tau = 1/(2\pi B)$$, in s. Its step response $$1 - e^{-t/\tau}$$ takes $$\tau \ln 9$$ from 10 % to 90 %:
+Take probe and instrument each as a first-order low-pass of bandwidth $$B$$, in Hz, with time constant $$\tau = 1/(2\pi B)$$, in s. Its step response $$1 - e^{-t/\tau}$$ takes $$\tau \ln 9$$ from 10 % to 90 %:
 
 $$
 t_r = \frac{\ln 9}{2\pi B} \approx \frac{0.35}{B}
@@ -38,7 +38,7 @@ $$
 t_{r,shown} \approx \sqrt{t_{r,true}^2 + t_{r,probe}^2 + t_{r,inst}^2}
 $$
 
-The edge here takes 32.0 ns and needs only 10.9 MHz, but it rings at 109 MHz. A chain of 50 MHz shows the rise as 32.5 ns but only 42 % of the ringing.
+The edge here takes 32.0 ns and needs only 10.9 MHz, but it rings at 109 MHz. In the model a chain of 50 MHz shows the rise as 32.5 ns, a little less than the rule, but only 42 % of the ringing.
 
 A single pole shows a sine wave of frequency $$f$$, in Hz, with the share $$1/\sqrt{1 + (f/B)^2}$$. Showing this ringing to within 5 % takes 332 MHz.
 
@@ -62,9 +62,9 @@ $$
 
 A real lead is no thin circle: trust it to a few tens of per cent.
 
-A loop of 15 cm has 118 nH and resonates with 10 pF at 146 MHz, close to the [circuit's ringing](switching-loops-and-pcb-layout.md), which the probe therefore enlarges. A spring tip of 7.0 nH resonates at 601 MHz.
+A loop 15 cm round, of wire of 0.5 mm radius, has 118 nH and resonates with 10 pF at 146 MHz, close to the [circuit's ringing](switching-loops-and-pcb-layout.md), which the probe therefore enlarges. A spring tip of 7.0 nH resonates at 601 MHz.
 
-To tell the two apart, change the lead: ringing that moves with it is the probe's. The probe also loads the node: beside the 106 pF of the device, its 10 pF lowers the circuit's ringing to 104 MHz.
+To tell the two apart, change the lead: ringing that moves with it is the probe's.
 
 ## The reference point
 
@@ -72,15 +72,15 @@ To tell the two apart, change the lead: ringing that moves with it is the probe'
 
 *Figure 4. What three ways of measuring display for a gate voltage that does not move, while the switch node rises; models with assumed rejection, not measurements.*
 
-The upper gate is referred to the switch node, which jumps by the DC-link voltage. A ground-referenced probe must never be clipped there: its reference lead is earthed through the instrument and would short the node to earth. Never remove that earth instead.
+The upper gate is referred to the switch node, which jumps by the DC-link voltage. An earthed reference lead clipped there would short the node to earth; never remove the instrument's earth instead.
 
-A differential probe lets a share of the common voltage $$v_{cm}$$, in V, into its reading; its common-mode rejection ratio $$\mathrm{CMRR}$$ says how small. Above a corner frequency $$f_c$$, in Hz, the rejection falls from its low-frequency value $$\mathrm{CMRR}_0$$ and the error $$e$$, in V, follows the slope of the node:
+A differential probe lets a share of the common voltage $$v_{cm}$$, in V, into its reading; its common-mode rejection ratio $$\mathrm{CMRR}$$ is the factor by which that share is reduced. Above a corner frequency $$f_c$$, in Hz, the rejection falls from its low-frequency value $$\mathrm{CMRR}_0$$ and the error $$e$$, in V, follows the slope of the node:
 
 $$
 e \approx \frac{1}{2\pi f_c\,\mathrm{CMRR}_0}\,\frac{\mathrm{d}v_{cm}}{\mathrm{d}t}
 $$
 
-With an assumed 80 dB up to 100 kHz, a gate that does not move shows a bump of 4.1 V, like a Miller bump. Two channels matched to 1 % and subtracted leave 8.0 V; an assumed optically isolated probe leaves 1.1 mV.
+With an assumed 80 dB up to 100 kHz and the 25.6 V/ns of this edge at its steepest, a gate that does not move shows a bump of 4.1 V. Two channels matched to 1 % and subtracted leave 8.0 V; an assumed optically isolated probe leaves 1.1 mV.
 
 Test: connect both inputs to one point; what remains is the probe's error.
 
@@ -90,7 +90,7 @@ Test: connect both inputs to one point; what remains is the probe's error.
 
 *Figure 5. Error of the switching energy found from voltage times current, against the delay of the current channel; calculated from the circuit model.*
 
-Switching energy is the integral of $$v\,i$$ over an edge, and voltage and current arrive with different delays. The current changes while the voltage is near the DC-link voltage $$V_{dc}$$, so a delay $$\delta$$, in s, of the current channel shifts the energy by about
+Switching energy is the integral of $$v\,i$$ at the terminals over an edge, and voltage and current arrive with different delays. The current changes while the voltage is near the DC-link voltage $$V_{dc}$$, so a delay $$\delta$$, in s, of the current channel shifts the energy by about
 
 $$
 \Delta E \approx V_{dc}\,I_L\,\delta
@@ -98,20 +98,20 @@ $$
 
 with the load current $$I_L$$, in A: 18.1 μJ per nanosecond here, too much at turn-off and too little at turn-on.
 
-In the model the turn-off energy reads +5.0 % per nanosecond, the turn-on energy −3.6 % and their sum −0.6 %. So remove the delay first, and judge a loss by the sum. Shunt, current probe and Rogowski coil each have their own delay.
+In the model the turn-off energy reads +5.0 % per nanosecond, the turn-on energy −3.6 % and their sum −0.6 %. So remove the delay first, and judge a loss by the sum. At the terminals a turn-off also counts the energy stored in the output capacitance: 314 μJ, where the channel dissipates 268 μJ.
 
-[Double-Pulse Testing](https://aipel.co.uk/resources/blog/double-pulse-testing/) on the AIPE website goes deeper; the planned lesson on measuring efficiency and loss continues.
+[Double-Pulse Testing](https://aipel.co.uk/resources/blog/double-pulse-testing/) on the AIPE website goes deeper; the lesson on measuring efficiency and loss (planned) continues.
 
 ## Worked example
 
-One leg turns off the peak load current. Every probe figure is **assumed** and describes no product.
+One leg turns off the peak load current; every probe figure is **assumed**.
 
 1. The edge rises in 32.0 ns and rings at 109 MHz.
 2. A chain of 50 MHz displays a peak of 818.8 V; the model has 841.6 V.
-3. A ground-lead loop of 15 cm has 118 nH and resonates with the probe's 10 pF at 146 MHz; the display peaks at 850.1 V.
-4. A spring tip, 7.0 nH, resonates at 601 MHz; the display follows the model.
+3. A ground-lead loop 15 cm round, of wire of 0.5 mm radius, has 118 nH and resonates with the probe's 10 pF at 146 MHz. Behind 40 Ω of damping the display peaks at 850.1 V.
+4. A spring tip resonates far above the ringing; the display follows the model.
 5. At the upper gate the differential probe adds a bump of 4.1 V.
-6. With the current channel one nanosecond late, the turn-off energy of 314 μJ reads +5.0 %.
+6. With the current channel one nanosecond late, the turn-off energy at the terminals, 314 μJ, reads +5.0 %.
 
 Models of a measurement on a modelled edge, not a measurement.
 
@@ -157,4 +157,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - H. W. Ott, *Electromagnetic Compatibility Engineering*, Wiley, 2009: common-mode voltages and loops that pick up fields.
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the switching waveforms that are measured here.
 
-Previous lesson: [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Next: Measuring efficiency and loss (planned).
+Previous lesson: [Current and voltage sensing](current-and-voltage-sensing.md). Next: Measuring efficiency and loss (planned).

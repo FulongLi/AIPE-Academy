@@ -341,7 +341,7 @@
         "switching-loops-and-pcb-layout"
       ],
       "references": [],
-      "sha256": "7e2956c832da016b5d25129fd27c31c1ea555e9f86da7b9060a3e0050d3ecdf6",
+      "sha256": "7e22159e02e50ea323550ea0472c9a319d6e766e76f5cbc7b8a7489454556a0c",
       "slug": "conducted-emi-and-filter-design",
       "source": "curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.md",
       "sources_verification": "not-verified-online",
@@ -377,7 +377,7 @@
       "learning_objectives": [
         "把传导噪声分成差模和共模，并说出各自的来源",
         "估算电源线上某次谐波的电平",
-        "按所需衰减确定 L-C 滤波器，并说出寄生参数在哪里使它失效"
+        "按所需衰减选定 L-C 滤波器的参数，并说出寄生参数在哪里使它失效"
       ],
       "level": "undergraduate",
       "module": "pe.emi-pcb",
@@ -388,7 +388,7 @@
         "switching-loops-and-pcb-layout-zh"
       ],
       "references": [],
-      "sha256": "665b52fc38c424bc8fabb9a289bde87d364a4e93cdd79d86cfabd57fd0582271",
+      "sha256": "a29ebd1126c40d683ec5235f0d3a3359ecc0f63799586a5fe54e14a6131e406a",
       "slug": "conducted-emi-and-filter-design-zh",
       "source": "curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -710,16 +710,18 @@
       ],
       "language": "en",
       "learning_objectives": [
-        "Choose a shunt, a current transformer or a Hall sensor for a current, and a divider for a voltage",
-        "Compute the signal, the loss and the error that each sensor brings at an operating point",
-        "Say which band each sensor passes and what its delay costs a control loop"
+        "Choose among shunt, current transformer and Hall sensor, and size a divider",
+        "Compute signal and loss, and read the error budget from the lab",
+        "Say which band each passes and what its delay costs a loop"
       ],
       "level": "undergraduate",
       "module": "pe.practical",
-      "next": [],
+      "next": [
+        "probing-switching-waveforms"
+      ],
       "prerequisites": [],
       "references": [],
-      "sha256": "7ec0aafb1fb94ac03d6419bd7ea9c2b1c8101c1c9460c6f86cbbb1645942c03b",
+      "sha256": "18f9e5a86becf7bfdb0a3f4e7a321257fe33d84bba49cf98a3fd7efb003a00af",
       "slug": "current-and-voltage-sensing",
       "source": "curriculum/power-electronics/practical-design/current-and-voltage-sensing.md",
       "sources_verification": "not-verified-online",
@@ -753,16 +755,18 @@
       ],
       "language": "zh-CN",
       "learning_objectives": [
-        "为电流选择分流器、电流互感器或霍尔传感器，为电压选择分压器",
-        "计算每种传感器在工作点上的信号、损耗和误差",
-        "说出每种传感器的通带，以及它的延迟让控制环路付出什么"
+        "在分流器、电流互感器和霍尔传感器之间做选择，并确定分压器的参数",
+        "计算信号和损耗，并从实验脚本读出误差预算",
+        "说出每一种的通带，以及它的延迟给环路带来的代价"
       ],
       "level": "undergraduate",
       "module": "pe.practical",
-      "next": [],
+      "next": [
+        "probing-switching-waveforms-zh"
+      ],
       "prerequisites": [],
       "references": [],
-      "sha256": "9b50454e9733fd83f21adcd3c4a2af316192b24c1009cdef109b60fa50b05fc5",
+      "sha256": "de7228e4a29029e8c91b3d398f0c1b73ca8bf1fee23cb0e2af0332cf2f3ac78c",
       "slug": "current-and-voltage-sensing-zh",
       "source": "curriculum/power-electronics/practical-design/current-and-voltage-sensing.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1411,9 +1415,9 @@
       ],
       "language": "en",
       "learning_objectives": [
-        "Trace the common-mode current of a jumping node: its source, the capacitance it crosses and the path by which it returns",
-        "Estimate the error voltage such a current raises in a signal that shares a conductor with it",
-        "Choose where a reference is joined and where a shield is tied, so that the current returns close to its source"
+        "Trace the common-mode current of a jumping node: source, capacitance and return path",
+        "Estimate the error voltage it raises in a signal that shares a conductor with it",
+        "Choose where to join a reference and where to tie a shield"
       ],
       "level": "undergraduate",
       "module": "pe.emi-pcb",
@@ -1422,7 +1426,7 @@
         "conducted-emi-and-filter-design"
       ],
       "references": [],
-      "sha256": "3e9ba221c4f04056ca1ee36ce2e9547651476b6da0fcd0ebac84dcbd2091b94c",
+      "sha256": "bedbfda72abeebb8d71c41a9612210edc66aacd95ee8b9d42c1e504191a15957",
       "slug": "grounding-and-shielding",
       "source": "curriculum/power-electronics/practical-design/grounding-and-shielding.md",
       "sources_verification": "not-verified-online",
@@ -1456,9 +1460,9 @@
       ],
       "language": "zh-CN",
       "learning_objectives": [
-        "追踪跳变节点的共模电流：它的源头、它穿过的电容，以及它返回的路径",
-        "估算这种电流在与它共用一段导体的信号中造成的误差电压",
-        "选择参考点在哪里连接、屏蔽层接到哪里，使电流在源头附近返回"
+        "追踪跳变节点的共模电流：源头、电容和返回路径",
+        "估算它在与它共用一段导体的信号中造成的误差电压",
+        "选择参考点在哪里连接、屏蔽层接到哪里"
       ],
       "level": "undergraduate",
       "module": "pe.emi-pcb",
@@ -1467,7 +1471,7 @@
         "conducted-emi-and-filter-design-zh"
       ],
       "references": [],
-      "sha256": "eada6f7adeacf0cad73dd2239501c653bbc17e708706dba687e89c870d0ca0f5",
+      "sha256": "aae570a1c5f9bac8ae372ba01ee797b91c123037ee1b3608f551d97a66dcc8ab",
       "slug": "grounding-and-shielding-zh",
       "source": "curriculum/power-electronics/practical-design/grounding-and-shielding.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2157,9 +2161,9 @@
       ],
       "language": "en",
       "learning_objectives": [
-        "Choose the bandwidth of probe and instrument for an edge and for the ringing after it",
-        "Recognise ringing that the ground lead of a probe adds, and estimate its frequency",
-        "Choose the reference point and the kind of probe for a voltage that rides on a switch node"
+        "Choose the bandwidth of the measuring chain for an edge and its ringing",
+        "Recognise ringing added by a probe's ground lead and estimate its frequency",
+        "Choose reference point and probe for a voltage riding on a switch node"
       ],
       "level": "undergraduate",
       "module": "pe.practical",
@@ -2168,7 +2172,7 @@
         "dead-time-miller-turn-on-and-protection"
       ],
       "references": [],
-      "sha256": "d35857aa62485ba690cc79233a69814ee21dec0884549b45738d2c5a1826be7e",
+      "sha256": "1146f8e7c8f57b7cc54eadcceeaa9e20d92d3f1bd7a828314bfc8296a5cf9a62",
       "slug": "probing-switching-waveforms",
       "source": "curriculum/power-electronics/practical-design/probing-switching-waveforms.md",
       "sources_verification": "not-verified-online",
@@ -2202,9 +2206,9 @@
       ],
       "language": "zh-CN",
       "learning_objectives": [
-        "针对开关沿及其后的振荡，选择探头和仪器的带宽",
+        "针对开关沿及其振荡，选择测量链的带宽",
         "认出由探头地线添加的振荡，并估算它的频率",
-        "为骑在开关节点上的电压选择参考点和探头种类"
+        "为浮在开关节点上的电压选择参考点和探头"
       ],
       "level": "undergraduate",
       "module": "pe.practical",
@@ -2213,7 +2217,7 @@
         "dead-time-miller-turn-on-and-protection-zh"
       ],
       "references": [],
-      "sha256": "88a10c5be3879b68320e7e0abe3f11f50297d08b2ec111f69cd4ef5454039ae3",
+      "sha256": "518abdbd94d98353402965ea2d28dc1af29bc3f6e0477cb366c06f7d91135f32",
       "slug": "probing-switching-waveforms-zh",
       "source": "curriculum/power-electronics/practical-design/probing-switching-waveforms.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2734,9 +2738,9 @@
       ],
       "language": "en",
       "learning_objectives": [
-        "Find the commutation loop of a switching cell and explain why its inductance matters and that of the load path does not",
-        "Estimate the inductance of a pair of conductors from its geometry and say where the estimate stops being valid",
-        "Predict what the loop inductance costs at turn-off: the overshoot and the ringing frequency"
+        "Find the commutation loop of a switching cell and explain why its inductance matters",
+        "Estimate the inductance of a pair of conductors from its geometry, and state the limits of the estimate",
+        "Predict the overshoot and the ringing frequency at turn-off"
       ],
       "level": "undergraduate",
       "module": "pe.emi-pcb",
@@ -2749,7 +2753,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "8fb58ff5624672be1370e5c111d7a654a9c36cd80ea7d3f65607fa6985561c67",
+      "sha256": "845f92ebffc52f3a4d723fadb6059702ef2ba0e9b32bed401ff3eada6c5ae0d1",
       "slug": "switching-loops-and-pcb-layout",
       "source": "curriculum/power-electronics/practical-design/switching-loops-and-pcb-layout.md",
       "sources_verification": "not-verified-online",
@@ -2786,9 +2790,9 @@
       ],
       "language": "zh-CN",
       "learning_objectives": [
-        "找出开关单元的换流回路，并说明为什么它的电感要紧，而负载通路的电感不要紧",
-        "由几何尺寸估算一对导体的电感，并说出这个估算在哪里不再成立",
-        "预测回路电感在关断时的代价：过冲和振荡频率"
+        "找出开关单元的换流回路，并说明为什么它的电感很关键",
+        "由几何尺寸估算一对导体的电感，并说出这个估算的适用范围",
+        "预测关断时的过冲和振荡频率"
       ],
       "level": "undergraduate",
       "module": "pe.emi-pcb",
@@ -2801,7 +2805,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "7506400c85496d9ff5983a8ed648e976ded84bf89692e9071a174ac62542eccd",
+      "sha256": "93e7faff988c4114832f68e57a22eaef13bfdfbc6dbec5f173cba21cb719546b",
       "slug": "switching-loops-and-pcb-layout-zh",
       "source": "curriculum/power-electronics/practical-design/switching-loops-and-pcb-layout.zh-CN.md",
       "sources_verification": "not-verified-online",

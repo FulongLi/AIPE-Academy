@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 573.41" width="290" height="377.93" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">开关节点的每个沿都经杂散电容推出一个电流脉冲：它的谐波直到开关沿的转折频率才开始下降</title>
-<desc id="figure-desc">左上：开关节点电压在 40 ns 内从 0 升到 24 V。右上：在这 40 ns 内，有 12 mA 的电流流过 20 pF 的杂散电容。下：该电流从 100 kHz 到 20 MHz 的奇次谐波：到 7.96 MHz 为止都接近 192 微安，此后每十倍频下降 20 dB。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 599.28" width="290" height="394.98" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">开关节点的每个沿都经寄生电容推出一个电流脉冲：它的谐波直到开关沿的转折频率才开始下降</title>
+<desc id="figure-desc">左上：开关节点电压在 40 ns 内从 0 升到 24 V。右上：在这 40 ns 内，有 12 mA 的电流流过 20 pF 的寄生电容。下：该电流从 100 kHz 到 20 MHz 的奇次谐波：到 7.96 MHz 为止都接近 192 微安，此后每十倍频程下降 20 dB。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">开关节点的每个沿都经杂散电容推出一个电流脉</text>
+<text x="6" y="25.64" class="t">开关节点的每个沿都经寄生电容推出一个电流脉</text>
 <text x="6" y="51.28" class="t">冲：它的谐波直到开关沿的转折频率才开始下降</text>
-<text x="6" y="75.48" class="s secf">上：开关节点电压的一个上升沿（V）和流过杂散电容的电</text>
-<text x="6" y="99.68" class="s secf">流（mA）。下：该电流的各次谐波随频率的变化，双对数</text>
-<text x="6" y="123.88" class="s secf">坐标。计算结果，不是测量值</text>
+<text x="6" y="75.48" class="s secf">上：开关节点电压的一个上升沿（V）和流过寄生电容的电</text>
+<text x="6" y="99.68" class="s secf">流（mA）随时间（ns）的变化。下：该电流的各次谐波随</text>
+<text x="6" y="123.88" class="s secf">频率的变化，双对数坐标。计算结果，不是测量值</text>
 <g transform="translate(0 126.61)">
 <text x="58" y="33.38" class="s" text-anchor="start">开关节点电压</text>
 <text x="268" y="33.38" class="s" text-anchor="start">流向机壳的电流</text>
@@ -147,7 +147,8 @@
 <text x="48.48" y="52.57" class="s">流向机壳电流的奇次谐波</text>
 <line x1="6" y1="73.1" x2="39.38" y2="73.1" class="sec dash thick"/>
 <text x="48.48" y="78.44" class="s">包络：192 μA，自 7.96 MHz 起 −20 dB/十倍频</text>
-<text x="6" y="109.32" class="s secf">模型：杂散电容假设为 20 pF，开关沿假设为 40 ns；</text>
-<text x="6" y="133.52" class="s secf">下降沿处脉冲为负。</text>
+<text x="48.48" y="104.31" class="s">程</text>
+<text x="6" y="135.19" class="s secf">模型：寄生电容假设为 20 pF，开关沿假设为 40 ns；</text>
+<text x="6" y="159.39" class="s secf">下降沿处脉冲为负。</text>
 </g>
 </svg>

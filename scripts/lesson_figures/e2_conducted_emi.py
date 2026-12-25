@@ -58,19 +58,19 @@ def fig_paths() -> Figure:
     fig = Figure(230, T("Differential-mode current goes out on one supply line and back on the other; common-mode current goes out on both and back through the chassis",
                         "差模电流从一条电源线流出、从另一条流回；共模电流从两条线同时流出、经机壳流回"),
                  T("Circuit of the model: the converter, its two supply lines, a measuring resistance from each line to chassis and the stray "
-                   "capacitance to chassis; values assumed",
-                   "模型的电路：变换器、两条电源线、每条线到机壳的测量电阻以及到机壳的杂散电容；数值为假设值"),
+                   "capacitance to chassis; the supply side is taken as open for the noise; values assumed",
+                   "模型的电路：变换器、两条电源线、每条线到机壳的测量电阻以及到机壳的寄生电容；对噪声而言电源侧视为开路；数值为假设值"),
                  T(f"A schematic. Two supply lines run from the supply on the left to the converter on the right. From each line a resistor of {ohm} "
                    "goes down to a chassis conductor, and a dashed stray capacitance joins the converter to the same chassis. Blue arrows show the "
-                   "differential-mode current: out of the converter on the upper line and back on the lower one. Orange arrows show the common-mode "
+                   "differential-mode current: out of the converter on the upper line, through the two resistors one after the other, and back on the lower line. Orange arrows show the common-mode "
                    "current: out on both lines and back along the chassis through the stray capacitance.",
-                   f"电路原理图。两条电源线从左边的电源通到右边的变换器。每条线各经一只 {ohm} 的电阻向下接到机壳导体，一只用虚线画出的杂散电容把变换器接到同一机壳。"
-                   "蓝色箭头表示差模电流：从变换器沿上面的线流出，沿下面的线流回。橙色箭头表示共模电流：沿两条线同时流出，再沿机壳经杂散电容流回。"))
+                   f"电路原理图。两条电源线从左边的电源通到右边的变换器。每条线各经一只 {ohm} 的电阻向下接到机壳导体，一只用虚线画出的寄生电容把变换器接到同一机壳。"
+                   "蓝色箭头表示差模电流：从变换器沿上面的线流出，先后经过两只电阻，沿下面的线流回。橙色箭头表示共模电流：沿两条线同时流出，再沿机壳经寄生电容流回。"))
     sch = Schematic(fig, y=24)
     block = sch.box(22, -1, 9, 7, [T("converter", "变换器"), T("(noise source)", "（噪声源）")])
     plus, minus = sch.terminal((0, 1), T("supply", "电源"), "left"), sch.terminal((0, 5))
     upper = sch.part("resistor", (4, 8), label=ohm, side="left")
-    lower = sch.part("resistor", (9, 8), label=ohm, side="right")
+    lower = sch.part("resistor", (9, 8), label=ohm, side="left")
     stray = sch.part("capacitor", (26.5, 9), label=sym("C", "s"), side="right", cls="sec dash")
     sch.wire(plus, (22, 1))
     sch.wire(minus, (22, 5))
@@ -80,16 +80,21 @@ def fig_paths() -> Figure:
     sch.wire(lower.pin("b"), (9, 11))
     sch.wire((26.5, 6), stray.pin("a"), cls="sec dash")
     sch.part("ground_chassis", (15, 11), label=T("chassis", "机壳"), side="below")
-    sch.arrow((20.5, 0.5), (14.5, 0.5), T("differential mode", "差模"), "s1", "above")
+    # Differential mode (blue): out on the upper line, down the first resistor, along the chassis to the second, back on the lower line.
+    sch.arrow((20.5, 0.5), (14.5, 0.5), None, "s1")
+    sch.arrow((5.5, 10.5), (7.5, 10.5), None, "s1")
     sch.arrow((14.5, 4.5), (20.5, 4.5), None, "s1")
+    # Common mode (orange): out on both lines, down both resistors, back along the chassis and through the stray capacitance.
     sch.arrow((20.5, 1.5), (14.5, 1.5), None, "s2")
-    sch.arrow((20.5, 5.5), (14.5, 5.5), T("common mode", "共模"), "s2", "below")
+    sch.arrow((20.5, 5.5), (14.5, 5.5), None, "s2")
+    sch.arrow((5.5, 6.5), (5.5, 9.5), None, "s2")
+    sch.arrow((10.5, 6.5), (10.5, 9.5), None, "s2")
     sch.arrow((17.5, 10.5), (23.5, 10.5), None, "s2")
     sch.draw()
     fig.cursor = size("small") * 0.6
-    fig.legend([("line", "s1", T("differential-mode current: the two resistors in series", "差模电流：两只电阻串联")),
-                ("line", "s2", T("common-mode current: the two resistors in parallel", "共模电流：两只电阻并联")),
-                ("dash", "sec", T("stray capacitance from the switch node to chassis", "开关节点到机壳的杂散电容"))])
+    fig.legend([("line", "s1", T("differential-mode current: out on one line and back on the other, the two resistors in series", "差模电流：一条线去、另一条线回，两只电阻串联")),
+                ("line", "s2", T("common-mode current: out on both lines and back along the chassis, the two resistors in parallel", "共模电流：两条线同去、沿机壳返回，两只电阻并联")),
+                ("dash", "sec", T("stray capacitance from the switch node to chassis", "开关节点到机壳的寄生电容"))])
     return fig
 
 
@@ -111,16 +116,16 @@ def fig_dm_source() -> Figure:
     s = size("small")
     fig = Figure(300, T("The input current is a train of pulses: its harmonics fall slowly, then twice as fast beyond the corner set by the edge",
                         "输入电流是一串脉冲：谐波先缓慢下降，过了由开关沿决定的转折频率后下降加倍"),
-                 T("Above: current of the upper switch over two periods, in A. Below: amplitude of its harmonics, in A, against frequency, both "
+                 T("Above: current of the upper switch, in A, against time in " + MU + "s. Below: amplitude of its harmonics, in A, against frequency, both "
                    "scales logarithmic. A calculation, not a measurement",
-                   "上：上管电流的两个周期（A）。下：其各次谐波的幅值（A）随频率的变化，双对数坐标。计算结果，不是测量值"),
+                   "上：上管电流（A）随时间（" + MU + "s）的变化。下：其各次谐波的幅值（A）随频率的变化，双对数坐标。计算结果，不是测量值"),
                  T(f"Above, a pulse train: during {1e6 * on:.0f} microseconds of every {1e6 * period:.0f} the current rises from {v(run['pulse_from']):.1f} to "
                    f"{v(run['pulse_to']):.1f} A, otherwise it is zero. Below, its harmonics from {hertz(v(r['inputs']['frequency']))} to "
                    f"{hertz(lab.RANGE_STOP)} as vertical lines under a dashed envelope, which is flat up to {hertz(f1)}, falls by 20 dB per decade "
                    f"up to {hertz(f2)} and by 40 dB per decade beyond.",
                    f"上图是一串脉冲：每 {1e6 * period:.0f} 微秒中有 {1e6 * on:.0f} 微秒电流从 {v(run['pulse_from']):.1f} A 升到 {v(run['pulse_to']):.1f} A，"
                    f"其余时间为零。下图是它从 {hertz(v(r['inputs']['frequency']))} 到 {hertz(lab.RANGE_STOP)} 的各次谐波，画成竖线，上方是虚线包络："
-                   f"到 {hertz(f1)} 为止是平的，到 {hertz(f2)} 为止每十倍频下降 20 dB，此后每十倍频下降 40 dB。"))
+                   f"到 {hertz(f1)} 为止是平的，到 {hertz(f2)} 为止每十倍频程下降 20 dB，此后每十倍频程下降 40 dB。"))
     top = s * 1.3
     wave = Plot(fig, 44, top, 380, 62, (0.0, 20.0), (0.0, 3.2))
     wave.grid([0.0, 1.0, 2.0, 3.0], ["0", "", "", unit("3", "A")])
@@ -140,7 +145,7 @@ def fig_dm_source() -> Figure:
     fig.cursor = s * 1.6
     fig.legend([("line", "s1", T("harmonics of the switch current", "上管电流的各次谐波")),
                 ("dash", "sec", T(f"envelope: flat, {MINUS}20 dB/decade from {hertz(f1)}, {MINUS}40 dB/decade from {hertz(f2)}",
-                                  f"包络：先平，自 {hertz(f1)} 起 {MINUS}20 dB/十倍频，自 {hertz(f2)} 起 {MINUS}40 dB/十倍频"))])
+                                  f"包络：先平，自 {hertz(f1)} 起 {MINUS}20 dB/十倍频程，自 {hertz(f2)} 起 {MINUS}40 dB/十倍频程"))])
     fig.note(T(f"Model of the 24 V cell with an assumed edge time of {1e9 * edge:.0f} ns; the two corners are 1/({chr(960)} t_on) and 1/({chr(960)} t_e).",
                f"24 V 开关单元的模型，开关沿时间假设为 {1e9 * edge:.0f} ns；两个转折频率分别为 1/({chr(960)} t_on) 和 1/({chr(960)} t_e)。"))
     return fig
@@ -173,17 +178,17 @@ def fig_cm_source() -> Figure:
     ns = 1e9 * edge
     s = size("small")
     fig = Figure(300, T("Every edge of the switch node pushes a pulse of current through the stray capacitance: its harmonics do not fall until the edge corner",
-                        "开关节点的每个沿都经杂散电容推出一个电流脉冲：它的谐波直到开关沿的转折频率才开始下降"),
-                 T("Above: one rising edge of the switch-node voltage, in V, and the current through the stray capacitance, in mA. Below: harmonics "
+                        "开关节点的每个沿都经寄生电容推出一个电流脉冲：它的谐波直到开关沿的转折频率才开始下降"),
+                 T("Above: one rising edge of the switch-node voltage, in V, and the current through the stray capacitance, in mA, against time in ns. Below: harmonics "
                    "of that current against frequency, both scales logarithmic. A calculation, not a measurement",
-                   "上：开关节点电压的一个上升沿（V）和流过杂散电容的电流（mA）。下：该电流的各次谐波随频率的变化，双对数坐标。计算结果，不是测量值"),
+                   "上：开关节点电压的一个上升沿（V）和流过寄生电容的电流（mA）随时间（ns）的变化。下：该电流的各次谐波随频率的变化，双对数坐标。计算结果，不是测量值"),
                  T(f"Above left, the switch-node voltage rises from 0 to {v_high:.0f} V in {ns:.0f} ns. Above right, during those {ns:.0f} ns a current of "
                    f"{pulse:.0f} mA flows through the stray capacitance of {1e12 * stray:.0f} pF. Below, the odd harmonics of that current from "
                    f"{hertz(v(r['inputs']['frequency']))} to {hertz(lab.RANGE_STOP)}: all close to {1e6 * flat:.0f} microamperes up to {hertz(f2)}, then falling by "
                    "20 dB per decade.",
-                   f"左上：开关节点电压在 {ns:.0f} ns 内从 0 升到 {v_high:.0f} V。右上：在这 {ns:.0f} ns 内，有 {pulse:.0f} mA 的电流流过 {1e12 * stray:.0f} pF 的杂散电容。"
+                   f"左上：开关节点电压在 {ns:.0f} ns 内从 0 升到 {v_high:.0f} V。右上：在这 {ns:.0f} ns 内，有 {pulse:.0f} mA 的电流流过 {1e12 * stray:.0f} pF 的寄生电容。"
                    f"下：该电流从 {hertz(v(r['inputs']['frequency']))} 到 {hertz(lab.RANGE_STOP)} 的奇次谐波：到 {hertz(f2)} 为止都接近 {1e6 * flat:.0f} 微安，"
-                   "此后每十倍频下降 20 dB。"))
+                   "此后每十倍频程下降 20 dB。"))
     top = s * 2.7
     left = Plot(fig, 44, top, 140, 58, (-20.0, 100.0), (0.0, 30.0))
     right = Plot(fig, 268, top, 152, 58, (-20.0, 100.0), (0.0, 15.0))
@@ -206,9 +211,9 @@ def fig_cm_source() -> Figure:
     fig.cursor = s * 1.6
     fig.legend([("line", "s2", T("odd harmonics of the current to chassis", "流向机壳电流的奇次谐波")),
                 ("dash", "sec", T(f"envelope: {1e6 * flat:.0f} {MU}A, then {MINUS}20 dB/decade from {hertz(f2)}",
-                                  f"包络：{1e6 * flat:.0f} {MU}A，自 {hertz(f2)} 起 {MINUS}20 dB/十倍频"))])
+                                  f"包络：{1e6 * flat:.0f} {MU}A，自 {hertz(f2)} 起 {MINUS}20 dB/十倍频程"))])
     fig.note(T(f"Model with an assumed stray capacitance of {1e12 * stray:.0f} pF and an assumed edge of {ns:.0f} ns; at the falling edge the pulse is negative.",
-               f"模型：杂散电容假设为 {1e12 * stray:.0f} pF，开关沿假设为 {ns:.0f} ns；下降沿处脉冲为负。"))
+               f"模型：寄生电容假设为 {1e12 * stray:.0f} pF，开关沿假设为 {ns:.0f} ns；下降沿处脉冲为负。"))
     return fig
 
 
@@ -239,20 +244,21 @@ def fig_limit() -> Figure:
     log_ticks(plot, [5.0, 6.0, 7.0], ["100 kHz", "1 MHz", "10 MHz"])
     fig.line(plot.px(lg(start)), plot.py(limit), plot.px(lg(stop)), plot.py(limit), "sec dash")
     target = limit - margin
-    for key, need, cls, dx, anchor in (("dm_before", need_dm, "s1", -units(5), "end"), ("cm_before", need_cm, "s2", units(5), "start")):
+    for key, need, cls, dx in (("dm_before", need_dm, "s1", -units(5)), ("cm_before", need_cm, "s2", units(5))):
         plot.curve(clipped(odd(key), 20.0, 110.0), cls + " thick")
         x, y = plot.px(lg(f_dec)) + dx * 0.55, v(need["level"])
         fig.arrow(x, plot.py(y) + units(5), x, plot.py(target), "ink thin")
         plot.marker(lg(f_dec), y, cls + "f")
-        fig.text(x + dx * 1.6, plot.py(target + 9.0), db(v(need["required_attenuation"])), "s num", anchor)
     plot.xaxis()
     fig.cursor = s * 1.6
-    fig.legend([("line", "s1", T(f"differential mode: {level(need_dm['level'])} at {hertz(f_dec)}", f"差模：{hertz(f_dec)} 处 {level(need_dm['level'])}")),
-                ("line", "s2", T(f"common mode: {level(need_cm['level'])} at {hertz(f_dec)}", f"共模：{hertz(f_dec)} 处 {level(need_cm['level'])}")),
+    fig.legend([("line", "s1", T(f"differential mode: {level(need_dm['level'])} at {hertz(f_dec)}, needs {db(v(need_dm['required_attenuation']))}",
+                                 f"差模：{hertz(f_dec)} 处 {level(need_dm['level'])}，需衰减 {db(v(need_dm['required_attenuation']))}")),
+                ("line", "s2", T(f"common mode: {level(need_cm['level'])} at {hertz(f_dec)}, needs {db(v(need_cm['required_attenuation']))}",
+                                 f"共模：{hertz(f_dec)} 处 {level(need_cm['level'])}，需衰减 {db(v(need_cm['required_attenuation']))}")),
                 ("dash", "sec", T(f"assumed limit: {limit:.0f} {DBUV} from {hertz(start)} to {hertz(stop)}",
                                   f"假设的限值：{hertz(start)} 至 {hertz(stop)} 为 {limit:.0f} {DBUV}"))])
-    fig.note(T(f"The arrows end {margin:.0f} dB below the limit: the attenuation each mode needs. The even harmonics are lower and not drawn.",
-               f"箭头止于限值以下 {margin:.0f} dB 处：这就是每种模式所需的衰减。偶次谐波更低，未画出。"))
+    fig.note(T(f"The arrows end {margin:.0f} dB below the limit: the attenuation each mode needs, the longer arrow for the differential mode. The even harmonics are lower and not drawn.",
+               f"箭头止于限值以下 {margin:.0f} dB 处：这就是每种模式所需的衰减，较长的箭头属于差模。偶次谐波更低，未画出。"))
     return fig
 
 
@@ -275,7 +281,7 @@ def readouts(inductance: float) -> list[tuple[tuple[str, str], tuple[str, str]]]
     f_dec = hertz(v(result()["limit"]["differential_mode"]["deciding_harmonic"]["frequency"]))
     attenuation, margin = db(v(row["attenuation_at_deciding_harmonic"])), db(v(row["smallest_margin"]))
     return [((f"Attenuation at {f_dec}", f"{f_dec} 处的衰减"), (attenuation, attenuation)),
-            (("Margin to the assumed limit", "距假设限值的裕量"), (margin, margin)),
+            (("Below the assumed limit", "低于假设限值"), (margin, margin)),
             (("Verdict", "结论"), (row["verdict"], VERDICTS[row["verdict"]]))]
 
 
@@ -288,7 +294,6 @@ def fig_filter(inductance: float | None = None) -> Figure:
     f_dec, needed = v(need["deciding_harmonic"]["frequency"]), v(need["required_attenuation"])
     capacitance = v(r["filter"]["differential_mode"]["capacitance"])
     fc = v(row["corner_frequency"])
-    design = r["filter"]["differential_mode"]["attenuation"]
     st, s = size("text"), size("small")
     height = s * 1.3 + 200.0 + s * 2.4 + st * 1.5 * 4 + 4.0
     fig = Figure(height, T("A larger inductance lowers the corner and raises the attenuation; parasitics cap it at high frequencies",
@@ -296,15 +301,13 @@ def fig_filter(inductance: float | None = None) -> Figure:
                  T(f"Attenuation of the differential-mode filter, in dB, against frequency, with a capacitor of {1e6 * capacitance:.1f} {MU}F. Calculated "
                    "from the circuit model with assumed parasitics, not measured",
                    f"差模滤波器的衰减（dB）随频率的变化，电容为 {1e6 * capacitance:.1f} {MU}F。按带假设寄生参数的电路模型计算，不是测量值"),
-                 T(f"Two curves of the attenuation of the filter chosen in the lesson, {micro_henry(chosen)} and {1e6 * capacitance:.1f} microfarads, "
-                   f"from 10 kHz to {hertz(lab.RANGE_STOP)}. With ideal parts it dips below zero at the corner of {hertz(v(r['filter']['differential_mode']['corner_frequency']))} "
-                   f"and then rises by 40 dB per decade, to {db(v(design[-1]['ideal_parts']))} at {hertz(v(design[-1]['frequency']))}. "
-                   f"With parasitics it follows the ideal curve up to about 1 MHz and then stays near {db(v(design[-1]['with_parasitics']))}. A dashed line marks "
-                   f"the {db(needed)} needed at {hertz(f_dec)}.",
-                   f"课中所选滤波器（{micro_henry(chosen)} 和 {1e6 * capacitance:.1f} 微法）从 10 kHz 到 {hertz(lab.RANGE_STOP)} 的两条衰减曲线。采用理想元件时，"
-                   f"它在转折频率 {hertz(v(r['filter']['differential_mode']['corner_frequency']))} 处跌到零以下，此后每十倍频上升 40 dB，到 "
-                   f"{hertz(v(design[-1]['frequency']))} 处为 {db(v(design[-1]['ideal_parts']))}。计入寄生参数后，它在约 1 MHz 以下与理想曲线重合，"
-                   f"此后停在 {db(v(design[-1]['with_parasitics']))} 附近。虚线标出 {hertz(f_dec)} 处所需的 {db(needed)}。"), fixed=True)
+                 T(f"Two curves of the attenuation of a filter of {micro_henry(inductance)} and {1e6 * capacitance:.1f} microfarads from 10 kHz to "
+                   f"{hertz(lab.RANGE_STOP)}. With ideal parts it dips below zero at the corner of {hertz(fc)} and then rises by 40 dB per decade. "
+                   f"With parasitics it follows the ideal curve up to several hundred kilohertz and stops rising beyond. At {hertz(f_dec)} it attenuates "
+                   f"by {db(v(row['attenuation_at_deciding_harmonic']))}; a dashed line marks the {db(needed)} needed there.",
+                   f"电感为 {micro_henry(inductance)}、电容为 {1e6 * capacitance:.1f} 微法的滤波器从 10 kHz 到 {hertz(lab.RANGE_STOP)} 的两条衰减曲线。采用理想元件时，"
+                   f"它在转折频率 {hertz(fc)} 处跌到零以下，此后每十倍频程上升 40 dB。计入寄生参数后，它在几百千赫以下与理想曲线重合，此后不再上升。"
+                   f"在 {hertz(f_dec)} 处它的衰减为 {db(v(row['attenuation_at_deciding_harmonic']))}；虚线标出该处所需的 {db(needed)}。"), fixed=True)
     low, high = -40.0, 130.0
     plot = Plot(fig, 44, s * 1.3, 380, 200, (4.0, lg(lab.RANGE_STOP) + 0.02), (low, high))
     plot.band(lg(f_dec) - 0.035, lg(f_dec) + 0.035, "accent")
@@ -321,7 +324,7 @@ def fig_filter(inductance: float | None = None) -> Figure:
     values = readouts(inductance)
     lines = [T(f"{micro_henry(inductance)}: corner at {hertz(fc)}", f"{micro_henry(inductance)}：转折频率 {hertz(fc)}"),
              T(f"attenuation at {hertz(f_dec)}: {values[0][1][0]}", f"{hertz(f_dec)} 处的衰减：{values[0][1][1]}"),
-             T(f"margin to the assumed limit: {values[1][1][0]}", f"距假设限值的裕量：{values[1][1][1]}"),
+             T(f"below the assumed limit: {values[1][1][0]}", f"低于假设限值：{values[1][1][1]}"),
              T(*values[2][1])]
     y = s * 1.3 + 200.0 + s * 2.4
     for line in lines:
@@ -344,9 +347,9 @@ def filter_step(inductance: float) -> dict:
         "number": round(1e6 * inductance, 3),
         "value": both(lambda: name),
         "alt": both(lambda: T(f"Differential-mode filter with {name}: corner at {corner}, attenuation at {f_dec} with parasitics {values[0][1][0]}, "
-                              f"margin to the assumed limit {values[1][1][0]}: {values[2][1][0]}.",
+                              f"below the assumed limit by {values[1][1][0]}: {values[2][1][0]}.",
                               f"差模滤波器取 {name}：转折频率 {corner}，计入寄生参数后 {f_dec} 处的衰减为 {values[0][1][1]}，"
-                              f"距假设限值的裕量 {values[1][1][1]}：{values[2][1][1]}。")),
+                              f"低于假设限值 {values[1][1][1]}：{values[2][1][1]}。")),
         "readouts": [{"label": both(lambda label=label: T(*label)), "value": both(lambda value=value: T(*value))} for label, value in values],
     }
 

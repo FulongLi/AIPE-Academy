@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 443.84" width="290" height="292.53" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 463.61" width="290" height="305.56" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">差模电流从一条电源线流出、从另一条流回；共模电流从两条线同时流出、经机壳流回</title>
-<desc id="figure-desc">电路原理图。两条电源线从左边的电源通到右边的变换器。每条线各经一只 50 Ω 的电阻向下接到机壳导体，一只用虚线画出的杂散电容把变换器接到同一机壳。蓝色箭头表示差模电流：从变换器沿上面的线流出，沿下面的线流回。橙色箭头表示共模电流：沿两条线同时流出，再沿机壳经杂散电容流回。</desc>
+<desc id="figure-desc">电路原理图。两条电源线从左边的电源通到右边的变换器。每条线各经一只 50 Ω 的电阻向下接到机壳导体，一只用虚线画出的寄生电容把变换器接到同一机壳。蓝色箭头表示差模电流：从变换器沿上面的线流出，先后经过两只电阻，沿下面的线流回。橙色箭头表示共模电流：沿两条线同时流出，再沿机壳经寄生电容流回。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">差模电流从一条电源线流出、从另一条流回；共</text>
 <text x="6" y="51.28" class="t">模电流从两条线同时流出、经机壳流回</text>
 <text x="6" y="75.48" class="s secf">模型的电路：变换器、两条电源线、每条线到机壳的测量</text>
-<text x="6" y="99.68" class="s secf">电阻以及到机壳的杂散电容；数值为假设值</text>
-<g transform="translate(0 114.7)">
+<text x="6" y="99.68" class="s secf">电阻以及到机壳的寄生电容；对噪声而言电源侧视为开</text>
+<text x="6" y="123.88" class="s secf">路；数值为假设值</text>
+<g transform="translate(0 134.47)">
 <rect x="309.77" y="10.5" width="121.5" height="94.5" rx="6.07" class="neutral f"/>
 <text x="370.52" y="53.16" class="s" text-anchor="middle">变换器</text>
 <text x="370.52" y="74.02" class="s secf" text-anchor="middle">（噪声源）</text>
@@ -34,12 +35,18 @@
 <path d="M 215.28 172.5 L 215.28 179.25" class="ink"/>
 <line x1="289.52" y1="30.75" x2="219.15" y2="30.75" class="s1 thick"/>
 <polygon points="208.53,30.75 219.15,35.21 219.15,26.29" class="s1f" style="stroke:none"/>
+<line x1="87.03" y1="165.75" x2="103.4" y2="165.75" class="s1 thick"/>
+<polygon points="114.03,165.75 103.4,161.29 103.4,170.21" class="s1f" style="stroke:none"/>
 <line x1="208.53" y1="84.75" x2="278.9" y2="84.75" class="s1 thick"/>
 <polygon points="289.52,84.75 278.9,80.29 278.9,89.21" class="s1f" style="stroke:none"/>
 <line x1="289.52" y1="44.25" x2="219.15" y2="44.25" class="s2 thick"/>
 <polygon points="208.53,44.25 219.15,48.71 219.15,39.79" class="s2f" style="stroke:none"/>
 <line x1="289.52" y1="98.25" x2="219.15" y2="98.25" class="s2 thick"/>
 <polygon points="208.53,98.25 219.15,102.71 219.15,93.79" class="s2f" style="stroke:none"/>
+<line x1="87.03" y1="111.75" x2="87.03" y2="141.63" class="s2 thick"/>
+<polygon points="87.03,152.25 91.49,141.63 82.56,141.63" class="s2f" style="stroke:none"/>
+<line x1="154.53" y1="111.75" x2="154.53" y2="141.63" class="s2 thick"/>
+<polygon points="154.53,152.25 158.99,141.63 150.06,141.63" class="s2f" style="stroke:none"/>
 <line x1="249.03" y1="165.75" x2="319.4" y2="165.75" class="s2 thick"/>
 <polygon points="330.02,165.75 319.4,161.29 319.4,170.21" class="s2f" style="stroke:none"/>
 <circle cx="66.78" cy="37.5" r="2.3" class="inkf" style="stroke:none"/>
@@ -50,18 +57,16 @@
 <circle cx="12.78" cy="91.5" r="2.97" class="ink white"/>
 <text x="24.93" y="30.26" class="" text-anchor="start">电源</text>
 <text x="51.93" y="138.26" class="" text-anchor="end">50 Ω</text>
-<text x="149.12" y="138.26" class="" text-anchor="start">50 Ω</text>
+<text x="161.28" y="138.26" class="" text-anchor="start">50 Ω</text>
 <text x="392.12" y="151.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="213.25" y="210.79" class="" text-anchor="middle">机壳</text>
-<text x="249.03" y="21.85" class="s secf" text-anchor="middle">差模</text>
-<text x="249.03" y="119.66" class="s secf" text-anchor="middle">共模</text>
 </g>
-<g transform="translate(0 340.44)">
+<g transform="translate(0 360.21)">
 <line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
-<text x="48.48" y="35.88" class="s">差模电流：两只电阻串联</text>
+<text x="48.48" y="35.88" class="s">差模电流：一条线去、另一条线回，两只电阻串联</text>
 <line x1="6" y1="56.41" x2="39.38" y2="56.41" class="s2 thick"/>
-<text x="48.48" y="61.75" class="s">共模电流：两只电阻并联</text>
+<text x="48.48" y="61.75" class="s">共模电流：两条线同去、沿机壳返回，两只电阻并联</text>
 <line x1="6" y1="82.28" x2="39.38" y2="82.28" class="sec dash thick"/>
-<text x="48.48" y="87.62" class="s">开关节点到机壳的杂散电容</text>
+<text x="48.48" y="87.62" class="s">开关节点到机壳的寄生电容</text>
 </g>
 </svg>

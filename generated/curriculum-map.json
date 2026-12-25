@@ -1530,9 +1530,9 @@
               ],
               "language": "en",
               "learning_objectives": [
-                "Find the commutation loop of a switching cell and explain why its inductance matters and that of the load path does not",
-                "Estimate the inductance of a pair of conductors from its geometry and say where the estimate stops being valid",
-                "Predict what the loop inductance costs at turn-off: the overshoot and the ringing frequency"
+                "Find the commutation loop of a switching cell and explain why its inductance matters",
+                "Estimate the inductance of a pair of conductors from its geometry, and state the limits of the estimate",
+                "Predict the overshoot and the ringing frequency at turn-off"
               ],
               "prerequisites": [
                 "conduction-and-switching-behaviour"
@@ -1554,9 +1554,9 @@
               ],
               "language": "zh-CN",
               "learning_objectives": [
-                "找出开关单元的换流回路，并说明为什么它的电感要紧，而负载通路的电感不要紧",
-                "由几何尺寸估算一对导体的电感，并说出这个估算在哪里不再成立",
-                "预测回路电感在关断时的代价：过冲和振荡频率"
+                "找出开关单元的换流回路，并说明为什么它的电感很关键",
+                "由几何尺寸估算一对导体的电感，并说出这个估算的适用范围",
+                "预测关断时的过冲和振荡频率"
               ],
               "prerequisites": [
                 "conduction-and-switching-behaviour-zh"
@@ -1604,7 +1604,7 @@
               "learning_objectives": [
                 "把传导噪声分成差模和共模，并说出各自的来源",
                 "估算电源线上某次谐波的电平",
-                "按所需衰减确定 L-C 滤波器，并说出寄生参数在哪里使它失效"
+                "按所需衰减选定 L-C 滤波器的参数，并说出寄生参数在哪里使它失效"
               ],
               "prerequisites": [
                 "switching-loops-and-pcb-layout-zh"
@@ -1626,9 +1626,9 @@
               ],
               "language": "en",
               "learning_objectives": [
-                "Trace the common-mode current of a jumping node: its source, the capacitance it crosses and the path by which it returns",
-                "Estimate the error voltage such a current raises in a signal that shares a conductor with it",
-                "Choose where a reference is joined and where a shield is tied, so that the current returns close to its source"
+                "Trace the common-mode current of a jumping node: source, capacitance and return path",
+                "Estimate the error voltage it raises in a signal that shares a conductor with it",
+                "Choose where to join a reference and where to tie a shield"
               ],
               "prerequisites": [
                 "conducted-emi-and-filter-design"
@@ -1650,9 +1650,9 @@
               ],
               "language": "zh-CN",
               "learning_objectives": [
-                "追踪跳变节点的共模电流：它的源头、它穿过的电容，以及它返回的路径",
-                "估算这种电流在与它共用一段导体的信号中造成的误差电压",
-                "选择参考点在哪里连接、屏蔽层接到哪里，使电流在源头附近返回"
+                "追踪跳变节点的共模电流：源头、电容和返回路径",
+                "估算它在与它共用一段导体的信号中造成的误差电压",
+                "选择参考点在哪里连接、屏蔽层接到哪里"
               ],
               "prerequisites": [
                 "conducted-emi-and-filter-design-zh"
@@ -2683,9 +2683,9 @@
               ],
               "language": "en",
               "learning_objectives": [
-                "Choose a shunt, a current transformer or a Hall sensor for a current, and a divider for a voltage",
-                "Compute the signal, the loss and the error that each sensor brings at an operating point",
-                "Say which band each sensor passes and what its delay costs a control loop"
+                "Choose among shunt, current transformer and Hall sensor, and size a divider",
+                "Compute signal and loss, and read the error budget from the lab",
+                "Say which band each passes and what its delay costs a loop"
               ],
               "prerequisites": [],
               "slug": "current-and-voltage-sensing",
@@ -2705,9 +2705,9 @@
               ],
               "language": "zh-CN",
               "learning_objectives": [
-                "为电流选择分流器、电流互感器或霍尔传感器，为电压选择分压器",
-                "计算每种传感器在工作点上的信号、损耗和误差",
-                "说出每种传感器的通带，以及它的延迟让控制环路付出什么"
+                "在分流器、电流互感器和霍尔传感器之间做选择，并确定分压器的参数",
+                "计算信号和损耗，并从实验脚本读出误差预算",
+                "说出每一种的通带，以及它的延迟给环路带来的代价"
               ],
               "prerequisites": [],
               "slug": "current-and-voltage-sensing-zh",
@@ -2727,9 +2727,9 @@
               ],
               "language": "en",
               "learning_objectives": [
-                "Choose the bandwidth of probe and instrument for an edge and for the ringing after it",
-                "Recognise ringing that the ground lead of a probe adds, and estimate its frequency",
-                "Choose the reference point and the kind of probe for a voltage that rides on a switch node"
+                "Choose the bandwidth of the measuring chain for an edge and its ringing",
+                "Recognise ringing added by a probe's ground lead and estimate its frequency",
+                "Choose reference point and probe for a voltage riding on a switch node"
               ],
               "prerequisites": [
                 "dead-time-miller-turn-on-and-protection"
@@ -2751,9 +2751,9 @@
               ],
               "language": "zh-CN",
               "learning_objectives": [
-                "针对开关沿及其后的振荡，选择探头和仪器的带宽",
+                "针对开关沿及其振荡，选择测量链的带宽",
                 "认出由探头地线添加的振荡，并估算它的频率",
-                "为骑在开关节点上的电压选择参考点和探头种类"
+                "为浮在开关节点上的电压选择参考点和探头"
               ],
               "prerequisites": [
                 "dead-time-miller-turn-on-and-protection-zh"
