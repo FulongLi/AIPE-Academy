@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340.54" width="290" height="224.45" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A loop acts on the difference between what it wants and what it has</title>
+<desc id="figure-desc">Block diagram. The reference r enters a comparison, where the output y is subtracted from it. The difference, the error e, passes through the integrating controller, the delay and the plant with one pole, and leaves as the output y. A line takes y from the output back to the comparison.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A loop acts on the difference between</text>
+<text x="6" y="51.28" class="t">what it wants and what it has</text>
+<text x="6" y="75.48" class="s secf">The loop of this lesson: the output is fed</text>
+<text x="6" y="99.68" class="s secf">back directly, without a gain in the return</text>
+<text x="6" y="123.88" class="s secf">path</text>
+<g transform="translate(0 136.61)">
+<line x1="23.41" y1="40" x2="31.41" y2="40" class="ink"/>
+<polygon points="42.03,40 31.41,35.54 31.41,44.46" class="inkf" style="stroke:none"/>
+<text x="28.17" y="30.9" class="s" text-anchor="middle"><tspan font-style="italic">r</tspan></text>
+<line x1="66.3" y1="40" x2="74.3" y2="40" class="ink"/>
+<polygon points="84.92,40 74.3,35.54 74.3,44.46" class="inkf" style="stroke:none"/>
+<text x="71.06" y="30.9" class="s" text-anchor="middle"><tspan font-style="italic">e</tspan></text>
+<line x1="186.88" y1="40" x2="191.43" y2="40" class="ink"/>
+<polygon points="202.05,40 191.43,35.54 191.43,44.46" class="inkf" style="stroke:none"/>
+<line x1="268.81" y1="40" x2="273.36" y2="40" class="ink"/>
+<polygon points="283.98,40 273.36,35.54 273.36,44.46" class="inkf" style="stroke:none"/>
+<line x1="389.28" y1="40" x2="405.97" y2="40" class="ink"/>
+<polygon points="416.59,40 405.97,35.54 405.97,44.46" class="inkf" style="stroke:none"/>
+<text x="398.38" y="30.9" class="s" text-anchor="middle"><tspan font-style="italic">y</tspan></text>
+<circle cx="54.17" cy="40" r="12.14" class="ink white"/>
+<text x="35.96" y="57.52" class="s secf" text-anchor="end">+</text>
+<text x="61.75" y="67.99" class="s secf" text-anchor="start">−</text>
+<rect x="84.92" y="8.37" width="101.96" height="63.27" rx="7.59" class="neutral f"/>
+<text x="135.9" y="34.08" class="" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="135.9" y="56.61" class="s secf" text-anchor="middle">controller</text>
+<rect x="202.05" y="8.37" width="66.76" height="63.27" rx="7.59" class="neutral f"/>
+<polyline points="215.71,49.1 221.78,49.1 221.78,30.9 232.4,30.9" class="sec"/>
+<polyline points="232.4,49.1 241.5,49.1 241.5,30.9 255.15,30.9" class="ink"/>
+<rect x="283.98" y="8.37" width="105.3" height="63.27" rx="7.59" class="neutral f"/>
+<text x="336.63" y="34.08" class="" text-anchor="middle">1/(1 + <tspan font-style="italic">s</tspan>/<tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">)</tspan></text>
+<text x="336.63" y="56.61" class="s secf" text-anchor="middle">plant</text>
+<circle cx="402.93" cy="40" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="402.93,40 402.93,98.94 54.17,98.94" class="ink"/>
+<line x1="54.17" y1="98.94" x2="54.17" y2="62.76" class="ink"/>
+<polygon points="54.17,52.14 49.7,62.76 58.63,62.76" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 244.66)">
+<text x="6" y="34.21" class="s secf">The block in the middle is the pure delay:</text>
+<text x="6" y="58.41" class="s secf">what enters it leaves unchanged, one delay</text>
+<text x="6" y="82.61" class="s secf">time later.</text>
+</g>
+</svg>

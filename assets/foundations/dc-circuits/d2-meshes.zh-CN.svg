@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 156.56" width="720" height="256.19" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">同一个电路有两个网孔：每个网孔一个网孔电流，都取顺时针方向</title>
+<desc id="figure-desc">一个电路。24 伏的直流电源沿上方导线接 2.4 欧的电阻 R1。在它后面，2.4 欧的电阻 R2 向下接到下方导线。1.2 欧的电阻 R3 沿上方导线继续接到 4.8 欧的负载电阻，负载电阻同样向下接到下方导线。在电源和 R2 之间的网孔里，四个箭头（上方向右、右侧向下、下方向左、左侧向上）围着 i1 顺时针绕一圈：这是一个网孔电流。在 R2 和负载之间的网孔里，另外四个箭头围着 i2 顺时针绕一圈。解出来，i1 为 5.83 安，i2 为 1.67 安，流过 R2 的是两者之差 4.17 安，方向向下。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">同一个电路有两个网孔：每个网孔一个网孔电流，都取顺时针方向</text>
+<text x="6" y="22.55" class="s secf">图 2 的电路及其两个网孔电流；一个网孔里的四个箭头表示同一个绕它流动的电流</text>
+<g transform="translate(0 -10.18)">
+<polyline points="52.03,79 52.03,66 104.03,66" class="ink"/>
+<polyline points="156.03,66 208.03,66 273.03,66" class="ink"/>
+<polyline points="208.03,66 208.03,79" class="ink"/>
+<polyline points="325.03,66 390.03,66 390.03,79" class="ink"/>
+<polyline points="390.03,131 390.03,144 52.03,144 52.03,131" class="ink"/>
+<polyline points="208.03,131 208.03,144" class="ink"/>
+<path d="M 52.03 118 L 52.03 131" class="ink"/>
+<path d="M 65.03 105 C 65.03 112.18 59.2 118 52.03 118 C 44.85 118 39.03 112.18 39.03 105 C 39.03 97.82 44.85 92 52.03 92 C 59.2 92 65.03 97.82 65.03 105 Z" class="ink"/>
+<path d="M 52.03 79 L 52.03 92" class="ink"/>
+<path d="M 48.13 99.15 L 55.93 99.15" class="ink"/>
+<path d="M 52.03 95.25 L 52.03 103.05" class="ink"/>
+<path d="M 48.13 110.85 L 55.93 110.85" class="ink"/>
+<path d="M 156.03 66 L 143.03 66" class="ink"/>
+<path d="M 117.03 66 L 104.03 66" class="ink"/>
+<path d="M 130.03 72.5 L 117.03 72.5 L 117.03 59.5 L 143.03 59.5 L 143.03 72.5 L 130.03 72.5" class="ink"/>
+<path d="M 208.03 131 L 208.03 118" class="ink"/>
+<path d="M 208.03 92 L 208.03 79" class="ink"/>
+<path d="M 201.53 105 L 201.53 92 L 214.53 92 L 214.53 118 L 201.53 118 L 201.53 105" class="ink"/>
+<path d="M 325.03 66 L 312.03 66" class="ink"/>
+<path d="M 286.03 66 L 273.03 66" class="ink"/>
+<path d="M 299.03 72.5 L 286.03 72.5 L 286.03 59.5 L 312.03 59.5 L 312.03 72.5 L 299.03 72.5" class="ink"/>
+<path d="M 390.03 131 L 390.03 118" class="ink"/>
+<path d="M 390.03 92 L 390.03 79" class="ink"/>
+<path d="M 383.53 105 L 383.53 92 L 396.53 92 L 396.53 118 L 383.53 118 L 383.53 105" class="ink"/>
+<line x1="97.53" y1="85.5" x2="145.25" y2="85.5" class="s2 thick"/>
+<polygon points="149.53,85.5 145.25,83.7 145.25,87.3" class="s2f" style="stroke:none"/>
+<line x1="156.03" y1="92" x2="156.03" y2="113.72" class="s2 thick"/>
+<polygon points="156.03,118 157.82,113.72 154.23,113.72" class="s2f" style="stroke:none"/>
+<line x1="149.53" y1="124.5" x2="101.8" y2="124.5" class="s2 thick"/>
+<polygon points="97.53,124.5 101.8,126.3 101.8,122.7" class="s2f" style="stroke:none"/>
+<line x1="91.03" y1="118" x2="91.03" y2="96.28" class="s2 thick"/>
+<polygon points="91.03,92 89.23,96.28 92.82,96.28" class="s2f" style="stroke:none"/>
+<line x1="266.53" y1="85.5" x2="327.25" y2="85.5" class="s1 thick"/>
+<polygon points="331.53,85.5 327.25,83.7 327.25,87.3" class="s1f" style="stroke:none"/>
+<line x1="338.03" y1="92" x2="338.03" y2="113.72" class="s1 thick"/>
+<polygon points="338.03,118 339.82,113.72 336.23,113.72" class="s1f" style="stroke:none"/>
+<line x1="331.53" y1="124.5" x2="270.8" y2="124.5" class="s1 thick"/>
+<polygon points="266.53,124.5 270.8,126.3 270.8,122.7" class="s1f" style="stroke:none"/>
+<line x1="260.03" y1="118" x2="260.03" y2="96.28" class="s1 thick"/>
+<polygon points="260.03,92 258.23,96.28 261.82,96.28" class="s1f" style="stroke:none"/>
+<circle cx="208.03" cy="66" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="208.03" cy="144" r="2.21" class="inkf" style="stroke:none"/>
+<text x="31.23" y="107.98" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="130.03" y="49.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="222.33" y="107.98" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="299.03" y="49.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">3</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="404.33" y="107.98" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="123.53" y="97.16" class="" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="299.03" y="97.16" class="" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 137.49)">
+<text x="6" y="13.57" class="s secf">解得：第一个网孔电流为 5.83 A，第二个为 1.67 A；两个网孔之间的电阻流过两者之差 4.17 A，方向向下。</text>
+</g>
+</svg>

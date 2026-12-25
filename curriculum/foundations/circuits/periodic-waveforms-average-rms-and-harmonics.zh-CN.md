@@ -1,6 +1,6 @@
 # 周期波形：平均值、有效值与谐波
 
-> 模块：`f.ac` · 周期波形与交流，第 1 课（共 2 课）· 难度：入门 · 建议用时：45 分钟 · 实验：`labs/foundations/periodic_waveforms.py`
+> 模块：`f.ac` · 周期波形与交流，第 1 课（共 3 课）· 难度：入门 · 建议用时：45 分钟 · 实验：`labs/foundations/periodic_waveforms.py`
 
 变换器靠开关动作产生电压，所以它的波形是周而复始的矩形和三角形。平均值、有效值和组成它的各个正弦分量，就能说明这样的波形对电路做了什么。
 
@@ -139,4 +139,4 @@ python labs/foundations/periodic_waveforms.py --ripple 2.0
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[电容、电感与 RC/RL 暂态](capacitors-inductors-and-rc-rl-transients.zh-CN.md)。下一课：[相量、阻抗与交流功率](phasors-impedance-and-ac-power.zh-CN.md)。
+上一课：[RLC 电路与谐振](rlc-circuits-and-resonance.zh-CN.md)。下一课：[交流电路用到的复数](complex-numbers-for-ac-circuits.zh-CN.md)。
