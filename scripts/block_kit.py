@@ -307,6 +307,8 @@ class BlockDiagram:
             self.draw_down()
             return
         fig, y, h, r = self.fig, self.y, self.height, self.radius
+        if not fig.fixed:
+            fig.grows = True  # the diagram decides its own depth: loops and the blocks on their way back
         # Forward path.
         for arrow in self.arrows:
             if arrow["x1"] - arrow["x0"] < 1e-6:
@@ -335,7 +337,7 @@ class BlockDiagram:
             fig.text(cx, top - units(5.0), injection["label"], "s", "middle", raw=True)
         # Feedback paths below.
         drop = h / 2 + units(18.0)
-        via_drop = h + units(12.0)
+        via_drop = h + units(16.0)
         deepest = 0.0
         levels = sorted({loop["level"] for loop in self.loops})
         has_via = {level: any(loop["via"] for loop in self.loops if loop["level"] == level) for level in levels}

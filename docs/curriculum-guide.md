@@ -110,9 +110,16 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
   `<name>.svg` (shown 720 px wide) and `<name>.narrow.svg` (about 290 px, the lesson column of a 390 px phone), with text
   between 11 and 15 px at those widths; the lesson links `<name>.svg`. Give each
   a `<title>` and a `<desc>`, and no script or external file.
-- A figure may be stepped through on the website where moving one quantity is
-  the idea of the section: one parameter, at most twelve steps, at most two
-  such figures per lesson. The figure script draws a complete static frame for
+- Every circuit schematic is drawn through `scripts/schematic_kit.py` and every
+  block diagram through `scripts/block_kit.py`, never by hand-placed lines,
+  boxes or symbols. The section "Schematics and block diagrams" below says how.
+- Each lesson should have one figure that can be stepped through on the
+  website, where a quantity is worth exploring: the duty cycle against the
+  output voltage, a gate resistance against a switching time, a load against
+  an efficiency. A beginner learns more from moving one thing and watching
+  the rest than from a second static plot. One parameter, at most twelve
+  steps, at most two such figures per lesson; a lesson without a quantity
+  worth moving has none. The figure script draws a complete static frame for
   every step on one canvas (`Figure(..., fixed=True)`), with the axes and the
   layout held still, and writes the manifest `<name>.interactive.json` through
   `scripts/interactive_figures.py`; the plain `<name>.svg` is the default step
@@ -124,6 +131,81 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
   tool installed from its release tag (`requirements-labs.txt`) and reports the
   differences; without the tool or without ngspice it says which part it
   skipped. Claim only what the tool's documentation at that tag says.
+
+### Schematics and block diagrams
+
+Both kits draw into a `Figure` of `scripts/figure_style.py`, in both editions
+and both languages, and both refuse a drawing that breaks a rule: the build
+fails with a sentence that names the part and the rule. A figure script says
+what stands where; it sets no line, no symbol and no label position by hand.
+
+**A circuit** (`scripts/schematic_kit.py`):
+
+```python
+sch = Schematic(fig, y=24)                       # a fragment; grid line 0 at canvas height 24, scale and place fitted
+q = sch.part("mosfet", (10, 2), label=sym("Q", "1"))
+d = sch.part("diode", (10, 8), label=sym("D", "1"))
+l = sch.part("inductor", (16, 5), "left", label=sym("L"))
+sch.wire(q.pin("s"), d.pin("k"))                 # horizontal or vertical pieces only
+sch.wire((10, 5), l.pin("a"))                    # the dot at (10, 5) is drawn by the kit
+sch.draw()
+```
+
+- Symbols: `mosfet`, `igbt`, `diode`, `inductor`, `capacitor`, `resistor`,
+  `transformer`, `source_dc`, `source_ac`, `source_current`, `source` (the plain
+  circle), `ground`, `ground_signal`, `switch_open`, `switch_closed`. A
+  two-terminal symbol is four grid steps long; `orient` (`up`, `right`, `down`,
+  `left`) says where its first terminal points, `mirror=True` puts a gate on the
+  other side. `sch.terminal` is the open circle of a port that leaves the
+  drawing, `sch.box` a block for a circuit not drawn (a driver), `sch.frame` a
+  dashed outline, `sch.node` the one node the figure is about, `sch.arrow` a
+  flow beside the wires, `sch.label` a name beside a node.
+- Lay the circuit out by these rules, which the kit checks where it can: the
+  power path along one horizontal line; a shunt or a leg upright, hanging from
+  it; parts in series two steps apart, parts on one node four, bodies never
+  closer than one step; the legs of a bridge at one pitch (`sch.pitch(parts)`);
+  nothing ending in the air.
+- Labels are placed by the kit: beside an upright part, above a flat one,
+  elsewhere when that place is taken, never on a body, a wire, a dot or
+  another label. Give `label` (and `value` for a second line) and, if needed,
+  the preferred `side`; when the build says there is no free place, give the
+  drawing more room, do not shrink the text.
+- Colour carries meaning only: `cls="s1 thick"` for the conducting path,
+  a phase colour for a phase, `accent=True` for the one part the figure is
+  about. Everything else stays ink.
+- Leave `g` and `x` out: the kit makes the drawing as large as the canvas of
+  the edition allows and centres it. Only the frames of an interactive figure
+  give `g`, so that every frame has the same scale.
+- A symbol the kit lacks is added to it, not drawn in a figure script: from
+  the CC0 sheet with `scripts/tools/extract_schematic_symbols.py`, or as an own
+  symbol in the kit, with an entry in `THIRD_PARTY_NOTICES.md` where it comes
+  from elsewhere. Ask the repository's steward.
+
+**A block diagram** (`scripts/block_kit.py`):
+
+```python
+bd = BlockDiagram(fig, y=60)
+bd.signal(sym("i", "d", "*"))                    # the arrow that enters
+e = bd.sum(below=MINUS)
+bd.block("PI", sym("K", "p", ", ") + sym("K", "i"))
+bd.block(glyph="saturation", sub=T("limit", "限幅"))
+bd.block("1/(R + sL)", T("plant", "被控对象"), accent=True)
+bd.signal(sym("i", "d"))                         # the arrow that leaves
+bd.feedback(to=e, via=[(T("sensor", "传感器"), "H(s)")], label=T("measured", "测量值"))
+bd.draw()
+```
+
+- The forward path is one line, left to right, in the order the elements are
+  named; the feedback returns below it into a summing junction (`level=2` for
+  an outer loop, `take=` for a signal taken before the output); `bd.inject`
+  brings a feed-forward term or a disturbance in from above.
+- Blocks have one height, and one width where the line has room. A block holds
+  a title and at most one line under it, or a glyph (`saturation`, `pwm`,
+  `sampler`, `hold`, `delay`) and one line. Keep titles short: a transfer
+  function or two words.
+- In the narrow edition a path too long for a phone is drawn top to bottom by
+  the kit; nothing has to be done for it, but look at both editions.
+- Signal names stand above their arrows; signs stand outside the junction.
 
 Before a module is shown, a reader who did not write it re-derives every
 formula and recomputes every number from the lesson text alone and looks for
