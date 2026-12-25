@@ -27,17 +27,17 @@
 <text x="33.15" y="91.52" class="s secf" text-anchor="end">+</text>
 <text x="58.94" y="101.99" class="s secf" text-anchor="start">−</text>
 <rect x="78.67" y="42.37" width="63.41" height="63.27" rx="7.59" class="neutral f"/>
-<text x="110.37" y="68.16" class="" text-anchor="middle">PI</text>
-<text x="110.37" y="90.69" class="s secf" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">, </tspan><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="110.37" y="68.08" class="" text-anchor="middle">PI</text>
+<text x="110.37" y="90.61" class="s secf" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">, </tspan><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <circle cx="169.38" cy="74" r="12.14" class="ink white"/>
 <text x="151.18" y="91.52" class="s secf" text-anchor="end">+</text>
 <text x="176.97" y="57.31" class="s secf" text-anchor="start">+</text>
 <rect x="196.7" y="42.37" width="101.46" height="63.27" rx="7.59" class="accent f"/>
-<text x="247.42" y="68.16" class="" text-anchor="middle">delay</text>
-<text x="247.42" y="90.69" class="s secf" text-anchor="middle"><tspan font-style="italic">≈ 1.5 T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="247.42" y="68.08" class="" text-anchor="middle">delay</text>
+<text x="247.42" y="90.61" class="s secf" text-anchor="middle"><tspan font-style="italic">≈ 1.5 T</tspan><tspan dy="0.28em" font-size="76%">sw</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <rect x="313.33" y="42.37" width="93.61" height="63.27" rx="7.59" class="neutral f"/>
-<text x="360.13" y="68.16" class="" text-anchor="middle">1/(R + sL)</text>
-<text x="360.13" y="90.69" class="s secf" text-anchor="middle">plant</text>
+<text x="360.13" y="68.08" class="" text-anchor="middle">1/(R + sL)</text>
+<text x="360.13" y="90.61" class="s secf" text-anchor="middle">plant</text>
 <line x1="169.38" y1="18.09" x2="169.38" y2="51.24" class="ink"/>
 <polygon points="169.38,61.86 173.85,51.24 164.92,51.24" class="inkf" style="stroke:none"/>
 <text x="169.38" y="10.5" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em"> − ωL</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>

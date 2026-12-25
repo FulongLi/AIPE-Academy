@@ -53,14 +53,33 @@ CUSTOM = {
     "source_current": {"base": "source", "pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "outline": [
         {"d": "M0 0.6 L0 -0.3"}, {"d": "M0 -0.65 L-0.24 -0.2 L0.24 -0.2 Z", "fill": True, "stroke": False}]},
 }
+DIAMOND = [{"d": "M0 -2 L0 -1"}, {"d": "M0 1 L0 2"}, {"d": "M0 -1 L1 0 L0 1 L-1 0 Z"}]
+MINUS_MARK, PLUS_MARK = "M-1.6 {y} L-1.1 {y}", "M-1.35 {a} L-1.35 {b}"
+CUSTOM.update({
+    # A dependent (controlled) source is a diamond; what it depends on is said by its label.
+    "source_controlled_v": {"pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "box": [-1.0, -2.0, 1.0, 2.0], "outline": DIAMOND + [
+        {"d": "M-0.25 -0.4 L0.25 -0.4"}, {"d": "M0 -0.65 L0 -0.15"}, {"d": "M-0.25 0.4 L0.25 0.4"}]},
+    "source_controlled_i": {"pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "box": [-1.0, -2.0, 1.0, 2.0], "outline": DIAMOND + [
+        {"d": "M0 0.55 L0 -0.2"}, {"d": "M0 -0.6 L-0.22 -0.18 L0.22 -0.18 Z", "fill": True, "stroke": False}]},
+    # The sheet's operational amplifier has no signs; they are added here, the inverting input above or below.
+    "opamp": {"base": "opamp_body", "pins": {"n": [-2.0, -1.0], "p": [-2.0, 1.0], "out": [2.0, 0.0]}, "outline": [
+        {"d": MINUS_MARK.format(y=-1)}, {"d": MINUS_MARK.format(y=1)}, {"d": PLUS_MARK.format(a=0.75, b=1.25)}]},
+    "opamp_plus_above": {"base": "opamp_body", "pins": {"p": [-2.0, -1.0], "n": [-2.0, 1.0], "out": [2.0, 0.0]}, "outline": [
+        {"d": MINUS_MARK.format(y=1)}, {"d": MINUS_MARK.format(y=-1)}, {"d": PLUS_MARK.format(a=-1.25, b=-0.75)}]},
+    # Two coupled windings without a core: the ideal transformer of an averaged model, a coupled inductor.
+    "transformer_ideal": {"base": "transformer", "drop_core": True, "pins": SYMBOLS["transformer"]["pins"], "outline": []},
+})
 for _name, _spec in CUSTOM.items():
     if "base" in _spec:
         _base = SYMBOLS[_spec.pop("base")]
-        _spec["box"], _spec["outline"] = _base["box"], _base["outline"] + _spec["outline"]
+        _kept = [item for item in _base["outline"] if not (_spec.get("drop_core") and re.fullmatch(r"M(-?0(?:\.\d+)?) -?2 L\1 -?2", item["d"]))]
+        _spec.pop("drop_core", None)
+        _spec["box"], _spec["outline"] = _base["box"], _kept + _spec["outline"]
+SYMBOLS.pop("opamp_body")  # only with its signs
 KINDS = {**SYMBOLS, **CUSTOM}
 
 # Where a label goes: beside an upright part, above a part that lies flat (AIPE Sketcher's label registry).
-PREFERRED = {"mosfet": "right", "igbt": "right", "transformer": "above"}
+PREFERRED = {"mosfet": "right", "igbt": "right", "transformer": "above", "transformer_ideal": "above", "opamp": "above", "opamp_plus_above": "above"}
 SIDES = ("right", "left", "above", "below")
 TOKENS = re.compile(r"[MLCZ]|-?\d+(?:\.\d+)?")
 LARGEST = {"wide": 13.0, "narrow": 15.0}  # canvas units of one grid step when the kit fits a drawing to the canvas
@@ -141,7 +160,7 @@ class Schematic:
             self.accents.append(part)
         for name in open_pins:
             self.open_pins.add(part.pin(name))
-        if kind in ("mosfet", "igbt") and not open_pins:
+        if kind in ("mosfet", "igbt", "thyristor") and not open_pins:
             self.open_pins.add(part.pin("g"))  # a gate may stay open in a drawing of the power circuit
         if label or value:
             lines = [text for text in (label, value) if text]
@@ -264,6 +283,19 @@ class Schematic:
                           or (abs(p[1] - e[1]) < EPS or abs(p[1] - e[3]) < EPS) and e[0] - EPS <= p[0] <= e[2] + EPS for e in edges)
             if count < 2 and p not in anchors and p not in self.open_pins and not on_edge:
                 raise ValueError(f"{where}: something ends in the air at {p}; join it, end it in a terminal, or name the terminal in open_pins")
+
+    def leg(self, x: float, top: float, upper: str = "mosfet", lower: str | None = None, gap: float = 2.0, *, cls: str = "ink",
+            labels: tuple[str | None, str | None] = (None, None), **options) -> tuple[Part, Part, tuple[float, float]]:
+        """Two parts in series between two rails, as every bridge is built: returns upper, lower and the midpoint.
+
+        The upper part hangs from the rail at height `top`; the lower one ends `8 + gap` steps below, where the other
+        rail runs. The two are joined; the midpoint is where an output is tapped (any half step of the joining wire)."""
+        first = self.part(upper, (x, top + 2), cls=cls, label=labels[0], **options)
+        second = self.part(lower or upper, (x, top + 6 + gap), cls=cls, label=labels[1], **options)
+        ends = [p for p in first.pins.values() if abs(p[0] - x) < EPS and abs(p[1] - (top + 4)) < EPS] + \
+               [p for p in second.pins.values() if abs(p[0] - x) < EPS and abs(p[1] - (top + 4 + gap)) < EPS]
+        self.wire(ends[0], ends[1], cls=cls)
+        return first, second, (x, top + 4 + gap / 2)
 
     def pitch(self, parts: list[Part], axis: str = "x") -> None:
         """Legs of a bridge and other repeated structures stand at one pitch; refuse anything else."""
