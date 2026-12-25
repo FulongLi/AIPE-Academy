@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 
 import simulation_netlist as lab
-from course_figure_kit import MINUS, MU, OMEGA, Figure, Plot, T, both, narrow, num, size, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, narrow, num, size, unit, units, v
 
 OUT = "assets/power-electronics/simulation"
 PREFIX = "s1-"

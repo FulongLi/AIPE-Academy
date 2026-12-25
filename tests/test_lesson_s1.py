@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 sys.path.insert(0, str(ROOT / "labs"))
 
-import course_lesson_checks  # noqa: E402  (puts the labs and the figure modules on the path)
-from course_lesson_checks import f  # noqa: E402
+import lesson_checks  # noqa: E402  (puts the labs and the figure modules on the path)
+from lesson_checks import f  # noqa: E402
 
 import buck_open  # noqa: E402
 import s1_ngspice as figures  # noqa: E402
@@ -33,7 +33,7 @@ def small(value: float) -> str:
             return f(value / scale, 1, name, sign=True)
 
 
-class NgspiceLesson(course_lesson_checks.LessonChecks, unittest.TestCase):
+class NgspiceLesson(lesson_checks.LessonChecks, unittest.TestCase):
     SLUG = "switching-simulation-with-ngspice"
     FOLDER = "curriculum/power-electronics/modelling-and-control"
     MODULE = "pe.simulation"
@@ -228,7 +228,7 @@ class NgspiceLesson(course_lesson_checks.LessonChecks, unittest.TestCase):
 
     def test_no_figure_is_a_placeholder(self):
         self.outputs()
-        self.assertFalse([name for name in course_lesson_checks.builder.kit.PLACEHOLDERS if name.startswith(figures.PREFIX)])
+        self.assertFalse([name for name in lesson_checks.builder.kit.PLACEHOLDERS if name.startswith(figures.PREFIX)])
 
 
 if __name__ == "__main__":
