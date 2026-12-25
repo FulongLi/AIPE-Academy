@@ -28,6 +28,7 @@ from lesson_figures import DEG, MINUS, T, v  # noqa: E402
 
 OUT = "assets/foundations/complex-numbers"
 DEFAULT_ANGLE = 60.0
+UV = "V\u0332"  # the underlined V of a complex quantity, as the lesson writes it
 
 
 @functools.lru_cache(maxsize=None)
@@ -167,8 +168,8 @@ def fig_adding() -> Figure:
     fig.text(foot[0] + units(8), (oy + p_sum[1]) / 2 + 4, f"{b[1]:.1f} V", "s")
     fig.text((ox + p_sum[0]) / 2 - 6, (oy + p_sum[1]) / 2 - units(9), f"{sum_len:.0f} V", "s", "end")
     fig.cursor = size("small") * 1.5
-    fig.legend([("line", "s1", sym("V", "1", T(f" = {a_len:.1f} V at 0{DEG}", f" = {a_len:.1f} V，0{DEG}"))),
-                ("line", "s2", sym("V", "2", T(f" = {b_len:.0f} V at {b_angle:.0f}{DEG}", f" = {b_len:.0f} V，{b_angle:.0f}{DEG}"))),
+    fig.legend([("line", "s1", sym(UV, "1", T(f" = {a_len:.1f} V at 0{DEG}", f" = {a_len:.1f} V，0{DEG}"))),
+                ("line", "s2", sym(UV, "2", T(f" = {b_len:.0f} V at {b_angle:.0f}{DEG}", f" = {b_len:.0f} V，{b_angle:.0f}{DEG}"))),
                 ("line", "s3", T(f"sum = {sum_len:.0f} V at {sum_angle:.1f}{DEG}", f"和 = {sum_len:.0f} V，{sum_angle:.1f}{DEG}"))])
     fig.note(T(f"The lengths alone would add to {plain:.1f} V; the sum is shorter because the arrows point in different directions.",
                f"只把长度相加会得到 {plain:.1f} V；两根箭头方向不同，所以和要短一些。"))
@@ -204,12 +205,12 @@ def fig_multiplying() -> Figure:
     for tip, cls in zip(tips, ("s1", "s2", "s3")):
         fig.arrow(cx, cy, tip[0], tip[1], f"{cls} thick", f"{cls}f")
     line = size("small") * 1.3
-    fig.text(tips[0][0] + units(8), tips[0][1] + 2, sym("V", "2"), "s", raw=True)
-    fig.text(tips[0][0] + units(8), tips[0][1] + 2 + line, f"{b_len:.0f} V, {b_angle:.0f}{DEG}", "s secf")
-    fig.text(tips[1][0] - units(8), tips[1][1] - line + 2, "j\u00b7" + sym("V", "2"), "s", "end", raw=True)
-    fig.text(tips[1][0] - units(8), tips[1][1] + 2, f"{t_len:.0f} V, {t_angle:.0f}{DEG}", "s secf", "end")
-    fig.text(tips[2][0] - units(10), tips[2][1] - line + 2, "j\u00b7j\u00b7" + sym("V", "2", f" = {MINUS}") + sym("V", "2"), "s", "end", raw=True)
-    fig.text(tips[2][0] - units(10), tips[2][1] + 2, f"{w_len:.0f} V, {num(w_angle, 0)}{DEG}", "s secf", "end")
+    fig.text(tips[0][0] + units(8), tips[0][1] + 2, sym(UV, "2"), "s", raw=True)
+    fig.text(tips[0][0] + units(8), tips[0][1] + 2 + line, T(f"{b_len:.0f} V, {b_angle:.0f}{DEG}", f"{b_len:.0f} V，{b_angle:.0f}{DEG}"), "s secf")
+    fig.text(tips[1][0] - units(8), tips[1][1] - line + 2, "j\u00b7" + sym(UV, "2"), "s", "end", raw=True)
+    fig.text(tips[1][0] - units(8), tips[1][1] + 2, T(f"{t_len:.0f} V, {t_angle:.0f}{DEG}", f"{t_len:.0f} V，{t_angle:.0f}{DEG}"), "s secf", "end")
+    fig.text(tips[2][0] - units(10), tips[2][1] - line + 2, "j\u00b7j\u00b7" + sym(UV, "2", f" = {MINUS}") + sym(UV, "2"), "s", "end", raw=True)
+    fig.text(tips[2][0] - units(10), tips[2][1] + 2, T(f"{w_len:.0f} V, {num(w_angle, 0)}{DEG}", f"{w_len:.0f} V，{num(w_angle, 0)}{DEG}"), "s secf", "end")
     return fig
 
 
