@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 10 | 3 | 1 | 11 |
+| Foundations | 12 | 2 | 12 | 3 | 1 | 10 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 45 | 8 | 34 | 48 |
+| **All** | 71 | 6 | 47 | 8 | 34 | 47 |
 
 ## 1. Foundations
 
@@ -77,18 +77,14 @@ Requires: `f.quantities`.
 
 Requires: `f.dc-circuits`, `f.calculus`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Capacitors, inductors and RC/RL transients (`/academy/foundations/capacitors-inductors-and-rc-rl-transients/`, en) | lesson | draft | Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations` |
 | 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- RLC circuits and resonance: Find natural frequency, damping and quality factor of a second-order circuit from its component values.
-
-</details>
+| RLC circuits and resonance (`/academy/foundations/rlc-circuits-and-resonance/`, en) | lesson | draft | Find the natural frequency and the characteristic impedance of an inductor and a capacitor | `capacitors-inductors-and-rc-rl-transients` |
+| RLC 电路与谐振 (`/academy/foundations/rlc-circuits-and-resonance-zh/`, zh-CN) | lesson | draft | 求出一只电感和一只电容的固有频率和特征阻抗 | `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.6 Waveforms and AC (`f.ac`)
 

@@ -14,20 +14,20 @@
   },
   "counts": {
     "available": 6,
-    "draft": 45,
+    "draft": 47,
     "external": 34,
     "outline": 8,
-    "planned": 48
+    "planned": 47
   },
   "schema_version": "0.1.0",
   "subjects": [
     {
       "counts": {
         "available": 2,
-        "draft": 10,
+        "draft": 12,
         "external": 1,
         "outline": 3,
-        "planned": 11
+        "planned": 10
       },
       "domain": "foundations",
       "modules": [
@@ -309,18 +309,52 @@
               "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/rlc_resonance.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Find natural frequency, damping and quality factor of a second-order circuit from its component values."
+                "Find the natural frequency and the characteristic impedance of an inductor and a capacitor",
+                "Tell from the quality factor whether a step response rings, how high it overshoots and how long it lasts",
+                "Explain why a circuit driven at its natural frequency swings further than its drive"
               ],
               "prerequisites": [
                 "capacitors-inductors-and-rc-rl-transients"
               ],
               "slug": "rlc-circuits-and-resonance",
-              "title": "RLC circuits and resonance"
+              "title": "RLC circuits and resonance",
+              "translations": {
+                "zh-CN": "rlc-circuits-and-resonance-zh"
+              },
+              "url": "/academy/foundations/rlc-circuits-and-resonance/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/rlc_resonance.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "求出一只电感和一只电容的固有频率和特征阻抗",
+                "由品质因数判断阶跃响应是否振荡、超调多高、持续多久",
+                "解释为什么按固有频率驱动的电路，摆幅会超过驱动本身"
+              ],
+              "prerequisites": [
+                "capacitors-inductors-and-rc-rl-transients-zh"
+              ],
+              "slug": "rlc-circuits-and-resonance-zh",
+              "title": "RLC 电路与谐振",
+              "translations": {
+                "en": "rlc-circuits-and-resonance"
+              },
+              "url": "/academy/foundations/rlc-circuits-and-resonance-zh/"
             }
           ],
           "requires": [

@@ -168,6 +168,94 @@
     "language": "en"
   },
   {
+    "title": "RLC circuits and resonance",
+    "slug": "rlc-circuits-and-resonance",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dynamics",
+    "concept": "rlc-circuits-and-resonance",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.md",
+    "language": "en",
+    "prerequisites": [
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "periodic-waveforms-average-rms-and-harmonics"
+    ],
+    "learning_objectives": [
+      "Find the natural frequency and the characteristic impedance of an inductor and a capacitor",
+      "Tell from the quality factor whether a step response rings, how high it overshoots and how long it lasts",
+      "Explain why a circuit driven at its natural frequency swings further than its drive"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/rlc_resonance.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "RLC 电路与谐振",
+    "slug": "rlc-circuits-and-resonance-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dynamics",
+    "concept": "rlc-circuits-and-resonance",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "periodic-waveforms-average-rms-and-harmonics-zh"
+    ],
+    "learning_objectives": [
+      "求出一只电感和一只电容的固有频率和特征阻抗",
+      "由品质因数判断阶跃响应是否振荡、超调多高、持续多久",
+      "解释为什么按固有频率驱动的电路，摆幅会超过驱动本身"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/rlc_resonance.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
     "title": "Rates, areas and first-order equations",
     "slug": "rates-areas-and-first-order-equations",
     "domain": "foundations",

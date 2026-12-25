@@ -2193,6 +2193,108 @@
     },
     {
       "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "rlc-circuits-and-resonance",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/rlc_resonance.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the natural frequency and the characteristic impedance of an inductor and a capacitor",
+        "Tell from the quality factor whether a step response rings, how high it overshoots and how long it lasts",
+        "Explain why a circuit driven at its natural frequency swings further than its drive"
+      ],
+      "level": "undergraduate",
+      "module": "f.dynamics",
+      "next": [
+        "periodic-waveforms-average-rms-and-harmonics"
+      ],
+      "prerequisites": [
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "a20170fa59d0d8016622f233f8d2a35d430abc26012d03d2e9f5c9c89796c850",
+      "slug": "rlc-circuits-and-resonance",
+      "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "RLC circuits and resonance",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "original",
+      "translations": {
+        "en": "rlc-circuits-and-resonance",
+        "zh-CN": "rlc-circuits-and-resonance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/rlc-circuits-and-resonance/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "rlc-circuits-and-resonance",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/rlc_resonance.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "求出一只电感和一只电容的固有频率和特征阻抗",
+        "由品质因数判断阶跃响应是否振荡、超调多高、持续多久",
+        "解释为什么按固有频率驱动的电路，摆幅会超过驱动本身"
+      ],
+      "level": "undergraduate",
+      "module": "f.dynamics",
+      "next": [
+        "periodic-waveforms-average-rms-and-harmonics-zh"
+      ],
+      "prerequisites": [
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "e1b5dbba55b7236aedf30b0170da5d81d5106f8d8c7f1fdeead012adde08cd3b",
+      "slug": "rlc-circuits-and-resonance-zh",
+      "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "RLC 电路与谐振",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "rlc-circuits-and-resonance",
+        "zh-CN": "rlc-circuits-and-resonance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/rlc-circuits-and-resonance-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-622-2023",
         "mit-6-334-2007"
       ],

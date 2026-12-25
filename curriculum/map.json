@@ -50,7 +50,8 @@
           "lessons": [
             "capacitors-inductors-and-rc-rl-transients",
             "capacitors-inductors-and-rc-rl-transients-zh",
-            "rlc-circuits-and-resonance"
+            "rlc-circuits-and-resonance",
+            "rlc-circuits-and-resonance-zh"
           ]
         },
         {
@@ -555,17 +556,6 @@
       "learning_objective": "Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis.",
       "prerequisites": [
         "dc-circuit-fundamentals"
-      ]
-    },
-    {
-      "slug": "rlc-circuits-and-resonance",
-      "kind": "planned",
-      "title": "RLC circuits and resonance",
-      "module": "f.dynamics",
-      "language": "en",
-      "learning_objective": "Find natural frequency, damping and quality factor of a second-order circuit from its component values.",
-      "prerequisites": [
-        "capacitors-inductors-and-rc-rl-transients"
       ]
     },
     {
