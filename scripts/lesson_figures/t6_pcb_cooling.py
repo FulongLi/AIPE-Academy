@@ -9,7 +9,7 @@ import math
 from functools import lru_cache
 
 import thermal_board as tb
-from course_figure_kit import DEGREE, MU, Figure, Plot, T, both, size, unit, units, v
+from figure_tools import DEGREE, MU, Figure, Plot, T, both, size, unit, units, v
 
 OUT = "assets/power-electronics/board-cooling"
 PREFIX = "t6-"

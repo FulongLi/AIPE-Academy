@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import course_lesson_checks as course  # noqa: E402
+import lesson_checks as course  # noqa: E402
 
 import loss_core as lc  # noqa: E402
 import switching_cell as cell_lab  # noqa: E402
