@@ -4,6 +4,7 @@ path taken when ngspice is absent, and the command line. Standard library only."
 import json
 import math
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -76,7 +77,8 @@ class DefaultCase(unittest.TestCase):
         self.assertIn("FROM=19.99m TO=20m", text)
         self.assertIn("FROM=19.98m TO=19.99m", text)
         self.assertLessEqual(self.r["netlist"]["lines"], 26)
-        self.assertIn("not run", self.r["netlist"]["status"])
+        self.assertIn("ngspice 42", self.r["netlist"]["status"])
+        self.assertEqual(v(self.r["netlist"]["recorded_run"]["output_voltage"]), lab.RECORDED_RUN["vout_mean"])
         # From crossing to crossing the gate is high for the duty cycle times the period.
         up, down = lab.crossings(0.5, 1e-5)
         self.assertAlmostEqual(down - up, 5e-6, delta=1e-15)
@@ -260,9 +262,10 @@ class Ngspice(unittest.TestCase):
             with mock.patch.object(lab.shutil, "which", return_value=str(program)):
                 return lab.ngspice_check(lab.netlist(), self.solver)
 
-    @unittest.skipIf(os.name == "nt", "the stand-in program is a shell script")
+    @unittest.skipIf(os.name == "nt", "the stand-in program is started through its first line")
     def test_differences_are_reported_from_what_the_program_prints(self):
-        result = self.run_with("#!/bin/sh\ntest -f \"$2\" || exit 3\ncat <<'EOF'\n" + SYNTHETIC_OUTPUT + "EOF\n")
+        result = self.run_with(f"#!{sys.executable}\nimport os, sys\nif not os.path.isfile(sys.argv[2]):\n    sys.exit(3)\n"
+                               f"sys.stdout.write({SYNTHETIC_OUTPUT!r})\n")
         self.assertTrue(result["executed"])
         self.assertEqual(set(result["comparison"]), {"vout_mean", "vout_pp", "il_mean", "il_pp"})
         self.assertAlmostEqual(v(result["comparison"]["vout_mean"]["relative_difference"]), 11.951 / 11.9502 - 1.0)
@@ -270,12 +273,23 @@ class Ngspice(unittest.TestCase):
         self.assertTrue(result["agree_within_one_per_cent"])
         self.assertAlmostEqual(v(result["change_from_the_period_before"]), 1e-5, delta=1e-9)
 
-    @unittest.skipIf(os.name == "nt", "the stand-in program is a shell script")
+    @unittest.skipIf(os.name == "nt", "the stand-in program is started through its first line")
     def test_a_run_without_measurements_is_not_counted_as_executed(self):
-        result = self.run_with("#!/bin/sh\necho 'Error: something went wrong'\nexit 1\n")
+        result = self.run_with(f"#!{sys.executable}\nimport sys\nprint('Error: something went wrong')\nsys.exit(1)\n")
         self.assertFalse(result["executed"])
         self.assertIn("did not print vout_mean", result["skipped"])
         self.assertIn("something went wrong", result["skipped"])
+
+    @unittest.skipUnless(shutil.which("ngspice"), "ngspice is not installed: the real cross-check is skipped")
+    def test_the_real_cross_check_agrees_where_ngspice_is_installed(self):
+        result = lab.analyse()["ngspice"]
+        self.assertTrue(result["executed"], result)
+        self.assertEqual(result["exit_code"], 0)
+        self.assertLess(v(result["largest_relative_difference"]), 1e-3)          # within 0.1 % of the lab's solver
+        self.assertTrue(result["agree_within_one_per_cent"])
+        self.assertLess(abs(v(result["change_from_the_period_before"])), 1e-5)   # ngspice has reached steady state too
+        for name in ("vout_mean", "vout_pp", "il_mean", "il_pp"):                # and prints what was recorded for the lesson
+            self.assertAlmostEqual(v(result["comparison"][name]["ngspice"]), lab.RECORDED_RUN[name], delta=2e-3 * lab.RECORDED_RUN[name])
 
     def test_a_program_that_cannot_be_started_is_reported(self):
         with mock.patch.object(lab.shutil, "which", return_value="/nonexistent/ngspice"):

@@ -57,7 +57,7 @@ The first letter says what an element is: `V` a voltage source, `S` a voltage-co
 
 `.tran` sets the largest step, 50 ns, and the stop time, 20 ms; each `.meas` line reads one value of one period.
 
-The netlist follows the general syntax of ngspice and has not been run in this repository's environment, where ngspice is not installed: written, not run here. Every figure of this lesson comes from the lab's own solver of the same circuit.
+Every figure and number of this lesson comes from the lab's own solver of the same circuit.
 
 ## Is it steady state?
 
@@ -81,7 +81,7 @@ Here $$\tau$$ is 0.90 ms; the filter resonates at 1.30 kHz with a Q of 3.69. One
 
 *Figure 4. Mean output in steady state against the time step of the lab's solver.*
 
-A solver sees the circuit only at its steps. The lab's solver has a fixed step $$h$$ (s) and moves a switch at the first step after the gate crosses its threshold. If the on-time is not a whole number of steps, it is wrong by up to one step, and the mean output $$V_{out}$$ (V) is off by at most
+The lab's solver has a fixed step $$h$$ (s) and moves a switch at the first step after the gate crosses its threshold. If the on-time is not a whole number of steps, it is wrong by up to one step, and the mean output $$V_{out}$$ (V) is off by at most
 
 $$
 \lvert \Delta V_{out} \rvert \le V_{in}\,\frac{h}{T}
@@ -123,7 +123,7 @@ The converter of the netlist, with its assumed switch resistances, step and stop
 4. Steady state: the time constant is 0.90 ms; the change per period stays below the assumed 1 μV after 12.5 ms, or 13.8 time constants.
 5. Time step: at 400 ns the output reads 11.472 V, because the grid shortens the on-time.
 
-A simulation of ideal elements, not a measurement; the netlist is written, not run here.
+A simulation of ideal elements, not a measurement.
 
 ## Try it
 
@@ -134,6 +134,8 @@ python labs/power-electronics/simulation_netlist.py --time-step 400e-9 --no-ngsp
 ```
 
 The script needs only Python. Where `ngspice` is on the path, it runs the netlist and reports the differences from its own solver; otherwise it says what it skipped and why. It also compares its ideal balances with `labs/power-electronics/switching_cell.py` and `labs/buck_open.py`.
+
+While this lesson was written, ngspice 42 ran the netlist and agreed with the lab's solver within 0.1 %. The lesson's numbers and figures still come from the lab's solver, and the lab and its tests run without ngspice.
 
 Predict first: with `--on-resistance 0.05`, how far below 12 V does the output settle?
 

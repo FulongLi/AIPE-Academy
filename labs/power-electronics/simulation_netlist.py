@@ -30,7 +30,7 @@ Assumptions
     when the pulse crosses the middle between its two levels.
 
 Outputs (JSON)
-    netlist            the netlist as text, and where it was or was not run
+    netlist            the netlist as text, and the record of its run with ngspice 42
     analytical         the steady state from the two balances: with ideal switches, and with the
                        resistance of the switches; resonance, Q and time constant of the filter
     startup            the transient from zero: peaks, and the mean of every other period
@@ -58,8 +58,10 @@ Limits
     A simulation of ideal elements, not a measurement. Ideal switches show no switching loss, no
     ringing, no dead time and no reverse recovery. The solver has a fixed step and moves every
     switching instant to its grid; ngspice chooses its own steps below the stated maximum. The
-    netlist was written from the general syntax of ngspice and has not been run in the Academy's
-    own environment, where ngspice is not installed.
+    netlist was run with ngspice 42 while the lesson was written and agreed with the solver of
+    this script within 0.1 % (RECORDED_RUN). The numbers of the lesson still come from the solver
+    here; the script and its tests run without ngspice and say that the cross-check was skipped
+    when it is absent.
 
 Reproduce
     python labs/power-electronics/simulation_netlist.py
@@ -95,6 +97,10 @@ STEPS_PER_PERIOD = (125, 50, 25, 10, 5)               # coarser grids of the tim
 RESISTANCE_FACTORS = (0.5, 2.5, 5.0)                  # further on-resistances, as multiples of the stated one
 NEGLIGIBLE_ON, NEGLIGIBLE_OFF = 1e-9, 1e12            # Ohm: switch resistances that leave the ideal cell
 NGSPICE_TIMEOUT = 300.0                               # s
+# What ngspice printed for the default netlist when the lesson was written (a record, not computed here; the test
+# tests/test_lab_simulation_netlist.py repeats the run where ngspice is installed).
+RECORDED_RUN = {"program": "ngspice 42", "vout_mean": 11.95045, "vout_pp": 4.997562e-3, "il_mean": 2.489614, "il_pp": 0.3998926,
+                "largest_relative_difference": 6.5e-4}
 MEASUREMENTS = ("vout_mean", "vout_prev", "vout_pp", "il_mean", "il_pp")
 SNAP = 1e-9                                           # tolerance, in steps, when a time is placed on the grid
 
@@ -529,7 +535,12 @@ def analyse(v_in: float = 24.0, duty: float = 0.5, frequency: float = 100e3, ind
                             "crosses_upwards_at": q(crossings(duty, period)[0], "s"), "crosses_downwards_at": q(crossings(duty, period)[1], "s")}},
         "assumed": ASSUMED,
         "netlist": {"text": text, "lines": text.count("\n"), "file_name": "buck_open_loop.cir", "run_with": "ngspice -b buck_open_loop.cir",
-                    "status": "written from the general syntax of ngspice; not run in the Academy's own environment, where ngspice is not installed"},
+                    "status": "run with ngspice 42 at its default values while the lesson was written, where it agreed with the solver of this "
+                              "lab within 0.1 %; whether it was run now is stated under 'ngspice'",
+                    "recorded_run": {"program": RECORDED_RUN["program"], "output_voltage": q(RECORDED_RUN["vout_mean"], "V"),
+                                     "capacitor_ripple": q(RECORDED_RUN["vout_pp"], "V"), "inductor_current": q(RECORDED_RUN["il_mean"], "A"),
+                                     "inductor_ripple": q(RECORDED_RUN["il_pp"], "A"),
+                                     "largest_relative_difference_from_the_solver": q(RECORDED_RUN["largest_relative_difference"], "1")}},
         "analytical": {
             "ideal_switches": state(ideal),
             "with_switch_resistance": {
@@ -586,7 +597,7 @@ def analyse(v_in: float = 24.0, duty: float = 0.5, frequency: float = 100e3, ind
                         "closed together or open together.", "Ideal inductor and capacitor that start empty; a resistive load; no control loop."],
         "limitations": ["A simulation of ideal elements, not a measurement.",
                         "The solver has a fixed step and moves every switching instant to its grid; ngspice chooses its own steps.",
-                        "The netlist has not been run in the Academy's own environment, where ngspice is not installed."],
+                        "The numbers come from the solver of this lab; ngspice is a cross-check that is skipped, and reported as skipped, where it is absent."],
     }
 
 

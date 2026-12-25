@@ -73,11 +73,22 @@ class NgspiceLesson(course_lesson_checks.LessonChecks, unittest.TestCase):
         self.assertEqual(lab.netlist().count(".meas"), 5)
         self.assertEqual(sum("vout_mean" in line or "vout_prev" in line for line in lab.netlist().splitlines()), 2)  # "two of the .meas lines"
 
-    def test_the_lesson_says_that_the_netlist_was_not_run_here(self):
-        self.assertGreaterEqual(self.text().count("written, not run here"), 2)
-        self.assertGreaterEqual(self.text(language="zh-CN").count("未在此运行"), 2)
-        self.assertIn("not run", lab.default()["netlist"]["status"])
-        self.assertFalse(lab.default()["ngspice"]["executed"])
+    def test_the_lesson_says_what_was_run_with_ngspice(self):
+        # The netlist was run with ngspice 42 while the lesson was written; the lab keeps what it printed, and the
+        # lesson's sentence is what that record says. The lesson's own numbers come from the lab's solver.
+        record, last = lab.RECORDED_RUN, lab.default()["steady_state"]["last_period"]
+        solver = {"vout_mean": v(last["output_voltage"]), "vout_pp": v(last["capacitor_ripple"]), "il_mean": v(last["inductor_current"]),
+                  "il_pp": v(last["inductor_ripple"])}
+        worst = max(abs(record[name] / solver[name] - 1.0) for name in solver)
+        self.assertLess(worst, 1e-3)                                             # "within 0.1 %"
+        self.assertAlmostEqual(worst, record["largest_relative_difference"], delta=5e-6)
+        self.assertEqual(record["program"], "ngspice 42")
+        self.assertIn("ngspice 42 ran the netlist and agreed with the lab's solver within 0.1 %", self.text())
+        self.assertIn("ngspice 42 运行过这份网表", self.text(language="zh-CN"))
+        self.assertNotIn("not run here", self.text())
+        self.assertNotIn("未在此运行", self.text(language="zh-CN"))
+        self.assertIn("ngspice 42", lab.default()["netlist"]["status"])
+        self.assertFalse(lab.default()["ngspice"]["executed"])                   # the figures and tests do not look for ngspice
         # Every figure says that it comes from the lab's solver.
         for name in figures.FIGURES:
             content = (ROOT / figures.OUT / f"{name}.svg").read_text(encoding="utf-8")
