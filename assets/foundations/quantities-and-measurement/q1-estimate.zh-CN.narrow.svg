@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 458.36" width="290" height="302.1" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每个输入只取一位数字的估算，偏差通常在 3 倍以内；词头读错则差 1000 倍</title>
+<desc id="figure-desc">在从 0.1 到 1000 的刻度上，四个点都靠近 1，落在三分之一到 3 的色带内：电感能量的估算是精确值的 1.92 倍，电容能量 0.69 倍，一个周期的电荷 1.20 倍，电池供电时间 0.88 倍。第五个点远在右边的 1000 处，是词头读错后的结果。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">每个输入只取一位数字的估算，偏差通常在 3 倍</text>
+<text x="6" y="51.28" class="t">以内；词头读错则差 1000 倍</text>
+<text x="6" y="75.48" class="s secf">估算值除以精确值，画在 10 的幂次刻度上；色带是估算</text>
+<text x="6" y="99.68" class="s secf">允许的偏差范围</text>
+<g transform="translate(0 114.7)">
+<rect x="67.86" y="0" width="98.29" height="258.69" class="t1" style="stroke:none"/>
+<line x1="14" y1="0" x2="14" y2="258.69" class="grid thin"/>
+<line x1="117" y1="0" x2="117" y2="258.69" class="sec dash"/>
+<line x1="220" y1="0" x2="220" y2="258.69" class="grid thin"/>
+<line x1="323" y1="0" x2="323" y2="258.69" class="grid thin"/>
+<line x1="426" y1="0" x2="426" y2="258.69" class="grid thin"/>
+<text x="178.28" y="20.86" class="s" text-anchor="start">电感的能量</text>
+<text x="178.28" y="42.56" class="s secf" text-anchor="start">900 μJ / 469 μJ = 1.92</text>
+<circle cx="146.18" cy="25.03" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="178.28" y="72.6" class="s" text-anchor="start">电容的能量</text>
+<text x="178.28" y="94.3" class="s secf" text-anchor="start">5 mJ / 7.2 mJ = 0.69</text>
+<circle cx="100.69" cy="76.77" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="178.28" y="124.34" class="s" text-anchor="start">一个开关周期通过的电荷</text>
+<text x="178.28" y="146.03" class="s secf" text-anchor="start">30 μC / 25 μC = 1.20</text>
+<circle cx="125.16" cy="128.51" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="178.28" y="176.08" class="s" text-anchor="start">电池供电的时间</text>
+<text x="178.28" y="197.77" class="s secf" text-anchor="start">6.7 h / 7.6 h = 0.88</text>
+<circle cx="111.14" cy="180.25" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="426" cy="231.99" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="412.34" y="227.81" class="s" text-anchor="end">读错一个词头</text>
+<text x="412.34" y="249.51" class="s secf" text-anchor="end">× 1000</text>
+<text x="14" y="280.39" class="s secf" text-anchor="start">0.1</text>
+<text x="117" y="280.39" class="s secf" text-anchor="middle">1</text>
+<text x="220" y="280.39" class="s secf" text-anchor="middle">10</text>
+<text x="323" y="280.39" class="s secf" text-anchor="middle">100</text>
+<text x="426" y="280.39" class="s secf" text-anchor="end">1000</text>
+</g>
+<g transform="translate(0 410.03)">
+<circle cx="13.51" cy="27.2" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="32.54" class="s">估算值除以精确值</text>
+<rect x="177.64" y="19.69" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="201.77" y="32.54" class="s">3 倍以内</text>
+</g>
+</svg>

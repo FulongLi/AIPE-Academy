@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "figure": "s1-corner",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "resistance",
+    "kind": "range",
+    "label": {
+      "en": "Resistance",
+      "zh-CN": "电阻"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "s1-corner.f01",
+      "number": 1.2,
+      "value": {
+        "en": "1.2 Ω",
+        "zh-CN": "1.2 Ω"
+      },
+      "alt": {
+        "en": "With 1.2 ohms the time constant is 0.12 milliseconds and the corner stands at 1326 hertz: the gain is flat below it and falls by 20 decibels per decade above it; the phase is minus 45 degrees there.",
+        "zh-CN": "电阻为 1.2 Ω 时，时间常数为 0.12 ms，转折频率在 1326 Hz：低于它增益是平的，高于它每十倍频程下降 20 dB；该处相位为 −45°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "0.12 ms",
+            "zh-CN": "0.12 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner frequency",
+            "zh-CN": "转折频率"
+          },
+          "value": {
+            "en": "1326 Hz",
+            "zh-CN": "1326 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-corner.f02",
+      "number": 2.4,
+      "value": {
+        "en": "2.4 Ω",
+        "zh-CN": "2.4 Ω"
+      },
+      "alt": {
+        "en": "With 2.4 ohms the time constant is 0.24 milliseconds and the corner stands at 663 hertz: the gain is flat below it and falls by 20 decibels per decade above it; the phase is minus 45 degrees there.",
+        "zh-CN": "电阻为 2.4 Ω 时，时间常数为 0.24 ms，转折频率在 663 Hz：低于它增益是平的，高于它每十倍频程下降 20 dB；该处相位为 −45°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "0.24 ms",
+            "zh-CN": "0.24 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner frequency",
+            "zh-CN": "转折频率"
+          },
+          "value": {
+            "en": "663 Hz",
+            "zh-CN": "663 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-corner",
+      "number": 4.8,
+      "value": {
+        "en": "4.8 Ω",
+        "zh-CN": "4.8 Ω"
+      },
+      "alt": {
+        "en": "With 4.8 ohms the time constant is 0.48 milliseconds and the corner stands at 332 hertz: the gain is flat below it and falls by 20 decibels per decade above it; the phase is minus 45 degrees there.",
+        "zh-CN": "电阻为 4.8 Ω 时，时间常数为 0.48 ms，转折频率在 332 Hz：低于它增益是平的，高于它每十倍频程下降 20 dB；该处相位为 −45°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "0.48 ms",
+            "zh-CN": "0.48 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner frequency",
+            "zh-CN": "转折频率"
+          },
+          "value": {
+            "en": "332 Hz",
+            "zh-CN": "332 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-corner.f04",
+      "number": 9.6,
+      "value": {
+        "en": "9.6 Ω",
+        "zh-CN": "9.6 Ω"
+      },
+      "alt": {
+        "en": "With 9.6 ohms the time constant is 0.96 milliseconds and the corner stands at 166 hertz: the gain is flat below it and falls by 20 decibels per decade above it; the phase is minus 45 degrees there.",
+        "zh-CN": "电阻为 9.6 Ω 时，时间常数为 0.96 ms，转折频率在 166 Hz：低于它增益是平的，高于它每十倍频程下降 20 dB；该处相位为 −45°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "0.96 ms",
+            "zh-CN": "0.96 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner frequency",
+            "zh-CN": "转折频率"
+          },
+          "value": {
+            "en": "166 Hz",
+            "zh-CN": "166 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-corner.f05",
+      "number": 19.2,
+      "value": {
+        "en": "19.2 Ω",
+        "zh-CN": "19.2 Ω"
+      },
+      "alt": {
+        "en": "With 19.2 ohms the time constant is 1.92 milliseconds and the corner stands at 83 hertz: the gain is flat below it and falls by 20 decibels per decade above it; the phase is minus 45 degrees there.",
+        "zh-CN": "电阻为 19.2 Ω 时，时间常数为 1.92 ms，转折频率在 83 Hz：低于它增益是平的，高于它每十倍频程下降 20 dB；该处相位为 −45°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time constant",
+            "zh-CN": "时间常数"
+          },
+          "value": {
+            "en": "1.92 ms",
+            "zh-CN": "1.92 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Corner frequency",
+            "zh-CN": "转折频率"
+          },
+          "value": {
+            "en": "83 Hz",
+            "zh-CN": "83 Hz"
+          }
+        }
+      ]
+    }
+  ]
+}

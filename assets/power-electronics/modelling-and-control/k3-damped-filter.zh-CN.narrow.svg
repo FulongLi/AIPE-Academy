@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 285.64" width="290" height="188.26" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在滤波电容两端并联一条“电阻串联大电容”的支路，既给滤波器加阻尼，又不流过直流</title>
+<desc id="figure-desc">一个电路。左边是电压源。滤波电感从它沿上方的导线通向变换器的输入端，变换器画成右边的一个方框。电感与方框之间有两条支路接到回线：滤波电容与其很小的串联电阻串联；以及用强调色标出的阻尼电阻与阻尼电容串联。方框旁的箭头指回滤波器：它表示滤波器的输出阻抗。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">在滤波电容两端并联一条“电阻串联大电容”的支</text>
+<text x="6" y="51.28" class="t">路，既给滤波器加阻尼，又不流过直流</text>
+<text x="6" y="75.48" class="s secf">电源与变换器之间带阻尼支路的输入滤波器</text>
+<g transform="translate(0 87.43)">
+<rect x="235" y="48.75" width="20" height="37.5" rx="6.07" class="accent f"/>
+<rect x="228.75" y="123.75" width="32.5" height="37.5" rx="6.07" class="accent f"/>
+<rect x="332.5" y="30" width="100" height="150" rx="6.07" class="neutral f"/>
+<text x="382.5" y="110.84" class="s" text-anchor="middle">变换器</text>
+<polyline points="20,80 20,42.5 70,42.5" class="ink"/>
+<polyline points="120,42.5 170,42.5 245,42.5 332.5,42.5" class="ink"/>
+<polyline points="170,92.5 170,117.5" class="ink"/>
+<polyline points="245,92.5 245,117.5" class="ink"/>
+<polyline points="20,130 20,167.5 170,167.5 245,167.5 332.5,167.5" class="ink"/>
+<path d="M 20 117.5 L 20 130" class="ink"/>
+<path d="M 32.5 105 C 32.5 111.9 26.9 117.5 20 117.5 C 13.1 117.5 7.5 111.9 7.5 105 C 7.5 98.1 13.1 92.5 20 92.5 C 26.9 92.5 32.5 98.1 32.5 105 Z" class="ink"/>
+<path d="M 20 80 L 20 92.5" class="ink"/>
+<path d="M 16.25 99.38 L 23.75 99.38" class="ink"/>
+<path d="M 20 95.62 L 20 103.12" class="ink"/>
+<path d="M 16.25 110.62 L 23.75 110.62" class="ink"/>
+<path d="M 105 42.5 C 105 41.17 105.53 39.9 106.46 38.96 C 107.4 38.02 108.67 37.5 110 37.5 C 111.32 37.5 112.6 38.02 113.54 38.96 C 114.47 39.9 115 41.17 115 42.5" class="ink"/>
+<path d="M 95 42.5 C 95 39.74 97.24 37.5 100 37.5 C 102.76 37.5 105 39.74 105 42.5" class="ink"/>
+<path d="M 85 42.5 C 85 39.74 87.24 37.5 90 37.5 C 92.76 37.5 95 39.74 95 42.5" class="ink"/>
+<path d="M 75 42.5 C 75 39.74 77.24 37.5 80 37.5 C 81.33 37.5 82.6 38.02 83.54 38.96 C 84.48 39.9 85 41.17 85 42.5" class="ink"/>
+<path d="M 120 42.5 L 115 42.5" class="ink"/>
+<path d="M 70 42.5 L 75 42.5" class="ink"/>
+<path d="M 170 92.5 L 170 80" class="ink"/>
+<path d="M 170 55 L 170 42.5" class="ink"/>
+<path d="M 163.75 67.5 L 163.75 55 L 176.25 55 L 176.25 80 L 163.75 80 L 163.75 67.5" class="ink"/>
+<path d="M 170 117.5 L 170 138.75" class="ink"/>
+<path d="M 170 146.25 L 170 167.5" class="ink"/>
+<path d="M 157.5 138.75 L 182.5 138.75" class="ink"/>
+<path d="M 157.5 146.25 L 182.5 146.25" class="ink"/>
+<path d="M 245 92.5 L 245 80" class="ink"/>
+<path d="M 245 55 L 245 42.5" class="ink"/>
+<path d="M 238.75 67.5 L 238.75 55 L 251.25 55 L 251.25 80 L 238.75 80 L 238.75 67.5" class="ink"/>
+<path d="M 245 117.5 L 245 138.75" class="ink"/>
+<path d="M 245 146.25 L 245 167.5" class="ink"/>
+<path d="M 232.5 138.75 L 257.5 138.75" class="ink"/>
+<path d="M 232.5 146.25 L 257.5 146.25" class="ink"/>
+<line x1="326.25" y1="111.25" x2="299.37" y2="111.25" class="sec thick"/>
+<polygon points="288.75,111.25 299.37,115.71 299.37,106.79" class="secf" style="stroke:none"/>
+<circle cx="170" cy="42.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="245" cy="42.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="170" cy="167.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="245" cy="167.5" r="2.12" class="inkf" style="stroke:none"/>
+<text x="40" y="111.26" class="" text-anchor="start">电源</text>
+<text x="95" y="25.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">f</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="183.75" y="73.76" class="" text-anchor="start"><tspan font-style="italic">r</tspan><tspan dy="0.28em" font-size="76%">f</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="190" y="148.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">f</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="258.75" y="73.76" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="265" y="148.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="307.5" y="132.31" class="s secf" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">o</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 276.54)">
+
+</g>
+</svg>

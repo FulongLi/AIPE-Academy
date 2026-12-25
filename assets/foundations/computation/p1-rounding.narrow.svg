@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 432.08" width="290" height="284.78" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Every addition rounds a little, and the roundings pile up</title>
+<desc id="figure-desc">Five points joined by a line that rises from left to right. After a hundred additions the relative error is about 18 times the rounding of one operation; after a million additions it has grown to about 10⁻¹¹. A dashed line near the bottom marks the rounding of one operation.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Every addition rounds a little, and</text>
+<text x="6" y="51.28" class="t">the roundings pile up</text>
+<text x="6" y="75.48" class="s secf">Relative error of a time built by adding</text>
+<text x="6" y="99.68" class="s secf">10 μs again and again, against the number of</text>
+<text x="6" y="123.88" class="s secf">additions; both axes logarithmic</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="142" x2="420" y2="142" class="grid thin"/>
+<text x="48.9" y="147.84" class="s secf num" text-anchor="end">10⁻¹⁶</text>
+<line x1="58" y1="102" x2="420" y2="102" class="grid thin"/>
+<text x="48.9" y="107.84" class="s secf num" text-anchor="end">10⁻¹⁴</text>
+<line x1="58" y1="62" x2="420" y2="62" class="grid thin"/>
+<text x="48.9" y="67.84" class="s secf num" text-anchor="end">10⁻¹²</text>
+<line x1="58" y1="22" x2="420" y2="22" class="grid thin"/>
+<text x="48.9" y="27.84" class="s secf num" text-anchor="end">10⁻¹⁰</text>
+<line x1="58" y1="141.09" x2="420" y2="141.09" class="sec dash"/>
+<text x="64.07" y="159.45" class="s secf" text-anchor="start">rounding of one operation</text>
+<polyline points="82.13,116.19 162.58,94.42 243.02,86.32 323.47,56.35 403.91,35.58" class="s1 thick"/>
+<circle cx="82.13" cy="116.19" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="162.58" cy="94.42" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="243.02" cy="86.32" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="323.47" cy="56.35" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="403.91" cy="35.58" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="174" x2="420" y2="174" class="zero thin"/>
+<text x="82.13" y="194.86" class="s secf num" text-anchor="middle">10²</text>
+<text x="162.58" y="194.86" class="s secf num" text-anchor="middle">10³</text>
+<text x="243.02" y="194.86" class="s secf num" text-anchor="middle">10⁴</text>
+<text x="323.47" y="194.86" class="s secf num" text-anchor="middle">10⁵</text>
+<text x="403.91" y="194.86" class="s secf num" text-anchor="middle">10⁶</text>
+</g>
+<g transform="translate(0 348.71)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">relative error of the accumulated time</text>
+<text x="6" y="70.1" class="s secf">Horizontal axis: number of additions.</text>
+</g>
+</svg>

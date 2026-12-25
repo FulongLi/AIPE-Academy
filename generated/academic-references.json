@@ -435,7 +435,6 @@
         "Exam Solutions"
       ],
       "lessons": [
-        "dc-circuit-fundamentals",
         "rates-areas-and-first-order-equations",
         "rates-areas-and-first-order-equations-zh"
       ],
@@ -767,6 +766,10 @@
         "Exam Solutions"
       ],
       "lessons": [
+        "complex-numbers-for-ac-circuits",
+        "complex-numbers-for-ac-circuits-zh",
+        "numerical-integration-of-circuit-equations",
+        "numerical-integration-of-circuit-equations-zh",
         "rates-areas-and-first-order-equations",
         "rates-areas-and-first-order-equations-zh"
       ],
@@ -1018,7 +1021,10 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "vectors-matrices-and-state-space",
+        "vectors-matrices-and-state-space-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -1764,12 +1770,23 @@
         "buck-converter-fundamentals",
         "capacitors-inductors-and-rc-rl-transients",
         "capacitors-inductors-and-rc-rl-transients-zh",
+        "circuit-analysis-methods",
+        "circuit-analysis-methods-zh",
+        "complex-numbers-for-ac-circuits",
+        "complex-numbers-for-ac-circuits-zh",
         "dc-circuit-fundamentals",
+        "dc-circuit-fundamentals-zh",
+        "diodes-and-transistors-as-switches",
+        "diodes-and-transistors-as-switches-zh",
         "first-circuit-zh",
+        "measuring-voltage-current-and-time",
+        "measuring-voltage-current-and-time-zh",
         "periodic-waveforms-average-rms-and-harmonics",
         "periodic-waveforms-average-rms-and-harmonics-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
+        "rlc-circuits-and-resonance",
+        "rlc-circuits-and-resonance-zh",
         "three-phase-fundamentals"
       ],
       "level": [
@@ -2018,8 +2035,12 @@
         "Exam Solutions"
       ],
       "lessons": [
+        "digital-control-sampling-and-delay",
+        "digital-control-sampling-and-delay-zh",
         "periodic-waveforms-average-rms-and-harmonics",
-        "periodic-waveforms-average-rms-and-harmonics-zh"
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "transfer-functions-and-bode-plots",
+        "transfer-functions-and-bode-plots-zh"
       ],
       "level": [
         "Undergraduate"
@@ -2430,7 +2451,12 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "fields-flux-and-induction",
+        "fields-flux-and-induction-zh",
+        "magnetic-circuits-and-inductance",
+        "magnetic-circuits-and-inductance-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -2618,6 +2644,8 @@
         "Open Textbooks"
       ],
       "lessons": [
+        "magnetic-circuits-and-inductance",
+        "magnetic-circuits-and-inductance-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
         "three-phase-fundamentals"
@@ -2926,8 +2954,14 @@
         "Exams"
       ],
       "lessons": [
+        "digital-control-sampling-and-delay",
+        "digital-control-sampling-and-delay-zh",
         "dq-frame-and-current-loop",
-        "dq-frame-and-current-loop-zh"
+        "dq-frame-and-current-loop-zh",
+        "feedback-loop-gain-and-stability-margins",
+        "feedback-loop-gain-and-stability-margins-zh",
+        "voltage-mode-control-and-compensator-design",
+        "voltage-mode-control-and-compensator-design-zh"
       ],
       "level": [
         "Graduate"
@@ -3510,8 +3544,12 @@
         "conduction-and-switching-loss-estimation-zh",
         "core-loss-and-winding-loss",
         "core-loss-and-winding-loss-zh",
+        "current-mode-control",
+        "current-mode-control-zh",
         "dead-time-miller-turn-on-and-protection",
         "dead-time-miller-turn-on-and-protection-zh",
+        "design-oriented-analysis-of-transfer-functions",
+        "design-oriented-analysis-of-transfer-functions-zh",
         "diode-rectifiers-single-and-three-phase",
         "diode-rectifiers-single-and-three-phase-zh",
         "electro-thermal-iteration",
@@ -3522,6 +3560,8 @@
         "high-side-driving-and-isolation-zh",
         "inductor-design-step-by-step",
         "inductor-design-step-by-step-zh",
+        "input-filter-design-and-loop-interaction",
+        "input-filter-design-and-loop-interaction-zh",
         "inverter-device-and-dc-link-currents",
         "inverter-device-and-dc-link-currents-zh",
         "loss-breakdown-and-efficiency-curves",
@@ -3559,7 +3599,9 @@
         "transient-thermal-design",
         "transient-thermal-design-zh",
         "two-level-inverter-switching-states",
-        "two-level-inverter-switching-states-zh"
+        "two-level-inverter-switching-states-zh",
+        "voltage-mode-control-and-compensator-design",
+        "voltage-mode-control-and-compensator-design-zh"
       ],
       "level": [
         "Graduate"
@@ -4350,7 +4392,8 @@
         "Lecture Notes"
       ],
       "lessons": [
-        "dc-circuit-fundamentals"
+        "fields-flux-and-induction",
+        "fields-flux-and-induction-zh"
       ],
       "level": [
         "Undergraduate"

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 249.72" width="720" height="408.63" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The run is long enough when the change from period to period has died away</title>
+<desc id="figure-desc">One falling straight line on a logarithmic scale from about 1 V at the start to below a nanovolt at 20 ms: the change per period falls by the same factor in every millisecond, with the time constant 0.90 ms of the filter. It crosses the dashed tolerance line at 1 microvolt after 12.5 ms. A vertical line marks the end of the simulated time, here 4 ms, where the last period reads 11.856 V.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The run is long enough when the change from period to period has died away</text>
+<text x="6" y="22.55" class="s secf">Largest change of the period mean of the output voltage within half a ring of the filter, on a</text>
+<text x="6" y="33.18" class="s secf">logarithmic scale, against time; from the solver of the lab</text>
+<g transform="translate(0 39.78)">
+<line x1="40" y1="151.92" x2="420" y2="151.92" class="grid thin"/>
+<text x="36.33" y="154.48" class="s secf num" text-anchor="end">1 nV</text>
+<line x1="40" y1="116.46" x2="420" y2="116.46" class="grid thin"/>
+<text x="36.33" y="119.03" class="s secf num" text-anchor="end">1 μV</text>
+<line x1="40" y1="81.01" x2="420" y2="81.01" class="grid thin"/>
+<text x="36.33" y="83.57" class="s secf num" text-anchor="end">1 mV</text>
+<line x1="40" y1="45.55" x2="420" y2="45.55" class="grid thin"/>
+<text x="36.33" y="48.12" class="s secf num" text-anchor="end">1 V</text>
+<line x1="40" y1="116.46" x2="420" y2="116.46" class="sec dash"/>
+<polyline points="110.4,66.52 117.81,68.72 125.22,70.93 132.62,73.13 140.04,75.34 147.44,77.54 154.86,79.74 162.27,81.95 169.68,84.15 177.09,86.36 184.5,88.56 191.91,90.77 199.31,92.97 206.73,95.18 214.14,97.38 221.55,99.59 228.95,101.79 236.37,103.99 243.78,106.2 251.19,108.41 258.6,110.61 266,112.81 273.42,115.02 280.82,117.22 288.24,119.43 295.65,121.63 303.06,123.84 310.47,126.04 317.88,128.25 325.28,130.45 332.7,132.65 340.11,134.86 347.52,137.06 354.93,139.27 362.33,141.47 369.75,143.68 377.16,145.88 384.56,148.09 391.97,150.29 399.39,152.5 406.8,154.7 414.21,156.9" class="sec thin"/>
+<polyline points="43.7,46.68 51.11,48.88 58.53,51.08 65.94,53.29 73.34,55.5 80.75,57.7 88.17,59.9 95.58,62.11 102.98,64.32 110.4,66.52" class="s1 thick"/>
+<polyline points="40,45.62 420,159.39" class="s2 dash"/>
+<line x1="116" y1="33.73" x2="116" y2="163.73" class="ink"/>
+<line x1="40" y1="163.73" x2="420" y2="163.73" class="zero thin"/>
+<text x="40" y="172.9" class="s secf num" text-anchor="middle">0</text>
+<text x="116" y="172.9" class="s secf num" text-anchor="middle">4</text>
+<text x="192" y="172.9" class="s secf num" text-anchor="middle">8</text>
+<text x="268" y="172.9" class="s secf num" text-anchor="middle">12</text>
+<text x="344" y="172.9" class="s secf num" text-anchor="middle">16</text>
+<text x="420" y="172.9" class="s secf num" text-anchor="middle">20 ms</text>
+<text x="6" y="7.33" class="s" text-anchor="start">stopped at 4 ms: last period 11.856 V</text>
+<text x="6" y="17.97" class="s" text-anchor="start">change from the period before +9.6 mV</text>
+<text x="6" y="28.6" class="s" text-anchor="start">off the analytical value by −94.4 mV</text>
+</g>
+<g transform="translate(0 217.45)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">largest change per period</text>
+<line x1="139.78" y1="11.95" x2="153.22" y2="11.95" class="s2 dash thick"/>
+<text x="156.89" y="14.3" class="s">decay with the filter's 0.90 ms</text>
+<line x1="298.2" y1="11.95" x2="311.64" y2="11.95" class="sec dash thick"/>
+<text x="315.31" y="14.3" class="s">tolerance 1 μV</text>
+<line x1="6" y1="23.32" x2="19.44" y2="23.32" class="ink thick"/>
+<text x="23.11" y="25.67" class="s">end of the simulated time</text>
+</g>
+</svg>

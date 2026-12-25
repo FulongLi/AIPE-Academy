@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "m2-bode",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "capacitance",
+    "kind": "range",
+    "label": {
+      "en": "Output capacitance",
+      "zh-CN": "输出电容"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "m2-bode.f01",
+      "number": 47.0,
+      "value": {
+        "en": "47 μF",
+        "zh-CN": "47 μF"
+      },
+      "alt": {
+        "en": "With 47 microfarads the resonance lies at 1.89 kHz and the curve stands 8.0 dB above the flat line there (Q 2.51); the zero lies at 67.7 kHz. The flat line and the last line do not move.",
+        "zh-CN": "电容为 47 微法时，谐振位于 1.89 kHz，曲线在该处比平坦直线高 8.0 dB（Q 2.51）；零点位于 67.7 kHz。平坦直线和最后一段直线不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.89 kHz",
+            "zh-CN": "1.89 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "2.51",
+            "zh-CN": "2.51"
+          }
+        },
+        {
+          "label": {
+            "en": "Zero",
+            "zh-CN": "零点"
+          },
+          "value": {
+            "en": "67.7 kHz",
+            "zh-CN": "67.7 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-bode.f02",
+      "number": 68.0,
+      "value": {
+        "en": "68 μF",
+        "zh-CN": "68 μF"
+      },
+      "alt": {
+        "en": "With 68 microfarads the resonance lies at 1.57 kHz and the curve stands 9.3 dB above the flat line there (Q 2.93); the zero lies at 46.8 kHz. The flat line and the last line do not move.",
+        "zh-CN": "电容为 68 微法时，谐振位于 1.57 kHz，曲线在该处比平坦直线高 9.3 dB（Q 2.93）；零点位于 46.8 kHz。平坦直线和最后一段直线不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.57 kHz",
+            "zh-CN": "1.57 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "2.93",
+            "zh-CN": "2.93"
+          }
+        },
+        {
+          "label": {
+            "en": "Zero",
+            "zh-CN": "零点"
+          },
+          "value": {
+            "en": "46.8 kHz",
+            "zh-CN": "46.8 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-bode",
+      "number": 100.0,
+      "value": {
+        "en": "100 μF",
+        "zh-CN": "100 μF"
+      },
+      "alt": {
+        "en": "With 100 microfarads the resonance lies at 1.29 kHz and the curve stands 10.6 dB above the flat line there (Q 3.40); the zero lies at 31.8 kHz. The flat line and the last line do not move.",
+        "zh-CN": "电容为 100 微法时，谐振位于 1.29 kHz，曲线在该处比平坦直线高 10.6 dB（Q 3.40）；零点位于 31.8 kHz。平坦直线和最后一段直线不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.29 kHz",
+            "zh-CN": "1.29 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "3.40",
+            "zh-CN": "3.40"
+          }
+        },
+        {
+          "label": {
+            "en": "Zero",
+            "zh-CN": "零点"
+          },
+          "value": {
+            "en": "31.8 kHz",
+            "zh-CN": "31.8 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-bode.f04",
+      "number": 150.0,
+      "value": {
+        "en": "150 μF",
+        "zh-CN": "150 μF"
+      },
+      "alt": {
+        "en": "With 150 microfarads the resonance lies at 1.06 kHz and the curve stands 11.8 dB above the flat line there (Q 3.89); the zero lies at 21.2 kHz. The flat line and the last line do not move.",
+        "zh-CN": "电容为 150 微法时，谐振位于 1.06 kHz，曲线在该处比平坦直线高 11.8 dB（Q 3.89）；零点位于 21.2 kHz。平坦直线和最后一段直线不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "1.06 kHz",
+            "zh-CN": "1.06 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "3.89",
+            "zh-CN": "3.89"
+          }
+        },
+        {
+          "label": {
+            "en": "Zero",
+            "zh-CN": "零点"
+          },
+          "value": {
+            "en": "21.2 kHz",
+            "zh-CN": "21.2 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-bode.f05",
+      "number": 220.0,
+      "value": {
+        "en": "220 μF",
+        "zh-CN": "220 μF"
+      },
+      "alt": {
+        "en": "With 220 microfarads the resonance lies at 0.87 kHz and the curve stands 12.7 dB above the flat line there (Q 4.32); the zero lies at 14.5 kHz. The flat line and the last line do not move.",
+        "zh-CN": "电容为 220 微法时，谐振位于 0.87 kHz，曲线在该处比平坦直线高 12.7 dB（Q 4.32）；零点位于 14.5 kHz。平坦直线和最后一段直线不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "0.87 kHz",
+            "zh-CN": "0.87 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "4.32",
+            "zh-CN": "4.32"
+          }
+        },
+        {
+          "label": {
+            "en": "Zero",
+            "zh-CN": "零点"
+          },
+          "value": {
+            "en": "14.5 kHz",
+            "zh-CN": "14.5 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-bode.f06",
+      "number": 330.0,
+      "value": {
+        "en": "330 μF",
+        "zh-CN": "330 μF"
+      },
+      "alt": {
+        "en": "With 330 microfarads the resonance lies at 0.71 kHz and the curve stands 13.4 dB above the flat line there (Q 4.68); the zero lies at 9.6 kHz. The flat line and the last line do not move.",
+        "zh-CN": "电容为 330 微法时，谐振位于 0.71 kHz，曲线在该处比平坦直线高 13.4 dB（Q 4.68）；零点位于 9.6 kHz。平坦直线和最后一段直线不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "0.71 kHz",
+            "zh-CN": "0.71 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "4.68",
+            "zh-CN": "4.68"
+          }
+        },
+        {
+          "label": {
+            "en": "Zero",
+            "zh-CN": "零点"
+          },
+          "value": {
+            "en": "9.6 kHz",
+            "zh-CN": "9.6 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "m2-bode.f07",
+      "number": 470.0,
+      "value": {
+        "en": "470 μF",
+        "zh-CN": "470 μF"
+      },
+      "alt": {
+        "en": "With 470 microfarads the resonance lies at 0.60 kHz and the curve stands 13.8 dB above the flat line there (Q 4.87); the zero lies at 6.8 kHz. The flat line and the last line do not move.",
+        "zh-CN": "电容为 470 微法时，谐振位于 0.60 kHz，曲线在该处比平坦直线高 13.8 dB（Q 4.87）；零点位于 6.8 kHz。平坦直线和最后一段直线不动。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Resonance",
+            "zh-CN": "谐振频率"
+          },
+          "value": {
+            "en": "0.60 kHz",
+            "zh-CN": "0.60 kHz"
+          }
+        },
+        {
+          "label": {
+            "en": "Q",
+            "zh-CN": "Q"
+          },
+          "value": {
+            "en": "4.87",
+            "zh-CN": "4.87"
+          }
+        },
+        {
+          "label": {
+            "en": "Zero",
+            "zh-CN": "零点"
+          },
+          "value": {
+            "en": "6.8 kHz",
+            "zh-CN": "6.8 kHz"
+          }
+        }
+      ]
+    }
+  ]
+}

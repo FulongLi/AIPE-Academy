@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 461.22" width="290" height="303.99" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Halve the step: the error of forward Euler halves, that of the midpoint rule falls to a quarter</title>
+<desc id="figure-desc">Two straight lines on logarithmic axes, each through seven points. The upper line, forward Euler, rises with a slope of 1.02: one decade of step for one decade of error. The lower line, the midpoint rule, rises with a slope of 2.04: one decade of step for two decades of error. At every step shown the midpoint rule has the smaller error.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Halve the step: the error of forward</text>
+<text x="6" y="51.28" class="t">Euler halves, that of the midpoint</text>
+<text x="6" y="76.92" class="t">rule falls to a quarter</text>
+<text x="6" y="101.12" class="s secf">Error of the capacitor voltage at t = 0.48 ms</text>
+<text x="6" y="125.32" class="s secf">in volts against the step in microseconds;</text>
+<text x="6" y="149.52" class="s secf">both axes logarithmic</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="139.45" x2="420" y2="139.45" class="grid thin"/>
+<text x="48.9" y="145.29" class="s secf num" text-anchor="end">10⁻⁴</text>
+<line x1="58" y1="81.52" x2="420" y2="81.52" class="grid thin"/>
+<text x="48.9" y="87.36" class="s secf num" text-anchor="end">10⁻²</text>
+<line x1="58" y1="23.59" x2="420" y2="23.59" class="grid thin"/>
+<text x="48.9" y="29.43" class="s secf num" text-anchor="end">1 V</text>
+<polyline points="378.28,29.65 331.91,39.1 285.54,48.17 239.17,57.06 192.8,65.86 146.43,74.62 100.05,83.36" class="s1 thick"/>
+<circle cx="378.28" cy="29.65" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="331.91" cy="39.1" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="285.54" cy="48.17" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="239.17" cy="57.06" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="192.8" cy="65.86" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="146.43" cy="74.62" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="100.05" cy="83.36" r="3.94" class="s1f" style="stroke:none"/>
+<polyline points="378.28,59.89 331.91,78.56 285.54,96.61 239.17,114.35 192.8,131.93 146.43,149.45 100.05,166.92" class="s2 thick"/>
+<circle cx="378.28" cy="59.89" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="331.91" cy="78.56" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="285.54" cy="96.61" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="239.17" cy="114.35" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="192.8" cy="131.93" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="146.43" cy="149.45" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="100.05" cy="166.92" r="3.94" class="s2f" style="stroke:none"/>
+<line x1="58" y1="180" x2="420" y2="180" class="zero thin"/>
+<text x="58" y="200.86" class="s secf num" text-anchor="middle">1</text>
+<text x="212.04" y="200.86" class="s secf num" text-anchor="middle">10</text>
+<text x="366.09" y="200.86" class="s secf num" text-anchor="middle">100 μs</text>
+</g>
+<g transform="translate(0 380.35)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">forward Euler: slope 1.02</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s2 thick"/>
+<text x="48.48" y="65.09" class="s">midpoint rule: slope 2.04</text>
+</g>
+</svg>

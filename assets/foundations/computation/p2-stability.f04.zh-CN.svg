@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 256.28" width="720" height="419.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">步长超过时间常数的两倍，算出的数来回摆动并不断增大：出问题的是算法，不是电路</title>
+<desc id="figure-desc">精确曲线平滑地升到 12 V。步长为时间常数的 0.5 倍时，折线略高于它，同样稳定在 12 V。虚线标出 12 V。这种方法的极限步长是 0.96 毫秒，即时间常数的两倍。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">步长超过时间常数的两倍，算出的数来回摆动并不断增大：出问题的是算法，不是电路</text>
+<text x="6" y="22.55" class="s secf">十个时间常数内的电容电压（伏）：精确解，以及用一种步长的前向欧拉法逐步求得的解</text>
+<g transform="translate(0 29.15)">
+<text x="6" y="7.33" class="s" text-anchor="start">步长 0.48 ms，为时间常数的 1 倍：稳定</text>
+<text x="6" y="17.97" class="s" text-anchor="start">每走一步，到 12 V 的距离乘以 0</text>
+<text x="6" y="28.6" class="s" text-anchor="start">图示范围内的最大误差：4.41 V</text>
+<line x1="40" y1="163.63" x2="420" y2="163.63" class="grid thin"/>
+<text x="36.33" y="166.2" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="113.63" x2="420" y2="113.63" class="grid thin"/>
+<text x="36.33" y="116.2" class="s secf num" text-anchor="end">12</text>
+<line x1="40" y1="63.63" x2="420" y2="63.63" class="grid thin"/>
+<text x="36.33" y="66.2" class="s secf num" text-anchor="end">24 V</text>
+<line x1="40" y1="163.63" x2="420" y2="163.63" class="zero thin"/>
+<line x1="40" y1="113.63" x2="420" y2="113.63" class="sec dash"/>
+<polyline points="40,163.63 43.17,159.64 46.33,155.96 49.5,152.57 52.67,149.46 55.83,146.6 59,143.96 62.17,141.54 65.33,139.3 68.5,137.25 71.67,135.36 74.83,133.63 78,132.03 81.17,130.56 84.33,129.2 87.5,127.96 90.67,126.81 93.83,125.76 97,124.79 100.17,123.9 103.33,123.08 106.5,122.32 109.67,121.63 112.83,120.99 116,120.4 119.17,119.86 122.33,119.36 125.5,118.9 128.67,118.48 131.83,118.09 135,117.74 138.17,117.41 141.33,117.11 144.5,116.83 147.67,116.57 150.83,116.34 154,116.12 157.17,115.92 160.33,115.74 163.5,115.57 166.67,115.42 169.83,115.27 173,115.14 176.17,115.02 179.33,114.91 182.5,114.81 185.67,114.72 188.83,114.63 192,114.55 195.17,114.48 198.33,114.41 201.5,114.35 204.67,114.29 207.83,114.24 211,114.19 214.17,114.14 217.33,114.1 220.5,114.07 223.67,114.03 226.83,114 230,113.97 233.17,113.94 236.33,113.92 239.5,113.9 242.67,113.87 245.83,113.86 249,113.84 252.17,113.82 255.33,113.81 258.5,113.79 261.67,113.78 264.83,113.77 268,113.76 271.17,113.75 274.33,113.74 277.5,113.73 280.67,113.72 283.83,113.72 287,113.71 290.17,113.7 293.33,113.7 296.5,113.69 299.67,113.69 302.83,113.68 306,113.68 309.17,113.68 312.33,113.67 315.5,113.67 318.67,113.67 321.83,113.66 325,113.66 328.17,113.66 331.33,113.66 334.5,113.65 337.67,113.65 340.83,113.65 344,113.65 347.17,113.65 350.33,113.65 353.5,113.65 356.67,113.65 359.83,113.64 363,113.64 366.17,113.64 369.33,113.64 372.5,113.64 375.67,113.64 378.83,113.64 382,113.64 385.17,113.64 388.33,113.64 391.5,113.64 394.67,113.64 397.83,113.64 401,113.64 404.17,113.64 407.33,113.64 410.5,113.64 413.67,113.64 416.83,113.64 420,113.64" class="ink thick"/>
+<polyline points="40,163.63 78,113.63 116,113.63 154,113.63 192,113.63 230,113.63 268,113.63 306,113.63 344,113.63 382,113.63 420,113.63" class="s1 thick"/>
+<circle cx="40" cy="163.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="78" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="116" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="154" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="192" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="230" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="268" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="306" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="344" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="382" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="420" cy="113.63" r="1.59" class="s1f" style="stroke:none"/>
+<line x1="40" y1="188.63" x2="420" y2="188.63" class="zero thin"/>
+<text x="40" y="197.8" class="s secf num" text-anchor="middle">0</text>
+<text x="116" y="197.8" class="s secf num" text-anchor="middle">0.96</text>
+<text x="192" y="197.8" class="s secf num" text-anchor="middle">1.92</text>
+<text x="268" y="197.8" class="s secf num" text-anchor="middle">2.88</text>
+<text x="344" y="197.8" class="s secf num" text-anchor="middle">3.84 ms</text>
+</g>
+<g transform="translate(0 233.92)">
+<line x1="6" y1="13.42" x2="19.44" y2="13.42" class="ink thick"/>
+<text x="23.11" y="15.77" class="s">精确解</text>
+<line x1="59.11" y1="13.42" x2="72.56" y2="13.42" class="s1 thick"/>
+<text x="76.22" y="15.77" class="s">前向欧拉法</text>
+<line x1="126.89" y1="13.42" x2="140.33" y2="13.42" class="sec dash thick"/>
+<text x="144" y="15.77" class="s">终值 12 V</text>
+</g>
+</svg>

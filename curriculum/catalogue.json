@@ -100,6 +100,7 @@
       "计算理想电阻电路并解释单位"
     ],
     "next": [
+      "dc-circuit-fundamentals-zh",
       "dc-circuit-fundamentals",
       "components"
     ],
@@ -126,24 +127,39 @@
       "f.quantities"
     ],
     "concept": "dc-circuit-fundamentals",
+    "translation_status": "original",
     "level": "beginner",
     "type": "lesson",
-    "format": "aipe-lesson-v2",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.md",
+    "language": "en",
     "prerequisites": [
-      "orientation"
-    ],
-    "learning_objectives": [
-      "Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh",
-      "Apply Ohm's law, KCL and KVL to series, parallel and loaded-divider circuits",
-      "Verify hand calculations with a reproducible Python lab and interpret model limits"
+      "orientation",
+      "quantities-units-and-estimation"
     ],
     "next": [
+      "circuit-analysis-methods",
       "rates-areas-and-first-order-equations",
       "components",
       "buck-converter-fundamentals",
       "three-phase-fundamentals"
     ],
-    "estimated_time": 90,
+    "learning_objectives": [
+      "Mark a voltage and a current with reference directions and tell whether an element takes or delivers power",
+      "Find the voltages, currents and powers of a small resistor circuit with Ohm's law and Kirchhoff's two laws",
+      "Explain why a resistive divider cannot make 12 V from 24 V efficiently"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/dc_circuits.py"
+    ],
+    "estimated_time": 50,
     "tools": [
       {
         "id": "python",
@@ -151,21 +167,323 @@
         "optional": false
       }
     ],
-    "status": "available",
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "直流电路基础：电压、电流、功率与电路定律",
+    "slug": "dc-circuit-fundamentals-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "covers": [
+      "f.quantities"
+    ],
+    "concept": "dc-circuit-fundamentals",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "orientation",
+      "quantities-units-and-estimation-zh"
+    ],
+    "next": [
+      "circuit-analysis-methods-zh",
+      "rates-areas-and-first-order-equations-zh",
+      "components",
+      "buck-converter-fundamentals",
+      "three-phase-fundamentals"
+    ],
+    "learning_objectives": [
+      "给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率",
+      "用欧姆定律和基尔霍夫的两条定律，求出一个小型电阻电路的各个电压、电流和功率",
+      "解释为什么电阻分压器不能高效地把 24 V 变成 12 V"
+    ],
     "references": [
-      "references/mit-ocw-catalogue.json",
-      "references/undergraduate-sources.json"
+      "references/mit-ocw-catalogue.json"
     ],
     "academic_references": [
-      "mit-6-002-2007",
-      "mit-8-02-2007",
-      "mit-18-01sc-2010"
+      "mit-6-002-2007"
     ],
     "labs": [
       "labs/foundations/dc_circuits.py"
     ],
-    "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.md",
-    "language": "en"
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Node, mesh and equivalent-circuit methods",
+    "slug": "circuit-analysis-methods",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "concept": "circuit-analysis-methods",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/circuit-analysis-methods.md",
+    "language": "en",
+    "prerequisites": [
+      "dc-circuit-fundamentals"
+    ],
+    "next": [
+      "rates-areas-and-first-order-equations"
+    ],
+    "learning_objectives": [
+      "Solve a resistor network by node analysis, and say when mesh analysis is the shorter route",
+      "Replace a network seen from two terminals by its Thevenin or Norton equivalent, and find the voltage across any load",
+      "Use superposition for voltages and currents, and say why it fails for power"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/circuit_methods.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "节点法、网孔法与等效电路",
+    "slug": "circuit-analysis-methods-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dc-circuits",
+    "concept": "circuit-analysis-methods",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dc-circuit-fundamentals-zh"
+    ],
+    "next": [
+      "rates-areas-and-first-order-equations-zh"
+    ],
+    "learning_objectives": [
+      "用节点法求解电阻网络，并说出什么时候网孔法更省事",
+      "把从两个端子看进去的网络换成戴维南或诺顿等效电路，并求出任意负载两端的电压",
+      "对电压和电流使用叠加定理，并说明它为什么不适用于功率"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/circuit_methods.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "RLC circuits and resonance",
+    "slug": "rlc-circuits-and-resonance",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dynamics",
+    "concept": "rlc-circuits-and-resonance",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.md",
+    "language": "en",
+    "prerequisites": [
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "periodic-waveforms-average-rms-and-harmonics"
+    ],
+    "learning_objectives": [
+      "Find the natural frequency and the characteristic impedance of an inductor and a capacitor",
+      "Tell from the quality factor whether a step response rings, how high it overshoots and how long it lasts",
+      "Explain why a circuit driven at its natural frequency swings further than its drive"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/rlc_resonance.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "RLC 电路与谐振",
+    "slug": "rlc-circuits-and-resonance-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dynamics",
+    "concept": "rlc-circuits-and-resonance",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "periodic-waveforms-average-rms-and-harmonics-zh"
+    ],
+    "learning_objectives": [
+      "求出一只电感和一只电容的固有频率和特征阻抗",
+      "由品质因数判断阶跃响应是否振荡、超调多高、持续多久",
+      "解释为什么按固有频率驱动的电路，摆幅会超过驱动本身"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/rlc_resonance.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Vectors, matrices and state space",
+    "slug": "vectors-matrices-and-state-space",
+    "domain": "foundations",
+    "track": "mathematics",
+    "module": "f.linear-algebra",
+    "concept": "vectors-matrices-and-state-space",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/mathematics/vectors-matrices-and-state-space.md",
+    "language": "en",
+    "prerequisites": [
+      "rlc-circuits-and-resonance"
+    ],
+    "next": [
+      "transfer-functions-and-bode-plots"
+    ],
+    "learning_objectives": [
+      "Write a circuit's two storage laws as dx/dt = Ax + Bu and say what each entry of the matrix means",
+      "Find the resting point of the state from two equations with two unknowns",
+      "Read the eigenvalues of a 2×2 matrix as a decay rate and a ringing frequency, or as two time constants"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-18-06sc-2011"
+    ],
+    "labs": [
+      "labs/foundations/state_space.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "向量、矩阵与状态空间",
+    "slug": "vectors-matrices-and-state-space-zh",
+    "domain": "foundations",
+    "track": "mathematics",
+    "module": "f.linear-algebra",
+    "concept": "vectors-matrices-and-state-space",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/mathematics/vectors-matrices-and-state-space.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "rlc-circuits-and-resonance-zh"
+    ],
+    "next": [
+      "transfer-functions-and-bode-plots-zh"
+    ],
+    "learning_objectives": [
+      "把电路的两条储能定律写成 dx/dt = Ax + Bu，并说出矩阵每个元素的含义",
+      "解两个未知数的两个方程，求出状态的平衡点",
+      "把 2×2 矩阵的特征值读成衰减率和振荡频率，或者两个时间常数"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-18-06sc-2011"
+    ],
+    "labs": [
+      "labs/foundations/state_space.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
   },
   {
     "title": "Rates, areas and first-order equations",
@@ -227,7 +545,7 @@
     "source": "curriculum/foundations/mathematics/rates-areas-and-first-order-equations.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals"
+      "dc-circuit-fundamentals-zh"
     ],
     "next": [
       "capacitors-inductors-and-rc-rl-transients-zh"
@@ -258,6 +576,96 @@
     "sources_verification": "not-verified-online"
   },
   {
+    "title": "Diodes and transistors as switches",
+    "slug": "diodes-and-transistors-as-switches",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "diodes-and-transistors-as-switches",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/diodes-and-transistors-as-switches.md",
+    "language": "en",
+    "prerequisites": [
+      "dc-circuit-fundamentals",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "switching-cells-and-steady-state-balance"
+    ],
+    "learning_objectives": [
+      "Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model",
+      "Decide whether a diode in a circuit conducts by assuming a state, solving and checking",
+      "Compute the voltage drop and the conduction loss of a diode and a transistor that carry a rectangular current"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/diodes_and_transistors.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "用作开关的二极管与晶体管",
+    "slug": "diodes-and-transistors-as-switches-zh",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "diodes-and-transistors-as-switches",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/diodes-and-transistors-as-switches.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dc-circuit-fundamentals-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "switching-cells-and-steady-state-balance-zh"
+    ],
+    "learning_objectives": [
+      "读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替",
+      "用“假设状态、求解、检验”的方法判断电路中的二极管是否导通",
+      "计算流过矩形波电流的二极管和晶体管的压降与导通损耗"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/diodes_and_transistors.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
     "title": "Capacitors, inductors and RC/RL transients",
     "slug": "capacitors-inductors-and-rc-rl-transients",
     "domain": "foundations",
@@ -276,7 +684,8 @@
       "rates-areas-and-first-order-equations"
     ],
     "next": [
-      "periodic-waveforms-average-rms-and-harmonics"
+      "periodic-waveforms-average-rms-and-harmonics",
+      "rlc-circuits-and-resonance"
     ],
     "learning_objectives": [
       "Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage",
@@ -317,11 +726,12 @@
     "source": "curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals",
+      "dc-circuit-fundamentals-zh",
       "rates-areas-and-first-order-equations-zh"
     ],
     "next": [
-      "periodic-waveforms-average-rms-and-harmonics-zh"
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "rlc-circuits-and-resonance-zh"
     ],
     "learning_objectives": [
       "由电流求电容电压的斜率，由电压求电感电流的斜率",
@@ -338,6 +748,190 @@
       "labs/foundations/storage_transients.py"
     ],
     "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Electric and magnetic fields, flux and induction",
+    "slug": "fields-flux-and-induction",
+    "domain": "foundations",
+    "track": "physics",
+    "module": "f.electromagnetism",
+    "concept": "fields-flux-and-induction",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electromagnetism/fields-flux-and-induction.md",
+    "language": "en",
+    "prerequisites": [
+      "rates-areas-and-first-order-equations",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "magnetic-circuits-and-inductance"
+    ],
+    "learning_objectives": [
+      "Find the electric field between two plates, and the magnetic field strength that a winding produces in a core",
+      "Go from field strength to flux density, flux and the flux linkage of a coil",
+      "Explain the inductor law and the voltage ratio of two windings with Faraday's law"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-8-02-2007",
+      "mit-6-013-2005"
+    ],
+    "labs": [
+      "labs/foundations/fields_and_induction.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电场、磁场、磁通与电磁感应",
+    "slug": "fields-flux-and-induction-zh",
+    "domain": "foundations",
+    "track": "physics",
+    "module": "f.electromagnetism",
+    "concept": "fields-flux-and-induction",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electromagnetism/fields-flux-and-induction.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "rates-areas-and-first-order-equations-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "magnetic-circuits-and-inductance-zh"
+    ],
+    "learning_objectives": [
+      "求两块极板之间的电场，以及绕组在磁芯中产生的磁场强度",
+      "由磁场强度依次求出磁通密度、磁通和线圈的磁链",
+      "用法拉第定律解释电感的电路定律和两个绕组的电压比"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-8-02-2007",
+      "mit-6-013-2005"
+    ],
+    "labs": [
+      "labs/foundations/fields_and_induction.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Magnetic circuits, inductance and saturation",
+    "slug": "magnetic-circuits-and-inductance",
+    "domain": "foundations",
+    "track": "magnetism-and-measurement",
+    "module": "f.magnetism",
+    "concept": "magnetic-circuits-and-inductance",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electromagnetism/magnetic-circuits-and-inductance.md",
+    "language": "en",
+    "prerequisites": [
+      "fields-flux-and-induction",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "switching-cells-and-steady-state-balance"
+    ],
+    "learning_objectives": [
+      "Compute the reluctance of a core and of an air gap, and the inductance of a winding on them",
+      "Choose turns and gap for a wanted inductance, and check the peak flux density against saturation",
+      "Say what saturation does to the inductance and to the current of an inductor"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-013-2005",
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/foundations/magnetic_circuits.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "磁路、电感与饱和",
+    "slug": "magnetic-circuits-and-inductance-zh",
+    "domain": "foundations",
+    "track": "magnetism-and-measurement",
+    "module": "f.magnetism",
+    "concept": "magnetic-circuits-and-inductance",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electromagnetism/magnetic-circuits-and-inductance.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "fields-flux-and-induction-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "switching-cells-and-steady-state-balance-zh"
+    ],
+    "learning_objectives": [
+      "计算磁芯和气隙的磁阻，以及绕在上面的绕组的电感",
+      "按所需电感选定匝数和气隙，并对照饱和检查峰值磁通密度",
+      "说明饱和对电感值和电感电流的影响"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-013-2005",
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/foundations/magnetic_circuits.py"
+    ],
+    "estimated_time": 60,
     "tools": [
       {
         "id": "python",
@@ -365,7 +959,8 @@
       "capacitors-inductors-and-rc-rl-transients"
     ],
     "next": [
-      "phasors-impedance-and-ac-power"
+      "phasors-impedance-and-ac-power",
+      "complex-numbers-for-ac-circuits"
     ],
     "learning_objectives": [
       "Compute the average and the RMS value of rectangular, triangular and sinusoidal waveforms",
@@ -410,7 +1005,8 @@
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
-      "phasors-impedance-and-ac-power-zh"
+      "phasors-impedance-and-ac-power-zh",
+      "complex-numbers-for-ac-circuits-zh"
     ],
     "learning_objectives": [
       "计算矩形波、三角波和正弦波的平均值与有效值",
@@ -438,6 +1034,272 @@
     "sources_verification": "not-verified-online"
   },
   {
+    "title": "Complex numbers for AC circuits",
+    "slug": "complex-numbers-for-ac-circuits",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.ac",
+    "concept": "complex-numbers-for-ac-circuits",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/complex-numbers-for-ac-circuits.md",
+    "language": "en",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics"
+    ],
+    "next": [
+      "phasors-impedance-and-ac-power"
+    ],
+    "learning_objectives": [
+      "Write a complex number in rectangular and in polar form, and convert between the two",
+      "Add, multiply and divide complex numbers, and say what multiplying by j does to an arrow",
+      "Explain why a sine of any amplitude and phase can be handled as one complex number"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007",
+      "mit-18-03sc-2011"
+    ],
+    "labs": [
+      "labs/foundations/complex_numbers.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "交流电路用到的复数",
+    "slug": "complex-numbers-for-ac-circuits-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.ac",
+    "concept": "complex-numbers-for-ac-circuits",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/complex-numbers-for-ac-circuits.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics-zh"
+    ],
+    "next": [
+      "phasors-impedance-and-ac-power-zh"
+    ],
+    "learning_objectives": [
+      "把复数写成直角坐标形式和极坐标形式，并在两者之间换算",
+      "做复数的加法、乘法和除法，并说明乘以 j 对箭头做了什么",
+      "解释为什么任意幅值和相位的正弦量都可以当作一个复数来处理"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007",
+      "mit-18-03sc-2011"
+    ],
+    "labs": [
+      "labs/foundations/complex_numbers.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Python for engineering calculations",
+    "slug": "python-for-engineering-calculations",
+    "domain": "foundations",
+    "track": "computation",
+    "module": "f.computation",
+    "concept": "python-for-engineering-calculations",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/computation/python-for-engineering-calculations.md",
+    "language": "en",
+    "prerequisites": [
+      "dc-circuit-fundamentals",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "numerical-integration-of-circuit-equations"
+    ],
+    "learning_objectives": [
+      "Keep a calculation in SI units and convert only where a value enters or leaves the program",
+      "Write a function with named arguments that returns values together with their units",
+      "Add checks that stop a wrong result, and compare computed numbers with a tolerance"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/foundations/engineering_calculation.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "用 Python 做工程计算",
+    "slug": "python-for-engineering-calculations-zh",
+    "domain": "foundations",
+    "track": "computation",
+    "module": "f.computation",
+    "concept": "python-for-engineering-calculations",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/computation/python-for-engineering-calculations.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dc-circuit-fundamentals-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "numerical-integration-of-circuit-equations-zh"
+    ],
+    "learning_objectives": [
+      "让计算全程使用国际单位，只在数值进入或离开程序的地方换算",
+      "编写带命名参数的函数，让它返回带单位的数值",
+      "加上能叫停错误结果的检查，并用容差来比较算出的数"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/foundations/engineering_calculation.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Numerical integration of circuit equations",
+    "slug": "numerical-integration-of-circuit-equations",
+    "domain": "foundations",
+    "track": "computation",
+    "module": "f.computation",
+    "concept": "numerical-integration-of-circuit-equations",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/computation/numerical-integration-of-circuit-equations.md",
+    "language": "en",
+    "prerequisites": [
+      "python-for-engineering-calculations",
+      "rates-areas-and-first-order-equations"
+    ],
+    "next": [
+      "fields-flux-and-induction"
+    ],
+    "learning_objectives": [
+      "Step a circuit equation forward in time with a fixed step, by forward Euler and by the midpoint rule",
+      "Predict how the error changes when the step is halved, and recognise a step that is too long",
+      "Check a stepped result by halving the step, against a closed form and with an energy balance"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-18-03sc-2011"
+    ],
+    "labs": [
+      "labs/foundations/numerical_integration.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电路方程的数值积分",
+    "slug": "numerical-integration-of-circuit-equations-zh",
+    "domain": "foundations",
+    "track": "computation",
+    "module": "f.computation",
+    "concept": "numerical-integration-of-circuit-equations",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/computation/numerical-integration-of-circuit-equations.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "python-for-engineering-calculations-zh",
+      "rates-areas-and-first-order-equations-zh"
+    ],
+    "next": [
+      "fields-flux-and-induction-zh"
+    ],
+    "learning_objectives": [
+      "用固定步长把电路方程在时间上逐步推进，会用前向欧拉法和中点法",
+      "预测步长减半时误差怎样变化，并认出过长的步长",
+      "用三种办法检查逐步求得的结果：把步长减半、与解析解对比、核对能量平衡"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-18-03sc-2011"
+    ],
+    "labs": [
+      "labs/foundations/numerical_integration.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
     "title": "Phasors, impedance and AC power",
     "slug": "phasors-impedance-and-ac-power",
     "domain": "foundations",
@@ -452,7 +1314,8 @@
     "source": "curriculum/foundations/circuits/phasors-impedance-and-ac-power.md",
     "language": "en",
     "prerequisites": [
-      "periodic-waveforms-average-rms-and-harmonics"
+      "periodic-waveforms-average-rms-and-harmonics",
+      "complex-numbers-for-ac-circuits"
     ],
     "next": [
       "switching-cells-and-steady-state-balance"
@@ -497,7 +1360,8 @@
     "source": "curriculum/foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "periodic-waveforms-average-rms-and-harmonics-zh"
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "complex-numbers-for-ac-circuits-zh"
     ],
     "next": [
       "switching-cells-and-steady-state-balance-zh"
@@ -516,6 +1380,348 @@
     ],
     "labs": [
       "labs/foundations/phasors_ac_power.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Transfer functions and Bode plots",
+    "slug": "transfer-functions-and-bode-plots",
+    "domain": "foundations",
+    "track": "signals-and-control",
+    "module": "f.signals",
+    "concept": "transfer-functions-and-bode-plots",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.md",
+    "language": "en",
+    "prerequisites": [
+      "phasors-impedance-and-ac-power",
+      "rlc-circuits-and-resonance"
+    ],
+    "next": [
+      "feedback-loop-gain-and-stability-margins"
+    ],
+    "learning_objectives": [
+      "Write the transfer function of a simple circuit with the variable s, and find its poles and zeros",
+      "Sketch gain in decibels and phase in degrees against frequency from corner frequencies, slopes and a quality factor",
+      "Say how much of a given frequency an LC filter lets through"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011"
+    ],
+    "labs": [
+      "labs/foundations/transfer_functions.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "传递函数与波特图",
+    "slug": "transfer-functions-and-bode-plots-zh",
+    "domain": "foundations",
+    "track": "signals-and-control",
+    "module": "f.signals",
+    "concept": "transfer-functions-and-bode-plots",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "phasors-impedance-and-ac-power-zh",
+      "rlc-circuits-and-resonance-zh"
+    ],
+    "next": [
+      "feedback-loop-gain-and-stability-margins-zh"
+    ],
+    "learning_objectives": [
+      "用变量 s 写出简单电路的传递函数，并找出它的极点和零点",
+      "根据转折频率、斜率和品质因数，画出以分贝表示的增益和以度表示的相位随频率变化的草图",
+      "说明 LC 滤波器让某个给定频率通过多少"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011"
+    ],
+    "labs": [
+      "labs/foundations/transfer_functions.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Feedback, loop gain and stability margins",
+    "slug": "feedback-loop-gain-and-stability-margins",
+    "domain": "foundations",
+    "track": "signals-and-control",
+    "module": "f.signals",
+    "concept": "feedback-loop-gain-and-stability-margins",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.md",
+    "language": "en",
+    "prerequisites": [
+      "transfer-functions-and-bode-plots"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Find the loop gain of a feedback loop and say what it does to the error",
+      "Read crossover frequency, phase margin and gain margin on the Bode plot of a loop gain",
+      "Predict from the phase margin how the closed loop answers a step"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/foundations/feedback_margins.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "反馈、环路增益与稳定裕度",
+    "slug": "feedback-loop-gain-and-stability-margins-zh",
+    "domain": "foundations",
+    "track": "signals-and-control",
+    "module": "f.signals",
+    "concept": "feedback-loop-gain-and-stability-margins",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "transfer-functions-and-bode-plots-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "求出反馈环路的环路增益，并说明它对误差的作用",
+      "在环路增益的波特图上读出穿越频率、相位裕度和增益裕度",
+      "根据相位裕度预测闭环对阶跃的响应"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/foundations/feedback_margins.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Quantities, units and engineering estimation",
+    "slug": "quantities-units-and-estimation",
+    "domain": "foundations",
+    "track": "mathematics",
+    "module": "f.quantities",
+    "concept": "quantities-units-and-estimation",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.md",
+    "language": "en",
+    "prerequisites": [],
+    "next": [
+      "dc-circuit-fundamentals"
+    ],
+    "learning_objectives": [
+      "Carry SI units and prefixes through a calculation, and use the units to check a formula",
+      "Estimate a result before computing it, and give it only the digits its inputs support",
+      "Keep the books of power and energy: input, output, loss and heat"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/foundations/quantities_estimation.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "物理量、单位与工程估算",
+    "slug": "quantities-units-and-estimation-zh",
+    "domain": "foundations",
+    "track": "mathematics",
+    "module": "f.quantities",
+    "concept": "quantities-units-and-estimation",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/mathematics/quantities-units-and-estimation.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [],
+    "next": [
+      "dc-circuit-fundamentals-zh"
+    ],
+    "learning_objectives": [
+      "计算时始终带着国际单位制（SI）的单位和词头，并用单位检查公式",
+      "在计算之前先估算结果，并且只保留输入数据能支持的位数（有效数字）",
+      "记清功率和能量的账：输入、输出、损耗和热量"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/foundations/quantities_estimation.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Measuring voltage, current and time",
+    "slug": "measuring-voltage-current-and-time",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "measuring-voltage-current-and-time",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.md",
+    "language": "en",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics",
+      "capacitors-inductors-and-rc-rl-transients",
+      "diodes-and-transistors-as-switches"
+    ],
+    "next": [
+      "magnetic-circuits-and-inductance"
+    ],
+    "learning_objectives": [
+      "Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform",
+      "Compute how much a voltmeter or a shunt changes the circuit it measures",
+      "Read period and amplitude from an oscilloscope grid, and judge whether a sample rate and a bandwidth are enough"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/measurement_basics.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电压、电流和时间的测量",
+    "slug": "measuring-voltage-current-and-time-zh",
+    "domain": "foundations",
+    "track": "electronics",
+    "module": "f.electronics",
+    "concept": "measuring-voltage-current-and-time",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electronics/measuring-voltage-current-and-time.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh",
+      "diodes-and-transistors-as-switches-zh"
+    ],
+    "next": [
+      "magnetic-circuits-and-inductance-zh"
+    ],
+    "learning_objectives": [
+      "说出直流电压表、真有效值表和平均值响应表对同一个波形各显示哪个数",
+      "计算电压表或分流器对被测电路的影响",
+      "从示波器的网格上读出周期和幅值，并判断采样率和带宽是否足够"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/measurement_basics.py"
     ],
     "estimated_time": 50,
     "tools": [
@@ -2292,7 +3498,8 @@
       "Choose the largest heat-sink resistance that keeps the junction within its limit"
     ],
     "next": [
-      "transient-thermal-design"
+      "transient-thermal-design",
+      "pcb-cooling-of-surface-mount-devices"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -2341,7 +3548,8 @@
       "选出能把结温保持在上限以内的最大散热器热阻"
     ],
     "next": [
-      "transient-thermal-design-zh"
+      "transient-thermal-design-zh",
+      "pcb-cooling-of-surface-mount-devices-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -2488,7 +3696,7 @@
       "Recognise the condition for thermal runaway"
     ],
     "next": [
-      "dq-frame-and-current-loop"
+      "averaging-and-the-buck-small-signal-model"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -2537,7 +3745,7 @@
       "认出热失控的条件"
     ],
     "next": [
-      "dq-frame-and-current-loop-zh"
+      "averaging-and-the-buck-small-signal-model-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3812,6 +5020,1174 @@
     ],
     "labs": [
       "labs/power-electronics/multilevel_inverter.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Averaging and the small-signal model of the buck converter",
+    "slug": "averaging-and-the-buck-small-signal-model",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.modelling",
+    "concept": "averaging-and-the-buck-small-signal-model",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md",
+    "language": "en",
+    "prerequisites": [
+      "buck-converter-fundamentals",
+      "transfer-functions-and-bode-plots"
+    ],
+    "next": [
+      "design-oriented-analysis-of-transfer-functions"
+    ],
+    "learning_objectives": [
+      "Replace the switches of a buck converter by their average over one period and linearise the result around an operating point",
+      "Derive the control-to-output transfer function and name its low-frequency gain, its resonance, its Q and its zero",
+      "Check the model against the switched circuit and say what the average leaves out"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/control_averaging.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "平均法与 Buck 变换器的小信号模型",
+    "slug": "averaging-and-the-buck-small-signal-model-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.modelling",
+    "concept": "averaging-and-the-buck-small-signal-model",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "buck-converter-fundamentals",
+      "transfer-functions-and-bode-plots-zh"
+    ],
+    "next": [
+      "design-oriented-analysis-of-transfer-functions-zh"
+    ],
+    "learning_objectives": [
+      "把 Buck 变换器的开关换成它们在一个周期内的平均值，并在工作点附近把结果线性化",
+      "推导控制到输出的传递函数，说出它的低频增益、谐振频率、Q 值和零点",
+      "用开关电路核对模型，并说出平均值略去了什么"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/control_averaging.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Design-oriented analysis of transfer functions",
+    "slug": "design-oriented-analysis-of-transfer-functions",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.modelling",
+    "concept": "design-oriented-analysis-of-transfer-functions",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.md",
+    "language": "en",
+    "prerequisites": [
+      "averaging-and-the-buck-small-signal-model"
+    ],
+    "next": [
+      "voltage-mode-control-and-compensator-design"
+    ],
+    "learning_objectives": [
+      "Write a converter transfer function in factored form: a gain, zeros and poles",
+      "Sketch its Bode magnitude with straight lines and say how far the lines are from the exact curve",
+      "Say which components set each corner frequency and each damping"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_corners.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "面向设计的传递函数分析",
+    "slug": "design-oriented-analysis-of-transfer-functions-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.modelling",
+    "concept": "design-oriented-analysis-of-transfer-functions",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "averaging-and-the-buck-small-signal-model-zh"
+    ],
+    "next": [
+      "voltage-mode-control-and-compensator-design-zh"
+    ],
+    "learning_objectives": [
+      "把变换器的传递函数写成因式形式：增益、零点和极点",
+      "用直线画出它的波特图幅值，并说出直线与精确曲线相差多少",
+      "说出每个转折频率和每个阻尼由哪些元件决定"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_corners.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Voltage-mode control and compensator design",
+    "slug": "voltage-mode-control-and-compensator-design",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "voltage-mode-control-and-compensator-design",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md",
+    "language": "en",
+    "prerequisites": [
+      "averaging-and-the-buck-small-signal-model",
+      "feedback-loop-gain-and-stability-margins"
+    ],
+    "next": [
+      "current-mode-control"
+    ],
+    "learning_objectives": [
+      "Read from the converter's phase at the wanted crossover frequency how much phase a compensator must add",
+      "Place the zeros, poles and gain of a type-3 compensator, and say when a type 2 is enough",
+      "Predict what the loop does to a load step and to the output impedance"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023",
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/power-electronics/control_voltage_mode.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电压模式控制与补偿器设计",
+    "slug": "voltage-mode-control-and-compensator-design-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "voltage-mode-control-and-compensator-design",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "averaging-and-the-buck-small-signal-model-zh",
+      "feedback-loop-gain-and-stability-margins-zh"
+    ],
+    "next": [
+      "current-mode-control-zh"
+    ],
+    "learning_objectives": [
+      "根据变换器在期望的穿越频率处的相位，读出补偿器必须提升多少相位",
+      "确定 3 型补偿器的零点、极点和增益，并说出什么时候 2 型就够用",
+      "预测闭环后负载阶跃的响应和输出阻抗的变化"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023",
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/power-electronics/control_voltage_mode.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Current-mode control",
+    "slug": "current-mode-control",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "current-mode-control",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.md",
+    "language": "en",
+    "prerequisites": [
+      "voltage-mode-control-and-compensator-design"
+    ],
+    "next": [
+      "input-filter-design-and-loop-interaction"
+    ],
+    "learning_objectives": [
+      "Explain peak current-mode control and say when an error of the inductor current grows",
+      "Size the compensating ramp that makes such an error die out",
+      "Describe the plant the voltage loop then sees and what average current-mode control changes"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_current_mode.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电流模式控制",
+    "slug": "current-mode-control-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "current-mode-control",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "voltage-mode-control-and-compensator-design-zh"
+    ],
+    "next": [
+      "input-filter-design-and-loop-interaction-zh"
+    ],
+    "learning_objectives": [
+      "说明峰值电流模式控制，并判断电感电流的误差何时会增大",
+      "确定让这种误差消失所需的补偿斜坡",
+      "描述此时电压环看到的被控对象，并说出平均电流模式控制改变了什么"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_current_mode.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Input filter design and its interaction with the control loop",
+    "slug": "input-filter-design-and-loop-interaction",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "input-filter-design-and-loop-interaction",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.md",
+    "language": "en",
+    "prerequisites": [
+      "voltage-mode-control-and-compensator-design"
+    ],
+    "next": [
+      "cascaded-loops-limits-and-anti-windup"
+    ],
+    "learning_objectives": [
+      "Say why a regulated converter looks like a negative resistance at its input, and up to which frequency it does",
+      "Predict from three impedances what an input filter does to the loop gain",
+      "Damp the filter with a resistor and a capacitor, and check the result in time"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_input_filter.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "输入滤波器设计及其与控制环的相互作用",
+    "slug": "input-filter-design-and-loop-interaction-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "input-filter-design-and-loop-interaction",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "voltage-mode-control-and-compensator-design-zh"
+    ],
+    "next": [
+      "cascaded-loops-limits-and-anti-windup-zh"
+    ],
+    "learning_objectives": [
+      "说出稳压变换器的输入端为什么像一个负电阻，以及这种特性保持到多高的频率",
+      "根据三个阻抗预测输入滤波器对环路增益的影响",
+      "用一个电阻和一个电容给滤波器加阻尼，并在时域中检验结果"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/control_input_filter.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Digital control: sampling, delay and discrete compensators",
+    "slug": "digital-control-sampling-and-delay",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "digital-control-sampling-and-delay",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "translation_status": "original",
+    "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.md",
+    "language": "en",
+    "prerequisites": [
+      "current-mode-control"
+    ],
+    "next": [
+      "dq-frame-and-current-loop"
+    ],
+    "learning_objectives": [
+      "Count the delay from a sample to the switching edge it moves, and the phase it costs at the crossover frequency",
+      "Choose the sampling instant, knowing what a sample of a rippling voltage reads",
+      "Turn a compensator into a difference equation and design it with the delay counted"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011",
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/power-electronics/control_digital.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-electrical",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "数字控制：采样、延迟与离散补偿器",
+    "slug": "digital-control-sampling-and-delay-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "digital-control-sampling-and-delay",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "translation_status": "machine-translation",
+    "source": "curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "current-mode-control-zh"
+    ],
+    "next": [
+      "dq-frame-and-current-loop-zh"
+    ],
+    "learning_objectives": [
+      "数出从一次采样到它所移动的开关边沿之间的延迟，以及这个延迟在穿越频率处造成的相位损失",
+      "知道对带纹波的电压采样会读到什么，并据此选择采样时刻",
+      "把补偿器变成差分方程，并在计入延迟的前提下设计它"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011",
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/power-electronics/control_digital.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "aipe-electrical",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Switching simulation with ngspice",
+    "slug": "switching-simulation-with-ngspice",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.simulation",
+    "concept": "switching-simulation-with-ngspice",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.md",
+    "language": "en",
+    "prerequisites": [
+      "buck-open-lab"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Write an open-loop buck converter as a netlist for ngspice",
+      "Decide whether a transient run is in steady state and whether its time step is fine enough",
+      "Compare the simulated result with the analytical model and explain the difference"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/simulation_netlist.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "ngspice",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "用 ngspice 做开关仿真",
+    "slug": "switching-simulation-with-ngspice-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.simulation",
+    "concept": "switching-simulation-with-ngspice",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "buck-open-lab"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "把开环 Buck 变换器写成 ngspice 的网表",
+      "判断瞬态仿真是否已到稳态、时间步长是否够细",
+      "把仿真结果与解析模型对比，并解释差别"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/simulation_netlist.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      },
+      {
+        "id": "ngspice",
+        "licence_class": "open_source",
+        "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Cooling surface-mount devices through the board",
+    "slug": "pcb-cooling-of-surface-mount-devices",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "pcb-cooling-of-surface-mount-devices",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.md",
+    "language": "en",
+    "prerequisites": [
+      "thermal-networks-and-heatsink-selection"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Estimate the junction-to-ambient resistance of a device cooled by the copper of its board",
+      "Say what copper area and thermal vias gain, and where each stops paying",
+      "Decide from the loss whether a heat sink is needed"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/thermal_board.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "通过电路板为贴片器件散热",
+    "slug": "pcb-cooling-of-surface-mount-devices-zh",
+    "domain": "power-electronics",
+    "track": "losses-and-thermal",
+    "module": "pe.thermal",
+    "concept": "pcb-cooling-of-surface-mount-devices",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "thermal-networks-and-heatsink-selection-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "估算靠电路板铜箔散热的器件的结到环境热阻",
+      "说明铜面积和导热过孔各能带来什么，以及各自在哪里不再划算",
+      "根据损耗判断是否需要散热器"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/thermal_board.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Cascaded loops, limits and anti-windup",
+    "slug": "cascaded-loops-limits-and-anti-windup",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "cascaded-loops-limits-and-anti-windup",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md",
+    "language": "en",
+    "prerequisites": [
+      "current-mode-control"
+    ],
+    "next": [
+      "digital-control-sampling-and-delay"
+    ],
+    "learning_objectives": [
+      "Design a PI current loop and a PI voltage loop around it, and say what separating their crossovers buys and costs",
+      "Limit the inductor current through its reference and predict what an overload then does",
+      "Explain integrator wind-up and compare clamping with back-calculation"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/control_cascaded.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "级联环路、限幅与抗积分饱和",
+    "slug": "cascaded-loops-limits-and-anti-windup-zh",
+    "domain": "power-electronics",
+    "track": "modelling-and-control",
+    "module": "pe.control",
+    "concept": "cascaded-loops-limits-and-anti-windup",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "current-mode-control-zh"
+    ],
+    "next": [
+      "digital-control-sampling-and-delay-zh"
+    ],
+    "learning_objectives": [
+      "设计 PI 电流环和套在它外面的 PI 电压环，并说出两者穿越频率拉开距离的好处和代价",
+      "通过电流给定限制电感电流，并预测过载时会发生什么",
+      "解释积分饱和，并比较停止积分（遇限削弱积分）与反计算"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/control_cascaded.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "From schematic to prototype: a bring-up plan",
+    "slug": "from-schematic-to-prototype",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "from-schematic-to-prototype",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/from-schematic-to-prototype.md",
+    "language": "en",
+    "prerequisites": [
+      "practical-design"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Order the first power-up of a converter into stages, each of which adds one thing",
+      "Write the expected observation of a step as a number with a tolerance band and a stop condition",
+      "Say how much energy a fault can release at a step, and how long a temperature needs before it is read"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_bring_up.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "从原理图到样机：首次上电计划",
+    "slug": "from-schematic-to-prototype-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "from-schematic-to-prototype",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/from-schematic-to-prototype.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "practical-design"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "把变换器的首次上电排成若干阶段，每个阶段只新增一样东西",
+      "把某一步的期望观测写成带容差带的数值，并写出停止条件",
+      "说出某一步发生故障时能释放多少能量，以及温度要等多久才能读数"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_bring_up.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Measuring efficiency and loss",
+    "slug": "measuring-efficiency-and-loss",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "measuring-efficiency-and-loss",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/measuring-efficiency-and-loss.md",
+    "language": "en",
+    "prerequisites": [
+      "loss-breakdown-and-efficiency-curves"
+    ],
+    "next": [
+      "precharge-and-converter-protection"
+    ],
+    "learning_objectives": [
+      "Say why an efficiency near 99 % cannot be found from input and output power alone",
+      "State the uncertainty of a loss measured as a difference and as heat",
+      "Choose between the difference and the heat"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_efficiency.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "效率与损耗的测量",
+    "slug": "measuring-efficiency-and-loss-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "measuring-efficiency-and-loss",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/measuring-efficiency-and-loss.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "loss-breakdown-and-efficiency-curves-zh"
+    ],
+    "next": [
+      "precharge-and-converter-protection-zh"
+    ],
+    "learning_objectives": [
+      "说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得",
+      "给出按差值和按热量测得的损耗各自的不确定度",
+      "在差值法和热量法之间作出选择"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_efficiency.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Pre-charge and converter protection",
+    "slug": "precharge-and-converter-protection",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "precharge-and-converter-protection",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/precharge-and-converter-protection.md",
+    "language": "en",
+    "prerequisites": [
+      "dead-time-miller-turn-on-and-protection"
+    ],
+    "next": [
+      "insulation-creepage-and-clearance"
+    ],
+    "learning_objectives": [
+      "Size a pre-charge resistor from peak current, charging time and absorbed energy",
+      "Set overcurrent, overvoltage and overtemperature thresholds between normal operation and the hardware's limit",
+      "Compute what a detection delay adds to the value actually reached"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_protection.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "预充电与变换器保护",
+    "slug": "precharge-and-converter-protection-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "precharge-and-converter-protection",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/precharge-and-converter-protection.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dead-time-miller-turn-on-and-protection-zh"
+    ],
+    "next": [
+      "insulation-creepage-and-clearance-zh"
+    ],
+    "learning_objectives": [
+      "根据峰值电流、充电时间和吸收的能量选定预充电电阻",
+      "在正常运行与硬件极限之间设定过流、过压和过温阈值",
+      "计算检测延迟使实际达到的数值增加多少"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_protection.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Insulation, creepage and clearance",
+    "slug": "insulation-creepage-and-clearance",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "insulation-creepage-and-clearance",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.md",
+    "language": "en",
+    "prerequisites": [
+      "high-side-driving-and-isolation"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Say what clearance and creepage guard against, and which inputs push each of them up",
+      "Measure both distances on a board with grooves, ribs, slots and an isolator",
+      "Check a layout against given distances and state the margin"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_insulation.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "绝缘、爬电距离与电气间隙",
+    "slug": "insulation-creepage-and-clearance-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "insulation-creepage-and-clearance",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "high-side-driving-and-isolation-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "说出电气间隙和爬电距离各自防范什么，以及哪些因素会使它们增大",
+      "在带有槽、隔板、开槽和隔离器的电路板上量出这两个距离",
+      "对照给定距离检查布局，并给出裕量"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_insulation.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "From specification to design review",
+    "slug": "converter-specification-to-design-review",
+    "domain": "power-electronics",
+    "track": "systems-integration",
+    "module": "pe.applications",
+    "concept": "converter-specification-to-design-review",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/systems-integration/converter-specification-to-design-review.md",
+    "language": "en",
+    "prerequisites": [
+      "systems-applications"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Turn an application requirement into specification rows: a quantity, a limit, a condition and a way to verify it",
+      "Review a design against those rows: margin, verdict and the class of evidence behind each",
+      "Find the tightest margin, recompute it at a worst case, and say what the review did not cover"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/design_review.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "从规格到设计评审",
+    "slug": "converter-specification-to-design-review-zh",
+    "domain": "power-electronics",
+    "track": "systems-integration",
+    "module": "pe.applications",
+    "concept": "converter-specification-to-design-review",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/systems-integration/converter-specification-to-design-review.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "systems-applications"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "把一条应用需求写成规格行：物理量、限值、条件和验证方法",
+      "按这些行评审一个设计：裕量、结论，以及每一行背后的证据类别",
+      "找出最紧的裕量，在最坏情况下重新计算，并说出评审没有覆盖什么"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/design_review.py"
     ],
     "estimated_time": 50,
     "tools": [

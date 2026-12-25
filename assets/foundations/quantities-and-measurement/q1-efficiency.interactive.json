@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "q1-efficiency",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "efficiency",
+    "kind": "range",
+    "label": {
+      "en": "Efficiency",
+      "zh-CN": "效率"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "q1-efficiency.f01",
+      "number": 80.0,
+      "value": {
+        "en": "80 %",
+        "zh-CN": "80 %"
+      },
+      "alt": {
+        "en": "Efficiency 80 %: the inverter takes 12.50 kW to deliver 10 kW. The loss of 2500 W is the short part at the end of the upper bar and fills the lower bar to that value; in one hour it is 2.50 kWh of heat.",
+        "zh-CN": "效率 80 %：逆变器输出 10 kW 需要输入 12.50 kW。损耗 2500 W 是上面横条末端的一小段，下面的横条画到这个数值；一小时产生 2.50 kWh 的热量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Input power",
+            "zh-CN": "输入功率"
+          },
+          "value": {
+            "en": "12.50 kW",
+            "zh-CN": "12.50 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "2500 W",
+            "zh-CN": "2500 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat in one hour",
+            "zh-CN": "一小时的热量"
+          },
+          "value": {
+            "en": "2.50 kWh",
+            "zh-CN": "2.50 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q1-efficiency.f02",
+      "number": 85.0,
+      "value": {
+        "en": "85 %",
+        "zh-CN": "85 %"
+      },
+      "alt": {
+        "en": "Efficiency 85 %: the inverter takes 11.76 kW to deliver 10 kW. The loss of 1765 W is the short part at the end of the upper bar and fills the lower bar to that value; in one hour it is 1.76 kWh of heat.",
+        "zh-CN": "效率 85 %：逆变器输出 10 kW 需要输入 11.76 kW。损耗 1765 W 是上面横条末端的一小段，下面的横条画到这个数值；一小时产生 1.76 kWh 的热量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Input power",
+            "zh-CN": "输入功率"
+          },
+          "value": {
+            "en": "11.76 kW",
+            "zh-CN": "11.76 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "1765 W",
+            "zh-CN": "1765 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat in one hour",
+            "zh-CN": "一小时的热量"
+          },
+          "value": {
+            "en": "1.76 kWh",
+            "zh-CN": "1.76 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q1-efficiency.f03",
+      "number": 90.0,
+      "value": {
+        "en": "90 %",
+        "zh-CN": "90 %"
+      },
+      "alt": {
+        "en": "Efficiency 90 %: the inverter takes 11.11 kW to deliver 10 kW. The loss of 1111 W is the short part at the end of the upper bar and fills the lower bar to that value; in one hour it is 1.11 kWh of heat.",
+        "zh-CN": "效率 90 %：逆变器输出 10 kW 需要输入 11.11 kW。损耗 1111 W 是上面横条末端的一小段，下面的横条画到这个数值；一小时产生 1.11 kWh 的热量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Input power",
+            "zh-CN": "输入功率"
+          },
+          "value": {
+            "en": "11.11 kW",
+            "zh-CN": "11.11 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "1111 W",
+            "zh-CN": "1111 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat in one hour",
+            "zh-CN": "一小时的热量"
+          },
+          "value": {
+            "en": "1.11 kWh",
+            "zh-CN": "1.11 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q1-efficiency.f04",
+      "number": 95.0,
+      "value": {
+        "en": "95 %",
+        "zh-CN": "95 %"
+      },
+      "alt": {
+        "en": "Efficiency 95 %: the inverter takes 10.53 kW to deliver 10 kW. The loss of 526 W is the short part at the end of the upper bar and fills the lower bar to that value; in one hour it is 0.53 kWh of heat.",
+        "zh-CN": "效率 95 %：逆变器输出 10 kW 需要输入 10.53 kW。损耗 526 W 是上面横条末端的一小段，下面的横条画到这个数值；一小时产生 0.53 kWh 的热量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Input power",
+            "zh-CN": "输入功率"
+          },
+          "value": {
+            "en": "10.53 kW",
+            "zh-CN": "10.53 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "526 W",
+            "zh-CN": "526 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat in one hour",
+            "zh-CN": "一小时的热量"
+          },
+          "value": {
+            "en": "0.53 kWh",
+            "zh-CN": "0.53 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q1-efficiency.f05",
+      "number": 97.0,
+      "value": {
+        "en": "97 %",
+        "zh-CN": "97 %"
+      },
+      "alt": {
+        "en": "Efficiency 97 %: the inverter takes 10.31 kW to deliver 10 kW. The loss of 309 W is the short part at the end of the upper bar and fills the lower bar to that value; in one hour it is 0.31 kWh of heat.",
+        "zh-CN": "效率 97 %：逆变器输出 10 kW 需要输入 10.31 kW。损耗 309 W 是上面横条末端的一小段，下面的横条画到这个数值；一小时产生 0.31 kWh 的热量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Input power",
+            "zh-CN": "输入功率"
+          },
+          "value": {
+            "en": "10.31 kW",
+            "zh-CN": "10.31 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "309 W",
+            "zh-CN": "309 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat in one hour",
+            "zh-CN": "一小时的热量"
+          },
+          "value": {
+            "en": "0.31 kWh",
+            "zh-CN": "0.31 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q1-efficiency",
+      "number": 98.0,
+      "value": {
+        "en": "98 %",
+        "zh-CN": "98 %"
+      },
+      "alt": {
+        "en": "Efficiency 98 %: the inverter takes 10.20 kW to deliver 10 kW. The loss of 204 W is the short part at the end of the upper bar and fills the lower bar to that value; in one hour it is 0.20 kWh of heat.",
+        "zh-CN": "效率 98 %：逆变器输出 10 kW 需要输入 10.20 kW。损耗 204 W 是上面横条末端的一小段，下面的横条画到这个数值；一小时产生 0.20 kWh 的热量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Input power",
+            "zh-CN": "输入功率"
+          },
+          "value": {
+            "en": "10.20 kW",
+            "zh-CN": "10.20 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "204 W",
+            "zh-CN": "204 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat in one hour",
+            "zh-CN": "一小时的热量"
+          },
+          "value": {
+            "en": "0.20 kWh",
+            "zh-CN": "0.20 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "q1-efficiency.f07",
+      "number": 99.0,
+      "value": {
+        "en": "99 %",
+        "zh-CN": "99 %"
+      },
+      "alt": {
+        "en": "Efficiency 99 %: the inverter takes 10.10 kW to deliver 10 kW. The loss of 101 W is the short part at the end of the upper bar and fills the lower bar to that value; in one hour it is 0.10 kWh of heat.",
+        "zh-CN": "效率 99 %：逆变器输出 10 kW 需要输入 10.10 kW。损耗 101 W 是上面横条末端的一小段，下面的横条画到这个数值；一小时产生 0.10 kWh 的热量。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Input power",
+            "zh-CN": "输入功率"
+          },
+          "value": {
+            "en": "10.10 kW",
+            "zh-CN": "10.10 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss",
+            "zh-CN": "损耗"
+          },
+          "value": {
+            "en": "101 W",
+            "zh-CN": "101 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Heat in one hour",
+            "zh-CN": "一小时的热量"
+          },
+          "value": {
+            "en": "0.10 kWh",
+            "zh-CN": "0.10 kWh"
+          }
+        }
+      ]
+    }
+  ]
+}

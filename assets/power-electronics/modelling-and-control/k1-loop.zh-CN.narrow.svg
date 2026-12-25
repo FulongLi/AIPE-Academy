@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 552.81" width="290" height="364.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压环：误差依次驱动补偿器、调制器和变换器，输出再反馈回来</title>
+<desc id="figure-desc">一幅框图。从左到右排成一行：参考电压进入求和点，误差依次经过补偿器、增益为锯齿波峰值倒数的调制器和变换器；第二个求和点减去从上方进入的负载电流与输出阻抗之积。输出电压从这一行的下方经检测增益返回第一个求和点，符号为负。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电压环：误差依次驱动补偿器、调制器和变换</text>
+<text x="6" y="51.28" class="t">器，输出再反馈回来</text>
+<text x="6" y="75.48" class="s secf">闭合环路的框图；负载电流作为扰动经输出阻抗进入</text>
+<g transform="translate(0 66.21)">
+<line x1="204.2" y1="30.37" x2="204.2" y2="51.46" class="ink"/>
+<polygon points="204.2,62.08 208.66,51.46 199.74,51.46" class="inkf" style="stroke:none"/>
+<text x="214.82" y="49.56" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="204.2" cy="74.21" r="12.14" class="ink white"/>
+<text x="196.61" y="57.52" class="s secf" text-anchor="end">+</text>
+<text x="185.99" y="90.9" class="s secf" text-anchor="end">−</text>
+<line x1="204.2" y1="86.35" x2="204.2" y2="107.44" class="ink"/>
+<polygon points="204.2,118.06 208.66,107.44 199.74,107.44" class="inkf" style="stroke:none"/>
+<text x="214.82" y="105.54" class="s" text-anchor="start"><tspan font-style="italic">e</tspan></text>
+<rect x="155.58" y="118.06" width="97.24" height="63.27" rx="7.59" class="neutral f"/>
+<text x="204.2" y="143.77" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">(s)</tspan></text>
+<text x="204.2" y="166.3" class="s secf" text-anchor="middle">补偿器</text>
+<line x1="204.2" y1="181.33" x2="204.2" y2="202.42" class="ink"/>
+<polygon points="204.2,213.04 208.66,202.42 199.74,202.42" class="inkf" style="stroke:none"/>
+<text x="214.82" y="200.52" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<rect x="155.58" y="213.04" width="97.24" height="63.27" rx="7.59" class="neutral f"/>
+<text x="204.2" y="238.75" class="" text-anchor="middle">1/<tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">ramp</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="204.2" y="261.28" class="s secf" text-anchor="middle">调制器</text>
+<line x1="204.2" y1="276.31" x2="204.2" y2="297.4" class="ink"/>
+<polygon points="204.2,308.02 208.66,297.4 199.74,297.4" class="inkf" style="stroke:none"/>
+<text x="214.82" y="295.5" class="s" text-anchor="start"><tspan font-style="italic">d</tspan></text>
+<rect x="155.58" y="308.02" width="97.24" height="63.27" rx="7.59" class="accent f"/>
+<text x="204.2" y="333.73" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">(s)</tspan></text>
+<text x="204.2" y="356.26" class="s secf" text-anchor="middle">变换器</text>
+<line x1="204.2" y1="371.29" x2="204.2" y2="391.01" class="ink"/>
+<polygon points="204.2,401.63 208.66,391.01 199.74,391.01" class="inkf" style="stroke:none"/>
+<circle cx="204.2" cy="413.77" r="12.14" class="ink white"/>
+<text x="196.61" y="397.08" class="s secf" text-anchor="end">+</text>
+<text x="222.4" y="430.46" class="s secf" text-anchor="start">−</text>
+<line x1="204.2" y1="425.91" x2="204.2" y2="457.77" class="ink"/>
+<polygon points="204.2,468.39 208.66,457.77 199.74,457.77" class="inkf" style="stroke:none"/>
+<text x="214.82" y="456.5" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="249.72" y1="413.77" x2="226.96" y2="413.77" class="ink"/>
+<polygon points="216.34,413.77 226.96,418.23 226.96,409.31" class="inkf" style="stroke:none"/>
+<text x="255.78" y="419.61" class="s" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan>·<tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">load</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="204.2" cy="439.57" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="204.2,439.57 34.34,439.57" class="ink"/>
+<line x1="34.34" y1="439.57" x2="34.34" y2="299.14" class="ink"/>
+<polygon points="34.34,288.52 29.88,299.14 38.81,299.14" class="inkf" style="stroke:none"/>
+<rect x="4" y="225.26" width="60.69" height="63.27" rx="7.59" class="neutral f"/>
+<text x="34.34" y="250.96" class="" text-anchor="middle"><tspan font-style="italic">H</tspan></text>
+<text x="34.34" y="273.5" class="s secf" text-anchor="middle">检测</text>
+<line x1="34.34" y1="225.26" x2="34.34" y2="74.21" class="ink"/>
+<line x1="34.34" y1="74.21" x2="181.44" y2="74.21" class="ink"/>
+<polygon points="192.06,74.21 181.44,69.75 181.44,78.67" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 543.7)">
+
+</g>
+</svg>

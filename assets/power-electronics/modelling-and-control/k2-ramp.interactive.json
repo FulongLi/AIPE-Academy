@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "figure": "k2-ramp",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "ramp",
+    "kind": "range",
+    "label": {
+      "en": "Compensating ramp, as a share of the falling slope",
+      "zh-CN": "补偿斜坡（占下降斜率的比例）"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "k2-ramp.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 %",
+        "zh-CN": "0 %"
+      },
+      "alt": {
+        "en": "Compensating ramp of 0 % of the falling slope at a duty cycle of 0.63: an error of the inductor current is multiplied by −1.71 each period, so it grows.",
+        "zh-CN": "占空比 0.63、补偿斜坡为下降斜率的 0 %：电感电流的误差每周期乘以 −1.71，因此不断增大。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Factor per period",
+            "zh-CN": "每周期乘以"
+          },
+          "value": {
+            "en": "−1.71",
+            "zh-CN": "−1.71"
+          }
+        },
+        {
+          "label": {
+            "en": "Below 1 % of the start after",
+            "zh-CN": "降到起始值 1 % 以下需要"
+          },
+          "value": {
+            "en": "never: it grows",
+            "zh-CN": "不会：误差增大"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k2-ramp.f02",
+      "number": 0.25,
+      "value": {
+        "en": "25 %",
+        "zh-CN": "25 %"
+      },
+      "alt": {
+        "en": "Compensating ramp of 25 % of the falling slope at a duty cycle of 0.63: an error of the inductor current is multiplied by −0.90 each period, and is below 1 % of its start after 44 periods.",
+        "zh-CN": "占空比 0.63、补偿斜坡为下降斜率的 25 %：电感电流的误差每周期乘以 −0.90，44 个周期后降到起始值的 1 % 以下。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Factor per period",
+            "zh-CN": "每周期乘以"
+          },
+          "value": {
+            "en": "−0.90",
+            "zh-CN": "−0.90"
+          }
+        },
+        {
+          "label": {
+            "en": "Below 1 % of the start after",
+            "zh-CN": "降到起始值 1 % 以下需要"
+          },
+          "value": {
+            "en": "44 periods",
+            "zh-CN": "44 个周期"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k2-ramp",
+      "number": 0.5,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "Compensating ramp of 50 % of the falling slope at a duty cycle of 0.63: an error of the inductor current is multiplied by −0.46 each period, and is below 1 % of its start after 6 periods.",
+        "zh-CN": "占空比 0.63、补偿斜坡为下降斜率的 50 %：电感电流的误差每周期乘以 −0.46，6 个周期后降到起始值的 1 % 以下。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Factor per period",
+            "zh-CN": "每周期乘以"
+          },
+          "value": {
+            "en": "−0.46",
+            "zh-CN": "−0.46"
+          }
+        },
+        {
+          "label": {
+            "en": "Below 1 % of the start after",
+            "zh-CN": "降到起始值 1 % 以下需要"
+          },
+          "value": {
+            "en": "6 periods",
+            "zh-CN": "6 个周期"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k2-ramp.f04",
+      "number": 0.75,
+      "value": {
+        "en": "75 %",
+        "zh-CN": "75 %"
+      },
+      "alt": {
+        "en": "Compensating ramp of 75 % of the falling slope at a duty cycle of 0.63: an error of the inductor current is multiplied by −0.19 each period, and is below 1 % of its start after 3 periods.",
+        "zh-CN": "占空比 0.63、补偿斜坡为下降斜率的 75 %：电感电流的误差每周期乘以 −0.19，3 个周期后降到起始值的 1 % 以下。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Factor per period",
+            "zh-CN": "每周期乘以"
+          },
+          "value": {
+            "en": "−0.19",
+            "zh-CN": "−0.19"
+          }
+        },
+        {
+          "label": {
+            "en": "Below 1 % of the start after",
+            "zh-CN": "降到起始值 1 % 以下需要"
+          },
+          "value": {
+            "en": "3 periods",
+            "zh-CN": "3 个周期"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k2-ramp.f05",
+      "number": 1.0,
+      "value": {
+        "en": "100 %",
+        "zh-CN": "100 %"
+      },
+      "alt": {
+        "en": "Compensating ramp of 100 % of the falling slope at a duty cycle of 0.63: an error of the inductor current is multiplied by 0.00 each period, and is below 1 % of its start after 1 period.",
+        "zh-CN": "占空比 0.63、补偿斜坡为下降斜率的 100 %：电感电流的误差每周期乘以 0.00，1 个周期后降到起始值的 1 % 以下。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Factor per period",
+            "zh-CN": "每周期乘以"
+          },
+          "value": {
+            "en": "0.00",
+            "zh-CN": "0.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Below 1 % of the start after",
+            "zh-CN": "降到起始值 1 % 以下需要"
+          },
+          "value": {
+            "en": "1 period",
+            "zh-CN": "1 个周期"
+          }
+        }
+      ]
+    }
+  ]
+}

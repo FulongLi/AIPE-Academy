@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 493.48" width="290" height="325.25" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">计划先升电压、后升功率，一次只走一步</title>
+<desc id="figure-desc">跨越十一步的两条阶梯线。阶段 1 只接通辅助电源，两条线都在零。阶段 2 直流母线电压为 48 伏。阶段 3 电压分五步升到 800 伏，功率保持为零。阶段 4 电压保持 800 伏，功率分四步升到 10 千瓦。电压各步旁标出的储能从约半焦耳增加到约 150 焦耳。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">计划先升电压、后升功率，一次只走一步</text>
+<text x="6" y="49.84" class="s secf">实验程序给出的计划：阶段 1 至 4 各步的直流母线电压</text>
+<text x="6" y="74.04" class="s secf">与功率（分别以 800 V 和 10 kW 为基准），以及直流</text>
+<text x="6" y="98.24" class="s secf">母线的储能（J）</text>
+<g transform="translate(0 110.15)">
+<line x1="58" y1="181.71" x2="424" y2="181.71" class="grid thin"/>
+<text x="48.9" y="187.55" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="144.21" x2="424" y2="144.21" class="grid thin"/>
+<text x="48.9" y="150.05" class="s secf num" text-anchor="end">25</text>
+<line x1="58" y1="106.71" x2="424" y2="106.71" class="grid thin"/>
+<text x="48.9" y="112.55" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="69.21" x2="424" y2="69.21" class="grid thin"/>
+<text x="48.9" y="75.05" class="s secf num" text-anchor="end">75</text>
+<line x1="58" y1="31.71" x2="424" y2="31.71" class="grid thin"/>
+<text x="48.9" y="37.55" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="181.71" x2="424" y2="181.71" class="zero thin"/>
+<line x1="91.27" y1="181.71" x2="91.27" y2="210.08" class="sec thin"/>
+<line x1="124.55" y1="181.71" x2="124.55" y2="210.08" class="sec thin"/>
+<line x1="290.91" y1="181.71" x2="290.91" y2="210.08" class="sec thin"/>
+<polyline points="58,181.71 91.27,181.71 91.27,172.71 124.55,172.71 124.55,162.96 157.82,162.96 157.82,144.21 191.09,144.21 191.09,106.71 224.36,106.71 224.36,69.21 257.64,69.21 257.64,31.71 290.91,31.71 290.91,31.71 324.18,31.71 324.18,31.71 357.45,31.71 357.45,31.71 390.73,31.71 390.73,31.71 424,31.71" class="s1 thick"/>
+<polyline points="58,181.71 91.27,181.71 91.27,181.71 124.55,181.71 124.55,181.71 157.82,181.71 157.82,181.71 191.09,181.71 191.09,181.71 224.36,181.71 224.36,181.71 257.64,181.71 257.64,181.71 290.91,181.71 290.91,144.21 324.18,144.21 324.18,106.71 357.45,106.71 357.45,69.21 390.73,69.21 390.73,31.71 424,31.71" class="s2 thick"/>
+<text x="74.64" y="202.57" class="s secf num" text-anchor="middle">1</text>
+<text x="107.91" y="202.57" class="s secf num" text-anchor="middle">2</text>
+<text x="207.73" y="202.57" class="s secf num" text-anchor="middle">阶段 3</text>
+<text x="357.45" y="202.57" class="s secf num" text-anchor="middle">阶段 4</text>
+<text x="119.99" y="165.2" class="s num" text-anchor="end">0.54 J</text>
+<text x="186.54" y="136.7" class="s num" text-anchor="end">9.40 J</text>
+<text x="219.81" y="99.2" class="s num" text-anchor="end">37.6 J</text>
+<text x="253.08" y="61.7" class="s num" text-anchor="end">84.6 J</text>
+<text x="286.36" y="24.2" class="s num" text-anchor="end">150.4 J</text>
+</g>
+<g transform="translate(0 324.15)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">直流母线电压</text>
+<line x1="162.62" y1="47.23" x2="196" y2="47.23" class="s2 thick"/>
+<text x="205.1" y="52.57" class="s">输出功率</text>
+<text x="6" y="83.45" class="s secf">阶段 1：只接辅助电源。阶段 2：48 V，限流供电。阶段</text>
+<text x="6" y="107.65" class="s secf">3：在四分之一额定电流下分步升压。阶段 4：分步升功</text>
+<text x="6" y="131.85" class="s secf">率。各步和电容均为假设值；这是由模型得出的计划，不</text>
+<text x="6" y="156.05" class="s secf">是试验记录。</text>
+</g>
+</svg>

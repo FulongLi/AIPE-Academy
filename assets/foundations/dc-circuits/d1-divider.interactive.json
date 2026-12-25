@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "d1-divider",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load",
+    "kind": "range",
+    "label": {
+      "en": "Load on the divider",
+      "zh-CN": "分压器的负载"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "d1-divider.f01",
+      "number": 0.0,
+      "value": {
+        "en": "no load",
+        "zh-CN": "空载"
+      },
+      "alt": {
+        "en": "No load: the output is 12 V, and the source still delivers 120 W, all of it lost in the two resistors.",
+        "zh-CN": "空载：输出为 12 V，电源仍然送出 120 W，全部损耗在两只电阻里。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "12 V",
+            "zh-CN": "12 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "0.00 A",
+            "zh-CN": "0.00 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "0 %",
+            "zh-CN": "0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d1-divider.f02",
+      "number": 0.020833,
+      "value": {
+        "en": "48 Ω",
+        "zh-CN": "48 Ω"
+      },
+      "alt": {
+        "en": "Load 48 Ω: the output sags to 11.7 V at 0.24 A. Of 122.9 W from the source, 2.9 W reach the load, an efficiency of 2.3 %.",
+        "zh-CN": "负载 48 Ω：输出降到 11.7 V，负载电流 0.24 A。电源送出 122.9 W，其中 2.9 W 到达负载，效率 2.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "11.7 V",
+            "zh-CN": "11.7 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "0.24 A",
+            "zh-CN": "0.24 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "2.3 %",
+            "zh-CN": "2.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d1-divider.f03",
+      "number": 0.041667,
+      "value": {
+        "en": "24 Ω",
+        "zh-CN": "24 Ω"
+      },
+      "alt": {
+        "en": "Load 24 Ω: the output sags to 11.4 V at 0.48 A. Of 125.7 W from the source, 5.4 W reach the load, an efficiency of 4.3 %.",
+        "zh-CN": "负载 24 Ω：输出降到 11.4 V，负载电流 0.48 A。电源送出 125.7 W，其中 5.4 W 到达负载，效率 4.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "11.4 V",
+            "zh-CN": "11.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "0.48 A",
+            "zh-CN": "0.48 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "4.3 %",
+            "zh-CN": "4.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d1-divider.f04",
+      "number": 0.083333,
+      "value": {
+        "en": "12 Ω",
+        "zh-CN": "12 Ω"
+      },
+      "alt": {
+        "en": "Load 12 Ω: the output sags to 10.9 V at 0.91 A. Of 130.9 W from the source, 9.9 W reach the load, an efficiency of 7.6 %.",
+        "zh-CN": "负载 12 Ω：输出降到 10.9 V，负载电流 0.91 A。电源送出 130.9 W，其中 9.9 W 到达负载，效率 7.6 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "10.9 V",
+            "zh-CN": "10.9 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "0.91 A",
+            "zh-CN": "0.91 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "7.6 %",
+            "zh-CN": "7.6 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d1-divider",
+      "number": 0.208333,
+      "value": {
+        "en": "4.8 Ω",
+        "zh-CN": "4.8 Ω"
+      },
+      "alt": {
+        "en": "Load 4.8 Ω: the output sags to 9.6 V at 2.00 A. Of 144 W from the source, 19.2 W reach the load, an efficiency of 13.3 %.",
+        "zh-CN": "负载 4.8 Ω：输出降到 9.6 V，负载电流 2.00 A。电源送出 144 W，其中 19.2 W 到达负载，效率 13.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "9.6 V",
+            "zh-CN": "9.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "2.00 A",
+            "zh-CN": "2.00 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "13.3 %",
+            "zh-CN": "13.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d1-divider.f06",
+      "number": 0.416667,
+      "value": {
+        "en": "2.4 Ω",
+        "zh-CN": "2.4 Ω"
+      },
+      "alt": {
+        "en": "Load 2.4 Ω: the output sags to 8 V at 3.33 A. Of 160 W from the source, 26.7 W reach the load, an efficiency of 16.7 %.",
+        "zh-CN": "负载 2.4 Ω：输出降到 8 V，负载电流 3.33 A。电源送出 160 W，其中 26.7 W 到达负载，效率 16.7 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "8 V",
+            "zh-CN": "8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "3.33 A",
+            "zh-CN": "3.33 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "16.7 %",
+            "zh-CN": "16.7 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d1-divider.f07",
+      "number": 0.833333,
+      "value": {
+        "en": "1.2 Ω",
+        "zh-CN": "1.2 Ω"
+      },
+      "alt": {
+        "en": "Load 1.2 Ω: the output sags to 6 V at 5.00 A. Of 180 W from the source, 30 W reach the load, an efficiency of 16.7 %.",
+        "zh-CN": "负载 1.2 Ω：输出降到 6 V，负载电流 5.00 A。电源送出 180 W，其中 30 W 到达负载，效率 16.7 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "6 V",
+            "zh-CN": "6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Load current",
+            "zh-CN": "负载电流"
+          },
+          "value": {
+            "en": "5.00 A",
+            "zh-CN": "5.00 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "16.7 %",
+            "zh-CN": "16.7 %"
+          }
+        }
+      ]
+    }
+  ]
+}

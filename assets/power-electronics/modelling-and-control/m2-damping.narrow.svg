@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 522.12" width="290" height="344.12" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Two things damp the resonance, and the stronger one sets Q: the load at heavy load, the series resistance at light load</title>
+<desc id="figure-desc">Quality factor against load resistance from 1 to 100 ohms. A straight rising line is the Q the load alone would give; a horizontal line is the Q the capacitor's series resistance alone would give. The real Q runs below both: it follows the rising line at low resistance and bends towards the horizontal one at high resistance. A dot marks the design.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Two things damp the resonance, and the</text>
+<text x="6" y="51.28" class="t">stronger one sets Q: the load at heavy</text>
+<text x="6" y="76.92" class="t">load, the series resistance at light</text>
+<text x="6" y="102.57" class="t">load</text>
+<text x="6" y="126.77" class="s secf">Q of the pole pair against load resistance,</text>
+<text x="6" y="150.97" class="s secf">both on logarithmic axes; 150 μH, 100 μF,</text>
+<text x="6" y="175.17" class="s secf">series resistance 0.05 Ω</text>
+<g transform="translate(0 190.19)">
+<line x1="58" y1="157.28" x2="428" y2="157.28" class="grid thin"/>
+<text x="48.9" y="163.12" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="112.82" x2="428" y2="112.82" class="grid thin"/>
+<text x="48.9" y="118.66" class="s secf num" text-anchor="end">3</text>
+<line x1="58" y1="64.1" x2="428" y2="64.1" class="grid thin"/>
+<text x="48.9" y="69.94" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="19.64" x2="428" y2="19.64" class="grid thin"/>
+<text x="48.9" y="25.48" class="s secf num" text-anchor="end">30</text>
+<line x1="58" y1="8" x2="58" y2="206" class="grid thin"/>
+<line x1="113.69" y1="8" x2="113.69" y2="206" class="grid thin"/>
+<line x1="187.31" y1="8" x2="187.31" y2="206" class="grid thin"/>
+<line x1="243" y1="8" x2="243" y2="206" class="grid thin"/>
+<line x1="298.69" y1="8" x2="298.69" y2="206" class="grid thin"/>
+<line x1="372.31" y1="8" x2="372.31" y2="206" class="grid thin"/>
+<line x1="428" y1="8" x2="428" y2="206" class="grid thin"/>
+<text x="58" y="226.86" class="s secf num" text-anchor="middle">1</text>
+<text x="113.69" y="226.86" class="s secf num" text-anchor="middle">2</text>
+<text x="187.31" y="226.86" class="s secf num" text-anchor="middle">5</text>
+<text x="243" y="226.86" class="s secf num" text-anchor="middle">10</text>
+<text x="298.69" y="226.86" class="s secf num" text-anchor="middle">20</text>
+<text x="372.31" y="226.86" class="s secf num" text-anchor="middle"></text>
+<text x="438" y="226.86" class="s secf num" text-anchor="end">100 Ω</text>
+<line x1="58" y1="206" x2="428" y2="206" class="zero thin"/>
+<polyline points="58,165.48 370.67,8" class="s2 thick"/>
+<polyline points="58,27.85 428,27.85" class="s3 thick"/>
+<polyline points="58,165.82 62.62,163.62 67.25,161.43 71.88,159.23 76.5,157.04 81.12,154.85 85.75,152.66 90.38,150.48 95,148.3 99.62,146.13 104.25,143.96 108.88,141.79 113.5,139.63 118.12,137.48 122.75,135.34 127.37,133.2 132,131.07 136.62,128.94 141.25,126.83 145.88,124.73 150.5,122.63 155.12,120.55 159.75,118.47 164.38,116.41 169,114.37 173.62,112.33 178.25,110.31 182.88,108.3 187.5,106.31 192.12,104.33 196.75,102.37 201.38,100.43 206,98.5 210.62,96.6 215.25,94.71 219.88,92.85 224.5,91 229.12,89.18 233.75,87.38 238.38,85.6 243,83.84 247.62,82.12 252.25,80.41 256.88,78.74 261.5,77.09 266.12,75.46 270.75,73.87 275.38,72.3 280,70.77 284.62,69.26 289.25,67.79 293.88,66.34 298.5,64.93 303.12,63.55 307.75,62.2 312.38,60.89 317,59.61 321.62,58.36 326.25,57.14 330.88,55.96 335.5,54.81 340.12,53.7 344.75,52.61 349.38,51.56 354,50.55 358.62,49.57 363.25,48.61 367.88,47.7 372.5,46.81 377.12,45.95 381.75,45.13 386.38,44.33 391,43.57 395.62,42.84 400.25,42.13 404.88,41.45 409.5,40.8 414.12,40.17 418.75,39.58 423.38,39 428,38.45" class="s1 thick"/>
+<line x1="58" y1="185.33" x2="428" y2="185.33" class="sec dash"/>
+<text x="421.93" y="177.74" class="s secf" text-anchor="end">Q 0.5: below it, two separate corners</text>
+<circle cx="184.03" cy="107.8" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="196.17" y="124.49" class="s" text-anchor="start">Q 3.40</text>
+</g>
+<g transform="translate(0 429.57)">
+<line x1="6" y1="45.56" x2="39.38" y2="45.56" class="s1 thick"/>
+<text x="48.48" y="50.9" class="s">Q of the circuit</text>
+<line x1="212.02" y1="45.56" x2="245.4" y2="45.56" class="s2 thick"/>
+<text x="254.5" y="50.9" class="s">load alone</text>
+<line x1="6" y1="71.43" x2="39.38" y2="71.43" class="s3 thick"/>
+<text x="48.48" y="76.77" class="s">series resistance alone: 24.5</text>
+</g>
+</svg>
