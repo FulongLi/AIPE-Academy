@@ -14,20 +14,20 @@
   },
   "counts": {
     "available": 6,
-    "draft": 51,
+    "draft": 55,
     "external": 34,
     "outline": 8,
-    "planned": 45
+    "planned": 43
   },
   "schema_version": "0.1.0",
   "subjects": [
     {
       "counts": {
         "available": 2,
-        "draft": 16,
+        "draft": 20,
         "external": 1,
         "outline": 3,
-        "planned": 8
+        "planned": 6
       },
       "domain": "foundations",
       "modules": [
@@ -791,33 +791,102 @@
           "id": "f.signals",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/transfer_functions.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Derive a transfer function with the Laplace variable and sketch its magnitude and phase."
+                "Write the transfer function of a simple circuit with the variable s, and find its poles and zeros",
+                "Sketch gain in decibels and phase in degrees against frequency from corner frequencies, slopes and a quality factor",
+                "Say how much of a given frequency an LC filter lets through"
               ],
               "prerequisites": [
                 "phasors-impedance-and-ac-power",
-                "rlc-circuits-and-resonance"
+                "capacitors-inductors-and-rc-rl-transients"
               ],
               "slug": "transfer-functions-and-bode-plots",
-              "title": "Transfer functions and Bode plots"
+              "title": "Transfer functions and Bode plots",
+              "translations": {
+                "zh-CN": "transfer-functions-and-bode-plots-zh"
+              },
+              "url": "/academy/foundations/transfer-functions-and-bode-plots/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/transfer_functions.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "用变量 s 写出简单电路的传递函数，并找出它的极点和零点",
+                "根据转折频率、斜率和品质因数，画出以分贝表示的增益和以度表示的相位随频率变化的草图",
+                "说明 LC 滤波器让某个给定频率通过多少"
+              ],
+              "prerequisites": [
+                "phasors-impedance-and-ac-power-zh",
+                "capacitors-inductors-and-rc-rl-transients-zh"
+              ],
+              "slug": "transfer-functions-and-bode-plots-zh",
+              "title": "传递函数与 Bode 图",
+              "translations": {
+                "en": "transfer-functions-and-bode-plots"
+              },
+              "url": "/academy/foundations/transfer-functions-and-bode-plots-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/feedback_margins.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Read phase and gain margin from a loop gain and connect them to step response."
+                "Find the loop gain of a feedback loop and say what it does to the error",
+                "Read crossover frequency, phase margin and gain margin on the Bode plot of a loop gain",
+                "Predict from the phase margin how the closed loop answers a step"
               ],
               "prerequisites": [
                 "transfer-functions-and-bode-plots"
               ],
               "slug": "feedback-loop-gain-and-stability-margins",
-              "title": "Feedback, loop gain and stability margins"
+              "title": "Feedback, loop gain and stability margins",
+              "translations": {
+                "zh-CN": "feedback-loop-gain-and-stability-margins-zh"
+              },
+              "url": "/academy/foundations/feedback-loop-gain-and-stability-margins/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/feedback_margins.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "求出反馈环路的环路增益，并说明它对误差的作用",
+                "在环路增益的 Bode 图上读出穿越频率、相位裕度和增益裕度",
+                "根据相位裕度预测闭环对阶跃的响应"
+              ],
+              "prerequisites": [
+                "transfer-functions-and-bode-plots-zh"
+              ],
+              "slug": "feedback-loop-gain-and-stability-margins-zh",
+              "title": "反馈、环路增益与稳定裕度",
+              "translations": {
+                "en": "feedback-loop-gain-and-stability-margins"
+              },
+              "url": "/academy/foundations/feedback-loop-gain-and-stability-margins-zh/"
             }
           ],
           "requires": [

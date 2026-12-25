@@ -1139,6 +1139,104 @@
     },
     {
       "academic_references": [
+        "mit-6-302-2007"
+      ],
+      "concept": "feedback-loop-gain-and-stability-margins",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/feedback_margins.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the loop gain of a feedback loop and say what it does to the error",
+        "Read crossover frequency, phase margin and gain margin on the Bode plot of a loop gain",
+        "Predict from the phase margin how the closed loop answers a step"
+      ],
+      "level": "undergraduate",
+      "module": "f.signals",
+      "next": [],
+      "prerequisites": [
+        "transfer-functions-and-bode-plots"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ad9c6aa7c2c496906001e2f1e279b18550a3ce327a990ce0bd60cc6248920b71",
+      "slug": "feedback-loop-gain-and-stability-margins",
+      "source": "curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Feedback, loop gain and stability margins",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "signals-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "feedback-loop-gain-and-stability-margins",
+        "zh-CN": "feedback-loop-gain-and-stability-margins-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/feedback-loop-gain-and-stability-margins/"
+    },
+    {
+      "academic_references": [
+        "mit-6-302-2007"
+      ],
+      "concept": "feedback-loop-gain-and-stability-margins",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/feedback_margins.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "求出反馈环路的环路增益，并说明它对误差的作用",
+        "在环路增益的 Bode 图上读出穿越频率、相位裕度和增益裕度",
+        "根据相位裕度预测闭环对阶跃的响应"
+      ],
+      "level": "undergraduate",
+      "module": "f.signals",
+      "next": [],
+      "prerequisites": [
+        "transfer-functions-and-bode-plots-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "599977bb5fe401247821c933af6c283d818098eac9f758a94998a8851cc4be3d",
+      "slug": "feedback-loop-gain-and-stability-margins-zh",
+      "source": "curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "反馈、环路增益与稳定裕度",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "signals-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "feedback-loop-gain-and-stability-margins",
+        "zh-CN": "feedback-loop-gain-and-stability-margins-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/feedback-loop-gain-and-stability-margins-zh/"
+    },
+    {
+      "academic_references": [
         "mit-8-02-2007",
         "mit-6-013-2005"
       ],
@@ -3186,6 +3284,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-systems/three-phase-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-003-2011"
+      ],
+      "concept": "transfer-functions-and-bode-plots",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/transfer_functions.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write the transfer function of a simple circuit with the variable s, and find its poles and zeros",
+        "Sketch gain in decibels and phase in degrees against frequency from corner frequencies, slopes and a quality factor",
+        "Say how much of a given frequency an LC filter lets through"
+      ],
+      "level": "undergraduate",
+      "module": "f.signals",
+      "next": [
+        "feedback-loop-gain-and-stability-margins"
+      ],
+      "prerequisites": [
+        "phasors-impedance-and-ac-power",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "74836ac4d77cddd4f482dc603202232d5c1d8b240217aa1c055552744e0e6934",
+      "slug": "transfer-functions-and-bode-plots",
+      "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Transfer functions and Bode plots",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "signals-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "transfer-functions-and-bode-plots",
+        "zh-CN": "transfer-functions-and-bode-plots-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/transfer-functions-and-bode-plots/"
+    },
+    {
+      "academic_references": [
+        "mit-6-003-2011"
+      ],
+      "concept": "transfer-functions-and-bode-plots",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/transfer_functions.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用变量 s 写出简单电路的传递函数，并找出它的极点和零点",
+        "根据转折频率、斜率和品质因数，画出以分贝表示的增益和以度表示的相位随频率变化的草图",
+        "说明 LC 滤波器让某个给定频率通过多少"
+      ],
+      "level": "undergraduate",
+      "module": "f.signals",
+      "next": [
+        "feedback-loop-gain-and-stability-margins-zh"
+      ],
+      "prerequisites": [
+        "phasors-impedance-and-ac-power-zh",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ac41f9043135174cf22dfdfbbc7155412ca2a7bf98c115b40b1f7f20f8ce0554",
+      "slug": "transfer-functions-and-bode-plots-zh",
+      "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "传递函数与 Bode 图",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "signals-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "transfer-functions-and-bode-plots",
+        "zh-CN": "transfer-functions-and-bode-plots-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/transfer-functions-and-bode-plots-zh/"
     },
     {
       "academic_references": [

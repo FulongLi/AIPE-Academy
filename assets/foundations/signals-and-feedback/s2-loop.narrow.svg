@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330.21" width="290" height="217.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A loop acts on the difference between what it wants and what it has</title>
+<desc id="figure-desc">Placeholder for a block diagram. The reference enters a subtraction; the measured output is taken away from it and the difference, the error, goes through the controller, the delay and the plant to the output, which is fed back to the subtraction.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A loop acts on the difference between</text>
+<text x="6" y="51.28" class="t">what it wants and what it has</text>
+<text x="6" y="75.48" class="s secf">Block diagram of the loop of this lesson</text>
+<g transform="translate(0 88.57)">
+<rect x="40" y="8" width="360" height="162.86" rx="6" class="neutral f"/>
+<text x="220" y="30" class="s secf" text-anchor="middle">Schematic to be drawn with the drawing kit</text>
+<text x="220" y="61.71" class="" text-anchor="middle">reference minus measured output</text>
+<text x="220" y="86.74" class="" text-anchor="middle">= error: controller, delay, plant</text>
+<text x="220" y="111.78" class="" text-anchor="middle">output, fed back to the subtraction</text>
+<text x="220" y="136.81" class="" text-anchor="middle">loop gain T: once round the loop</text>
+</g>
+<g transform="translate(0 268.53)">
+<text x="6" y="24.2" class="s secf">Placeholder 's2-loop': no circuit is drawn by</text>
+<text x="6" y="48.4" class="s secf">hand in this repository.</text>
+</g>
+</svg>

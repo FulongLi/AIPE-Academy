@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 410.39" width="290" height="270.48" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Each tenfold loop gain leaves about a tenth of the error</title>
+<desc id="figure-desc">A curve that falls from left to right on logarithmic axes. At a loop gain of 1 the error is 50 percent of the reference, at 10 it is 9.1 percent, at 100 0.99 percent and at 1000 0.10 percent.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Each tenfold loop gain leaves about a</text>
+<text x="6" y="51.28" class="t">tenth of the error</text>
+<text x="6" y="75.48" class="s secf">Remaining error, as a percentage of the</text>
+<text x="6" y="99.68" class="s secf">reference, against a constant loop gain; both</text>
+<text x="6" y="123.88" class="s secf">axes logarithmic</text>
+<g transform="translate(0 138.9)">
+<line x1="72.48" y1="14" x2="72.48" y2="174" class="grid thin"/>
+<line x1="169.01" y1="14" x2="169.01" y2="174" class="grid thin"/>
+<line x1="265.55" y1="14" x2="265.55" y2="174" class="grid thin"/>
+<line x1="362.08" y1="14" x2="362.08" y2="174" class="grid thin"/>
+<line x1="58" y1="22.42" x2="420" y2="22.42" class="grid thin"/>
+<text x="48.9" y="28.26" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="64.53" x2="420" y2="64.53" class="grid thin"/>
+<text x="48.9" y="70.37" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="106.63" x2="420" y2="106.63" class="grid thin"/>
+<text x="48.9" y="112.47" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="148.74" x2="420" y2="148.74" class="grid thin"/>
+<text x="48.9" y="154.58" class="s secf num" text-anchor="end">0.1</text>
+<polyline points="58,32.21 61.02,32.77 64.03,33.35 67.05,33.95 70.07,34.58 73.08,35.23 76.1,35.9 79.12,36.6 82.13,37.32 85.15,38.07 88.17,38.84 91.18,39.63 94.2,40.44 97.22,41.28 100.23,42.13 103.25,43.01 106.27,43.91 109.28,44.83 112.3,45.77 115.32,46.73 118.33,47.7 121.35,48.7 124.37,49.71 127.38,50.74 130.4,51.78 133.42,52.84 136.43,53.91 139.45,55 142.47,56.1 145.48,57.22 148.5,58.34 151.52,59.48 154.53,60.63 157.55,61.78 160.57,62.95 163.58,64.13 166.6,65.31 169.62,66.51 172.63,67.71 175.65,68.92 178.67,70.13 181.68,71.36 184.7,72.58 187.72,73.82 190.73,75.06 193.75,76.3 196.77,77.55 199.78,78.8 202.8,80.06 205.82,81.32 208.83,82.59 211.85,83.86 214.87,85.13 217.88,86.4 220.9,87.68 223.92,88.96 226.93,90.24 229.95,91.53 232.97,92.81 235.98,94.1 239,95.39 242.02,96.69 245.03,97.98 248.05,99.28 251.07,100.57 254.08,101.87 257.1,103.17 260.12,104.47 263.13,105.77 266.15,107.07 269.17,108.38 272.18,109.68 275.2,110.99 278.22,112.29 281.23,113.6 284.25,114.91 287.27,116.21 290.28,117.52 293.3,118.83 296.32,120.14 299.33,121.45 302.35,122.76 305.37,124.07 308.38,125.38 311.4,126.69 314.42,128 317.43,129.32 320.45,130.63 323.47,131.94 326.48,133.25 329.5,134.57 332.52,135.88 335.53,137.19 338.55,138.51 341.57,139.82 344.58,141.13 347.6,142.45 350.62,143.76 353.63,145.07 356.65,146.39 359.67,147.7 362.68,149.02 365.7,150.33 368.72,151.65 371.73,152.96 374.75,154.28 377.77,155.59 380.78,156.91 383.8,158.22 386.82,159.54 389.83,160.85 392.85,162.17 395.87,163.48 398.88,164.8 401.9,166.11 404.92,167.43 407.93,168.74 410.95,170.06 413.97,171.37 416.98,172.69 420,174" class="s1 thick"/>
+<circle cx="72.48" cy="35.1" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="83.1" y="24.48" class="s" text-anchor="start">50 %</text>
+<circle cx="169.01" cy="66.27" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="179.63" y="55.65" class="s" text-anchor="start">9.1 %</text>
+<circle cx="265.55" cy="106.81" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="276.17" y="96.19" class="s" text-anchor="start">0.99 %</text>
+<circle cx="362.08" cy="148.76" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="372.7" y="138.13" class="s" text-anchor="start">0.10 %</text>
+<line x1="58" y1="174" x2="420" y2="174" class="zero thin"/>
+<text x="72.48" y="194.86" class="s secf num" text-anchor="middle">1</text>
+<text x="169.01" y="194.86" class="s secf num" text-anchor="middle">10</text>
+<text x="265.55" y="194.86" class="s secf num" text-anchor="middle">100</text>
+<text x="362.08" y="194.86" class="s secf num" text-anchor="middle">1000</text>
+</g>
+<g transform="translate(0 348.71)">
+<text x="6" y="24.2" class="s secf">Horizontal: loop gain T. The error is the</text>
+<text x="6" y="48.4" class="s secf">share 1/(1 + T) of the reference.</text>
+</g>
+</svg>

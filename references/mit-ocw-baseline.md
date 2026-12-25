@@ -239,7 +239,7 @@ Scope (AIPE summary in its own words):
 | Available public resources | Lecture Videos, Lecture Notes, Problem Sets, Problem Set Solutions, Exams, Exam Solutions |
 | Main knowledge areas (AIPE tags) | signals-and-systems, lti-systems, discrete-time-systems, z-transform, laplace-transform, convolution, frequency-response, bode-plots, feedback-control, fourier-analysis, sampling-and-quantization, modulation |
 | Relevant AIPE modules | `f.signals` (core), `pe.control` (introductory), `f.computation` (introductory), `f.magnetism` (introductory) |
-| Lessons citing this course | `periodic-waveforms-average-rms-and-harmonics`, `periodic-waveforms-average-rms-and-harmonics-zh` |
+| Lessons citing this course | `periodic-waveforms-average-rms-and-harmonics`, `periodic-waveforms-average-rms-and-harmonics-zh`, `transfer-functions-and-bode-plots`, `transfer-functions-and-bode-plots-zh` |
 | Access limitations | All eight HTML pages returned HTTP 200 on 2026-10-20; six of them (home page, syllabus, calendar, lecture-notes listing, readings, video gallery index) were re-fetched during finalisation and all titles recorded here we…; Lecture-note PDFs (25), problem-set and solution PDFs (28), exam PDFs (22), the supplementary-notes PDFs (11), the image files attached to problem sets 5 and 11, the course download ZIP and the lecture videos were delib…; The video gallery index lists titles only; individual video pages (and any transcripts) were not opened, so video durations and contents are unknown; (+3 more in the JSON source) |
 | Verification | verified on 2026-10-20 (HTTP 200; syllabus HTTP 200) |
 
@@ -417,7 +417,7 @@ MIT presents 6.012 Microelectronic Devices and Circuits (Fall 2005, undergraduat
 | Available public resources | Problem Sets, Exams |
 | Main knowledge areas (AIPE tags) | feedback-control, classical-control, stability-analysis, root-locus, nyquist-criterion, bode-plots-gain-phase-margin, steady-state-error, loop-compensation, minor-loop-compensation, op-amp-compensation, linearization, phase-locked-loops, describing-functions, servomotor-control |
 | Relevant AIPE modules | `pe.control` (core), `f.signals` (partial), `pe.modelling` (partial), `ps.grid-converters` (introductory) |
-| Lessons citing this course | `dq-frame-and-current-loop`, `dq-frame-and-current-loop-zh` |
+| Lessons citing this course | `dq-frame-and-current-loop`, `dq-frame-and-current-loop-zh`, `feedback-loop-gain-and-stability-margins`, `feedback-loop-gain-and-stability-margins-zh` |
 | Access limitations | No lecture notes are published for this course: the course menu has no Lecture Notes or Readings section, and the syllabus states that the course reference text (Lundberg's notes) is not available on OCW. Lecture conten…; No lecture videos of the 2007 offering exist; the Video Resources page only points to the separate OCW resource RES.6-010 (1985 Roberge lectures, 20 videos), which is a condensed earlier version of the subject, not a re…; Recitation handouts are missing for R21 (Block diagrams from circuits) and R22 (Return ratio); the page says these recitations were given by teaching assistants.; (+5 more in the JSON source) |
 | Verification | verified on 2026-10-20 (HTTP 200; syllabus HTTP 200) |
 
