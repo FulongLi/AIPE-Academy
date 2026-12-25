@@ -112,7 +112,7 @@ def fig_circuit() -> Figure:
                    "一个电路。左边原来是两只开关的位置上，是一个大小为占空比乘输入电压的电压源。电感从它沿上方通向输出节点。"
                    "从输出节点向下，电容与其串联电阻串联，旁边是负载电阻，都接到公共回线。"))
     sch = Schematic(fig, y=30)
-    src = sch.part("source", (2, 6), label=sym("d") + "\u00b7" + sym("v", "in"), accent=True)
+    src = sch.part("source_controlled_v", (2, 6), label=sym("d") + "\u00b7" + sym("v", "in"), accent=True)
     ind = sch.part("inductor", (8, 1), "left", label=sym("L"))
     esr = sch.part("resistor", (16, 3), label=sym("r", "C"))
     cap = sch.part("capacitor", (16, 9), label=sym("C"))
