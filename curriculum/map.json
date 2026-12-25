@@ -27,7 +27,8 @@
         {
           "id": "f.quantities",
           "lessons": [
-            "quantities-units-and-estimation"
+            "quantities-units-and-estimation",
+            "quantities-units-and-estimation-zh"
           ]
         },
         {
@@ -35,7 +36,9 @@
           "lessons": [
             "first-circuit-zh",
             "dc-circuit-fundamentals",
-            "circuit-analysis-methods"
+            "dc-circuit-fundamentals-zh",
+            "circuit-analysis-methods",
+            "circuit-analysis-methods-zh"
           ]
         },
         {
@@ -50,7 +53,8 @@
           "lessons": [
             "capacitors-inductors-and-rc-rl-transients",
             "capacitors-inductors-and-rc-rl-transients-zh",
-            "rlc-circuits-and-resonance"
+            "rlc-circuits-and-resonance",
+            "rlc-circuits-and-resonance-zh"
           ]
         },
         {
@@ -59,6 +63,7 @@
             "periodic-waveforms-average-rms-and-harmonics",
             "periodic-waveforms-average-rms-and-harmonics-zh",
             "complex-numbers-for-ac-circuits",
+            "complex-numbers-for-ac-circuits-zh",
             "phasors-impedance-and-ac-power",
             "phasors-impedance-and-ac-power-zh"
           ]
@@ -67,39 +72,48 @@
           "id": "f.computation",
           "lessons": [
             "python-for-engineering-calculations",
-            "numerical-integration-of-circuit-equations"
+            "python-for-engineering-calculations-zh",
+            "numerical-integration-of-circuit-equations",
+            "numerical-integration-of-circuit-equations-zh"
           ]
         },
         {
           "id": "f.electromagnetism",
           "lessons": [
-            "fields-flux-and-induction"
+            "fields-flux-and-induction",
+            "fields-flux-and-induction-zh"
           ]
         },
         {
           "id": "f.electronics",
           "lessons": [
             "diodes-and-transistors-as-switches",
-            "measuring-voltage-current-and-time"
+            "diodes-and-transistors-as-switches-zh",
+            "measuring-voltage-current-and-time",
+            "measuring-voltage-current-and-time-zh"
           ]
         },
         {
           "id": "f.magnetism",
           "lessons": [
-            "magnetic-circuits-and-inductance"
+            "magnetic-circuits-and-inductance",
+            "magnetic-circuits-and-inductance-zh"
           ]
         },
         {
           "id": "f.linear-algebra",
           "lessons": [
-            "vectors-matrices-and-state-space"
+            "vectors-matrices-and-state-space",
+            "vectors-matrices-and-state-space-zh"
           ]
         },
         {
           "id": "f.signals",
           "lessons": [
             "transfer-functions-and-bode-plots",
-            "feedback-loop-gain-and-stability-margins"
+            "transfer-functions-and-bode-plots-zh",
+            "feedback-loop-gain-and-stability-margins",
+            "feedback-loop-gain-and-stability-margins-zh"
           ]
         }
       ]
@@ -266,13 +280,17 @@
           "lessons": [
             "practical-design",
             "from-schematic-to-prototype",
+            "from-schematic-to-prototype-zh",
             "current-and-voltage-sensing",
             "current-and-voltage-sensing-zh",
             "probing-switching-waveforms",
             "probing-switching-waveforms-zh",
             "measuring-efficiency-and-loss",
+            "measuring-efficiency-and-loss-zh",
             "precharge-and-converter-protection",
-            "insulation-creepage-and-clearance"
+            "precharge-and-converter-protection-zh",
+            "insulation-creepage-and-clearance",
+            "insulation-creepage-and-clearance-zh"
           ]
         },
         {
@@ -301,7 +319,8 @@
           "id": "pe.applications",
           "lessons": [
             "systems-applications",
-            "converter-specification-to-design-review"
+            "converter-specification-to-design-review",
+            "converter-specification-to-design-review-zh"
           ]
         },
         {
@@ -546,116 +565,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "quantities-units-and-estimation",
-      "kind": "planned",
-      "title": "Quantities, units and engineering estimation",
-      "module": "f.quantities",
-      "language": "en",
-      "learning_objective": "Carry SI units and prefixes through a calculation and judge whether a result has a plausible order of magnitude.",
-      "prerequisites": []
-    },
-    {
-      "slug": "circuit-analysis-methods",
-      "kind": "planned",
-      "title": "Node, mesh and equivalent-circuit methods",
-      "module": "f.dc-circuits",
-      "language": "en",
-      "learning_objective": "Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis.",
-      "prerequisites": [
-        "dc-circuit-fundamentals"
-      ]
-    },
-    {
-      "slug": "rlc-circuits-and-resonance",
-      "kind": "planned",
-      "title": "RLC circuits and resonance",
-      "module": "f.dynamics",
-      "language": "en",
-      "learning_objective": "Find natural frequency, damping and quality factor of a second-order circuit from its component values.",
-      "prerequisites": [
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "python-for-engineering-calculations",
-      "kind": "planned",
-      "title": "Python for engineering calculations",
-      "module": "f.computation",
-      "language": "en",
-      "learning_objective": "Write a short, checked Python calculation with units, assertions and a plot.",
-      "prerequisites": [
-        "dc-circuit-fundamentals"
-      ]
-    },
-    {
-      "slug": "numerical-integration-of-circuit-equations",
-      "kind": "planned",
-      "title": "Numerical integration of circuit equations",
-      "module": "f.computation",
-      "language": "en",
-      "learning_objective": "Integrate a circuit's differential equations with a fixed step and recognise step-size error.",
-      "prerequisites": [
-        "python-for-engineering-calculations"
-      ]
-    },
-    {
-      "slug": "diodes-and-transistors-as-switches",
-      "kind": "planned",
-      "title": "Diodes and transistors as switches",
-      "module": "f.electronics",
-      "language": "en",
-      "learning_objective": "Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.",
-      "prerequisites": [
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "measuring-voltage-current-and-time",
-      "kind": "planned",
-      "title": "Measuring voltage, current and time",
-      "module": "f.electronics",
-      "language": "en",
-      "learning_objective": "Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out.",
-      "prerequisites": [
-        "periodic-waveforms-average-rms-and-harmonics"
-      ]
-    },
-    {
-      "slug": "magnetic-circuits-and-inductance",
-      "kind": "planned",
-      "title": "Magnetic circuits, inductance and saturation",
-      "module": "f.magnetism",
-      "language": "en",
-      "learning_objective": "Compute inductance and peak flux density of a gapped core from a reluctance model and say what saturation does to an inductor.",
-      "prerequisites": [
-        "fields-flux-and-induction",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "transfer-functions-and-bode-plots",
-      "kind": "planned",
-      "title": "Transfer functions and Bode plots",
-      "module": "f.signals",
-      "language": "en",
-      "learning_objective": "Derive a transfer function with the Laplace variable and sketch its magnitude and phase.",
-      "prerequisites": [
-        "phasors-impedance-and-ac-power",
-        "rlc-circuits-and-resonance"
-      ]
-    },
-    {
-      "slug": "feedback-loop-gain-and-stability-margins",
-      "kind": "planned",
-      "title": "Feedback, loop gain and stability margins",
-      "module": "f.signals",
-      "language": "en",
-      "learning_objective": "Read phase and gain margin from a loop gain and connect them to step response.",
-      "prerequisites": [
-        "transfer-functions-and-bode-plots"
-      ]
     },
     {
       "slug": "mosfet-and-igbt-structure",
@@ -1269,17 +1178,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "from-schematic-to-prototype",
-      "kind": "planned",
-      "title": "From schematic to prototype: a bring-up plan",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Plan the staged power-up of a converter prototype with defined observations and stop conditions.",
-      "prerequisites": [
-        "practical-design"
-      ]
-    },
-    {
       "slug": "power-semiconductor-characterisation-guide",
       "kind": "article",
       "title": "Power Semiconductor Characterisation: Electrical, Thermal and Reliability Testing",
@@ -1553,17 +1451,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "converter-specification-to-design-review",
-      "kind": "planned",
-      "title": "From specification to design review",
-      "module": "pe.applications",
-      "language": "en",
-      "learning_objective": "Turn an application requirement into a converter specification and review a design against it.",
-      "prerequisites": [
-        "systems-applications"
-      ]
-    },
-    {
       "slug": "sst-ac-dc-front-end",
       "kind": "article",
       "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
@@ -1743,39 +1630,6 @@
       ]
     },
     {
-      "slug": "measuring-efficiency-and-loss",
-      "kind": "planned",
-      "title": "Measuring efficiency and loss",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.",
-      "prerequisites": [
-        "loss-breakdown-and-efficiency-curves"
-      ]
-    },
-    {
-      "slug": "precharge-and-converter-protection",
-      "kind": "planned",
-      "title": "Pre-charge and converter protection",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.",
-      "prerequisites": [
-        "dead-time-miller-turn-on-and-protection"
-      ]
-    },
-    {
-      "slug": "insulation-creepage-and-clearance",
-      "kind": "planned",
-      "title": "Insulation, creepage and clearance",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Say what sets creepage and clearance, and place given distances on a board.",
-      "prerequisites": [
-        "high-side-driving-and-isolation"
-      ]
-    },
-    {
       "slug": "pcb-cooling-of-surface-mount-devices",
       "kind": "planned",
       "title": "Cooling surface-mount devices through the board",
@@ -1784,28 +1638,6 @@
       "learning_objective": "Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.",
       "prerequisites": [
         "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
-      "slug": "fields-flux-and-induction",
-      "kind": "planned",
-      "title": "Electric and magnetic fields, flux and induction",
-      "module": "f.electromagnetism",
-      "language": "en",
-      "learning_objective": "Relate voltage to changing flux linkage and current to magnetic field with Faraday's and Ampere's laws.",
-      "prerequisites": [
-        "rates-areas-and-first-order-equations"
-      ]
-    },
-    {
-      "slug": "vectors-matrices-and-state-space",
-      "kind": "planned",
-      "title": "Vectors, matrices and state space",
-      "module": "f.linear-algebra",
-      "language": "en",
-      "learning_objective": "Write a circuit as a state-space model and read its eigenvalues as time constants.",
-      "prerequisites": [
-        "rlc-circuits-and-resonance"
       ]
     },
     {
@@ -1840,17 +1672,6 @@
       "prerequisites": [
         "voltage-mode-control-and-compensator-design",
         "conducted-emi-and-filter-design"
-      ]
-    },
-    {
-      "slug": "complex-numbers-for-ac-circuits",
-      "kind": "planned",
-      "title": "Complex numbers for AC circuits",
-      "module": "f.ac",
-      "language": "en",
-      "learning_objective": "Add, multiply and turn complex numbers in rectangular and polar form, and read the exponential with an imaginary exponent as a turn of an arrow.",
-      "prerequisites": [
-        "periodic-waveforms-average-rms-and-harmonics"
       ]
     }
   ]

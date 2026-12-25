@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 286.96" width="720" height="469.57" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A delay between the voltage and the current channel matters most where the power factor is low</title>
+<desc id="figure-desc">Two parallel rising straight lines of the power error against the delay between the channels from 0.1 to 100 microseconds. The line of the filter inductor, whose power factor is near zero, lies about fifty times above the line of the inverter's AC side with a power factor of 0.9. Both are marked at 10 microseconds.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A delay between the voltage and the current channel matters most where the power</text>
+<text x="6" y="23.83" class="t">factor is low</text>
+<text x="6" y="34.47" class="s secf">Calculation: error of the power read, in % of that power, against the delay between the channels in μs</text>
+<text x="6" y="45.1" class="s secf">at 50 Hz; both axes logarithmic</text>
+<g transform="translate(0 51.21)">
+<line x1="44" y1="136.56" x2="424" y2="136.56" class="grid thin"/>
+<text x="40.33" y="139.13" class="s secf num" text-anchor="end">0.01</text>
+<line x1="44" y1="105.79" x2="424" y2="105.79" class="grid thin"/>
+<text x="40.33" y="108.36" class="s secf num" text-anchor="end">0.1</text>
+<line x1="44" y1="75.03" x2="424" y2="75.03" class="grid thin"/>
+<text x="40.33" y="77.59" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="44.26" x2="424" y2="44.26" class="grid thin"/>
+<text x="40.33" y="46.82" class="s secf num" text-anchor="end">10</text>
+<line x1="44" y1="13.49" x2="424" y2="13.49" class="grid thin"/>
+<text x="40.33" y="16.05" class="s secf num" text-anchor="end">100 %</text>
+<line x1="44" y1="7.33" x2="44" y2="167.33" class="grid thin"/>
+<line x1="170.67" y1="7.33" x2="170.67" y2="167.33" class="grid thin"/>
+<line x1="297.33" y1="7.33" x2="297.33" y2="167.33" class="grid thin"/>
+<line x1="424" y1="7.33" x2="424" y2="167.33" class="grid thin"/>
+<text x="44" y="176.5" class="s secf num" text-anchor="middle">0.1</text>
+<text x="170.67" y="176.5" class="s secf num" text-anchor="middle">1</text>
+<text x="297.33" y="176.5" class="s secf num" text-anchor="middle">10</text>
+<text x="424" y="176.5" class="s secf num" text-anchor="middle">100 μs</text>
+<line x1="44" y1="167.33" x2="424" y2="167.33" class="zero thin"/>
+<polyline points="44,109.66 424,17.36" class="s2 thick"/>
+<circle cx="297.33" cy="48.13" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,161.72 424,69.42" class="s1 thick"/>
+<circle cx="297.33" cy="100.19" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="293.06" y="44.46" class="s num" text-anchor="end">7.5 %</text>
+<text x="301.61" y="109.35" class="s num" text-anchor="start">0.15 %</text>
+</g>
+<g transform="translate(0 234.16)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s2 thick"/>
+<text x="23.11" y="23.1" class="s">filter inductor, power factor 0.042</text>
+<line x1="180.84" y1="20.75" x2="194.29" y2="20.75" class="s1 thick"/>
+<text x="197.96" y="23.1" class="s">AC side, power factor 0.9</text>
+<text x="6" y="36.67" class="s secf">Marked: a delay of 10 μs, assumed. On the AC side it misreads 15.2 W of the 10 kW. A calculation at the</text>
+<text x="6" y="47.3" class="s secf">fundamental, not a measurement.</text>
+</g>
+</svg>

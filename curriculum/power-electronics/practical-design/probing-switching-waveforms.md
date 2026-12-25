@@ -100,7 +100,7 @@ with the load current $$I_L$$, in A: 18.1 μJ per nanosecond here, too much at t
 
 In the model the turn-off energy reads +5.0 % per nanosecond, the turn-on energy −3.6 % and their sum −0.6 %. So remove the delay first, and judge a loss by the sum. At the terminals a turn-off also counts the energy stored in the output capacitance: 314 μJ, where the channel dissipates 268 μJ.
 
-[Double-Pulse Testing](https://aipel.co.uk/resources/blog/double-pulse-testing/) on the AIPE website goes deeper; the lesson on measuring efficiency and loss (planned) continues.
+[Double-Pulse Testing](https://aipel.co.uk/resources/blog/double-pulse-testing/) on the AIPE website goes deeper; [Measuring efficiency and loss](measuring-efficiency-and-loss.md) continues.
 
 ## Worked example
 
@@ -157,4 +157,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - H. W. Ott, *Electromagnetic Compatibility Engineering*, Wiley, 2009: common-mode voltages and loops that pick up fields.
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the switching waveforms that are measured here.
 
-Previous lesson: [Current and voltage sensing](current-and-voltage-sensing.md). Next: Measuring efficiency and loss (planned).
+Previous lesson: [Current and voltage sensing](current-and-voltage-sensing.md). Next: [Measuring efficiency and loss](measuring-efficiency-and-loss.md).

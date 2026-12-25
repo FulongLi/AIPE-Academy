@@ -5,7 +5,7 @@
 <text x="6" y="11.92" class="t">经寄生电容流出的电流总要回到桥臂：要么经它旁边的电容，要么绕道大地和电源</text>
 <text x="6" y="22.55" class="s secf">一个半桥桥臂、开关节点的寄生电容（虚线）以及机壳电流返回的两条路径；电路模型，不按比例</text>
 <g transform="translate(0 7.59)">
-<rect x="227.7" y="219" width="65" height="26" rx="2.44" class="accent f"/>
+<rect x="230.3" y="219" width="59.8" height="26" rx="2.44" class="accent f"/>
 <rect x="156.2" y="24" width="91" height="39" rx="2.44" class="neutral f"/>
 <text x="201.7" y="46.07" class="s" text-anchor="middle">控制侧</text>
 <polyline points="130.2,154 130.2,180" class="ink"/>
@@ -102,7 +102,7 @@
 <circle cx="52.2" cy="232" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="130.2" cy="232" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="195.2" cy="167" r="2.21" class="secf" style="stroke:none"/>
-<circle cx="312.2" cy="167" r="2.21" class="secf" style="stroke:none"/>
+<circle cx="312.2" cy="167" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="312.2" cy="232" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="344.7" cy="167" r="2.21" class="inkf" style="stroke:none"/>
 <text x="31.4" y="169.98" class="" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>

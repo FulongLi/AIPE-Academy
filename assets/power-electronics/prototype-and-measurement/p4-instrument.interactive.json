@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "p4-instrument",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "instrument-uncertainty",
+    "kind": "range",
+    "label": {
+      "en": "Uncertainty of each power reading",
+      "zh-CN": "每个功率读数的不确定度"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "p4-instrument.f01",
+      "number": 0.02,
+      "value": {
+        "en": "0.02 %",
+        "zh-CN": "0.02 %"
+      },
+      "alt": {
+        "en": "Each power reading uncertain by 0.02 %: the loss of the inverter is uncertain by 2.8 W, 3 % of the loss. Efficiency 0.9905 ± 0.0003.",
+        "zh-CN": "每个功率读数的不确定度为 0.02 %：逆变器损耗的不确定度为 2.8 W，占损耗的 3 %。效率 0.9905 ± 0.0003。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Uncertainty of the loss",
+            "zh-CN": "损耗的不确定度"
+          },
+          "value": {
+            "en": "2.8 W",
+            "zh-CN": "2.8 W"
+          }
+        },
+        {
+          "label": {
+            "en": "As a share of the loss",
+            "zh-CN": "占损耗的比例"
+          },
+          "value": {
+            "en": "3 %",
+            "zh-CN": "3 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "0.9905 ± 0.0003",
+            "zh-CN": "0.9905 ± 0.0003"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p4-instrument.f02",
+      "number": 0.05,
+      "value": {
+        "en": "0.05 %",
+        "zh-CN": "0.05 %"
+      },
+      "alt": {
+        "en": "Each power reading uncertain by 0.05 %: the loss of the inverter is uncertain by 7.1 W, 7 % of the loss. Efficiency 0.9905 ± 0.0007.",
+        "zh-CN": "每个功率读数的不确定度为 0.05 %：逆变器损耗的不确定度为 7.1 W，占损耗的 7 %。效率 0.9905 ± 0.0007。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Uncertainty of the loss",
+            "zh-CN": "损耗的不确定度"
+          },
+          "value": {
+            "en": "7.1 W",
+            "zh-CN": "7.1 W"
+          }
+        },
+        {
+          "label": {
+            "en": "As a share of the loss",
+            "zh-CN": "占损耗的比例"
+          },
+          "value": {
+            "en": "7 %",
+            "zh-CN": "7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "0.9905 ± 0.0007",
+            "zh-CN": "0.9905 ± 0.0007"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p4-instrument.f03",
+      "number": 0.1,
+      "value": {
+        "en": "0.1 %",
+        "zh-CN": "0.1 %"
+      },
+      "alt": {
+        "en": "Each power reading uncertain by 0.1 %: the loss of the inverter is uncertain by 14.2 W, 15 % of the loss. Efficiency 0.9905 ± 0.0014.",
+        "zh-CN": "每个功率读数的不确定度为 0.1 %：逆变器损耗的不确定度为 14.2 W，占损耗的 15 %。效率 0.9905 ± 0.0014。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Uncertainty of the loss",
+            "zh-CN": "损耗的不确定度"
+          },
+          "value": {
+            "en": "14.2 W",
+            "zh-CN": "14.2 W"
+          }
+        },
+        {
+          "label": {
+            "en": "As a share of the loss",
+            "zh-CN": "占损耗的比例"
+          },
+          "value": {
+            "en": "15 %",
+            "zh-CN": "15 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "0.9905 ± 0.0014",
+            "zh-CN": "0.9905 ± 0.0014"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p4-instrument.f04",
+      "number": 0.2,
+      "value": {
+        "en": "0.2 %",
+        "zh-CN": "0.2 %"
+      },
+      "alt": {
+        "en": "Each power reading uncertain by 0.2 %: the loss of the inverter is uncertain by 28.4 W, 30 % of the loss. Efficiency 0.9905 ± 0.0028.",
+        "zh-CN": "每个功率读数的不确定度为 0.2 %：逆变器损耗的不确定度为 28.4 W，占损耗的 30 %。效率 0.9905 ± 0.0028。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Uncertainty of the loss",
+            "zh-CN": "损耗的不确定度"
+          },
+          "value": {
+            "en": "28.4 W",
+            "zh-CN": "28.4 W"
+          }
+        },
+        {
+          "label": {
+            "en": "As a share of the loss",
+            "zh-CN": "占损耗的比例"
+          },
+          "value": {
+            "en": "30 %",
+            "zh-CN": "30 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "0.9905 ± 0.0028",
+            "zh-CN": "0.9905 ± 0.0028"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p4-instrument",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 %",
+        "zh-CN": "0.5 %"
+      },
+      "alt": {
+        "en": "Each power reading uncertain by 0.5 %: the loss of the inverter is uncertain by 71.0 W, 74 % of the loss. Efficiency 0.9905 ± 0.0070.",
+        "zh-CN": "每个功率读数的不确定度为 0.5 %：逆变器损耗的不确定度为 71.0 W，占损耗的 74 %。效率 0.9905 ± 0.0070。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Uncertainty of the loss",
+            "zh-CN": "损耗的不确定度"
+          },
+          "value": {
+            "en": "71.0 W",
+            "zh-CN": "71.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "As a share of the loss",
+            "zh-CN": "占损耗的比例"
+          },
+          "value": {
+            "en": "74 %",
+            "zh-CN": "74 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "0.9905 ± 0.0070",
+            "zh-CN": "0.9905 ± 0.0070"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p4-instrument.f06",
+      "number": 1.0,
+      "value": {
+        "en": "1.0 %",
+        "zh-CN": "1.0 %"
+      },
+      "alt": {
+        "en": "Each power reading uncertain by 1.0 %: the loss of the inverter is uncertain by 142.1 W, 149 % of the loss, more than the loss itself. Efficiency 0.9905 ± 0.0140.",
+        "zh-CN": "每个功率读数的不确定度为 1.0 %：逆变器损耗的不确定度为 142.1 W，占损耗的 149 %，比损耗本身还大。效率 0.9905 ± 0.0140。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Uncertainty of the loss",
+            "zh-CN": "损耗的不确定度"
+          },
+          "value": {
+            "en": "142.1 W",
+            "zh-CN": "142.1 W"
+          }
+        },
+        {
+          "label": {
+            "en": "As a share of the loss",
+            "zh-CN": "占损耗的比例"
+          },
+          "value": {
+            "en": "149 %",
+            "zh-CN": "149 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "0.9905 ± 0.0140",
+            "zh-CN": "0.9905 ± 0.0140"
+          }
+        }
+      ]
+    }
+  ]
+}

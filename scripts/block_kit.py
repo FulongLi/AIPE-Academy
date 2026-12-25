@@ -41,6 +41,7 @@ from figure_style import WIDTH, Figure, plain_length, size, units
 
 MINUS = "\u2212"
 GLYPHS = ("saturation", "pwm", "sampler", "hold", "delay", "comparator")
+GLYPH_HALF = {"comparator": 8.0}  # half the height of a glyph in units; 6 where nothing is said
 # Width of a character in em, by class: a block is sized to its text, so the estimate is finer than the one used for
 # wrapping prose. It errs on the wide side; the padding of a block takes up what a fallback font adds.
 NARROW, WIDE = set("ijlI.,:;'!|()[]/ \u00b7"), set("mwMW@%\u2248")
@@ -313,8 +314,15 @@ class BlockDiagram:
         both_lines = size("text") + size("small") * 1.35
         title_y = yc - both_lines / 2 + size("text") * 0.82
         sub_y = title_y + size("small") * 1.35
-        if element.get("glyph"):
-            self.glyph(element["glyph"], x0 + w / 2, yc - h / 2 + units(13.0) if element.get("sub") else yc)
+        if element.get("glyph") and element.get("sub"):
+            # The glyph stands in the middle of the room above its line of text, clear of it, or the block is refused.
+            top, text_top = yc - h / 2, sub_y - size("small") * 0.75
+            half = units(GLYPH_HALF.get(element["glyph"], 6.0))
+            if text_top - top < 2 * half + units(4.0):
+                raise ValueError(f"Block diagram: the block is too low for the glyph {element['glyph']!r} and a line under it")
+            self.glyph(element["glyph"], x0 + w / 2, (top + text_top) / 2)
+        elif element.get("glyph"):
+            self.glyph(element["glyph"], x0 + w / 2, yc)
         elif element.get("sub"):
             fig.text(x0 + w / 2, title_y, element["title"], "", "middle", raw=True)
         else:

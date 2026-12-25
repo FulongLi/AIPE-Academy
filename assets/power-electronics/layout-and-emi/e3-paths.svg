@@ -7,7 +7,7 @@
 <text x="6" y="34.47" class="s secf">One half-bridge leg, the stray capacitances of its switch node (dashed) and the two ways the chassis</text>
 <text x="6" y="45.1" class="s secf">current returns; a circuit model, not to scale</text>
 <g transform="translate(0 30.14)">
-<rect x="227.7" y="219" width="65" height="26" rx="2.44" class="accent f"/>
+<rect x="230.3" y="219" width="59.8" height="26" rx="2.44" class="accent f"/>
 <rect x="156.2" y="24" width="91" height="39" rx="2.44" class="neutral f"/>
 <text x="201.7" y="46.07" class="s" text-anchor="middle">control side</text>
 <polyline points="130.2,154 130.2,180" class="ink"/>
@@ -104,7 +104,7 @@
 <circle cx="52.2" cy="232" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="130.2" cy="232" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="195.2" cy="167" r="2.21" class="secf" style="stroke:none"/>
-<circle cx="312.2" cy="167" r="2.21" class="secf" style="stroke:none"/>
+<circle cx="312.2" cy="167" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="312.2" cy="232" r="2.21" class="inkf" style="stroke:none"/>
 <circle cx="344.7" cy="167" r="2.21" class="inkf" style="stroke:none"/>
 <text x="31.4" y="169.98" class="" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>

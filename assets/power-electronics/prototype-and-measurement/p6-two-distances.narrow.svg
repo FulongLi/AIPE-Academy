@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 479.08" width="290" height="315.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Two conductors keep two distances: one through the air, one along the surface</title>
+<desc id="figure-desc">Cross-section of a circuit board with two copper conductors on its upper face and a rectangular groove cut into the board between them. A straight line through the air joins the two conductors over the groove: the clearance. A second line follows the surface down into the groove, along its bottom and up again: the creepage, which is longer.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Two conductors keep two distances: one</text>
+<text x="6" y="51.28" class="t">through the air, one along the surface</text>
+<text x="6" y="75.48" class="s secf">Cross-section of a board, a model drawing to</text>
+<text x="6" y="99.68" class="s secf">scale (copper thickness enlarged): two</text>
+<text x="6" y="123.88" class="s secf">conductors 5.0 mm apart, a groove between</text>
+<text x="6" y="148.08" class="s secf">them</text>
+<g transform="translate(0 152.15)">
+<rect x="40" y="46.39" width="360" height="70.4" rx="0" class="neutral f"/>
+<rect x="176" y="45.39" width="88" height="45" rx="0" class="white" style="stroke:none"/>
+<rect x="40" y="40.39" width="70" height="6" rx="0" class="secf" style="stroke:none"/>
+<text x="75" y="32.04" class="s secf" text-anchor="middle">copper</text>
+<rect x="330" y="40.39" width="70" height="6" rx="0" class="secf" style="stroke:none"/>
+<text x="365" y="32.04" class="s secf" text-anchor="middle">copper</text>
+<polyline points="110,46.39 176,46.39 176,90.39 264,90.39 264,46.39 330,46.39" class="s2 thick"/>
+<polyline points="110,43.39 330,43.39" class="s1 thick"/>
+<text x="220" y="33.37" class="s num" text-anchor="middle">5.0 mm</text>
+<text x="220" y="109.58" class="s num" text-anchor="middle">7.0 mm</text>
+<text x="46" y="108.44" class="s secf" text-anchor="start">board</text>
+</g>
+<g transform="translate(0 278.04)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">clearance: the shortest way through the</text>
+<text x="48.48" y="56.74" class="s">air</text>
+<line x1="6" y1="77.27" x2="39.38" y2="77.27" class="s2 thick"/>
+<text x="48.48" y="82.61" class="s">creepage: the shortest way along the</text>
+<text x="48.48" y="108.48" class="s">surface</text>
+<text x="6" y="139.36" class="s secf">Assumed dimensions: groove 2.0 mm wide and</text>
+<text x="6" y="163.56" class="s secf">1.0 mm deep in a board of 1.6 mm. Not a</text>
+<text x="6" y="187.76" class="s secf">measurement.</text>
+</g>
+</svg>

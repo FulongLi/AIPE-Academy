@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260.28" width="720" height="425.92" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The higher the efficiency, the less two power readings say about the loss</title>
+<desc id="figure-desc">A straight rising line of the relative uncertainty of the loss against efficiency from 90 to 99.9 percent, for one instrument uncertainty. The inverter of the course is marked on it near 99 percent. A dashed horizontal line near 2 percent shows the loss measured as heat, which does not depend on the efficiency.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The higher the efficiency, the less two power readings say about the loss</text>
+<text x="6" y="22.55" class="s secf">Model of a measurement: standard uncertainty of the loss in % of the loss, against the efficiency of a</text>
+<text x="6" y="33.18" class="s secf">10 kW converter; both axes logarithmic</text>
+<g transform="translate(0 39.78)">
+<line x1="44" y1="157.64" x2="424" y2="157.64" class="grid thin"/>
+<text x="40.33" y="160.2" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="118.58" x2="424" y2="118.58" class="grid thin"/>
+<text x="40.33" y="121.15" class="s secf num" text-anchor="end">10</text>
+<line x1="44" y1="79.53" x2="424" y2="79.53" class="grid thin"/>
+<text x="40.33" y="82.09" class="s secf num" text-anchor="end">100</text>
+<line x1="44" y1="40.47" x2="424" y2="40.47" class="grid thin"/>
+<text x="40.33" y="43.04" class="s secf num" text-anchor="end">1000 %</text>
+<line x1="44" y1="24.93" x2="44" y2="184.93" class="grid thin"/>
+<line x1="101.2" y1="24.93" x2="101.2" y2="184.93" class="grid thin"/>
+<line x1="176.8" y1="24.93" x2="176.8" y2="184.93" class="grid thin"/>
+<line x1="234" y1="24.93" x2="234" y2="184.93" class="grid thin"/>
+<line x1="291.2" y1="24.93" x2="291.2" y2="184.93" class="grid thin"/>
+<line x1="424" y1="24.93" x2="424" y2="184.93" class="grid thin"/>
+<text x="44" y="194.1" class="s secf num" text-anchor="middle">90</text>
+<text x="101.2" y="194.1" class="s secf num" text-anchor="middle">95</text>
+<text x="176.8" y="194.1" class="s secf num" text-anchor="middle">98</text>
+<text x="234" y="194.1" class="s secf num" text-anchor="middle">99</text>
+<text x="291.2" y="194.1" class="s secf num" text-anchor="middle">99.5</text>
+<text x="424" y="194.1" class="s secf num" text-anchor="middle">99.9 %</text>
+<line x1="44" y1="184.93" x2="424" y2="184.93" class="zero thin"/>
+<line x1="44" y1="144.92" x2="424" y2="144.92" class="sec dash"/>
+<text x="424" y="152.99" class="s secf" text-anchor="end">as heat: 2.1 %</text>
+<polyline points="44,125.31 50.33,123.94 56.67,122.58 63,121.23 69.33,119.88 75.67,118.53 82,117.18 88.33,115.84 94.67,114.5 101,113.17 107.33,111.84 113.67,110.5 120,109.18 126.33,107.85 132.67,106.52 139,105.2 145.33,103.88 151.67,102.56 158,101.24 164.33,99.92 170.67,98.61 177,97.29 183.33,95.98 189.67,94.66 196,93.35 202.33,92.04 208.67,90.73 215,89.42 221.33,88.11 227.67,86.8 234,85.49 240.33,84.18 246.67,82.88 253,81.57 259.33,80.26 265.67,78.96 272,77.65 278.33,76.34 284.67,75.04 291,73.73 297.33,72.43 303.67,71.12 310,69.82 316.33,68.51 322.67,67.21 329,65.91 335.33,64.6 341.67,63.3 348,62 354.33,60.69 360.67,59.39 367,58.09 373.33,56.78 379.67,55.48 386,54.18 392.33,52.87 398.67,51.57 405,50.27 411.33,48.97 417.67,47.66 424,46.36" class="s1 thick"/>
+<circle cx="238.42" cy="84.58" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="234.15" y="80.54" class="s" text-anchor="end">the inverter</text>
+<text x="6" y="7.33" class="s" text-anchor="start">each reading ± 0.5 %: loss ± 71.0 W (74 %)</text>
+<text x="6" y="17.23" class="s secf" text-anchor="start">efficiency 0.9905 ± 0.0070</text>
+</g>
+<g transform="translate(0 239.38)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">input minus output power</text>
+<line x1="135.67" y1="11.95" x2="149.12" y2="11.95" class="sec dash thick"/>
+<text x="152.78" y="14.3" class="s">the loss measured as heat</text>
+</g>
+</svg>

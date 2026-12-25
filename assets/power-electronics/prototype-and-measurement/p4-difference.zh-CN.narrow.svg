@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 614.34" width="290" height="404.91" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">损耗是两个大读数之间的小差值，而读数的不确定度并不随之变小</title>
+<desc id="figure-desc">两根几乎等长的横条，分别是输入功率和输出功率，损耗只是两条末端之间的一条细缝。下方把末端放大：每个读数的不确定区间与两者的间隔差不多宽，损耗的不确定区间在一侧比损耗条本身还长。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">损耗是两个大读数之间的小差值，而读数的不确</text>
+<text x="6" y="51.28" class="t">定度并不随之变小</text>
+<text x="6" y="75.48" class="s secf">测量的模型，按比例绘制：逆变器的输入功率和输出功</text>
+<text x="6" y="99.68" class="s secf">率，单位 W，每个读数为 ± 0.5 %；下方为两条末端的放</text>
+<text x="6" y="123.88" class="s secf">大图</text>
+<g transform="translate(0 138.9)">
+<text x="6" y="18.36" class="s" text-anchor="start">输入功率 10095.7 W</text>
+<rect x="6" y="25.87" width="420" height="9" rx="1" class="s1f" style="stroke:none"/>
+<text x="6" y="69.08" class="s" text-anchor="start">输出功率 10000.0 W</text>
+<text x="426" y="69.08" class="s" text-anchor="end">损耗 95.7 W</text>
+<rect x="6" y="76.59" width="416.02" height="9" rx="1" class="s2f" style="stroke:none"/>
+<rect x="422.02" y="76.59" width="3.98" height="9" rx="0" class="accent f"/>
+<text x="6" y="129.82" class="s secf" text-anchor="start">两条末端的放大图</text>
+<line x1="100" y1="154.86" x2="100" y2="317.04" class="grid thin"/>
+<line x1="180" y1="154.86" x2="180" y2="317.04" class="grid thin"/>
+<line x1="260" y1="154.86" x2="260" y2="317.04" class="grid thin"/>
+<line x1="340" y1="154.86" x2="340" y2="317.04" class="grid thin"/>
+<text x="20" y="174.88" class="s" text-anchor="start">输入 10095.7 W ± 50.5 W</text>
+<rect x="20" y="182.39" width="236.55" height="9" rx="0" class="s1f" style="stroke:none"/>
+<line x1="216.17" y1="186.89" x2="296.93" y2="186.89" class="ink"/>
+<line x1="216.17" y1="180.82" x2="216.17" y2="192.96" class="ink"/>
+<line x1="296.93" y1="180.82" x2="296.93" y2="192.96" class="ink"/>
+<text x="20" y="228.94" class="s" text-anchor="start">输出 10000.0 W ± 50.0 W</text>
+<rect x="20" y="236.46" width="160" height="9" rx="0" class="s2f" style="stroke:none"/>
+<line x1="140" y1="240.96" x2="220" y2="240.96" class="ink"/>
+<line x1="140" y1="234.89" x2="140" y2="247.02" class="ink"/>
+<line x1="220" y1="234.89" x2="220" y2="247.02" class="ink"/>
+<text x="20" y="283.01" class="s" text-anchor="start">损耗 95.7 W ± 71.0 W</text>
+<rect x="180" y="290.52" width="76.55" height="9" rx="0" class="accent f"/>
+<line x1="199.71" y1="295.02" x2="313.39" y2="295.02" class="ink"/>
+<line x1="199.71" y1="288.95" x2="199.71" y2="301.09" class="ink"/>
+<line x1="313.39" y1="288.95" x2="313.39" y2="301.09" class="ink"/>
+<line x1="20" y1="317.04" x2="420" y2="317.04" class="zero thin"/>
+<text x="100" y="337.9" class="s secf num" text-anchor="middle">9900</text>
+<text x="180" y="337.9" class="s secf num" text-anchor="middle">10000</text>
+<text x="260" y="337.9" class="s secf num" text-anchor="middle">10100</text>
+<text x="340" y="337.9" class="s secf num" text-anchor="middle">10200</text>
+</g>
+<g transform="translate(0 491.75)">
+<rect x="6" y="41.39" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="54.24" class="s">输入功率</text>
+<rect x="110.88" y="41.39" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="135.01" y="54.24" class="s">输出功率</text>
+<rect x="215.77" y="41.39" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="239.89" y="54.24" class="s">损耗</text>
+<line x1="287.27" y1="48.9" x2="320.65" y2="48.9" class="ink thick"/>
+<text x="329.75" y="54.24" class="s">标准不确定度</text>
+<text x="6" y="85.12" class="s secf">用假设的仪器不确定度算出的结果，不对应任何产品，不</text>
+<text x="6" y="109.32" class="s secf">是测量值。</text>
+</g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 249.65" width="720" height="408.52" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">效率越高，两个功率读数对损耗能说明的就越少</title>
+<desc id="figure-desc">在一种仪器不确定度下，损耗的相对不确定度随效率（90% 到 99.9%）上升的一条直线，上面标出本课程的逆变器（效率约 99%）。约 2% 处的水平虚线是用热量测得的损耗，它与效率无关。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">效率越高，两个功率读数对损耗能说明的就越少</text>
+<text x="6" y="22.55" class="s secf">测量的模型：损耗的标准不确定度（占损耗的百分比）与 10 kW 变换器效率的关系；两轴均为对数坐标</text>
+<g transform="translate(0 29.15)">
+<line x1="44" y1="157.64" x2="424" y2="157.64" class="grid thin"/>
+<text x="40.33" y="160.2" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="118.58" x2="424" y2="118.58" class="grid thin"/>
+<text x="40.33" y="121.15" class="s secf num" text-anchor="end">10</text>
+<line x1="44" y1="79.53" x2="424" y2="79.53" class="grid thin"/>
+<text x="40.33" y="82.09" class="s secf num" text-anchor="end">100</text>
+<line x1="44" y1="40.47" x2="424" y2="40.47" class="grid thin"/>
+<text x="40.33" y="43.04" class="s secf num" text-anchor="end">1000 %</text>
+<line x1="44" y1="24.93" x2="44" y2="184.93" class="grid thin"/>
+<line x1="101.2" y1="24.93" x2="101.2" y2="184.93" class="grid thin"/>
+<line x1="176.8" y1="24.93" x2="176.8" y2="184.93" class="grid thin"/>
+<line x1="234" y1="24.93" x2="234" y2="184.93" class="grid thin"/>
+<line x1="291.2" y1="24.93" x2="291.2" y2="184.93" class="grid thin"/>
+<line x1="424" y1="24.93" x2="424" y2="184.93" class="grid thin"/>
+<text x="44" y="194.1" class="s secf num" text-anchor="middle">90</text>
+<text x="101.2" y="194.1" class="s secf num" text-anchor="middle">95</text>
+<text x="176.8" y="194.1" class="s secf num" text-anchor="middle">98</text>
+<text x="234" y="194.1" class="s secf num" text-anchor="middle">99</text>
+<text x="291.2" y="194.1" class="s secf num" text-anchor="middle">99.5</text>
+<text x="424" y="194.1" class="s secf num" text-anchor="middle">99.9 %</text>
+<line x1="44" y1="184.93" x2="424" y2="184.93" class="zero thin"/>
+<line x1="44" y1="144.92" x2="424" y2="144.92" class="sec dash"/>
+<text x="424" y="152.99" class="s secf" text-anchor="end">按热量测：2.1 %</text>
+<polyline points="44,164.36 50.33,163 56.67,161.64 63,160.28 69.33,158.93 75.67,157.58 82,156.24 88.33,154.9 94.67,153.56 101,152.22 107.33,150.89 113.67,149.56 120,148.23 126.33,146.9 132.67,145.58 139,144.26 145.33,142.93 151.67,141.61 158,140.29 164.33,138.98 170.67,137.66 177,136.35 183.33,135.03 189.67,133.72 196,132.41 202.33,131.09 208.67,129.78 215,128.47 221.33,127.16 227.67,125.85 234,124.55 240.33,123.24 246.67,121.93 253,120.62 259.33,119.32 265.67,118.01 272,116.7 278.33,115.4 284.67,114.09 291,112.79 297.33,111.48 303.67,110.18 310,108.87 316.33,107.57 322.67,106.26 329,104.96 335.33,103.66 341.67,102.35 348,101.05 354.33,99.75 360.67,98.44 367,97.14 373.33,95.84 379.67,94.53 386,93.23 392.33,91.93 398.67,90.63 405,89.32 411.33,88.02 417.67,86.72 424,85.41" class="s1 thick"/>
+<circle cx="238.42" cy="123.63" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="234.15" y="119.6" class="s" text-anchor="end">本逆变器</text>
+<text x="6" y="7.33" class="s" text-anchor="start">每个读数 ± 0.05 %：损耗 ± 7.1 W（7 %）</text>
+<text x="6" y="17.23" class="s secf" text-anchor="start">效率 0.9905 ± 0.0007</text>
+</g>
+<g transform="translate(0 228.75)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">输入功率减输出功率</text>
+<line x1="103.11" y1="11.95" x2="116.56" y2="11.95" class="sec dash thick"/>
+<text x="120.22" y="14.3" class="s">用热量测得的损耗</text>
+</g>
+</svg>

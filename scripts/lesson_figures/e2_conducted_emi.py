@@ -8,7 +8,7 @@ import functools
 import math
 
 import emi_conducted as lab
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, log_ticks, size, sym, unit, units, v
+from figure_tools import narrow, MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, log_ticks, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/layout-and-emi"
 PREFIX = "e2-"
@@ -67,18 +67,18 @@ def fig_paths() -> Figure:
                    f"电路原理图。两条电源线从左边的电源通到右边的变换器。每条线各经一只 {ohm} 的电阻向下接到机壳导体，一只用虚线画出的寄生电容把变换器接到同一机壳。"
                    "蓝色箭头表示差模电流：从变换器沿上面的线流出，先后经过两只电阻，沿下面的线流回。橙色箭头表示共模电流：沿两条线同时流出，再沿机壳经寄生电容流回。"))
     sch = Schematic(fig, y=24)
-    block = sch.box(22, -1, 9, 7, [T("converter", "变换器"), T("(noise source)", "（噪声源）")])
+    block = sch.box(22, -1, 11, 7, [T("converter", "变换器"), T("(noise)" if narrow() else "(noise source)", "（噪声源）")])
     plus, minus = sch.terminal((0, 1), T("supply", "电源"), "left"), sch.terminal((0, 5))
     upper = sch.part("resistor", (4, 8), label=ohm, side="left")
     lower = sch.part("resistor", (9, 8), label=ohm, side="left")
-    stray = sch.part("capacitor", (26.5, 9), label=sym("C", "s"), side="right", cls="sec dash")
+    stray = sch.part("capacitor", (27.5, 9), label=sym("C", "s"), side="right", cls="sec dash")
     sch.wire(plus, (22, 1))
     sch.wire(minus, (22, 5))
     sch.wire((4, 1), upper.pin("a"))
     sch.wire((9, 5), lower.pin("a"))
     sch.wire(upper.pin("b"), (4, 11), stray.pin("b"))
     sch.wire(lower.pin("b"), (9, 11))
-    sch.wire((26.5, 6), stray.pin("a"), cls="sec dash")
+    sch.wire((27.5, 6), stray.pin("a"), cls="sec dash")
     sch.part("ground_chassis", (15, 11), label=T("chassis", "机壳"), side="below")
     # Differential mode (blue): out on the upper line, down the first resistor, along the chassis to the second, back on the lower line.
     sch.arrow((20.5, 0.5), (14.5, 0.5), None, "s1")

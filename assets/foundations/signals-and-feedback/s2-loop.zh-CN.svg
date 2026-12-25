@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100.86" width="720" height="165.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">环路对“想要的”和“实际的”之差做出反应</title>
+<desc id="figure-desc">方框图。参考值 r 进入比较点，在那里减去输出 y。差值即误差 e，依次经过积分控制器、延迟和只有一个极点的被控对象，成为输出 y。一条线把 y 从输出端引回比较点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">环路对“想要的”和“实际的”之差做出反应</text>
+<text x="6" y="22.55" class="s secf">本课的环路：输出直接反馈回来，反馈通道中没有增益</text>
+<g transform="translate(0 8.63)">
+<line x1="4" y1="40" x2="34.09" y2="40" class="ink"/>
+<polygon points="38.36,40 34.09,38.2 34.09,41.8" class="inkf" style="stroke:none"/>
+<text x="19.35" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">r</tspan></text>
+<line x1="50.59" y1="40" x2="80.67" y2="40" class="ink"/>
+<polygon points="84.95,40 80.67,38.2 80.67,41.8" class="inkf" style="stroke:none"/>
+<text x="65.93" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">e</tspan></text>
+<line x1="167.6" y1="40" x2="197.69" y2="40" class="ink"/>
+<polygon points="201.97,40 197.69,38.2 197.69,41.8" class="inkf" style="stroke:none"/>
+<line x1="284.62" y1="40" x2="314.71" y2="40" class="ink"/>
+<polygon points="318.98,40 314.71,38.2 314.71,41.8" class="inkf" style="stroke:none"/>
+<line x1="401.64" y1="40" x2="431.72" y2="40" class="ink"/>
+<polygon points="436,40 431.72,38.2 431.72,41.8" class="inkf" style="stroke:none"/>
+<text x="416.99" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">y</tspan></text>
+<circle cx="44.47" cy="40" r="6.11" class="ink white"/>
+<text x="35.92" y="47.7" class="s secf" text-anchor="end">+</text>
+<text x="47.53" y="53.08" class="s secf" text-anchor="start">−</text>
+<rect x="84.95" y="22.97" width="82.65" height="34.07" rx="3.06" class="neutral f"/>
+<text x="126.28" y="37.59" class="" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="126.28" y="47.49" class="s secf" text-anchor="middle">控制器</text>
+<rect x="201.97" y="22.97" width="82.65" height="34.07" rx="3.06" class="neutral f"/>
+<polyline points="235.35,43.67 237.79,43.67 237.79,36.33 242.07,36.33" class="sec"/>
+<polyline points="242.07,43.67 245.74,43.67 245.74,36.33 251.24,36.33" class="ink"/>
+<rect x="318.98" y="22.97" width="82.65" height="34.07" rx="3.06" class="neutral f"/>
+<text x="360.31" y="37.59" class="" text-anchor="middle">1/(1 + <tspan font-style="italic">s</tspan>/<tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">)</tspan></text>
+<text x="360.31" y="47.49" class="s secf" text-anchor="middle">被控对象</text>
+<circle cx="407.14" cy="40" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="407.14,40 407.14,68.03 44.47,68.03" class="ink"/>
+<line x1="44.47" y1="68.03" x2="44.47" y2="50.39" class="ink"/>
+<polygon points="44.47,46.11 42.68,50.39 46.27,50.39" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 80.33)">
+<text x="6" y="15.03" class="s secf">中间的方框是纯延迟：进入它的信号原样输出，只是晚了一个延迟时间。</text>
+</g>
+</svg>

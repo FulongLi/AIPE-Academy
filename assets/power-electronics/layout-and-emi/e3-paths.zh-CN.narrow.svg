@@ -7,7 +7,7 @@
 <text x="6" y="75.48" class="s secf">一个半桥桥臂、开关节点的寄生电容（虚线）以及机壳电</text>
 <text x="6" y="99.68" class="s secf">流返回的两条路径；电路模型，不按比例</text>
 <g transform="translate(0 96.77)">
-<rect x="230.88" y="241.5" width="72.5" height="29" rx="6.07" class="accent f"/>
+<rect x="233.77" y="241.5" width="66.7" height="29" rx="6.07" class="accent f"/>
 <rect x="151.12" y="24" width="101.5" height="43.5" rx="6.07" class="neutral f"/>
 <text x="201.88" y="51.59" class="s" text-anchor="middle">控制侧</text>
 <polyline points="122.12,169 122.12,198" class="ink"/>
@@ -104,7 +104,7 @@
 <circle cx="35.12" cy="256" r="2.47" class="inkf" style="stroke:none"/>
 <circle cx="122.12" cy="256" r="2.47" class="inkf" style="stroke:none"/>
 <circle cx="194.62" cy="183.5" r="2.47" class="secf" style="stroke:none"/>
-<circle cx="325.12" cy="183.5" r="2.47" class="secf" style="stroke:none"/>
+<circle cx="325.12" cy="183.5" r="2.47" class="inkf" style="stroke:none"/>
 <circle cx="325.12" cy="256" r="2.47" class="inkf" style="stroke:none"/>
 <circle cx="361.38" cy="183.5" r="2.47" class="inkf" style="stroke:none"/>
 <text x="58.33" y="189.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>

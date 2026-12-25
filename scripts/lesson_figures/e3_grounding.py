@@ -57,7 +57,7 @@ def fig_paths() -> Figure:
     sch.wire(mid, (13, node_y), stray.pin("a"), cls="sec dash")
     barrier = sch.part("capacitor", (13, 7), label=sym("C", "iso"), cls="sec dash", side="right")
     sch.wire((13, node_y), barrier.pin("b"), cls="sec dash")
-    sch.box(10, 0, 7, 3, [T("control side", "控制侧")])
+    sch.box(10, 0, 7, 3, [T("control" if narrow() else "control side", "控制侧")])
     sch.wire(barrier.pin("a"), (13, 3), cls="sec dash")
     sch.wire((17, 1.5), (19, 1.5))
     sch.part("ground_signal", (19, 1.5), label=T("signal ref.", "信号参考"), side="right")

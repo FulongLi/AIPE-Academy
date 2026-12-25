@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 246.81" width="720" height="403.87" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A core follows the straight line only at first: near 0.35 T it bends over</title>
+<desc id="figure-desc">A curve that leaves the origin along a straight dashed line, the linear core with a relative permeability of 2000, then bends away below it and runs almost flat just under a horizontal dashed line at 0.35 tesla. The bend is the knee: beyond it more field strength adds almost no flux.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A core follows the straight line only at first: near 0.35 T it bends over</text>
+<text x="6" y="22.55" class="s secf">Flux density of the core material in tesla against field strength in amperes per metre (assumed curve)</text>
+<g transform="translate(0 25.99)">
+<line x1="40" y1="134.44" x2="420" y2="134.44" class="grid thin"/>
+<text x="36.33" y="137.01" class="s secf num" text-anchor="end">0.1</text>
+<line x1="40" y1="98.89" x2="420" y2="98.89" class="grid thin"/>
+<text x="36.33" y="101.46" class="s secf num" text-anchor="end">0.2</text>
+<line x1="40" y1="63.33" x2="420" y2="63.33" class="grid thin"/>
+<text x="36.33" y="65.9" class="s secf num" text-anchor="end">0.3</text>
+<line x1="40" y1="27.78" x2="420" y2="27.78" class="grid thin"/>
+<text x="36.33" y="30.34" class="s secf num" text-anchor="end">0.4 T</text>
+<line x1="40" y1="170" x2="420" y2="170" class="zero thin"/>
+<polyline points="40,170 44.75,163.78 49.5,157.56 54.25,151.33 59,145.11 63.75,138.89 68.5,132.67 73.25,126.44 78,120.22 82.75,114 87.5,107.78 92.25,101.56 97,95.33 101.75,89.11 106.5,82.89 111.25,76.67 116,70.44 120.75,64.22 125.5,58 130.25,51.78 135,45.56 139.75,39.33 144.5,33.11 149.25,26.89 154,20.67 158.75,14.44" class="sec dash"/>
+<line x1="40" y1="45.56" x2="420" y2="45.56" class="sec dash"/>
+<text x="417.56" y="42.26" class="s secf" text-anchor="end">0.35 T</text>
+<polyline points="40,170 44.75,163.78 49.5,157.6 54.25,151.47 59,145.44 63.75,139.52 68.5,133.75 73.25,128.14 78,122.71 82.75,117.49 87.5,112.49 92.25,107.7 97,103.16 101.75,98.85 106.5,94.77 111.25,90.94 116,87.34 120.75,83.97 125.5,80.83 130.25,77.91 135,75.19 139.75,72.67 144.5,70.34 149.25,68.19 154,66.2 158.75,64.38 163.5,62.7 168.25,61.16 173,59.75 177.75,58.46 182.5,57.28 187.25,56.2 192,55.22 196.75,54.32 201.5,53.5 206.25,52.75 211,52.07 215.75,51.46 220.5,50.89 225.25,50.38 230,49.92 234.75,49.49 239.5,49.11 244.25,48.76 249,48.44 253.75,48.16 258.5,47.89 263.25,47.66 268,47.44 272.75,47.25 277.5,47.07 282.25,46.91 287,46.76 291.75,46.63 296.5,46.51 301.25,46.4 306,46.3 310.75,46.21 315.5,46.13 320.25,46.05 325,45.99 329.75,45.92 334.5,45.87 339.25,45.82 344,45.77 348.75,45.73 353.5,45.69 358.25,45.65 363,45.62 367.75,45.59 372.5,45.57 377.25,45.54 382,45.52 386.75,45.5 391.5,45.48 396.25,45.46 401,45.44 405.75,45.43 410.5,45.42 415.25,45.4 420,45.39" class="s1 thick"/>
+<line x1="40" y1="170" x2="420" y2="170" class="zero thin"/>
+<text x="40" y="179.17" class="s secf num" text-anchor="middle">0</text>
+<text x="176.43" y="179.17" class="s secf num" text-anchor="middle">200</text>
+<text x="312.87" y="179.17" class="s secf num" text-anchor="middle">400 A/m</text>
+</g>
+<g transform="translate(0 211.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">the core material (assumed, describes no product)</text>
+<line x1="6" y1="26.25" x2="19.44" y2="26.25" class="sec dash thick"/>
+<text x="23.11" y="28.6" class="s">a linear core, and the saturation flux density</text>
+</g>
+</svg>

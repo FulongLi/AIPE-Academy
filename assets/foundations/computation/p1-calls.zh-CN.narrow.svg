@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 414.87" width="290" height="273.44" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一个函数，调用时只写出不同的参数：其余由默认值补上</title>
+<desc id="figure-desc">三个方框，各有一次调用和它的结果。ripple() 返回电流纹波 0.40 A、电压纹波 5.0 mV。ripple(frequency=200e3) 返回 0.20 A 和 1.25 mV。ripple(inductance=47e-6) 返回 1.28 A 和 15.96 mV。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">一个函数，调用时只写出不同的参数：其余由默</text>
+<text x="6" y="51.28" class="t">认值补上</text>
+<text x="6" y="75.48" class="s secf">本课函数的三次调用及各自的返回值，数值都带单位</text>
+<g transform="translate(0 90.5)">
+<rect x="4" y="4" width="432" height="92.63" rx="5" class="accent f"/>
+<text x="16" y="33.71" class="s secf" text-anchor="start">所有参数取默认值</text>
+<text x="16" y="58.74" class="" text-anchor="start">ripple()</text>
+<text x="16" y="83.78" class="" text-anchor="start">→ 纹波 0.40 A 和 5.0 mV</text>
+<rect x="4" y="108.77" width="432" height="92.63" rx="5" class="neutral f"/>
+<text x="16" y="138.47" class="s secf" text-anchor="start">指明一个参数，其余取默认值</text>
+<text x="16" y="163.51" class="" text-anchor="start">ripple(frequency=200e3)</text>
+<text x="16" y="188.54" class="" text-anchor="start">→ 纹波 0.20 A 和 1.25 mV</text>
+<rect x="4" y="213.53" width="432" height="92.63" rx="5" class="neutral f"/>
+<text x="16" y="243.24" class="s secf" text-anchor="start">指明另一个参数</text>
+<text x="16" y="268.27" class="" text-anchor="start">ripple(inductance=47e-6)</text>
+<text x="16" y="293.31" class="" text-anchor="start">→ 纹波 1.28 A 和 15.96 mV</text>
+</g>
+<g transform="translate(0 405.77)">
+
+</g>
+</svg>

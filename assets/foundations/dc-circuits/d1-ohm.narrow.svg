@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 427.58" width="290" height="281.81" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A resistor is a straight line through zero: 12 V across 4.8 Ω drives 2.5 A</title>
+<desc id="figure-desc">Two straight lines through the origin, voltage upwards and current to the right. The steeper line belongs to 4.8 ohms and passes through 2.5 amperes at 12 volts, where a dot marks the load of the small converter. The rectangle between that dot and the axes is shaded: its area, voltage times current, is 30 watts. The flatter line belongs to 2.4 ohms: the same current needs half the voltage.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A resistor is a straight line through</text>
+<text x="6" y="51.28" class="t">zero: 12 V across 4.8 Ω drives 2.5 A</text>
+<text x="6" y="75.48" class="s secf">Voltage in volts against current in amperes</text>
+<text x="6" y="99.68" class="s secf">for two resistors; the shaded area is the</text>
+<text x="6" y="123.88" class="s secf">power of the 4.8 Ω load</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="135.08" x2="420" y2="135.08" class="grid thin"/>
+<text x="48.9" y="140.92" class="s secf num" text-anchor="end">6</text>
+<line x1="58" y1="98.15" x2="420" y2="98.15" class="grid thin"/>
+<text x="48.9" y="104" class="s secf num" text-anchor="end">12</text>
+<line x1="58" y1="61.23" x2="420" y2="61.23" class="grid thin"/>
+<text x="48.9" y="67.07" class="s secf num" text-anchor="end">18</text>
+<line x1="58" y1="24.31" x2="420" y2="24.31" class="grid thin"/>
+<text x="48.9" y="30.15" class="s secf num" text-anchor="end">24 V</text>
+<line x1="58" y1="172" x2="420" y2="172" class="zero thin"/>
+<polygon points="58,172 58,98.15 225.59,98.15 225.59,172" class="t1" style="stroke:none"/>
+<polyline points="58,172 393.19,98.15" class="s2 thick"/>
+<polyline points="58,172 393.19,24.31" class="s1 thick"/>
+<line x1="225.59" y1="172" x2="225.59" y2="98.15" class="sec dash"/>
+<line x1="58" y1="98.15" x2="225.59" y2="98.15" class="sec dash"/>
+<circle cx="225.59" cy="98.15" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="213.45" y="165.93" class="s" text-anchor="end">30 W</text>
+<text x="330.45" y="40.35" class="s" text-anchor="end">4.8 Ω</text>
+<text x="342.59" y="133.33" class="s" text-anchor="start">2.4 Ω</text>
+<line x1="58" y1="172" x2="420" y2="172" class="zero thin"/>
+<text x="58" y="192.86" class="s secf num" text-anchor="middle">0</text>
+<text x="225.59" y="192.86" class="s secf num" text-anchor="middle">2.5</text>
+<text x="393.19" y="192.86" class="s secf num" text-anchor="middle">5 A</text>
+</g>
+<g transform="translate(0 346.71)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">4.8 Ω: the load</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s2 thick"/>
+<text x="48.48" y="65.09" class="s">2.4 Ω: a smaller resistor</text>
+<rect x="296.14" y="52.24" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="320.26" y="65.09" class="s">power, 30 W</text>
+</g>
+</svg>

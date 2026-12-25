@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 697.07" width="290" height="459.43" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 684.47" width="290" height="451.12" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Differential-mode current goes out on one supply line and back on the other; common-mode current goes out on both and back through the chassis</title>
 <desc id="figure-desc">A schematic. Two supply lines run from the supply on the left to the converter on the right. From each line a resistor of 50 Ω goes down to a chassis conductor, and a dashed stray capacitance joins the converter to the same chassis. Blue arrows show the differential-mode current: out of the converter on the upper line, through the two resistors one after the other, and back on the lower line. Orange arrows show the common-mode current: out on both lines and back along the chassis through the stray capacitance.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -12,60 +12,60 @@
 <text x="6" y="199.37" class="s secf">capacitance to chassis; the supply side is</text>
 <text x="6" y="223.57" class="s secf">taken as open for the noise; values assumed</text>
 <g transform="translate(0 238.59)">
-<rect x="310.29" y="10.5" width="121.5" height="94.5" rx="6.07" class="neutral f"/>
-<text x="371.04" y="53.16" class="s" text-anchor="middle">converter</text>
-<text x="371.04" y="74.02" class="s secf" text-anchor="middle">(noise source)</text>
-<polyline points="16.26,37.5 310.29,37.5" class="ink"/>
-<polyline points="16.26,91.5 310.29,91.5" class="ink"/>
-<polyline points="67.29,37.5 67.29,105" class="ink"/>
-<polyline points="134.79,91.5 134.79,105" class="ink"/>
-<polyline points="67.29,159 67.29,172.5 371.04,172.5" class="ink"/>
-<polyline points="134.79,159 134.79,172.5" class="ink"/>
-<polyline points="371.04,105 371.04,118.5" class="sec dash"/>
-<path d="M 67.29 159 L 67.29 145.5" class="ink"/>
-<path d="M 67.29 118.5 L 67.29 105" class="ink"/>
-<path d="M 60.54 132 L 60.54 118.5 L 74.04 118.5 L 74.04 145.5 L 60.54 145.5 L 60.54 132" class="ink"/>
-<path d="M 134.79 159 L 134.79 145.5" class="ink"/>
-<path d="M 134.79 118.5 L 134.79 105" class="ink"/>
-<path d="M 128.04 132 L 128.04 118.5 L 141.54 118.5 L 141.54 145.5 L 128.04 145.5 L 128.04 132" class="ink"/>
-<path d="M 371.04 118.5 L 371.04 141.45" class="sec dash"/>
-<path d="M 371.04 149.55 L 371.04 172.5" class="sec dash"/>
-<path d="M 357.54 141.45 L 384.54 141.45" class="sec dash"/>
-<path d="M 357.54 149.55 L 384.54 149.55" class="sec dash"/>
-<path d="M 209.04 179.25 L 222.54 179.25" class="ink"/>
-<path d="M 218.49 186 L 222.54 179.25" class="ink"/>
-<path d="M 211.74 186 L 215.79 179.25" class="ink"/>
-<path d="M 204.99 186 L 209.04 179.25" class="ink"/>
-<path d="M 215.79 172.5 L 215.79 179.25" class="ink"/>
-<line x1="290.04" y1="30.75" x2="219.67" y2="30.75" class="s1 thick"/>
-<polygon points="209.04,30.75 219.67,35.21 219.67,26.29" class="s1f" style="stroke:none"/>
-<line x1="87.54" y1="165.75" x2="103.92" y2="165.75" class="s1 thick"/>
-<polygon points="114.54,165.75 103.92,161.29 103.92,170.21" class="s1f" style="stroke:none"/>
-<line x1="209.04" y1="84.75" x2="279.42" y2="84.75" class="s1 thick"/>
-<polygon points="290.04,84.75 279.42,80.29 279.42,89.21" class="s1f" style="stroke:none"/>
-<line x1="290.04" y1="44.25" x2="219.67" y2="44.25" class="s2 thick"/>
-<polygon points="209.04,44.25 219.67,48.71 219.67,39.79" class="s2f" style="stroke:none"/>
-<line x1="290.04" y1="98.25" x2="219.67" y2="98.25" class="s2 thick"/>
-<polygon points="209.04,98.25 219.67,102.71 219.67,93.79" class="s2f" style="stroke:none"/>
-<line x1="87.54" y1="111.75" x2="87.54" y2="141.63" class="s2 thick"/>
-<polygon points="87.54,152.25 92.01,141.63 83.08,141.63" class="s2f" style="stroke:none"/>
-<line x1="155.04" y1="111.75" x2="155.04" y2="141.63" class="s2 thick"/>
-<polygon points="155.04,152.25 159.51,141.63 150.58,141.63" class="s2f" style="stroke:none"/>
-<line x1="249.54" y1="165.75" x2="319.92" y2="165.75" class="s2 thick"/>
-<polygon points="330.54,165.75 319.92,161.29 319.92,170.21" class="s2f" style="stroke:none"/>
-<circle cx="67.29" cy="37.5" r="2.3" class="inkf" style="stroke:none"/>
-<circle cx="134.79" cy="91.5" r="2.3" class="inkf" style="stroke:none"/>
-<circle cx="134.79" cy="172.5" r="2.3" class="inkf" style="stroke:none"/>
-<circle cx="215.79" cy="172.5" r="2.3" class="inkf" style="stroke:none"/>
-<circle cx="13.29" cy="37.5" r="2.97" class="ink white"/>
-<circle cx="13.29" cy="91.5" r="2.97" class="ink white"/>
-<text x="40.29" y="21.18" class="" text-anchor="middle">supply</text>
-<text x="52.44" y="138.26" class="" text-anchor="end">50 Ω</text>
-<text x="161.79" y="138.26" class="" text-anchor="start">50 Ω</text>
-<text x="392.64" y="151.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="213.77" y="210.79" class="" text-anchor="middle">chassis</text>
+<rect x="292.14" y="11.5" width="137.5" height="87.5" rx="6.07" class="neutral f"/>
+<text x="360.89" y="50.66" class="s" text-anchor="middle">converter</text>
+<text x="360.89" y="71.52" class="s secf" text-anchor="middle">(noise)</text>
+<polyline points="19.89,36.5 292.14,36.5" class="ink"/>
+<polyline points="19.89,86.5 292.14,86.5" class="ink"/>
+<polyline points="67.14,36.5 67.14,99" class="ink"/>
+<polyline points="129.64,86.5 129.64,99" class="ink"/>
+<polyline points="67.14,149 67.14,161.5 360.89,161.5" class="ink"/>
+<polyline points="129.64,149 129.64,161.5" class="ink"/>
+<polyline points="360.89,99 360.89,111.5" class="sec dash"/>
+<path d="M 67.14 149 L 67.14 136.5" class="ink"/>
+<path d="M 67.14 111.5 L 67.14 99" class="ink"/>
+<path d="M 60.89 124 L 60.89 111.5 L 73.39 111.5 L 73.39 136.5 L 60.89 136.5 L 60.89 124" class="ink"/>
+<path d="M 129.64 149 L 129.64 136.5" class="ink"/>
+<path d="M 129.64 111.5 L 129.64 99" class="ink"/>
+<path d="M 123.39 124 L 123.39 111.5 L 135.89 111.5 L 135.89 136.5 L 123.39 136.5 L 123.39 124" class="ink"/>
+<path d="M 360.89 111.5 L 360.89 132.75" class="sec dash"/>
+<path d="M 360.89 140.25 L 360.89 161.5" class="sec dash"/>
+<path d="M 348.39 132.75 L 373.39 132.75" class="sec dash"/>
+<path d="M 348.39 140.25 L 373.39 140.25" class="sec dash"/>
+<path d="M 198.39 167.75 L 210.89 167.75" class="ink"/>
+<path d="M 207.14 174 L 210.89 167.75" class="ink"/>
+<path d="M 200.89 174 L 204.64 167.75" class="ink"/>
+<path d="M 194.64 174 L 198.39 167.75" class="ink"/>
+<path d="M 204.64 161.5 L 204.64 167.75" class="ink"/>
+<line x1="273.39" y1="30.25" x2="209.02" y2="30.25" class="s1 thick"/>
+<polygon points="198.39,30.25 209.02,34.71 209.02,25.79" class="s1f" style="stroke:none"/>
+<line x1="85.89" y1="155.25" x2="100.27" y2="155.25" class="s1 thick"/>
+<polygon points="110.89,155.25 100.27,150.79 100.27,159.71" class="s1f" style="stroke:none"/>
+<line x1="198.39" y1="80.25" x2="262.77" y2="80.25" class="s1 thick"/>
+<polygon points="273.39,80.25 262.77,75.79 262.77,84.71" class="s1f" style="stroke:none"/>
+<line x1="273.39" y1="42.75" x2="209.02" y2="42.75" class="s2 thick"/>
+<polygon points="198.39,42.75 209.02,47.21 209.02,38.29" class="s2f" style="stroke:none"/>
+<line x1="273.39" y1="92.75" x2="209.02" y2="92.75" class="s2 thick"/>
+<polygon points="198.39,92.75 209.02,97.21 209.02,88.29" class="s2f" style="stroke:none"/>
+<line x1="85.89" y1="105.25" x2="85.89" y2="132.13" class="s2 thick"/>
+<polygon points="85.89,142.75 90.36,132.13 81.43,132.13" class="s2f" style="stroke:none"/>
+<line x1="148.39" y1="105.25" x2="148.39" y2="132.13" class="s2 thick"/>
+<polygon points="148.39,142.75 152.86,132.13 143.93,132.13" class="s2f" style="stroke:none"/>
+<line x1="235.89" y1="155.25" x2="300.27" y2="155.25" class="s2 thick"/>
+<polygon points="310.89,155.25 300.27,150.79 300.27,159.71" class="s2f" style="stroke:none"/>
+<circle cx="67.14" cy="36.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="129.64" cy="86.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="129.64" cy="161.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="204.64" cy="161.5" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="17.14" cy="36.5" r="2.75" class="ink white"/>
+<circle cx="17.14" cy="86.5" r="2.75" class="ink white"/>
+<text x="42.14" y="21.08" class="" text-anchor="middle">supply</text>
+<text x="53.39" y="130.26" class="" text-anchor="end">50 Ω</text>
+<text x="154.64" y="130.26" class="" text-anchor="start">50 Ω</text>
+<text x="380.89" y="142.76" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="202.77" y="198.19" class="" text-anchor="middle">chassis</text>
 </g>
-<g transform="translate(0 464.32)">
+<g transform="translate(0 451.72)">
 <line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
 <text x="48.48" y="35.88" class="s">differential-mode current: out on one</text>
 <text x="48.48" y="61.75" class="s">line and back on the other, the two</text>

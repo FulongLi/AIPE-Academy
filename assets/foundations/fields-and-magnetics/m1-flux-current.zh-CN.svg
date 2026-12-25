@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 307.44" width="720" height="503.09" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">磁通与电流同升同降：电流变化 0.4 A，磁通变化 3 μWb</title>
+<desc id="figure-desc">一个 10 微秒周期内形状相同的两条三角波。上面是磁芯中的磁通，从 17.25 微韦升到 20.25 微韦再降回；下面是电流，从 2.3 A 升到 2.7 A 再降回。平均电流 2.5 A 时磁通为 18.75 微韦。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">磁通与电流同升同降：电流变化 0.4 A，磁通变化 3 μWb</text>
+<text x="6" y="22.55" class="s secf">上：磁芯中的磁通（μWb）。下：绕组电流（A）。两个纵轴都不从零开始</text>
+<g transform="translate(0 27.99)">
+<line x1="40" y1="87.41" x2="420" y2="87.41" class="grid thin"/>
+<text x="36.33" y="89.98" class="s secf num" text-anchor="end">17.25</text>
+<line x1="40" y1="28.59" x2="420" y2="28.59" class="grid thin"/>
+<text x="36.33" y="31.15" class="s secf num" text-anchor="end">20.25</text>
+<polyline points="40,87.41 49.5,84.47 59,81.53 68.5,78.59 78,75.65 87.5,72.71 97,69.76 106.5,66.82 116,63.88 125.5,60.94 135,58 144.5,55.06 154,52.12 163.5,49.18 173,46.24 182.5,43.29 192,40.35 201.5,37.41 211,34.47 220.5,31.53 230,28.59 239.5,31.53 249,34.47 258.5,37.41 268,40.35 277.5,43.29 287,46.24 296.5,49.18 306,52.12 315.5,55.06 325,58 334.5,60.94 344,63.88 353.5,66.82 363,69.76 372.5,72.71 382,75.65 391.5,78.59 401,81.53 410.5,84.47 420,87.41" class="s2 thick"/>
+<line x1="40" y1="219.41" x2="420" y2="219.41" class="grid thin"/>
+<text x="36.33" y="221.98" class="s secf num" text-anchor="end">2.3</text>
+<line x1="40" y1="160.59" x2="420" y2="160.59" class="grid thin"/>
+<text x="36.33" y="163.15" class="s secf num" text-anchor="end">2.7 A</text>
+<polyline points="40,219.41 49.5,216.47 59,213.53 68.5,210.59 78,207.65 87.5,204.71 97,201.76 106.5,198.82 116,195.88 125.5,192.94 135,190 144.5,187.06 154,184.12 163.5,181.18 173,178.24 182.5,175.29 192,172.35 201.5,169.41 211,166.47 220.5,163.53 230,160.59 239.5,163.53 249,166.47 258.5,169.41 268,172.35 277.5,175.29 287,178.24 296.5,181.18 306,184.12 315.5,187.06 325,190 334.5,192.94 344,195.88 353.5,198.82 363,201.76 372.5,204.71 382,207.65 391.5,210.59 401,213.53 410.5,216.47 420,219.41" class="s1 thick"/>
+<line x1="40" y1="240" x2="420" y2="240" class="zero thin"/>
+<text x="40" y="249.17" class="s secf num" text-anchor="middle">0</text>
+<text x="230" y="249.17" class="s secf num" text-anchor="middle">5</text>
+<text x="420" y="249.17" class="s secf num" text-anchor="middle">10 μs</text>
+<line x1="230" y1="8" x2="230" y2="240" class="sec dot"/>
+</g>
+<g transform="translate(0 283.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s2 thick"/>
+<text x="23.11" y="17.23" class="s">磁芯中的磁通（μWb）</text>
+<line x1="108.1" y1="14.89" x2="121.54" y2="14.89" class="s1 thick"/>
+<text x="125.21" y="17.23" class="s">绕组电流（A）</text>
+</g>
+</svg>

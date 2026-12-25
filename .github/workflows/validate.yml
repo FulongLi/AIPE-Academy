@@ -61,6 +61,12 @@ jobs:
       - run: python labs/power-electronics/emi_grounding.py
       - run: python labs/power-electronics/practice_sensing.py
       - run: python labs/power-electronics/practice_probing.py
+      # The practice labs and the design review: standard library only, on the labs of the 10 kW inverter.
+      - run: python labs/power-electronics/practice_bring_up.py
+      - run: python labs/power-electronics/practice_efficiency.py
+      - run: python labs/power-electronics/practice_protection.py
+      - run: python labs/power-electronics/practice_insulation.py
+      - run: python labs/power-electronics/design_review.py
       # The shared companion command used by the Codex skill and the Claude Code plugin.
       - run: python skills/aipe-academy/scripts/academy.py status --json
       - run: python skills/aipe-academy/scripts/academy.py onboarding --goal "power electronics" --json

@@ -156,4 +156,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - P. Horowitz and W. Hill, *The Art of Electronics*, 3rd edition, Cambridge University Press, 2015: the chapter on precision circuits, for error budgets, difference amplifiers and common-mode rejection.
 - S. Buso and P. Mattavelli, *Digital Control in Power Electronics*, 2nd edition, Morgan & Claypool, 2015: the acquisition and sampling of the currents of a converter.
 
-In this module the lesson follows *From schematic to prototype: a bring-up plan* (planned). Previous written lesson: [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Next: [Probing switching waveforms](probing-switching-waveforms.md).
+Previous lesson: [From schematic to prototype: a bring-up plan](from-schematic-to-prototype.md). Next: [Probing switching waveforms](probing-switching-waveforms.md).

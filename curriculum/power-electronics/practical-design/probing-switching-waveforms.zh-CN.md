@@ -100,7 +100,7 @@ $$
 
 在模型中，关断能量的读数每纳秒变化 +5.0 %（偏高），开通能量 −3.6 %（偏低），两者之和 −0.6 %。所以要先消除延迟，并用两者之和来判断损耗。在端子处，关断还计入了储存在输出电容中的能量：314 μJ，而沟道只耗散 268 μJ。
 
-AIPE 网站上的[《双脉冲测试》](https://aipel.co.uk/zh/resources/blog/double-pulse-testing/)一文讲得更深；“效率与损耗的测量”一课（计划中）由此继续。
+AIPE 网站上的[《双脉冲测试》](https://aipel.co.uk/zh/resources/blog/double-pulse-testing/)一文讲得更深；[效率与损耗的测量](measuring-efficiency-and-loss.zh-CN.md)一课由此继续。
 
 ## 算例
 
@@ -157,4 +157,4 @@ python labs/power-electronics/practice_probing.py --lead-loop 0.05 --no-sweep
 - H. W. Ott, *Electromagnetic Compatibility Engineering*, Wiley, 2009：共模电压，以及会拾取磁场的回路。
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003：这里所测量的开关波形。
 
-上一课：[电流与电压检测](current-and-voltage-sensing.zh-CN.md)。下一课：效率与损耗的测量（计划中）。
+上一课：[电流与电压检测](current-and-voltage-sensing.zh-CN.md)。下一课：[效率与损耗的测量](measuring-efficiency-and-loss.zh-CN.md)。

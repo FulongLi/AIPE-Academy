@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 366.53" width="720" height="599.78" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Forward, the diode takes 0.84 V and the resistor the rest; reversed, it takes all 24 V and nothing flows</title>
+<desc id="figure-desc">Above, the circuit: a source of 24 V, a resistor of 4.8 ohms and the diode in one loop, the diode pointing the way the source drives current. Below, the diode current against the diode voltage, from minus 24 to plus 24 volts: zero up to the knee, then almost vertical. A straight load line falls from 5 A at zero volts to zero at 24 V and crosses the diode characteristic at 0.84 V and 4.82 A. With the source reversed the load line is shifted to the left and meets the characteristic at minus 24 V and zero current.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Forward, the diode takes 0.84 V and the resistor the rest; reversed, it takes all</text>
+<text x="6" y="23.83" class="t">24 V and nothing flows</text>
+<text x="6" y="34.47" class="s secf">The circuit with the source forward; below it the diode characteristic and the load line of 24 V with</text>
+<text x="6" y="45.1" class="s secf">4.8 Ω, for both directions of the source</text>
+<g transform="translate(0 36.38)">
+<rect x="262.63" y="48.5" width="20.8" height="39" rx="2.44" class="accent f"/>
+<polyline points="169.03,42 195.03,42" class="ink"/>
+<polyline points="247.03,42 273.03,42" class="ink"/>
+<polyline points="273.03,94 169.03,94" class="ink"/>
+<path d="M 169.03 81 L 169.03 94" class="ink"/>
+<path d="M 182.03 68 C 182.03 75.18 176.2 81 169.03 81 C 161.85 81 156.03 75.18 156.03 68 C 156.03 60.82 161.85 55 169.03 55 C 176.2 55 182.03 60.82 182.03 68 Z" class="ink"/>
+<path d="M 169.03 42 L 169.03 55" class="ink"/>
+<path d="M 165.13 62.15 L 172.93 62.15" class="ink"/>
+<path d="M 169.03 58.25 L 169.03 66.05" class="ink"/>
+<path d="M 165.13 73.85 L 172.93 73.85" class="ink"/>
+<path d="M 247.03 42 L 234.03 42" class="ink"/>
+<path d="M 208.03 42 L 195.03 42" class="ink"/>
+<path d="M 221.03 48.5 L 208.03 48.5 L 208.03 35.5 L 234.03 35.5 L 234.03 48.5 L 221.03 48.5" class="ink"/>
+<path d="M 273.03 74.5 L 266.53 61.5" class="ink"/>
+<path d="M 279.53 61.5 L 273.03 74.5" class="ink"/>
+<path d="M 266.53 61.5 L 279.53 61.5" class="ink"/>
+<path d="M 279.53 74.5 L 266.53 74.5" class="ink"/>
+<path d="M 273.03 94 L 273.03 42" class="ink"/>
+<text x="148.23" y="70.98" class="" text-anchor="end">24 V</text>
+<text x="221.03" y="25.71" class="" text-anchor="middle">4.8 Ω</text>
+<text x="287.33" y="70.98" class="" text-anchor="start">diode</text>
+<line x1="40" y1="260.71" x2="420" y2="260.71" class="grid thin"/>
+<text x="36.33" y="263.28" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="198.21" x2="420" y2="198.21" class="grid thin"/>
+<text x="36.33" y="200.78" class="s secf num" text-anchor="end">2.5</text>
+<line x1="40" y1="135.71" x2="420" y2="135.71" class="grid thin"/>
+<text x="36.33" y="138.28" class="s secf num" text-anchor="end">5 A</text>
+<line x1="40" y1="260.71" x2="420" y2="260.71" class="zero thin"/>
+<line x1="230" y1="120.71" x2="230" y2="290.71" class="zero thin"/>
+<polyline points="209.73,120.71 419.16,275.71" class="s2 thick"/>
+<polyline points="40,245.09 101.64,290.71" class="s3 thick"/>
+<polyline points="40,260.71 234.57,260.71 236.15,120.71" class="s1 thick"/>
+<circle cx="235.93" cy="140.1" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="61.11" cy="260.71" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="243.27" y="134.6" class="s" text-anchor="start">on: 0.84 V, 4.82 A</text>
+<text x="62.33" y="244.82" class="s" text-anchor="start">off: −24 V, 0 A</text>
+<text x="61.11" y="299.88" class="s secf num" text-anchor="middle">−24</text>
+<text x="230" y="299.88" class="s secf num" text-anchor="middle">0</text>
+<text x="398.89" y="299.88" class="s secf num" text-anchor="middle">24 V</text>
+</g>
+<g transform="translate(0 342.7)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">diode (straight-line model)</text>
+<line x1="147.99" y1="14.89" x2="161.44" y2="14.89" class="s2 thick"/>
+<text x="165.1" y="17.23" class="s">load line, source forward</text>
+<line x1="281.77" y1="14.89" x2="295.21" y2="14.89" class="s3 thick"/>
+<text x="298.88" y="17.23" class="s">load line, source reversed</text>
+</g>
+</svg>

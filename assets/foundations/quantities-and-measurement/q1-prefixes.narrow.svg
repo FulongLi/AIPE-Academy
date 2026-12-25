@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 545.98" width="290" height="359.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A prefix is a power of ten, and the wrong one costs a factor of 1000</title>
+<desc id="figure-desc">A scale from ten to the minus twelve to ten to the six with a prefix at every third power: pico, nano, micro, milli, none, kilo, mega. Below it two examples. With microfarads read as millifarads, the energy of the capacitor moves three powers of ten to the right, from 7.2 millijoules to 7.2 joules. With kilohertz read as megahertz, the switching period moves three powers to the left, from 10 microseconds to 10 nanoseconds.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A prefix is a power of ten, and the</text>
+<text x="6" y="51.28" class="t">wrong one costs a factor of 1000</text>
+<text x="6" y="75.48" class="s secf">The prefixes from pico to mega on a scale of</text>
+<text x="6" y="99.68" class="s secf">powers of ten, and two results with one</text>
+<text x="6" y="123.88" class="s secf">prefix misread</text>
+<g transform="translate(0 138.9)">
+<line x1="14" y1="75.1" x2="14" y2="323.78" class="grid thin"/>
+<text x="14" y="21.7" class="t" text-anchor="middle">p</text>
+<text x="14" y="45.06" class="s secf" text-anchor="start">pico</text>
+<text x="14" y="68.43" class="s secf" text-anchor="start">10⁻¹²</text>
+<line x1="82.67" y1="75.1" x2="82.67" y2="323.78" class="grid thin"/>
+<text x="82.67" y="21.7" class="t" text-anchor="middle">n</text>
+<text x="82.67" y="45.06" class="s secf" text-anchor="middle">nano</text>
+<text x="82.67" y="68.43" class="s secf" text-anchor="middle">10⁻⁹</text>
+<line x1="151.33" y1="75.1" x2="151.33" y2="323.78" class="grid thin"/>
+<text x="151.33" y="21.7" class="t" text-anchor="middle">μ</text>
+<text x="151.33" y="45.06" class="s secf" text-anchor="middle">micro</text>
+<text x="151.33" y="68.43" class="s secf" text-anchor="middle">10⁻⁶</text>
+<line x1="220" y1="75.1" x2="220" y2="323.78" class="grid thin"/>
+<text x="220" y="21.7" class="t" text-anchor="middle">m</text>
+<text x="220" y="45.06" class="s secf" text-anchor="middle">milli</text>
+<text x="220" y="68.43" class="s secf" text-anchor="middle">10⁻³</text>
+<line x1="288.67" y1="75.1" x2="288.67" y2="323.78" class="grid thin"/>
+<text x="288.67" y="21.7" class="t" text-anchor="middle">−</text>
+<text x="288.67" y="45.06" class="s secf" text-anchor="middle">none</text>
+<text x="288.67" y="68.43" class="s secf" text-anchor="middle">1</text>
+<line x1="357.33" y1="75.1" x2="357.33" y2="323.78" class="grid thin"/>
+<text x="357.33" y="21.7" class="t" text-anchor="middle">k</text>
+<text x="357.33" y="45.06" class="s secf" text-anchor="middle">kilo</text>
+<text x="357.33" y="68.43" class="s secf" text-anchor="middle">10³</text>
+<line x1="426" y1="75.1" x2="426" y2="323.78" class="grid thin"/>
+<text x="426" y="21.7" class="t" text-anchor="middle">M</text>
+<text x="426" y="45.06" class="s secf" text-anchor="end">mega</text>
+<text x="426" y="68.43" class="s secf" text-anchor="end">10⁶</text>
+<text x="6" y="103.48" class="s" text-anchor="start">μF read as mF: the energy of the capacitor,</text>
+<text x="6" y="126.84" class="s" text-anchor="start">× 1000</text>
+<line x1="250.24" y1="148.54" x2="287.05" y2="148.54" class="sec"/>
+<polygon points="297.67,148.54 287.05,144.08 287.05,153" class="secf" style="stroke:none"/>
+<circle cx="239.62" cy="148.54" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="308.29" cy="148.54" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="239.62" y="175.24" class="s" text-anchor="middle">7.2 mJ</text>
+<text x="308.29" y="175.24" class="s" text-anchor="middle">7.2 J</text>
+<text x="6" y="223.64" class="s" text-anchor="start">kHz read as MHz: the switching period,</text>
+<text x="6" y="247.01" class="s" text-anchor="start">× 1/1000</text>
+<line x1="163.6" y1="268.7" x2="126.8" y2="268.7" class="sec"/>
+<polygon points="116.18,268.7 126.8,273.16 126.8,264.24" class="secf" style="stroke:none"/>
+<circle cx="174.22" cy="268.7" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="105.56" cy="268.7" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="174.22" y="295.41" class="s" text-anchor="middle">10 μs</text>
+<text x="105.56" y="295.41" class="s" text-anchor="middle">10 ns</text>
+</g>
+<g transform="translate(0 471.79)">
+<circle cx="13.51" cy="27.2" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="32.54" class="s">the result that was meant</text>
+<circle cx="13.51" cy="53.07" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="58.41" class="s">the result with the wrong prefix</text>
+</g>
+</svg>

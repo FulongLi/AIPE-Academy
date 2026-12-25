@@ -156,4 +156,4 @@ python labs/power-electronics/practice_sensing.py --divider-top 20e6 --tolerance
 - P. Horowitz, W. Hill, *The Art of Electronics*, 第 3 版, Cambridge University Press, 2015：关于精密电路的一章，涉及误差预算、差分放大器与共模抑制。
 - S. Buso, P. Mattavelli, *Digital Control in Power Electronics*, 第 2 版, Morgan & Claypool, 2015：变换器电流的采集与采样。
 
-在本模块里，本课排在《从原理图到样机：上电调试计划》（计划中）之后。本模块上一篇已写成的课：[死区、米勒误导通与保护](dead-time-miller-turn-on-and-protection.zh-CN.md)。下一课：[开关波形的探测](probing-switching-waveforms.zh-CN.md)。
+上一课：[从原理图到样机：上电调试计划](from-schematic-to-prototype.zh-CN.md)。下一课：[开关波形的探测](probing-switching-waveforms.zh-CN.md)。
