@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 0 | 3 | 1 | 15 |
-| Power Electronics | 22 | 2 | 33 | 5 | 29 | 34 |
+| Foundations | 12 | 2 | 8 | 3 | 1 | 11 |
+| Power Electronics | 22 | 2 | 35 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 33 | 8 | 34 | 53 |
+| **All** | 71 | 6 | 43 | 8 | 34 | 48 |
 
 ## 1. Foundations
 
@@ -66,25 +66,26 @@ Requires: `f.quantities`.
 
 Requires: `f.quantities`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Rates, areas and first-order differential equations: Read derivative and integral as slope and area of a waveform and solve a first-order linear differential equation.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Rates, areas and first-order equations (`/academy/foundations/rates-areas-and-first-order-equations/`, en) | lesson | draft | Read the slope of a waveform as a rate, with its unit | `dc-circuit-fundamentals` |
+| 变化率、面积与一阶方程 (`/academy/foundations/rates-areas-and-first-order-equations-zh/`, zh-CN) | lesson | draft | 把波形的斜率读成变化率，并带上单位 | `dc-circuit-fundamentals` |
 
 ### 1.5 Energy storage dynamics (`f.dynamics`)
 
 Requires: `f.dc-circuits`, `f.calculus`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Capacitors, inductors and RC/RL transients (`/academy/foundations/capacitors-inductors-and-rc-rl-transients/`, en) | lesson | draft | Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations` |
+| 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Capacitors, inductors and RC/RL transients: Predict the step response of RC and RL circuits and state what volt-second and charge balance mean.
 - RLC circuits and resonance: Find natural frequency, damping and quality factor of a second-order circuit from its component values.
 
 </details>
@@ -93,15 +94,14 @@ Requires: `f.dc-circuits`, `f.calculus`.
 
 Requires: `f.quantities`, `f.dynamics`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Periodic waveforms: average, RMS and harmonics: Compute average and RMS values of switching waveforms and read a Fourier spectrum.
-- Phasors, impedance and AC power: Solve a sinusoidal steady-state circuit with phasors and separate active, reactive and apparent power.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Periodic waveforms: average, RMS and harmonics (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics/`, en) | lesson | draft | Compute the average and the RMS value of rectangular, triangular and sinusoidal waveforms | `capacitors-inductors-and-rc-rl-transients` |
+| 周期波形：平均值、有效值与谐波 (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/`, zh-CN) | lesson | draft | 计算矩形波、三角波和正弦波的平均值与有效值 | `capacitors-inductors-and-rc-rl-transients-zh` |
+| Phasors, impedance and AC power (`/academy/foundations/phasors-impedance-and-ac-power/`, en) | lesson | draft | Replace a sinusoidal voltage or current by a phasor, and add phasors | `periodic-waveforms-average-rms-and-harmonics` |
+| 相量、阻抗与交流功率 (`/academy/foundations/phasors-impedance-and-ac-power-zh/`, zh-CN) | lesson | draft | 用相量表示正弦电压或电流，并做相量加法 | `periodic-waveforms-average-rms-and-harmonics-zh` |
 
 ### 1.7 Computation and numerics (`f.computation`)
 
@@ -191,12 +191,15 @@ Why this order: The switching cell with ideal switches comes first, then the dev
 
 Requires: `f.dynamics`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The switching cell: buck, boost and the half-bridge (`/academy/power-electronics/switching-cells-and-steady-state-balance/`, en) | lesson | draft | Find the conversion ratio of the cell from volt-second balance, in both directions of power flow | `capacitors-inductors-and-rc-rl-transients`, `periodic-waveforms-average-rms-and-harmonics` |
+| 开关单元：Buck、Boost 与半桥 (`/academy/power-electronics/switching-cells-and-steady-state-balance-zh/`, zh-CN) | lesson | draft | 用伏秒平衡求出开关单元在两个功率方向上的变比 | `capacitors-inductors-and-rc-rl-transients-zh`, `periodic-waveforms-average-rms-and-harmonics-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- The switching cell: buck, boost and the half-bridge: Use volt-second and charge balance on the two-switch cell to find the conversion ratio and the current of each switch position for both directions of power flow.
 - The steady-state equivalent circuit: conversion ratio with losses: Replace a converter in steady state by a DC equivalent circuit with an ideal conversion ratio and its loss elements, and read conversion ratio and efficiency off it.
 
 </details>
@@ -210,8 +213,8 @@ Requires: `f.electronics`, `pe.topologies`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Devices and switching models (`/academy/power-electronics/components/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `foundations` |
-| The ideal switch and the devices that approximate it (`/academy/power-electronics/the-ideal-switch-and-real-devices/`, en) | lesson | draft | Read off a circuit which current directions a switch position carries and which voltage polarities it blocks | `components` |
-| 理想开关与逼近它的实际器件 (`/academy/power-electronics/the-ideal-switch-and-real-devices-zh/`, zh-CN) | lesson | draft | 从电路中看出一个开关位置要承载哪些方向的电流、阻断哪些极性的电压 | `components` |
+| The ideal switch and the devices that approximate it (`/academy/power-electronics/the-ideal-switch-and-real-devices/`, en) | lesson | draft | Read off a circuit which current directions a switch position carries and which voltage polarities it blocks | `components`, `switching-cells-and-steady-state-balance` |
+| 理想开关与逼近它的实际器件 (`/academy/power-electronics/the-ideal-switch-and-real-devices-zh/`, zh-CN) | lesson | draft | 从电路中看出一个开关位置要承载哪些方向的电流、阻断哪些极性的电压 | `components`, `switching-cells-and-steady-state-balance-zh` |
 | Reading a power-device datasheet (`/academy/power-electronics/reading-a-power-device-datasheet/`, en) | lesson | draft | Find the on-state, capacitance, charge and thermal figures of a MOSFET together with their conditions | `the-ideal-switch-and-real-devices` |
 | 读懂功率器件的数据手册 (`/academy/power-electronics/reading-a-power-device-datasheet-zh/`, zh-CN) | lesson | draft | 找到 MOSFET 的通态、电容、电荷和热参数，以及它们各自的测试条件 | `the-ideal-switch-and-real-devices-zh` |
 | Conduction and switching behaviour of MOSFETs and IGBTs (`/academy/power-electronics/conduction-and-switching-behaviour/`, en) | lesson | draft | Explain the order of events in a hard-switched turn-on and turn-off from the gate charge and the load current | `reading-a-power-device-datasheet` |

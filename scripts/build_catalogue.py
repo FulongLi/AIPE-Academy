@@ -35,6 +35,12 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import interactive_figures  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 LESSONS_OUT = "generated/lessons.json"
 GRAPH_OUT = "generated/knowledge-graph.json"
@@ -299,7 +305,7 @@ def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
     objectives = [line for line in body[opening[0]].splitlines() if line.startswith("- ")]
     if not 1 <= len(objectives) <= 3:
         raise ValueError(f"{where} states {len(objectives)} objectives; three at most")
-    figures = 0
+    figures = interactive = 0
     for heading in (opening[1], *ideas):
         images = IMAGE.findall(body[heading])
         if len(images) != 1:
@@ -317,6 +323,13 @@ def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
             raise ValueError(f"{where} figure has no narrow edition for phones ({figure.stem}.narrow.svg): {target}")
         if language == "zh-CN" and not figure.name.endswith(".zh-CN.svg"):
             raise ValueError(f"{where} must use the Chinese edition of the figure: {target}")
+        # An interactive figure is a plain figure with a manifest and frames beside it: the lesson links it as any other.
+        manifest = figure.with_name(figure.name.removesuffix(".svg").removesuffix(".zh-CN") + ".interactive.json")
+        if manifest.is_file():
+            interactive += 1
+            interactive_figures.check(manifest, json.loads((root / interactive_figures.SCHEMA_PATH).read_text(encoding="utf-8")))
+    if interactive > interactive_figures.MAX_PER_LESSON:
+        raise ValueError(f"{where} has {interactive} interactive figures; {interactive_figures.MAX_PER_LESSON} at most")
     questions_heading = closing[2]
     questions, _, answers = body[questions_heading].partition("<details>")
     if len(re.findall(r"^\d+\. ", questions, flags=re.M)) != VISUAL_QUESTIONS or len(re.findall(r"^\d+\. ", answers, flags=re.M)) != VISUAL_QUESTIONS:

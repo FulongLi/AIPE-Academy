@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 437.84" width="290" height="288.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">占空比决定开关节点电压的平均值；滤波器只留下平均值</title>
+<desc id="figure-desc">两个开关周期内的两条曲线。上面是开关节点的电压：上管导通时等于输入电压、其余时间为零的矩形波，虚线是它的平均值。下面是电感电流：上管导通时上升、下管导通时下降的三角波，围绕着负载在平均电压下所取的电流。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">占空比决定开关节点电压的平均值；滤波器只留</text>
+<text x="6" y="51.28" class="t">下平均值</text>
+<text x="6" y="75.48" class="s secf">两个 10 μs 周期内的开关节点电压和电感电流；负载</text>
+<text x="6" y="99.68" class="s secf">4.8 Ω</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="72.82" x2="420" y2="72.82" class="grid thin"/>
+<text x="48.9" y="78.66" class="s secf num" text-anchor="end">12</text>
+<line x1="58" y1="37.26" x2="420" y2="37.26" class="grid thin"/>
+<text x="48.9" y="43.1" class="s secf num" text-anchor="end">24 V</text>
+<line x1="58" y1="108.37" x2="420" y2="108.37" class="zero thin"/>
+<polygon points="58,108.37 58,37.26 76.1,37.26 76.1,108.37" class="t1" style="stroke:none"/>
+<polygon points="239,108.37 239,37.26 257.1,37.26 257.1,108.37" class="t1" style="stroke:none"/>
+<polyline points="58,37.26 76.1,37.26 76.1,108.37 239,108.37 239,37.26 257.1,37.26 257.1,108.37 420,108.37" class="s1 thick"/>
+<line x1="58" y1="101.26" x2="420" y2="101.26" class="s2 dash thick"/>
+<line x1="58" y1="108.37" x2="420" y2="108.37" class="zero thin"/>
+<line x1="58" y1="222.84" x2="420" y2="222.84" class="grid thin"/>
+<text x="48.9" y="228.68" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="205.92" x2="420" y2="205.92" class="grid thin"/>
+<line x1="58" y1="189" x2="420" y2="189" class="grid thin"/>
+<text x="48.9" y="194.84" class="s secf num" text-anchor="end">3</text>
+<line x1="58" y1="172.07" x2="420" y2="172.07" class="grid thin"/>
+<line x1="58" y1="155.15" x2="420" y2="155.15" class="grid thin"/>
+<text x="48.9" y="160.99" class="s secf num" text-anchor="end">5 A</text>
+<line x1="58" y1="239.77" x2="420" y2="239.77" class="zero thin"/>
+<polyline points="58,232.52 76.1,230.09 239,232.52 257.1,230.09 420,232.52" class="s3 thick"/>
+<line x1="58" y1="239.77" x2="420" y2="239.77" class="zero thin"/>
+<text x="58" y="260.63" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="260.63" class="s secf num" text-anchor="middle">5</text>
+<text x="239" y="260.63" class="s secf num" text-anchor="middle">10</text>
+<text x="329.5" y="260.63" class="s secf num" text-anchor="middle">15</text>
+<text x="430.01" y="260.63" class="s secf num" text-anchor="end">20 μs</text>
+<text x="6" y="16.69" class="s" text-anchor="start">占空比 10 %：平均值 2.4 V</text>
+<text x="6" y="140.08" class="s" text-anchor="start">电感电流 0.5 A，纹波 0.14 A</text>
+</g>
+<g transform="translate(0 389.52)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">开关节点电压</text>
+<line x1="162.62" y1="27.2" x2="196" y2="27.2" class="s2 dash thick"/>
+<text x="205.1" y="32.54" class="s">其平均值</text>
+<line x1="285.86" y1="27.2" x2="319.24" y2="27.2" class="s3 thick"/>
+<text x="328.34" y="32.54" class="s">电感电流</text>
+</g>
+</svg>

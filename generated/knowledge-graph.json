@@ -221,16 +221,32 @@
         {
           "id": "01-foundations",
           "lesson_status": {
+            "capacitors-inductors-and-rc-rl-transients": "draft",
+            "capacitors-inductors-and-rc-rl-transients-zh": "draft",
             "dc-circuit-fundamentals": "available",
             "first-circuit-zh": "available",
             "foundations": "outline",
-            "prerequisite-path-zh": "outline"
+            "periodic-waveforms-average-rms-and-harmonics": "draft",
+            "periodic-waveforms-average-rms-and-harmonics-zh": "draft",
+            "phasors-impedance-and-ac-power": "draft",
+            "phasors-impedance-and-ac-power-zh": "draft",
+            "prerequisite-path-zh": "outline",
+            "rates-areas-and-first-order-equations": "draft",
+            "rates-areas-and-first-order-equations-zh": "draft"
           },
           "lessons": [
             "foundations",
             "prerequisite-path-zh",
             "first-circuit-zh",
-            "dc-circuit-fundamentals"
+            "dc-circuit-fundamentals",
+            "rates-areas-and-first-order-equations",
+            "rates-areas-and-first-order-equations-zh",
+            "capacitors-inductors-and-rc-rl-transients",
+            "capacitors-inductors-and-rc-rl-transients-zh",
+            "periodic-waveforms-average-rms-and-harmonics",
+            "periodic-waveforms-average-rms-and-harmonics-zh",
+            "phasors-impedance-and-ac-power",
+            "phasors-impedance-and-ac-power-zh"
           ],
           "modules": [
             "f.quantities",
@@ -258,10 +274,14 @@
             "conduction-and-switching-behaviour-zh": "draft",
             "reading-a-power-device-datasheet": "draft",
             "reading-a-power-device-datasheet-zh": "draft",
+            "switching-cells-and-steady-state-balance": "draft",
+            "switching-cells-and-steady-state-balance-zh": "draft",
             "the-ideal-switch-and-real-devices": "draft",
             "the-ideal-switch-and-real-devices-zh": "draft"
           },
           "lessons": [
+            "switching-cells-and-steady-state-balance",
+            "switching-cells-and-steady-state-balance-zh",
             "components",
             "the-ideal-switch-and-real-devices",
             "the-ideal-switch-and-real-devices-zh",
@@ -781,7 +801,7 @@
       }
     }
   ],
-  "lesson_count": 47,
+  "lesson_count": 57,
   "modules": [
     {
       "academic_references": [],
@@ -862,14 +882,17 @@
         "foundation_module": "F04",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "rates-areas-and-first-order-equations",
+        "rates-areas-and-first-order-equations-zh"
+      ],
       "related": [
         "f.dynamics"
       ],
       "requires": [
         "f.quantities"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Slopes, areas, exponentials and first-order differential equations, introduced through charging and discharging circuits.",
         "zh": "斜率、面积、指数函数与一阶微分方程，通过充放电电路引入。"
@@ -1032,13 +1055,16 @@
         "foundation_module": "F04",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "capacitors-inductors-and-rc-rl-transients",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
       "related": [],
       "requires": [
         "f.dc-circuits",
         "f.calculus"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Capacitors and inductors, first-order differential equations, RC and RL responses and time constants.",
         "zh": "电容与电感、一阶微分方程、RC 与 RL 响应以及时间常数。"
@@ -1070,13 +1096,18 @@
         "foundation_module": "F05",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "periodic-waveforms-average-rms-and-harmonics",
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "phasors-impedance-and-ac-power",
+        "phasors-impedance-and-ac-power-zh"
+      ],
       "related": [],
       "requires": [
         "f.quantities",
         "f.dynamics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Period, frequency, duty cycle, average and RMS values; complex numbers, phasors and impedance.",
         "zh": "周期、频率、占空比、平均值与有效值；复数、相量与阻抗。"
@@ -1391,7 +1422,9 @@
       },
       "lessons": [
         "buck-converter-fundamentals",
-        "converters"
+        "converters",
+        "switching-cells-and-steady-state-balance",
+        "switching-cells-and-steady-state-balance-zh"
       ],
       "related": [],
       "requires": [

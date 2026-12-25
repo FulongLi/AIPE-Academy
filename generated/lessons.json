@@ -173,6 +173,110 @@
       "url": "/academy/power-electronics/buck-open-lab/"
     },
     {
+      "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "capacitors-inductors-and-rc-rl-transients",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/storage_transients.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage",
+        "Predict the step response of an RC and an RL circuit from its time constant",
+        "State what volt-second balance and charge balance say about a circuit that repeats"
+      ],
+      "level": "beginner",
+      "module": "f.dynamics",
+      "next": [
+        "periodic-waveforms-average-rms-and-harmonics"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals",
+        "rates-areas-and-first-order-equations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "fc728847bac9c71780614e7f863f89c6150f135c46ce05e6ec96346b1f38a43d",
+      "slug": "capacitors-inductors-and-rc-rl-transients",
+      "source": "curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Capacitors, inductors and RC/RL transients",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "original",
+      "translations": {
+        "en": "capacitors-inductors-and-rc-rl-transients",
+        "zh-CN": "capacitors-inductors-and-rc-rl-transients-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007"
+      ],
+      "concept": "capacitors-inductors-and-rc-rl-transients",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/storage_transients.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由电流求电容电压的斜率，由电压求电感电流的斜率",
+        "用时间常数预测 RC 和 RL 电路的阶跃响应",
+        "说明伏秒平衡和电荷平衡对周期性工作的电路意味着什么"
+      ],
+      "level": "beginner",
+      "module": "f.dynamics",
+      "next": [
+        "periodic-waveforms-average-rms-and-harmonics-zh"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals",
+        "rates-areas-and-first-order-equations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1961fec2494d19c7e58ec4f522cd0a380ad653d5d1a92e16f687df41f003d5bf",
+      "slug": "capacitors-inductors-and-rc-rl-transients-zh",
+      "source": "curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电容、电感与 RC/RL 暂态",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "capacitors-inductors-and-rc-rl-transients",
+        "zh-CN": "capacitors-inductors-and-rc-rl-transients-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "components-stage",
       "covers": [
@@ -525,6 +629,7 @@
       "level": "beginner",
       "module": "f.dc-circuits",
       "next": [
+        "rates-areas-and-first-order-equations",
         "components",
         "buck-converter-fundamentals",
         "three-phase-fundamentals"
@@ -1481,6 +1586,214 @@
       "url": "/academy/foundations/orientation/"
     },
     {
+      "academic_references": [
+        "mit-6-002-2007",
+        "mit-6-003-2011"
+      ],
+      "concept": "periodic-waveforms-average-rms-and-harmonics",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/periodic_waveforms.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the average and the RMS value of rectangular, triangular and sinusoidal waveforms",
+        "Say which of the two numbers a filter, a resistor and a fuse respond to",
+        "Read a spectrum: which sinusoids a repeating waveform is made of"
+      ],
+      "level": "beginner",
+      "module": "f.ac",
+      "next": [
+        "phasors-impedance-and-ac-power"
+      ],
+      "prerequisites": [
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "8cc8a637634cf6e4ab8340533562a108640455168a9da39e4f57a69e155a1764",
+      "slug": "periodic-waveforms-average-rms-and-harmonics",
+      "source": "curriculum/foundations/circuits/periodic-waveforms-average-rms-and-harmonics.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Periodic waveforms: average, RMS and harmonics",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "original",
+      "translations": {
+        "en": "periodic-waveforms-average-rms-and-harmonics",
+        "zh-CN": "periodic-waveforms-average-rms-and-harmonics-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/periodic-waveforms-average-rms-and-harmonics/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007",
+        "mit-6-003-2011"
+      ],
+      "concept": "periodic-waveforms-average-rms-and-harmonics",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/periodic_waveforms.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "计算矩形波、三角波和正弦波的平均值与有效值",
+        "说明滤波器、电阻和熔断器分别对哪个数起反应",
+        "读懂频谱：周期波形由哪些正弦分量组成"
+      ],
+      "level": "beginner",
+      "module": "f.ac",
+      "next": [
+        "phasors-impedance-and-ac-power-zh"
+      ],
+      "prerequisites": [
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "5f4e51833870d83e59aa591d3f602c1d1eafc6de41079bd617f9558e843dfdfa",
+      "slug": "periodic-waveforms-average-rms-and-harmonics-zh",
+      "source": "curriculum/foundations/circuits/periodic-waveforms-average-rms-and-harmonics.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "周期波形：平均值、有效值与谐波",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "periodic-waveforms-average-rms-and-harmonics",
+        "zh-CN": "periodic-waveforms-average-rms-and-harmonics-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007",
+        "mit-6-061-2011"
+      ],
+      "concept": "phasors-impedance-and-ac-power",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/phasors_ac_power.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Replace a sinusoidal voltage or current by a phasor, and add phasors",
+        "Use the impedance of a resistor, an inductor and a capacitor to solve a sinusoidal circuit",
+        "Separate active, reactive and apparent power, and compute a power factor"
+      ],
+      "level": "beginner",
+      "module": "f.ac",
+      "next": [
+        "switching-cells-and-steady-state-balance"
+      ],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "01846286ad05e3ea9e79662903de30b2647eb665ce302905b7cc537b710a1888",
+      "slug": "phasors-impedance-and-ac-power",
+      "source": "curriculum/foundations/circuits/phasors-impedance-and-ac-power.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Phasors, impedance and AC power",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "original",
+      "translations": {
+        "en": "phasors-impedance-and-ac-power",
+        "zh-CN": "phasors-impedance-and-ac-power-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/phasors-impedance-and-ac-power/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007",
+        "mit-6-061-2011"
+      ],
+      "concept": "phasors-impedance-and-ac-power",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/phasors_ac_power.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用相量表示正弦电压或电流，并做相量加法",
+        "用电阻、电感和电容的阻抗求解正弦稳态电路",
+        "区分有功功率、无功功率和视在功率，并计算功率因数"
+      ],
+      "level": "beginner",
+      "module": "f.ac",
+      "next": [
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1eec1c6f53e1790dc09f6532124c2dc4ccc3d2ad095ba42bc825c76e797a3f7f",
+      "slug": "phasors-impedance-and-ac-power-zh",
+      "source": "curriculum/foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "相量、阻抗与交流功率",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "phasors-impedance-and-ac-power",
+        "zh-CN": "phasors-impedance-and-ac-power-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/phasors-impedance-and-ac-power-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "practical-design-stage",
       "covers": [
@@ -1561,6 +1874,110 @@
       },
       "type": "guide",
       "url": "/academy/foundations/prerequisite-path-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-18-01sc-2010",
+        "mit-18-03sc-2011"
+      ],
+      "concept": "rates-areas-and-first-order-equations",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/rates_and_areas.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read the slope of a waveform as a rate, with its unit",
+        "Read the area under a waveform as what has accumulated, and find an average from it",
+        "Sketch and compute a quantity whose rate is proportional to its distance from an end value"
+      ],
+      "level": "beginner",
+      "module": "f.calculus",
+      "next": [
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "2e5f6b5bf371d9d62be2ce8b8103d3cfb4f790e2b38a038508b5ba488b098e2a",
+      "slug": "rates-areas-and-first-order-equations",
+      "source": "curriculum/foundations/mathematics/rates-areas-and-first-order-equations.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Rates, areas and first-order equations",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "mathematics",
+      "translation_status": "original",
+      "translations": {
+        "en": "rates-areas-and-first-order-equations",
+        "zh-CN": "rates-areas-and-first-order-equations-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/rates-areas-and-first-order-equations/"
+    },
+    {
+      "academic_references": [
+        "mit-18-01sc-2010",
+        "mit-18-03sc-2011"
+      ],
+      "concept": "rates-areas-and-first-order-equations",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/rates_and_areas.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把波形的斜率读成变化率，并带上单位",
+        "把波形下方的面积读成累积量，并由它求平均值",
+        "画出并计算“变化率与到终值的距离成正比”的量"
+      ],
+      "level": "beginner",
+      "module": "f.calculus",
+      "next": [
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "prerequisites": [
+        "dc-circuit-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "4310c37c3802dd6a6d32aade995e011c5725225a20ffce311d62c2707c5d5053",
+      "slug": "rates-areas-and-first-order-equations-zh",
+      "source": "curriculum/foundations/mathematics/rates-areas-and-first-order-equations.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "变化率、面积与一阶方程",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "mathematics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "rates-areas-and-first-order-equations",
+        "zh-CN": "rates-areas-and-first-order-equations-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/rates-areas-and-first-order-equations-zh/"
     },
     {
       "academic_references": [
@@ -1837,6 +2254,112 @@
       "url": "/academy/renewable-energy/solar-pv-fundamentals/"
     },
     {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "switching-cells-and-steady-state-balance",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/switching_cell.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the conversion ratio of the cell from volt-second balance, in both directions of power flow",
+        "Compute the ripple of the inductor current and the average and RMS current of each switch",
+        "Recognise the buck converter, the boost converter and the inverter leg as one circuit"
+      ],
+      "level": "undergraduate",
+      "module": "pe.topologies",
+      "next": [
+        "the-ideal-switch-and-real-devices"
+      ],
+      "prerequisites": [
+        "capacitors-inductors-and-rc-rl-transients",
+        "periodic-waveforms-average-rms-and-harmonics"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "8e76958fabe3dffd38bd724534dfe9a8a793ccb8c036e5b3918acf45bb3a77bb",
+      "slug": "switching-cells-and-steady-state-balance",
+      "source": "curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The switching cell: buck, boost and the half-bridge",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "original",
+      "translations": {
+        "en": "switching-cells-and-steady-state-balance",
+        "zh-CN": "switching-cells-and-steady-state-balance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/switching-cells-and-steady-state-balance/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "switching-cells-and-steady-state-balance",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/switching_cell.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用伏秒平衡求出开关单元在两个功率方向上的变比",
+        "计算电感电流纹波以及每只开关的电流平均值和有效值",
+        "认出 Buck 变换器、Boost 变换器和逆变器桥臂是同一个电路"
+      ],
+      "level": "undergraduate",
+      "module": "pe.topologies",
+      "next": [
+        "the-ideal-switch-and-real-devices-zh"
+      ],
+      "prerequisites": [
+        "capacitors-inductors-and-rc-rl-transients-zh",
+        "periodic-waveforms-average-rms-and-harmonics-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "376fb6ecfc5134dacd246f295847650bf63e960c33cf1408aa557ff0d3957087",
+      "slug": "switching-cells-and-steady-state-balance-zh",
+      "source": "curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "开关单元：Buck、Boost 与半桥",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "switching-cells-and-steady-state-balance",
+        "zh-CN": "switching-cells-and-steady-state-balance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/switching-cells-and-steady-state-balance-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "systems-applications-stage",
       "covers": [],
@@ -1896,7 +2419,8 @@
         "reading-a-power-device-datasheet"
       ],
       "prerequisites": [
-        "components"
+        "components",
+        "switching-cells-and-steady-state-balance"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
@@ -1947,7 +2471,8 @@
         "reading-a-power-device-datasheet-zh"
       ],
       "prerequisites": [
-        "components"
+        "components",
+        "switching-cells-and-steady-state-balance-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"

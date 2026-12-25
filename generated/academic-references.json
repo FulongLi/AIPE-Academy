@@ -435,7 +435,9 @@
         "Exam Solutions"
       ],
       "lessons": [
-        "dc-circuit-fundamentals"
+        "dc-circuit-fundamentals",
+        "rates-areas-and-first-order-equations",
+        "rates-areas-and-first-order-equations-zh"
       ],
       "level": [
         "Undergraduate"
@@ -764,7 +766,10 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "rates-areas-and-first-order-equations",
+        "rates-areas-and-first-order-equations-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -1757,8 +1762,14 @@
       ],
       "lessons": [
         "buck-converter-fundamentals",
+        "capacitors-inductors-and-rc-rl-transients",
+        "capacitors-inductors-and-rc-rl-transients-zh",
         "dc-circuit-fundamentals",
         "first-circuit-zh",
+        "periodic-waveforms-average-rms-and-harmonics",
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "phasors-impedance-and-ac-power",
+        "phasors-impedance-and-ac-power-zh",
         "three-phase-fundamentals"
       ],
       "level": [
@@ -2006,7 +2017,10 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "periodic-waveforms-average-rms-and-harmonics",
+        "periodic-waveforms-average-rms-and-harmonics-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -2604,6 +2618,8 @@
         "Open Textbooks"
       ],
       "lessons": [
+        "phasors-impedance-and-ac-power",
+        "phasors-impedance-and-ac-power-zh",
         "three-phase-fundamentals"
       ],
       "level": [
@@ -3504,6 +3520,8 @@
         "reading-a-power-device-datasheet-zh",
         "sine-triangle-pwm",
         "sine-triangle-pwm-zh",
+        "switching-cells-and-steady-state-balance",
+        "switching-cells-and-steady-state-balance-zh",
         "the-ideal-switch-and-real-devices",
         "the-ideal-switch-and-real-devices-zh",
         "thermal-networks-and-heatsink-selection",

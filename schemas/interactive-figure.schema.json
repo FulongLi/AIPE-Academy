@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FulongLi/AIPE-Academy/blob/main/schemas/interactive-figure.schema.json",
+  "title": "AIPE Academy interactive figure manifest",
+  "description": "Lies beside a lesson figure as <figure>.interactive.json. The figure has one parameter with a few steps; each step has a frame, a complete static SVG on the same canvas, and a page shows a step by exchanging the picture. Notes. (1) The default step uses the plain figure <figure>.svg as its frame; every other step uses <figure>.fNN.svg, NN being the number of the step counted from 01. (2) Every frame has the twins of a plain figure: .narrow.svg for phones and, where the plain figure has one, .zh-CN.svg; a partial set is refused by the build, and English frames stand in for Chinese ones only where the plain figure itself has no Chinese twin. (3) Within one language all wide frames have one viewBox and all narrow frames have one. (4) Kind 'range': the steps are ordered by value and need not be evenly spaced; a slider moves over the step indices and shows the value as text. Kind 'steps': named states, shown as buttons. (5) Every text is finished: values and read-outs are formatted with their unit by the Academy, and a page formats no number. (6) This schema is flat: it refers to no other file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "figure",
+    "languages",
+    "parameter",
+    "default",
+    "steps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "figure": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "File stem of the plain figure, without language, edition or extension."
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "en",
+          "zh-CN"
+        ]
+      },
+      "description": "The languages in which the frames exist: those of the plain figure."
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "range",
+            "steps"
+          ]
+        },
+        "label": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en"
+          ],
+          "description": "Name of the parameter, shown beside the control.",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zh-CN": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "default": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 11,
+      "description": "Index of the step that the plain figure shows, counted from 0."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "frame",
+          "value",
+          "alt",
+          "readouts"
+        ],
+        "properties": {
+          "frame": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*(\\.f[0-9]{2})?$",
+            "description": "File stem of the frame of this step."
+          },
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en"
+            ],
+            "description": "The value or the name of the step, finished text such as '30 %' or 'Upper switch on'.",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "alt": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en"
+            ],
+            "description": "One sentence or two that say what this step shows, for a reader who cannot see the picture change.",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "readouts": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "value"
+              ],
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "en"
+                  ],
+                  "description": "Name of the quantity.",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "zh-CN": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "en"
+                  ],
+                  "description": "Its value with unit, finished text such as '7.2 V'.",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "zh-CN": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

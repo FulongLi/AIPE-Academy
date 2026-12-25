@@ -104,6 +104,59 @@ No lesson was added or removed, and no URL, source path or id of a domain, track
 - **Lesson records.** `next` changed on eight records and `sha256` on the 32 picture-first lesson files, whose worked examples are shorter (15 numbers at most) and whose navigation lines at the foot follow the new order. The five stage outline pages `components`, `converters`, `dynamics-and-control`, `practical-design` and `systems-applications` changed too: the first two have a new level-one title, and each now opens with the modules of its stage.
 - **Figures.** The four files `t5-pessimism*.svg` changed in one label. No other figure changed, and nothing changes in how a page is rendered.
 
+## What changes for the website with the foundations and the switching cell
+
+Ten lesson pages are new (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`:
+
+- under `/academy/foundations/`: `rates-areas-and-first-order-equations`, `capacitors-inductors-and-rc-rl-transients`, `periodic-waveforms-average-rms-and-harmonics` and `phasors-impedance-and-ac-power`. Their figures arrive as `assets/academy/foundations/storage-and-waveforms/*.svg`, a folder under a domain that had no figures before;
+- under `/academy/power-electronics/`: `switching-cells-and-steady-state-balance`, the first lesson of the power-electronics course. Its figures arrive as `assets/academy/power-electronics/switching-cell/*.svg`, and two of them are interactive (below).
+
+The five lessons were `planned` entries of the map and are now lessons, so the map holds 48 planned entries. `next` changed on `dc-circuit-fundamentals`, and `prerequisites` on `the-ideal-switch-and-real-devices` and its `-zh` twin. Stage 01 and stage 02 of the seven-stage path list the new lessons.
+
+## Interactive figures
+
+Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.
+
+**Files.** An interactive figure lies beside the plain figure, which stays what it was: the picture the lesson's Markdown links, the print version, and what a reader sees without script.
+
+| File | What it is |
+| --- | --- |
+| `<figure>.svg` | the plain figure; it is also the frame of the default step |
+| `<figure>.fNN.svg` | the frame of step NN (counted from 01) for every other step; there is no `fNN` file for the default step |
+| `<figure>.interactive.json` | the manifest |
+
+Every frame has the twins of a plain figure: `.narrow.svg`, and `.zh-CN.svg` with `.zh-CN.narrow.svg` where the plain figure has a Chinese twin. A lesson's Markdown never links a frame or a manifest; a figure is interactive when `<figure>.interactive.json` exists beside the picture the lesson links. The sync has to copy the manifest and every frame it names, in all their twins, next to the plain figure.
+
+**Manifest.** It is validated against [`schemas/interactive-figure.schema.json`](../schemas/interactive-figure.schema.json), a flat schema without references to other files, at a path that will not move. It holds:
+
+- `schema_version` (`1.0`) and `figure`, the name of the plain figure without `.svg`;
+- `languages`: `["en", "zh-CN"]` or `["en"]`, as the plain figure has a Chinese twin or not;
+- `parameter`: an `id`, a `label` per language, and a `kind`. `range` is a quantity with ordered values, shown as a slider; the values need not be evenly spaced, so the slider moves over the step indices and shows the value as text. `steps` is a set of named states, shown as buttons;
+- `default`: the index of the step the plain figure shows;
+- `steps`, in order. Each has `frame` (a file name without `.svg`; the viewer adds `.narrow` and `.zh-CN` as it does for a plain figure), `value` (the parameter value or the name of the state), `alt` (one short sentence that says what this step shows) and at most three `readouts`, each a `label` and a `value`.
+
+Every text is an object with one entry per language of the manifest, and every text is finished: a value comes formatted with its unit, and a page formats no number.
+
+**Language.** An interactive figure follows its plain figure. Where `<figure>.zh-CN.svg` exists, Chinese frames of every step are required, wide and narrow, and the build refuses a partial set. English frames stand in for Chinese ones only where the plain figure itself has no Chinese twin, and then the manifest names `en` alone.
+
+**Limits, checked here before the website sees a file.**
+
+- One parameter per figure, at most twelve steps, at most three read-outs per step, at most two interactive figures per lesson.
+- Within a language all wide frames have one `viewBox` and all narrow frames have one, so the page does not move when the picture is exchanged. The two languages of a figure may differ in height, because a title can wrap differently; a page shows one language.
+- A frame is a static image like every other figure: no script, no link, no embedded picture, a `<title>` and a `<desc>`. It is under 60 kB, and the text of a narrow frame is at least 11 px at the 290 px a phone shows.
+- Every number a frame or a read-out shows is printed by the lesson's lab and asserted by a test.
+
+`scripts/interactive_figures.py` holds these checks, `scripts/build_catalogue.py` runs them for every lesson, and the figure script (`scripts/build_cell_figures.py` for the pilot) writes the frames and the manifest and refuses a stale file under `--check`.
+
+**What the website does.** One generic viewer for every interactive figure: a slider or a row of buttons with the value and the read-outs as text, operable from the keyboard, no autoplay, and the plain figure when script is off. The sync validates the manifest against the schema and writes it into the page; the `.interactive.json` it serves stays byte-identical to the file here.
+
+**The pilot.** Two figures of `switching-cells-and-steady-state-balance`, in `assets/power-electronics/switching-cell/`:
+
+| Figure | Kind | Steps | Default |
+| --- | --- | --- | --- |
+| `c1-states` | `steps` | upper switch on, lower switch on | upper switch on |
+| `c1-duty` | `range` | duty cycle 10 % to 90 % in nine steps | 50 % |
+
 ## URL contract
 
 - Lesson pages: `/academy/<domain>/<slug>/` (English or Chinese, single-language

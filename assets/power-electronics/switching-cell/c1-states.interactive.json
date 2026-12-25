@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "figure": "c1-states",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "state",
+    "kind": "steps",
+    "label": {
+      "en": "State of the cell",
+      "zh-CN": "开关单元的状态"
+    }
+  },
+  "default": 0,
+  "steps": [
+    {
+      "frame": "c1-states",
+      "value": {
+        "en": "Upper switch on",
+        "zh-CN": "上管导通"
+      },
+      "alt": {
+        "en": "The upper switch is closed. A thick line runs from the source through the upper switch and the inductor to the load and back: the switch node is at the upper rail and the inductor current rises.",
+        "zh-CN": "上管闭合。粗线从电源经上管和电感到负载再返回：开关节点接到上母线，电感电流上升。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Switch node",
+            "zh-CN": "开关节点"
+          },
+          "value": {
+            "en": "24 V",
+            "zh-CN": "24 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor voltage",
+            "zh-CN": "电感电压"
+          },
+          "value": {
+            "en": "+12 V",
+            "zh-CN": "+12 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "rising",
+            "zh-CN": "上升"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-states.f02",
+      "value": {
+        "en": "Lower switch on",
+        "zh-CN": "下管导通"
+      },
+      "alt": {
+        "en": "The lower switch is closed. A thick line runs round the lower switch, the inductor and the load: the switch node is at the lower rail, the source is disconnected and the inductor current falls.",
+        "zh-CN": "下管闭合。粗线绕下管、电感和负载一圈：开关节点接到下母线，电源被断开，电感电流下降。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Switch node",
+            "zh-CN": "开关节点"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor voltage",
+            "zh-CN": "电感电压"
+          },
+          "value": {
+            "en": "−12 V",
+            "zh-CN": "−12 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "falling",
+            "zh-CN": "下降"
+          }
+        }
+      ]
+    }
+  ]
+}

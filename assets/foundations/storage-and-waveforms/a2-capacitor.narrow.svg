@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 423.38" width="290" height="279.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">0.5 A into 100 μF: the voltage rises by 5 V every millisecond</title>
+<desc id="figure-desc">Two curves over 2 milliseconds. The current is zero, then 0.5 A for one millisecond, then zero again. The voltage of the capacitor stays where it was, rises in a straight line by 5 V while the current flows, and stays at its new value afterwards. The voltage has no jump anywhere.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">0.5 A into 100 μF: the voltage rises</text>
+<text x="6" y="51.28" class="t">by 5 V every millisecond</text>
+<text x="6" y="75.48" class="s secf">The current is switched on at 0.5 ms and off</text>
+<text x="6" y="99.68" class="s secf">at 1.5 ms</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="26.29" x2="420" y2="26.29" class="grid thin"/>
+<text x="48.9" y="32.13" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="72" x2="420" y2="72" class="zero thin"/>
+<polyline points="58,72 148.5,72 148.5,26.29 329.5,26.29 329.5,72 420,72" class="s2 thick"/>
+<line x1="58" y1="72" x2="420" y2="72" class="zero thin"/>
+<line x1="58" y1="156.62" x2="420" y2="156.62" class="grid thin"/>
+<text x="48.9" y="162.46" class="s secf num" text-anchor="end">2.5</text>
+<line x1="58" y1="121.23" x2="420" y2="121.23" class="grid thin"/>
+<text x="48.9" y="127.07" class="s secf num" text-anchor="end">5 V</text>
+<line x1="58" y1="192" x2="420" y2="192" class="zero thin"/>
+<polyline points="58,192 148.5,192 329.5,121.23 420,121.23" class="s1 thick"/>
+<line x1="58" y1="192" x2="420" y2="192" class="zero thin"/>
+<text x="58" y="212.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="212.86" class="s secf num" text-anchor="middle">0.5</text>
+<text x="329.5" y="212.86" class="s secf num" text-anchor="middle">1.5</text>
+<text x="430.01" y="212.86" class="s secf num" text-anchor="end">2 ms</text>
+<line x1="148.5" y1="8" x2="148.5" y2="192" class="sec dot"/>
+<line x1="329.5" y1="8" x2="329.5" y2="192" class="sec dot"/>
+</g>
+<g transform="translate(0 342.51)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s2 thick"/>
+<text x="48.48" y="39.22" class="s">current into the capacitor</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s1 thick"/>
+<text x="48.48" y="65.09" class="s">voltage of the capacitor</text>
+</g>
+</svg>
