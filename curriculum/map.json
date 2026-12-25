@@ -97,7 +97,9 @@
           "id": "f.signals",
           "lessons": [
             "transfer-functions-and-bode-plots",
-            "feedback-loop-gain-and-stability-margins"
+            "transfer-functions-and-bode-plots-zh",
+            "feedback-loop-gain-and-stability-margins",
+            "feedback-loop-gain-and-stability-margins-zh"
           ]
         }
       ]
@@ -609,29 +611,6 @@
       "prerequisites": [
         "fields-flux-and-induction",
         "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "transfer-functions-and-bode-plots",
-      "kind": "planned",
-      "title": "Transfer functions and Bode plots",
-      "module": "f.signals",
-      "language": "en",
-      "learning_objective": "Derive a transfer function with the Laplace variable and sketch its magnitude and phase.",
-      "prerequisites": [
-        "phasors-impedance-and-ac-power",
-        "rlc-circuits-and-resonance"
-      ]
-    },
-    {
-      "slug": "feedback-loop-gain-and-stability-margins",
-      "kind": "planned",
-      "title": "Feedback, loop gain and stability margins",
-      "module": "f.signals",
-      "language": "en",
-      "learning_objective": "Read phase and gain margin from a loop gain and connect them to step response.",
-      "prerequisites": [
-        "transfer-functions-and-bode-plots"
       ]
     },
     {

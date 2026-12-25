@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 8 | 3 | 1 | 11 |
+| Foundations | 12 | 2 | 12 | 3 | 1 | 9 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 43 | 8 | 34 | 48 |
+| **All** | 71 | 6 | 47 | 8 | 34 | 46 |
 
 ## 1. Foundations
 
@@ -173,15 +173,14 @@ Requires: `f.quantities`.
 
 Requires: `f.dynamics`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Transfer functions and Bode plots: Derive a transfer function with the Laplace variable and sketch its magnitude and phase.
-- Feedback, loop gain and stability margins: Read phase and gain margin from a loop gain and connect them to step response.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Transfer functions and Bode plots (`/academy/foundations/transfer-functions-and-bode-plots/`, en) | lesson | draft | Write the transfer function of a simple circuit with the variable s, and find its poles and zeros | `phasors-impedance-and-ac-power`, `capacitors-inductors-and-rc-rl-transients` |
+| 传递函数与 Bode 图 (`/academy/foundations/transfer-functions-and-bode-plots-zh/`, zh-CN) | lesson | draft | 用变量 s 写出简单电路的传递函数，并找出它的极点和零点 | `phasors-impedance-and-ac-power-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Feedback, loop gain and stability margins (`/academy/foundations/feedback-loop-gain-and-stability-margins/`, en) | lesson | draft | Find the loop gain of a feedback loop and say what it does to the error | `transfer-functions-and-bode-plots` |
+| 反馈、环路增益与稳定裕度 (`/academy/foundations/feedback-loop-gain-and-stability-margins-zh/`, zh-CN) | lesson | draft | 求出反馈环路的环路增益，并说明它对误差的作用 | `transfer-functions-and-bode-plots-zh` |
 
 ## 2. Power Electronics
 

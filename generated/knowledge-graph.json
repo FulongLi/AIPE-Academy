@@ -801,7 +801,7 @@
       }
     }
   ],
-  "lesson_count": 57,
+  "lesson_count": 61,
   "modules": [
     {
       "academic_references": [],
@@ -1189,7 +1189,12 @@
         "foundation_module": "F07",
         "stage": "01-foundations"
       },
-      "lessons": [],
+      "lessons": [
+        "feedback-loop-gain-and-stability-margins",
+        "feedback-loop-gain-and-stability-margins-zh",
+        "transfer-functions-and-bode-plots",
+        "transfer-functions-and-bode-plots-zh"
+      ],
       "related": [
         "f.linear-algebra"
       ],
@@ -1197,7 +1202,7 @@
         "f.dynamics",
         "f.ac"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Linear time-invariant systems, step and frequency response, Laplace transforms, poles, Bode plots and negative feedback.",
         "zh": "线性时不变系统、阶跃与频率响应、拉普拉斯变换、极点、Bode 图与负反馈。"
