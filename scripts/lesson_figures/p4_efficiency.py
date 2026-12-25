@@ -9,7 +9,7 @@ import math
 from functools import lru_cache
 
 import practice_efficiency as pe
-from course_figure_kit import MU, Figure, Plot, T, both, size, unit, units, v
+from figure_tools import MU, Figure, Plot, T, both, size, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p4-"
