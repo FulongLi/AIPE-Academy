@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 20 | 3 | 1 | 7 |
+| Foundations | 12 | 2 | 28 | 3 | 1 | 3 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 38 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 55 | 8 | 34 | 49 |
+| **All** | 71 | 6 | 63 | 8 | 34 | 45 |
 
 ## 1. Foundations
 
@@ -105,15 +105,14 @@ Requires: `f.quantities`, `f.dynamics`.
 
 Requires: `f.quantities`, `f.dynamics`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Python for engineering calculations: Write a short, checked Python calculation with units, assertions and a plot.
-- Numerical integration of circuit equations: Integrate a circuit's differential equations with a fixed step and recognise step-size error.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Python for engineering calculations (`/academy/foundations/python-for-engineering-calculations/`, en) | lesson | draft | Keep a calculation in SI units and convert only where a value enters or leaves the program | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
+| 用 Python 做工程计算 (`/academy/foundations/python-for-engineering-calculations-zh/`, zh-CN) | lesson | draft | 让计算全程使用国际单位，只在数值进入或离开程序的地方换算 | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Numerical integration of circuit equations (`/academy/foundations/numerical-integration-of-circuit-equations/`, en) | lesson | draft | Step a circuit equation forward in time with a fixed step, by forward Euler and by the midpoint rule | `python-for-engineering-calculations`, `rates-areas-and-first-order-equations` |
+| 电路方程的数值积分 (`/academy/foundations/numerical-integration-of-circuit-equations-zh/`, zh-CN) | lesson | draft | 用固定步长把电路方程在时间上逐步推进，会用前向欧拉法和中点法 | `python-for-engineering-calculations-zh`, `rates-areas-and-first-order-equations-zh` |
 
 ### 1.8 Electricity and magnetism (`f.electromagnetism`)
 
@@ -130,12 +129,15 @@ Requires: `f.quantities`, `f.calculus`.
 
 Requires: `f.dc-circuits`, `f.dynamics`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Diodes and transistors as switches (`/academy/foundations/diodes-and-transistors-as-switches/`, en) | lesson | draft | Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
+| 用作开关的二极管与晶体管 (`/academy/foundations/diodes-and-transistors-as-switches-zh/`, zh-CN) | lesson | draft | 读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替 | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Diodes and transistors as switches: Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.
 - Measuring voltage, current and time: Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out.
 
 </details>
@@ -155,14 +157,12 @@ Requires: `f.dynamics`, `f.electronics`.
 
 Requires: `f.quantities`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Vectors, matrices and state space: Write a circuit as a state-space model and read its eigenvalues as time constants.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Vectors, matrices and state space (`/academy/foundations/vectors-matrices-and-state-space/`, en) | lesson | draft | Write a circuit's two storage laws as dx/dt = Ax + Bu and say what each entry of the matrix means | `rlc-circuits-and-resonance` |
+| 向量、矩阵与状态空间 (`/academy/foundations/vectors-matrices-and-state-space-zh/`, zh-CN) | lesson | draft | 把电路的两条储能定律写成 dx/dt = Ax + Bu，并说出矩阵每个元素的含义 | `rlc-circuits-and-resonance-zh` |
 
 ### 1.12 Signals and feedback (`f.signals`)
 
