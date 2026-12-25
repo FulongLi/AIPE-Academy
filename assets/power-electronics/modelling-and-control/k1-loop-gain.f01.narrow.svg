@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 524.01" width="290" height="345.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Only the type 3 leaves a positive phase margin at a crossover above the resonance</title>
+<desc id="figure-desc">Two plots against frequency from 100 Hz to 50 kHz for one kind of compensator. Above, the magnitude of the loop gain, which falls through one at the crossover frequency. Below, its phase with a dashed line at minus 180 degrees; a highlighted bar at the crossover shows the phase margin, the distance of the phase from that line.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Only the type 3 leaves a positive</text>
+<text x="6" y="51.28" class="t">phase margin at a crossover above the</text>
+<text x="6" y="76.92" class="t">resonance</text>
+<text x="6" y="101.12" class="s secf">Loop gain for one crossover frequency:</text>
+<text x="6" y="125.32" class="s secf">magnitude in dB above, phase in degrees below</text>
+<g transform="translate(0 140.34)">
+<text x="6" y="16.69" class="s" text-anchor="start">integrator: boost 0.0°</text>
+<text x="6" y="40.06" class="s" text-anchor="start">phase margin −70.3°: unstable</text>
+<line x1="58" y1="151.08" x2="420" y2="151.08" class="grid thin"/>
+<text x="48.9" y="156.92" class="s secf num" text-anchor="end">−40</text>
+<line x1="58" y1="120.36" x2="420" y2="120.36" class="grid thin"/>
+<text x="48.9" y="126.2" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="89.64" x2="420" y2="89.64" class="grid thin"/>
+<text x="48.9" y="95.48" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="58.92" x2="420" y2="58.92" class="grid thin"/>
+<text x="48.9" y="64.76" class="s secf num" text-anchor="end">80</text>
+<line x1="58" y1="120.36" x2="420" y2="120.36" class="zero thin"/>
+<line x1="58" y1="55.08" x2="58" y2="151.08" class="grid thin"/>
+<line x1="192.13" y1="55.08" x2="192.13" y2="151.08" class="grid thin"/>
+<line x1="326.25" y1="55.08" x2="326.25" y2="151.08" class="grid thin"/>
+<text x="58" y="171.94" class="s secf num" text-anchor="middle"></text>
+<text x="192.13" y="171.94" class="s secf num" text-anchor="middle"></text>
+<text x="326.25" y="171.94" class="s secf num" text-anchor="middle"></text>
+<line x1="326.25" y1="55.08" x2="326.25" y2="151.08" class="sec dash"/>
+<polyline points="58,62.72 61.35,63.1 64.7,63.48 68.06,63.86 71.41,64.24 74.76,64.61 78.11,64.99 81.46,65.36 84.81,65.74 88.17,66.11 91.52,66.48 94.87,66.85 98.22,67.22 101.57,67.58 104.93,67.94 108.28,68.3 111.63,68.66 114.98,69.01 118.33,69.36 121.69,69.71 125.04,70.05 128.39,70.38 131.74,70.71 135.09,71.03 138.44,71.34 141.8,71.65 145.15,71.94 148.5,72.22 151.85,72.48 155.2,72.73 158.56,72.96 161.91,73.17 165.26,73.35 168.61,73.5 171.96,73.61 175.31,73.68 178.67,73.69 182.02,73.64 185.37,73.52 188.72,73.3 192.07,72.97 195.43,72.53 198.78,71.99 202.13,71.5 205.48,71.42 208.83,72.21 212.19,73.86 215.54,75.89 218.89,77.95 222.24,79.93 225.59,81.78 228.94,83.53 232.3,85.19 235.65,86.77 239,88.28 242.35,89.75 245.7,91.16 249.06,92.55 252.41,93.9 255.76,95.22 259.11,96.52 262.46,97.81 265.81,99.07 269.17,100.32 272.52,101.56 275.87,102.78 279.22,104 282.57,105.21 285.93,106.4 289.28,107.59 292.63,108.78 295.98,109.96 299.33,111.13 302.69,112.29 306.04,113.46 309.39,114.61 312.74,115.76 316.09,116.91 319.44,118.05 322.8,119.19 326.15,120.32 329.5,121.45 332.85,122.57 336.2,123.69 339.56,124.8 342.91,125.9 346.26,127 349.61,128.09 352.96,129.18 356.31,130.25 359.67,131.32 363.02,132.38 366.37,133.43 369.72,134.47 373.07,135.51 376.43,136.53 379.78,137.54 383.13,138.54 386.48,139.53 389.83,140.51 393.19,141.48 396.54,142.44 399.89,143.38 403.24,144.32 406.59,145.24 409.94,146.15 413.3,147.06 416.65,147.95 420,148.83" class="s1 thick"/>
+<circle cx="326.25" cy="120.36" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="182.77" x2="420" y2="182.77" class="grid thin"/>
+<text x="48.9" y="188.61" class="s secf num" text-anchor="end">−90</text>
+<line x1="58" y1="227.77" x2="420" y2="227.77" class="grid thin"/>
+<text x="48.9" y="233.61" class="s secf num" text-anchor="end">−180</text>
+<line x1="58" y1="272.77" x2="420" y2="272.77" class="grid thin"/>
+<text x="48.9" y="278.61" class="s secf num" text-anchor="end">−270°</text>
+<line x1="58" y1="167.77" x2="58" y2="277.77" class="grid thin"/>
+<line x1="192.13" y1="167.77" x2="192.13" y2="277.77" class="grid thin"/>
+<line x1="326.25" y1="167.77" x2="326.25" y2="277.77" class="grid thin"/>
+<text x="58" y="298.63" class="s secf num" text-anchor="middle">100 Hz</text>
+<text x="192.13" y="298.63" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="326.25" y="298.63" class="s secf num" text-anchor="middle">10 kHz</text>
+<line x1="326.25" y1="167.77" x2="326.25" y2="277.77" class="sec dash"/>
+<rect x="320.18" y="227.77" width="12.14" height="35.17" rx="3.03" class="accent f"/>
+<line x1="58" y1="227.77" x2="420" y2="227.77" class="sec dash"/>
+<polyline points="58,183.33 61.35,183.37 64.7,183.4 68.06,183.44 71.41,183.48 74.76,183.52 78.11,183.57 81.46,183.62 84.81,183.67 88.17,183.73 91.52,183.79 94.87,183.85 98.22,183.92 101.57,183.99 104.93,184.07 108.28,184.15 111.63,184.24 114.98,184.34 118.33,184.44 121.69,184.55 125.04,184.67 128.39,184.8 131.74,184.94 135.09,185.1 138.44,185.27 141.8,185.45 145.15,185.66 148.5,185.88 151.85,186.14 155.2,186.42 158.56,186.74 161.91,187.11 165.26,187.53 168.61,188.03 171.96,188.61 175.31,189.3 178.67,190.14 182.02,191.19 185.37,192.52 188.72,194.25 192.07,196.6 195.43,199.89 198.78,204.67 202.13,211.68 205.48,221.34 208.83,232.33 212.19,241.89 215.54,248.77 218.89,253.44 222.24,256.65 225.59,258.92 228.94,260.59 232.3,261.85 235.65,262.82 239,263.58 242.35,264.19 245.7,264.68 249.06,265.07 252.41,265.38 255.76,265.62 259.11,265.81 262.46,265.96 265.81,266.06 269.17,266.12 272.52,266.15 275.87,266.15 279.22,266.12 282.57,266.06 285.93,265.97 289.28,265.86 292.63,265.72 295.98,265.55 299.33,265.36 302.69,265.15 306.04,264.91 309.39,264.65 312.74,264.36 316.09,264.05 319.44,263.71 322.8,263.34 326.15,262.95 329.5,262.53 332.85,262.09 336.2,261.62 339.56,261.12 342.91,260.59 346.26,260.04 349.61,259.46 352.96,258.86 356.31,258.23 359.67,257.58 363.02,256.9 366.37,256.2 369.72,255.48 373.07,254.74 376.43,253.99 379.78,253.22 383.13,252.44 386.48,251.65 389.83,250.85 393.19,250.04 396.54,249.24 399.89,248.44 403.24,247.64 406.59,246.84 409.94,246.06 413.3,245.29 416.65,244.53 420,243.79" class="s2 thick"/>
+<circle cx="326.25" cy="262.94" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="339.91" y="218.66" class="s" text-anchor="start">−70.3°</text>
+<line x1="58" y1="277.77" x2="420" y2="277.77" class="zero thin"/>
+</g>
+<g transform="translate(0 449.82)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">magnitude</text>
+<line x1="146.6" y1="27.2" x2="179.98" y2="27.2" class="s2 thick"/>
+<text x="189.08" y="32.54" class="s">phase</text>
+<rect x="249.81" y="19.69" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="273.94" y="32.54" class="s">phase margin</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="sec dash thick"/>
+<text x="48.48" y="58.41" class="s">crossover</text>
+</g>
+</svg>
