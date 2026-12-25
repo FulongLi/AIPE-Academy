@@ -27,14 +27,14 @@
 <text x="32.43" y="69.7" class="s secf" text-anchor="end">+</text>
 <text x="44.04" y="75.08" class="s secf" text-anchor="start">−</text>
 <rect x="77.96" y="44.97" width="74.11" height="34.07" rx="3.06" class="neutral f"/>
-<text x="115.02" y="56.58" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">(s)</tspan></text>
-<text x="115.02" y="66.48" class="s secf" text-anchor="middle">compensator</text>
+<text x="115.02" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">(s)</tspan></text>
+<text x="115.02" y="69.49" class="s secf" text-anchor="middle">compensator</text>
 <rect x="182.94" y="44.97" width="74.11" height="34.07" rx="3.06" class="neutral f"/>
-<text x="220" y="56.58" class="" text-anchor="middle">1/<tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">ramp</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="220" y="66.48" class="s secf" text-anchor="middle">modulator</text>
+<text x="220" y="59.59" class="" text-anchor="middle">1/<tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">ramp</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="220" y="69.49" class="s secf" text-anchor="middle">modulator</text>
 <rect x="287.93" y="44.97" width="74.11" height="34.07" rx="3.06" class="accent f"/>
-<text x="324.98" y="56.58" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">(s)</tspan></text>
-<text x="324.98" y="66.48" class="s secf" text-anchor="middle">converter</text>
+<text x="324.98" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">vd</tspan><tspan dy="-0.21em">(s)</tspan></text>
+<text x="324.98" y="69.49" class="s secf" text-anchor="middle">converter</text>
 <circle cx="399.02" cy="62" r="6.11" class="ink white"/>
 <text x="390.46" y="69.7" class="s secf" text-anchor="end">+</text>
 <text x="402.07" y="54.06" class="s secf" text-anchor="start">−</text>
@@ -46,8 +46,8 @@
 <line x1="410.63" y1="105.85" x2="252.35" y2="105.85" class="ink"/>
 <polygon points="248.07,105.85 252.35,107.64 252.35,104.05" class="inkf" style="stroke:none"/>
 <rect x="203.54" y="88.81" width="44.54" height="34.07" rx="3.06" class="neutral f"/>
-<text x="225.81" y="100.42" class="" text-anchor="middle"><tspan font-style="italic">H</tspan></text>
-<text x="225.81" y="110.32" class="s secf" text-anchor="middle">sensing</text>
+<text x="225.81" y="103.44" class="" text-anchor="middle"><tspan font-style="italic">H</tspan></text>
+<text x="225.81" y="113.34" class="s secf" text-anchor="middle">sensing</text>
 <line x1="203.54" y1="105.85" x2="40.98" y2="105.85" class="ink"/>
 <line x1="40.98" y1="105.85" x2="40.98" y2="72.39" class="ink"/>
 <polygon points="40.98,68.11 39.19,72.39 42.78,72.39" class="inkf" style="stroke:none"/>

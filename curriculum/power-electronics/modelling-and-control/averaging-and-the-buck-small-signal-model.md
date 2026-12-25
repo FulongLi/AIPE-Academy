@@ -24,7 +24,7 @@ The 24 V to 12 V converter of [Buck converter fundamentals](../dc-dc-conversion/
 
 *Figure 2. The averaged circuit: one controlled source where the switches were.*
 
-For the share $$d$$, the duty cycle, of the switching period $$T_s$$ (s) the switch node is at the input voltage $$v_{in}$$ (V), and at zero for the rest. Anything much slower sees only the average:
+For the share $$d$$, the duty cycle, of the switching period $$T$$ (s) the switch node is at the input voltage $$v_{in}$$ (V), and at zero for the rest. Anything much slower sees only the average:
 
 $$
 \bar{v}_{sw} = d\,v_{in}
