@@ -7,25 +7,28 @@ Purpose
     round slots and under the body of an isolator - and checks layouts of the 800 V inverter's
     gate-driver barrier and of its DC-link pads against GIVEN distances.
 
-    The given distances are assumed, taken from no standard. The lab does not find the distances
+    The given distances are assumed, taken from no standard, and are deliberately odd values so
+    that nobody mistakes them for a standard's entries. The lab does not find the distances
     a product needs: those are read from the applicable safety standard, in full, with a
     qualified reviewer. Nothing here is compliance guidance.
 
 Inputs (SI units)
-    --slot-length          length of the slot between the DC-link pads in m (default 0.012; 0 = no slot)
+    --slot-length          overall length of the slot between the DC-link pads in m (default 0.013; 0 = no slot)
     --slot-width           width of that slot in m (default 0.002)
     --pad-gap              spacing of the two DC-link pads in m (default 0.005)
-    --link-clearance       given clearance between DC-link plus and minus in m (default 0.0035, assumed)
-    --link-creepage        given creepage between DC-link plus and minus in m (default 0.0075, assumed)
-    --barrier-clearance    given clearance across the gate-driver barrier in m (default 0.006, assumed)
-    --barrier-creepage     given creepage across the gate-driver barrier in m (default 0.010, assumed)
-    --transient            short overvoltage across the barrier in V (default 3000, assumed)
-    --min-counted-width    narrowest groove or slot that counts for creepage in m (default 0.0015, assumed)
+    --link-clearance       given clearance between DC-link plus and minus in m (default 0.0038, assumed)
+    --link-creepage        given creepage between DC-link plus and minus in m (default 0.0083, assumed)
+    --barrier-clearance    given clearance across the gate-driver barrier in m (default 0.0067, assumed)
+    --barrier-creepage     given creepage across the gate-driver barrier in m (default 0.0114, assumed)
+    --transient            short overvoltage across the barrier in V (default 2700, assumed)
+    --min-counted-width    narrowest groove or slot that counts for creepage in m (default 0.0013, assumed)
 
 Assumptions
     The copper is a set of rectangles on one face of a flat board; a row of pads is one strip.
-    A slot is milled through the board: the surface path must go round its ends, the air path
-    crosses it. A groove or slot narrower than the minimum counted width is bridged. A rib is
+    A slot is milled through the board and has round ends, as a router leaves them (radius half
+    the width): the surface path must go round an end and hugs its arc, the air path crosses the
+    slot. The arcs are followed as polygons of 32 chords per half circle, inside the true arc, so
+    a path is at most a micrometre shorter than the exact one. A groove or slot narrower than the minimum counted width is bridged. A rib is
     bonded to the board without a gap. An isolator's own pin-to-pin distance caps what the board
     under it can reach. The working voltage is the DC link of the inverter and the repetitive peak
     is the turn-off peak of labs/power-electronics/device_core.py; the transient is assumed.
@@ -41,8 +44,8 @@ Outputs (JSON)
 
 Validation performed by the script
     Every path is re-measured from its points; no creepage is shorter than its clearance; the
-    slot detour found by the shortest-path search equals its closed form; the rib distances equal
-    their closed forms. The script raises if one of these fails.
+    slot detour found by the shortest-path search equals its closed form (two tangents and an
+    arc) within two micrometres; the rib distances equal their closed forms. The script raises if one of these fails.
 
 Limits
     A model geometry, not a measurement and not compliance guidance. One face of the board, no
@@ -51,7 +54,7 @@ Limits
 
 Reproduce
     python labs/power-electronics/practice_insulation.py
-    python labs/power-electronics/practice_insulation.py --slot-length 0.008
+    python labs/power-electronics/practice_insulation.py --slot-length 0.011
     python labs/power-electronics/practice_insulation.py --slot-width 0.001
 """
 from __future__ import annotations
@@ -69,33 +72,35 @@ TOL = 1e-9                               # m, geometric tolerance
 AIR_FIELD = 3.0e6                        # V/m, round physical figure: uniform field, dry air, sea level
 
 # ---- assumed values: taken from no standard, describing no product
-MIN_COUNTED_WIDTH = 1.5 * MM             # narrowest groove or slot that counts for creepage
-BARRIER_CLEARANCE, BARRIER_CREEPAGE = 6.0 * MM, 10.0 * MM
-LINK_CLEARANCE, LINK_CREEPAGE = 3.5 * MM, 7.5 * MM
-TRANSIENT = 3000.0                       # V, short overvoltage across the barrier
+# The given distances and levels are deliberately odd, so that nobody mistakes them for entries of a standard.
+MIN_COUNTED_WIDTH = 1.3 * MM             # narrowest groove or slot that counts for creepage
+BARRIER_CLEARANCE, BARRIER_CREEPAGE = 6.7 * MM, 11.4 * MM
+LINK_CLEARANCE, LINK_CREEPAGE = 3.8 * MM, 8.3 * MM
+TRANSIENT = 2700.0                       # V, short overvoltage across the barrier
+ARC_CHORDS = 32                          # chords that stand for half a circle at the round end of a slot
 SECTION_SPACING = 5.0 * MM               # cross-sections: spacing of the two conductors
 BOARD_THICKNESS = 1.6 * MM
 GROOVE_NARROW = (0.8 * MM, 1.0 * MM)     # width, depth
 GROOVE_COUNTED = (2.0 * MM, 1.0 * MM)
 RIB = (1.6 * MM, 3.0 * MM)               # width, height
 PAD_GAP, PAD_LENGTH, PAD_WIDTH = 5.0 * MM, 6.0 * MM, 3.0 * MM     # DC-link pads, plan view
-SLOT_WIDTH, SLOT_LENGTH = 2.0 * MM, 12.0 * MM
-SLOT_LENGTHS = tuple(k * MM for k in (0.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0))
+SLOT_WIDTH, SLOT_LENGTH = 2.0 * MM, 13.0 * MM                     # overall, round ends included
+SLOT_LENGTHS = tuple(k * MM for k in (0.0, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 17.0))
 NARROW_SLOT_WIDTH = 0.8 * MM
 ROW_LENGTH, PAD_REACH = 8.0 * MM, 1.5 * MM                         # isolator footprint: a row of pads as one strip
 TRACE_REACH, TRACE_WIDTH = 3.2 * MM, 0.5 * MM                      # the careless trace under the body
 ISOLATOR_SLOT = (2.0 * MM, 12.0 * MM)    # width, length
 
 ASSUMED = [
-    "given distances of the gate-driver barrier: clearance 6.0 mm, creepage 10.0 mm (assumed, taken from no standard)",
-    "given distances between DC-link plus and minus: clearance 3.5 mm, creepage 7.5 mm (assumed, taken from no standard)",
-    "narrowest groove or slot that counts for creepage: 1.5 mm (assumed, taken from no standard)",
-    "short overvoltage across the barrier: 3000 V (assumed, taken from no standard)",
+    "given distances of the gate-driver barrier: clearance 6.7 mm, creepage 11.4 mm (assumed, taken from no standard)",
+    "given distances between DC-link plus and minus: clearance 3.8 mm, creepage 8.3 mm (assumed, taken from no standard)",
+    "narrowest groove or slot that counts for creepage: 1.3 mm (assumed, taken from no standard)",
+    "short overvoltage across the barrier: 2700 V (assumed, taken from no standard)",
     "breakdown field of air: 3 kV/mm, a round physical figure for a uniform field at sea level",
     "assumed cross-sections: conductors 5.0 mm apart on a 1.6 mm board; grooves 0.8 mm and 2.0 mm wide, 1.0 mm deep; rib 1.6 mm wide, 3.0 mm high",
-    "assumed DC-link pads: 3.0 mm by 6.0 mm, 5.0 mm apart; slot 2.0 mm wide, 12.0 mm long; narrow slot 0.8 mm wide",
-    "assumed isolator packages (describe no product): narrow with 6.5 mm between its pad rows and 7.0 mm over its body, "
-    "wide with 10.5 mm and 11.5 mm; pad rows 8.0 mm long; slot under the body 2.0 mm by 12.0 mm",
+    "assumed DC-link pads: 3.0 mm by 6.0 mm, 5.0 mm apart; slot 2.0 mm wide, 13.0 mm long over its round ends; narrow slot 0.8 mm wide",
+    "assumed isolator packages (describe no product): narrow with 7.1 mm between its pad rows and 7.6 mm over its body, "
+    "wide with 11.9 mm and 12.8 mm; pad rows 8.0 mm long; slot under the body 2.0 mm by 12.0 mm",
     "assumed careless trace under the isolator: 0.5 mm wide, reaching 3.2 mm into the gap",
 ]
 
@@ -110,8 +115,8 @@ class Package:
 
 
 PACKAGES = {
-    "narrow": Package("narrow package", 6.5 * MM, 7.0 * MM, 7.0 * MM),
-    "wide": Package("wide package", 10.5 * MM, 11.5 * MM, 11.5 * MM),
+    "narrow": Package("narrow package", 7.1 * MM, 7.6 * MM, 7.6 * MM),
+    "wide": Package("wide package", 11.9 * MM, 12.8 * MM, 12.8 * MM),
 }
 
 
@@ -142,22 +147,76 @@ class Rect:
         return min(self.x1 - self.x0, self.y1 - self.y0)
 
 
+    def outline(self) -> list[tuple[float, float]]:
+        return self.corners()
+
+
+@dataclasses.dataclass(frozen=True)
+class Slot:
+    """A slot milled through the board, given by the rectangle that bounds it. Its ends are round, with half the
+    width as radius, as a router leaves them; the outline follows each half circle with ARC_CHORDS chords whose
+    ends lie on the arc."""
+    box: Rect
+
+    def narrow_side(self) -> float:
+        return self.box.narrow_side()
+
+    def holds(self, p: tuple[float, float]) -> bool:
+        return inside(p, self.outline())
+
+    def outline(self) -> list[tuple[float, float]]:
+        b = self.box
+        upright = (b.y1 - b.y0) >= (b.x1 - b.x0)
+        r = 0.5 * self.narrow_side()
+        long0, long1 = (b.y0, b.y1) if upright else (b.x0, b.x1)
+        middle = 0.5 * (b.x0 + b.x1) if upright else 0.5 * (b.y0 + b.y1)
+        points = []
+        for centre, start in ((long1 - r, 0.0), (long0 + r, math.pi)):          # counter-clockwise for an upright slot
+            for k in range(ARC_CHORDS + 1):
+                angle = start + math.pi * k / ARC_CHORDS
+                across, along = middle + r * math.cos(angle), centre + r * math.sin(angle)
+                points.append((across, along) if upright else (along, across))
+        if not upright:
+            points.reverse()
+        return points
+
+
 def length(points: list[tuple[float, float]]) -> float:
     return sum(math.dist(a, b) for a, b in zip(points, points[1:]))
 
 
-def crosses(p: tuple[float, float], q: tuple[float, float], rect: Rect) -> bool:
-    """The segment from p to q passes through the inside of the rectangle (running along its edge does not count)."""
+def edges(outline: list[tuple[float, float]]):
+    """The edges of a convex outline given counter-clockwise, each with its outward normal."""
+    for a, b in zip(outline, outline[1:] + outline[:1]):
+        span = math.dist(a, b)
+        if span > 0.0:
+            yield a, ((b[1] - a[1]) / span, -(b[0] - a[0]) / span)
+
+
+def inside(p: tuple[float, float], outline: list[tuple[float, float]]) -> bool:
+    """The point lies strictly inside the convex outline."""
+    return all(n[0] * (p[0] - a[0]) + n[1] * (p[1] - a[1]) < -TOL for a, n in edges(outline))
+
+
+def crosses(p: tuple[float, float], q: tuple[float, float], hole) -> bool:
+    """The segment from p to q passes through the inside of a hole, a Rect, a Slot or a convex outline given
+    counter-clockwise (running along its edge does not count)."""
+    outline = hole if isinstance(hole, list) else hole.outline()
     t0, t1 = 0.0, 1.0
     dx, dy = q[0] - p[0], q[1] - p[1]
-    for delta, start, low, high in ((dx, p[0], rect.x0 + TOL, rect.x1 - TOL), (dy, p[1], rect.y0 + TOL, rect.y1 - TOL)):
-        if abs(delta) < 1e-15:
-            if not low < start < high:
+    for a, n in edges(outline):
+        at = n[0] * (p[0] - a[0]) + n[1] * (p[1] - a[1]) + TOL          # negative inside
+        rate = n[0] * dx + n[1] * dy
+        if abs(rate) < 1e-15:
+            if at >= 0.0:
                 return False
+        elif rate > 0.0:
+            t1 = min(t1, -at / rate)
         else:
-            a, b = (low - start) / delta, (high - start) / delta
-            t0, t1 = max(t0, min(a, b)), min(t1, max(a, b))
-    return t1 - t0 > 1e-9
+            t0 = max(t0, -at / rate)
+        if t1 - t0 <= 1e-9:
+            return False
+    return True
 
 
 def facing_pairs(a: Rect, b: Rect) -> list[tuple[tuple[float, float], tuple[float, float]]]:
@@ -187,25 +246,39 @@ def air_path(side_a: list[Rect], side_b: list[Rect]) -> tuple[float, list[tuple[
     return best
 
 
-def surface_path(side_a: list[Rect], side_b: list[Rect], slots: list[Rect], min_width: float = MIN_COUNTED_WIDTH,
+def surface_path(side_a: list[Rect], side_b: list[Rect], slots: list, min_width: float = MIN_COUNTED_WIDTH,
                  board: Rect | None = None) -> tuple[float, list[tuple[float, float]]] | None:
     """Creepage in plan view: the shortest path on the board's face from the copper of one side to the copper of the
-    other. A slot of at least the minimum counted width is a hole that the path must go round; a narrower one is
-    bridged. With a board outline, the path stays on the board; None means that no path exists on this face.
+    other. A slot (a Slot with round ends, or a Rect with square corners) of at least the minimum counted width is
+    a hole that the path must go round; a narrower one is bridged. With a board outline, the path stays on the
+    board; None means that no path exists on this face.
 
-    The shortest path is a chain of straight pieces that bends only at corners of slots, so a search over those
-    corners finds it (Dijkstra's algorithm on the visibility graph)."""
+    The shortest path is a chain of straight pieces that bends only at corners of the holes' outlines, so a search
+    over those corners finds it (Dijkstra's algorithm on the visibility graph). Round ends are outlines of many
+    short chords."""
     holes = [slot for slot in slots if slot.narrow_side() >= min_width - TOL]
+    outlines = [hole.outline() for hole in holes]
 
     def free(p, q) -> bool:
         if board is not None and not all(board.x0 - TOL <= x <= board.x1 + TOL and board.y0 - TOL <= y <= board.y1 + TOL for x, y in (p, q)):
             return False
-        return not any(crosses(p, q, hole) for hole in holes)
+        return not any(crosses(p, q, outline) for outline in outlines)
 
     def on_board(p) -> bool:
         return board is None or board.holds(p)
 
-    nodes = [c for hole in holes for c in hole.corners() if on_board(c) and not any(other.holds(c) for other in holes)]
+    nodes, owner = [], []
+    for k, outline in enumerate(outlines):
+        for index, c in enumerate(outline):
+            if on_board(c) and not any(inside(c, other) for j, other in enumerate(outlines) if j != k):
+                nodes.append(c)
+                owner.append((k, index, len(outline)))
+
+    def joined(i: int, j: int) -> bool:
+        """Two corners can be joined: neighbours on one outline always, other corners of one convex outline never."""
+        if owner[i][0] == owner[j][0]:
+            return abs(owner[i][1] - owner[j][1]) in (1, owner[i][2] - 1)
+        return free(nodes[i], nodes[j])
 
     def reach(side: list[Rect], c) -> tuple[float, tuple[float, float]] | None:
         best = None
@@ -236,26 +309,44 @@ def surface_path(side_a: list[Rect], side_b: list[Rect], slots: list[Rect], min_
         if finish[k] and (best is None or d + finish[k][0] < best[0] - TOL):
             best = (d + finish[k][0], path + [finish[k][1]])
         for j, c in enumerate(nodes):
-            if j not in settled and free(nodes[k], c):
+            if j not in settled and joined(k, j):
                 heapq.heappush(queue, (d + math.dist(nodes[k], c), j, path + [c]))
     return best
 
 
-def slot_detour(gap: float, facing: float, slot_width: float, slot_length: float) -> float:
-    """Closed form for a slot centred between two pads that face each other over the length `facing`: the surface
-    path leaves the corner of one pad, passes the two corners of one slot end and arrives at the corner of the other."""
+def slot_detour(gap: float, facing: float, slot_width: float, slot_length: float, square: bool = False) -> dict:
+    """Closed form for a slot centred between two pads that face each other over the length `facing`.
+
+    Round ends (a routed slot): the surface path leaves the corner of one pad along a tangent to the end's half
+    circle, hugs the arc and leaves it along the mirrored tangent: 2 t + r theta, with b half the gap, c the height
+    of the arc's centre above the pad corner, r the radius, t = sqrt(b^2 + c^2 - r^2). Square corners (for
+    comparison): past the two corners of one end, 2 sqrt(a^2 + e^2) + w."""
     if slot_length <= facing:
-        return gap
-    side = 0.5 * (gap - slot_width)
-    return 2.0 * math.hypot(side, 0.5 * (slot_length - facing)) + slot_width
+        return {"creepage": gap, "tangent": 0.5 * gap, "arc_angle": 0.0}
+    if square:
+        side = 0.5 * (gap - slot_width)
+        return {"creepage": 2.0 * math.hypot(side, 0.5 * (slot_length - facing)) + slot_width, "tangent": None, "arc_angle": None}
+    r, b = 0.5 * slot_width, 0.5 * gap
+    c = 0.5 * (slot_length - facing) - r
+    reach = math.hypot(b, c)
+    tangent = math.sqrt(reach * reach - r * r)
+    angle = 2.0 * (math.pi - math.atan2(b, c) - math.acos(r / reach))
+    return {"creepage": 2.0 * tangent + r * angle, "tangent": tangent, "arc_angle": angle}
 
 
 def slot_length_for(creepage: float, gap: float, facing: float, slot_width: float) -> float:
-    """Shortest centred slot that gives the creepage asked for (0 where the plain gap already does)."""
+    """Shortest centred slot with round ends that gives the creepage asked for (0 where the plain gap already
+    does), found by bisection on the closed form, which grows with the length."""
     if creepage <= gap:
         return 0.0
-    side = 0.5 * (gap - slot_width)
-    return facing + 2.0 * math.sqrt((0.5 * (creepage - slot_width)) ** 2 - side ** 2)
+    low, high = facing, facing + 2.0 * creepage + slot_width
+    for _ in range(80):
+        middle = 0.5 * (low + high)
+        if slot_detour(gap, facing, slot_width, middle)["creepage"] < creepage:
+            low = middle
+        else:
+            high = middle
+    return high
 
 
 # ----------------------------------------------------------------------------- cross-section: the surface as a profile
@@ -310,10 +401,12 @@ def verdict(clearance: float, creepage: float, given_clearance: float, given_cre
             "passes": clearance >= given_clearance - TOL and creepage >= given_creepage - TOL}
 
 
-def centred_slot(gap: float, width: float, slot_length: float) -> list[Rect]:
+def centred_slot(gap: float, width: float, slot_length: float, square: bool = False) -> list:
+    """A slot midway between two strips, of the given overall length; round ends unless square corners are asked for."""
     if slot_length <= 0.0:
         return []
-    return [Rect(0.5 * (gap - width), -0.5 * slot_length, 0.5 * (gap + width), 0.5 * slot_length)]
+    box = Rect(0.5 * (gap - width), -0.5 * slot_length, 0.5 * (gap + width), 0.5 * slot_length)
+    return [box if square else Slot(box)]
 
 
 def two_strips(gap: float, facing: float, reach: float) -> tuple[list[Rect], list[Rect]]:
@@ -338,10 +431,16 @@ def measure(side_a: list[Rect], side_b: list[Rect], slots: list[Rect], min_width
 def link_layout(gap: float, slot_width: float, slot_length: float, min_width: float, given: tuple[float, float]) -> dict:
     side_a, side_b = two_strips(gap, PAD_LENGTH, PAD_WIDTH)
     found = measure(side_a, side_b, centred_slot(gap, slot_width, slot_length), min_width)
-    expected = slot_detour(gap, PAD_LENGTH, slot_width, slot_length) if slot_width >= min_width - TOL else gap
-    if abs(found["creepage"]["value"] - expected) > 1e-9:
+    counted = slot_width >= min_width - TOL
+    form = slot_detour(gap, PAD_LENGTH, slot_width, slot_length) if counted else {"creepage": gap, "tangent": 0.5 * gap, "arc_angle": 0.0}
+    # The chords of the search lie inside the arc: its path is shorter than the closed form, by less than 2 um.
+    if not -2e-6 < found["creepage"]["value"] - form["creepage"] < 1e-9:
         raise ValueError("internal check failed: the slot detour of the search differs from its closed form")
+    square = slot_detour(gap, PAD_LENGTH, slot_width, slot_length, square=True)["creepage"] if counted else gap
     return {"slot_length": dev.q(slot_length, "m"), "slot_width": dev.q(slot_width, "m"), **found,
+            "closed_form": {"creepage": dev.q(form["creepage"], "m"), "tangent": dev.q(form["tangent"], "m"),
+                            "arc_angle": dev.q(form["arc_angle"], "rad"), "end_radius": dev.q(0.5 * slot_width, "m")},
+            "creepage_with_square_corners": dev.q(square, "m"),
             "check": verdict(found["clearance"]["value"], found["creepage"]["value"], *given)}
 
 
@@ -452,7 +551,8 @@ def analyse(slot_length: float = SLOT_LENGTH, slot_width: float = SLOT_WIDTH, pa
         "assumptions": [
             "Every distance, dimension, package and transient is assumed; the given distances are taken from no standard.",
             "Copper is a set of rectangles on one face of a flat board; a slot is milled through; a rib is bonded without a gap.",
-            "A groove or slot narrower than the minimum counted width is bridged for creepage.",
+            "A groove or slot narrower than the minimum counted width is bridged for creepage; a slot has round ends of half its width.",
+            "The given distances and levels are deliberately odd values, so that nobody mistakes them for a standard's entries.",
             "Working voltage and repetitive peak are those of the inverter's switch position (device_core.py). " + dev.DEVICE_NOTE,
         ],
         "limitations": [

@@ -25,13 +25,13 @@
 <circle cx="173.55" cy="33" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <text x="178.43" y="35.57" class="s num" text-anchor="start">960 V</text>
 <text x="8" y="45.47" class="s" text-anchor="start">peak at the device, with turn-off overshoot</text>
-<line x1="14" y1="51.7" x2="151.5" y2="51.7" class="zero thin"/>
-<circle cx="151.5" cy="51.7" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="156.39" y="54.27" class="s num" text-anchor="start">935.1 V</text>
+<line x1="14" y1="51.7" x2="151.71" y2="51.7" class="zero thin"/>
+<circle cx="151.71" cy="51.7" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="156.6" y="54.27" class="s num" text-anchor="start">935.4 V</text>
 <text x="8" y="64.17" class="s" text-anchor="start">link when the bridge stops</text>
-<line x1="14" y1="70.4" x2="114.67" y2="70.4" class="zero thin"/>
-<circle cx="114.67" cy="70.4" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="119.56" y="72.97" class="s num" text-anchor="start">893.6 V</text>
+<line x1="14" y1="70.4" x2="114.88" y2="70.4" class="zero thin"/>
+<circle cx="114.88" cy="70.4" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="119.77" y="72.97" class="s num" text-anchor="start">893.8 V</text>
 <rect x="4" y="75.53" width="432" height="17.6" rx="3" class="accent f"/>
 <text x="8" y="82.87" class="s" text-anchor="start">overvoltage threshold</text>
 <line x1="14" y1="89.1" x2="102.64" y2="89.1" class="zero thin"/>
@@ -47,7 +47,7 @@
 <text x="36.62" y="129.07" class="s num" text-anchor="start">800 V</text>
 </g>
 <g transform="translate(0 183.7)">
-<text x="6" y="10.63" class="s secf">The overshoot of 41.6 V comes on top of the link voltage. From the peak at the device it is 24.9 V to</text>
+<text x="6" y="10.63" class="s secf">The overshoot of 41.6 V comes on top of the link voltage. From the peak at the device it is 24.6 V to</text>
 <text x="6" y="21.27" class="s secf">the design limit. Assumed thresholds and delays, not a measurement.</text>
 </g>
 </svg>

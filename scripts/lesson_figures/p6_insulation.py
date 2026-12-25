@@ -89,7 +89,7 @@ def fig_voltages() -> Figure:
     fig = Figure(214.0, T("The steady voltage works on the surface; the rare peak has to be stopped by the air",
                           "持续的电压作用在表面上；偶发的尖峰要靠空气挡住"),
                  T("Model sketch, time not to scale: voltage across the gate-driver barrier in kV",
-                   "模型示意，时间不按比例：栅极驱动隔离带两侧的电压（kV）"),
+                   "模型示意，时间不按比例：栅极驱动隔离带两侧的电压，单位 kV"),
                  T("A rectangular voltage that jumps between zero and the DC-link voltage, with a small peak on every rising edge. "
                    "A dashed line marks the working voltage, which is there all the time. Once, a narrow spike rises to several "
                    "times that level: an assumed transient, short and rare.",
@@ -135,11 +135,11 @@ def fig_field() -> Figure:
     fig = Figure(170.0, T("At the given clearances the field stays far below what air can stand",
                           "在给定的电气间隙下，场强远低于空气能承受的值"),
                  T("Calculation: uniform field in kV/mm between flat conductors at the given clearance, against a round figure for air at sea level",
-                   "计算结果：给定电气间隙下平板导体之间的均匀场强（kV/mm），与海平面空气的粗略击穿值比较"),
+                   "计算结果：给定电气间隙下平板导体之间的均匀场强，单位 kV/mm，与海平面空气的粗略击穿值比较"),
                  T("Three horizontal bars. The longest is the field at which air breaks down between flat conductors. The field of the "
-                   "assumed transient across the given clearance of the barrier is a sixth of it, and the field of the turn-off peak "
+                   "assumed transient across the given clearance of the barrier is a small fraction of it, and the field of the turn-off peak "
                    "across the given clearance of the DC link is smaller still.",
-                   "三根横条。最长的一根是平板导体之间空气击穿的场强。假设的瞬态过电压加在隔离带给定间隙上的场强是它的六分之一，"
+                   "三根横条。最长的一根是平板导体之间空气击穿的场强。假设的瞬态过电压加在隔离带给定间隙上的场强只是它的一小部分，"
                    "关断尖峰加在直流母线给定间隙上的场强更小。"))
     sm = size("small")
     y = sm * 1.2
@@ -150,8 +150,8 @@ def fig_field() -> Figure:
         fig.text(6.0 + width + units(6), y + sm * 0.45 + 5.5 + sm * 0.35, label, "s num")
         y += sm * 1.5 + 11.0 + sm * 1.1
     fig.note(T("Sharp edges concentrate the field and thin air at altitude breaks down earlier, so real distances cannot be computed from this figure. "
-               "The clearances are assumed, taken from no standard. A calculation, not a measurement.",
-               "尖锐的边缘会使电场集中，高海拔的稀薄空气更早击穿，所以实际距离不能由这个数值算出。图中的电气间隙为假设值，不取自任何标准。计算结果，不是测量值。"))
+               "The clearances and the transient are assumed, taken from no standard. A calculation, not a measurement.",
+               "尖锐的边缘会使电场集中，高海拔的稀薄空气更早击穿，所以实际距离不能由这个数值算出。图中的电气间隙和瞬态过电压为假设值，不取自任何标准。计算结果，不是测量值。"))
     return fig
 
 
@@ -163,10 +163,10 @@ def fig_sections() -> Figure:
         ("plain", T("plain surface", "平整表面"), None),
         ("narrow_groove", T("narrow groove", "窄槽"), ("groove", *pi.GROOVE_NARROW)),
         ("counted_groove", T("wide groove", "宽槽"), ("groove", *pi.GROOVE_COUNTED)),
-        ("rib", T("bonded rib", "粘接的隔板"), ("rib", *pi.RIB)),
+        ("rib", T("bonded rib", "粘接的凸筋"), ("rib", *pi.RIB)),
     )
     fig = Figure(380.0, T("A groove wide enough lengthens the creepage; a rib lengthens both distances",
-                          "足够宽的槽加长爬电距离；隔板把两个距离都加长"),
+                          "足够宽的槽加长爬电距离；凸筋把两个距离都加长"),
                  T(f"Cross-sections of a board, model drawings to scale (copper thickness enlarged): two conductors {mm(s['spacing'])} apart",
                    f"电路板剖面，按比例绘制的模型图（铜厚放大）：两个导体相距 {mm(s['spacing'])}"),
                  T("Four cross-sections of two conductors on a board. On a plain surface clearance and creepage are the same straight "
@@ -174,7 +174,7 @@ def fig_sections() -> Figure:
                    "up its walls. A rib standing between the conductors lifts the air path over its top and the surface path over its "
                    "whole outline.",
                    "板上两个导体的四个剖面。表面平整时，电气间隙与爬电距离是同一条直线。窄槽对两者都没有影响。宽槽让电气间隙仍是直线，"
-                   "而爬电距离要沿槽壁下去再上来。立在导体之间的隔板使空气路径从其顶部越过，表面路径则沿其整个轮廓走。"))
+                   "而爬电距离要沿槽壁下去再上来。立在导体之间的凸筋使空气路径从其顶部越过，表面路径则沿其整个轮廓走。"))
     sm = size("small")
     scale = 20.0
     span, thick = v(s["spacing"]) / MM * scale, v(s["board_thickness"]) / MM * scale
@@ -185,7 +185,8 @@ def fig_sections() -> Figure:
         left = 30.0 + 218.0 * (k % 2)
         head = sm * 1.4 + (12.0 if k < 2 else pi.RIB[1] / MM * scale + 8.0)
         x0, y0 = left + 30.0, row_top + head
-        fig.text(left, row_top + sm * 1.0, name, "s")
+        above = feature[2] / MM * scale if feature and feature[0] == "rib" else 0.0
+        fig.text(left, y0 - above - 5.0 - sm * 0.75, name, "s")
         fig.rect(left, y0, span + 60.0, thick, BOARD)
         if feature:
             kind, w, d = feature
@@ -207,7 +208,7 @@ def fig_sections() -> Figure:
     least = v(lab()["inputs"]["min_counted_width"]) / MM
     fig.note(T(f"Assumed: grooves {narrow[0] / MM:.1f} mm and {wide[0] / MM:.1f} mm wide, {wide[1] / MM:.1f} mm deep; rib {rib[0] / MM:.1f} mm wide, {rib[1] / MM:.1f} mm high; "
                f"a groove counts from {least:.1f} mm of width (assumed, taken from no standard). Not a measurement.",
-               f"假设：槽宽 {narrow[0] / MM:.1f} mm 和 {wide[0] / MM:.1f} mm，深 {wide[1] / MM:.1f} mm；隔板宽 {rib[0] / MM:.1f} mm、高 {rib[1] / MM:.1f} mm；"
+               f"假设：槽宽 {narrow[0] / MM:.1f} mm 和 {wide[0] / MM:.1f} mm，深 {wide[1] / MM:.1f} mm；凸筋宽 {rib[0] / MM:.1f} mm、高 {rib[1] / MM:.1f} mm；"
                f"槽宽达到 {least:.1f} mm 才计入（假设值，不取自任何标准）。不是测量值。"))
     return fig
 
@@ -238,36 +239,37 @@ def fig_slot(slot_length: float = pi.SLOT_LENGTH) -> Figure:
     scale = 13.0
     tallest = max(pi.SLOT_LENGTHS) / MM * scale
     top = sm * 5.9
-    fig = Figure(top + tallest + 16.0, T("A slot lengthens the creepage only where it outruns the copper",
+    fig = Figure(top + tallest + 40.0, T("A slot lengthens the creepage only where it outruns the copper",
                                           "槽只有伸出铜箔之外，才能加长爬电距离"),
-                 T(f"Plan view of the two DC-link pads, a model drawing to scale: slot {mm(row['slot_width'])} wide, milled through the board",
-                   f"直流母线两个焊盘的俯视图，按比例绘制的模型图：槽宽 {mm(row['slot_width'])}，铣穿电路板"),
-                 T("Two copper pads seen from above with a slot milled through the board between them. The clearance is a straight "
-                   "line from pad to pad across the slot. The creepage path leaves the corner of one pad, runs round one end of the "
-                   "slot and arrives at the corner of the other pad; the longer the slot, the longer this way round.",
-                   "从上方看两个铜焊盘，两者之间有一道铣穿电路板的槽。电气间隙是越过槽、从焊盘到焊盘的直线。"
-                   "爬电路径从一个焊盘的角出发，绕过槽的一端，到达另一个焊盘的角；槽越长，这条绕行的路越长。"), fixed=True)
+                 T(f"Plan view of the two DC-link pads, a model drawing to scale: slot {mm(row['slot_width'])} wide with round ends, milled through the board",
+                   f"直流母线两个焊盘的俯视图，按比例绘制的模型图：槽宽 {mm(row['slot_width'])}，两端为圆弧，铣穿电路板"),
+                 T("Two copper pads seen from above with a slot with round ends milled through the board between them. The clearance "
+                   "is a straight line from pad to pad across the slot. The creepage path leaves the corner of one pad, hugs the round "
+                   "end of the slot and arrives at the corner of the other pad; the longer the slot, the longer this way round.",
+                   "从上方看两个铜焊盘，两者之间有一道两端为圆弧、铣穿电路板的槽。电气间隙是越过槽、从焊盘到焊盘的直线。"
+                   "爬电路径从一个焊盘的角出发，贴着槽的圆弧端头绕过去，到达另一个焊盘的角；槽越长，这条绕行的路越长。"), fixed=True)
     g_clear, g_creep = given("link")
     fig.text(6.0, sm * 1.0, slot_value(slot_length) if slot_length == 0.0 else T(f"slot {slot_value(slot_length)} long", f"槽长 {slot_value(slot_length)}"), "s")
     fig.text(6.0, sm * 2.3, T(f"clearance {clearance} (given {g_clear})", f"电气间隙 {clearance}（给定 {g_clear}）"), "s num")
     fig.text(6.0, sm * 3.6, T(f"creepage {creepage} (given {g_creep})", f"爬电距离 {creepage}（给定 {g_creep}）"), "s num")
     fig.text(6.0, sm * 4.9, result, "s")
     gap, pad_l, pad_w = v(link["pad_gap"]) / MM * scale, v(link["pad_length"]) / MM * scale, v(link["pad_width"]) / MM * scale
-    x0, yc = 220.0 - gap / 2, top + tallest / 2 + 6.0
-    fig.rect(x0 - pad_w - 60.0, yc - tallest / 2 - 6.0, gap + 2 * pad_w + 120.0, tallest + 12.0, BOARD, 3)
+    x0, yc = 220.0 - gap / 2, top + tallest / 2 + 18.0
+    fig.rect(x0 - pad_w - 60.0, yc - tallest / 2 - 18.0, gap + 2 * pad_w + 120.0, tallest + 36.0, BOARD, 3)
     for side in (x0 - pad_w, x0 + gap):
         fig.fill_rect(side, yc - pad_l / 2, pad_w, pad_l, COPPER)
     if slot_length > 0.0:
         w = v(row["slot_width"]) / MM * scale
-        fig.rect(x0 + (gap - w) / 2, yc - slot_length / MM * scale / 2, w, slot_length / MM * scale, "accent f", 1)
+        fig.rect(x0 + (gap - w) / 2, yc - slot_length / MM * scale / 2, w, slot_length / MM * scale, "accent f", w / 2)
     path(fig, row["surface_path"], x0, yc, scale, SURFACE, flip=1.0)
     path(fig, row["air_path"], x0, yc, scale, AIR, shift=-pad_l / 4, flip=1.0)       # any straight crossing is as short: drawn off the middle
     fig.text(x0 - pad_w - 6.0, yc + sm * 0.35, "+", "", "end")
     fig.text(x0 + gap + pad_w + 6.0, yc + sm * 0.35, "\u2212")
     fig.cursor = sm * 0.3
     fig.legend(legend_paths() + [("box", "accent", T("slot", "槽"))])
-    fig.note(T("The given distances are assumed, taken from no standard. A model geometry, not a measurement.",
-               "给定距离为假设值，不取自任何标准。模型几何，不是测量值。"))
+    fig.note(T(f"Pads {mm(link['pad_length'])} long and {mm(link['pad_gap'])} apart; the slot's length counts its round ends. "
+               "The given distances are assumed, taken from no standard. A model geometry, not a measurement.",
+               f"焊盘长 {mm(link['pad_length'])}、相距 {mm(link['pad_gap'])}；槽长包括两端的圆弧。给定距离为假设值，不取自任何标准。模型几何，不是测量值。"))
     return fig
 
 

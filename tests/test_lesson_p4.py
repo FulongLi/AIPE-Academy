@@ -37,23 +37,23 @@ class MeasuringEfficiency(course.LessonChecks, unittest.TestCase):
     FIGURES = figures
     INTERACTIVE = ("p4-instrument",)
     # The inverter's ratings, the assumed instruments, sensors and delay, and the round figures of the statistics.
-    GIVEN = ["99", "10", "0.5", "0.1", "0.3", "0.4", "95", "50", "0.9", "1.2", "150", "300"]
+    GIVEN = ["99", "10", "0.5", "0.1", "0.3", "0.4", "95", "50", "0.9", "1.2", "150", "300", "4180", "0.05"]
 
     def quoted(self) -> list[str]:
         r = lab.analyse()
         i, e, p, m = r["inverter"], r["electrical"], r["precise"], r["monte_carlo"]
         reading, sink, flow = r["power_reading"], r["heat_sink"], r["calorimeter"]
         return [
-            f(v(i["input_power"]), 0, "W"), f(v(i["output_power"]), 0, "W"), f(v(i["loss"]), 1, "W"),
+            f(v(i["input_power"]), 1, "W"), f(v(i["output_power"]), 1, "W"), f(v(i["loss"]), 1, "W"),
             f(100 * v(i["efficiency"]), 2, "%"), f(v(i["efficiency"]), 4),
             f(v(e["u_input_power"]), 1, "W"), f(v(e["u_output_power"]), 1, "W"), f(v(e["u_loss"]), 1, "W"),
             f(100 * v(e["u_loss_relative"]), 0, "%"), f(v(e["u_efficiency"]), 4),
             f(v(p["u_loss"]), 1, "W"), f(100 * v(p["u_loss_relative"]), 0, "%"),
-            f(v(m["loss_standard_deviation"]), 1, "W"), f(100 * v(m["share_of_runs_with_a_negative_loss"]), 1, "%"),
+            f(v(m["loss_standard_deviation"]), 1, "W"), f(100 * v(m["share_expected_from_the_normal_distribution"]), 1, "%"),
             f(v(reading["phase_error_degrees"]), 2) + DEGREE, f(100 * v(reading["ac_side"]["power_error_relative"]), 2, "%"),
             f(v(reading["ac_side"]["power_error"]), 1, "W"), f(100 * v(reading["ac_side"]["as_share_of_the_loss"]), 0, "%"),
             f(v(reading["inductor"]["power_factor"]), 3), f(100 * v(reading["inductor"]["power_error_relative"]), 1, "%"),
-            f(v(reading["at_the_switching_frequency"]["phase_error_degrees"]), 1) + DEGREE, f(v(reading["ripple"]["loss_it_adds"]), 2, "W"),
+            f(v(reading["at_the_switching_frequency"]["phase_error_degrees"]), 1) + DEGREE, f(v(reading["at_the_switching_frequency"]["frequency"]) / 1e3, 2, "kHz"), f(v(reading["ripple"]["loss_it_adds"]), 2, "W"),
             f(v(sink["rise"]), 1, "K"), f(v(sink["loss"]), 1, "W"), f(v(sink["u_loss"]), 1, "W"), f(100 * v(sink["u_loss_relative"]), 1, "%"),
             f(v(sink["calibration_heater"]["u_power"]), 1, "W"),
             f(v(early(r, 300.0)["apparent_loss"]), 1, "W"), f(v(sink["waiting"]["time"]), 0, "s"),
@@ -117,7 +117,10 @@ class MeasuringEfficiency(course.LessonChecks, unittest.TestCase):
         self.assertEqual(m["seed"], lab.SEED)
         self.assertLess(abs(v(m["relative_difference_loss"])), 0.01)
         self.assertLess(abs(v(m["relative_difference_efficiency"])), 0.01)
-        self.assertLess(abs(v(m["share_of_runs_with_a_negative_loss"]) - v(m["share_expected_from_the_normal_distribution"])), 0.005)
+        # "the run agrees": the seeded share of negative losses lies within two standard errors of the expected share.
+        expected = v(m["share_expected_from_the_normal_distribution"])
+        self.assertAlmostEqual(expected, 0.5 * math.erfc(v(lab.analyse()["inverter"]["loss"]) / v(m["loss_formula"]) / math.sqrt(2)), places=12)
+        self.assertLess(abs(v(m["share_of_runs_with_a_negative_loss"]) - expected), 2 * math.sqrt(expected * (1 - expected) / m["samples"]))
         self.assertEqual(f(v(m["loss_formula"]), 1, "W"), "71.0 W")
 
     def test_the_delay_matters_where_the_power_factor_is_low(self):
@@ -191,7 +194,7 @@ class MeasuringEfficiency(course.LessonChecks, unittest.TestCase):
         r = lab.analyse()
         i, e, p, flow, sink = r["inverter"], r["electrical"], r["precise"], r["calorimeter"], r["heat_sink"]
         expected = {
-            "p4-difference": [f(v(i["input_power"]), 0, "W"), f(v(i["output_power"]), 0, "W"), f(v(i["loss"]), 1, "W"),
+            "p4-difference": [f(v(i["input_power"]), 1, "W"), f(v(i["output_power"]), 1, "W"), f(v(i["loss"]), 1, "W"),
                               f(v(e["u_input_power"]), 1, "W"), f(v(e["u_output_power"]), 1, "W"), f(v(e["u_loss"]), 1, "W")],
             "p4-phase": [f(100 * v(r["power_reading"]["inductor"]["power_error_relative"]), 1, "%"),
                          f(100 * v(r["power_reading"]["ac_side"]["power_error_relative"]), 2, "%"),

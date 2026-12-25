@@ -5,28 +5,28 @@
 <text x="6" y="25.64" class="t">隔离器下方的一条走线，就抵消了为之选定封装</text>
 <text x="6" y="51.28" class="t">的那段距离</text>
 <text x="6" y="75.48" class="s secf">隔离器焊盘图形的俯视图，按比例绘制的模型图：两排焊</text>
-<text x="6" y="99.68" class="s secf">盘相距 10.5 mm，虚线为器件本体轮廓</text>
+<text x="6" y="99.68" class="s secf">盘相距 11.9 mm，虚线为器件本体轮廓</text>
 <g transform="translate(0 114.7)">
 <text x="10" y="16.69" class="s" text-anchor="start">本体下方无铜</text>
-<rect x="10" y="26.7" width="190" height="112" rx="3" class="neutral f"/>
+<rect x="10" y="26.7" width="206.8" height="112" rx="3" class="neutral f"/>
 <rect x="24" y="34.7" width="18" height="96" rx="0" class="secf" style="stroke:none"/>
-<rect x="168" y="34.7" width="18" height="96" rx="0" class="secf" style="stroke:none"/>
-<rect x="39" y="30.7" width="132" height="104" rx="3" class="sec dash o"/>
-<polyline points="42,106.7 168,106.7" class="s2 thick"/>
-<polyline points="42,58.7 168,58.7" class="s1 thick"/>
-<text x="10" y="160.4" class="s num" text-anchor="start">电气间隙 10.5 mm</text>
-<text x="10" y="182.93" class="s num" text-anchor="start">爬电距离 10.5 mm</text>
+<rect x="184.8" y="34.7" width="18" height="96" rx="0" class="secf" style="stroke:none"/>
+<rect x="39" y="30.7" width="148.8" height="104" rx="3" class="sec dash o"/>
+<polyline points="42,106.7 184.8,106.7" class="s2 thick"/>
+<polyline points="42,58.7 184.8,58.7" class="s1 thick"/>
+<text x="10" y="160.4" class="s num" text-anchor="start">电气间隙 11.9 mm</text>
+<text x="10" y="182.93" class="s num" text-anchor="start">爬电距离 11.9 mm</text>
 <text x="10" y="205.46" class="s" text-anchor="start">两者都满足</text>
 <text x="228" y="16.69" class="s" text-anchor="start">本体下方有走线</text>
-<rect x="228" y="26.7" width="190" height="112" rx="3" class="neutral f"/>
+<rect x="228" y="26.7" width="206.8" height="112" rx="3" class="neutral f"/>
 <rect x="242" y="34.7" width="18" height="96" rx="0" class="secf" style="stroke:none"/>
-<rect x="386" y="34.7" width="18" height="96" rx="0" class="secf" style="stroke:none"/>
+<rect x="402.8" y="34.7" width="18" height="96" rx="0" class="secf" style="stroke:none"/>
 <rect x="260" y="79.7" width="38.4" height="6" rx="0" class="secf" style="stroke:none"/>
-<rect x="257" y="30.7" width="132" height="104" rx="3" class="sec dash o"/>
-<polyline points="298.4,85.7 386,85.7" class="s2 thick"/>
-<polyline points="298.4,79.7 386,79.7" class="s1 thick"/>
-<text x="228" y="160.4" class="s num" text-anchor="start">电气间隙 7.3 mm</text>
-<text x="228" y="182.93" class="s num" text-anchor="start">爬电距离 7.3 mm</text>
+<rect x="257" y="30.7" width="148.8" height="104" rx="3" class="sec dash o"/>
+<polyline points="298.4,85.7 402.8,85.7" class="s2 thick"/>
+<polyline points="298.4,79.7 402.8,79.7" class="s1 thick"/>
+<text x="228" y="160.4" class="s num" text-anchor="start">电气间隙 8.7 mm</text>
+<text x="228" y="182.93" class="s num" text-anchor="start">爬电距离 8.7 mm</text>
 <text x="228" y="205.46" class="s" text-anchor="start">爬电距离差 2.7 mm</text>
 </g>
 <g transform="translate(0 335.11)">
@@ -34,8 +34,8 @@
 <text x="48.48" y="30.88" class="s">电气间隙：穿过空气的最短路径</text>
 <line x1="6" y1="51.4" x2="39.38" y2="51.4" class="s2 thick"/>
 <text x="48.48" y="56.74" class="s">爬电距离：沿绝缘表面的最短路径</text>
-<text x="6" y="87.62" class="s secf">此隔离带的给定值：电气间隙 6.0 mm，爬电距离</text>
-<text x="6" y="111.82" class="s secf">10.0 mm（假设值，不取自任何标准）。封装为假设，不</text>
+<text x="6" y="87.62" class="s secf">此隔离带的给定值：电气间隙 6.7 mm，爬电距离</text>
+<text x="6" y="111.82" class="s secf">11.4 mm（假设值，不取自任何标准）。封装为假设，不</text>
 <text x="6" y="136.02" class="s secf">对应任何产品。不是测量值。</text>
 </g>
 </svg>

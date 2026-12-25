@@ -164,6 +164,11 @@ class DesignReviewTests(unittest.TestCase):
         self.assertEqual([(v(p["load_share"]), v(p["efficiency"])) for p in e["curve"]], [(v(p["load_share"]), v(p["efficiency"])) for p in curve])
         self.assertTrue(e["holds_at_rated_power"])
         self.assertFalse(e["holds_at_the_lowest_load"])
+        # The finer curve is the same model at more loads, and passes through the points of the loss-budget lab.
+        fine = {round(v(p["load_share"]), 3): v(p["efficiency"]) for p in e["curve_fine"]}
+        self.assertEqual((min(fine), max(fine)), (0.05, 1.2))
+        for p in curve:
+            self.assertAlmostEqual(fine[round(v(p["load_share"]), 3)], v(p["efficiency"]), places=12)
         load = v(e["holds_from_load_share"])
         self.assertAlmostEqual(budget_lab.budget(load, 150.0, lc.F_SW, 1)["efficiency"], lab.EFFICIENCY_MIN, places=9)
         # A requirement that holds everywhere, and one that holds nowhere, have no crossing.

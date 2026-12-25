@@ -35,8 +35,8 @@ class Protection(course.LessonChecks, unittest.TestCase):
     FIGURES = figures
     INTERACTIVE = ("p5-energy",)
     # The inverter of the course (10 kW, 800 V, 2.5 mH, devices of 1200 V with a design limit of 960 V and 150 degC)
-    # and the assumed values of this lesson: 10 uH, 470 uF, 47 Ohm, 95 %, 68 kOhm, 60 V, 1.5, 2000 J, 60 A, 880 V, 1.25.
-    GIVEN = ["10", "800", "2.5", "1200", "960", "150", "470", "47", "95", "68", "60", "1.5", "2000", "880", "1.25"]
+    # and the assumed values of this lesson: 10 uH, 470 uF, 47 Ohm, 95 %, 60 mOhm, 68 kOhm, 40 V, 1.5, 2000 J, 40 A, 60 A, 880 V, 210 us, 10 K, 1.25.
+    GIVEN = ["10", "800", "2.5", "1200", "960", "150", "470", "47", "95", "68", "60", "1.5", "2000", "880", "1.25", "40", "210"]
 
     def quoted(self) -> list[str]:
         r = lab.analyse()
@@ -46,20 +46,19 @@ class Protection(course.LessonChecks, unittest.TestCase):
         return [
             f(v(d["peak_current"]), 0, "A"), f(v(d["peak_capacitor_voltage"]), 0, "V"), f(v(d["lossless_peak_voltage"]), 0, "V"),
             f(v(p["peak_current"]), 1, "A"), f(1e3 * v(p["time_to_close"]), 1, "ms"), f(v(p["stored_energy"]), 1, "J"),
-            f(v(p["energy_of_the_attempts_in_a_row"]), 0, "J"), f(v(p["largest_load_current_that_still_reaches_the_threshold"]), 2, "A"),
+            f(v(p["energy_of_the_attempts_in_a_row"]), 0, "J"),
             f(v(b["residual_step"]), 0, "V"), f(v(b["peak_current"]), 0, "A"),
-            f(v(r["discharge"]["time_to_low_voltage"]), 0, "s"),
+            f(v(r["discharge"]["time_to_low_voltage"]), 1, "s"),
             f(1e-3 * v(fault["power_in_resistor"]), 1, "kW"), f(v(fault["energy_at_timeout"]), 0, "J"),
-            f(1e3 * v(fault["time_to_pulse_rating"]), 1, "ms"),
             f(v(oc["sensor_reads_at_most"]), 1, "A"), f(v(oc["trips_at_the_latest_at"]), 1, "A"),
             f(1e-6 * v(oc["current_slope"]), 2, "A/" + MU + "s"),
             f(1e6 * v(oc["hardware_trip"]["delay"]), 0, MU + "s"), f(v(oc["hardware_trip"]["peak_current"]), 1, "A"),
             f(1e6 * v(oc["sampled_trip"]["delay"]), 0, MU + "s"), f(v(oc["sampled_trip"]["peak_current"]), 1, "A"),
             f(1e-3 * v(ov["rise_rate_at_nominal"]), 1, "V/ms"), f(1e3 * v(ov["time_from_nominal_to_threshold"]), 1, "ms"),
-            f(v(ov["turn_off_overshoot"]), 1, "V"), f(v(ov["peak_at_the_device"]), 1, "V"),
+            f(v(ov["turn_off_overshoot"]), 1, "V"), f(v(ov["peak_at_the_device"]), 1, "V"), f(v(ov["link_when_the_bridge_stops"]), 1, "V"),
             f(v(ot["drop_junction_to_sink_at_rated_load"]), 1, "K"), f(v(ot["trip_level_at_the_sensor"]), 1, DEGREE + "C"),
             f(lab.T_WARNING_BELOW, 0, "K"),
-            f(v(over["at_the_trip"]["junction_peak"]), 1, DEGREE + "C"), f(v(over["time_to_trip"]), 1, "s"), f(v(over["time_to_warning"]), 1, "s"),
+            f(v(over["at_the_trip"]["junction_peak"]), 1, DEGREE + "C"), f(v(over["at_the_trip"]["junction_mean"]), 1, DEGREE + "C"), f(v(over["time_to_trip"]), 1, "s"), f(v(over["time_to_warning"]), 1, "s"),
         ]
 
     # ---- the design is the inverter of the other labs
@@ -125,7 +124,7 @@ class Protection(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(r["bypass"]["residual_step"]), 40.0, places=9)
         self.assertAlmostEqual(v(r["bypass"]["peak_current"]), 0.05 * v(r["direct_connection"]["peak_current"]), places=6)
         self.assertLess(v(r["bypass"]["peak_current"]), v(r["bypass"]["resistive_bound"]))
-        self.assertAlmostEqual(v(r["discharge"]["time_to_low_voltage"]), 68e3 * 470e-6 * math.log(800.0 / 60.0), places=9)
+        self.assertAlmostEqual(v(r["discharge"]["time_to_low_voltage"]), 68e3 * 470e-6 * math.log(800.0 / 40.0), places=9)
 
     def test_a_shorted_link_needs_the_time_out(self):
         r = lab.analyse()
@@ -168,6 +167,9 @@ class Protection(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(o["rise_rate_at_nominal"]), 10e3 / (470e-6 * 800.0), places=6)
         self.assertAlmostEqual(v(o["time_from_nominal_to_threshold"]), 0.5 * 470e-6 * (880.0 ** 2 - 800.0 ** 2) / 10e3, places=12)
         self.assertAlmostEqual(v(o["peak_at_the_device"]), v(o["link_when_the_bridge_stops"]) + v(o["turn_off_overshoot"]), places=9)
+        # What the reader adds up from the printed values is what the lesson prints.
+        self.assertEqual(f(round(v(o["link_when_the_bridge_stops"]), 1) + round(v(o["turn_off_overshoot"]), 1), 1), f(v(o["peak_at_the_device"]), 1))
+        self.assertAlmostEqual(v(o["link_when_the_bridge_stops"]), math.sqrt((880.0 * 1.01) ** 2 + 2.0 * 10e3 * 210e-6 / 470e-6), places=9)
         # The inductors add little once the bridge has stopped: the link stays below the peak at the device.
         self.assertLess(v(o["link_after_the_inductors_have_emptied"]), v(o["peak_at_the_device"]))
         # A threshold at the top of its window puts the device exactly on its design limit.
@@ -186,6 +188,8 @@ class Protection(course.LessonChecks, unittest.TestCase):
         self.assertGreater(v(over["drop_junction_to_sink"]), v(t["drop_junction_to_sink_at_rated_load"]))
         self.assertGreater(v(at["sensor_behind_the_sink"]), 0.5)
         self.assertLess(v(at["junction_peak"]), 150.0)
+        self.assertAlmostEqual(v(at["junction_peak"]), v(at["junction_mean"]) + v(over["ripple_peak_above_mean"]), places=9)
+        self.assertAlmostEqual(v(at["junction_mean"]), v(at["sink"]) + v(over["drop_junction_to_sink"]), delta=0.01)
         self.assertTrue(at["within_design_limit"])
         self.assertGreater(v(at["margin_used"]), 0.7 * 10.0)            # the margin is nearly used up
         self.assertLess(v(over["time_to_warning"]), v(over["time_to_trip"]))

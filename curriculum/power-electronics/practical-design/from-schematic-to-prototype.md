@@ -16,7 +16,7 @@ A prototype that is switched on at full voltage for the first time tests everyth
 
 *Figure 1. The plan for the 10 kW inverter of the earlier modules: voltage first, power last; a plan from a model.*
 
-Stage 0 is done without power: polarity, short circuits, fitted values. Stage 1 powers only the auxiliary supply, at an assumed 24 V. Every gate must then swing between +18 V and −4 V with 150 ns of dead time, and the supply should draw 0.36 A.
+Stage 0 is done without power: polarity, short circuits, fitted values. Stage 1 powers only the auxiliary supply, at an assumed 24 V. Every gate must then swing between +18 V and −4 V with 150 ns of dead time, and the auxiliary supply should draw 0.36 A.
 
 Stage 2 adds an extra-low DC-link voltage, stage 3 raises it, stage 4 raises the power. Each step adds one thing, so a surprise has one cause.
 
@@ -30,7 +30,7 @@ AIPE has no laboratory. This lesson prepares for the laboratory and does not rep
 
 A reading means something only against a number written down beforehand. Each observation gets three values: the expected one, a tolerance band, and a limit that ends the step.
 
-In stages 2 and 3 the far ends of the three phase inductors are joined, and the bridge circulates a test current of 5.67 A peak. No power leaves, so the DC supply delivers only the loss $$P_{loss}$$ in W, and its current at the DC-link voltage $$V_{dc}$$ in V is
+In stages 2 and 3 the far ends of the three phase inductors are joined, and the bridge circulates a test current of 5.67 A peak, a quarter of rated. No power leaves, so the DC supply delivers only the loss $$P_{loss}$$ in W, and its current at the DC-link voltage $$V_{dc}$$ in V is
 
 $$
 I_{supply} = \frac{P_{loss}}{V_{dc}}
@@ -50,9 +50,9 @@ $$
 E = \tfrac{1}{2}\,C\,V_{dc}^{2}
 $$
 
-With an assumed 470 μF that is 0.54 J at 48 V. It is of the size of the 0.49 J that one device was assumed to withstand in the lesson on [protection](dead-time-miller-turn-on-and-protection.md). At 800 V the link holds 150.4 J, 278 times as much.
+With an assumed 470 μF that is 0.54 J at 48 V. It is of the size of the 0.49 J a device takes in the 3 μs it withstands a short circuit at full voltage ([protection](dead-time-miller-turn-on-and-protection.md)). At 800 V the link holds 150.4 J, 278 times as much.
 
-After the capacitor has emptied, the supply feeds the fault. Its current limit, set just above the band, keeps that power to 4.7 W at 48 V.
+Afterwards the supply feeds the fault; its current limit, set just above the band, keeps that power to 4.7 W at 48 V.
 
 ## The overshoot follows the current
 
@@ -66,9 +66,9 @@ $$
 \Delta v = L_\sigma\,\frac{\mathrm{d}i}{\mathrm{d}t}
 $$
 
-It depends on the current that is switched, hardly on the voltage. With the rated current the model gives 37.1 V at 48 V and 41.6 V at 800 V.
+It follows the switched current far more than the voltage: at the rated current the model gives 37.1 V at 48 V and 41.6 V at 800 V. At the test current the two differ more, 12.3 V against 5.8 V.
 
-So the layout is judged early. Where 48 V can drive the rated current through the inductors, the device sees only 85.1 V. At 800 V the same current gives 841.6 V, against an assumed limit of 960 V.
+So the layout is judged early: since 48 V can drive the rated current through the inductors, the device sees only 85.1 V. At 800 V the same current gives 841.6 V, against an assumed limit of 960 V.
 
 ## Wait before reading a temperature
 
@@ -76,15 +76,15 @@ So the layout is judged early. Where 48 V can drive the rated current through th
 
 *Figure 5. Heat-sink and junction temperature over the power steps of stage 4; a model result.*
 
-After a power step the heat sink moves from its old temperature $$T_0$$ to its new one $$T_\infty$$ with its time constant $$\tau$$, assumed 150 s in the [thermal lessons](../losses-and-thermal/transient-thermal-design.md):
+After a power step the heat sink moves from its old temperature $$T_0$$ to its new one $$T_\infty$$ with its time constant $$\tau$$, assumed 150 s in the lab of the [thermal lessons](../losses-and-thermal/transient-thermal-design.md):
 
 $$
 T(t) = T_\infty - (T_\infty - T_0)\,e^{-t/\tau}
 $$
 
-A reading taken too early is too low and passes a design that is too hot. One minute after the step to full power the sink shows 71.1 °C; it settles at 88.8 °C. The plan waits 449 s, until only a twentieth of the step is still to come.
+A reading taken too early is too low. In a laboratory at an assumed 25 °C the sink shows 71.1 °C one minute after the step to full power; it settles at 88.8 °C. The plan waits 449 s, until only a twentieth of the step is still to come.
 
-The junction is estimated from the sink reading and the loss: 95.5 °C at full power, below the design limit of 150 °C.
+The junction is estimated from the sink temperature and the loss: 95.5 °C once settled at full power, below the design limit of 150 °C. The design lessons reckon with 40 °C ambient and get 113.2 °C.
 
 ## Worked example
 
@@ -140,4 +140,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the part on practical converter design considerations.
 
-This lesson is not safety or compliance guidance. Previous: the stage outline [Magnetics and practical design](../../05-practical-design/README.md). Next, planned: Current and voltage sensing.
+This lesson is not safety or compliance guidance. Previous: the stage outline [Magnetics and practical design](../../05-practical-design/README.md). Next: Current and voltage sensing (planned) and Probing switching waveforms (planned); next written lesson: [Measuring efficiency and loss](measuring-efficiency-and-loss.md).

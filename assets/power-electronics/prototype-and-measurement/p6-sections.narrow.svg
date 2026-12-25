@@ -9,7 +9,7 @@
 <text x="6" y="125.32" class="s secf">scale (copper thickness enlarged): two</text>
 <text x="6" y="149.52" class="s secf">conductors 5.0 mm apart</text>
 <g transform="translate(0 164.54)">
-<text x="30" y="16.69" class="s" text-anchor="start">plain surface</text>
+<text x="30" y="17.85" class="s" text-anchor="start">plain surface</text>
 <rect x="30" y="35.37" width="160" height="32" rx="0" class="neutral f"/>
 <rect x="30" y="30.37" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
 <rect x="160" y="30.37" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
@@ -17,7 +17,7 @@
 <polyline points="60,32.37 160,32.37" class="s1 thick"/>
 <text x="30" y="89.06" class="s num" text-anchor="start">clearance 5.0 mm</text>
 <text x="30" y="111.59" class="s num" text-anchor="start">creepage 5.0 mm</text>
-<text x="248" y="16.69" class="s" text-anchor="start">narrow groove</text>
+<text x="248" y="17.85" class="s" text-anchor="start">narrow groove</text>
 <rect x="248" y="35.37" width="160" height="32" rx="0" class="neutral f"/>
 <rect x="320" y="34.37" width="16" height="21" rx="0" class="white" style="stroke:none"/>
 <polyline points="320,35.37 320,55.37 336,55.37 336,35.37" class="sec thin"/>
@@ -27,7 +27,7 @@
 <polyline points="278,32.37 378,32.37" class="s1 thick"/>
 <text x="248" y="89.06" class="s num" text-anchor="start">clearance 5.0 mm</text>
 <text x="248" y="111.59" class="s num" text-anchor="start">creepage 5.0 mm</text>
-<text x="30" y="148.8" class="s" text-anchor="start">wide groove</text>
+<text x="30" y="205.96" class="s" text-anchor="start">wide groove</text>
 <rect x="30" y="223.48" width="160" height="32" rx="0" class="neutral f"/>
 <rect x="90" y="222.48" width="40" height="21" rx="0" class="white" style="stroke:none"/>
 <polyline points="90,223.48 90,243.48 130,243.48 130,223.48" class="sec thin"/>
@@ -37,7 +37,7 @@
 <polyline points="60,220.48 160,220.48" class="s1 thick"/>
 <text x="30" y="277.17" class="s num" text-anchor="start">clearance 5.0 mm</text>
 <text x="30" y="299.7" class="s num" text-anchor="start">creepage 7.0 mm</text>
-<text x="248" y="148.8" class="s" text-anchor="start">bonded rib</text>
+<text x="248" y="145.96" class="s" text-anchor="start">bonded rib</text>
 <rect x="248" y="223.48" width="160" height="32" rx="0" class="neutral f"/>
 <rect x="312" y="163.48" width="32" height="60.5" rx="0" class="neutral f"/>
 <rect x="248" y="218.48" width="30" height="5" rx="0" class="secf" style="stroke:none"/>
@@ -56,7 +56,7 @@
 <text x="48.48" y="108.48" class="s">surface</text>
 <text x="6" y="139.36" class="s secf">Assumed: grooves 0.8 mm and 2.0 mm wide,</text>
 <text x="6" y="163.56" class="s secf">1.0 mm deep; rib 1.6 mm wide, 3.0 mm high; a</text>
-<text x="6" y="187.76" class="s secf">groove counts from 1.5 mm of width (assumed,</text>
+<text x="6" y="187.76" class="s secf">groove counts from 1.3 mm of width (assumed,</text>
 <text x="6" y="211.96" class="s secf">taken from no standard). Not a measurement.</text>
 </g>
 </svg>

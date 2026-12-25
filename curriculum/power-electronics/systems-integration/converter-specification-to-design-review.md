@@ -2,7 +2,7 @@
 
 > Module: `pe.applications` · Systems and applications, lesson 1 · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/power-electronics/design_review.py`
 
-Nobody orders a modulation index or a junction temperature. An application asks for a converter that is efficient, reliable and compact, and this lesson turns such words into rows that can be checked, then checks the inverter of this course against them.
+An application asks for a converter that is efficient, reliable and compact, not for a junction temperature. This lesson turns such words into rows that can be checked, then checks the inverter of this course against them.
 
 ## What you will be able to do
 
@@ -14,7 +14,7 @@ Nobody orders a modulation index or a junction temperature. An application asks 
 
 ![Ten horizontal bars, one for each row of the review, each showing a design value as a share of its limit. The turn-off voltage peak at the top uses most of its limit and is marked; the short-circuit time at the bottom uses least](../../../assets/power-electronics/design-review/a1-review.svg)
 
-*Figure 1. The design review of the course's inverter at an ambient of 40 °C, the tightest row at the top. On the AIPE website the ambient temperature can be changed.*
+*Figure 1. The design review of the course's inverter at an ambient of 40 °C, the tightest row at the top at 40 °C. The overload row takes its loss at a junction of 150 °C; the steady row solves loss and temperature together. On the AIPE website the ambient temperature can be changed.*
 
 ## A requirement becomes a row
 
@@ -40,7 +40,7 @@ $$
 m = x_{lim} - x, \qquad m_r = \frac{x_{lim} - x}{x_{lim} - x_0}
 $$
 
-The reference $$x_0$$ is zero, except for a temperature, which is counted from the ambient: a share of a Celsius value means nothing. The row is met while $$m \ge 0$$, and the smallest $$m_r$$ is where the review spends its time. In Figure 1 that is the voltage peak at turn-off.
+The reference $$x_0$$ is zero, except for a temperature, which is counted from the ambient. The row is met while $$m \ge 0$$, and the smallest $$m_r$$ is where the review spends its time. In Figure 1 that is the voltage peak at turn-off.
 
 A margin at nominal conditions is the best case. The worst case here is assumed: the DC link within 5 % of 800 V, the ambient up to 55 °C, the on-resistance at its maximum of 1.3 times the typical value. Of the three rows in Figure 3, the one with the widest nominal margin is the one that fails.
 
@@ -50,7 +50,7 @@ A margin at nominal conditions is the best case. The worst case here is assumed:
 
 *Figure 4. The margin of the voltage peak with each input moved by 10 % either way.*
 
-A sensitivity study moves one input at a time by the same step and recomputes the margin. Here the DC-link voltage dominates, because the peak is the link voltage plus a small overshoot.
+A sensitivity study moves one input at a time by the same step. Here the DC-link voltage dominates, because the peak is the link voltage plus a small overshoot.
 
 Equal steps are not equal ignorance. The link voltage is known to a few per cent, while the loop inductance of 20 nH is assumed and could be far off. The review asks for evidence where the uncertainty is.
 
@@ -60,30 +60,31 @@ Equal steps are not equal ignorance. The link voltage is known to a few per cent
 
 *Figure 5. The rows of the review by the class of their evidence.*
 
-Each row names its evidence: analytical, simulated or measured. Here the third class is empty in every row, because nothing in this course is measured. A review on paper can show that a design will not work; it cannot show that one does.
+Each row names its evidence: analytical (a formula), simulated (a circuit model stepped in time) or measured. Here the third class is empty in every row, because nothing in this course is measured. A review on paper can show that a design will not work; it cannot show that one does.
 
-A finding has five parts: requirement, evidence, gap, action, owner. For the junction row the gap is that the requirement names no ambient range, the action is to state one and then lower the sink resistance, and the owner is the system engineer. An open item is closed by evidence, not by discussion.
+A finding has five parts: requirement, evidence, gap, action, owner. For the junction row the gap is that the requirement names no ambient range, the action is to state one and then lower the sink resistance, and the owner is the system engineer. An open item is closed by evidence.
 
 The review also lists what it left out:
 
-- EMC and insulation distances, which the planned lessons on conducted EMI and on insulation, creepage and clearance will treat;
+- EMC, for the lesson on conducted EMI (planned), and insulation distances ([Insulation, creepage and clearance](../practical-design/insulation-creepage-and-clearance.md));
+- protection thresholds ([Pre-charge and converter protection](../practical-design/precharge-and-converter-protection.md)): the worst case here is normal operation, not a fault;
 - synchronisation with the grid, beyond the [current loop](../ac-dc-and-dc-ac/dq-frame-and-current-loop.md);
 - pulsed-current ratings, mechanics, cost and lifetime.
 
-An assistant can compute the rows. A person decides what is acceptable, and signs.
+A tool or an AI assistant can compute the rows. A person decides what is acceptable, and signs. The rows are then closed on hardware: see [From schematic to prototype](../practical-design/from-schematic-to-prototype.md) and [Measuring efficiency and loss](../practical-design/measuring-efficiency-and-loss.md).
 
 ## Worked example
 
 The inverter of this course at its rated operating point. Limits marked assumed describe no product and are taken from no standard.
 
 1. Tightest row: the turn-off voltage peak, simulated at 842 V against the limit of 960 V that the gate-drive lessons set. The margin is 118 V, or 12.3 %.
-2. Loss: 95.7 W against the 121.5 W that the assumed 98.8 % allows.
+2. Loss, taken with the junction at 150 °C: 95.7 W against the 121.5 W that the assumed 98.8 % allows.
 3. Junction, with loss and temperature solved together: 113.2 °C, which is 36.8 K below the design limit of 150 °C.
 4. The worst case, with the ambient at 55 °C and the largest on-resistance: 153.5 °C, above the limit. With the DC link at its upper tolerance the voltage peak is 882 V.
 5. Sensitivity: a DC link 10 % higher leaves a margin of 38.5 V.
 6. Evidence: five rows are analytical, five simulated, none measured.
 
-A review of calculated and simulated values, not a measurement. A design review does not replace testing.
+Calculated and simulated values, not a measurement: the review prepares for the laboratory and does not replace it.
 
 ## Try it
 
@@ -100,7 +101,7 @@ The script needs only Python and the labs of the earlier lessons beside it, whic
 1. A requirement reads "the converter shall be quiet". What does it need to become a specification row?
 2. A capacitor rated for 15 A RMS carries 12 A. What is the margin, in amperes and as a share of the limit?
 3. A junction is at 125 °C with a limit of 150 °C in an ambient of 50 °C. What is the margin in kelvin, and as a share of the allowed rise?
-4. A row has a margin of a third of its limit at nominal conditions. Why may it still be the row that fails?
+4. A row has a relative margin of a third at nominal conditions. Why may it still be the row that fails?
 5. All rows of a review are met. What may the review claim, and what not?
 
 <details><summary>Answers</summary>
@@ -117,7 +118,7 @@ The script needs only Python and the labs of the earlier lessons beside it, whic
 
 [AIPE Workflows](https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.5.1/README.md) runs this chain for one design, a 10 kW dual active bridge. Its [example specification](https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.5.1/examples/dab-10kw/specification.yaml) states each constraint with its basis, the tasks produce evidence, and a gate ledger records which classes of evidence exist, from analytical to hardware qualification. The record is the Engineering State of [AIPE Core](https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/README.md).
 
-The engine never asserts the review, experimental and hardware gates: they stay "not run" until a person and a laboratory fill them. No AIPE workflow covers this inverter, so the lab compares itself with no tool.
+The engine never asserts the review, experimental and hardware gates: they stay "not run" until a person and a laboratory fill them. No AIPE workflow covers this inverter.
 
 ## Sources
 

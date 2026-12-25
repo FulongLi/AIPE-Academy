@@ -109,7 +109,7 @@ def fig_review(t_ambient: float = NOMINAL) -> Figure:
     top = units(4.0)
     height = top + len(rows) * pitch + st * 1.5 + st * 3.3
     fig = Figure(height,
-                 T("The review at a glance: every design value as a share of its limit", "评审一览：每个设计值占其限值的份额"),
+                 T("The margins rank the rows: the smallest decides where the review looks first", "裕量给各行排序：裕量最小的一行决定评审先看哪里"),
                  T(f"Calculated and simulated values of the 10 kW inverter at an ambient of {t_ambient:.0f} {DEGREE}C, each over its limit, with the "
                    "margin in per cent of the limit; temperatures counted from the ambient; nothing is measured",
                    f"10 kW 逆变器在环境温度 {t_ambient:.0f} {DEGREE}C 下的计算值和仿真值，各与其限值相比，并给出占限值百分比的裕量；"
@@ -141,6 +141,7 @@ def fig_review(t_ambient: float = NOMINAL) -> Figure:
     fig.text(LEFT, line, T(f"Steady junction {one('junction_steady', v(steady['value']))}, margin {num(v(steady['margin']), 1, 'K')}",
                            f"稳态结温 {one('junction_steady', v(steady['value']))}，裕量 {num(v(steady['margin']), 1, 'K')}"))
     fig.text(LEFT, line + st * 1.45, T("Tightest row: ", "最紧的一行：") + tightest_text(t_ambient))
+    fig.legend([("box", "s1f", T("limit met", "满足限值")), ("box", "s2f", T("limit not met", "不满足限值"))])
     return fig
 
 
@@ -170,13 +171,13 @@ def review_step(t_ambient: float) -> dict:
 def fig_condition() -> Figure:
     e = result()["efficiency_condition"]
     required, crossing = 100.0 * v(e["required_efficiency"]), e["holds_from_load_share"]
-    points = [(v(p["load_share"]), 100.0 * v(p["efficiency"])) for p in e["curve"]]
+    points = [(v(p["load_share"]), 100.0 * v(p["efficiency"])) for p in e["curve_fine"]]
     fig = Figure(190.0,
                  T("The same efficiency requirement holds at rated power and fails at light load",
                    "同一条效率要求，在额定功率下成立，在轻载下不成立"),
-                 T(f"Efficiency in per cent against the load as a share of 10 kW, calculated by the loss-budget lab; dashed: {num(required, 1, '%')} "
+                 T(f"Efficiency in per cent against the load as a share of 10 kW, up to 120 %, calculated by the loss-budget lab; dashed: {num(required, 1, '%')} "
                    "required, an assumed requirement",
-                   f"效率（百分数）随负载（占 10 kW 的份额）的变化，由损耗预算实验脚本计算；虚线：要求的 {num(required, 1, '%')}，为假设的要求"),
+                   f"效率（百分数）随负载的变化，负载按占 10 kW 的份额计、最高到 120 %，由损耗预算实验脚本计算；虚线：要求的 {num(required, 1, '%')}，为假设的要求"),
                  T("A curve of efficiency against load that rises steeply at light load, peaks near sixty per cent load and falls slightly "
                    "towards rated power, with a horizontal line for the required efficiency that the curve crosses at light load.",
                    "效率随负载变化的曲线：轻载时陡升，在约六成负载处最高，到额定功率略有下降；一条水平线表示要求的效率，曲线在轻载处与它相交。"))
@@ -244,7 +245,7 @@ def fig_corner() -> Figure:
                              f"环境 {v(c['ambient']):.0f} {DEGREE}C，导通电阻 \u00d7 {v(c['on_resistance_over_typical']):.1f}"),
     }
     fig = Figure(400.0,
-                 T("At the corner the margins shrink, and the widest of the three is gone", "到了边界工况，裕量缩小，三者中最宽的一个消失了"),
+                 T("At the worst case the margins shrink, and the widest of the three is gone", "到了最坏情况，裕量缩小，三者中最宽的一个消失了"),
                  T("Three rows at their nominal condition (grey) and at the stated worst case (colour), as a share of the limit; "
                    "calculated, not measured",
                    "三行在标称条件（灰色）和所述最坏情况（彩色）下占限值的份额；计算值，不是测量值"),

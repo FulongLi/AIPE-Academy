@@ -465,7 +465,7 @@ Requires: `pe.devices`, `pe.topologies`.
 | 从原理图到样机：首次上电计划 (`/academy/power-electronics/from-schematic-to-prototype-zh/`, zh-CN) | lesson | draft | 把变换器的首次上电排成若干阶段，每个阶段只新增一样东西 | `practical-design` |
 | Measuring efficiency and loss (`/academy/power-electronics/measuring-efficiency-and-loss/`, en) | lesson | draft | Say why an efficiency near 99 % cannot be found from input and output power alone | `loss-breakdown-and-efficiency-curves` |
 | 效率与损耗的测量 (`/academy/power-electronics/measuring-efficiency-and-loss-zh/`, zh-CN) | lesson | draft | 说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得 | `loss-breakdown-and-efficiency-curves-zh` |
-| Pre-charge and converter protection (`/academy/power-electronics/precharge-and-converter-protection/`, en) | lesson | draft | Size a pre-charge resistor from the peak current, the charging time and the energy it absorbs | `dead-time-miller-turn-on-and-protection` |
+| Pre-charge and converter protection (`/academy/power-electronics/precharge-and-converter-protection/`, en) | lesson | draft | Size a pre-charge resistor from peak current, charging time and absorbed energy | `dead-time-miller-turn-on-and-protection` |
 | 预充电与变换器保护 (`/academy/power-electronics/precharge-and-converter-protection-zh/`, zh-CN) | lesson | draft | 根据峰值电流、充电时间和吸收的能量选定预充电电阻 | `dead-time-miller-turn-on-and-protection-zh` |
 | Insulation, creepage and clearance (`/academy/power-electronics/insulation-creepage-and-clearance/`, en) | lesson | draft | Say what clearance and creepage guard against, and which inputs push each of them up | `high-side-driving-and-isolation` |
 | 绝缘、爬电距离与电气间隙 (`/academy/power-electronics/insulation-creepage-and-clearance-zh/`, zh-CN) | lesson | draft | 说出电气间隙和爬电距离各自防范什么，以及哪些因素会使它们增大 | `high-side-driving-and-isolation-zh` |

@@ -44,7 +44,8 @@ Outputs (JSON)
                     with its band and the current limit, and the peak voltage across a device;
                     the overshoot of the rated current at the starting voltage, where it can be driven
     energy          the stored energy against what a device withstands in a short circuit
-    overshoot       turn-off overshoot against the switched current at the lowest and the full voltage
+    overshoot       turn-off overshoot at the four currents of the power steps (and the test current),
+                    at the lowest and the full voltage
     power_stages    stage 4: loss, sink, case and junction temperature, the band of the sink
                     temperature, the DC supply current and the time to wait before a reading
     plan            the stages in words: what is energised, what is observed, what stops the test
@@ -241,6 +242,7 @@ def waiting(rows: list[dict], t_ambient: float) -> dict:
         final = row["sink_temperature"]["value"]
         reading = final - (final - start) * SETTLE_SHARE
         readings.append({"share_of_rated_power": row["share_of_rated_power"], "settled": q(final, "degC"), "reading": q(reading, "degC"),
+                         "junction_estimate_from_the_reading": q(reading + row["junction_above_sink"]["value"], "degC"),
                          "still_to_come": q(final - reading, "K"),
                          "reading_after_one_minute": q(start + (final - start) * early, "degC")})
         start = reading
@@ -344,7 +346,7 @@ def analyse(c_link: float = C_LINK, v_start: float = V_START, test_current: floa
     start, full = rows[0], rows[-1]
     overshoot_rows = []
     for v_dc in (v_start, lc.V_DC):
-        for share in sorted({test_current, 1.0}):
+        for share in sorted({test_current, *POWER_STEPS}):
             off = turn_off(v_dc, share * lc.I_RATED, t_ambient)
             overshoot_rows.append({"dc_link_voltage": q(v_dc, "V"), "switched_current": q(share * lc.I_RATED, "A"),
                                    "share_of_rated_current": q(share, "1"), "overshoot": q(off["overshoot"], "V"),
@@ -370,6 +372,8 @@ def analyse(c_link: float = C_LINK, v_start: float = V_START, test_current: floa
         "voltage_stages": {"test_current_peak": q(i_test, "A"), "test_current_rms": q(i_test / math.sqrt(2.0), "A"),
                            "junction_temperature_of_the_loss": q(t_ambient, "degC"), "rows": rows,
                            "rated_current_at_the_starting_voltage": full_current},
+        "reference": {"ambient_temperature_of_the_design_lessons": q(lc.T_AMBIENT, "degC"),
+                      "short_circuit_withstand_time": q(lc.MOSFET.short_circuit_withstand, "s")},
         "energy": {
             "at_the_starting_voltage": start["stored_energy"], "at_the_full_voltage": full["stored_energy"],
             "ratio": q(full["stored_energy"]["value"] / start["stored_energy"]["value"], "1"),

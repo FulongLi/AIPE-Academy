@@ -168,7 +168,7 @@ def fig_energy(voltage: float = bu.V_START) -> Figure:
     plot.xaxis()
     plot.reference(math.log10(withstand))
     fig.text(plot.x + plot.w - units(4), plot.py(math.log10(withstand)) + s * 1.1,
-             T(f"one device withstands {withstand:.2f} J in a short circuit", f"单个器件短路耐受 {withstand:.2f} J"), "s secf", "end")
+             T(f"one device withstands {withstand:.2f} J" + ("" if narrow() else " in a short circuit"), f"单个器件短路耐受 {withstand:.2f} J"), "s secf", "end")
     plot.curve([(x, math.log10(0.5 * capacitance * (10.0 ** x) ** 2)) for x in ENERGY_X], "s1 thick")
     for row in rows():
         fig.node(plot.px(math.log10(v(row["dc_link_voltage"]))), plot.py(math.log10(v(row["stored_energy"]))), "s1f", units(3.2))
@@ -201,7 +201,8 @@ def describe_energy(voltage: float) -> dict:
 
 def fig_overshoot() -> Figure:
     stages = lab()["power_stages"]["rows"]
-    low = [r for r in lab()["overshoot"]["rows"] if v(r["dc_link_voltage"]) == voltages()[0]]
+    shares = {v(r["share_of_rated_power"]) for r in stages}
+    low = [r for r in lab()["overshoot"]["rows"] if v(r["dc_link_voltage"]) == voltages()[0] and v(r["share_of_rated_current"]) in shares]
     full = [(v(r["phase_current_peak"]), v(r["turn_off_overshoot"])) for r in stages]
     fig = Figure(200.0, T("The overshoot follows the switched current: the rated current shows it at 48 V already",
                           "过冲随被关断的电流而变：在 48 V 下通以额定电流就能看到它"),
@@ -232,8 +233,8 @@ def fig_overshoot() -> Figure:
     fig.legend([("line", "s1", T(f"DC link at {v(lab()['design']['dc_link_voltage']):.0f} V", f"直流母线 {v(lab()['design']['dc_link_voltage']):.0f} V")),
                 ("line", "s2", T(f"DC link at {voltages()[0]:.0f} V", f"直流母线 {voltages()[0]:.0f} V"))])
     fig.note(T(f"From the circuit model of the device lessons with an assumed loop inductance of {1e9 * v(lab()['overshoot']['loop_inductance']):.0f} nH. "
-               "The overshoot of a real layout is found by measurement.",
-               f"由器件课程的电路模型算出，假设回路电感为 {1e9 * v(lab()['overshoot']['loop_inductance']):.0f} nH。实际布局的过冲要靠测量得到。"))
+               "At small currents the model's overshoot is lower at 800 V. The overshoot of a real layout is found by measurement.",
+               f"由器件课程的电路模型算出，假设回路电感为 {1e9 * v(lab()['overshoot']['loop_inductance']):.0f} nH。小电流时，模型在 800 V 下给出的过冲较低。实际布局的过冲要靠测量得到。"))
     return fig
 
 
@@ -275,7 +276,8 @@ def fig_wait() -> Figure:
                "end", dx=units(-12), dy=-s * 1.1, cls="s")
     fig.cursor = s * 1.6
     fig.legend([("line", "s1", T("heat sink", "散热器")), ("line", "s2", T("junction (estimate)", "结温（估算）")),
-                ("dot", "s1f", T(f"reading of the sink, {DEGREE}C", f"散热器读数（{DEGREE}C）"))])
+                ("dot", "s1f", T(f"reading of the sink, {DEGREE}C", f"散热器读数（{DEGREE}C）")),
+                ("dot", "inkf", T("a reading taken too early", "读得过早的读数"))])
     fig.note(T(f"Power steps of 25, 50, 75 and 100 %, each held for {hold:.0f} s, in a laboratory at {v(lab()['inputs']['laboratory_temperature']):.0f} {DEGREE}C. "
                "Assumed thermal values; a calculation, not a measurement.",
                f"功率台阶为 25、50、75 和 100 %，每级保持 {hold:.0f} s，实验室温度 {v(lab()['inputs']['laboratory_temperature']):.0f} {DEGREE}C。"

@@ -2645,7 +2645,7 @@
               "learning_objectives": [
                 "Say why an efficiency near 99 % cannot be found from input and output power alone",
                 "State the uncertainty of a loss measured as a difference and as heat",
-                "Choose between the two methods"
+                "Choose between the difference and the heat"
               ],
               "prerequisites": [
                 "loss-breakdown-and-efficiency-curves"
@@ -2669,7 +2669,7 @@
               "learning_objectives": [
                 "说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得",
                 "给出按差值和按热量测得的损耗各自的不确定度",
-                "在两种方法之间作出选择"
+                "在差值法和热量法之间作出选择"
               ],
               "prerequisites": [
                 "loss-breakdown-and-efficiency-curves-zh"
@@ -2691,9 +2691,9 @@
               ],
               "language": "en",
               "learning_objectives": [
-                "Size a pre-charge resistor from the peak current, the charging time and the energy it absorbs",
-                "Set an overcurrent, overvoltage and overtemperature threshold between normal operation and the limit of the hardware",
-                "Compute what a detection delay adds to the current, voltage or temperature actually reached"
+                "Size a pre-charge resistor from peak current, charging time and absorbed energy",
+                "Set overcurrent, overvoltage and overtemperature thresholds between normal operation and the hardware's limit",
+                "Compute what a detection delay adds to the value actually reached"
               ],
               "prerequisites": [
                 "dead-time-miller-turn-on-and-protection"
@@ -2717,7 +2717,7 @@
               "learning_objectives": [
                 "根据峰值电流、充电时间和吸收的能量选定预充电电阻",
                 "在正常运行与硬件极限之间设定过流、过压和过温阈值",
-                "计算检测延迟使实际达到的电流、电压或温度增加多少"
+                "计算检测延迟使实际达到的数值增加多少"
               ],
               "prerequisites": [
                 "dead-time-miller-turn-on-and-protection-zh"

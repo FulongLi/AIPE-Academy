@@ -37,7 +37,7 @@ class Insulation(course.LessonChecks, unittest.TestCase):
     INTERACTIVE = ("p6-slot",)
     # The given distances and the assumed dimensions (assumed, taken from no standard), and the number of the
     # standard that is named for orientation.
-    GIVEN = ["6.0", "10.0", "3.5", "7.5", "1.5", "3.2", "12", "60664"]
+    GIVEN = ["6.7", "11.4", "3.8", "8.3", "1.3", "3.2", "13", "60664"]
 
     def quoted(self) -> list[str]:
         r = lab.analyse()
@@ -50,9 +50,9 @@ class Insulation(course.LessonChecks, unittest.TestCase):
             f(v(fld["link_peak_at_given_clearance"]["uniform_field"]) / 1e6, 2, "kV/mm"),
             mm(r["cross_sections"]["plain"]["creepage"]),
             mm(narrow["creepage"]), f(-v(narrow["check"]["creepage_margin"]) / MM, 1, "mm"),
-            mm(wide["creepage"]), mm(trace["creepage"]), f(-v(trace["check"]["creepage_margin"]) / MM, 1, "mm"),
+            mm(wide["creepage"]), mm(trace["creepage"]),
             f(-v(link["plain"]["check"]["creepage_margin"]) / MM, 1, "mm"),
-            mm(link["slot"]["creepage"]), mm(link["slot"]["check"]["creepage_margin"]),
+            mm(link["slot"]["creepage"]), mm(link["slot"]["check"]["creepage_margin"]), mm(link["slot"]["creepage_with_square_corners"]),
         ]
 
     # ---- the statements the lesson makes about its numbers
@@ -68,14 +68,26 @@ class Insulation(course.LessonChecks, unittest.TestCase):
     def test_the_given_distances_are_the_ones_the_lesson_states(self):
         given = lab.analyse()["given"]
         self.assertEqual(given["note"], "assumed, taken from no standard")
-        self.assertEqual([mm(given["barrier"]["clearance"]), mm(given["barrier"]["creepage"])], ["6.0 mm", "10.0 mm"])
-        self.assertEqual([mm(given["link"]["clearance"]), mm(given["link"]["creepage"])], ["3.5 mm", "7.5 mm"])
+        self.assertEqual([mm(given["barrier"]["clearance"]), mm(given["barrier"]["creepage"])], ["6.7 mm", "11.4 mm"])
+        self.assertEqual([mm(given["link"]["clearance"]), mm(given["link"]["creepage"])], ["3.8 mm", "8.3 mm"])
         for pair in (given["barrier"], given["link"]):
             self.assertGreater(v(pair["creepage"]), v(pair["clearance"]))                    # creepage is the longer of the two
         self.assertGreater(v(given["barrier"]["clearance"]), v(given["link"]["clearance"]))  # the barrier asks more than the link
-        self.assertEqual(f(v(lab.analyse()["inputs"]["min_counted_width"]) / MM, 1), "1.5")
+        self.assertEqual(f(v(lab.analyse()["inputs"]["min_counted_width"]) / MM, 1), "1.3")
         self.assertEqual(f(lab.TRACE_REACH / MM, 1), "3.2")
-        self.assertEqual(f(lab.SLOT_LENGTH / MM, 0), "12")
+        self.assertEqual(f(lab.SLOT_LENGTH / MM, 0), "13")
+
+    def test_no_given_value_is_a_round_step(self):
+        """The given distances and levels are deliberately odd, so that nobody mistakes them for a standard's
+        entries: none is a whole or half millimetre or a whole or half kilovolt, and the lesson says why."""
+        r = lab.analyse()
+        values = [v(r["given"][part][kind]) / MM for part in ("barrier", "link") for kind in ("clearance", "creepage")]
+        values += [v(r["inputs"]["min_counted_width"]) / MM, v(r["voltages"]["assumed_transient"]) / 1e3]
+        for value in values:
+            self.assertGreater(abs(2 * value - round(2 * value)), 0.15, value)
+        self.assertIn("deliberately odd", self.text())
+        self.assertIn("故意取得不规整", self.text(language="zh-CN"))
+        self.assertIn("deliberately odd", " ".join(r["assumptions"]))
 
     def test_the_field_is_far_below_the_round_figure_for_air(self):
         r = lab.analyse()
@@ -84,7 +96,7 @@ class Insulation(course.LessonChecks, unittest.TestCase):
         barrier, link = fld["barrier_transient_at_given_clearance"], fld["link_peak_at_given_clearance"]
         self.assertAlmostEqual(v(barrier["uniform_field"]), v(r["voltages"]["assumed_transient"]) / v(r["given"]["barrier"]["clearance"]), places=6)
         self.assertAlmostEqual(v(link["uniform_field"]), v(r["voltages"]["repetitive_peak"]) / v(r["given"]["link"]["clearance"]), places=6)
-        self.assertAlmostEqual(v(barrier["air_figure_over_field"]), 6.0, places=9)           # "a sixth of it" in the figure's description
+        self.assertGreater(v(barrier["air_figure_over_field"]), 7.0)                         # "a small fraction of it" in the figure's description
         self.assertLess(v(link["uniform_field"]), v(barrier["uniform_field"]))               # "smaller still"
 
     def test_a_surface_path_is_never_the_shorter_one(self):
@@ -114,15 +126,28 @@ class Insulation(course.LessonChecks, unittest.TestCase):
     def test_a_slot_gains_only_beyond_the_copper_and_follows_the_formula(self):
         link = lab.analyse()["link"]
         gap, facing = v(link["pad_gap"]), v(link["pad_length"])
+        self.assertEqual(mm(link["pad_length"], 0), "6 mm")                                  # worked example, step 5
         for row in link["against_slot_length"]:
             length, width = v(row["slot_length"]), v(row["slot_width"])
             self.assertAlmostEqual(v(row["clearance"]), gap, places=12)                      # the air path crosses the slot unchanged
             if length <= facing:
                 self.assertAlmostEqual(v(row["creepage"]), gap, places=12)                   # "gains nothing"
             else:
-                a, e = (gap - width) / 2, (length - facing) / 2
-                self.assertAlmostEqual(v(row["creepage"]), 2 * math.sqrt(a * a + e * e) + width, places=12)
+                # The formula of the section, with the round end the figure draws: d_cr = 2 sqrt(b^2 + c^2 - r^2) + r theta.
+                r, b = width / 2, gap / 2
+                c = (length - facing) / 2 - r
+                theta = 2 * (math.pi - math.atan2(b, c) - math.acos(r / math.hypot(b, c)))
+                formula = 2 * math.sqrt(b * b + c * c - r * r) + r * theta
+                self.assertAlmostEqual(v(row["closed_form"]["arc_angle"]), theta, places=12)
+                self.assertAlmostEqual(v(row["creepage"]), formula, delta=2e-6)              # chords inside the arc: within 2 um
+                self.assertEqual(mm(row["creepage"]), f(formula / MM, 1, "mm"))              # and the same number as printed
                 self.assertGreater(v(row["creepage"]), gap)
+                # "Square corners would give more": the earlier formula 2 sqrt(a^2 + e^2) + w is an upper bound.
+                a, e = (gap - width) / 2, (length - facing) / 2
+                self.assertAlmostEqual(v(row["creepage_with_square_corners"]), 2 * math.sqrt(a * a + e * e) + width, places=12)
+                self.assertGreater(v(row["creepage_with_square_corners"]), v(row["creepage"]))
+        slot = link["slot"]
+        self.assertEqual([mm(slot["creepage_with_square_corners"]), mm(slot["creepage"])], ["9.6 mm", "8.9 mm"])
 
     def test_the_isolator_is_as_good_as_the_shorter_of_its_two_paths(self):
         narrow, narrow_slot, wide, trace, wide_slot = lab.analyse()["barrier"]["variants"]
@@ -134,9 +159,9 @@ class Insulation(course.LessonChecks, unittest.TestCase):
         self.assertGreater(v(narrow_slot["board"]["creepage"]), v(narrow["board"]["creepage"]))
         self.assertFalse(narrow_slot["check"]["creepage_kept"])
         self.assertEqual(narrow_slot["creepage_limited_by"], "the package")
-        # "one careless trace shortens both distances from 10.5 mm to 7.3 mm"
-        self.assertEqual([mm(wide["clearance"]), mm(wide["creepage"])], ["10.5 mm", "10.5 mm"])
-        self.assertEqual([mm(trace["clearance"]), mm(trace["creepage"])], ["7.3 mm", "7.3 mm"])
+        # "one careless trace shortens both distances from 11.9 mm to 8.7 mm"
+        self.assertEqual([mm(wide["clearance"]), mm(wide["creepage"])], ["11.9 mm", "11.9 mm"])
+        self.assertEqual([mm(trace["clearance"]), mm(trace["creepage"])], ["8.7 mm", "8.7 mm"])
 
     def test_the_worked_example_says_what_the_lab_finds(self):
         r = lab.analyse()
@@ -151,7 +176,7 @@ class Insulation(course.LessonChecks, unittest.TestCase):
         self.assertTrue(plain["check"]["clearance_kept"])
         self.assertFalse(plain["check"]["creepage_kept"])
         self.assertEqual(mm(slot["slot_width"], 0), "2 mm")                                  # step 6
-        self.assertEqual(mm(slot["slot_length"], 0), "12 mm")
+        self.assertEqual(mm(slot["slot_length"], 0), "13 mm")
         self.assertTrue(slot["check"]["passes"])
         self.assertAlmostEqual(v(slot["check"]["creepage_margin"]), v(slot["creepage"]) - v(r["given"]["link"]["creepage"]), places=15)
 
@@ -160,21 +185,27 @@ class Insulation(course.LessonChecks, unittest.TestCase):
         narrow = lab.analyse(slot_width=0.001)["link"]
         self.assertFalse(narrow["slot_counted"])
         self.assertEqual(mm(narrow["slot"]["creepage"]), "5.0 mm")
-        self.assertFalse(lab.analyse(slot_length=0.008)["link"]["slot"]["check"]["passes"])
+        self.assertFalse(lab.analyse(slot_length=0.011)["link"]["slot"]["check"]["passes"])
         answers = self.text().split("<details>")[1]
         # Questions 2 and 3: a groove 2 mm wide and 1.5 mm deep between conductors 4 mm apart, then 0.5 mm wide.
         groove = lambda width: lab.section(4 * MM, [{"kind": "groove", "start": (4 - width) / 2 * MM, "width": width * MM, "size": 1.5 * MM}])
         self.assertEqual([f(v(groove(2.0)[key]) / MM, 0, "mm") for key in ("clearance", "creepage")], ["4 mm", "7 mm"])
         self.assertEqual(f(v(groove(0.5)["creepage"]) / MM, 0, "mm"), "4 mm")
         self.assertIn("4 mm + 2 × 1.5 mm = 7 mm", answers)
-        # Question 4: found by the search, with pads of the lab's length and a slot that outruns them by 4 mm.
+        # Question 4: a slot 2 mm wide whose round end has its centre 2 mm above the pad corners is 12 mm long
+        # between the lab's pads; found by the search and by the closed form.
         side_a, side_b = lab.two_strips(5 * MM, lab.PAD_LENGTH, lab.PAD_WIDTH)
-        found = lab.surface_path(side_a, side_b, lab.centred_slot(5 * MM, 1.6 * MM, lab.PAD_LENGTH + 8 * MM))
-        self.assertEqual(f(found[0] / MM, 1, "mm"), "10.3 mm")
-        self.assertIn("= 10.3 mm", answers)
+        found = lab.surface_path(side_a, side_b, lab.centred_slot(5 * MM, 2 * MM, lab.PAD_LENGTH + 2 * (2 + 1) * MM))
+        form = lab.slot_detour(5 * MM, lab.PAD_LENGTH, 2 * MM, lab.PAD_LENGTH + 6 * MM)
+        self.assertEqual(f(form["arc_angle"], 2, "rad"), "1.98 rad")
+        self.assertEqual(f(found[0] / MM, 1, "mm"), "8.1 mm")
+        self.assertEqual(f((2 * math.sqrt(2.5 ** 2 + 2 ** 2 - 1) + 1.98) , 1, "mm"), "8.1 mm")
+        self.assertIn("1.98 rad", self.text().split("<details>")[0])
+        self.assertIn("× 1.98 = 8.1 mm", answers)
         self.assertEqual(f(lab.air_path(side_a, side_b)[0] / MM, 0, "mm"), "5 mm")
-        # Question 5: the package states 8 mm, 8.5 mm are asked for.
-        self.assertIn("0.5 mm short", answers)
+        # Question 5: the package states 7.4 mm, 7.9 mm are asked for.
+        self.assertEqual(f(7.9 - 7.4, 1, "mm"), "0.5 mm")
+        self.assertIn("stays 7.4 mm, which is 0.5 mm short", answers)
 
     # ---- what a practice lesson on a safety subject must say
     def test_the_lesson_gives_no_compliance_guidance_and_no_value_of_a_standard(self):
@@ -183,7 +214,7 @@ class Insulation(course.LessonChecks, unittest.TestCase):
         self.assertIn("不是合规指导", zh)
         self.assertGreaterEqual(en.count("assumed, taken from no standard"), 3)
         self.assertGreaterEqual(zh.count("不取自任何标准"), 3)
-        for phrase in ("qualified reviewer", "dielectric tests", "prepares for a design review and for the laboratory"):
+        for phrase in ("qualified reviewer", "dielectric tests", "and replaces neither", "It prepares for a [design review]"):
             self.assertIn(phrase, en)
         # The standard is named for orientation; no clause, table, class boundary or category value is given.
         for edition in (en, zh):
@@ -241,10 +272,16 @@ class Insulation(course.LessonChecks, unittest.TestCase):
             self.assertIn(f(v(again["creepage"]) / MM, 1), step["alt"]["zh-CN"])
             self.assertIn("are kept" if kept else "not reached", step["alt"]["en"])
         # The plain figure is the slot of the worked example, and the caption names its length.
-        self.assertIn("slot 12 mm long", self.text())
+        self.assertIn("slot 13 mm long", self.text())
         passing = [step["number"] for step in data["steps"] if step["readouts"][2]["value"]["en"] == "both distances kept"]
-        self.assertEqual(passing, [12.0, 14.0, 16.0])
-        self.assertTrue(10.0 < v(lab.analyse()["link"]["shortest_slot_that_keeps_the_creepage"]) / MM < 12.0)
+        self.assertEqual(passing, [13.0, 15.0, 17.0])
+        self.assertTrue(11.0 < v(lab.analyse()["link"]["shortest_slot_that_keeps_the_creepage"]) / MM < 13.0)
+        # What is drawn is what is measured: every frame draws the slot with round ends of half its width.
+        for name, content in self.outputs().items():
+            if "p6-slot" in name and name.endswith(".svg") and ".f01" not in name:
+                rounded = re.findall(r'rx="([0-9.]+)" class="accent f"', content)
+                self.assertEqual(len(rounded), 2, name)                              # the slot and its legend box
+                self.assertAlmostEqual(max(map(float, rounded)), 13.0 * v(lab.analyse()["link"]["slot"]["slot_width"]) / MM / 2, places=2)
 
 
 if __name__ == "__main__":

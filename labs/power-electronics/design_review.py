@@ -103,11 +103,12 @@ ASSUMED = [
 APPLICATION = ("Feed 10 kW into a 400 V three-phase source from an 800 V DC link, in a cabinet at 40 degC: "
                "efficient, reliable and compact.")
 NOT_REVIEWED = [
-    {"topic": "EMC", "why": "no lab computes an emission; the lessons on conducted EMI and on grounding and shielding are planned"},
-    {"topic": "insulation, creepage and clearance", "why": "no distance is computed; the lesson is planned"},
+    {"topic": "EMC", "why": "no lab computes an emission; the lessons on conducted EMI and on grounding and shielding are not written yet"},
+    {"topic": "insulation, creepage and clearance", "why": "no distance is computed here; the lesson on insulation, creepage and clearance does it"},
     {"topic": "grid-side control", "why": "the current loop is designed in the lesson on the dq frame; synchronisation and the DC-link loop are not"},
     {"topic": "pulsed-current rating and safe operating area", "why": "the labs hold a continuous-current rating only"},
-    {"topic": "pre-charge and protection thresholds other than the short circuit", "why": "the lesson is planned"},
+    {"topic": "pre-charge and protection thresholds other than the short circuit",
+     "why": "the lesson on pre-charge and protection sets them; the worst case here is the highest normal link voltage, not a fault"},
     {"topic": "mechanics, volume and cost", "why": "the word 'compact' never became a quantity"},
     {"topic": "lifetime", "why": "no mission profile is stated; the website's article on mission profiles treats the method"},
 ]
@@ -270,8 +271,10 @@ def efficiency_condition(efficiency_min: float) -> dict:
             else:
                 high = mid
         holds_from = high
+    fine = [0.05 + 0.025 * k for k in range(47)]      # the loads the loss-budget lab accepts, 5 % to 120 %
     return {
         "required_efficiency": q(efficiency_min, "1"), "curve": curve,
+        "curve_fine": [{"load_share": q(load, "1"), "efficiency": q(efficiency(load), "1")} for load in fine],
         "at_rated_power": budget["budget"]["efficiency"], "at_the_lowest_load": curve[0]["efficiency"],
         "lowest_load": curve[0]["load_share"], "best": budget["shape"]["best_efficiency_on_curve"],
         "holds_from_load_share": None if holds_from is None else q(holds_from, "1"),

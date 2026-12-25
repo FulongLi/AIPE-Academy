@@ -8,7 +8,7 @@ A good converter loses about one per cent of the power it carries, and that one 
 
 - Say why an efficiency near 99 % cannot be found from input and output power alone.
 - State the uncertainty of a loss measured as a difference and as heat.
-- Choose between the two methods.
+- Choose between the difference and the heat.
 
 ## The key picture
 
@@ -16,7 +16,7 @@ A good converter loses about one per cent of the power it carries, and that one 
 
 *Figure 1. Input power, output power and their difference, to scale and magnified; a model of a measurement.*
 
-The [loss budget](../losses-and-thermal/loss-breakdown-and-efficiency-curves.md) of the 10 kW inverter predicts a loss of 95.7 W, an efficiency of 99.05 %. The obvious check reads the input power $$P_{in}$$ and the output power $$P_{out}$$, both in W, and subtracts. Each reading is uncertain by a share of itself, and the loss is not.
+The [loss budget](../losses-and-thermal/loss-breakdown-and-efficiency-curves.md) of the 10 kW inverter predicts a loss of 95.7 W, an efficiency of 99.05 %. The obvious check reads the input power $$P_{in}$$ and the output power $$P_{out}$$, both in W, and subtracts. Each reading is uncertain by a share of itself; the loss inherits both uncertainties whole.
 
 This is a model of a measurement: the instruments are **assumed**, describe no product, and nothing was measured. The lesson prepares for the laboratory and does not replace it.
 
@@ -38,7 +38,7 @@ $$
 \frac{u(P_{loss})}{P_{loss}} = u_r\,\frac{\sqrt{1 + \eta^2}}{1 - \eta}
 $$
 
-The denominator is the trouble: two readings good to 0.5 % give the inverter's loss to 71.0 W, 74 % of it; a precise instrument of 0.1 % still leaves 14.2 W, or 15 %. An interval of two standard uncertainties, which holds the true value in about 95 % of cases, is wider still.
+Two readings good to 0.5 % give the inverter's loss to 71.0 W, 74 % of it; a precise instrument of 0.1 % still leaves 14.2 W, or 15 %. An interval of two standard uncertainties, which holds the true value in about 95 % of cases, is wider still.
 
 An error that both readings share cancels in the difference, so the two channels are calibrated against each other.
 
@@ -56,11 +56,11 @@ $$
 
 An assumed 10 μs is only 0.18° at 50 Hz. On the AC side, at a power factor of 0.9, it misreads 0.15 % of the power: 15.2 W, or 16 % of the loss sought. On a filter inductor, whose power factor is 0.042, it misreads the loss by 7.5 %.
 
-At the switching frequency the same delay is 36.2°. The ripple carries only 0.12 W of loss in the model, but the instrument must still follow the switched voltage.
+At the switching frequency of 10.05 kHz the same delay is 36.2°. The ripple carries only 0.12 W of loss in the model, but the instrument must still follow the switched voltage.
 
 ## Measure the heat instead
 
-![A straight line through the origin of the heat sink's temperature rise against the loss it carries, with a narrow uncertainty band; dashed lines lead from a rise of 72.8 kelvin to a loss of 60.6 watts](../../../assets/power-electronics/prototype-and-measurement/p4-heat.svg)
+![A straight line through the origin of the heat sink's temperature rise against the loss it carries; dashed lines lead from a rise of 72.8 kelvin to a loss of 60.6 watts](../../../assets/power-electronics/prototype-and-measurement/p4-heat.svg)
 
 *Figure 4. The heat sink as a calibrated thermometer of loss; a model of a measurement.*
 
@@ -70,7 +70,7 @@ $$
 P_{loss} = \frac{\Delta T}{R_{th}}
 $$
 
-The inverter's heat sink has 1.2 K/W, so a rise of 72.8 K above ambient means 60.6 W, the loss of the six switch positions. With the resistance known to 2 % and each temperature to 0.5 K, both assumed, that is good to 1.3 W: 2.2 % of the loss, whatever power passes through.
+The inverter's heat sink has 1.2 K/W, so a rise of 72.8 K above ambient means 60.6 W, the budget's loss of the six switch positions with their junctions at 150 °C. With the resistance known to 2 % and each temperature to 0.5 K, both assumed, that is good to 1.3 W: 2.2 % of the loss, whatever power passes through.
 
 The resistance is found by substitution: a DC heater on the same sink, whose 60.6 W an ordinary instrument reads to 0.3 W. The articles on [thermal-resistance measurement](https://aipel.co.uk/resources/blog/steady-state-thermal-resistance/) and [junction-temperature measurement](https://aipel.co.uk/resources/blog/junction-temperature-measurement/) go deeper.
 
@@ -88,7 +88,7 @@ $$
 
 Here $$\tau$$ is 150 s. A reading after 300 s reports 52.4 W; only after 750 s is it within 0.7 % of the final value. Load and ambient must hold still that long.
 
-Heat leaving through leads, board or air is not counted; calibration with the heater in place finds such leaks.
+Heat leaving through leads, board or air is not counted; calibration with the heater finds such leaks.
 
 ## The whole loss, and the efficiency
 
@@ -96,27 +96,27 @@ Heat leaving through leads, board or air is not counted; calibration with the he
 
 *Figure 6. The inverter's loss by three methods, each with its standard uncertainty; a model of three measurements.*
 
-The heat sink sees only the switches. A calorimeter encloses the whole converter and carries all its heat away in a coolant of mass flow $$\dot m$$, in kg/s, and heat capacity $$c_p$$, in J/(kg·K):
+A calorimeter encloses the whole converter and carries all its heat away in a coolant of mass flow $$\dot m$$, in kg/s, and heat capacity $$c_p$$, in J/(kg·K):
 
 $$
 P_{loss} = \dot m\,c_p\,\Delta T
 $$
 
-With assumed sensors and flow meter the loss is known to 2.1 %. The efficiency follows from it and one power reading, whose uncertainty hardly matters:
+Assumed: water of 4180 J/(kg·K), flow known to 1 %, each temperature to 0.05 K, heat leak to 1 W. The loss is then known to 2.1 %, and the efficiency follows from it and one power reading, whose uncertainty hardly matters:
 
 $$
 \eta = 1 - \frac{P_{loss}}{P_{in}}
 $$
 
-Above an efficiency of 93.5 % this calorimeter states the loss better than even the precise instrument.
+Held at 2.1 %, the calorimeter beats even the precise instrument above an efficiency of 93.5 %; with more loss to measure it does better still.
 
 ## Worked example
 
 The inverter at rated load, with ordinary instruments of 0.5 % for each power reading (**assumed**).
 
-1. Readings: 10096 W in and 10000 W out, so the loss is 95.7 W.
+1. Readings: 10095.7 W in and 10000.0 W out, so the loss is 95.7 W.
 2. Uncertainty of the loss: √((50.5 W)² + (50.0 W)²) = 71.0 W.
-3. Check: a seeded simulation of such readings scatters by 70.9 W, and 8.7 % of its losses are negative.
+3. Check: a seeded simulation of such readings scatters by 70.9 W. The normal distribution expects a negative loss in 8.9 % of them, and the run agrees.
 4. As heat: 5 g/s of water through a calorimeter warm by 4.58 K, and the loss is known to 2.0 W.
 5. Efficiency: 0.9905 ± 0.0070 from the two readings, and 0.9905 ± 0.0002 from the heat and the input power.
 
@@ -155,7 +155,7 @@ The script needs only Python. No AIPE tool computes a measurement uncertainty, s
 
 No AIPE tool measures, or computes the uncertainty of a measurement. Three tools give what a measurement would be compared with: [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) the currents of each part, the [AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/loss-evaluation.md) the calculated loss of the switches, and [AIPE Thermal Design](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/v0.3.2/docs/models.md) the sink and junction temperatures.
 
-The Semiconductor Database also defines a [record format for measurements](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/measurement.md) with instruments, deskew and an uncertainty for each value, and states that no laboratory measurement backs any loss yet.
+The Semiconductor Database also defines a [record format for measurements](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/measurement.md) and states that no laboratory measurement backs any loss yet.
 
 ## Sources
 
@@ -163,6 +163,6 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 - Joint Committee for Guides in Metrology, *Evaluation of measurement data — Guide to the expression of uncertainty in measurement*, JCGM 100:2008: standard uncertainty, the law of propagation and coverage factors.
 - J. R. Taylor, *An Introduction to Error Analysis*, 2nd edition, University Science Books, 1997: the chapter on the propagation of uncertainties.
-- R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapters on losses and efficiency.
+- R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapter on steady-state equivalent circuits, losses and efficiency.
 
-Previous: Probing switching waveforms (planned); this lesson builds on [Loss budget and the efficiency curve](../losses-and-thermal/loss-breakdown-and-efficiency-curves.md). Next: Pre-charge and converter protection (planned).
+Previous: Probing switching waveforms (planned); this lesson builds on [Loss budget and the efficiency curve](../losses-and-thermal/loss-breakdown-and-efficiency-curves.md). Next: [Pre-charge and converter protection](precharge-and-converter-protection.md).

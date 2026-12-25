@@ -41,6 +41,8 @@
 <text x="76.22" y="23.1" class="s">结温（估算）</text>
 <circle cx="137.52" cy="20.75" r="2.44" class="s1f" style="stroke:none"/>
 <text x="144.49" y="23.1" class="s">散热器读数（°C）</text>
+<circle cx="221.34" cy="20.75" r="2.44" class="inkf" style="stroke:none"/>
+<text x="228.3" y="23.1" class="s">读得过早的读数</text>
 <text x="6" y="36.67" class="s secf">功率台阶为 25、50、75 和 100 %，每级保持 449 s，实验室温度 25 °C。热参数为假设值；计算结果，不是测量值。</text>
 </g>
 </svg>

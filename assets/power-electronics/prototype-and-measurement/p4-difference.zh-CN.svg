@@ -5,10 +5,10 @@
 <text x="6" y="11.92" class="t">损耗是两个大读数之间的小差值，而读数的不确定度并不随之变小</text>
 <text x="6" y="22.55" class="s secf">测量的模型，按比例绘制：逆变器的输入功率和输出功率，单位 W，每个读数为 ± 0.5 %；下方为两条末端的放大图</text>
 <g transform="translate(0 29.15)">
-<text x="6" y="8.07" class="s" text-anchor="start">输入功率 10096 W</text>
+<text x="6" y="8.07" class="s" text-anchor="start">输入功率 10095.7 W</text>
 <rect x="6" y="11.37" width="420" height="9" rx="1" class="s1f" style="stroke:none"/>
-<text x="6" y="35.4" class="s" text-anchor="start">输出功率 10000 W</text>
-<text x="434" y="35.4" class="s" text-anchor="end">损耗 95.7 W</text>
+<text x="6" y="35.4" class="s" text-anchor="start">输出功率 10000.0 W</text>
+<text x="426" y="35.4" class="s" text-anchor="end">损耗 95.7 W</text>
 <rect x="6" y="38.7" width="416.02" height="9" rx="1" class="s2f" style="stroke:none"/>
 <rect x="422.02" y="38.7" width="3.98" height="9" rx="0" class="accent f"/>
 <text x="6" y="67.13" class="s secf" text-anchor="start">两条末端的放大图</text>
@@ -16,12 +16,12 @@
 <line x1="180" y1="78.13" x2="180" y2="164.53" class="grid thin"/>
 <line x1="260" y1="78.13" x2="260" y2="164.53" class="grid thin"/>
 <line x1="340" y1="78.13" x2="340" y2="164.53" class="grid thin"/>
-<text x="20" y="86.93" class="s" text-anchor="start">输入 10096 W ± 50.5 W</text>
+<text x="20" y="86.93" class="s" text-anchor="start">输入 10095.7 W ± 50.5 W</text>
 <rect x="20" y="90.23" width="236.55" height="9" rx="0" class="s1f" style="stroke:none"/>
 <line x1="216.17" y1="94.73" x2="296.93" y2="94.73" class="ink"/>
 <line x1="216.17" y1="92.29" x2="216.17" y2="97.18" class="ink"/>
 <line x1="296.93" y1="92.29" x2="296.93" y2="97.18" class="ink"/>
-<text x="20" y="115.73" class="s" text-anchor="start">输出 10000 W ± 50.0 W</text>
+<text x="20" y="115.73" class="s" text-anchor="start">输出 10000.0 W ± 50.0 W</text>
 <rect x="20" y="119.03" width="160" height="9" rx="0" class="s2f" style="stroke:none"/>
 <line x1="140" y1="123.53" x2="220" y2="123.53" class="ink"/>
 <line x1="140" y1="121.09" x2="140" y2="125.98" class="ink"/>

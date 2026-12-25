@@ -271,9 +271,9 @@ def fig_overcurrent() -> Figure:
                    f"模型结果：某相输出在电感之后对直流母线短路后，相电流（A）随时间（{MU}s）的变化"),
                  T("Phase current against time after a fault. The current rises as a straight line from about 30 amperes and "
                    "crosses the dashed threshold. With a hardware comparator the bridge is off 8 microseconds later, at about 45 "
-                   "amperes, below the dashed limit at 60 amperes. With a trip sampled once per switching period the current rises "
-                   "for about 200 microseconds more and passes 100 amperes, far above the limit.",
-                   "故障后相电流随时间的变化。电流从约 30 安沿直线上升并越过阈值虚线。用硬件比较器时，8 微秒后桥臂关断，电流约 45 安，"
+                   "amperes, below the dashed limit at 60 amperes, and the line ends there. With a trip sampled once per switching period the current rises "
+                   "for about 200 microseconds more and ends above 100 amperes, far above the limit.",
+                   "故障后相电流随时间的变化。电流从约 30 安沿直线上升并越过阈值虚线。用硬件比较器时，8 微秒后逆变桥关断，线到此为止，电流约 45 安，"
                    "低于 60 安的限值虚线。若每个开关周期采样一次再判断，电流还要再上升约 200 微秒，超过 100 安，远高于限值。"))
     s = size("small")
     span = 300e-6
@@ -285,7 +285,7 @@ def fig_overcurrent() -> Figure:
     reference_at_right(plot, v(o["threshold"]), T(f"threshold {v(o['threshold']):.0f} A", f"阈值 {v(o['threshold']):.0f} A"), above=False)
     for path, cls in ((soft, "s2"), (hard, "s1")):
         stop = v(path["time_from_fault_to_off"])
-        plot.curve([(0.0, start), (stop, pp.fault_current(start, slope, stop, stop)), (span, pp.fault_current(start, slope, stop, span))], f"{cls} thick")
+        plot.curve([(0.0, start), (stop, pp.fault_current(start, slope, stop, stop))], f"{cls} thick")
         plot.marker(stop, v(path["peak_current"]), f"{cls}f")
     fig.cursor = s * 1.6
     fig.legend([("line", "s1", T(f"comparator, {us(v(hard['delay']), 0)} delay: {v(hard['peak_current']):.1f} A",
@@ -293,9 +293,10 @@ def fig_overcurrent() -> Figure:
                 ("line", "s2", T(f"sampled, {us(v(soft['delay']), 0)} delay: {v(soft['peak_current']):.1f} A",
                                  f"采样判断，延迟 {us(v(soft['delay']), 0)}：{v(soft['peak_current']):.1f} A"))])
     fig.note(T(f"Slope {slope / 1e6:.2f} A/{MU}s; the sensor may trip as late as {v(o['trips_at_the_latest_at']):.1f} A. Above the limit the "
-               "inductor saturates and the real current rises faster than drawn. Assumed delays, not a measurement.",
+               "inductor saturates and the real current rises faster than drawn. Each line ends where the bridge is off: the current then "
+               "freewheels and decays slowly. Assumed delays, not a measurement.",
                f"斜率 {slope / 1e6:.2f} A/{MU}s；传感器最迟在 {v(o['trips_at_the_latest_at']):.1f} A 时动作。超过限值后电感饱和，"
-               "实际电流比图中上升得更快。延迟为假设值，不是测量值。"))
+               "实际电流比图中上升得更快。每条线画到逆变桥关断为止：此后电流续流并缓慢衰减。延迟为假设值，不是测量值。"))
     return fig
 
 
@@ -307,7 +308,7 @@ def fig_voltage_ladder() -> Figure:
         (T("blocking voltage of the device", "器件的阻断电压"), v(o["blocking_voltage"]), 0, False),
         (T("design limit of the device", "器件的设计限值"), v(o["design_limit"]), 0, False),
         (T("peak at the device, with turn-off overshoot", "器件上的峰值，含关断过冲"), v(o["peak_at_the_device"]), 1, False),
-        (T("link when the bridge stops", "桥臂停止时的母线电压"), v(o["link_when_the_bridge_stops"]), 1, False),
+        (T("link when the bridge stops", "逆变桥停止开关时的母线电压"), v(o["link_when_the_bridge_stops"]), 1, False),
         (T("overvoltage threshold", "过压阈值"), v(o["threshold"]), 0, True),
         (T("highest normal link voltage", "正常运行的最高母线电压"), v(o["highest_normal"]), 0, False),
         (T("nominal link voltage", "额定母线电压"), v(o["nominal"]), 0, False),
@@ -323,7 +324,7 @@ def fig_voltage_ladder() -> Figure:
                    "highest normal voltage at 840, the overvoltage threshold at 880, the link when the bridge stops near 894, the peak "
                    "at the device near 935, the design limit at 960 and the blocking voltage at 1200.",
                    "一条 800 到 1200 伏的横轴上的七个电压水平：额定母线电压 800，正常运行的最高电压 840，过压阈值 880，"
-                   "桥臂停止时的母线电压约 894，器件上的峰值约 935，设计限值 960，阻断电压 1200。"))
+                   "逆变桥停止开关时的母线电压约 894，器件上的峰值约 935，设计限值 960，阻断电压 1200。"))
     left, right, low, high = 14.0, 404.0, 780.0, 1220.0
     px = lambda value: left + (right - left) * (value - low) / (high - low)
     ticks = (800.0, 900.0, 1000.0, 1100.0, 1200.0)
@@ -359,8 +360,8 @@ def fig_temperature() -> Figure:
     swing_before, swing = v(over["ripple_peak_above_mean_at_rated_load"]), v(over["ripple_peak_above_mean"])
     t_trip, t_warning = v(over["time_to_trip"]), v(over["time_to_warning"])
     fig = Figure(size("small") * 3.0 + 180.0,
-                 T(f"When the sensor on the heat sink reaches its trip level, the junction is already at {v(at['junction_peak']):.1f} {DEGREE}C",
-                   f"散热器上的传感器到达跳闸水平时，结温已是 {v(at['junction_peak']):.1f} {DEGREE}C"),
+                 T(f"When the sensor on the heat sink reaches its trip level, the junction already peaks at {v(at['junction_peak']):.1f} {DEGREE}C",
+                   f"散热器上的传感器到达保护动作值时，结温峰值已是 {v(at['junction_peak']):.1f} {DEGREE}C"),
                  T(f"Model result: temperatures in {DEGREE}C against the time in s after the load steps from rated to {v(over['load_share']):.2f} times rated",
                    f"模型结果：负载从额定值阶跃到额定值的 {v(over['load_share']):.2f} 倍后，各温度（{DEGREE}C）随时间（s）的变化"),
                  T("Three temperatures against time after an overload step. The peak junction temperature jumps by a few kelvin within "
@@ -368,7 +369,7 @@ def fig_temperature() -> Figure:
                    "and the sensor on it rise slowly from about 113 degrees, the sensor a little behind. The sensor crosses the "
                    "warning level after about 72 seconds and the trip level after about 136 seconds.",
                    "过载阶跃后三个温度随时间的变化。结温峰值在第一秒内跳升几开，然后随散热器一起爬向 150 度的设计限值虚线。"
-                   "散热器及其上的传感器从约 113 度缓慢上升，传感器略微滞后。传感器约 72 秒后越过预警水平，约 136 秒后越过跳闸水平。"))
+                   "散热器及其上的传感器从约 113 度缓慢上升，传感器略微滞后。传感器约 72 秒后越过预警值，约 136 秒后越过保护动作值。"))
     s = size("small")
     before = 20.0
     plot = Plot(fig, 44, s * 1.0, 380, 180, (-before, 220.0), (105.0, 155.0))
@@ -376,7 +377,7 @@ def fig_temperature() -> Figure:
     plot.xaxis()
     plot.xticks([0.0, 50.0, 100.0, 150.0, 200.0], ["0", "50", "100", "150", unit("200", "s")])
     plot.reference(v(t["junction_design_limit"]), T(f"junction design limit {v(t['junction_design_limit']):.0f} {DEGREE}C", f"结温设计限值 {v(t['junction_design_limit']):.0f} {DEGREE}C"))
-    reference_at_right(plot, v(t["trip_level_at_the_sensor"]), T(f"trip {v(t['trip_level_at_the_sensor']):.1f} {DEGREE}C", f"跳闸 {v(t['trip_level_at_the_sensor']):.1f} {DEGREE}C"))
+    reference_at_right(plot, v(t["trip_level_at_the_sensor"]), T(f"trip {v(t['trip_level_at_the_sensor']):.1f} {DEGREE}C", f"保护 {v(t['trip_level_at_the_sensor']):.1f} {DEGREE}C"))
     reference_at_right(plot, v(t["warning_level_at_the_sensor"]), T(f"warning {v(t['warning_level_at_the_sensor']):.1f} {DEGREE}C", f"预警 {v(t['warning_level_at_the_sensor']):.1f} {DEGREE}C"), above=False)
     times = [t_trip * (k / 240.0) ** 2 for k in range(241)]
     states = [pp.overload_step(extra, sink, junction, x) for x in times]
@@ -391,7 +392,7 @@ def fig_temperature() -> Figure:
                 ("line", "s3", T("sensor on the heat sink", "散热器上的传感器"))])
     fig.note(T(f"Warning after {t_warning:.1f} s, trip after {t_trip:.1f} s; the sensor is then {v(at['sensor_behind_the_sink']):.1f} K behind the sink. "
                "Assumed levels and sensor, not a measurement.",
-               f"{t_warning:.1f} s 后预警，{t_trip:.1f} s 后跳闸；此时传感器比散热器低 {v(at['sensor_behind_the_sink']):.1f} K。"
+               f"{t_warning:.1f} s 后预警，{t_trip:.1f} s 后保护动作；此时传感器比散热器低 {v(at['sensor_behind_the_sink']):.1f} K。"
                "各水平和传感器为假设值，不是测量值。"))
     return fig
 

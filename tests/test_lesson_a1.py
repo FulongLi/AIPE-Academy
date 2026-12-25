@@ -162,8 +162,14 @@ class DesignReview(course.LessonChecks, unittest.TestCase):
             self.assertIn(word, topics)
         # The lessons named as planned are planned, and are not linked.
         text = self.text()
-        for slug in ("conducted-emi-and-filter-design", "insulation-creepage-and-clearance"):
-            self.assertNotIn(slug, text)
+        self.assertNotIn("conducted-emi-and-filter-design", text)
+        self.assertIn("conducted EMI (planned)", text)
+        # The lessons of the practice module that are written are linked, in both editions.
+        for slug in ("insulation-creepage-and-clearance", "precharge-and-converter-protection", "from-schematic-to-prototype", "measuring-efficiency-and-loss"):
+            for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
+                self.assertIn(f"(../practical-design/{slug}{tail})", self.text(language=language))
+                self.assertTrue((course.ROOT / "curriculum/power-electronics/practical-design" / (slug + tail)).is_file())
+        self.assertFalse(any("planned" in item["why"] for item in self.r["not_reviewed"]))
 
     def test_worked_example_recomputed(self):
         rows, corner = self.rows, self.corner
@@ -224,7 +230,8 @@ class DesignReview(course.LessonChecks, unittest.TestCase):
             self.assertIn("https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.5.1/", text)
             self.assertIn("https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/", text)
         self.assertFalse(self.r["aipe"]["executed"])
-        self.assertIn("design review does not replace testing", self.text())
+        self.assertIn("the review prepares for the laboratory and does not replace it", self.text())
+        self.assertIn("它为实验室工作做准备，不能代替实验室工作", self.text(language="zh-CN"))
 
     # ---- the static figures show the lab's numbers
     def test_static_figures_show_what_the_lab_computes(self):

@@ -1,6 +1,6 @@
 # Pre-charge and converter protection
 
-> Module: `pe.practical` · Practical design, lesson 5 · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/power-electronics/practice_protection.py`
+> Module: `pe.practical` · Practical design, lesson 5 of 6 · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/power-electronics/practice_protection.py`
 
 A DC link has to be charged before it can be used, and a converter has to stop itself before a fault destroys it. This lesson sizes the pre-charge of the 10 kW, 800 V inverter and sets its three converter-level protections.
 
@@ -16,9 +16,9 @@ A DC link has to be charged before it can be used, and a converter has to stop i
 
 *Figure 1. Switching 800 V onto the empty DC-link capacitor, directly and through a pre-charge resistor; a model result.*
 
-An empty capacitor is a short circuit at first: only source and cable limit the current, which peaks at 4118 A with an assumed 10 μH. Their inductance then drives the voltage past the source, to 1213 V here and towards 1600 V without damping. The devices block 1200 V.
+An empty capacitor is a short circuit at first: only source and cable limit the current, which peaks at 4118 A with an assumed 10 μH and 60 mΩ. Their inductance then drives the voltage past the source, to 1213 V here and towards 1600 V without damping. The devices block 1200 V.
 
-A resistor removes both. Everything below is a model with **assumed** values describing no product; it prepares for the laboratory and does not replace it.
+A resistor removes both. Everything below is a model with **assumed** values describing no product; it prepares for the laboratory and does not replace it (see the [bring-up plan](from-schematic-to-prototype.md)).
 
 ## The arrangement and its sequence
 
@@ -34,7 +34,7 @@ $$
 
 At a set share of $$V$$, here 95 %, the main contactor closes and the relay opens. The remaining 40 V meet only the cable: a last surge of 206 A.
 
-After switch-off an assumed bleeder of 68 kΩ needs 83 s to bring the link below 60 V.
+After switch-off a bleeder, a 68 kΩ discharge resistor, brings the link below 40 V in 95.7 s; both values are assumed, taken from no standard.
 
 ## The resistor absorbs what the capacitor stores
 
@@ -48,7 +48,7 @@ $$
 E_R = \int_0^\infty R\,i^2\,dt = \tfrac{1}{2}\,C V^2
 $$
 
-The resistance has dropped out. Charging a capacitor from a fixed voltage loses exactly the energy that ends up stored, here 150.4 J, whatever the resistor.
+The resistance has dropped out. Charging a capacitor from a fixed voltage loses exactly the energy that ends up stored, here 150.4 J.
 
 So $$R$$ sets only the peak current $$V/R$$ and the time: choose it from the current the relay allows and the wait you accept. Choose the pulse rating from $$\tfrac{1}{2}CV^2$$ and the attempts in a row: three are 451 J.
 
@@ -64,27 +64,25 @@ $$
 P = \frac{V^2}{R}
 $$
 
-That is 13.6 kW in a part sized for one pulse. The controller therefore gives up at a time-out, here 1.5 times the expected 66.2 ms. The resistor has then taken 1352 J of its assumed 2000 J; without a time-out it passes them after 146.9 ms.
-
-A load acts likewise: above 0.85 A the threshold is never reached.
+That is 13.6 kW in a part sized for one pulse. The controller therefore gives up at a time-out, here 1.5 times the expected 66.2 ms. The resistor has then taken 1352 J of its assumed 2000 J.
 
 ## Overcurrent: the delay costs current
 
-![Phase current against time after a fault: it rises as a straight line through the threshold; a comparator turns the bridge off at about 45 amperes, below the limit of 60 amperes, and a sampled trip only at about 106 amperes](../../../assets/power-electronics/prototype-and-measurement/p5-overcurrent.svg)
+![Phase current against time after a fault: it rises as a straight line through the threshold; with a comparator the line ends at about 45 amperes, below the limit of 60 amperes, with a sampled trip only at about 106 amperes](../../../assets/power-electronics/prototype-and-measurement/p5-overcurrent.svg)
 
 *Figure 5. Phase current after an output fault, with a fast and a slow trip; a model result.*
 
-A protection is three decisions: where to detect, which threshold, which action how fast. The threshold $$I_{trip}$$, in A, lies between the largest normal peak with sensor error, 31.8 A, and what inductor and device tolerate, an assumed 60 A.
+A protection is three decisions: where to detect, which threshold, which action how fast. The threshold $$I_{trip}$$, in A, lies between the largest normal reading, 31.8 A at 1.25 times rated load with ripple and 5 % sensor error, and an assumed 60 A that inductor and device tolerate.
 
-After a fault the voltage across the inductance $$L$$, in H, drives the current up, also during the delay $$t_d$$, in s, of sensor, filter and turn-off:
+With one output shorted to a DC rail, the whole voltage lies across one inductance $$L$$, in H, and drives the current up, also during the delay $$t_d$$, in s:
 
 $$
 i_{peak} = I_{trip} + \frac{V}{L}\,t_d
 $$
 
-The 2.5 mH phase inductor gives 0.32 A/μs. A comparator acting within 8 μs stops at 44.7 A; the sampled control, 199 μs late, at 105.8 A.
+The 2.5 mH phase inductor gives 0.32 A/μs. Set at 40 A, the trip comes by 42.1 A. A comparator acting within 8 μs then stops at 44.7 A; the sampled control, two periods or 199 μs late, at 105.8 A.
 
-A shoot-through rises far faster and belongs to the gate driver: see [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Sensors are left to the lesson on current and voltage sensing (planned).
+A shoot-through rises far faster and belongs to the gate driver: see [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Sensors: the lesson on current and voltage sensing (planned).
 
 ## Overvoltage: the ladder up to the device
 
@@ -98,30 +96,29 @@ $$
 \tfrac{1}{2}\,C\left(V_2^2 - V_1^2\right) = E
 $$
 
-With the rated 10 kW flowing back, the link climbs at 26.6 V/ms and reaches the 880 V threshold after 3.2 ms. The action is to stop switching; a braking chopper, a switched resistor across the link, burns the energy instead.
+With the rated 10 kW flowing back, the link climbs at 26.6 V/ms and reaches the 880 V threshold after 3.2 ms. The action is to stop switching, or to burn the energy in a braking chopper.
 
-The device sees more: its turn-off overshoot, 41.6 V here, comes on top. The peak of 935.1 V stays under the design limit of 960 V.
+With 1 % of sensing error and 210 μs of detection, both assumed, the bridge stops at 893.8 V. The turn-off overshoot of 41.6 V comes on top: 935.4 V at the device, under its design limit of 960 V.
 
 ## Overtemperature: the sensor is not at the junction
 
-![Temperatures against time after an overload step: the junction jumps within a second and climbs towards its design limit of 150 degrees, while the heat sink and the sensor on it rise slowly; the sensor reaches the warning level after about 72 seconds and the trip level after about 136 seconds](../../../assets/power-electronics/prototype-and-measurement/p5-temperature.svg)
+![Temperatures against time after an overload step: the peak of the junction temperature jumps within a second and climbs towards its design limit of 150 degrees, while the heat sink and the sensor on it rise slowly; the sensor reaches the warning level after about 72 seconds and the trip level after about 136 seconds](../../../assets/power-electronics/prototype-and-measurement/p5-temperature.svg)
 
 *Figure 7. Junction, heat sink and sensor after an overload step; a model result.*
 
-The sensor sits on the heat sink. The junction is hotter by loss times the resistance between them, 7.6 K at rated load, and reacts within a second where the sink needs minutes. The sensor's trip level is the junction limit less that drop less a margin: 132.4 °C.
+The sensor sits on the heat sink. The junction is hotter by loss times the resistance between them, 7.6 K at rated load, and reacts within a second where the sink needs minutes. The sensor's trip level is the junction limit less that drop less a margin of 10 K: 132.4 °C.
 
-The margin pays for what the sensor cannot see. At 1.25 times rated load the drop grows and the sensor lags: the junction is at 148.0 °C when the sensor trips after 135.9 s. A warning 8 K lower, after 71.8 s, lets the control reduce the load first.
+The margin covers what the sensor cannot see: at 1.25 times rated load the drop grows and the sensor lags. When it trips after 135.9 s, the junction averages 144.6 °C and its ripple peaks at 148.0 °C. A warning 8 K lower, after 71.8 s, lets the control reduce the load first.
 
 ## Worked example
 
-The DC link, an **assumed** 470 μF, is charged to 800 V through an **assumed** 47 Ω; thresholds, delays and ratings are assumed too.
+**Assumed**: 470 μF charged to 800 V through 47 Ω, and every threshold, delay and rating.
 
-1. Energy: ½ × 470 μF × (800 V)² = 150.4 J, stored and lost alike.
-2. Pre-charge: 17.0 A at first; the contactor closes after 66.2 ms.
-3. Shorted link: 13.6 kW, 1352 J at the time-out.
-4. Overcurrent: latest trip 42.1 A; 8 μs later 44.7 A, below 60 A.
-5. Overvoltage: threshold 880 V, device peak 935.1 V.
-6. Overtemperature: sensor trip 132.4 °C, junction 148.0 °C.
+1. Energy: ½ × 470 μF × (800 V)² = 150.4 J, stored and lost.
+2. Pre-charge: 800 V / 47 Ω = 17.0 A at first; the contactor closes after 66.2 ms.
+3. Overcurrent: threshold 40 A, latest trip 42.1 A; 8 μs later 44.7 A.
+4. Overvoltage: threshold 880 V; bridge stops at 893.8 V; plus 41.6 V of overshoot: 935.4 V.
+5. Overtemperature: sensor trip 132.4 °C; junction peak 148.0 °C.
 
 Model results, not a measurement and not compliance guidance: the safety rules for a product decide its real values.
 
@@ -156,7 +153,7 @@ The script needs only Python. No AIPE tool sizes a pre-charge circuit, so it com
 
 ## Where AIPE uses this
 
-No AIPE tool sizes a pre-charge circuit or computes protection thresholds yet. The [AIPE PCB Agent](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.1/examples/sic-buck-400v-200v-5kw/design/calculations.md) holds one worked example as text; [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/dab-control.md) lists thresholds and a pre-charge interlock as stated assumptions.
+No AIPE tool sizes a pre-charge circuit or computes protection thresholds yet; [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/dab-control.md) lists thresholds and a pre-charge interlock as stated assumptions.
 
 The tools provide what a threshold is set against: [AIPE Thermal Design](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/v0.3.2/docs/models.md) computes junction and sink temperatures.
 

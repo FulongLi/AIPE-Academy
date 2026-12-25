@@ -101,7 +101,7 @@ TIMEOUT_FACTOR = 1.5       # the pre-charge is given up after this multiple of t
 PULSE_RATING = 2000.0      # J, energy the pre-charge resistor absorbs in one burst without damage
 ATTEMPTS = 3               # healthy pre-charges in a row before the resistor has cooled
 R_BLEEDER = 68e3           # Ohm, discharge resistor across the link
-V_LOW = 60.0               # V, voltage below which the link is taken as discharged
+V_LOW = 40.0               # V, voltage below which the link is taken as discharged
 I_TRIP = 40.0              # A, overcurrent threshold
 CURRENT_ERROR = 0.05       # relative error of the current sensing at the threshold
 T_CURRENT_SENSOR = 2e-6    # s, delay of the current sensor
@@ -113,7 +113,7 @@ I_DEVICE_PEAK = 80.0       # A, peak current the device may turn off repeatedly
 V_TRIP = 880.0             # V, overvoltage threshold
 VOLTAGE_ERROR = 0.01       # relative error of the voltage sensing
 SOURCE_TOLERANCE = 0.05    # the source may stand this far above its nominal voltage
-T_VOLTAGE_DETECT = 200e-6  # s, filter and reaction of the overvoltage detection
+T_VOLTAGE_DETECT = 210e-6  # s, filter and reaction of the overvoltage detection
 T_MARGIN = 10.0            # K, margin between the junction design limit and the junction at the trip
 T_WARNING_BELOW = 8.0      # K, the warning level lies this far below the trip level
 TAU_SENSOR = 10.0          # s, time constant of the temperature sensor on the heat sink
@@ -122,11 +122,11 @@ ASSUMED = [
     "Source: ideal voltage source behind 10 uH and 0.050 Ohm of cable and contacts (assumed).",
     "Pre-charge resistor 47 Ohm with a pulse rating of 2000 J; three healthy attempts in a row (assumed, describes no product).",
     "The main contactor closes at 95 % of the source voltage; the pre-charge is given up after 1.5 times the expected time (assumed).",
-    "Bleeder 68 kOhm; the link is taken as discharged below 60 V (assumed, taken from no standard).",
+    "Bleeder 68 kOhm; the link is taken as discharged below 40 V (assumed, taken from no standard).",
     "Overcurrent: threshold 40 A, sensing error 5 %, sensor 2 us, filter 5 us, logic and turn-off 1 us; a trip decided by the "
     "controller takes two switching periods (assumed).",
     "The phase inductor keeps its inductance up to 60 A; the device may turn off 80 A repeatedly (assumed, describes no product).",
-    "Overvoltage: threshold 880 V, sensing error 1 %, source up to 5 % above nominal, detection 200 us (assumed).",
+    "Overvoltage: threshold 880 V, sensing error 1 %, source up to 5 % above nominal, detection 210 us (assumed).",
     "Overtemperature: margin 10 K, warning 8 K below the trip, sensor time constant 10 s (assumed).",
 ]
 

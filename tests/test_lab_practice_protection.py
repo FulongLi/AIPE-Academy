@@ -101,7 +101,7 @@ class DefaultDesign(unittest.TestCase):
         self.assertAlmostEqual(v(oc["trips_at_the_latest_at"]), 40.0 / 0.95, places=12)
         self.assertAlmostEqual(v(oc["hardware_trip"]["peak_current"]), 40.0 / 0.95 + 320e3 * 8e-6, places=9)
         self.assertAlmostEqual(v(ov["trips_at_the_latest_at"]), 888.8, places=9)
-        self.assertAlmostEqual(v(ov["link_when_the_bridge_stops"]), math.sqrt(888.8 ** 2 + 2.0 * 10e3 * 200e-6 / 470e-6), places=9)
+        self.assertAlmostEqual(v(ov["link_when_the_bridge_stops"]), math.sqrt(888.8 ** 2 + 2.0 * 10e3 * 210e-6 / 470e-6), places=9)
         self.assertAlmostEqual(v(ov["inductive_energy_at_rated_current"]), 3 * 0.5 * 2.5e-3 * 0.5 * dev.I_LOAD ** 2, places=12)
         self.assertAlmostEqual(v(ot["trip_level_at_the_sensor"]), 132.42, delta=0.01)
         self.assertAlmostEqual(v(ot["overload"]["at_the_trip"]["sensor"]), v(ot["trip_level_at_the_sensor"]), places=6)

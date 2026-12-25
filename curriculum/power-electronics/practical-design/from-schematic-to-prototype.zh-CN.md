@@ -16,9 +16,9 @@
 
 *图 1　前面各模块中 10 kW 逆变器的上电计划：先升电压，后升功率；这是由模型得出的计划。*
 
-阶段 0 不通电：检查极性、短路和元件值。阶段 1 只接通辅助电源，这里假设为 24 V。此时每个栅极都应在 +18 V 与 −4 V 之间摆动，死区为 150 ns，辅助电源电流应为 0.36 A。
+阶段 0 不通电：检查极性、短路和元件值。阶段 1 只接通辅助电源，这里假设为 24 V。此时每个栅极都应在 +18 V 与 −4 V 之间摆动，死区为 150 ns，辅助电源的电流应为 0.36 A。
 
-阶段 2 加上一个特低的直流母线电压，阶段 3 把它升高，阶段 4 升功率。每一步只新增一样东西，出现意外时原因只有一个。
+阶段 2 加上特低电压等级的直流母线电压，阶段 3 把它升高，阶段 4 升功率。每一步只新增一样东西，出现意外时原因只有一个。
 
 AIPE 没有实验室。本课是为进实验室做准备，不能代替实验室，也不能代替实验室的安全培训。各步的取值都是**假设值**；什么算安全，由适用的安全规范和实验室自己的规定决定。
 
@@ -30,7 +30,7 @@ AIPE 没有实验室。本课是为进实验室做准备，不能代替实验室
 
 读数只有对照事先写下的数才有意义。每项观测有三个值：期望值、容差带，以及使这一步终止的限值。
 
-在阶段 2 和阶段 3，三个相电感的远端接在一起，桥臂让峰值 5.67 A 的试验电流在其中环流。没有功率送出，直流电源只提供损耗 $$P_{loss}$$（W），在直流母线电压 $$V_{dc}$$（V）下它的电流为
+在阶段 2 和阶段 3，三个相电感的远端接在一起，逆变桥使峰值 5.67 A（额定电流的四分之一）的试验电流在其中环流。没有功率送出，直流电源只提供损耗 $$P_{loss}$$（W），在直流母线电压 $$V_{dc}$$（V）下它的电流为
 
 $$
 I_{supply} = \frac{P_{loss}}{V_{dc}}
@@ -50,7 +50,7 @@ $$
 E = \tfrac{1}{2}\,C\,V_{dc}^{2}
 $$
 
-电容假设为 470 μF，48 V 时储能为 0.54 J，与[保护一课](dead-time-miller-turn-on-and-protection.zh-CN.md)中假设单个器件能耐受的 0.49 J 相当。800 V 时母线储能 150.4 J，是前者的 278 倍。
+电容假设为 470 μF，48 V 时储能为 0.54 J，与器件在全电压下 3 μs 短路耐受时间内吸收的 0.49 J 相当（见[保护一课](dead-time-miller-turn-on-and-protection.zh-CN.md)）。800 V 时母线储能 150.4 J，是前者的 278 倍。
 
 电容放空之后，由电源向故障点供电。把限流值设在容差带上方不远处，48 V 时这个功率就被限制在 4.7 W。
 
@@ -66,9 +66,9 @@ $$
 \Delta v = L_\sigma\,\frac{\mathrm{d}i}{\mathrm{d}t}
 $$
 
-它取决于被关断的电流，几乎与电压无关。通以额定电流时，模型给出 48 V 下 37.1 V、800 V 下 41.6 V。
+它主要取决于被关断的电流，受电压的影响小得多：通以额定电流时，模型给出 48 V 下 37.1 V、800 V 下 41.6 V。在试验电流下两者相差较大，分别为 12.3 V 和 5.8 V。
 
-因此布局可以及早评判。只要 48 V 能在电感中驱动出额定电流，器件承受的只有 85.1 V。800 V 下同样的电流给出 841.6 V，假设的限值为 960 V。
+因此布局可以及早评判。由于 48 V 足以在电感中驱动出额定电流，器件承受的只有 85.1 V。800 V 下同样的电流给出 841.6 V，假设的限值为 960 V。
 
 ## 读温度之前要等
 
@@ -76,15 +76,15 @@ $$
 
 *图 5　阶段 4 各功率台阶上的散热器温度与结温；模型结果。*
 
-功率阶跃之后，散热器以时间常数 $$\tau$$ 从原来的温度 $$T_0$$ 走向新的温度 $$T_\infty$$；[热设计课程](../losses-and-thermal/transient-thermal-design.zh-CN.md)中假设它为 150 s：
+功率阶跃之后，散热器以时间常数 $$\tau$$ 从原来的温度 $$T_0$$ 走向新的温度 $$T_\infty$$；[热设计课程](../losses-and-thermal/transient-thermal-design.zh-CN.md)的实验程序中假设它为 150 s：
 
 $$
 T(t) = T_\infty - (T_\infty - T_0)\,e^{-t/\tau}
 $$
 
-读得太早，读数偏低，会让一个过热的设计蒙混过关。升到满功率后一分钟，散热器显示 71.1 °C；它最终稳定在 88.8 °C。计划等待 449 s，直到阶跃只剩二十分之一尚未完成。
+读得太早，读数偏低。实验室温度假设为 25 °C 时，升到满功率后一分钟，散热器显示 71.1 °C；它最终稳定在 88.8 °C。计划等待 449 s，直到阶跃只剩二十分之一尚未完成。
 
-结温由散热器读数和损耗估算：满功率时为 95.5 °C，低于 150 °C 的设计上限。
+结温由散热器温度和损耗估算：满功率稳定后为 95.5 °C，低于 150 °C 的设计上限。设计课程按 40 °C 的环境温度计算，得到 113.2 °C。
 
 ## 算例
 
@@ -130,14 +130,14 @@ python labs/power-electronics/practice_bring_up.py --v-start 24
 
 ## AIPE 中的应用
 
-没有任何 AIPE 工具编写上电计划，也没有哪个工具给硬件通过电。计划中的电流期望值可以取自 [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md)，温度期望值可以取自 [AIPE Thermal Design](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/v0.3.2/docs/models.md)。
+没有任何 AIPE 工具编写上电计划，也没有哪个工具给硬件上过电。计划中的电流可以取自 [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md)，温度可以取自 [AIPE Thermal Design](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/v0.3.2/docs/models.md)。
 
-[AIPE Workflows](https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.5.1/README.md) 中的实验关卡和硬件关卡一直是“未执行”，因为没有任何测量。小型变换器首次检查的顺序，见 [Buck 变换器一文](https://aipel.co.uk/resources/blog/buck-converter-from-zero-to-everything/#bench)。
+[AIPE Workflows](https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.5.1/README.md) 中的实验关口和硬件关口一直是“未运行”，因为没有任何测量。小型变换器首次检查的顺序，见 [Buck 变换器一文](https://aipel.co.uk/zh/resources/blog/buck-converter-from-zero-to-everything/)。
 
 ## 参考资料
 
 延伸阅读；以下内容均未在本课中转载。书目信息尚未在线核实。
 
-- N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003：关于变换器实际设计考虑的部分。
+- N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 第 3 版, Wiley, 2003：关于变换器实际设计考虑的部分。
 
-本课不是安全或合规指导。上一课：阶段大纲[磁性元件与实际设计](../../05-practical-design/README.md)。下一课（计划中）：电流与电压检测。
+本课不是安全或合规指导。上一篇：阶段大纲[磁性元件与实际设计](../../05-practical-design/README.md)。下一课：电流与电压检测（计划中）和开关波形的探测（计划中）；下一篇已写成的课：[效率与损耗的测量](measuring-efficiency-and-loss.zh-CN.md)。

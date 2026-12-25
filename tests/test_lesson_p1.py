@@ -13,6 +13,7 @@ import lesson_checks as course  # noqa: E402
 import loss_core as lc  # noqa: E402
 import p1_bring_up as figures  # noqa: E402
 import practice_bring_up as lab  # noqa: E402
+import thermal_electro as te  # noqa: E402
 
 f = course.f
 DEGREE = "\u00b0"
@@ -39,6 +40,7 @@ class BringUp(course.LessonChecks, unittest.TestCase):
     # The running design (10 kW, 800 V, gate levels, dead time, time constant and limit of the thermal lessons) and
     # the assumed values of this lesson (starting voltage, capacitance, auxiliary voltage, band, margin).
     GIVEN = ["10", "800", "18", "150", "48", "470", "24", "20", "1.5"]
+    LEAST_QUOTED = 6
 
     def quoted(self) -> list[str]:
         r = lab.analyse()
@@ -60,6 +62,10 @@ class BringUp(course.LessonChecks, unittest.TestCase):
             f(v(r["design"]["blocking_voltage"]), 0, "V"), f(v(r["design"]["device_voltage_limit"]), 0, "V"),
             f(v(last["reading_after_one_minute"]), 1, DEGREE + "C"), f(v(top["sink_temperature"]), 1, DEGREE + "C"),
             f(v(wait["wait_time"]), 0, "s"), f(v(top["junction_temperature"]), 1, DEGREE + "C"),
+            f(v(full["turn_off_overshoot"]), 1, "V"), f(v(r["inputs"]["laboratory_temperature"]), 0, DEGREE + "C"),
+            f(v(r["reference"]["ambient_temperature_of_the_design_lessons"]), 0, DEGREE + "C"),
+            f(te.analyse()["loop"]["junction_temperature"]["value"], 1, DEGREE + "C"),
+            f(1e6 * v(r["reference"]["short_circuit_withstand_time"]), 0, "\u03bcs"),
         ]
 
     # ---- agreement with the labs of the running design
@@ -162,6 +168,11 @@ class BringUp(course.LessonChecks, unittest.TestCase):
         # ... while four times the current gives three times the overshoot or more at either voltage.
         self.assertGreater(by[(48.0, 1.0)], 3.0 * by[(48.0, 0.25)])
         self.assertGreater(by[(800.0, 1.0)], 3.0 * by[(800.0, 0.25)])
+        # What the figure shows at the test current: the lower voltage gives about twice the overshoot, and the lines cross.
+        self.assertGreater(by[(48.0, 0.25)], 1.8 * by[(800.0, 0.25)])
+        self.assertGreater(by[(48.0, 0.5)], by[(800.0, 0.5)])
+        self.assertLess(by[(48.0, 0.75)], by[(800.0, 0.75)])
+        self.assertEqual(v(r["reference"]["short_circuit_withstand_time"]), 3e-6)
         steps = [v(row["turn_off_overshoot"]) for row in r["power_stages"]["rows"]]
         self.assertEqual(steps, sorted(steps))
         rated = r["voltage_stages"]["rated_current_at_the_starting_voltage"]

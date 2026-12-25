@@ -58,11 +58,11 @@ def fig_difference() -> Figure:
     # to scale
     scale = 420.0 / p_in
     y = s * 1.1
-    fig.text(6.0, y, T(f"input power {p_in:.0f} W", f"输入功率 {p_in:.0f} W"), "s")
+    fig.text(6.0, y, T(f"input power {watts(p_in)}", f"输入功率 {watts(p_in)}"), "s")
     fig.fill_rect(6.0, y + s * 0.45, scale * p_in, 9.0, "s1f", 1.0)
     y += s * 1.5 + 9.0 + s * 1.0
-    fig.text(6.0, y, T(f"output power {p_out:.0f} W", f"输出功率 {p_out:.0f} W"), "s")
-    fig.text(434.0, y, T(f"loss {watts(loss)}", f"损耗 {watts(loss)}"), "s", "end")
+    fig.text(6.0, y, T(f"output power {watts(p_out)}", f"输出功率 {watts(p_out)}"), "s")
+    fig.text(426.0, y, T(f"loss {watts(loss)}", f"损耗 {watts(loss)}"), "s", "end")
     fig.fill_rect(6.0, y + s * 0.45, scale * p_out, 9.0, "s2f", 1.0)
     fig.rect(6.0 + scale * p_out, y + s * 0.45, scale * loss, 9.0, "accent f")
     y += s * 1.5 + 9.0 + s * 1.6
@@ -71,8 +71,8 @@ def fig_difference() -> Figure:
     y += s * 1.5
     low, high = p_out - 200.0, p_out + 300.0
     rows = (
-        (T(f"input {p_in:.0f} W {PM} {watts(v(e['u_input_power']))}", f"输入 {p_in:.0f} W {PM} {watts(v(e['u_input_power']))}"), low, p_in, v(e["u_input_power"]), "s1f"),
-        (T(f"output {p_out:.0f} W {PM} {watts(v(e['u_output_power']))}", f"输出 {p_out:.0f} W {PM} {watts(v(e['u_output_power']))}"), low, p_out, v(e["u_output_power"]), "s2f"),
+        (T(f"input {watts(p_in)} {PM} {watts(v(e['u_input_power']))}", f"输入 {watts(p_in)} {PM} {watts(v(e['u_input_power']))}"), low, p_in, v(e["u_input_power"]), "s1f"),
+        (T(f"output {watts(p_out)} {PM} {watts(v(e['u_output_power']))}", f"输出 {watts(p_out)} {PM} {watts(v(e['u_output_power']))}"), low, p_out, v(e["u_output_power"]), "s2f"),
         (T(f"loss {watts(loss)} {PM} {watts(v(e['u_loss']))}", f"损耗 {watts(loss)} {PM} {watts(v(e['u_loss']))}"), p_out, p_in, v(e["u_loss"]), "accent f"),
     )
     top = y
@@ -102,7 +102,7 @@ def fig_difference() -> Figure:
 
 # ----------------------------------------------------------------------------- 2 the instrument (interactive)
 
-EFFICIENCY_TICKS = (0.90, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999)
+EFFICIENCY_TICKS = (0.90, 0.95, 0.98, 0.99, 0.995, 0.999)
 
 
 def axis_of(efficiency: float) -> float:
@@ -257,8 +257,9 @@ def fig_heat() -> Figure:
     plot.label(1.5, 90.0, T(f"{rise:.1f} K read: {watts(loss)} {PM} {watts(v(h['u_loss']))}", f"读到 {rise:.1f} K：{watts(loss)} {PM} {watts(v(h['u_loss']))}"), dy=s * 0.35)
     fig.cursor = s * 1.2
     fig.note(T(f"The heat sink carries the loss of the six switch positions only, {watts(loss)} of the {watts(v(lab()['inverter']['loss']))}. "
-               "Assumed calibration and sensors, not a measurement.",
-               f"散热器只带走六个开关位置的损耗，即 {watts(v(lab()['inverter']['loss']))} 中的 {watts(loss)}。校准和传感器均为假设值，不是测量值。"))
+               f"The band of {PM} {percent(spread)} around the line is hardly wider than the line. Assumed calibration and sensors, not a measurement.",
+               f"散热器只带走六个开关位置的损耗，即 {watts(v(lab()['inverter']['loss']))} 中的 {watts(loss)}。"
+               f"直线周围 {PM} {percent(spread)} 的带几乎不比线本身宽。校准和传感器均为假设值，不是测量值。"))
     return fig
 
 
@@ -292,6 +293,8 @@ def fig_waiting() -> Figure:
         plot.marker(time, v(row["rise"]), "s1f")
         if time < last:
             plot.label(time, 92.0, f"{v(row['apparent_loss']):.1f}", "middle", dy=s * 0.35, cls="s num")
+        else:
+            plot.label(time, 92.0, "W", "end", dy=s * 0.35, cls="s secf")
     fig.cursor = s * 1.6
     fig.legend([("line", "s1", T("rise of the heat sink", "散热器温升")), ("dash", "sec", T(f"final rise {rise:.1f} K, which stands for {watts(v(h['loss']))}", f"最终温升 {rise:.1f} K，对应 {watts(v(h['loss']))}"))])
     fig.note(T(f"One time constant of {tau:.0f} s from the thermal lessons, an assumed value. A model, not a measurement.",
@@ -312,8 +315,8 @@ def fig_compare() -> Figure:
     )
     fig = Figure(330.0, T(f"As a difference the loss is known to {percent(v(first['u_loss_relative']))} or {percent(v(second['u_loss_relative']))}; "
                           f"as heat, to {percent(v(third['u_loss_relative']))}",
-                          f"按差值测，损耗只知道到 {percent(v(first['u_loss_relative']))} 或 {percent(v(second['u_loss_relative']))}；"
-                          f"按热量测，知道到 {percent(v(third['u_loss_relative']))}"),
+                          f"按差值测，损耗的不确定度为 {percent(v(first['u_loss_relative']))} 或 {percent(v(second['u_loss_relative']))}；"
+                          f"按热量测，为 {percent(v(third['u_loss_relative']))}"),
                  T("Model of three measurements of the same inverter: the loss in W with its standard uncertainty, and the efficiency that follows",
                    "同一台逆变器三种测量方式的模型：损耗（W）及其标准不确定度，以及由此得到的效率"),
                  T("Three intervals on an axis of loss in watts, all centred on about 96 watts. The interval of two ordinary power "
@@ -322,7 +325,8 @@ def fig_compare() -> Figure:
                    "损耗（W）坐标轴上的三个区间，中心都在约 96 W。两个普通功率读数的区间从约 25 W 到 167 W，两个精密读数的区间从约 81 W 到 110 W，"
                    "由冷却液带走的热量得到的区间只有几瓦宽。"))
     s = size("small")
-    step = s * 2.9 + 12.0
+    step = s * 3.9 + 8.0
+    drop = s * 2.35 + 4.0                         # from the first label line down to the interval, clear of the second
     height = 3 * step + s * 0.4
     plot = Plot(fig, 20.0, s * 0.6, 400.0, height, (0.0, 200.0), (0.0, 1.0))
     ticks = [0.0, 50.0, 100.0, 150.0, 200.0]
@@ -333,8 +337,8 @@ def fig_compare() -> Figure:
         u_loss, u_eta = v(row["u_loss"]), v(row["u_efficiency"])
         fig.text(plot.px(0.0) + units(3), y, T(f"{name}: {watts(loss)} {PM} {watts(u_loss)}", f"{name}：{watts(loss)} {PM} {watts(u_loss)}"), "s")
         fig.text(plot.px(0.0) + units(3), y + s * 1.35, T(f"efficiency {efficiency:.4f} {PM} {u_eta:.4f}", f"效率 {efficiency:.4f} {PM} {u_eta:.4f}"), "s secf")
-        whisker(fig, plot.px(loss - u_loss), plot.px(loss + u_loss), y + s * 1.35 + 9.0, f"{cls} thick")
-        fig.dot(plot.px(loss), y + s * 1.35 + 9.0, f"{cls}f")
+        whisker(fig, plot.px(loss - u_loss), plot.px(loss + u_loss), y + drop, f"{cls} thick")
+        fig.dot(plot.px(loss), y + drop, f"{cls}f")
         y += step
     plot.xaxis()
     plot.xticks(ticks, ["0", "50", "100", "150", unit("200", "W")])

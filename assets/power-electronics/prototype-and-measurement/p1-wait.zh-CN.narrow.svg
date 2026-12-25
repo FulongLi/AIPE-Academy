@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 473.22" width="290" height="311.9" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 499.09" width="290" height="328.95" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">每升一步都要等几分钟，待散热器稳定后才读温度</title>
 <desc id="figure-desc">三十分钟内分四级上升的两条曲线：散热器温度，以及略高于它的结温。每升一级功率后，两者都按指数上升并趋于平缓；每级末尾用圆点标出读数。最后一级上另有一个圆点，位于升功率后一分钟处，远低于稳定值。150 摄氏度处的虚线是结温的设计上限，远在两条曲线之上。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -43,8 +43,10 @@
 <text x="155.03" y="52.57" class="s">结温（估算）</text>
 <circle cx="276.68" cy="47.23" r="6.07" class="s1f" style="stroke:none"/>
 <text x="293.3" y="52.57" class="s">散热器读数（°C）</text>
-<text x="6" y="83.45" class="s secf">功率台阶为 25、50、75 和 100 %，每级保持 449 s，</text>
-<text x="6" y="107.65" class="s secf">实验室温度 25 °C。热参数为假设值；计算结果，不是测</text>
-<text x="6" y="131.85" class="s secf">量值。</text>
+<circle cx="13.51" cy="73.1" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="78.44" class="s">读得过早的读数</text>
+<text x="6" y="109.32" class="s secf">功率台阶为 25、50、75 和 100 %，每级保持 449 s，</text>
+<text x="6" y="133.52" class="s secf">实验室温度 25 °C。热参数为假设值；计算结果，不是测</text>
+<text x="6" y="157.72" class="s secf">量值。</text>
 </g>
 </svg>

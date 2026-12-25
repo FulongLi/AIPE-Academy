@@ -579,7 +579,7 @@
         "systems-applications"
       ],
       "references": [],
-      "sha256": "e18c962aec5547a32261eb3a2463171e5bb51952443162612b1c17f6c2f56ae6",
+      "sha256": "761aefb5b570feb785f2d967369166892d18541396abb486cd58c1b4af203e21",
       "slug": "converter-specification-to-design-review",
       "source": "curriculum/power-electronics/systems-integration/converter-specification-to-design-review.md",
       "sources_verification": "not-verified-online",
@@ -624,7 +624,7 @@
         "systems-applications"
       ],
       "references": [],
-      "sha256": "d7bdf8c9a0e560e022bea50038d629d26b6d0ce4403092226e869c4deb78b009",
+      "sha256": "8e59d55ebd25b22b11c6d7f3bd3d019a165473c26d6d5b75f83b9f6ac688af2c",
       "slug": "converter-specification-to-design-review-zh",
       "source": "curriculum/power-electronics/systems-integration/converter-specification-to-design-review.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1230,7 +1230,7 @@
         "practical-design"
       ],
       "references": [],
-      "sha256": "c2842e26b3867e0948e3cd245569fb456ea255697fbd909d344e9de9e5600a26",
+      "sha256": "0a0f5ac60ec1c6c76f621fc60eb39e3fd5148444896f5800d86f1b71ecc6fe78",
       "slug": "from-schematic-to-prototype",
       "source": "curriculum/power-electronics/practical-design/from-schematic-to-prototype.md",
       "sources_verification": "not-verified-online",
@@ -1275,7 +1275,7 @@
         "practical-design"
       ],
       "references": [],
-      "sha256": "8af7415a698ed10bf8bf4e4820aa09092727265b21371a7113ca8cc8343806ed",
+      "sha256": "962f49b18073bab258af88d79e06e751ecdb5db07cec15af7c012f6e12c6b3c7",
       "slug": "from-schematic-to-prototype-zh",
       "source": "curriculum/power-electronics/practical-design/from-schematic-to-prototype.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1524,7 +1524,7 @@
         "high-side-driving-and-isolation"
       ],
       "references": [],
-      "sha256": "339d1f8eb5eb0e51d300cacd0441a2d3214110845ab6ca0d23e03f8eca68599f",
+      "sha256": "854f7b308e39a71d896deb6ad4de2a28200797af1116860928e69b466b974b9e",
       "slug": "insulation-creepage-and-clearance",
       "source": "curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.md",
       "sources_verification": "not-verified-online",
@@ -1569,7 +1569,7 @@
         "high-side-driving-and-isolation-zh"
       ],
       "references": [],
-      "sha256": "52c574b4adb9a23a4088464db270ed4434b6624cadd84f0478e277ea12e71c3c",
+      "sha256": "edf6b07985181081f34cce2e77df461d7c0f28d7e634958a6cb2c3d002c41385",
       "slug": "insulation-creepage-and-clearance-zh",
       "source": "curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1833,7 +1833,7 @@
       "learning_objectives": [
         "Say why an efficiency near 99 % cannot be found from input and output power alone",
         "State the uncertainty of a loss measured as a difference and as heat",
-        "Choose between the two methods"
+        "Choose between the difference and the heat"
       ],
       "level": "undergraduate",
       "module": "pe.practical",
@@ -1844,7 +1844,7 @@
         "loss-breakdown-and-efficiency-curves"
       ],
       "references": [],
-      "sha256": "f8eabea9b96d0cc1d2df972e58cbfc7b99f14cdcaa7b0a05b3d0491d8171ee7b",
+      "sha256": "374c2dd6062fd64720d351555da75b72c412b6cc94ab56a8ea913a707f244b69",
       "slug": "measuring-efficiency-and-loss",
       "source": "curriculum/power-electronics/practical-design/measuring-efficiency-and-loss.md",
       "sources_verification": "not-verified-online",
@@ -1880,7 +1880,7 @@
       "learning_objectives": [
         "说明为什么接近 99 % 的效率不能只靠输入功率和输出功率求得",
         "给出按差值和按热量测得的损耗各自的不确定度",
-        "在两种方法之间作出选择"
+        "在差值法和热量法之间作出选择"
       ],
       "level": "undergraduate",
       "module": "pe.practical",
@@ -1891,7 +1891,7 @@
         "loss-breakdown-and-efficiency-curves-zh"
       ],
       "references": [],
-      "sha256": "b8773e0497995340b115ede46f230f247e717e73c94fc15dded131ce621f285e",
+      "sha256": "53bd6c7de2fa195857c4a7003293d573d46ed2d58492a1d2dea3c1edd9dc86d0",
       "slug": "measuring-efficiency-and-loss-zh",
       "source": "curriculum/power-electronics/practical-design/measuring-efficiency-and-loss.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2212,9 +2212,9 @@
       ],
       "language": "en",
       "learning_objectives": [
-        "Size a pre-charge resistor from the peak current, the charging time and the energy it absorbs",
-        "Set an overcurrent, overvoltage and overtemperature threshold between normal operation and the limit of the hardware",
-        "Compute what a detection delay adds to the current, voltage or temperature actually reached"
+        "Size a pre-charge resistor from peak current, charging time and absorbed energy",
+        "Set overcurrent, overvoltage and overtemperature thresholds between normal operation and the hardware's limit",
+        "Compute what a detection delay adds to the value actually reached"
       ],
       "level": "undergraduate",
       "module": "pe.practical",
@@ -2225,7 +2225,7 @@
         "dead-time-miller-turn-on-and-protection"
       ],
       "references": [],
-      "sha256": "5e4e321e2a5e3ad362d567c0bcb1ad0beb5869182cabed9909feb006362d0d38",
+      "sha256": "82c4cbd5702ee6cc256e8a52cef1385150a9b0f622802e6a45d48c0eee0826b8",
       "slug": "precharge-and-converter-protection",
       "source": "curriculum/power-electronics/practical-design/precharge-and-converter-protection.md",
       "sources_verification": "not-verified-online",
@@ -2261,7 +2261,7 @@
       "learning_objectives": [
         "根据峰值电流、充电时间和吸收的能量选定预充电电阻",
         "在正常运行与硬件极限之间设定过流、过压和过温阈值",
-        "计算检测延迟使实际达到的电流、电压或温度增加多少"
+        "计算检测延迟使实际达到的数值增加多少"
       ],
       "level": "undergraduate",
       "module": "pe.practical",
@@ -2272,7 +2272,7 @@
         "dead-time-miller-turn-on-and-protection-zh"
       ],
       "references": [],
-      "sha256": "f6892c42e4dcc42a984133b5b901966e46c5e89bc61f85b69029ebd4d27bf4eb",
+      "sha256": "9a73b51432d938cc3ec75b73d2ab3909ec8999ad7f00266648174589251a21df",
       "slug": "precharge-and-converter-protection-zh",
       "source": "curriculum/power-electronics/practical-design/precharge-and-converter-protection.zh-CN.md",
       "sources_verification": "not-verified-online",
