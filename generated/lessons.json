@@ -277,6 +277,110 @@
       "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-002-2007",
+        "mit-18-03sc-2011"
+      ],
+      "concept": "complex-numbers-for-ac-circuits",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/complex_numbers.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write a complex number in rectangular and in polar form, and convert between the two",
+        "Add, multiply and divide complex numbers, and say what multiplying by j does to an arrow",
+        "Explain why a sine of any amplitude and phase can be handled as one complex number"
+      ],
+      "level": "beginner",
+      "module": "f.ac",
+      "next": [
+        "phasors-impedance-and-ac-power"
+      ],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "218221be326fe4bea78188b72c72f7a379265b4d759989ccd61fdbf3190613d4",
+      "slug": "complex-numbers-for-ac-circuits",
+      "source": "curriculum/foundations/circuits/complex-numbers-for-ac-circuits.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Complex numbers for AC circuits",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "original",
+      "translations": {
+        "en": "complex-numbers-for-ac-circuits",
+        "zh-CN": "complex-numbers-for-ac-circuits-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/complex-numbers-for-ac-circuits/"
+    },
+    {
+      "academic_references": [
+        "mit-6-002-2007",
+        "mit-18-03sc-2011"
+      ],
+      "concept": "complex-numbers-for-ac-circuits",
+      "covers": [],
+      "domain": "foundations",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/foundations/complex_numbers.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把复数写成直角坐标形式和极坐标形式，并在两者之间换算",
+        "做复数的加法、乘法和除法，并说明乘以 j 对箭头做了什么",
+        "解释为什么任意幅值和相位的正弦量都可以当作一个复数来处理"
+      ],
+      "level": "beginner",
+      "module": "f.ac",
+      "next": [
+        "phasors-impedance-and-ac-power-zh"
+      ],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "18a0dd804f39fc39b40bccdcee0016f5e6583baa7754fafb2136400526bb445f",
+      "slug": "complex-numbers-for-ac-circuits-zh",
+      "source": "curriculum/foundations/circuits/complex-numbers-for-ac-circuits.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "交流电路用到的复数",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "circuits",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "complex-numbers-for-ac-circuits",
+        "zh-CN": "complex-numbers-for-ac-circuits-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/foundations/complex-numbers-for-ac-circuits-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "components-stage",
       "covers": [
@@ -1714,7 +1818,8 @@
         "switching-cells-and-steady-state-balance"
       ],
       "prerequisites": [
-        "periodic-waveforms-average-rms-and-harmonics"
+        "periodic-waveforms-average-rms-and-harmonics",
+        "complex-numbers-for-ac-circuits"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
@@ -1766,7 +1871,8 @@
         "switching-cells-and-steady-state-balance-zh"
       ],
       "prerequisites": [
-        "periodic-waveforms-average-rms-and-harmonics-zh"
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "complex-numbers-for-ac-circuits-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"

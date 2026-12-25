@@ -14,7 +14,7 @@
   },
   "counts": {
     "available": 6,
-    "draft": 43,
+    "draft": 45,
     "external": 34,
     "outline": 8,
     "planned": 48
@@ -24,7 +24,7 @@
     {
       "counts": {
         "available": 2,
-        "draft": 8,
+        "draft": 10,
         "external": 1,
         "outline": 3,
         "planned": 11
@@ -391,6 +391,54 @@
             },
             {
               "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/complex_numbers.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Write a complex number in rectangular and in polar form, and convert between the two",
+                "Add, multiply and divide complex numbers, and say what multiplying by j does to an arrow",
+                "Explain why a sine of any amplitude and phase can be handled as one complex number"
+              ],
+              "prerequisites": [
+                "periodic-waveforms-average-rms-and-harmonics"
+              ],
+              "slug": "complex-numbers-for-ac-circuits",
+              "title": "Complex numbers for AC circuits",
+              "translations": {
+                "zh-CN": "complex-numbers-for-ac-circuits-zh"
+              },
+              "url": "/academy/foundations/complex-numbers-for-ac-circuits/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/foundations/complex_numbers.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把复数写成直角坐标形式和极坐标形式，并在两者之间换算",
+                "做复数的加法、乘法和除法，并说明乘以 j 对箭头做了什么",
+                "解释为什么任意幅值和相位的正弦量都可以当作一个复数来处理"
+              ],
+              "prerequisites": [
+                "periodic-waveforms-average-rms-and-harmonics-zh"
+              ],
+              "slug": "complex-numbers-for-ac-circuits-zh",
+              "title": "交流电路用到的复数",
+              "translations": {
+                "en": "complex-numbers-for-ac-circuits"
+              },
+              "url": "/academy/foundations/complex-numbers-for-ac-circuits-zh/"
+            },
+            {
+              "availability": "draft",
               "estimated_time": 50,
               "format": "aipe-lesson-v3",
               "kind": "lesson",
@@ -404,7 +452,8 @@
                 "Separate active, reactive and apparent power, and compute a power factor"
               ],
               "prerequisites": [
-                "periodic-waveforms-average-rms-and-harmonics"
+                "periodic-waveforms-average-rms-and-harmonics",
+                "complex-numbers-for-ac-circuits"
               ],
               "slug": "phasors-impedance-and-ac-power",
               "title": "Phasors, impedance and AC power",
@@ -428,7 +477,8 @@
                 "区分有功功率、无功功率和视在功率，并计算功率因数"
               ],
               "prerequisites": [
-                "periodic-waveforms-average-rms-and-harmonics-zh"
+                "periodic-waveforms-average-rms-and-harmonics-zh",
+                "complex-numbers-for-ac-circuits-zh"
               ],
               "slug": "phasors-impedance-and-ac-power-zh",
               "title": "相量、阻抗与交流功率",

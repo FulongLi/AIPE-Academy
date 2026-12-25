@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 8 | 3 | 1 | 11 |
+| Foundations | 12 | 2 | 10 | 3 | 1 | 11 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 43 | 8 | 34 | 48 |
+| **All** | 71 | 6 | 45 | 8 | 34 | 48 |
 
 ## 1. Foundations
 
@@ -94,14 +94,16 @@ Requires: `f.dc-circuits`, `f.calculus`.
 
 Requires: `f.quantities`, `f.dynamics`.
 
-**2 of 2 lessons written** · 0 website articles · 0 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Periodic waveforms: average, RMS and harmonics (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics/`, en) | lesson | draft | Compute the average and the RMS value of rectangular, triangular and sinusoidal waveforms | `capacitors-inductors-and-rc-rl-transients` |
 | 周期波形：平均值、有效值与谐波 (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/`, zh-CN) | lesson | draft | 计算矩形波、三角波和正弦波的平均值与有效值 | `capacitors-inductors-and-rc-rl-transients-zh` |
-| Phasors, impedance and AC power (`/academy/foundations/phasors-impedance-and-ac-power/`, en) | lesson | draft | Replace a sinusoidal voltage or current by a phasor, and add phasors | `periodic-waveforms-average-rms-and-harmonics` |
-| 相量、阻抗与交流功率 (`/academy/foundations/phasors-impedance-and-ac-power-zh/`, zh-CN) | lesson | draft | 用相量表示正弦电压或电流，并做相量加法 | `periodic-waveforms-average-rms-and-harmonics-zh` |
+| Complex numbers for AC circuits (`/academy/foundations/complex-numbers-for-ac-circuits/`, en) | lesson | draft | Write a complex number in rectangular and in polar form, and convert between the two | `periodic-waveforms-average-rms-and-harmonics` |
+| 交流电路用到的复数 (`/academy/foundations/complex-numbers-for-ac-circuits-zh/`, zh-CN) | lesson | draft | 把复数写成直角坐标形式和极坐标形式，并在两者之间换算 | `periodic-waveforms-average-rms-and-harmonics-zh` |
+| Phasors, impedance and AC power (`/academy/foundations/phasors-impedance-and-ac-power/`, en) | lesson | draft | Replace a sinusoidal voltage or current by a phasor, and add phasors | `periodic-waveforms-average-rms-and-harmonics`, `complex-numbers-for-ac-circuits` |
+| 相量、阻抗与交流功率 (`/academy/foundations/phasors-impedance-and-ac-power-zh/`, zh-CN) | lesson | draft | 用相量表示正弦电压或电流，并做相量加法 | `periodic-waveforms-average-rms-and-harmonics-zh`, `complex-numbers-for-ac-circuits-zh` |
 
 ### 1.7 Computation and numerics (`f.computation`)
 
