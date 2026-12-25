@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 470.03" width="290" height="309.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电流环闭合后，电感电流在该环路穿越频率以下跟随给定</title>
+<desc id="figure-desc">电流闭环的两幅伯德图。幅值保持在 0 dB 附近，在 11.6 kHz 处下降 3 dB。相位在低频接近零，在 2 kHz 处滞后 4.3°，在 10 kHz 处滞后 50.5°。测得的点在 10 kHz 以下落在曲线上，在 20 kHz 处比相位曲线低几度。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电流环闭合后，电感电流在该环路穿越频率以下</text>
+<text x="6" y="51.28" class="t">跟随给定</text>
+<text x="6" y="75.48" class="s secf">每安培给定对应的电感电流：幅值（dB）和相位（度）随</text>
+<text x="6" y="99.68" class="s secf">频率的变化；曲线为模型，圆点在开关仿真上测得</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="88.8" x2="418" y2="88.8" class="grid thin"/>
+<text x="48.9" y="94.64" class="s secf num" text-anchor="end">−9</text>
+<line x1="58" y1="69.6" x2="418" y2="69.6" class="grid thin"/>
+<text x="48.9" y="75.44" class="s secf num" text-anchor="end">−6</text>
+<line x1="58" y1="50.4" x2="418" y2="50.4" class="grid thin"/>
+<text x="48.9" y="56.24" class="s secf num" text-anchor="end">−3</text>
+<line x1="58" y1="31.2" x2="418" y2="31.2" class="grid thin"/>
+<text x="48.9" y="37.04" class="s secf num" text-anchor="end">0 dB</text>
+<line x1="58" y1="31.2" x2="418" y2="31.2" class="zero thin"/>
+<line x1="58" y1="12" x2="58" y2="108" class="grid thin"/>
+<line x1="191.38" y1="12" x2="191.38" y2="108" class="grid thin"/>
+<line x1="324.77" y1="12" x2="324.77" y2="108" class="grid thin"/>
+<text x="58" y="128.86" class="s secf num" text-anchor="middle"></text>
+<text x="191.38" y="128.86" class="s secf num" text-anchor="middle"></text>
+<text x="324.77" y="128.86" class="s secf num" text-anchor="middle"></text>
+<line x1="333.59" y1="12" x2="333.59" y2="108" class="sec dash"/>
+<text x="326" y="99.04" class="s" text-anchor="end">−3 dB：11.6 kHz</text>
+<polyline points="58,31.66 62,31.72 66,31.78 70,31.86 74,31.94 78,32.03 82,32.12 86,32.23 90,32.34 94,32.46 98,32.59 102,32.72 106,32.86 110,33 114,33.15 118,33.29 122,33.43 126,33.56 130,33.69 134,33.81 138,33.91 142,34 146,34.07 150,34.12 154,34.15 158,34.15 162,34.12 166,34.07 170,33.98 174,33.87 178,33.71 182,33.53 186,33.3 190,33.04 194,32.74 198,32.4 202,32.02 206,31.61 210,31.16 214,30.68 218,30.17 222,29.65 226,29.11 230,28.57 234,28.04 238,27.53 242,27.05 246,26.62 250,26.25 254,25.95 258,25.75 262,25.65 266,25.67 270,25.83 274,26.13 278,26.58 282,27.2 286,27.99 290,28.95 294,30.09 298,31.41 302,32.9 306,34.57 310,36.42 314,38.42 318,40.59 322,42.91 326,45.37 330,47.97 334,50.69 338,53.52 342,56.46 346,59.5 350,62.63 354,65.84 358,69.12 362,72.47 366,75.87 370,79.32 374,82.82 378,86.37 382,89.95 386,93.56 390,97.19 394,100.86 398,104.54 402,108.25 406,111.97 410,115.7 414,119.45 418,123.21" class="s1 thick"/>
+<line x1="58" y1="247.05" x2="418" y2="247.05" class="grid thin"/>
+<text x="48.9" y="252.89" class="s secf num" text-anchor="end">−90</text>
+<line x1="58" y1="202.48" x2="418" y2="202.48" class="grid thin"/>
+<text x="48.9" y="208.32" class="s secf num" text-anchor="end">−45</text>
+<line x1="58" y1="157.9" x2="418" y2="157.9" class="grid thin"/>
+<text x="48.9" y="163.75" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="148" x2="58" y2="252" class="grid thin"/>
+<line x1="191.38" y1="148" x2="191.38" y2="252" class="grid thin"/>
+<line x1="324.77" y1="148" x2="324.77" y2="252" class="grid thin"/>
+<text x="58" y="272.86" class="s secf num" text-anchor="middle">100 Hz</text>
+<text x="191.38" y="272.86" class="s secf num" text-anchor="middle">1 kHz</text>
+<text x="324.77" y="272.86" class="s secf num" text-anchor="middle">10 kHz</text>
+<polyline points="58,159.24 62,159.32 66,159.39 70,159.46 74,159.54 78,159.61 82,159.68 86,159.75 90,159.81 94,159.86 98,159.91 102,159.94 106,159.97 110,159.98 114,159.99 118,159.97 122,159.95 126,159.91 130,159.85 134,159.79 138,159.71 142,159.62 146,159.51 150,159.41 154,159.29 158,159.18 162,159.06 166,158.95 170,158.84 174,158.75 178,158.67 182,158.61 186,158.58 190,158.57 194,158.61 198,158.68 202,158.81 206,159 210,159.26 214,159.59 218,160.01 222,160.52 226,161.14 230,161.87 234,162.72 238,163.69 242,164.8 246,166.03 250,167.41 254,168.91 258,170.55 262,172.32 266,174.2 270,176.19 274,178.29 278,180.47 282,182.72 286,185.04 290,187.41 294,189.81 298,192.23 302,194.65 306,197.06 310,199.45 314,201.81 318,204.12 322,206.38 326,208.58 330,210.71 334,212.76 338,214.73 342,216.63 346,218.44 350,220.16 354,221.8 358,223.36 362,224.84 366,226.23 370,227.55 374,228.79 378,229.96 382,231.06 386,232.1 390,233.07 394,233.98 398,234.83 402,235.63 406,236.38 410,237.08 414,237.74 418,238.36" class="s1 thick"/>
+<circle cx="191.38" cy="32.95" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="191.38" cy="158.59" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="231.54" cy="28.31" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="231.54" cy="162.2" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="284.62" cy="27.21" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="284.62" cy="184.55" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="324.77" cy="43.57" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="324.77" cy="209.35" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="364.92" cy="73.6" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="364.92" cy="229.84" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="231.54" y1="157.9" x2="231.54" y2="162.18" class="s2 thick"/>
+<text x="222.43" y="183.88" class="s" text-anchor="end">2 kHz: −4.3°</text>
+<line x1="324.77" y1="157.9" x2="324.77" y2="207.91" class="s2 thick"/>
+<text x="315.66" y="229.61" class="s" text-anchor="end">10 kHz: −50.5°</text>
+</g>
+<g transform="translate(0 402.51)">
+<line x1="6" y1="20.53" x2="39.38" y2="20.53" class="s1 thick"/>
+<text x="48.48" y="25.87" class="s">电流闭环，模型</text>
+<circle cx="186.82" cy="20.53" r="6.07" class="inkf" style="stroke:none"/>
+<text x="203.43" y="25.87" class="s">在开关电路上测得</text>
+<line x1="6" y1="46.4" x2="39.38" y2="46.4" class="s2 thick"/>
+<text x="48.48" y="51.74" class="s">两个穿越频率处的相位滞后</text>
+</g>
+</svg>
