@@ -151,4 +151,4 @@ python labs/power-electronics/control_voltage_mode.py --step-load 2.4
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[面向设计的传递函数分析](design-oriented-analysis-of-transfer-functions.zh-CN.md)。下一课：[电流模式控制](current-mode-control.zh-CN.md)。本课以[平均法与 Buck 变换器的小信号模型](averaging-and-the-buck-small-signal-model.zh-CN.md)为前提；基础部分“反馈、环路增益与稳定裕度”一课（计划中）将给出这里用到的术语的定义。
+上一课：[面向设计的传递函数分析](design-oriented-analysis-of-transfer-functions.zh-CN.md)。下一课：[电流模式控制](current-mode-control.zh-CN.md)。本课以[平均法与 Buck 变换器的小信号模型](averaging-and-the-buck-small-signal-model.zh-CN.md)和[反馈、环路增益与稳定裕度](../../foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md)为前提，后者给出这里用到的术语的定义。

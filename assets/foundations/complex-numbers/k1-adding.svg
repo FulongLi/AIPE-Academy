@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 229.74" width="720" height="375.94" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Arrows add head to tail: the horizontal parts add, and the vertical parts add</title>
+<desc id="figure-desc">An arrow of 230.9 V lies along the horizontal axis. From its tip a second arrow of 100 V rises at 60 degrees. A third arrow from the origin to the tip of the second is their sum: 294 V at 17.1 degrees. Dashed lines show the parts of the sum, 280.9 V horizontal and 86.6 V vertical.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Arrows add head to tail: the horizontal parts add, and the vertical parts add</text>
+<text x="6" y="22.55" class="s secf">Two voltages of one frequency and their sum, as RMS values in V</text>
+<g transform="translate(0 17.59)">
+<line x1="18" y1="132" x2="354.65" y2="132" class="zero thin"/>
+<line x1="26" y1="140" x2="26" y2="14" class="zero thin"/>
+<line x1="284.65" y1="132" x2="340.65" y2="132" class="sec dash"/>
+<line x1="340.65" y1="132" x2="340.65" y2="35.01" class="sec dash"/>
+<line x1="26" y1="132" x2="336.56" y2="36.27" class="s3 thick"/>
+<polygon points="340.65,35.01 336.04,34.55 337.09,37.98" class="s3f" style="stroke:none"/>
+<line x1="26" y1="132" x2="280.38" y2="132" class="s1 thick"/>
+<polygon points="284.65,132 280.38,130.2 280.38,133.8" class="s1f" style="stroke:none"/>
+<line x1="284.65" y1="132" x2="338.51" y2="38.71" class="s2 thick"/>
+<polygon points="340.65,35.01 336.96,37.81 340.07,39.61" class="s2f" style="stroke:none"/>
+<text x="155.33" y="141.17" class="s" text-anchor="middle">230.9 V</text>
+<text x="312.65" y="141.17" class="s" text-anchor="middle">50.0 V</text>
+<text x="345.54" y="87.5" class="s" text-anchor="start">86.6 V</text>
+<text x="177.33" y="78" class="s" text-anchor="end">294 V</text>
+</g>
+<g transform="translate(0 165.21)">
+<line x1="6" y1="20.02" x2="19.44" y2="20.02" class="s1 thick"/>
+<text x="23.11" y="22.37" class="s"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em"> = 230.9 V at 0°</tspan></text>
+<line x1="111.03" y1="20.02" x2="124.48" y2="20.02" class="s2 thick"/>
+<text x="128.14" y="22.37" class="s"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em"> = 100 V at 60°</tspan></text>
+<line x1="211.96" y1="20.02" x2="225.4" y2="20.02" class="s3 thick"/>
+<text x="229.07" y="22.37" class="s">sum = 294 V at 17.1°</text>
+<text x="6" y="35.93" class="s secf">V1 and V2 are the complex voltages that the text writes with a line under the letter.</text>
+<text x="6" y="48.4" class="s secf">The lengths alone would add to 330.9 V; the sum is shorter because the arrows point in different</text>
+<text x="6" y="59.03" class="s secf">directions.</text>
+</g>
+</svg>

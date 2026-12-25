@@ -1,6 +1,6 @@
 # Periodic waveforms: average, RMS and harmonics
 
-> Module: `f.ac` · Waveforms and AC, lesson 1 of 2 · Level: beginner · Suggested time: 45 minutes · Lab: `labs/foundations/periodic_waveforms.py`
+> Module: `f.ac` · Waveforms and AC, lesson 1 of 3 · Level: beginner · Suggested time: 45 minutes · Lab: `labs/foundations/periodic_waveforms.py`
 
 A converter makes its voltages by switching, so its waveforms are rectangles and triangles that repeat. Its average, its RMS value and the sines it is made of say what such a waveform does to a circuit.
 
@@ -139,4 +139,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Capacitors, inductors and RC/RL transients](capacitors-inductors-and-rc-rl-transients.md). Next: [Phasors, impedance and AC power](phasors-impedance-and-ac-power.md).
+Previous: [RLC circuits and resonance](rlc-circuits-and-resonance.md). Next: [Complex numbers for AC circuits](complex-numbers-for-ac-circuits.md).

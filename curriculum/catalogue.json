@@ -168,6 +168,94 @@
     "language": "en"
   },
   {
+    "title": "RLC circuits and resonance",
+    "slug": "rlc-circuits-and-resonance",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dynamics",
+    "concept": "rlc-circuits-and-resonance",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.md",
+    "language": "en",
+    "prerequisites": [
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "periodic-waveforms-average-rms-and-harmonics"
+    ],
+    "learning_objectives": [
+      "Find the natural frequency and the characteristic impedance of an inductor and a capacitor",
+      "Tell from the quality factor whether a step response rings, how high it overshoots and how long it lasts",
+      "Explain why a circuit driven at its natural frequency swings further than its drive"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/rlc_resonance.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "RLC 电路与谐振",
+    "slug": "rlc-circuits-and-resonance-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.dynamics",
+    "concept": "rlc-circuits-and-resonance",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/rlc-circuits-and-resonance.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "periodic-waveforms-average-rms-and-harmonics-zh"
+    ],
+    "learning_objectives": [
+      "求出一只电感和一只电容的固有频率和特征阻抗",
+      "由品质因数判断阶跃响应是否振荡、超调多高、持续多久",
+      "解释为什么按固有频率驱动的电路，摆幅会超过驱动本身"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007"
+    ],
+    "labs": [
+      "labs/foundations/rlc_resonance.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
     "title": "Rates, areas and first-order equations",
     "slug": "rates-areas-and-first-order-equations",
     "domain": "foundations",
@@ -276,7 +364,8 @@
       "rates-areas-and-first-order-equations"
     ],
     "next": [
-      "periodic-waveforms-average-rms-and-harmonics"
+      "periodic-waveforms-average-rms-and-harmonics",
+      "rlc-circuits-and-resonance"
     ],
     "learning_objectives": [
       "Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage",
@@ -321,7 +410,8 @@
       "rates-areas-and-first-order-equations-zh"
     ],
     "next": [
-      "periodic-waveforms-average-rms-and-harmonics-zh"
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "rlc-circuits-and-resonance-zh"
     ],
     "learning_objectives": [
       "由电流求电容电压的斜率，由电压求电感电流的斜率",
@@ -338,6 +428,190 @@
       "labs/foundations/storage_transients.py"
     ],
     "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Electric and magnetic fields, flux and induction",
+    "slug": "fields-flux-and-induction",
+    "domain": "foundations",
+    "track": "physics",
+    "module": "f.electromagnetism",
+    "concept": "fields-flux-and-induction",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electromagnetism/fields-flux-and-induction.md",
+    "language": "en",
+    "prerequisites": [
+      "rates-areas-and-first-order-equations",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "magnetic-circuits-and-inductance"
+    ],
+    "learning_objectives": [
+      "Find the electric field between two plates, and the magnetic field strength that a winding produces in a core",
+      "Go from field strength to flux density, flux and the flux linkage of a coil",
+      "Explain the inductor law and the voltage ratio of two windings with Faraday's law"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-8-02-2007",
+      "mit-6-013-2005"
+    ],
+    "labs": [
+      "labs/foundations/fields_and_induction.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电场、磁场、磁通与电磁感应",
+    "slug": "fields-flux-and-induction-zh",
+    "domain": "foundations",
+    "track": "physics",
+    "module": "f.electromagnetism",
+    "concept": "fields-flux-and-induction",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electromagnetism/fields-flux-and-induction.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "rates-areas-and-first-order-equations-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "magnetic-circuits-and-inductance-zh"
+    ],
+    "learning_objectives": [
+      "求两块极板之间的电场，以及绕组在磁芯中产生的磁场强度",
+      "由磁场强度依次求出磁通密度、磁通和线圈的磁链",
+      "用法拉第定律解释电感的电路定律和两个绕组的电压比"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-8-02-2007",
+      "mit-6-013-2005"
+    ],
+    "labs": [
+      "labs/foundations/fields_and_induction.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Magnetic circuits, inductance and saturation",
+    "slug": "magnetic-circuits-and-inductance",
+    "domain": "foundations",
+    "track": "magnetism-and-measurement",
+    "module": "f.magnetism",
+    "concept": "magnetic-circuits-and-inductance",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electromagnetism/magnetic-circuits-and-inductance.md",
+    "language": "en",
+    "prerequisites": [
+      "fields-flux-and-induction",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "switching-cells-and-steady-state-balance"
+    ],
+    "learning_objectives": [
+      "Compute the reluctance of a core and of an air gap, and the inductance of a winding on them",
+      "Choose turns and gap for a wanted inductance, and check the peak flux density against saturation",
+      "Say what saturation does to the inductance and to the current of an inductor"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-013-2005",
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/foundations/magnetic_circuits.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "磁路、电感与饱和",
+    "slug": "magnetic-circuits-and-inductance-zh",
+    "domain": "foundations",
+    "track": "magnetism-and-measurement",
+    "module": "f.magnetism",
+    "concept": "magnetic-circuits-and-inductance",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/electromagnetism/magnetic-circuits-and-inductance.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "fields-flux-and-induction-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "switching-cells-and-steady-state-balance-zh"
+    ],
+    "learning_objectives": [
+      "计算磁芯和气隙的磁阻，以及绕在上面的绕组的电感",
+      "按所需电感选定匝数和气隙，并对照饱和检查峰值磁通密度",
+      "说明饱和对电感值和电感电流的影响"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-013-2005",
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/foundations/magnetic_circuits.py"
+    ],
+    "estimated_time": 60,
     "tools": [
       {
         "id": "python",
@@ -365,7 +639,8 @@
       "capacitors-inductors-and-rc-rl-transients"
     ],
     "next": [
-      "phasors-impedance-and-ac-power"
+      "phasors-impedance-and-ac-power",
+      "complex-numbers-for-ac-circuits"
     ],
     "learning_objectives": [
       "Compute the average and the RMS value of rectangular, triangular and sinusoidal waveforms",
@@ -410,7 +685,8 @@
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
-      "phasors-impedance-and-ac-power-zh"
+      "phasors-impedance-and-ac-power-zh",
+      "complex-numbers-for-ac-circuits-zh"
     ],
     "learning_objectives": [
       "计算矩形波、三角波和正弦波的平均值与有效值",
@@ -438,6 +714,96 @@
     "sources_verification": "not-verified-online"
   },
   {
+    "title": "Complex numbers for AC circuits",
+    "slug": "complex-numbers-for-ac-circuits",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.ac",
+    "concept": "complex-numbers-for-ac-circuits",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/complex-numbers-for-ac-circuits.md",
+    "language": "en",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics"
+    ],
+    "next": [
+      "phasors-impedance-and-ac-power"
+    ],
+    "learning_objectives": [
+      "Write a complex number in rectangular and in polar form, and convert between the two",
+      "Add, multiply and divide complex numbers, and say what multiplying by j does to an arrow",
+      "Explain why a sine of any amplitude and phase can be handled as one complex number"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007",
+      "mit-18-03sc-2011"
+    ],
+    "labs": [
+      "labs/foundations/complex_numbers.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "交流电路用到的复数",
+    "slug": "complex-numbers-for-ac-circuits-zh",
+    "domain": "foundations",
+    "track": "circuits",
+    "module": "f.ac",
+    "concept": "complex-numbers-for-ac-circuits",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/circuits/complex-numbers-for-ac-circuits.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "periodic-waveforms-average-rms-and-harmonics-zh"
+    ],
+    "next": [
+      "phasors-impedance-and-ac-power-zh"
+    ],
+    "learning_objectives": [
+      "把复数写成直角坐标形式和极坐标形式，并在两者之间换算",
+      "做复数的加法、乘法和除法，并说明乘以 j 对箭头做了什么",
+      "解释为什么任意幅值和相位的正弦量都可以当作一个复数来处理"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-002-2007",
+      "mit-18-03sc-2011"
+    ],
+    "labs": [
+      "labs/foundations/complex_numbers.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
     "title": "Phasors, impedance and AC power",
     "slug": "phasors-impedance-and-ac-power",
     "domain": "foundations",
@@ -452,7 +818,8 @@
     "source": "curriculum/foundations/circuits/phasors-impedance-and-ac-power.md",
     "language": "en",
     "prerequisites": [
-      "periodic-waveforms-average-rms-and-harmonics"
+      "periodic-waveforms-average-rms-and-harmonics",
+      "complex-numbers-for-ac-circuits"
     ],
     "next": [
       "switching-cells-and-steady-state-balance"
@@ -497,7 +864,8 @@
     "source": "curriculum/foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "periodic-waveforms-average-rms-and-harmonics-zh"
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "complex-numbers-for-ac-circuits-zh"
     ],
     "next": [
       "switching-cells-and-steady-state-balance-zh"
@@ -518,6 +886,180 @@
       "labs/foundations/phasors_ac_power.py"
     ],
     "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Transfer functions and Bode plots",
+    "slug": "transfer-functions-and-bode-plots",
+    "domain": "foundations",
+    "track": "signals-and-control",
+    "module": "f.signals",
+    "concept": "transfer-functions-and-bode-plots",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.md",
+    "language": "en",
+    "prerequisites": [
+      "phasors-impedance-and-ac-power",
+      "rlc-circuits-and-resonance"
+    ],
+    "next": [
+      "feedback-loop-gain-and-stability-margins"
+    ],
+    "learning_objectives": [
+      "Write the transfer function of a simple circuit with the variable s, and find its poles and zeros",
+      "Sketch gain in decibels and phase in degrees against frequency from corner frequencies, slopes and a quality factor",
+      "Say how much of a given frequency an LC filter lets through"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011"
+    ],
+    "labs": [
+      "labs/foundations/transfer_functions.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "传递函数与 Bode 图",
+    "slug": "transfer-functions-and-bode-plots-zh",
+    "domain": "foundations",
+    "track": "signals-and-control",
+    "module": "f.signals",
+    "concept": "transfer-functions-and-bode-plots",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/signals/transfer-functions-and-bode-plots.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "phasors-impedance-and-ac-power-zh",
+      "rlc-circuits-and-resonance-zh"
+    ],
+    "next": [
+      "feedback-loop-gain-and-stability-margins-zh"
+    ],
+    "learning_objectives": [
+      "用变量 s 写出简单电路的传递函数，并找出它的极点和零点",
+      "根据转折频率、斜率和品质因数，画出以分贝表示的增益和以度表示的相位随频率变化的草图",
+      "说明 LC 滤波器让某个给定频率通过多少"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-003-2011"
+    ],
+    "labs": [
+      "labs/foundations/transfer_functions.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Feedback, loop gain and stability margins",
+    "slug": "feedback-loop-gain-and-stability-margins",
+    "domain": "foundations",
+    "track": "signals-and-control",
+    "module": "f.signals",
+    "concept": "feedback-loop-gain-and-stability-margins",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.md",
+    "language": "en",
+    "prerequisites": [
+      "transfer-functions-and-bode-plots"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Find the loop gain of a feedback loop and say what it does to the error",
+      "Read crossover frequency, phase margin and gain margin on the Bode plot of a loop gain",
+      "Predict from the phase margin how the closed loop answers a step"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/foundations/feedback_margins.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "反馈、环路增益与稳定裕度",
+    "slug": "feedback-loop-gain-and-stability-margins-zh",
+    "domain": "foundations",
+    "track": "signals-and-control",
+    "module": "f.signals",
+    "concept": "feedback-loop-gain-and-stability-margins",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "transfer-functions-and-bode-plots-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "求出反馈环路的环路增益，并说明它对误差的作用",
+      "在环路增益的 Bode 图上读出穿越频率、相位裕度和增益裕度",
+      "根据相位裕度预测闭环对阶跃的响应"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-302-2007"
+    ],
+    "labs": [
+      "labs/foundations/feedback_margins.py"
+    ],
+    "estimated_time": 60,
     "tools": [
       {
         "id": "python",
@@ -2571,7 +3113,8 @@
     "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md",
     "language": "en",
     "prerequisites": [
-      "buck-converter-fundamentals"
+      "buck-converter-fundamentals",
+      "transfer-functions-and-bode-plots"
     ],
     "next": [
       "design-oriented-analysis-of-transfer-functions"
@@ -2611,7 +3154,8 @@
     "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "buck-converter-fundamentals"
+      "buck-converter-fundamentals",
+      "transfer-functions-and-bode-plots-zh"
     ],
     "next": [
       "design-oriented-analysis-of-transfer-functions-zh"
@@ -2739,7 +3283,8 @@
     "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md",
     "language": "en",
     "prerequisites": [
-      "averaging-and-the-buck-small-signal-model"
+      "averaging-and-the-buck-small-signal-model",
+      "feedback-loop-gain-and-stability-margins"
     ],
     "next": [
       "current-mode-control"
@@ -2784,7 +3329,8 @@
     "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "averaging-and-the-buck-small-signal-model-zh"
+      "averaging-and-the-buck-small-signal-model-zh",
+      "feedback-loop-gain-and-stability-margins-zh"
     ],
     "next": [
       "current-mode-control-zh"

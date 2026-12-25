@@ -143,4 +143,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Rates, areas and first-order equations](../mathematics/rates-areas-and-first-order-equations.md). Next: [Periodic waveforms: average, RMS and harmonics](periodic-waveforms-average-rms-and-harmonics.md).
+Previous: [Rates, areas and first-order equations](../mathematics/rates-areas-and-first-order-equations.md). Next: [RLC circuits and resonance](rlc-circuits-and-resonance.md).

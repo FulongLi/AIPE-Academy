@@ -149,4 +149,4 @@ Boost 变换器及其右半平面零点，见 AIPE 文章 [《从第一性原理
 - R. W. Erickson, D. Maksimović, *Fundamentals of Power Electronics*, 第 3 版, Springer, 2020：交流等效电路建模和变换器传递函数各章。
 - J. G. Kassakian, D. J. Perreault, G. C. Verghese, M. F. Schlecht, *Principles of Power Electronics*, 第 2 版, Cambridge University Press, 2023：动态与控制部分。
 
-教学顺序中的上一课：[电热迭代](../losses-and-thermal/electro-thermal-iteration.zh-CN.md)；本课以 [Buck 变换器基础](../dc-dc-conversion/buck-converter-fundamentals.md)（英文）为前提。下一课：[面向设计的传递函数分析](design-oriented-analysis-of-transfer-functions.zh-CN.md)。
+教学顺序中的上一课：[电热迭代](../losses-and-thermal/electro-thermal-iteration.zh-CN.md)；本课以 [Buck 变换器基础](../dc-dc-conversion/buck-converter-fundamentals.md)（英文）和[传递函数与 Bode 图](../../foundations/signals/transfer-functions-and-bode-plots.zh-CN.md)为前提。下一课：[面向设计的传递函数分析](design-oriented-analysis-of-transfer-functions.zh-CN.md)。
