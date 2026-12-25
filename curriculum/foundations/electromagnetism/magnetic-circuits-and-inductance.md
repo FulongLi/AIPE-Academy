@@ -50,7 +50,7 @@ The energy follows the reluctance: 89 % of $$\tfrac12 L i^2$$ is stored in the g
 
 ![Two falling curves against the gap length: the inductance above, with a line at the 150 microhenries wanted, and the flux density at 2.7 A below, with a line at the saturation of 0.35 tesla](../../../assets/foundations/fields-and-magnetics/m2-gap.svg)
 
-*Figure 4. Inductance, and the flux density a linear core would need at 2.7 A, against the length of the gap, with 30 turns; on the website the gap can be changed.*
+*Figure 4. Inductance, and the flux density a linear core would need at 2.7 A, against the length of the gap, with 30 turns; on the AIPE website the gap can be changed.*
 
 At the peak current $$i_{pk}$$ the flux linkage is $$L\,i_{pk}$$. It is shared by $$N$$ turns and spread over the cross-section $$A$$:
 
