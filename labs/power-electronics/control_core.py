@@ -174,12 +174,16 @@ class Plant:
         i_c = (i_l - i_load - v_c / r) / (1.0 + self.esr / r)
         return v_c + self.esr * i_c
 
+    def rates(self, i_l: float, v_c: float, v_switch: float, load: float, i_load: float) -> tuple[float, float]:
+        i_c = (i_l - i_load - v_c / load) / (1.0 + self.esr / load)
+        return (v_switch - v_c - self.esr * i_c) / self.inductance, i_c / self.capacitance
+
     def step(self, i_l: float, v_c: float, v_switch: float, h: float, load: float | None = None, i_load: float = 0.0) -> tuple[float, float]:
-        """One semi-implicit Euler step: the current first, with the old voltage, then the voltage with the new current."""
+        """One step of the circuit with the switch-node voltage held: a predictor and a corrector (second order)."""
         r = self.load if load is None else load
-        i_l = i_l + h * (v_switch - self.output(i_l, v_c, r, i_load)) / self.inductance
-        i_c = (i_l - i_load - v_c / r) / (1.0 + self.esr / r)
-        return i_l, v_c + h * i_c / self.capacitance
+        di, dv = self.rates(i_l, v_c, v_switch, r, i_load)
+        di2, dv2 = self.rates(i_l + h * di, v_c + h * dv, v_switch, r, i_load)
+        return i_l + 0.5 * h * (di + di2), v_c + 0.5 * h * (dv + dv2)
 
 
 @dataclass(frozen=True)
@@ -218,19 +222,29 @@ class Compensator:
 
     # ---- state-space form: lead-lag sections first, the integrator last, so that the output is continuous
     def start(self, output: float) -> list[float]:
-        """State with a constant output and zero error."""
-        return [0.0] * len(self.zeros) + [output]
+        """State with a constant output and zero error: the lags, the integrator and the last input of each stage."""
+        return [0.0] * len(self.zeros) + [output] + [0.0] * (len(self.zeros) + 1)
 
     def advance(self, state: list[float], error: float, h: float, low: float = -math.inf, high: float = math.inf) -> float:
-        """Advance by one step with the given error; the integrator is held inside [low, high]. Returns the output."""
+        """Advance by one step to the given error; the integrator is held inside [low, high]. Returns the output.
+
+        Each stage takes its input as the mean of the value at the start and at the end of the step (second order).
+        """
+        count = len(self.zeros)
+        last = state[count + 1:]
         u = error
         for k, (zero, pole) in enumerate(zip(self.zeros, self.poles)):
             w_p = 2.0 * math.pi * pole
-            lag = state[k] + (u - state[k]) * (1.0 - math.exp(-w_p * h))
+            mean = 0.5 * (u + last[k])
+            last[k] = u
+            lag = state[k] + (mean - state[k]) * (1.0 - math.exp(-w_p * h))
             state[k] = lag
             u = lag + (pole / zero) * (u - lag)
-        state[-1] = min(max(state[-1] + h * 2.0 * math.pi * self.integrator * u, low), high)
-        return state[-1]
+        mean = 0.5 * (u + last[count])
+        last[count] = u
+        state[count] = min(max(state[count] + h * 2.0 * math.pi * self.integrator * mean, low), high)
+        state[count + 1:] = last
+        return state[count]
 
 
 def loop_gain(plant: Plant, compensator: Compensator, s: complex, ramp: float = V_RAMP, sense: float = SENSE_GAIN) -> complex:
@@ -362,7 +376,7 @@ def simulate(plant: Plant, compensator: Compensator | None, duration: float, eve
     open_duty = plant.duty if duty is None else duty
     i_l, v_c = plant.current, plant.v_out  # steady state of the averaged circuit, without ripple: the switched circuit starts slightly off its periodic state and rings at the resonance until that has died out
     state = None if compensator is None else compensator.start(open_duty * ramp)
-    control = open_duty * ramp
+    control = (open_duty if duty_wave is None else min(max(duty_wave(0.0), 0.0), 1.0)) * ramp
     pending = sorted(events, key=lambda e: e.time)
     trace = Trace()
     for period in range(periods):
@@ -383,20 +397,22 @@ def simulate(plant: Plant, compensator: Compensator | None, duration: float, eve
         sum_v = sum_i = 0.0
         for k in range(steps_per_period):
             v_out = plant.output(i_l, v_c, load, i_extra)
+            before = control
             if compensator is not None:
                 control = compensator.advance(state, reference - sense * v_out, h, 0.0, ramp)
             elif duty_wave is not None:
-                control = min(max(duty_wave(t0 + k * h), 0.0), 1.0) * ramp
+                control = min(max(duty_wave(t0 + (k + 1) * h), 0.0), 1.0) * ramp  # its value at the end of the step
             if not switched:
                 share = control / ramp
             else:
+                # The control voltage moves from `before` to `control` over the step, the sawtooth from r0 to r1.
                 r0, r1 = ramp * k / steps_per_period, ramp * (k + 1) / steps_per_period
-                if latched_off or control <= r0:
+                if latched_off or before <= r0:
                     share, latched_off = 0.0, True
                 elif control >= r1:
                     share = 1.0
                 else:
-                    share, latched_off = (control - r0) / (r1 - r0), True
+                    share, latched_off = (before - r0) / ((r1 - r0) - (control - before)), True
             i_l, v_c = plant.step(i_l, v_c, share * v_in, h, load, i_extra)
             sum_v += v_out
             sum_i += i_l
