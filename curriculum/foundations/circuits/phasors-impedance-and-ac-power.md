@@ -22,7 +22,7 @@ In a circuit driven by one sine, every voltage and every current is a sine of th
 
 *Figure 2. The height of the tip of a turning arrow, drawn against the angle.*
 
-Let an arrow of length $$\hat{X}$$ turn anticlockwise at a constant rate, once per period. The height of its tip traces a sine:
+Let an arrow of length $$\hat{X}$$ turn anticlockwise at a constant rate, once per period. The height of its tip, the vertical or imaginary part of the last lesson, traces a sine:
 
 $$
 x(t) = \hat{X}\,\sin(\omega t + \varphi), \qquad \omega = 2\pi f

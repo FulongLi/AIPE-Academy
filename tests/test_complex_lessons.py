@@ -136,6 +136,9 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertEqual(answers[:4], ["4.0 A", "−3.0 A", "(4.0 − j 3.0) A", "(4.0 + j 3.0) A"])
         self.assertEqual(answers[7:11], ["(5.48 + j 11.34) V", "(236.42 + j 11.34) V", "236.7 V", "2.7°"])
         for language in ("en", "zh-CN"):
+            # The question gives the first voltage with the two decimals that the parts of the answer are added from.
+            self.assertIn(f(polar(d["first"])[0], 2, "V"), text(SLUG, language).partition("<details>")[0])
+            self.assertEqual(f(float(f(polar(d["first"])[0], 2)) + float(f(v(d["second"]["rectangular"]["horizontal"]), 2)), 2), "236.42")
             body = text(SLUG, language).partition("<details>")[2]
             for string in answers:
                 self.assertIn(string, body, f"{language}: the answers do not hold {string!r}")
@@ -188,7 +191,7 @@ class FigureTests(unittest.TestCase):
             "k1-arrow": ["100 V", "60°", "50.0 V", "86.6 V"],
             "k1-quadrants": ["53.1°", "126.9°", "−53.1°"],
             "k1-adding": ["230.9 V", "50.0 V", "86.6 V", "294 V", "17.1°", "330.9 V"],
-            "k1-multiplying": ["100 V, 60°", "100 V, 150°", "100 V, −120°", "90°"],
+            "k1-multiplying": ["100 V", "60°", "150°", "−120°", "90°"],
             "k1-unit-arrow": ["cos 60° = 0.500", "sin 60° = 0.866", "1.047 rad"],
         }
         strings = set(quoted_numbers()[SLUG])
