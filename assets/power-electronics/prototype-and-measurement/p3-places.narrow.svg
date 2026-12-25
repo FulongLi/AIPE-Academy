@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 422.19" width="290" height="278.26" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Where a sensor sits decides which current it sees and which potential it rides on</title>
+<desc id="figure-desc">A circuit. At the left the DC-link capacitor stands between the upper and the lower rail, and beside it two resistors in series form a divider whose tap leads to the converter that reads the voltage. Two switches in series form the leg. A current sensor can sit in three places: in the phase output between the middle of the leg and the inductor, which is highlighted; between the lower switch and the lower rail; and in the lower rail between capacitor and leg.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Where a sensor sits decides which</text>
+<text x="6" y="51.28" class="t">current it sees and which potential it</text>
+<text x="6" y="76.92" class="t">rides on</text>
+<text x="6" y="101.12" class="s secf">One leg of the inverter with three places for</text>
+<text x="6" y="125.32" class="s secf">a current sensor and a divider across the DC</text>
+<text x="6" y="149.52" class="s secf">link; a circuit, not to scale</text>
+<g transform="translate(0 155.04)">
+<rect x="288.88" y="73.25" width="52.5" height="10.5" rx="6.07" class="accent f"/>
+<polyline points="52.63,89 52.63,26 115.63,26 262.63,26" class="ink"/>
+<polyline points="115.63,26 115.63,36.5" class="ink"/>
+<polyline points="115.63,78.5 115.63,131" class="ink"/>
+<polyline points="115.63,104.75 144.82,104.75" class="ink"/>
+<polyline points="52.63,131 52.63,194 115.63,194 168.13,194" class="ink"/>
+<polyline points="115.63,173 115.63,194" class="ink"/>
+<polyline points="210.13,194 262.63,194 262.63,183.5" class="ink"/>
+<polyline points="262.63,68 262.63,89" class="ink"/>
+<polyline points="262.63,131 262.63,141.5" class="ink"/>
+<polyline points="262.63,78.5 294.13,78.5" class="ink"/>
+<polyline points="336.13,78.5 357.13,78.5" class="ink"/>
+<polyline points="399.13,78.5 417.82,78.5" class="ink"/>
+<path d="M 52.63 89 L 52.63 106.85" class="ink"/>
+<path d="M 52.63 113.15 L 52.63 131" class="ink"/>
+<path d="M 42.13 106.85 L 63.13 106.85" class="ink"/>
+<path d="M 42.13 113.15 L 63.13 113.15" class="ink"/>
+<path d="M 115.63 78.5 L 115.63 68" class="ink"/>
+<path d="M 115.63 47 L 115.63 36.5" class="ink"/>
+<path d="M 110.38 57.5 L 110.38 47 L 120.88 47 L 120.88 68 L 110.38 68 L 110.38 57.5" class="ink"/>
+<path d="M 115.63 173 L 115.63 162.5" class="ink"/>
+<path d="M 115.63 141.5 L 115.63 131" class="ink"/>
+<path d="M 110.38 152 L 110.38 141.5 L 120.88 141.5 L 120.88 162.5 L 110.38 162.5 L 110.38 152" class="ink"/>
+<path d="M 273.13 41.75 L 278.38 52.25" class="ink"/>
+<path d="M 267.88 52.25 L 273.13 41.75" class="ink"/>
+<path d="M 278.38 52.25 L 267.88 52.25" class="ink"/>
+<path d="M 267.88 41.75 L 278.38 41.75" class="ink"/>
+<path d="M 262.63 62.75 L 273.13 62.75" class="ink"/>
+<path d="M 273.13 31.25 L 262.63 31.25" class="ink"/>
+<path d="M 262.63 26 L 262.63 39.65" class="ink"/>
+<path d="M 262.63 68 L 262.63 47" class="ink"/>
+<path d="M 273.13 62.75 L 273.13 31.25" class="ink"/>
+<path d="M 252.13 52.25 L 252.13 57.5" class="ink"/>
+<path d="M 248.98 57.5 L 248.98 36.5" class="ink"/>
+<path d="M 236.38 57.5 L 248.98 57.5" class="ink"/>
+<path d="M 252.13 54.35 L 262.63 54.35" class="ink"/>
+<path d="M 252.13 39.65 L 262.63 39.65" class="ink"/>
+<path d="M 255.28 47 L 262.63 47" class="ink"/>
+<path d="M 255.28 47 L 259.85 48.98 L 259.85 45.02 Z" class="inkf" style="stroke:none"/>
+<path d="M 252.13 44.38 L 252.13 49.62" class="ink"/>
+<path d="M 252.13 36.5 L 252.13 41.75" class="ink"/>
+<path d="M 264.23 62.75 C 264.23 63.62 263.51 64.34 262.63 64.34 C 261.75 64.34 261.04 63.62 261.04 62.75 C 261.04 61.88 261.75 61.16 262.63 61.16 C 263.51 61.16 264.23 61.88 264.23 62.75 Z" class="inkf" style="stroke:none"/>
+<path d="M 264.23 31.25 C 264.23 32.12 263.51 32.84 262.63 32.84 C 261.75 32.84 261.04 32.12 261.04 31.25 C 261.04 30.38 261.75 29.66 262.63 29.66 C 263.51 29.66 264.23 30.38 264.23 31.25 Z" class="inkf" style="stroke:none"/>
+<path d="M 273.13 104.75 L 278.38 115.25" class="ink"/>
+<path d="M 267.88 115.25 L 273.13 104.75" class="ink"/>
+<path d="M 278.38 115.25 L 267.88 115.25" class="ink"/>
+<path d="M 267.88 104.75 L 278.38 104.75" class="ink"/>
+<path d="M 262.63 125.75 L 273.13 125.75" class="ink"/>
+<path d="M 273.13 94.25 L 262.63 94.25" class="ink"/>
+<path d="M 262.63 89 L 262.63 102.65" class="ink"/>
+<path d="M 262.63 131 L 262.63 110" class="ink"/>
+<path d="M 273.13 125.75 L 273.13 94.25" class="ink"/>
+<path d="M 252.13 115.25 L 252.13 120.5" class="ink"/>
+<path d="M 248.98 120.5 L 248.98 99.5" class="ink"/>
+<path d="M 236.38 120.5 L 248.98 120.5" class="ink"/>
+<path d="M 252.13 117.35 L 262.63 117.35" class="ink"/>
+<path d="M 252.13 102.65 L 262.63 102.65" class="ink"/>
+<path d="M 255.28 110 L 262.63 110" class="ink"/>
+<path d="M 255.28 110 L 259.85 111.98 L 259.85 108.02 Z" class="inkf" style="stroke:none"/>
+<path d="M 252.13 107.38 L 252.13 112.62" class="ink"/>
+<path d="M 252.13 99.5 L 252.13 104.75" class="ink"/>
+<path d="M 264.23 125.75 C 264.23 126.62 263.51 127.34 262.63 127.34 C 261.75 127.34 261.04 126.62 261.04 125.75 C 261.04 124.88 261.75 124.16 262.63 124.16 C 263.51 124.16 264.23 124.88 264.23 125.75 Z" class="inkf" style="stroke:none"/>
+<path d="M 264.23 94.25 C 264.23 95.12 263.51 95.84 262.63 95.84 C 261.75 95.84 261.04 95.12 261.04 94.25 C 261.04 93.38 261.75 92.66 262.63 92.66 C 263.51 92.66 264.23 93.38 264.23 94.25 Z" class="inkf" style="stroke:none"/>
+<path d="M 262.63 183.5 L 262.63 173" class="ink"/>
+<path d="M 262.63 152 L 262.63 141.5" class="ink"/>
+<path d="M 257.38 162.5 L 257.38 152 L 267.88 152 L 267.88 173 L 257.38 173 L 257.38 162.5" class="ink"/>
+<path d="M 210.13 194 L 199.63 194" class="ink"/>
+<path d="M 178.63 194 L 168.13 194" class="ink"/>
+<path d="M 189.13 199.25 L 178.63 199.25 L 178.63 188.75 L 199.63 188.75 L 199.63 199.25 L 189.13 199.25" class="ink"/>
+<path d="M 336.13 78.5 L 325.63 78.5" class="ink"/>
+<path d="M 304.63 78.5 L 294.13 78.5" class="ink"/>
+<path d="M 315.13 83.75 L 304.63 83.75 L 304.63 73.25 L 325.63 73.25 L 325.63 83.75 L 315.13 83.75" class="ink"/>
+<path d="M 386.53 78.5 C 386.53 77.39 386.97 76.32 387.76 75.53 C 388.55 74.74 389.62 74.3 390.73 74.3 C 391.84 74.3 392.92 74.74 393.7 75.53 C 394.49 76.32 394.93 77.39 394.93 78.5" class="ink"/>
+<path d="M 378.13 78.5 C 378.13 76.18 380.01 74.3 382.33 74.3 C 384.65 74.3 386.53 76.18 386.53 78.5" class="ink"/>
+<path d="M 369.73 78.5 C 369.73 76.18 371.61 74.3 373.93 74.3 C 376.25 74.3 378.13 76.18 378.13 78.5" class="ink"/>
+<path d="M 361.33 78.5 C 361.33 76.18 363.21 74.3 365.53 74.3 C 366.64 74.3 367.72 74.74 368.5 75.53 C 369.29 76.32 369.73 77.39 369.73 78.5" class="ink"/>
+<path d="M 399.13 78.5 L 394.93 78.5" class="ink"/>
+<path d="M 357.13 78.5 L 361.33 78.5" class="ink"/>
+<circle cx="115.63" cy="26" r="1.79" class="inkf" style="stroke:none"/>
+<circle cx="115.63" cy="104.75" r="1.79" class="inkf" style="stroke:none"/>
+<circle cx="115.63" cy="194" r="1.79" class="inkf" style="stroke:none"/>
+<circle cx="262.63" cy="78.5" r="1.79" class="inkf" style="stroke:none"/>
+<circle cx="147.13" cy="104.75" r="2.31" class="ink white"/>
+<circle cx="420.13" cy="78.5" r="2.31" class="ink white"/>
+<text x="69.43" y="116.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="104.08" y="63.76" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">t</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="104.08" y="158.26" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="274.18" y="158.33" class="" text-anchor="start">2</text>
+<text x="274.18" y="179.19" class="secf" text-anchor="start">low side</text>
+<text x="189.13" y="222.24" class="" text-anchor="middle">3</text>
+<text x="189.13" y="243.1" class="secf" text-anchor="middle">DC link</text>
+<text x="315.13" y="41.92" class="" text-anchor="middle">1</text>
+<text x="315.13" y="62.78" class="secf" text-anchor="middle">phase</text>
+<text x="378.13" y="63.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="156.58" y="111.01" class="" text-anchor="start">to ADC</text>
+<text x="410.68" y="105.76" class="" text-anchor="end">phase a</text>
+<text x="47.91" y="32.26" class="s" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 413.09)">
+
+</g>
+</svg>
