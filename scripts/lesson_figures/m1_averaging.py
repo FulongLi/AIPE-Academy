@@ -320,7 +320,7 @@ def fig_echo() -> Figure:
     plot.xaxis()
     plot.xticks([3.0, 4.0, math.log10(half)], ["1 kHz", "10 kHz", T("50 kHz", "50 kHz")])
     fig.cursor = s * 0.4
-    fig.legend([("line", "s1", T("answer at the test frequency ", "测试频率 ") + sym("f") + T(" (the model)", " 处的响应（模型）")),
+    fig.legend([("line", "s1", T("answer at the test frequency ", "测试频率 ") + sym("f") + T(" (model)", " 处的响应（模型）")),
                 ("line", "s2", T("echo at ", "回声，位于 ") + sym("f", "s", f" {MINUS} ") + sym("f")),
                 ("dot", "inkf", T("read from the switched simulation", "从开关仿真中读出"))])
     return fig

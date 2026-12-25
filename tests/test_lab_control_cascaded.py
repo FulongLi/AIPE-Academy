@@ -103,7 +103,7 @@ class Defaults(unittest.TestCase):
 
     def test_default_time_domain_values(self):
         step = RESULT["load_step"]
-        self.assertAlmostEqual(v(step["cascade"]["largest_deviation"]), -0.2611, places=4)
+        self.assertAlmostEqual(v(step["cascade"]["largest_deviation"]), -0.2612, places=4)
         self.assertAlmostEqual(v(step["cascade"]["settling_time"]), 1.84e-3, places=6)
         self.assertFalse(step["cascade"]["reference_reaches_limit"])
         over = RESULT["overload"]
@@ -111,11 +111,15 @@ class Defaults(unittest.TestCase):
         self.assertAlmostEqual(v(over["single_loop"]["held_current"]), 6.0, places=3)
         self.assertAlmostEqual(v(over["cascade"]["held_current"]), 4.0, places=3)
         self.assertAlmostEqual(v(over["cascade"]["sagged_voltage"]), 8.0, places=2)
-        self.assertAlmostEqual(v(over["cascade"]["peak_current"]), 4.28, places=2)
+        self.assertAlmostEqual(v(over["cascade"]["peak_current"]), 4.275, places=2)
+        # Within a period the current swings above its mean by about half the ripple at the sagged output voltage.
+        half_ripple = 0.5 * 8.0 * (1.0 - 8.0 / V_IN) / (L * F_SW)
+        self.assertAlmostEqual(v(over["cascade"]["instantaneous_peak_when_settled"]), 4.0 + half_ripple, delta=0.01)
+        self.assertAlmostEqual(v(over["cascade"]["instantaneous_peak"]), 4.47, places=2)
         self.assertAlmostEqual(v(case("none")["overshoot"]), 6.31, places=2)
         self.assertAlmostEqual(v(case("clamping")["overshoot"]), 0.15, places=2)
         self.assertAlmostEqual(v(case("back-calculation")["overshoot"]), 0.0, places=3)
-        self.assertEqual([round(v(case(s)["recovery_time"]) * 1e3, 2) for s in lab.SCHEMES], [2.92, 0.74, 0.89])
+        self.assertEqual([round(v(case(s)["recovery_time"]) * 1e3, 2) for s in lab.SCHEMES], [2.91, 0.73, 0.88])
         self.assertAlmostEqual(v(case("none")["integrator_peak"]), 25.3, places=1)
 
     def test_the_simulation_rests_at_the_operating_point_without_an_event(self):
@@ -138,6 +142,9 @@ class Trends(unittest.TestCase):
         margins = [v(row["phase_margin"]) for row in rows]
         dips = [abs(v(row["dip"])) for row in rows]
         overshoots = [v(row["overshoot"]) for row in rows]
+        # On the switched circuit the ripple passes through the gains: more overshoot than on the averaged model.
+        self.assertEqual([("overshoot_switched" in row) for row in rows], [False] * 6 + [True])
+        self.assertGreater(v(rows[-1]["overshoot_switched"]), v(rows[-1]["overshoot"]) + 4.0)
         self.assertEqual(margins, sorted(margins, reverse=True))
         self.assertEqual(dips, sorted(dips, reverse=True))
         self.assertEqual(overshoots, sorted(overshoots))
@@ -208,9 +215,25 @@ class LimitingCases(unittest.TestCase):
             self.assertAlmostEqual(v(finer["overshoot"]), v(case(scheme)["overshoot"]), delta=0.002)
             self.assertAlmostEqual(v(finer["recovery_time"]), v(case(scheme)["recovery_time"]), delta=1.5e-5)
             self.assertAlmostEqual(v(finer["peak_current"]), v(case(scheme)["peak_current"]), delta=0.005)
+        # The reference step at the inner crossover, where the result is most sensitive: averaged and switched.
         row = RESULT["separation"][-1]
-        finest = lab.reference_step(lab.Design(design.inner, lab.design_outer(design.inner, 10e3)), 10e3, steps_per_period=200)
-        self.assertAlmostEqual(v(finest["overshoot"]), v(row["overshoot"]), delta=0.3)
+        fastest = lab.Design(design.inner, lab.design_outer(design.inner, 10e3))
+        self.assertAlmostEqual(v(lab.reference_step(fastest, 10e3, steps_per_period=40)["overshoot"]), v(row["overshoot"]), delta=0.04)
+        self.assertAlmostEqual(v(lab.reference_step(fastest, 10e3, switched=True, steps_per_period=200)["overshoot"]), v(row["overshoot_switched"]), delta=0.04)
+        self.assertAlmostEqual(v(lab.load_step(fastest, steps_per_period=200, periods=120)["largest_deviation"]), v(row["dip"]), delta=5e-5)
+
+    def test_extrapolation_to_a_step_of_zero(self):
+        design = lab.design()
+        events = ((20, "load", 4.0),)
+        coarse = lab.simulate_once(design, 100, events, steps_per_period=50)
+        fine = lab.simulate_once(design, 100, events, steps_per_period=100)
+        both = lab.simulate(design, 100, events)
+        for a, b, c in zip(coarse.v_out, fine.v_out, both.v_out):
+            self.assertAlmostEqual(c, 2.0 * b - a, places=12)
+        # What the step leaves is of first order: halving it halves the distance to the extrapolated value.
+        k = min(range(100), key=lambda n: both.v_out[n])
+        self.assertAlmostEqual((coarse.v_out[k] - both.v_out[k]) / (fine.v_out[k] - both.v_out[k]), 2.0, delta=1e-9)
+        self.assertEqual(lab.simulate(design, 30, events, refine=False).v_out, lab.simulate_once(design, 30, events).v_out)
 
 
 class Agreement(unittest.TestCase):
@@ -271,7 +294,7 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(result["inner"]["measurement"], {"executed": False, "reason": "--no-measurement"})
         self.assertAlmostEqual(v(lab.analyse(outer_crossover=7e3, measure=False)["outer"]["phase_margin"]), v(RESULT["separation"][5]["phase_margin"]), places=6)
         self.assertAlmostEqual(v(case("back-calculation", result)["overshoot"]),
-                               v(RESULT["windup"]["back_calculation_against_tracking_time"][2]["overshoot"]), places=6)
+                               v(RESULT["windup"]["back_calculation_against_tracking_time"][1]["overshoot"]), places=6)
 
 
 if __name__ == "__main__":

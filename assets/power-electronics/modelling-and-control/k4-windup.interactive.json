@@ -22,8 +22,8 @@
         "zh-CN": "无"
       },
       "alt": {
-        "en": "Without anti-windup the integrator reaches 25.3 A at most; after the overload the output overshoots by 6.31 V and is within 1 % of 12 V after 2.92 ms.",
-        "zh-CN": "Without anti-windup，积分器最大达到 25.3 A；过载结束后输出超调 6.31 V，2.92 ms 后回到 12 V 的 1 % 以内。"
+        "en": "Without anti-windup the integrator reaches 25.3 A at most; after the overload the output overshoots by 6.31 V and is within 1 % of 12 V after 2.91 ms.",
+        "zh-CN": "无抗饱和时，积分器最大达到 25.3 A；过载结束后输出超调 6.31 V，2.91 ms 后回到 12 V 的 1 % 以内。"
       },
       "readouts": [
         {
@@ -42,8 +42,8 @@
             "zh-CN": "回到 12 V 的 1 % 以内需要"
           },
           "value": {
-            "en": "2.92 ms",
-            "zh-CN": "2.92 ms"
+            "en": "2.91 ms",
+            "zh-CN": "2.91 ms"
           }
         },
         {
@@ -65,8 +65,8 @@
         "zh-CN": "停止积分"
       },
       "alt": {
-        "en": "With clamping the integrator reaches 2.8 A at most; after the overload the output overshoots by 0.15 V and is within 1 % of 12 V after 0.74 ms.",
-        "zh-CN": "With clamping，积分器最大达到 2.8 A；过载结束后输出超调 0.15 V，0.74 ms 后回到 12 V 的 1 % 以内。"
+        "en": "With clamping the integrator reaches 2.8 A at most; after the overload the output overshoots by 0.15 V and is within 1 % of 12 V after 0.73 ms.",
+        "zh-CN": "停止积分时，积分器最大达到 2.8 A；过载结束后输出超调 0.15 V，0.73 ms 后回到 12 V 的 1 % 以内。"
       },
       "readouts": [
         {
@@ -85,8 +85,8 @@
             "zh-CN": "回到 12 V 的 1 % 以内需要"
           },
           "value": {
-            "en": "0.74 ms",
-            "zh-CN": "0.74 ms"
+            "en": "0.73 ms",
+            "zh-CN": "0.73 ms"
           }
         },
         {
@@ -105,11 +105,11 @@
       "frame": "k4-windup.f03",
       "value": {
         "en": "Back-calculation",
-        "zh-CN": "反算"
+        "zh-CN": "反计算"
       },
       "alt": {
-        "en": "With back-calculation the integrator reaches 2.6 A at most; after the overload the output overshoots by 0.00 V and is within 1 % of 12 V after 0.89 ms.",
-        "zh-CN": "With back-calculation，积分器最大达到 2.6 A；过载结束后输出超调 0.00 V，0.89 ms 后回到 12 V 的 1 % 以内。"
+        "en": "With back-calculation the integrator reaches 2.6 A at most; after the overload the output overshoots by 0.00 V and is within 1 % of 12 V after 0.88 ms.",
+        "zh-CN": "采用反计算时，积分器最大达到 2.6 A；过载结束后输出超调 0.00 V，0.88 ms 后回到 12 V 的 1 % 以内。"
       },
       "readouts": [
         {
@@ -128,8 +128,8 @@
             "zh-CN": "回到 12 V 的 1 % 以内需要"
           },
           "value": {
-            "en": "0.89 ms",
-            "zh-CN": "0.89 ms"
+            "en": "0.88 ms",
+            "zh-CN": "0.88 ms"
           }
         },
         {

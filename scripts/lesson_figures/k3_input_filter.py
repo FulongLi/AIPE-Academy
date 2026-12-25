@@ -120,7 +120,7 @@ def fig_impedances(resistance: float = lab.DAMPING_RESISTANCE) -> Figure:
                    "占空比恒定时的输入阻抗在变换器自身的谐振频率处下凹，其后上升。"), fixed=True)
     fig.text(6.0, s * 1.0, T(f"damping resistance {resistance_name(resistance)}", f"阻尼电阻 {resistance_name(resistance)}"), "s")
     fig.text(6.0, s * 2.4, T(f"peak of the filter impedance: {peak}", f"滤波器阻抗的峰值：{peak}"), "s")
-    fig.text(6.0, s * 3.8, T(f"largest change of the loop gain {change}: ", f"环路增益的最大变化 {change}：") + verdict_name(verdict), "s")
+    fig.text(6.0, s * 3.8, T(f"loop gain changes by up to {change}: " if narrow() else f"largest change of the loop gain {change}: ", f"环路增益的最大变化 {change}：") + verdict_name(verdict), "s")
     plot = Plot(fig, 40, s * 4.8, 380, 180, XR, (-1.6, 2.6))
     plot.grid([-1.0, 0.0, 1.0, 2.0], ["0.1", "1", "10", unit("100", OMEGA)], zero=False)
     log_ticks(plot, DECADES, DECADE_LABELS)
@@ -261,7 +261,7 @@ def fig_loop_gain() -> Figure:
                    "两幅随频率（100 Hz 到 50 kHz）变化的图，各有三条曲线。上图是环路增益的幅值，三种情形都在 10 kHz 附近降到 1；"
                    "无阻尼滤波器时在 5 kHz 附近有一个尖锐的凹陷和尖峰。下图是相位：无滤波器和有阻尼滤波器的曲线几乎重合，始终远高于 −180°；"
                    "无阻尼滤波器时相位在 5 kHz 附近下跌 360° 并停在那里。"))
-    fig.text(6.0, s * 1.0, T(f"phase margin without filter {margins[0]}, with damping {margins[1]}", f"相位裕度：无滤波器 {margins[0]}，有阻尼 {margins[1]}"), "s")
+    fig.text(6.0, s * 1.0, T((f"margin: no filter {margins[0]}, damped {margins[1]}" if narrow() else f"phase margin without filter {margins[0]}, with damping {margins[1]}"), f"相位裕度：无滤波器 {margins[0]}，有阻尼 {margins[1]}"), "s")
     root = khz(v(data["loop_gain"]["unstable_root"]["frequency"]))
     fig.text(6.0, s * 2.4, T(f"without damping: unstable (root at {root})", f"无阻尼：不稳定（根在 {root}）"), "s")
     curves = [(lab.bode(lambda x: lab.loop_gain(x, source), LOW, HIGH, 40, FINE if source is bare else None), cls)

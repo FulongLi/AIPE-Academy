@@ -43,9 +43,15 @@ Outputs (JSON)
                      recovery time, the largest value of the integrator; and back-calculation against T_t
 
     Time-domain values are read on the means over each switching period of a simulation of the switched circuit
-    (trailing-edge modulator, as in control_core.simulate), so the switching ripple is not in them. Events happen
-    at the start of a switching period. The recovery of the load step is the time after which the mean stays
-    within 5 mV of the reference; the recovery after the overload uses 1 % of the reference.
+    (trailing-edge modulator, as in control_core.simulate), so the switching ripple is not in them; the largest
+    instantaneous inductor current of the overload is given beside its mean. Every run is made at two time steps
+    and extrapolated to a step of zero, as control_core.simulate does. The overshoot of the reference step (0.1 V)
+    is that of the averaged circuit, the model the phase margins belong to; for the fastest outer loop the
+    overshoot on the switched circuit, where the ripple passes through both gains, is given beside it. Events
+    happen at the start of a switching period. The recovery of the load step is the time after which the mean
+    stays within 5 mV of the reference (two periods after the last one outside, as in the other control labs); the
+    recovery after the overload is the end of the last period whose mean lies outside 1 % of the reference. The
+    controllers read the instantaneous inductor current and output voltage, ripple included.
 
 Validation performed by the script
     Each loop gain has magnitude one at its crossover and passes through one only once. The phase margin of the
@@ -53,7 +59,7 @@ Validation performed by the script
     loop. The operating point equals that of labs/power-electronics/switching_cell.py. The averaged circuit under
     the same controllers gives the same dip of the load step within 2 %. During the overload the current
     reference sits on its limit and the mean inductor current settles on it; the output settles at limit times
-    overload resistance. The test of this lab repeats the simulations with half the time step.
+    overload resistance. The tests repeat the simulations with half the time step and find the printed digits unchanged.
 
 Limits
     A model result, not a measurement: averaged small-signal loop gains and a time-stepping simulation of ideal
@@ -90,7 +96,7 @@ LOWER_LIMIT = 0.0           # A, assumed: the converter is not asked to take cur
 OVERLOAD_LOAD = 2.0         # Ohm
 OVERLOAD_TIME = 2e-3        # s
 TRACKING_TIME = 1e-4        # s, assumed
-TRACKING_TIMES = (2e-5, 1e-4, 4e-4, 4e-3)                   # s, the sweep of the back-calculation
+TRACKING_TIMES = (1e-4, 4e-4, 4e-3)                   # s, the sweep of the back-calculation
 OUTER_CROSSOVERS = (500.0, 1e3, 2e3, 3e3, 5e3, 7e3, 10e3)   # Hz, the steps of the interactive figure
 SCHEMES = ("none", "clamping", "back-calculation")
 WANTED_MARGIN = 60.0        # degrees, the margin the voltage-mode lesson asks for
@@ -100,6 +106,7 @@ BAND = 0.005                # V, recovery band of the load step (as in the other
 RECOVERY_SHARE = 0.01       # recovery band after the overload, as a share of the reference
 MEASURE_AT = (1e3, 2e3, 5e3, 10e3, 20e3)                    # Hz; each divides the switching frequency
 STEPS_PER_PERIOD = 100
+AVERAGED_STEPS = 20         # steps per period of the averaged circuit, which has no switching instant to resolve
 ASSUMED = cc.ASSUMED + [
     "Current limit of 4 A, lower limit of 0 A and tracking time of 0.1 ms: assumed, describing no product.",
     "Both PI controllers have their zero at a fifth of their crossover; controllers are continuous, without sampling or delay; gains in physical units (A/V and 1/A).",
@@ -178,12 +185,28 @@ class Trace:
     i_ref: list
     integrator: list
     duty: list
+    i_peak: list      # the largest instantaneous inductor current of each period
     end: tuple = ()   # the state after the last step
 
 
 def simulate(design_: Design, periods: int, events: tuple = (), scheme: str = "clamping", tracking_time: float = TRACKING_TIME,
              limit: float = CURRENT_LIMIT, switched: bool = True, steps_per_period: int = STEPS_PER_PERIOD, reference_wave=None,
-             probe=None, start: tuple | None = None, plant: cc.Plant = PLANT) -> Trace:
+             probe=None, start: tuple | None = None, plant: cc.Plant = PLANT, refine: bool = True) -> Trace:
+    """The cascade in time (see simulate_once), with what the time step leaves in a result taken out to first order:
+    with `refine` the run is made at half the number of steps and at the full number, and every recorded value is
+    extrapolated to a step of zero from the two (twice the finer less the coarser), as control_core.simulate does.
+    A printed value then keeps its digits when the step is made finer. A run with a probe or a given start is one run."""
+    if not refine or probe is not None or start is not None or steps_per_period % 2:
+        return simulate_once(design_, periods, events, scheme, tracking_time, limit, switched, steps_per_period, reference_wave, probe, start, plant)
+    coarse = simulate_once(design_, periods, events, scheme, tracking_time, limit, switched, steps_per_period // 2, reference_wave, None, None, plant)
+    fine = simulate_once(design_, periods, events, scheme, tracking_time, limit, switched, steps_per_period, reference_wave, None, None, plant)
+    both = lambda a, b: [2.0 * y - x for x, y in zip(a, b)]
+    return Trace(fine.time, *(both(getattr(coarse, name), getattr(fine, name)) for name in ("v_out", "i_l", "i_ref", "integrator", "duty", "i_peak")), end=fine.end)
+
+
+def simulate_once(design_: Design, periods: int, events: tuple = (), scheme: str = "clamping", tracking_time: float = TRACKING_TIME,
+                  limit: float = CURRENT_LIMIT, switched: bool = True, steps_per_period: int = STEPS_PER_PERIOD, reference_wave=None,
+                  probe=None, start: tuple | None = None, plant: cc.Plant = PLANT) -> Trace:
     """The cascade in time, from its steady state. events: (period index, name, value) with name 'load' or 'reference'.
 
     scheme treats the outer integrator while the current reference is on a limit: 'none' integrates on, 'clamping'
@@ -207,7 +230,7 @@ def simulate(design_: Design, periods: int, events: tuple = (), scheme: str = "c
     i_ref = plant.current if reference_wave is not None else min(max(k_pv * (reference - plant.output(i_l, v_c, load)) + x_v, LOWER_LIMIT), limit)
     duty = before = min(max(k_pi * (i_ref - i_l) + x_i, 0.0), 1.0)
     pending = sorted(events)
-    trace = Trace([], [], [], [], [], [])
+    trace = Trace([], [], [], [], [], [], [])
     for period in range(periods):
         while pending and pending[0][0] <= period:
             _, name, value = pending.pop(0)
@@ -219,6 +242,7 @@ def simulate(design_: Design, periods: int, events: tuple = (), scheme: str = "c
                 raise ValueError(f"unknown event {name!r}")
         latched_off = False
         sum_v = sum_i = 0.0
+        peak = i_l
         for k in range(steps_per_period):
             v_out = plant.output(i_l, v_c, load)
             if reference_wave is None:
@@ -253,6 +277,7 @@ def simulate(design_: Design, periods: int, events: tuple = (), scheme: str = "c
             i_l, v_c = plant.step(i_l, v_c, share * plant.v_in, h, load)
             sum_v += v_out
             sum_i += i_l
+            peak = max(peak, i_l)
             if probe is not None:
                 probe(period * plant.period + (k + 1) * h, i_l)
         trace.time.append((period + 1) * plant.period)
@@ -261,6 +286,7 @@ def simulate(design_: Design, periods: int, events: tuple = (), scheme: str = "c
         trace.i_ref.append(i_ref)
         trace.integrator.append(x_v)
         trace.duty.append(duty)
+        trace.i_peak.append(peak)
     trace.end = (i_l, v_c, x_v, x_i)
     return trace
 
@@ -278,7 +304,7 @@ def periodic_state(design_: Design, steps_per_period: int = STEPS_PER_PERIOD) ->
     """The state at the start of a period that repeats after one period of the switched circuit under both loops:
     found by Newton's method on the map of one period, so that a simulation begins without a start-up transient."""
     def after(state: tuple) -> tuple:
-        return simulate(design_, 1, start=state, steps_per_period=steps_per_period).end
+        return simulate_once(design_, 1, start=state, steps_per_period=steps_per_period).end
 
     state = rough_state(design_, True)
     for _ in range(20):
@@ -311,7 +337,7 @@ def measure_inner(inner: PI, frequency: float, amplitude: float = 0.1, steps_per
     if abs(PLANT.frequency / frequency - per) > 1e-9 or per < 4:
         raise ValueError("the test frequency must divide the switching frequency at least four times")
     w = 2.0 * math.pi * frequency
-    settle, measure = math.ceil(300 / per), max(2, math.ceil(40 / per))  # 3 ms for the output to follow, then whole periods
+    settle, measure = math.ceil(200 / per), max(2, math.ceil(40 / per))  # 2 ms for the output to follow, then whole periods
     first = settle * per * PLANT.period
     sums = [0.0, 0.0, 0]
 
@@ -360,7 +386,9 @@ def single_loop_step(periods: int = 300, at: int = 150) -> dict:
     return out
 
 
-def reference_step(design_: Design, crossover: float, switched: bool = True, steps_per_period: int = STEPS_PER_PERIOD) -> dict:
+def reference_step(design_: Design, crossover: float, switched: bool = False, steps_per_period: int | None = None) -> dict:
+    """A step of the reference by REFERENCE_STEP. On the averaged circuit by default: the model the margins belong to."""
+    steps_per_period = steps_per_period or (STEPS_PER_PERIOD if switched else AVERAGED_STEPS)
     at = 20
     periods = at + int(round(max(2e-3, 2.5 / crossover) * PLANT.frequency))
     trace = simulate(design_, periods, ((at, "reference", PLANT.v_out + REFERENCE_STEP),), switched=switched, steps_per_period=steps_per_period)
@@ -378,6 +406,8 @@ def separation_row(inner: PI, inner_crossover: float, crossover: float, simulate
            "meets_wanted_margin": margin >= WANTED_MARGIN}
     if simulate_:
         step = reference_step(design_, crossover)
+        if crossover == inner_crossover:  # where the ripple that passes through the outer gain tells most
+            row["overshoot_switched"] = reference_step(design_, crossover, switched=True)["overshoot"]
         row.update({"overshoot": step["overshoot"], "largest_reference": step["largest_reference"], "trace": step["trace"],
                     "dip": load_step(design_, periods=20 + max(60, int(round(1.5 / crossover * PLANT.frequency))))["largest_deviation"]})
     return row
@@ -405,13 +435,15 @@ def overload_case(design_: Design, scheme: str, tracking_time: float, limit: flo
         "scheme": scheme,
         "peak_current": q(max(trace.i_l[during]), "A"),
         "held_current": q(trace.i_l[release - 1], "A"),
+        "instantaneous_peak": q(max(trace.i_peak[during]), "A"),
+        "instantaneous_peak_when_settled": q(trace.i_peak[release - 1], "A"),
         "sagged_voltage": q(trace.v_out[release - 1], "V"),
         "reference_at_end_of_overload": q(trace.i_ref[release - 1], "A"),
         "integrator_peak": q(max(trace.integrator), "A"),
         "integrator_at_release": q(trace.integrator[release - 1], "A"),
         "overshoot": q(max(max(after) - PLANT.v_out, 0.0), "V"),
         "peak_voltage": q(max(after), "V"),
-        "recovery_time": q((outside[-1] + 2) * PLANT.period if outside else 0.0, "s"),
+        "recovery_time": q((outside[-1] + 1) * PLANT.period if outside else 0.0, "s"),  # the end of the last period outside the band
         "recovered": all(abs(value - PLANT.v_out) <= band for value in after[-50:]),
         "lowest_reference_after": q(min(trace.i_ref[release:]), "A"),
         "trace": packed(trace, start, ("v_out", "i_l", "i_ref", "integrator")),
@@ -483,7 +515,7 @@ def analyse(inner_crossover: float = INNER_CROSSOVER, outer_crossover: float = O
                                          "No AIPE tool and no circuit solver is used."],
         "inputs": {"inner_crossover": q(inner_crossover, "Hz"), "outer_crossover": q(outer_crossover, "Hz"), "current_limit": q(current_limit, "A"),
                    "lower_limit": q(LOWER_LIMIT, "A"), "overload_load": q(overload_load, "Ohm"), "overload_time": q(overload_time, "s"),
-                   "tracking_time": q(tracking_time, "s"), "zero_ratio": q(ZERO_RATIO, "")},
+                   "tracking_time": q(tracking_time, "s"), "zero_ratio": q(ZERO_RATIO, ""), "reference_step": q(REFERENCE_STEP, "V")},
         "operating_point": {"v_in": q(PLANT.v_in, "V"), "output_voltage": q(PLANT.v_out, "V"), "inductor_current": q(PLANT.current, "A"),
                             "duty": q(PLANT.duty, ""), "switching_frequency": q(PLANT.frequency, "Hz")},
         "inner": {
@@ -521,7 +553,7 @@ def analyse(inner_crossover: float = INNER_CROSSOVER, outer_crossover: float = O
     result["separation"] = [separation_row(inner, inner_crossover, value) for value in OUTER_CROSSOVERS if value <= inner_crossover]
 
     # The load step of the control lessons.
-    cascade, averaged, single = load_step(design_), load_step(design_, switched=False), single_loop_step()
+    cascade, averaged, single = load_step(design_), load_step(design_, switched=False, steps_per_period=AVERAGED_STEPS), single_loop_step()
     if abs(averaged["largest_deviation"]["value"] / cascade["largest_deviation"]["value"] - 1.0) > 0.02:
         raise ValueError("internal check failed: the switched circuit and the averaged circuit disagree about the dip of the load step")
     result["load_step"] = {"from_current": q(PLANT.current, "A"), "to_current": q(PLANT.v_out / STEP_LOAD, "A"), "band": q(BAND, "V"),
@@ -542,7 +574,7 @@ def analyse(inner_crossover: float = INNER_CROSSOVER, outer_crossover: float = O
         raise ValueError("internal check failed: clamping overshoots more than no anti-windup")
     result["overload"] = {"load": q(overload_load, "Ohm"), "current_asked": q(PLANT.v_out / overload_load, "A"), "duration": q(length * PLANT.period, "s"),
                           "limit": q(current_limit, "A"), "single_loop": single_loop_overload(overload_load, length),
-                          "cascade": {k: clamped[k] for k in ("peak_current", "held_current", "sagged_voltage", "trace")}}
+                          "cascade": {k: clamped[k] for k in ("peak_current", "held_current", "instantaneous_peak", "instantaneous_peak_when_settled", "sagged_voltage", "trace")}}
     sweep = []
     for value in sorted(set(TRACKING_TIMES) | {tracking_time}):
         case = by_scheme["back-calculation"] if value == tracking_time else overload_case(design_, "back-calculation", value, current_limit, overload_load, length)

@@ -15,12 +15,12 @@
 <text x="199.11" y="90.9" class="s secf" text-anchor="end">−</text>
 <line x1="217.31" y1="86.35" x2="217.31" y2="106.08" class="ink"/>
 <polygon points="217.31,116.7 221.78,106.08 212.85,106.08" class="inkf" style="stroke:none"/>
-<rect x="161.94" y="116.7" width="110.76" height="63.27" rx="7.59" class="neutral f"/>
+<rect x="176.54" y="116.7" width="81.55" height="63.27" rx="7.59" class="neutral f"/>
 <text x="217.31" y="142.41" class="" text-anchor="middle">PI</text>
-<text x="217.31" y="164.94" class="s secf" text-anchor="middle">电压环</text>
+<text x="217.31" y="164.94" class="s secf" text-anchor="middle">电压</text>
 <line x1="217.31" y1="179.97" x2="217.31" y2="199.69" class="ink"/>
 <polygon points="217.31,210.31 221.78,199.69 212.85,199.69" class="inkf" style="stroke:none"/>
-<rect x="161.94" y="210.31" width="110.76" height="63.27" rx="7.59" class="accent f"/>
+<rect x="176.54" y="210.31" width="81.55" height="63.27" rx="7.59" class="accent f"/>
 <polyline points="197.59,239.14 208.21,239.14 226.42,220.93 237.04,220.93" class="ink"/>
 <text x="217.31" y="258.55" class="s secf" text-anchor="middle">限幅</text>
 <line x1="217.31" y1="273.58" x2="217.31" y2="294.67" class="ink"/>
@@ -31,21 +31,21 @@
 <text x="199.11" y="334.12" class="s secf" text-anchor="end">−</text>
 <line x1="217.31" y1="329.57" x2="217.31" y2="349.29" class="ink"/>
 <polygon points="217.31,359.91 221.78,349.29 212.85,349.29" class="inkf" style="stroke:none"/>
-<rect x="161.94" y="359.91" width="110.76" height="63.27" rx="7.59" class="neutral f"/>
+<rect x="176.54" y="359.91" width="81.55" height="63.27" rx="7.59" class="neutral f"/>
 <text x="217.31" y="385.62" class="" text-anchor="middle">PI</text>
-<text x="217.31" y="408.15" class="s secf" text-anchor="middle">电流环</text>
+<text x="217.31" y="408.15" class="s secf" text-anchor="middle">电流</text>
 <line x1="217.31" y1="423.18" x2="217.31" y2="444.27" class="ink"/>
 <polygon points="217.31,454.89 221.78,444.27 212.85,444.27" class="inkf" style="stroke:none"/>
 <text x="227.94" y="442.37" class="s" text-anchor="start"><tspan font-style="italic">d</tspan></text>
-<rect x="161.94" y="454.89" width="110.76" height="63.27" rx="7.59" class="neutral f"/>
-<text x="217.31" y="480.6" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">id</tspan><tspan dy="-0.21em">(s)</tspan></text>
+<rect x="176.54" y="454.89" width="81.55" height="63.27" rx="7.59" class="neutral f"/>
+<text x="217.31" y="480.6" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">id</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="217.31" y="503.13" class="s secf" text-anchor="middle">变换器</text>
 <line x1="217.31" y1="518.16" x2="217.31" y2="539.25" class="ink"/>
 <polygon points="217.31,549.87 221.78,539.25 212.85,539.25" class="inkf" style="stroke:none"/>
 <text x="227.94" y="537.35" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<rect x="161.94" y="549.87" width="110.76" height="63.27" rx="7.59" class="neutral f"/>
-<text x="217.31" y="575.58" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan>(s)</text>
-<text x="217.31" y="598.11" class="s secf" text-anchor="middle">负载、电容</text>
+<rect x="176.54" y="549.87" width="81.55" height="63.27" rx="7.59" class="neutral f"/>
+<text x="217.31" y="575.58" class="" text-anchor="middle"><tspan font-style="italic">R</tspan> ∥ <tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">C</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="217.31" y="598.11" class="s secf" text-anchor="middle">负载</text>
 <line x1="217.31" y1="613.14" x2="217.31" y2="645" class="ink"/>
 <polygon points="217.31,655.62 221.78,645 212.85,645" class="inkf" style="stroke:none"/>
 <text x="227.94" y="643.73" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>

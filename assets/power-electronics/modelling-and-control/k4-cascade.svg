@@ -7,56 +7,56 @@
 <text x="6" y="34.47" class="s secf">Block diagram of the cascade on the buck converter; the limiter holds the current reference at 4 A or</text>
 <text x="6" y="45.1" class="s secf">less</text>
 <g transform="translate(0 9.18)">
-<line x1="19.58" y1="62" x2="36.91" y2="62" class="ink"/>
-<polygon points="41.19,62 36.91,60.2 36.91,63.8" class="inkf" style="stroke:none"/>
-<text x="28.55" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="50.97" y1="62" x2="55.24" y2="62" class="ink"/>
-<polygon points="59.52,62 55.24,60.2 55.24,63.8" class="inkf" style="stroke:none"/>
-<line x1="118.19" y1="62" x2="122.47" y2="62" class="ink"/>
-<polygon points="126.74,62 122.47,60.2 122.47,63.8" class="inkf" style="stroke:none"/>
-<line x1="163.41" y1="62" x2="178.91" y2="62" class="ink"/>
-<polygon points="183.19,62 178.91,60.2 178.91,63.8" class="inkf" style="stroke:none"/>
-<text x="171.47" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="192.96" y1="62" x2="197.24" y2="62" class="ink"/>
-<polygon points="201.52,62 197.24,60.2 197.24,63.8" class="inkf" style="stroke:none"/>
-<line x1="260.19" y1="62" x2="264.98" y2="62" class="ink"/>
-<polygon points="269.26,62 264.98,60.2 264.98,63.8" class="inkf" style="stroke:none"/>
-<text x="262.89" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
-<line x1="320.59" y1="62" x2="328.53" y2="62" class="ink"/>
-<polygon points="332.81,62 328.53,60.2 328.53,63.8" class="inkf" style="stroke:none"/>
-<text x="324.87" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="398.81" y1="62" x2="416.14" y2="62" class="ink"/>
-<polygon points="420.42,62 416.14,60.2 416.14,63.8" class="inkf" style="stroke:none"/>
-<text x="407.78" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<circle cx="46.08" cy="62" r="4.89" class="ink white"/>
-<text x="38.74" y="69.7" class="s secf" text-anchor="end">+</text>
-<text x="49.13" y="73.86" class="s secf" text-anchor="start">−</text>
-<rect x="59.52" y="44.97" width="58.67" height="34.07" rx="3.06" class="neutral f"/>
-<text x="88.86" y="59.59" class="" text-anchor="middle">PI</text>
-<text x="88.86" y="69.49" class="s secf" text-anchor="middle">voltage loop</text>
-<rect x="126.74" y="44.97" width="36.67" height="34.07" rx="3.06" class="accent f"/>
-<polyline points="137.13,56.58 141.41,56.58 148.74,49.24 153.02,49.24" class="ink"/>
-<text x="145.08" y="69.49" class="s secf" text-anchor="middle">limit</text>
-<circle cx="188.08" cy="62" r="4.89" class="ink white"/>
-<text x="180.74" y="69.7" class="s secf" text-anchor="end">+</text>
-<text x="191.13" y="73.86" class="s secf" text-anchor="start">−</text>
-<rect x="201.52" y="44.97" width="58.67" height="34.07" rx="3.06" class="neutral f"/>
-<text x="230.85" y="59.59" class="" text-anchor="middle">PI</text>
-<text x="230.85" y="69.49" class="s secf" text-anchor="middle">current loop</text>
-<rect x="269.26" y="44.97" width="51.33" height="34.07" rx="3.06" class="neutral f"/>
-<text x="294.92" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">id</tspan><tspan dy="-0.21em">(s)</tspan></text>
-<text x="294.92" y="69.49" class="s secf" text-anchor="middle">converter</text>
-<rect x="332.81" y="44.97" width="66" height="34.07" rx="3.06" class="neutral f"/>
-<text x="365.81" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan>(s)</text>
-<text x="365.81" y="69.49" class="s secf" text-anchor="middle">load, capacitor</text>
-<circle cx="326.7" cy="62" r="1.59" class="inkf" style="stroke:none"/>
-<polyline points="326.7,62 326.7,90.03 188.08,90.03" class="ink"/>
-<line x1="188.08" y1="90.03" x2="188.08" y2="71.17" class="ink"/>
-<polygon points="188.08,66.89 186.28,71.17 189.87,71.17" class="inkf" style="stroke:none"/>
-<circle cx="404.31" cy="62" r="1.59" class="inkf" style="stroke:none"/>
-<polyline points="404.31,62 404.31,103.48 46.08,103.48" class="ink"/>
-<line x1="46.08" y1="103.48" x2="46.08" y2="71.17" class="ink"/>
-<polygon points="46.08,66.89 44.28,71.17 47.87,71.17" class="inkf" style="stroke:none"/>
+<line x1="24.47" y1="62" x2="46.69" y2="62" class="ink"/>
+<polygon points="50.97,62 46.69,60.2 46.69,63.8" class="inkf" style="stroke:none"/>
+<text x="35.88" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="61.97" y1="62" x2="71.13" y2="62" class="ink"/>
+<polygon points="75.41,62 71.13,60.2 71.13,63.8" class="inkf" style="stroke:none"/>
+<line x1="119.41" y1="62" x2="128.58" y2="62" class="ink"/>
+<polygon points="132.86,62 128.58,60.2 128.58,63.8" class="inkf" style="stroke:none"/>
+<line x1="169.52" y1="62" x2="189.91" y2="62" class="ink"/>
+<polygon points="194.19,62 189.91,60.2 189.91,63.8" class="inkf" style="stroke:none"/>
+<text x="180.02" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="205.19" y1="62" x2="214.35" y2="62" class="ink"/>
+<polygon points="218.63,62 214.35,60.2 214.35,63.8" class="inkf" style="stroke:none"/>
+<line x1="262.63" y1="62" x2="272.31" y2="62" class="ink"/>
+<polygon points="276.59,62 272.31,60.2 272.31,63.8" class="inkf" style="stroke:none"/>
+<text x="267.78" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
+<line x1="327.92" y1="62" x2="340.76" y2="62" class="ink"/>
+<polygon points="345.03,62 340.76,60.2 340.76,63.8" class="inkf" style="stroke:none"/>
+<text x="334.64" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="389.03" y1="62" x2="411.25" y2="62" class="ink"/>
+<polygon points="415.53,62 411.25,60.2 411.25,63.8" class="inkf" style="stroke:none"/>
+<text x="400.45" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="56.47" cy="62" r="5.5" class="ink white"/>
+<text x="48.52" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="59.52" y="74.47" class="s secf" text-anchor="start">−</text>
+<rect x="75.41" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="97.41" y="59.59" class="" text-anchor="middle">PI</text>
+<text x="97.41" y="69.49" class="s secf" text-anchor="middle">voltage</text>
+<rect x="132.86" y="44.97" width="36.67" height="34.07" rx="3.06" class="accent f"/>
+<polyline points="143.24,56.58 147.52,56.58 154.86,49.24 159.13,49.24" class="ink"/>
+<text x="151.19" y="69.49" class="s secf" text-anchor="middle">limit</text>
+<circle cx="199.69" cy="62" r="5.5" class="ink white"/>
+<text x="191.74" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="202.74" y="74.47" class="s secf" text-anchor="start">−</text>
+<rect x="218.63" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="240.63" y="59.59" class="" text-anchor="middle">PI</text>
+<text x="240.63" y="69.49" class="s secf" text-anchor="middle">current</text>
+<rect x="276.59" y="44.97" width="51.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="302.26" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="0.28em" font-size="76%">id</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="302.26" y="69.49" class="s secf" text-anchor="middle">converter</text>
+<rect x="345.03" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="367.03" y="59.59" class="" text-anchor="middle"><tspan font-style="italic">R</tspan> ∥ <tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">C</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="367.03" y="69.49" class="s secf" text-anchor="middle">load</text>
+<circle cx="336.48" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="336.48,62 336.48,90.03 199.69,90.03" class="ink"/>
+<line x1="199.69" y1="90.03" x2="199.69" y2="71.78" class="ink"/>
+<polygon points="199.69,67.5 197.89,71.78 201.48,71.78" class="inkf" style="stroke:none"/>
+<circle cx="394.53" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="394.53,62 394.53,103.48 56.47,103.48" class="ink"/>
+<line x1="56.47" y1="103.48" x2="56.47" y2="71.78" class="ink"/>
+<polygon points="56.47,67.5 54.67,71.78 58.26,71.78" class="inkf" style="stroke:none"/>
 </g>
 <g transform="translate(0 116.33)">
 
