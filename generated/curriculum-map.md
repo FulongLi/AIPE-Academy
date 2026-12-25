@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
-| Power Electronics | 22 | 2 | 81 | 5 | 29 | 15 |
+| Power Electronics | 22 | 2 | 91 | 5 | 29 | 10 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 117 | 8 | 34 | 19 |
+| **All** | 71 | 5 | 127 | 8 | 34 | 14 |
 
 ## 1. Foundations
 
@@ -310,21 +310,20 @@ Requires: `pe.topologies`, `f.computation`.
 
 Requires: `pe.topologies`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Diode rectifiers, single- and three-phase: Predict DC voltage, ripple and input-current harmonics of diode bridges with capacitive and inductive load.
-- Power factor correction with a boost rectifier: Explain how a boost stage shapes the input current and what limits its power factor.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Diode rectifiers, single- and three-phase (`/academy/power-electronics/diode-rectifiers-single-and-three-phase/`, en) | lesson | draft | Find the DC voltage and its ripple behind a single-phase bridge with a capacitor, and behind a three-phase bridge with an inductor | `periodic-waveforms-average-rms-and-harmonics`, `switching-cells-and-steady-state-balance` |
+| 二极管整流：单相与三相 (`/academy/power-electronics/diode-rectifiers-single-and-three-phase-zh/`, zh-CN) | lesson | draft | 求出带电容的单相整流桥和带电感的三相整流桥后面的直流电压及其纹波 | `periodic-waveforms-average-rms-and-harmonics-zh`, `switching-cells-and-steady-state-balance-zh` |
+| Power factor correction with a boost rectifier (`/academy/power-electronics/power-factor-correction-boost-rectifier/`, en) | lesson | draft | Explain how the duty cycle of a boost stage makes the line current follow the line voltage | `diode-rectifiers-single-and-three-phase`, `boost-converter-fundamentals` |
+| 用 Boost 整流器校正功率因数 (`/academy/power-electronics/power-factor-correction-boost-rectifier-zh/`, zh-CN) | lesson | draft | 解释 Boost 级的占空比怎样使电网电流跟随电网电压 | `diode-rectifiers-single-and-three-phase-zh`, `boost-converter-fundamentals-zh` |
 
 ### 2.11 DC/AC inverters (`pe.inverters`)
 
 Requires: `pe.topologies`, `f.ac`, `ps.three-phase`.
 
-**4 of 7 lessons written** · 0 website articles · 3 planned
+**7 of 7 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -336,14 +335,12 @@ Requires: `pe.topologies`, `f.ac`, `ps.three-phase`.
 | 向同一条直流母线多要一点：三次谐波注入与空间矢量调制 (`/academy/power-electronics/third-harmonic-injection-and-svm-zh/`, zh-CN) | lesson | draft | 解释为什么同时加到三相调制波上的信号不改变任何线电压 | `sine-triangle-pwm-zh` |
 | What the switches and the DC link carry (`/academy/power-electronics/inverter-device-and-dc-link-currents/`, en) | lesson | draft | Decide from leg state and current direction whether a switch or a diode conducts | `third-harmonic-injection-and-svm` |
 | 开关和直流母线承受什么 (`/academy/power-electronics/inverter-device-and-dc-link-currents-zh/`, zh-CN) | lesson | draft | 根据桥臂状态和电流方向，判断导通的是开关还是二极管 | `third-harmonic-injection-and-svm-zh` |
-
-<details><summary>Planned, not written: 3</summary>
-
-- Single-phase half- and full-bridge inverter: Explain bipolar and unipolar PWM of an H-bridge and compare their output spectra.
-- Output filters: L, LC and LCL: Size an inverter output filter from ripple and harmonic limits and damp its resonance.
-- Multilevel inverters: NPC, flying capacitor and cascaded H-bridge: Explain how more voltage levels lower device stress and harmonic content and what must be balanced.
-
-</details>
+| Single-phase half- and full-bridge inverter (`/academy/power-electronics/single-phase-inverter-and-pwm/`, en) | lesson | draft | Say what a half bridge and a full bridge can put out, and what their switches must block | `sine-triangle-pwm` |
+| 单相半桥与全桥逆变器 (`/academy/power-electronics/single-phase-inverter-and-pwm-zh/`, zh-CN) | lesson | draft | 说出半桥和全桥能输出什么，以及它们的开关要阻断多高的电压 | `sine-triangle-pwm-zh` |
+| Output filters: L, LC and LCL (`/academy/power-electronics/output-filters-l-lc-lcl/`, en) | lesson | draft | Say where the harmonics of an inverter voltage lie and what an inductor does to them | `sine-triangle-pwm`, `single-phase-inverter-and-pwm` |
+| 输出滤波器：L、LC 与 LCL (`/academy/power-electronics/output-filters-l-lc-lcl-zh/`, zh-CN) | lesson | draft | 说出逆变器电压的谐波在哪里，以及电感对它们起什么作用 | `sine-triangle-pwm-zh`, `single-phase-inverter-and-pwm-zh` |
+| Multilevel inverters: NPC, flying capacitor and cascaded H-bridge (`/academy/power-electronics/multilevel-inverters/`, en) | lesson | draft | Say what a third output level does to the voltage a switch blocks and to the harmonics of the output | `third-harmonic-injection-and-svm`, `output-filters-l-lc-lcl` |
+| 多电平逆变器：中点钳位、飞跨电容与级联 H 桥 (`/academy/power-electronics/multilevel-inverters-zh/`, zh-CN) | lesson | draft | 说出第三个输出电平对开关的阻断电压和输出谐波的影响 | `third-harmonic-injection-and-svm-zh`, `output-filters-l-lc-lcl-zh` |
 
 ### 2.12 Switching losses and efficiency (`pe.losses`)
 

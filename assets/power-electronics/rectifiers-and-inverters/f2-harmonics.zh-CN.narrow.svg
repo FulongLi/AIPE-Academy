@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 357.51" width="290" height="235.63" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">逆变桥电压的谐波成组地聚在开关频率的各整数倍附近</title>
+<desc id="figure-desc">到 32 kHz 为止的线谱，有三组谱线，分别在 10、20 和 30 kHz 附近。最大的一条为 118 V，位于第二组中的 20.05 kHz。各组之间什么也没有。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">逆变桥电压的谐波成组地聚在开关频率的各整数</text>
+<text x="6" y="51.28" class="t">倍附近</text>
+<text x="6" y="75.48" class="s secf">三相逆变桥相电压中超过基波百分之一的谐波，峰值；基</text>
+<text x="6" y="99.68" class="s secf">波 335 V</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="110.52" x2="420" y2="110.52" class="grid thin"/>
+<text x="48.9" y="116.36" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="69.04" x2="420" y2="69.04" class="grid thin"/>
+<text x="48.9" y="74.88" class="s secf num" text-anchor="end">80</text>
+<line x1="58" y1="27.56" x2="420" y2="27.56" class="grid thin"/>
+<text x="48.9" y="33.4" class="s secf num" text-anchor="end">120</text>
+<line x1="58" y1="152" x2="420" y2="152" class="zero thin"/>
+<line x1="58" y1="152" x2="420" y2="152" class="zero thin"/>
+<line x1="169.43" y1="152" x2="169.43" y2="148.24" class="s1 thick"/>
+<line x1="170.56" y1="152" x2="170.56" y2="53.48" class="s1 thick"/>
+<line x1="172.82" y1="152" x2="172.82" y2="53.48" class="s1 thick"/>
+<line x1="173.95" y1="152" x2="173.95" y2="148.24" class="s1 thick"/>
+<line x1="282.55" y1="152" x2="282.55" y2="145.56" class="s1 thick"/>
+<line x1="284.82" y1="152" x2="284.82" y2="29.83" class="s1 thick"/>
+<line x1="285.95" y1="152" x2="285.95" y2="29.83" class="s1 thick"/>
+<line x1="288.21" y1="152" x2="288.21" y2="145.56" class="s1 thick"/>
+<line x1="396.81" y1="152" x2="396.81" y2="103.99" class="s1 thick"/>
+<line x1="397.94" y1="152" x2="397.94" y2="85.49" class="s1 thick"/>
+<line x1="400.2" y1="152" x2="400.2" y2="85.49" class="s1 thick"/>
+<line x1="401.33" y1="152" x2="401.33" y2="103.99" class="s1 thick"/>
+<text x="58" y="172.86" class="s secf num" text-anchor="middle">0</text>
+<text x="171.12" y="172.86" class="s secf num" text-anchor="middle">10</text>
+<text x="284.25" y="172.86" class="s secf num" text-anchor="middle">20</text>
+<text x="397.38" y="172.86" class="s secf num" text-anchor="middle">30 kHz</text>
+</g>
+<g transform="translate(0 302.51)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">相电压的谐波</text>
+</g>
+</svg>

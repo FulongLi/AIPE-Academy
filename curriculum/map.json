@@ -218,7 +218,9 @@
           "id": "pe.rectifiers",
           "lessons": [
             "diode-rectifiers-single-and-three-phase",
-            "power-factor-correction-boost-rectifier"
+            "diode-rectifiers-single-and-three-phase-zh",
+            "power-factor-correction-boost-rectifier",
+            "power-factor-correction-boost-rectifier-zh"
           ]
         },
         {
@@ -233,8 +235,11 @@
             "inverter-device-and-dc-link-currents",
             "inverter-device-and-dc-link-currents-zh",
             "single-phase-inverter-and-pwm",
+            "single-phase-inverter-and-pwm-zh",
             "output-filters-l-lc-lcl",
-            "multilevel-inverters"
+            "output-filters-l-lc-lcl-zh",
+            "multilevel-inverters",
+            "multilevel-inverters-zh"
           ]
         },
         {
@@ -669,41 +674,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "diode-rectifiers-single-and-three-phase",
-      "kind": "planned",
-      "title": "Diode rectifiers, single- and three-phase",
-      "module": "pe.rectifiers",
-      "language": "en",
-      "learning_objective": "Predict DC voltage, ripple and input-current harmonics of diode bridges with capacitive and inductive load.",
-      "prerequisites": [
-        "periodic-waveforms-average-rms-and-harmonics",
-        "switching-cells-and-steady-state-balance"
-      ]
-    },
-    {
-      "slug": "power-factor-correction-boost-rectifier",
-      "kind": "planned",
-      "title": "Power factor correction with a boost rectifier",
-      "module": "pe.rectifiers",
-      "language": "en",
-      "learning_objective": "Explain how a boost stage shapes the input current and what limits its power factor.",
-      "prerequisites": [
-        "diode-rectifiers-single-and-three-phase",
-        "boost-converter-fundamentals"
-      ]
-    },
-    {
-      "slug": "single-phase-inverter-and-pwm",
-      "kind": "planned",
-      "title": "Single-phase half- and full-bridge inverter",
-      "module": "pe.inverters",
-      "language": "en",
-      "learning_objective": "Explain bipolar and unipolar PWM of an H-bridge and compare their output spectra.",
-      "prerequisites": [
-        "sine-triangle-pwm"
-      ]
-    },
-    {
       "slug": "three-phase-dq-modelling",
       "kind": "article",
       "title": "Three-Phase dq Modelling: Coordinates, Power and Synchronisation",
@@ -749,28 +719,6 @@
       ],
       "source_path": "_posts/2026-09-10-sst-dc-ac-output-stage.md",
       "objective_basis": "partial-read"
-    },
-    {
-      "slug": "output-filters-l-lc-lcl",
-      "kind": "planned",
-      "title": "Output filters: L, LC and LCL",
-      "module": "pe.inverters",
-      "language": "en",
-      "learning_objective": "Size an inverter output filter from ripple and harmonic limits and damp its resonance.",
-      "prerequisites": [
-        "sine-triangle-pwm"
-      ]
-    },
-    {
-      "slug": "multilevel-inverters",
-      "kind": "planned",
-      "title": "Multilevel inverters: NPC, flying capacitor and cascaded H-bridge",
-      "module": "pe.inverters",
-      "language": "en",
-      "learning_objective": "Explain how more voltage levels lower device stress and harmonic content and what must be balanced.",
-      "prerequisites": [
-        "third-harmonic-injection-and-svm"
-      ]
     },
     {
       "slug": "small-signal-modelling-boost-converter",

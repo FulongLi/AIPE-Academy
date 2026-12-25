@@ -83,6 +83,12 @@ jobs:
       - run: python labs/power-electronics/inductor_design.py
       - run: python labs/power-electronics/magnetic_losses.py
       - run: python labs/power-electronics/transformer_design.py
+      # Rectifiers, single-phase inverter, output filters and the three-level inverter: standard library only.
+      - run: python labs/power-electronics/rectifier_diode.py
+      - run: python labs/power-electronics/pfc_boost.py
+      - run: python labs/power-electronics/single_phase_inverter.py
+      - run: python labs/power-electronics/inverter_output_filter.py
+      - run: python labs/power-electronics/multilevel_inverter.py
       # The shared companion command used by the Codex skill and the Claude Code plugin.
       - run: python skills/aipe-academy/scripts/academy.py status --json
       - run: python skills/aipe-academy/scripts/academy.py onboarding --goal "power electronics" --json

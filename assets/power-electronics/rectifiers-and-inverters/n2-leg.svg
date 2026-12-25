@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 315.81" width="720" height="516.78" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A three-level leg can connect its output to the top, the middle or the bottom of the DC link</title>
+<desc id="figure-desc">A circuit. The DC link consists of two equal capacitors in series, with a midpoint between them. One leg holds four switches in series from the top of the link to the bottom, and its output is the point between the second and the third. Two diodes connect the midpoint of the link to the point between the first and second switch and to the point between the third and fourth.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A three-level leg can connect its output to the top, the middle or the bottom of</text>
+<text x="6" y="23.83" class="t">the DC link</text>
+<text x="6" y="34.47" class="s secf">Neutral-point-clamped leg on 800 V: four switches that each block 400 V, and two clamping diodes</text>
+<g transform="translate(0 8.51)">
+<polyline points="267.83,87 267.83,100" class="ink"/>
+<polyline points="267.83,152 267.83,165" class="ink"/>
+<polyline points="267.83,217 267.83,230" class="ink"/>
+<polyline points="124.83,67.5 124.83,35 267.83,35" class="ink"/>
+<polyline points="124.83,249.5 124.83,282 267.83,282" class="ink"/>
+<polyline points="124.83,119.5 124.83,197.5" class="ink"/>
+<polyline points="189.83,152 189.83,165" class="ink"/>
+<polyline points="124.83,158.5 189.83,158.5" class="ink"/>
+<polyline points="189.83,100 189.83,93.5 267.83,93.5" class="ink"/>
+<polyline points="189.83,217 189.83,223.5 267.83,223.5" class="ink"/>
+<polyline points="267.83,158.5 316.97,158.5" class="ink"/>
+<path d="M 124.83 67.5 L 124.83 89.6" class="ink"/>
+<path d="M 124.83 97.4 L 124.83 119.5" class="ink"/>
+<path d="M 111.83 89.6 L 137.83 89.6" class="ink"/>
+<path d="M 111.83 97.4 L 137.83 97.4" class="ink"/>
+<path d="M 124.83 197.5 L 124.83 219.6" class="ink"/>
+<path d="M 124.83 227.4 L 124.83 249.5" class="ink"/>
+<path d="M 111.83 219.6 L 137.83 219.6" class="ink"/>
+<path d="M 111.83 227.4 L 137.83 227.4" class="ink"/>
+<path d="M 280.83 54.5 L 287.33 67.5" class="ink"/>
+<path d="M 274.33 67.5 L 280.83 54.5" class="ink"/>
+<path d="M 287.33 67.5 L 274.33 67.5" class="ink"/>
+<path d="M 274.33 54.5 L 287.33 54.5" class="ink"/>
+<path d="M 267.83 80.5 L 280.83 80.5" class="ink"/>
+<path d="M 280.83 41.5 L 267.83 41.5" class="ink"/>
+<path d="M 267.83 35 L 267.83 51.9" class="ink"/>
+<path d="M 267.83 87 L 267.83 61" class="ink"/>
+<path d="M 280.83 80.5 L 280.83 41.5" class="ink"/>
+<path d="M 254.83 67.5 L 254.83 74" class="ink"/>
+<path d="M 250.93 74 L 250.93 48" class="ink"/>
+<path d="M 235.33 74 L 250.93 74" class="ink"/>
+<path d="M 254.83 70.1 L 267.83 70.1" class="ink"/>
+<path d="M 254.83 51.9 L 267.83 51.9" class="ink"/>
+<path d="M 258.73 61 L 267.83 61" class="ink"/>
+<path d="M 258.73 61 L 264.38 63.46 L 264.38 58.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 254.83 57.75 L 254.83 64.25" class="ink"/>
+<path d="M 254.83 48 L 254.83 54.5" class="ink"/>
+<path d="M 269.8 80.5 C 269.8 81.58 268.92 82.46 267.83 82.46 C 266.73 82.46 265.85 81.58 265.85 80.5 C 265.85 79.42 266.73 78.54 267.83 78.54 C 268.92 78.54 269.8 79.42 269.8 80.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 269.8 41.5 C 269.8 42.58 268.92 43.46 267.83 43.46 C 266.73 43.46 265.85 42.58 265.85 41.5 C 265.85 40.42 266.73 39.54 267.83 39.54 C 268.92 39.54 269.8 40.42 269.8 41.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 280.83 119.5 L 287.33 132.5" class="ink"/>
+<path d="M 274.33 132.5 L 280.83 119.5" class="ink"/>
+<path d="M 287.33 132.5 L 274.33 132.5" class="ink"/>
+<path d="M 274.33 119.5 L 287.33 119.5" class="ink"/>
+<path d="M 267.83 145.5 L 280.83 145.5" class="ink"/>
+<path d="M 280.83 106.5 L 267.83 106.5" class="ink"/>
+<path d="M 267.83 100 L 267.83 116.9" class="ink"/>
+<path d="M 267.83 152 L 267.83 126" class="ink"/>
+<path d="M 280.83 145.5 L 280.83 106.5" class="ink"/>
+<path d="M 254.83 132.5 L 254.83 139" class="ink"/>
+<path d="M 250.93 139 L 250.93 113" class="ink"/>
+<path d="M 235.33 139 L 250.93 139" class="ink"/>
+<path d="M 254.83 135.1 L 267.83 135.1" class="ink"/>
+<path d="M 254.83 116.9 L 267.83 116.9" class="ink"/>
+<path d="M 258.73 126 L 267.83 126" class="ink"/>
+<path d="M 258.73 126 L 264.38 128.46 L 264.38 123.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 254.83 122.75 L 254.83 129.25" class="ink"/>
+<path d="M 254.83 113 L 254.83 119.5" class="ink"/>
+<path d="M 269.8 145.5 C 269.8 146.58 268.92 147.46 267.83 147.46 C 266.73 147.46 265.85 146.58 265.85 145.5 C 265.85 144.42 266.73 143.54 267.83 143.54 C 268.92 143.54 269.8 144.42 269.8 145.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 269.8 106.5 C 269.8 107.58 268.92 108.46 267.83 108.46 C 266.73 108.46 265.85 107.58 265.85 106.5 C 265.85 105.42 266.73 104.54 267.83 104.54 C 268.92 104.54 269.8 105.42 269.8 106.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 280.83 184.5 L 287.33 197.5" class="ink"/>
+<path d="M 274.33 197.5 L 280.83 184.5" class="ink"/>
+<path d="M 287.33 197.5 L 274.33 197.5" class="ink"/>
+<path d="M 274.33 184.5 L 287.33 184.5" class="ink"/>
+<path d="M 267.83 210.5 L 280.83 210.5" class="ink"/>
+<path d="M 280.83 171.5 L 267.83 171.5" class="ink"/>
+<path d="M 267.83 165 L 267.83 181.9" class="ink"/>
+<path d="M 267.83 217 L 267.83 191" class="ink"/>
+<path d="M 280.83 210.5 L 280.83 171.5" class="ink"/>
+<path d="M 254.83 197.5 L 254.83 204" class="ink"/>
+<path d="M 250.93 204 L 250.93 178" class="ink"/>
+<path d="M 235.33 204 L 250.93 204" class="ink"/>
+<path d="M 254.83 200.1 L 267.83 200.1" class="ink"/>
+<path d="M 254.83 181.9 L 267.83 181.9" class="ink"/>
+<path d="M 258.73 191 L 267.83 191" class="ink"/>
+<path d="M 258.73 191 L 264.38 193.46 L 264.38 188.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 254.83 187.75 L 254.83 194.25" class="ink"/>
+<path d="M 254.83 178 L 254.83 184.5" class="ink"/>
+<path d="M 269.8 210.5 C 269.8 211.58 268.92 212.46 267.83 212.46 C 266.73 212.46 265.85 211.58 265.85 210.5 C 265.85 209.42 266.73 208.54 267.83 208.54 C 268.92 208.54 269.8 209.42 269.8 210.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 269.8 171.5 C 269.8 172.58 268.92 173.46 267.83 173.46 C 266.73 173.46 265.85 172.58 265.85 171.5 C 265.85 170.42 266.73 169.54 267.83 169.54 C 268.92 169.54 269.8 170.42 269.8 171.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 280.83 249.5 L 287.33 262.5" class="ink"/>
+<path d="M 274.33 262.5 L 280.83 249.5" class="ink"/>
+<path d="M 287.33 262.5 L 274.33 262.5" class="ink"/>
+<path d="M 274.33 249.5 L 287.33 249.5" class="ink"/>
+<path d="M 267.83 275.5 L 280.83 275.5" class="ink"/>
+<path d="M 280.83 236.5 L 267.83 236.5" class="ink"/>
+<path d="M 267.83 230 L 267.83 246.9" class="ink"/>
+<path d="M 267.83 282 L 267.83 256" class="ink"/>
+<path d="M 280.83 275.5 L 280.83 236.5" class="ink"/>
+<path d="M 254.83 262.5 L 254.83 269" class="ink"/>
+<path d="M 250.93 269 L 250.93 243" class="ink"/>
+<path d="M 235.33 269 L 250.93 269" class="ink"/>
+<path d="M 254.83 265.1 L 267.83 265.1" class="ink"/>
+<path d="M 254.83 246.9 L 267.83 246.9" class="ink"/>
+<path d="M 258.73 256 L 267.83 256" class="ink"/>
+<path d="M 258.73 256 L 264.38 258.46 L 264.38 253.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 254.83 252.75 L 254.83 259.25" class="ink"/>
+<path d="M 254.83 243 L 254.83 249.5" class="ink"/>
+<path d="M 269.8 275.5 C 269.8 276.58 268.92 277.46 267.83 277.46 C 266.73 277.46 265.85 276.58 265.85 275.5 C 265.85 274.42 266.73 273.54 267.83 273.54 C 268.92 273.54 269.8 274.42 269.8 275.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 269.8 236.5 C 269.8 237.58 268.92 238.46 267.83 238.46 C 266.73 238.46 265.85 237.58 265.85 236.5 C 265.85 235.42 266.73 234.54 267.83 234.54 C 268.92 234.54 269.8 235.42 269.8 236.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 189.83 119.5 L 196.33 132.5" class="ink"/>
+<path d="M 183.33 132.5 L 189.83 119.5" class="ink"/>
+<path d="M 196.33 132.5 L 183.33 132.5" class="ink"/>
+<path d="M 183.33 119.5 L 196.33 119.5" class="ink"/>
+<path d="M 189.83 100 L 189.83 152" class="ink"/>
+<path d="M 189.83 184.5 L 196.33 197.5" class="ink"/>
+<path d="M 183.33 197.5 L 189.83 184.5" class="ink"/>
+<path d="M 196.33 197.5 L 183.33 197.5" class="ink"/>
+<path d="M 183.33 184.5 L 196.33 184.5" class="ink"/>
+<path d="M 189.83 165 L 189.83 217" class="ink"/>
+<circle cx="124.83" cy="158.5" r="3.9" class="s2f" style="stroke:none"/>
+<circle cx="189.83" cy="158.5" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="267.83" cy="93.5" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="267.83" cy="223.5" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="267.83" cy="158.5" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="319.83" cy="158.5" r="2.86" class="ink white"/>
+<text x="104.03" y="96.48" class="" text-anchor="end">400 V</text>
+<text x="104.03" y="226.48" class="" text-anchor="end">400 V</text>
+<text x="295.13" y="63.98" class="" text-anchor="start"><tspan font-style="italic">S</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="295.13" y="128.98" class="" text-anchor="start"><tspan font-style="italic">S</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="295.13" y="193.98" class="" text-anchor="start"><tspan font-style="italic">S</tspan><tspan dy="0.28em" font-size="76%">3</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="295.13" y="258.98" class="" text-anchor="start"><tspan font-style="italic">S</tspan><tspan dy="0.28em" font-size="76%">4</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="175.53" y="128.98" class="" text-anchor="end"><tspan font-style="italic">D</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="175.53" y="193.98" class="" text-anchor="end"><tspan font-style="italic">D</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="331.53" y="161.48" class="" text-anchor="start">output</text>
+</g>
+<g transform="translate(0 294.18)">
+<circle cx="9.3" cy="12.69" r="2.44" class="s2f" style="stroke:none"/>
+<text x="16.27" y="15.03" class="s">midpoint of the link (neutral point)</text>
+</g>
+</svg>

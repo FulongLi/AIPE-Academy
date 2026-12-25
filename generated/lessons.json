@@ -1327,7 +1327,7 @@
       "module": "pe.magnetics",
       "next": [
         "transformer-design-for-converters",
-        "two-level-inverter-switching-states"
+        "diode-rectifiers-single-and-three-phase"
       ],
       "prerequisites": [
         "inductor-design-step-by-step"
@@ -1380,7 +1380,7 @@
       "module": "pe.magnetics",
       "next": [
         "transformer-design-for-converters-zh",
-        "two-level-inverter-switching-states-zh"
+        "diode-rectifiers-single-and-three-phase-zh"
       ],
       "prerequisites": [
         "inductor-design-step-by-step-zh"
@@ -1948,6 +1948,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/digital-control-sampling-and-delay-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "diode-rectifiers-single-and-three-phase",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/rectifier_diode.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the DC voltage and its ripple behind a single-phase bridge with a capacitor, and behind a three-phase bridge with an inductor",
+        "Describe the line current of both, and name its harmonics",
+        "Compute the power factor of a current that is not sinusoidal"
+      ],
+      "level": "undergraduate",
+      "module": "pe.rectifiers",
+      "next": [
+        "power-factor-correction-boost-rectifier"
+      ],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics",
+        "switching-cells-and-steady-state-balance"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "6735611785ccc5934ee9a07c96dd61aa5cbf968abb901074d795f35bf3da29a2",
+      "slug": "diode-rectifiers-single-and-three-phase",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Diode rectifiers, single- and three-phase",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "diode-rectifiers-single-and-three-phase",
+        "zh-CN": "diode-rectifiers-single-and-three-phase-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/diode-rectifiers-single-and-three-phase/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "diode-rectifiers-single-and-three-phase",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/rectifier_diode.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "求出带电容的单相整流桥和带电感的三相整流桥后面的直流电压及其纹波",
+        "描述两者的电网电流，并说出其中的谐波",
+        "计算非正弦电流的功率因数"
+      ],
+      "level": "undergraduate",
+      "module": "pe.rectifiers",
+      "next": [
+        "power-factor-correction-boost-rectifier-zh"
+      ],
+      "prerequisites": [
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "switching-cells-and-steady-state-balance-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "039296e78a07a263fd02394ca34b3751082189b272e6b2d826a47484ebe6694f",
+      "slug": "diode-rectifiers-single-and-three-phase-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "二极管整流：单相与三相",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "diode-rectifiers-single-and-three-phase",
+        "zh-CN": "diode-rectifiers-single-and-three-phase-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/diode-rectifiers-single-and-three-phase-zh/"
     },
     {
       "academic_references": [
@@ -3226,6 +3330,7 @@
       "level": "undergraduate",
       "module": "pe.inverters",
       "next": [
+        "single-phase-inverter-and-pwm",
         "conduction-and-switching-loss-estimation"
       ],
       "prerequisites": [
@@ -3234,7 +3339,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "dd6ca84e880cec13f4ec0a838ca6aa6fce91e79abb91b461ea9f54b3a3e09e6a",
+      "sha256": "0a5e3e415f7a227be740f8138a2e770dce9ed3b5316c9de53b0db0d2962dab62",
       "slug": "inverter-device-and-dc-link-currents",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md",
       "sources_verification": "not-verified-online",
@@ -3289,6 +3394,7 @@
       "level": "undergraduate",
       "module": "pe.inverters",
       "next": [
+        "single-phase-inverter-and-pwm-zh",
         "conduction-and-switching-loss-estimation-zh"
       ],
       "prerequisites": [
@@ -3297,7 +3403,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "18a9c758bc986c9f25a54f5222147c3575168ceea41be7b89e5788ca5ccf933d",
+      "sha256": "4d919f38e2da29cf9c1aa8cace917ba575125e8f3a33d205d0309c0e459c496b",
       "slug": "inverter-device-and-dc-link-currents-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3843,6 +3949,110 @@
     },
     {
       "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "multilevel-inverters",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/multilevel_inverter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what a third output level does to the voltage a switch blocks and to the harmonics of the output",
+        "Name the three ways to build a multilevel leg and what each needs",
+        "Explain what must be kept in balance, and why"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "conduction-and-switching-loss-estimation"
+      ],
+      "prerequisites": [
+        "third-harmonic-injection-and-svm",
+        "output-filters-l-lc-lcl"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "7ea1e49aca2b68536310d57b73ce7ae4e6c778f3b406942176b01a892e74b4f4",
+      "slug": "multilevel-inverters",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/multilevel-inverters.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Multilevel inverters: NPC, flying capacitor and cascaded H-bridge",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "multilevel-inverters",
+        "zh-CN": "multilevel-inverters-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/multilevel-inverters/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "multilevel-inverters",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/multilevel_inverter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出第三个输出电平对开关的阻断电压和输出谐波的影响",
+        "说出构成多电平桥臂的三种方式，以及每种方式需要什么",
+        "解释什么必须保持平衡，以及为什么"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "conduction-and-switching-loss-estimation-zh"
+      ],
+      "prerequisites": [
+        "third-harmonic-injection-and-svm-zh",
+        "output-filters-l-lc-lcl-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "95611f190d537b1ebccb5a50a182fbce1027a4c41fecf98b9e914f07546d7b28",
+      "slug": "multilevel-inverters-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/multilevel-inverters.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "多电平逆变器：中点钳位、飞跨电容与级联 H 桥",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "multilevel-inverters",
+        "zh-CN": "multilevel-inverters-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/multilevel-inverters-zh/"
+    },
+    {
+      "academic_references": [
         "mit-18-03sc-2011"
       ],
       "concept": "numerical-integration-of-circuit-equations",
@@ -3980,6 +4190,110 @@
       },
       "type": "stage",
       "url": "/academy/foundations/orientation/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "output-filters-l-lc-lcl",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_output_filter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say where the harmonics of an inverter voltage lie and what an inductor does to them",
+        "Size an LCL filter step by step and find its resonance frequency",
+        "Explain what a damping resistor does to the resonance, to the attenuation and to the loss"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "multilevel-inverters"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm",
+        "single-phase-inverter-and-pwm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "7be0a90cff2b11c66d0438c7884b7e0a6fb1d0e448132655ffb09a658b270375",
+      "slug": "output-filters-l-lc-lcl",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/output-filters-l-lc-lcl.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Output filters: L, LC and LCL",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "output-filters-l-lc-lcl",
+        "zh-CN": "output-filters-l-lc-lcl-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/output-filters-l-lc-lcl/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "output-filters-l-lc-lcl",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/inverter_output_filter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出逆变器电压的谐波在哪里，以及电感对它们起什么作用",
+        "一步一步地确定 LCL 滤波器的参数，并求出它的谐振频率",
+        "解释阻尼电阻对谐振、衰减和损耗的影响"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "multilevel-inverters-zh"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm-zh",
+        "single-phase-inverter-and-pwm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "293c6c62629c3d9289aea5e5323818963d66ffbcc00bfd701db38376099eb9dc",
+      "slug": "output-filters-l-lc-lcl-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/output-filters-l-lc-lcl.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "输出滤波器：L、LC 与 LCL",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "output-filters-l-lc-lcl",
+        "zh-CN": "output-filters-l-lc-lcl-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/output-filters-l-lc-lcl-zh/"
     },
     {
       "academic_references": [],
@@ -4384,6 +4698,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/power-diodes-and-reverse-recovery-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "power-factor-correction-boost-rectifier",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/pfc_boost.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the duty cycle of a boost stage makes the line current follow the line voltage",
+        "Find the ripple of the inductor current over the line period and the ripple of the output voltage at twice the line frequency",
+        "Name what keeps the power factor of such a stage below one, and when each cause matters"
+      ],
+      "level": "undergraduate",
+      "module": "pe.rectifiers",
+      "next": [
+        "two-level-inverter-switching-states"
+      ],
+      "prerequisites": [
+        "diode-rectifiers-single-and-three-phase",
+        "boost-converter-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f09f7bbdaa0a92a93c8c4c4d61e16859a34131753c93d18d730ab43162a800c6",
+      "slug": "power-factor-correction-boost-rectifier",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/power-factor-correction-boost-rectifier.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Power factor correction with a boost rectifier",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "power-factor-correction-boost-rectifier",
+        "zh-CN": "power-factor-correction-boost-rectifier-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/power-factor-correction-boost-rectifier/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "power-factor-correction-boost-rectifier",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/pfc_boost.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释 Boost 级的占空比怎样使电网电流跟随电网电压",
+        "求出电感电流在电网周期内的纹波，以及输出电压上两倍电网频率的纹波",
+        "说出使这种电路的功率因数低于 1 的原因，以及每个原因在什么情况下起作用"
+      ],
+      "level": "undergraduate",
+      "module": "pe.rectifiers",
+      "next": [
+        "two-level-inverter-switching-states-zh"
+      ],
+      "prerequisites": [
+        "diode-rectifiers-single-and-three-phase-zh",
+        "boost-converter-fundamentals-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "cd263fdff66ee17594c292477415ac5af2c7a447552c445a338290f5f2095b22",
+      "slug": "power-factor-correction-boost-rectifier-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/power-factor-correction-boost-rectifier.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "用 Boost 整流器校正功率因数",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "power-factor-correction-boost-rectifier",
+        "zh-CN": "power-factor-correction-boost-rectifier-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/power-factor-correction-boost-rectifier-zh/"
     },
     {
       "academic_references": [],
@@ -5280,6 +5698,108 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/sine-triangle-pwm-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "single-phase-inverter-and-pwm",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/single_phase_inverter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what a half bridge and a full bridge can put out, and what their switches must block",
+        "Explain bipolar and unipolar PWM of a full bridge",
+        "Compare the spectra of the two, and the ripple current they drive through the same inductor"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "output-filters-l-lc-lcl"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "73ce73be992002b237955b9dab92ba8d083041edd0108e350839a48b2c528cd3",
+      "slug": "single-phase-inverter-and-pwm",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/single-phase-inverter-and-pwm.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Single-phase half- and full-bridge inverter",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "original",
+      "translations": {
+        "en": "single-phase-inverter-and-pwm",
+        "zh-CN": "single-phase-inverter-and-pwm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/single-phase-inverter-and-pwm/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "single-phase-inverter-and-pwm",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/single_phase_inverter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出半桥和全桥能输出什么，以及它们的开关要阻断多高的电压",
+        "解释全桥的双极性 PWM 和单极性 PWM",
+        "比较两者的频谱，以及它们在同一只电感中引起的纹波电流"
+      ],
+      "level": "undergraduate",
+      "module": "pe.inverters",
+      "next": [
+        "output-filters-l-lc-lcl-zh"
+      ],
+      "prerequisites": [
+        "sine-triangle-pwm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "2f5501ad8653482d60424be29c5d0385188a711a9d851f0cc2900cd21f9c700b",
+      "slug": "single-phase-inverter-and-pwm-zh",
+      "source": "curriculum/power-electronics/ac-dc-and-dc-ac/single-phase-inverter-and-pwm.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "单相半桥与全桥逆变器",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-dc-and-dc-ac",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "single-phase-inverter-and-pwm",
+        "zh-CN": "single-phase-inverter-and-pwm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/single-phase-inverter-and-pwm-zh/"
     },
     {
       "academic_references": [
@@ -6404,7 +6924,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "d02d1096de5bf2761bb9e5fe9767d6834a9d092c03ff3c644de028f91a75a7c2",
+      "sha256": "9fd7188bd650529f77b3f1631f3c9e12cc246c20dd9903ce0b86e79e725d8595",
       "slug": "two-level-inverter-switching-states",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md",
       "sources_verification": "not-verified-online",
@@ -6454,7 +6974,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "9e988b2b58ff335780af831665175e0db0687dccf85bf073355bf14d811f688a",
+      "sha256": "3ea41f24edcba03e8943f114c7a7d08a7610070ba5d71413a5d56fae34cd5e7c",
       "slug": "two-level-inverter-switching-states-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md",
       "sources_verification": "not-verified-online",

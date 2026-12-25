@@ -168,6 +168,14 @@ Six more lesson pages (three English, three `-zh`), all `draft`, the Chinese edi
 - The three lessons were `planned` entries of the map and are now lessons, so the map holds 46 planned entries. `next` changed on `dead-time-miller-turn-on-and-protection` and its `-zh` twin, whose navigation line now leads to the inductor lesson. Stage 03 of the seven-stage path lists the two magnetics lessons and stage 06 the transformer lesson.
 - `requirements-labs.txt` gained AIPE Magnetics Design at v0.8.0, which the lab of the loss lesson compares itself with when it is installed.
 
+## What changes for the website with rectifiers, the single-phase inverter, filters and multilevel inverters
+
+Ten more lesson pages (five English, five `-zh`), all `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`: `diode-rectifiers-single-and-three-phase` and `power-factor-correction-boost-rectifier` in module `pe.rectifiers`; `single-phase-inverter-and-pwm`, `output-filters-l-lc-lcl` and `multilevel-inverters` in module `pe.inverters`. Their figures arrive as `assets/academy/power-electronics/rectifiers-and-inverters/*.svg`, with narrow twins.
+
+- **Five more interactive figures**, all of kind `range`: `r2-single` (capacitor, seven steps), `p2-ripple` (load, six steps), `v2-ripple` (modulation index, five steps, the design point among them), `f2-damping` (damping resistor, six steps, the first without a resistor, where one read-out is the word "unbounded") and `n2-modulation` (modulation index, five steps). All are unevenly spaced.
+- **Five circuit diagrams** drawn with the schematic kit: `r2-circuits`, `p2-circuit`, `v2-bridges`, `f2-filters` and `n2-leg`. In the narrow edition `r2-circuits`, `v2-bridges` and `f2-filters` stack their circuits, and `p2-circuit` is drawn in two rows joined by the terminals *a* and *b*.
+- The five lessons were `planned` entries of the map and are now lessons, so the map holds 41 planned entries. `next` changed on `core-loss-and-winding-loss` and `inverter-device-and-dc-link-currents` (and their `-zh` twins); the navigation lines of `inverter-device-and-dc-link-currents` and `two-level-inverter-switching-states` changed with the order. Stage 03 of the seven-stage path lists the new lessons.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

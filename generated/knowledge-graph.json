@@ -390,6 +390,8 @@
             "core-loss-and-winding-loss-zh": "draft",
             "dead-time-miller-turn-on-and-protection": "draft",
             "dead-time-miller-turn-on-and-protection-zh": "draft",
+            "diode-rectifiers-single-and-three-phase": "draft",
+            "diode-rectifiers-single-and-three-phase-zh": "draft",
             "electro-thermal-iteration": "draft",
             "electro-thermal-iteration-zh": "draft",
             "gate-drive-requirements": "draft",
@@ -402,10 +404,18 @@
             "inverter-device-and-dc-link-currents-zh": "draft",
             "loss-breakdown-and-efficiency-curves": "draft",
             "loss-breakdown-and-efficiency-curves-zh": "draft",
+            "multilevel-inverters": "draft",
+            "multilevel-inverters-zh": "draft",
+            "output-filters-l-lc-lcl": "draft",
+            "output-filters-l-lc-lcl-zh": "draft",
             "pcb-cooling-of-surface-mount-devices": "draft",
             "pcb-cooling-of-surface-mount-devices-zh": "draft",
+            "power-factor-correction-boost-rectifier": "draft",
+            "power-factor-correction-boost-rectifier-zh": "draft",
             "sine-triangle-pwm": "draft",
             "sine-triangle-pwm-zh": "draft",
+            "single-phase-inverter-and-pwm": "draft",
+            "single-phase-inverter-and-pwm-zh": "draft",
             "switching-simulation-with-ngspice": "draft",
             "switching-simulation-with-ngspice-zh": "draft",
             "thermal-networks-and-heatsink-selection": "draft",
@@ -436,6 +446,10 @@
             "core-loss-and-winding-loss-zh",
             "switching-simulation-with-ngspice",
             "switching-simulation-with-ngspice-zh",
+            "diode-rectifiers-single-and-three-phase",
+            "diode-rectifiers-single-and-three-phase-zh",
+            "power-factor-correction-boost-rectifier",
+            "power-factor-correction-boost-rectifier-zh",
             "two-level-inverter-switching-states",
             "two-level-inverter-switching-states-zh",
             "sine-triangle-pwm",
@@ -444,6 +458,12 @@
             "third-harmonic-injection-and-svm-zh",
             "inverter-device-and-dc-link-currents",
             "inverter-device-and-dc-link-currents-zh",
+            "single-phase-inverter-and-pwm",
+            "single-phase-inverter-and-pwm-zh",
+            "output-filters-l-lc-lcl",
+            "output-filters-l-lc-lcl-zh",
+            "multilevel-inverters",
+            "multilevel-inverters-zh",
             "conduction-and-switching-loss-estimation",
             "conduction-and-switching-loss-estimation-zh",
             "loss-breakdown-and-efficiency-curves",
@@ -947,7 +967,7 @@
       }
     }
   ],
-  "lesson_count": 130,
+  "lesson_count": 140,
   "modules": [
     {
       "academic_references": [],
@@ -1738,7 +1758,11 @@
         "stage": "03-converters"
       },
       "lessons": [
-        "converters"
+        "converters",
+        "diode-rectifiers-single-and-three-phase",
+        "diode-rectifiers-single-and-three-phase-zh",
+        "power-factor-correction-boost-rectifier",
+        "power-factor-correction-boost-rectifier-zh"
       ],
       "related": [
         "ps.three-phase"
@@ -1747,7 +1771,7 @@
         "pe.topologies",
         "f.ac"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Diode and controlled rectifiers, harmonics, power factor and power factor correction.",
         "zh": "二极管整流与可控整流、谐波、功率因数与功率因数校正。"
@@ -1784,8 +1808,14 @@
         "dq-frame-and-current-loop-zh",
         "inverter-device-and-dc-link-currents",
         "inverter-device-and-dc-link-currents-zh",
+        "multilevel-inverters",
+        "multilevel-inverters-zh",
+        "output-filters-l-lc-lcl",
+        "output-filters-l-lc-lcl-zh",
         "sine-triangle-pwm",
         "sine-triangle-pwm-zh",
+        "single-phase-inverter-and-pwm",
+        "single-phase-inverter-and-pwm-zh",
         "third-harmonic-injection-and-svm",
         "third-harmonic-injection-and-svm-zh",
         "two-level-inverter-switching-states",
