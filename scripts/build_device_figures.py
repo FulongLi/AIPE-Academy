@@ -36,6 +36,7 @@ import gate_drive_high_side as high_side_lab  # noqa: E402
 import gate_drive_sizing as sizing_lab  # noqa: E402
 import figure_style as lib  # noqa: E402
 from figure_style import Figure, Plot, size, sym, units  # noqa: E402
+from schematic_kit import Schematic  # noqa: E402
 
 OUT = "assets/power-electronics/devices-and-gate-driving"
 LANG = "en"
@@ -727,35 +728,33 @@ def fig_gate_loop() -> Figure:
                    "charge is 78 nanocoulombs, the peak current 1.8 A and the drive power 17 milliwatts.",
                    "电路图。驱动器的输出在 +18 V 与 −4 V 之间切换，经两条支路到达栅极：开通电阻串一个二极管，关断电阻串一个反向的二极管。"
                    "器件内部有内部栅极电阻和栅极电容。本例中栅极电荷 78 nC，峰值电流 1.8 A，驱动功率 17 mW。"))
-    y, up, down = 86.0, 56.0, 116.0
-    box(fig, 6, y - 40, 92, 80, [T("driver", "驱动器"), f"+{M.v_gs_on:.0f} V", f"{MINUS}{abs(M.v_gs_off):.0f} V"], raw=False)
-    fig.line(98, y, 116, y)
-    fig.line(116, up, 116, down)
-    diode_h(fig, 116, 156, up, "s1")
-    resistor_h(fig, 156, 226, up)
-    fig.text(191, up - 11, sym("R", "on"), "s", "middle", raw=True)
-    resistor_h(fig, 116, 186, down)
-    diode_h(fig, 226, 186, down, "s2")
-    fig.text(151, down + 8 + size("small"), sym("R", "off"), "s", "middle", raw=True)
-    fig.line(226, up, 226, down)
-    fig.line(226, y, 244, y)
-    resistor_h(fig, 244, 300, y, w=26.0)
-    fig.text(272, y - 11, sym("R", "G,int"), "s", "middle", raw=True)
-    gate_x, drain, source = mosfet(fig, 372, y, half=46.0, gate=44.0)
-    fig.line(300, y, gate_x, y)
-    fig.node(326, y)
-    fig.line(326, y, 326, y - 40)
-    capacitor_h(fig, 326, 372, y - 40)
-    fig.text(326 - 6, y - 40 + size("small") * 0.35, sym("C", "GD"), "s", "end", raw=True)
-    fig.node(372, y - 40)
-    capacitor(fig, 326, y + 6, y + 46)
-    fig.line(326, y, 326, y + 6)
-    fig.line(326, y + 46, 372, y + 46)
-    fig.text(326 - 12, y + 26 + size("small") * 0.35, sym("C", "GS"), "s", "end", raw=True)
-    fig.text(380, drain + 8, "D", "s secf")
-    fig.text(380, source, "S", "s secf")
-    fig.rect(236, y - 62, 160, 124, "sec o dash", 8)
-    fig.text(316, y + 62 + size("small") * 1.2, T("inside the device", "器件内部"), "s secf", "middle")
+    sch = Schematic(fig, y=34.0)
+    driver = sch.box(0, 2, 7, 6, [T("driver", "驱动器"), f"+{M.v_gs_on:.0f} V", f"{MINUS}{abs(M.v_gs_off):.0f} V"])
+    d_on = sch.part("diode", (12, 2), "right", cls="s1")
+    r_on = sch.part("resistor", (18, 2), "left", cls="s1", label=sym("R", "on"), label_cls="s")
+    r_off = sch.part("resistor", (12, 8), "left", cls="s2", label=sym("R", "off"), label_cls="s", side="below")
+    d_off = sch.part("diode", (18, 8), "left", cls="s2")
+    r_int = sch.part("resistor", (25, 5), "left", label=sym("R", "G,int"), label_cls="s")
+    fet = sch.part("mosfet", (34, 4))
+    c_gd = sch.part("capacitor", (31.5, 0), "left", label=sym("C", "GD"), label_cls="s")
+    c_gs = sch.part("capacitor", (29, 8), label=sym("C", "GS"), label_cls="s", side="left")
+    sch.wire((7, 5), (9, 5))
+    sch.wire((9, 5), (9, 2), d_on.pin("a"), cls="s1")
+    sch.wire(d_on.pin("k"), r_on.pin("a"), cls="s1")
+    sch.wire(r_on.pin("b"), (21, 2), (21, 5), cls="s1")
+    sch.wire((9, 5), (9, 8), r_off.pin("a"), cls="s2")
+    sch.wire(r_off.pin("b"), d_off.pin("k"), cls="s2")
+    sch.wire(d_off.pin("a"), (21, 8), (21, 5), cls="s2")
+    sch.wire((21, 5), r_int.pin("a"))
+    sch.wire(r_int.pin("b"), fet.pin("g"))
+    sch.wire((29, 5), (29, 0), c_gd.pin("a"))
+    sch.wire(c_gd.pin("b"), (34, 0), fet.pin("d"))
+    sch.wire((29, 5), c_gs.pin("a"))
+    sch.wire(c_gs.pin("b"), (34, 10), fet.pin("s"))
+    sch.wire((34, 0), sch.terminal((39, 0), "D"))
+    sch.wire((34, 10), sch.terminal((39, 10), "S"))
+    sch.frame(21.5, -2, 37, 12, T("inside the device", "器件内部"))
+    sch.draw()
     fig.cursor = size("small") * 0.6
     fig.legend([("line", "s1", T("turn-on path", "开通路径")), ("line", "s2", T("turn-off path", "关断路径"))])
     fig.note(T(f"Example: gate charge {result['drive_power']['gate_charge']['value'] * 1e9:.0f} nC, peak current {peak:.1f} A with 10 \u03a9, drive power {power * 1e3:.0f} mW at 10 kHz.",

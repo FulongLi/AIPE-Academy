@@ -1,32 +1,40 @@
-"""What the figure modules of the modelling, control and practice lessons share (standard library only).
+"""What the figure modules of the lessons share (standard library only; a library, not a script).
 
-A figure module lies in scripts/course_figures/ and is found by scripts/build_course_figures.py by its place, so a
-lesson adds a module and edits no list. It states
+A lesson has one figure module in scripts/lesson_figures/. scripts/build_lesson_figures.py finds it by its place, so a
+lesson adds a module and edits no list. A module states
 
-    OUT          the folder of its figures under assets/
+    OUT          the folder of its figures under assets/, one that no older build_*_figures.py script writes
     PREFIX       what the names of its figures begin with (m1-, k3- ...); no other module of that folder uses it
-    FIGURES      name -> function that returns the Figure as drawn at the default step
-    INTERACTIVE  name -> the parameter, its steps, the default step, the function that draws a step and the function
-                 that describes it (optional; the contract is in docs/website-integration.md)
+    FIGURES      name -> function() that returns the Figure as drawn at the default step
+    INTERACTIVE  name -> {"parameter": {"id", "kind", "label": function()}, "steps": values, "default": value,
+                          "frame": function(value), "describe": function(value)}            (optional)
+                 `frame(default)` draws what FIGURES[name] draws; `describe(value)` returns the texts of a step:
+                 "value", "alt", "readouts" and, for kind "range", "number"; each text in both languages (`both`).
+                 The contract is in docs/website-integration.md.
 
-and draws with the shared figure style (scripts/figure_style.py). Texts are given in English and Chinese through
-T(); the builder renders every figure in both languages and in the wide and the narrow edition.
+and draws with the shared figure style and the two drawing kits, all of which this module hands on:
 
-Circuit schematics and block diagrams are not drawn by hand in these modules. Until the repository's drawing kit is
-there, such a figure is a named placeholder (placeholder() below), which says what is to be drawn; the builder lists
-the placeholders that remain.
+    Figure, Plot, size, sym, units      scripts/figure_style.py
+    Schematic                           scripts/schematic_kit.py   every circuit
+    BlockDiagram                        scripts/block_kit.py       every block diagram
+
+Texts are given in English and Chinese through T(); the builder renders every figure in both languages and in the
+wide and the narrow edition. While a lesson is being drafted, a schematic or block diagram that is not drawn yet may
+be a `placeholder`; the builder lists the placeholders that remain and refuses them under --check, so none reaches main.
 """
 from __future__ import annotations
 
 import figure_style as lib
-from figure_style import Figure, Plot, size, sym, units  # noqa: F401  (re-exported for the figure modules)
+from block_kit import BlockDiagram  # noqa: F401  (handed on to the figure modules)
+from figure_style import Figure, Plot, size, sym, units  # noqa: F401
+from schematic_kit import Schematic  # noqa: F401
 
 LANG = "en"
 MINUS = "\u2212"
 MU = "\u03bc"
 OMEGA = "\u03a9"
 DEGREE = "\u00b0"
-PLACEHOLDERS: dict[str, str] = {}  # figure name -> what is to be drawn there with the drawing kit
+PLACEHOLDERS: dict[str, str] = {}  # figure name -> what is to be drawn there with a drawing kit
 
 
 def T(en: str, zh: str) -> str:
@@ -58,9 +66,10 @@ def v(quantity: dict) -> float:
     return quantity["value"]
 
 
-def num(value: float, digits: int) -> str:
-    """A number as the lessons print it: fixed decimals and a real minus sign."""
-    return f"{value:.{digits}f}".replace("-", MINUS)
+def num(value: float, digits: int, unit_name: str = "", sign: bool = False) -> str:
+    """A number as the lessons print it: fixed decimals, a real minus sign, a space before the unit."""
+    body = f"{value:+.{digits}f}" if sign else f"{value:.{digits}f}"
+    return body.replace("-", MINUS) + (f" {unit_name}" if unit_name else "")
 
 
 def render_all(draw) -> dict[str, str]:
@@ -78,23 +87,23 @@ def render_all(draw) -> dict[str, str]:
 
 
 def log_ticks(plot: Plot, decades: list[float], labels: list[str]) -> None:
-    """Vertical hairlines and labels of a logarithmic frequency axis; the plot's x range is log10 of the frequency."""
+    """Vertical hairlines and labels of a logarithmic axis; the plot's x range is log10 of the quantity."""
     for value in decades:
         plot.fig.line(plot.px(value), plot.y, plot.px(value), plot.y + plot.h, "grid thin")
     plot.xticks(decades, labels)
 
 
 def placeholder(name: str, kind: str, title: tuple[str, str], what: tuple[str, str], parts: tuple[tuple[str, str], ...] = ()) -> Figure:
-    """A named placeholder for a schematic or a block diagram that the drawing kit will draw.
+    """A named stand-in for a schematic or a block diagram that is still to be drawn with its kit.
 
     kind is 'schematic' or 'block diagram'. title is the finding the final figure will state, what says in one
-    sentence what it shows, parts lists what it holds (each in English and Chinese). The placeholder is a complete
-    figure in the shared style, so a lesson can link it, and it says of itself that it is one.
+    sentence what it shows, parts lists what it holds (each in English and Chinese). The stand-in is a complete
+    figure, so a draft can link it, and it says of itself what it is. The build refuses it under --check.
     """
     if kind not in ("schematic", "block diagram"):
         raise ValueError("a placeholder stands for a schematic or a block diagram")
     PLACEHOLDERS[name] = what[0]
-    label = T("Placeholder: " + kind + ", to be drawn with the drawing kit", "占位图：" + ("电路原理图" if kind == "schematic" else "框图") + "，待用绘图工具绘制")
+    label = T("Placeholder: " + kind + ", to be drawn with the drawing kit", "占位图：" + ("电路原理图" if kind == "schematic" else "框图") + "，待用绘图套件绘制")
     step = size("text") * 1.5
     lines = lib.wrap(T(*what), "text", 400.0)
     rows = [lib.wrap(T(*part), "small", 380.0) for part in parts]

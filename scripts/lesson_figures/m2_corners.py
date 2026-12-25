@@ -11,7 +11,7 @@ from dataclasses import replace
 
 import control_core as core
 import control_corners as lab
-from course_figure_kit import MINUS, MU, OMEGA, Figure, Plot, T, both, log_ticks, num, size, sym, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, log_ticks, num, size, sym, units, v
 
 OUT = "assets/power-electronics/modelling-and-control"
 PREFIX = "m2-"

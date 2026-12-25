@@ -9,8 +9,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 
-import course_lesson_checks  # noqa: E402  (puts the labs and the figure modules on the path)
-from course_lesson_checks import f  # noqa: E402
+import lesson_checks  # noqa: E402  (puts the labs and the figure modules on the path)
+from lesson_checks import f  # noqa: E402
 
 import control_averaging as lab  # noqa: E402
 import control_core as core  # noqa: E402
@@ -22,7 +22,7 @@ def v(quantity: dict) -> float:
     return quantity["value"]
 
 
-class AveragingLesson(course_lesson_checks.LessonChecks, unittest.TestCase):
+class AveragingLesson(lesson_checks.LessonChecks, unittest.TestCase):
     SLUG = "averaging-and-the-buck-small-signal-model"
     FOLDER = "curriculum/power-electronics/modelling-and-control"
     MODULE = "pe.modelling"
@@ -134,12 +134,6 @@ class AveragingLesson(course_lesson_checks.LessonChecks, unittest.TestCase):
         plant = core.Plant()
         self.assertEqual((v(r["corners"]["resonance"]), v(r["corners"]["quality"]), v(r["corners"]["esr_zero"])),
                          (plant.resonance, plant.quality, plant.esr_zero))
-
-    def test_the_schematic_is_a_named_placeholder(self):
-        self.outputs()
-        self.assertIn("m1-averaged-circuit", course_lesson_checks.builder.kit.PLACEHOLDERS)
-        self.assertIn("placeholder", self.text())
-        self.assertIn("占位图", self.text(language="zh-CN"))
 
 
 if __name__ == "__main__":

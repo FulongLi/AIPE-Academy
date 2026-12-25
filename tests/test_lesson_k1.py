@@ -9,12 +9,12 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import course_lesson_checks as course  # noqa: E402
-from course_lesson_checks import ROOT, f  # noqa: E402
+import lesson_checks as course  # noqa: E402
+from lesson_checks import ROOT, f  # noqa: E402
 
-import control_core as cc  # noqa: E402  (course_lesson_checks puts the labs and the figure modules on the path)
+import control_core as cc  # noqa: E402  (lesson_checks puts the labs and the figure modules on the path)
 import control_voltage_mode as lab  # noqa: E402
-import course_figure_kit as kit  # noqa: E402
+import figure_tools as kit  # noqa: E402
 import k1_voltage_mode as figures  # noqa: E402
 import switching_cell  # noqa: E402
 
@@ -218,13 +218,6 @@ class VoltageModeLesson(course.LessonChecks, unittest.TestCase):
         self.assertEqual(answers[:5], ["105\u00b0", MINUS + "60\u00b0", "5.47 kHz", "61.4\u00b0", MINUS + "6 dB"])
 
     # ---- the figures
-    def test_the_block_diagram_is_a_named_placeholder(self):
-        kit.PLACEHOLDERS.clear()
-        self.outputs()
-        self.assertEqual(list(kit.PLACEHOLDERS), ["k1-loop"])
-        for tail in (".svg", ".narrow.svg", ".zh-CN.svg", ".zh-CN.narrow.svg"):
-            content = (ROOT / figures.OUT / f"k1-loop{tail}").read_text(encoding="utf-8")
-            self.assertTrue("Placeholder" in content or "\u5360\u4f4d\u56fe" in content, tail)
 
     def test_figures_show_the_numbers_of_the_lab(self):
         shown = {

@@ -20,9 +20,9 @@ The 24 V to 12 V converter of [Buck converter fundamentals](../dc-dc-conversion/
 
 ## Averaging over one period
 
-![A placeholder for a schematic: the averaged circuit of the buck converter, with a controlled voltage source in place of the switches, then the inductor, the capacitor with its series resistance, and the load](../../../assets/power-electronics/modelling-and-control/m1-averaged-circuit.svg)
+![The averaged circuit of the buck converter, with a controlled voltage source in place of the switches, then the inductor, the capacitor with its series resistance, and the load](../../../assets/power-electronics/modelling-and-control/m1-averaged-circuit.svg)
 
-*Figure 2. The averaged circuit: one controlled source where the switches were (a placeholder until the schematic is drawn).*
+*Figure 2. The averaged circuit: one controlled source where the switches were.*
 
 The switch node is at the input voltage $$v_{in}$$ (V) for the share $$d$$ of the switching period $$T_s$$ (s), the duty cycle, and at zero for the rest. Anything much slower than the switching sees only the average over a period:
 

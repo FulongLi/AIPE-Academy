@@ -1,7 +1,6 @@
 """Figures of the lesson "Averaging and the small-signal model of the buck converter" (m1-*).
 
-Drawn from what labs/power-electronics/control_averaging.py computes. The averaged circuit is a schematic and stays
-a placeholder until the drawing kit is there. One figure is interactive: the Bode plot of the control-to-output
+Drawn from what labs/power-electronics/control_averaging.py computes. The averaged circuit is drawn with the schematic kit. One figure is interactive: the Bode plot of the control-to-output
 transfer function with the load resistance as its parameter.
 """
 from __future__ import annotations
@@ -10,7 +9,7 @@ import math
 
 import control_averaging as lab
 import control_core as core
-from course_figure_kit import DEGREE, MINUS, OMEGA, Figure, Plot, T, both, log_ticks, narrow, num, placeholder, size, sym, unit, units, v
+from figure_tools import DEGREE, MINUS, OMEGA, Figure, Plot, Schematic, T, both, log_ticks, narrow, num, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/modelling-and-control"
 PREFIX = "m1-"
@@ -99,15 +98,28 @@ def fig_step() -> Figure:
 
 # ---------------------------------------------------------------- the averaged circuit: a schematic, to be drawn with the kit
 def fig_circuit() -> Figure:
-    return placeholder(
-        "m1-averaged-circuit", "schematic",
-        ("Averaged over one period, the two switches are a source of the duty cycle times the input voltage",
-         "在一个周期内取平均，两只开关就是一个大小为占空比乘输入电压的电源"),
-        # The placeholder of the kit has room for one line and three short parts in the narrow edition.
-        ("Averaged circuit of the buck converter.", "Buck 变换器的平均电路。"),
-        (("source d\u00b7v_in replaces the switches", "受控电压源 d\u00b7v_in 代替两只开关"),
-         ("inductor L, capacitor C with its r_C", "电感 L，电容 C 及其串联电阻 r_C"),
-         ("load R with the averaged output voltage", "负载 R 及平均输出电压")))
+    fig = Figure(230.0, T("Averaged over one period, the two switches are a source of the duty cycle times the input voltage",
+                          "在一个周期内取平均，两只开关就是一个大小为占空比乘输入电压的电源"),
+                 T("The averaged circuit of the buck converter: no switch is left in it", "Buck 变换器的平均电路：电路里不再有开关"),
+                 T("A circuit. At the left a voltage source of the duty cycle times the input voltage stands where the two switches "
+                   "were. From it the inductor leads along the top to the output node. From the output node the capacitor in series "
+                   "with its resistance, and beside it the load resistor, go down to the common return line.",
+                   "一个电路。左边原来是两只开关的位置上，是一个大小为占空比乘输入电压的电压源。电感从它沿上方通向输出节点。"
+                   "从输出节点向下，电容与其串联电阻串联，旁边是负载电阻，都接到公共回线。"))
+    sch = Schematic(fig, y=30)
+    src = sch.part("source", (2, 6), label=sym("d") + "\u00b7" + sym("v", "in"), accent=True)
+    ind = sch.part("inductor", (8, 1), "left", label=sym("L"))
+    esr = sch.part("resistor", (16, 3), label=sym("r", "C"))
+    cap = sch.part("capacitor", (16, 9), label=sym("C"))
+    load = sch.part("resistor", (22, 6), label=sym("R"))
+    top, bottom = 1, 11
+    sch.wire(src.pin("p"), (2, top), ind.pin("a"))
+    sch.wire(ind.pin("b"), (16, top), (22, top), load.pin("a"))
+    sch.wire(esr.pin("b"), cap.pin("a"))
+    sch.wire(src.pin("n"), (2, bottom), (22, bottom), load.pin("b"))
+    sch.label((22, top), sym("v", "out"), "right")
+    sch.draw()
+    return fig
 
 
 # ---------------------------------------------------------------- linearisation: the one product

@@ -9,15 +9,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import course_lesson_checks  # noqa: E402  (puts the labs and the figure modules on the path)
+import lesson_checks  # noqa: E402  (puts the labs and the figure modules on the path)
 
 import control_core as core  # noqa: E402
 import control_corners as lab  # noqa: E402
 import m2_corners as figures  # noqa: E402
 import switching_cell as cell_lab  # noqa: E402
 
-f = course_lesson_checks.f
-ROOT = course_lesson_checks.ROOT
+f = lesson_checks.f
+ROOT = lesson_checks.ROOT
 MU, OMEGA, MINUS = "\u03bc", "\u03a9", "\u2212"
 
 
@@ -29,7 +29,7 @@ def khz(frequency: float, digits: int) -> str:
     return f(frequency / 1e3, digits, "kHz")
 
 
-class DesignOrientedAnalysis(course_lesson_checks.LessonChecks, unittest.TestCase):
+class DesignOrientedAnalysis(lesson_checks.LessonChecks, unittest.TestCase):
     SLUG = "design-oriented-analysis-of-transfer-functions"
     FOLDER = "curriculum/power-electronics/modelling-and-control"
     MODULE = "pe.modelling"

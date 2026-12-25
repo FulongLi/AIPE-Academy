@@ -115,6 +115,15 @@ Ten lesson pages are new (five English, five `-zh`), all `draft`, the Chinese ed
 
 The five lessons were `planned` entries of the map and are now lessons, so the map holds 48 planned entries. `next` changed on `dc-circuit-fundamentals`, and `prerequisites` on `the-ideal-switch-and-real-devices` and its `-zh` twin. Stage 01 and stage 02 of the seven-stage path list the new lessons.
 
+## What changes for the website with the drawing kits
+
+No lesson was added or removed and no address changed. What a refresh will see:
+
+- **Redrawn figures.** The schematics and block diagrams of the written lessons are drawn again through `scripts/schematic_kit.py` and `scripts/block_kit.py`, so the files and their hashes change: so far `c1-cell`, `c1-states` (with its frame `f02`), `c1-boost`, `l1-bridge-state`, `d4-gate-loop`, `t3-analogy`, `l5-loop-block-diagram`, `t5-loop`, each in its four editions. They are static images as before and pass the same checks. A block diagram too long for a phone now runs top to bottom in its narrow edition, so a narrow file can be taller than its wide twin is wide.
+- **The Buck tutorial.** `assets/migrated/buck/circuit-buck.svg` and `feedback-loop.svg` are no longer the migrated files: both are drawn here, wide and narrow. `references/website-migration.json` gives for each the hash of the file as it is now (`sha256`), the hash of the migrated original (`migrated_sha256`) and a note (`redrawn`). `buck-waveforms.svg` and the two downloads are as migrated.
+- **The map.** Seven planned lessons were added (55 planned entries): `complex-numbers-for-ac-circuits`, `measuring-voltage-current-and-time`, `current-and-voltage-sensing`, `buck-boost-converter-fundamentals`, `flyback-converter-fundamentals`, `dual-active-bridge-fundamentals`, `llc-gain-curve-fundamentals`. The planned entry `grounding-shielding-and-measurement` is now `grounding-and-shielding`; it was never a page.
+- **Third-party material.** `THIRD_PARTY_NOTICES.md` is new: the circuit symbols come from a CC0 sheet, and the notice records where from.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

@@ -1,7 +1,6 @@
 """Figures of the lesson "Voltage-mode control and compensator design", drawn from labs/power-electronics/control_voltage_mode.py.
 
-Original drawings in the shared AIPE figure style; the block diagram of the loop is a named placeholder until the
-repository's drawing kit draws it. Two figures can be stepped through on the website: the loop gain for the three
+Original drawings in the shared AIPE figure style; the block diagram of the loop is drawn with the block-diagram kit. Two figures can be stepped through on the website: the loop gain for the three
 kinds of compensator, and the load step for six crossover frequencies.
 """
 from __future__ import annotations
@@ -11,7 +10,7 @@ import math
 
 import control_core as cc
 import control_voltage_mode as lab
-from course_figure_kit import DEGREE, MINUS, MU, OMEGA, Figure, Plot, T, both, log_ticks, narrow, num, placeholder, size, unit, units, v
+from figure_tools import DEGREE, MINUS, MU, OMEGA, BlockDiagram, Figure, Plot, T, both, log_ticks, narrow, num, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/modelling-and-control"
 PREFIX = "k1-"
@@ -47,22 +46,30 @@ def clipped(points, low: float, high: float):
 
 
 def fig_loop() -> Figure:
-    fig = placeholder(
-        "k1-loop", "block diagram",
-        ("The voltage loop: the error drives the compensator, the modulator and the converter, and the output is fed back",
-         "电压环：误差依次驱动补偿器、调制器和变换器，输出再反馈回来"),
-        ("The closed voltage loop of the converter as a block diagram, with the load current entering as a disturbance.",
-         "变换器闭合电压环的框图，负载电流作为扰动进入。"),
-        (("forward path on one line, left to right", "前向通道自左向右排成一行"),
-         ("v_ref, summing junction (+, \u2212), error e", "v_ref，求和点（+、\u2212），误差 e"),
-         ("block G_c(s), compensator; output v_c", "方框 G_c(s)：补偿器；输出 v_c"),
-         ("block 1/V_ramp, modulator; output d", "方框 1/V_ramp：调制器；输出 d"),
-         ("block G_vd(s), converter (accent); output v_out", "方框 G_vd(s)：变换器（强调色）；输出 v_out"),
-         ("i_load through block Z_out(s), subtracted", "i_load 经方框 Z_out(s)，以负号加入"),
-         ("feedback returns below: block H, sensing", "反馈从下方返回：方框 H（检测增益）"),
-         ("even blocks, names on arrows, no numbers", "方框大小一致，信号名在箭头上，无数值")))
-    # The kit sizes the canvas for the wide edition; the list is longer in the narrow one, where text is larger.
-    fig.height = max(fig.height, fig.bottom + units(6))
+    fig = Figure(150.0, T("The voltage loop: the error drives the compensator, the modulator and the converter, and the output is fed back",
+                          "电压环：误差依次驱动补偿器、调制器和变换器，输出再反馈回来"),
+                 T("Block diagram of the closed loop; the load current enters as a disturbance through the output impedance",
+                   "闭合环路的框图；负载电流作为扰动经输出阻抗进入"),
+                 T("A block diagram. On one line from left to right: the reference voltage enters a summing junction, the error goes "
+                   "through the compensator, the modulator with gain one over the ramp, and the converter, and a second summing junction "
+                   "subtracts the load current times the output impedance, which enters from above. The output voltage returns below the "
+                   "line through the sensing gain to the first junction, with a minus sign.",
+                   "一幅框图。从左到右排成一行：参考电压进入求和点，误差依次经过补偿器、增益为锯齿波峰值倒数的调制器和变换器；"
+                   "第二个求和点减去从上方进入的负载电流与输出阻抗之积。输出电压从这一行的下方经检测增益返回第一个求和点，符号为负。"))
+    bd = BlockDiagram(fig, y=62)
+    bd.signal(sym("v", "ref"))
+    error = bd.sum(below=MINUS)
+    bd.signal(sym("e"))
+    bd.block(sym("G", "c", "(s)"), T("compensator", "补偿器"))
+    bd.signal(sym("v", "c"))
+    bd.block("1/" + sym("V", "ramp"), T("modulator", "调制器"))
+    bd.signal(sym("d"))
+    bd.block(sym("G", "vd", "(s)"), T("converter", "变换器"), accent=True)
+    load = bd.sum(above=MINUS)
+    bd.inject(load, sym("Z", "out") + "\u00b7" + sym("i", "load"))
+    bd.signal(sym("v", "out"))
+    bd.feedback(to=error, via=[(sym("H"), T("sensing", "检测"))])
+    bd.draw()
     return fig
 
 

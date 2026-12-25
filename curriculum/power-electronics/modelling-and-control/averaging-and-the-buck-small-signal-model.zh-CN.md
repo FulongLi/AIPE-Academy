@@ -20,9 +20,9 @@
 
 ## 在一个周期内取平均
 
-![原理图的占位图：Buck 变换器的平均电路，用一个受控电压源代替开关，后面是电感、带串联电阻的电容和负载](../../../assets/power-electronics/modelling-and-control/m1-averaged-circuit.zh-CN.svg)
+![Buck 变换器的平均电路，用一个受控电压源代替开关，后面是电感、带串联电阻的电容和负载](../../../assets/power-electronics/modelling-and-control/m1-averaged-circuit.zh-CN.svg)
 
-*图 2　平均电路：原来开关所在的位置换成一个受控电源（原理图绘出之前先用占位图）。*
+*图 2　平均电路：原来开关所在的位置换成一个受控电源。*
 
 在开关周期 $$T_s$$（s）中，开关节点有 $$d$$ 这一份额的时间处于输入电压 $$v_{in}$$（V），其余时间为零；这个份额就是占空比。任何比开关动作慢得多的量，只看得见一个周期内的平均值：
 

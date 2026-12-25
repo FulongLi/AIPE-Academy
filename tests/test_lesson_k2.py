@@ -3,9 +3,9 @@ in step, its figures are current, and every frame of its interactive figure show
 import math
 import unittest
 
-import course_lesson_checks as course
+import lesson_checks as course
 
-import control_core as core  # noqa: E402  (course_lesson_checks puts the labs and the figure modules on the path)
+import control_core as core  # noqa: E402  (lesson_checks puts the labs and the figure modules on the path)
 import control_current_mode as lab  # noqa: E402
 import k2_current_mode as figures  # noqa: E402
 import switching_cell  # noqa: E402

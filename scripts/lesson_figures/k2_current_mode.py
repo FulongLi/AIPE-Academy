@@ -9,7 +9,7 @@ import math
 
 import control_core as core
 import control_current_mode as lab
-from course_figure_kit import MINUS, Figure, Plot, T, both, log_ticks, narrow, num, size, sym, unit, units, v
+from figure_tools import MINUS, Figure, Plot, T, both, log_ticks, narrow, num, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/modelling-and-control"
 PREFIX = "k2-"

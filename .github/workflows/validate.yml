@@ -21,7 +21,8 @@ jobs:
       - run: python scripts/build_buck_figures.py --check
       - run: python scripts/build_foundation_figures.py --check
       - run: python scripts/build_cell_figures.py --check
-      - run: python scripts/build_course_figures.py --check
+      # The lessons built on the common harness: one figure module per lesson; a placeholder left in a module fails here.
+      - run: python scripts/build_lesson_figures.py --check
       - run: python -m unittest discover -s tests -v
       # Every reproducible lab runs with its lesson's default inputs.
       - run: python labs/buck_open.py
