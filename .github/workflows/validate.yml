@@ -21,6 +21,7 @@ jobs:
       - run: python scripts/build_buck_figures.py --check
       - run: python scripts/build_foundation_figures.py --check
       - run: python scripts/build_cell_figures.py --check
+      - run: python scripts/build_course_figures.py --check
       - run: python -m unittest discover -s tests -v
       # Every reproducible lab runs with its lesson's default inputs.
       - run: python labs/buck_open.py

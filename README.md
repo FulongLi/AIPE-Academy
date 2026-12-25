@@ -53,6 +53,7 @@ python scripts/build_loss_figures.py --check             # figures of the loss a
 python scripts/build_buck_figures.py --check             # narrow editions of the Buck tutorial's figures are current
 python scripts/build_foundation_figures.py --check       # figures of the four foundation lessons are current
 python scripts/build_cell_figures.py --check             # figures, frames and manifests of the switching-cell lesson are current
+python scripts/build_course_figures.py --check           # figures of the modelling, control and practice lessons are current
 python -m unittest discover -s tests -v
 ```
 
