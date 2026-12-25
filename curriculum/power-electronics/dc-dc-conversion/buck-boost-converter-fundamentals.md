@@ -18,21 +18,21 @@ The buck converter can only lower a voltage and the boost converter can only rai
 
 The same three parts as before, in the third possible order: the switch at the input, the diode at the output and the inductor between the switch node and the common line. While the switch is on, the input charges the inductor and the diode blocks. When it turns off, the inductor current goes on through the diode and pulls the output below the common line.
 
-The inductor is never connected to the input and the output at once. All the energy rests in it on the way, as in no other of the three converters.
+The inductor is never connected to the input and the output at once. All the energy rests in it on the way, which happens in neither of the other two converters.
 
 ## The two balances
 
 ![The inductor current over two periods: a rising piece while the switch is on and a falling piece while the diode conducts](../../../assets/power-electronics/buck-boost/u1-waveforms.svg)
 
-*Figure 2. Inductor current at the load current of the lesson. On the AIPE website the duty cycle can be changed.*
+*Figure 2. Inductor current at the load current of the lesson, drawn for a duty cycle a little below that of the worked example. On the AIPE website the duty cycle can be changed.*
 
-In the steady state the inductor voltage averages to zero, as [Switching cells and the two balances](switching-cells-and-steady-state-balance.md) showed. It is the input voltage $$V_{in}$$ for the duty cycle $$D$$ and the output voltage, taken as a magnitude $$V_{out}$$, against it for the rest:
+In the steady state, and in continuous conduction, the inductor voltage averages to zero, as [Switching cells and the two balances](switching-cells-and-steady-state-balance.md) showed. Across the inductor lies the input voltage $$V_{in}$$ for the share $$D$$ of the period, the duty cycle, and the output voltage in the opposite direction for the rest; $$V_{out}$$ is its magnitude:
 
 $$
 V_{in}\,D = V_{out}\,(1-D) \quad\Rightarrow\quad V_{out} = V_{in}\,\frac{D}{1-D}
 $$
 
-The capacitor receives the inductor current only while the diode conducts. With the load current $$I_{out}$$, the inductance $$L$$ and the switching frequency $$f_{sw}$$, the charge balance and the ripple give
+The capacitor receives the inductor current only while the diode conducts. With the load current $$I_{out}$$, the inductance $$L$$ and the switching frequency $$f_{sw}$$, the charge balance of the capacitor gives the average inductor current $$I_L$$, and the input voltage across the inductor during the on-time gives its ripple $$\Delta I_L$$, peak to peak:
 
 $$
 I_L = \frac{I_{out}}{1-D}, \qquad \Delta I_L = \frac{V_{in}\,D}{L\,f_{sw}}
@@ -42,9 +42,9 @@ $$
 
 ![Three curves against the duty cycle: a straight line for the buck converter, a curve from one upwards for the boost converter, and a curve from zero through one upwards for the buck-boost converter](../../../assets/power-electronics/buck-boost/u1-ratio.svg)
 
-*Figure 3. Output voltage over input voltage of the three converters, ideal.*
+*Figure 3. Output voltage over input voltage of the three converters, ideal and in continuous conduction.*
 
-At a duty cycle of one half the output equals the input. Below it the converter lowers the voltage, above it the converter raises it, and nothing changes in between. This is what a battery needs whose voltage passes that of its load while it discharges.
+At a duty cycle of one half the output equals the input. Below it the converter lowers the voltage, above it the converter raises it, and nothing in the circuit has to be switched over between the two. This is what a battery needs whose voltage falls from above to below the voltage of its load while it discharges, where the inverted output is acceptable.
 
 ## What it costs
 
@@ -52,7 +52,7 @@ At a duty cycle of one half the output equals the input. Below it the converter 
 
 *Figure 4. The same task done by a buck converter and by a buck-boost converter.*
 
-Switch and diode each block the input and the output voltage together:
+Switch and diode each block the sum of the input and the output voltage:
 
 $$
 V_{sw} = V_D = V_{in} + V_{out}
@@ -70,14 +70,14 @@ Both ratios of Figure 5 are $$1/(1-D)$$. Near a duty cycle of one they grow with
 
 ## Worked example
 
-The cell of the earlier lessons as a buck-boost converter: 24 V in, 12 V out as a magnitude, 150 μH, 100 μF, 100 kHz and a load of 2.5 A. The values describe no product.
+The cell of the earlier lessons as a buck-boost converter: 24 V in, an output of 12 V in magnitude, 150 μH, 100 μF, 100 kHz and a load of 2.5 A. The values describe no product.
 
 1. Duty cycle: 0.33.
 2. Inductor current: 3.75 A on average with a ripple of 0.53 A, so it peaks at 4.02 A.
 3. Switch and diode block 36 V.
 4. Output ripple: 83 mV.
-5. The buck converter does the same with a duty cycle of 0.50, 2.5 A in the inductor and 24 V across its devices.
-6. Below a load of 0.18 A the inductor current rests at zero for part of the period.
+5. The buck converter makes the same voltage, not inverted, with a duty cycle of 0.50, 2.5 A in the inductor and 24 V across its devices.
+6. Below a load of 0.18 A the inductor current rests at zero for part of the period: continuous conduction ends.
 
 These are calculations on ideal elements, not a measurement.
 
@@ -89,7 +89,7 @@ python labs/power-electronics/buck_boost_converter.py --v-out 48
 python labs/power-electronics/buck_boost_converter.py --load-current 0.1
 ```
 
-The script needs only Python and uses no AIPE tool. A test steps the circuit through time and compares the output voltage and the peak current with the formulas.
+The script needs only Python and uses no AIPE tool. A test steps the circuit through time and compares the output voltage, its ripple and the peak current with the formulas.
 
 Predict first: the output is 48 V instead of 12 V. What happens to the duty cycle, to the inductor current and to the voltage the devices block?
 
@@ -99,7 +99,7 @@ Predict first: the output is 48 V instead of 12 V. What happens to the duty cycl
 2. It delivers 1 A. What is its average inductor current?
 3. What do its switch and its diode block?
 4. Which duty cycle makes the output equal to the input?
-5. Why is the inductor of a buck-boost converter larger than that of a buck converter for the same output?
+5. Why must the inductor of a buck-boost converter carry more current and store more energy than that of a buck converter for the same output?
 
 <details><summary>Answers</summary>
 

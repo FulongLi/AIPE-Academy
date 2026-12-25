@@ -10,7 +10,8 @@ Model (ideal switch and diode, no loss, continuous or discontinuous conduction; 
     IL   = Iout / (1 - D)              charge balance of the capacitor: the diode carries IL for 1 - D
     dIL  = Vin D / (L f)               ripple of the inductor current, peak to peak
     Vsw  = Vd = Vin + Vout             what the switch and the diode block
-    dVout = Iout D / (f C)             output ripple: the capacitor alone feeds the load for D
+    dVout = Iout D / (f C)             output ripple while the inductor current stays above the load current: the
+                                       capacitor alone feeds the load for D (otherwise the lab integrates the charge)
 
 Below the load at which the inductor current just reaches zero, conduction is discontinuous and the duty cycle
 that holds the output voltage is smaller. The lab also puts the buck, the boost and the buck-boost converter side
@@ -94,15 +95,19 @@ def analyse(v_in: float = 24.0, v_out: float = 12.0, inductance: float = 150e-6,
         current = load_current
         swing = v_in * duty / (inductance * frequency)
         mean = current / (1.0 - duty)
+        if mean - 0.5 * swing < 0.0:                       # this load is too light for continuous conduction at this duty cycle
+            rows.append({"duty_cycle": q(duty, "1"), "continuous": False,
+                         "note": "discontinuous at this load: the values of continuous conduction do not hold"})
+            continue
         rows.append({"duty_cycle": q(duty, "1"), "output_voltage": q(out, "V"), "load_current": q(current, "A"), "inductor_current": q(mean, "A"),
                      "inductor_current_peak": q(mean + 0.5 * swing, "A"), "inductor_current_valley": q(mean - 0.5 * swing, "A"),
-                     "blocking_voltage": q(v_in + out, "V"), "continuous": mean - 0.5 * swing >= 0.0, **{k: x for k, x in three_converters(duty).items()}})
+                     "blocking_voltage": q(v_in + out, "V"), "continuous": True, **{k: x for k, x in three_converters(duty).items()}})
     buck_duty = v_out / v_in if v_out < v_in else None
     task = {"buck_boost": {"duty_cycle": q(point["duty"], "1"), "inductor_current": q(point["mean"], "A"), "blocking_voltage": q(v_in + v_out, "V"),
                            "switch_current_rms": q(point["switch_rms"], "A")}}
-    if buck_duty is not None:
-        swing = (v_in - v_out) * buck_duty / (inductance * frequency)
-        low, high = load_current - 0.5 * swing, load_current + 0.5 * swing
+    swing = (v_in - v_out) * buck_duty / (inductance * frequency) if buck_duty is not None else 0.0
+    low, high = load_current - 0.5 * swing, load_current + 0.5 * swing
+    if buck_duty is not None and low >= 0.0:              # the comparison is made in continuous conduction only
         task["buck"] = {"duty_cycle": q(buck_duty, "1"), "inductor_current": q(load_current, "A"), "blocking_voltage": q(v_in, "V"),
                         "switch_current_rms": q(math.sqrt(buck_duty * (low * low + low * high + high * high) / 3.0), "A")}
     period = 1.0 / frequency

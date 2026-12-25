@@ -20,11 +20,11 @@ SLUG = "buck-boost-converter-fundamentals"
 
 
 def simulate(duty: float, load: float, v_in: float = 24.0, inductance: float = 150e-6, c: float = 100e-6, f_sw: float = 100e3,
-             periods: int = 600, steps: int = 400) -> tuple[float, float, float]:
+             periods: int = 600, steps: int = 600) -> tuple[float, float, float]:
     """The circuit itself, stepped in time: inductor, output capacitor, a resistive load, an ideal diode. Returns the
     magnitude of the output voltage, the peak inductor current and the output ripple in the last period."""
     dt = 1.0 / (f_sw * steps)
-    i, u = 0.0, 12.0
+    i, u = 0.0, 9.0                                         # started away from the answer
     values, peak = [], 0.0
     for k in range(periods):
         last = k == periods - 1
@@ -68,8 +68,8 @@ class BuckBoost(LessonChecks, unittest.TestCase):
         for load_current in (2.5, 0.1):
             d = lab.analyse(load_current=load_current)
             point = d["operating_point"]
-            u, peak, ripple = simulate(v(point["duty_cycle"]), 12.0 / load_current)
-            self.assertAlmostEqual(u, 12.0, delta=0.25, msg=load_current)
+            u, peak, ripple = simulate(v(point["duty_cycle"]), v(d["inputs"]["v_out"]) / load_current, periods=600 if load_current > 1.0 else 8000)
+            self.assertAlmostEqual(u, v(d["inputs"]["v_out"]), delta=0.1, msg=load_current)
             self.assertAlmostEqual(peak, v(point["inductor_current_peak"]), delta=0.04 * v(point["inductor_current_peak"]) + 0.01, msg=load_current)
             self.assertAlmostEqual(ripple, v(d["output"]["voltage_ripple"]), delta=0.12 * v(d["output"]["voltage_ripple"]), msg=load_current)
         self.assertEqual(lab.analyse(load_current=0.1)["operating_point"]["mode"], "discontinuous")
@@ -107,8 +107,16 @@ class BuckBoost(LessonChecks, unittest.TestCase):
         for key in ("inductor_current", "blocking_voltage", "switch_current_rms"):
             self.assertGreater(v(task["buck_boost"][key]), v(task["buck"][key]), key)
         # The buck converter of the earlier lessons: duty cycle one half, a ripple of 0.4 A in the same inductor.
-        low, high = 2.5 - 0.2, 2.5 + 0.2
-        self.assertAlmostEqual(v(task["buck"]["switch_current_rms"]), math.sqrt(0.5 * (low * low + low * high + high * high) / 3.0))
+        self.assertAlmostEqual(v(task["buck"]["switch_current_rms"]), math.sqrt(0.5 * (2.5 ** 2 + 0.4 ** 2 / 12.0)))
+        point = d["operating_point"]
+        mean, swing, duty = v(point["inductor_current_average"]), v(point["inductor_current_ripple"]), v(point["duty_cycle"])
+        self.assertAlmostEqual(v(point["switch_current_rms"]), math.sqrt(duty * (mean ** 2 + swing ** 2 / 12.0)))
+        self.assertAlmostEqual(v(point["diode_current_rms"]), math.sqrt((1.0 - duty) * (mean ** 2 + swing ** 2 / 12.0)))
+        self.assertAlmostEqual(v(d["output"]["capacitor_current_rms"]), math.sqrt(v(point["diode_current_rms"]) ** 2 - 2.5 ** 2))
+        # At a load too light for continuous conduction the comparison and the table say so instead of printing values.
+        light = lab.analyse(load_current=0.1)
+        self.assertNotIn("buck", light["same_task"])
+        self.assertTrue(all(not row["continuous"] and "output_voltage" not in row for row in light["against_duty_cycle"]))
 
     def test_statements_of_the_lesson(self):
         text = self.text()

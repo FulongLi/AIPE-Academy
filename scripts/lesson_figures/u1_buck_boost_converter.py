@@ -19,7 +19,7 @@ def fig_circuit() -> Figure:
     d = data()
     i = d["inputs"]
     fig = Figure(170, T("The buck-boost converter: the inductor lies across the line, between a switch and a diode",
-                        "Buck-Boost 变换器：电感横跨在线路上，一边是开关，一边是二极管"),
+                        "Buck-Boost 变换器：电感接在开关节点与公共线之间，一边是开关，一边是二极管"),
                  T(f"{v(i['v_in']):.0f} V in at the left, {MINUS}{v(i['v_out']):.0f} V out at the right: the output is negative against the common line",
                    f"左边输入 {v(i['v_in']):.0f} V，右边输出 {MINUS}{v(i['v_out']):.0f} V：输出相对公共线为负"),
                  T("A circuit. A voltage source at the left feeds a transistor in the upper line. Behind the transistor, at the switch "
@@ -56,8 +56,8 @@ def fig_waveforms(duty: float = 0.3) -> Figure:
     period = 1e6 / v(d["inputs"]["frequency"])
     low, high = v(row["inductor_current_valley"]), v(row["inductor_current_peak"])
     s = size("small")
-    fig = Figure(s * 3.4 + 150.0, T("A longer on-time raises the output voltage, and the inductor current rises faster still",
-                                    "导通时间越长，输出电压越高，电感电流升得更快"),
+    fig = Figure(s * 3.4 + 150.0, T("A longer on-time raises the output voltage, and the inductor current rises with it",
+                                    "导通时间越长，输出电压越高，电感电流也随之增大"),
                  T("Inductor current over two periods at the load current of the lesson; the switch carries it while on, the diode while off",
                    "负载电流取本课数值时两个周期内的电感电流；开关导通时电流走开关，关断时走二极管"),
                  T("The inductor current over two periods: it rises in a straight line while the switch is on and falls in a straight "
@@ -130,7 +130,7 @@ def fig_compare() -> Figure:
     i = d["inputs"]
     pairs = ((T("inductor, A", "电感电流，A"), "inductor_current", 2), (T("blocking, V", "阻断电压，V"), "blocking_voltage", 0),
              (T("switch RMS, A", "开关有效值，A"), "switch_current_rms", 2))
-    fig = Figure(196, T("For the same task the buck-boost converter asks more of every part", "完成同一任务，Buck-Boost 变换器对每个元件的要求都更高"),
+    fig = Figure(196, T("For the same task the buck-boost converter asks more of the inductor and the switch", "完成同一任务，Buck-Boost 变换器对电感和开关的要求更高"),
                  T(f"{v(i['v_out']):.0f} V and {v(i['load_current']):.1f} A from {v(i['v_in']):.0f} V: buck converter against buck-boost converter",
                    f"由 {v(i['v_in']):.0f} V 得到 {v(i['v_out']):.0f} V、{v(i['load_current']):.1f} A：Buck 变换器与 Buck-Boost 变换器对比"),
                  T("Three pairs of bars, each scaled to the larger of its two values. "
@@ -175,7 +175,7 @@ def fig_price() -> Figure:
     plot.label(v(point["duty_cycle"]), here, f"{here:.1f}", "middle", dy=-10.0)
     plot.xticks([0.0, 0.2, 0.4, 0.6, 0.8], ["0", "0.2", "0.4", "0.6", "0.8"])
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("both ratios", "两个比值")), ("dot", "s2f", T("design point", "设计点"))])
+    fig.legend([("line", "s1", T("both ratios", "两个比值")), ("dot", "s1f", T("steps of Figure 2", "图 2 的各档")), ("dot", "s2f", T("design point", "设计点"))])
     return fig
 
 
