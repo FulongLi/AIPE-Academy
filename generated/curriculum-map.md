@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
+| Foundations | 12 | 2 | 20 | 3 | 1 | 7 |
 | Power Electronics | 22 | 2 | 35 | 5 | 29 | 38 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 43 | 8 | 34 | 55 |
+| **All** | 71 | 6 | 55 | 8 | 34 | 49 |
 
 ## 1. Foundations
 
@@ -77,37 +77,29 @@ Requires: `f.quantities`.
 
 Requires: `f.dc-circuits`, `f.calculus`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Capacitors, inductors and RC/RL transients (`/academy/foundations/capacitors-inductors-and-rc-rl-transients/`, en) | lesson | draft | Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations` |
 | 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- RLC circuits and resonance: Find natural frequency, damping and quality factor of a second-order circuit from its component values.
-
-</details>
+| RLC circuits and resonance (`/academy/foundations/rlc-circuits-and-resonance/`, en) | lesson | draft | Find the natural frequency and the characteristic impedance of an inductor and a capacitor | `capacitors-inductors-and-rc-rl-transients` |
+| RLC 电路与谐振 (`/academy/foundations/rlc-circuits-and-resonance-zh/`, zh-CN) | lesson | draft | 求出一只电感和一只电容的固有频率和特征阻抗 | `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.6 Waveforms and AC (`f.ac`)
 
 Requires: `f.quantities`, `f.dynamics`.
 
-**2 of 3 lessons written** · 0 website articles · 1 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Periodic waveforms: average, RMS and harmonics (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics/`, en) | lesson | draft | Compute the average and the RMS value of rectangular, triangular and sinusoidal waveforms | `capacitors-inductors-and-rc-rl-transients` |
 | 周期波形：平均值、有效值与谐波 (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/`, zh-CN) | lesson | draft | 计算矩形波、三角波和正弦波的平均值与有效值 | `capacitors-inductors-and-rc-rl-transients-zh` |
-| Phasors, impedance and AC power (`/academy/foundations/phasors-impedance-and-ac-power/`, en) | lesson | draft | Replace a sinusoidal voltage or current by a phasor, and add phasors | `periodic-waveforms-average-rms-and-harmonics` |
-| 相量、阻抗与交流功率 (`/academy/foundations/phasors-impedance-and-ac-power-zh/`, zh-CN) | lesson | draft | 用相量表示正弦电压或电流，并做相量加法 | `periodic-waveforms-average-rms-and-harmonics-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Complex numbers for AC circuits: Add, multiply and turn complex numbers in rectangular and polar form, and read the exponential with an imaginary exponent as a turn of an arrow.
-
-</details>
+| Complex numbers for AC circuits (`/academy/foundations/complex-numbers-for-ac-circuits/`, en) | lesson | draft | Write a complex number in rectangular and in polar form, and convert between the two | `periodic-waveforms-average-rms-and-harmonics` |
+| 交流电路用到的复数 (`/academy/foundations/complex-numbers-for-ac-circuits-zh/`, zh-CN) | lesson | draft | 把复数写成直角坐标形式和极坐标形式，并在两者之间换算 | `periodic-waveforms-average-rms-and-harmonics-zh` |
+| Phasors, impedance and AC power (`/academy/foundations/phasors-impedance-and-ac-power/`, en) | lesson | draft | Replace a sinusoidal voltage or current by a phasor, and add phasors | `periodic-waveforms-average-rms-and-harmonics`, `complex-numbers-for-ac-circuits` |
+| 相量、阻抗与交流功率 (`/academy/foundations/phasors-impedance-and-ac-power-zh/`, zh-CN) | lesson | draft | 用相量表示正弦电压或电流，并做相量加法 | `periodic-waveforms-average-rms-and-harmonics-zh`, `complex-numbers-for-ac-circuits-zh` |
 
 ### 1.7 Computation and numerics (`f.computation`)
 
@@ -127,14 +119,12 @@ Requires: `f.quantities`, `f.dynamics`.
 
 Requires: `f.quantities`, `f.calculus`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Electric and magnetic fields, flux and induction: Relate voltage to changing flux linkage and current to magnetic field with Faraday's and Ampere's laws.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Electric and magnetic fields, flux and induction (`/academy/foundations/fields-flux-and-induction/`, en) | lesson | draft | Find the electric field between two plates, and the magnetic field strength that a winding produces in a core | `rates-areas-and-first-order-equations`, `capacitors-inductors-and-rc-rl-transients` |
+| 电场、磁场、磁通与电磁感应 (`/academy/foundations/fields-flux-and-induction-zh/`, zh-CN) | lesson | draft | 求两块极板之间的电场，以及绕组在磁芯中产生的磁场强度 | `rates-areas-and-first-order-equations-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.9 Basic electronic devices (`f.electronics`)
 
@@ -154,14 +144,12 @@ Requires: `f.dc-circuits`, `f.dynamics`.
 
 Requires: `f.dynamics`, `f.electronics`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Magnetic circuits, inductance and saturation: Compute inductance and peak flux density of a gapped core from a reluctance model and say what saturation does to an inductor.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Magnetic circuits, inductance and saturation (`/academy/foundations/magnetic-circuits-and-inductance/`, en) | lesson | draft | Compute the reluctance of a core and of an air gap, and the inductance of a winding on them | `fields-flux-and-induction`, `capacitors-inductors-and-rc-rl-transients` |
+| 磁路、电感与饱和 (`/academy/foundations/magnetic-circuits-and-inductance-zh/`, zh-CN) | lesson | draft | 计算磁芯和气隙的磁阻，以及绕在上面的绕组的电感 | `fields-flux-and-induction-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.11 Linear algebra and state space (`f.linear-algebra`)
 
@@ -180,15 +168,14 @@ Requires: `f.quantities`.
 
 Requires: `f.dynamics`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Transfer functions and Bode plots: Derive a transfer function with the Laplace variable and sketch its magnitude and phase.
-- Feedback, loop gain and stability margins: Read phase and gain margin from a loop gain and connect them to step response.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Transfer functions and Bode plots (`/academy/foundations/transfer-functions-and-bode-plots/`, en) | lesson | draft | Write the transfer function of a simple circuit with the variable s, and find its poles and zeros | `phasors-impedance-and-ac-power`, `rlc-circuits-and-resonance` |
+| 传递函数与 Bode 图 (`/academy/foundations/transfer-functions-and-bode-plots-zh/`, zh-CN) | lesson | draft | 用变量 s 写出简单电路的传递函数，并找出它的极点和零点 | `phasors-impedance-and-ac-power-zh`, `rlc-circuits-and-resonance-zh` |
+| Feedback, loop gain and stability margins (`/academy/foundations/feedback-loop-gain-and-stability-margins/`, en) | lesson | draft | Find the loop gain of a feedback loop and say what it does to the error | `transfer-functions-and-bode-plots` |
+| 反馈、环路增益与稳定裕度 (`/academy/foundations/feedback-loop-gain-and-stability-margins-zh/`, zh-CN) | lesson | draft | 求出反馈环路的环路增益，并说明它对误差的作用 | `transfer-functions-and-bode-plots-zh` |
 
 ## 2. Power Electronics
 

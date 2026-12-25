@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 464.91" width="290" height="306.42" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">匀速旋转的箭头，其水平分量是一条余弦曲线</title>
+<desc id="figure-desc">上方是一个圆，从圆心出发的箭头长 326.6 V，从横轴逆时针转过 60°；沿横轴的粗线标出它的水平分量。下方是一条横着画的余弦曲线：数值沿左右方向，时间从 0 到 20 ms 向下。一条竖直虚线把箭头顶端与曲线此刻到达的点连起来：两者的水平位置相同。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">匀速旋转的箭头，其水平分量是一条余弦曲线</text>
+<text x="6" y="49.84" class="s secf">上：长 326.6 V 的箭头，频率 50 Hz，每 20 ms 转一</text>
+<text x="6" y="74.04" class="s secf">圈；下：它的水平分量随时间的变化，单位 V，时间轴向</text>
+<text x="6" y="98.24" class="s secf">下</text>
+<g transform="translate(0 113.26)">
+<circle cx="132" cy="66" r="58" class="grid thin"/>
+<line x1="62" y1="66" x2="202" y2="66" class="zero thin"/>
+<line x1="132" y1="4" x2="132" y2="128" class="zero thin"/>
+<line x1="68" y1="148" x2="196" y2="148" class="grid thin"/>
+<text x="62" y="153.84" class="s secf num" text-anchor="end">0</text>
+<line x1="68" y1="178" x2="196" y2="178" class="grid thin"/>
+<text x="62" y="183.84" class="s secf num" text-anchor="end">5</text>
+<line x1="68" y1="208" x2="196" y2="208" class="grid thin"/>
+<text x="62" y="213.84" class="s secf num" text-anchor="end">10</text>
+<line x1="68" y1="238" x2="196" y2="238" class="grid thin"/>
+<text x="62" y="243.84" class="s secf num" text-anchor="end">15</text>
+<line x1="68" y1="268" x2="196" y2="268" class="grid thin"/>
+<text x="62" y="273.84" class="s secf num" text-anchor="end">20</text>
+<line x1="74" y1="148" x2="74" y2="268" class="grid thin"/>
+<line x1="190" y1="148" x2="190" y2="268" class="grid thin"/>
+<line x1="132" y1="148" x2="132" y2="268" class="zero thin"/>
+<polyline points="190,148 189.92,149 189.68,150 189.29,151 188.73,152 188.02,153 187.16,154 186.15,155 184.99,156 183.68,157 182.23,158 180.64,159 178.92,160 177.07,161 175.1,162 173.01,163 170.81,164 168.5,165 166.09,166 163.59,167 161,168 158.33,169 155.59,170 152.79,171 149.92,172 147.01,173 144.06,174 141.07,175 138.06,176 135.04,177 132,178 128.96,179 125.94,180 122.93,181 119.94,182 116.99,183 114.08,184 111.21,185 108.41,186 105.67,187 103,188 100.41,189 97.91,190 95.5,191 93.19,192 90.99,193 88.9,194 86.93,195 85.08,196 83.36,197 81.77,198 80.32,199 79.01,200 77.85,201 76.84,202 75.98,203 75.27,204 74.71,205 74.32,206 74.08,207 74,208 74.08,209 74.32,210 74.71,211 75.27,212 75.98,213 76.84,214 77.85,215 79.01,216 80.32,217 81.77,218 83.36,219 85.08,220 86.93,221 88.9,222 90.99,223 93.19,224 95.5,225 97.91,226 100.41,227 103,228 105.67,229 108.41,230 111.21,231 114.08,232 116.99,233 119.94,234 122.93,235 125.94,236 128.96,237 132,238 135.04,239 138.06,240 141.07,241 144.06,242 147.01,243 149.92,244 152.79,245 155.59,246 158.33,247 161,248 163.59,249 166.09,250 168.5,251 170.81,252 173.01,253 175.1,254 177.07,255 178.92,256 180.64,257 182.23,258 183.68,259 184.99,260 186.15,261 187.16,262 188.02,263 188.73,264 189.29,265 189.68,266 189.92,267 190,268" class="zero thin"/>
+<polyline points="190,148 189.92,149 189.68,150 189.29,151 188.73,152 188.02,153 187.16,154 186.15,155 184.99,156 183.68,157 182.23,158 180.64,159 178.92,160 177.07,161 175.1,162 173.01,163 170.81,164 168.5,165 166.09,166 163.59,167 161,168 158.33,169 155.59,170 152.79,171 149.92,172 147.01,173 144.06,174 141.07,175 138.06,176 135.04,177 132,178 128.96,179 125.94,180 122.93,181 119.94,182 116.99,183 114.08,184 111.21,185 108.41,186 105.67,187 103,188 100.41,189 97.91,190 95.5,191 93.19,192 90.99,193 88.9,194 86.93,195 85.08,196 83.36,197 81.77,198 80.32,199 79.01,200 77.85,201 76.84,202 75.98,203 75.27,204 74.71,205 74.32,206 74.08,207 74,208" class="s2 thick"/>
+<line x1="74" y1="66" x2="74" y2="208" class="sec dot"/>
+<line x1="132" y1="66" x2="74" y2="66" class="s2 thick"/>
+<line x1="132" y1="66" x2="84.62" y2="66" class="s1 thick"/>
+<polygon points="74,66 84.62,70.46 84.62,61.54" class="s1f" style="stroke:none"/>
+<circle cx="74" cy="208" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="74" y="299.71" class="s secf num" text-anchor="middle">−326.6</text>
+<text x="132" y="299.71" class="s secf num" text-anchor="middle">0</text>
+<text x="190" y="299.71" class="s secf num" text-anchor="middle">326.6 V</text>
+<text x="232" y="50" class="num" text-anchor="start">角度 <tspan font-style="italic">ωt</tspan> = 180°</text>
+<text x="232" y="78.37" class="num" text-anchor="start">时间 <tspan font-style="italic">t</tspan> = 10.00 ms</text>
+<text x="232" y="106.74" class="num" text-anchor="start">水平分量</text>
+<text x="232" y="135.12" class="num" text-anchor="start"><tspan font-style="italic">v</tspan> = −326.6 V</text>
+<text x="232" y="208" class="s secf" text-anchor="start">时间，向下</text>
+</g>
+<g transform="translate(0 423.26)">
+<line x1="6" y1="20.53" x2="39.38" y2="20.53" class="s1 thick"/>
+<text x="48.48" y="25.87" class="s">旋转的箭头</text>
+<line x1="145.93" y1="20.53" x2="179.31" y2="20.53" class="s2 thick"/>
+<text x="188.41" y="25.87" class="s">它的水平分量</text>
+</g>
+</svg>

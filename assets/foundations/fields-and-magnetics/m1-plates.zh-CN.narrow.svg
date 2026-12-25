@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 387.43" width="290" height="255.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两块极板之间的电场等于电压除以距离：这里是 80 V/μm</title>
+<desc id="figure-desc">两块平行极板的侧视示意图，上极板为正。等长的箭头从上极板指向下极板，表示极板间处处相同的电场。800 V 加在 10 微米上，电场为 80 V/μm。下方两条横条把它与一种假设的介质能承受的 300 V/μm 作比较。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">两块极板之间的电场等于电压除以距离：这里是</text>
+<text x="6" y="51.28" class="t">80 V/μm</text>
+<text x="6" y="75.48" class="s secf">相距 10 μm 的两块极板，之间加 800 V；横条把电场与</text>
+<text x="6" y="99.68" class="s secf">一种假设的介质能承受的电场作比较</text>
+<g transform="translate(0 114.7)">
+<rect x="34" y="15" width="162" height="7" rx="0" class="inkf" style="stroke:none"/>
+<rect x="34" y="104" width="162" height="7" rx="0" class="inkf" style="stroke:none"/>
+<line x1="50" y1="27" x2="50" y2="89.38" class="s2"/>
+<polygon points="50,100 54.46,89.38 45.54,89.38" class="s2f" style="stroke:none"/>
+<line x1="76" y1="27" x2="76" y2="89.38" class="s2"/>
+<polygon points="76,100 80.46,89.38 71.54,89.38" class="s2f" style="stroke:none"/>
+<line x1="102" y1="27" x2="102" y2="89.38" class="s2"/>
+<polygon points="102,100 106.46,89.38 97.54,89.38" class="s2f" style="stroke:none"/>
+<line x1="128" y1="27" x2="128" y2="89.38" class="s2"/>
+<polygon points="128,100 132.46,89.38 123.54,89.38" class="s2f" style="stroke:none"/>
+<line x1="154" y1="27" x2="154" y2="89.38" class="s2"/>
+<polygon points="154,100 158.46,89.38 149.54,89.38" class="s2f" style="stroke:none"/>
+<line x1="180" y1="27" x2="180" y2="89.38" class="s2"/>
+<polygon points="180,100 184.46,89.38 175.54,89.38" class="s2f" style="stroke:none"/>
+<text x="26" y="21" class="" text-anchor="end">+</text>
+<text x="26" y="112" class="" text-anchor="end">−</text>
+<line x1="208" y1="22" x2="208" y2="104" class="sec thin"/>
+<line x1="203" y1="22" x2="213" y2="22" class="sec thin"/>
+<line x1="203" y1="104" x2="213" y2="104" class="sec thin"/>
+<text x="218" y="68.84" class="" text-anchor="start"><tspan font-style="italic">d</tspan></text>
+<text x="250" y="32.01" class="" text-anchor="start"><tspan font-style="italic">V</tspan> = 800 V</text>
+<text x="250" y="60.39" class="" text-anchor="start"><tspan font-style="italic">d</tspan> = 10 μm</text>
+<text x="250" y="88.76" class="" text-anchor="start"><tspan font-style="italic">E</tspan> = <tspan font-style="italic">V</tspan>/<tspan font-style="italic">d</tspan> = 80 V/μm</text>
+<text x="6" y="146.05" class="s secf" text-anchor="start">极板间的电场</text>
+<rect x="6" y="158.57" width="80" height="10" rx="2" class="s2f" style="stroke:none"/>
+<text x="98.14" y="169.41" class="s num" text-anchor="start">80 V/μm</text>
+<text x="6" y="196.94" class="s secf" text-anchor="start">介质能承受的电场</text>
+<rect x="6" y="209.47" width="300" height="10" rx="2" class="secf" style="stroke:none"/>
+<text x="318.14" y="220.31" class="s num" text-anchor="start">300 V/μm</text>
+</g>
+<g transform="translate(0 349.96)">
+<text x="6" y="24.2" class="s secf">介质及其数值为假设值，不对应任何产品。</text>
+</g>
+</svg>
