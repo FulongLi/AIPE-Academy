@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "d3-turn-on",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "gate-resistance",
+    "kind": "range",
+    "label": {
+      "en": "External gate resistance",
+      "zh-CN": "外部栅极电阻"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "d3-turn-on.f01",
+      "number": 5.0,
+      "value": {
+        "en": "5 Ω",
+        "zh-CN": "5 Ω"
+      },
+      "alt": {
+        "en": "Turn-on with 5 ohms of external gate resistance: gate at its threshold after 5.0 ns, load current reached after 12.1 ns, voltage down after 29.8 ns. Current peak 46.8 A, turn-on energy 315.4 microjoules.",
+        "zh-CN": "外部栅极电阻 5 Ω 时的开通：栅压在 5.0 ns 时达到阈值，电流在 12.1 ns 时达到负载电流，电压在 29.8 ns 时降完。电流峰值 46.8 A，开通能量 315.4 μJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage down after",
+            "zh-CN": "电压降完的时刻"
+          },
+          "value": {
+            "en": "29.8 ns",
+            "zh-CN": "29.8 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Current peak",
+            "zh-CN": "电流峰值"
+          },
+          "value": {
+            "en": "46.8 A",
+            "zh-CN": "46.8 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Turn-on energy",
+            "zh-CN": "开通能量"
+          },
+          "value": {
+            "en": "315.4 μJ",
+            "zh-CN": "315.4 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d3-turn-on.f02",
+      "number": 7.5,
+      "value": {
+        "en": "7.5 Ω",
+        "zh-CN": "7.5 Ω"
+      },
+      "alt": {
+        "en": "Turn-on with 7.5 ohms of external gate resistance: gate at its threshold after 6.7 ns, load current reached after 15.8 ns, voltage down after 38.8 ns. Current peak 41.7 A, turn-on energy 379.2 microjoules.",
+        "zh-CN": "外部栅极电阻 7.5 Ω 时的开通：栅压在 6.7 ns 时达到阈值，电流在 15.8 ns 时达到负载电流，电压在 38.8 ns 时降完。电流峰值 41.7 A，开通能量 379.2 μJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage down after",
+            "zh-CN": "电压降完的时刻"
+          },
+          "value": {
+            "en": "38.8 ns",
+            "zh-CN": "38.8 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Current peak",
+            "zh-CN": "电流峰值"
+          },
+          "value": {
+            "en": "41.7 A",
+            "zh-CN": "41.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Turn-on energy",
+            "zh-CN": "开通能量"
+          },
+          "value": {
+            "en": "379.2 μJ",
+            "zh-CN": "379.2 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d3-turn-on",
+      "number": 10.0,
+      "value": {
+        "en": "10 Ω",
+        "zh-CN": "10 Ω"
+      },
+      "alt": {
+        "en": "Turn-on with 10 ohms of external gate resistance: gate at its threshold after 8.5 ns, load current reached after 19.7 ns, voltage down after 48.1 ns. Current peak 38.7 A, turn-on energy 440.7 microjoules.",
+        "zh-CN": "外部栅极电阻 10 Ω 时的开通：栅压在 8.5 ns 时达到阈值，电流在 19.7 ns 时达到负载电流，电压在 48.1 ns 时降完。电流峰值 38.7 A，开通能量 440.7 μJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage down after",
+            "zh-CN": "电压降完的时刻"
+          },
+          "value": {
+            "en": "48.1 ns",
+            "zh-CN": "48.1 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Current peak",
+            "zh-CN": "电流峰值"
+          },
+          "value": {
+            "en": "38.7 A",
+            "zh-CN": "38.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Turn-on energy",
+            "zh-CN": "开通能量"
+          },
+          "value": {
+            "en": "440.7 μJ",
+            "zh-CN": "440.7 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d3-turn-on.f04",
+      "number": 15.0,
+      "value": {
+        "en": "15 Ω",
+        "zh-CN": "15 Ω"
+      },
+      "alt": {
+        "en": "Turn-on with 15 ohms of external gate resistance: gate at its threshold after 12.0 ns, load current reached after 27.4 ns, voltage down after 66.5 ns. Current peak 35.0 A, turn-on energy 558.1 microjoules.",
+        "zh-CN": "外部栅极电阻 15 Ω 时的开通：栅压在 12.0 ns 时达到阈值，电流在 27.4 ns 时达到负载电流，电压在 66.5 ns 时降完。电流峰值 35.0 A，开通能量 558.1 μJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage down after",
+            "zh-CN": "电压降完的时刻"
+          },
+          "value": {
+            "en": "66.5 ns",
+            "zh-CN": "66.5 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Current peak",
+            "zh-CN": "电流峰值"
+          },
+          "value": {
+            "en": "35.0 A",
+            "zh-CN": "35.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Turn-on energy",
+            "zh-CN": "开通能量"
+          },
+          "value": {
+            "en": "558.1 μJ",
+            "zh-CN": "558.1 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d3-turn-on.f05",
+      "number": 20.0,
+      "value": {
+        "en": "20 Ω",
+        "zh-CN": "20 Ω"
+      },
+      "alt": {
+        "en": "Turn-on with 20 ohms of external gate resistance: gate at its threshold after 15.6 ns, load current reached after 35.0 ns, voltage down after 84.8 ns. Current peak 32.8 A, turn-on energy 672.9 microjoules.",
+        "zh-CN": "外部栅极电阻 20 Ω 时的开通：栅压在 15.6 ns 时达到阈值，电流在 35.0 ns 时达到负载电流，电压在 84.8 ns 时降完。电流峰值 32.8 A，开通能量 672.9 μJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage down after",
+            "zh-CN": "电压降完的时刻"
+          },
+          "value": {
+            "en": "84.8 ns",
+            "zh-CN": "84.8 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Current peak",
+            "zh-CN": "电流峰值"
+          },
+          "value": {
+            "en": "32.8 A",
+            "zh-CN": "32.8 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Turn-on energy",
+            "zh-CN": "开通能量"
+          },
+          "value": {
+            "en": "672.9 μJ",
+            "zh-CN": "672.9 μJ"
+          }
+        }
+      ]
+    }
+  ]
+}

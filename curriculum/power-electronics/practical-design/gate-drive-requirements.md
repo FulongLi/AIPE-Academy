@@ -34,7 +34,7 @@ All of this power turns into heat in the resistances of the gate loop. The gate 
 
 ![Gate current against time during turn-on: a jump to 1.83 A, a decay, a flat part of about 0.7 A while the drain voltage falls, and a decay to zero](../../../assets/power-electronics/devices-and-gate-driving/d4-gate-current.svg)
 
-*Figure 3. Gate current during a turn-on with 10 Ω external resistance, from the circuit model.*
+*Figure 3. Gate current during a turn-on with 10 Ω external resistance, from the circuit model. On the AIPE website the resistance can be changed.*
 
 At the instant the driver switches, the whole swing stands across the gate resistance. The driver must be able to deliver that peak:
 

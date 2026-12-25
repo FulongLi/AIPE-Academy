@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 285.53" width="720" height="467.23" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两次补充之间，电容要付出栅极电荷并给驱动器供电</title>
+<desc id="figure-desc">三个开关周期内的自举电压，起始值 17.2 V。上管每次开通时电压下跳 0.10 V（栅极电荷除以电容），随后因驱动器的静态电流而缓慢下降，下管导通时补充电荷 2 μs。最低值为 16.75 V；第三次补充之后为 16.95 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">两次补充之间，电容要付出栅极电荷并给驱动器供电</text>
+<text x="6" y="22.55" class="s secf">三个开关周期内的自举电压（伏），电容 0.68 μF，上管在 98% 的周期内导通</text>
+<g transform="translate(0 29.15)">
+<line x1="60" y1="177.85" x2="392" y2="177.85" class="grid thin"/>
+<text x="56.33" y="180.41" class="s secf num" text-anchor="end">16.7</text>
+<line x1="60" y1="149.54" x2="392" y2="149.54" class="grid thin"/>
+<text x="56.33" y="152.11" class="s secf num" text-anchor="end">16.8</text>
+<line x1="60" y1="121.23" x2="392" y2="121.23" class="grid thin"/>
+<text x="56.33" y="123.8" class="s secf num" text-anchor="end">16.9</text>
+<line x1="60" y1="92.92" x2="392" y2="92.92" class="grid thin"/>
+<text x="56.33" y="95.49" class="s secf num" text-anchor="end">17.0</text>
+<line x1="60" y1="64.62" x2="392" y2="64.62" class="grid thin"/>
+<text x="56.33" y="67.18" class="s secf num" text-anchor="end">17.1</text>
+<line x1="60" y1="36.31" x2="392" y2="36.31" class="grid thin"/>
+<text x="56.33" y="38.87" class="s secf num" text-anchor="end">17.2 V</text>
+<rect x="168.45" y="8" width="2.21" height="184" class="accent" style="stroke:none"/>
+<rect x="279.12" y="8" width="2.21" height="184" class="accent" style="stroke:none"/>
+<rect x="389.79" y="8" width="2.21" height="184" class="accent" style="stroke:none"/>
+<polyline points="60,36.31 60,64.63 168.45,105.22 168.56,103.24 168.67,101.31 168.79,99.43 168.9,97.61 169.01,95.84 169.12,94.13 169.23,92.46 169.34,90.84 169.45,89.27 169.56,87.74 169.67,86.26 169.78,84.81 169.89,83.42 170,82.06 170.11,80.74 170.22,79.46 170.33,78.21 170.45,77 170.56,75.83 170.67,74.69 170.67,74.69 170.67,103.01 279.12,143.61 279.23,140.51 279.34,137.51 279.45,134.59 279.56,131.75 279.67,129 279.78,126.33 279.89,123.73 280.01,121.21 280.12,118.76 280.23,116.38 280.34,114.07 280.45,111.83 280.56,109.65 280.67,107.54 280.78,105.48 280.89,103.49 281,101.55 281.11,99.67 281.22,97.84 281.33,96.07 281.33,96.07 281.33,124.39 389.79,164.98 389.9,161.27 390.01,157.67 390.12,154.17 390.23,150.77 390.34,147.47 390.45,144.26 390.56,141.15 390.67,138.12 390.78,135.19 390.89,132.33 391,129.57 391.11,126.88 391.23,124.26 391.34,121.73 391.45,119.26 391.56,116.87 391.67,114.55 391.78,112.29 391.89,110.1 392,107.97" class="s1 thick"/>
+<text x="60" y="201.17" class="s secf num" text-anchor="middle">0</text>
+<text x="170.67" y="201.17" class="s secf num" text-anchor="middle">100</text>
+<text x="281.33" y="201.17" class="s secf num" text-anchor="middle">199</text>
+<text x="392" y="201.17" class="s secf num" text-anchor="middle">299 μs</text>
+</g>
+<g transform="translate(0 236.76)">
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="16.27" y="17.23" class="s">下管导通：补充电荷 2.0 μs</text>
+<text x="6" y="30.8" class="s secf">最低电压 16.75 V；第三次补充之后 16.95 V。</text>
+<text x="6" y="43.27" class="s secf">驱动电源 18 V、二极管压降 0.8 V、静态电流 1 mA，均为假设值。</text>
+</g>
+</svg>

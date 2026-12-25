@@ -140,6 +140,25 @@ class DeviceModelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "positive"):
             dev.simulate("on", M, 800.0, -1.0)
 
+    def test_the_parts_of_a_turn_on(self):
+        event = dev.simulate("on")
+        times = dev.turn_on_times(event)
+        # Delay, current rise, voltage fall: in this order, and at the instants the traces themselves show.
+        self.assertLess(0.0, times["gate_at_threshold"])
+        self.assertLess(times["gate_at_threshold"], times["current_at_load"])
+        self.assertLess(times["current_at_load"], times["voltage_fallen"])
+        self.assertAlmostEqual(times["gate_at_threshold"], dead_time_lab.threshold_time(event, M.v_th()))
+        at = event.time.index(times["voltage_fallen"])
+        self.assertLessEqual(event.v_ds[at], 0.05 * dev.V_DC)
+        self.assertGreater(event.v_ds[at - 1], 0.05 * dev.V_DC)
+        # While the voltage falls the gate sits near its plateau, so its current is near (V_on - V_plateau)/R_G.
+        plateau_current = (M.v_gs_on - M.plateau(dev.I_LOAD)) / (dev.R_G_EXT + M.r_g_int)
+        self.assertAlmostEqual(times["gate_current_while_voltage_falls"] / plateau_current, 1.0, delta=0.15)
+        with self.assertRaisesRegex(ValueError, "defined for a turn-on"):
+            dev.turn_on_times(dev.simulate("off"))
+        with self.assertRaisesRegex(ValueError, "not complete"):
+            dev.turn_on_times(dev.simulate("on", duration=15e-9))
+
     def test_igbt_energy_scaling(self):
         e_on, e_off = dev.IGBT.switching_energy(600.0, 40.0)
         self.assertAlmostEqual(e_on, 2.4e-3)
@@ -208,6 +227,26 @@ class DatasheetLabTests(unittest.TestCase):
         self.assertAlmostEqual(hot["relative_to_25C"]["value"], 1.4)
         self.assertAlmostEqual(hot["maximum"]["value"], 0.0728)
 
+    def test_the_row_of_temperatures_the_figure_steps_through(self):
+        result = datasheet_lab.analyse()
+        rows = result["on_resistance_against_temperature"]
+        self.assertEqual([r["junction_temperature"]["value"] for r in rows], list(datasheet_lab.STEP_TEMPERATURES))
+        self.assertEqual((rows[0]["junction_temperature"]["value"], rows[-1]["junction_temperature"]["value"]), (25.0, M.t_j_max))
+        for row in rows:
+            t = row["junction_temperature"]["value"]
+            self.assertEqual(row["typical"]["value"], M.r_on(t))
+            self.assertAlmostEqual(row["maximum"]["value"] / row["typical"]["value"], 1.3)
+            self.assertAlmostEqual(row["relative_to_25C"]["value"], M.r_on(t) / M.r_on(25.0))
+        typical = [r["typical"]["value"] for r in rows]
+        self.assertEqual(typical, sorted(typical))                  # a MOSFET's resistance rises with temperature
+        self.assertEqual(rows[0]["relative_to_25C"]["value"], 1.0)
+        # The step at 150 degC is the row the worked example quotes; another spread moves the maximum only.
+        hot = next(r for r in result["on_resistance"] if r["junction_temperature"]["value"] == 150.0)
+        self.assertEqual(next(r for r in rows if r["junction_temperature"]["value"] == 150.0), hot)
+        wide = datasheet_lab.analyse(spread=1.5)["on_resistance_against_temperature"]
+        self.assertEqual([r["typical"] for r in wide], [r["typical"] for r in rows])
+        self.assertAlmostEqual(wide[0]["maximum"]["value"], 1.5 * M.r_on(25.0))
+
     def test_rated_current_heats_the_junction_to_its_limit(self):
         rating = datasheet_lab.analyse(t_case=80.0)["current_rating"]["at_case_temperature"]
         current = rating["continuous_current"]["value"]
@@ -270,6 +309,40 @@ class SwitchingLabTests(unittest.TestCase):
         self.assertLess(small["turn_off"]["energy_dissipated_in_channel"]["value"], 5e-6)  # the capacitances take the current
         self.assertGreater(small["turn_on"]["energy_dissipated_in_channel"]["value"], M.q_oss(800.0) * 800.0)
 
+    def test_the_row_of_gate_resistances_the_figure_steps_through(self):
+        model = self.result["circuit_model"]
+        rows = model["turn_on_against_gate_resistance"]
+        self.assertEqual([r["external_gate_resistance"]["value"] for r in rows], list(switching_lab.GATE_RESISTANCES))
+        self.assertIn(dev.R_G_EXT, switching_lab.GATE_RESISTANCES)
+        for row in rows:    # delay, then the current rises, then the voltage falls
+            self.assertLess(0.0, row["gate_at_threshold_after"]["value"])
+            self.assertLess(row["gate_at_threshold_after"]["value"], row["current_at_load_current_after"]["value"])
+            self.assertLess(row["current_at_load_current_after"]["value"], row["voltage_fallen_to_5_percent_after"]["value"])
+            event = dev.simulate("on", r_g_ext=row["external_gate_resistance"]["value"])
+            self.assertAlmostEqual(row["gate_at_threshold_after"]["value"], dead_time_lab.threshold_time(event, M.v_th()))
+            reached = event.time.index(row["current_at_load_current_after"]["value"])
+            self.assertGreaterEqual(event.i_drain[reached], dev.I_LOAD)
+            self.assertLess(event.i_drain[reached - 1], dev.I_LOAD)
+            fallen = event.time.index(row["voltage_fallen_to_5_percent_after"]["value"])
+            self.assertLessEqual(event.v_ds[fallen], 40.0)
+            self.assertGreater(event.v_ds[fallen - 1], 40.0)
+        # More gate resistance: every part takes longer, the current overshoots less, the turn-on costs more.
+        for key, rising in (("gate_at_threshold_after", True), ("current_at_load_current_after", True),
+                            ("voltage_fallen_to_5_percent_after", True), ("drain_current_peak", False), ("energy_dissipated_in_channel", True)):
+            values = [row[key]["value"] for row in rows]
+            self.assertEqual(values, sorted(values, reverse=not rising), key)
+        # The gate charges through a resistance: the delay grows in proportion to the total gate resistance.
+        first, last = rows[0], rows[-1]
+        self.assertAlmostEqual(last["gate_at_threshold_after"]["value"] / first["gate_at_threshold_after"]["value"],
+                               (last["external_gate_resistance"]["value"] + M.r_g_int) / (first["external_gate_resistance"]["value"] + M.r_g_int), delta=0.02)
+        # The step of the first attempt is the event of the worked example.
+        default = next(r for r in rows if r["external_gate_resistance"]["value"] == dev.R_G_EXT)
+        self.assertEqual(default["energy_dissipated_in_channel"], model["turn_on"]["energy_dissipated_in_channel"])
+        self.assertEqual(default["drain_current_peak"], model["turn_on"]["drain_current_peak"])
+        # The row follows the inputs of the lab.
+        small = switching_lab.analyse(current=5.0, average=False)["circuit_model"]["turn_on_against_gate_resistance"]
+        self.assertLess(small[2]["drain_current_peak"]["value"], default["drain_current_peak"]["value"])
+
     def test_traces_and_cli(self):
         done = run_cli("device_switching.py", "--trace", "--no-average", "--r-g", "5")
         self.assertEqual(done.returncode, 0, done.stderr)
@@ -322,6 +395,31 @@ class SizingLabTests(unittest.TestCase):
         self.assertLess(result["peak_current"]["gate_current_while_voltage_falls_from_model"]["value"],
                         result["peak_current"]["gate_current_at_plateau_on"]["value"])
 
+    def test_the_row_of_gate_resistances_the_figure_steps_through(self):
+        current = self.result["peak_current"]
+        rows = current["against_gate_resistance"]
+        self.assertEqual([r["external_gate_resistance"]["value"] for r in rows], list(sizing_lab.GATE_CURRENT_STEPS))
+        self.assertEqual(list(sizing_lab.GATE_CURRENT_STEPS), sorted(sizing_lab.GATE_CURRENT_STEPS))
+        self.assertIn(dev.R_G_EXT, sizing_lab.GATE_CURRENT_STEPS)       # the first attempt
+        self.assertIn(dev.R_G_ON_EXT, sizing_lab.GATE_CURRENT_STEPS)    # the sized turn-on resistance
+        for row in rows:
+            total = row["total_gate_resistance"]["value"]
+            self.assertAlmostEqual(total, row["external_gate_resistance"]["value"] + M.r_g_int)
+            self.assertAlmostEqual(row["peak_gate_current"]["value"] * total, M.v_gs_on - M.v_gs_off)   # the whole swing across the resistance
+            # While the voltage falls the gate sits near its plateau: less than the peak, and near (V_on - V_plateau)/R.
+            during = row["gate_current_while_voltage_falls_from_model"]["value"]
+            self.assertLess(during, row["peak_gate_current"]["value"])
+            self.assertAlmostEqual(during * total / (M.v_gs_on - M.plateau(dev.I_LOAD)), 1.0, delta=0.2)
+            self.assertLess(row["voltage_starts_to_fall_after"]["value"], row["voltage_fallen_to_5_percent_after"]["value"])
+        for key, rising in (("peak_gate_current", False), ("gate_current_while_voltage_falls_from_model", False),
+                            ("voltage_starts_to_fall_after", True), ("voltage_fallen_to_5_percent_after", True)):
+            values = [row[key]["value"] for row in rows]
+            self.assertEqual(values, sorted(values, reverse=not rising), key)
+        # The step of the first attempt carries the two currents of the worked example.
+        default = next(r for r in rows if r["external_gate_resistance"]["value"] == dev.R_G_EXT)
+        self.assertEqual(default["peak_gate_current"], current["peak_gate_current"])
+        self.assertEqual(default["gate_current_while_voltage_falls_from_model"], current["gate_current_while_voltage_falls_from_model"])
+
     def test_sweep_is_monotonic(self):
         sweep = self.result["sweep"]
         for key, falling in (("dv_dt_on", True), ("dv_dt_off", True), ("di_dt_on", True), ("energy_per_period", False),
@@ -368,6 +466,50 @@ class HighSideLabTests(unittest.TestCase):
         self.assertEqual(result["choice"]["this_design"]["solution"], "isolated supply and isolated driver")
         self.assertEqual(result["choice"]["this_design_if_unipolar_and_without_clamp"]["solution"], "bootstrap")
 
+    def test_the_row_of_on_times_the_figure_steps_through(self):
+        result = high_side_lab.analyse()
+        boot, pwm = result["bootstrap"], result["bootstrap"]["ordinary_pwm"]
+        rows = pwm["against_on_time"]
+        shares = [r["upper_switch_on_share"]["value"] for r in rows]
+        largest = pwm["largest_duty_cycle_of_upper_switch"]["value"]
+        self.assertEqual(shares, sorted([*high_side_lab.UPPER_ON_SHARES, largest]))
+        v_boot, c, period = boot["bootstrap_voltage"]["value"], pwm["chosen_capacitance"]["value"], pwm["on_time"]["value"]
+        q_gate, quiescent = boot["gate_charge_0V_to_bootstrap_voltage"]["value"], result["inputs"]["driver_quiescent_current"]["value"]
+        tau = high_side_lab.R_BOOT * c
+        for row in rows:
+            share, fall = row["upper_switch_on_share"]["value"], row["fall_per_period"]["value"]
+            self.assertAlmostEqual(row["on_time"]["value"] + row["recharge_time"]["value"], period)
+            self.assertAlmostEqual(fall * c, q_gate + quiescent * row["on_time"]["value"])          # the charge the lesson's formula counts
+            self.assertAlmostEqual(row["step_at_turn_on"]["value"] * c, q_gate)
+            self.assertAlmostEqual(row["recharge_time_in_time_constants"]["value"] * tau, row["recharge_time"]["value"])
+            trace = high_side_lab.bootstrap_trace(share, period, v_boot, q_gate, quiescent, c)
+            self.assertEqual(trace[0], (0.0, v_boot))
+            self.assertAlmostEqual(trace[-1][0], high_side_lab.TRACE_PERIODS * period)
+            self.assertLessEqual(max(voltage for _, voltage in trace), v_boot)                      # a recharge never overshoots the supply
+            self.assertEqual(row["lowest_voltage_in_three_periods"]["value"], min(voltage for _, voltage in trace))
+            self.assertEqual(row["voltage_after_three_periods"]["value"], trace[-1][1])
+            # Many periods later the trace has settled where the closed form says, and never below it.
+            settled = high_side_lab.bootstrap_trace(share, period, v_boot, q_gate, quiescent, c, periods=60)
+            self.assertAlmostEqual(min(voltage for _, voltage in settled), row["lowest_voltage_in_steady_state"]["value"], places=9)
+            self.assertGreaterEqual(row["lowest_voltage_in_three_periods"]["value"], row["lowest_voltage_in_steady_state"]["value"] - 1e-12)
+        # A longer on-time takes more charge and leaves less time: the voltage falls further and comes back less.
+        for key in ("lowest_voltage_in_three_periods", "voltage_after_three_periods", "lowest_voltage_in_steady_state"):
+            values = [row[key]["value"] for row in rows]
+            self.assertEqual(values, sorted(values, reverse=True), key)
+        # Up to the largest duty cycle the recharge restores all but 5 % of the fall; beyond it, it does not.
+        limit = next(r for r in rows if r["upper_switch_on_share"]["value"] == largest)
+        self.assertAlmostEqual(limit["recharge_time"]["value"], pwm["recharge_time_3_tau"]["value"])
+        self.assertAlmostEqual(limit["recharge_time_in_time_constants"]["value"], 3.0)
+        for row in rows:
+            missing = v_boot - row["voltage_after_three_periods"]["value"]
+            if row["upper_switch_on_share"]["value"] <= largest:
+                self.assertLess(missing, 0.06 * row["fall_per_period"]["value"])
+            else:
+                self.assertGreater(missing, 0.2 * row["fall_per_period"]["value"])
+        # With the chosen capacitance the allowed droop is kept at every step that leaves three time constants.
+        self.assertGreater(limit["lowest_voltage_in_steady_state"]["value"], boot["lowest_voltage_with_droop"]["value"])
+        self.assertLess(rows[-1]["lowest_voltage_in_steady_state"]["value"], boot["lowest_voltage_with_droop"]["value"])
+
     def test_standard_values(self):
         self.assertAlmostEqual(high_side_lab.next_e6(0.67e-6), 0.68e-6)
         self.assertAlmostEqual(high_side_lab.next_e6(0.69e-6), 1.0e-6)
@@ -409,6 +551,17 @@ class DeadTimeLabTests(unittest.TestCase):
         self.assertAlmostEqual(long["fundamental_error_over_bridge_voltage"]["value"], 0.0612, places=4)
         self.assertAlmostEqual(long["fifth_harmonic_current_peak"]["value"], 1.043, places=3)
         self.assertAlmostEqual(long["average_voltage_error_per_period"]["value"] / cost["average_voltage_error_per_period"]["value"], 2e-6 / 150e-9)
+        rows = result["cost"]["against_dead_time"]
+        self.assertEqual([r["dead_time"]["value"] for r in rows], list(dead_time_lab.DEAD_TIME_STEPS))
+        self.assertEqual(rows[0], cost)                                             # the first step is the dead time the design takes
+        self.assertGreaterEqual(dead_time_lab.DEAD_TIME_STEPS[0], result["timing"]["smallest_safe_dead_time"]["value"])
+        self.assertEqual(list(dead_time_lab.DEAD_TIME_STEPS), sorted(dead_time_lab.DEAD_TIME_STEPS))
+        for row in rows:    # every cost is in proportion to the dead time
+            ratio = row["dead_time"]["value"] / 150e-9
+            self.assertAlmostEqual(row["share_of_switching_period"]["value"], row["dead_time"]["value"] * dev.F_SW)
+            self.assertAlmostEqual(row["average_voltage_error_per_period"]["value"], dev.V_DC * row["share_of_switching_period"]["value"])
+            self.assertAlmostEqual(row["fundamental_error_over_bridge_voltage"]["value"] / cost["fundamental_error_over_bridge_voltage"]["value"], ratio)
+            self.assertAlmostEqual(row["fundamental_voltage_error_peak"]["value"], 4.0 / math.pi * row["average_voltage_error_per_period"]["value"])
         short = result["short_circuit"]
         self.assertAlmostEqual(short["short_circuit_current_25C"]["value"], 184.8, places=1)
         self.assertAlmostEqual(short["short_circuit_current_hot"]["value"], 203.5, places=1)

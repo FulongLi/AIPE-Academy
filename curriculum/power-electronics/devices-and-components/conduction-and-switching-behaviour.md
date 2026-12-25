@@ -14,7 +14,7 @@ Between its two states a switch carries current and voltage together, for some t
 
 ![Gate voltage, drain current and drain voltage of a turn-on against time: a delay, then the current rises at full voltage, then the voltage falls while the gate voltage stays near its plateau](../../../assets/power-electronics/devices-and-gate-driving/d3-turn-on.svg)
 
-*Figure 1. Turn-on of the representative MOSFET at 800 V and 22.7 A, from the circuit model.*
+*Figure 1. Turn-on of the representative MOSFET at 800 V and 22.7 A, from the circuit model. On the AIPE website the gate resistance can be changed.*
 
 ## The circuit behind an edge
 

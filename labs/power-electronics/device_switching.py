@@ -24,7 +24,9 @@ Outputs (JSON)
     gate_charge     the three parts of the gate charge and the plateau voltage
     estimate        times, slopes and overlap energies from straight-line edges
     circuit_model   the same from the integrated circuit, with the energy dissipated in the
-                    channel and the energy a measurement at the terminals would report
+                    channel and the energy a measurement at the terminals would report; and the
+                    turn-on for a row of external gate resistances (when the gate reaches its
+                    threshold, the current the load current and the voltage 5 % of the DC link)
     comparison      model over estimate, for each energy
     capacitive      Q_oss, E_oss and the turn-on loss Q_oss V_dc that no gate drive removes
     igbt            energies of the representative IGBT scaled to the same voltage and current
@@ -54,6 +56,7 @@ import device_core as dev
 
 MODEL = "device-switching-v1"
 AVERAGE_NODES = 4  # Simpson intervals over a quarter period of the sinusoidal current
+GATE_RESISTANCES = (5.0, 7.5, dev.R_G_EXT, 15.0, 20.0)  # external gate resistances in Ohm the figure of the lesson steps through
 
 
 def event_block(metrics: dict) -> dict:
@@ -67,6 +70,20 @@ def event_block(metrics: dict) -> dict:
         "energy_seen_at_terminals": dev.q(metrics["e_terminal"], "J"),
         "energy_in_gate_resistance": dev.q(metrics["e_gate_resistor"], "J"),
         "energy_balance_residual": dev.q(metrics["energy_balance_residual"], "J"),
+    }
+
+
+def turn_on_row(r_g: float, v_dc: float, current: float, t_j: float, l_loop: float) -> dict:
+    """A turn-on of the circuit model with the given external gate resistance: when its three parts end, and what it costs."""
+    event = dev.simulate("on", dev.MOSFET, v_dc, current, r_g, t_j, l_loop)
+    times = dev.turn_on_times(event, dev.MOSFET, v_dc, current, t_j)
+    return {
+        "external_gate_resistance": dev.q(r_g, "Ohm"),
+        "gate_at_threshold_after": dev.q(times["gate_at_threshold"], "s"),
+        "current_at_load_current_after": dev.q(times["current_at_load"], "s"),
+        "voltage_fallen_to_5_percent_after": dev.q(times["voltage_fallen"], "s"),
+        "drain_current_peak": dev.q(event.metrics["i_drain_peak"], "A"),
+        "energy_dissipated_in_channel": dev.q(event.metrics["e_channel"], "J"),
     }
 
 
@@ -143,6 +160,7 @@ def analyse(v_dc: float = dev.V_DC, current: float = dev.I_LOAD, r_g: float = de
         "circuit_model": {"turn_on": event_block(on.metrics), "turn_off": event_block(off.metrics),
                           "turn_on_drain_voltage_when_current_reaches_load": dev.q(on.v_ds[reach], "V"),
                           "turn_on_current_above_load_at_peak": dev.q(on.metrics["i_drain_peak"] - current, "A"),
+                          "turn_on_against_gate_resistance": [turn_on_row(r, v_dc, current, t_j, l_loop) for r in GATE_RESISTANCES],
                           "energy_per_switching_period": dev.q(e_on + e_off, "J"),
                           "loss_at_this_current": dev.q((e_on + e_off) * dev.F_SW, "W")},
         "comparison": {

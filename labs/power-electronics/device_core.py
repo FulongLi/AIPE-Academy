@@ -376,6 +376,25 @@ def design_event(kind: str, current: float = I_LOAD, t_j: float = 25.0) -> Event
     return simulate(kind, MOSFET, V_DC, current, R_G_ON_EXT if kind == "on" else R_G_OFF_EXT, t_j)
 
 
+def turn_on_times(event: Event, device: Mosfet = MOSFET, v_dc: float = V_DC, current: float = I_LOAD, t_j: float = 25.0) -> dict:
+    """The three parts of a turn-on of the circuit model, as times after the step of the driver.
+
+    The gate reaches its threshold (end of the delay), the drain current reaches the load current (end of the
+    current rise), and the drain voltage has fallen to 5 % of the DC-link voltage (end of the voltage fall). While
+    the voltage falls the gate current is nearly constant; its mean over that part is returned as well.
+    """
+    if event.kind != "on":
+        raise ValueError("the parts of a turn-on are defined for a turn-on event")
+    threshold = _crossing(event.time, event.v_gs, device.v_th(t_j), True)
+    reached = next((t for t, i in zip(event.time, event.i_drain) if i >= current), None)
+    fallen = next((t for t, v in zip(event.time, event.v_ds) if v <= 0.05 * v_dc), None)
+    falling = [i for i, v, d in zip(event.i_gate, event.v_ds, event.i_drain) if d >= current and v > 0.05 * v_dc]
+    if math.isnan(threshold) or reached is None or fallen is None or not falling:
+        raise ValueError("the turn-on is not complete within the time that was integrated")
+    return {"gate_at_threshold": threshold, "current_at_load": reached, "voltage_fallen": fallen,
+            "gate_current_while_voltage_falls": sum(falling) / len(falling)}
+
+
 def steepest_slope(event: Event) -> float:
     """Largest rate of change of the drain voltage during an event, in V/s (a 10 to 90 % slope is an average)."""
     best = 0.0

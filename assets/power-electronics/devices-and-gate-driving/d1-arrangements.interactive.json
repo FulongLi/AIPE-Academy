@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "figure": "d1-arrangements",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "arrangement",
+    "kind": "steps",
+    "label": {
+      "en": "Arrangement of devices",
+      "zh-CN": "器件组合"
+    }
+  },
+  "default": 0,
+  "steps": [
+    {
+      "frame": "d1-arrangements",
+      "value": {
+        "en": "all five",
+        "zh-CN": "全部五种"
+      },
+      "alt": {
+        "en": "Five small current-voltage planes: diode, transistor, transistor with diode, reverse-blocking switch and bidirectional switch, each with the current directions it carries and the voltage polarities it blocks.",
+        "zh-CN": "五个小的电流-电压平面：二极管、晶体管、晶体管加反并联二极管、逆阻型开关和双向开关，各自标出能承载的电流方向和能阻断的电压极性。"
+      },
+      "readouts": []
+    },
+    {
+      "frame": "d1-arrangements.f02",
+      "value": {
+        "en": "diode",
+        "zh-CN": "二极管"
+      },
+      "alt": {
+        "en": "The five current-voltage planes, with one of them on a tinted ground. Diode: carries current in the direction opposite to a transistor's and blocks one voltage polarity; it has no gate.",
+        "zh-CN": "五个电流-电压平面，其中一个带有底色。二极管：承载与晶体管方向相反的电流，阻断一种极性的电压；不可控。"
+      },
+      "readouts": []
+    },
+    {
+      "frame": "d1-arrangements.f03",
+      "value": {
+        "en": "transistor",
+        "zh-CN": "晶体管"
+      },
+      "alt": {
+        "en": "The five current-voltage planes, with one of them on a tinted ground. Transistor: carries current in one direction and blocks one voltage polarity: 1 quadrant.",
+        "zh-CN": "五个电流-电压平面，其中一个带有底色。晶体管：承载一个方向的电流，阻断一种极性的电压：1 象限。"
+      },
+      "readouts": []
+    },
+    {
+      "frame": "d1-arrangements.f04",
+      "value": {
+        "en": "transistor + diode",
+        "zh-CN": "晶体管 + 反并联二极管"
+      },
+      "alt": {
+        "en": "The five current-voltage planes, with one of them on a tinted ground. Transistor + diode: carries current in both directions and blocks one voltage polarity: 2 quadrants.",
+        "zh-CN": "五个电流-电压平面，其中一个带有底色。晶体管 + 反并联二极管：承载两个方向的电流，阻断一种极性的电压：2 象限。"
+      },
+      "readouts": []
+    },
+    {
+      "frame": "d1-arrangements.f05",
+      "value": {
+        "en": "reverse-blocking switch",
+        "zh-CN": "逆阻型开关"
+      },
+      "alt": {
+        "en": "The five current-voltage planes, with one of them on a tinted ground. Reverse-blocking switch: carries current in one direction and blocks both voltage polarities: 2 quadrants.",
+        "zh-CN": "五个电流-电压平面，其中一个带有底色。逆阻型开关：承载一个方向的电流，阻断两种极性的电压：2 象限。"
+      },
+      "readouts": []
+    },
+    {
+      "frame": "d1-arrangements.f06",
+      "value": {
+        "en": "bidirectional switch",
+        "zh-CN": "双向开关"
+      },
+      "alt": {
+        "en": "The five current-voltage planes, with one of them on a tinted ground. Bidirectional switch: carries current in both directions and blocks both voltage polarities: 4 quadrants.",
+        "zh-CN": "五个电流-电压平面，其中一个带有底色。双向开关：承载两个方向的电流，阻断两种极性的电压：4 象限。"
+      },
+      "readouts": []
+    }
+  ]
+}

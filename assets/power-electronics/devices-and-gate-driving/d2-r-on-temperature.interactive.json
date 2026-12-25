@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "d2-r-on-temperature",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "junction-temperature",
+    "kind": "range",
+    "label": {
+      "en": "Junction temperature",
+      "zh-CN": "结温"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "d2-r-on-temperature.f01",
+      "number": 25.0,
+      "value": {
+        "en": "25 °C",
+        "zh-CN": "25 °C"
+      },
+      "alt": {
+        "en": "On-resistance against junction temperature, read at 25 degrees: typical 40.0 milliohms, 1.00 times the value at 25 degrees; maximum 52.0 milliohms.",
+        "zh-CN": "导通电阻随结温变化的曲线，读数位置为 25 °C：典型值 40.0 mΩ，为 25 °C 时的 1.00 倍；最大值 52.0 mΩ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Typical",
+            "zh-CN": "典型值"
+          },
+          "value": {
+            "en": "40.0 mΩ",
+            "zh-CN": "40.0 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Maximum",
+            "zh-CN": "最大值"
+          },
+          "value": {
+            "en": "52.0 mΩ",
+            "zh-CN": "52.0 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Relative to 25 °C",
+            "zh-CN": "相对 25 °C"
+          },
+          "value": {
+            "en": "1.00 times",
+            "zh-CN": "1.00 倍"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-r-on-temperature.f02",
+      "number": 50.0,
+      "value": {
+        "en": "50 °C",
+        "zh-CN": "50 °C"
+      },
+      "alt": {
+        "en": "On-resistance against junction temperature, read at 50 degrees: typical 41.4 milliohms, 1.04 times the value at 25 degrees; maximum 53.9 milliohms.",
+        "zh-CN": "导通电阻随结温变化的曲线，读数位置为 50 °C：典型值 41.4 mΩ，为 25 °C 时的 1.04 倍；最大值 53.9 mΩ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Typical",
+            "zh-CN": "典型值"
+          },
+          "value": {
+            "en": "41.4 mΩ",
+            "zh-CN": "41.4 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Maximum",
+            "zh-CN": "最大值"
+          },
+          "value": {
+            "en": "53.9 mΩ",
+            "zh-CN": "53.9 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Relative to 25 °C",
+            "zh-CN": "相对 25 °C"
+          },
+          "value": {
+            "en": "1.04 times",
+            "zh-CN": "1.04 倍"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-r-on-temperature.f03",
+      "number": 75.0,
+      "value": {
+        "en": "75 °C",
+        "zh-CN": "75 °C"
+      },
+      "alt": {
+        "en": "On-resistance against junction temperature, read at 75 degrees: typical 43.8 milliohms, 1.09 times the value at 25 degrees; maximum 56.9 milliohms.",
+        "zh-CN": "导通电阻随结温变化的曲线，读数位置为 75 °C：典型值 43.8 mΩ，为 25 °C 时的 1.09 倍；最大值 56.9 mΩ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Typical",
+            "zh-CN": "典型值"
+          },
+          "value": {
+            "en": "43.8 mΩ",
+            "zh-CN": "43.8 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Maximum",
+            "zh-CN": "最大值"
+          },
+          "value": {
+            "en": "56.9 mΩ",
+            "zh-CN": "56.9 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Relative to 25 °C",
+            "zh-CN": "相对 25 °C"
+          },
+          "value": {
+            "en": "1.09 times",
+            "zh-CN": "1.09 倍"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-r-on-temperature.f04",
+      "number": 100.0,
+      "value": {
+        "en": "100 °C",
+        "zh-CN": "100 °C"
+      },
+      "alt": {
+        "en": "On-resistance against junction temperature, read at 100 degrees: typical 47.0 milliohms, 1.17 times the value at 25 degrees; maximum 61.0 milliohms.",
+        "zh-CN": "导通电阻随结温变化的曲线，读数位置为 100 °C：典型值 47.0 mΩ，为 25 °C 时的 1.17 倍；最大值 61.0 mΩ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Typical",
+            "zh-CN": "典型值"
+          },
+          "value": {
+            "en": "47.0 mΩ",
+            "zh-CN": "47.0 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Maximum",
+            "zh-CN": "最大值"
+          },
+          "value": {
+            "en": "61.0 mΩ",
+            "zh-CN": "61.0 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Relative to 25 °C",
+            "zh-CN": "相对 25 °C"
+          },
+          "value": {
+            "en": "1.17 times",
+            "zh-CN": "1.17 倍"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-r-on-temperature.f05",
+      "number": 125.0,
+      "value": {
+        "en": "125 °C",
+        "zh-CN": "125 °C"
+      },
+      "alt": {
+        "en": "On-resistance against junction temperature, read at 125 degrees: typical 51.0 milliohms, 1.28 times the value at 25 degrees; maximum 66.4 milliohms.",
+        "zh-CN": "导通电阻随结温变化的曲线，读数位置为 125 °C：典型值 51.0 mΩ，为 25 °C 时的 1.28 倍；最大值 66.4 mΩ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Typical",
+            "zh-CN": "典型值"
+          },
+          "value": {
+            "en": "51.0 mΩ",
+            "zh-CN": "51.0 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Maximum",
+            "zh-CN": "最大值"
+          },
+          "value": {
+            "en": "66.4 mΩ",
+            "zh-CN": "66.4 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Relative to 25 °C",
+            "zh-CN": "相对 25 °C"
+          },
+          "value": {
+            "en": "1.28 times",
+            "zh-CN": "1.28 倍"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-r-on-temperature",
+      "number": 150.0,
+      "value": {
+        "en": "150 °C",
+        "zh-CN": "150 °C"
+      },
+      "alt": {
+        "en": "On-resistance against junction temperature, read at 150 degrees: typical 56.0 milliohms, 1.40 times the value at 25 degrees; maximum 72.8 milliohms.",
+        "zh-CN": "导通电阻随结温变化的曲线，读数位置为 150 °C：典型值 56.0 mΩ，为 25 °C 时的 1.40 倍；最大值 72.8 mΩ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Typical",
+            "zh-CN": "典型值"
+          },
+          "value": {
+            "en": "56.0 mΩ",
+            "zh-CN": "56.0 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Maximum",
+            "zh-CN": "最大值"
+          },
+          "value": {
+            "en": "72.8 mΩ",
+            "zh-CN": "72.8 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Relative to 25 °C",
+            "zh-CN": "相对 25 °C"
+          },
+          "value": {
+            "en": "1.40 times",
+            "zh-CN": "1.40 倍"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d2-r-on-temperature.f07",
+      "number": 175.0,
+      "value": {
+        "en": "175 °C",
+        "zh-CN": "175 °C"
+      },
+      "alt": {
+        "en": "On-resistance against junction temperature, read at 175 degrees: typical 61.8 milliohms, 1.55 times the value at 25 degrees; maximum 80.4 milliohms.",
+        "zh-CN": "导通电阻随结温变化的曲线，读数位置为 175 °C：典型值 61.8 mΩ，为 25 °C 时的 1.55 倍；最大值 80.4 mΩ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Typical",
+            "zh-CN": "典型值"
+          },
+          "value": {
+            "en": "61.8 mΩ",
+            "zh-CN": "61.8 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Maximum",
+            "zh-CN": "最大值"
+          },
+          "value": {
+            "en": "80.4 mΩ",
+            "zh-CN": "80.4 mΩ"
+          }
+        },
+        {
+          "label": {
+            "en": "Relative to 25 °C",
+            "zh-CN": "相对 25 °C"
+          },
+          "value": {
+            "en": "1.55 times",
+            "zh-CN": "1.55 倍"
+          }
+        }
+      ]
+    }
+  ]
+}

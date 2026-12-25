@@ -14,7 +14,7 @@ Two switches in series across a DC link must never conduct together, and when so
 
 ![Gate commands of the upper and lower switch over one period with two dead times between them, and the output voltage for the two directions of the current](../../../assets/power-electronics/devices-and-gate-driving/d6-dead-time.svg)
 
-*Figure 1. Gate commands of one leg and its output voltage. The dead time is drawn much too long.*
+*Figure 1. Gate commands of one leg and its output voltage. The dead time is drawn much too long. On the AIPE website the dead time can be changed.*
 
 ## How much dead time
 

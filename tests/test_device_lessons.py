@@ -264,6 +264,160 @@ class FigureTests(unittest.TestCase):
         checks.figures_are_static_accessible_vector_images(self, figures.OUT)
 
 
+# The interactive figures of the six lessons, in the order each lesson links them.
+STEPPED = dict(zip(LESSONS, (["d1-arrangements"], ["d2-r-on-temperature"], ["d3-turn-on"], ["d4-gate-current"],
+                             ["d5-bootstrap-voltage"], ["d6-dead-time"])))
+MU, OHM = "\u03bc", "\u03a9"
+
+
+class DeviceInteractiveFigures(unittest.TestCase):
+    """One figure of each lesson can be stepped through on the website; every frame shows what the lab computes."""
+
+    def test_they_follow_the_contract(self):
+        checks.interactive_figures_follow_the_contract(self, text, figures.OUT, STEPPED)
+
+    def test_the_arrangements_are_marked_one_by_one_with_what_the_lab_says_of_each(self):
+        table = quadrants_lab.analyse()["arrangements"]
+        self.assertEqual(list(table), list(quadrants_lab.ARRANGEMENTS))
+        names = [figures.ARRANGEMENT_NAMES[key] for key in table]
+        nothing = {"readouts": {"en": [], "zh-CN": []}, "drawn": []}
+        checks.frames_show(self, figures.OUT, "d1-arrangements", ["all five"] + [en for en, _ in names], [nothing] * (len(table) + 1))
+        data = checks.manifest(figures.OUT, "d1-arrangements")
+        # Each frame but the plain one says of its arrangement what the table of the lab holds; the plain figure marks none.
+        directions = {1: ("current in one direction", "一个方向的电流"), 2: ("current in both directions", "两个方向的电流")}
+        polarities = {1: ("one voltage polarity", "一种极性的电压"), 2: ("both voltage polarities", "两种极性的电压")}
+        squeezed = lambda string: "".join(string.split())   # a sentence may be broken over lines of the figure  # noqa: E731
+        sentences = []
+        for step, (key, row), (en, zh) in zip(data["steps"][1:], table.items(), names):
+            carries, blocks = directions[len(row["carries_current"])], polarities[len(row["blocks_voltage"])]
+            if row["carries_current"] == ["-"]:     # the diode conducts against the reference direction of the position
+                carries = ("current in the direction opposite to a transistor's", "与晶体管方向相反的电流")
+            ends = (f": {row['quadrants']} quadrant" + ("s" if row["quadrants"] > 1 else "") + ".", f"：{row['quadrants']} 象限。") if row["controlled"] else (
+                "; it has no gate.", "；不可控。")
+            wanted = {"en": f"{en[0].upper()}{en[1:]}: carries {carries[0]} and blocks {blocks[0]}{ends[0]}",
+                      "zh-CN": f"{zh}：承载{carries[1]}，阻断{blocks[1]}{ends[1]}"}
+            sentences.append(wanted)
+            self.assertEqual(row["quadrants"], len(row["carries_current"]) * len(row["blocks_voltage"]))
+            for language in ("en", "zh-CN"):
+                self.assertTrue(step["alt"][language].endswith(wanted[language]), step["alt"][language])
+            for file, content in checks.frame_texts(figures.OUT, "d1-arrangements", step).items():
+                self.assertIn(squeezed(wanted["zh-CN" if ".zh-CN" in file else "en"]), squeezed(content), file)
+        self.assertEqual(len({s["en"] for s in sentences}), len(table))
+        for file, content in checks.frame_texts(figures.OUT, "d1-arrangements", data["steps"][0]).items():
+            for wanted in sentences:
+                self.assertNotIn(squeezed(wanted["zh-CN" if ".zh-CN" in file else "en"]), squeezed(content), file)
+
+    def test_the_on_resistance_is_read_at_every_temperature_the_lab_prints(self):
+        sheet = datasheet_lab.analyse()
+        rows = sheet["on_resistance_against_temperature"]
+        self.assertEqual([v(r["junction_temperature"]) for r in rows], list(datasheet_lab.STEP_TEMPERATURES))
+        wanted = []
+        for row in rows:
+            typical, maximum = f(1e3 * v(row["typical"]), 1, "m" + OHM), f(1e3 * v(row["maximum"]), 1, "m" + OHM)
+            ratio = f(v(row["relative_to_25C"]), 2)
+            wanted.append({"readouts": {"en": [typical, maximum, ratio + " times"], "zh-CN": [typical, maximum, ratio + " 倍"]},
+                           "drawn": [typical, maximum, ratio, f(v(row["junction_temperature"]), 0, "°C")]})
+        checks.frames_show(self, figures.OUT, "d2-r-on-temperature", [f(t, 0, "°C") for t in datasheet_lab.STEP_TEMPERATURES], wanted)
+        # The resistance rises with temperature, and the default step is the hot value of the worked example.
+        typical = [v(r["typical"]) for r in rows]
+        self.assertEqual(typical, sorted(typical))
+        default = checks.manifest(figures.OUT, "d2-r-on-temperature")["default"]
+        self.assertEqual(v(rows[default]["junction_temperature"]), dev.T_HOT)
+        self.assertEqual(rows[default], next(r for r in sheet["on_resistance"] if v(r["junction_temperature"]) == dev.T_HOT))
+        self.assertIn(f(1e3 * v(rows[default]["typical"]), 1, "m" + OHM), text(LESSONS[1]))
+
+    def test_the_turn_on_shows_the_lab_values_for_every_gate_resistance(self):
+        model = switching_lab.analyse(average=False)["circuit_model"]
+        rows = model["turn_on_against_gate_resistance"]
+        self.assertEqual([v(r["external_gate_resistance"]) for r in rows], list(switching_lab.GATE_RESISTANCES))
+        wanted = []
+        for row in rows:
+            down = f(1e9 * v(row["voltage_fallen_to_5_percent_after"]), 1, "ns")
+            peak, energy = f(v(row["drain_current_peak"]), 1, "A"), f(1e6 * v(row["energy_dissipated_in_channel"]), 1, MU + "J")
+            wanted.append({"readouts": {"en": [down, peak, energy], "zh-CN": [down, peak, energy]},
+                           "drawn": [down, peak, energy, f"{v(row['external_gate_resistance']):g} {OHM}"]})
+        checks.frames_show(self, figures.OUT, "d3-turn-on", [f"{r:g} {OHM}" for r in switching_lab.GATE_RESISTANCES], wanted)
+        # More resistance: a later end, a smaller overshoot, more energy; the default step is the worked example.
+        for key, rising in (("voltage_fallen_to_5_percent_after", True), ("drain_current_peak", False), ("energy_dissipated_in_channel", True)):
+            values = [v(r[key]) for r in rows]
+            self.assertEqual(values, sorted(values, reverse=not rising), key)
+        default = rows[checks.manifest(figures.OUT, "d3-turn-on")["default"]]
+        self.assertEqual(v(default["external_gate_resistance"]), dev.R_G_EXT)
+        self.assertEqual(default["energy_dissipated_in_channel"], model["turn_on"]["energy_dissipated_in_channel"])
+        self.assertIn(f(1e6 * v(default["energy_dissipated_in_channel"]), 1, MU + "J"), text(LESSONS[2]))
+        # Every step fits on the time axis of the frames.
+        self.assertLess(max(v(r["voltage_fallen_to_5_percent_after"]) for r in rows), 100e-9)
+        self.assertLess(max(v(r["drain_current_peak"]) for r in rows), 50.0)
+
+    def test_the_gate_current_shows_the_lab_values_for_every_gate_resistance(self):
+        sizing = sizing_lab.analyse()
+        rows = sizing["peak_current"]["against_gate_resistance"]
+        self.assertEqual([v(r["external_gate_resistance"]) for r in rows], list(sizing_lab.GATE_CURRENT_STEPS))
+        wanted = []
+        for row in rows:
+            total, peak = f"{v(row['total_gate_resistance']):g} {OHM}", f(v(row["peak_gate_current"]), 2, "A")
+            during = f(v(row["gate_current_while_voltage_falls_from_model"]), 2, "A")
+            wanted.append({"readouts": {"en": [total, peak, during], "zh-CN": [total, peak, during]},
+                           "drawn": [total, peak, during, f"{v(row['external_gate_resistance']):g} {OHM}",
+                                     f(v(sizing["drive_power"]["gate_voltage_swing"]), 0, "V")]})
+        checks.frames_show(self, figures.OUT, "d4-gate-current", [f"{r:g} {OHM}" for r in sizing_lab.GATE_CURRENT_STEPS], wanted)
+        # The peak is the swing across the whole gate resistance and falls as it grows; the default step is the worked example.
+        for row in rows:
+            self.assertAlmostEqual(v(row["peak_gate_current"]) * v(row["total_gate_resistance"]), v(sizing["drive_power"]["gate_voltage_swing"]))
+        peaks = [v(r["peak_gate_current"]) for r in rows]
+        self.assertEqual(peaks, sorted(peaks, reverse=True))
+        default = rows[checks.manifest(figures.OUT, "d4-gate-current")["default"]]
+        self.assertEqual(v(default["external_gate_resistance"]), dev.R_G_EXT)
+        self.assertEqual(default["peak_gate_current"], sizing["peak_current"]["peak_gate_current"])
+        self.assertIn(f(v(default["peak_gate_current"]), 2, "A"), text(LESSONS[3]))
+        # Every step fits on the axes of the frames.
+        self.assertLess(max(peaks), 3.4)
+        self.assertLess(max(v(r["voltage_fallen_to_5_percent_after"]) for r in rows), 150e-9)
+
+    def test_the_bootstrap_voltage_shows_the_lab_values_for_every_on_time(self):
+        high = high_side_lab.analyse()
+        pwm = high["bootstrap"]["ordinary_pwm"]
+        rows = pwm["against_on_time"]
+        wanted = []
+        for row in rows:
+            recharge = f(1e6 * v(row["recharge_time"]), 1, MU + "s")
+            lowest, after = f(v(row["lowest_voltage_in_three_periods"]), 2, "V"), f(v(row["voltage_after_three_periods"]), 2, "V")
+            wanted.append({"readouts": {"en": [recharge, lowest, after], "zh-CN": [recharge, lowest, after]},
+                           "drawn": [recharge, lowest, after, f(1e6 * v(pwm["chosen_capacitance"]), 2, MU + "F")]})
+        checks.frames_show(self, figures.OUT, "d5-bootstrap-voltage", [f(100 * v(r["upper_switch_on_share"]), 0, "%") for r in rows], wanted)
+        # A longer on-time: a lower voltage; the default step leaves the three time constants of the worked example.
+        lowest = [v(r["lowest_voltage_in_three_periods"]) for r in rows]
+        self.assertEqual(lowest, sorted(lowest, reverse=True))
+        default = rows[checks.manifest(figures.OUT, "d5-bootstrap-voltage")["default"]]
+        self.assertEqual(default["upper_switch_on_share"], pwm["largest_duty_cycle_of_upper_switch"])
+        self.assertAlmostEqual(v(default["recharge_time"]), v(pwm["recharge_time_3_tau"]))
+        self.assertIn(f(1e6 * v(default["recharge_time"]), 1, MU + "s"), text(LESSONS[4]))
+        # Every step fits on the voltage axis of the frames.
+        self.assertGreater(min(lowest), 16.65)
+
+    def test_the_dead_time_shows_the_lab_values_for_every_dead_time(self):
+        dead = dead_time_lab.analyse()
+        rows = dead["cost"]["against_dead_time"]
+        self.assertEqual([v(r["dead_time"]) for r in rows], list(dead_time_lab.DEAD_TIME_STEPS))
+        wanted = []
+        for row in rows:
+            share, error = f(100 * v(row["share_of_switching_period"]), 2, "%"), f(v(row["average_voltage_error_per_period"]), 3, "V")
+            fundamental = f(100 * v(row["fundamental_error_over_bridge_voltage"]), 2, "%")
+            wanted.append({"readouts": {"en": [share, error, fundamental], "zh-CN": [share, error, fundamental]},
+                           "drawn": [share, error, fundamental, f(1e9 * v(row["dead_time"]), 0, "ns")]})
+        checks.frames_show(self, figures.OUT, "d6-dead-time", [f(1e9 * t, 0, "ns") for t in dead_time_lab.DEAD_TIME_STEPS], wanted)
+        # The error grows in proportion to the dead time; the default step is the dead time and the cost of the worked example.
+        for row in rows:
+            self.assertAlmostEqual(v(row["average_voltage_error_per_period"]) / v(row["dead_time"]), dev.V_DC * dev.F_SW)
+        default = rows[checks.manifest(figures.OUT, "d6-dead-time")["default"]]
+        self.assertEqual(default, dead["cost"]["chosen"])
+        self.assertEqual(v(default["dead_time"]), v(dead["timing"]["chosen_dead_time"]))
+        self.assertIn(f(v(default["average_voltage_error_per_period"]), 3, "V"), text(LESSONS[5]))
+        # No step is shorter than the lab accepts, and the widest dead time still fits between the two edges drawn.
+        self.assertGreaterEqual(min(dead_time_lab.DEAD_TIME_STEPS), v(dead["timing"]["smallest_safe_dead_time"]))
+        self.assertLess(figures.DEAD_TIME_DRAWN * max(dead_time_lab.DEAD_TIME_STEPS), 0.25)
+
+
 class Registration(unittest.TestCase):
     def test_the_lessons_are_registered_in_the_picture_first_form(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}

@@ -14,7 +14,7 @@ Every converter is drawn with switches, and every switch has to be built from re
 
 ![Five small current-voltage planes: a diode, a transistor, a transistor with anti-parallel diode, a reverse-blocking switch and a bidirectional switch, each marked with the current directions it carries and the voltage polarities it blocks](../../../assets/power-electronics/devices-and-gate-driving/d1-arrangements.svg)
 
-*Figure 1. Five arrangements of devices. Blue: current carried while on. Orange: voltage blocked while off. Directions are those of a transistor in the same position.*
+*Figure 1. Five arrangements of devices. Blue: current carried while on. Orange: voltage blocked while off. Directions are those of a transistor in the same position. On the AIPE website each arrangement can be picked out.*
 
 ## Two states and nothing in between
 

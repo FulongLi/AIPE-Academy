@@ -19,7 +19,8 @@ Assumptions
 
 Outputs (JSON)
     drive_power     gate charge, drive power and where it is dissipated
-    peak_current    peak gate current for the reference gate resistance
+    peak_current    peak gate current for the reference gate resistance, and for a row of
+                    resistances the peak and the gate current while the drain voltage falls
     sweep           slopes, energies, overshoot and peak current of the circuit model for a row
                     of external gate resistances
     sizing          the external resistance for the wanted slope at turn-on and at turn-off,
@@ -52,6 +53,9 @@ import device_core as dev
 
 MODEL = "gate-drive-sizing-v1"
 SWEEP = (2.0, 5.0, 10.0, 20.0, 33.0, 47.0)
+# External gate resistances in Ohm the figure of the gate current steps through: the first attempt and the sized
+# turn-on resistance among them.
+GATE_CURRENT_STEPS = (5.0, 7.5, dev.R_G_EXT, 13.0, dev.R_G_ON_EXT, 23.0, 30.0)
 
 
 def row(r_g: float, v_dc: float, current: float, t_j: float, l_loop: float) -> dict:
@@ -60,6 +64,20 @@ def row(r_g: float, v_dc: float, current: float, t_j: float, l_loop: float) -> d
     return {"r_g": r_g, "dv_dt_on": on["dv_dt"], "dv_dt_off": off["dv_dt"], "di_dt_on": on["di_dt"], "di_dt_off": off["di_dt"],
             "e_on": on["e_channel"], "e_off": off["e_channel"], "v_peak": off["v_ds_peak"], "i_peak": on["i_drain_peak"],
             "e_driver": on["e_driver"] + off["e_driver"]}
+
+
+def gate_current_row(r_g: float, v_dc: float, current: float, t_j: float, l_loop: float) -> dict:
+    """The gate current of a turn-on with the given external gate resistance: its peak and its value while the drain voltage falls."""
+    device = dev.MOSFET
+    event = dev.simulate("on", device, v_dc, current, r_g, t_j, l_loop)
+    times = dev.turn_on_times(event, device, v_dc, current, t_j)
+    return {
+        "external_gate_resistance": dev.q(r_g, "Ohm"), "total_gate_resistance": dev.q(r_g + device.r_g_int, "Ohm"),
+        "peak_gate_current": dev.q((device.v_gs_on - device.v_gs_off) / (r_g + device.r_g_int), "A"),
+        "gate_current_while_voltage_falls_from_model": dev.q(times["gate_current_while_voltage_falls"], "A"),
+        "voltage_starts_to_fall_after": dev.q(times["current_at_load"], "s"),
+        "voltage_fallen_to_5_percent_after": dev.q(times["voltage_fallen"], "s"),
+    }
 
 
 def solve_resistance(kind: str, target: float, v_dc: float, current: float, t_j: float, l_loop: float) -> float:
@@ -155,6 +173,7 @@ def analyse(dv_dt: float = 20e9, f_sw: float = dev.F_SW, v_dc: float = dev.V_DC,
             "gate_current_at_plateau_on": dev.q(estimate["gate_current_on"], "A"),
             "gate_current_at_plateau_off": dev.q(estimate["gate_current_off"], "A"),
             "gate_current_while_voltage_falls_from_model": dev.q(model_gate_current, "A"),
+            "against_gate_resistance": [gate_current_row(r, v_dc, current, t_j, l_loop) for r in GATE_CURRENT_STEPS],
         },
         "sweep": [{"external_gate_resistance": dev.q(r["r_g"], "Ohm"), "dv_dt_on": dev.q(r["dv_dt_on"], "V/s"),
                    "dv_dt_off": dev.q(r["dv_dt_off"], "V/s"), "di_dt_on": dev.q(r["di_dt_on"], "A/s"),

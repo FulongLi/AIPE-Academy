@@ -20,6 +20,7 @@ Assumptions
 
 Outputs (JSON)
     on_resistance       typical and maximum against junction temperature
+    on_resistance_against_temperature   the same in even steps of temperature, for the figure of the lesson
     capacitances        C_iss, C_oss, C_rss against drain-source voltage
     output_charge       Q_oss, E_oss and the two equivalent capacitances at --v-ds
     gate_charge         Q_GS, Q_GD, Q_G and the plateau voltage at --v-ds and --current
@@ -48,6 +49,7 @@ import device_core as dev
 
 MODEL = "device-datasheet-v1"
 TEMPERATURES = (25.0, 100.0, 150.0, 175.0)
+STEP_TEMPERATURES = (25.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0)  # junction temperatures the figure of the lesson steps through
 VOLTAGES = (0.0, 1.0, 10.0, 100.0, 400.0, 800.0)
 
 
@@ -102,6 +104,10 @@ def analyse(v_ds: float = dev.V_DC, current: float = dev.I_LOAD, t_case: float =
         "on_resistance": [{"junction_temperature": dev.q(t, "degC"), "typical": dev.q(device.r_on(t), "Ohm"),
                            "maximum": dev.q(spread * device.r_on(t), "Ohm"),
                            "relative_to_25C": dev.q(device.r_on(t) / device.r_on_25, "1")} for t in TEMPERATURES],
+        "on_resistance_against_temperature": [
+            {"junction_temperature": dev.q(t, "degC"), "typical": dev.q(device.r_on(t), "Ohm"),
+             "maximum": dev.q(spread * device.r_on(t), "Ohm"),
+             "relative_to_25C": dev.q(device.r_on(t) / device.r_on_25, "1")} for t in STEP_TEMPERATURES],
         "threshold_voltage": [{"junction_temperature": dev.q(t, "degC"), "typical": dev.q(device.v_th(t), "V")} for t in TEMPERATURES],
         "capacitances": [{"drain_source_voltage": dev.q(v, "V"), "c_iss": dev.q(device.c_iss(v), "F"),
                           "c_oss": dev.q(device.c_oss(v), "F"), "c_rss": dev.q(device.c_rss(v), "F")} for v in VOLTAGES],

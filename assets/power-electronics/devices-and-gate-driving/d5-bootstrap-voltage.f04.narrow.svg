@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 552.5" width="290" height="364.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Between two recharges the capacitor loses the gate charge and feeds the driver</title>
+<desc id="figure-desc">The bootstrap voltage over three switching periods that begin at 17.2 V. At each turn-on of the upper switch it steps down by 0.10 V, the gate charge divided by the capacitance, then falls slowly as the driver draws its quiescent current, and recharges for 20 microseconds while the lower switch is on. Its lowest value is 16.98 V; after the third recharge it is at 17.20 V.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Between two recharges the capacitor</text>
+<text x="6" y="51.28" class="t">loses the gate charge and feeds the</text>
+<text x="6" y="76.92" class="t">driver</text>
+<text x="6" y="101.12" class="s secf">Bootstrap voltage in volts over three</text>
+<text x="6" y="125.32" class="s secf">switching periods, with 0.68 μF and the upper</text>
+<text x="6" y="149.52" class="s secf">switch on for 80 % of the period</text>
+<g transform="translate(0 164.54)">
+<line x1="60" y1="177.85" x2="392" y2="177.85" class="grid thin"/>
+<text x="50.9" y="183.69" class="s secf num" text-anchor="end">16.7</text>
+<line x1="60" y1="149.54" x2="392" y2="149.54" class="grid thin"/>
+<text x="50.9" y="155.38" class="s secf num" text-anchor="end">16.8</text>
+<line x1="60" y1="121.23" x2="392" y2="121.23" class="grid thin"/>
+<text x="50.9" y="127.07" class="s secf num" text-anchor="end">16.9</text>
+<line x1="60" y1="92.92" x2="392" y2="92.92" class="grid thin"/>
+<text x="50.9" y="98.76" class="s secf num" text-anchor="end">17.0</text>
+<line x1="60" y1="64.62" x2="392" y2="64.62" class="grid thin"/>
+<text x="50.9" y="70.46" class="s secf num" text-anchor="end">17.1</text>
+<line x1="60" y1="36.31" x2="392" y2="36.31" class="grid thin"/>
+<text x="61.52" y="31.76" class="s secf num" text-anchor="start">17.2 V</text>
+<rect x="148.53" y="8" width="22.13" height="184" class="accent" style="stroke:none"/>
+<rect x="259.2" y="8" width="22.13" height="184" class="accent" style="stroke:none"/>
+<rect x="369.87" y="8" width="22.13" height="184" class="accent" style="stroke:none"/>
+<polyline points="60,36.31 60,64.63 148.53,97.77 149.64,82.17 150.75,70.54 151.85,61.85 152.96,55.37 154.07,50.53 155.17,46.92 156.28,44.23 157.39,42.22 158.49,40.72 159.6,39.6 160.71,38.77 161.81,38.14 162.92,37.68 164.03,37.33 165.13,37.07 166.24,36.88 167.35,36.73 168.45,36.62 169.56,36.54 170.67,36.48 170.67,36.48 170.67,64.81 259.2,97.94 260.31,82.31 261.41,70.64 262.52,61.93 263.63,55.43 264.73,50.58 265.84,46.96 266.95,44.25 268.05,42.24 269.16,40.73 270.27,39.61 271.37,38.77 272.48,38.15 273.59,37.68 274.69,37.33 275.8,37.07 276.91,36.88 278.01,36.73 279.12,36.63 280.23,36.54 281.33,36.48 281.33,36.48 281.33,64.81 369.87,97.94 370.97,82.31 372.08,70.64 373.19,61.93 374.29,55.43 375.4,50.58 376.51,46.96 377.61,44.25 378.72,42.24 379.83,40.73 380.93,39.61 382.04,38.77 383.15,38.15 384.25,37.68 385.36,37.33 386.47,37.07 387.57,36.88 388.68,36.73 389.79,36.63 390.89,36.54 392,36.48" class="s1 thick"/>
+<text x="60" y="212.86" class="s secf num" text-anchor="middle">0</text>
+<text x="170.67" y="212.86" class="s secf num" text-anchor="middle">100</text>
+<text x="281.33" y="212.86" class="s secf num" text-anchor="middle">199</text>
+<text x="392" y="212.86" class="s secf num" text-anchor="middle">299 μs</text>
+</g>
+<g transform="translate(0 392.35)">
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="39.22" class="s">lower switch on: recharge for 19.9 μs</text>
+<text x="6" y="70.1" class="s secf">Lowest voltage 16.98 V; after the third</text>
+<text x="6" y="94.3" class="s secf">recharge 17.20 V.</text>
+<text x="6" y="122.67" class="s secf">Driver supply 18 V, diode drop 0.8 V,</text>
+<text x="6" y="146.87" class="s secf">quiescent current 1 mA: assumed values.</text>
+</g>
+</svg>

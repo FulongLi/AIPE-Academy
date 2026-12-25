@@ -30,7 +30,7 @@ The upper driver therefore needs a supply and an input signal that both float on
 
 ![The bootstrap voltage over three switching periods: a step down at each turn-on, a slow fall while the upper switch is on, and a recharge while the lower switch is on](../../../assets/power-electronics/devices-and-gate-driving/d5-bootstrap-voltage.svg)
 
-*Figure 3. Bootstrap voltage with the upper switch on for most of each period.*
+*Figure 3. Bootstrap voltage with the upper switch on for most of each period. On the AIPE website the on-time of the upper switch can be changed.*
 
 While the lower switch is on, the switch node is at the negative rail, and the low-side supply $$V_{CC}$$ charges the bootstrap capacitor through a diode. When the node jumps up, the diode blocks and the capacitor alone feeds the upper driver.
 

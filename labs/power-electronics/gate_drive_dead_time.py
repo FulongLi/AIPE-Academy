@@ -24,7 +24,7 @@ Outputs (JSON)
     timing          when the channel of the outgoing switch is off and when the incoming one
                     starts to conduct, cold and hot, and the smallest safe dead time
     cost            voltage error, fifth-harmonic current and diode loss caused by the dead time,
-                    for the chosen value and for 2 us
+                    for the chosen value, for 2 us, and for a row of dead times from 150 ns upwards
     induced_gate_voltage    peak gate voltage of the off switch for several off-state
                     resistances and off-state voltages, against the threshold when hot
     short_circuit   current, power, the detection time budget and the gate resistance for a
@@ -54,6 +54,9 @@ import device_core as dev
 MODEL = "gate-drive-dead-time-v1"
 V_DESAT, T_FILTER, T_DRIVER = 9.0, 100e-9, 50e-9
 VOLTAGE_LIMIT_SHARE = 0.8
+# Dead times in s the figure of the lesson steps through, from the one the design takes upwards: a shorter one is
+# refused, because both channels of the leg would conduct together.
+DEAD_TIME_STEPS = (150e-9, 200e-9, 300e-9, 400e-9, 500e-9, 600e-9)
 
 
 def channel_off_time(event: dev.Event, current: float) -> float:
@@ -241,7 +244,8 @@ def analyse(dead_time: float = 150e-9, mismatch: float = 25e-9, blanking: float 
             "smallest_safe_dead_time": dev.q(times["minimum"], "s"),
             "chosen_dead_time": dev.q(dead_time, "s"), "margin": dev.q(dead_time - times["minimum"], "s"),
         },
-        "cost": {"chosen": cost(dead_time, t_hot), "two_microseconds": cost(2e-6, t_hot)},
+        "cost": {"chosen": cost(dead_time, t_hot), "two_microseconds": cost(2e-6, t_hot),
+                 "against_dead_time": [cost(t, t_hot) for t in DEAD_TIME_STEPS]},
         "induced_gate_voltage": [induced_gate_voltage(r, v, t_hot) for r, v in cases],
         "short_circuit": short_circuit(blanking, t_hot),
         "assumptions": [dev.DEVICE_NOTE,

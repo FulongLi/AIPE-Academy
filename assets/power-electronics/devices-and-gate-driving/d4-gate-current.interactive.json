@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "d4-gate-current",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "gate-resistance",
+    "kind": "range",
+    "label": {
+      "en": "External gate resistance",
+      "zh-CN": "外部栅极电阻"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "d4-gate-current.f01",
+      "number": 5.0,
+      "value": {
+        "en": "5 Ω",
+        "zh-CN": "5 Ω"
+      },
+      "alt": {
+        "en": "Gate current of a turn-on with 5 ohms outside the device, 7 ohms in total: it jumps to 3.14 A, decays, and stays near 1.17 A while the drain voltage falls, from 12 to 30 nanoseconds.",
+        "zh-CN": "器件外部电阻 5 Ω、总电阻 7 Ω 时一次开通的栅极电流：先跳到 3.14 A，随后衰减；在 12 ns 到 30 ns 漏极电压下降期间保持在约 1.17 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total gate resistance",
+            "zh-CN": "栅极总电阻"
+          },
+          "value": {
+            "en": "7 Ω",
+            "zh-CN": "7 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak gate current",
+            "zh-CN": "栅极电流峰值"
+          },
+          "value": {
+            "en": "3.14 A",
+            "zh-CN": "3.14 A"
+          }
+        },
+        {
+          "label": {
+            "en": "While the voltage falls",
+            "zh-CN": "电压下降期间"
+          },
+          "value": {
+            "en": "1.17 A",
+            "zh-CN": "1.17 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-gate-current.f02",
+      "number": 7.5,
+      "value": {
+        "en": "7.5 Ω",
+        "zh-CN": "7.5 Ω"
+      },
+      "alt": {
+        "en": "Gate current of a turn-on with 7.5 ohms outside the device, 9.5 ohms in total: it jumps to 2.32 A, decays, and stays near 0.91 A while the drain voltage falls, from 16 to 39 nanoseconds.",
+        "zh-CN": "器件外部电阻 7.5 Ω、总电阻 9.5 Ω 时一次开通的栅极电流：先跳到 2.32 A，随后衰减；在 16 ns 到 39 ns 漏极电压下降期间保持在约 0.91 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total gate resistance",
+            "zh-CN": "栅极总电阻"
+          },
+          "value": {
+            "en": "9.5 Ω",
+            "zh-CN": "9.5 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak gate current",
+            "zh-CN": "栅极电流峰值"
+          },
+          "value": {
+            "en": "2.32 A",
+            "zh-CN": "2.32 A"
+          }
+        },
+        {
+          "label": {
+            "en": "While the voltage falls",
+            "zh-CN": "电压下降期间"
+          },
+          "value": {
+            "en": "0.91 A",
+            "zh-CN": "0.91 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-gate-current",
+      "number": 10.0,
+      "value": {
+        "en": "10 Ω",
+        "zh-CN": "10 Ω"
+      },
+      "alt": {
+        "en": "Gate current of a turn-on with 10 ohms outside the device, 12 ohms in total: it jumps to 1.83 A, decays, and stays near 0.74 A while the drain voltage falls, from 20 to 48 nanoseconds.",
+        "zh-CN": "器件外部电阻 10 Ω、总电阻 12 Ω 时一次开通的栅极电流：先跳到 1.83 A，随后衰减；在 20 ns 到 48 ns 漏极电压下降期间保持在约 0.74 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total gate resistance",
+            "zh-CN": "栅极总电阻"
+          },
+          "value": {
+            "en": "12 Ω",
+            "zh-CN": "12 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak gate current",
+            "zh-CN": "栅极电流峰值"
+          },
+          "value": {
+            "en": "1.83 A",
+            "zh-CN": "1.83 A"
+          }
+        },
+        {
+          "label": {
+            "en": "While the voltage falls",
+            "zh-CN": "电压下降期间"
+          },
+          "value": {
+            "en": "0.74 A",
+            "zh-CN": "0.74 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-gate-current.f04",
+      "number": 13.0,
+      "value": {
+        "en": "13 Ω",
+        "zh-CN": "13 Ω"
+      },
+      "alt": {
+        "en": "Gate current of a turn-on with 13 ohms outside the device, 15 ohms in total: it jumps to 1.47 A, decays, and stays near 0.60 A while the drain voltage falls, from 24 to 59 nanoseconds.",
+        "zh-CN": "器件外部电阻 13 Ω、总电阻 15 Ω 时一次开通的栅极电流：先跳到 1.47 A，随后衰减；在 24 ns 到 59 ns 漏极电压下降期间保持在约 0.60 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total gate resistance",
+            "zh-CN": "栅极总电阻"
+          },
+          "value": {
+            "en": "15 Ω",
+            "zh-CN": "15 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak gate current",
+            "zh-CN": "栅极电流峰值"
+          },
+          "value": {
+            "en": "1.47 A",
+            "zh-CN": "1.47 A"
+          }
+        },
+        {
+          "label": {
+            "en": "While the voltage falls",
+            "zh-CN": "电压下降期间"
+          },
+          "value": {
+            "en": "0.60 A",
+            "zh-CN": "0.60 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-gate-current.f05",
+      "number": 17.3,
+      "value": {
+        "en": "17.3 Ω",
+        "zh-CN": "17.3 Ω"
+      },
+      "alt": {
+        "en": "Gate current of a turn-on with 17.3 ohms outside the device, 19.3 ohms in total: it jumps to 1.14 A, decays, and stays near 0.48 A while the drain voltage falls, from 31 to 75 nanoseconds.",
+        "zh-CN": "器件外部电阻 17.3 Ω、总电阻 19.3 Ω 时一次开通的栅极电流：先跳到 1.14 A，随后衰减；在 31 ns 到 75 ns 漏极电压下降期间保持在约 0.48 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total gate resistance",
+            "zh-CN": "栅极总电阻"
+          },
+          "value": {
+            "en": "19.3 Ω",
+            "zh-CN": "19.3 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak gate current",
+            "zh-CN": "栅极电流峰值"
+          },
+          "value": {
+            "en": "1.14 A",
+            "zh-CN": "1.14 A"
+          }
+        },
+        {
+          "label": {
+            "en": "While the voltage falls",
+            "zh-CN": "电压下降期间"
+          },
+          "value": {
+            "en": "0.48 A",
+            "zh-CN": "0.48 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-gate-current.f06",
+      "number": 23.0,
+      "value": {
+        "en": "23 Ω",
+        "zh-CN": "23 Ω"
+      },
+      "alt": {
+        "en": "Gate current of a turn-on with 23 ohms outside the device, 25 ohms in total: it jumps to 0.88 A, decays, and stays near 0.37 A while the drain voltage falls, from 40 to 96 nanoseconds.",
+        "zh-CN": "器件外部电阻 23 Ω、总电阻 25 Ω 时一次开通的栅极电流：先跳到 0.88 A，随后衰减；在 40 ns 到 96 ns 漏极电压下降期间保持在约 0.37 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total gate resistance",
+            "zh-CN": "栅极总电阻"
+          },
+          "value": {
+            "en": "25 Ω",
+            "zh-CN": "25 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak gate current",
+            "zh-CN": "栅极电流峰值"
+          },
+          "value": {
+            "en": "0.88 A",
+            "zh-CN": "0.88 A"
+          }
+        },
+        {
+          "label": {
+            "en": "While the voltage falls",
+            "zh-CN": "电压下降期间"
+          },
+          "value": {
+            "en": "0.37 A",
+            "zh-CN": "0.37 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-gate-current.f07",
+      "number": 30.0,
+      "value": {
+        "en": "30 Ω",
+        "zh-CN": "30 Ω"
+      },
+      "alt": {
+        "en": "Gate current of a turn-on with 30 ohms outside the device, 32 ohms in total: it jumps to 0.69 A, decays, and stays near 0.29 A while the drain voltage falls, from 50 to 121 nanoseconds.",
+        "zh-CN": "器件外部电阻 30 Ω、总电阻 32 Ω 时一次开通的栅极电流：先跳到 0.69 A，随后衰减；在 50 ns 到 121 ns 漏极电压下降期间保持在约 0.29 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Total gate resistance",
+            "zh-CN": "栅极总电阻"
+          },
+          "value": {
+            "en": "32 Ω",
+            "zh-CN": "32 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak gate current",
+            "zh-CN": "栅极电流峰值"
+          },
+          "value": {
+            "en": "0.69 A",
+            "zh-CN": "0.69 A"
+          }
+        },
+        {
+          "label": {
+            "en": "While the voltage falls",
+            "zh-CN": "电压下降期间"
+          },
+          "value": {
+            "en": "0.29 A",
+            "zh-CN": "0.29 A"
+          }
+        }
+      ]
+    }
+  ]
+}
