@@ -130,7 +130,7 @@ The script needs only Python. It checks the margins' verdicts against a time sim
 2. The loop gain halves at every frequency (−6 dB). The loop gain falls with frequency, so it reaches one earlier and the loop crosses lower: the lab's functions give 5.47 kHz with a margin of 61.4°.
 3. It needs a boost of 130.3°, and one zero with one pole adds less than 90° wherever they are placed. Placed on the corners of the converter they add 65.2°.
 4. Beside a loop gain of this size the one hardly counts, and $$\lvert 1 + T \rvert$$ is close to 100: 94.8 mΩ/100 = 0.95 mΩ.
-5. Not on this evidence. The crossover would lie beyond half the switching frequency, where the averaged model predicts nothing, and the ripple on the control voltage becomes comparable with the ramp. This analogue modulator adds no delay; a digital controller does, which the lesson on digital control (planned) treats.
+5. Not on this evidence. The crossover would lie beyond half the switching frequency, where the averaged model predicts nothing, and the ripple on the control voltage becomes comparable with the ramp. This analogue modulator adds no delay; a digital controller does, which [Digital control: sampling, delay and discrete compensators](digital-control-sampling-and-delay.md) treats.
 
 </details>
 

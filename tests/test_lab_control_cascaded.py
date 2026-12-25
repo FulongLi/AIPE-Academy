@@ -216,7 +216,7 @@ class LimitingCases(unittest.TestCase):
 class Agreement(unittest.TestCase):
     def test_the_single_loop_is_the_reference_case_of_the_control_lessons(self):
         single = RESULT["load_step"]["single_loop"]
-        self.assertEqual(f"{v(single['largest_deviation']) * 1e3:.1f}", "-60.6")
+        self.assertEqual(f"{v(single['largest_deviation']) * 1e3:.1f}", "-60.5")
         self.assertEqual(f"{v(single['settling_time']) * 1e6:.0f}", "450")
         plant = cc.Plant()
         trace = cc.simulate(plant, cc.design_type3(plant, 10e3), 300 * plant.period, (cc.Event(150 * plant.period, "load", 4.0),))

@@ -389,7 +389,7 @@ class InputFilterLesson(course.LessonChecks, unittest.TestCase):
         found = cc.margins(lambda s: cc.loop_gain(shared, cc.design_type3(shared, 10e3), s))
         self.assertAlmostEqual(found["phase_margin"], v(case("no filter")["phase_margin"]), places=9)
         # Without a filter the load step is the one of the voltage-mode lesson, simulated by the shared model.
-        trace = cc.simulate(shared, lab.COMPENSATOR, 2.5e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True)
+        trace = cc.simulate(shared, lab.COMPENSATOR, 2.5e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True, refine=False)
         self.assertAlmostEqual(12.0 - min(trace.v_out), v(RESULT["load_step"]["no_filter"]["switched"]["dip_at_the_default_step"]), places=9)
 
 

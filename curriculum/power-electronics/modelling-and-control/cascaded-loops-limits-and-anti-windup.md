@@ -82,7 +82,7 @@ The design of this lesson on the running converter; the current limit and the tr
 
 1. Current loop: gain 0.379/A, phase margin 79.0°.
 2. Voltage loop: plant pole at 328 Hz, gain 1.20 A/V, inner lag 4.3°, phase margin 87.3°.
-3. Load step: the largest deviation is −261.1 mV, against −60.6 mV for the single type-3 voltage loop.
+3. Load step: the largest deviation is −261.1 mV, against −60.5 mV for the single type-3 voltage loop.
 4. Overload: 6.0 A with the single loop; 4.0 A and 8.0 V with the cascade.
 5. Overload removed: overshoot 6.31 V without anti-windup, 0.15 V with clamping, 0.00 V with back-calculation.
 

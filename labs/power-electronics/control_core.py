@@ -415,7 +415,7 @@ def _simulate_once(plant: Plant, compensator: Compensator | None, duration: floa
         sum_v = sum_i = 0.0
         for k in range(steps_per_period):
             v_out = plant.output(i_l, v_c, load, i_extra)
-            before, i_before = control, i_l
+            before = control
             if compensator is not None:
                 control = compensator.advance(state, reference - sense * v_out, h, 0.0, ramp)
             elif duty_wave is not None:
@@ -431,15 +431,9 @@ def _simulate_once(plant: Plant, compensator: Compensator | None, duration: floa
                     share = 1.0
                 else:
                     share, latched_off = (before - r0) / ((r1 - r0) - (control - before)), True
-            if switched and 0.0 < share < 1.0:
-                # The step that holds the switching instant is taken in its two parts, each with its own switch state.
-                i_l, v_c = plant.step(i_l, v_c, v_in, share * h, load, i_extra)
-                i_l, v_c = plant.step(i_l, v_c, 0.0, (1.0 - share) * h, load, i_extra)
-            else:
-                i_l, v_c = plant.step(i_l, v_c, share * v_in, h, load, i_extra)
-            # Period means by the trapezoidal rule: the value at the start and at the end of each step.
-            sum_v += 0.5 * (v_out + plant.output(i_l, v_c, load, i_extra))
-            sum_i += 0.5 * (i_before + i_l)
+            i_l, v_c = plant.step(i_l, v_c, share * v_in, h, load, i_extra)
+            sum_v += v_out
+            sum_i += i_l
             if record_every and k % record_every == 0:
                 trace.time.append(t0 + k * h)
                 trace.v_out.append(v_out)

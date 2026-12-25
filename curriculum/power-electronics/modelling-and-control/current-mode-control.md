@@ -94,7 +94,7 @@ The running converter with a compensating ramp of 40 A/ms, assumed and describin
 6. Load step: the largest deviation is −62.2 mV, against −60.5 mV for the voltage-mode loop.
 7. The commanded current lies 0.40 A above the average.
 
-A cycle-by-cycle simulation of ideal elements and a model, not a measurement. Limits and wind-up belong to the lesson on cascaded loops (planned).
+A cycle-by-cycle simulation of ideal elements and a model, not a measurement. Limits and wind-up belong to [Cascaded loops, limits and anti-windup](cascaded-loops-limits-and-anti-windup.md).
 
 ## Try it
 
@@ -140,4 +140,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous lesson: [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md). Next written lesson: [The dq frame and the current loop](../ac-dc-and-dc-ac/dq-frame-and-current-loop.md).
+Previous lesson: [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md). Next: [Input filter design and its interaction with the control loop](input-filter-design-and-loop-interaction.md).

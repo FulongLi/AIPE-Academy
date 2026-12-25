@@ -94,7 +94,7 @@ $$
 6. 负载阶跃：最大偏差为 −62.2 mV，电压模式环路为 −60.5 mV。
 7. 给定电流比平均值高 0.40 A。
 
-以上是对理想元件的逐周期仿真和模型计算，不是测量值。限幅和积分饱和留给“级联环路”一课（计划中）。
+以上是对理想元件的逐周期仿真和模型计算，不是测量值。限幅和积分饱和留给[级联环路、限幅与抗积分饱和](cascaded-loops-limits-and-anti-windup.zh-CN.md)一课。
 
 ## 动手试试
 
@@ -140,4 +140,4 @@ python labs/power-electronics/control_current_mode.py --ramp-share 1.0 --no-meas
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[电压模式控制与补偿器设计](voltage-mode-control-and-compensator-design.zh-CN.md)。下一篇已写成的课：[dq 坐标系与电流环](../ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)。
+上一课：[电压模式控制与补偿器设计](voltage-mode-control-and-compensator-design.zh-CN.md)。下一课：[输入滤波器设计及其与控制环的相互作用](input-filter-design-and-loop-interaction.zh-CN.md)。

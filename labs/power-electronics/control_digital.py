@@ -459,7 +459,7 @@ def step_response(name: str, crossover: float = CROSSOVER, digital_crossover: fl
     sample reads off the mean) and the mean of the last periods before the step (V)."""
     if name == "analogue":
         settle, level = SETTLE, PLANT.v_out * cc.SENSE_GAIN
-        trace = cc.simulate(PLANT, analogue_design(crossover), SETTLE + AFTER, (cc.Event(SETTLE, "load", load),), switched=True, steps_per_period=STEPS)
+        trace = cc.simulate(PLANT, analogue_design(crossover), SETTLE + AFTER, (cc.Event(SETTLE, "load", load),), switched=True, steps_per_period=STEPS, refine=False)
     else:
         settle, level = SETTLE_DIGITAL, PLANT.v_out * cc.SENSE_GAIN - reading(sample_at)
         trace = simulate_digital(loop_difference(name, crossover, digital_crossover, wanted_margin, sample_at), settle + AFTER,
@@ -496,7 +496,7 @@ def analogue_dip(crossover: float = CROSSOVER, load: float = STEP_LOAD, steps: i
     200 steps per period, 60.48 mV at 1600), so the dip at `steps` and at half as many steps are extrapolated:
     twice the finer value less the coarser one."""
     def dip(count: int) -> float:
-        trace = cc.simulate(PLANT, analogue_design(crossover), SETTLE + 0.3e-3, (cc.Event(SETTLE, "load", load),), switched=True, steps_per_period=count)
+        trace = cc.simulate(PLANT, analogue_design(crossover), SETTLE + 0.3e-3, (cc.Event(SETTLE, "load", load),), switched=True, steps_per_period=count, refine=False)
         return PLANT.v_out * cc.SENSE_GAIN - min(trace.v_out[int(round(SETTLE / PLANT.period)):])
     fine, coarse = dip(steps), dip(steps // 2)
     return {"at_the_default_step": fine, "at_half_as_many_steps": coarse, "extrapolated": 2.0 * fine - coarse}

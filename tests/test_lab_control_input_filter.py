@@ -330,11 +330,11 @@ class LimitingCases(unittest.TestCase):
 
     def test_without_filter_the_run_is_the_shared_simulation(self):
         plant = cc.Plant()
-        shared = cc.simulate(plant, lab.COMPENSATOR, 2.5e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True)
+        shared = cc.simulate(plant, lab.COMPENSATOR, 2.5e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True, refine=False)
         mine = lab.run(None, 250, load_after=4.0, step_period=150, switched=True, steps_per_period=200)
         for a, b in zip(shared.v_out, mine["v_out"]):
             self.assertAlmostEqual(a, b, places=9)
-        averaged = cc.simulate(plant, lab.COMPENSATOR, 1e-3, (cc.Event(2e-5, "load", 4.0),), switched=False)
+        averaged = cc.simulate(plant, lab.COMPENSATOR, 1e-3, (cc.Event(2e-5, "load", 4.0),), switched=False, refine=False)
         mine = lab.run(None, 100, load_after=4.0, step_period=2, switched=False, steps_per_period=200)
         for a, b in zip(averaged.v_out, mine["v_out"]):
             self.assertAlmostEqual(a, b, places=9)

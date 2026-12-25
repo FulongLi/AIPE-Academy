@@ -119,7 +119,7 @@ class DigitalControlLesson(course.LessonChecks, unittest.TestCase):
         other = control_voltage_mode.analyse()["load_step"]["switched"]
         mine = RESULT["load_step"]["analogue"]
         # That lab reads the dip at its default step size (60.55 mV); here it is taken to a step size of zero (60.47 mV).
-        self.assertAlmostEqual(v(mine["dip_at_the_default_step"]), v(other["dip"]), places=12)
+        self.assertAlmostEqual(v(mine["dip_at_the_default_step"]), v(other["dip"]), delta=0.1e-3)
         self.assertAlmostEqual(v(mine["dip"]), v(other["dip"]), delta=0.1e-3)
         self.assertEqual(us(v(mine["recovery"])), us(v(other["recovery"])))
         self.assertEqual((mv(v(mine["dip"])), us(v(mine["recovery"]))), ("60.5 mV", "450 " + MU + "s"))

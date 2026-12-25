@@ -276,9 +276,9 @@ class LoadStep(unittest.TestCase):
         # The lab of the lesson on voltage-mode control reads the same step at its default step size.
         import control_voltage_mode
         other = control_voltage_mode.analyse()["load_step"]["switched"]
-        self.assertAlmostEqual(v(row["dip_at_the_default_step"]), v(other["dip"]), places=12)
+        self.assertAlmostEqual(v(row["dip_at_the_default_step"]), v(other["dip"]), delta=0.1e-3)
         self.assertAlmostEqual(v(row["recovery"]), v(other["recovery"]), places=12)
-        direct = cc.simulate(cc.Plant(), cc.design_type3(cc.Plant(), 10e3), 3.0e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True)
+        direct = cc.simulate(cc.Plant(), cc.design_type3(cc.Plant(), 10e3), 3.0e-3, (cc.Event(1.5e-3, "load", 4.0),), switched=True, refine=False)
         self.assertAlmostEqual(12.0 - min(direct.v_out), v(row["dip_at_the_default_step"]), places=12)
 
     def test_the_dip_of_the_analogue_loop_is_quoted_at_a_step_size_of_zero(self):

@@ -394,6 +394,8 @@
           "lesson_status": {
             "averaging-and-the-buck-small-signal-model": "draft",
             "averaging-and-the-buck-small-signal-model-zh": "draft",
+            "cascaded-loops-limits-and-anti-windup": "draft",
+            "cascaded-loops-limits-and-anti-windup-zh": "draft",
             "current-mode-control": "draft",
             "current-mode-control-zh": "draft",
             "design-oriented-analysis-of-transfer-functions": "draft",
@@ -420,6 +422,8 @@
             "current-mode-control-zh",
             "input-filter-design-and-loop-interaction",
             "input-filter-design-and-loop-interaction-zh",
+            "cascaded-loops-limits-and-anti-windup",
+            "cascaded-loops-limits-and-anti-windup-zh",
             "digital-control-sampling-and-delay",
             "digital-control-sampling-and-delay-zh",
             "dq-frame-and-current-loop",
@@ -833,7 +837,7 @@
       }
     }
   ],
-  "lesson_count": 73,
+  "lesson_count": 75,
   "modules": [
     {
       "academic_references": [],
@@ -1897,6 +1901,8 @@
       },
       "lessons": [
         "buck-converter",
+        "cascaded-loops-limits-and-anti-windup",
+        "cascaded-loops-limits-and-anti-windup-zh",
         "current-mode-control",
         "current-mode-control-zh",
         "digital-control-sampling-and-delay",

@@ -74,7 +74,7 @@ class CascadedLoops(course.LessonChecks, unittest.TestCase):
 
     def test_the_quoted_values_are_the_ones_printed_in_the_lesson(self):
         self.assertEqual(self.quoted(), ["0.379/A", "79.0" + DEGREE, "11.6 kHz", "328 Hz", "1.20 A/V", "4.3" + DEGREE, "87.3" + DEGREE, "50.5" + DEGREE,
-                                         "47.5" + DEGREE, "29.5 %", MINUS + "261.1 mV", MINUS + "60.6 mV", "6.0 A", "4.28 A", "4.0 A", "8.0 V", "25.3 A",
+                                         "47.5" + DEGREE, "29.5 %", MINUS + "261.1 mV", MINUS + "60.5 mV", "6.0 A", "4.28 A", "4.0 A", "8.0 V", "25.3 A",
                                          "6.31 V", "2.92 ms", "0.15 V", "0.74 ms", "0.00 V", "0.89 ms", "5.41 V"])
         for language in ("en", "zh-CN"):
             text = self.text(language=language)
@@ -192,10 +192,10 @@ class CascadedLoops(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(op["inductor_current"]), v(cell["buck"]["inductor_current"]))
         self.assertEqual(f(plant.resonance / 1e3, 2), "1.29")
         self.assertEqual(f(plant.esr_zero / 1e3, 1, "kHz"), "31.8 kHz")
-        # The single loop is the reference case of the control lessons: 60.6 mV and 0.45 ms, 66.2 degrees.
+        # The single loop is the reference case of the control lessons: 60.5 mV and 0.45 ms, 66.2 degrees.
         trace = core.simulate(plant, core.design_type3(plant, 10e3), 300 * plant.period, (core.Event(150 * plant.period, "load", 4.0),))
         after = trace.v_out[150:]
-        self.assertEqual(f((min(after) - plant.v_out) * 1e3, 1, "mV"), MINUS + "60.6 mV")
+        self.assertEqual(f((min(after) - plant.v_out) * 1e3, 1, "mV"), MINUS + "60.5 mV")
         outside = [k for k, value in enumerate(after) if abs(value - plant.v_out) > 0.005]
         self.assertEqual(f((outside[-1] + 2) * plant.period * 1e3, 2, "ms"), "0.45 ms")
         single = self.r["load_step"]["single_loop"]

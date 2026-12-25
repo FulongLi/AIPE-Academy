@@ -258,6 +258,7 @@
             "input-filter-design-and-loop-interaction",
             "input-filter-design-and-loop-interaction-zh",
             "cascaded-loops-limits-and-anti-windup",
+            "cascaded-loops-limits-and-anti-windup-zh",
             "digital-control-sampling-and-delay",
             "digital-control-sampling-and-delay-zh",
             "dq-frame-and-current-loop",
@@ -1708,17 +1709,6 @@
       "learning_objective": "Estimate from the recovery charge the extra turn-on loss and current peak in the opposite switch, and compare a PiN diode, a Schottky diode and a body diode.",
       "prerequisites": [
         "conduction-and-switching-behaviour"
-      ]
-    },
-    {
-      "slug": "cascaded-loops-limits-and-anti-windup",
-      "kind": "planned",
-      "title": "Cascaded loops, limits and anti-windup",
-      "module": "pe.control",
-      "language": "en",
-      "learning_objective": "Design an outer voltage loop around an inner current loop and handle limits and integrator wind-up.",
-      "prerequisites": [
-        "current-mode-control"
       ]
     },
     {

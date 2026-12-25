@@ -56,7 +56,7 @@ The table holds the areas above against the [curriculum map](../generated/curric
 | Averaged modelling and AC equivalent circuits | `pe.modelling` | `averaging-and-the-buck-small-signal-model` (written), `small-signal-modelling-boost-converter` (article) |
 | Converter transfer functions | `f.signals`, `pe.modelling` | `transfer-functions-and-bode-plots` (planned), `averaging-and-the-buck-small-signal-model` (written) |
 | Design-oriented analysis | `pe.modelling` | `design-oriented-analysis-of-transfer-functions` (written) |
-| Controller design | `f.signals`, `pe.control` | `feedback-loop-gain-and-stability-margins` (planned), `voltage-mode-control-and-compensator-design` (written), `cascaded-loops-limits-and-anti-windup` (planned) |
+| Controller design | `f.signals`, `pe.control` | `feedback-loop-gain-and-stability-margins` (planned), `voltage-mode-control-and-compensator-design` (written), `cascaded-loops-limits-and-anti-windup` (written) |
 | Input filter design | `pe.control` | `input-filter-design-and-loop-interaction` (written) |
 | Current-programmed control | `pe.control` | `current-mode-control` (written) |
 | Digital control | `pe.control` | `digital-control-sampling-and-delay` (written), `dq-frame-and-current-loop` (written) |
