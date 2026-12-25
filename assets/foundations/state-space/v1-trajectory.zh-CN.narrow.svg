@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 395.7" width="290" height="260.8" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">电路的状态是一个点，阶跃之后它沿螺旋线绕进静止点</title>
+<title id="figure-title">电路的状态是一个点，阶跃之后它沿螺旋线绕进平衡点</title>
 <desc id="figure-desc">一个平面，向右是电感电流，向上是电容电压。曲线从原点出发，向右上方走，在 10.4 A 处折回，最高到 20.0 V，然后一圈比一圈小地绕向 2.5 A、12 V 这一点，并停在那里。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">电路的状态是一个点，阶跃之后它沿螺旋线绕进</text>
-<text x="6" y="51.28" class="t">静止点</text>
+<text x="6" y="51.28" class="t">平衡点</text>
 <text x="6" y="75.48" class="s secf">阶跃到 12 V 之后的电容电压（伏，向上）对电感电流（</text>
 <text x="6" y="99.68" class="s secf">安，向右），负载 4.8 Ω</text>
 <g transform="translate(0 114.7)">
@@ -23,7 +23,7 @@
 <circle cx="143.18" cy="200" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="131.04" y="190.9" class="s" text-anchor="end">起点</text>
 <circle cx="231.95" cy="27.18" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
-<text x="245.61" y="19.59" class="s" text-anchor="start">0.39 ms：4.17 A，20.0 V</text>
+<text x="268.36" y="13.52" class="s" text-anchor="middle">0.388 ms：4.17 A，20.0 V</text>
 <circle cx="196.41" cy="96.36" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
 <line x1="58" y1="200" x2="420" y2="200" class="zero thin"/>
 <text x="143.18" y="220.86" class="s secf num" text-anchor="middle">0</text>
@@ -34,6 +34,6 @@
 <line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
 <text x="48.48" y="39.22" class="s">状态走过的路径</text>
 <circle cx="186.82" cy="33.88" r="6.07" class="s2f" style="stroke:none"/>
-<text x="203.43" y="39.22" class="s">静止点：2.5 A，12 V</text>
+<text x="203.43" y="39.22" class="s">平衡点：2.5 A，12 V</text>
 </g>
 </svg>

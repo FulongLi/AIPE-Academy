@@ -6,7 +6,7 @@ A circuit with two storage elements needs two numbers to say where it is. This l
 
 ## What you will be able to do
 
-- Write a circuit's two storage laws as $$\mathrm{d}x/\mathrm{d}t = Ax + Bu$$ and say what each entry of the matrix means.
+- Write a circuit's two storage laws as $$\mathrm{d}x/\mathrm{d}t = Ax + Bu$$ and say what each entry means.
 - Find the resting point of the state from two equations with two unknowns.
 - Read the eigenvalues of a 2×2 matrix as a decay rate and a ringing frequency, or as two time constants.
 
@@ -30,7 +30,7 @@ $$
 
 These two are the state of the circuit: the quantities that cannot jump and that hold its energy. Know them now, and the source voltage from now on, and the future is fixed.
 
-At 0.39 ms the state is the point (4.17 A, 20.0 V) of Figure 1; time only moves it along its path.
+At the first voltage peak, 0.388 ms, the state is the point (4.17 A, 20.0 V) of Figure 1; time only moves it along its path.
 
 ## A matrix turns the state into its rate of change
 
@@ -46,7 +46,7 @@ $$
 
 In short, $$\mathrm{d}x/\mathrm{d}t = Ax + Bu$$. The block $$A$$ is a matrix: a rule that turns one vector into another. To multiply, take a row, multiply its two entries by $$i$$ and by $$v$$, and add; each row gives one component.
 
-Each entry says which state pushes which. With time in milliseconds, each volt on the capacitor takes 6.67 A/ms from the slope of the current; each ampere adds 10 V/ms to the slope of the voltage, and each volt takes 2.08 V/ms from it through the load. The zero: with no series resistance, the current does not act on its own slope.
+With time in milliseconds, each volt on the capacitor takes 6.67 A/ms from the slope of the current; each ampere adds 10 V/ms to the slope of the voltage, and each volt takes 2.08 V/ms from it through the load. The zero: no series resistance.
 
 Try the state (5 A, 6 V). The first row gives 0·5 − 6.67·6 = −40.0 A/ms and the second 10·5 − 2.08·6 = 37.5 V/ms. Adding $$Bu$$, 80 A/ms in the first row, gives the arrow marked in Figure 3: 40.0 A/ms and 37.5 V/ms.
 
@@ -80,21 +80,21 @@ The number $$ad - bc$$ is the determinant. If it is zero the two lines are paral
 
 Measure the state from its resting point, and $$Bu$$ drops out. Is there a state that moves along itself, $$x(t) = x_0\,e^{\lambda t}$$? Its rate is $$\lambda x$$, so it needs $$Ax = \lambda x$$.
 
-Such a $$\lambda$$ is an eigenvalue of $$A$$. A 2×2 matrix has two, the solutions of
+Such a $$\lambda$$ is an eigenvalue of $$A$$. Written out, $$Ax = \lambda x$$ is $$(a - \lambda)i + bv = 0$$ and $$ci + (d - \lambda)v = 0$$. A state other than zero solves both only if their determinant is zero:
 
 $$
 \lambda^2 - (a + d)\,\lambda + (ad - bc) = 0
 $$
 
-The sum $$a + d$$ is the trace. Here the solutions are a complex pair, and a complex $$e^{\lambda t}$$ is an arrow that turns while it shrinks:
+The sum $$a + d$$ is the trace. Here they are a complex pair, and a complex $$e^{\lambda t}$$ is an arrow that turns while it shrinks:
 
 $$
 \lambda = -\zeta\omega_0 \pm \mathrm{j}\,\omega_\mathrm{d}
 $$
 
-The real part is the decay rate of the envelope and the imaginary part the ringing frequency $$\omega_\mathrm{d}$$ of the previous lesson, with its $$\zeta$$ and $$\omega_0$$. The determinant is $$\omega_0^2$$, so the pair lies on a circle of radius $$\omega_0$$.
+The real part is the decay rate of the envelope and the imaginary part the ringing frequency $$\omega_\mathrm{d}$$ of the previous lesson, with its $$\zeta$$ and $$\omega_0$$. The determinant is $$\omega_0^2$$, so the pair lies on a circle of radius $$\omega_0$$. With a complex $$\lambda$$ no real state does that: the real path, the sum of the two complex ones, spirals.
 
-A smaller load resistance moves the pair along that circle until, at 0.61 Ω, the two meet on the real axis. Below that they are two real numbers: no ringing, but two time constants $$-1/\lambda$$. They return in [transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md): the poles of a transfer function are the eigenvalues of $$A$$.
+A smaller load resistance moves the pair along that circle until, at 0.61 Ω, the two meet on the real axis. Below that they are real: two straight directions, two time constants $$-1/\lambda$$, no ringing. They return in [transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md): the poles of this circuit's transfer function are the eigenvalues of $$A$$.
 
 ## Stepping the model
 
@@ -108,7 +108,7 @@ $$
 x_{k+1} = x_k + \Delta t\,(A x_k + B u)
 $$
 
-Steps of 5 μs put the first peak at 20.5 V instead of 20.0 V, steps of 20 μs at 22.4 V. Choosing the step is left to the planned lesson on the numerical integration of circuit equations.
+Steps of 5 μs put the first peak at 20.5 V instead of 20.0 V, steps of 20 μs at 22.4 V. Beyond 31 μs the stepped ringing even grows; [Numerical integration of circuit equations](../computation/numerical-integration-of-circuit-equations.md) shows how to choose the step.
 
 A switching converter has one matrix $$A$$ for each position of its switch; averaging the two over a period is how converters are modelled.
 
@@ -124,9 +124,9 @@ $$
 2. Input: the first row of $$Bu$$ is 80 A/ms.
 3. Resting point: $$v = u$$ = 12 V and $$i = v/R$$ = 2.5 A.
 4. Trace: $$a + d$$ = −2.08 /ms. Determinant: $$ad - bc$$ = 66.67 /ms²; its square root is $$\omega_0$$ = 8.165 rad/ms.
-5. With the inverse: $$i = -d \cdot 80/(ad - bc)$$ = 2.5 A and $$v = c \cdot 80/(ad - bc)$$ = 12 V again.
+5. With the inverse: $$i = -d \cdot 80/(ad - bc)$$ = 2.5 A and $$v = c \cdot 80/(ad - bc)$$ = 12 V.
 6. Eigenvalues: real part −1.04 /ms, the trace divided by 2; imaginary part $$\pm\sqrt{66.67 - 1.04^2}$$ = ±8.10 rad/ms.
-7. Envelope: time constant 1/(1.04 /ms) = 0.96 ms. Ringing: 8.10 rad/ms is 1289 Hz, as in the previous lesson.
+7. Envelope: time constant 1/(1.04 /ms) = 0.96 ms. Ringing: 8.10 rad/ms is 1289 Hz.
 
 A calculation on ideal elements, not a measurement.
 
@@ -137,9 +137,9 @@ python labs/foundations/state_space.py
 python labs/foundations/state_space.py --resistance 0.5
 ```
 
-The script needs only Python. This lesson's numbers stand in `matrices`, `example_product`, `resting_point`, `eigen` and at the head of `stepping`.
+The script needs only Python; the numbers stand in `matrices`, `example_product`, `resting_point`, `eigen` and `stepping`.
 
-It stops with an error if the resting point, the eigenvalues or the stepped model fail their checks. Predict first: with 0.5 Ω, which of the two time constants outlasts the other?
+It stops with an error if a check fails. Predict first: with 0.5 Ω, which of the two time constants outlasts the other?
 
 ## Check yourself
 
@@ -161,7 +161,7 @@ It stops with an error if the resting point, the eigenvalues or the stepped mode
 
 ## Where AIPE uses this
 
-[The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) turns a pair of currents into rotating axes with two equations: the two rows of a 2×2 matrix. The lab `labs/power-electronics/buck_switching.py` integrates the two state equations of a buck converter one switching interval at a time. Averaging is left to the planned lesson on averaging and the small-signal model of the buck converter.
+[The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) turns a pair of currents into rotating axes with two equations: the two rows of a 2×2 matrix. The lab `labs/power-electronics/buck_switching.py` integrates the two state equations of a buck converter one switching interval at a time. Averaging is left to the planned lesson on the small-signal model of the buck converter.
 
 No AIPE tool is needed for this lesson.
 

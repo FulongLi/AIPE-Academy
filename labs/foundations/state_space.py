@@ -31,7 +31,9 @@ Outputs (JSON)
     trajectory        the state after the step, from the closed form of the RLC lab
     field             the rate of change on a grid of states (the arrows of the lesson's figure)
     stepping          x[k+1] = x[k] + dt (A x[k] + B u): a fine step that is checked against the
-                      closed form, and two coarse steps that show what a long step does
+                      closed form, the longest step with which the stepped motion still decays
+                      (the size of 1 + lambda dt below 1 for both eigenvalues), and two coarse
+                      steps that show what a long step does
     against_load      eigenvalues, resting point and trajectory for a list of load resistors
     transfer_function the denominator 1 + s L / R + s^2 L C at the eigenvalues
 
@@ -235,7 +237,11 @@ def checked_stepping(l: float, c: float, r: float, u: float) -> dict:
         worst_v, worst_i = max(worst_v, abs(voltage - exact_v)), max(worst_i, abs(current - exact_i))
     if not (worst_v <= STEP_TOLERANCE * u and worst_i <= STEP_TOLERANCE * u / min(r, z0)):
         raise ValueError("internal check failed: the stepped state-space model disagrees with the closed form of the RLC lab")
+    # One step multiplies each natural motion by 1 + lambda dt; it shrinks only while that factor is smaller than 1 in size.
+    _, first, second = eigenvalues(a)
+    limit = min(-2.0 * value.real / abs(value) ** 2 for value in (first, second))
     return {"rule": "x[k+1] = x[k] + dt (A x[k] + B u)", "step": fc.q(dt, "s"), "steps": SAMPLES * per_sample,
+            "longest_step_that_still_decays": fc.q(limit, "s"),
             "largest_voltage_difference": fc.q(worst_v, "V"), "largest_current_difference": fc.q(worst_i, "A"),
             "allowed_voltage_difference": fc.q(STEP_TOLERANCE * u, "V")}
 
