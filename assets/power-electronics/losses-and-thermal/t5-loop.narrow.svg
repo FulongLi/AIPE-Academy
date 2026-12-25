@@ -8,14 +8,14 @@
 <text x="6" y="99.68" class="s secf">rated current</text>
 <g transform="translate(0 114.7)">
 <rect x="107.57" y="2.37" width="191.2" height="63.27" rx="7.59" class="neutral f"/>
-<text x="203.17" y="28.16" class="" text-anchor="middle">loss model</text>
-<text x="203.17" y="50.69" class="s secf" text-anchor="middle">temperature → loss</text>
+<text x="203.17" y="28.08" class="" text-anchor="middle">loss model</text>
+<text x="203.17" y="50.61" class="s secf" text-anchor="middle">temperature → loss</text>
 <line x1="203.17" y1="65.63" x2="203.17" y2="86.72" class="ink"/>
 <polygon points="203.17,97.34 207.63,86.72 198.71,86.72" class="inkf" style="stroke:none"/>
 <text x="213.79" y="84.83" class="s" text-anchor="start">loss 9.21 W</text>
 <rect x="107.57" y="97.34" width="191.2" height="63.27" rx="7.59" class="neutral f"/>
-<text x="203.17" y="123.14" class="" text-anchor="middle">thermal network</text>
-<text x="203.17" y="145.67" class="s secf" text-anchor="middle">loss → temperature</text>
+<text x="203.17" y="123.05" class="" text-anchor="middle">thermal network</text>
+<text x="203.17" y="145.59" class="s secf" text-anchor="middle">loss → temperature</text>
 <polyline points="107.57,128.98 17.66,128.98 17.66,34" class="ink"/>
 <line x1="17.66" y1="34" x2="96.95" y2="34" class="ink"/>
 <polygon points="107.57,34 96.95,29.54 96.95,38.46" class="inkf" style="stroke:none"/>

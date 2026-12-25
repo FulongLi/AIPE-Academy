@@ -103,37 +103,6 @@ def load_ticks(plot: Plot, values=(0.25, 0.5, 0.75, 1.0, 1.25)) -> None:
     plot.xticks(list(values), [f"{100 * x:.0f}" + (" %" if k == len(values) - 1 else "") for k, x in enumerate(values)])
 
 
-def box(fig: Figure, x: float, y: float, w: float, h: float, lines: list[str], cls: str = "neutral f") -> None:
-    """A rounded box with centred lines of text; the first line in the text size, the others small and secondary."""
-    fig.rect(x, y, w, h, cls, 6)
-    step = size("small") * 1.3
-    start = y + h / 2 - step * (len(lines) - 1) / 2 + size("text") * 0.35
-    for k, line in enumerate(lines):
-        fig.text(x + w / 2, start + k * step, line, "" if k == 0 else "s secf", "middle", raw=True)
-
-
-def resistor_h(fig: Figure, x0: float, x1: float, y: float, w: float = 34.0) -> None:
-    mid = (x0 + x1) / 2.0
-    fig.line(x0, y, mid - w / 2, y)
-    fig.line(mid + w / 2, y, x1, y)
-    fig.rect(mid - w / 2, y - 6, w, 12, "neutral f", 2)
-
-
-def resistor_v(fig: Figure, x: float, y0: float, y1: float, h: float = 26.0) -> None:
-    mid = (y0 + y1) / 2.0
-    fig.line(x, y0, x, mid - h / 2)
-    fig.line(x, mid + h / 2, x, y1)
-    fig.rect(x - 6, mid - h / 2, 12, h, "neutral f", 2)
-
-
-def capacitor_h(fig: Figure, x0: float, x1: float, y: float) -> None:
-    mid = (x0 + x1) / 2.0
-    fig.line(x0, y, mid - 3, y)
-    fig.line(mid + 3, y, x1, y)
-    fig.line(mid - 3, y - 7, mid - 3, y + 7)
-    fig.line(mid + 3, y - 7, mid + 3, y + 7)
-
-
 def bars(fig: Figure, rows: list[tuple[float, str, str]], scale: float) -> None:
     """Horizontal bars, each under its own line of text: (value, fill class, label)."""
     step = size("small") * 1.5 + 20.0
@@ -581,17 +550,22 @@ def fig_shared_sink() -> Figure:
                    f"and carries {v(loss['on_the_sink']):.1f} W.",
                    f"一排六只器件，每只损耗 {v(loss['per_device']):.1f} W，各自经过结到壳、壳到散热器的路径，汇到同一个 {v(t['sink']):.1f} \u00b0C 的散热器上。"
                    f"散热器经一个 {v(cool['sink_to_ambient']):.1f} K/W 的热阻通向 {v(t['ambient']):.0f} \u00b0C 的环境，流过它的是 {v(loss['on_the_sink']):.1f} W。"))
+    sch = Schematic(fig, y=6.0)
+    branches = []
     for k in range(6):
-        x = 50.0 + 68.0 * k
-        fig.rect(x - 24, 4, 48, 22, "t1 s1 f", 4)
-        fig.text(x, 4 + 11 + size("small") * 0.35, f"{v(loss['per_device']):.1f}", "s", "middle")
-        resistor_v(fig, x, 26, 76, 24)
-    fig.rect(20, 76, 400, 22, "neutral f", 4)
-    fig.text(220, 76 + 11 + size("text") * 0.35, T(f"heat sink {v(t['sink']):.1f} \u00b0C", f"散热器 {v(t['sink']):.1f} \u00b0C"), "", "middle")
-    resistor_v(fig, 220, 98, 150, 26)
-    fig.line(190, 150, 250, 150, "ink thick")
-    fig.text(236, 124 + size("small") * 0.35, f"{v(cool['sink_to_ambient']):.1f} K/W", "s")
-    fig.text(220, 150 + size("small") * 1.3, T(f"ambient {v(t['ambient']):.0f} \u00b0C", f"环境 {v(t['ambient']):.0f} \u00b0C"), "s secf", "middle")
+        x = 2 + 5 * k
+        sch.box(x - 2, 0, 4, 2, [f"{v(loss['per_device']):.1f}"], "t1 s1 f")
+        branch_part = sch.part("resistor", (x, 5))
+        sch.wire((x, 2), branch_part.pin("a"))
+        sch.wire(branch_part.pin("b"), (x, 8))
+        branches.append(branch_part)
+    sch.pitch(branches)
+    sch.box(0, 8, 29, 2.5, [T(f"heat sink {v(t['sink']):.1f} \u00b0C", f"散热器 {v(t['sink']):.1f} \u00b0C")])
+    to_ambient = sch.part("resistor", (14.5, 13.5), label=f"{v(cool['sink_to_ambient']):.1f} K/W", label_cls="s")
+    sch.wire((14.5, 10.5), to_ambient.pin("a"))
+    sch.part("ground", (14.5, 15.5))
+    sch.label((14.5, 16.5), T(f"ambient {v(t['ambient']):.0f} \u00b0C", f"环境 {v(t['ambient']):.0f} \u00b0C"), "below", "s secf")
+    sch.draw()
     fig.cursor = size("small") * 0.3
     branch = v(cool["junction_to_case"]) + v(cool["case_to_sink"])
     note_cooling(fig, f"Each branch has {branch:.2f} K/W. Seen from one device the sink counts six times: {per_watt:.2f} K per watt of its own loss.",
@@ -766,18 +740,21 @@ def fig_foster() -> Figure:
                    "由四个环节组成的链，每个环节是一个热阻并联一个热容。"
                    + "".join(f"第 {k + 1} 个：{r:.2f} K/W、{1e3 * tau:g} ms。" for k, (r, tau) in enumerate(lc.FOSTER_JC))
                    + f"四个热阻之和为 {lc.R_JC:.1f} K/W。"))
-    rail, low = 20.0, 48.0
-    fig.line(14, rail, 426, rail)
+    sch = Schematic(fig, y=30.0)
+    pairs, at = [], 0.0
+    sch.terminal((0, 0), sym("T", "j"), "above")
     for k, (r, tau) in enumerate(lc.FOSTER_JC):
-        x = 70.0 + 100.0 * k
-        fig.rect(x - 18, rail - 6, 36, 12, "neutral f", 2)
-        fig.line(x - 32, rail, x - 32, low)
-        fig.line(x + 32, rail, x + 32, low)
-        capacitor_h(fig, x - 32, x + 32, low)
-        fig.node(x - 32, rail)
-        fig.node(x + 32, rail)
-        fig.text(x, low + 7 + size("small") * 1.3, f"{r:.2f} K/W", "s", "middle")
-        fig.text(x, low + 7 + size("small") * 2.55, f"{1e3 * tau:g} ms", "s secf", "middle")
+        x = 5 + 8 * k
+        resistance = sch.part("resistor", (x, 0), "left")
+        capacity = sch.part("capacitor", (x, 3), "left", label=f"{r:.2f} K/W", value=f"{1e3 * tau:g} ms", label_cls="s", side="below")
+        sch.wire((at, 0), resistance.pin("a"))
+        sch.wire(resistance.pin("a"), capacity.pin("a"))
+        sch.wire(resistance.pin("b"), capacity.pin("b"))
+        pairs.append(resistance)
+        at = x + 2
+    sch.pitch(pairs)
+    sch.wire((at, 0), sch.terminal((at + 3, 0), sym("T", "c"), "above"))
+    sch.draw()
     fig.cursor = size("small") * 0.3
     fig.note(T(f"Junction at the left, case at the right. The pad follows with {lc.R_CS:.2f} K/W and {lc.TAU_CS:.0f} s, the heat sink with "
                f"{lc.R_SA:.1f} K/W and {lc.TAU_SA:.0f} s. All values assumed.",

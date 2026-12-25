@@ -1,70 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 347.31" width="290" height="228.91" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 308.8" width="290" height="203.53" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">自举：只要下管导通，电容就得到补充</title>
 <desc id="figure-desc">一个桥臂的电路图。下管侧的 18 V 电源经电阻和二极管给自举电容充电。电容接在上管驱动器的电源引脚与开关节点之间。下管导通时开关节点位于负母线，电容充电；上管导通时节点为 800 V，二极管反向截止，驱动器只靠电容供电。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">自举：只要下管导通，电容就得到补充</text>
 <text x="6" y="49.84" class="s secf">上管驱动电源由下管侧电源经二极管提供</text>
-<g transform="translate(0 64.86)">
-<line x1="300" y1="14" x2="330" y2="14" class="ink"/>
-<text x="336" y="19.84" class="s secf" text-anchor="start">+800 V</text>
-<line x1="30" y1="210" x2="330" y2="210" class="ink"/>
-<text x="336" y="215.84" class="s secf" text-anchor="start">0 V</text>
-<line x1="300" y1="32" x2="300" y2="54" class="ink"/>
-<line x1="300" y1="70" x2="300" y2="92" class="ink"/>
-<line x1="291" y1="54" x2="300" y2="54" class="ink"/>
-<line x1="291" y1="70" x2="300" y2="70" class="ink"/>
-<line x1="291" y1="51" x2="291" y2="73" class="ink thick"/>
-<line x1="286" y1="53" x2="286" y2="71" class="ink"/>
-<line x1="266" y1="62" x2="286" y2="62" class="ink"/>
-<line x1="300" y1="14" x2="300" y2="32" class="ink"/>
-<line x1="300" y1="92" x2="300" y2="112" class="ink"/>
-<line x1="300" y1="132" x2="300" y2="154" class="ink"/>
-<line x1="300" y1="170" x2="300" y2="192" class="ink"/>
-<line x1="291" y1="154" x2="300" y2="154" class="ink"/>
-<line x1="291" y1="170" x2="300" y2="170" class="ink"/>
-<line x1="291" y1="151" x2="291" y2="173" class="ink thick"/>
-<line x1="286" y1="153" x2="286" y2="171" class="ink"/>
-<line x1="266" y1="162" x2="286" y2="162" class="ink"/>
-<line x1="300" y1="112" x2="300" y2="132" class="ink"/>
-<line x1="300" y1="192" x2="300" y2="210" class="ink"/>
-<circle cx="300" cy="112" r="5.16" class="inkf" style="stroke:none"/>
-<line x1="300" y1="112" x2="330" y2="112" class="ink"/>
-<text x="336" y="117.84" class="s secf" text-anchor="start">开关节点</text>
-<rect x="190" y="40" width="62" height="44" rx="6" class="neutral f"/>
-<text x="221" y="67.84" class="" text-anchor="middle">驱动器</text>
-<line x1="252" y1="62" x2="266" y2="62" class="ink"/>
-<line x1="206" y1="84" x2="206" y2="112" class="ink"/>
-<line x1="206" y1="112" x2="300" y2="112" class="s1"/>
-<line x1="150" y1="30" x2="150" y2="68" class="s1"/>
-<line x1="150" y1="74" x2="150" y2="112" class="s1"/>
-<line x1="142" y1="68" x2="158" y2="68" class="s1"/>
-<line x1="142" y1="74" x2="158" y2="74" class="s1"/>
-<line x1="150" y1="30" x2="206" y2="30" class="s1"/>
-<line x1="206" y1="30" x2="206" y2="40" class="ink"/>
-<line x1="150" y1="112" x2="206" y2="112" class="s1"/>
-<text x="138" y="77.84" class="s" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">boot</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="30" y1="150" x2="30" y2="176" class="ink"/>
-<line x1="30" y1="184" x2="30" y2="210" class="ink"/>
-<line x1="20" y1="176" x2="40" y2="176" class="ink"/>
-<line x1="25" y1="184" x2="35" y2="184" class="ink thick"/>
-<text x="44" y="185.84" class="s" text-anchor="start">18 V</text>
-<line x1="30" y1="150" x2="30" y2="30" class="s1"/>
-<line x1="30" y1="30" x2="48" y2="30" class="ink"/>
-<line x1="74" y1="30" x2="92" y2="30" class="ink"/>
-<rect x="48" y="24" width="26" height="12" rx="2" class="neutral f"/>
-<line x1="92" y1="30" x2="115" y2="30" class="s1"/>
-<line x1="127" y1="30" x2="150" y2="30" class="s1"/>
-<polygon points="115,23 115,37 127,30" class="s1 o"/>
-<line x1="127" y1="23" x2="127" y2="37" class="s1"/>
-<rect x="190" y="140" width="62" height="44" rx="6" class="neutral f"/>
-<text x="221" y="167.84" class="" text-anchor="middle">驱动器</text>
-<line x1="252" y1="162" x2="266" y2="162" class="ink"/>
-<line x1="206" y1="184" x2="206" y2="210" class="ink"/>
-<line x1="30" y1="150" x2="190" y2="150" class="ink"/>
-<circle cx="30" cy="150" r="3.94" class="inkf" style="stroke:none"/>
+<g transform="translate(0 59.93)">
+<rect x="209.48" y="36" width="70" height="40" rx="6.07" class="neutral f"/>
+<text x="244.48" y="61.84" class="s" text-anchor="middle">驱动器</text>
+<rect x="209.48" y="131" width="70" height="40" rx="6.07" class="neutral f"/>
+<text x="244.48" y="156.84" class="s" text-anchor="middle">驱动器</text>
+<polyline points="329.48,66 329.48,126" class="ink"/>
+<polyline points="329.48,26 329.48,16 357.28,16" class="ink"/>
+<polyline points="329.48,166 329.48,176 357.28,176" class="ink"/>
+<polyline points="279.48,56 304.48,56" class="ink"/>
+<polyline points="279.48,156 304.48,156" class="ink"/>
+<polyline points="39.48,116 39.48,16 59.48,16" class="s1"/>
+<polyline points="99.48,16 119.48,16" class="s1"/>
+<polyline points="159.48,16 189.48,16 189.48,36" class="s1"/>
+<polyline points="189.48,16 254.48,16 254.48,36" class="ink"/>
+<polyline points="189.48,76 189.48,96 329.48,96" class="s1"/>
+<polyline points="254.48,76 254.48,96" class="ink"/>
+<polyline points="39.48,116 254.48,116 254.48,131" class="ink"/>
+<polyline points="254.48,171 254.48,176" class="ink"/>
+<polyline points="39.48,156 39.48,176 329.48,176" class="ink"/>
+<path d="M 339.48 41 L 344.48 51" class="ink"/>
+<path d="M 334.48 51 L 339.48 41" class="ink"/>
+<path d="M 344.48 51 L 334.48 51" class="ink"/>
+<path d="M 334.48 41 L 344.48 41" class="ink"/>
+<path d="M 329.48 61 L 339.48 61" class="ink"/>
+<path d="M 339.48 31 L 329.48 31" class="ink"/>
+<path d="M 329.48 26 L 329.48 39" class="ink"/>
+<path d="M 329.48 66 L 329.48 46" class="ink"/>
+<path d="M 339.48 61 L 339.48 31" class="ink"/>
+<path d="M 319.48 51 L 319.48 56" class="ink"/>
+<path d="M 316.48 56 L 316.48 36" class="ink"/>
+<path d="M 304.48 56 L 316.48 56" class="ink"/>
+<path d="M 319.48 53 L 329.48 53" class="ink"/>
+<path d="M 319.48 39 L 329.48 39" class="ink"/>
+<path d="M 322.48 46 L 329.48 46" class="ink"/>
+<path d="M 322.48 46 L 326.83 47.89 L 326.83 44.11 Z" class="inkf" style="stroke:none"/>
+<path d="M 319.48 43.5 L 319.48 48.5" class="ink"/>
+<path d="M 319.48 36 L 319.48 41" class="ink"/>
+<path d="M 331 61 C 331 61.83 330.32 62.51 329.48 62.51 C 328.64 62.51 327.96 61.83 327.96 61 C 327.96 60.17 328.64 59.49 329.48 59.49 C 330.32 59.49 331 60.17 331 61 Z" class="inkf" style="stroke:none"/>
+<path d="M 331 31 C 331 31.83 330.32 32.51 329.48 32.51 C 328.64 32.51 327.96 31.83 327.96 31 C 327.96 30.17 328.64 29.49 329.48 29.49 C 330.32 29.49 331 30.17 331 31 Z" class="inkf" style="stroke:none"/>
+<path d="M 339.48 141 L 344.48 151" class="ink"/>
+<path d="M 334.48 151 L 339.48 141" class="ink"/>
+<path d="M 344.48 151 L 334.48 151" class="ink"/>
+<path d="M 334.48 141 L 344.48 141" class="ink"/>
+<path d="M 329.48 161 L 339.48 161" class="ink"/>
+<path d="M 339.48 131 L 329.48 131" class="ink"/>
+<path d="M 329.48 126 L 329.48 139" class="ink"/>
+<path d="M 329.48 166 L 329.48 146" class="ink"/>
+<path d="M 339.48 161 L 339.48 131" class="ink"/>
+<path d="M 319.48 151 L 319.48 156" class="ink"/>
+<path d="M 316.48 156 L 316.48 136" class="ink"/>
+<path d="M 304.48 156 L 316.48 156" class="ink"/>
+<path d="M 319.48 153 L 329.48 153" class="ink"/>
+<path d="M 319.48 139 L 329.48 139" class="ink"/>
+<path d="M 322.48 146 L 329.48 146" class="ink"/>
+<path d="M 322.48 146 L 326.83 147.89 L 326.83 144.11 Z" class="inkf" style="stroke:none"/>
+<path d="M 319.48 143.5 L 319.48 148.5" class="ink"/>
+<path d="M 319.48 136 L 319.48 141" class="ink"/>
+<path d="M 331 161 C 331 161.83 330.32 162.51 329.48 162.51 C 328.64 162.51 327.96 161.83 327.96 161 C 327.96 160.17 328.64 159.49 329.48 159.49 C 330.32 159.49 331 160.17 331 161 Z" class="inkf" style="stroke:none"/>
+<path d="M 331 131 C 331 131.83 330.32 132.51 329.48 132.51 C 328.64 132.51 327.96 131.83 327.96 131 C 327.96 130.17 328.64 129.49 329.48 129.49 C 330.32 129.49 331 130.17 331 131 Z" class="inkf" style="stroke:none"/>
+<path d="M 189.48 36 L 189.48 53" class="s1"/>
+<path d="M 189.48 59 L 189.48 76" class="s1"/>
+<path d="M 179.48 53 L 199.48 53" class="s1"/>
+<path d="M 179.48 59 L 199.48 59" class="s1"/>
+<path d="M 39.48 146 L 39.48 156" class="ink"/>
+<path d="M 49.48 136 C 49.48 141.52 45 146 39.48 146 C 33.96 146 29.48 141.52 29.48 136 C 29.48 130.48 33.96 126 39.48 126 C 45 126 49.48 130.48 49.48 136 Z" class="ink"/>
+<path d="M 39.48 116 L 39.48 126" class="ink"/>
+<path d="M 36.48 131.5 L 42.48 131.5" class="ink"/>
+<path d="M 39.48 128.5 L 39.48 134.5" class="ink"/>
+<path d="M 36.48 140.5 L 42.48 140.5" class="ink"/>
+<path d="M 99.48 16 L 89.48 16" class="s1"/>
+<path d="M 69.48 16 L 59.48 16" class="s1"/>
+<path d="M 79.48 21 L 69.48 21 L 69.48 11 L 89.48 11 L 89.48 21 L 79.48 21" class="s1"/>
+<path d="M 144.48 16 L 134.48 21" class="s1"/>
+<path d="M 134.48 11 L 144.48 16" class="s1"/>
+<path d="M 134.48 21 L 134.48 11" class="s1"/>
+<path d="M 144.48 11 L 144.48 21" class="s1"/>
+<path d="M 159.48 16 L 119.48 16" class="s1"/>
+<circle cx="329.48" cy="96" r="3" class="s2f" style="stroke:none"/>
+<circle cx="329.48" cy="176" r="1.7" class="inkf" style="stroke:none"/>
+<circle cx="39.48" cy="116" r="1.7" class="inkf" style="stroke:none"/>
+<circle cx="189.48" cy="16" r="1.7" class="inkf" style="stroke:none"/>
+<circle cx="254.48" cy="96" r="1.7" class="inkf" style="stroke:none"/>
+<circle cx="254.48" cy="176" r="1.7" class="inkf" style="stroke:none"/>
+<circle cx="359.48" cy="16" r="2.2" class="ink white"/>
+<circle cx="359.48" cy="176" r="2.2" class="ink white"/>
+<text x="379.48" y="41.69" class="" text-anchor="middle">+800 V</text>
+<text x="368.48" y="182.26" class="" text-anchor="start">0 V</text>
+<text x="173.48" y="62.26" class="s" text-anchor="end"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">boot</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="55.48" y="142.26" class="s" text-anchor="start">18 V</text>
 </g>
-<g transform="translate(0 295.65)">
+<g transform="translate(0 257.13)">
 <line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
 <text x="48.48" y="35.88" class="s">下管导通时的充电路径</text>
+<circle cx="236.89" cy="30.54" r="6.07" class="s2f" style="stroke:none"/>
+<text x="253.5" y="35.88" class="s">开关节点</text>
 </g>
 </svg>
