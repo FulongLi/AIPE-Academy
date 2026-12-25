@@ -417,12 +417,16 @@
         {
           "id": "05-practical-design",
           "lesson_status": {
+            "current-and-voltage-sensing": "draft",
+            "current-and-voltage-sensing-zh": "draft",
             "practical-design": "outline",
             "probing-switching-waveforms": "draft",
             "probing-switching-waveforms-zh": "draft"
           },
           "lessons": [
             "practical-design",
+            "current-and-voltage-sensing",
+            "current-and-voltage-sensing-zh",
             "probing-switching-waveforms",
             "probing-switching-waveforms-zh"
           ],
@@ -817,7 +821,7 @@
       }
     }
   ],
-  "lesson_count": 65,
+  "lesson_count": 67,
   "modules": [
     {
       "academic_references": [],
@@ -1986,6 +1990,8 @@
       },
       "lessons": [
         "buck-converter",
+        "current-and-voltage-sensing",
+        "current-and-voltage-sensing-zh",
         "practical-design",
         "probing-switching-waveforms",
         "probing-switching-waveforms-zh"

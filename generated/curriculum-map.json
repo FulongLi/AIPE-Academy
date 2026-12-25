@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 51,
+    "draft": 53,
     "external": 34,
     "outline": 8,
-    "planned": 51
+    "planned": 50
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -758,10 +758,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 43,
+        "draft": 45,
         "external": 29,
         "outline": 5,
-        "planned": 34
+        "planned": 33
       },
       "domain": "power-electronics",
       "modules": [
@@ -2674,18 +2674,48 @@
               "title": "From schematic to prototype: a bring-up plan"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/practice_sensing.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings."
+                "Choose a shunt, a current transformer or a Hall sensor for a current, and a divider for a voltage",
+                "Compute the signal, the loss and the error that each sensor brings at an operating point",
+                "Say which band each sensor passes and what its delay costs a control loop"
               ],
-              "prerequisites": [
-                "from-schematic-to-prototype"
-              ],
+              "prerequisites": [],
               "slug": "current-and-voltage-sensing",
-              "title": "Current and voltage sensing"
+              "title": "Current and voltage sensing",
+              "translations": {
+                "zh-CN": "current-and-voltage-sensing-zh"
+              },
+              "url": "/academy/power-electronics/current-and-voltage-sensing/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/practice_sensing.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "为电流选择分流器、电流互感器或霍尔传感器，为电压选择分压器",
+                "计算每种传感器在工作点上的信号、损耗和误差",
+                "说出每种传感器的通带，以及它的延迟让控制环路付出什么"
+              ],
+              "prerequisites": [],
+              "slug": "current-and-voltage-sensing-zh",
+              "title": "电流与电压检测",
+              "translations": {
+                "en": "current-and-voltage-sensing"
+              },
+              "url": "/academy/power-electronics/current-and-voltage-sensing-zh/"
             },
             {
               "availability": "draft",

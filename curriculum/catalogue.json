@@ -2877,5 +2877,77 @@
       }
     ],
     "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Current and voltage sensing",
+    "slug": "current-and-voltage-sensing",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "current-and-voltage-sensing",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/current-and-voltage-sensing.md",
+    "language": "en",
+    "prerequisites": [],
+    "next": [],
+    "learning_objectives": [
+      "Choose a shunt, a current transformer or a Hall sensor for a current, and a divider for a voltage",
+      "Compute the signal, the loss and the error that each sensor brings at an operating point",
+      "Say which band each sensor passes and what its delay costs a control loop"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_sensing.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电流与电压检测",
+    "slug": "current-and-voltage-sensing-zh",
+    "domain": "power-electronics",
+    "track": "practical-design",
+    "module": "pe.practical",
+    "concept": "current-and-voltage-sensing",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/practical-design/current-and-voltage-sensing.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [],
+    "next": [],
+    "learning_objectives": [
+      "为电流选择分流器、电流互感器或霍尔传感器，为电压选择分压器",
+      "计算每种传感器在工作点上的信号、损耗和误差",
+      "说出每种传感器的通带，以及它的延迟让控制环路付出什么"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-electronics/practice_sensing.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
   }
 ]

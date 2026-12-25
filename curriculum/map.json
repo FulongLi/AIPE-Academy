@@ -267,6 +267,7 @@
             "practical-design",
             "from-schematic-to-prototype",
             "current-and-voltage-sensing",
+            "current-and-voltage-sensing-zh",
             "probing-switching-waveforms",
             "probing-switching-waveforms-zh",
             "measuring-efficiency-and-loss",
@@ -1772,17 +1773,6 @@
       "learning_objective": "Say what sets creepage and clearance, and place given distances on a board.",
       "prerequisites": [
         "high-side-driving-and-isolation"
-      ]
-    },
-    {
-      "slug": "current-and-voltage-sensing",
-      "kind": "planned",
-      "title": "Current and voltage sensing",
-      "module": "pe.practical",
-      "language": "en",
-      "learning_objective": "Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.",
-      "prerequisites": [
-        "from-schematic-to-prototype"
       ]
     },
     {

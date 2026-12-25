@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
-| Power Electronics | 22 | 2 | 43 | 5 | 29 | 34 |
+| Power Electronics | 22 | 2 | 45 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 51 | 8 | 34 | 51 |
+| **All** | 71 | 6 | 53 | 8 | 34 | 50 |
 
 ## 1. Foundations
 
@@ -456,18 +456,19 @@ Requires: `pe.modelling`.
 
 Requires: `pe.devices`, `pe.topologies`.
 
-**1 of 6 lessons written** · 0 website articles · 5 planned
+**2 of 6 lessons written** · 0 website articles · 4 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Magnetics and practical design (`/academy/power-electronics/practical-design/`, en) | stage | outline | Identify the stage's knowledge requirements and evidence of readiness | `dynamics-and-control` |
+| Current and voltage sensing (`/academy/power-electronics/current-and-voltage-sensing/`, en) | lesson | draft | Choose a shunt, a current transformer or a Hall sensor for a current, and a divider for a voltage | - |
+| 电流与电压检测 (`/academy/power-electronics/current-and-voltage-sensing-zh/`, zh-CN) | lesson | draft | 为电流选择分流器、电流互感器或霍尔传感器，为电压选择分压器 | - |
 | Probing switching waveforms (`/academy/power-electronics/probing-switching-waveforms/`, en) | lesson | draft | Choose the bandwidth of probe and instrument for an edge and for the ringing after it | `dead-time-miller-turn-on-and-protection` |
 | 开关波形的探测 (`/academy/power-electronics/probing-switching-waveforms-zh/`, zh-CN) | lesson | draft | 针对开关沿及其后的振荡，选择探头和仪器的带宽 | `dead-time-miller-turn-on-and-protection-zh` |
 
-<details><summary>Planned, not written: 5</summary>
+<details><summary>Planned, not written: 4</summary>
 
 - From schematic to prototype: a bring-up plan: Plan the staged power-up of a converter prototype with defined observations and stop conditions.
-- Current and voltage sensing: Choose a shunt, a current transformer or a Hall sensor, and a divider, for a signal of a converter, and state the error and the bandwidth each brings.
 - Measuring efficiency and loss: Say why an efficiency near 99 % cannot be found from input and output power alone, and state the uncertainty of a loss measurement.
 - Pre-charge and converter protection: Design the pre-charge of a DC link and set detection point, threshold and action for overcurrent, overvoltage and overtemperature.
 - Insulation, creepage and clearance: Say what sets creepage and clearance, and place given distances on a board.
