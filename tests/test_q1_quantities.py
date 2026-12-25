@@ -49,17 +49,21 @@ class Quantities(LessonChecks, unittest.TestCase):
             f(100 * v(i["resistor_tolerance"]), 0, "%"), f(100 * v(i["storage_tolerance"]), 0, "%"),
             f(1e6 * v(rc["lowest"]), 0, MU + "s"), f(1e6 * v(rc["highest"]), 0, MU + "s"),
             f(100 * v(c["efficiency"]), 0, "%"), f(v(c["input_power"]), 2, "W"), f(v(c["input_current"]), 2, "A"), f(v(c["loss"]), 2, "W"),
-            f(v(d["rounding"]["input_power_rounded_to_two_figures"]), 0, "W"), f(100 * v(d["rounding"]["error_of_that_loss"]), 0, "%"),
-            f(1e6 * v(inductor["inputs_rounded_to_one_figure"]["inductance"]), 0, MU + "H"), f(1e6 * v(inductor["estimate"]), 0, MU + "J"),
+            f(v(d["rounding"]["input_power_rounded_to_two_digits"]), 0, "W"), f(100 * v(d["rounding"]["error_of_that_loss"]), 0, "%"),
+            f(1e6 * v(inductor["inputs_rounded_to_one_digit"]["inductance"]), 0, MU + "H"), f(1e6 * v(inductor["estimate"]), 0, MU + "J"),
             f(1e6 * v(inductor["exact"]), 0, MU + "J"), f(v(inductor["estimate_over_exact"]), 2), f(v(d["estimates"]["band"]), 0),
             f(100 * v(inv["efficiency"]), 0, "%"), f(v(units["joules_in_a_watt_hour"]), 0, "J"),
             f(v(units["joules_in_a_kilowatt_hour"]) / v(units["joules_in_a_watt_hour"]), 0),
             f(v(inv["input_power"]) / 1e3, 2, "kW"), f(v(inv["loss"]), 0, "W"), f(v(inv["heat_in_one_hour_in_kilowatt_hours"]), 2, "kWh"),
             f(100 * v(ninety["efficiency"]), 0, "%"), f(v(ninety["loss"]), 0, "W"),
             f(v(battery["capacity"]), 0, "Ah"), f(v(c["efficiency"]), 2),
-            f(v(time["inputs_rounded_to_one_figure"]["voltage"]), 0, "V"), f(v(time["inputs_rounded_to_one_figure"]["energy"]), 0, "Wh"),
+            f(v(time["inputs_rounded_to_one_digit"]["voltage"]), 0, "V"), f(v(time["inputs_rounded_to_one_digit"]["energy"]), 0, "Wh"),
             f(v(time["estimate"]), 1, "h"), f(v(battery["energy_in_watt_hours"]), 0, "Wh"), f(v(battery["energy"]) / 1e3, 0, "kJ"),
             f(v(battery["running_time_in_hours"]), 2, "h"), f(v(time["estimate_over_exact"]), 2),
+            # the captions of Figures 1 and 2, and the factors of the tolerances
+            f(1e3 * v(b["charge_of_the_capacitor"]), 1, "mC"), f(v(b["current_ripple"]), 1, "A"),
+            f(1 - v(i["resistor_tolerance"]), 1), f(1 - v(i["storage_tolerance"]), 1),
+            f(1 + v(i["resistor_tolerance"]), 1), f(1 + v(i["storage_tolerance"]), 1),
         ]
 
     def test_statements_about_the_numbers_hold(self):
@@ -68,15 +72,23 @@ class Quantities(LessonChecks, unittest.TestCase):
         band = v(d["estimates"]["band"])
         for row in d["estimates"]["results"]:
             self.assertTrue(1 / band <= v(row["estimate_over_exact"]) <= band, row["name"])
-        self.assertAlmostEqual(v(d["estimates"]["results"][0]["inputs_rounded_to_one_figure"]["current"]), 3.0)
+        self.assertAlmostEqual(v(d["estimates"]["results"][0]["inputs_rounded_to_one_digit"]["current"]), 3.0)
         self.assertGreater(v(d["prefixes"]["slips"][0]["wrong_over_right"]), 100 * band)
         # RC and L/R are times; R/L is not.
         checks = {row["units_put_in"]: row for row in d["unit_checks"]}
         self.assertEqual((checks["Ohm*F"]["comes_out_in"], checks["H/Ohm"]["comes_out_in"], checks["Ohm/H"]["base_units"]), ("s", "s", "s^-1"))
-        # The second figure of the time constant is open: its range is wider than a tenth of its value.
+        # Even the first digit of the time constant is uncertain (3 to 6), and the factors of the tolerances multiply.
         rc = d["tolerance"][0]
-        self.assertGreater(v(rc["highest"]) - v(rc["lowest"]), 0.1 * v(rc["nominal"]))
-        self.assertEqual(rc["figures_that_mean_something"], 2)
+        self.assertNotEqual(f"{1e6 * v(rc['lowest']):.0f}"[0], f"{1e6 * v(rc['highest']):.0f}"[0])
+        r_tol, s_tol = v(d["inputs"]["resistor_tolerance"]), v(d["inputs"]["storage_tolerance"])
+        self.assertAlmostEqual(v(rc["lowest_relative"]), (1 - r_tol) * (1 - s_tol))
+        self.assertAlmostEqual(v(rc["highest_relative"]), (1 + r_tol) * (1 + s_tol))
+        # What the caption of Figure 2 says of its numbers.
+        b = d["built_from_units"]
+        self.assertAlmostEqual(v(b["charge_of_the_capacitor"]), v(d["inputs"]["capacitance"]) * v(d["inputs"]["output_voltage"]))
+        self.assertAlmostEqual(v(b["voltage_across_the_inductor_while_on"]) * v(b["on_time"]) / v(b["current_ripple"]), v(d["inputs"]["inductance"]))
+        self.assertAlmostEqual(v(b["period"]) * v(d["inputs"]["frequency"]), 1.0)
+        self.assertEqual(rc["digits_at_most"], 2)
         # Rounding the input power first makes the loss larger; 2 W is that loss.
         self.assertEqual(f(v(d["rounding"]["loss_from_the_rounded_input_power"]), 0, "W"), "2 W")
         self.assertGreater(v(d["rounding"]["error_of_that_loss"]), 0.25)
@@ -112,8 +124,8 @@ class Quantities(LessonChecks, unittest.TestCase):
         row = lab.analyse(inverter_efficiency=0.97)["inverter"]
         self.assertEqual([f(v(row["input_power"]) / 1e3, 2, "kW"), f(v(row["loss"]), 0, "W")], answers[14:16])
         self.assertEqual(f(8 * v(row["heat_in_one_hour_in_kilowatt_hours"]), 2, "kWh"), answers[16])
-        self.assertEqual(lab.round_figures(45, 1), 50)
-        self.assertEqual(lab.round_figures(7.5, 1), 8)
+        self.assertEqual(lab.round_digits(45, 1), 50)
+        self.assertEqual(lab.round_digits(7.5, 1), 8)
         # The question of 'Try it': at 0.9 the loss is more than twice the loss at 0.95.
         self.assertGreater(v(lab.analyse(efficiency=0.9)["converter"]["loss"]), 2 * v(lab.analyse()["converter"]["loss"]))
 
@@ -188,7 +200,7 @@ class Quantities(LessonChecks, unittest.TestCase):
             self.assertEqual((row["level"], row["track"], row["estimated_time"]), ("beginner", "mathematics", 40))
             self.assertEqual(row["labs"], ["labs/foundations/quantities_estimation.py"])
             self.assertEqual(row["prerequisites"], [])
-            self.assertEqual(row["next"], ["dc-circuit-fundamentals"])
+            self.assertEqual(row["next"], ["dc-circuit-fundamentals" + suffix])
             self.assertEqual(row["academic_references"], [])
 
     def test_links_and_what_the_lesson_says_of_other_lessons(self):
@@ -204,6 +216,9 @@ class Quantities(LessonChecks, unittest.TestCase):
             self.assertIn("../../../docs/curriculum-guide.md", body)
             self.assertIn("../../../labs/buck_open.py", body)
             self.assertIn("loss-breakdown-and-efficiency-curves" + (".md" if language == "en" else ".zh-CN.md"), body)
+            # The footer follows the map: no lesson before this one, the DC circuits after it, in the reader's language.
+            self.assertIn("../circuits/dc-circuit-fundamentals" + (".md" if language == "en" else ".zh-CN.md"), body.splitlines()[-1])
+            self.assertNotIn("Previous" if language == "en" else "上一课", body.splitlines()[-1])
             self.assertNotIn("ocw.mit.edu", body)
         # The lab contract of the guide asks for a value and a unit in SI units.
         guide = (ROOT / "docs/curriculum-guide.md").read_text(encoding="utf-8")

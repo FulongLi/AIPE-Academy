@@ -64,8 +64,8 @@ def paragraph(fig: Figure, x: float, y: float, content: str, width: float, cls: 
 SCALE_NAMES = {
     "switching period": "开关周期", "capacitance": "电容", "inductance": "电感", "load current": "负载电流",
     "load resistance": "负载电阻", "output voltage": "输出电压", "input voltage": "输入电压", "output power": "输出功率",
-    "switching frequency": "开关频率", "output frequency": "输出频率", "line-to-line voltage": "线电压",
-    "DC-link voltage": "直流母线电压",
+    "switching frequency": "开关频率", "output frequency": "输出频率", "AC voltage": "交流电压",
+    "DC voltage": "直流电压",
 }
 
 
@@ -78,7 +78,7 @@ def fig_scale() -> Figure:
     top = em() * 0.6
     height = top + len(rows) * pitch + em() * 4.6
     fig = Figure(height, T(f"From {qpre(low)} to {qpre(high)}: the numbers of this course span {decades:.0f} powers of ten",
-                           f"从 {qpre(low)} 到 {qpre(high)}：本课程的数值跨越 10 的 {decades:.0f} 次方"),
+                           f"从 {qpre(low)} 到 {qpre(high)}：本课程的数值跨越 {decades:.0f} 个数量级"),
                  T("Each quantity stands where its number in SI units lies on a scale of powers of ten; a prefix names every third power",
                    "每个量按它以 SI 单位表示的数值排在 10 的幂次刻度上；每隔三次幂有一个词头"),
                  T(f"A scale of powers of ten from a millionth to a million, with the prefixes micro, milli, kilo and mega at every "
@@ -275,8 +275,8 @@ def fig_tolerance() -> Figure:
     pitch = e * 4.6
     r_tol, s_tol = 100 * v(i["resistor_tolerance"]), 100 * v(i["storage_tolerance"])
     fig = Figure(len(rows) * pitch + e * 2.2,
-                 T(f"Parts of \u00b1{r_tol:.0f} % and \u00b1{s_tol:.0f} % leave the second figure of a result open",
-                   f"\u00b1{r_tol:.0f} % 和 \u00b1{s_tol:.0f} % 的元件，使结果的第二位数字就已经不确定"),
+                 T(f"Parts of \u00b1{r_tol:.0f} % and \u00b1{s_tol:.0f} % leave a result two digits at most",
+                   f"\u00b1{r_tol:.0f} % 和 \u00b1{s_tol:.0f} % 的元件，使结果最多只有两位有效数字"),
                  T(f"Range of three results relative to the nominal value: resistor \u00b1{r_tol:.0f} %, inductor and capacitor \u00b1{s_tol:.0f} % (assumed), each at the end of its range",
                    f"三个结果相对标称值的范围：电阻 \u00b1{r_tol:.0f} %，电感和电容 \u00b1{s_tol:.0f} %（假设值），各自取到范围的端点"),
                  T(f"Three horizontal bars around a dashed line at the nominal value. The time constant of resistor and capacitor, "
@@ -291,12 +291,12 @@ def fig_tolerance() -> Figure:
     base = plot.y + plot.h
     for value in (0.6, 0.8, 1.2, 1.4):
         fig.line(plot.px(value), e * 0.4, plot.px(value), base, "grid thin")
-    fig.line(plot.px(1.0), e * 0.4, plot.px(1.0), base, "sec dash")
     for k, (row, name, (dn, dl, dh)) in enumerate(zip(rows, names, digits)):
         y = k * pitch
         fig.text(6, y + e * 1.3, name, "s", raw=True)
         low, high = plot.px(v(row["lowest_relative"])), plot.px(v(row["highest_relative"]))
         bar = y + e * 3.2
+        fig.line(plot.px(1.0), y + e * 1.8, plot.px(1.0), y + pitch, "sec dash")  # the nominal value, clear of the row's name
         fig.fill_rect(low, bar - e * 0.45, high - low, e * 0.9, "t1", units(3))
         fig.line(low, bar, high, bar, "s1 thick")
         for x in (low, high):
@@ -334,8 +334,8 @@ def fig_estimate() -> Figure:
     e = em()
     pitch = e * 3.1
     fig = Figure((len(rows) + 1) * pitch + e * 2.4,
-                 T(f"An estimate with one figure per input lands within a factor of {band:.0f}; a prefix slip is off by {slip:.0f}",
-                   f"每个输入只取一位数字的估算，偏差在 {band:.0f} 倍以内；词头读错则差 {slip:.0f} 倍"),
+                 T(f"An estimate with one digit per input usually lands within a factor of {band:.0f}; a prefix slip is off by {slip:.0f}",
+                   f"每个输入只取一位数字的估算，偏差通常在 {band:.0f} 倍以内；词头读错则差 {slip:.0f} 倍"),
                  T("Estimate divided by exact value, on a scale of powers of ten; the band is what an estimate may miss by",
                    "估算值除以精确值，画在 10 的幂次刻度上；色带是估算允许的偏差范围"),
                  T(f"Four dots close to one on a scale from a tenth to a thousand, all inside a band from a third to three: the "

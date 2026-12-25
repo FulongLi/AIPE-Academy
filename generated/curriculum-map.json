@@ -885,7 +885,8 @@
               ],
               "prerequisites": [
                 "periodic-waveforms-average-rms-and-harmonics",
-                "capacitors-inductors-and-rc-rl-transients"
+                "capacitors-inductors-and-rc-rl-transients",
+                "diodes-and-transistors-as-switches"
               ],
               "slug": "measuring-voltage-current-and-time",
               "title": "Measuring voltage, current and time",
@@ -910,7 +911,8 @@
               ],
               "prerequisites": [
                 "periodic-waveforms-average-rms-and-harmonics-zh",
-                "capacitors-inductors-and-rc-rl-transients-zh"
+                "capacitors-inductors-and-rc-rl-transients-zh",
+                "diodes-and-transistors-as-switches-zh"
               ],
               "slug": "measuring-voltage-current-and-time-zh",
               "title": "电压、电流和时间的测量",

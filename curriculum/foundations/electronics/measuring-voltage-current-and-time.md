@@ -14,7 +14,7 @@ An instrument does not show a signal; it shows what it makes of it. This lesson 
 
 ![A rectangular voltage over two periods, which is what an oscilloscope shows, with two dashed lines across it: the reading of a DC voltmeter at the average and the higher reading of a true-RMS meter](../../../assets/foundations/quantities-and-measurement/q2-readings.svg)
 
-*Figure 1. The switch-node voltage of the small converter, 24 V for 5 μs of every 10 μs, and what three instruments show of it.*
+*Figure 1. The voltage that the switch of the small converter makes of 24 V, at the point a later lesson calls the switch node: 24 V for 5 μs of every 10 μs. And what three instruments show of it.*
 
 These are the numbers of [Periodic waveforms: average, RMS and harmonics](../circuits/periodic-waveforms-average-rms-and-harmonics.md): a DC voltmeter shows the average, 12 V, and a true-RMS meter that includes the DC part 16.97 V. Only the oscilloscope shows the shape.
 
@@ -28,7 +28,7 @@ A voltmeter is a large resistance in parallel with what it measures. Across the 
 
 A current is read from the voltage across a small resistance in series, a shunt. A shunt of 10 mΩ carrying 2.5 A drops 25 mV and turns 62.5 mW into heat.
 
-More digits do not make a reading more accurate: 11.43 V has four and is 4.8 % low. Resolution is the smallest step shown; accuracy is the distance from the truth.
+More digits do not make a reading more accurate: 11.43 V has four and is 4.8 % low. Resolution is the smallest step shown; accuracy is closeness to the truth.
 
 ## Not every AC meter shows the RMS value
 
@@ -36,11 +36,11 @@ More digits do not make a reading more accurate: 11.43 V has four and is 4.8 % l
 
 *Figure 3. A sine of 230 V RMS, the alternating part of the rectangle of Figure 1, and the ripple of the converter's inductor current, 0.4 A from peak to peak.*
 
-On its AC range a meter first removes the average. A true-RMS meter then finds the RMS value of what is left. An average-responding meter instead rectifies, averages and multiplies by 1.111, the ratio of the RMS value to that average for a sine.
+On its AC range a meter first removes the average. A true-RMS meter finds the RMS value of the rest. An average-responding meter rectifies the rest, averages it and multiplies by 1.111, the ratio of RMS value to that average for a sine.
 
-For a sine this is exact. What is left of the rectangle is a square wave of ±12 V with an RMS value of 12.00 V (the same as the average only at this duty cycle), and this meter shows 13.33 V, 11.1 % too much. For the triangular ripple of 115.5 mA RMS it shows 111.1 mA, 3.8 % too little.
+For a sine this is exact. What is left of the rectangle is a square wave of ±12 V with an RMS value of 12.00 V (equal to the DC reading of 12 V only at a duty cycle of 0.5), and this meter shows 13.33 V, 11.1 % too much. For the triangular ripple of 115.5 mA RMS it shows 111.1 mA, 3.8 % too little.
 
-So ask of every AC reading: is the meter true-RMS, and does it include the DC part?
+So ask of every AC reading: true-RMS or not, with the DC part or without?
 
 ## An oscilloscope draws voltage against time
 
@@ -62,13 +62,15 @@ A digital instrument takes samples at fixed intervals and draws a line through t
 
 With 1.25 samples per period the line is a slow wave of 25 kHz that is not in the signal. This is aliasing: the instrument shows the distance from the signal frequency to the nearest multiple of the sample rate, here 125 kHz less 100 kHz. The rule: more than 2 samples per period for the frequency, so more than 200 kHz here, and 10 or 20 for the shape.
 
+Exactly 2 are not enough: they can all fall on zero crossings and show nothing.
+
 ## Bandwidth sets the fastest edge
 
 ![Three curves that rise from zero to one: a straight ramp, a curve that follows it closely and a slower, rounded curve that reaches the top much later](../../../assets/foundations/quantities-and-measurement/q2-bandwidth.svg)
 
-*Figure 6. An edge of 10 ns (assumed) and what first-order instruments of 200 MHz and 20 MHz (assumed, describe no product) show of it.*
+*Figure 6. An edge with a rise time of 10 ns from 10 % to 90 % (assumed; the straight ramp lasts 12.5 ns) and what first-order instruments of 200 MHz and 20 MHz (assumed, describe no product) show of it.*
 
-Every instrument is a low-pass filter. The simplest answers a step as the RC circuit of [Capacitors, inductors and RC/RL transients](../circuits/capacitors-inductors-and-rc-rl-transients.md) does, with a time constant $$\tau$$. Its bandwidth $$B = 1/(2\pi\tau)$$ is the frequency at which it shows a sine at 0.707 of its amplitude (see [Transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md)).
+Every instrument is a low-pass filter. The simplest answers a step as the RC circuit of [Capacitors, inductors and RC/RL transients](../circuits/capacitors-inductors-and-rc-rl-transients.md) does, with a time constant $$\tau$$. Its bandwidth $$B = 1/(2\pi\tau)$$ is the frequency at which it shows a sine at 0.707 of its amplitude; a later lesson, [Transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md), shows why.
 
 It needs $$\tau \ln 9$$ to rise from 10 % to 90 % of a step, its own rise time:
 
@@ -76,23 +78,23 @@ $$
 t_\mathrm{r} = \frac{\ln 9}{2\pi B} \approx \frac{0.35}{B}
 $$
 
-For 20 MHz it is 17.5 ns. An edge with the rise time $$t_\mathrm{edge}$$ is shown slower, roughly by the root sum of squares:
+For 20 MHz it is 17.48 ns. An edge with the rise time $$t_\mathrm{edge}$$ is shown slower, roughly by the root sum of squares:
 
 $$
 t_\mathrm{shown} \approx \sqrt{t_\mathrm{edge}^2 + t_\mathrm{r}^2}
 $$
 
-An edge of 10 ns thus appears as 20.1 ns with 20 MHz and as 10.2 ns with 200 MHz. The rule is an approximation: for the straight ramp of Figure 6 the lab finds 20.5 ns and 10.1 ns. Either way the slower instrument shows mostly itself.
+An edge with a rise time of 10 ns appears as 20.1 ns with 20 MHz and as 10.2 ns with 200 MHz. The rule is an approximation: for the straight ramp of Figure 6 the lab finds 20.5 ns and 10.1 ns. Either way the slower instrument shows mostly itself.
 
 ## Worked example
 
-The switch node of the small converter, 24 V at a duty cycle of 0.5, and its load current.
+The rectangle of Figure 1 (24 V, duty cycle 0.5) and the converter's load current.
 
 1. DC voltmeter: the average, 0.5 × 24 V = 12 V.
 2. True-RMS meter with the DC part: $$\sqrt{0.5}$$ × 24 V = 16.97 V.
 3. Voltmeter of 10 MΩ across the lower of two resistors of 1 MΩ: 11.43 V instead of 12 V, 4.8 % low; with 1 kΩ, 0.005 % low.
 4. Load current of 2.5 A through a shunt of 10 mΩ: 25 mV and 62.5 mW.
-5. Oscilloscope of 20 MHz: own rise time 17.5 ns, so an edge of 10 ns appears as about 20.1 ns.
+5. Oscilloscope of 20 MHz: own rise time 17.48 ns, so an edge of 10 ns appears as about 20.1 ns.
 
 A calculation on ideal shapes and assumed instruments, not a measurement.
 
@@ -104,9 +106,9 @@ python labs/foundations/measurement_basics.py --meter-resistance 1e6
 python labs/foundations/measurement_basics.py --duty 0.25
 ```
 
-The script needs only Python. This lesson's numbers stand in `readings`, `loading`, `shunt`, `average_responding` and `bandwidth` of its long output.
+The script needs only Python. This lesson's numbers stand in `readings`, `loading`, `shunt`, `average_responding` and `bandwidth`.
 
-It finds the rise time by stepping the filter. Predict first: at a duty cycle of 0.25, does the average-responding meter show too much or too little?
+Predict first: at a duty cycle of 0.25, does the average-responding meter show too much or too little?
 
 ## Check yourself
 
@@ -128,7 +130,7 @@ It finds the rise time by stepping the filter. Predict first: at a duty cycle of
 
 ## Where AIPE uses this
 
-[Conduction and switching behaviour of MOSFETs and IGBTs](../../power-electronics/devices-and-components/conduction-and-switching-behaviour.md) follows edges that last some tens of nanoseconds. Its waveforms come from a circuit model, and it names the double-pulse test as the way such edges are measured.
+[Conduction and switching behaviour of MOSFETs and IGBTs](../../power-electronics/devices-and-components/conduction-and-switching-behaviour.md) follows edges that last some tens of nanoseconds. Its waveforms come from a circuit model; for how the switching energies are measured it points to the double-pulse test.
 
 Probing them, with ground leads, differential probes and common-mode voltage, is left to the planned lesson "Probing switching waveforms" of the power-electronics course. No AIPE tool is needed for this lesson.
 
@@ -142,4 +144,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Periodic waveforms: average, RMS and harmonics](../circuits/periodic-waveforms-average-rms-and-harmonics.md). This is the last lesson of its module.
+Previous: [Diodes and transistors as switches](diodes-and-transistors-as-switches.md). Next: [Magnetic circuits, inductance and saturation](../electromagnetism/magnetic-circuits-and-inductance.md).

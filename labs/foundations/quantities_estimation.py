@@ -3,7 +3,7 @@
 Purpose
     The arithmetic every later lab of the course rests on. A quantity is a number times a unit;
     a prefix is a power of ten; the units of a formula can be checked before any number is put
-    in; a result deserves only the digits its inputs support; an estimate with one figure per
+    in; a result deserves only the digits its inputs support; an estimate with one digit per
     input comes before the exact value; and power is energy per time, so an efficiency says how
     much of the input leaves as heat.
 
@@ -21,7 +21,7 @@ Inputs (SI units, except the battery capacity)
 
 Assumptions
     The efficiencies, the battery and the tolerances (resistor 10 %, inductor and capacitor 20 %)
-    are assumed round figures and describe no product. The battery holds its voltage until it
+    are assumed round numbers and describe no product. The battery holds its voltage until it
     is empty. Worst-case tolerances: every part at the end of its range at once.
 
 Outputs (JSON)
@@ -32,7 +32,7 @@ Outputs (JSON)
     built_from_units  six small calculations, one for each derived unit
     tolerance         the range of three results when the parts are at the ends of their tolerance
     rounding          a loss found as a difference, with the input power rounded too early
-    estimates         four results estimated with one significant figure per input, beside the exact value,
+    estimates         four results estimated with one significant digit per input, beside the exact value,
                       and the factor within which such an estimate is expected to lie
     converter, inverter   input power, loss and heat of the two examples at their assumed efficiency
     against_efficiency    the inverter's input power, loss and heat in one hour for a list of efficiencies
@@ -46,7 +46,7 @@ Validation performed by the script
     The script raises if one of these fails.
 
 Limits
-    Arithmetic on stated and assumed figures, not a measurement.
+    Arithmetic on stated and assumed numbers, not a measurement.
 
 Reproduce
     python labs/foundations/quantities_estimation.py
@@ -71,7 +71,7 @@ EFFICIENCIES = (0.80, 0.85, 0.90, 0.95, 0.97, 0.98, 0.99)  # the steps of the le
 RESISTOR_TOLERANCE = 0.10    # assumed, describes no product
 STORAGE_TOLERANCE = 0.20     # inductor and capacitor; assumed, describes no product
 RAMP_STEPS = 2000
-ESTIMATE_BAND = 3.0          # an estimate with one figure per input is expected within this factor of the exact value
+ESTIMATE_BAND = 3.0          # an estimate with one digit per input usually lies within this factor of the exact value
 
 BASE = ("kg", "m", "s", "A", "K")
 # symbol: (name, what it measures, built from, exponents of kg, m, s, A, K)
@@ -125,10 +125,10 @@ def name_of(exponents: tuple[int, ...]) -> str:
     return next((symbol for symbol, row in UNITS.items() if row[3] == exponents), base_text(exponents))
 
 
-def round_figures(value: float, figures: int) -> float:
-    """A value rounded to so many significant figures, a five rounded up as at school."""
+def round_digits(value: float, digits: int) -> float:
+    """A value rounded to so many significant digits, a five rounded up as at school."""
     number = Decimal(repr(value))
-    step = Decimal(1).scaleb(number.adjusted() - (figures - 1))
+    step = Decimal(1).scaleb(number.adjusted() - (digits - 1))
     return float(number.quantize(step, rounding=ROUND_HALF_UP))
 
 
@@ -166,13 +166,13 @@ def budget(output_power: float, efficiency: float) -> dict:
 def spread(name: str, formula: str, nominal: float, low: float, high: float, unit: str) -> dict:
     return {"name": name, "formula": formula, "nominal": fc.q(nominal, unit), "lowest": fc.q(low, unit), "highest": fc.q(high, unit),
             "lowest_relative": fc.q(low / nominal, "1"), "highest_relative": fc.q(high / nominal, "1"),
-            # The first figure that the tolerance leaves open, counted from the left: a spread of 30 % opens the first
-            # figure itself, so a second one is all a result can carry.
-            "figures_that_mean_something": 2 if (high - low) / nominal > 0.1 else 3}
+            # The tolerances multiply. A spread of tens of percent leaves even the first digit uncertain, so two digits
+            # are the most such a result deserves; with a spread below a tenth, three.
+            "digits_at_most": 2 if (high - low) / nominal > 0.1 else 3}
 
 
 def estimate(name: str, formula: str, rough: float, exact: float, unit: str, rounded_inputs: dict) -> dict:
-    return {"name": name, "formula": formula, "inputs_rounded_to_one_figure": rounded_inputs, "estimate": fc.q(rough, unit),
+    return {"name": name, "formula": formula, "inputs_rounded_to_one_digit": rounded_inputs, "estimate": fc.q(rough, unit),
             "exact": fc.q(exact, unit), "estimate_over_exact": fc.q(rough / exact, "1"),
             "within_the_band": 1.0 / ESTIMATE_BAND <= rough / exact <= ESTIMATE_BAND}
 
@@ -246,8 +246,8 @@ def analyse(input_voltage: float = 24.0, output_voltage: float = 12.0, inductanc
         quantity("load resistance", r, "Ohm", "converter"), quantity("output voltage", vout, "V", "converter"),
         quantity("input voltage", vin, "V", "converter"), quantity("output power", power, "W", "converter"),
         quantity("switching frequency", f, "Hz", "converter"),
-        quantity("output frequency", 50.0, "Hz", "inverter"), quantity("line-to-line voltage", 400.0, "V", "inverter"),
-        quantity("DC-link voltage", 800.0, "V", "inverter"), quantity("output power", p_inverter, "W", "inverter"),
+        quantity("output frequency", 50.0, "Hz", "inverter"), quantity("AC voltage", 400.0, "V", "inverter"),
+        quantity("DC voltage", 800.0, "V", "inverter"), quantity("output power", p_inverter, "W", "inverter"),
     ]
     values = [row["quantity"]["value"] for row in scale]
 
@@ -268,9 +268,9 @@ def analyse(input_voltage: float = 24.0, output_voltage: float = 12.0, inductanc
 
     # ---- rounding too early: a loss is a small difference of two large numbers
     p_in = converter["input_power"]["value"]
-    early = round_figures(p_in, 2) - power
+    early = round_digits(p_in, 2) - power
     rounding = {
-        "input_power": fc.q(p_in, "W"), "input_power_rounded_to_two_figures": fc.q(round_figures(p_in, 2), "W"),
+        "input_power": fc.q(p_in, "W"), "input_power_rounded_to_two_digits": fc.q(round_digits(p_in, 2), "W"),
         "loss": converter["loss"], "loss_from_the_rounded_input_power": fc.q(early, "W"),
         "error_of_that_loss": fc.q(early / converter["loss"]["value"] - 1.0, "1"),
     }
@@ -287,8 +287,8 @@ def analyse(input_voltage: float = 24.0, output_voltage: float = 12.0, inductanc
         "running_time": fc.q(run_time, "s"), "running_time_in_hours": fc.q(run_time / SECONDS_PER_HOUR, "h"),
     }
 
-    # ---- estimates: every input rounded to one significant figure
-    one = lambda value: round_figures(value, 1)
+    # ---- estimates: every input rounded to one significant digit
+    one = lambda value: round_digits(value, 1)
     rough_energy_wh = one(vin) * one(capacity)
     estimates = [
         estimate("energy of the inductor", "L*I^2/2", 0.5 * one(l) * one(current) ** 2, inductor_energy, "J",
@@ -333,9 +333,9 @@ def analyse(input_voltage: float = 24.0, output_voltage: float = 12.0, inductanc
         "inverter": inverter,
         "against_efficiency": against,
         "battery": battery,
-        "assumptions": ["The efficiencies, the battery and the tolerances are assumed round figures and describe no product.",
+        "assumptions": ["The efficiencies, the battery and the tolerances are assumed round numbers and describe no product.",
                         "The battery holds its voltage until it is empty; tolerances are taken at their worst at once."],
-        "limitations": ["Arithmetic on stated and assumed figures: a calculation, not a measurement."],
+        "limitations": ["Arithmetic on stated and assumed numbers: a calculation, not a measurement."],
     }
 
 

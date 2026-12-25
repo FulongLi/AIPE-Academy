@@ -24,7 +24,7 @@
       },
       "alt": {
         "en": "Sample rate 110 kHz, 1.1 samples per period: the line through the samples is a slow wave of 10 kHz, a frequency the signal does not have.",
-        "zh-CN": "采样率 110 kHz，每个周期 1.1 个采样点：连接采样点的曲线是 10 kHz 的慢波，信号并没有这个频率。"
+        "zh-CN": "采样率 110 kHz，每个周期 1.1 个采样点：连接采样点的曲线是 10 kHz 的慢波，信号里并没有这个频率。"
       },
       "readouts": [
         {
@@ -58,7 +58,7 @@
       },
       "alt": {
         "en": "Sample rate 125 kHz, 1.25 samples per period: the line through the samples is a slow wave of 25 kHz, a frequency the signal does not have.",
-        "zh-CN": "采样率 125 kHz，每个周期 1.25 个采样点：连接采样点的曲线是 25 kHz 的慢波，信号并没有这个频率。"
+        "zh-CN": "采样率 125 kHz，每个周期 1.25 个采样点：连接采样点的曲线是 25 kHz 的慢波，信号里并没有这个频率。"
       },
       "readouts": [
         {
@@ -92,7 +92,7 @@
       },
       "alt": {
         "en": "Sample rate 150 kHz, 1.5 samples per period: the line through the samples is a slow wave of 50 kHz, a frequency the signal does not have.",
-        "zh-CN": "采样率 150 kHz，每个周期 1.5 个采样点：连接采样点的曲线是 50 kHz 的慢波，信号并没有这个频率。"
+        "zh-CN": "采样率 150 kHz，每个周期 1.5 个采样点：连接采样点的曲线是 50 kHz 的慢波，信号里并没有这个频率。"
       },
       "readouts": [
         {
@@ -125,8 +125,8 @@
         "zh-CN": "250 kHz"
       },
       "alt": {
-        "en": "Sample rate 250 kHz, 2.5 samples per period: the line through the samples repeats at 100 kHz, the frequency of the signal, but its shape is angular.",
-        "zh-CN": "采样率 250 kHz，每个周期 2.5 个采样点：连接采样点的曲线以 100 kHz 重复，与信号的频率相同，但形状带有棱角。"
+        "en": "Sample rate 250 kHz, 2.5 samples per period: the line through the samples has one peak in every period of the signal, so 100 kHz can be counted, but the peaks are uneven and the shape is angular.",
+        "zh-CN": "采样率 250 kHz，每个周期 2.5 个采样点：连接采样点的曲线在信号的每个周期内有一个峰，所以能数出 100 kHz，但各个峰高低不一，形状带有棱角。"
       },
       "readouts": [
         {
