@@ -160,10 +160,10 @@ class DesignReview(course.LessonChecks, unittest.TestCase):
         topics = " ".join(item["topic"] for item in self.r["not_reviewed"])
         for word in ("EMC", "insulation", "grid-side control", "pulsed-current", "mechanics", "cost", "lifetime"):
             self.assertIn(word, topics)
-        # The lessons named as planned are planned, and are not linked.
+        # The lesson on conducted EMI is written and linked.
         text = self.text()
-        self.assertNotIn("conducted-emi-and-filter-design", text)
-        self.assertIn("conducted EMI (planned)", text)
+        self.assertIn("conducted-emi-and-filter-design.md", text)
+        self.assertNotIn("(planned)", text)
         # The lessons of the practice module that are written are linked, in both editions.
         for slug in ("insulation-creepage-and-clearance", "precharge-and-converter-protection", "from-schematic-to-prototype", "measuring-efficiency-and-loss"):
             for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):

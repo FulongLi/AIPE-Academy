@@ -285,8 +285,8 @@ class ProbingSwitchingWaveforms(course.LessonChecks, unittest.TestCase):
         self.assertNotIn("Double-Pulse Testing", zh)
         # Planned lessons are named without a link, and no product or maker is named.
         for text in (en, zh):
-            for slug in ("measuring-efficiency-and-loss", "from-schematic-to-prototype"):
-                self.assertNotIn(slug, text)
+            self.assertIn("measuring-efficiency-and-loss", text)  # the next lesson is written and linked
+            self.assertNotIn("planned", text)
 
 
 if __name__ == "__main__":
