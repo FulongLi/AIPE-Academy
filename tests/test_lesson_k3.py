@@ -11,12 +11,12 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import course_lesson_checks as course  # noqa: E402
-from course_lesson_checks import ROOT, f  # noqa: E402
+import lesson_checks as course  # noqa: E402
+from lesson_checks import ROOT, f  # noqa: E402
 
-import control_core as cc  # noqa: E402  (course_lesson_checks puts the labs and the figure modules on the path)
+import control_core as cc  # noqa: E402  (lesson_checks puts the labs and the figure modules on the path)
 import control_input_filter as lab  # noqa: E402
-import course_figure_kit as kit  # noqa: E402
+import figure_tools as kit  # noqa: E402
 import k3_input_filter as figures  # noqa: E402
 import switching_cell  # noqa: E402
 

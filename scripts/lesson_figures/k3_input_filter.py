@@ -12,7 +12,7 @@ import math
 
 import control_core as cc
 import control_input_filter as lab
-from course_figure_kit import DEGREE, MINUS, OMEGA, Figure, Plot, T, both, log_ticks, narrow, num, placeholder, size, unit, units, v
+from figure_tools import DEGREE, MINUS, OMEGA, Figure, Plot, T, both, log_ticks, narrow, num, placeholder, size, unit, units, v
 
 OUT = "assets/power-electronics/modelling-and-control"
 PREFIX = "k3-"
