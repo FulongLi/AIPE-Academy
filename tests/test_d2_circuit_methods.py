@@ -244,19 +244,20 @@ class CircuitAnalysisMethods(LessonChecks, unittest.TestCase):
         at = records.index("dc-circuit-fundamentals")
         self.assertEqual(records[at:at + 4], ["dc-circuit-fundamentals", "dc-circuit-fundamentals-zh", SLUG, SLUG + "-zh"])
 
-    def test_written_lessons_are_linked_and_the_planned_lesson_is_not(self):
+    def test_written_lessons_are_linked(self):
+        # The lesson on the steady-state equivalent circuit was planned when this one was written; it is a lesson now.
         course = json.loads((ROOT / "curriculum/map.json").read_text(encoding="utf-8"))
-        planned = {entry["slug"]: entry for entry in course["entries"] if entry["kind"] == "planned"}
-        self.assertIn("steady-state-equivalent-circuit-and-efficiency", planned)
-        self.assertIn("ideal conversion ratio and its loss elements", planned["steady-state-equivalent-circuit-and-efficiency"]["learning_objective"])
-        for language, tail, names in (("en", ".md", ("planned lesson on the steady-state equivalent circuit", "No AIPE tool is needed for this lesson.", "ngspice")),
-                                      ("zh-CN", ".zh-CN.md", ("计划中关于稳态等效电路的一课", "本课不需要任何 AIPE 工具。", "ngspice"))):
+        self.assertNotIn("steady-state-equivalent-circuit-and-efficiency", {entry["slug"] for entry in course["entries"]})
+        for language, tail, names in (("en", ".md", ("ideal conversion ratio and its loss elements", "No AIPE tool is needed for this lesson.", "ngspice")),
+                                      ("zh-CN", ".zh-CN.md", ("理想变比和各个损耗元件", "本课不需要任何 AIPE 工具。", "ngspice"))):
             body = self.text(language=language)
             for name in names:
                 self.assertIn(name, body)
-            self.assertNotIn("steady-state-equivalent-circuit-and-efficiency", body)
+            self.assertNotIn("planned lesson", body)
+            self.assertNotIn("计划中", body)
             for target in ("dc-circuit-fundamentals" + tail, INVERTER + tail,
-                           "../mathematics/rates-areas-and-first-order-equations" + tail):
+                           "../mathematics/rates-areas-and-first-order-equations" + tail,
+                           "../../power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency" + tail):
                 self.assertIn(f"]({target})", body)
                 self.assertTrue((ROOT / self.FOLDER / target).resolve().is_file(), target)
         # What this lesson says about ngspice is what the inverter lesson and requirements-labs.txt say.

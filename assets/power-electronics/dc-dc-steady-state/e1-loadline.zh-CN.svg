@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 235.44" width="720" height="385.27" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">从负载看，降压级就是一个内阻很小的电压源</title>
+<desc id="figure-desc">负载电流从 0 到 5 A 时的两条线。12 V 处的水平虚线是无损耗时的输出。实线从空载时同样的 12 V 出发，每增加 1 A 均匀下降 0.15 V。标出的点是算例的负载：2.42 A、11.64 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">从负载看，降压级就是一个内阻很小的电压源</text>
+<text x="6" y="22.55" class="s secf">占空比 0.5 时输出电压随负载电流的变化；电压轴从 11 V 开始</text>
+<g transform="translate(0 25.99)">
+<line x1="40" y1="143.33" x2="420" y2="143.33" class="grid thin"/>
+<text x="36.33" y="145.9" class="s secf num" text-anchor="end">11.2</text>
+<line x1="40" y1="90" x2="420" y2="90" class="grid thin"/>
+<text x="36.33" y="92.57" class="s secf num" text-anchor="end">11.6</text>
+<line x1="40" y1="36.67" x2="420" y2="36.67" class="grid thin"/>
+<text x="36.33" y="39.23" class="s secf num" text-anchor="end">12 V</text>
+<polyline points="40,36.67 420,36.67" class="sec dash"/>
+<polyline points="40,36.67 420,136.67" class="s1 thick"/>
+<circle cx="224.24" cy="85.15" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="232.24" y="79.15" class="s" text-anchor="start">2.42 A, 11.64 V</text>
+<line x1="40" y1="170" x2="420" y2="170" class="zero thin"/>
+<text x="40" y="179.17" class="s secf num" text-anchor="middle">0</text>
+<text x="116" y="179.17" class="s secf num" text-anchor="middle">1</text>
+<text x="192" y="179.17" class="s secf num" text-anchor="middle">2</text>
+<text x="268" y="179.17" class="s secf num" text-anchor="middle">3</text>
+<text x="344" y="179.17" class="s secf num" text-anchor="middle">4</text>
+<text x="420" y="179.17" class="s secf num" text-anchor="middle">5 A</text>
+</g>
+<g transform="translate(0 211.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="sec dash thick"/>
+<text x="23.11" y="17.23" class="s">无损耗</text>
+<line x1="59.11" y1="14.89" x2="72.56" y2="14.89" class="s1 thick"/>
+<text x="76.22" y="17.23" class="s">串联 0.15 Ω 时</text>
+<circle cx="148.38" cy="14.89" r="2.44" class="s2f" style="stroke:none"/>
+<text x="155.34" y="17.23" class="s">算例的工作点</text>
+</g>
+</svg>

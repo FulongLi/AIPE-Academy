@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "b1-duty",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "duty",
+    "kind": "range",
+    "label": {
+      "en": "Duty cycle of the switch",
+      "zh-CN": "开关的占空比"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "b1-duty.f01",
+      "number": 0.1,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10 %"
+      },
+      "alt": {
+        "en": "Duty cycle 10 percent: the inductor has 12 V across it for 1 of every 10 microseconds and −1.3 V for the rest. The output voltage is 13.3 V and the inductor current 0.77 A with a ripple of 0.08 A.",
+        "zh-CN": "占空比 10 %：每 10 微秒中电感有 1 微秒承受 12 V，其余时间承受 −1.3 V。输出电压 13.3 V，电感电流 0.77 A，纹波 0.08 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "13.3 V",
+            "zh-CN": "13.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "0.77 A",
+            "zh-CN": "0.77 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.08 A",
+            "zh-CN": "0.08 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "b1-duty.f02",
+      "number": 0.2,
+      "value": {
+        "en": "20 %",
+        "zh-CN": "20 %"
+      },
+      "alt": {
+        "en": "Duty cycle 20 percent: the inductor has 12 V across it for 2 of every 10 microseconds and −3.0 V for the rest. The output voltage is 15.0 V and the inductor current 0.98 A with a ripple of 0.16 A.",
+        "zh-CN": "占空比 20 %：每 10 微秒中电感有 2 微秒承受 12 V，其余时间承受 −3.0 V。输出电压 15.0 V，电感电流 0.98 A，纹波 0.16 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "15.0 V",
+            "zh-CN": "15.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "0.98 A",
+            "zh-CN": "0.98 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.16 A",
+            "zh-CN": "0.16 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "b1-duty.f03",
+      "number": 0.3,
+      "value": {
+        "en": "30 %",
+        "zh-CN": "30 %"
+      },
+      "alt": {
+        "en": "Duty cycle 30 percent: the inductor has 12 V across it for 3 of every 10 microseconds and −5.1 V for the rest. The output voltage is 17.1 V and the inductor current 1.28 A with a ripple of 0.24 A.",
+        "zh-CN": "占空比 30 %：每 10 微秒中电感有 3 微秒承受 12 V，其余时间承受 −5.1 V。输出电压 17.1 V，电感电流 1.28 A，纹波 0.24 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "17.1 V",
+            "zh-CN": "17.1 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "1.28 A",
+            "zh-CN": "1.28 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.24 A",
+            "zh-CN": "0.24 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "b1-duty.f04",
+      "number": 0.4,
+      "value": {
+        "en": "40 %",
+        "zh-CN": "40 %"
+      },
+      "alt": {
+        "en": "Duty cycle 40 percent: the inductor has 12 V across it for 4 of every 10 microseconds and −8.0 V for the rest. The output voltage is 20.0 V and the inductor current 1.74 A with a ripple of 0.32 A.",
+        "zh-CN": "占空比 40 %：每 10 微秒中电感有 4 微秒承受 12 V，其余时间承受 −8.0 V。输出电压 20.0 V，电感电流 1.74 A，纹波 0.32 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "20.0 V",
+            "zh-CN": "20.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "1.74 A",
+            "zh-CN": "1.74 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.32 A",
+            "zh-CN": "0.32 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "b1-duty",
+      "number": 0.5,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "Duty cycle 50 percent: the inductor has 12 V across it for 5 of every 10 microseconds and −12.0 V for the rest. The output voltage is 24.0 V and the inductor current 2.50 A with a ripple of 0.40 A.",
+        "zh-CN": "占空比 50 %：每 10 微秒中电感有 5 微秒承受 12 V，其余时间承受 −12.0 V。输出电压 24.0 V，电感电流 2.50 A，纹波 0.40 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "24.0 V",
+            "zh-CN": "24.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "2.50 A",
+            "zh-CN": "2.50 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.40 A",
+            "zh-CN": "0.40 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "b1-duty.f06",
+      "number": 0.6,
+      "value": {
+        "en": "60 %",
+        "zh-CN": "60 %"
+      },
+      "alt": {
+        "en": "Duty cycle 60 percent: the inductor has 12 V across it for 6 of every 10 microseconds and −18.0 V for the rest. The output voltage is 30.0 V and the inductor current 3.91 A with a ripple of 0.48 A.",
+        "zh-CN": "占空比 60 %：每 10 微秒中电感有 6 微秒承受 12 V，其余时间承受 −18.0 V。输出电压 30.0 V，电感电流 3.91 A，纹波 0.48 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "30.0 V",
+            "zh-CN": "30.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "3.91 A",
+            "zh-CN": "3.91 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.48 A",
+            "zh-CN": "0.48 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "b1-duty.f07",
+      "number": 0.7,
+      "value": {
+        "en": "70 %",
+        "zh-CN": "70 %"
+      },
+      "alt": {
+        "en": "Duty cycle 70 percent: the inductor has 12 V across it for 7 of every 10 microseconds and −28.0 V for the rest. The output voltage is 40.0 V and the inductor current 6.94 A with a ripple of 0.56 A.",
+        "zh-CN": "占空比 70 %：每 10 微秒中电感有 7 微秒承受 12 V，其余时间承受 −28.0 V。输出电压 40.0 V，电感电流 6.94 A，纹波 0.56 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "40.0 V",
+            "zh-CN": "40.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "6.94 A",
+            "zh-CN": "6.94 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.56 A",
+            "zh-CN": "0.56 A"
+          }
+        }
+      ]
+    }
+  ]
+}

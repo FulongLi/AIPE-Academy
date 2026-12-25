@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
-| Power Electronics | 22 | 2 | 63 | 5 | 29 | 24 |
+| Power Electronics | 22 | 2 | 69 | 5 | 29 | 21 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 99 | 8 | 34 | 28 |
+| **All** | 71 | 5 | 105 | 8 | 34 | 25 |
 
 ## 1. Foundations
 
@@ -176,18 +176,14 @@ Why this order: The switching cell with ideal switches comes first, then the dev
 
 Requires: `f.dynamics`, `f.ac`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | The switching cell: buck, boost and the half-bridge (`/academy/power-electronics/switching-cells-and-steady-state-balance/`, en) | lesson | draft | Find the conversion ratio of the cell from volt-second balance, in both directions of power flow | `capacitors-inductors-and-rc-rl-transients`, `periodic-waveforms-average-rms-and-harmonics` |
 | 开关单元：Buck、Boost 与半桥 (`/academy/power-electronics/switching-cells-and-steady-state-balance-zh/`, zh-CN) | lesson | draft | 用伏秒平衡求出开关单元在两个功率方向上的变比 | `capacitors-inductors-and-rc-rl-transients-zh`, `periodic-waveforms-average-rms-and-harmonics-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- The steady-state equivalent circuit: conversion ratio with losses: Replace a converter in steady state by a DC equivalent circuit with an ideal conversion ratio and its loss elements, and read conversion ratio and efficiency off it.
-
-</details>
+| The steady-state equivalent circuit: conversion ratio with losses (`/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/`, en) | lesson | draft | Replace a converter in steady state by a DC circuit: an ideal transformer with the conversion ratio, and a resistance in series | `switching-cells-and-steady-state-balance` |
+| 稳态等效电路：计入损耗的变比 (`/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/`, zh-CN) | lesson | draft | 把稳态下的变换器换成一个直流电路：理想变压器加一只串联电阻 | `switching-cells-and-steady-state-balance-zh` |
 
 ### 2.2 Power semiconductor devices (`pe.devices`)
 
@@ -217,14 +213,12 @@ Requires: `f.electronics`, `pe.topologies`.
 
 Requires: `f.dynamics`, `f.ac`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Capacitors in power converters: Select a capacitor from ripple current, ESR, voltage derating and lifetime, as an output filter and as a DC link.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Capacitors in power converters (`/academy/power-electronics/capacitors-in-power-converters/`, en) | lesson | draft | Read the impedance curve of a capacitor and say what the part is at the switching frequency | `components`, `switching-cells-and-steady-state-balance` |
+| 功率变换器中的电容 (`/academy/power-electronics/capacitors-in-power-converters-zh/`, zh-CN) | lesson | draft | 读懂电容的阻抗曲线，说出它在开关频率下相当于什么元件 | `components`, `switching-cells-and-steady-state-balance-zh` |
 
 ### 2.4 Buck converter (`pe.buck`)
 
@@ -244,17 +238,18 @@ Requires: `pe.topologies`.
 
 Requires: `pe.buck`.
 
-**0 of 2 lessons written** · 3 website articles · 2 planned
+**1 of 2 lessons written** · 3 website articles · 1 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| The boost converter: a higher voltage from a lower one (`/academy/power-electronics/boost-converter-fundamentals/`, en) | lesson | draft | Derive the conversion ratio of the boost converter from volt-second balance, and its inductor current from charge balance | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance` |
+| Boost 变换器：从低电压得到高电压 (`/academy/power-electronics/boost-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 用伏秒平衡推导 Boost 变换器的电压变换比，用电荷平衡求出电感电流 | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance-zh` |
 | [Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/boost-converter-from-zero-to-everything/) | article | external | Design a boost converter from requirement to component values and explain why its control is harder than the buck's. | `buck-converter-fundamentals` |
 | [Buck–Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/buck-boost-converter-from-zero-to-everything/) | article | external | Compare the inverting and four-switch buck-boost converters and quantify the device stress paid for stepping both ways. | `boost-converter-from-zero-to-everything` |
 | [Ćuk, SEPIC and Zeta: The Fourth-Order Family](https://aipel.co.uk/resources/blog/cuk-sepic-zeta-converters/) | article | external | Choose between Cuk, SEPIC and Zeta converters from their port-current waveforms and capacitive energy transfer. | `buck-boost-converter-from-zero-to-everything` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Boost converter fundamentals: Derive the conversion ratio, the ripples and the device stresses of the boost converter and say why its output current is pulsed.
 - Buck-boost converter fundamentals: Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost.
 
 </details>

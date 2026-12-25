@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "k1-lifetime",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "ambient",
+    "kind": "range",
+    "label": {
+      "en": "Ambient temperature",
+      "zh-CN": "环境温度"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "k1-lifetime.f01",
+      "number": 45.0,
+      "value": {
+        "en": "45 °C",
+        "zh-CN": "45 °C"
+      },
+      "alt": {
+        "en": "Ambient temperature 45 degrees Celsius: the core is at 48.8 degrees, and the rule gives a lifetime of 246500 h, 28.1 years of continuous operation.",
+        "zh-CN": "环境温度 45 摄氏度：芯包温度 48.8 度，按法则估算寿命为 246500 h，即连续运行 28.1 年。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Core temperature",
+            "zh-CN": "芯包温度"
+          },
+          "value": {
+            "en": "48.8 °C",
+            "zh-CN": "48.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Lifetime",
+            "zh-CN": "寿命"
+          },
+          "value": {
+            "en": "246500 h",
+            "zh-CN": "246500 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Continuous operation",
+            "zh-CN": "连续运行"
+          },
+          "value": {
+            "en": "28.1 years",
+            "zh-CN": "28.1 年"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-lifetime.f02",
+      "number": 55.0,
+      "value": {
+        "en": "55 °C",
+        "zh-CN": "55 °C"
+      },
+      "alt": {
+        "en": "Ambient temperature 55 degrees Celsius: the core is at 58.8 degrees, and the rule gives a lifetime of 123200 h, 14.1 years of continuous operation.",
+        "zh-CN": "环境温度 55 摄氏度：芯包温度 58.8 度，按法则估算寿命为 123200 h，即连续运行 14.1 年。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Core temperature",
+            "zh-CN": "芯包温度"
+          },
+          "value": {
+            "en": "58.8 °C",
+            "zh-CN": "58.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Lifetime",
+            "zh-CN": "寿命"
+          },
+          "value": {
+            "en": "123200 h",
+            "zh-CN": "123200 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Continuous operation",
+            "zh-CN": "连续运行"
+          },
+          "value": {
+            "en": "14.1 years",
+            "zh-CN": "14.1 年"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-lifetime",
+      "number": 65.0,
+      "value": {
+        "en": "65 °C",
+        "zh-CN": "65 °C"
+      },
+      "alt": {
+        "en": "Ambient temperature 65 degrees Celsius: the core is at 68.8 degrees, and the rule gives a lifetime of 61600 h, 7.0 years of continuous operation.",
+        "zh-CN": "环境温度 65 摄氏度：芯包温度 68.8 度，按法则估算寿命为 61600 h，即连续运行 7.0 年。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Core temperature",
+            "zh-CN": "芯包温度"
+          },
+          "value": {
+            "en": "68.8 °C",
+            "zh-CN": "68.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Lifetime",
+            "zh-CN": "寿命"
+          },
+          "value": {
+            "en": "61600 h",
+            "zh-CN": "61600 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Continuous operation",
+            "zh-CN": "连续运行"
+          },
+          "value": {
+            "en": "7.0 years",
+            "zh-CN": "7.0 年"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-lifetime.f04",
+      "number": 75.0,
+      "value": {
+        "en": "75 °C",
+        "zh-CN": "75 °C"
+      },
+      "alt": {
+        "en": "Ambient temperature 75 degrees Celsius: the core is at 78.8 degrees, and the rule gives a lifetime of 30800 h, 3.5 years of continuous operation.",
+        "zh-CN": "环境温度 75 摄氏度：芯包温度 78.8 度，按法则估算寿命为 30800 h，即连续运行 3.5 年。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Core temperature",
+            "zh-CN": "芯包温度"
+          },
+          "value": {
+            "en": "78.8 °C",
+            "zh-CN": "78.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Lifetime",
+            "zh-CN": "寿命"
+          },
+          "value": {
+            "en": "30800 h",
+            "zh-CN": "30800 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Continuous operation",
+            "zh-CN": "连续运行"
+          },
+          "value": {
+            "en": "3.5 years",
+            "zh-CN": "3.5 年"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-lifetime.f05",
+      "number": 85.0,
+      "value": {
+        "en": "85 °C",
+        "zh-CN": "85 °C"
+      },
+      "alt": {
+        "en": "Ambient temperature 85 degrees Celsius: the core is at 88.8 degrees, and the rule gives a lifetime of 15400 h, 1.8 years of continuous operation.",
+        "zh-CN": "环境温度 85 摄氏度：芯包温度 88.8 度，按法则估算寿命为 15400 h，即连续运行 1.8 年。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Core temperature",
+            "zh-CN": "芯包温度"
+          },
+          "value": {
+            "en": "88.8 °C",
+            "zh-CN": "88.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Lifetime",
+            "zh-CN": "寿命"
+          },
+          "value": {
+            "en": "15400 h",
+            "zh-CN": "15400 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Continuous operation",
+            "zh-CN": "连续运行"
+          },
+          "value": {
+            "en": "1.8 years",
+            "zh-CN": "1.8 年"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k1-lifetime.f06",
+      "number": 95.0,
+      "value": {
+        "en": "95 °C",
+        "zh-CN": "95 °C"
+      },
+      "alt": {
+        "en": "Ambient temperature 95 degrees Celsius: the core is at 98.8 degrees, and the rule gives a lifetime of 7700 h, 0.9 years of continuous operation.",
+        "zh-CN": "环境温度 95 摄氏度：芯包温度 98.8 度，按法则估算寿命为 7700 h，即连续运行 0.9 年。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Core temperature",
+            "zh-CN": "芯包温度"
+          },
+          "value": {
+            "en": "98.8 °C",
+            "zh-CN": "98.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Lifetime",
+            "zh-CN": "寿命"
+          },
+          "value": {
+            "en": "7700 h",
+            "zh-CN": "7700 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Continuous operation",
+            "zh-CN": "连续运行"
+          },
+          "value": {
+            "en": "0.9 years",
+            "zh-CN": "0.9 年"
+          }
+        }
+      ]
+    }
+  ]
+}

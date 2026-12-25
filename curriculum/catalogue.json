@@ -1827,6 +1827,7 @@
     "next": [
       "buck-open-lab",
       "buck-converter",
+      "boost-converter-fundamentals",
       "gate-drive-requirements"
     ],
     "estimated_time": 120,
@@ -2645,6 +2646,7 @@
       "periodic-waveforms-average-rms-and-harmonics"
     ],
     "next": [
+      "steady-state-equivalent-circuit-and-efficiency",
       "the-ideal-switch-and-real-devices"
     ],
     "learning_objectives": [
@@ -2691,6 +2693,7 @@
       "periodic-waveforms-average-rms-and-harmonics-zh"
     ],
     "next": [
+      "steady-state-equivalent-circuit-and-efficiency-zh",
       "the-ideal-switch-and-real-devices-zh"
     ],
     "learning_objectives": [
@@ -2928,7 +2931,7 @@
       "Account for the energy of the output capacitances, which no gate drive removes"
     ],
     "next": [
-      "buck-converter-fundamentals"
+      "capacitors-in-power-converters"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -2980,7 +2983,7 @@
       "算清输出电容的能量，这部分损耗靠任何栅极驱动都消除不了"
     ],
     "next": [
-      "gate-drive-requirements-zh"
+      "capacitors-in-power-converters-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3760,6 +3763,280 @@
         "id": "aipe-thermal",
         "licence_class": "open_source",
         "optional": true
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The steady-state equivalent circuit: conversion ratio with losses",
+    "slug": "steady-state-equivalent-circuit-and-efficiency",
+    "domain": "power-electronics",
+    "track": "dc-dc-conversion",
+    "module": "pe.topologies",
+    "concept": "steady-state-equivalent-circuit-and-efficiency",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md",
+    "language": "en",
+    "prerequisites": [
+      "switching-cells-and-steady-state-balance"
+    ],
+    "next": [
+      "the-ideal-switch-and-real-devices"
+    ],
+    "learning_objectives": [
+      "Replace a converter in steady state by a DC circuit: an ideal transformer with the conversion ratio, and a resistance in series",
+      "Read the output voltage and the efficiency off that circuit, in both directions of power flow",
+      "Explain why the boost direction has a largest conversion ratio, and find it"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/converter_equivalent_circuit.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "稳态等效电路：计入损耗的变比",
+    "slug": "steady-state-equivalent-circuit-and-efficiency-zh",
+    "domain": "power-electronics",
+    "track": "dc-dc-conversion",
+    "module": "pe.topologies",
+    "concept": "steady-state-equivalent-circuit-and-efficiency",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "switching-cells-and-steady-state-balance-zh"
+    ],
+    "next": [
+      "the-ideal-switch-and-real-devices-zh"
+    ],
+    "learning_objectives": [
+      "把稳态下的变换器换成一个直流电路：理想变压器加一只串联电阻",
+      "从这个电路上读出两个功率方向的输出电压和效率",
+      "说明为什么升压方向的变比有最大值，并把它求出来"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/converter_equivalent_circuit.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Capacitors in power converters",
+    "slug": "capacitors-in-power-converters",
+    "domain": "power-electronics",
+    "track": "devices-and-components",
+    "module": "pe.passives",
+    "concept": "capacitors-in-power-converters",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.md",
+    "language": "en",
+    "prerequisites": [
+      "components",
+      "switching-cells-and-steady-state-balance"
+    ],
+    "next": [
+      "buck-converter-fundamentals"
+    ],
+    "learning_objectives": [
+      "Read the impedance curve of a capacitor and say what the part is at the switching frequency",
+      "Compute the ripple voltage with series resistance, the loss of the ripple current and the temperature of the core",
+      "Check a capacitor as an output filter and as a DC link: ripple current, lifetime and voltage"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/capacitor_selection.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "功率变换器中的电容",
+    "slug": "capacitors-in-power-converters-zh",
+    "domain": "power-electronics",
+    "track": "devices-and-components",
+    "module": "pe.passives",
+    "concept": "capacitors-in-power-converters",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "components",
+      "switching-cells-and-steady-state-balance-zh"
+    ],
+    "next": [
+      "gate-drive-requirements-zh"
+    ],
+    "learning_objectives": [
+      "读懂电容的阻抗曲线，说出它在开关频率下相当于什么元件",
+      "计算带串联电阻时的纹波电压、纹波电流引起的损耗和芯包温度",
+      "按输出滤波和直流母线两种用途校核一只电容：纹波电流、寿命和电压"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/capacitor_selection.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The boost converter: a higher voltage from a lower one",
+    "slug": "boost-converter-fundamentals",
+    "domain": "power-electronics",
+    "track": "dc-dc-conversion",
+    "module": "pe.boost",
+    "concept": "boost-converter-fundamentals",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.md",
+    "language": "en",
+    "prerequisites": [
+      "buck-converter-fundamentals",
+      "switching-cells-and-steady-state-balance"
+    ],
+    "next": [
+      "gate-drive-requirements"
+    ],
+    "learning_objectives": [
+      "Derive the conversion ratio of the boost converter from volt-second balance, and its inductor current from charge balance",
+      "Compute the ripple of the inductor current and of the output voltage, and the voltage and current that the switch and the diode must stand",
+      "Say why the output capacitor works harder here than in a buck converter, and what happens at light load"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/boost_converter.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Boost 变换器：从低电压得到高电压",
+    "slug": "boost-converter-fundamentals-zh",
+    "domain": "power-electronics",
+    "track": "dc-dc-conversion",
+    "module": "pe.boost",
+    "concept": "boost-converter-fundamentals",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "buck-converter-fundamentals",
+      "switching-cells-and-steady-state-balance-zh"
+    ],
+    "next": [
+      "gate-drive-requirements-zh"
+    ],
+    "learning_objectives": [
+      "用伏秒平衡推导 Boost 变换器的电压变换比，用电荷平衡求出电感电流",
+      "计算电感电流纹波和输出电压纹波，以及开关和二极管必须承受的电压和电流",
+      "说明为什么这里的输出电容比 Buck 变换器的负担更重，以及轻载时会发生什么"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/boost_converter.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
       }
     ],
     "sources_verification": "not-verified-online"

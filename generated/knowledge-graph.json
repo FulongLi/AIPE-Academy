@@ -323,11 +323,15 @@
         {
           "id": "02-components",
           "lesson_status": {
+            "capacitors-in-power-converters": "draft",
+            "capacitors-in-power-converters-zh": "draft",
             "components": "outline",
             "conduction-and-switching-behaviour": "draft",
             "conduction-and-switching-behaviour-zh": "draft",
             "reading-a-power-device-datasheet": "draft",
             "reading-a-power-device-datasheet-zh": "draft",
+            "steady-state-equivalent-circuit-and-efficiency": "draft",
+            "steady-state-equivalent-circuit-and-efficiency-zh": "draft",
             "switching-cells-and-steady-state-balance": "draft",
             "switching-cells-and-steady-state-balance-zh": "draft",
             "the-ideal-switch-and-real-devices": "draft",
@@ -336,13 +340,17 @@
           "lessons": [
             "switching-cells-and-steady-state-balance",
             "switching-cells-and-steady-state-balance-zh",
+            "steady-state-equivalent-circuit-and-efficiency",
+            "steady-state-equivalent-circuit-and-efficiency-zh",
             "components",
             "the-ideal-switch-and-real-devices",
             "the-ideal-switch-and-real-devices-zh",
             "reading-a-power-device-datasheet",
             "reading-a-power-device-datasheet-zh",
             "conduction-and-switching-behaviour",
-            "conduction-and-switching-behaviour-zh"
+            "conduction-and-switching-behaviour-zh",
+            "capacitors-in-power-converters",
+            "capacitors-in-power-converters-zh"
           ],
           "modules": [
             "pe.topologies",
@@ -358,6 +366,8 @@
           "gate": "G1",
           "id": "03-converters",
           "lesson_status": {
+            "boost-converter-fundamentals": "draft",
+            "boost-converter-fundamentals-zh": "draft",
             "buck-converter": "draft",
             "buck-converter-fundamentals": "available",
             "buck-open-lab": "available",
@@ -396,6 +406,8 @@
             "buck-converter-fundamentals",
             "buck-open-lab",
             "buck-converter",
+            "boost-converter-fundamentals",
+            "boost-converter-fundamentals-zh",
             "gate-drive-requirements",
             "gate-drive-requirements-zh",
             "high-side-driving-and-isolation",
@@ -911,7 +923,7 @@
       }
     }
   ],
-  "lesson_count": 112,
+  "lesson_count": 118,
   "modules": [
     {
       "academic_references": [],
@@ -1524,6 +1536,8 @@
         "stage": "02-components"
       },
       "lessons": [
+        "capacitors-in-power-converters",
+        "capacitors-in-power-converters-zh",
         "components"
       ],
       "related": [
@@ -1533,7 +1547,7 @@
         "f.dynamics",
         "f.ac"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Capacitors and inductors as real components: ESR, ESL, ripple-current ratings, saturation and tolerance.",
         "zh": "作为真实元件的电容与电感：ESR、ESL、纹波电流额定值、饱和与公差。"
@@ -1567,6 +1581,8 @@
       "lessons": [
         "buck-converter-fundamentals",
         "converters",
+        "steady-state-equivalent-circuit-and-efficiency",
+        "steady-state-equivalent-circuit-and-efficiency-zh",
         "switching-cells-and-steady-state-balance",
         "switching-cells-and-steady-state-balance-zh"
       ],
@@ -1651,6 +1667,8 @@
         "stage": "03-converters"
       },
       "lessons": [
+        "boost-converter-fundamentals",
+        "boost-converter-fundamentals-zh",
         "converters"
       ],
       "parent": "pe.topologies",
@@ -1658,7 +1676,7 @@
       "requires": [
         "pe.buck"
       ],
-      "status": "outline",
+      "status": "draft",
       "summary": {
         "en": "Step-up and inverting converters, their conversion ratios, stresses and the right-half-plane zero.",
         "zh": "升压与反相变换器，它们的变比、应力以及右半平面零点。"
