@@ -1,28 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 168.01" width="720" height="274.93" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 121.76" width="720" height="199.25" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Loss sets the temperature, and the temperature sets the loss</title>
 <desc id="figure-desc">Two boxes in a ring. The loss model turns current and junction temperature into a loss of 9.21 W. The thermal network turns the loss into a junction temperature of 113.2 degrees Celsius, which goes back into the loss model. The loop gain is 0.17.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">Loss sets the temperature, and the temperature sets the loss</text>
 <text x="6" y="22.55" class="s secf">The electro-thermal loop of one device at rated current</text>
-<g transform="translate(0 13.8)">
-<rect x="14" y="44" width="190" height="50" rx="6" class="neutral f"/>
-<text x="109" y="67.01" class="" text-anchor="middle">loss model</text>
-<text x="109" y="76.55" class="s secf" text-anchor="middle">temperature → loss</text>
-<rect x="236" y="44" width="190" height="50" rx="6" class="neutral f"/>
-<text x="331" y="67.01" class="" text-anchor="middle">thermal network</text>
-<text x="331" y="76.55" class="s secf" text-anchor="middle">loss → temperature</text>
-<line x1="110" y1="44" x2="110" y2="28" class="s2"/>
-<line x1="110" y1="28" x2="330" y2="28" class="s2"/>
-<line x1="330" y1="28" x2="330" y2="39.72" class="s2"/>
-<polygon points="330,44 331.8,39.72 328.2,39.72" class="s2f" style="stroke:none"/>
-<line x1="330" y1="94" x2="330" y2="110" class="s1"/>
-<line x1="330" y1="110" x2="110" y2="110" class="s1"/>
-<line x1="110" y1="110" x2="110" y2="98.28" class="s1"/>
-<polygon points="110,94 108.2,98.28 111.8,98.28" class="s1f" style="stroke:none"/>
-<text x="220" y="24.94" class="s" text-anchor="middle">loss 9.21 W</text>
-<text x="220" y="118.8" class="s" text-anchor="middle">junction 113.2 °C</text>
+<g transform="translate(0 14.63)">
+<line x1="163.51" y1="34" x2="272.22" y2="34" class="ink"/>
+<polygon points="276.49,34 272.22,32.2 272.22,35.8" class="inkf" style="stroke:none"/>
+<text x="218.17" y="30.33" class="s" text-anchor="middle">loss 9.21 W</text>
+<rect x="23.78" y="16.97" width="139.72" height="34.07" rx="3.06" class="neutral f"/>
+<text x="93.65" y="31.59" class="" text-anchor="middle">loss model</text>
+<text x="93.65" y="41.49" class="s secf" text-anchor="middle">temperature → loss</text>
+<rect x="276.49" y="16.97" width="139.72" height="34.07" rx="3.06" class="neutral f"/>
+<text x="346.35" y="31.59" class="" text-anchor="middle">thermal network</text>
+<text x="346.35" y="41.49" class="s secf" text-anchor="middle">loss → temperature</text>
+<polyline points="346.35,51.03 346.35,62.03 93.65,62.03" class="ink"/>
+<line x1="93.65" y1="62.03" x2="93.65" y2="55.31" class="ink"/>
+<polygon points="93.65,51.03 91.85,55.31 95.44,55.31" class="inkf" style="stroke:none"/>
+<text x="220" y="71.57" class="s secf" text-anchor="middle">junction temperature 113.2 °C</text>
 </g>
-<g transform="translate(0 139.05)">
+<g transform="translate(0 92.8)">
 <text x="6" y="12.83" class="s secf">Loop gain 0.17: one kelvin more raises the loss enough for 0.17 K more. Device and cooling path with</text>
 <text x="6" y="23.47" class="s secf">assumed figures; model result.</text>
 </g>
