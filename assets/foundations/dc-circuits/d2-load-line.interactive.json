@@ -67,8 +67,8 @@
         "zh-CN": "0.6 Ω"
       },
       "alt": {
-        "en": "Load 0.6 Ω, a heavy load, near the short-circuit current: the lines cross at 4 V and 6.7 A, and the load takes 26.7 W.",
-        "zh-CN": "负载 0.6 Ω，重载，接近短路电流：两线交于 4 V、6.7 A，负载得到 26.7 W。"
+        "en": "Load 0.6 Ω, less than the resistance of the source, a heavier load: the lines cross at 4 V and 6.7 A, and the load takes 26.7 W.",
+        "zh-CN": "负载 0.6 Ω，小于电源的电阻，负载较重：两线交于 4 V、6.7 A，负载得到 26.7 W。"
       },
       "readouts": [
         {
@@ -155,8 +155,8 @@
         "zh-CN": "2.4 Ω"
       },
       "alt": {
-        "en": "Load 2.4 Ω, a light load, near the open-circuit voltage: the lines cross at 8 V and 3.3 A, and the load takes 26.7 W.",
-        "zh-CN": "负载 2.4 Ω，轻载，接近开路电压：两线交于 8 V、3.3 A，负载得到 26.7 W。"
+        "en": "Load 2.4 Ω, more than the resistance of the source, a lighter load: the lines cross at 8 V and 3.3 A, and the load takes 26.7 W.",
+        "zh-CN": "负载 2.4 Ω，大于电源的电阻，负载较轻：两线交于 8 V、3.3 A，负载得到 26.7 W。"
       },
       "readouts": [
         {
@@ -199,8 +199,8 @@
         "zh-CN": "4.8 Ω"
       },
       "alt": {
-        "en": "Load 4.8 Ω, a light load, near the open-circuit voltage: the lines cross at 9.6 V and 2 A, and the load takes 19.2 W.",
-        "zh-CN": "负载 4.8 Ω，轻载，接近开路电压：两线交于 9.6 V、2 A，负载得到 19.2 W。"
+        "en": "Load 4.8 Ω, more than the resistance of the source, a lighter load: the lines cross at 9.6 V and 2 A, and the load takes 19.2 W.",
+        "zh-CN": "负载 4.8 Ω，大于电源的电阻，负载较轻：两线交于 9.6 V、2 A，负载得到 19.2 W。"
       },
       "readouts": [
         {
@@ -243,8 +243,8 @@
         "zh-CN": "9.6 Ω"
       },
       "alt": {
-        "en": "Load 9.6 Ω, a light load, near the open-circuit voltage: the lines cross at 10.7 V and 1.1 A, and the load takes 11.9 W.",
-        "zh-CN": "负载 9.6 Ω，轻载，接近开路电压：两线交于 10.7 V、1.1 A，负载得到 11.9 W。"
+        "en": "Load 9.6 Ω, more than the resistance of the source, a lighter load: the lines cross at 10.7 V and 1.1 A, and the load takes 11.9 W.",
+        "zh-CN": "负载 9.6 Ω，大于电源的电阻，负载较轻：两线交于 10.7 V、1.1 A，负载得到 11.9 W。"
       },
       "readouts": [
         {

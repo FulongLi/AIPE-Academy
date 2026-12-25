@@ -41,12 +41,13 @@ def fig_loop() -> Figure:
                    f"上方导线上面的箭头从电源指向电阻，表示 {amps} 安的电流。电阻上端标正号，下端标负号。电阻吸收 {watts} 瓦。"))
     sch = Schematic(fig, y=14.0)
     source = sch.part("source_dc", (2, 7), label=sym("V"), value=f"{volts} V", side="left")
-    res = sch.part("resistor", (14, 7), label=sym("R"), value=f"{ohms} {OMEGA}")
+    res = sch.part("resistor", (14, 7), label=sym("R"), value=f"{ohms} {OMEGA}", side="left")
     sch.wire(source.pin("p"), (2, 4), (14, 4), res.pin("a"))
     sch.wire(res.pin("b"), (14, 10), (2, 10), source.pin("n"))
     sch.arrow((6, 3.5), (10, 3.5), sym("i") + f" = {amps} A", side="above")
-    sch.label((13, 5.5), "+", "left", "")
-    sch.label((13, 8.5), MINUS, "left", "")
+    sch.label((14.5, 5.5), "+", "right", "")
+    sch.label((14.5, 7), sym("v") + f" = {volts} V", "right", "")
+    sch.label((14.5, 8.5), MINUS, "right", "")
     sch.draw()
     fig.cursor = size("small") * 0.4
     fig.note(T(f"The resistor takes {volts} V × {amps} A = {watts} W and turns it into heat.",
@@ -78,7 +79,8 @@ def fig_directions() -> Figure:
         low = sch.terminal((9 + dx, 10 + dy), MINUS, "left")
         sch.wire(top, part.pin("a" if k == 0 else "p"))
         sch.wire(part.pin("b" if k == 0 else "n"), low)
-        sch.arrow((10 + dx, 2.2 + dy), (10 + dx, 3.8 + dy), sym("i") + f" = {sign}{amps} A", side="right")
+        sch.arrow((10 + dx, 2.2 + dy), (10 + dx, 3.8 + dy))
+        sch.label((10.5 + dx, 2.8 + dy), sym("i") + f" = {sign}{amps} A", "right")
         note = sym("p") + f" = {sign}{watts} W" + T(": ", "：") + (T("power taken", "吸收功率") if k == 0 else T("power delivered", "发出功率"))
         sch.frame(-1.0 + dx, 0.0 + dy, 19.0 + dx, 12.0 + dy, note)
     sch.draw()
@@ -116,7 +118,7 @@ def fig_ohm() -> Figure:
     plot.label(at, v(lab_module.ohm(i=at, r=ohms)["voltage"]), f"{trim(ohms)} {OMEGA}", "end", dx=-units(6), dy=-units(5))
     plot.label(at, v(lab_module.ohm(i=at, r=small)["voltage"]), f"{trim(small)} {OMEGA}", "start", dx=units(2), dy=size("small") * 1.4)
     plot.xaxis()
-    plot.xticks([0, 1, 2.5, 4, 5], ["0", "1", "2.5", "4", "5 A"])
+    plot.xticks([0, 2.5, 5], ["0", "2.5", "5 A"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T(f"{trim(ohms)} {OMEGA}: the load", f"{trim(ohms)} {OMEGA}：负载")),
                 ("line", "s2", T(f"{trim(small)} {OMEGA}: a smaller resistor", f"{trim(small)} {OMEGA}：较小的电阻")),
@@ -131,33 +133,41 @@ def fig_kirchhoff() -> Figure:
     i_top, i_bottom, i_load = (trim(v(balance[key])) for key in ("top_current", "bottom_current", "load_current"))
     fig = Figure(180, T(f"At the node {i_top} A arrives and {i_bottom} A + {i_load} A leave; round the loop {source} V = {across} V + {out} V",
                         f"节点处流入 {i_top} A，流出 {i_bottom} A + {i_load} A；沿回路 {source} V = {across} V + {out} V"),
-                 T(f"A source of {source} V, two resistors of {top} {OMEGA} and a load of {load} {OMEGA}, with the currents and the node voltage",
-                   f"{source} V 的电源、两只 {top} {OMEGA} 的电阻和 {load} {OMEGA} 的负载，标出各电流和节点电压"),
+                 T(f"A source of {source} V, two resistors of {top} {OMEGA} and a load of {load} {OMEGA}, with the currents and the polarity of every voltage",
+                   f"{source} V 的电源、两只 {top} {OMEGA} 的电阻和 {load} {OMEGA} 的负载，标出各电流和每个电压的极性"),
                  T(f"A circuit. A DC source of {source} volts feeds a resistor R1 of {top} ohms along the upper wire. Behind it, at a "
                    f"marked node, a resistor R2 of {bottom} ohms and a load resistor of {load} ohms stand side by side between the upper "
                    f"and the lower wire. Arrows show {i_top} amperes arriving at the node through R1, {i_bottom} amperes leaving down "
-                   f"through R2 and {i_load} amperes leaving through the load. The node is at {out} volts.",
+                   f"through R2 and {i_load} amperes leaving through the load. Every resistor carries a plus sign at the end where its current "
+                   f"enters and a minus sign at the other end.",
                    f"一个电路。{source} 伏的直流电源沿上方导线接 {top} 欧的电阻 R1。在它后面一个标出的节点处，{bottom} 欧的电阻 R2 和 "
                    f"{load} 欧的负载电阻并排接在上下两条导线之间。箭头表示 {i_top} 安经 R1 流入节点，{i_bottom} 安经 R2 向下流出，"
-                   f"{i_load} 安经负载流出。节点电压为 {out} 伏。"))
+                   f"{i_load} 安经负载流出。每只电阻在电流流入的一端标正号，另一端标负号。"))
+    # The phone edition has no room for the values beside the names: the subtitle states them.
+    ohms = lambda text: None if narrow() else f"{text} {OMEGA}"
     sch = Schematic(fig, y=14.0)
     src = sch.part("source_dc", (2, 7), label=sym("V"), value=f"{source} V", side="left")
-    r1 = sch.part("resistor", (8, 4), "left", label=sym("R", "1"), value=f"{top} {OMEGA}")
-    r2 = sch.part("resistor", (15, 7), label=sym("R", "2"), value=f"{bottom} {OMEGA}")
-    rl = sch.part("resistor", (22, 7), label=sym("R", "L"), value=f"{load} {OMEGA}")
+    r1 = sch.part("resistor", (8, 4), "left", label=sym("R", "1"), value=ohms(top))
+    r2 = sch.part("resistor", (16, 7), label=sym("R", "2"), value=ohms(bottom))
+    rl = sch.part("resistor", (25, 7), label=sym("R", "L"), value=ohms(load))
     sch.wire(src.pin("p"), (2, 4), r1.pin("a"))
-    sch.wire(r1.pin("b"), sch.node((15, 4)), (22, 4), rl.pin("a"))
-    sch.wire((15, 4), r2.pin("a"))
-    sch.wire(rl.pin("b"), (22, 10), (2, 10), src.pin("n"))
-    sch.wire(r2.pin("b"), (15, 10))
-    sch.arrow((10.5, 3.5), (14, 3.5), f"{i_top} A", side="above")
-    sch.arrow((14, 5.4), (14, 8.6), f"{i_bottom} A", side="left")
-    sch.arrow((21, 5.4), (21, 8.6), f"{i_load} A", side="left")
-    sch.label((17.5, 4), f"{out} V", "above", "")
+    sch.wire(r1.pin("b"), sch.node((16, 4)), (25, 4), rl.pin("a"))
+    sch.wire((16, 4), r2.pin("a"))
+    sch.wire(rl.pin("b"), (25, 10), (2, 10), src.pin("n"))
+    sch.wire(r2.pin("b"), (16, 10))
+    sch.arrow((11, 3.5), (15, 3.5), f"{i_top} A", side="above")
+    sch.arrow((15, 5.4), (15, 8.6), f"{i_bottom} A", side="left")
+    sch.arrow((24, 5.4), (24, 8.6), f"{i_load} A", side="left")
+    # The polarity of every voltage: plus where the current enters a resistor.
+    sch.label((6, 4), "+", "below", "")
+    sch.label((10, 4), MINUS, "below", "")
+    for x in (16, 25):
+        sch.label((x + 0.5, 5.3), "+", "right", "")
+        sch.label((x + 0.5, 8.7), MINUS, "right", "")
     sch.draw()
     fig.cursor = size("small") * 0.4
-    fig.note(T(f"Voltages: {across} V across R1 and {out} V across R2 and the load add up to the {source} V of the source.",
-               f"电压：R1 两端 {across} V，R2 和负载两端 {out} V，加起来就是电源的 {source} V。"))
+    fig.note(T(f"Voltages: {across} V across the resistor in the upper wire and {out} V across each upright one add up to the {source} V of the source.",
+               f"电压：上方导线中的电阻两端 {across} V，两只竖立的电阻两端各 {out} V，加起来就是电源的 {source} V。"))
     return fig
 
 
@@ -173,7 +183,7 @@ def load_name(load: float | None) -> str:
 def load_readouts(load: float | None) -> tuple[str, str, str]:
     """Output voltage, load current and efficiency of a step, as the frame and the read-outs print them."""
     row = load_row(load)
-    return f"{trim(v(row['output_voltage']))} V", f"{trim(v(row['load_current']))} A", f"{trim(100 * v(row['efficiency']))} %"
+    return f"{trim(v(row['output_voltage']))} V", f"{v(row['load_current']):.2f} A", f"{trim(100 * v(row['efficiency']))} %"
 
 
 def fig_divider(load: float | None = DEFAULT_LOAD) -> Figure:
@@ -187,8 +197,8 @@ def fig_divider(load: float | None = DEFAULT_LOAD) -> Figure:
     top = 3.0 * s + 8.0
     bar, gap = 26.0, 4.2 * s
     fig = Figure(top + 2 * bar + 2 * gap + 1.8 * s,
-                 T("The heavier the load, the lower the output, and most of the power stays in the divider",
-                   "负载越重，输出电压越低，而大部分功率都留在分压器里"),
+                 T("The more current the load draws, the lower the output, and most of the power stays in the divider",
+                   "负载取用的电流越大，输出电压越低，而大部分功率都留在分压器里"),
                  T(f"Output voltage in volts and the power drawn from the {trim(v(row['input_voltage']))} V source in watts, for one load on the divider",
                    f"分压器接一个负载时的输出电压（伏）和从 {trim(v(row['input_voltage']))} V 电源取用的功率（瓦）"),
                  T(f"Two horizontal bars for a load of {trim(DEFAULT_LOAD)} ohms on a divider of two {trim(v(row['r_top']))} ohm resistors. "
@@ -260,30 +270,34 @@ def fig_source() -> Figure:
     src = lab()["real_source"]
     open_v, inner, amps, terminal = (trim(v(src[key])) for key in ("open_circuit_voltage", "internal_resistance", "load_current", "terminal_voltage"))
     short, drop = trim(v(src["short_circuit_current"])), trim(v(src["internal_voltage_drop"]))
+    delivered = trim(v(src["power_delivered"]), 2)
     fig = Figure(180, T(f"A real source is an ideal one behind a resistance: at {amps} A its terminals show {terminal} V",
                         f"实际电源等于理想电源串联一个电阻：输出 {amps} A 时端子上只有 {terminal} V"),
                  T(f"An ideal source of {open_v} V in series with an internal resistance of {inner} {OMEGA} (assumed), and a load that draws {amps} A",
                    f"{open_v} V 的理想电源串联 {inner} {OMEGA} 的内阻（假设值），负载取用 {amps} A"),
                  T(f"A circuit. Inside a dashed outline, an ideal DC source of {open_v} volts and a resistor of {inner} ohms in series "
-                   f"with it make up the real source; two open circles are its terminals. A block to the right stands for a load that "
-                   f"draws {amps} amperes. The resistor drops {drop} volts, so the voltage between the terminals is {terminal} volts.",
-                   f"一个电路。虚线框内，{open_v} 伏的理想直流电源和与它串联的 {inner} 欧电阻一起构成实际电源；两个空心圆是它的端子。"
-                   f"右边的方块代表取用 {amps} 安的负载。电阻上降掉 {drop} 伏，所以两个端子之间的电压是 {terminal} 伏。"))
+                   f"with it make up the real source; two open circles are its terminals, the upper one marked plus. A block to the right stands for a load that "
+                   f"draws {amps} amperes; an arrow above the upper wire points from the source to the load. The resistor drops {drop} volts, so the voltage between the terminals is {terminal} volts.",
+                   f"一个电路。虚线框内，{open_v} 伏的理想直流电源和与它串联的 {inner} 欧电阻一起构成实际电源；两个空心圆是它的端子，上面一个标正号。"
+                   f"右边的方块代表取用 {amps} 安的负载，上方导线上面的箭头从电源指向负载。电阻上降掉 {drop} 伏，所以两个端子之间的电压是 {terminal} 伏。"))
     sch = Schematic(fig, y=14.0)
     ideal = sch.part("source_dc", (3, 7), label=sym("V"), value=f"{open_v} V", side="left")
     res = sch.part("resistor", (9, 4), "left", label=sym("R", "i"), value=f"{inner} {OMEGA}", accent=True)
-    plus = sch.terminal((15, 4))
-    minus = sch.terminal((15, 10))
-    block = sch.box(20, 3, 6, 8, [T("load", "负载"), f"{amps} A"])
+    plus = sch.terminal((15, 4), "+", "below")
+    minus = sch.terminal((15, 10), MINUS, "above")
+    block = sch.box(24, 3, 6, 8, [T("load", "负载"), f"{amps} A"])
     sch.wire(ideal.pin("p"), (3, 4), res.pin("a"))
     sch.wire(res.pin("b"), plus)
-    sch.wire(plus, (20, 4))
+    sch.wire(plus, (24, 4))
     sch.wire(ideal.pin("n"), (3, 10), minus)
-    sch.wire(minus, (20, 10))
-    sch.label((17, 7), f"{terminal} V", "right", "")
+    sch.wire(minus, (24, 10))
+    sch.label((16, 7), sym("v") + f" = {terminal} V", "right", "")
+    sch.arrow((17.5, 3.5), (21.5, 3.5), sym("i") + f" = {amps} A", side="above")
     sch.frame(-3.0, 0.5, 13.0, 12.0, T("the real source", "实际电源"))
     sch.draw()
     fig.cursor = size("small") * 0.4
+    fig.note(T(f"With the current counted out of the plus terminal, {terminal} V × {amps} A = {delivered} W is the power the source delivers.",
+               f"电流的方向取为从正端流出时，{terminal} V × {amps} A = {delivered} W 就是电源发出的功率。"))
     fig.note(T(f"Nothing connected: {open_v} V, the open-circuit voltage. Terminals joined by a wire: {short} A, the short-circuit current.",
                f"什么都不接：{open_v} V，即开路电压。用导线把两个端子短接：{short} A，即短路电流。"))
     return fig

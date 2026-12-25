@@ -6,26 +6,27 @@
 <text x="6" y="22.55" class="s secf">A source of 12 V and a resistor of 4.8 Ω, the load of the small converter, with the current arrow and</text>
 <text x="6" y="33.18" class="s secf">the polarity</text>
 <g transform="translate(0 -3.56)">
-<polyline points="143.03,79 143.03,66 299.03,66 299.03,79" class="ink"/>
-<polyline points="299.03,131 299.03,144 143.03,144 143.03,131" class="ink"/>
-<path d="M 143.03 118 L 143.03 131" class="ink"/>
-<path d="M 156.03 105 C 156.03 112.18 150.2 118 143.03 118 C 135.85 118 130.03 112.18 130.03 105 C 130.03 97.82 135.85 92 143.03 92 C 150.2 92 156.03 97.82 156.03 105 Z" class="ink"/>
-<path d="M 143.03 79 L 143.03 92" class="ink"/>
-<path d="M 139.13 99.15 L 146.93 99.15" class="ink"/>
-<path d="M 143.03 95.25 L 143.03 103.05" class="ink"/>
-<path d="M 139.13 110.85 L 146.93 110.85" class="ink"/>
-<path d="M 299.03 131 L 299.03 118" class="ink"/>
-<path d="M 299.03 92 L 299.03 79" class="ink"/>
-<path d="M 292.53 105 L 292.53 92 L 305.53 92 L 305.53 118 L 292.53 118 L 292.53 105" class="ink"/>
-<line x1="195.03" y1="59.5" x2="242.75" y2="59.5" class="s2 thick"/>
-<polygon points="247.03,59.5 242.75,57.7 242.75,61.3" class="s2f" style="stroke:none"/>
-<text x="122.23" y="103.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
-<text x="122.23" y="112.94" class="secf" text-anchor="end">12 V</text>
-<text x="313.33" y="103.01" class="" text-anchor="start"><tspan font-style="italic">R</tspan></text>
-<text x="313.33" y="112.94" class="secf" text-anchor="start">4.8 Ω</text>
-<text x="221.03" y="53.12" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan> = 2.5 A</text>
-<text x="280.18" y="88.48" class="" text-anchor="end">+</text>
-<text x="280.18" y="127.48" class="" text-anchor="end">−</text>
+<polyline points="137.33,79 137.33,66 293.33,66 293.33,79" class="ink"/>
+<polyline points="293.33,131 293.33,144 137.33,144 137.33,131" class="ink"/>
+<path d="M 137.33 118 L 137.33 131" class="ink"/>
+<path d="M 150.33 105 C 150.33 112.18 144.5 118 137.33 118 C 130.15 118 124.33 112.18 124.33 105 C 124.33 97.82 130.15 92 137.33 92 C 144.5 92 150.33 97.82 150.33 105 Z" class="ink"/>
+<path d="M 137.33 79 L 137.33 92" class="ink"/>
+<path d="M 133.43 99.15 L 141.23 99.15" class="ink"/>
+<path d="M 137.33 95.25 L 137.33 103.05" class="ink"/>
+<path d="M 133.43 110.85 L 141.23 110.85" class="ink"/>
+<path d="M 293.33 131 L 293.33 118" class="ink"/>
+<path d="M 293.33 92 L 293.33 79" class="ink"/>
+<path d="M 286.83 105 L 286.83 92 L 299.83 92 L 299.83 118 L 286.83 118 L 286.83 105" class="ink"/>
+<line x1="189.33" y1="59.5" x2="237.05" y2="59.5" class="s2 thick"/>
+<polygon points="241.33,59.5 237.05,57.7 237.05,61.3" class="s2f" style="stroke:none"/>
+<text x="116.53" y="103.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="116.53" y="112.94" class="secf" text-anchor="end">12 V</text>
+<text x="279.03" y="103.01" class="" text-anchor="end"><tspan font-style="italic">R</tspan></text>
+<text x="279.03" y="112.94" class="secf" text-anchor="end">4.8 Ω</text>
+<text x="215.33" y="53.12" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan> = 2.5 A</text>
+<text x="305.68" y="88.48" class="" text-anchor="start">+</text>
+<text x="305.68" y="107.98" class="" text-anchor="start"><tspan font-style="italic">v</tspan> = 12 V</text>
+<text x="305.68" y="127.48" class="" text-anchor="start">−</text>
 </g>
 <g transform="translate(0 144.11)">
 <text x="6" y="13.57" class="s secf">The resistor takes 12 V × 2.5 A = 30 W and turns it into heat.</text>
