@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 486.96" width="290" height="320.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Left of the boundary the tank is capacitive and the bridge switches hard; a converter stays to the right</title>
+<desc id="figure-desc">The gain curve of the rated load. The region below 60 kHz is shaded: there the tank is capacitive. Three markers on the falling part of the curve show the operating points for three input voltages, to the right of the shaded region.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Left of the boundary the tank is</text>
+<text x="6" y="51.28" class="t">capacitive and the bridge switches</text>
+<text x="6" y="76.92" class="t">hard; a converter stays to the right</text>
+<text x="6" y="101.12" class="s secf">Gain at the rated load, with the region in</text>
+<text x="6" y="125.32" class="s secf">which the tank current leads the bridge</text>
+<text x="6" y="149.52" class="s secf">voltage shaded; boundary at 60 kHz</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="124.83" x2="420" y2="124.83" class="grid thin"/>
+<text x="48.9" y="130.67" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="95.67" x2="420" y2="95.67" class="grid thin"/>
+<text x="48.9" y="101.51" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="66.5" x2="420" y2="66.5" class="grid thin"/>
+<text x="48.9" y="72.34" class="s secf num" text-anchor="end">1.5</text>
+<line x1="58" y1="37.33" x2="420" y2="37.33" class="grid thin"/>
+<text x="48.9" y="43.17" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<text x="96.11" y="174.86" class="s secf num" text-anchor="middle">50</text>
+<text x="191.37" y="174.86" class="s secf num" text-anchor="middle">100</text>
+<text x="286.63" y="174.86" class="s secf num" text-anchor="middle">150</text>
+<text x="381.89" y="174.86" class="s secf num" text-anchor="middle">200 kHz</text>
+<rect x="58" y="14" width="57.24" height="140" class="accent" style="stroke:none"/>
+<line x1="196.58" y1="14" x2="196.58" y2="154" class="sec dash"/>
+<polyline points="64.77,111.14 67.06,107.57 69.35,103.98 71.64,100.43 73.94,96.97 76.23,93.67 78.52,90.59 80.81,87.79 83.1,85.3 85.4,83.17 87.69,81.4 89.98,79.98 92.27,78.89 94.56,78.12 96.85,77.63 99.15,77.37 101.44,77.32 103.73,77.44 106.02,77.7 108.31,78.06 110.61,78.51 112.9,79.02 115.19,79.57 117.48,80.16 119.77,80.77 122.06,81.39 124.36,82.01 126.65,82.63 128.94,83.25 131.23,83.86 133.52,84.45 135.82,85.04 138.11,85.6 140.4,86.16 142.69,86.7 144.98,87.22 147.27,87.73 149.57,88.22 151.86,88.7 154.15,89.16 156.44,89.61 158.73,90.04 161.03,90.46 163.32,90.87 165.61,91.27 167.9,91.65 170.19,92.02 172.48,92.39 174.78,92.74 177.07,93.08 179.36,93.42 181.65,93.74 183.94,94.06 186.24,94.37 188.53,94.67 190.82,94.96 193.11,95.25 195.4,95.53 197.69,95.8 199.99,96.07 202.28,96.33 204.57,96.58 206.86,96.83 209.15,97.08 211.45,97.32 213.74,97.56 216.03,97.79 218.32,98.02 220.61,98.24 222.9,98.46 225.2,98.68 227.49,98.89 229.78,99.1 232.07,99.31 234.36,99.51 236.66,99.71 238.95,99.91 241.24,100.1 243.53,100.29 245.82,100.48 248.11,100.67 250.41,100.86 252.7,101.04 254.99,101.22 257.28,101.4 259.57,101.57 261.87,101.75 264.16,101.92 266.45,102.09 268.74,102.26 271.03,102.43 273.32,102.59 275.62,102.76 277.91,102.92 280.2,103.08 282.49,103.24 284.78,103.4 287.08,103.56 289.37,103.72 291.66,103.87 293.95,104.02 296.24,104.18 298.53,104.33 300.83,104.48 303.12,104.63 305.41,104.77 307.7,104.92 309.99,105.07 312.29,105.21 314.58,105.36 316.87,105.5 319.16,105.64 321.45,105.78 323.74,105.92 326.04,106.06 328.33,106.2 330.62,106.34 332.91,106.48 335.2,106.62 337.5,106.75 339.79,106.89 342.08,107.02 344.37,107.16 346.66,107.29 348.95,107.42 351.25,107.55 353.54,107.68 355.83,107.81 358.12,107.94 360.41,108.07 362.71,108.2 365,108.33 367.29,108.46 369.58,108.58 371.87,108.71 374.16,108.83 376.46,108.96 378.75,109.08 381.04,109.21 383.33,109.33 385.62,109.45 387.92,109.58 390.21,109.7 392.5,109.82 394.79,109.94 397.08,110.06 399.37,110.18 401.67,110.3 403.96,110.42 406.25,110.54 408.54,110.65 410.83,110.77 413.13,110.89 415.42,111 417.71,111.12" class="s1 thick"/>
+<circle cx="168.67" cy="91.78" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="218.14" cy="98" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="248.06" cy="100.67" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 354.35)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">gain at the rated load</text>
+<rect x="268.1" y="26.37" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="292.22" y="39.22" class="s">capacitive</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="sec dash thick"/>
+<text x="48.48" y="65.09" class="s">series resonance</text>
+<circle cx="13.51" cy="85.62" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="90.96" class="s">operating points at 360, 400 and 420 V,</text>
+<text x="30.12" y="116.83" class="s">left to right</text>
+</g>
+</svg>

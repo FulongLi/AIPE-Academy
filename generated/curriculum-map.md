@@ -9,11 +9,11 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
-| Power Electronics | 22 | 2 | 95 | 5 | 29 | 8 |
+| Power Electronics | 22 | 2 | 101 | 5 | 29 | 5 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 131 | 8 | 34 | 12 |
+| **All** | 71 | 5 | 137 | 8 | 34 | 9 |
 
 ## 1. Foundations
 
@@ -236,21 +236,17 @@ Requires: `pe.topologies`.
 
 Requires: `pe.buck`.
 
-**1 of 2 lessons written** · 3 website articles · 1 planned
+**2 of 2 lessons written** · 3 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | The boost converter: a higher voltage from a lower one (`/academy/power-electronics/boost-converter-fundamentals/`, en) | lesson | draft | Derive the conversion ratio of the boost converter from volt-second balance, and its inductor current from charge balance | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance` |
 | Boost 变换器：从低电压得到高电压 (`/academy/power-electronics/boost-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 用伏秒平衡推导 Boost 变换器的电压变换比，用电荷平衡求出电感电流 | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance-zh` |
+| Buck-boost converter fundamentals (`/academy/power-electronics/buck-boost-converter-fundamentals/`, en) | lesson | draft | Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor | `boost-converter-fundamentals` |
+| Buck-Boost 变换器基础 (`/academy/power-electronics/buck-boost-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压 | `boost-converter-fundamentals-zh` |
 | [Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/boost-converter-from-zero-to-everything/) | article | external | Design a boost converter from requirement to component values and explain why its control is harder than the buck's. | `buck-converter-fundamentals` |
 | [Buck–Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/buck-boost-converter-from-zero-to-everything/) | article | external | Compare the inverting and four-switch buck-boost converters and quantify the device stress paid for stepping both ways. | `boost-converter-from-zero-to-everything` |
 | [Ćuk, SEPIC and Zeta: The Fourth-Order Family](https://aipel.co.uk/resources/blog/cuk-sepic-zeta-converters/) | article | external | Choose between Cuk, SEPIC and Zeta converters from their port-current waveforms and capacitive energy transfer. | `buck-boost-converter-from-zero-to-everything` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Buck-boost converter fundamentals: Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost.
-
-</details>
 
 ### 2.6 Gate driving and protection (`pe.gate-driving`)
 
@@ -439,44 +435,36 @@ Requires: `pe.devices`, `pe.topologies`.
 
 Requires: `pe.topologies`, `pe.magnetics`.
 
-**2 of 3 lessons written** · 6 website articles · 1 planned
+**3 of 3 lessons written** · 6 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | The transformer in a converter: model and design (`/academy/power-electronics/transformer-design-for-converters/`, en) | lesson | draft | Model a transformer by a turns ratio, a magnetising inductance and a leakage inductance | `core-loss-and-winding-loss` |
 | 变换器中的变压器：模型与设计 (`/academy/power-electronics/transformer-design-for-converters-zh/`, zh-CN) | lesson | draft | 用匝比、励磁电感和漏感三个元件为变压器建模 | `core-loss-and-winding-loss-zh` |
+| Flyback converter fundamentals (`/academy/power-electronics/flyback-converter-fundamentals/`, en) | lesson | draft | Explain how the two windings of a flyback converter take turns in carrying the current of one core | `transformer-design-for-converters` |
+| 反激变换器基础 (`/academy/power-electronics/flyback-converter-fundamentals-zh/`, zh-CN) | lesson | draft | 解释反激变换器的两个绕组怎样轮流承载同一个磁芯的电流 | `transformer-design-for-converters-zh` |
 | [Flyback Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/flyback-converter-from-zero-to-everything/) | article | external | Size a flyback's coupled inductor and clamp and choose between CCM and DCM operation. | `buck-boost-converter-from-zero-to-everything` |
 | [Forward Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/forward-converter-from-zero-to-everything/) | article | external | Explain transformer reset in a forward converter and where its duty-cycle limit comes from. | `flyback-converter-from-zero-to-everything` |
 | [Push–Pull, Half-Bridge and Full-Bridge Converters](https://aipel.co.uk/resources/blog/push-pull-half-bridge-full-bridge/) | article | external | Compare push-pull, half-bridge and full-bridge converters by switch stress and core use, and explain flux walking. | `forward-converter-from-zero-to-everything` |
-| Dual active bridge fundamentals (`/academy/power-electronics/dual-active-bridge-fundamentals/`, en) | lesson | draft | Explain how the phase shift between two bridges sets the power that the series inductance carries | `transformer-design-for-converters` |
-| 双有源桥基础 (`/academy/power-electronics/dual-active-bridge-fundamentals-zh/`, zh-CN) | lesson | draft | 解释两个全桥之间的移相角怎样决定串联电感传输的功率 | `transformer-design-for-converters-zh` |
+| Dual active bridge fundamentals (`/academy/power-electronics/dual-active-bridge-fundamentals/`, en) | lesson | draft | Explain how the phase shift between two bridges sets the power that the series inductance carries | `flyback-converter-fundamentals` |
+| 双有源桥基础 (`/academy/power-electronics/dual-active-bridge-fundamentals-zh/`, zh-CN) | lesson | draft | 解释两个全桥之间的移相角怎样决定串联电感传输的功率 | `flyback-converter-fundamentals-zh` |
 | [The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control](https://aipel.co.uk/resources/blog/dab-converter-from-principles-to-control/) | article | external | Derive the phase-shift power transfer of a dual active bridge and its soft-switching range, and design a voltage loop. | `push-pull-half-bridge-full-bridge` |
 | [DAB Power Transfer and Small-Signal Modelling: A Step-by-Step Derivation](https://aipel.co.uk/resources/blog/dab-power-transfer-and-small-signal-model/) | article | external | Derive DAB current waveforms, RMS current and the low-frequency control plant step by step. | `dab-converter-from-principles-to-control`, `small-signal-modelling-boost-converter` |
 | [The SST High-Frequency Transformer: From Volt-Seconds to a Testable Design](https://aipel.co.uk/resources/blog/sst-high-frequency-transformer-design/) | article | external | Turn DAB waveforms into transformer turns, magnetising and leakage inductance, loss and insulation requirements. | `dab-converter-from-principles-to-control` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Flyback converter fundamentals: Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage.
-
-</details>
 
 ### 2.18 Resonant and soft-switched converters (`pe.resonant`)
 
 Requires: `pe.isolated`, `f.signals`.
 
-**1 of 2 lessons written** · 1 website articles · 1 planned
+**2 of 2 lessons written** · 1 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Soft switching: ZVS and ZCS (`/academy/power-electronics/soft-switching-zvs-and-zcs/`, en) | lesson | draft | Say what zero-voltage switching and zero-current switching are, and which loss each removes | `conduction-and-switching-loss-estimation` |
 | 软开关：零电压开关与零电流开关 (`/academy/power-electronics/soft-switching-zvs-and-zcs-zh/`, zh-CN) | lesson | draft | 说出什么是零电压开关和零电流开关，以及它们各自消除哪一种损耗 | `conduction-and-switching-loss-estimation-zh` |
+| LLC gain curve fundamentals (`/academy/power-electronics/llc-gain-curve-fundamentals/`, en) | lesson | draft | Name the three elements of the LLC tank and its two resonant frequencies | `soft-switching-zvs-and-zcs` |
+| LLC 增益曲线基础 (`/academy/power-electronics/llc-gain-curve-fundamentals-zh/`, zh-CN) | lesson | draft | 说出 LLC 谐振腔的三个元件和它的两个谐振频率 | `soft-switching-zvs-and-zcs-zh` |
 | [LLC Resonant Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/llc-resonant-converter/) | article | external | Read an LLC gain curve, keep the tank in its inductive region and design it for zero-voltage switching. | `push-pull-half-bridge-full-bridge` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- LLC gain curve fundamentals: Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance.
-
-</details>
 
 ### 2.19 Systems and applications (`pe.applications`)
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216.07" width="720" height="353.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">More primary turns relieve the diode and load the switch</title>
+<desc id="figure-desc">Three pairs of bars for the turns ratios 1, 2, 4. Switch: 36 V, 48 V, 72 V. Diode: 36 V, 24 V, 18 V.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">More primary turns relieve the diode and load the switch</text>
+<text x="6" y="22.55" class="s secf">Voltage across the switch while it is off and reverse voltage across the diode, for three turns ratios,</text>
+<text x="6" y="33.18" class="s secf">without the leakage spike</text>
+<g transform="translate(0 32.63)">
+<line x1="40" y1="113.05" x2="420" y2="113.05" class="grid thin"/>
+<text x="36.33" y="115.61" class="s secf num" text-anchor="end">20</text>
+<line x1="40" y1="82.1" x2="420" y2="82.1" class="grid thin"/>
+<text x="36.33" y="84.66" class="s secf num" text-anchor="end">40</text>
+<line x1="40" y1="51.14" x2="420" y2="51.14" class="grid thin"/>
+<text x="36.33" y="53.71" class="s secf num" text-anchor="end">60</text>
+<line x1="40" y1="20.19" x2="420" y2="20.19" class="grid thin"/>
+<text x="36.33" y="22.76" class="s secf num" text-anchor="end">80 V</text>
+<line x1="40" y1="144" x2="420" y2="144" class="zero thin"/>
+<line x1="40" y1="144" x2="420" y2="144" class="zero thin"/>
+<rect x="64.8" y="88.29" width="34" height="55.71" class="s1f" style="stroke:none"/>
+<text x="81.8" y="83.29" class="s num" text-anchor="middle">36</text>
+<rect x="107.87" y="88.29" width="34" height="55.71" class="s2f" style="stroke:none"/>
+<text x="124.87" y="83.29" class="s num" text-anchor="middle">36</text>
+<rect x="191.47" y="69.71" width="34" height="74.29" class="s1f" style="stroke:none"/>
+<text x="208.47" y="64.71" class="s num" text-anchor="middle">48</text>
+<rect x="234.53" y="106.86" width="34" height="37.14" class="s2f" style="stroke:none"/>
+<text x="251.53" y="101.86" class="s num" text-anchor="middle">24</text>
+<rect x="318.13" y="32.57" width="34" height="111.43" class="s1f" style="stroke:none"/>
+<text x="335.13" y="27.57" class="s num" text-anchor="middle">72</text>
+<rect x="361.2" y="116.14" width="34" height="27.86" class="s2f" style="stroke:none"/>
+<text x="378.2" y="111.14" class="s num" text-anchor="middle">18</text>
+<text x="103.33" y="153.17" class="s secf num" text-anchor="middle">ratio 1</text>
+<text x="230" y="153.17" class="s secf num" text-anchor="middle">ratio 2</text>
+<text x="356.67" y="153.17" class="s secf num" text-anchor="middle">ratio 4</text>
+</g>
+<g transform="translate(0 192.24)">
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="17.23" class="s">switch</text>
+<rect x="54.91" y="11.59" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="65.17" y="17.23" class="s">diode</text>
+</g>
+</svg>

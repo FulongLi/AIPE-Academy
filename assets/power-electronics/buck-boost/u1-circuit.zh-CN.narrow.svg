@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 283.03" width="290" height="186.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Buck-Boost 变换器：电感接在开关节点与公共线之间，一边是开关，一边是二极管</title>
+<desc id="figure-desc">一个电路。左边的电压源接到上面线路中的一只晶体管。晶体管后面是开关节点，一只电感从这里向下接到公共线。从开关节点向右是一只二极管，方向指回开关节点，后面是电容和负载电阻，两者的另一端都接回公共线。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Buck-Boost 变换器：电感接在开关节点与公共</text>
+<text x="6" y="51.28" class="t">线之间，一边是开关，一边是二极管</text>
+<text x="6" y="75.48" class="s secf">左边输入 24 V，右边输出 −12 V：输出相对公共线为负</text>
+<g transform="translate(0 81.93)">
+<polyline points="26.07,67 26.07,52 86.07,52" class="ink"/>
+<polyline points="146.07,52 191.07,52 236.07,52" class="ink"/>
+<polyline points="191.07,52 191.07,67" class="ink"/>
+<polyline points="296.07,52 416.07,52 416.07,67" class="ink"/>
+<polyline points="341.07,52 341.07,67" class="ink"/>
+<polyline points="26.07,127 26.07,142 416.07,142 416.07,127" class="ink"/>
+<polyline points="191.07,127 191.07,142" class="ink"/>
+<polyline points="341.07,127 341.07,142" class="ink"/>
+<path d="M 26.07 112 L 26.07 127" class="ink"/>
+<path d="M 41.07 97 C 41.07 105.28 34.35 112 26.07 112 C 17.79 112 11.07 105.28 11.07 97 C 11.07 88.72 17.79 82 26.07 82 C 34.35 82 41.07 88.72 41.07 97 Z" class="ink"/>
+<path d="M 26.07 67 L 26.07 82" class="ink"/>
+<path d="M 21.57 90.25 L 30.57 90.25" class="ink"/>
+<path d="M 26.07 85.75 L 26.07 94.75" class="ink"/>
+<path d="M 21.57 103.75 L 30.57 103.75" class="ink"/>
+<path d="M 108.57 37 L 123.57 29.5" class="ink"/>
+<path d="M 123.57 44.5 L 108.57 37" class="ink"/>
+<path d="M 123.57 29.5 L 123.57 44.5" class="ink"/>
+<path d="M 108.57 44.5 L 108.57 29.5" class="ink"/>
+<path d="M 138.57 52 L 138.57 37" class="ink"/>
+<path d="M 93.57 37 L 93.57 52" class="ink"/>
+<path d="M 86.07 52 L 105.57 52" class="ink"/>
+<path d="M 146.07 52 L 116.07 52" class="ink"/>
+<path d="M 138.57 37 L 93.57 37" class="ink"/>
+<path d="M 123.57 67 L 131.07 67" class="ink"/>
+<path d="M 131.07 71.5 L 101.07 71.5" class="ink"/>
+<path d="M 131.07 89.5 L 131.07 71.5" class="ink"/>
+<path d="M 126.57 67 L 126.57 52" class="ink"/>
+<path d="M 105.57 67 L 105.57 52" class="ink"/>
+<path d="M 116.07 62.5 L 116.07 52" class="ink"/>
+<path d="M 116.07 62.5 L 118.9 55.98 L 113.23 55.98 Z" class="inkf" style="stroke:none"/>
+<path d="M 112.32 67 L 119.82 67" class="ink"/>
+<path d="M 101.07 67 L 108.57 67" class="ink"/>
+<path d="M 138.57 49.72 C 139.81 49.72 140.83 50.74 140.83 52 C 140.83 53.26 139.81 54.28 138.57 54.28 C 137.32 54.28 136.3 53.26 136.3 52 C 136.3 50.74 137.32 49.72 138.57 49.72 Z" class="inkf" style="stroke:none"/>
+<path d="M 93.57 49.72 C 94.81 49.72 95.83 50.74 95.83 52 C 95.83 53.26 94.81 54.28 93.57 54.28 C 92.32 54.28 91.3 53.26 91.3 52 C 91.3 50.74 92.32 49.72 93.57 49.72 Z" class="inkf" style="stroke:none"/>
+<path d="M 191.07 109 C 192.66 109 194.19 109.63 195.31 110.75 C 196.44 111.88 197.07 113.41 197.07 115 C 197.07 116.59 196.44 118.12 195.31 119.24 C 194.19 120.37 192.66 121 191.07 121" class="ink"/>
+<path d="M 191.07 97 C 194.38 97 197.07 99.69 197.07 103 C 197.07 106.32 194.38 109 191.07 109" class="ink"/>
+<path d="M 191.07 85 C 194.38 85 197.07 87.68 197.07 91 C 197.07 94.31 194.38 97 191.07 97" class="ink"/>
+<path d="M 191.07 73 C 194.38 73 197.07 75.69 197.07 79 C 197.07 80.59 196.44 82.12 195.31 83.25 C 194.19 84.37 192.66 85 191.07 85" class="ink"/>
+<path d="M 191.07 127 L 191.07 121" class="ink"/>
+<path d="M 191.07 67 L 191.07 73" class="ink"/>
+<path d="M 258.57 52 L 273.57 44.5" class="ink"/>
+<path d="M 273.57 59.5 L 258.57 52" class="ink"/>
+<path d="M 273.57 44.5 L 273.57 59.5" class="ink"/>
+<path d="M 258.57 59.5 L 258.57 44.5" class="ink"/>
+<path d="M 236.07 52 L 296.07 52" class="ink"/>
+<path d="M 341.07 67 L 341.07 92.5" class="ink"/>
+<path d="M 341.07 101.5 L 341.07 127" class="ink"/>
+<path d="M 326.07 92.5 L 356.07 92.5" class="ink"/>
+<path d="M 326.07 101.5 L 356.07 101.5" class="ink"/>
+<path d="M 416.07 127 L 416.07 112" class="ink"/>
+<path d="M 416.07 82 L 416.07 67" class="ink"/>
+<path d="M 408.57 97 L 408.57 82 L 423.57 82 L 423.57 112 L 408.57 112 L 408.57 97" class="ink"/>
+<circle cx="191.07" cy="52" r="4.5" class="s2f" style="stroke:none"/>
+<circle cx="341.07" cy="52" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="191.07" cy="142" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="341.07" cy="142" r="2.55" class="inkf" style="stroke:none"/>
+<text x="50.07" y="118.26" class="" text-anchor="start">24 V</text>
+<text x="155.07" y="80.76" class="" text-anchor="start"><tspan font-style="italic">Q</tspan></text>
+<text x="206.07" y="103.26" class="" text-anchor="start"><tspan font-style="italic">L</tspan></text>
+<text x="266.07" y="31.33" class="" text-anchor="middle"><tspan font-style="italic">D</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="365.07" y="103.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<text x="401.07" y="40.33" class="" text-anchor="middle">−12 V</text>
+</g>
+<g transform="translate(0 233.04)">
+<circle cx="13.51" cy="28.87" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="34.21" class="s">开关节点</text>
+</g>
+</svg>

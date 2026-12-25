@@ -117,7 +117,7 @@
       "level": "undergraduate",
       "module": "pe.boost",
       "next": [
-        "gate-drive-requirements"
+        "buck-boost-converter-fundamentals"
       ],
       "prerequisites": [
         "buck-converter-fundamentals",
@@ -127,7 +127,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "5b9b70e146c70c5df12807e9d2dc5ca9fe385c764e8e20db0bf5e84c2b6d9601",
+      "sha256": "93b727bb51a0bc3fbe15b35d064ffbcd1e384f9c6b071a9cd4e63290d16940ce",
       "slug": "boost-converter-fundamentals",
       "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.md",
       "sources_verification": "not-verified-online",
@@ -170,7 +170,7 @@
       "level": "undergraduate",
       "module": "pe.boost",
       "next": [
-        "gate-drive-requirements-zh"
+        "buck-boost-converter-fundamentals-zh"
       ],
       "prerequisites": [
         "buck-converter-fundamentals",
@@ -180,7 +180,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "325d667b1922deaa92b8df59135a1e651cad9c8e832adf7dc983034a85f716ef",
+      "sha256": "c2a8aaa941f8f4ee62a1ea10248b8ff598486e1343f4e6cbfd65335c4174fe94",
       "slug": "boost-converter-fundamentals-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -201,6 +201,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/boost-converter-fundamentals-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "buck-boost-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/buck_boost_converter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor",
+        "Find the inductor current and what the switch and the diode must block",
+        "Compare it with the buck and the boost converter and say what its wider range costs"
+      ],
+      "level": "undergraduate",
+      "module": "pe.boost",
+      "next": [
+        "gate-drive-requirements"
+      ],
+      "prerequisites": [
+        "boost-converter-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "af7c76f751b81b33fe3325352fbcbd3c27e00217371da354cae2e669d68770d1",
+      "slug": "buck-boost-converter-fundamentals",
+      "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Buck-boost converter fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "original",
+      "translations": {
+        "en": "buck-boost-converter-fundamentals",
+        "zh-CN": "buck-boost-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/buck-boost-converter-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "buck-boost-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/buck_boost_converter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压",
+        "求出电感电流，以及开关和二极管要阻断的电压",
+        "把它与 Buck、Boost 变换器比较，说出更宽的范围要付出什么代价"
+      ],
+      "level": "undergraduate",
+      "module": "pe.boost",
+      "next": [
+        "gate-drive-requirements-zh"
+      ],
+      "prerequisites": [
+        "boost-converter-fundamentals-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "3a30c544dbb1753c34c01a538c50a3f3d46f85328f42924e44424f283ec5b81e",
+      "slug": "buck-boost-converter-fundamentals-zh",
+      "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Buck-Boost 变换器基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-dc-conversion",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "buck-boost-converter-fundamentals",
+        "zh-CN": "buck-boost-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/buck-boost-converter-fundamentals-zh/"
     },
     {
       "academic_references": [
@@ -2297,13 +2401,13 @@
         "soft-switching-zvs-and-zcs"
       ],
       "prerequisites": [
-        "transformer-design-for-converters"
+        "flyback-converter-fundamentals"
       ],
       "references": [
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "68bad9cef3a5397dc3d76560cf1a6c70d3c7e0d642f69edc56e2a6f6a6fa2c56",
+      "sha256": "d9850a4ac426d2603c877652971fa6af4d4ba140c6263f4ceef2b32d3d8cf4fb",
       "slug": "dual-active-bridge-fundamentals",
       "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md",
       "sources_verification": "not-verified-online",
@@ -2349,13 +2453,13 @@
         "soft-switching-zvs-and-zcs-zh"
       ],
       "prerequisites": [
-        "transformer-design-for-converters-zh"
+        "flyback-converter-fundamentals-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "28f465b3a5b5adaaf3684c9fd1704de0931774e7a36076cbbc0dcf09c97f3d30",
+      "sha256": "040ea4a4cfc88ffffc1264642f80d4f4b9b0cde6e878876782388b047ab971c3",
       "slug": "dual-active-bridge-fundamentals-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2777,6 +2881,110 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/first-circuit-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "flyback-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/flyback_converter.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the two windings of a flyback converter take turns in carrying the current of one core",
+        "Compute the output voltage, the magnetising current and the voltages the switch and the diode must block",
+        "Say what the leakage inductance does at turn-off and what a clamp costs"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "dual-active-bridge-fundamentals"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "d10334d704fd5b54396179dfbd0d94e3f9d49ad226080be080a0f490247cc550",
+      "slug": "flyback-converter-fundamentals",
+      "source": "curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Flyback converter fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "flyback-converter-fundamentals",
+        "zh-CN": "flyback-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/flyback-converter-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "flyback-converter-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/flyback_converter.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释反激变换器的两个绕组怎样轮流承载同一个磁芯的电流",
+        "计算输出电压、励磁电流，以及开关和二极管要阻断的电压",
+        "说出关断时漏感起什么作用，以及钳位电路的代价"
+      ],
+      "level": "undergraduate",
+      "module": "pe.isolated",
+      "next": [
+        "dual-active-bridge-fundamentals-zh"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "1351ca126db25820b8ecee0602412ab9b86dada39e22944d652b4c1f1b8cda85",
+      "slug": "flyback-converter-fundamentals-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "反激变换器基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "flyback-converter-fundamentals",
+        "zh-CN": "flyback-converter-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/flyback-converter-fundamentals-zh/"
     },
     {
       "academic_references": [],
@@ -3538,6 +3746,106 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/inverter-device-and-dc-link-currents-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "llc-gain-curve-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/llc_gain_curve.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Name the three elements of the LLC tank and its two resonant frequencies",
+        "Sketch the gain against frequency for a light and a heavy load, by the fundamental approximation",
+        "Place an operating point on the curve and say on which side of it the bridge switches softly"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [],
+      "prerequisites": [
+        "soft-switching-zvs-and-zcs"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "57828ea431a4bda5542430709bb74275db6bff226fa5c294afbbb0bf1be8b4ee",
+      "slug": "llc-gain-curve-fundamentals",
+      "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "LLC gain curve fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "llc-gain-curve-fundamentals",
+        "zh-CN": "llc-gain-curve-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/llc-gain-curve-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "llc-gain-curve-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/llc_gain_curve.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出 LLC 谐振腔的三个元件和它的两个谐振频率",
+        "用基波近似画出轻载和重载下增益随频率变化的曲线",
+        "在曲线上标出工作点，并说出在它的哪一侧半桥能实现软开关"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [],
+      "prerequisites": [
+        "soft-switching-zvs-and-zcs-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "7d38c30dd8c5ec17e861a0c0f00ac9cf6e80413f58c911ed78b48cf619fd9fee",
+      "slug": "llc-gain-curve-fundamentals-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "LLC 增益曲线基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "llc-gain-curve-fundamentals",
+        "zh-CN": "llc-gain-curve-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/llc-gain-curve-fundamentals-zh/"
     },
     {
       "academic_references": [
@@ -5925,7 +6233,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.resonant",
-      "next": [],
+      "next": [
+        "llc-gain-curve-fundamentals"
+      ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation"
       ],
@@ -5933,7 +6243,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "a5f05b9d8e6505f01abfdbfaa49a95537cf1adce0c84d63c4dc5c84d356fabcd",
+      "sha256": "fd34814b5bc714ad0888de2e9f297abc5d912495f7a28ff7dad829f2b2eb8238",
       "slug": "soft-switching-zvs-and-zcs",
       "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md",
       "sources_verification": "not-verified-online",
@@ -5975,7 +6285,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.resonant",
-      "next": [],
+      "next": [
+        "llc-gain-curve-fundamentals-zh"
+      ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation-zh"
       ],
@@ -5983,7 +6295,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "38bc44ad0fc2634a00e7b8576d4774bb198a2566a4cafd5492d0245c7676f4aa",
+      "sha256": "46cc142f4ea2b1b78af5706ba6140f74f446204027390eac8f411febd09b6101",
       "slug": "soft-switching-zvs-and-zcs-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -6906,7 +7218,7 @@
       "level": "undergraduate",
       "module": "pe.isolated",
       "next": [
-        "dual-active-bridge-fundamentals"
+        "flyback-converter-fundamentals"
       ],
       "prerequisites": [
         "core-loss-and-winding-loss"
@@ -6915,7 +7227,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "937d410061f51e43b9b1e686ddd6c9c6ab2a3bf4f063eb4b6efad375f82f1b8e",
+      "sha256": "8dfe3b1f901c43aa0e5b7b8685d0dd65d54450607c34b50c86304b4d3b38ebb1",
       "slug": "transformer-design-for-converters",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.md",
       "sources_verification": "not-verified-online",
@@ -6958,7 +7270,7 @@
       "level": "undergraduate",
       "module": "pe.isolated",
       "next": [
-        "dual-active-bridge-fundamentals-zh"
+        "flyback-converter-fundamentals-zh"
       ],
       "prerequisites": [
         "core-loss-and-winding-loss-zh"
@@ -6967,7 +7279,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "618f3ad1b6656e3ff20b935b42acba60483b3b9789b8b36e8f2ab9a100e8accf",
+      "sha256": "da0cbb67ee8d0afa953fe5249faf234b5b3887a7875f89e7348377731bd1dc72",
       "slug": "transformer-design-for-converters-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.zh-CN.md",
       "sources_verification": "not-verified-online",

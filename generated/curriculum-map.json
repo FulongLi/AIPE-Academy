@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 131,
+    "draft": 137,
     "external": 34,
     "outline": 8,
-    "planned": 12
+    "planned": 9
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -1241,10 +1241,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 95,
+        "draft": 101,
         "external": 29,
         "outline": 5,
-        "planned": 8
+        "planned": 5
       },
       "domain": "power-electronics",
       "modules": [
@@ -1947,18 +1947,52 @@
               "url": "/academy/power-electronics/boost-converter-fundamentals-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/buck_boost_converter.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Derive the conversion ratio and the device stresses of the inverting buck-boost converter from the two balances and compare them with those of the buck and the boost."
+                "Derive the output voltage of the buck-boost converter from the volt-second balance of its inductor",
+                "Find the inductor current and what the switch and the diode must block",
+                "Compare it with the buck and the boost converter and say what its wider range costs"
               ],
               "prerequisites": [
                 "boost-converter-fundamentals"
               ],
               "slug": "buck-boost-converter-fundamentals",
-              "title": "Buck-boost converter fundamentals"
+              "title": "Buck-boost converter fundamentals",
+              "translations": {
+                "zh-CN": "buck-boost-converter-fundamentals-zh"
+              },
+              "url": "/academy/power-electronics/buck-boost-converter-fundamentals/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/buck_boost_converter.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由电感的伏秒平衡推导 Buck-Boost 变换器的输出电压",
+                "求出电感电流，以及开关和二极管要阻断的电压",
+                "把它与 Buck、Boost 变换器比较，说出更宽的范围要付出什么代价"
+              ],
+              "prerequisites": [
+                "boost-converter-fundamentals-zh"
+              ],
+              "slug": "buck-boost-converter-fundamentals-zh",
+              "title": "Buck-Boost 变换器基础",
+              "translations": {
+                "en": "buck-boost-converter-fundamentals"
+              },
+              "url": "/academy/power-electronics/buck-boost-converter-fundamentals-zh/"
             },
             {
               "availability": "external",
@@ -4092,19 +4126,52 @@
               "url": "/academy/power-electronics/transformer-design-for-converters-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/flyback_converter.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Explain the flyback converter as a buck-boost converter with a coupled inductor and compute its conversion ratio, magnetising current and switch voltage."
+                "Explain how the two windings of a flyback converter take turns in carrying the current of one core",
+                "Compute the output voltage, the magnetising current and the voltages the switch and the diode must block",
+                "Say what the leakage inductance does at turn-off and what a clamp costs"
               ],
               "prerequisites": [
-                "transformer-design-for-converters",
-                "buck-boost-converter-fundamentals"
+                "transformer-design-for-converters"
               ],
               "slug": "flyback-converter-fundamentals",
-              "title": "Flyback converter fundamentals"
+              "title": "Flyback converter fundamentals",
+              "translations": {
+                "zh-CN": "flyback-converter-fundamentals-zh"
+              },
+              "url": "/academy/power-electronics/flyback-converter-fundamentals/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/flyback_converter.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "解释反激变换器的两个绕组怎样轮流承载同一个磁芯的电流",
+                "计算输出电压、励磁电流，以及开关和二极管要阻断的电压",
+                "说出关断时漏感起什么作用，以及钳位电路的代价"
+              ],
+              "prerequisites": [
+                "transformer-design-for-converters-zh"
+              ],
+              "slug": "flyback-converter-fundamentals-zh",
+              "title": "反激变换器基础",
+              "translations": {
+                "en": "flyback-converter-fundamentals"
+              },
+              "url": "/academy/power-electronics/flyback-converter-fundamentals-zh/"
             },
             {
               "availability": "external",
@@ -4196,7 +4263,7 @@
                 "Say when the current has the direction that zero-voltage switching needs, and why that alone is not enough"
               ],
               "prerequisites": [
-                "transformer-design-for-converters"
+                "flyback-converter-fundamentals"
               ],
               "slug": "dual-active-bridge-fundamentals",
               "title": "Dual active bridge fundamentals",
@@ -4220,7 +4287,7 @@
                 "说出电流方向何时符合零电压开关的要求，以及为什么只有方向对还不够"
               ],
               "prerequisites": [
-                "transformer-design-for-converters-zh"
+                "flyback-converter-fundamentals-zh"
               ],
               "slug": "dual-active-bridge-fundamentals-zh",
               "title": "双有源桥基础",
@@ -4377,18 +4444,52 @@
               "url": "/academy/power-electronics/soft-switching-zvs-and-zcs-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/llc_gain_curve.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance."
+                "Name the three elements of the LLC tank and its two resonant frequencies",
+                "Sketch the gain against frequency for a light and a heavy load, by the fundamental approximation",
+                "Place an operating point on the curve and say on which side of it the bridge switches softly"
               ],
               "prerequisites": [
                 "soft-switching-zvs-and-zcs"
               ],
               "slug": "llc-gain-curve-fundamentals",
-              "title": "LLC gain curve fundamentals"
+              "title": "LLC gain curve fundamentals",
+              "translations": {
+                "zh-CN": "llc-gain-curve-fundamentals-zh"
+              },
+              "url": "/academy/power-electronics/llc-gain-curve-fundamentals/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/llc_gain_curve.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说出 LLC 谐振腔的三个元件和它的两个谐振频率",
+                "用基波近似画出轻载和重载下增益随频率变化的曲线",
+                "在曲线上标出工作点，并说出在它的哪一侧半桥能实现软开关"
+              ],
+              "prerequisites": [
+                "soft-switching-zvs-and-zcs-zh"
+              ],
+              "slug": "llc-gain-curve-fundamentals-zh",
+              "title": "LLC 增益曲线基础",
+              "translations": {
+                "en": "llc-gain-curve-fundamentals"
+              },
+              "url": "/academy/power-electronics/llc-gain-curve-fundamentals-zh/"
             },
             {
               "availability": "external",
