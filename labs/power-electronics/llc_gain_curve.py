@@ -16,13 +16,15 @@ resistor that takes the same power from a sinusoidal voltage:
 The same network gives the input impedance. Where its angle is positive, the tank current lags the bridge voltage
 and the bridge can switch at zero voltage; where it is negative it cannot. The lab finds the frequency at which
 the angle is zero for each load, the peak of the gain, and the frequency that holds the output voltage over a
-range of the input voltage. At the series resonance the magnetising current at the switching instant is
-n Vout / (4 Lm f); the lab compares the time it needs to move the charge of the bridge with the charge of the
+range of the input voltage. At the series resonance the output is Vin / (2 n) and the magnetising current at the
+switching instant is Vin / (8 Lm f); the lab compares the time it needs to move the charge of the bridge with the charge of the
 representative MOSFET of the soft-switching lesson at this link voltage.
 
 The default values are assumed (400 V in, 48 V and 1 kW out, turns ratio 4, 20 uH, 120 nF, 100 uH) and describe no
-product. The fundamental approximation is exact only at the series resonance; away from it the real converter
-deviates by a few per cent, more at light load and far below resonance.
+product. The fundamental approximation is exact only at the series resonance. Near it the real converter deviates
+by a few per cent (a test steps the circuit through time at two operating points). Towards the peak, far below
+the resonance, it is poor: the rectifier stops conducting for part of each half period and the real gain is
+clearly higher, so the peak and the boundary printed here are on the safe side.
 
     python labs/power-electronics/llc_gain_curve.py
     python labs/power-electronics/llc_gain_curve.py --power 200
@@ -62,7 +64,7 @@ def zero_angle(lr: float, cr: float, lm: float, r_ac: float, f_m: float, f_r: fl
     capacitive, above it inductive. Found by bisection on the angle."""
     low, high = f_m, f_r
     if cmath.phase(tank(low * 1.0000001, lr, cr, lm, r_ac)[1]) >= 0.0:
-        return f_m                                  # light load: inductive everywhere above the lower resonance
+        return f_m                                  # so light a load that the boundary cannot be told from the lower resonance
     for _ in range(80):
         mid = 0.5 * (low + high)
         if cmath.phase(tank(mid, lr, cr, lm, r_ac)[1]) < 0.0:
@@ -78,9 +80,10 @@ def peak(lr: float, cr: float, lm: float, r_ac: float, f_m: float, f_r: float) -
     return best[1], best[0]
 
 
-def frequency_for_gain(wanted: float, lr: float, cr: float, lm: float, r_ac: float, f_peak: float, top: float) -> float | None:
-    """The frequency above the peak of the gain at which the gain has the wanted value (the gain falls there)."""
-    low, high = f_peak, top
+def frequency_for_gain(wanted: float, lr: float, cr: float, lm: float, r_ac: float, f_edge: float, top: float) -> float | None:
+    """The frequency on the inductive side, above the boundary f_edge, at which the gain has the wanted value (the
+    gain falls there). None if the inductive side does not offer that gain."""
+    low, high = f_edge, top
     if not tank(high, lr, cr, lm, r_ac)[0] <= wanted <= tank(low, lr, cr, lm, r_ac)[0]:
         return None
     for _ in range(80):
@@ -117,12 +120,12 @@ def analyse(v_in: float = 400.0, v_out: float = 48.0, power: float = 1000.0, tur
                           for f in [f_m * 0.8 + (2.2 * f_r - f_m * 0.8) * k / 160.0 for k in range(161)]]}
 
     rated = at_load(1.0)
-    f_peak = rated["peak_gain_frequency"]["value"]
+    f_peak = rated["resistive_at"]["value"]            # the search stays on the inductive side
     wanted = 2.0 * n * v_out / v_in
     f_op = frequency_for_gain(wanted, lr, cr, lm, r_ac, f_peak, top)
     if f_op is None:
         raise ValueError(f"the tank cannot make {v_out:g} V from {v_in:g} V at this load: it needs a gain of {wanted:.2f}, "
-                         f"and between its peak and {top / 1e3:.0f} kHz it offers {tank(top, lr, cr, lm, r_ac)[0]:.2f} to {rated['peak_gain']['value']:.2f}")
+                         f"and on its inductive side up to {top / 1e3:.0f} kHz it offers {tank(top, lr, cr, lm, r_ac)[0]:.2f} to {rated['gain_where_resistive']['value']:.2f}")
     angle = math.degrees(cmath.phase(tank(f_op, lr, cr, lm, r_ac)[1]))
     voltages = []
     for value in sorted(set(INPUT_VOLTAGES) | {v_in}):
@@ -131,7 +134,7 @@ def analyse(v_in: float = 400.0, v_out: float = 48.0, power: float = 1000.0, tur
         voltages.append({"v_in": q(value, "V"), "design_point": abs(value - v_in) < 1e-9, "gain_needed": q(gain, "1"),
                          "frequency": q(f, "Hz") if f is not None else None, "above_the_series_resonance": f is not None and f > f_r})
     # Magnetising current at the switching instant at the series resonance, and the charge of the bridge.
-    i_m = n * v_out / (4.0 * lm * f_r)
+    i_m = v_in / (8.0 * lm * f_r)                       # the primary is held at Vin / 2 for the whole half period
     charge = 2.0 * dev.MOSFET.q_oss(v_in)
     rows = [at_load(share) for share in LOADS]
     return {
@@ -150,11 +153,12 @@ def analyse(v_in: float = 400.0, v_out: float = 48.0, power: float = 1000.0, tur
         "against_load": rows,
         "soft_switching": {"magnetising_current_at_the_switching_instant": q(i_m, "A"), "charge_the_bridge_must_move": q(charge, "C"),
                            "time_to_move_it": q(charge / i_m, "s"),
-                           "note": "At the series resonance; output charge of the representative MOSFET of the soft-switching lesson at this link voltage."},
+                           "note": "At the series resonance, where the output is Vin / (2 n); a constant current is assumed and no dead time is judged; output charge of the representative MOSFET of the soft-switching lesson at this link voltage."},
         "assumptions": ["Fundamental approximation: only the fundamental of the bridge voltage and of the tank current is kept.",
                         "Ideal switches, rectifier and transformer; the magnetising inductance is the only parallel element.",
                         "All component values are assumed."],
-        "limitations": ["A calculation, not a measurement. Exact only at the series resonance; the real gain deviates away from it."],
+        "limitations": ["A calculation, not a measurement. Exact only at the series resonance; a few per cent off near it.",
+                        "Towards the peak the approximation is poor: the real gain is clearly higher there, so peak and boundary are on the safe side."],
     }
 
 

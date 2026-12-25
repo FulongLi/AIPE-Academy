@@ -165,10 +165,11 @@ def fig_regions() -> Figure:
         if r["frequency"] is not None and v(r["v_in"]) in (360.0, 400.0, 420.0):
             plot.marker(khz(r["frequency"]), v(r["gain_needed"]), "s2f")
             below = v(r["v_in"]) == 400.0
-            plot.label(khz(r["frequency"]), v(r["gain_needed"]), f"{v(r['v_in']):.0f} V", "middle", dy=16.0 if below else -8.0)
+            if not narrow():
+                plot.label(khz(r["frequency"]), v(r["gain_needed"]), f"{v(r['v_in']):.0f} V", "middle", dy=16.0 if below else -8.0)
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("gain at the rated load", "额定负载下的增益")), ("box", "accent", T("capacitive", "容性区")),
-                ("dash", "sec", T("series resonance", "串联谐振频率")), ("dot", "s2f", T("operating points", "工作点"))])
+                ("dash", "sec", T("series resonance", "串联谐振频率")), ("dot", "s2f", T("operating points at 360, 400 and 420 V, left to right", "360、400、420 V 的工作点，从左到右"))])
     return fig
 
 
@@ -193,7 +194,7 @@ def fig_frequency() -> Figure:
         plot.label(v(r["v_in"]), khz(r["frequency"]), f"{khz(r['frequency']):.0f}", "middle", dy=-10.0)
     plot.xticks([360.0, 380.0, 400.0, 420.0], ["360", "380", "400", "420 V"])
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("switching frequency", "开关频率")), ("dash", "sec", T("series resonance", "串联谐振频率")), ("dot", "s2f", T("design point", "设计点"))])
+    fig.legend([("line", "s1", T("switching frequency", "开关频率")), ("dash", "sec", T("series resonance", "串联谐振频率")), ("dot", "s2f", T("rated input voltage", "额定输入电压"))])
     return fig
 
 
@@ -201,25 +202,25 @@ def fig_peak() -> Figure:
     d = data()
     rows = d["against_load"]
     need = max(v(r["gain_needed"]) for r in d["against_input_voltage"])
-    fig = Figure(196, T("A heavier load lowers the largest gain; below the gain that is needed, the tank can no longer regulate",
-                        "负载越重，最大增益越低；低于所需增益，谐振腔就稳不住输出了"),
-                 T(f"Largest gain against the load, with the gain of {need:.2f} that the lowest input voltage needs",
-                   f"最大增益随负载的变化，以及最低输入电压所需的增益 {need:.2f}"),
-                 T("Five bars of the largest gain for loads of " + ", ".join(f"{v(r['power']):.0f} W" for r in rows) + ": "
-                   + ", ".join(f"{v(r['peak_gain']):.2f}" for r in rows) + f". The first two exceed the axis. A dashed line marks {need:.2f}.",
-                   "负载为 " + "、".join(f"{v(r['power']):.0f} W" for r in rows) + " 时最大增益的五根柱：" + "、".join(f"{v(r['peak_gain']):.2f}" for r in rows)
-                   + f"。前两根超出了坐标轴。虚线标出 {need:.2f}。"))
+    fig = Figure(196, T("A heavier load lowers the gain that can be used; below the gain that is needed, the tank can no longer regulate",
+                        "负载越重，可用的增益越低；低于所需增益，谐振腔就稳不住输出了"),
+                 T(f"Gain at the boundary of soft switching against the load, with the gain of {need:.2f} that the lowest input voltage needs",
+                   f"软开关边界处的增益随负载的变化，以及最低输入电压所需的增益 {need:.2f}"),
+                 T("Five bars of the gain at the boundary of soft switching for loads of " + ", ".join(f"{v(r['power']):.0f} W" for r in rows) + ": "
+                   + ", ".join(f"{v(r['gain_where_resistive']):.2f}" for r in rows) + f". The first two exceed the axis and are cut, with an arrow. A dashed line marks {need:.2f}.",
+                   "负载为 " + "、".join(f"{v(r['power']):.0f} W" for r in rows) + " 时软开关边界处增益的五根柱：" + "、".join(f"{v(r['gain_where_resistive']):.2f}" for r in rows)
+                   + f"。前两根超出了坐标轴，被截断并标有箭头。虚线标出 {need:.2f}。"))
     plot = Plot(fig, 40, 14, 380, 130, (0.0, float(len(rows))), (0.0, 3.0))
     plot.grid([1.0, 2.0, 3.0], ["1", "2", "3"])
     plot.xaxis()
     for k, r in enumerate(rows):
-        value = v(r["peak_gain"])
+        value = v(r["gain_where_resistive"])
         plot.bar(k + 0.5, min(value, 3.0), 44.0, "s1f" if value > need else "s2f")
-        fig.text(plot.px(k + 0.5), plot.py(min(value, 3.0)) - 5, f"{value:.2f}", "s num", "middle")
+        fig.text(plot.px(k + 0.5), plot.py(min(value, 3.0)) - 5, f"{value:.2f}" + (" \u2191" if value > 3.0 else ""), "s num", "middle")
     fig.line(plot.x, plot.py(need), plot.x + plot.w, plot.py(need), "sec dash")
     plot.xticks([k + 0.5 for k in range(len(rows))], [f"{v(r['power']):.0f}" if k < len(rows) - 1 else f"{v(r['power']):.0f} W" for k, r in enumerate(rows)])
     fig.cursor = size("small") * 0.8
-    fig.legend([("box", "s1f", T("largest gain", "最大增益")), ("dash", "sec", T(f"needed at the lowest input voltage, {need:.2f}", f"最低输入电压所需，{need:.2f}"))])
+    fig.legend([("box", "s1f", T("gain at the boundary of soft switching", "软开关边界处的增益")), ("dash", "sec", T(f"needed at the lowest input voltage, {need:.2f}", f"最低输入电压所需，{need:.2f}"))])
     return fig
 
 

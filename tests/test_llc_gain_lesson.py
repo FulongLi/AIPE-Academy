@@ -36,6 +36,47 @@ def nodal(frequency: float, r_ac: float) -> tuple[float, complex]:
     return abs(node), 1.0 / ((1.0 - node) * y_series)       # gain, input impedance
 
 
+def simulate(v_in: float, frequency: float, v_out: float, n: float = 4.0, steps: int = 1500, periods: int = 60) -> float:
+    """The circuit itself, stepped in time, with a stiff output voltage: square wave between 0 and v_in, Cr, Lr, Lm,
+    an ideal transformer and an ideal full-wave rectifier. Returns the average current into the output."""
+    dt = 1.0 / (frequency * steps)
+    reflected = n * v_out
+    i_l = i_m = 0.0
+    u_c = 0.5 * v_in
+    sign, total = 0, 0.0
+    for k in range(periods * steps):
+        bridge = v_in if (k % steps) < steps // 2 else 0.0
+        if sign == 0:                                           # rectifier off: Lr and Lm in series
+            slope = (bridge - u_c) / (LR + LM)
+            if abs(LM * slope) > reflected:
+                sign = 1 if slope > 0.0 else -1
+        if sign == 0:
+            i_l += slope * dt
+            i_m = i_l
+        else:
+            i_l += (bridge - u_c - sign * reflected) / LR * dt
+            i_m += sign * reflected / LM * dt
+            if (i_l - i_m) * sign <= 0.0:                       # the rectifier current has run out
+                i_l = i_m
+                sign = 0
+        u_c += i_l / CR * dt
+        if k >= (periods - 10) * steps:
+            total += n * abs(i_l - i_m)
+    return total / (10 * steps)
+
+
+def simulated_output(v_in: float, frequency: float, load: float) -> float:
+    """The output voltage at which the simulated converter delivers exactly what the load resistor takes."""
+    low, high = 30.0, 70.0
+    for _ in range(12):
+        mid = 0.5 * (low + high)
+        if simulate(v_in, frequency, mid) > mid / load:
+            low = mid
+        else:
+            high = mid
+    return 0.5 * (low + high)
+
+
 class LlcGain(LessonChecks, unittest.TestCase):
     SLUG, FOLDER, MODULE = SLUG, "curriculum/power-electronics/isolated-and-resonant", "pe.resonant"
     FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = g1_llc_gain_curve, [], 6, 5, ("g1-gain",)
@@ -48,7 +89,7 @@ class LlcGain(LessonChecks, unittest.TestCase):
             f(v(i["v_in"]), 0, "V"), f(v(i["v_out"]), 0, "V"), f(v(i["power"]) / 1e3, 0, "kW"), f(v(i["turns_ratio"]), 0), f(1e6 * v(i["lr"]), 0, MU + "H"),
             f(1e9 * v(i["cr"]), 0, "nF"), f(1e6 * v(i["lm"]), 0, MU + "H"), f(v(d["tank"]["series_resonance"]) / 1e3, 0, "kHz"),
             f(v(d["operating_point"]["gain_needed"]), 2), f(v(d["operating_point"]["frequency"]) / 1e3, 0, "kHz"), f(v(low["v_in"]), 0, "V"),
-            f(v(low["gain_needed"]), 2), f(v(low["frequency"]) / 1e3, 0, "kHz"), f(v(rated["peak_gain"]), 2), f(v(rated["resistive_at"]) / 1e3, 0, "kHz"),
+            f(v(low["gain_needed"]), 2), f(v(low["frequency"]) / 1e3, 0, "kHz"), f(v(rated["gain_where_resistive"]), 2), f(v(rated["resistive_at"]) / 1e3, 0, "kHz"),
         ]
 
     def test_tank_values(self):
@@ -92,9 +133,20 @@ class LlcGain(LessonChecks, unittest.TestCase):
         self.assertEqual(frequencies, sorted(frequencies))
         peaks = [v(r["peak_gain"]) for r in d["against_load"]]
         self.assertEqual(peaks, sorted(peaks, reverse=True))
-        # "Predict first": at 200 W the frequency for the usual input voltage moves up, and by less than a fifth.
+        # "Predict first": at 200 W the frequency for the rated input voltage moves up, and by less than a twentieth.
         light = lab.analyse(power=200.0)
         self.assertGreater(v(light["operating_point"]["frequency"]), v(d["operating_point"]["frequency"]))
+        self.assertLess(v(light["operating_point"]["frequency"]), 1.05 * v(d["operating_point"]["frequency"]))
+
+    def test_the_approximation_is_a_few_per_cent_off_at_the_operating_points(self):
+        d = lab.analyse()
+        load = v(d["tank"]["load_resistance"])
+        self.assertAlmostEqual(simulated_output(400.0, v(d["tank"]["series_resonance"]), load), 50.0, delta=0.3)     # exact at the series resonance
+        for row in d["against_input_voltage"]:
+            if v(row["v_in"]) in (360.0, 400.0):
+                out = simulated_output(v(row["v_in"]), v(row["frequency"]), load)
+                self.assertAlmostEqual(out, 48.0, delta=0.04 * 48.0, msg=row["v_in"])
+                self.assertGreater(abs(out - 48.0), 0.2, row["v_in"])                                               # and it is not exact
         # A smaller magnetising inductance raises the peak and the magnetising current.
         small = lab.analyse(lm=60e-6)
         self.assertGreater(v(small["rated_load"]["peak_gain"]), v(d["rated_load"]["peak_gain"]))
@@ -104,6 +156,7 @@ class LlcGain(LessonChecks, unittest.TestCase):
     def test_soft_switching_uses_the_device_of_the_earlier_lessons(self):
         soft = lab.analyse()["soft_switching"]
         self.assertAlmostEqual(v(soft["charge_the_bridge_must_move"]), 2.0 * dev.MOSFET.q_oss(400.0))
+        self.assertAlmostEqual(v(soft["magnetising_current_at_the_switching_instant"]), 200.0 / (4.0 * LM * 1.0 / (2.0 * math.pi * math.sqrt(LR * CR))))
         self.assertAlmostEqual(v(soft["time_to_move_it"]), v(soft["charge_the_bridge_must_move"]) / v(soft["magnetising_current_at_the_switching_instant"]))
 
     def test_statements_of_the_lesson(self):

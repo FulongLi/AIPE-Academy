@@ -6,7 +6,7 @@ An LLC converter has no duty cycle to turn. It sets its output voltage by moving
 
 ## What you will be able to do
 
-- Name the three elements of the LLC tank and its two resonant frequencies.
+- Name the three elements of the LLC tank and say where its series resonance lies.
 - Sketch the gain against frequency for a light and a heavy load, by the fundamental approximation.
 - Place an operating point on the curve and say on which side of it the bridge switches softly.
 
@@ -16,17 +16,17 @@ An LLC converter has no duty cycle to turn. It sets its output voltage by moving
 
 *Figure 1. Half-bridge LLC converter: series capacitor, series inductor and the magnetising inductance of the transformer.*
 
-The leg puts a square wave on the tank. The tank is a capacitor $$C_r$$ and an inductor $$L_r$$ in series, followed by the magnetising inductance $$L_m$$ of the transformer, which lies across the primary winding. The names of the three give the converter its own: L, L, C.
+The leg, a half bridge, puts a square wave between zero and the input voltage $$V_{in}$$ on the tank. The tank is a capacitor $$C_r$$ and an inductor $$L_r$$ in series, followed by the magnetising inductance $$L_m$$ of the transformer, which lies across the primary winding. The names of the three give the converter its own: L, L, C.
 
-Near its resonance the tank passes little but the fundamental of the square wave. The fundamental approximation keeps only that sine wave, and treats everything behind the transformer as one resistor.
+The series capacitor blocks the average of the square wave, so the tank works with half of $$V_{in}$$. Near the resonance of $$C_r$$ and $$L_r$$ it passes little but the fundamental of the square wave. The fundamental approximation keeps only that sine wave, and treats everything behind the transformer as one resistor.
 
-A rectifier with a capacitor draws a current in phase with its voltage, so to a sine wave it looks like a resistor. With the turns ratio $$n$$ of primary to secondary turns and the load resistance $$R$$, the tank sees
+The output capacitor holds the voltage, and the rectifier applies it with the sign of the current. The fundamental of that square wave is in phase with the current, so to a sine wave the rectifier looks like a resistor. With the turns ratio $$n$$ of primary to secondary turns and the load resistance $$R$$, the tank sees
 
 $$
 R_{ac} = \frac{8\,n^2}{\pi^2}\,R
 $$
 
-The tank is now a divider of two impedances: the series branch above, and $$L_m$$ in parallel with $$R_{ac}$$ below. The gain $$M$$ is the share of the bridge voltage that reaches the lower one.
+The tank is now a divider of two impedances: the series branch above, and $$L_m$$ in parallel with $$R_{ac}$$ below. The gain $$M$$ is the share of the half-bridge voltage that reaches the lower one.
 
 ## The gain curve
 
@@ -46,7 +46,7 @@ $$
 M = \frac{1}{\sqrt{\left(1 + \dfrac{1}{L_n} - \dfrac{1}{L_n\,f_n^2}\right)^2 + Q^2\left(f_n - \dfrac{1}{f_n}\right)^2}}, \qquad V_{out} = M\,\frac{V_{in}}{2\,n}
 $$
 
-Below the series resonance the gain rises to a peak, because $$L_m$$ joins the resonance. A light load has a small $$Q$$ and a tall peak; a heavy load flattens it.
+Below the series resonance the gain rises to a peak, because $$L_m$$ joins the resonance. A light load has a small $$Q$$ and a tall peak; a heavy load flattens it. With no load at all, $$C_r$$ resonates with $$L_r$$ and $$L_m$$ together, at a lower frequency, and the peak moves from there towards $$f_r$$ as the load grows.
 
 ## Which side of the peak
 
@@ -54,9 +54,9 @@ Below the series resonance the gain rises to a peak, because $$L_m$$ joins the r
 
 *Figure 3. Gain at the rated load. In the shaded region the tank is capacitive.*
 
-Right of a boundary close to the peak, the tank looks inductive to the bridge: its current lags the bridge voltage. That is the direction [Soft switching: ZVS and ZCS](soft-switching-zvs-and-zcs.md) asks for, and the bridge switches at zero voltage. Left of the boundary the current leads, the bridge switches hard and its diodes recover.
+Right of a boundary a little above the peak, the tank looks inductive to the half bridge: its current lags the voltage. That is the direction [Soft switching: ZVS and ZCS](soft-switching-zvs-and-zcs.md) asks for, and the half bridge can switch at zero voltage. Left of the boundary the current leads, the half bridge switches hard and the body diodes of its switches must recover.
 
-A converter therefore works on the falling side of the curve only. There a higher frequency always means a lower gain, which a control loop needs.
+A converter therefore works to the right of the boundary only, which is a part of the falling side. There a higher frequency always means a lower gain, which a control loop needs.
 
 ## Holding the output voltage
 
@@ -64,15 +64,15 @@ A converter therefore works on the falling side of the curve only. There a highe
 
 *Figure 4. Switching frequency that holds the output voltage at the rated load.*
 
-When the input voltage falls, the control lowers the frequency and climbs the curve. The turns ratio is chosen so that the usual input voltage needs a gain close to one. The converter then works near the series resonance, where the tank current is closest to a sine and the loss is lowest.
+When the input voltage falls, the controller lowers the frequency and climbs the curve. The turns ratio is chosen so that the rated input voltage needs a gain close to one. The converter then works near the series resonance, where the tank current is closest to a sine and the loss is lowest.
 
 ## How much gain there is
 
-![Five bars of the largest gain against the load, falling from light load to overload, with a dashed line at the gain the lowest input voltage needs](../../../assets/power-electronics/llc-gain/g1-peak.svg)
+![Five bars of the gain at the boundary of soft switching against the load, falling from light load to a load above the rated one, with a dashed line at the gain the lowest input voltage needs](../../../assets/power-electronics/llc-gain/g1-peak.svg)
 
-*Figure 5. Largest gain against the load, and the gain the lowest input voltage needs.*
+*Figure 5. Gain at the boundary of soft switching against the load, and the gain the lowest input voltage needs.*
 
-The lowest input voltage at the heaviest load decides the design. The peak must still lie above the gain needed there, with a margin, because the boundary of soft switching lies beside the peak. A smaller $$L_m$$ raises the peak, and pays for it with a larger magnetising current in the switches at every load.
+The lowest input voltage at the heaviest load decides the design. The gain at the boundary of soft switching, a little less than the peak, must still lie above the gain needed there, with a margin. A smaller $$L_m$$ raises it, and pays for it with a larger magnetising current in the switches at every load.
 
 ## Worked example
 
@@ -81,9 +81,9 @@ A half bridge on 400 V for 48 V and 1 kW, with a turns ratio of 4 and a tank of 
 1. The series resonance lies at 103 kHz.
 2. At 400 V the tank needs a gain of 0.96, which it has at 114 kHz.
 3. At 360 V it needs 1.07, at 88 kHz.
-4. At the rated load the largest gain is 1.31, and the tank turns capacitive below 60 kHz.
+4. By this approximation the tank turns capacitive below 60 kHz at the rated load, where the gain is 1.28: that is the gain that can be used.
 
-These are calculations by the fundamental approximation, not a measurement. It is exact at the series resonance only; away from it a real converter deviates by a few per cent.
+These are calculations by the fundamental approximation, not a measurement; it is exact at the series resonance only. At the operating points of steps 2 and 3 it is a few per cent off, as a test that steps the circuit through time confirms. Towards the peak it is poor: a real converter has clearly more gain there, so step 4 is on the safe side.
 
 ## Try it
 
@@ -93,9 +93,9 @@ python labs/power-electronics/llc_gain_curve.py --power 200
 python labs/power-electronics/llc_gain_curve.py --lm 60e-6
 ```
 
-The script needs only Python and uses no AIPE tool. It also prints the magnetising current at the switching instant and the time that current needs to move the charge of the bridge.
+The script needs only Python and uses no AIPE tool. It also prints the magnetising current at the switching instant at the series resonance, and the time that current needs to charge and discharge the output capacitances of the two switches, the dead time that zero-voltage switching needs.
 
-Predict first: the load is 200 W instead of 1 kW. Does the frequency that holds the output voltage at the usual input voltage move much, and which way?
+Predict first: the load is 200 W instead of 1 kW. Does the frequency that holds the output voltage at the rated input voltage move much, and which way?
 
 ## Check yourself
 
@@ -103,7 +103,7 @@ Predict first: the load is 200 W instead of 1 kW. Does the frequency that holds 
 2. What is its gain there at half load?
 3. A load of 10 Ω stands behind a turns ratio of 3. Which resistance does the tank see?
 4. A half-bridge LLC converter on 380 V has a turns ratio of 8. Which output voltage does it make at the series resonance?
-5. Why must an LLC converter stay on the falling side of its gain curve?
+5. Why must an LLC converter stay to the right of the peak of its gain curve, with a margin?
 
 <details><summary>Answers</summary>
 
@@ -111,13 +111,13 @@ Predict first: the load is 200 W instead of 1 kW. Does the frequency that holds 
 2. One: at the series resonance the gain does not depend on the load.
 3. 8 × 9 × 10 Ω/9.87 = 73 Ω.
 4. 380 V/(2 × 8) = 23.75 V.
-5. Only there is the tank inductive, so that the bridge switches at zero voltage. And only there does a higher frequency always lower the output, so that one control law holds.
+5. The tank is inductive only to the right of the boundary, which lies on the falling side a little above the peak; only there does the half bridge switch at zero voltage. And only on the falling side does a higher frequency always lower the output, so that one control law holds.
 
 </details>
 
 ## Where AIPE uses this
 
-No AIPE tool computes an LLC converter today. [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/tree/v0.6.0) was read at release v0.6.0 for this lesson and not run; it holds no resonant converter. The lab uses no AIPE tool.
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/tree/v0.6.0) was read at release v0.6.0 for this lesson and not run; it holds no resonant converter. The lab uses no AIPE tool.
 
 On the AIPE website, [LLC Resonant Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/llc-resonant-converter/) treats the same converter at length.
 
