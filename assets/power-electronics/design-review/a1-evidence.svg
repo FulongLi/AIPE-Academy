@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 147.74" width="720" height="241.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Every row rests on a model, and none on a measurement</title>
+<desc id="figure-desc">Three horizontal bars that count the rows of the review by evidence class: analysis and simulation share the rows, and the bar for measurement is empty.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Every row rests on a model, and none on a measurement</text>
+<text x="6" y="22.55" class="s secf">Number of rows of the review by the class of their evidence</text>
+<g transform="translate(0 28.36)">
+<text x="6" y="10.39" class="" text-anchor="start">Analysis</text>
+<text x="434" y="10.39" class="num" text-anchor="end">5 of 10 rows</text>
+<rect x="6" y="13.44" width="428" height="7.33" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="13.44" width="214" height="7.33" rx="0" class="s1f" style="stroke:none"/>
+<text x="6" y="29.58" class="s secf" text-anchor="start">Modulation index; Junction, overload; Loss at rated power; Junction, steady; Short-circuit time</text>
+<text x="6" y="50.23" class="" text-anchor="start">Simulation</text>
+<text x="434" y="50.23" class="num" text-anchor="end">5 of 10 rows</text>
+<rect x="6" y="53.29" width="428" height="7.33" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="53.29" width="214" height="7.33" rx="0" class="s1f" style="stroke:none"/>
+<text x="6" y="69.42" class="s secf" text-anchor="start">Turn-off voltage peak; Dead time needed; Capacitor RMS current; Induced gate voltage; Device RMS current</text>
+<text x="6" y="90.08" class="" text-anchor="start">Measurement</text>
+<text x="434" y="90.08" class="num" text-anchor="end">0 of 10 rows</text>
+<rect x="6" y="93.13" width="428" height="7.33" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="93.13" width="428" height="7.33" rx="0" class="accent f"/>
+<text x="6" y="109.27" class="s secf" text-anchor="start">none: this course measures nothing</text>
+</g>
+<g transform="translate(0 144.07)">
+
+</g>
+</svg>

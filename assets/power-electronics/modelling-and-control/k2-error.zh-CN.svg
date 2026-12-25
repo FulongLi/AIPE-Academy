@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230.21" width="720" height="376.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">占空比大于一半时，电流的误差逐周期增大</title>
+<desc id="figure-desc">两条三角形电流，峰值都在 2.65 A 的控制电平上。稳态波形周期重复。另一条起点高 0.06 A，更早到达电平，下降时间更长，周期结束时比稳态低 0.10 A；再过一个周期高 0.18 A，第三个周期后低 0.30 A。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">占空比大于一半时，电流的误差逐周期增大</text>
+<text x="6" y="22.55" class="s secf">输入为 19 V（占空比 0.63）、无斜坡时的电感电流（单位 A）：稳态波形，以及在第一个时钟时刻加入 0.06 A 误差后的波形（</text>
+<text x="6" y="33.18" class="s secf">仿真）</text>
+<g transform="translate(0 32.63)">
+<line x1="46" y1="155.18" x2="418" y2="155.18" class="grid thin"/>
+<text x="42.33" y="157.74" class="s secf num" text-anchor="end">2.0 A</text>
+<line x1="46" y1="119.88" x2="418" y2="119.88" class="grid thin"/>
+<text x="42.33" y="122.45" class="s secf num" text-anchor="end">2.2 A</text>
+<line x1="46" y1="84.59" x2="418" y2="84.59" class="grid thin"/>
+<text x="42.33" y="87.15" class="s secf num" text-anchor="end">2.4 A</text>
+<line x1="46" y1="49.29" x2="418" y2="49.29" class="grid thin"/>
+<text x="42.33" y="51.86" class="s secf num" text-anchor="end">2.6 A</text>
+<line x1="46" y1="14" x2="46" y2="164" class="grid thin"/>
+<line x1="170" y1="14" x2="170" y2="164" class="grid thin"/>
+<line x1="294" y1="14" x2="294" y2="164" class="grid thin"/>
+<line x1="418" y1="14" x2="418" y2="164" class="grid thin"/>
+<text x="46" y="173.17" class="s secf num" text-anchor="middle">0</text>
+<text x="170" y="173.17" class="s secf num" text-anchor="middle"><tspan font-style="italic">T</tspan></text>
+<text x="294" y="173.17" class="s secf num" text-anchor="middle">2<tspan font-style="italic">T</tspan></text>
+<text x="418" y="173.17" class="s secf num" text-anchor="middle">3<tspan font-style="italic">T</tspan></text>
+<line x1="46" y1="40.94" x2="418" y2="40.94" class="sec dash"/>
+<text x="48.44" y="37.64" class="s secf" text-anchor="start">控制电平 <tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="46,92.95 124.32,40.94 170,92.95 248.32,40.94 294,92.95 372.32,40.94 418,92.95" class="sec thin"/>
+<polyline points="46,82.37 108.4,40.94 170,111.07 275.48,40.94 294,62.02 325.76,40.94 418,145.87" class="s1 thick"/>
+<line x1="46" y1="92.95" x2="46" y2="82.37" class="s2 thick"/>
+<text x="61.89" y="95.52" class="s" text-anchor="start">+0.06 A</text>
+<line x1="170" y1="92.95" x2="170" y2="111.07" class="s2 thick"/>
+<text x="170" y="120.23" class="s" text-anchor="middle">−0.10 A</text>
+<line x1="294" y1="92.95" x2="294" y2="62.02" class="s2 thick"/>
+<text x="294" y="102.12" class="s" text-anchor="middle">+0.18 A</text>
+<line x1="418" y1="92.95" x2="418" y2="145.87" class="s2 thick"/>
+<text x="415.56" y="155.03" class="s" text-anchor="end">−0.30 A</text>
+</g>
+<g transform="translate(0 212.24)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="sec thick"/>
+<text x="23.11" y="11.37" class="s">稳态</text>
+<line x1="51.78" y1="9.02" x2="65.22" y2="9.02" class="s1 thick"/>
+<text x="68.89" y="11.37" class="s">加入误差后</text>
+<line x1="119.56" y1="9.02" x2="133" y2="9.02" class="s2 thick"/>
+<text x="136.67" y="11.37" class="s">各时钟时刻的误差</text>
+</g>
+</svg>

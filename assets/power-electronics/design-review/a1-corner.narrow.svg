@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 511.31" width="290" height="337" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">At the worst case the margins shrink, and the widest of the three is gone</title>
+<desc id="figure-desc">Three pairs of horizontal bars. For the turn-off voltage peak and the modulation index the bar of the worst case is a little longer than the nominal one; for the junction temperature it passes the limit.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">At the worst case the margins shrink,</text>
+<text x="6" y="51.28" class="t">and the widest of the three is gone</text>
+<text x="6" y="75.48" class="s secf">Three rows at their nominal condition (grey)</text>
+<text x="6" y="99.68" class="s secf">and at the stated worst case (colour), as a</text>
+<text x="6" y="123.88" class="s secf">share of the limit; calculated, not measured</text>
+<g transform="translate(0 137.23)">
+<text x="6" y="22.76" class="" text-anchor="start">Turn-off voltage peak: DC link at 840 V</text>
+<text x="6" y="46.12" class="s secf num" text-anchor="start">842 → 882 V, margin 12.3 % → 8.2 %</text>
+<rect x="6" y="53.71" width="342.4" height="24.28" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="53.71" width="300.15" height="10.62" rx="0" class="secf" style="stroke:none"/>
+<rect x="6" y="67.37" width="314.41" height="10.62" rx="0" class="s1f" style="stroke:none"/>
+<line x1="348.4" y1="50.68" x2="348.4" y2="81.02" class="sec thin"/>
+<text x="6" y="106.81" class="" text-anchor="start">Modulation index: DC link at 760 V</text>
+<text x="6" y="130.18" class="s secf num" text-anchor="start">0.837 → 0.881, margin 16.3 % → 11.9 %</text>
+<rect x="6" y="137.77" width="342.4" height="24.28" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="137.77" width="286.54" height="10.62" rx="0" class="secf" style="stroke:none"/>
+<rect x="6" y="151.42" width="301.62" height="10.62" rx="0" class="s1f" style="stroke:none"/>
+<line x1="348.4" y1="134.73" x2="348.4" y2="165.08" class="sec thin"/>
+<text x="6" y="190.87" class="" text-anchor="start">Junction, steady: ambient 55 °C,</text>
+<text x="6" y="214.23" class="" text-anchor="start">on-resistance × 1.3</text>
+<text x="6" y="237.6" class="s secf num" text-anchor="start">113.2 → 153.5 °C, margin 33.4 % → −3.6 %</text>
+<rect x="6" y="245.19" width="342.4" height="24.28" rx="0" class="neutral" style="stroke:none"/>
+<rect x="6" y="245.19" width="227.9" height="10.62" rx="0" class="secf" style="stroke:none"/>
+<rect x="6" y="258.84" width="354.88" height="10.62" rx="0" class="s2f" style="stroke:none"/>
+<line x1="348.4" y1="242.15" x2="348.4" y2="272.5" class="sec thin"/>
+<text x="348.4" y="291.61" class="s secf num" text-anchor="middle">100 %: the limit</text>
+</g>
+<g transform="translate(0 443.79)">
+<rect x="6" y="13.02" width="15.02" height="15.02" rx="3.03" class="secf f"/>
+<text x="30.12" y="25.87" class="s">nominal</text>
+<rect x="109.55" y="13.02" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="133.67" y="25.87" class="s">worst case, limit met</text>
+<rect x="6" y="38.89" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="51.74" class="s">worst case, limit not met</text>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 284.58" width="720" height="465.68" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The heat leaves through the pad, spreads in the copper, crosses the board and goes to the air from both faces</title>
+<desc id="figure-desc">Cross-section of a two-layer board. A surface-mount device sits on a thermal pad on the upper copper layer. Copper tubes, the thermal vias, run under the pad through the laminate to the lower copper layer. Arrows show the heat going from the junction down into the pad, sideways in both copper layers, down through the vias, and from both faces of the board into the air.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The heat leaves through the pad, spreads in the copper, crosses the board and goes</text>
+<text x="6" y="23.83" class="t">to the air from both faces</text>
+<text x="6" y="34.47" class="s secf">Cross-section of the assumed board under the device, a drawing of the model; widths to scale,</text>
+<text x="6" y="45.1" class="s secf">thicknesses enlarged</text>
+<g transform="translate(0 29.29)">
+<rect x="160" y="48" width="120" height="30" rx="2" class="white ink f"/>
+<rect x="198" y="57" width="44" height="9" rx="1.5" class="accent f"/>
+<rect x="170" y="78" width="100" height="6" rx="0" class="s2f" style="stroke:none"/>
+<rect x="30" y="84" width="380" height="6" rx="0" class="s2f" style="stroke:none"/>
+<rect x="30" y="90" width="380" height="60" rx="0" class="neutral f"/>
+<rect x="30" y="150" width="380" height="6" rx="0" class="s2f" style="stroke:none"/>
+<rect x="197" y="90" width="6" height="60" rx="0" class="s2f" style="stroke:none"/>
+<rect x="198.5" y="90" width="3" height="60" rx="0" class="white" style="stroke:none"/>
+<rect x="217" y="90" width="6" height="60" rx="0" class="s2f" style="stroke:none"/>
+<rect x="218.5" y="90" width="3" height="60" rx="0" class="white" style="stroke:none"/>
+<rect x="237" y="90" width="6" height="60" rx="0" class="s2f" style="stroke:none"/>
+<rect x="238.5" y="90" width="3" height="60" rx="0" class="white" style="stroke:none"/>
+<line x1="220" y1="98" x2="220" y2="141.72" class="ink thick"/>
+<polygon points="220,146 221.8,141.72 218.2,141.72" class="inkf" style="stroke:none"/>
+<line x1="220" y1="66" x2="220" y2="78.72" class="ink thick"/>
+<polygon points="220,83 221.8,78.72 218.2,78.72" class="inkf" style="stroke:none"/>
+<line x1="154" y1="78" x2="102.28" y2="78" class="ink thick"/>
+<polygon points="98,78 102.28,79.8 102.28,76.2" class="inkf" style="stroke:none"/>
+<line x1="172" y1="163" x2="112.28" y2="163" class="ink thick"/>
+<polygon points="108,163 112.28,164.8 112.28,161.2" class="inkf" style="stroke:none"/>
+<line x1="108" y1="70" x2="108" y2="44.28" class="sec"/>
+<polygon points="108,40 106.2,44.28 109.8,44.28" class="secf" style="stroke:none"/>
+<line x1="108" y1="172" x2="108" y2="197.72" class="sec"/>
+<polygon points="108,202 109.8,197.72 106.2,197.72" class="secf" style="stroke:none"/>
+<line x1="60" y1="70" x2="60" y2="44.28" class="sec"/>
+<polygon points="60,40 58.2,44.28 61.8,44.28" class="secf" style="stroke:none"/>
+<line x1="60" y1="172" x2="60" y2="197.72" class="sec"/>
+<polygon points="60,202 61.8,197.72 58.2,197.72" class="secf" style="stroke:none"/>
+<line x1="286" y1="78" x2="337.72" y2="78" class="ink thick"/>
+<polygon points="342,78 337.72,76.2 337.72,79.8" class="inkf" style="stroke:none"/>
+<line x1="268" y1="163" x2="327.72" y2="163" class="ink thick"/>
+<polygon points="332,163 327.72,161.2 327.72,164.8" class="inkf" style="stroke:none"/>
+<line x1="332" y1="70" x2="332" y2="44.28" class="sec"/>
+<polygon points="332,40 330.2,44.28 333.8,44.28" class="secf" style="stroke:none"/>
+<line x1="332" y1="172" x2="332" y2="197.72" class="sec"/>
+<polygon points="332,202 333.8,197.72 330.2,197.72" class="secf" style="stroke:none"/>
+<line x1="380" y1="70" x2="380" y2="44.28" class="sec"/>
+<polygon points="380,40 378.2,44.28 381.8,44.28" class="secf" style="stroke:none"/>
+<line x1="380" y1="172" x2="380" y2="197.72" class="sec"/>
+<polygon points="380,202 381.8,197.72 378.2,197.72" class="secf" style="stroke:none"/>
+<text x="220" y="44" class="s" text-anchor="middle">junction</text>
+<text x="34" y="122.57" class="s secf" text-anchor="start">laminate 1.6 mm</text>
+<text x="247.89" y="122.57" class="s secf" text-anchor="start">thermal vias</text>
+<text x="30" y="32" class="s secf" text-anchor="start">to the air</text>
+<text x="220" y="192.57" class="s secf" text-anchor="middle">to the air</text>
+</g>
+<g transform="translate(0 230.68)">
+<rect x="6" y="7.19" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="16.27" y="12.83" class="s">copper: pad, two layers, via barrels</text>
+<rect x="178.11" y="7.19" width="6.6" height="6.6" rx="1.22" class="neutral f"/>
+<text x="188.37" y="12.83" class="s">laminate</text>
+<rect x="235.23" y="7.19" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="245.49" y="12.83" class="s">junction</text>
+<line x1="292.35" y1="10.49" x2="305.79" y2="10.49" class="ink thick"/>
+<text x="309.46" y="12.83" class="s">heat in the solid</text>
+<line x1="6" y1="21.85" x2="19.44" y2="21.85" class="sec thick"/>
+<text x="23.11" y="24.2" class="s">heat to the air</text>
+<text x="6" y="37.77" class="s secf">Assumed, describes no product: pad 5 mm wide, copper 35 μm, 9 vias of 0.3 mm on a 1 mm grid, of which</text>
+<text x="6" y="48.4" class="s secf">the section cuts three.</text>
+</g>
+</svg>

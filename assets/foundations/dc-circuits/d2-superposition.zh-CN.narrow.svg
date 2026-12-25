@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 399.02" width="290" height="262.99" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两个电源：它们各自产生的电压可以相加，9.6 V + 4.8 V = 14.4 V；功率却不能相加</title>
+<desc id="figure-desc">有两个电源的电路。左边 24 伏的直流电源经 2.4 欧的电阻 R1 接到一个标出的节点；右边 12 伏的直流电源经 2.4 欧的电阻 R4 接到同一个节点；4.8 欧的负载电阻从节点向下接到下方导线，下方导线连接两个电源。节点电压为 14.4 伏。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">两个电源：它们各自产生的电压可以相加，</text>
+<text x="6" y="51.28" class="t">9.6 V + 4.8 V = 14.4 V；功率却不能相加</text>
+<text x="6" y="75.48" class="s secf">4.8 Ω 的负载由 24 V 经 2.4 Ω、12 V 经 2.4 Ω 同</text>
+<text x="6" y="99.68" class="s secf">时供电</text>
+<g transform="translate(0 105)">
+<polyline points="40,89 40,74 100,74" class="ink"/>
+<polyline points="160,74 220,74 280,74" class="ink"/>
+<polyline points="220,74 220,89" class="ink"/>
+<polyline points="340,74 400,74 400,89" class="ink"/>
+<polyline points="40,149 40,164 400,164 400,149" class="ink"/>
+<polyline points="220,149 220,164" class="ink"/>
+<path d="M 40 134 L 40 149" class="ink"/>
+<path d="M 55 119 C 55 127.28 48.28 134 40 134 C 31.72 134 25 127.28 25 119 C 25 110.72 31.72 104 40 104 C 48.28 104 55 110.72 55 119 Z" class="ink"/>
+<path d="M 40 89 L 40 104" class="ink"/>
+<path d="M 35.5 112.25 L 44.5 112.25" class="ink"/>
+<path d="M 40 107.75 L 40 116.75" class="ink"/>
+<path d="M 35.5 125.75 L 44.5 125.75" class="ink"/>
+<path d="M 160 74 L 145 74" class="ink"/>
+<path d="M 115 74 L 100 74" class="ink"/>
+<path d="M 130 81.5 L 115 81.5 L 115 66.5 L 145 66.5 L 145 81.5 L 130 81.5" class="ink"/>
+<path d="M 220 149 L 220 134" class="ink"/>
+<path d="M 220 104 L 220 89" class="ink"/>
+<path d="M 212.5 119 L 212.5 104 L 227.5 104 L 227.5 134 L 212.5 134 L 212.5 119" class="ink"/>
+<path d="M 340 74 L 325 74" class="ink"/>
+<path d="M 295 74 L 280 74" class="ink"/>
+<path d="M 310 81.5 L 295 81.5 L 295 66.5 L 325 66.5 L 325 81.5 L 310 81.5" class="ink"/>
+<path d="M 400 134 L 400 149" class="ink"/>
+<path d="M 415 119 C 415 127.28 408.28 134 400 134 C 391.72 134 385 127.28 385 119 C 385 110.72 391.72 104 400 104 C 408.28 104 415 110.72 415 119 Z" class="ink"/>
+<path d="M 400 89 L 400 104" class="ink"/>
+<path d="M 395.5 112.25 L 404.5 112.25" class="ink"/>
+<path d="M 400 107.75 L 400 116.75" class="ink"/>
+<path d="M 395.5 125.75 L 404.5 125.75" class="ink"/>
+<circle cx="220" cy="74" r="4.5" class="s2f" style="stroke:none"/>
+<circle cx="220" cy="164" r="2.55" class="inkf" style="stroke:none"/>
+<text x="64" y="114.83" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="64" y="135.69" class="secf" text-anchor="start">24 V</text>
+<text x="130" y="32.47" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="130" y="53.33" class="secf" text-anchor="middle">2.4 Ω</text>
+<text x="236.5" y="114.83" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="236.5" y="135.69" class="secf" text-anchor="start">4.8 Ω</text>
+<text x="310" y="32.47" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">4</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="310" y="53.33" class="secf" text-anchor="middle">2.4 Ω</text>
+<text x="376" y="114.83" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="376" y="135.69" class="secf" text-anchor="end">12 V</text>
+<text x="220" y="63.08" class="" text-anchor="middle">14.4 V</text>
+</g>
+<g transform="translate(0 278.1)">
+<text x="6" y="30.88" class="s secf">负载电压：只有 24 V 时 9.6 V，只有 12 V 时</text>
+<text x="6" y="55.08" class="s secf">4.8 V，两者都在时 14.4 V。</text>
+<text x="6" y="83.45" class="s secf">负载功率：单独作用时分别为 19.2 W 和 4.8 W，两者</text>
+<text x="6" y="107.65" class="s secf">都在时却是 43.2 W。</text>
+</g>
+</svg>

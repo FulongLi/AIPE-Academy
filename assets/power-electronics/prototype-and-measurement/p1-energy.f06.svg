@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 248.45" width="720" height="406.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Twice the voltage, four times the energy that a fault can release</title>
+<desc id="figure-desc">A straight rising line of the stored energy against the DC-link voltage on logarithmic axes, with the six voltage steps of the plan marked on it. A dashed horizontal line shows the short-circuit energy that one device is assumed to withstand; the step at 48 volts lies just above it and the step at 800 volts about three hundred times higher.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Twice the voltage, four times the energy that a fault can release</text>
+<text x="6" y="22.55" class="s secf">Model result: energy stored in the 470 μF DC link in J against its voltage in V, both axes logarithmic</text>
+<g transform="translate(0 29.15)">
+<line x1="44" y1="174.93" x2="424" y2="174.93" class="grid thin"/>
+<text x="40.33" y="177.5" class="s secf num" text-anchor="end">0.1</text>
+<line x1="44" y1="133.29" x2="424" y2="133.29" class="grid thin"/>
+<text x="40.33" y="135.86" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="91.65" x2="424" y2="91.65" class="grid thin"/>
+<text x="40.33" y="94.21" class="s secf num" text-anchor="end">10</text>
+<line x1="44" y1="50" x2="424" y2="50" class="grid thin"/>
+<text x="40.33" y="52.57" class="s secf num" text-anchor="end">100 J</text>
+<line x1="99.36" y1="24.93" x2="99.36" y2="174.93" class="grid thin"/>
+<line x1="174.47" y1="24.93" x2="174.47" y2="174.93" class="grid thin"/>
+<line x1="249.59" y1="24.93" x2="249.59" y2="174.93" class="grid thin"/>
+<line x1="324.7" y1="24.93" x2="324.7" y2="174.93" class="grid thin"/>
+<line x1="399.82" y1="24.93" x2="399.82" y2="174.93" class="grid thin"/>
+<text x="99.36" y="184.1" class="s secf num" text-anchor="middle">50</text>
+<text x="174.47" y="184.1" class="s secf num" text-anchor="middle">100</text>
+<text x="249.59" y="184.1" class="s secf num" text-anchor="middle">200</text>
+<text x="324.7" y="184.1" class="s secf num" text-anchor="middle">400</text>
+<text x="399.82" y="184.1" class="s secf num" text-anchor="middle">800 V</text>
+<line x1="44" y1="174.93" x2="424" y2="174.93" class="zero thin"/>
+<line x1="44" y1="146.25" x2="424" y2="146.25" class="sec dash"/>
+<text x="421.56" y="154.32" class="s secf" text-anchor="end">one device withstands 0.49 J in a short circuit</text>
+<polyline points="44,161.39 424,34.55" class="s1 thick"/>
+<circle cx="94.93" cy="144.39" r="1.96" class="s1f" style="stroke:none"/>
+<circle cx="174.47" cy="117.84" r="1.96" class="s1f" style="stroke:none"/>
+<circle cx="249.59" cy="92.77" r="1.96" class="s1f" style="stroke:none"/>
+<circle cx="324.7" cy="67.7" r="1.96" class="s1f" style="stroke:none"/>
+<circle cx="368.64" cy="53.03" r="1.96" class="s1f" style="stroke:none"/>
+<circle cx="399.82" cy="42.62" r="1.96" class="s1f" style="stroke:none"/>
+<circle cx="399.82" cy="42.62" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="6" y="7.33" class="s" text-anchor="start">DC link at 800 V: stored energy 150.4 J</text>
+<text x="6" y="17.23" class="s secf" text-anchor="start">device peak 805.8 V, supply current 24 mA</text>
+</g>
+<g transform="translate(0 218.75)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">stored energy</text>
+<circle cx="93.8" cy="20.75" r="2.44" class="s2f" style="stroke:none"/>
+<text x="100.76" y="23.1" class="s">the step shown</text>
+</g>
+</svg>

@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "s1-settling",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "stop-time",
+    "kind": "range",
+    "label": {
+      "en": "Simulated time",
+      "zh-CN": "仿真时间"
+    }
+  },
+  "default": 6,
+  "steps": [
+    {
+      "frame": "s1-settling.f01",
+      "number": 1.0,
+      "value": {
+        "en": "1 ms",
+        "zh-CN": "1 ms"
+      },
+      "alt": {
+        "en": "Stopped after 1 ms, 100 periods: the last period has a mean output of 12.333 V, which differs from the period before by +322.4 mV and from the analytical value by +382.7 mV.",
+        "zh-CN": "在 1 ms（100 个周期）后停止：最后一个周期的平均输出为 12.333 V，与前一周期相差 +322.4 mV，与解析值相差 +382.7 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean output of the last period",
+            "zh-CN": "最后一个周期的平均输出"
+          },
+          "value": {
+            "en": "12.333 V",
+            "zh-CN": "12.333 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Change from the period before",
+            "zh-CN": "相对前一周期的变化"
+          },
+          "value": {
+            "en": "+322.4 mV",
+            "zh-CN": "+322.4 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Difference from the analytical value",
+            "zh-CN": "与解析值之差"
+          },
+          "value": {
+            "en": "+382.7 mV",
+            "zh-CN": "+382.7 mV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-settling.f02",
+      "number": 2.0,
+      "value": {
+        "en": "2 ms",
+        "zh-CN": "2 ms"
+      },
+      "alt": {
+        "en": "Stopped after 2 ms, 200 periods: the last period has a mean output of 13.189 V, which differs from the period before by −46.5 mV and from the analytical value by +1238.7 mV.",
+        "zh-CN": "在 2 ms（200 个周期）后停止：最后一个周期的平均输出为 13.189 V，与前一周期相差 −46.5 mV，与解析值相差 +1238.7 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean output of the last period",
+            "zh-CN": "最后一个周期的平均输出"
+          },
+          "value": {
+            "en": "13.189 V",
+            "zh-CN": "13.189 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Change from the period before",
+            "zh-CN": "相对前一周期的变化"
+          },
+          "value": {
+            "en": "−46.5 mV",
+            "zh-CN": "−46.5 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Difference from the analytical value",
+            "zh-CN": "与解析值之差"
+          },
+          "value": {
+            "en": "+1238.7 mV",
+            "zh-CN": "+1238.7 mV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-settling.f03",
+      "number": 4.0,
+      "value": {
+        "en": "4 ms",
+        "zh-CN": "4 ms"
+      },
+      "alt": {
+        "en": "Stopped after 4 ms, 400 periods: the last period has a mean output of 11.856 V, which differs from the period before by +9.6 mV and from the analytical value by −94.4 mV.",
+        "zh-CN": "在 4 ms（400 个周期）后停止：最后一个周期的平均输出为 11.856 V，与前一周期相差 +9.6 mV，与解析值相差 −94.4 mV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean output of the last period",
+            "zh-CN": "最后一个周期的平均输出"
+          },
+          "value": {
+            "en": "11.856 V",
+            "zh-CN": "11.856 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Change from the period before",
+            "zh-CN": "相对前一周期的变化"
+          },
+          "value": {
+            "en": "+9.6 mV",
+            "zh-CN": "+9.6 mV"
+          }
+        },
+        {
+          "label": {
+            "en": "Difference from the analytical value",
+            "zh-CN": "与解析值之差"
+          },
+          "value": {
+            "en": "−94.4 mV",
+            "zh-CN": "−94.4 mV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-settling.f04",
+      "number": 8.0,
+      "value": {
+        "en": "8 ms",
+        "zh-CN": "8 ms"
+      },
+      "alt": {
+        "en": "Stopped after 8 ms, 800 periods: the last period has a mean output of 11.951 V, which differs from the period before by +129.8 μV and from the analytical value by +492.8 μV.",
+        "zh-CN": "在 8 ms（800 个周期）后停止：最后一个周期的平均输出为 11.951 V，与前一周期相差 +129.8 μV，与解析值相差 +492.8 μV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean output of the last period",
+            "zh-CN": "最后一个周期的平均输出"
+          },
+          "value": {
+            "en": "11.951 V",
+            "zh-CN": "11.951 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Change from the period before",
+            "zh-CN": "相对前一周期的变化"
+          },
+          "value": {
+            "en": "+129.8 μV",
+            "zh-CN": "+129.8 μV"
+          }
+        },
+        {
+          "label": {
+            "en": "Difference from the analytical value",
+            "zh-CN": "与解析值之差"
+          },
+          "value": {
+            "en": "+492.8 μV",
+            "zh-CN": "+492.8 μV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-settling.f05",
+      "number": 12.0,
+      "value": {
+        "en": "12 ms",
+        "zh-CN": "12 ms"
+      },
+      "alt": {
+        "en": "Stopped after 12 ms, 1200 periods: the last period has a mean output of 11.950 V, which differs from the period before by +285.4 nV and from the analytical value by +19.5 μV.",
+        "zh-CN": "在 12 ms（1200 个周期）后停止：最后一个周期的平均输出为 11.950 V，与前一周期相差 +285.4 nV，与解析值相差 +19.5 μV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean output of the last period",
+            "zh-CN": "最后一个周期的平均输出"
+          },
+          "value": {
+            "en": "11.950 V",
+            "zh-CN": "11.950 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Change from the period before",
+            "zh-CN": "相对前一周期的变化"
+          },
+          "value": {
+            "en": "+285.4 nV",
+            "zh-CN": "+285.4 nV"
+          }
+        },
+        {
+          "label": {
+            "en": "Difference from the analytical value",
+            "zh-CN": "与解析值之差"
+          },
+          "value": {
+            "en": "+19.5 μV",
+            "zh-CN": "+19.5 μV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-settling.f06",
+      "number": 16.0,
+      "value": {
+        "en": "16 ms",
+        "zh-CN": "16 ms"
+      },
+      "alt": {
+        "en": "Stopped after 16 ms, 1600 periods: the last period has a mean output of 11.950 V, which differs from the period before by −14.7 nV and from the analytical value by +177.1 nV.",
+        "zh-CN": "在 16 ms（1600 个周期）后停止：最后一个周期的平均输出为 11.950 V，与前一周期相差 −14.7 nV，与解析值相差 +177.1 nV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean output of the last period",
+            "zh-CN": "最后一个周期的平均输出"
+          },
+          "value": {
+            "en": "11.950 V",
+            "zh-CN": "11.950 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Change from the period before",
+            "zh-CN": "相对前一周期的变化"
+          },
+          "value": {
+            "en": "−14.7 nV",
+            "zh-CN": "−14.7 nV"
+          }
+        },
+        {
+          "label": {
+            "en": "Difference from the analytical value",
+            "zh-CN": "与解析值之差"
+          },
+          "value": {
+            "en": "+177.1 nV",
+            "zh-CN": "+177.1 nV"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "s1-settling",
+      "number": 20.0,
+      "value": {
+        "en": "20 ms",
+        "zh-CN": "20 ms"
+      },
+      "alt": {
+        "en": "Stopped after 20 ms, 2000 periods: the last period has a mean output of 11.950 V, which differs from the period before by −0.2 nV and from the analytical value by −0.5 nV.",
+        "zh-CN": "在 20 ms（2000 个周期）后停止：最后一个周期的平均输出为 11.950 V，与前一周期相差 −0.2 nV，与解析值相差 −0.5 nV。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean output of the last period",
+            "zh-CN": "最后一个周期的平均输出"
+          },
+          "value": {
+            "en": "11.950 V",
+            "zh-CN": "11.950 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Change from the period before",
+            "zh-CN": "相对前一周期的变化"
+          },
+          "value": {
+            "en": "−0.2 nV",
+            "zh-CN": "−0.2 nV"
+          }
+        },
+        {
+          "label": {
+            "en": "Difference from the analytical value",
+            "zh-CN": "与解析值之差"
+          },
+          "value": {
+            "en": "−0.5 nV",
+            "zh-CN": "−0.5 nV"
+          }
+        }
+      ]
+    }
+  ]
+}

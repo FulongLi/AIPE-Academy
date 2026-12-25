@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 234.58" width="720" height="383.86" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The modulator turns the control voltage into a duty cycle: its gain is one over the ramp</title>
+<desc id="figure-desc">Two plots over three switching periods. Above, a sawtooth that rises from zero to its peak in every period, and a horizontal line, the control voltage, at half the peak. Below, the state of the upper switch: on from the start of each period until the sawtooth passes the control voltage, off for the rest.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The modulator turns the control voltage into a duty cycle: its gain is one over the</text>
+<text x="6" y="23.83" class="t">ramp</text>
+<text x="6" y="34.47" class="s secf">Sawtooth and control voltage in V, and the state of the upper switch, over three periods of 10 μs</text>
+<g transform="translate(0 41.07)">
+<line x1="40" y1="103.93" x2="420" y2="103.93" class="grid thin"/>
+<text x="36.33" y="106.5" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="64.8" x2="420" y2="64.8" class="grid thin"/>
+<text x="36.33" y="67.37" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="25.67" x2="420" y2="25.67" class="grid thin"/>
+<text x="36.33" y="28.24" class="s secf num" text-anchor="end">2 V</text>
+<line x1="40" y1="103.93" x2="420" y2="103.93" class="zero thin"/>
+<polygon points="40,103.93 40,64.8 103.33,64.8 103.33,103.93" class="t2" style="stroke:none"/>
+<polygon points="166.67,103.93 166.67,64.8 230,64.8 230,103.93" class="t2" style="stroke:none"/>
+<polygon points="293.33,103.93 293.33,64.8 356.67,64.8 356.67,103.93" class="t2" style="stroke:none"/>
+<polyline points="40,103.93 166.67,25.67 166.67,103.93 166.67,103.93 293.33,25.67 293.33,103.93 293.33,103.93 420,25.67 420,103.93" class="s1 thick"/>
+<line x1="40" y1="64.8" x2="420" y2="64.8" class="s2 thick"/>
+<text x="6" y="7.33" class="s" text-anchor="start">control voltage 1 V on a ramp of 2 V: duty cycle 0.5</text>
+<polygon points="40,153.48 40,130.03 103.33,130.03 103.33,153.48" class="t2" style="stroke:none"/>
+<polygon points="166.67,153.48 166.67,130.03 230,130.03 230,153.48" class="t2" style="stroke:none"/>
+<polygon points="293.33,153.48 293.33,130.03 356.67,130.03 356.67,153.48" class="t2" style="stroke:none"/>
+<polyline points="40,130.03 103.33,130.03 103.33,153.48 166.67,153.48 166.67,130.03 230,130.03 230,153.48 293.33,153.48 293.33,130.03 356.67,130.03 356.67,153.48 420,153.48" class="s3 thick"/>
+<line x1="40" y1="157" x2="420" y2="157" class="zero thin"/>
+<text x="40" y="166.17" class="s secf num" text-anchor="middle">0</text>
+<text x="166.67" y="166.17" class="s secf num" text-anchor="middle">10</text>
+<text x="293.33" y="166.17" class="s secf num" text-anchor="middle">20</text>
+<text x="420" y="166.17" class="s secf num" text-anchor="middle">30 μs</text>
+<text x="6" y="118.6" class="s" text-anchor="start">upper switch: on below the control voltage</text>
+</g>
+<g transform="translate(0 213.68)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">sawtooth</text>
+<line x1="69.96" y1="11.95" x2="83.41" y2="11.95" class="s2 thick"/>
+<text x="87.08" y="14.3" class="s">control voltage</text>
+<line x1="162.68" y1="11.95" x2="176.12" y2="11.95" class="s3 thick"/>
+<text x="179.79" y="14.3" class="s">upper switch on</text>
+</g>
+</svg>

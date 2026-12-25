@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "figure": "k4-windup",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "anti-windup",
+    "kind": "steps",
+    "label": {
+      "en": "Treatment of the integrator",
+      "zh-CN": "积分器的处理方式"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "k4-windup.f01",
+      "value": {
+        "en": "None",
+        "zh-CN": "无"
+      },
+      "alt": {
+        "en": "Without anti-windup the integrator reaches 25.3 A at most; after the overload the output overshoots by 6.31 V and is within 1 % of 12 V after 2.91 ms.",
+        "zh-CN": "无抗饱和时，积分器最大达到 25.3 A；过载结束后输出超调 6.31 V，2.91 ms 后回到 12 V 的 1 % 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Overshoot after the overload",
+            "zh-CN": "过载结束后的超调"
+          },
+          "value": {
+            "en": "6.31 V",
+            "zh-CN": "6.31 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 1 % of 12 V after",
+            "zh-CN": "回到 12 V 的 1 % 以内需要"
+          },
+          "value": {
+            "en": "2.91 ms",
+            "zh-CN": "2.91 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest integrator state",
+            "zh-CN": "积分器最大值"
+          },
+          "value": {
+            "en": "25.3 A",
+            "zh-CN": "25.3 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k4-windup",
+      "value": {
+        "en": "Clamping",
+        "zh-CN": "停止积分"
+      },
+      "alt": {
+        "en": "With clamping the integrator reaches 2.8 A at most; after the overload the output overshoots by 0.15 V and is within 1 % of 12 V after 0.73 ms.",
+        "zh-CN": "停止积分时，积分器最大达到 2.8 A；过载结束后输出超调 0.15 V，0.73 ms 后回到 12 V 的 1 % 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Overshoot after the overload",
+            "zh-CN": "过载结束后的超调"
+          },
+          "value": {
+            "en": "0.15 V",
+            "zh-CN": "0.15 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 1 % of 12 V after",
+            "zh-CN": "回到 12 V 的 1 % 以内需要"
+          },
+          "value": {
+            "en": "0.73 ms",
+            "zh-CN": "0.73 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest integrator state",
+            "zh-CN": "积分器最大值"
+          },
+          "value": {
+            "en": "2.8 A",
+            "zh-CN": "2.8 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "k4-windup.f03",
+      "value": {
+        "en": "Back-calculation",
+        "zh-CN": "反计算"
+      },
+      "alt": {
+        "en": "With back-calculation the integrator reaches 2.6 A at most; after the overload the output overshoots by 0.00 V and is within 1 % of 12 V after 0.88 ms.",
+        "zh-CN": "采用反计算时，积分器最大达到 2.6 A；过载结束后输出超调 0.00 V，0.88 ms 后回到 12 V 的 1 % 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Overshoot after the overload",
+            "zh-CN": "过载结束后的超调"
+          },
+          "value": {
+            "en": "0.00 V",
+            "zh-CN": "0.00 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 1 % of 12 V after",
+            "zh-CN": "回到 12 V 的 1 % 以内需要"
+          },
+          "value": {
+            "en": "0.88 ms",
+            "zh-CN": "0.88 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest integrator state",
+            "zh-CN": "积分器最大值"
+          },
+          "value": {
+            "en": "2.6 A",
+            "zh-CN": "2.6 A"
+          }
+        }
+      ]
+    }
+  ]
+}
