@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "e1-geometry",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "spacing",
+    "kind": "range",
+    "label": {
+      "en": "Spacing between forward and return conductor",
+      "zh-CN": "去、回导体之间的间距"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "e1-geometry.f01",
+      "number": 0.2,
+      "value": {
+        "en": "0.2 mm",
+        "zh-CN": "0.2 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 0.2 mm apart: the pair has 0.9 nH, the loop 14.9 nH, the overshoot at turn-off is 32.8 V and the ringing frequency 127 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.2 mm：这对导体的电感为 0.9 nH，回路电感 14.9 nH，关断过冲 32.8 V，振荡频率 127 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "14.9 nH",
+            "zh-CN": "14.9 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "过冲"
+          },
+          "value": {
+            "en": "32.8 V",
+            "zh-CN": "32.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "127 MHz",
+            "zh-CN": "127 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f02",
+      "number": 0.4,
+      "value": {
+        "en": "0.4 mm",
+        "zh-CN": "0.4 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 0.4 mm apart: the pair has 1.7 nH, the loop 15.7 nH, the overshoot at turn-off is 34.2 V and the ringing frequency 123 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.4 mm：这对导体的电感为 1.7 nH，回路电感 15.7 nH，关断过冲 34.2 V，振荡频率 123 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "15.7 nH",
+            "zh-CN": "15.7 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "过冲"
+          },
+          "value": {
+            "en": "34.2 V",
+            "zh-CN": "34.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "123 MHz",
+            "zh-CN": "123 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f03",
+      "number": 0.8,
+      "value": {
+        "en": "0.8 mm",
+        "zh-CN": "0.8 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 0.8 mm apart: the pair has 3.2 nH, the loop 17.2 nH, the overshoot at turn-off is 36.9 V and the ringing frequency 118 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 0.8 mm：这对导体的电感为 3.2 nH，回路电感 17.2 nH，关断过冲 36.9 V，振荡频率 118 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "17.2 nH",
+            "zh-CN": "17.2 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "过冲"
+          },
+          "value": {
+            "en": "36.9 V",
+            "zh-CN": "36.9 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "118 MHz",
+            "zh-CN": "118 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f04",
+      "number": 1.2,
+      "value": {
+        "en": "1.2 mm",
+        "zh-CN": "1.2 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 1.2 mm apart: the pair has 4.7 nH, the loop 18.7 nH, the overshoot at turn-off is 39.3 V and the ringing frequency 113 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 1.2 mm：这对导体的电感为 4.7 nH，回路电感 18.7 nH，关断过冲 39.3 V，振荡频率 113 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "18.7 nH",
+            "zh-CN": "18.7 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "过冲"
+          },
+          "value": {
+            "en": "39.3 V",
+            "zh-CN": "39.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "113 MHz",
+            "zh-CN": "113 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry",
+      "number": 1.6,
+      "value": {
+        "en": "1.6 mm",
+        "zh-CN": "1.6 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 1.6 mm apart: the pair has 6.0 nH, the loop 20.0 nH, the overshoot at turn-off is 41.6 V and the ringing frequency 109 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 1.6 mm：这对导体的电感为 6.0 nH，回路电感 20.0 nH，关断过冲 41.6 V，振荡频率 109 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "20.0 nH",
+            "zh-CN": "20.0 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "过冲"
+          },
+          "value": {
+            "en": "41.6 V",
+            "zh-CN": "41.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "109 MHz",
+            "zh-CN": "109 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f06",
+      "number": 2.4,
+      "value": {
+        "en": "2.4 mm",
+        "zh-CN": "2.4 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 2.4 mm apart: the pair has 8.4 nH, the loop 22.4 nH, the overshoot at turn-off is 45.5 V and the ringing frequency 103 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 2.4 mm：这对导体的电感为 8.4 nH，回路电感 22.4 nH，关断过冲 45.5 V，振荡频率 103 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "22.4 nH",
+            "zh-CN": "22.4 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "过冲"
+          },
+          "value": {
+            "en": "45.5 V",
+            "zh-CN": "45.5 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "103 MHz",
+            "zh-CN": "103 MHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "e1-geometry.f07",
+      "number": 3.2,
+      "value": {
+        "en": "3.2 mm",
+        "zh-CN": "3.2 mm"
+      },
+      "alt": {
+        "en": "Forward and return conductor on two layers, 3.2 mm apart: the pair has 10.6 nH, the loop 24.6 nH, the overshoot at turn-off is 49.0 V and the ringing frequency 98 MHz. Side by side the same pair has 23.2 nH.",
+        "zh-CN": "去、回导体分在两层，相距 3.2 mm：这对导体的电感为 10.6 nH，回路电感 24.6 nH，关断过冲 49.0 V，振荡频率 98 MHz。并排放置时同一对导体为 23.2 nH。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Loop inductance",
+            "zh-CN": "回路电感"
+          },
+          "value": {
+            "en": "24.6 nH",
+            "zh-CN": "24.6 nH"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "过冲"
+          },
+          "value": {
+            "en": "49.0 V",
+            "zh-CN": "49.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Ringing frequency",
+            "zh-CN": "振荡频率"
+          },
+          "value": {
+            "en": "98 MHz",
+            "zh-CN": "98 MHz"
+          }
+        }
+      ]
+    }
+  ]
+}
