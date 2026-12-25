@@ -110,7 +110,8 @@ def fig_ohm() -> Figure:
     fig.line(plot.px(amps), plot.py(0.0), plot.px(amps), plot.py(volts), "sec dash")
     fig.line(plot.px(0.0), plot.py(volts), plot.px(amps), plot.py(volts), "sec dash")
     plot.marker(amps, volts)
-    plot.label(0.0, volts, f"{trim(volts)} V × {trim(amps)} A = {trim(watts)} W", "start", dx=units(8), dy=size("small") * 1.5)
+    product = f"{trim(watts)} W" if narrow() else f"{trim(volts)} V × {trim(amps)} A = {trim(watts)} W"
+    plot.label(amps, 0.0, product, "end", dx=-units(8), dy=-units(4))
     at = 4.2
     plot.label(at, v(lab_module.ohm(i=at, r=ohms)["voltage"]), f"{trim(ohms)} {OMEGA}", "end", dx=-units(6), dy=-units(5))
     plot.label(at, v(lab_module.ohm(i=at, r=small)["voltage"]), f"{trim(small)} {OMEGA}", "start", dx=units(2), dy=size("small") * 1.4)

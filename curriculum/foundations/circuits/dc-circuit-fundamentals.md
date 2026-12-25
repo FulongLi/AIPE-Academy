@@ -62,9 +62,9 @@ This is never negative: a resistor only takes, and what it takes becomes heat. T
 
 *Figure 4. A source of 24 V, two resistors of 2.4 Ω and the load of 4.8 Ω.*
 
-A point where wires meet is a node. Charge does not pile up there, so the currents that arrive equal the currents that leave: Kirchhoff's current law. In Figure 4, 6 A arrive through $$R_1$$, and 4 A and 2 A leave.
+A point where wires meet is a node. Charge does not pile up there, so the currents that arrive equal those that leave: Kirchhoff's current law. In Figure 4, 6 A arrive through $$R_1$$, and 4 A and 2 A leave.
 
-Walk round any closed loop and add the voltages, a rise as positive and a drop as negative. The sum is zero, because a charge that returns to its start has gained no energy: Kirchhoff's voltage law. Round the loop of the source, $$R_1$$ and $$R_2$$, the rise of 24 V equals the drops of 14.4 V and 9.6 V.
+Round any closed loop, add the voltages, rises positive and drops negative. The sum is zero, because a charge that returns to its start has gained no energy: Kirchhoff's voltage law. Round the loop of the source, $$R_1$$ and $$R_2$$, the rise of 24 V equals the drops of 14.4 V and 9.6 V.
 
 Neither law is about resistors: they are the bookkeeping of charge at a node and of energy round a loop.
 
@@ -88,9 +88,11 @@ $$
 
 Two equal resistors of 2.4 Ω turn 24 V into 12 V, but only while nothing is connected. A load lies in parallel with $$R_2$$ and makes the lower part smaller: with 4.8 Ω the output sags to 9.6 V.
 
-And the divider wastes: 120 W of heat without any load. With the load, 144 W leave the source and 19.2 W arrive, an efficiency of 13.3 %.
+And the divider wastes: 120 W without any load. With the load, 144 W leave the source and 19.2 W arrive, an efficiency of 13.3 %.
 
-Smaller resistors sag less and waste more. A resistive divider cannot make 12 V from 24 V efficiently; [a switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) can, and that is where this course is heading.
+Smaller resistors sag less but waste more. Whatever their values, the upper one drops the other 12 V at no less than the load current, so it loses at least as much as the load receives.
+
+A resistive divider cannot make 12 V from 24 V efficiently; [a switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) can, and this course leads there.
 
 ## Real sources
 
@@ -106,7 +108,7 @@ $$
 
 Here $$i$$ is the current the load draws, counted out of the plus terminal, as is usual for a source. With 0.2 Ω, a load that draws 2.5 A sees 23.5 V.
 
-Two points fix this straight line. With nothing connected, $$i = 0$$ and the terminals show the open-circuit voltage, 24 V. With the terminals joined by a wire, $$v = 0$$ and the short-circuit current $$V/R_\mathrm{i}$$ flows, 120 A.
+Two points fix this line. With nothing connected, $$i = 0$$ and the terminals show the open-circuit voltage, 24 V. With the terminals joined by a wire, $$v = 0$$ and the short-circuit current $$V/R_\mathrm{i}$$ flows, 120 A.
 
 ## Worked example
 
@@ -130,7 +132,7 @@ python labs/foundations/dc_circuits.py balance --r-top 0.24 --r-bottom 0.24 --r-
 python labs/foundations/dc_circuits.py source --i-load 10
 ```
 
-The script needs only Python; `power_balance` holds the worked example and `against_load` the steps of Figure 5. It also solves the divider from Kirchhoff's current law at every node and stops if the results differ or the powers do not add up.
+The script needs only Python; `power_balance` holds the worked example and `against_load` the steps of Figure 5. It also solves the divider from Kirchhoff's current law and stops if the results differ.
 
 Predict first: with resistors of 0.24 Ω, how far does the output sag, and what does the divider cost?
 

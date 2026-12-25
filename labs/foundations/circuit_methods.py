@@ -57,7 +57,9 @@ Validation performed by the script
     the two sources alone do not add up to the voltage with both.
 
 Limits
-    A calculation on ideal elements, not a measurement. An equivalent source reproduces the
+    A calculation on ideal elements, not a measurement. The resistors may differ by a factor
+    of 1e5 at most: beyond that a current is the difference of two nearly equal node voltages
+    and loses its digits, and the script refuses the input instead of printing such a value. An equivalent source reproduces the
     voltage and the current at the two terminals; it says nothing about the power turned to
     heat inside the network it replaces.
 
@@ -79,6 +81,7 @@ import foundation_core as fc  # noqa: E402
 MODEL = "aipe-academy-circuit-methods-1"
 LOADS = (0.3, 0.6, 1.2, 2.4, 4.8, 9.6, 19.2)  # ohms: the steps of the lesson's figure
 TOLERANCE = 1e-9
+WIDEST_SPREAD = 1e5  # largest ratio between two resistors of the network
 
 
 def solve(matrix: list[list[float]], rhs: list[float]) -> list[float]:
@@ -133,6 +136,10 @@ def analyse(v_source: float = 24.0, r_top: float = 2.4, r_bottom: float = 2.4, r
     loads = tuple(fc.positive("a load of the list", x) for x in loads)
     if not loads or list(loads) != sorted(set(loads)):
         raise ValueError("the loads of the list must be distinct and in ascending order")
+    resistors = (rt, rb, rw, rl, r2) + loads
+    if max(resistors) > WIDEST_SPREAD * min(resistors):
+        raise ValueError(f"the resistors differ by more than a factor of {WIDEST_SPREAD:g}: a current would be the difference of "
+                         "two nearly equal voltages and lose its digits")
 
     # ---- node analysis of the ladder: Kirchhoff's current law at A and at B, currents leaving the node
     g_matrix = [[1.0 / rt + 1.0 / rb + 1.0 / rw, -1.0 / rw],
