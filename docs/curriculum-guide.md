@@ -194,12 +194,20 @@ sch.draw()
   other side. `sch.terminal` is the open circle of a port that leaves the
   drawing, `sch.box` a block for a circuit not drawn (a driver), `sch.frame` a
   dashed outline, `sch.node` the one node the figure is about, `sch.arrow` a
-  flow beside the wires, `sch.label` a name beside a node.
+  flow beside the wires (`thick=False` for a signal between two blocks),
+  `sch.label` a name beside a node, `sch.band` a region in the accent colour
+  behind the drawing (an isolation barrier).
+- A voltage is shown by `sch.measure(start, end, label)`: an arrow in
+  secondary ink from the point the voltage is measured against to the point
+  it is measured at. With `offset=(dx, dy)` it stands that many steps beside
+  the two points, with dotted leaders, so that it crosses nothing. It is a
+  dimension, not a wire, so it may run at a slant.
 - Lay the circuit out by these rules, which the kit checks where it can: the
   power path along one horizontal line; a shunt or a leg upright, hanging from
   it; parts in series two steps apart, parts on one node four, bodies never
-  closer than one step; the legs of a bridge at one pitch (`sch.pitch(parts)`);
-  nothing ending in the air.
+  closer than one step (a ground symbol hangs from its node wherever that
+  is); the legs of a bridge at one pitch (`sch.pitch(parts)`); nothing ending
+  in the air; a block wide enough for its text.
 - Labels are placed by the kit: beside an upright part, above a flat one,
   elsewhere when that place is taken, never on a body, a wire, a dot or
   another label. Give `label` (and `value` for a second line) and, if needed,
@@ -211,7 +219,8 @@ sch.draw()
   laid flat with one winding in each line; a contactor contact is
   `switch_open`; a three-phase source is three `source_ac`; a bridge is built
   from `sch.leg(x, top, upper, lower, gap)`, which returns the two parts and
-  the midpoint, with `sch.pitch` over the legs; a measuring network or a
+  the midpoint (`cls=(upper, lower)` gives each switch its own class, such as
+  the conducting one), with `sch.pitch` over the legs; a measuring network or a
   two-port is `sch.box`.
 - Colour carries meaning only: `cls="s1 thick"` for the conducting path,
   a phase colour for a phase, `accent=True` for the one part the figure is

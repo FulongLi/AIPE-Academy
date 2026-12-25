@@ -68,79 +68,6 @@ def note_model(fig: Figure, extra_en: str = "", extra_zh: str = "") -> None:
 
 # ----------------------------------------------------------------------------- circuit symbols
 
-def mosfet(fig: Figure, x: float, y: float, cls: str = "ink", half: float = 26.0, gate: float = 22.0) -> tuple[float, float, float]:
-    """A field-effect transistor: drain lead up to y - half, source lead down to y + half, gate lead to the left.
-
-    Returns (gate lead end x, drain y, source y)."""
-    fig.line(x, y - half, x, y - 8, cls)
-    fig.line(x, y + 8, x, y + half, cls)
-    fig.line(x - 9, y - 8, x, y - 8, cls)
-    fig.line(x - 9, y + 8, x, y + 8, cls)
-    fig.line(x - 9, y - 11, x - 9, y + 11, cls + " thick")
-    fig.line(x - 14, y - 9, x - 14, y + 9, cls)
-    fig.line(x - 14 - gate, y, x - 14, y, cls)
-    return x - 14 - gate, y - half, y + half
-
-
-def diode(fig: Figure, x: float, y_from: float, y_to: float, cls: str = "ink") -> None:
-    """A diode between two heights on one vertical line; it conducts from y_from to y_to."""
-    mid, s = (y_from + y_to) / 2.0, (1.0 if y_to > y_from else -1.0)
-    fig.line(x, y_from, x, mid - 6 * s, cls)
-    fig.line(x, mid + 6 * s, x, y_to, cls)
-    fig.polygon([(x - 7, mid - 6 * s), (x + 7, mid - 6 * s), (x, mid + 6 * s)], cls + " o")
-    fig.line(x - 7, mid + 6 * s, x + 7, mid + 6 * s, cls)
-
-
-def capacitor(fig: Figure, x: float, y0: float, y1: float, cls: str = "ink") -> None:
-    mid = (y0 + y1) / 2.0
-    fig.line(x, y0, x, mid - 3, cls)
-    fig.line(x, mid + 3, x, y1, cls)
-    fig.line(x - 8, mid - 3, x + 8, mid - 3, cls)
-    fig.line(x - 8, mid + 3, x + 8, mid + 3, cls)
-
-
-def capacitor_h(fig: Figure, x0: float, x1: float, y: float, cls: str = "ink") -> None:
-    mid = (x0 + x1) / 2.0
-    fig.line(x0, y, mid - 3, y, cls)
-    fig.line(mid + 3, y, x1, y, cls)
-    fig.line(mid - 3, y - 8, mid - 3, y + 8, cls)
-    fig.line(mid + 3, y - 8, mid + 3, y + 8, cls)
-
-
-def resistor_h(fig: Figure, x0: float, x1: float, y: float, cls: str = "neutral f", w: float = 30.0) -> None:
-    mid = (x0 + x1) / 2.0
-    fig.line(x0, y, mid - w / 2, y)
-    fig.line(mid + w / 2, y, x1, y)
-    fig.rect(mid - w / 2, y - 6, w, 12, cls, 2)
-
-
-def dc_source(fig: Figure, x: float, y_plus: float, y_minus: float) -> None:
-    mid = (y_plus + y_minus) / 2.0
-    fig.line(x, y_plus, x, mid - 4)
-    fig.line(x, mid + 4, x, y_minus)
-    fig.line(x - 10, mid - 4, x + 10, mid - 4)
-    fig.line(x - 5, mid + 4, x + 5, mid + 4, "ink thick")
-
-
-def current_source(fig: Figure, x: float, y0: float, y1: float, cls: str = "s1") -> None:
-    """A current source on a vertical line; the arrow points from y0 to y1."""
-    mid = (y0 + y1) / 2.0
-    s = 1.0 if y1 > y0 else -1.0
-    fig.line(x, y0, x, mid - 11 * s, cls)
-    fig.line(x, mid + 11 * s, x, y1, cls)
-    fig.circle(x, mid, 11, cls)
-    fig.arrow(x, mid - 6 * s, x, mid + 7 * s, cls, cls + "f", head=units(6))
-
-
-def box(fig: Figure, x: float, y: float, w: float, h: float, lines: list[str], cls: str = "neutral f", raw: bool = True) -> None:
-    """A rounded box with centred lines of text; the first line in the text size, the others small and secondary."""
-    fig.rect(x, y, w, h, cls, 6)
-    step = size("small") * 1.3
-    start = y + h / 2 - step * (len(lines) - 1) / 2 + size("text") * 0.35
-    for k, line in enumerate(lines):
-        fig.text(x + w / 2, start + k * step, line, "" if k == 0 else "s secf", "middle", raw=raw)
-
-
 # ----------------------------------------------------------------------------- lesson 1
 
 ARRANGEMENT_NAMES = {
@@ -554,52 +481,35 @@ def fig_switching_circuit() -> Figure:
                    "through the gate resistance.",
                    "电路图。800 V 直流母线经回路电感给一个桥臂供电。上管位置是带输出电容的二极管；下管位置是进行开关的 MOSFET，其栅、漏、源之间有三个电容。"
                    "恒定的负载电流流入开关节点。栅极由电压阶跃经栅极电阻驱动。"))
-    top, bottom, node = 16.0, 206.0, 96.0
-    left, leg, load = 40.0, 262.0, 392.0
-    fig.line(left, top, 96, top)
-    fig.rect(96, top - 6, 44, 12, "neutral f", 2)
-    fig.text(118, top + 6 + size("small") * 1.25, sym("L", "\u03c3"), "s", "middle", raw=True)
-    fig.line(140, top, load, top)
-    fig.line(left, bottom, leg, bottom)
-    dc_source(fig, left, top, bottom)
-    fig.text(left + 14, (top + bottom) / 2 + size("small") * 0.35, sym("V", "dc"), "s", raw=True)
-    # upper position: diode with capacitance
-    diode(fig, leg, node, top)
-    fig.line(leg, top + 12, leg + 34, top + 12)
-    fig.line(leg, node - 12, leg + 34, node - 12)
-    capacitor(fig, leg + 34, top + 12, node - 12)
-    fig.text(leg + 46, (top + node) / 2 + size("small") * 0.35, sym("C", "oss"), "s", raw=True)
-    # load current into the node
-    fig.line(leg, node, load, node, "s1")
-    fig.node(leg, node, "s1f", units(3.4))
-    current_source(fig, load, top, node, "s1")
-    fig.text(load - 16, (top + node) / 2 + size("small") * 0.35, sym("I", "L"), "s", "end", raw=True)
-    # lower position: MOSFET with its capacitances
-    y = 152.0
-    gate_x, drain, source = mosfet(fig, leg, y, "ink", half=(bottom - node) / 2.0 - 2, gate=26.0)
-    fig.line(leg, node, leg, drain)
-    fig.line(leg, source, leg, bottom)
-    fig.line(leg, node + 8, leg + 34, node + 8)
-    fig.line(leg, bottom - 8, leg + 34, bottom - 8)
-    capacitor(fig, leg + 34, node + 8, bottom - 8)
-    fig.text(leg + 46, y + size("small") * 0.35, sym("C", "DS"), "s", raw=True)
-    fig.node(gate_x, y)
-    fig.line(gate_x, y, gate_x, node + 8)
-    capacitor_h(fig, gate_x, leg, node + 8)
-    fig.text(gate_x - 6, node + 8 + size("small") * 0.35, sym("C", "GD"), "s", "end", raw=True)
-    fig.line(gate_x, y, gate_x, bottom - 22)
-    capacitor(fig, gate_x, bottom - 30, bottom - 8)
-    fig.line(gate_x, bottom - 8, gate_x, bottom)
-    fig.text(gate_x - 12, bottom - 15, sym("C", "GS"), "s", "end", raw=True)
-    # gate drive
-    resistor_h(fig, 128, gate_x, y)
-    fig.text((128 + gate_x) / 2, y - 10, sym("R", "G"), "s", "middle", raw=True)
-    fig.line(104, y, 128, y)
-    fig.line(104, y, 104, y + 6)
-    fig.circle(104, y + 17, 11, "ink")
-    fig.polyline([(98, y + 21), (103, y + 21), (103, y + 13), (110, y + 13)], "ink thin")
-    fig.line(104, y + 28, 104, bottom)
-    fig.text(88, y + 17 + size("small") * 0.35, T("driver", "驱动"), "s secf", "end")
+    sch = Schematic(fig, y=16.0)
+    source = sch.part("source_dc", (0, 9), label=sym("V", "dc"), label_cls="s", side="left")
+    loop = sch.part("inductor", (5, 0), "left", label=sym("L", "\u03c3"), label_cls="s")
+    upper = sch.part("diode", (20, 3))
+    c_oss = sch.part("capacitor", (24, 3), label=sym("C", "oss"), label_cls="s")
+    load = sch.part("source_current", (30, 4), "down", cls="s1", label=sym("I", "L"), label_cls="s")
+    fet = sch.part("mosfet", (20, 13))
+    c_ds = sch.part("capacitor", (24, 13), label=sym("C", "DS"), label_cls="s")
+    c_gd = sch.part("capacitor", (17, 9), "left", label=sym("C", "GD"), label_cls="s", side="left")
+    c_gs = sch.part("capacitor", (15, 16), label=sym("C", "GS"), label_cls="s", side="left")
+    r_g = sch.part("resistor", (10, 14), "left", label=sym("R", "G"), label_cls="s")
+    driver = sch.box(0.5, 12.5, 6, 3, [T("driver", "驱动")])
+    sch.wire(source.pin("p"), (0, 0), loop.pin("a"))
+    sch.wire(loop.pin("b"), (30, 0), load.pin("n"))
+    sch.wire(source.pin("n"), (0, 18), (20, 18), fet.pin("s"))
+    sch.wire((20, 0), upper.pin("k"))
+    sch.wire(upper.pin("k"), c_oss.pin("a"))
+    sch.wire(upper.pin("a"), c_oss.pin("b"))
+    sch.wire(upper.pin("a"), fet.pin("d"))
+    sch.wire(load.pin("p"), (30, 8), sch.node((20, 8), "s1"), cls="s1")
+    sch.wire(fet.pin("d"), c_ds.pin("a"))
+    sch.wire(fet.pin("s"), c_ds.pin("b"))
+    sch.wire(fet.pin("g"), c_gs.pin("a"))
+    sch.wire((15, 14), (15, 9))
+    sch.wire(c_gd.pin("b"), (20, 9))
+    sch.wire((6.5, 14), r_g.pin("a"))
+    sch.wire(r_g.pin("b"), (15, 14))
+    sch.wire((3.5, 15.5), (3.5, 18))
+    sch.draw()
     return fig
 
 
@@ -707,15 +617,6 @@ def fig_energy_vs_current() -> Figure:
 
 
 # ----------------------------------------------------------------------------- lesson 4
-
-def diode_h(fig: Figure, x_from: float, x_to: float, y: float, cls: str = "ink") -> None:
-    """A diode on a horizontal line; it conducts from x_from to x_to."""
-    mid, s = (x_from + x_to) / 2.0, (1.0 if x_to > x_from else -1.0)
-    fig.line(x_from, y, mid - 6 * s, y, cls)
-    fig.line(mid + 6 * s, y, x_to, y, cls)
-    fig.polygon([(mid - 6 * s, y - 7), (mid - 6 * s, y + 7), (mid + 6 * s, y)], cls + " o")
-    fig.line(mid + 6 * s, y - 7, mid + 6 * s, y + 7, cls)
-
 
 def fig_gate_loop() -> Figure:
     result = sizing_lab.analyse()
@@ -939,45 +840,31 @@ def fig_bootstrap_circuit() -> Figure:
                    "at 800 V, the diode blocks and the capacitor alone feeds the driver.",
                    "一个桥臂的电路图。下管侧的 18 V 电源经电阻和二极管给自举电容充电。电容接在上管驱动器的电源引脚与开关节点之间。"
                    "下管导通时开关节点位于负母线，电容充电；上管导通时节点为 800 V，二极管反向截止，驱动器只靠电容供电。"))
-    top, bottom, node, leg = 14.0, 210.0, 112.0, 300.0
-    src, cap, drv = 30.0, 150.0, 190.0
-    fig.line(leg, top, leg + 30, top)
-    fig.text(leg + 36, top + size("small") * 0.35, "+800 V", "s secf")
-    fig.line(src, bottom, leg + 30, bottom)
-    fig.text(leg + 36, bottom + size("small") * 0.35, "0 V", "s secf")
-    gate_hi, drain_hi, source_hi = mosfet(fig, leg, 62.0, half=30.0, gate=20.0)
-    fig.line(leg, top, leg, drain_hi)
-    fig.line(leg, source_hi, leg, node)
-    gate_lo, drain_lo, source_lo = mosfet(fig, leg, 162.0, half=30.0, gate=20.0)
-    fig.line(leg, node, leg, drain_lo)
-    fig.line(leg, source_lo, leg, bottom)
-    fig.node(leg, node, "inkf", units(3.4))
-    fig.line(leg, node, leg + 30, node)
-    fig.text(leg + 36, node + size("small") * 0.35, T("switch node", "开关节点"), "s secf")
-    # upper driver, supplied by the bootstrap capacitor
-    box(fig, drv, 40, 62, 44, [T("driver", "驱动器")], raw=False)
-    fig.line(drv + 62, 62, gate_hi, 62)
-    fig.line(drv + 16, 84, drv + 16, node)
-    fig.line(drv + 16, node, leg, node, "s1")
-    capacitor(fig, cap, 30, node, "s1")
-    fig.line(cap, 30, drv + 16, 30, "s1")
-    fig.line(drv + 16, 30, drv + 16, 40)
-    fig.line(cap, node, drv + 16, node, "s1")
-    fig.text(cap - 12, 72 + size("small") * 0.35, sym("C", "boot"), "s", "end", raw=True)
-    # charging path from the low-side supply
-    dc_source(fig, src, 150, bottom)
-    fig.text(src + 14, 180 + size("small") * 0.35, "18 V", "s")
-    fig.line(src, 150, src, 30, "s1")
-    resistor_h(fig, src, 92, 30, w=26.0)
-    diode_h(fig, 92, cap, 30, "s1")
-    # lower driver
-    box(fig, drv, 140, 62, 44, [T("driver", "驱动器")], raw=False)
-    fig.line(drv + 62, 162, gate_lo, 162)
-    fig.line(drv + 16, 184, drv + 16, bottom)
-    fig.line(src, 150, drv, 150)
-    fig.node(src, 150)
+    sch = Schematic(fig, y=16.0)
+    upper, lower, _ = sch.leg(30, 1, "mosfet", gap=6)
+    sch.wire(upper.pin("d"), (30, 0), sch.terminal((33, 0), "+800 V"))
+    sch.wire(lower.pin("s"), (30, 16), sch.terminal((33, 16), "0 V"))
+    sch.node((30, 8))
+    high = sch.box(18, 2, 7, 4, [T("driver", "驱动器")])
+    low = sch.box(18, 11.5, 7, 4, [T("driver", "驱动器")])
+    sch.wire((25, 4), upper.pin("g"))
+    sch.wire((25, 14), lower.pin("g"))
+    boot = sch.part("capacitor", (16, 4), cls="s1", label=sym("C", "boot"), label_cls="s", side="left")
+    supply = sch.part("source_dc", (1, 12), label="18 V", label_cls="s")
+    series = sch.part("resistor", (5, 0), "left", cls="s1")
+    blocking = sch.part("diode", (11, 0), "right", cls="s1")
+    sch.wire(supply.pin("p"), (1, 0), series.pin("a"), cls="s1")
+    sch.wire(series.pin("b"), blocking.pin("a"), cls="s1")
+    sch.wire(blocking.pin("k"), (16, 0), boot.pin("a"), cls="s1")
+    sch.wire((16, 0), (22.5, 0), (22.5, 2))
+    sch.wire(boot.pin("b"), (16, 8), (30, 8), cls="s1")
+    sch.wire((22.5, 6), (22.5, 8))
+    sch.wire(supply.pin("p"), (22.5, 10), (22.5, 11.5))
+    sch.wire((22.5, 15.5), (22.5, 16))
+    sch.wire(supply.pin("n"), (1, 16), (30, 16))
+    sch.draw()
     fig.cursor = size("small") * 0.6
-    fig.legend([("line", "s1", T("charging path while the lower switch is on", "下管导通时的充电路径"))])
+    fig.legend([("line", "s1", T("charging path while the lower switch is on", "下管导通时的充电路径")), ("dot", "s2f", T("switch node", "开关节点"))])
     return fig
 
 
@@ -1053,23 +940,22 @@ def fig_isolated_circuit() -> Figure:
                    "whenever the switch node jumps.",
                    "方框图。左侧处于控制电位，有控制器和隔离电源的原边；右侧以开关节点为参考，有输出 +18 V 和 −4 V 的电源副边，以及给栅极供电的驱动器。"
                    "两侧之间是隔离栅。每当开关节点跳变，隔离栅的寄生电容中就流过电流。"))
-    barrier = 200.0
-    fig.rect(barrier - 14, 4, 28, 172, "accent f", 6)
-    box(fig, 8, 22, 150, 50, [T("isolated supply", "隔离电源"), T("primary", "原边")], raw=False)
-    box(fig, 250, 22, 130, 50, [T("secondary", "副边"), f"+{M.v_gs_on:.0f} V / {MINUS}{abs(M.v_gs_off):.0f} V"], raw=False)
-    fig.line(158, 47, 250, 47, "sec")
-    box(fig, 8, 108, 150, 50, [T("controller", "控制器"), "PWM"], raw=False)
-    box(fig, 250, 108, 130, 50, [T("driver", "驱动器"), T("to the gate", "接栅极")], raw=False)
-    fig.arrow(158, 133, 250, 133, "sec", "secf")
-    fig.line(315, 72, 315, 108, "sec")
-    fig.line(90, 72, 90, 108, "sec")
-    capacitor_h(fig, barrier - 26, barrier + 26, 90, "s1")
-    fig.line(90, 90, barrier - 26, 90, "s1")
-    fig.line(barrier + 26, 90, 315, 90, "s1")
-    fig.node(90, 90, "s1f")
-    fig.node(315, 90, "s1f")
-    fig.text(90, 176 + size("small") * 1.2, T("control potential", "控制电位"), "s secf", "middle")
-    fig.text(315, 176 + size("small") * 1.2, T("on the switch node", "随开关节点浮动"), "s secf", "middle")
+    sch = Schematic(fig, y=16.0)
+    sch.band(15.5, -1, 18.5, 13)
+    sch.box(0, 0, 12, 4, [T("supply", "隔离电源"), T("primary side", "原边")])
+    sch.box(22, 0, 12, 4, [T("secondary side", "副边"), f"+{M.v_gs_on:.0f} V / {MINUS}{abs(M.v_gs_off):.0f} V"])
+    sch.box(0, 8, 12, 4, [T("controller", "控制器"), "PWM"])
+    sch.box(22, 8, 12, 4, [T("driver", "驱动器"), T("to the gate", "接栅极")])
+    stray = sch.part("capacitor", (17, 6), "left", cls="s1")
+    sch.wire((12, 2), (22, 2), cls="sec")
+    sch.arrow((12, 10), (22, 10), cls="sec", thick=False)
+    sch.wire((6, 4), (6, 8), cls="sec")
+    sch.wire((28, 4), (28, 8), cls="sec")
+    sch.wire((6, 6), stray.pin("a"), cls="s1")
+    sch.wire(stray.pin("b"), (28, 6), cls="s1")
+    sch.label((6, 12), T("control potential", "控制电位"), "below", "s secf")
+    sch.label((28, 12), T("on the switch node", "随开关节点浮动"), "below", "s secf")
+    sch.draw()
     fig.cursor = size("small") * 1.0
     fig.legend([("box", "accent", T("isolation barrier", "隔离栅")), ("line", "s1", sym("i", "", " = ") + sym("C", "iso", " \u00b7 d") + sym("v", "", "/d") + sym("t") + T(": barrier current", "：隔离栅电流"))])
     return fig
