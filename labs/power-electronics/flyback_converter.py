@@ -88,8 +88,8 @@ def analyse(v_in: float = 24.0, v_out: float = 12.0, turns_ratio: float = 2.0, i
     positive("clamp-factor", clamp_factor)
     if clamp_factor <= 1.0:
         raise ValueError("clamp-factor must exceed 1: a clamp at the reflected output voltage would never let the leakage current fall")
-    if leakage_share >= 0.2:
-        raise ValueError("leakage-share must stay below 0.2: beyond that the model of a small leakage beside the magnetising inductance no longer holds")
+    if leakage_share > 0.05:
+        raise ValueError("leakage-share must not exceed 0.05: the operating point is computed without the leakage, which holds only while it is small")
     n, reflected = turns_ratio, turns_ratio * v_out
     point = {**operate(v_in, v_out, n, inductance, frequency, load_current), "n": n}
     # Balances: the input delivers what the output takes, and the output current is the load current.
@@ -99,6 +99,20 @@ def analyse(v_in: float = 24.0, v_out: float = 12.0, turns_ratio: float = 2.0, i
         raise ValueError("internal check failed: the volt-seconds of the magnetising inductance do not balance")
     leakage = leakage_share * inductance
     clamp = clamp_factor * reflected
+    # The leakage current falls from the peak to zero in Lk Ipk / (Vcl - n Vout); the model takes that as short.
+    commutation = leakage * point["peak"] / (clamp - reflected) * frequency
+    if commutation > 0.2 * point["fall"]:
+        raise ValueError(f"the leakage current would need {100 * commutation / point['fall']:.0f} % of the time the secondary conducts to move over: "
+                         "raise clamp-factor or lower leakage-share")
+    # Output ripple: the charge the secondary current delivers above the load current.
+    top, bottom = n * point["peak"], n * point["valley"]
+    if bottom >= load_current:
+        charge = load_current * (1.0 - point["fall"]) / frequency
+    else:
+        charge = 0.5 * (top - load_current) ** 2 / (top - bottom) * point["fall"] / frequency
+    ripple = charge / capacitance
+    if ripple > 0.1 * v_out:
+        raise ValueError(f"the output ripple would be {ripple:.2g} V: the model takes the output voltage as stiff, so capacitance and frequency must keep it below a tenth of v-out")
 
     def clamp_power(factor: float) -> float:
         return 0.5 * leakage * point["peak"] ** 2 * frequency * factor / (factor - 1.0)
@@ -109,10 +123,10 @@ def analyse(v_in: float = 24.0, v_out: float = 12.0, turns_ratio: float = 2.0, i
         rows.append({**row_of(other, value), "design_point": abs(value - load_current) < 1e-12})
     ratios = []
     for value in sorted(set(TURNS_RATIOS) | {n}):
-        duty = value * v_out / (v_in + value * v_out)
-        ratios.append({"turns_ratio": q(value, "1"), "design_point": abs(value - n) < 1e-12, "duty_cycle": q(duty, "1"),
+        other = operate(v_in, v_out, value, inductance, frequency, load_current)
+        ratios.append({"turns_ratio": q(value, "1"), "design_point": abs(value - n) < 1e-12, "mode": other["mode"], "duty_cycle": q(other["duty"], "1"),
                        "switch_voltage": q(v_in + value * v_out, "V"), "diode_voltage": q(v_out + v_in / value, "V"),
-                       "primary_current_peak": q(load_current / (value * (1.0 - duty)) + 0.5 * v_in * duty / (inductance * frequency), "A")})
+                       "primary_current_peak": q(other["peak"], "A")})
     period = 1.0 / frequency
     t_on, t_fall = point["duty"] * period, point["fall"] * period
     wave = [{"time": q(0.0, "s"), "primary": q(point["valley"], "A"), "secondary": q(0.0, "A")},
@@ -136,12 +150,12 @@ def analyse(v_in: float = 24.0, v_out: float = 12.0, turns_ratio: float = 2.0, i
         "conduction": {"load_current_at_the_boundary": q(point["boundary"], "A"), "power_at_the_boundary": q(v_out * point["boundary"], "W")},
         "stress": {"switch_voltage_plateau": q(v_in + reflected, "V"), "clamp_voltage": q(clamp, "V"), "switch_voltage_with_clamp": q(v_in + clamp, "V"),
                    "diode_reverse_voltage": q(v_out + v_in / n, "V")},
-        "leakage": {"inductance": q(leakage, "H"), "energy_per_period": q(0.5 * leakage * point["peak"] ** 2, "J"),
+        "leakage": {"inductance": q(leakage, "H"), "commutation_time": q(commutation / frequency, "s"), "energy_per_period": q(0.5 * leakage * point["peak"] ** 2, "J"),
                     "power_without_the_clamp_factor": q(0.5 * leakage * point["peak"] ** 2 * frequency, "W"),
                     "clamp_power": q(clamp_power(clamp_factor), "W"), "share_of_the_output_power": q(clamp_power(clamp_factor) / (v_out * load_current), "1"),
                     "against_clamp_factor": [{"clamp_factor": q(k, "1"), "clamp_voltage": q(k * reflected, "V"), "switch_voltage": q(v_in + k * reflected, "V"),
                                               "clamp_power": q(clamp_power(k), "W")} for k in sorted(set(CLAMP_FACTORS) | {clamp_factor})]},
-        "output": {"voltage_ripple": q(load_current * (1.0 - point["fall"]) / (frequency * capacitance), "V"),
+        "output": {"voltage_ripple": q(ripple, "V"),
                    "capacitor_current_rms": q(math.sqrt(max(point["rms_secondary"] ** 2 - load_current ** 2, 0.0)), "A")},
         "against_load": rows,
         "against_turns_ratio": ratios,
@@ -149,7 +163,9 @@ def analyse(v_in: float = 24.0, v_out: float = 12.0, turns_ratio: float = 2.0, i
         "assumptions": ["Ideal switch and diode; stiff input and output voltages for the currents.",
                         "The leakage inductance is small beside the magnetising inductance; its energy goes to the clamp.",
                         "Turns ratio, leakage share and clamp voltage are assumed."],
-        "limitations": ["A calculation on ideal elements, not a measurement; no loss except the clamp, no ringing."],
+        "limitations": ["A calculation on ideal elements, not a measurement; no loss except the clamp, no ringing.",
+                        "The operating point is computed without the leakage: the clamp power is not taken from its balance. Part of it "
+                        "comes from the core and never reaches the output unless the duty cycle rises a little."],
     }
 
 

@@ -31,7 +31,7 @@ def fig_circuit() -> Figure:
     source = sch.part("source_dc", (2, 6), label=f"{v(i['v_in']):.0f} V", side="left")
     trafo = sch.part("transformer", (9.25, 4), label=f"{v(i['turns_ratio']):.0f} : 1")
     switch = sch.part("mosfet", (8, 9), label=sym("Q"))
-    diode = sch.part("diode", (16, 2), "right", label=sym("D"))
+    diode = sch.part("diode", (16, 2), "right", label=sym("D", "1"))
     cap = sch.part("capacitor", (20, 6), label=sym("C"))
     load = sch.part("resistor", (24, 6), label=f"{v(i['v_out']):.0f} V")
     sch.wire(source.pin("p"), (2, 2), trafo.pin("p1"))
@@ -72,7 +72,7 @@ def fig_waveforms(load_current: float = 2.5) -> Figure:
     plot.curve(primary, "s1 thick")
     plot.xticks([0.0, 5.0, 10.0, 15.0, 20.0], ["0", "5", "10", "15", f"20 {MU}s"])
     mode = T("continuous", "连续") if point["mode"] == "continuous" else T("discontinuous", "断续")
-    fig.text(6.0, s * 1.0, T(f"{load_current:g} A: {mode}, duty cycle {v(point['duty_cycle']):.2f}", f"{load_current:g} A：{mode}导通，占空比 {v(point['duty_cycle']):.2f}"), "s")
+    fig.text(6.0, s * 1.0, T(f"Load {load_current:g} A: {mode}, duty cycle {v(point['duty_cycle']):.2f}", f"负载 {load_current:g} A：{mode}导通，占空比 {v(point['duty_cycle']):.2f}"), "s")
     fig.text(6.0, s * 2.4, T(f"peaks: {v(point['magnetising_current_peak']):.2f} A primary, {v(point['secondary_current_peak']):.2f} A secondary",
                              f"原边峰值 {v(point['magnetising_current_peak']):.2f} A，副边峰值 {v(point['secondary_current_peak']):.2f} A"), "s secf")
     fig.cursor = s * 0.8
@@ -130,7 +130,7 @@ def fig_ratio() -> Figure:
 def fig_stress() -> Figure:
     d = data()
     rows = d["against_turns_ratio"]
-    fig = Figure(196, T("More primary turns relieve the diode and load the switch", "原边匝数越多，二极管越轻松，开关越吃力"),
+    fig = Figure(196, T("More primary turns relieve the diode and load the switch", "原边匝数越多，二极管的电压应力越小，开关的电压应力越大"),
                  T("Voltage across the switch while it is off and reverse voltage across the diode, for three turns ratios, without the leakage spike",
                    "三种匝比下开关关断时承受的电压和二极管的反向电压，不含漏感尖峰"),
                  T("Three pairs of bars for the turns ratios " + ", ".join(f"{v(r['turns_ratio']):.0f}" for r in rows) + ". Switch: "
@@ -155,7 +155,7 @@ def fig_clamp() -> Figure:
     leak = d["leakage"]
     rows = leak["against_clamp_factor"]
     design = v(d["stress"]["switch_voltage_with_clamp"])
-    fig = Figure(196, T("A clamp close to the reflected voltage is gentle on the switch and wasteful", "钳位电压贴近反射电压，开关轻松，损耗却大"),
+    fig = Figure(196, T("A clamp close to the reflected voltage is gentle on the switch and wasteful", "钳位电压贴近反射电压，开关的电压应力小，损耗却大"),
                  T(f"Power the clamp takes from a leakage inductance of {1e6 * v(leak['inductance']):.1f} {MU}H, against the voltage the switch then sees",
                    f"钳位电路从 {1e6 * v(leak['inductance']):.1f} {MU}H 漏感取走的功率，随开关所承受电压的变化"),
                  T(f"A falling curve of clamp power against switch voltage, steep at first and then nearly level. A marker stands at {design:.0f} V and "

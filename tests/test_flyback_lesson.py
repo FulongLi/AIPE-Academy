@@ -75,6 +75,22 @@ class Flyback(LessonChecks, unittest.TestCase):
             self.assertAlmostEqual(peak, v(point["magnetising_current_peak"]), delta=0.03 * v(point["magnetising_current_peak"]) + 0.01, msg=load_current)
         self.assertEqual(lab.analyse(load_current=0.2)["operating_point"]["mode"], "discontinuous")
 
+    def test_output_ripple_is_the_charge_above_the_load_current(self):
+        for load_current in (2.5, 0.5, 0.2):
+            d = lab.analyse(load_current=load_current)
+            point = d["operating_point"]
+            top, bottom = v(point["secondary_current_peak"]), 2.0 * v(point["magnetising_current_valley"])
+            fall = next(v(r["secondary_conducts_for"]) for r in d["against_load"] if r["design_point"])
+            steps, charge = 200000, 0.0
+            for k in range(steps):
+                current = top + (bottom - top) * (k + 0.5) / steps
+                charge += max(current - load_current, 0.0) * fall / (100e3 * steps)
+            self.assertAlmostEqual(v(d["output"]["voltage_ripple"]), charge / 100e-6, delta=1e-4 * charge / 100e-6, msg=load_current)
+        # In discontinuous conduction every turns ratio stores the same energy per period, so the peak is the same.
+        peaks = [v(r["primary_current_peak"]) for r in lab.analyse(load_current=0.2)["against_turns_ratio"] if r["mode"] == "discontinuous"]
+        self.assertGreater(len(peaks), 1)
+        self.assertAlmostEqual(max(peaks), min(peaks))
+
     def test_balances_and_the_boundary(self):
         d = lab.analyse()
         point = d["operating_point"]
@@ -106,6 +122,14 @@ class Flyback(LessonChecks, unittest.TestCase):
         # The clamp takes the leakage energy times Vcl / (Vcl - n Vout): more the closer it sits to the reflected voltage.
         leak = d["leakage"]
         self.assertAlmostEqual(v(leak["clamp_power"]), 3.0 * v(leak["power_without_the_clamp_factor"]))
+        # The same by stepping the hand-over in time: the clamp at 36 V takes the leakage current while the core,
+        # held at the reflected 24 V by the secondary, drives it down.
+        current, energy, dt = v(d["operating_point"]["magnetising_current_peak"]), 0.0, 1e-11
+        while current > 0.0:
+            energy += v(d["stress"]["clamp_voltage"]) * current * dt
+            current -= (v(d["stress"]["clamp_voltage"]) - 24.0) / v(leak["inductance"]) * dt
+        self.assertAlmostEqual(energy * 100e3, v(leak["clamp_power"]), delta=0.002 * v(leak["clamp_power"]))
+        self.assertGreater(v(leak["clamp_power"]), v(leak["power_without_the_clamp_factor"]))
         powers = [v(r["clamp_power"]) for r in leak["against_clamp_factor"]]
         self.assertEqual(powers, sorted(powers, reverse=True))
         self.assertGreater(min(powers), v(leak["power_without_the_clamp_factor"]))
@@ -120,7 +144,7 @@ class Flyback(LessonChecks, unittest.TestCase):
         self.assertNotRegex(source, r"import aipe_|from aipe_")
 
     def test_refusals_and_command_line(self):
-        for kwargs in ({"v_in": 0.0}, {"turns_ratio": -1.0}, {"clamp_factor": 1.0}, {"leakage_share": 0.5}, {"load_current": float("nan")}):
+        for kwargs in ({"v_in": 0.0}, {"turns_ratio": -1.0}, {"clamp_factor": 1.0}, {"clamp_factor": 1.0001}, {"leakage_share": 0.06}, {"capacitance": 1e-9}, {"load_current": float("nan")}):
             with self.assertRaises(ValueError, msg=str(kwargs)):
                 lab.analyse(**kwargs)
         result = lesson_checks.lab_runs_and_refuses(self, "labs/power-electronics/flyback_converter.py", ["--clamp-factor", "0.9"])

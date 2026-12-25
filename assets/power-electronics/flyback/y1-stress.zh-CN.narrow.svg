@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 323.87" width="290" height="213.46" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">原边匝数越多，二极管越轻松，开关越吃力</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 349.51" width="290" height="230.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">原边匝数越多，二极管的电压应力越小，开关的电压应力越大</title>
 <desc id="figure-desc">匝比为 1、2、4 的三组柱。开关：36 V、48 V、72 V。二极管：36 V、24 V、18 V。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">原边匝数越多，二极管越轻松，开关越吃力</text>
-<text x="6" y="49.84" class="s secf">三种匝比下开关关断时承受的电压和二极管的反向电压，</text>
-<text x="6" y="74.04" class="s secf">不含漏感尖峰</text>
-<g transform="translate(0 89.06)">
+<text x="6" y="25.64" class="t">原边匝数越多，二极管的电压应力越小，开关的</text>
+<text x="6" y="51.28" class="t">电压应力越大</text>
+<text x="6" y="75.48" class="s secf">三种匝比下开关关断时承受的电压和二极管的反向电压，</text>
+<text x="6" y="99.68" class="s secf">不含漏感尖峰</text>
+<g transform="translate(0 114.7)">
 <line x1="58" y1="113.05" x2="420" y2="113.05" class="grid thin"/>
 <text x="48.9" y="118.89" class="s secf num" text-anchor="end">20</text>
 <line x1="58" y1="82.1" x2="420" y2="82.1" class="grid thin"/>
@@ -32,7 +33,7 @@
 <text x="239" y="164.86" class="s secf num" text-anchor="middle">匝比 2</text>
 <text x="359.67" y="164.86" class="s secf num" text-anchor="middle">匝比 4</text>
 </g>
-<g transform="translate(0 268.87)">
+<g transform="translate(0 294.51)">
 <rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
 <text x="30.12" y="39.22" class="s">开关</text>
 <rect x="77.5" y="26.37" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
