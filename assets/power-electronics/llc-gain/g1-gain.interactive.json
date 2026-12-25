@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "g1-gain",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load",
+    "kind": "range",
+    "label": {
+      "en": "Load",
+      "zh-CN": "负载"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "g1-gain.f01",
+      "number": 100.0,
+      "value": {
+        "en": "100 W",
+        "zh-CN": "100 W"
+      },
+      "alt": {
+        "en": "Load of 100 W: quality factor 0.04; the gain peaks at 11.35 at 42 kHz.",
+        "zh-CN": "负载 100 W：品质因数 0.04；增益在 42 kHz 处达到最大值 11.35。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "0.04",
+            "zh-CN": "0.04"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest gain",
+            "zh-CN": "最大增益"
+          },
+          "value": {
+            "en": "11.35",
+            "zh-CN": "11.35"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the largest gain",
+            "zh-CN": "最大增益所在频率"
+          },
+          "value": {
+            "en": "42 kHz",
+            "zh-CN": "42 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "g1-gain.f02",
+      "number": 200.0,
+      "value": {
+        "en": "200 W",
+        "zh-CN": "200 W"
+      },
+      "alt": {
+        "en": "Load of 200 W: quality factor 0.09; the gain peaks at 5.70 at 42 kHz.",
+        "zh-CN": "负载 200 W：品质因数 0.09；增益在 42 kHz 处达到最大值 5.70。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "0.09",
+            "zh-CN": "0.09"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest gain",
+            "zh-CN": "最大增益"
+          },
+          "value": {
+            "en": "5.70",
+            "zh-CN": "5.70"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the largest gain",
+            "zh-CN": "最大增益所在频率"
+          },
+          "value": {
+            "en": "42 kHz",
+            "zh-CN": "42 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "g1-gain.f03",
+      "number": 500.0,
+      "value": {
+        "en": "500 W",
+        "zh-CN": "500 W"
+      },
+      "alt": {
+        "en": "Load of 500 W: quality factor 0.22; the gain peaks at 2.35 at 44 kHz.",
+        "zh-CN": "负载 500 W：品质因数 0.22；增益在 44 kHz 处达到最大值 2.35。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "0.22",
+            "zh-CN": "0.22"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest gain",
+            "zh-CN": "最大增益"
+          },
+          "value": {
+            "en": "2.35",
+            "zh-CN": "2.35"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the largest gain",
+            "zh-CN": "最大增益所在频率"
+          },
+          "value": {
+            "en": "44 kHz",
+            "zh-CN": "44 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "g1-gain",
+      "number": 1000.0,
+      "value": {
+        "en": "1000 W",
+        "zh-CN": "1000 W"
+      },
+      "alt": {
+        "en": "Load of 1000 W: quality factor 0.43; the gain peaks at 1.31 at 53 kHz.",
+        "zh-CN": "负载 1000 W：品质因数 0.43；增益在 53 kHz 处达到最大值 1.31。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "0.43",
+            "zh-CN": "0.43"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest gain",
+            "zh-CN": "最大增益"
+          },
+          "value": {
+            "en": "1.31",
+            "zh-CN": "1.31"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the largest gain",
+            "zh-CN": "最大增益所在频率"
+          },
+          "value": {
+            "en": "53 kHz",
+            "zh-CN": "53 kHz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "g1-gain.f05",
+      "number": 1500.0,
+      "value": {
+        "en": "1500 W",
+        "zh-CN": "1500 W"
+      },
+      "alt": {
+        "en": "Load of 1500 W: quality factor 0.65; the gain peaks at 1.08 at 72 kHz.",
+        "zh-CN": "负载 1500 W：品质因数 0.65；增益在 72 kHz 处达到最大值 1.08。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Quality factor",
+            "zh-CN": "品质因数"
+          },
+          "value": {
+            "en": "0.65",
+            "zh-CN": "0.65"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest gain",
+            "zh-CN": "最大增益"
+          },
+          "value": {
+            "en": "1.08",
+            "zh-CN": "1.08"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the largest gain",
+            "zh-CN": "最大增益所在频率"
+          },
+          "value": {
+            "en": "72 kHz",
+            "zh-CN": "72 kHz"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2192,6 +2192,106 @@
       "academic_references": [
         "mit-6-622-2023"
       ],
+      "concept": "llc-gain-curve-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/llc_gain_curve.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Name the three elements of the LLC tank and its two resonant frequencies",
+        "Sketch the gain against frequency for a light and a heavy load, by the fundamental approximation",
+        "Place an operating point on the curve and say on which side of it the bridge switches softly"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [],
+      "prerequisites": [
+        "soft-switching-zvs-and-zcs"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "b76d7c8f9b0786d19fc53665414c521fa29922e4deeabbfc324a29f638a83473",
+      "slug": "llc-gain-curve-fundamentals",
+      "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "LLC gain curve fundamentals",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "original",
+      "translations": {
+        "en": "llc-gain-curve-fundamentals",
+        "zh-CN": "llc-gain-curve-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/llc-gain-curve-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "llc-gain-curve-fundamentals",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/llc_gain_curve.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出 LLC 谐振腔的三个元件和它的两个谐振频率",
+        "用基波近似画出轻载和重载下增益随频率变化的曲线",
+        "在曲线上标出工作点，并说出在它的哪一侧半桥能实现软开关"
+      ],
+      "level": "undergraduate",
+      "module": "pe.resonant",
+      "next": [],
+      "prerequisites": [
+        "soft-switching-zvs-and-zcs-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json",
+        "references/erickson-sources.json"
+      ],
+      "sha256": "81a9280515498cc502b712eaa1e5ddc9754bd330d3b5a56ee8f53e16fece2537",
+      "slug": "llc-gain-curve-fundamentals-zh",
+      "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "LLC 增益曲线基础",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "isolated-and-resonant",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "llc-gain-curve-fundamentals",
+        "zh-CN": "llc-gain-curve-fundamentals-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/llc-gain-curve-fundamentals-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
       "concept": "loss-breakdown-and-efficiency-curves",
       "covers": [],
       "domain": "power-electronics",
@@ -3684,7 +3784,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.resonant",
-      "next": [],
+      "next": [
+        "llc-gain-curve-fundamentals"
+      ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation"
       ],
@@ -3692,7 +3794,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "a5f05b9d8e6505f01abfdbfaa49a95537cf1adce0c84d63c4dc5c84d356fabcd",
+      "sha256": "fd34814b5bc714ad0888de2e9f297abc5d912495f7a28ff7dad829f2b2eb8238",
       "slug": "soft-switching-zvs-and-zcs",
       "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md",
       "sources_verification": "not-verified-online",
@@ -3734,7 +3836,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.resonant",
-      "next": [],
+      "next": [
+        "llc-gain-curve-fundamentals-zh"
+      ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation-zh"
       ],
@@ -3742,7 +3846,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "38bc44ad0fc2634a00e7b8576d4774bb198a2566a4cafd5492d0245c7676f4aa",
+      "sha256": "46cc142f4ea2b1b78af5706ba6140f74f446204027390eac8f411febd09b6101",
       "slug": "soft-switching-zvs-and-zcs-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.zh-CN.md",
       "sources_verification": "not-verified-online",

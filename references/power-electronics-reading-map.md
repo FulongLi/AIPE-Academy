@@ -62,7 +62,7 @@ The table holds the areas above against the [curriculum map](../generated/curric
 | Digital control | `pe.control` | `digital-control-sampling-and-delay` (planned), `dq-frame-and-current-loop` (written) |
 | Magnetics and magnetic component design | `f.magnetism`, `pe.magnetics`, `pe.isolated` | `magnetic-circuits-and-inductance` (planned), `inductor-design-step-by-step` (written), `core-loss-and-winding-loss` (written), `transformer-design-for-converters` (written) |
 | Rectifiers and harmonics | `f.ac`, `pe.rectifiers` | `periodic-waveforms-average-rms-and-harmonics` (written), `diode-rectifiers-single-and-three-phase` (written), `power-factor-correction-boost-rectifier` (written) |
-| Resonant conversion and soft switching | `pe.resonant` | `soft-switching-zvs-and-zcs` (written), `llc-resonant-converter` (article) |
+| Resonant conversion and soft switching | `pe.resonant` | `soft-switching-zvs-and-zcs` (written), `llc-gain-curve-fundamentals` (written), `llc-resonant-converter` (article) |
 
 Where AIPE Academy differs on purpose:
 

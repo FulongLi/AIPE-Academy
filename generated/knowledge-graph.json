@@ -478,6 +478,8 @@
             "dual-active-bridge-fundamentals-zh": "draft",
             "flyback-converter-fundamentals": "draft",
             "flyback-converter-fundamentals-zh": "draft",
+            "llc-gain-curve-fundamentals": "draft",
+            "llc-gain-curve-fundamentals-zh": "draft",
             "soft-switching-zvs-and-zcs": "draft",
             "soft-switching-zvs-and-zcs-zh": "draft",
             "systems-applications": "outline",
@@ -493,6 +495,8 @@
             "dual-active-bridge-fundamentals-zh",
             "soft-switching-zvs-and-zcs",
             "soft-switching-zvs-and-zcs-zh",
+            "llc-gain-curve-fundamentals",
+            "llc-gain-curve-fundamentals-zh",
             "systems-applications"
           ],
           "modules": [
@@ -869,7 +873,7 @@
       }
     }
   ],
-  "lesson_count": 91,
+  "lesson_count": 93,
   "modules": [
     {
       "academic_references": [],
@@ -1770,6 +1774,8 @@
         "stage": "03-converters"
       },
       "lessons": [
+        "llc-gain-curve-fundamentals",
+        "llc-gain-curve-fundamentals-zh",
         "soft-switching-zvs-and-zcs",
         "soft-switching-zvs-and-zcs-zh"
       ],

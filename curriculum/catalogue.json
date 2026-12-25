@@ -3576,7 +3576,9 @@
     "prerequisites": [
       "conduction-and-switching-loss-estimation"
     ],
-    "next": [],
+    "next": [
+      "llc-gain-curve-fundamentals"
+    ],
     "learning_objectives": [
       "Say what zero-voltage switching and zero-current switching are, and which loss each removes",
       "Find the charge a leg must move, and the time a given current needs for it",
@@ -3619,7 +3621,9 @@
     "prerequisites": [
       "conduction-and-switching-loss-estimation-zh"
     ],
-    "next": [],
+    "next": [
+      "llc-gain-curve-fundamentals-zh"
+    ],
     "learning_objectives": [
       "说出什么是零电压开关和零电流开关，以及它们各自消除哪一种损耗",
       "求出桥臂必须搬动的电荷，以及给定的电流搬动它需要多长时间",
@@ -3634,6 +3638,92 @@
     ],
     "labs": [
       "labs/power-electronics/soft_switching.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "LLC gain curve fundamentals",
+    "slug": "llc-gain-curve-fundamentals",
+    "domain": "power-electronics",
+    "track": "isolated-and-resonant",
+    "module": "pe.resonant",
+    "concept": "llc-gain-curve-fundamentals",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md",
+    "language": "en",
+    "prerequisites": [
+      "soft-switching-zvs-and-zcs"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Name the three elements of the LLC tank and its two resonant frequencies",
+      "Sketch the gain against frequency for a light and a heavy load, by the fundamental approximation",
+      "Place an operating point on the curve and say on which side of it the bridge switches softly"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/llc_gain_curve.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "LLC 增益曲线基础",
+    "slug": "llc-gain-curve-fundamentals-zh",
+    "domain": "power-electronics",
+    "track": "isolated-and-resonant",
+    "module": "pe.resonant",
+    "concept": "llc-gain-curve-fundamentals",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "soft-switching-zvs-and-zcs-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "说出 LLC 谐振腔的三个元件和它的两个谐振频率",
+      "用基波近似画出轻载和重载下增益随频率变化的曲线",
+      "在曲线上标出工作点，并说出在它的哪一侧半桥能实现软开关"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json",
+      "references/erickson-sources.json"
+    ],
+    "academic_references": [
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/power-electronics/llc_gain_curve.py"
     ],
     "estimated_time": 50,
     "tools": [

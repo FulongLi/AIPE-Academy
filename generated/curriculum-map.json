@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 77,
+    "draft": 79,
     "external": 34,
     "outline": 8,
-    "planned": 38
+    "planned": 37
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -758,10 +758,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 69,
+        "draft": 71,
         "external": 29,
         "outline": 5,
-        "planned": 21
+        "planned": 20
       },
       "domain": "power-electronics",
       "modules": [
@@ -3484,18 +3484,52 @@
               "url": "/academy/power-electronics/soft-switching-zvs-and-zcs-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/llc_gain_curve.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance."
+                "Name the three elements of the LLC tank and its two resonant frequencies",
+                "Sketch the gain against frequency for a light and a heavy load, by the fundamental approximation",
+                "Place an operating point on the curve and say on which side of it the bridge switches softly"
               ],
               "prerequisites": [
                 "soft-switching-zvs-and-zcs"
               ],
               "slug": "llc-gain-curve-fundamentals",
-              "title": "LLC gain curve fundamentals"
+              "title": "LLC gain curve fundamentals",
+              "translations": {
+                "zh-CN": "llc-gain-curve-fundamentals-zh"
+              },
+              "url": "/academy/power-electronics/llc-gain-curve-fundamentals/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/llc_gain_curve.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说出 LLC 谐振腔的三个元件和它的两个谐振频率",
+                "用基波近似画出轻载和重载下增益随频率变化的曲线",
+                "在曲线上标出工作点，并说出在它的哪一侧半桥能实现软开关"
+              ],
+              "prerequisites": [
+                "soft-switching-zvs-and-zcs-zh"
+              ],
+              "slug": "llc-gain-curve-fundamentals-zh",
+              "title": "LLC 增益曲线基础",
+              "translations": {
+                "en": "llc-gain-curve-fundamentals"
+              },
+              "url": "/academy/power-electronics/llc-gain-curve-fundamentals-zh/"
             },
             {
               "availability": "external",

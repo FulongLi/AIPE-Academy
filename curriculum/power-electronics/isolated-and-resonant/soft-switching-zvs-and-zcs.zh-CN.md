@@ -142,4 +142,4 @@ AIPE 网站上的文章[LLC 谐振变换器：从增益曲线到软开关](https
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[双有源桥基础](dual-active-bridge-fundamentals.zh-CN.md)。接下来可读 AIPE 网站上的文章：[LLC 谐振变换器：从增益曲线到软开关](https://aipel.co.uk/zh/resources/blog/llc-resonant-converter/)。
+上一课：[双有源桥基础](dual-active-bridge-fundamentals.zh-CN.md)。下一课：[LLC 增益曲线基础](llc-gain-curve-fundamentals.zh-CN.md)。

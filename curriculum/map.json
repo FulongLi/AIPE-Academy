@@ -306,6 +306,7 @@
             "soft-switching-zvs-and-zcs",
             "soft-switching-zvs-and-zcs-zh",
             "llc-gain-curve-fundamentals",
+            "llc-gain-curve-fundamentals-zh",
             "llc-resonant-converter"
           ]
         },
@@ -1044,17 +1045,6 @@
       "estimated_time": 15,
       "source_path": "_posts/2026-09-11-llc-resonant-converter.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "llc-gain-curve-fundamentals",
-      "kind": "planned",
-      "title": "LLC gain curve fundamentals",
-      "module": "pe.resonant",
-      "language": "en",
-      "learning_objective": "Sketch the gain of an LLC tank against frequency by the fundamental approximation and place an operating point relative to resonance.",
-      "prerequisites": [
-        "soft-switching-zvs-and-zcs"
-      ]
     },
     {
       "slug": "wireless-charging-phones-inductive-basics",
