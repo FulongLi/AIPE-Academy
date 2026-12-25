@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 217.27" width="720" height="355.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">经过一个时间常数走完全程的 63 %；经过五个时间常数就基本结束</title>
+<desc id="figure-desc">从 90 °C 到 25 °C 的冷却曲线。一条虚线把起始时刻的斜率延长，经过一个时间常数（120 s）到达终值；此时曲线本身在 48.9 °C，三个时间常数后为 28.2 °C，五个时间常数后为 25.4 °C。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">经过一个时间常数走完全程的 63 %；经过五个时间常数就基本结束</text>
+<text x="6" y="22.55" class="s secf">时间常数 120 s；虚线是起始斜率的延长线</text>
+<g transform="translate(0 25.99)">
+<line x1="40" y1="151.75" x2="420" y2="151.75" class="grid thin"/>
+<text x="36.33" y="154.32" class="s secf num" text-anchor="end">25</text>
+<line x1="40" y1="101.12" x2="420" y2="101.12" class="grid thin"/>
+<text x="36.33" y="103.69" class="s secf num" text-anchor="end">50</text>
+<line x1="40" y1="50.5" x2="420" y2="50.5" class="grid thin"/>
+<text x="36.33" y="53.07" class="s secf num" text-anchor="end">75</text>
+<line x1="40" y1="20.12" x2="420" y2="20.12" class="grid thin"/>
+<text x="36.33" y="22.69" class="s secf num" text-anchor="end">90 °C</text>
+<line x1="40" y1="20.12" x2="116" y2="151.75" class="sec dash"/>
+<line x1="116" y1="151.75" x2="116" y2="103.33" class="sec dot"/>
+<polyline points="40,20.12 43.8,26.54 47.6,32.65 51.4,38.46 55.2,43.98 59,49.24 62.8,54.24 66.6,59 70.4,63.52 74.2,67.82 78,71.92 81.8,75.81 85.6,79.51 89.4,83.04 93.2,86.39 97,89.57 100.8,92.61 104.6,95.49 108.4,98.24 112.2,100.85 116,103.33 119.8,105.69 123.6,107.94 127.4,110.07 131.2,112.11 135,114.04 138.8,115.88 142.6,117.63 146.4,119.29 150.2,120.87 154,122.38 157.8,123.81 161.6,125.18 165.4,126.47 169.2,127.7 173,128.88 176.8,129.99 180.6,131.05 184.4,132.06 188.2,133.02 192,133.94 195.8,134.81 199.6,135.63 203.4,136.42 207.2,137.17 211,137.88 214.8,138.55 218.6,139.2 222.4,139.81 226.2,140.39 230,140.95 233.8,141.47 237.6,141.97 241.4,142.45 245.2,142.9 249,143.34 252.8,143.75 256.6,144.14 260.4,144.51 264.2,144.86 268,145.2 271.8,145.52 275.6,145.82 279.4,146.11 283.2,146.38 287,146.65 290.8,146.9 294.6,147.13 298.4,147.36 302.2,147.57 306,147.78 309.8,147.97 313.6,148.15 317.4,148.33 321.2,148.5 325,148.65 328.8,148.81 332.6,148.95 336.4,149.09 340.2,149.22 344,149.34 347.8,149.46 351.6,149.57 355.4,149.68 359.2,149.78 363,149.87 366.8,149.96 370.6,150.05 374.4,150.13 378.2,150.21 382,150.29 385.8,150.36 389.6,150.43 393.4,150.49 397.2,150.55 401,150.61 404.8,150.67 408.6,150.72 412.4,150.77 416.2,150.82 420,150.86" class="s1 thick"/>
+<circle cx="116" cy="103.33" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="268" cy="145.2" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="420" cy="150.86" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="120.89" y="100.88" class="s" text-anchor="start">48.9 °C</text>
+<text x="268" y="139.7" class="s" text-anchor="middle">28.2 °C</text>
+<text x="420" y="145.36" class="s" text-anchor="end">25.4 °C</text>
+<line x1="40" y1="172" x2="420" y2="172" class="zero thin"/>
+<text x="40" y="181.17" class="s secf num" text-anchor="middle">0</text>
+<text x="116" y="181.17" class="s secf num" text-anchor="middle">120</text>
+<text x="268" y="181.17" class="s secf num" text-anchor="middle">360</text>
+<text x="420" y="181.17" class="s secf num" text-anchor="middle">600 s</text>
+</g>
+<g transform="translate(0 213.61)">
+
+</g>
+</svg>

@@ -110,6 +110,16 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
   `<name>.svg` (shown 720 px wide) and `<name>.narrow.svg` (about 290 px, the lesson column of a 390 px phone), with text
   between 11 and 15 px at those widths; the lesson links `<name>.svg`. Give each
   a `<title>` and a `<desc>`, and no script or external file.
+- A figure may be stepped through on the website where moving one quantity is
+  the idea of the section: one parameter, at most twelve steps, at most two
+  such figures per lesson. The figure script draws a complete static frame for
+  every step on one canvas (`Figure(..., fixed=True)`), with the axes and the
+  layout held still, and writes the manifest `<name>.interactive.json` through
+  `scripts/interactive_figures.py`; the plain `<name>.svg` is the default step
+  and stays the picture the lesson links. Every number of a frame or a
+  read-out comes from the lab and is asserted by a test, and the caption says
+  in one clause that the figure can be changed on the website. The contract is
+  in `docs/website-integration.md`.
 - Where an AIPE tool does the calculation, the lab compares itself with that
   tool installed from its release tag (`requirements-labs.txt`) and reports the
   differences; without the tool or without ngspice it says which part it

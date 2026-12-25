@@ -35,6 +35,12 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import interactive_figures  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 LESSONS_OUT = "generated/lessons.json"
 GRAPH_OUT = "generated/knowledge-graph.json"
@@ -278,7 +284,7 @@ def count_words(paragraphs: list[str], language: str) -> int:
     return len(re.sub(r"\$\$.*?\$\$", "x", text).split())
 
 
-def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
+def check_visual_lesson(root: Path, row: dict, source: Path, text: str, linked: set[Path]) -> None:
     """The rules of the picture-first lesson form; raises ValueError with the first one broken."""
     where, language = f"Lesson {row['slug']}", row["language"]
     if not text.startswith("# "):
@@ -299,7 +305,7 @@ def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
     objectives = [line for line in body[opening[0]].splitlines() if line.startswith("- ")]
     if not 1 <= len(objectives) <= 3:
         raise ValueError(f"{where} states {len(objectives)} objectives; three at most")
-    figures = 0
+    figures = interactive = 0
     for heading in (opening[1], *ideas):
         images = IMAGE.findall(body[heading])
         if len(images) != 1:
@@ -317,6 +323,15 @@ def check_visual_lesson(root: Path, row: dict, source: Path, text: str) -> None:
             raise ValueError(f"{where} figure has no narrow edition for phones ({figure.stem}.narrow.svg): {target}")
         if language == "zh-CN" and not figure.name.endswith(".zh-CN.svg"):
             raise ValueError(f"{where} must use the Chinese edition of the figure: {target}")
+        if interactive_figures.is_frame_file(figure.name):
+            raise ValueError(f"{where} links a frame of an interactive figure; a lesson links the plain figure: {target}")
+        # An interactive figure is a plain figure with a manifest and frames beside it: the lesson links it as any other.
+        plain = figure.with_name(figure.name.removesuffix(".svg").removesuffix(".zh-CN") + ".svg")
+        linked.add(plain.resolve())
+        if plain.with_name(plain.stem + ".interactive.json").is_file():
+            interactive += 1
+    if interactive > interactive_figures.MAX_PER_LESSON:
+        raise ValueError(f"{where} has {interactive} interactive figures; {interactive_figures.MAX_PER_LESSON} at most")
     questions_heading = closing[2]
     questions, _, answers = body[questions_heading].partition("<details>")
     if len(re.findall(r"^\d+\. ", questions, flags=re.M)) != VISUAL_QUESTIONS or len(re.findall(r"^\d+\. ", answers, flags=re.M)) != VISUAL_QUESTIONS:
@@ -351,6 +366,7 @@ def build(root: Path = ROOT) -> dict:
     rows = read_json(root / "curriculum/catalogue.json")
     seen: dict[str, dict] = {}
     concepts: dict[str, dict[str, str]] = {}
+    linked_figures: set[Path] = set()  # the plain figures that picture-first lessons link
     for row in rows:
         lesson_validator.validate(row)
         slug = row["slug"]
@@ -415,7 +431,7 @@ def build(root: Path = ROOT) -> dict:
             if not text.startswith("# "):
                 raise ValueError(f"{where} must start with a level-one title")
         if row.get("format") == "aipe-lesson-v3":
-            check_visual_lesson(root, row, source, text)
+            check_visual_lesson(root, row, source, text, linked_figures)
         concept_languages = concepts.setdefault(row["concept"], {})
         if row["language"] in concept_languages:
             raise ValueError(f"Concept {row['concept']} has two {row['language']} records: {concept_languages[row['language']]} and {slug}")
@@ -430,6 +446,8 @@ def build(root: Path = ROOT) -> dict:
         # Git checkouts can use CRLF. Hash canonical UTF-8/LF source content.
         record["sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
         seen[slug] = record
+    # Every manifest and frame under assets/ is checked, wherever it lies: a sync that copies a folder meets nothing unchecked.
+    interactive_figures.check_tree(root / "assets", read_json(root / interactive_figures.SCHEMA_PATH), linked_figures)
     for slug, record in seen.items():
         for key in ("prerequisites", "next"):
             for ref in record[key]:

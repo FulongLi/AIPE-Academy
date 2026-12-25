@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 245.91" width="720" height="402.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With a resistor the capacitor settles with the time constant RC = 0.48 ms</title>
+<desc id="figure-desc">Two curves over 2.4 milliseconds, which is five time constants. The capacitor voltage rises from zero, steeply at first, and levels off towards 12 V; after one time constant it is at 7.59 V. The current starts at 2.5 A, the value the resistor alone would take, and decays to zero along the same kind of curve.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">With a resistor the capacitor settles with the time constant RC = 0.48 ms</text>
+<text x="6" y="22.55" class="s secf">12 V switched on to 4.8 Ω in series with 100 μF</text>
+<g transform="translate(0 25.99)">
+<line x1="40" y1="121.19" x2="420" y2="121.19" class="grid thin"/>
+<text x="36.33" y="123.75" class="s secf num" text-anchor="end">4</text>
+<line x1="40" y1="74.37" x2="420" y2="74.37" class="grid thin"/>
+<text x="36.33" y="76.94" class="s secf num" text-anchor="end">8</text>
+<line x1="40" y1="27.56" x2="420" y2="27.56" class="grid thin"/>
+<text x="36.33" y="30.12" class="s secf num" text-anchor="end">12 V</text>
+<line x1="40" y1="168" x2="420" y2="168" class="zero thin"/>
+<polyline points="40,168 43.8,161.15 47.6,154.63 51.4,148.44 55.2,142.54 59,136.93 62.8,131.6 66.6,126.53 70.4,121.7 74.2,117.11 78,112.74 81.8,108.58 85.6,104.63 89.4,100.87 93.2,97.3 97,93.9 100.8,90.66 104.6,87.58 108.4,84.66 112.2,81.87 116,79.22 119.8,76.7 123.6,74.31 127.4,72.03 131.2,69.86 135,67.79 138.8,65.83 142.6,63.96 146.4,62.19 150.2,60.5 154,58.89 157.8,57.36 161.6,55.91 165.4,54.53 169.2,53.21 173,51.96 176.8,50.77 180.6,49.64 184.4,48.56 188.2,47.54 192,46.56 195.8,45.64 199.6,44.75 203.4,43.92 207.2,43.12 211,42.36 214.8,41.64 218.6,40.95 222.4,40.3 226.2,39.68 230,39.08 233.8,38.52 237.6,37.99 241.4,37.48 245.2,36.99 249,36.53 252.8,36.1 256.6,35.68 260.4,35.28 264.2,34.91 268,34.55 271.8,34.21 275.6,33.88 279.4,33.57 283.2,33.28 287,33 290.8,32.74 294.6,32.48 298.4,32.24 302.2,32.01 306,31.8 309.8,31.59 313.6,31.39 317.4,31.21 321.2,31.03 325,30.86 328.8,30.7 332.6,30.54 336.4,30.4 340.2,30.26 344,30.13 347.8,30 351.6,29.88 355.4,29.77 359.2,29.66 363,29.56 366.8,29.46 370.6,29.37 374.4,29.28 378.2,29.2 382,29.12 385.8,29.04 389.6,28.97 393.4,28.9 397.2,28.83 401,28.77 404.8,28.71 408.6,28.66 412.4,28.6 416.2,28.55 420,28.5" class="s1 thick"/>
+<polyline points="40,27.56 43.8,34.41 47.6,40.92 51.4,47.12 55.2,53.01 59,58.62 62.8,63.96 66.6,69.03 70.4,73.86 74.2,78.45 78,82.82 81.8,86.97 85.6,90.92 89.4,94.68 93.2,98.26 97,101.66 100.8,104.89 104.6,107.97 108.4,110.9 112.2,113.68 116,116.33 119.8,118.85 123.6,121.25 127.4,123.53 131.2,125.7 135,127.76 138.8,129.72 142.6,131.59 146.4,133.37 150.2,135.06 154,136.66 157.8,138.19 161.6,139.64 165.4,141.03 169.2,142.34 173,143.59 176.8,144.78 180.6,145.92 184.4,146.99 188.2,148.02 192,148.99 195.8,149.92 199.6,150.8 203.4,151.64 207.2,152.44 211,153.2 214.8,153.92 218.6,154.61 222.4,155.26 226.2,155.88 230,156.47 233.8,157.03 237.6,157.57 241.4,158.08 245.2,158.56 249,159.02 252.8,159.46 256.6,159.88 260.4,160.27 264.2,160.65 268,161.01 271.8,161.35 275.6,161.67 279.4,161.98 283.2,162.28 287,162.55 290.8,162.82 294.6,163.07 298.4,163.31 302.2,163.54 306,163.76 309.8,163.97 313.6,164.16 317.4,164.35 321.2,164.53 325,164.7 328.8,164.86 332.6,165.01 336.4,165.16 340.2,165.3 344,165.43 347.8,165.55 351.6,165.67 355.4,165.79 359.2,165.89 363,166 366.8,166.09 370.6,166.19 374.4,166.28 378.2,166.36 382,166.44 385.8,166.52 389.6,166.59 393.4,166.66 397.2,166.72 401,166.78 404.8,166.84 408.6,166.9 412.4,166.95 416.2,167.01 420,167.05" class="s2"/>
+<line x1="116" y1="168" x2="116" y2="79.22" class="sec dot"/>
+<circle cx="116" cy="79.22" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="120.89" y="85.33" class="s" text-anchor="start">7.59 V</text>
+<line x1="40" y1="168" x2="420" y2="168" class="zero thin"/>
+<text x="40" y="177.17" class="s secf num" text-anchor="middle">0</text>
+<text x="116" y="177.17" class="s secf num" text-anchor="middle">0.48</text>
+<text x="420" y="177.17" class="s secf num" text-anchor="middle">2.4 ms</text>
+</g>
+<g transform="translate(0 209.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">capacitor voltage</text>
+<line x1="106.92" y1="14.89" x2="120.37" y2="14.89" class="s2 thick"/>
+<text x="124.04" y="17.23" class="s">current, from 2.5 A to zero (own scale)</text>
+<text x="6" y="30.8" class="s secf">Ideal elements; a calculation, not a measurement.</text>
+</g>
+</svg>

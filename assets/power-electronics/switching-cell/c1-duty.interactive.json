@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "figure": "c1-duty",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "duty",
+    "kind": "range",
+    "label": {
+      "en": "Duty cycle of the upper switch",
+      "zh-CN": "上管的占空比"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "c1-duty.f01",
+      "number": 0.1,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10 %"
+      },
+      "alt": {
+        "en": "Duty cycle 10 percent: the switch node is at 24 V for 1 of every 10 microseconds, its average, the output voltage, is 2.4 V, and the inductor current is 0.5 A with a ripple of 0.14 A.",
+        "zh-CN": "占空比 10 %：每 10 微秒中开关节点有 1 微秒为 24 V，平均值即输出电压为 2.4 V；电感电流 0.5 A，纹波 0.14 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "2.4 V",
+            "zh-CN": "2.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "0.5 A",
+            "zh-CN": "0.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.14 A",
+            "zh-CN": "0.14 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-duty.f02",
+      "number": 0.2,
+      "value": {
+        "en": "20 %",
+        "zh-CN": "20 %"
+      },
+      "alt": {
+        "en": "Duty cycle 20 percent: the switch node is at 24 V for 2 of every 10 microseconds, its average, the output voltage, is 4.8 V, and the inductor current is 1.0 A with a ripple of 0.26 A.",
+        "zh-CN": "占空比 20 %：每 10 微秒中开关节点有 2 微秒为 24 V，平均值即输出电压为 4.8 V；电感电流 1.0 A，纹波 0.26 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "4.8 V",
+            "zh-CN": "4.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "1.0 A",
+            "zh-CN": "1.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.26 A",
+            "zh-CN": "0.26 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-duty.f03",
+      "number": 0.3,
+      "value": {
+        "en": "30 %",
+        "zh-CN": "30 %"
+      },
+      "alt": {
+        "en": "Duty cycle 30 percent: the switch node is at 24 V for 3 of every 10 microseconds, its average, the output voltage, is 7.2 V, and the inductor current is 1.5 A with a ripple of 0.34 A.",
+        "zh-CN": "占空比 30 %：每 10 微秒中开关节点有 3 微秒为 24 V，平均值即输出电压为 7.2 V；电感电流 1.5 A，纹波 0.34 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "7.2 V",
+            "zh-CN": "7.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "1.5 A",
+            "zh-CN": "1.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.34 A",
+            "zh-CN": "0.34 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-duty.f04",
+      "number": 0.4,
+      "value": {
+        "en": "40 %",
+        "zh-CN": "40 %"
+      },
+      "alt": {
+        "en": "Duty cycle 40 percent: the switch node is at 24 V for 4 of every 10 microseconds, its average, the output voltage, is 9.6 V, and the inductor current is 2.0 A with a ripple of 0.38 A.",
+        "zh-CN": "占空比 40 %：每 10 微秒中开关节点有 4 微秒为 24 V，平均值即输出电压为 9.6 V；电感电流 2.0 A，纹波 0.38 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "9.6 V",
+            "zh-CN": "9.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "2.0 A",
+            "zh-CN": "2.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.38 A",
+            "zh-CN": "0.38 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-duty",
+      "number": 0.5,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "Duty cycle 50 percent: the switch node is at 24 V for 5 of every 10 microseconds, its average, the output voltage, is 12.0 V, and the inductor current is 2.5 A with a ripple of 0.40 A.",
+        "zh-CN": "占空比 50 %：每 10 微秒中开关节点有 5 微秒为 24 V，平均值即输出电压为 12.0 V；电感电流 2.5 A，纹波 0.40 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "12.0 V",
+            "zh-CN": "12.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "2.5 A",
+            "zh-CN": "2.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.40 A",
+            "zh-CN": "0.40 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-duty.f06",
+      "number": 0.6,
+      "value": {
+        "en": "60 %",
+        "zh-CN": "60 %"
+      },
+      "alt": {
+        "en": "Duty cycle 60 percent: the switch node is at 24 V for 6 of every 10 microseconds, its average, the output voltage, is 14.4 V, and the inductor current is 3.0 A with a ripple of 0.38 A.",
+        "zh-CN": "占空比 60 %：每 10 微秒中开关节点有 6 微秒为 24 V，平均值即输出电压为 14.4 V；电感电流 3.0 A，纹波 0.38 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "14.4 V",
+            "zh-CN": "14.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "3.0 A",
+            "zh-CN": "3.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.38 A",
+            "zh-CN": "0.38 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-duty.f07",
+      "number": 0.7,
+      "value": {
+        "en": "70 %",
+        "zh-CN": "70 %"
+      },
+      "alt": {
+        "en": "Duty cycle 70 percent: the switch node is at 24 V for 7 of every 10 microseconds, its average, the output voltage, is 16.8 V, and the inductor current is 3.5 A with a ripple of 0.34 A.",
+        "zh-CN": "占空比 70 %：每 10 微秒中开关节点有 7 微秒为 24 V，平均值即输出电压为 16.8 V；电感电流 3.5 A，纹波 0.34 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "16.8 V",
+            "zh-CN": "16.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "3.5 A",
+            "zh-CN": "3.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.34 A",
+            "zh-CN": "0.34 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-duty.f08",
+      "number": 0.8,
+      "value": {
+        "en": "80 %",
+        "zh-CN": "80 %"
+      },
+      "alt": {
+        "en": "Duty cycle 80 percent: the switch node is at 24 V for 8 of every 10 microseconds, its average, the output voltage, is 19.2 V, and the inductor current is 4.0 A with a ripple of 0.26 A.",
+        "zh-CN": "占空比 80 %：每 10 微秒中开关节点有 8 微秒为 24 V，平均值即输出电压为 19.2 V；电感电流 4.0 A，纹波 0.26 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "19.2 V",
+            "zh-CN": "19.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "4.0 A",
+            "zh-CN": "4.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.26 A",
+            "zh-CN": "0.26 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "c1-duty.f09",
+      "number": 0.9,
+      "value": {
+        "en": "90 %",
+        "zh-CN": "90 %"
+      },
+      "alt": {
+        "en": "Duty cycle 90 percent: the switch node is at 24 V for 9 of every 10 microseconds, its average, the output voltage, is 21.6 V, and the inductor current is 4.5 A with a ripple of 0.14 A.",
+        "zh-CN": "占空比 90 %：每 10 微秒中开关节点有 9 微秒为 24 V，平均值即输出电压为 21.6 V；电感电流 4.5 A，纹波 0.14 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Output voltage",
+            "zh-CN": "输出电压"
+          },
+          "value": {
+            "en": "21.6 V",
+            "zh-CN": "21.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Inductor current",
+            "zh-CN": "电感电流"
+          },
+          "value": {
+            "en": "4.5 A",
+            "zh-CN": "4.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Current ripple",
+            "zh-CN": "电流纹波"
+          },
+          "value": {
+            "en": "0.14 A",
+            "zh-CN": "0.14 A"
+          }
+        }
+      ]
+    }
+  ]
+}

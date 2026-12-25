@@ -151,8 +151,10 @@ def style() -> str:
 class Figure:
     """Fixed drawing area of the given height; title above and notes or legends below flow with the edition."""
 
-    def __init__(self, height: float, title: str, subtitle: str, desc: str):
+    def __init__(self, height: float, title: str, subtitle: str, desc: str, fixed: bool = False):
         self.height, self.title, self.subtitle, self.desc = height, title, subtitle, desc
+        # A frame of an interactive figure keeps the declared height, so that every frame has the same canvas.
+        self.fixed = fixed
         self.items: list[str] = []
         self.below: list[str] = []
         self.cursor = 0.0  # height used below the drawing area
@@ -268,8 +270,8 @@ class Figure:
             head.append(f'<text x="6" y="{n(y)}" class="s secf">{escape(line)}</text>')
         top = y + size("small") * 0.9
         # The declared height is an upper bound used while drawing; the canvas is fitted to what was drawn.
-        lift = max((self.first or 0.0) - units(4), 0.0)
-        drawn = (min(self.height, self.bottom + units(6)) if self.bottom else self.height) - lift
+        lift = 0.0 if self.fixed else max((self.first or 0.0) - units(4), 0.0)
+        drawn = self.height if self.fixed else (min(self.height, self.bottom + units(6)) if self.bottom else self.height) - lift
         total = top + drawn + self.cursor + units(6)
         shown_w = EDITIONS[EDITION]["display"]
         return (

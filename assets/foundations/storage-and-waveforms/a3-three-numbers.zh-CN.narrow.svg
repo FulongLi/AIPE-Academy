@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 399.38" width="290" height="263.23" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">同一个波形，两个不同的数：平均值 12 V，有效值 16.97 V</title>
+<desc id="figure-desc">两个周期内的矩形电压：5 微秒为 24 V，5 微秒为零。图上画了两条水平线：下面一条在 12 V，是平均值；上面一条在 16.97 V，是有效值，即在电阻上产生同样热量的恒定电压。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">同一个波形，两个不同的数：平均值 12 V，有</text>
+<text x="6" y="51.28" class="t">效值 16.97 V</text>
+<text x="6" y="75.48" class="s secf">每个 10 μs 的周期中一半时间为 24 V、其余时间为零</text>
+<text x="6" y="99.68" class="s secf">的电压</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="97.78" x2="420" y2="97.78" class="grid thin"/>
+<text x="48.9" y="103.62" class="s secf num" text-anchor="end">12</text>
+<line x1="58" y1="27.56" x2="420" y2="27.56" class="grid thin"/>
+<text x="48.9" y="33.4" class="s secf num" text-anchor="end">24 V</text>
+<line x1="58" y1="168" x2="420" y2="168" class="zero thin"/>
+<polyline points="58,27.56 148.5,27.56 148.5,168 239,168 239,27.56 329.5,27.56 329.5,168 420,168" class="s1 thick"/>
+<line x1="58" y1="97.78" x2="420" y2="97.78" class="s2 dash thick"/>
+<line x1="58" y1="68.69" x2="420" y2="68.69" class="s3 dash thick"/>
+<line x1="58" y1="168" x2="420" y2="168" class="zero thin"/>
+<text x="58" y="188.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="188.86" class="s secf num" text-anchor="middle">5</text>
+<text x="239" y="188.86" class="s secf num" text-anchor="middle">10</text>
+<text x="329.5" y="188.86" class="s secf num" text-anchor="middle">15</text>
+<text x="430.01" y="188.86" class="s secf num" text-anchor="end">20 μs</text>
+</g>
+<g transform="translate(0 318.51)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">电压波形</text>
+<line x1="129.24" y1="33.88" x2="162.62" y2="33.88" class="s2 dash thick"/>
+<text x="171.72" y="39.22" class="s">平均值 12 V</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s3 dash thick"/>
+<text x="48.48" y="65.09" class="s">有效值 16.97 V</text>
+</g>
+</svg>

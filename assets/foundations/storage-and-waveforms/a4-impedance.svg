@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240.36" width="720" height="393.31" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Each element fixes the ratio of the two arrows and the angle between them</title>
+<desc id="figure-desc">Three panels. Resistor: the voltage arrow and the current arrow point the same way; their ratio is R. Inductor: the voltage arrow is a quarter turn ahead of the current arrow; their ratio is omega times L. Capacitor: the voltage arrow is a quarter turn behind the current arrow; their ratio is one over omega times C.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Each element fixes the ratio of the two arrows and the angle between them</text>
+<text x="6" y="22.55" class="s secf">Voltage arrow and current arrow for a resistor, an inductor and a capacitor</text>
+<g transform="translate(0 26.74)">
+<rect x="10" y="18" width="134" height="118" rx="4" class="neutral f"/>
+<line x1="56" y1="82" x2="103.72" y2="82" class="s2 thick"/>
+<polygon points="108,82 103.72,80.2 103.72,83.8" class="s2f" style="stroke:none"/>
+<line x1="56" y1="73" x2="91.72" y2="73" class="s1 thick"/>
+<polygon points="96,73 91.72,71.2 91.72,74.8" class="s1f" style="stroke:none"/>
+<text x="77" y="12" class="" text-anchor="middle">resistor</text>
+<text x="77" y="154" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan> = <tspan font-style="italic">R</tspan></text>
+<text x="77" y="165" class="s secf" text-anchor="middle">voltage</text>
+<text x="77" y="173.8" class="s secf" text-anchor="middle">in phase</text>
+<rect x="153" y="18" width="134" height="118" rx="4" class="neutral f"/>
+<line x1="199" y1="82" x2="246.72" y2="82" class="s2 thick"/>
+<polygon points="251,82 246.72,80.2 246.72,83.8" class="s2f" style="stroke:none"/>
+<line x1="199" y1="82" x2="199" y2="46.28" class="s1 thick"/>
+<polygon points="199,42 197.2,46.28 200.8,46.28" class="s1f" style="stroke:none"/>
+<text x="220" y="12" class="" text-anchor="middle">inductor</text>
+<text x="220" y="154" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan> = jω<tspan font-style="italic">L</tspan></text>
+<text x="220" y="165" class="s secf" text-anchor="middle">voltage</text>
+<text x="220" y="173.8" class="s secf" text-anchor="middle">ahead by 90°</text>
+<rect x="296" y="18" width="134" height="118" rx="4" class="neutral f"/>
+<line x1="342" y1="82" x2="389.72" y2="82" class="s2 thick"/>
+<polygon points="394,82 389.72,80.2 389.72,83.8" class="s2f" style="stroke:none"/>
+<line x1="342" y1="82" x2="342" y2="117.72" class="s1 thick"/>
+<polygon points="342,122 343.8,117.72 340.2,117.72" class="s1f" style="stroke:none"/>
+<text x="363" y="12" class="" text-anchor="middle">capacitor</text>
+<text x="363" y="154" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan> = 1/(jω<tspan font-style="italic">C</tspan>)</text>
+<text x="363" y="165" class="s secf" text-anchor="middle">voltage</text>
+<text x="363" y="173.8" class="s secf" text-anchor="middle">behind by 90°</text>
+</g>
+<g transform="translate(0 206.99)">
+<line x1="6" y1="24.42" x2="19.44" y2="24.42" class="s2 thick"/>
+<text x="23.11" y="26.77" class="s">current</text>
+<line x1="65.86" y1="24.42" x2="79.3" y2="24.42" class="s1 thick"/>
+<text x="82.97" y="26.77" class="s">voltage</text>
+</g>
+</svg>

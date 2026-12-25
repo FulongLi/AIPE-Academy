@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 489.35" width="290" height="322.53" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The duty cycle sets the average of the switch-node voltage; the filter keeps the average</title>
+<desc id="figure-desc">Two curves over two switching periods. Above, the voltage of the switch node: a rectangle that is at the input voltage while the upper switch is on and at zero otherwise, with a dashed line at its average. Below, the inductor current: a triangle that rises while the upper switch is on and falls while the lower one is on, around the current the load takes at the average voltage.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The duty cycle sets the average of the</text>
+<text x="6" y="51.28" class="t">switch-node voltage; the filter keeps</text>
+<text x="6" y="76.92" class="t">the average</text>
+<text x="6" y="101.12" class="s secf">Switch-node voltage and inductor current over</text>
+<text x="6" y="125.32" class="s secf">two periods of 10 μs; load 4.8 Ω</text>
+<g transform="translate(0 140.34)">
+<line x1="58" y1="72.82" x2="420" y2="72.82" class="grid thin"/>
+<text x="48.9" y="78.66" class="s secf num" text-anchor="end">12</text>
+<line x1="58" y1="37.26" x2="420" y2="37.26" class="grid thin"/>
+<text x="48.9" y="43.1" class="s secf num" text-anchor="end">24 V</text>
+<line x1="58" y1="108.37" x2="420" y2="108.37" class="zero thin"/>
+<polygon points="58,108.37 58,37.26 184.7,37.26 184.7,108.37" class="t1" style="stroke:none"/>
+<polygon points="239,108.37 239,37.26 365.7,37.26 365.7,108.37" class="t1" style="stroke:none"/>
+<polyline points="58,37.26 184.7,37.26 184.7,108.37 239,108.37 239,37.26 365.7,37.26 365.7,108.37 420,108.37" class="s1 thick"/>
+<line x1="58" y1="58.59" x2="420" y2="58.59" class="s2 dash thick"/>
+<line x1="58" y1="108.37" x2="420" y2="108.37" class="zero thin"/>
+<line x1="58" y1="222.84" x2="420" y2="222.84" class="grid thin"/>
+<text x="48.9" y="228.68" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="205.92" x2="420" y2="205.92" class="grid thin"/>
+<line x1="58" y1="189" x2="420" y2="189" class="grid thin"/>
+<text x="48.9" y="194.84" class="s secf num" text-anchor="end">3</text>
+<line x1="58" y1="172.07" x2="420" y2="172.07" class="grid thin"/>
+<line x1="58" y1="155.15" x2="420" y2="155.15" class="grid thin"/>
+<text x="48.9" y="160.99" class="s secf num" text-anchor="end">5 A</text>
+<line x1="58" y1="239.77" x2="420" y2="239.77" class="zero thin"/>
+<polyline points="58,183.38 184.7,177.69 239,183.38 365.7,177.69 420,183.38" class="s3 thick"/>
+<line x1="58" y1="239.77" x2="420" y2="239.77" class="zero thin"/>
+<text x="58" y="260.63" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="260.63" class="s secf num" text-anchor="middle">5</text>
+<text x="239" y="260.63" class="s secf num" text-anchor="middle">10</text>
+<text x="329.5" y="260.63" class="s secf num" text-anchor="middle">15</text>
+<text x="430.01" y="260.63" class="s secf num" text-anchor="end">20 μs</text>
+<text x="6" y="16.69" class="s" text-anchor="start">duty cycle 70 %: average 16.8 V</text>
+<text x="6" y="140.08" class="s" text-anchor="start">inductor current 3.5 A, ripple 0.34 A</text>
+</g>
+<g transform="translate(0 415.16)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">switch node</text>
+<line x1="165.29" y1="27.2" x2="198.67" y2="27.2" class="s2 dash thick"/>
+<text x="207.77" y="32.54" class="s">its average</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s3 thick"/>
+<text x="48.48" y="58.41" class="s">inductor current</text>
+</g>
+</svg>

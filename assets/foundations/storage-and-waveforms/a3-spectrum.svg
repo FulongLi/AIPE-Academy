@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 225.44" width="720" height="368.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The same waveform as a spectrum: one bar for the average, one for each harmonic</title>
+<desc id="figure-desc">A bar chart. At zero frequency a bar of 12 V, the average. At the fundamental frequency a bar of 15.3 V. At three times that frequency 5.1 V, at five times 3.1 V, and so on, each bar smaller in proportion to its order. The even multiples are missing.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The same waveform as a spectrum: one bar for the average, one for each harmonic</text>
+<text x="6" y="22.55" class="s secf">Peak value of each component of the 24 V rectangle; the fundamental is at 100 kHz</text>
+<g transform="translate(0 25.99)">
+<line x1="40" y1="115.88" x2="420" y2="115.88" class="grid thin"/>
+<text x="36.33" y="118.45" class="s secf num" text-anchor="end">5</text>
+<line x1="40" y1="71.76" x2="420" y2="71.76" class="grid thin"/>
+<text x="36.33" y="74.33" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="27.65" x2="420" y2="27.65" class="grid thin"/>
+<text x="36.33" y="30.21" class="s secf num" text-anchor="end">15 V</text>
+<line x1="40" y1="160" x2="420" y2="160" class="zero thin"/>
+<rect x="52.31" y="54.12" width="12" height="105.88" class="s2f" style="stroke:none"/>
+<rect x="75.2" y="25.19" width="12" height="134.81" class="s1f" style="stroke:none"/>
+<rect x="120.99" y="115.06" width="12" height="44.94" class="s1f" style="stroke:none"/>
+<rect x="166.77" y="133.04" width="12" height="26.96" class="s1f" style="stroke:none"/>
+<rect x="212.55" y="140.74" width="12" height="19.26" class="s1f" style="stroke:none"/>
+<rect x="258.34" y="145.02" width="12" height="14.98" class="s1f" style="stroke:none"/>
+<rect x="304.12" y="147.74" width="12" height="12.26" class="s1f" style="stroke:none"/>
+<rect x="349.9" y="149.63" width="12" height="10.37" class="s1f" style="stroke:none"/>
+<rect x="395.69" y="151.01" width="12" height="8.99" class="s1f" style="stroke:none"/>
+<line x1="40" y1="160" x2="420" y2="160" class="zero thin"/>
+<text x="58.31" y="169.17" class="s secf num" text-anchor="middle">0</text>
+<text x="81.2" y="169.17" class="s secf num" text-anchor="middle">1</text>
+<text x="126.99" y="169.17" class="s secf num" text-anchor="middle">3</text>
+<text x="172.77" y="169.17" class="s secf num" text-anchor="middle">5</text>
+<text x="218.55" y="169.17" class="s secf num" text-anchor="middle">7</text>
+<text x="264.34" y="169.17" class="s secf num" text-anchor="middle">9</text>
+<text x="310.12" y="169.17" class="s secf num" text-anchor="middle">11</text>
+<text x="355.9" y="169.17" class="s secf num" text-anchor="middle">13</text>
+<text x="401.69" y="169.17" class="s secf num" text-anchor="middle">15</text>
+</g>
+<g transform="translate(0 201.61)">
+<circle cx="9.3" cy="14.89" r="2.44" class="s2f" style="stroke:none"/>
+<text x="16.27" y="17.23" class="s">average (zero frequency)</text>
+<circle cx="132.13" cy="14.89" r="2.44" class="s1f" style="stroke:none"/>
+<text x="139.09" y="17.23" class="s">harmonics, by order</text>
+</g>
+</svg>

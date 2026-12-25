@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 325.21" width="290" height="214.34" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">有功功率和无功功率是直角三角形的两条直角边；视在功率是斜边</title>
+<desc id="figure-desc">一个直角三角形。水平边是有功功率 3333 W，竖直边是无功功率 1614 var，斜边是视在功率 3704 VA，与水平方向成 25.8°。另一个虚线三角形水平边相同但更高：在变换器一侧，无功功率为 1816 var，视在功率为 3796 VA。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">有功功率和无功功率是直角三角形的两条直角</text>
+<text x="6" y="51.28" class="t">边；视在功率是斜边</text>
+<text x="6" y="75.48" class="s secf">算例中的一相：电源处与变换器一侧</text>
+<g transform="translate(0 80.99)">
+<line x1="60" y1="150" x2="306.67" y2="150" class="s1 thick"/>
+<line x1="306.67" y1="150" x2="306.67" y2="30.53" class="s2 thick"/>
+<line x1="60" y1="150" x2="306.67" y2="30.53" class="s3 thick"/>
+<line x1="306.67" y1="30.53" x2="306.67" y2="15.59" class="s2 dot"/>
+<line x1="60" y1="150" x2="306.67" y2="15.59" class="s3 dash"/>
+<text x="183.33" y="174.28" class="" text-anchor="middle"><tspan font-style="italic">P</tspan> = 3333 W</text>
+<text x="318.8" y="96.34" class="" text-anchor="start"><tspan font-style="italic">Q</tspan> = 1614 var</text>
+<text x="171" y="127.3" class="" text-anchor="start"><tspan font-style="italic">S</tspan> = 3704 VA</text>
+<text x="111.59" y="142.41" class="s secf" text-anchor="start">25.8°</text>
+</g>
+<g transform="translate(0 270.21)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s2 dash thick"/>
+<text x="48.48" y="39.22" class="s">变换器一侧：1816 var，3796 VA</text>
+</g>
+</svg>

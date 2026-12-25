@@ -51,6 +51,8 @@ python scripts/build_inverter_figures.py --check         # figures of the invert
 python scripts/build_device_figures.py --check           # figures of the device and gate-drive modules are current
 python scripts/build_loss_figures.py --check             # figures of the loss and thermal modules are current
 python scripts/build_buck_figures.py --check             # narrow editions of the Buck tutorial's figures are current
+python scripts/build_foundation_figures.py --check       # figures of the four foundation lessons are current
+python scripts/build_cell_figures.py --check             # figures, frames and manifests of the switching-cell lesson are current
 python -m unittest discover -s tests -v
 ```
 

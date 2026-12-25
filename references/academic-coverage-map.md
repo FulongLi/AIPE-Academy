@@ -19,12 +19,12 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | --- | --- | --- | --- | --- | --- |
 | Learning with AI | `f.learning-with-ai` Learning with AI | outline | `orientation` (outline) | — | — |
 | Engineering Mathematics | `f.quantities` Quantities, units and algebra | available | `dc-circuit-fundamentals` (available); `first-circuit-zh` (available) | MIT 22.081J (introductory); MIT 8.21 (introductory) | — |
-| Engineering Mathematics | `f.calculus` Calculus and differential equations | planned | — | MIT 18.01SC (core); MIT 18.02SC (core); MIT 18.03SC (partial) | `f.quantities` |
+| Engineering Mathematics | `f.calculus` Calculus and differential equations | draft | `rates-areas-and-first-order-equations` (draft); `rates-areas-and-first-order-equations-zh` (draft) | MIT 18.01SC (core); MIT 18.02SC (core); MIT 18.03SC (partial) | `f.quantities` |
 | Engineering Mathematics | `f.linear-algebra` Linear algebra and state space | planned | — | MIT 18.06SC (core); MIT 18.02SC (partial); MIT 18.03SC (partial) | `f.quantities` |
 | Physics | `f.electromagnetism` Electricity and magnetism | planned | — | MIT 6.013 (core); MIT 8.02 (core); MIT 6.012 (partial); MIT 6.685 (partial); MIT 8.21 (introductory) | `f.quantities`, `f.calculus` |
 | Electrical Circuits | `f.dc-circuits` DC circuits | available | `dc-circuit-fundamentals` (available); `first-circuit-zh` (available) | MIT 6.002 (core); MIT 8.02 (introductory) | `f.quantities` |
-| Electrical Circuits | `f.dynamics` Energy storage dynamics | planned | — | MIT 6.002 (core); MIT 18.03SC (partial); MIT 8.02 (partial); MIT 6.013 (introductory) | `f.dc-circuits`, `f.calculus` |
-| Electrical Circuits | `f.ac` Waveforms and AC | planned | — | MIT 18.03SC (partial); MIT 6.002 (partial); MIT 8.02 (partial) | `f.quantities`, `f.dynamics` |
+| Electrical Circuits | `f.dynamics` Energy storage dynamics | draft | `capacitors-inductors-and-rc-rl-transients` (draft); `capacitors-inductors-and-rc-rl-transients-zh` (draft) | MIT 6.002 (core); MIT 18.03SC (partial); MIT 8.02 (partial); MIT 6.013 (introductory) | `f.dc-circuits`, `f.calculus` |
+| Electrical Circuits | `f.ac` Waveforms and AC | draft | `periodic-waveforms-average-rms-and-harmonics` (draft); `periodic-waveforms-average-rms-and-harmonics-zh` (draft); `phasors-impedance-and-ac-power` (draft); `phasors-impedance-and-ac-power-zh` (draft) | MIT 18.03SC (partial); MIT 6.002 (partial); MIT 8.02 (partial) | `f.quantities`, `f.dynamics` |
 | Electronics Fundamentals | `f.electronics` Basic electronic devices | planned | — | MIT 6.002 (core); MIT 6.012 (core); MIT 2.627 (partial) | `f.dc-circuits`, `f.dynamics` |
 | Signals, Systems and Feedback | `f.signals` Signals and feedback | planned | — | MIT 18.03SC (core); MIT 6.003 (core); MIT 6.002 (partial); MIT 6.012 (partial); MIT 6.302 (partial); MIT 18.06SC (introductory) | `f.dynamics`, `f.ac` |
 | Programming, Scientific Computing and Numerical Methods | `f.computation` Computation and numerics | planned | — | MIT 6.691 (partial); MIT 18.01SC (introductory); MIT 18.03SC (introductory); MIT 6.003 (introductory); MIT EC.S07 (introductory) | `f.quantities`, `f.dynamics` |
@@ -36,7 +36,7 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | --- | --- | --- | --- | --- | --- |
 | Devices and Components | `pe.devices` Power semiconductor devices | draft | `components` (outline); `conduction-and-switching-behaviour` (draft); `conduction-and-switching-behaviour-zh` (draft); `reading-a-power-device-datasheet` (draft); `reading-a-power-device-datasheet-zh` (draft); `the-ideal-switch-and-real-devices` (draft); `the-ideal-switch-and-real-devices-zh` (draft) | MIT 6.012 (partial); MIT 6.334 (partial); MIT 6.002 (introductory); MIT 6.622 (introductory) | `f.electronics`, `pe.topologies` |
 | Devices and Components | `pe.passives` Passive and magnetic components | outline | `components` (outline) | MIT 6.622 (partial); MIT 6.334 (introductory) | `f.dynamics`, `f.ac` |
-| DC/DC Conversion | `pe.topologies` Converter fundamentals and topologies | available | `buck-converter-fundamentals` (available); `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `f.dynamics`, `f.ac` |
+| DC/DC Conversion | `pe.topologies` Converter fundamentals and topologies | available | `buck-converter-fundamentals` (available); `converters` (outline); `switching-cells-and-steady-state-balance` (draft); `switching-cells-and-steady-state-balance-zh` (draft) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `f.dynamics`, `f.ac` |
 | DC/DC Conversion | `pe.buck` Buck converter | available | `buck-converter` (draft); `buck-converter-fundamentals` (available); `buck-open-lab` (available); `converters` (outline) | MIT 6.622 (core); MIT 6.334 (partial); MIT 6.061 (introductory) | `pe.topologies` |
 | DC/DC Conversion | `pe.boost` Boost and buck-boost converters | outline | `converters` (outline) | MIT 6.622 (core); MIT 6.334 (partial); MIT 6.061 (introductory) | `pe.buck` |
 | AC/DC Rectifiers and DC/AC Inverters | `pe.rectifiers` AC/DC rectifiers | outline | `converters` (outline) | MIT 6.334 (core); MIT 6.622 (core); MIT 6.061 (introductory) | `pe.topologies`, `f.ac` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 9 |
+| draft | 12 |
 | outline | 9 |
-| planned | 45 |
+| planned | 42 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

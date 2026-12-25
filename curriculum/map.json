@@ -41,13 +41,15 @@
         {
           "id": "f.calculus",
           "lessons": [
-            "rates-areas-and-first-order-equations"
+            "rates-areas-and-first-order-equations",
+            "rates-areas-and-first-order-equations-zh"
           ]
         },
         {
           "id": "f.dynamics",
           "lessons": [
             "capacitors-inductors-and-rc-rl-transients",
+            "capacitors-inductors-and-rc-rl-transients-zh",
             "rlc-circuits-and-resonance"
           ]
         },
@@ -55,7 +57,9 @@
           "id": "f.ac",
           "lessons": [
             "periodic-waveforms-average-rms-and-harmonics",
-            "phasors-impedance-and-ac-power"
+            "periodic-waveforms-average-rms-and-harmonics-zh",
+            "phasors-impedance-and-ac-power",
+            "phasors-impedance-and-ac-power-zh"
           ]
         },
         {
@@ -108,6 +112,7 @@
           "id": "pe.topologies",
           "lessons": [
             "switching-cells-and-steady-state-balance",
+            "switching-cells-and-steady-state-balance-zh",
             "steady-state-equivalent-circuit-and-efficiency"
           ]
         },
@@ -551,18 +556,6 @@
       ]
     },
     {
-      "slug": "capacitors-inductors-and-rc-rl-transients",
-      "kind": "planned",
-      "title": "Capacitors, inductors and RC/RL transients",
-      "module": "f.dynamics",
-      "language": "en",
-      "learning_objective": "Predict the step response of RC and RL circuits and state what volt-second and charge balance mean.",
-      "prerequisites": [
-        "dc-circuit-fundamentals",
-        "rates-areas-and-first-order-equations"
-      ]
-    },
-    {
       "slug": "rlc-circuits-and-resonance",
       "kind": "planned",
       "title": "RLC circuits and resonance",
@@ -571,28 +564,6 @@
       "learning_objective": "Find natural frequency, damping and quality factor of a second-order circuit from its component values.",
       "prerequisites": [
         "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "periodic-waveforms-average-rms-and-harmonics",
-      "kind": "planned",
-      "title": "Periodic waveforms: average, RMS and harmonics",
-      "module": "f.ac",
-      "language": "en",
-      "learning_objective": "Compute average and RMS values of switching waveforms and read a Fourier spectrum.",
-      "prerequisites": [
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "phasors-impedance-and-ac-power",
-      "kind": "planned",
-      "title": "Phasors, impedance and AC power",
-      "module": "f.ac",
-      "language": "en",
-      "learning_objective": "Solve a sinusoidal steady-state circuit with phasors and separate active, reactive and apparent power.",
-      "prerequisites": [
-        "periodic-waveforms-average-rms-and-harmonics"
       ]
     },
     {
@@ -694,18 +665,6 @@
       "learning_objective": "Select a capacitor from ripple current, ESR, voltage derating and lifetime, as an output filter and as a DC link.",
       "prerequisites": [
         "components"
-      ]
-    },
-    {
-      "slug": "switching-cells-and-steady-state-balance",
-      "kind": "planned",
-      "title": "The switching cell: buck, boost and the half-bridge",
-      "module": "pe.topologies",
-      "language": "en",
-      "learning_objective": "Use volt-second and charge balance on the two-switch cell to find the conversion ratio and the current of each switch position for both directions of power flow.",
-      "prerequisites": [
-        "capacitors-inductors-and-rc-rl-transients",
-        "periodic-waveforms-average-rms-and-harmonics"
       ]
     },
     {
@@ -1801,17 +1760,6 @@
       "learning_objective": "Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.",
       "prerequisites": [
         "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
-      "slug": "rates-areas-and-first-order-equations",
-      "kind": "planned",
-      "title": "Rates, areas and first-order differential equations",
-      "module": "f.calculus",
-      "language": "en",
-      "learning_objective": "Read derivative and integral as slope and area of a waveform and solve a first-order linear differential equation.",
-      "prerequisites": [
-        "quantities-units-and-estimation"
       ]
     },
     {

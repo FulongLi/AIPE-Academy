@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 396.61" width="290" height="261.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每个状态下，都有一只开关把电感接到一条母线上</title>
+<desc id="figure-desc">开关单元的两个状态。上管导通时，开关节点接到上母线：电源、上管、电感和负载构成一个回路，电感电流上升。下管导通时，开关节点接到下母线：电感电流经下管和负载续流，并逐渐下降。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">每个状态下，都有一只开关把电感接到一条母线</text>
+<text x="6" y="51.28" class="t">上</text>
+<text x="6" y="75.48" class="s secf">导通的路径用粗线画出</text>
+<g transform="translate(0 90.5)">
+<line x1="54" y1="26" x2="168" y2="26" class="ink"/>
+<line x1="54" y1="158" x2="168" y2="158" class="ink"/>
+<line x1="168" y1="158" x2="380" y2="158" class="s1 thick"/>
+<line x1="168" y1="26" x2="168" y2="45.8" class="ink"/>
+<line x1="168" y1="72.2" x2="168" y2="92" class="ink"/>
+<line x1="168" y1="72.2" x2="181.2" y2="47.8" class="ink"/>
+<circle cx="168" cy="45.8" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="168" cy="72.2" r="3.94" class="inkf" style="stroke:none"/>
+<line x1="168" y1="92" x2="168" y2="111.8" class="s1 thick"/>
+<line x1="168" y1="138.2" x2="168" y2="158" class="s1 thick"/>
+<line x1="168" y1="111.8" x2="168" y2="138.2" class="s1 thick"/>
+<circle cx="168" cy="111.8" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="168" cy="138.2" r="3.94" class="s1f" style="stroke:none"/>
+<line x1="168" y1="92" x2="213" y2="92" class="s1 thick"/>
+<line x1="261" y1="92" x2="306" y2="92" class="s1 thick"/>
+<path d="M213 92 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" class="s1 thick"/>
+<line x1="306" y1="92" x2="380" y2="92" class="s1 thick"/>
+<circle cx="168" cy="92" r="6.37" class="s2f" style="stroke:none"/>
+<circle cx="306" cy="92" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="306" cy="158" r="3.94" class="inkf" style="stroke:none"/>
+<line x1="54" y1="26" x2="54" y2="88" class="ink"/>
+<line x1="54" y1="96" x2="54" y2="158" class="ink"/>
+<line x1="44" y1="88" x2="64" y2="88" class="ink"/>
+<line x1="49" y1="96" x2="59" y2="96" class="ink thick"/>
+<line x1="306" y1="92" x2="306" y2="122" class="ink"/>
+<line x1="306" y1="128" x2="306" y2="158" class="ink"/>
+<line x1="297" y1="122" x2="315" y2="122" class="ink"/>
+<line x1="297" y1="128" x2="315" y2="128" class="ink"/>
+<line x1="380" y1="92" x2="380" y2="112" class="s1"/>
+<line x1="380" y1="138" x2="380" y2="158" class="s1"/>
+<rect x="374" y="112" width="12" height="26" rx="2" class="neutral f"/>
+<text x="158" y="63" class="s secf" text-anchor="end">上管</text>
+<text x="158" y="129" class="s secf" text-anchor="end">下管</text>
+<text x="237" y="78" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="39" y="96" class="" text-anchor="end">24 V</text>
+<text x="396" y="129" class="" text-anchor="start">12 V</text>
+<text x="6" y="198.53" class="s" text-anchor="start">下管导通</text>
+<text x="6" y="223.57" class="s secf" text-anchor="start">开关节点为 0 V</text>
+<text x="6" y="248.6" class="s secf" text-anchor="start">电感电压 −12 V：电流下降</text>
+</g>
+<g transform="translate(0 346.61)">
+<circle cx="13.51" cy="28.87" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="34.21" class="s">开关节点</text>
+<line x1="110.88" y1="28.87" x2="144.26" y2="28.87" class="s1 thick"/>
+<text x="153.37" y="34.21" class="s">导通的路径</text>
+</g>
+</svg>
