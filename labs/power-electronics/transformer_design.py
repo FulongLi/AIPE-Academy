@@ -8,7 +8,7 @@ Purpose
     as the turns change, fill the window, and find the leakage inductance from the geometry of the windings.
 
 Inputs (SI units)
-    --primary-turns   number of primary turns, an even number so that the secondary has half of them (default 12)
+    --primary-turns   number of primary turns, an even number so that the secondary has half of them (default 14)
     --spacing         distance between primary and secondary winding, in m (default 0.3e-3)
     --fill            share of the window that is copper (default 0.3)
 
@@ -119,7 +119,7 @@ def waveforms(d: dict) -> list[dict]:
     return rows
 
 
-def analyse(primary_turns: int = 12, spacing: float = 0.3e-3, fill: float = 0.3) -> dict:
+def analyse(primary_turns: int = 14, spacing: float = 0.3e-3, fill: float = 0.3) -> dict:
     if isinstance(primary_turns, bool) or not isinstance(primary_turns, int) or primary_turns < 2 or primary_turns % 2:
         raise ValueError("primary-turns must be an even whole number of at least 2")
     mag.positive("spacing", spacing)
@@ -172,7 +172,7 @@ def analyse(primary_turns: int = 12, spacing: float = 0.3e-3, fill: float = 0.3)
 
 def main() -> dict:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--primary-turns", type=int, default=12, help="even number of primary turns (default: %(default)s)")
+    parser.add_argument("--primary-turns", type=int, default=14, help="even number of primary turns (default: %(default)s)")
     parser.add_argument("--spacing", type=float, default=0.3e-3, help="distance between the windings in m (default: %(default)s)")
     parser.add_argument("--fill", type=float, default=0.3, help="share of the window that is copper (default: %(default)s)")
     args = parser.parse_args()

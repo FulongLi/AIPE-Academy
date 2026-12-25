@@ -12,9 +12,9 @@ An inverter does not make a sine. It makes pulses whose average is a sine, and a
 
 ## The key picture
 
-![Placeholder for a diagram still to be drawn: three filters, one phase each, between a source of pulsed voltage and the grid or a load: an inductor; an inductor with a capacitor; an inductor, a capacitor with a small series resistor, and a second inductor](../../../assets/power-electronics/rectifiers-and-inverters/f2-filters.svg)
+![Three circuits: three filters, one phase each, between a source of pulsed voltage and the grid or a load: an inductor; an inductor with a capacitor; an inductor, a capacitor with a small series resistor, and a second inductor](../../../assets/power-electronics/rectifiers-and-inverters/f2-filters.svg)
 
-*Figure 1. The three filters of this lesson. The diagram waits for the drawing kit of this repository; until then the panel names its parts.*
+*Figure 1. The three filters of this lesson, one phase each; the bridge is drawn as a source of pulsed voltage.*
 
 Towards a grid, which is a voltage of its own, the simplest filter is an inductor: it turns the difference of two voltages into a current. Towards a load that needs a voltage, a capacitor across the load is added, and inductor and capacitor form an LC filter. The LCL filter puts that capacitor between two inductors and is the usual choice towards a grid.
 
@@ -32,13 +32,13 @@ The voltage of the bridge holds its fundamental and, far above it, groups of har
 
 *Figure 3. Grid current per volt of bridge voltage against frequency.*
 
-An inductor $$L$$ lets a voltage of angular frequency $$\omega$$ drive the current $$1/(\omega L)$$ per volt. Ten times the frequency gives a tenth of the current. In the LCL filter the capacitor $$C$$ offers the harmonics a path that is easier than the grid-side inductor, and far above the resonance the grid current per volt falls as
+An inductor $$L$$ lets a voltage of angular frequency $$\omega$$ drive the current $$1/(\omega L)$$ per volt. Ten times the frequency gives a tenth of the current. In the LCL filter the capacitor $$C$$ offers the harmonics a path that is easier than the grid-side inductor, and far above the resonance, without a damping resistor, the grid current per volt falls as
 
 $$
 \left\lvert\frac{I_g}{V}\right\rvert \approx \frac{1}{\omega^3\,L_1\,L_2\,C}
 $$
 
-with the converter-side inductor $$L_1$$ and the grid-side inductor $$L_2$$. Ten times the frequency now gives a thousandth. In between lies the resonance of the three elements:
+with the converter-side inductor $$L_1$$ and the grid-side inductor $$L_2$$. Ten times the frequency now gives a thousandth. In between lies the resonance, where the capacitor and the two inductors exchange energy and the current per volt has a peak:
 
 $$
 f_{res} = \frac{1}{2\pi}\sqrt{\frac{L_1 + L_2}{L_1\,L_2\,C}}
@@ -51,6 +51,8 @@ $$
 *Figure 4. Ripple of the grid current with three filters.*
 
 The converter-side inductor is chosen first, for the ripple current the switches may carry. The capacitor comes next: it draws reactive current at the grid frequency all the time, and a few per cent of the rated power is the usual allowance. The grid-side inductor then sets the attenuation.
+
+Figure 4 shows the result for the worked example. Its middle bar is a plain inductor with the total inductance of the LCL filter: the capacitor does the work, not the added inductance.
 
 The resonance that results must stay well above the grid frequency, where the control acts, and well below the switching frequency, where the harmonics begin. A common band is from ten times the grid frequency to half the switching frequency.
 
@@ -70,13 +72,13 @@ The resistor costs twice. It carries the capacitor current and turns part of it 
 
 ## Worked example
 
-The inverter of the earlier lessons, with a phase current of 16.0 A RMS. The filter values are assumed and describe no product.
+The inverter of the earlier lessons on a grid of 400 V, switching at 10.05 kHz, with a phase current of 16.0 A RMS. The filter values are assumed and describe no product.
 
-1. The inductor of 2.5 mH alone: a ripple of 0.73 A RMS in the grid current, 4.5 % of the fundamental.
-2. Converter-side inductor of 1.5 mH: a ripple of 1.23 A RMS in the bridge.
+1. The inductor of 2.5 mH alone: a ripple of 0.74 A RMS in the grid current, 4.6 % of the fundamental.
+2. Converter-side inductor of 1.5 mH: a ripple of 1.24 A RMS in the bridge.
 3. Capacitor of 10 μF: its reactive power is 5.0 % of the rated power.
 4. Grid-side inductor of 0.5 mH: the resonance lies at 2.6 kHz.
-5. Damping resistor of 2.0 Ω: it loses 12.9 W, and the ripple of the grid current is 0.56 %.
+5. Damping resistor of 2.0 Ω: the three resistors together lose 13.2 W, and the ripple of the grid current is 0.56 %.
 
 These are calculations on ideal elements, not a measurement. The inductance of the grid itself moves the resonance, and the control interacts with it.
 

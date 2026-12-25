@@ -9,7 +9,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "labs/power-electronics"))
-sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import device_core as dev  # noqa: E402
@@ -17,17 +16,19 @@ import device_soa as soa_lab  # noqa: E402
 import device_structure as structure_lab  # noqa: E402
 import diode_recovery as diode_lab  # noqa: E402
 import loss_core  # noqa: E402
-import build_semiconductor_figures as figures  # noqa: E402
-import picture_lesson_suite as suite  # noqa: E402
-import visual_lesson_checks as checks  # noqa: E402
+import lesson_checks  # noqa: E402
+from lesson_checks import LessonChecks, f, v  # noqa: E402
+import d4_power_diodes  # noqa: E402
+import s4_device_structure  # noqa: E402
+import a4_safe_operating_area  # noqa: E402
 
-f, v = checks.f, suite.v
+checks = lesson_checks.checks
 MU, OHM, DEG = "\u03bc", "\u03a9", "\u00b0C"
 FOLDER = "curriculum/power-electronics/devices-and-components"
 LESSONS = ("power-diodes-and-reverse-recovery", "mosfet-and-igbt-structure", "safe-operating-area")
 DIODE, STRUCTURE, SOA = LESSONS
 GIVEN = {DIODE: [], STRUCTURE: [], SOA: []}
-INTERACTIVE = {DIODE: {"d4-switch": ("range", 5)}, STRUCTURE: {"s4-resistance": ("range", 5)}, SOA: {"a4-derating": ("range", 6)}}
+FOLDER_OF = {DIODE: FOLDER, STRUCTURE: FOLDER, SOA: FOLDER}
 
 
 def text(slug: str, language: str = "en") -> str:
@@ -78,9 +79,6 @@ def quoted_numbers() -> dict[str, list[str]]:
 
 
 class WorkedExampleNumbers(unittest.TestCase):
-    def test_every_number_taught_is_what_the_lab_computes(self):
-        checks.numbers_come_from_the_lab(self, text, quoted_numbers(), GIVEN)
-
     def test_statements_about_the_numbers_hold(self):
         # Diodes: the peak is the load current plus the recovery peak; the energy is v (q + i t_a); a slower turn-on
         # lowers the peak and raises the energy; the spike depends on di/dt and softness, not on the charge; a
@@ -162,17 +160,8 @@ class WorkedExampleNumbers(unittest.TestCase):
 
 
 class Registration(unittest.TestCase):
-    def test_the_lessons_are_registered_in_the_picture_first_form(self):
+    def test_the_lessons_follow_each_other(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
-        for slug in LESSONS:
-            for suffix, language in (("", "en"), ("-zh", "zh-CN")):
-                row = lessons[slug + suffix]
-                self.assertEqual((row["format"], row["language"], row["module"]), ("aipe-lesson-v3", language, "pe.devices"))
-                self.assertTrue(row["labs"])
-                self.assertEqual(row["status"], "draft")
-                self.assertEqual(row["translations"], {"en": slug, "zh-CN": slug + "-zh"})
-            self.assertEqual(lessons[slug + "-zh"]["translation_status"], "machine-translation")
-            self.assertEqual(lessons[slug]["sources_verification"], "not-verified-online")
         chain = ["conduction-and-switching-behaviour", *LESSONS, "capacitors-in-power-converters"]
         for before, after in zip(chain, chain[1:]):
             self.assertIn(after, lessons[before]["next"], f"{before} does not lead to {after}")
@@ -190,34 +179,15 @@ class Registration(unittest.TestCase):
                 self.assertNotRegex(text(slug, language), r"(?i)wolfspeed|infineon|rohm|onsemi|stmicro|mitsubishi|semikron|C3M\d", slug)
 
 
-class EditionsInStep(unittest.TestCase):
-    def test_english_and_chinese_have_the_same_structure_and_numbers(self):
-        checks.editions_in_step(self, text, LESSONS, least_delimiters=10)
 
-    def test_figures_follow_the_language(self):
-        checks.figures_follow_the_language(self, text, LESSONS)
-
-
-class FigureTests(unittest.TestCase):
-    def test_committed_figures_are_what_the_script_draws(self):
-        suite.figures_are_current(self, figures, "scripts/build_semiconductor_figures.py")
-
-    def test_every_figure_is_used_and_every_use_exists(self):
-        suite.every_figure_is_used(self, text, LESSONS, figures.OUT)
-
-    def test_figures_are_static_accessible_vector_images(self):
-        checks.figures_are_static_accessible_vector_images(self, figures.OUT)
-
-    def test_no_text_is_cut_off_at_the_edge_of_a_figure(self):
-        suite.text_stays_on_the_canvas(self, figures.OUT, slack=12.0)
-
+class FigureDetails(unittest.TestCase):
     def test_a_power_line_of_the_area_is_a_line_of_constant_power_in_every_frame(self):
         # At a hot case the continuous line ends below the lowest current the figure shows: it is cut there, not bent.
         for case in soa_lab.CASES:
             data = soa_lab.analyse(case_temperature=case)
             for line in data["lines"]:
                 points = [(math.log10(v(p["voltage"])), math.log10(v(p["current"]))) for p in line["boundary"]]
-                drawn = figures.clipped(points, figures.SOA_X[0], figures.SOA_Y[0])
+                drawn = a4_safe_operating_area.clipped(points, a4_safe_operating_area.SOA_X[0], a4_safe_operating_area.SOA_Y[0])
                 power = math.log10(v(line["allowed_power"]))
                 for x, y in drawn:
                     on_power = abs(x + y - power) < 1e-9
@@ -226,16 +196,27 @@ class FigureTests(unittest.TestCase):
                     self.assertTrue(on_power or on_other, (case, line["pulse"], x, y))
 
 
-class InteractiveFigures(unittest.TestCase):
-    def setUp(self):
-        self.manifests = suite.interactive_figures_follow_the_contract(self, text, figures.OUT, INTERACTIVE)
+class PowerDiodes(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = DIODE, FOLDER_OF[DIODE], "pe.devices"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = d4_power_diodes, GIVEN[DIODE], 8, 5, ('d4-switch',)
+
+    def quoted(self):
+        return quoted_numbers()[DIODE]
 
     def test_diode_frames_show_what_the_lab_computes(self):
         rows = []
         for row in diode_lab.analyse()["against_di_dt"]:
             wanted = [f"{v(row['peak_recovery_current']):.1f} A", f"{v(row['peak_switch_current']):.1f} A", f"{1e3 * v(row['energy_of_the_event']):.2f} mJ"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["d4-switch"], [f"{r / 1e9:.1f} kA/{MU}s" for r in diode_lab.DI_DT_STEPS], rows)
+        self.frames_show("d4-switch", [f"{r / 1e9:.1f} kA/{MU}s" for r in diode_lab.DI_DT_STEPS], rows)
+
+
+class DeviceStructure(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = STRUCTURE, FOLDER_OF[STRUCTURE], "pe.devices"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = s4_device_structure, GIVEN[STRUCTURE], 8, 5, ('s4-resistance',)
+
+    def quoted(self):
+        return quoted_numbers()[STRUCTURE]
 
     def test_resistance_frames_show_what_the_lab_computes(self):
         rows = []
@@ -245,7 +226,15 @@ class InteractiveFigures(unittest.TestCase):
             thick = f"{1e6 * v(row['silicon_carbide']['thickness']):.1f} {MU}m"
             wanted = [f"{si:.1f} {unit}", f"{sic:.3f} {unit}", thick]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": [f"{si:.1f}", f"{sic:.3f} {unit}", thick]})
-        suite.frames_show(self, figures.OUT, self.manifests["s4-resistance"], [f"{u:.0f} V" for u in structure_lab.VOLTAGES], rows)
+        self.frames_show("s4-resistance", [f"{u:.0f} V" for u in structure_lab.VOLTAGES], rows)
+
+
+class SafeOperatingArea(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = SOA, FOLDER_OF[SOA], "pe.devices"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = a4_safe_operating_area, GIVEN[SOA], 8, 5, ('a4-derating',)
+
+    def quoted(self):
+        return quoted_numbers()[SOA]
 
     def test_derating_frames_show_what_the_lab_computes(self):
         rows = []
@@ -254,10 +243,10 @@ class InteractiveFigures(unittest.TestCase):
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
             # The verdict a frame prints is the lab's.
             verdict = {"en": "inside the area" if row["allowed"] else "outside the area", "zh-CN": "在安全工作区内" if row["allowed"] else "超出安全工作区"}
-            step = self.manifests["a4-derating"]["steps"][len(rows) - 1]
+            step = self.manifest("a4-derating")["steps"][len(rows) - 1]
             for language in ("en", "zh-CN"):
                 self.assertIn(verdict[language], step["alt"][language])
-        suite.frames_show(self, figures.OUT, self.manifests["a4-derating"], [f"{c:.0f} {DEG}" for c in soa_lab.CASES], rows)
+        self.frames_show("a4-derating", [f"{c:.0f} {DEG}" for c in soa_lab.CASES], rows)
 
 
 if __name__ == "__main__":

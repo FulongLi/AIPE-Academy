@@ -14,7 +14,7 @@ import boost_converter as boost_lab  # noqa: E402
 import capacitor_selection as cap_lab  # noqa: E402
 import converter_equivalent_circuit as eq_lab  # noqa: E402
 import periodic_steady_state as steady  # noqa: E402
-import picture_lesson_suite as suite  # noqa: E402
+import lesson_checks as suite  # noqa: E402
 
 v, no_nan = suite.v, suite.no_nan
 

@@ -7,8 +7,10 @@ first lesson (2.5 A with 0.4 A of ripple at 100 kHz).
 Everything about core and material is assumed, of the size found in small ferrite cores for power converters, and
 describes no product:
 
-    core       effective area 60 mm^2, magnetic path 50 mm, window 16 mm high and 3.2 mm wide, mean turn 50 mm
-    material   relative permeability 2000, saturation at 0.35 T when hot, design limit 0.25 T
+    core       effective area 50 mm^2, magnetic path 80 mm, window 16 mm high and 3.2 mm wide, mean turn 50 mm
+    material   relative permeability 2000, saturation at 0.35 T when hot, design limit 0.27 T
+               (area, path, permeability and saturation are those of the inductor that the Foundations lab
+               labs/foundations/magnetic_circuits.py sketches: 30 turns and a gap of 0.34 mm; here it is designed completely)
                core loss 100 kW/m^3 at 100 kHz and 100 mT for a sine, rising with frequency to the power 1.4 and
                with flux density to the power 2.5 (the Steinmetz form)
     copper     resistivity 2.3e-8 Ohm m (at about 100 degC)
@@ -44,14 +46,14 @@ NOTE = "Core, material and winding figures are assumed, of the size found in sma
 class Core:
     """An assumed ferrite core of E shape with its material (no product)."""
 
-    area: float = 60e-6            # m^2, effective cross-section A_e
-    path: float = 50e-3            # m, effective magnetic path l_e
+    area: float = 50e-6            # m^2, effective cross-section A_e
+    path: float = 80e-3            # m, effective magnetic path l_e
     window_height: float = 16e-3   # m, along the winding
     window_width: float = 3.2e-3   # m, across the layers
     mean_turn: float = 50e-3       # m, mean length of a turn
     mu_r: float = 2000.0
     b_sat: float = 0.35            # T, hot
-    b_design: float = 0.25         # T, limit used in design
+    b_design: float = 0.27         # T, limit used in design
     loss_reference: float = 100e3  # W/m^3 at the reference point, sinusoidal flux
     f_reference: float = 100e3     # Hz
     b_reference: float = 0.1       # T, amplitude

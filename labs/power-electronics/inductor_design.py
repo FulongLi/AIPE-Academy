@@ -14,7 +14,7 @@ Inputs (SI units)
     --frequency         switching frequency in Hz (default 100e3)
     --current-density   RMS current density in the wire, in A/m^2 (default 5e6)
     --gap               air gap in m, to see what another gap does with the designed turns (default: the designed gap)
-    --overload          load current, in A, for the picture of saturation (default 3.8)
+    --overload          load current, in A, for the picture of saturation (default 3.6)
 
 Assumptions
     The core and material of magnetics_core.py (assumed, no product). The flux follows a magnetic circuit of two
@@ -104,7 +104,7 @@ def saturating_current(v_high: float, duty: float, frequency: float, l_linear: f
 
 
 def analyse(inductance_asked: float = 150e-6, current: float = 2.5, ripple: float = 0.4, frequency: float = 100e3,
-            current_density: float = 5e6, gap: float | None = None, overload: float = 3.8) -> dict:
+            current_density: float = 5e6, gap: float | None = None, overload: float = 3.6) -> dict:
     for name, value in (("inductance", inductance_asked), ("current", current), ("ripple", ripple), ("frequency", frequency),
                         ("current-density", current_density), ("overload", overload)):
         mag.positive(name, value)
@@ -200,7 +200,7 @@ def main() -> dict:
     parser.add_argument("--frequency", type=float, default=100e3, help="switching frequency in Hz (default: %(default)s)")
     parser.add_argument("--current-density", type=float, default=5e6, help="RMS current density in A/m^2 (default: %(default)s)")
     parser.add_argument("--gap", type=float, default=None, help="another air gap in m, with the designed turns")
-    parser.add_argument("--overload", type=float, default=3.8, help="load current in A for the picture of saturation (default: %(default)s)")
+    parser.add_argument("--overload", type=float, default=3.6, help="load current in A for the picture of saturation (default: %(default)s)")
     args = parser.parse_args()
     return analyse(args.inductance, args.current, args.ripple, args.frequency, args.current_density, args.gap, args.overload)
 

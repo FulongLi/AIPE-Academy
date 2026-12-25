@@ -13,7 +13,7 @@ import inductor_design as inductor_lab  # noqa: E402
 import magnetic_losses as loss_lab  # noqa: E402
 import magnetics_core as mag  # noqa: E402
 import transformer_design as transformer_lab  # noqa: E402
-import picture_lesson_suite as suite  # noqa: E402
+import lesson_checks as suite  # noqa: E402
 
 v, no_nan = suite.v, suite.no_nan
 CORE = mag.CORE
@@ -59,10 +59,10 @@ class MagneticsCore(unittest.TestCase):
 class InductorDesign(unittest.TestCase):
     def test_default_values(self):
         d = inductor_lab.analyse()
-        self.assertEqual(d["steps"]["turns"]["value"], 27)
-        self.assertAlmostEqual(v(d["steps"]["gap"]["value"]), 0.34144e-3, delta=1e-8)
-        self.assertAlmostEqual(v(d["checks"]["saturation_current"]), 3.78, places=9)
-        self.assertAlmostEqual(v(d["checks"]["copper_loss"]), 0.38854, places=4)
+        self.assertEqual(d["steps"]["turns"]["value"], 30)
+        self.assertAlmostEqual(v(d["steps"]["gap"]["value"]), 0.33699e-3, delta=1e-8)
+        self.assertAlmostEqual(v(d["checks"]["saturation_current"]), 3.5, places=9)
+        self.assertAlmostEqual(v(d["checks"]["copper_loss"]), 0.43171, places=4)
         self.assertTrue(no_nan(d))
 
     def test_the_design_recomputed_independently(self):
@@ -102,9 +102,9 @@ class InductorDesign(unittest.TestCase):
 
     def test_another_gap_keeps_the_turns(self):
         wide = inductor_lab.analyse(gap=0.6e-3)
-        self.assertEqual(wide["steps"]["turns"]["value"], 27)
+        self.assertEqual(wide["steps"]["turns"]["value"], 30)
         self.assertLess(v(wide["selected_gap"]["inductance"]), 150e-6)
-        self.assertGreater(v(wide["selected_gap"]["saturation_current"]), 3.78)
+        self.assertGreater(v(wide["selected_gap"]["saturation_current"]), 3.5)
 
     def test_trends(self):
         base = inductor_lab.analyse()
@@ -122,20 +122,20 @@ class InductorDesign(unittest.TestCase):
 
     def test_command_line(self):
         result = suite.lab_runs_and_refuses(self, "labs/power-electronics/inductor_design.py", ["--current", "-1"])
-        self.assertEqual(result["steps"]["turns"]["value"], 27)
+        self.assertEqual(result["steps"]["turns"]["value"], 30)
 
 
 class MagneticLosses(unittest.TestCase):
     def test_default_values(self):
         m = loss_lab.analyse()
-        self.assertAlmostEqual(v(m["core_loss"]["loss"]), 4.1268e-3, delta=1e-7)
+        self.assertAlmostEqual(v(m["core_loss"]["loss"]), 6.6698e-3, delta=1e-7)
         self.assertAlmostEqual(v(m["winding"]["skin_depth"]), 0.24137e-3, delta=1e-8)
-        self.assertAlmostEqual(v(m["budget"]["total"]), 0.39737, delta=5e-5)
+        self.assertAlmostEqual(v(m["budget"]["total"]), 0.44396, delta=5e-5)
         self.assertTrue(no_nan(m))
 
     def test_the_budget_recomputed_independently(self):
         m = loss_lab.analyse()
-        swing = 150e-6 * 0.4 / (2 * 27 * CORE.area)
+        swing = 150e-6 * 0.4 / (2 * 30 * CORE.area)
         self.assertAlmostEqual(v(m["core_loss"]["flux_swing_amplitude"]), swing, places=15)
         density = CORE.igse_k() * 100e3 ** CORE.alpha * (2 * swing) ** CORE.beta * 2 * 0.5 ** (1 - CORE.alpha)
         self.assertAlmostEqual(v(m["core_loss"]["loss"]), density * CORE.volume, places=12)
@@ -148,11 +148,11 @@ class MagneticLosses(unittest.TestCase):
         m = loss_lab.analyse()
         for row in m["against_diameter"]:
             d = v(row["diameter"])
-            self.assertAlmostEqual(v(row["dc_resistance"]), mag.RHO_COPPER * 27 * CORE.mean_turn / (math.pi * d * d / 4.0), places=12)
+            self.assertAlmostEqual(v(row["dc_resistance"]), mag.RHO_COPPER * 30 * CORE.mean_turn / (math.pi * d * d / 4.0), places=12)
             self.assertAlmostEqual(v(row["loss"]), 2.5 ** 2 * v(row["dc_resistance"]) * v(row["ac_factor"]), places=12)
-            # The turns are shared evenly between two layers: 14 in the fuller one.
+            # The turns are shared evenly between two layers: 15 in each.
             side = d * math.sqrt(math.pi / 4.0)
-            ratio = side * math.sqrt(14 * side / CORE.window_height) / mag.skin_depth(100e3)
+            ratio = side * math.sqrt(15 * side / CORE.window_height) / mag.skin_depth(100e3)
             self.assertAlmostEqual(v(row["thickness_in_skin_depths"]), ratio, places=12)
             self.assertAlmostEqual(v(row["ac_factor"]), mag.dowell(ratio, 2), places=12)
         self.assertEqual(v(m["best_diameter"]), min(m["against_diameter"], key=lambda r: v(r["loss"]))["diameter"]["value"])
@@ -183,9 +183,9 @@ class TransformerDesign(unittest.TestCase):
     def test_default_values(self):
         t = transformer_lab.analyse()
         des = t["design"]
-        self.assertAlmostEqual(v(des["peak_flux_density"]), 24.0 / (4 * 12 * CORE.area * 100e3), places=12)
-        self.assertAlmostEqual(v(des["magnetising_inductance"]), 144 / CORE.reluctance(), places=12)
-        self.assertAlmostEqual(v(des["total_loss"]), 0.42647, places=4)
+        self.assertAlmostEqual(v(des["peak_flux_density"]), 24.0 / (4 * 14 * CORE.area * 100e3), places=12)
+        self.assertAlmostEqual(v(des["magnetising_inductance"]), 196 / CORE.reluctance(), places=12)
+        self.assertAlmostEqual(v(des["total_loss"]), 0.58005, places=4)
         self.assertTrue(no_nan(t))
 
     def test_the_design_recomputed_independently(self):
@@ -193,10 +193,10 @@ class TransformerDesign(unittest.TestCase):
         des = t["design"]
         # Volt-seconds of half a period swing the flux from minus to plus its peak.
         self.assertAlmostEqual(v(des["volt_seconds_per_half_period"]), 24.0 * 5e-6, places=15)
-        self.assertAlmostEqual(v(des["volt_seconds_per_half_period"]) / (12 * CORE.area), 2.0 * v(des["peak_flux_density"]), places=12)
+        self.assertAlmostEqual(v(des["volt_seconds_per_half_period"]) / (14 * CORE.area), 2.0 * v(des["peak_flux_density"]), places=12)
         self.assertAlmostEqual(v(des["core_loss"]), CORE.loss_density_triangle(100e3, v(des["peak_flux_density"])) * CORE.volume, places=12)
         # Each winding takes half of the copper; the copper loss is the sum over the windings.
-        for name, turns in (("primary", 12), ("secondary", 6)):
+        for name, turns in (("primary", 14), ("secondary", 7)):
             w = des["windings"][name]
             area = math.pi * v(w["wire_diameter"]) ** 2 / 4.0
             self.assertAlmostEqual(turns * area, 0.5 * 0.3 * CORE.window_area, places=12)
@@ -237,7 +237,7 @@ class TransformerDesign(unittest.TestCase):
 
     def test_command_line(self):
         result = suite.lab_runs_and_refuses(self, "labs/power-electronics/transformer_design.py", ["--primary-turns", "9"])
-        self.assertEqual(result["design"]["secondary_turns"], 6)
+        self.assertEqual(result["design"]["secondary_turns"], 7)
 
 
 if __name__ == "__main__":

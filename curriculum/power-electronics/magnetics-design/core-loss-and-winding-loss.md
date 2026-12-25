@@ -78,13 +78,13 @@ Which loss matters depends on what the component carries. The inductor of the ce
 
 ## Worked example
 
-The inductor of the lesson before: 27 turns of 0.80 mm wire with 62 mΩ, carrying 2.5 A with a peak-to-peak ripple of 0.4 A at 100 kHz. Core and material are assumed and describe no product.
+The inductor of the lesson before: 30 turns of 0.80 mm wire with 69 mΩ, carrying 2.5 A with a peak-to-peak ripple of 0.4 A at 100 kHz. Core and material are assumed and describe no product.
 
-1. Flux swing: the ripple moves the flux density by an amplitude of 18.5 mT around its average.
-2. Core loss: 1.38 kW/m³ for that symmetrical triangle, in a core volume of 3.0 cm³: 4.1 mW.
-3. Ripple in the winding: an RMS value of 0.115 A, at a resistance that the eddy currents raise: 5.5 mW.
-4. Average current in the winding: 388 mW.
-5. Together 0.40 W. With the thermal resistance of the lesson before that is a temperature rise of 11.9 K.
+1. Flux swing: the ripple moves the flux density by an amplitude of 20.0 mT around its average.
+2. Core loss: 1.67 kW/m³ for that symmetrical triangle, in a core volume of 4.0 cm³: 6.7 mW.
+3. Ripple in the winding: an RMS value of 0.115 A, at a resistance that the eddy currents raise: 6.5 mW.
+4. Average current in the winding: 431 mW.
+5. Together 0.44 W. With the thermal resistance of the lesson before that is a temperature rise of 13.3 K.
 
 These are results of models with assumed parameters, not a measurement. A fit of this kind holds only in the range of frequency, flux density and temperature it was made for, and the average flux density is taken to have no effect.
 

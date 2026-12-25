@@ -12,11 +12,11 @@ A two-level leg can only choose between the two rails of its DC link. Give it a 
 
 ## The key picture
 
-![Placeholder for a diagram still to be drawn: a leg of four switches in series across a DC link of two capacitors, with two diodes from the midpoint of the link to the points between the outer and the inner switches](../../../assets/power-electronics/rectifiers-and-inverters/n2-leg.svg)
+![A circuit: a leg of four switches in series across a DC link of two capacitors, with two diodes from the midpoint of the link to the points between the outer and the inner switches](../../../assets/power-electronics/rectifiers-and-inverters/n2-leg.svg)
 
-*Figure 1. A three-level leg of the neutral-point-clamped kind. The diagram waits for the drawing kit of this repository; until then the panel names its parts.*
+*Figure 1. A three-level leg of the neutral-point-clamped kind.*
 
-The DC link is split into two halves by two capacitors. With the two upper switches on, the output is at the top of the link; with the two lower ones, at the bottom; with the two inner ones, at the midpoint, through one of the diodes. Each switch then blocks only one half of the link voltage.
+The DC link is split into two halves by two capacitors; their midpoint is also called the neutral point. With the two upper switches on, the output is at the top of the link; with the two lower ones, at the bottom; with the two inner ones, at the midpoint, through one of the diodes. Each switch then blocks only one half of the link voltage.
 
 A leg with $$N$$ levels on a link $$V_{dc}$$ asks its switches to block
 
@@ -36,7 +36,7 @@ Between two legs of $$N$$ levels the line voltage has $$2N-1$$ levels. The three
 
 ![Two line spectra on the same scale: tall lines for the two-level bridge and much shorter ones for the three-level bridge, both in groups at the multiples of the switching frequency](../../../assets/power-electronics/rectifiers-and-inverters/n2-spectra.svg)
 
-*Figure 3. Harmonics of the phase voltage at the same link voltage and switching frequency.*
+*Figure 3. Harmonics of the phase voltage at the same link voltage and carrier frequency.*
 
 Smaller steps mean smaller harmonics. They lie where they lay before, around the multiples of the switching frequency, but the filter of [the lesson before](output-filters-l-lc-lcl.md) has less to do. The same inductor carries less ripple, or a smaller inductor carries the same.
 
@@ -48,7 +48,7 @@ Smaller steps mean smaller harmonics. They lie where they lay before, around the
 
 The weighted distortion divides every harmonic by its order, as an inductor does, and so measures the ripple current. At a high modulation index the reference of a leg spends most of its time far from zero, and the leg switches between the midpoint and one rail: this is where the third level pays.
 
-At a low modulation index the three-level line voltage uses only three of its five levels, and the gain is gone.
+At a low modulation index the three-level line voltage uses only three of its five levels. The gain shrinks, and at the lowest step of Figure 4 it is gone.
 
 ## The price: a midpoint to balance
 
@@ -56,19 +56,19 @@ At a low modulation index the three-level line voltage uses only three of its fi
 
 *Figure 5. Current into the midpoint of the link, averaged over each carrier period.*
 
-Whenever a leg is at the midpoint, its phase current flows into or out of the midpoint. Over an output period these currents cancel, but not at every instant: what remains swings at three times the output frequency and moves the two half voltages against each other. The capacitors must be large enough for that, and a control must keep the average of the two halves equal.
+Whenever a leg is at the midpoint, its phase current flows into or out of the midpoint. Over an output period these currents cancel, but not at every instant: what remains swings at three times the output frequency and moves the two half voltages against each other, one up while the other goes down. The capacitors must be large enough for that, and a control must keep the average of the two halves equal.
 
 Every multilevel circuit has such a duty. A flying-capacitor leg makes its middle level with a capacitor that floats with the switches and must be held at half the link voltage. A cascaded H-bridge puts full bridges in series, each on a DC source of its own that must be isolated from the others.
 
 ## Worked example
 
-The inverter of the earlier lessons on its link of 800 V, with a three-level leg in place of the two-level one. Same switching frequency, same inductor of 2.5 mH; the link capacitors are assumed.
+The inverter of the earlier lessons on its link of 800 V, with a three-level leg in place of the two-level one. The carrier frequency is the same, so that each switch of the three-level leg switches about half as often. Same inductor of 2.5 mH; the link capacitors are assumed.
 
 1. A switch blocks 400 V instead of 800 V.
 2. Largest harmonic of the phase voltage: 44 V instead of 118 V.
-3. Ripple current: 0.33 A RMS instead of 0.73 A. An inductor of 1.1 mH would give the old ripple.
+3. Ripple current: 0.33 A RMS instead of 0.74 A. An inductor of 1.1 mH would give the old ripple.
 4. Midpoint current: 7.8 A RMS at 150 Hz.
-5. With 1000 μF in each half of the link, each half voltage swings by 11.7 V.
+5. With 1000 μF in each half of the link, the lab computes that each half voltage swings by 11.7 V, peak to peak. The midpoint sees the two capacitors in parallel.
 
 These are calculations on ideal switches without a balancing control, not a measurement; they describe no product.
 
@@ -98,7 +98,7 @@ Predict first: the same power is delivered at a power factor of 0.5. Does the mi
 2. 2 × 5 − 1 = 9.
 3. At three times the output frequency: 180 Hz.
 4. 0.45 × 4 mH = 1.8 mH.
-5. The references stay close to zero, so every leg switches between the midpoint and a rail for a short time only, and the line voltage never reaches its two outer levels. It is then a three-level waveform with the same step as before, relative to its small fundamental.
+5. The references stay close to zero, so every leg rests at the midpoint for most of the time, and the line voltage never reaches its two outer levels. Its pulses are half as high as those of the two-level bridge but last twice as long. They hold the same volt-seconds, so the ripple current gains nothing.
 
 </details>
 

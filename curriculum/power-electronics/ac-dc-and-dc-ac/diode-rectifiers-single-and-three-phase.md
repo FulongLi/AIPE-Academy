@@ -12,9 +12,9 @@ Most converters start at the grid, and the first thing behind the plug is a brid
 
 ## The key picture
 
-![Placeholder for a diagram still to be drawn: a single-phase diode bridge with a capacitor and a load, and a three-phase diode bridge with an inductor and a load](../../../assets/power-electronics/rectifiers-and-inverters/r2-circuits.svg)
+![Two circuits: a single-phase diode bridge with a capacitor and a load, and a three-phase diode bridge with an inductor and a load](../../../assets/power-electronics/rectifiers-and-inverters/r2-circuits.svg)
 
-*Figure 1. The two rectifiers of this lesson. The diagram waits for the drawing kit of this repository; until then the panel names its parts.*
+*Figure 1. The two rectifiers of this lesson: four diodes with a capacitor, and six diodes with an inductor.*
 
 A diode conducts when the voltage across it is positive. In a bridge, the line with the highest voltage is therefore connected to the positive output and the line with the lowest voltage to the negative one. The output is the rectified line voltage, and nothing can be controlled.
 
@@ -26,13 +26,13 @@ What the line current looks like is decided by what stands behind the bridge: a 
 
 *Figure 2. Single-phase bridge with a capacitor and a load of constant power. On the AIPE website the capacitor can be changed.*
 
-The capacitor is charged to the peak of the line voltage, $$\hat{V} = \sqrt{2}\,V$$. While the source is below the capacitor voltage, all diodes block and the load discharges the capacitor. A load of power $$P$$ lowers its voltage by about
+The capacitor is charged to the peak of the line voltage, $$\hat{V} = \sqrt{2}\,V$$, where $$V$$ is its RMS value. While the source is below the capacitor voltage, all diodes block and the load discharges the capacitor. A load of power $$P$$ lowers its voltage by about
 
 $$
 \Delta V \approx \frac{P}{2\,f\,C\,\hat{V}}
 $$
 
-in a half period of the line frequency $$f$$. Only near the next crest does the source exceed the capacitor voltage again. In that short time the capacitor takes back all the charge it gave, so the current is a tall pulse.
+in a half period of the line frequency $$f$$, which is 50 Hz in this lesson. Only near the next crest does the source exceed the capacitor voltage again. In that short time the capacitor takes back all the charge it gave, so the current is a tall pulse.
 
 A larger capacitor gives less ripple, a shorter pulse and a higher peak.
 
@@ -58,7 +58,7 @@ Here $$I$$ is the RMS value of the current, $$I_1$$ that of its fundamental and 
 
 *Figure 4. Three-phase bridge with an inductor that keeps the DC current constant.*
 
-Six diodes on three lines connect, at every instant, the highest line to the positive output and the lowest to the negative. The output follows the crests of the line-to-line voltages. Its average is
+Six diodes on three lines connect, at every instant, the highest line to the positive output and the lowest to the negative. The output follows the crests of the line-to-line voltages. With their RMS value $$V_{LL}$$ its average is
 
 $$
 V_d = \frac{3\sqrt{2}}{\pi}\,V_{LL}
@@ -72,16 +72,18 @@ and its ripple has six times the line frequency, 300 Hz here. With an inductor b
 
 *Figure 5. Power factor of the three rectifiers.*
 
-The blocks of the three-phase bridge lie in phase with the voltage and are close to a sine in their RMS value. The pulses of the capacitor-fed bridge are far from it. Standards limit the harmonics an appliance may draw, and a bridge with a capacitor alone does not meet them above a small power.
+The blocks of the three-phase bridge lie in phase with the voltage and are close to a sine in their RMS value. The pulses of the capacitor-fed bridge are far from it. A single-phase bridge with an inductor draws a rectangular current and lies between the two.
 
-The DC voltage of a diode bridge is also tied to the line voltage. The inverter of the earlier lessons needs 800 V, more than the 540 V a bridge makes from the same grid.
+Standards limit the harmonics an appliance may draw, and a bridge with a capacitor alone does not meet them above a small power.
+
+The DC voltage of a diode bridge is also tied to the line voltage. The three-phase inverter of the next module needs 800 V, more than the 540 V a bridge makes from the same grid.
 
 ## Worked example
 
-A single-phase bridge on 230 V with 1000 μF and a load of constant power of 1 kW, and a three-phase bridge on 400 V with an inductor and 10 kW. Ideal diodes, a source without impedance.
+A single-phase bridge on 230 V with 1000 μF and a load of constant power of 1 kW, and a three-phase bridge on 400 V with an inductor and 10 kW. The values are assumed; ideal diodes, a source without impedance.
 
-1. Single-phase: the capacitor is charged to 325 V and the ripple is 28 V.
-2. The diodes conduct for 1.4 ms in each half period, and the current peaks at 45 A.
+1. Single-phase: the capacitor is charged to 325 V and the ripple is 28 V. The estimate above gives slightly more, because the discharge ends before the half period does.
+2. The lab finds that the diodes conduct for 1.4 ms in each half period, and the current peaks at 45 A.
 3. The line current is 9.8 A RMS where a sinusoidal current would be 4.3 A. The power factor is 0.44.
 4. Three-phase: the average DC voltage is 540 V and the DC current 18.5 A.
 5. Its power factor is 0.955.
@@ -102,10 +104,10 @@ Predict first: the capacitor is 470 μF instead of 1000 μF. What happens to the
 
 ## Check yourself
 
-1. A single-phase bridge with a large capacitor stands on 120 V. To which voltage is the capacitor charged?
+1. A single-phase bridge with a large capacitor is connected to a 120 V line. To which voltage is the capacitor charged?
 2. It feeds 300 W at 60 Hz from 1500 μF. Estimate the ripple.
 3. A load draws 500 W from 230 V with a line current of 4.0 A RMS. What is its power factor?
-4. A three-phase bridge with an inductor stands on 480 V. What is its average DC voltage?
+4. A three-phase bridge with an inductor is connected to a 480 V grid. What is its average DC voltage?
 5. Why does the line current of the three-phase bridge hold no third harmonic?
 
 <details><summary>Answers</summary>

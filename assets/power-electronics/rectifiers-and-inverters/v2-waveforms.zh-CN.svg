@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 283.44" width="720" height="463.81" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">双极性在正负之间切换；单极性多一个零电平，脉冲频率加倍</title>
-<desc id="figure-desc">四个载波周期内的三幅图。上图是三角载波、在这段时间里近似不变的参考波，以及它的反相。中图是双极性 PWM 的输出：每个载波周期在正、负母线电压之间来回跳一次。下图是单极性 PWM 的输出：在零和正母线电压之间的脉冲，每个载波周期两个。</desc>
+<desc id="figure-desc">四个载波周期内的三幅图。上图是三角载波、在这段时间里近似不变的调制波，以及它的反相。中图是双极性 PWM 的输出：每个载波周期在正、负母线电压之间来回跳一次。下图是单极性 PWM 的输出：在零和正母线电压之间的脉冲，每个载波周期两个。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">双极性在正负之间切换；单极性多一个零电平，脉冲频率加倍</text>
-<text x="6" y="22.55" class="s secf">参考波峰值附近四个载波周期内的参考波、载波和全桥输出电压</text>
+<text x="6" y="22.55" class="s secf">调制波峰值附近四个载波周期内的调制波、载波和全桥输出电压</text>
 <g transform="translate(0 25.99)">
 <line x1="40" y1="69.83" x2="420" y2="69.83" class="grid thin"/>
 <text x="36.33" y="72.39" class="s secf num" text-anchor="end">−1</text>
@@ -38,9 +38,9 @@
 <line x1="6" y1="14.89" x2="19.44" y2="14.89" class="sec thick"/>
 <text x="23.11" y="17.23" class="s">载波</text>
 <line x1="51.78" y1="14.89" x2="65.22" y2="14.89" class="s1 thick"/>
-<text x="68.89" y="17.23" class="s">第一个桥臂的参考波；双极性输出</text>
+<text x="68.89" y="17.23" class="s">第一个桥臂的调制波；双极性输出</text>
 <line x1="192.89" y1="14.89" x2="206.33" y2="14.89" class="s2 thick"/>
-<text x="210" y="17.23" class="s">第二个桥臂的反相参考波</text>
+<text x="210" y="17.23" class="s">第二个桥臂的反相调制波</text>
 <line x1="304.67" y1="14.89" x2="318.11" y2="14.89" class="s3 thick"/>
 <text x="321.78" y="17.23" class="s">单极性输出</text>
 </g>

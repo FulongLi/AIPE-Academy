@@ -64,6 +64,8 @@ q = core.q
 def phase_harmonics(op: core.OperatingPoint, top: int) -> dict[int, float]:
     """Peak of each harmonic of the phase voltage across a balanced three-wire load: the pole-voltage harmonics
     without the orders that are multiples of three, which are common to the three legs."""
+    if op.pulses % 3:
+        raise ValueError("f-sw over f-out must be a multiple of three: only then are the harmonics common to the three legs exactly those of orders that are multiples of three")
     windows = core.gate_windows(op.modulation_index, 0.0, op.pulses, 0, "spwm")
     return {n: abs(core.pole_harmonic(windows, op.v_dc, n)) for n in range(2, top + 1) if n % 3}
 
@@ -93,7 +95,7 @@ def analyse(l_converter: float = 1.5e-3, capacitance: float = 10e-6, l_grid: flo
     if not 10.0 * op.f_out < f_res < 0.5 * f_sw:
         raise ValueError(f"the resonance lies at {f_res:.0f} Hz: it must lie between ten times the output frequency, {10 * op.f_out:.0f} Hz, "
                          f"and half the switching frequency, {0.5 * f_sw:.0f} Hz")
-    top = 3 * op.pulses + 20
+    top = 12 * op.pulses + 20          # far enough that the ripple agrees with the time-domain value of the sine-triangle lab
     volts = phase_harmonics(op, top)
     i_fund = op.current_peak / math.sqrt(2.0)
     order = max(volts, key=volts.get)

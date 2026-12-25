@@ -9,7 +9,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "labs/power-electronics"))
-sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import boost_converter as boost_lab  # noqa: E402
@@ -19,11 +18,15 @@ import multilevel_inverter as multilevel_lab  # noqa: E402
 import pfc_boost as pfc_lab  # noqa: E402
 import rectifier_diode as rectifier_lab  # noqa: E402
 import single_phase_inverter as single_lab  # noqa: E402
-import build_acdc_figures as figures  # noqa: E402
-import picture_lesson_suite as suite  # noqa: E402
-import visual_lesson_checks as checks  # noqa: E402
+import lesson_checks  # noqa: E402
+from lesson_checks import LessonChecks, f, v  # noqa: E402
+import r2_diode_rectifiers  # noqa: E402
+import p2_power_factor_correction  # noqa: E402
+import v2_single_phase_inverter  # noqa: E402
+import f2_output_filters  # noqa: E402
+import n2_multilevel_inverters  # noqa: E402
 
-f, v = checks.f, suite.v
+checks = lesson_checks.checks
 MU, OHM = "\u03bc", "\u03a9"
 FOLDER = "curriculum/power-electronics/ac-dc-and-dc-ac"
 RECTIFIER, PFC, SINGLE, FILTER, MULTI = ("diode-rectifiers-single-and-three-phase", "power-factor-correction-boost-rectifier",
@@ -31,9 +34,8 @@ RECTIFIER, PFC, SINGLE, FILTER, MULTI = ("diode-rectifiers-single-and-three-phas
 LESSONS = (RECTIFIER, PFC, SINGLE, FILTER, MULTI)
 MODULE = {RECTIFIER: "pe.rectifiers", PFC: "pe.rectifiers", SINGLE: "pe.inverters", FILTER: "pe.inverters", MULTI: "pe.inverters"}
 # The 800 V link of the inverter lessons is a given of the running design where a lesson only refers to it.
-GIVEN = {RECTIFIER: ["800"], PFC: [], SINGLE: [], FILTER: [], MULTI: []}
-INTERACTIVE = {RECTIFIER: {"r2-single": ("range", 7)}, PFC: {"p2-ripple": ("range", 6)}, SINGLE: {"v2-ripple": ("range", 5)},
-               FILTER: {"f2-damping": ("range", 6)}, MULTI: {"n2-modulation": ("range", 5)}}
+GIVEN = {RECTIFIER: ["800"], PFC: [], SINGLE: [], FILTER: ["400", "10.05"], MULTI: []}
+FOLDER_OF = {slug: FOLDER for slug in LESSONS}
 
 
 def text(slug: str, language: str = "en") -> str:
@@ -50,6 +52,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(s1["sine_current_for_the_same_power"]), 1, "A"), f(v(s1["power_factor"]), 2), f(v(r["inputs"]["line_voltage"]), 0, "V"),
         f(v(r["inputs"]["power_three"]) / 1e3, 0, "kW"), f(v(t3["average_voltage"]), 0, "V"), f(v(t3["dc_current"]), 1, "A"), f(v(t3["power_factor"]), 3),
         f(t3["ripple_frequency_multiple"] * v(r["inputs"]["frequency"]), 0, "Hz"), f(100 * harmonic[5], 0, "%"), f(100 * harmonic[7], 0, "%"),
+        f(v(r["inputs"]["frequency"]), 0, "Hz"),
     ]
     p = pfc_lab.analyse()
     lesson_pfc = [
@@ -59,6 +62,7 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(p["inductor"]["largest_ripple"]), 1, "A"), f(v(p["inductor"]["largest_ripple_at_line_voltage"]), 0, "V"),
         f(v(p["output"]["diode_average_current"]), 1, "A"), f(v(p["output"]["ripple"]), 1, "V"), f(v(p["output"]["ripple_frequency"]), 0, "Hz"),
         f(v(p["conduction"]["continuous_everywhere_above"]), 0, "W"),
+        f(1e6 * v(p["inputs"]["filter_capacitance"]), 0, MU + "F"),
     ]
     s = single_lab.analyse()
     lesson_single = [
@@ -66,7 +70,8 @@ def quoted_numbers() -> dict[str, list[str]]:
         f(v(s["modulation"]["modulation_index"]), 2), f(v(s["modulation"]["fundamental_peak"]), 0, "V"), f(v(s["bipolar"]["voltage_step"]), 0, "V"),
         f(v(s["bipolar"]["largest_harmonic_peak"]), 0, "V"), f(v(s["unipolar"]["largest_harmonic_peak"]), 0, "V"),
         f(v(s["unipolar"]["largest_harmonic_frequency"]) / 1e3, 2, "kHz"), f(v(s["bipolar"]["ripple_current_peak_to_peak"]), 2, "A"),
-        f(v(s["unipolar"]["ripple_current_peak_to_peak"]), 2, "A"),
+        f(v(s["unipolar"]["ripple_current_peak_to_peak"]), 2, "A"), f(v(s["inputs"]["f_out"]), 0, "Hz"), f(1e3 * v(s["inputs"]["inductance"]), 1, "mH"),
+        f((v(s["unipolar"]["first_group_frequency"]) + v(s["inputs"]["f_out"])) / 1e3, 2, "kHz"),
     ]
     d = filter_lab.analyse()
     lcl = d["lcl"]
@@ -90,9 +95,6 @@ def quoted_numbers() -> dict[str, list[str]]:
 
 
 class WorkedExampleNumbers(unittest.TestCase):
-    def test_every_number_taught_is_what_the_lab_computes(self):
-        checks.numbers_come_from_the_lab(self, text, quoted_numbers(), GIVEN, least=5)
-
     def test_statements_about_the_rectifiers_hold(self):
         r = rectifier_lab.analyse()
         s1, t3 = r["single_phase"], r["three_phase"]
@@ -170,6 +172,8 @@ class WorkedExampleNumbers(unittest.TestCase):
         self.assertAlmostEqual(v(s["comparison"]["ripple_unipolar_over_bipolar"]), 0.25, delta=0.005)
         self.assertTrue(uni["common_mode_voltage_switches"])
         self.assertFalse(bi["common_mode_voltage_switches"])
+        self.assertEqual(v(bi["common_mode_voltage_peak_to_peak"]), 0.0)
+        self.assertEqual(v(uni["common_mode_voltage_peak_to_peak"]), v(uni["dc_link"]))
         # "Predict first": with 51 carrier periods the first group lies at 102 and the ripple is about four times as large.
         slow = single_lab.analyse(pulses=51)
         self.assertEqual(slow["unipolar"]["first_group_order"], 102)
@@ -271,17 +275,8 @@ class WorkedExampleNumbers(unittest.TestCase):
 
 
 class Registration(unittest.TestCase):
-    def test_the_lessons_are_registered_in_the_picture_first_form(self):
+    def test_the_lessons_follow_each_other(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
-        for slug in LESSONS:
-            for suffix, language in (("", "en"), ("-zh", "zh-CN")):
-                row = lessons[slug + suffix]
-                self.assertEqual((row["format"], row["language"], row["module"]), ("aipe-lesson-v3", language, MODULE[slug]))
-                self.assertTrue(row["labs"])
-                self.assertEqual(row["status"], "draft")
-                self.assertEqual(row["translations"], {"en": slug, "zh-CN": slug + "-zh"})
-            self.assertEqual(lessons[slug + "-zh"]["translation_status"], "machine-translation")
-            self.assertEqual(lessons[slug]["sources_verification"], "not-verified-online")
         for chain in (["core-loss-and-winding-loss", RECTIFIER, PFC, "two-level-inverter-switching-states"],
                       ["inverter-device-and-dc-link-currents", SINGLE, FILTER, MULTI, "conduction-and-switching-loss-estimation"]):
             for before, after in zip(chain, chain[1:]):
@@ -294,12 +289,6 @@ class Registration(unittest.TestCase):
             self.assertRegex(text(slug), r"describe no product", slug)
             self.assertIn("不代表任何产品", text(slug, "zh-CN"), slug)
 
-    def test_every_circuit_diagram_is_named_as_a_placeholder(self):
-        for slug, name in zip(LESSONS, ("r2-circuits", "p2-circuit", "v2-bridges", "f2-filters", "n2-leg")):
-            self.assertIn("waits for the drawing kit", text(slug), slug)
-            self.assertIn("绘图工具", text(slug, "zh-CN"), slug)
-            self.assertIn("Placeholder for a diagram", (ROOT / figures.OUT / f"{name}.svg").read_text(encoding="utf-8"), name)
-
     def test_no_tool_is_claimed_for_what_it_does_not_do(self):
         # None of the five labs calls an AIPE tool, and each lesson says that the release was read and not run.
         for slug in LESSONS:
@@ -310,31 +299,12 @@ class Registration(unittest.TestCase):
             self.assertNotRegex(source, r"import aipe_|from aipe_", lab)
 
 
-class EditionsInStep(unittest.TestCase):
-    def test_english_and_chinese_have_the_same_structure_and_numbers(self):
-        checks.editions_in_step(self, text, LESSONS, least_delimiters=8)
+class DiodeRectifiers(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = RECTIFIER, FOLDER_OF[RECTIFIER], "pe.rectifiers"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = r2_diode_rectifiers, GIVEN[RECTIFIER], 8, 5, ('r2-single',)
 
-    def test_figures_follow_the_language(self):
-        checks.figures_follow_the_language(self, text, LESSONS)
-
-
-class FigureTests(unittest.TestCase):
-    def test_committed_figures_are_what_the_script_draws(self):
-        suite.figures_are_current(self, figures, "scripts/build_acdc_figures.py")
-
-    def test_every_figure_is_used_and_every_use_exists(self):
-        suite.every_figure_is_used(self, text, LESSONS, figures.OUT)
-
-    def test_figures_are_static_accessible_vector_images(self):
-        checks.figures_are_static_accessible_vector_images(self, figures.OUT)
-
-    def test_no_text_is_cut_off_at_the_edge_of_a_figure(self):
-        suite.text_stays_on_the_canvas(self, figures.OUT, slack=12.0)
-
-
-class InteractiveFigures(unittest.TestCase):
-    def setUp(self):
-        self.manifests = suite.interactive_figures_follow_the_contract(self, text, figures.OUT, INTERACTIVE)
+    def quoted(self):
+        return quoted_numbers()[RECTIFIER]
 
     def test_rectifier_frames_show_what_the_lab_computes(self):
         rows = []
@@ -342,14 +312,30 @@ class InteractiveFigures(unittest.TestCase):
             s1 = rectifier_lab.analyse(capacitance=c)["single_phase"]
             wanted = [f"{v(s1['ripple']):.0f} V", f"{v(s1['peak_current']):.0f} A", f"{v(s1['power_factor']):.2f}"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["r2-single"], [f"{1e6 * c:.0f} {MU}F" for c in rectifier_lab.CAPACITORS], rows)
+        self.frames_show("r2-single", [f"{1e6 * c:.0f} {MU}F" for c in rectifier_lab.CAPACITORS], rows)
+
+
+class BoostRectifier(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = PFC, FOLDER_OF[PFC], "pe.rectifiers"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = p2_power_factor_correction, GIVEN[PFC], 8, 5, ('p2-ripple',)
+
+    def quoted(self):
+        return quoted_numbers()[PFC]
 
     def test_pfc_frames_show_what_the_lab_computes(self):
         rows = []
         for row in pfc_lab.analyse(simulate_circuit=False)["against_power"]:
             wanted = [f"{v(row['peak_current']):.2f} A", f"{100 * v(row['discontinuous_share']):.0f} %", f"{v(row['power_factor_with_filter_capacitor']):.3f}"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
-        suite.frames_show(self, figures.OUT, self.manifests["p2-ripple"], [f"{p:.0f} W" for p in pfc_lab.POWERS], rows)
+        self.frames_show("p2-ripple", [f"{p:.0f} W" for p in pfc_lab.POWERS], rows)
+
+
+class SinglePhaseInverter(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = SINGLE, FOLDER_OF[SINGLE], "pe.inverters"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = v2_single_phase_inverter, GIVEN[SINGLE], 8, 5, ('v2-ripple',)
+
+    def quoted(self):
+        return quoted_numbers()[SINGLE]
 
     def test_single_phase_frames_show_what_the_lab_computes(self):
         rows, values = [], []
@@ -358,7 +344,15 @@ class InteractiveFigures(unittest.TestCase):
                       f"{v(row['unipolar']['largest_harmonic_peak']):.0f} V"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted})
             values.append(f"{v(row['modulation_index']):.2f}")
-        suite.frames_show(self, figures.OUT, self.manifests["v2-ripple"], values, rows)
+        self.frames_show("v2-ripple", values, rows)
+
+
+class OutputFilters(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = FILTER, FOLDER_OF[FILTER], "pe.inverters"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = f2_output_filters, GIVEN[FILTER], 8, 5, ('f2-damping',)
+
+    def quoted(self):
+        return quoted_numbers()[FILTER]
 
     def test_filter_frames_show_what_the_lab_computes(self):
         rows = []
@@ -368,7 +362,15 @@ class InteractiveFigures(unittest.TestCase):
             en = ["unbounded" if isinstance(peak, str) else f"{v(peak):.1f}", loss, distortion]
             zh = ["\u65e0\u754c" if isinstance(peak, str) else f"{v(peak):.1f}", loss, distortion]
             rows.append({"readouts": {"en": en, "zh-CN": zh}, "drawn": [loss, distortion]})
-        suite.frames_show(self, figures.OUT, self.manifests["f2-damping"], [f"{r:.1f} {OHM}" for r in filter_lab.DAMPING], rows)
+        self.frames_show("f2-damping", [f"{r:.1f} {OHM}" for r in filter_lab.DAMPING], rows)
+
+
+class MultilevelInverters(LessonChecks, unittest.TestCase):
+    SLUG, FOLDER, MODULE = MULTI, FOLDER_OF[MULTI], "pe.inverters"
+    FIGURES, GIVEN, LEAST_DELIMITERS, LEAST_QUOTED, INTERACTIVE = n2_multilevel_inverters, GIVEN[MULTI], 8, 5, ('n2-modulation',)
+
+    def quoted(self):
+        return quoted_numbers()[MULTI]
 
     def test_multilevel_frames_show_what_the_lab_computes(self):
         rows, values = [], []
@@ -377,7 +379,7 @@ class InteractiveFigures(unittest.TestCase):
                       f"{row['three_level']['line_voltage_levels']}"]
             rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted[:2]})
             values.append(f"{v(row['modulation_index']):.2f}")
-        suite.frames_show(self, figures.OUT, self.manifests["n2-modulation"], values, rows)
+        self.frames_show("n2-modulation", values, rows)
 
 
 if __name__ == "__main__":

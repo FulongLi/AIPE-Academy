@@ -12,11 +12,11 @@ One leg of the three-phase bridge is already an inverter. A second leg on the sa
 
 ## The key picture
 
-![Placeholder for a diagram still to be drawn: a half bridge with one leg and a split DC link, and a full bridge with two legs on one DC link, each with an inductor in series with the load](../../../assets/power-electronics/rectifiers-and-inverters/v2-bridges.svg)
+![Two circuits: a half bridge with one leg and a split DC link, and a full bridge with two legs on one DC link, each with an inductor in series with the load](../../../assets/power-electronics/rectifiers-and-inverters/v2-bridges.svg)
 
-*Figure 1. Half bridge and full bridge. The diagram waits for the drawing kit of this repository; until then the panel names its parts.*
+*Figure 1. Half bridge and full bridge, each with an inductor in series with the load.*
 
-A half bridge is one leg: its output is the top or the bottom of the DC link, measured against the midpoint of the link. With a link of $$V_{dc}$$ that is plus or minus half of it. A full bridge puts the load between two legs, so that the whole link voltage appears across it, in either direction, or zero when both legs are at the same rail.
+A half bridge is one leg: its output is the top or the bottom of the DC link, measured against the midpoint of the link. With a link of $$V_{dc}$$ that is plus or minus half of it. A full bridge puts the load between two legs, so that the whole link voltage appears across it, in either direction, or zero when the outputs of both legs are at the same rail.
 
 For the same output voltage the full bridge needs half the link voltage of the half bridge, and its switches block half as much.
 
@@ -31,10 +31,10 @@ Each leg is switched by comparing a reference with a triangular carrier, as in [
 The two legs then switch at different instants. Between them both are at the same rail and the output is zero. Either way the fundamental has the peak
 
 $$
-\hat{V}_1 = m\,V_{dc}
+\hat{V}_1 = M\,V_{dc}
 $$
 
-with the modulation index $$m$$.
+with the modulation index $$M$$. One leg alone gives $$M\,V_{dc}/2$$ against the midpoint of the link, and the full bridge takes the difference of two legs.
 
 ## Where the harmonics go
 
@@ -58,7 +58,9 @@ $$
 \hat{I}_n = \frac{\hat{V}_n}{2\pi\,f_n\,L}
 $$
 
-Unipolar PWM gains twice: its voltage steps are half as high, and they come twice as often. The price is that the voltage of both output terminals against earth now jumps at the switching frequency, which matters where the DC side has a large capacitance to earth.
+All harmonics together give a ripple whose largest peak-to-peak value is $$V_{dc}/(2\,L\,f_{sw})$$ with bipolar PWM, and $$V_{dc}/(8\,L\,f_{sw})$$ with unipolar PWM once $$M$$ is above one half. Unipolar PWM gains twice: its voltage steps are half as high, and they come twice as often.
+
+The price lies in the average of the two output terminals, measured against the DC link. Bipolar PWM holds it still, because the terminals are always at opposite rails. Unipolar PWM makes it jump at the switching frequency, which matters where the DC side has a large capacitance to earth.
 
 ## What the switches see
 
@@ -70,11 +72,11 @@ Every switch of a leg blocks the link voltage of that leg. The half bridge there
 
 ## Worked example
 
-A full bridge on a link of 400 V makes 231 V at 10.05 kHz, the phase voltage of the inverter of the earlier lessons. Ideal switches, no dead time; the inductor is the one of those lessons.
+A full bridge on a link of 400 V makes 231 V RMS at 50 Hz and switches at 10.05 kHz. That is the phase voltage of the three-phase inverter of the earlier lessons, and the inductor is their 2.5 mH. The values are assumed; ideal switches, no dead time.
 
-1. Modulation index: 0.82, for a fundamental with a peak of 327 V.
+1. Modulation index: 0.82, for a fundamental with a peak of 327 V. The three-phase lessons need slightly more, because there the bridge also supplies the voltage across the inductor.
 2. Bipolar PWM: the output steps by 800 V, and its largest harmonic is 320 V.
-3. Unipolar PWM: the largest harmonic is 122 V, at 20.05 kHz.
+3. Unipolar PWM: the largest harmonic is 122 V, in a pair at 20.05 kHz and 20.15 kHz.
 4. Ripple current, peak to peak: 7.96 A with bipolar PWM and 1.99 A with unipolar PWM.
 
 These are calculations on ideal switches, not a measurement; they describe no product.

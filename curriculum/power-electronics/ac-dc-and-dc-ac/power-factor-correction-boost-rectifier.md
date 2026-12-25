@@ -12,13 +12,13 @@ A diode bridge with a capacitor draws its current in pulses. Put a boost convert
 
 ## The key picture
 
-![Placeholder for a diagram still to be drawn: line, filter capacitor and diode bridge, followed by a boost stage of inductor, switch, diode and output capacitor, with a fast current loop and a slow voltage loop](../../../assets/power-electronics/rectifiers-and-inverters/p2-circuit.svg)
+![A circuit: line, filter capacitor and diode bridge, followed by a boost stage of inductor, switch, diode and output capacitor; the control is not drawn](../../../assets/power-electronics/rectifiers-and-inverters/p2-circuit.svg)
 
-*Figure 1. Boost rectifier with its two control loops. The diagram waits for the drawing kit of this repository; until then the panel names its parts.*
+*Figure 1. Boost rectifier. The control is not drawn: a fast loop shapes the inductor current and a slow loop holds the output voltage.*
 
 Behind the bridge stands no capacitor, only the inductor of a boost converter. The inductor current is the line current, rectified. A controller that makes this current proportional to the rectified line voltage makes the whole stage look like a resistor to the grid.
 
-A boost stage can do that at every instant of the line period, because its input voltage may be anything below its output voltage, down to zero.
+A boost stage can do that at every instant of the line period, because its input voltage may be anything below its output voltage, down to zero. A second, slow loop sets the size of the current so that the output voltage stays at its value. A small capacitor in front of the bridge keeps the switching ripple from the line.
 
 ## The duty cycle follows the line
 
@@ -26,27 +26,27 @@ A boost stage can do that at every instant of the line period, because its input
 
 *Figure 2. Line voltage, average inductor current and duty cycle over a half line period.*
 
-[The boost converter](../dc-dc-conversion/boost-converter-fundamentals.md) keeps the balance $$v_{in} = (1-d)\,V_o$$. The line voltage changes so slowly against the switching period that the balance holds at every instant:
+[The boost converter](../dc-dc-conversion/boost-converter-fundamentals.md) keeps the balance $$v_{in} = (1-d)\,V_{out}$$. The line voltage changes so slowly against the switching period that the balance holds at every instant:
 
 $$
-d(t) = 1 - \frac{\hat{V}\,\lvert\sin\omega t\rvert}{V_o}
+d(t) = 1 - \frac{\hat{V}\,\lvert\sin\omega t\rvert}{V_{out}}
 $$
 
-The current loop finds this duty cycle by itself: it compares the inductor current with a sinusoidal reference and corrects the duty cycle until they agree. The output voltage must lie above the peak of the line voltage.
+The current loop finds this duty cycle by itself: it compares the inductor current with a reference in the shape of the rectified sine and corrects the duty cycle until they agree. The output voltage must lie above the peak of the line voltage.
 
 ## Ripple on top of the sine
 
-![A half sine inside a shaded band: the average inductor current and the range of the current within a switching period, widest at about a third of the way to the crest](../../../assets/power-electronics/rectifiers-and-inverters/p2-ripple.svg)
+![A half sine inside a shaded band: the average inductor current and the range of the current within a switching period, widest at about two fifths of the way to the crest](../../../assets/power-electronics/rectifiers-and-inverters/p2-ripple.svg)
 
 *Figure 3. Inductor current and its ripple band over a half line period. On the AIPE website the load can be changed.*
 
-Within each switching period the inductor current rises and falls, as in any boost converter. With the inductance $$L$$ and the switching frequency $$f_s$$ its ripple is
+Within each switching period the inductor current rises and falls, as in any boost converter. With the inductance $$L$$ and the switching frequency $$f_{sw}$$ its ripple is
 
 $$
-\Delta i_L = \frac{v_{in}\,d}{L\,f_s}, \qquad \Delta i_{L,max} = \frac{V_o}{4\,L\,f_s}
+\Delta i_L = \frac{v_{in}\,d}{L\,f_{sw}}, \qquad \Delta i_{L,max} = \frac{V_{out}}{4\,L\,f_{sw}}
 $$
 
-The largest value occurs where the line voltage is half the output voltage. At light load the sine is smaller than the ripple near the zero crossings, and the current becomes discontinuous there.
+The largest value occurs where the line voltage is half the output voltage, if its peak reaches that far. At light load the sine is smaller than the ripple near the zero crossings, and the current becomes discontinuous there. It stays continuous everywhere only while the peak of the sine is at least $$\hat{V}/(2\,L\,f_{sw})$$.
 
 ## Power comes in pulses
 
@@ -63,7 +63,7 @@ $$
 which swings at twice the line frequency between zero and twice its average. The load takes its power evenly. The output capacitor $$C$$ holds the difference, and its voltage swings by
 
 $$
-\Delta V_o = \frac{P}{\omega\,C\,V_o}
+\Delta V_{out} = \frac{P}{\omega\,C\,V_{out}}
 $$
 
 from its lowest to its highest value. This is the reason for the large capacitor of every single-phase rectifier, and no control can remove it.
@@ -74,7 +74,7 @@ from its lowest to its highest value. This is the reason for the large capacitor
 
 *Figure 5. Power factor with the filter capacitor alone, and the share of the period with discontinuous current.*
 
-Four things stand between this stage and a power factor of one. The capacitor of the input filter draws a small current that leads the voltage; it does not shrink with the load. The switching ripple must be kept from the line by that filter.
+Four things stand between this stage and a power factor of one. The capacitor of the input filter, 1 μF in the lab, draws a small current that leads the voltage; it does not shrink with the load. The switching ripple must be kept from the line by that filter.
 
 At light load the current is discontinuous for part of the period, where a simple controller no longer shapes it well. And the voltage loop must be slow: if it follows the ripple of Figure 4, it distorts the reference of the current with a third harmonic.
 
@@ -100,7 +100,7 @@ python labs/power-electronics/pfc_boost.py --capacitance 220e-6
 
 The script needs only Python and uses no AIPE tool. It steps the inductor current through every switching period of a half line period and checks that its average follows the sine and that the capacitor shows the ripple of the formula.
 
-Predict first: the load is 300 W instead of 1 kW. Does the ripple of the inductor current change, and does the ripple of the output voltage?
+Predict first: the load is 300 W instead of 1 kW. Does the largest ripple of the inductor current change, and does the ripple of the output voltage?
 
 ## Check yourself
 

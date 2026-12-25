@@ -16,7 +16,7 @@ import multilevel_inverter as multilevel_lab  # noqa: E402
 import pfc_boost as pfc_lab  # noqa: E402
 import rectifier_diode as rectifier_lab  # noqa: E402
 import single_phase_inverter as single_lab  # noqa: E402
-import picture_lesson_suite as suite  # noqa: E402
+import lesson_checks as suite  # noqa: E402
 
 v, no_nan = suite.v, suite.no_nan
 
@@ -195,8 +195,22 @@ class OutputFilters(unittest.TestCase):
     def test_default_values(self):
         d = filter_lab.analyse()
         self.assertAlmostEqual(v(d["lcl"]["resonance_frequency"]), 2599.0, delta=0.5)
-        self.assertAlmostEqual(v(d["inductor"]["distortion"]), 0.045406, places=5)
+        self.assertAlmostEqual(v(d["inductor"]["distortion"]), 0.046035, places=5)
         self.assertTrue(no_nan(d))
+
+    def test_the_ripple_of_the_plain_inductor_is_that_of_the_sine_triangle_lab(self):
+        # The same bridge and inductor as the lab of the sine-triangle lesson, which finds its ripple in the time domain.
+        import inverter_spwm
+        there = v(inverter_spwm.analyse()["current_ripple"]["ripple_rms"])
+        self.assertAlmostEqual(v(filter_lab.analyse()["inductor"]["ripple_rms"]), there, delta=0.002 * there)
+
+    def test_a_pulse_number_that_is_no_multiple_of_three_is_refused(self):
+        import dataclasses
+        op = dataclasses.replace(core.OperatingPoint(), pulses=203)
+        with self.assertRaisesRegex(ValueError, "multiple of three"):
+            filter_lab.phase_harmonics(op, 50)
+        with self.assertRaisesRegex(ValueError, "multiple of three"):
+            multilevel_lab.describe(3, op, 50)
 
     def test_lcl_by_nodal_analysis(self):
         # Solve the two-node circuit directly: converter voltage 1 V, grid shorted.
@@ -236,7 +250,7 @@ class OutputFilters(unittest.TestCase):
 class MultilevelInverter(unittest.TestCase):
     def test_default_values(self):
         m = multilevel_lab.analyse()
-        self.assertAlmostEqual(v(m["comparison"]["ripple_current"]), 0.44722, places=4)
+        self.assertAlmostEqual(v(m["comparison"]["ripple_current"]), 0.44670, places=4)
         self.assertEqual(m["three_level"]["line_voltage_levels"], 5)
         self.assertTrue(no_nan(m))
 
@@ -268,6 +282,7 @@ class MultilevelInverter(unittest.TestCase):
         self.assertAlmostEqual(v(doubled["midpoint"]["half_voltage_ripple"]), 0.5 * v(m["midpoint"]["half_voltage_ripple"]), places=9)
         self.assertEqual(v(doubled["midpoint"]["current_rms"]), v(m["midpoint"]["current_rms"]))
         ripples = [v(r["half_voltage_ripple"]) for r in m["midpoint"]["against_power_factor"]]
+        self.assertTrue(all("power_factor_of_the_load" in r for r in m["midpoint"]["against_power_factor"]))
         self.assertEqual(ripples, sorted(ripples))
 
     def test_device_counts(self):

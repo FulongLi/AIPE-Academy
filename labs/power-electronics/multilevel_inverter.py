@@ -111,6 +111,8 @@ def harmonic(levels: int, m: float, pulses: int, v_dc: float, n: int) -> complex
 
 
 def describe(levels: int, op: core.OperatingPoint, top: int) -> dict:
+    if op.pulses % 3:
+        raise ValueError("f-sw over f-out must be a multiple of three: only then are the harmonics common to the three legs exactly those of orders that are multiples of three")
     m = op.modulation_index
     amplitudes = {n: abs(harmonic(levels, m, op.pulses, op.v_dc, n)) for n in range(1, top + 1)}
     first = amplitudes[1]
@@ -202,7 +204,7 @@ def analyse(link_capacitance: float = 1000e-6, op: core.OperatingPoint | None = 
     op = op or core.OperatingPoint()
     core.positive("link-capacitance", link_capacitance)
     core.check_linear(op, "spwm")
-    top = 3 * op.pulses + 20
+    top = 12 * op.pulses + 20          # far enough that the ripple agrees with the time-domain value of the sine-triangle lab
     two, three = describe(2, op, top), describe(3, op, top)
     m = op.modulation_index
     if abs(three["fundamental_peak"]["value"] / (m * 0.5 * op.v_dc) - 1.0) > 2e-3:
@@ -222,7 +224,7 @@ def analyse(link_capacitance: float = 1000e-6, op: core.OperatingPoint | None = 
     factors = []
     for pf in POWER_FACTORS:
         r = midpoint(op, link_capacitance, pf)
-        factors.append({"power_factor_at_the_bridge": q(pf, "1"), "midpoint_current_rms": q(r["rms"], "A"), "half_voltage_ripple": q(r["ripple"], "V")})
+        factors.append({"power_factor_of_the_load": q(pf, "1"), "midpoint_current_rms": q(r["rms"], "A"), "half_voltage_ripple": q(r["ripple"], "V")})
     spectrum = lambda levels: [{"order": n, "peak": q(abs(harmonic(levels, m, op.pulses, op.v_dc, n)), "V")} for n in range(2, top + 1)
                                if n % 3 and abs(harmonic(levels, m, op.pulses, op.v_dc, n)) > 0.01 * 0.5 * op.v_dc]
     return {
@@ -247,7 +249,8 @@ def analyse(link_capacitance: float = 1000e-6, op: core.OperatingPoint | None = 
         "spectra": {"two_level": spectrum(2), "three_level": spectrum(3)},
         "waveforms": {name: [{"time": q(t, "1"), "level": level} for t, level in edges(levels, m, op.pulses)] for name, levels in (("two_level", 2), ("three_level", 3))},
         "assumptions": ["Ideal switches, no dead time; sine-triangle modulation with natural sampling, two carriers in phase for the three-level leg.",
-                        "Sinusoidal phase currents for the midpoint; the link capacitance is assumed."],
+                        "Sinusoidal phase currents for the midpoint; the link capacitance is assumed.",
+                        "The table against the power factor of the load keeps the amplitude of the current and turns only its angle."],
         "limitations": ["A calculation on ideal switches, not a measurement; no balancing control is modelled."],
     }
 

@@ -134,7 +134,11 @@ def describe(kind: str, m: float, pulses: int, v_dc: float, inductance: float, f
         "ripple_current_rms": q(math.sqrt(ripple_ms), "A"), "ripple_current_peak_to_peak": q(ripple(kind, m, pulses, v_dc, inductance, f_out), "A"),
         "blocking_voltage": q(link, "V"), "switches": 2 if kind == "half_bridge" else 4,
         "switching_events_per_device_and_period": 2 * pulses,
-        "common_mode_voltage_switches": kind == "unipolar",
+        # Average of the two output terminals against the midpoint of the link. Bipolar PWM: the terminals are at
+        # opposite rails, the average stays at zero. Unipolar PWM: both terminals are at times on the same rail. Half
+        # bridge: one terminal is the midpoint itself, the other jumps between the rails.
+        "common_mode_voltage_switches": kind != "bipolar",
+        "common_mode_voltage_peak_to_peak": q(0.0 if kind == "bipolar" else v_dc, "V"),
     }
 
 
