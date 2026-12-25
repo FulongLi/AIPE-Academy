@@ -243,10 +243,11 @@ class Protection(course.LessonChecks, unittest.TestCase):
         for text in (f(v(ot["trip_level_at_the_sensor"]), 1, DEGREE + "C"), f(v(ot["warning_level_at_the_sensor"]), 1, DEGREE + "C"),
                      f(v(ot["overload"]["at_the_trip"]["junction_peak"]), 1, DEGREE + "C"), f(v(ot["overload"]["time_to_trip"]), 1, "s")):
             self.assertIn(text, drawn("p5-temperature"))
-        # Every figure says that it is a calculation, and the circuit stands as a placeholder.
+        # Every figure says that it is a calculation or the circuit of the model; the circuit shows the lab's values.
         for name in figures.FIGURES:
-            self.assertRegex(drawn(name), r"Model result|not a measurement|Placeholder", name)
-        self.assertIn("Placeholder", drawn("p5-arrangement"))
+            self.assertRegex(drawn(name), r"Model result|not a measurement|Circuit of the model", name)
+        for text in ("47 \u03a9", "470 \u03bcF", "68 k\u03a9"):
+            self.assertIn(text, drawn("p5-arrangement"))
 
     def test_the_lesson_says_what_it_is_and_is_not(self):
         text = self.text()

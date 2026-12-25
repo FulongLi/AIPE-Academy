@@ -22,9 +22,9 @@
 
 ## 电路结构与动作顺序
 
-![电路图的占位图：直流电源、熔断器、主接触器及与之并联的预充电继电器和电阻、带放电电阻和电压检测的直流母线电容，以及三相桥](../../../assets/power-electronics/prototype-and-measurement/p5-arrangement.zh-CN.svg)
+![排在一条线上的电路：直流电源经电缆电感、熔断器和主接触器，接到直流母线电容、与电容并联的放电电阻和逆变器；预充电继电器与预充电电阻串联成一条支路，跨接在主接触器两端](../../../assets/power-electronics/prototype-and-measurement/p5-arrangement.zh-CN.svg)
 
-*图 2　跨接在主接触器两端的预充电支路；电路图的占位图。*
+*图 2　跨接在主接触器两端的预充电支路；模型的电路。*
 
 预充电继电器先闭合。它让电源电压 $$V$$（V）经电阻 $$R$$（Ω）给电容 $$C$$（F）充电。电容电压 $$v_C$$ 和电流 $$i$$ 按时间常数 $$\tau$$（s）变化：
 
@@ -84,7 +84,7 @@ $$
 
 相电感为 2.5 mH 时，斜率是 0.32 A/μs。在 8 μs 内动作的比较器把电流截止在 44.7 A；由采样控制来判断则要晚 199 μs，电流到 105.8 A。
 
-桥臂直通时电流上升快得多，那是栅极驱动器的任务：见[死区、米勒误导通与保护](dead-time-miller-turn-on-and-protection.zh-CN.md)。传感器留给计划中的“电流与电压检测”一课。
+桥臂直通时电流上升快得多，那是栅极驱动器的任务：见[死区、米勒误导通与保护](dead-time-miller-turn-on-and-protection.zh-CN.md)。传感器留给“电流与电压检测”一课（计划中）。
 
 ## 过压：直到器件的电压阶梯
 
@@ -166,4 +166,4 @@ python labs/power-electronics/practice_protection.py --trip-current 55
 
 - N. Mohan, T. M. Undeland, W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 第 3 版, Wiley, 2003：栅极与基极驱动电路（过流保护）以及元件温度控制的章节。
 
-上一课：效率与损耗的测量（计划中）；本课以[死区、米勒误导通与保护](dead-time-miller-turn-on-and-protection.zh-CN.md)为基础。下一课：绝缘、爬电距离与电气间隙（计划中）。
+上一课：[效率与损耗的测量](measuring-efficiency-and-loss.zh-CN.md)。下一课：[绝缘、爬电距离与电气间隙](insulation-creepage-and-clearance.zh-CN.md)。

@@ -22,9 +22,9 @@ A resistor removes both. Everything below is a model with **assumed** values des
 
 ## The arrangement and its sequence
 
-![Placeholder for the circuit diagram: DC source, fuse, main contactor with the pre-charge relay and resistor in parallel, DC-link capacitor with bleeder and voltage sensing, and the three-phase bridge](../../../assets/power-electronics/prototype-and-measurement/p5-arrangement.svg)
+![Circuit on one line: a DC source with its cable inductance, a fuse and the main contactor lead to the DC-link capacitor, the bleeder resistor across it and the inverter; a branch with the pre-charge relay and the pre-charge resistor in series lies around the main contactor](../../../assets/power-electronics/prototype-and-measurement/p5-arrangement.svg)
 
-*Figure 2. The pre-charge branch around the main contactor; a placeholder for the circuit diagram.*
+*Figure 2. The pre-charge branch around the main contactor; the circuit of the model.*
 
 The pre-charge relay closes first and charges the capacitance $$C$$, in F, through the resistance $$R$$, in Ω, from the source voltage $$V$$, in V. Voltage $$v_C$$ and current $$i$$ of the capacitor follow the time constant $$\tau$$, in s:
 
@@ -84,7 +84,7 @@ $$
 
 The 2.5 mH phase inductor gives 0.32 A/μs. A comparator acting within 8 μs stops at 44.7 A; the sampled control, 199 μs late, at 105.8 A.
 
-A shoot-through rises far faster and belongs to the gate driver: see [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Sensors are left to the planned lesson on current and voltage sensing.
+A shoot-through rises far faster and belongs to the gate driver: see [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Sensors are left to the lesson on current and voltage sensing (planned).
 
 ## Overvoltage: the ladder up to the device
 
@@ -166,4 +166,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the chapters on gate and base drive circuits (overcurrent protection) and on component temperature control.
 
-Previous lesson: Measuring efficiency and loss (planned); this lesson builds on [Dead time, Miller turn-on and protection](dead-time-miller-turn-on-and-protection.md). Next: Insulation, creepage and clearance (planned).
+Previous lesson: [Measuring efficiency and loss](measuring-efficiency-and-loss.md). Next: [Insulation, creepage and clearance](insulation-creepage-and-clearance.md).

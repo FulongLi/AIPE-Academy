@@ -1,21 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 148.26" width="720" height="242.61" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 203.36" width="720" height="332.77" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">预充电继电器与电阻串联后，并联在主接触器两端</title>
-<desc id="figure-desc">从直流电源到逆变器直流母线电容的通路，预充电支路跨接在主接触器两端。本文件是占位图，列出最终图中包含的内容。</desc>
+<desc id="figure-desc">排在一条水平线上的电路：直流电源经电缆电感、熔断器和主接触器，接到直流母线电容、与电容并联的放电电阻和逆变器。主接触器两端跨接一条支路，由预充电继电器与预充电电阻串联而成，电阻被突出显示。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">预充电继电器与电阻串联后，并联在主接触器两端</text>
-<text x="6" y="22.55" class="s secf">占位图：电路原理图，待用绘图套件绘制</text>
-<g transform="translate(0 25.59)">
-<rect x="8" y="6" width="424" height="109.33" rx="6" class="accent f"/>
-<text x="20" y="17.92" class="" text-anchor="start">从直流电源到逆变器直流母线电容的通路，预充电支路跨接在主接触器两端。</text>
-<text x="28" y="29.83" class="s secf" text-anchor="start">• 直流电源 800 V，带电缆电感</text>
-<text x="28" y="41.75" class="s secf" text-anchor="start">• 正极导线上的熔断器</text>
-<text x="28" y="53.67" class="s secf" text-anchor="start">• 正极导线上的主接触器</text>
-<text x="28" y="65.58" class="s secf" text-anchor="start">• 预充电继电器与电阻串联，跨接在主接触器两端</text>
-<text x="28" y="77.5" class="s secf" text-anchor="start">• 直流母线电容及其放电电阻</text>
-<text x="28" y="89.42" class="s secf" text-anchor="start">• 电容两端的电压检测</text>
-<text x="28" y="101.33" class="s secf" text-anchor="start">• 三相桥用一个方框表示</text>
+<text x="6" y="22.55" class="s secf">模型的电路：从直流电源到逆变器直流母线电容的通路，两个触点均画为断开</text>
+<g transform="translate(0 17.92)">
+<rect x="197.5" y="33.5" width="45" height="9" rx="2.44" class="accent f"/>
+<rect x="346" y="65" width="81" height="90" rx="2.44" class="neutral f"/>
+<text x="386.5" y="112.57" class="s" text-anchor="middle">逆变器</text>
+<polyline points="22,92 22,74 40,74" class="ink"/>
+<polyline points="76,74 94,74" class="ink"/>
+<polyline points="130,74 175,74" class="ink"/>
+<polyline points="139,74 139,38 148,38" class="ink"/>
+<polyline points="184,38 202,38" class="ink"/>
+<polyline points="238,38 247,38 247,74" class="ink"/>
+<polyline points="211,74 346,74" class="ink"/>
+<polyline points="22,128 22,146 346,146" class="ink"/>
+<polyline points="274,74 274,92" class="ink"/>
+<polyline points="274,128 274,146" class="ink"/>
+<polyline points="310,74 310,92" class="ink"/>
+<polyline points="310,128 310,146" class="ink"/>
+<path d="M 22 119 L 22 128" class="ink"/>
+<path d="M 31 110 C 31 114.97 26.97 119 22 119 C 17.03 119 13 114.97 13 110 C 13 105.03 17.03 101 22 101 C 26.97 101 31 105.03 31 110 Z" class="ink"/>
+<path d="M 22 92 L 22 101" class="ink"/>
+<path d="M 19.3 105.95 L 24.7 105.95" class="ink"/>
+<path d="M 22 103.25 L 22 108.65" class="ink"/>
+<path d="M 19.3 114.05 L 24.7 114.05" class="ink"/>
+<path d="M 65.2 74 C 65.2 73.05 65.58 72.13 66.25 71.45 C 66.93 70.78 67.85 70.4 68.8 70.4 C 69.75 70.4 70.67 70.78 71.35 71.45 C 72.02 72.13 72.4 73.05 72.4 74" class="ink"/>
+<path d="M 58 74 C 58 72.01 59.61 70.4 61.6 70.4 C 63.59 70.4 65.2 72.01 65.2 74" class="ink"/>
+<path d="M 50.8 74 C 50.8 72.01 52.41 70.4 54.4 70.4 C 56.39 70.4 58 72.01 58 74" class="ink"/>
+<path d="M 43.6 74 C 43.6 72.01 45.21 70.4 47.2 70.4 C 48.15 70.4 49.07 70.78 49.75 71.45 C 50.42 72.13 50.8 73.05 50.8 74" class="ink"/>
+<path d="M 76 74 L 72.4 74" class="ink"/>
+<path d="M 40 74 L 43.6 74" class="ink"/>
+<path d="M 130 74 L 94 74" class="ink"/>
+<path d="M 112 78.5 L 103 78.5 L 103 69.5 L 121 69.5 L 121 78.5 L 112 78.5" class="ink"/>
+<path d="M 175 74 L 184 74" class="ink"/>
+<path d="M 211 74 L 202 74" class="ink"/>
+<path d="M 202 74 L 186.25 65.45" class="ink"/>
+<circle cx="184" cy="74" r="1.26" class="inkf" style="stroke:none"/>
+<circle cx="202" cy="74" r="1.26" class="inkf" style="stroke:none"/>
+<path d="M 148 38 L 157 38" class="ink"/>
+<path d="M 184 38 L 175 38" class="ink"/>
+<path d="M 175 38 L 159.25 29.45" class="ink"/>
+<circle cx="157" cy="38" r="1.26" class="inkf" style="stroke:none"/>
+<circle cx="175" cy="38" r="1.26" class="inkf" style="stroke:none"/>
+<path d="M 238 38 L 229 38" class="ink"/>
+<path d="M 211 38 L 202 38" class="ink"/>
+<path d="M 220 42.5 L 211 42.5 L 211 33.5 L 229 33.5 L 229 42.5 L 220 42.5" class="ink"/>
+<path d="M 274 92 L 274 107.3" class="ink"/>
+<path d="M 274 112.7 L 274 128" class="ink"/>
+<path d="M 265 107.3 L 283 107.3" class="ink"/>
+<path d="M 265 112.7 L 283 112.7" class="ink"/>
+<path d="M 310 128 L 310 119" class="ink"/>
+<path d="M 310 101 L 310 92" class="ink"/>
+<path d="M 305.5 110 L 305.5 101 L 314.5 101 L 314.5 119 L 305.5 119 L 305.5 110" class="ink"/>
+<circle cx="139" cy="74" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="247" cy="74" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="274" cy="74" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="274" cy="146" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="310" cy="74" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="310" cy="146" r="1.53" class="inkf" style="stroke:none"/>
+<text x="36.4" y="112.98" class="" text-anchor="start"><tspan font-style="italic">V</tspan></text>
+<text x="58" y="63.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="112" y="91.84" class="" text-anchor="middle"><tspan font-style="italic">F</tspan></text>
+<text x="193" y="90.04" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="166" y="21.61" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="220" y="26.11" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text x="288.4" y="112.98" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<text x="319.9" y="112.98" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 </g>
-<g transform="translate(0 144.59)">
-
+<g transform="translate(0 176.59)">
+<text x="6" y="10.63" class="s secf">假设值，不对应任何产品：R = 47 Ω，C = 470 μF，放电电阻 Rb = 68 kΩ。预充电继电器 K1 先闭合；母线接近充满时主接触</text>
+<text x="6" y="21.27" class="s secf">器 K2 闭合。F 为熔断器，Ls 为电缆电感。</text>
 </g>
 </svg>

@@ -1,30 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 525.93" width="290" height="346.64" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 462.92" width="290" height="305.11" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The pre-charge relay and its resistor lie in parallel with the main contactor</title>
-<desc id="figure-desc">The path from the DC source to the DC-link capacitor of the inverter, with the pre-charge branch around the main contactor. This file is a placeholder that lists what the final drawing holds.</desc>
+<desc id="figure-desc">A circuit on one horizontal line: a DC source with its cable inductance, a fuse and the main contactor lead to the DC-link capacitor, the bleeder resistor across it and the inverter. Around the main contactor lies a branch with the pre-charge relay in series with the pre-charge resistor, which is highlighted.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The pre-charge relay and its resistor</text>
 <text x="6" y="51.28" class="t">lie in parallel with the main</text>
 <text x="6" y="76.92" class="t">contactor</text>
-<text x="6" y="101.12" class="s secf">Placeholder: schematic, to be drawn with the</text>
-<text x="6" y="125.32" class="s secf">drawing kit</text>
-<g transform="translate(0 140.34)">
-<rect x="8" y="6" width="424" height="364.48" rx="6" class="accent f"/>
-<text x="20" y="31.03" class="" text-anchor="start">The path from the DC source to the DC-link</text>
-<text x="20" y="56.07" class="" text-anchor="start">capacitor of the inverter, with the</text>
-<text x="20" y="81.1" class="" text-anchor="start">pre-charge branch around the main</text>
-<text x="20" y="106.14" class="" text-anchor="start">contactor.</text>
-<text x="28" y="131.17" class="s secf" text-anchor="start">• DC source, 800 V, with its cable</text>
-<text x="37" y="156.21" class="s secf" text-anchor="start">inductance</text>
-<text x="28" y="181.24" class="s secf" text-anchor="start">• fuse in the positive conductor</text>
-<text x="28" y="206.28" class="s secf" text-anchor="start">• main contactor in the positive conductor</text>
-<text x="28" y="231.31" class="s secf" text-anchor="start">• pre-charge relay in series with the</text>
-<text x="37" y="256.34" class="s secf" text-anchor="start">resistor, across the main contactor</text>
-<text x="28" y="281.38" class="s secf" text-anchor="start">• DC-link capacitor with its bleeder</text>
-<text x="37" y="306.41" class="s secf" text-anchor="start">resistor</text>
-<text x="28" y="331.45" class="s secf" text-anchor="start">• voltage sensing across the capacitor</text>
-<text x="28" y="356.48" class="s secf" text-anchor="start">• three-phase bridge as one block</text>
+<text x="6" y="101.12" class="s secf">Circuit of the model: the path from the DC</text>
+<text x="6" y="125.32" class="s secf">source to the DC-link capacitor of the</text>
+<text x="6" y="149.52" class="s secf">inverter, both contacts drawn open</text>
+<g transform="translate(0 164.54)">
+<rect x="197.5" y="33.5" width="45" height="9" rx="6.07" class="accent f"/>
+<rect x="346" y="65" width="81" height="90" rx="6.07" class="neutral f"/>
+<text x="386.5" y="115.84" class="s" text-anchor="middle">inverter</text>
+<polyline points="22,92 22,74 40,74" class="ink"/>
+<polyline points="76,74 94,74" class="ink"/>
+<polyline points="130,74 175,74" class="ink"/>
+<polyline points="139,74 139,38 148,38" class="ink"/>
+<polyline points="184,38 202,38" class="ink"/>
+<polyline points="238,38 247,38 247,74" class="ink"/>
+<polyline points="211,74 346,74" class="ink"/>
+<polyline points="22,128 22,146 346,146" class="ink"/>
+<polyline points="274,74 274,92" class="ink"/>
+<polyline points="274,128 274,146" class="ink"/>
+<polyline points="310,74 310,92" class="ink"/>
+<polyline points="310,128 310,146" class="ink"/>
+<path d="M 22 119 L 22 128" class="ink"/>
+<path d="M 31 110 C 31 114.97 26.97 119 22 119 C 17.03 119 13 114.97 13 110 C 13 105.03 17.03 101 22 101 C 26.97 101 31 105.03 31 110 Z" class="ink"/>
+<path d="M 22 92 L 22 101" class="ink"/>
+<path d="M 19.3 105.95 L 24.7 105.95" class="ink"/>
+<path d="M 22 103.25 L 22 108.65" class="ink"/>
+<path d="M 19.3 114.05 L 24.7 114.05" class="ink"/>
+<path d="M 65.2 74 C 65.2 73.05 65.58 72.13 66.25 71.45 C 66.93 70.78 67.85 70.4 68.8 70.4 C 69.75 70.4 70.67 70.78 71.35 71.45 C 72.02 72.13 72.4 73.05 72.4 74" class="ink"/>
+<path d="M 58 74 C 58 72.01 59.61 70.4 61.6 70.4 C 63.59 70.4 65.2 72.01 65.2 74" class="ink"/>
+<path d="M 50.8 74 C 50.8 72.01 52.41 70.4 54.4 70.4 C 56.39 70.4 58 72.01 58 74" class="ink"/>
+<path d="M 43.6 74 C 43.6 72.01 45.21 70.4 47.2 70.4 C 48.15 70.4 49.07 70.78 49.75 71.45 C 50.42 72.13 50.8 73.05 50.8 74" class="ink"/>
+<path d="M 76 74 L 72.4 74" class="ink"/>
+<path d="M 40 74 L 43.6 74" class="ink"/>
+<path d="M 130 74 L 94 74" class="ink"/>
+<path d="M 112 78.5 L 103 78.5 L 103 69.5 L 121 69.5 L 121 78.5 L 112 78.5" class="ink"/>
+<path d="M 175 74 L 184 74" class="ink"/>
+<path d="M 211 74 L 202 74" class="ink"/>
+<path d="M 202 74 L 186.25 65.45" class="ink"/>
+<circle cx="184" cy="74" r="1.26" class="inkf" style="stroke:none"/>
+<circle cx="202" cy="74" r="1.26" class="inkf" style="stroke:none"/>
+<path d="M 148 38 L 157 38" class="ink"/>
+<path d="M 184 38 L 175 38" class="ink"/>
+<path d="M 175 38 L 159.25 29.45" class="ink"/>
+<circle cx="157" cy="38" r="1.26" class="inkf" style="stroke:none"/>
+<circle cx="175" cy="38" r="1.26" class="inkf" style="stroke:none"/>
+<path d="M 238 38 L 229 38" class="ink"/>
+<path d="M 211 38 L 202 38" class="ink"/>
+<path d="M 220 42.5 L 211 42.5 L 211 33.5 L 229 33.5 L 229 42.5 L 220 42.5" class="ink"/>
+<path d="M 274 92 L 274 107.3" class="ink"/>
+<path d="M 274 112.7 L 274 128" class="ink"/>
+<path d="M 265 107.3 L 283 107.3" class="ink"/>
+<path d="M 265 112.7 L 283 112.7" class="ink"/>
+<path d="M 310 128 L 310 119" class="ink"/>
+<path d="M 310 101 L 310 92" class="ink"/>
+<path d="M 305.5 110 L 305.5 101 L 314.5 101 L 314.5 119 L 305.5 119 L 305.5 110" class="ink"/>
+<circle cx="139" cy="74" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="247" cy="74" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="274" cy="74" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="274" cy="146" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="310" cy="74" r="1.53" class="inkf" style="stroke:none"/>
+<circle cx="310" cy="146" r="1.53" class="inkf" style="stroke:none"/>
+<text x="36.4" y="116.26" class="" text-anchor="start"><tspan font-style="italic">V</tspan></text>
+<text x="58" y="60.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="112" y="100.59" class="" text-anchor="middle"><tspan font-style="italic">F</tspan></text>
+<text x="193" y="98.79" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="166" y="19.43" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="220" y="23.93" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text x="288.4" y="116.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan></text>
+<text x="319.9" y="116.26" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 </g>
-<g transform="translate(0 516.83)">
-
+<g transform="translate(0 328.65)">
+<text x="6" y="24.2" class="s secf">Assumed, describes no product: R = 47 Ω, C =</text>
+<text x="6" y="48.4" class="s secf">470 μF, bleeder Rb = 68 kΩ. The pre-charge</text>
+<text x="6" y="72.6" class="s secf">relay K1 closes first; the main contactor K2</text>
+<text x="6" y="96.8" class="s secf">closes when the link is nearly charged. F is</text>
+<text x="6" y="121" class="s secf">the fuse, Ls the cable inductance.</text>
 </g>
 </svg>

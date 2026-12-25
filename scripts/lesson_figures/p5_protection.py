@@ -1,8 +1,8 @@
 """Figures of the lesson "Pre-charge and converter protection" (standard library only).
 
 Every figure is a calculation of labs/power-electronics/practice_protection.py with its assumed values: nothing is
-measured, nothing imitates an instrument and nothing is traced. The pre-charge arrangement is a circuit and stands
-as a placeholder until the drawing kit draws it.
+measured, nothing imitates an instrument and nothing is traced. The pre-charge arrangement is a circuit and is drawn
+with the schematic kit.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import math
 from functools import lru_cache
 
 import practice_protection as pp
-from figure_tools import DEGREE, MU, OMEGA, Figure, Plot, T, both, narrow, placeholder, size, unit, units, v
+from figure_tools import DEGREE, MU, OMEGA, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p5-"
@@ -104,22 +104,48 @@ def fig_precharge() -> Figure:
     return fig
 
 
-# ----------------------------------------------------------------------------- 2 the arrangement (placeholder)
+# ----------------------------------------------------------------------------- 2 the arrangement
 
 def fig_arrangement() -> Figure:
-    return placeholder(
-        "p5-arrangement", "schematic",
-        ("The pre-charge relay and its resistor lie in parallel with the main contactor",
-         "预充电继电器与电阻串联后，并联在主接触器两端"),
-        ("The path from the DC source to the DC-link capacitor of the inverter, with the pre-charge branch around the main contactor.",
-         "从直流电源到逆变器直流母线电容的通路，预充电支路跨接在主接触器两端。"),
-        (("DC source, 800 V, with its cable inductance", "直流电源 800 V，带电缆电感"),
-         ("fuse in the positive conductor", "正极导线上的熔断器"),
-         ("main contactor in the positive conductor", "正极导线上的主接触器"),
-         ("pre-charge relay in series with the resistor, across the main contactor", "预充电继电器与电阻串联，跨接在主接触器两端"),
-         ("DC-link capacitor with its bleeder resistor", "直流母线电容及其放电电阻"),
-         ("voltage sensing across the capacitor", "电容两端的电压检测"),
-         ("three-phase bridge as one block", "三相桥用一个方框表示")))
+    r = lab()
+    c, resistance = v(r["inputs"]["dc_link_capacitance"]), v(r["precharge"]["resistance"])
+    fig = Figure(190.0, T("The pre-charge relay and its resistor lie in parallel with the main contactor",
+                          "预充电继电器与电阻串联后，并联在主接触器两端"),
+                 T("Circuit of the model: the path from the DC source to the DC-link capacitor of the inverter, both contacts drawn open",
+                   "模型的电路：从直流电源到逆变器直流母线电容的通路，两个触点均画为断开"),
+                 T("A circuit on one horizontal line: a DC source with its cable inductance, a fuse and the main contactor lead to "
+                   "the DC-link capacitor, the bleeder resistor across it and the inverter. Around the main contactor lies a "
+                   "branch with the pre-charge relay in series with the pre-charge resistor, which is highlighted.",
+                   "排在一条水平线上的电路：直流电源经电缆电感、熔断器和主接触器，接到直流母线电容、与电容并联的放电电阻和逆变器。"
+                   "主接触器两端跨接一条支路，由预充电继电器与预充电电阻串联而成，电阻被突出显示。"))
+    sch = Schematic(fig, y=74)
+    source = sch.part("source_dc", (0, 4), label=sym("V"), side="left")
+    cable = sch.part("inductor", (4, 0), "left", label=sym("L", "s"))
+    fuse = sch.part("fuse", (10, 0), "left", label=sym("F"), side="below")
+    main = sch.part("switch_open", (19, 0), "left", label=sym("K", "2"), side="below")
+    relay = sch.part("switch_open", (16, -4), "left", label=sym("K", "1"))
+    resistor = sch.part("resistor", (22, -4), "left", label=sym("R"), accent=True)
+    capacitor = sch.part("capacitor", (28, 4), label=sym("C"))
+    bleeder = sch.part("resistor", (32, 4), label=sym("R", "b"))
+    sch.box(36, -1, 9, 10, [T("inverter", "逆变器")])
+    sch.wire(source.pin("p"), (0, 0), cable.pin("a"))
+    sch.wire(cable.pin("b"), fuse.pin("a"))
+    sch.wire(fuse.pin("b"), main.pin("a"))
+    sch.wire((13, 0), (13, -4), relay.pin("a"))
+    sch.wire(relay.pin("b"), resistor.pin("a"))
+    sch.wire(resistor.pin("b"), (25, -4), (25, 0))
+    sch.wire(main.pin("b"), (36, 0))
+    sch.wire(source.pin("n"), (0, 8), (36, 8))
+    sch.wire((28, 0), capacitor.pin("a"))
+    sch.wire(capacitor.pin("b"), (28, 8))
+    sch.wire((32, 0), bleeder.pin("a"))
+    sch.wire(bleeder.pin("b"), (32, 8))
+    sch.draw()
+    fig.note(T(f"Assumed, describes no product: R = {resistance:.0f} {OMEGA}, C = {c * 1e6:.0f} {MU}F, bleeder Rb = {pp.R_BLEEDER / 1e3:.0f} k{OMEGA}. "
+               "The pre-charge relay K1 closes first; the main contactor K2 closes when the link is nearly charged. F is the fuse, Ls the cable inductance.",
+               f"假设值，不对应任何产品：R = {resistance:.0f} {OMEGA}，C = {c * 1e6:.0f} {MU}F，放电电阻 Rb = {pp.R_BLEEDER / 1e3:.0f} k{OMEGA}。"
+               "预充电继电器 K1 先闭合；母线接近充满时主接触器 K2 闭合。F 为熔断器，Ls 为电缆电感。"))
+    return fig
 
 
 # ----------------------------------------------------------------------------- 3 the energy does not depend on R (interactive)
