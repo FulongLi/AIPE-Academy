@@ -9,7 +9,7 @@ from __future__ import annotations
 from functools import lru_cache
 
 import practice_insulation as pi
-from course_figure_kit import Figure, Plot, T, both, size, unit, units, v
+from figure_tools import Figure, Plot, T, both, size, unit, units, v
 
 OUT = "assets/power-electronics/prototype-and-measurement"
 PREFIX = "p6-"

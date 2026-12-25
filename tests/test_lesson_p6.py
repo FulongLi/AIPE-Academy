@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import course_lesson_checks as course  # noqa: E402
+import lesson_checks as course  # noqa: E402
 
 import device_core as dev  # noqa: E402
 import gate_drive_high_side as high_side_lab  # noqa: E402
@@ -196,7 +196,7 @@ class Insulation(course.LessonChecks, unittest.TestCase):
     def test_every_figure_says_that_it_is_a_model_or_a_calculation_and_how_it_is_scaled(self):
         for name, function in figures.FIGURES.items():
             for language in ("en", "zh-CN"):
-                figures_kit = sys.modules["course_figure_kit"]
+                figures_kit = sys.modules["figure_tools"]
                 figures_kit.LANG = language
                 try:
                     fig = function()
