@@ -112,6 +112,36 @@ class Harness(unittest.TestCase):
         outputs = builder.build()
         self.assertEqual(builder.problems(outputs), [])
 
+    def test_a_file_that_begins_with_an_underscore_is_shared_code_and_not_a_module(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("m2_later.py", "_bars.py", "m1_first.py", "README.md", "__init__.py"):
+                (Path(folder) / name).write_text("", encoding="utf-8")
+            self.assertEqual(builder.module_names(Path(folder)), ["m1_first", "m2_later"])
+
+    def test_an_english_word_in_a_chinese_manifest_text_is_refused_and_a_symbol_is_not(self):
+        def manifest(text: str) -> dict:
+            return {"parameter": {"label": {"en": "Gap", "zh-CN": "气隙"}},
+                    "steps": [{"value": {"en": "1 mm", "zh-CN": "1 mm"}, "alt": {"en": "Above the limit.", "zh-CN": text},
+                               "readouts": [{"label": {"en": "Ripple", "zh-CN": "纹波"}, "value": {"en": "3 kHz", "zh-CN": "3 kHz"}}]}]}
+
+        self.assertEqual(list(lesson_checks.chinese_texts(manifest("高于限值。"))), ["气隙", "1 mm", "高于限值。", "纹波", "3 kHz"])
+
+        def check(text: str, allowed: tuple = ()) -> None:
+            class Lesson(lesson_checks.LessonChecks, unittest.TestCase):
+                INTERACTIVE = ("x1-gap",)
+                LATIN_ALLOWED = allowed
+
+                def manifest(self, name):
+                    return manifest(text)
+
+            Lesson("test_no_chinese_text_of_a_manifest_holds_an_english_word").test_no_chinese_text_of_a_manifest_holds_an_english_word()
+
+        for fine in ("Buck 变换器的 PWM 占空比为 0.4，纹波 3 kHz。", "sin 与 cos 的 rms 值，5 mm 气隙，10 krad/s。"):
+            check(fine)
+        with self.assertRaisesRegex(AssertionError, r"untranslated \['above'\]"):
+            check("磁通密度 above 饱和值。")
+        check("环路增益 gain 的符号。", allowed=("gain",))
+
     def test_numbers_are_printed_as_the_lessons_print_them(self):
         self.assertEqual(tools.num(-1.25, 1, "V"), "\u22121.2 V" if f"{-1.25:.1f}" == "-1.2" else "\u22121.3 V")
         self.assertEqual(tools.num(3.0, 0, "A", sign=True), "+3 A")

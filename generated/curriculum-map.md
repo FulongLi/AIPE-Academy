@@ -8,12 +8,12 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 
 | Subject | Modules | available | draft | outline | external | planned |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foundations | 12 | 2 | 8 | 3 | 1 | 13 |
+| Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 45 | 5 | 29 | 33 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 6 | 53 | 8 | 34 | 50 |
+| **All** | 71 | 5 | 81 | 8 | 34 | 37 |
 
 ## 1. Foundations
 
@@ -36,31 +36,26 @@ Requires: none.
 
 Requires: none.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Quantities, units and engineering estimation: Carry SI units and prefixes through a calculation and judge whether a result has a plausible order of magnitude.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Quantities, units and engineering estimation (`/academy/foundations/quantities-units-and-estimation/`, en) | lesson | draft | Carry SI units and prefixes through a calculation, and use the units to check a formula | - |
+| 物理量、单位与工程估算 (`/academy/foundations/quantities-units-and-estimation-zh/`, zh-CN) | lesson | draft | 计算时始终带着国际单位制（SI）的单位和词头，并用单位检查公式 | - |
 
 ### 1.3 DC circuits (`f.dc-circuits`)
 
 Requires: `f.quantities`.
 
-**2 of 3 lessons written** · 0 website articles · 1 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | 一个简单电路用了多少电？ (`/academy/foundations/first-circuit-zh/`, zh-CN) | lesson | available | 区分电压、电流、功率和能量 | - |
-| DC circuit fundamentals: voltage, current, power and the circuit laws (`/academy/foundations/dc-circuit-fundamentals/`, en) | lesson | available | Define voltage, current, resistance, power and energy with SI units and distinguish W from Wh | `orientation` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Node, mesh and equivalent-circuit methods: Reduce a resistive network with Thevenin and Norton equivalents and solve it by node analysis.
-
-</details>
+| DC circuit fundamentals: voltage, current, power and the circuit laws (`/academy/foundations/dc-circuit-fundamentals/`, en) | lesson | draft | Mark a voltage and a current with reference directions and tell whether an element takes or delivers power | `orientation`, `quantities-units-and-estimation` |
+| 直流电路基础：电压、电流、功率与电路定律 (`/academy/foundations/dc-circuit-fundamentals-zh/`, zh-CN) | lesson | draft | 给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率 | `orientation`, `quantities-units-and-estimation-zh` |
+| Node, mesh and equivalent-circuit methods (`/academy/foundations/circuit-analysis-methods/`, en) | lesson | draft | Solve a resistor network by node analysis, and say when mesh analysis is the shorter route | `dc-circuit-fundamentals` |
+| 节点法、网孔法与等效电路 (`/academy/foundations/circuit-analysis-methods-zh/`, zh-CN) | lesson | draft | 用节点法求解电阻网络，并说出什么时候网孔法更省事 | `dc-circuit-fundamentals-zh` |
 
 ### 1.4 Calculus and differential equations (`f.calculus`)
 
@@ -71,124 +66,107 @@ Requires: `f.quantities`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Rates, areas and first-order equations (`/academy/foundations/rates-areas-and-first-order-equations/`, en) | lesson | draft | Read the slope of a waveform as a rate, with its unit | `dc-circuit-fundamentals` |
-| 变化率、面积与一阶方程 (`/academy/foundations/rates-areas-and-first-order-equations-zh/`, zh-CN) | lesson | draft | 把波形的斜率读成变化率，并带上单位 | `dc-circuit-fundamentals` |
+| 变化率、面积与一阶方程 (`/academy/foundations/rates-areas-and-first-order-equations-zh/`, zh-CN) | lesson | draft | 把波形的斜率读成变化率，并带上单位 | `dc-circuit-fundamentals-zh` |
 
 ### 1.5 Energy storage dynamics (`f.dynamics`)
 
 Requires: `f.dc-circuits`, `f.calculus`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Capacitors, inductors and RC/RL transients (`/academy/foundations/capacitors-inductors-and-rc-rl-transients/`, en) | lesson | draft | Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations` |
-| 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- RLC circuits and resonance: Find natural frequency, damping and quality factor of a second-order circuit from its component values.
-
-</details>
+| 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals-zh`, `rates-areas-and-first-order-equations-zh` |
+| RLC circuits and resonance (`/academy/foundations/rlc-circuits-and-resonance/`, en) | lesson | draft | Find the natural frequency and the characteristic impedance of an inductor and a capacitor | `capacitors-inductors-and-rc-rl-transients` |
+| RLC 电路与谐振 (`/academy/foundations/rlc-circuits-and-resonance-zh/`, zh-CN) | lesson | draft | 求出一只电感和一只电容的固有频率和特征阻抗 | `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.6 Waveforms and AC (`f.ac`)
 
 Requires: `f.quantities`, `f.dynamics`.
 
-**2 of 3 lessons written** · 0 website articles · 1 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Periodic waveforms: average, RMS and harmonics (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics/`, en) | lesson | draft | Compute the average and the RMS value of rectangular, triangular and sinusoidal waveforms | `capacitors-inductors-and-rc-rl-transients` |
 | 周期波形：平均值、有效值与谐波 (`/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/`, zh-CN) | lesson | draft | 计算矩形波、三角波和正弦波的平均值与有效值 | `capacitors-inductors-and-rc-rl-transients-zh` |
-| Phasors, impedance and AC power (`/academy/foundations/phasors-impedance-and-ac-power/`, en) | lesson | draft | Replace a sinusoidal voltage or current by a phasor, and add phasors | `periodic-waveforms-average-rms-and-harmonics` |
-| 相量、阻抗与交流功率 (`/academy/foundations/phasors-impedance-and-ac-power-zh/`, zh-CN) | lesson | draft | 用相量表示正弦电压或电流，并做相量加法 | `periodic-waveforms-average-rms-and-harmonics-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Complex numbers for AC circuits: Add, multiply and turn complex numbers in rectangular and polar form, and read the exponential with an imaginary exponent as a turn of an arrow.
-
-</details>
+| Complex numbers for AC circuits (`/academy/foundations/complex-numbers-for-ac-circuits/`, en) | lesson | draft | Write a complex number in rectangular and in polar form, and convert between the two | `periodic-waveforms-average-rms-and-harmonics` |
+| 交流电路用到的复数 (`/academy/foundations/complex-numbers-for-ac-circuits-zh/`, zh-CN) | lesson | draft | 把复数写成直角坐标形式和极坐标形式，并在两者之间换算 | `periodic-waveforms-average-rms-and-harmonics-zh` |
+| Phasors, impedance and AC power (`/academy/foundations/phasors-impedance-and-ac-power/`, en) | lesson | draft | Replace a sinusoidal voltage or current by a phasor, and add phasors | `periodic-waveforms-average-rms-and-harmonics`, `complex-numbers-for-ac-circuits` |
+| 相量、阻抗与交流功率 (`/academy/foundations/phasors-impedance-and-ac-power-zh/`, zh-CN) | lesson | draft | 用相量表示正弦电压或电流，并做相量加法 | `periodic-waveforms-average-rms-and-harmonics-zh`, `complex-numbers-for-ac-circuits-zh` |
 
 ### 1.7 Computation and numerics (`f.computation`)
 
 Requires: `f.quantities`, `f.dynamics`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Python for engineering calculations: Write a short, checked Python calculation with units, assertions and a plot.
-- Numerical integration of circuit equations: Integrate a circuit's differential equations with a fixed step and recognise step-size error.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Python for engineering calculations (`/academy/foundations/python-for-engineering-calculations/`, en) | lesson | draft | Keep a calculation in SI units and convert only where a value enters or leaves the program | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
+| 用 Python 做工程计算 (`/academy/foundations/python-for-engineering-calculations-zh/`, zh-CN) | lesson | draft | 让计算全程使用国际单位，只在数值进入或离开程序的地方换算 | `dc-circuit-fundamentals-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Numerical integration of circuit equations (`/academy/foundations/numerical-integration-of-circuit-equations/`, en) | lesson | draft | Step a circuit equation forward in time with a fixed step, by forward Euler and by the midpoint rule | `python-for-engineering-calculations`, `rates-areas-and-first-order-equations` |
+| 电路方程的数值积分 (`/academy/foundations/numerical-integration-of-circuit-equations-zh/`, zh-CN) | lesson | draft | 用固定步长把电路方程在时间上逐步推进，会用前向欧拉法和中点法 | `python-for-engineering-calculations-zh`, `rates-areas-and-first-order-equations-zh` |
 
 ### 1.8 Electricity and magnetism (`f.electromagnetism`)
 
 Requires: `f.quantities`, `f.calculus`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Electric and magnetic fields, flux and induction: Relate voltage to changing flux linkage and current to magnetic field with Faraday's and Ampere's laws.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Electric and magnetic fields, flux and induction (`/academy/foundations/fields-flux-and-induction/`, en) | lesson | draft | Find the electric field between two plates, and the magnetic field strength that a winding produces in a core | `rates-areas-and-first-order-equations`, `capacitors-inductors-and-rc-rl-transients` |
+| 电场、磁场、磁通与电磁感应 (`/academy/foundations/fields-flux-and-induction-zh/`, zh-CN) | lesson | draft | 求两块极板之间的电场，以及绕组在磁芯中产生的磁场强度 | `rates-areas-and-first-order-equations-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.9 Basic electronic devices (`f.electronics`)
 
 Requires: `f.dc-circuits`, `f.dynamics`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Diodes and transistors as switches: Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.
-- Measuring voltage, current and time: Say what an oscilloscope, a probe and a multimeter show of a signal, and what each of them leaves out.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Diodes and transistors as switches (`/academy/foundations/diodes-and-transistors-as-switches/`, en) | lesson | draft | Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
+| 用作开关的二极管与晶体管 (`/academy/foundations/diodes-and-transistors-as-switches-zh/`, zh-CN) | lesson | draft | 读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替 | `dc-circuit-fundamentals-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Measuring voltage, current and time (`/academy/foundations/measuring-voltage-current-and-time/`, en) | lesson | draft | Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform | `periodic-waveforms-average-rms-and-harmonics`, `capacitors-inductors-and-rc-rl-transients`, `diodes-and-transistors-as-switches` |
+| 电压、电流和时间的测量 (`/academy/foundations/measuring-voltage-current-and-time-zh/`, zh-CN) | lesson | draft | 说出直流电压表、真有效值表和平均值响应表对同一个波形各显示哪个数 | `periodic-waveforms-average-rms-and-harmonics-zh`, `capacitors-inductors-and-rc-rl-transients-zh`, `diodes-and-transistors-as-switches-zh` |
 
 ### 1.10 Magnetism and measurement (`f.magnetism`)
 
 Requires: `f.dynamics`, `f.electronics`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Magnetic circuits, inductance and saturation: Compute inductance and peak flux density of a gapped core from a reluctance model and say what saturation does to an inductor.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Magnetic circuits, inductance and saturation (`/academy/foundations/magnetic-circuits-and-inductance/`, en) | lesson | draft | Compute the reluctance of a core and of an air gap, and the inductance of a winding on them | `fields-flux-and-induction`, `capacitors-inductors-and-rc-rl-transients` |
+| 磁路、电感与饱和 (`/academy/foundations/magnetic-circuits-and-inductance-zh/`, zh-CN) | lesson | draft | 计算磁芯和气隙的磁阻，以及绕在上面的绕组的电感 | `fields-flux-and-induction-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 1.11 Linear algebra and state space (`f.linear-algebra`)
 
 Requires: `f.quantities`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Vectors, matrices and state space: Write a circuit as a state-space model and read its eigenvalues as time constants.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Vectors, matrices and state space (`/academy/foundations/vectors-matrices-and-state-space/`, en) | lesson | draft | Write a circuit's two storage laws as dx/dt = Ax + Bu and say what each entry of the matrix means | `rlc-circuits-and-resonance` |
+| 向量、矩阵与状态空间 (`/academy/foundations/vectors-matrices-and-state-space-zh/`, zh-CN) | lesson | draft | 把电路的两条储能定律写成 dx/dt = Ax + Bu，并说出矩阵每个元素的含义 | `rlc-circuits-and-resonance-zh` |
 
 ### 1.12 Signals and feedback (`f.signals`)
 
 Requires: `f.dynamics`, `f.ac`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Transfer functions and Bode plots: Derive a transfer function with the Laplace variable and sketch its magnitude and phase.
-- Feedback, loop gain and stability margins: Read phase and gain margin from a loop gain and connect them to step response.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Transfer functions and Bode plots (`/academy/foundations/transfer-functions-and-bode-plots/`, en) | lesson | draft | Write the transfer function of a simple circuit with the variable s, and find its poles and zeros | `phasors-impedance-and-ac-power`, `rlc-circuits-and-resonance` |
+| 传递函数与 Bode 图 (`/academy/foundations/transfer-functions-and-bode-plots-zh/`, zh-CN) | lesson | draft | 用变量 s 写出简单电路的传递函数，并找出它的极点和零点 | `phasors-impedance-and-ac-power-zh`, `rlc-circuits-and-resonance-zh` |
+| Feedback, loop gain and stability margins (`/academy/foundations/feedback-loop-gain-and-stability-margins/`, en) | lesson | draft | Find the loop gain of a feedback loop and say what it does to the error | `transfer-functions-and-bode-plots` |
+| 反馈、环路增益与稳定裕度 (`/academy/foundations/feedback-loop-gain-and-stability-margins-zh/`, zh-CN) | lesson | draft | 求出反馈环路的环路增益，并说明它对误差的作用 | `transfer-functions-and-bode-plots-zh` |
 
 ## 2. Power Electronics
 

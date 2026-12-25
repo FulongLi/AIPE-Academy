@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 278.02" width="720" height="454.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A real source is an ideal one behind a resistance: at 2.5 A its terminals show 23.5 V</title>
+<desc id="figure-desc">A circuit. Inside a dashed outline, an ideal DC source of 24 volts and a resistor of 0.2 ohms in series with it make up the real source; two open circles are its terminals, the upper one marked plus. A block to the right stands for a load that draws 2.5 amperes; an arrow above the upper wire points from the source to the load. The resistor drops 0.5 volts, so the voltage between the terminals is 23.5 volts.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A real source is an ideal one behind a resistance: at 2.5 A its terminals show</text>
+<text x="6" y="23.83" class="t">23.5 V</text>
+<text x="6" y="34.47" class="s secf">An ideal source of 24 V in series with an internal resistance of 0.2 Ω (assumed), and a load that draws</text>
+<text x="6" y="45.1" class="s secf">2.5 A</text>
+<g transform="translate(0 33.64)">
+<rect x="131.6" y="59.5" width="59.8" height="13" rx="2.44" class="accent f"/>
+<rect x="5.5" y="20.5" width="208" height="149.5" rx="3.06" class="sec dash o"/>
+<rect x="356.5" y="53" width="78" height="104" rx="2.44" class="neutral f"/>
+<text x="395.5" y="102.98" class="s" text-anchor="middle">load</text>
+<text x="395.5" y="112.15" class="s secf" text-anchor="middle">2.5 A</text>
+<polyline points="83.5,79 83.5,66 135.5,66" class="ink"/>
+<polyline points="187.5,66 236.64,66" class="ink"/>
+<polyline points="242.36,66 356.5,66" class="ink"/>
+<polyline points="83.5,131 83.5,144 236.64,144" class="ink"/>
+<polyline points="242.36,144 356.5,144" class="ink"/>
+<path d="M 83.5 118 L 83.5 131" class="ink"/>
+<path d="M 96.5 105 C 96.5 112.18 90.68 118 83.5 118 C 76.32 118 70.5 112.18 70.5 105 C 70.5 97.82 76.32 92 83.5 92 C 90.68 92 96.5 97.82 96.5 105 Z" class="ink"/>
+<path d="M 83.5 79 L 83.5 92" class="ink"/>
+<path d="M 79.6 99.15 L 87.4 99.15" class="ink"/>
+<path d="M 83.5 95.25 L 83.5 103.05" class="ink"/>
+<path d="M 79.6 110.85 L 87.4 110.85" class="ink"/>
+<path d="M 187.5 66 L 174.5 66" class="ink"/>
+<path d="M 148.5 66 L 135.5 66" class="ink"/>
+<path d="M 161.5 72.5 L 148.5 72.5 L 148.5 59.5 L 174.5 59.5 L 174.5 72.5 L 161.5 72.5" class="ink"/>
+<line x1="272" y1="59.5" x2="319.72" y2="59.5" class="s2 thick"/>
+<polygon points="324,59.5 319.72,57.7 319.72,61.3" class="s2f" style="stroke:none"/>
+<circle cx="239.5" cy="66" r="2.86" class="ink white"/>
+<circle cx="239.5" cy="144" r="2.86" class="ink white"/>
+<text x="62.7" y="103.01" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="62.7" y="112.94" class="secf" text-anchor="end">24 V</text>
+<text x="161.5" y="39.78" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="161.5" y="49.71" class="secf" text-anchor="middle">0.2 Ω</text>
+<text x="239.5" y="85.64" class="" text-anchor="middle">+</text>
+<text x="239.5" y="130.31" class="" text-anchor="middle">−</text>
+<text x="258.35" y="107.98" class="" text-anchor="start"><tspan font-style="italic">v</tspan> = 23.5 V</text>
+<text x="298" y="53.12" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan> = 2.5 A</text>
+<text x="109.5" y="185.13" class="s secf" text-anchor="middle">the real source</text>
+</g>
+<g transform="translate(0 225.22)">
+<text x="6" y="13.57" class="s secf">With the current counted out of the plus terminal, 23.5 V × 2.5 A = 58.75 W is the power the source</text>
+<text x="6" y="24.2" class="s secf">delivers.</text>
+<text x="6" y="36.67" class="s secf">Nothing connected: 24 V, the open-circuit voltage. Terminals joined by a wire: 120 A, the short-circuit</text>
+<text x="6" y="47.3" class="s secf">current.</text>
+</g>
+</svg>

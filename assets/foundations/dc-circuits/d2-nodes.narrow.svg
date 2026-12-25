@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 359.95" width="290" height="237.24" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Two nodes whose voltages are not known: two equations, one for each</title>
+<desc id="figure-desc">A circuit. A DC source of 24 volts feeds a resistor R1 of 2.4 ohms along the upper wire. Behind it a resistor R2 of 2.4 ohms goes down to the lower wire. A resistor R3 of 1.2 ohms continues along the upper wire to a load resistor of 4.8 ohms, which also goes down to the lower wire. The point between R1, R2 and R3 is marked as node A, the point between R3 and the load as node B, and the lower wire carries a ground symbol: the reference node. Solved, node A is at 10 volts and node B at 8 volts.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Two nodes whose voltages are not</text>
+<text x="6" y="51.28" class="t">known: two equations, one for each</text>
+<text x="6" y="75.48" class="s secf">A network with the nodes A and B marked; the</text>
+<text x="6" y="99.68" class="s secf">lower wire is the reference node, at 0 V</text>
+<g transform="translate(0 105)">
+<polyline points="27.91,89 27.91,74 87.91,74" class="ink"/>
+<polyline points="147.91,74 207.91,74 282.91,74" class="ink"/>
+<polyline points="207.91,74 207.91,89" class="ink"/>
+<polyline points="342.91,74 417.91,74 417.91,89" class="ink"/>
+<polyline points="417.91,149 417.91,164 27.91,164 27.91,149" class="ink"/>
+<polyline points="207.91,149 207.91,164" class="ink"/>
+<path d="M 27.91 134 L 27.91 149" class="ink"/>
+<path d="M 42.91 119 C 42.91 127.28 36.19 134 27.91 134 C 19.63 134 12.91 127.28 12.91 119 C 12.91 110.72 19.63 104 27.91 104 C 36.19 104 42.91 110.72 42.91 119 Z" class="ink"/>
+<path d="M 27.91 89 L 27.91 104" class="ink"/>
+<path d="M 23.41 112.25 L 32.41 112.25" class="ink"/>
+<path d="M 27.91 107.75 L 27.91 116.75" class="ink"/>
+<path d="M 23.41 125.75 L 32.41 125.75" class="ink"/>
+<path d="M 147.91 74 L 132.91 74" class="ink"/>
+<path d="M 102.91 74 L 87.91 74" class="ink"/>
+<path d="M 117.91 81.5 L 102.91 81.5 L 102.91 66.5 L 132.91 66.5 L 132.91 81.5 L 117.91 81.5" class="ink"/>
+<path d="M 207.91 149 L 207.91 134" class="ink"/>
+<path d="M 207.91 104 L 207.91 89" class="ink"/>
+<path d="M 200.41 119 L 200.41 104 L 215.41 104 L 215.41 134 L 200.41 134 L 200.41 119" class="ink"/>
+<path d="M 342.91 74 L 327.91 74" class="ink"/>
+<path d="M 297.91 74 L 282.91 74" class="ink"/>
+<path d="M 312.91 81.5 L 297.91 81.5 L 297.91 66.5 L 327.91 66.5 L 327.91 81.5 L 312.91 81.5" class="ink"/>
+<path d="M 417.91 149 L 417.91 134" class="ink"/>
+<path d="M 417.91 104 L 417.91 89" class="ink"/>
+<path d="M 410.41 119 L 410.41 104 L 425.41 104 L 425.41 134 L 410.41 134 L 410.41 119" class="ink"/>
+<path d="M 110.41 171.5 L 125.41 171.5" class="ink"/>
+<path d="M 113.41 174.5 L 122.41 174.5" class="ink"/>
+<path d="M 116.41 177.5 L 119.41 177.5" class="ink"/>
+<path d="M 117.91 164 L 117.91 171.5" class="ink"/>
+<circle cx="207.91" cy="74" r="4.5" class="s2f" style="stroke:none"/>
+<circle cx="417.91" cy="74" r="4.5" class="s1f" style="stroke:none"/>
+<circle cx="207.91" cy="164" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="117.91" cy="164" r="2.55" class="inkf" style="stroke:none"/>
+<text x="51.91" y="114.83" class="" text-anchor="start"><tspan font-style="italic">V</tspan></text>
+<text x="51.91" y="135.69" class="secf" text-anchor="start">24 V</text>
+<text x="117.91" y="32.47" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="117.91" y="53.33" class="secf" text-anchor="middle">2.4 Ω</text>
+<text x="224.41" y="114.83" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="224.41" y="135.69" class="secf" text-anchor="start">2.4 Ω</text>
+<text x="312.91" y="32.47" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">3</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="312.91" y="53.33" class="secf" text-anchor="middle">1.2 Ω</text>
+<text x="401.41" y="114.83" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="401.41" y="135.69" class="secf" text-anchor="end">4.8 Ω</text>
+<text x="207.91" y="63.08" class="" text-anchor="middle">A</text>
+<text x="417.91" y="63.08" class="" text-anchor="middle">B</text>
+</g>
+<g transform="translate(0 291.6)">
+<text x="6" y="30.88" class="s secf">Solved: A is at 10 V and B at 8 V against the</text>
+<text x="6" y="55.08" class="s secf">reference node.</text>
+</g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 439.17" width="290" height="289.45" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Parts of ±10 % and ±20 % leave a result two digits at most</title>
+<desc id="figure-desc">Three horizontal bars around a dashed line at the nominal value. The time constant of resistor and capacitor, nominally 480 μs, can lie between 346 μs and 634 μs. The time constant of inductor and resistor, nominally 31.3 μs, between 22.7 μs and 41.7 μs. The energy of the capacitor, nominally 7.2 mJ, between 5.76 mJ and 8.64 mJ.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Parts of ±10 % and ±20 % leave a</text>
+<text x="6" y="51.28" class="t">result two digits at most</text>
+<text x="6" y="75.48" class="s secf">Range of three results relative to the</text>
+<text x="6" y="99.68" class="s secf">nominal value: resistor ±10 %, inductor and</text>
+<text x="6" y="123.88" class="s secf">capacitor ±20 % (assumed), each at the end of</text>
+<text x="6" y="148.08" class="s secf">its range</text>
+<g transform="translate(0 163.1)">
+<line x1="55.2" y1="6.68" x2="55.2" y2="230.32" class="grid thin"/>
+<line x1="137.6" y1="6.68" x2="137.6" y2="230.32" class="grid thin"/>
+<line x1="302.4" y1="6.68" x2="302.4" y2="230.32" class="grid thin"/>
+<line x1="384.8" y1="6.68" x2="384.8" y2="230.32" class="grid thin"/>
+<text x="6" y="21.7" class="s" text-anchor="start">time constant <tspan font-style="italic">R</tspan><tspan font-style="italic">C</tspan></text>
+<line x1="220" y1="30.04" x2="220" y2="76.77" class="sec dash"/>
+<rect x="104.64" y="45.9" width="247.2" height="15.02" rx="4.55" class="t1" style="stroke:none"/>
+<line x1="104.64" y1="53.41" x2="351.84" y2="53.41" class="s1 thick"/>
+<line x1="104.64" y1="45.9" x2="104.64" y2="60.92" class="s1 thick"/>
+<line x1="351.84" y1="45.9" x2="351.84" y2="60.92" class="s1 thick"/>
+<circle cx="220" cy="53.41" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="95.54" y="59.25" class="s num" text-anchor="end">346 μs</text>
+<text x="360.94" y="59.25" class="s num" text-anchor="start">634 μs</text>
+<text x="229.1" y="39.22" class="s num" text-anchor="start">480 μs</text>
+<text x="6" y="98.47" class="s" text-anchor="start">time constant <tspan font-style="italic">L</tspan>/<tspan font-style="italic">R</tspan></text>
+<line x1="220" y1="106.81" x2="220" y2="153.54" class="sec dash"/>
+<rect x="107.64" y="122.67" width="249.7" height="15.02" rx="4.55" class="t1" style="stroke:none"/>
+<line x1="107.64" y1="130.18" x2="357.33" y2="130.18" class="s1 thick"/>
+<line x1="107.64" y1="122.67" x2="107.64" y2="137.69" class="s1 thick"/>
+<line x1="357.33" y1="122.67" x2="357.33" y2="137.69" class="s1 thick"/>
+<circle cx="220" cy="130.18" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="98.53" y="136.02" class="s num" text-anchor="end">22.7 μs</text>
+<text x="366.44" y="136.02" class="s num" text-anchor="start">41.7 μs</text>
+<text x="229.1" y="115.99" class="s num" text-anchor="start">31.3 μs</text>
+<text x="6" y="175.24" class="s" text-anchor="start">energy of the capacitor, <tspan font-style="italic">C</tspan><tspan font-style="italic">V</tspan>²/2</text>
+<line x1="220" y1="183.59" x2="220" y2="230.32" class="sec dash"/>
+<rect x="137.6" y="199.44" width="164.8" height="15.02" rx="4.55" class="t1" style="stroke:none"/>
+<line x1="137.6" y1="206.95" x2="302.4" y2="206.95" class="s1 thick"/>
+<line x1="137.6" y1="199.44" x2="137.6" y2="214.46" class="s1 thick"/>
+<line x1="302.4" y1="199.44" x2="302.4" y2="214.46" class="s1 thick"/>
+<circle cx="220" cy="206.95" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="128.5" y="212.79" class="s num" text-anchor="end">5.76 mJ</text>
+<text x="311.5" y="212.79" class="s num" text-anchor="start">8.64 mJ</text>
+<text x="229.1" y="192.77" class="s num" text-anchor="start">7.20 mJ</text>
+<text x="55.2" y="252.01" class="s secf" text-anchor="middle">−40 %</text>
+<text x="137.6" y="252.01" class="s secf" text-anchor="middle">−20 %</text>
+<text x="220" y="252.01" class="s secf" text-anchor="middle">nominal</text>
+<text x="302.4" y="252.01" class="s secf" text-anchor="middle">+20 %</text>
+<text x="384.8" y="252.01" class="s secf" text-anchor="middle">+40 %</text>
+</g>
+<g transform="translate(0 430.06)">
+
+</g>
+</svg>

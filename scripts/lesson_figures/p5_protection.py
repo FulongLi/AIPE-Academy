@@ -127,7 +127,7 @@ def fig_arrangement() -> Figure:
     resistor = sch.part("resistor", (22, -4), "left", label=sym("R"), accent=True)
     capacitor = sch.part("capacitor", (28, 4), label=sym("C"))
     bleeder = sch.part("resistor", (32, 4), label=sym("R", "b"))
-    sch.box(36, -1, 9, 10, [T("inverter", "逆变器")])
+    sch.box(36, -1, 10, 10, [T("inverter", "逆变器")])
     sch.wire(source.pin("p"), (0, 0), cable.pin("a"))
     sch.wire(cable.pin("b"), fuse.pin("a"))
     sch.wire(fuse.pin("b"), main.pin("a"))

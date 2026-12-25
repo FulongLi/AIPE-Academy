@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 235.44" width="720" height="385.27" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电阻是一条过原点的直线：4.8 Ω 两端加 12 V，流过 2.5 A</title>
+<desc id="figure-desc">两条过原点的直线，纵轴是电压，横轴是电流。较陡的一条对应 4.8 欧，经过 2.5 安、12 伏的一点，这一点用圆点标出，是小型变换器的负载。圆点与两轴之间的矩形涂了阴影：它的面积是电压乘电流，即 30 瓦。较平的一条对应 2.4 欧：同样的电流只需要一半的电压。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电阻是一条过原点的直线：4.8 Ω 两端加 12 V，流过 2.5 A</text>
+<text x="6" y="22.55" class="s secf">两只电阻的电压（伏）随电流（安）的变化；阴影面积是 4.8 Ω 负载的功率</text>
+<g transform="translate(0 23.99)">
+<line x1="40" y1="135.08" x2="420" y2="135.08" class="grid thin"/>
+<text x="36.33" y="137.64" class="s secf num" text-anchor="end">6</text>
+<line x1="40" y1="98.15" x2="420" y2="98.15" class="grid thin"/>
+<text x="36.33" y="100.72" class="s secf num" text-anchor="end">12</text>
+<line x1="40" y1="61.23" x2="420" y2="61.23" class="grid thin"/>
+<text x="36.33" y="63.8" class="s secf num" text-anchor="end">18</text>
+<line x1="40" y1="24.31" x2="420" y2="24.31" class="grid thin"/>
+<text x="36.33" y="26.87" class="s secf num" text-anchor="end">24 V</text>
+<line x1="40" y1="172" x2="420" y2="172" class="zero thin"/>
+<polygon points="40,172 40,98.15 215.93,98.15 215.93,172" class="t1" style="stroke:none"/>
+<polyline points="40,172 391.85,98.15" class="s2 thick"/>
+<polyline points="40,172 391.85,24.31" class="s1 thick"/>
+<line x1="215.93" y1="172" x2="215.93" y2="98.15" class="sec dash"/>
+<line x1="40" y1="98.15" x2="215.93" y2="98.15" class="sec dash"/>
+<circle cx="215.93" cy="98.15" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="211.04" y="169.56" class="s" text-anchor="end">12 V × 2.5 A = 30 W</text>
+<text x="331.89" y="44.88" class="s" text-anchor="end">4.8 Ω</text>
+<text x="336.78" y="120.24" class="s" text-anchor="start">2.4 Ω</text>
+<line x1="40" y1="172" x2="420" y2="172" class="zero thin"/>
+<text x="40" y="181.17" class="s secf num" text-anchor="middle">0</text>
+<text x="215.93" y="181.17" class="s secf num" text-anchor="middle">2.5</text>
+<text x="391.85" y="181.17" class="s secf num" text-anchor="middle">5 A</text>
+</g>
+<g transform="translate(0 211.61)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">4.8 Ω：负载</text>
+<line x1="79.64" y1="14.89" x2="93.09" y2="14.89" class="s2 thick"/>
+<text x="96.76" y="17.23" class="s">2.4 Ω：较小的电阻</text>
+<rect x="175.29" y="11.59" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
+<text x="185.56" y="17.23" class="s">功率 30 W</text>
+</g>
+</svg>
