@@ -176,6 +176,15 @@ Ten more lesson pages (five English, five `-zh`), all `draft`, the Chinese editi
 - **Five circuit diagrams** drawn with the schematic kit: `r2-circuits`, `p2-circuit`, `v2-bridges`, `f2-filters` and `n2-leg`. In the narrow edition `r2-circuits`, `v2-bridges` and `f2-filters` stack their circuits, and `p2-circuit` is drawn in two rows joined by the terminals *a* and *b*.
 - The five lessons were `planned` entries of the map and are now lessons, so the map holds 41 planned entries. `next` changed on `core-loss-and-winding-loss` and `inverter-device-and-dc-link-currents` (and their `-zh` twins); the navigation lines of `inverter-device-and-dc-link-currents` and `two-level-inverter-switching-states` changed with the order. Stage 03 of the seven-stage path lists the new lessons.
 
+## What changes for the website with the dual active bridge and soft switching
+
+Four more lesson pages (two English, two `-zh`), `draft`, the Chinese editions `machine-translation`, under `/academy/power-electronics/`: `dual-active-bridge-fundamentals` in module `pe.isolated` and `soft-switching-zvs-and-zcs` in module `pe.resonant`. Their figures arrive as `assets/academy/power-electronics/dual-active-bridge/*.svg` and `assets/academy/power-electronics/soft-switching/*.svg`, with narrow twins.
+
+- **Two more interactive figures** of kind `range`: `x1-waveforms` (phase shift, nine steps, unevenly spaced, the design point of 22.5 degrees among them) and `z1-transition` (inductor current, seven steps, unevenly spaced). Below the least current the curve of `z1-transition` stops short of the rail, and the read-outs give the voltage left and the energy lost if the switch turned on at that instant.
+- The narrow edition of `x1-circuit` draws the two bridges in two rows joined by the terminals *a* and *b*.
+- The two lessons were `planned` entries of the map and are now lessons, so the map holds 39 planned entries. `next` changed on `transformer-design-for-converters` and its `-zh` twin, whose navigation line now names the dual active bridge before the article on the website. Stage 06 of the seven-stage path lists both lessons.
+- The lab of the dual active bridge compares itself with AIPE Electrical Design (already in `requirements-labs.txt`) where that tool is installed.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

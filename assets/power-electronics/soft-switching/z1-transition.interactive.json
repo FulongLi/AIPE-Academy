@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "z1-transition",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "current",
+    "kind": "range",
+    "label": {
+      "en": "Inductor current",
+      "zh-CN": "电感电流"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "z1-transition.f01",
+      "number": 2.0,
+      "value": {
+        "en": "2 A",
+        "zh-CN": "2 A"
+      },
+      "alt": {
+        "en": "Inductor current of 2 A: the voltage stops 458 V short of the other rail after 107 ns, and turn-on at that instant loses 33.99 microjoules.",
+        "zh-CN": "电感电流 2 A：电压在 107 ns 后停下，离另一条母线还差 458 V，在这一瞬间开通损耗 33.99 微焦。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage left",
+            "zh-CN": "剩余电压"
+          },
+          "value": {
+            "en": "458 V",
+            "zh-CN": "458 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Time until the voltage stops rising",
+            "zh-CN": "电压停止上升的时刻"
+          },
+          "value": {
+            "en": "107 ns",
+            "zh-CN": "107 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Lost if turned on at that instant",
+            "zh-CN": "此刻开通的损耗"
+          },
+          "value": {
+            "en": "33.99 μJ",
+            "zh-CN": "33.99 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "z1-transition.f02",
+      "number": 3.0,
+      "value": {
+        "en": "3 A",
+        "zh-CN": "3 A"
+      },
+      "alt": {
+        "en": "Inductor current of 3 A: the voltage stops 269 V short of the other rail after 100 ns, and turn-on at that instant loses 13.20 microjoules.",
+        "zh-CN": "电感电流 3 A：电压在 100 ns 后停下，离另一条母线还差 269 V，在这一瞬间开通损耗 13.20 微焦。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage left",
+            "zh-CN": "剩余电压"
+          },
+          "value": {
+            "en": "269 V",
+            "zh-CN": "269 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Time until the voltage stops rising",
+            "zh-CN": "电压停止上升的时刻"
+          },
+          "value": {
+            "en": "100 ns",
+            "zh-CN": "100 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Lost if turned on at that instant",
+            "zh-CN": "此刻开通的损耗"
+          },
+          "value": {
+            "en": "13.20 μJ",
+            "zh-CN": "13.20 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "z1-transition.f03",
+      "number": 4.0,
+      "value": {
+        "en": "4 A",
+        "zh-CN": "4 A"
+      },
+      "alt": {
+        "en": "Inductor current of 4 A: the voltage stops 105 V short of the other rail after 98 ns, and turn-on at that instant loses 2.74 microjoules.",
+        "zh-CN": "电感电流 4 A：电压在 98 ns 后停下，离另一条母线还差 105 V，在这一瞬间开通损耗 2.74 微焦。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage left",
+            "zh-CN": "剩余电压"
+          },
+          "value": {
+            "en": "105 V",
+            "zh-CN": "105 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Time until the voltage stops rising",
+            "zh-CN": "电压停止上升的时刻"
+          },
+          "value": {
+            "en": "98 ns",
+            "zh-CN": "98 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Lost if turned on at that instant",
+            "zh-CN": "此刻开通的损耗"
+          },
+          "value": {
+            "en": "2.74 μJ",
+            "zh-CN": "2.74 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "z1-transition.f04",
+      "number": 5.0,
+      "value": {
+        "en": "5 A",
+        "zh-CN": "5 A"
+      },
+      "alt": {
+        "en": "Inductor current of 5 A: the voltage stops 4 V short of the other rail after 98 ns, and turn-on at that instant loses 0.01 microjoules.",
+        "zh-CN": "电感电流 5 A：电压在 98 ns 后停下，离另一条母线还差 4 V，在这一瞬间开通损耗 0.01 微焦。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage left",
+            "zh-CN": "剩余电压"
+          },
+          "value": {
+            "en": "4 V",
+            "zh-CN": "4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Time until the voltage stops rising",
+            "zh-CN": "电压停止上升的时刻"
+          },
+          "value": {
+            "en": "98 ns",
+            "zh-CN": "98 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Lost if turned on at that instant",
+            "zh-CN": "此刻开通的损耗"
+          },
+          "value": {
+            "en": "0.01 μJ",
+            "zh-CN": "0.01 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "z1-transition.f05",
+      "number": 6.0,
+      "value": {
+        "en": "6 A",
+        "zh-CN": "6 A"
+      },
+      "alt": {
+        "en": "Inductor current of 6 A: the voltage reaches the other rail after 64 ns and nothing is lost at turn-on.",
+        "zh-CN": "电感电流 6 A：电压在 64 ns 后到达另一条母线，开通时没有损耗。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage left",
+            "zh-CN": "剩余电压"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Time until the voltage stops rising",
+            "zh-CN": "电压停止上升的时刻"
+          },
+          "value": {
+            "en": "64 ns",
+            "zh-CN": "64 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Lost if turned on at that instant",
+            "zh-CN": "此刻开通的损耗"
+          },
+          "value": {
+            "en": "0.00 μJ",
+            "zh-CN": "0.00 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "z1-transition",
+      "number": 8.0,
+      "value": {
+        "en": "8 A",
+        "zh-CN": "8 A"
+      },
+      "alt": {
+        "en": "Inductor current of 8 A: the voltage reaches the other rail after 44 ns and nothing is lost at turn-on.",
+        "zh-CN": "电感电流 8 A：电压在 44 ns 后到达另一条母线，开通时没有损耗。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage left",
+            "zh-CN": "剩余电压"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Time until the voltage stops rising",
+            "zh-CN": "电压停止上升的时刻"
+          },
+          "value": {
+            "en": "44 ns",
+            "zh-CN": "44 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Lost if turned on at that instant",
+            "zh-CN": "此刻开通的损耗"
+          },
+          "value": {
+            "en": "0.00 μJ",
+            "zh-CN": "0.00 μJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "z1-transition.f07",
+      "number": 12.0,
+      "value": {
+        "en": "12 A",
+        "zh-CN": "12 A"
+      },
+      "alt": {
+        "en": "Inductor current of 12 A: the voltage reaches the other rail after 28 ns and nothing is lost at turn-on.",
+        "zh-CN": "电感电流 12 A：电压在 28 ns 后到达另一条母线，开通时没有损耗。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage left",
+            "zh-CN": "剩余电压"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Time until the voltage stops rising",
+            "zh-CN": "电压停止上升的时刻"
+          },
+          "value": {
+            "en": "28 ns",
+            "zh-CN": "28 ns"
+          }
+        },
+        {
+          "label": {
+            "en": "Lost if turned on at that instant",
+            "zh-CN": "此刻开通的损耗"
+          },
+          "value": {
+            "en": "0.00 μJ",
+            "zh-CN": "0.00 μJ"
+          }
+        }
+      ]
+    }
+  ]
+}

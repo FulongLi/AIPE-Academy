@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 285.78" width="720" height="467.65" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">第二个全桥晚一点动作；这段时间里电感承受两个电压之和，电流变化得快</title>
+<desc id="figure-desc">一个开关周期内的两幅图。上图是两个高度相同的方波，第二个向右移了一个移相角。下图是电感电流：两个电压不相等时陡升，相等时保持不变，下半个周期里陡降，然后又保持不变。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">第二个全桥晚一点动作；这段时间里电感承受两个电压之和，电流变化得快</text>
+<text x="6" y="22.55" class="s secf">一个周期内两个全桥的电压（第二个折算到原边）和电感电流</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="87.93" x2="420" y2="87.93" class="grid thin"/>
+<text x="36.33" y="90.5" class="s secf num" text-anchor="end">−800</text>
+<line x1="40" y1="59.93" x2="420" y2="59.93" class="grid thin"/>
+<text x="36.33" y="62.5" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="31.93" x2="420" y2="31.93" class="grid thin"/>
+<text x="36.33" y="34.5" class="s secf num" text-anchor="end">800 V</text>
+<polyline points="40,31.93 230,31.93 230,87.93 420,87.93" class="s1 thick"/>
+<polyline points="40,87.93 135,87.93 135,31.93 325,31.93 325,87.93 420,87.93" class="s2"/>
+<line x1="40" y1="221.93" x2="420" y2="221.93" class="grid thin"/>
+<text x="36.33" y="224.5" class="s secf num" text-anchor="end">−60</text>
+<line x1="40" y1="196.93" x2="420" y2="196.93" class="grid thin"/>
+<text x="36.33" y="199.5" class="s secf num" text-anchor="end">−30</text>
+<line x1="40" y1="171.93" x2="420" y2="171.93" class="grid thin"/>
+<text x="36.33" y="174.5" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="146.93" x2="420" y2="146.93" class="grid thin"/>
+<text x="36.33" y="149.5" class="s secf num" text-anchor="end">30</text>
+<line x1="40" y1="121.93" x2="420" y2="121.93" class="grid thin"/>
+<text x="36.33" y="124.5" class="s secf num" text-anchor="end">60 A</text>
+<line x1="40" y1="171.93" x2="420" y2="171.93" class="zero thin"/>
+<polyline points="40,219.55 135,124.31 230,124.31 325,219.55 420,219.55" class="s3 thick"/>
+<circle cx="40" cy="219.55" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="135" cy="124.31" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="236.1" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="236.1" class="s secf num" text-anchor="middle">2.5</text>
+<text x="230" y="236.1" class="s secf num" text-anchor="middle">5</text>
+<text x="325" y="236.1" class="s secf num" text-anchor="middle">7.5</text>
+<text x="420" y="236.1" class="s secf num" text-anchor="middle">10 μs</text>
+<text x="6" y="7.33" class="s" text-anchor="start">90°：22.9 kW，有效值 46.7 A</text>
+<text x="6" y="17.6" class="s secf" text-anchor="start">全桥 1 开关时电流为 −57.1 A</text>
+</g>
+<g transform="translate(0 256.08)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">全桥 1</text>
+<line x1="59.99" y1="20.75" x2="73.44" y2="20.75" class="s2 thick"/>
+<text x="77.1" y="23.1" class="s">全桥 2（折算）</text>
+<line x1="143.32" y1="20.75" x2="156.76" y2="20.75" class="s3 thick"/>
+<text x="160.43" y="23.1" class="s">电感电流</text>
+<circle cx="207.06" cy="20.75" r="2.44" class="s1f" style="stroke:none"/>
+<text x="214.03" y="23.1" class="s">全桥 1 开关</text>
+<circle cx="272.98" cy="20.75" r="2.44" class="s2f" style="stroke:none"/>
+<text x="279.95" y="23.1" class="s">全桥 2 开关</text>
+</g>
+</svg>

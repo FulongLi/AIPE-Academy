@@ -320,6 +320,7 @@
             "forward-converter-from-zero-to-everything",
             "push-pull-half-bridge-full-bridge",
             "dual-active-bridge-fundamentals",
+            "dual-active-bridge-fundamentals-zh",
             "dab-converter-from-principles-to-control",
             "dab-power-transfer-and-small-signal-model",
             "sst-high-frequency-transformer-design"
@@ -329,6 +330,7 @@
           "id": "pe.resonant",
           "lessons": [
             "soft-switching-zvs-and-zcs",
+            "soft-switching-zvs-and-zcs-zh",
             "llc-gain-curve-fundamentals",
             "llc-resonant-converter"
           ]
@@ -894,17 +896,6 @@
       ]
     },
     {
-      "slug": "dual-active-bridge-fundamentals",
-      "kind": "planned",
-      "title": "Dual active bridge fundamentals",
-      "module": "pe.isolated",
-      "language": "en",
-      "learning_objective": "Compute the power a dual active bridge transfers from the phase shift between its bridges and its series inductance, and say where soft switching is lost.",
-      "prerequisites": [
-        "push-pull-half-bridge-full-bridge"
-      ]
-    },
-    {
       "slug": "llc-resonant-converter",
       "kind": "article",
       "title": "LLC Resonant Converter: From Zero to Everything",
@@ -925,17 +916,6 @@
       "estimated_time": 15,
       "source_path": "_posts/2026-09-11-llc-resonant-converter.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "soft-switching-zvs-and-zcs",
-      "kind": "planned",
-      "title": "Soft switching: ZVS and ZCS",
-      "module": "pe.resonant",
-      "language": "en",
-      "learning_objective": "State the energy condition for zero-voltage switching and check it for a half-bridge leg.",
-      "prerequisites": [
-        "conduction-and-switching-loss-estimation"
-      ]
     },
     {
       "slug": "llc-gain-curve-fundamentals",

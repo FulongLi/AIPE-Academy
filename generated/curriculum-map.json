@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 127,
+    "draft": 131,
     "external": 34,
     "outline": 8,
-    "planned": 14
+    "planned": 12
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -1241,10 +1241,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 91,
+        "draft": 95,
         "external": 29,
         "outline": 5,
-        "planned": 10
+        "planned": 8
       },
       "domain": "power-electronics",
       "modules": [
@@ -4182,18 +4182,52 @@
               "url": "https://aipel.co.uk/resources/blog/push-pull-half-bridge-full-bridge/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/dual_active_bridge.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute the power a dual active bridge transfers from the phase shift between its bridges and its series inductance, and say where soft switching is lost."
+                "Explain how the phase shift between two bridges sets the power that the series inductance carries",
+                "Compute the power, the largest power and the inductor current at the instants the bridges switch",
+                "Say when the current has the direction that zero-voltage switching needs, and why that alone is not enough"
               ],
               "prerequisites": [
-                "push-pull-half-bridge-full-bridge"
+                "transformer-design-for-converters"
               ],
               "slug": "dual-active-bridge-fundamentals",
-              "title": "Dual active bridge fundamentals"
+              "title": "Dual active bridge fundamentals",
+              "translations": {
+                "zh-CN": "dual-active-bridge-fundamentals-zh"
+              },
+              "url": "/academy/power-electronics/dual-active-bridge-fundamentals/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/dual_active_bridge.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "解释两个全桥之间的移相角怎样决定串联电感传输的功率",
+                "计算功率、最大功率，以及两个全桥开关时刻的电感电流",
+                "说出电流方向何时符合零电压开关的要求，以及为什么只有方向对还不够"
+              ],
+              "prerequisites": [
+                "transformer-design-for-converters-zh"
+              ],
+              "slug": "dual-active-bridge-fundamentals-zh",
+              "title": "双有源桥基础",
+              "translations": {
+                "en": "dual-active-bridge-fundamentals"
+              },
+              "url": "/academy/power-electronics/dual-active-bridge-fundamentals-zh/"
             },
             {
               "availability": "external",
@@ -4295,18 +4329,52 @@
           "id": "pe.resonant",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/soft_switching.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "State the energy condition for zero-voltage switching and check it for a half-bridge leg."
+                "Say what zero-voltage switching and zero-current switching are, and which loss each removes",
+                "Find the charge a leg must move, and the time a given current needs for it",
+                "State the energy condition for zero-voltage switching and check it for a leg"
               ],
               "prerequisites": [
                 "conduction-and-switching-loss-estimation"
               ],
               "slug": "soft-switching-zvs-and-zcs",
-              "title": "Soft switching: ZVS and ZCS"
+              "title": "Soft switching: ZVS and ZCS",
+              "translations": {
+                "zh-CN": "soft-switching-zvs-and-zcs-zh"
+              },
+              "url": "/academy/power-electronics/soft-switching-zvs-and-zcs/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/soft_switching.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说出什么是零电压开关和零电流开关，以及它们各自消除哪一种损耗",
+                "求出桥臂必须搬动的电荷，以及给定的电流搬动它需要多长时间",
+                "写出零电压开关的能量条件，并对一个桥臂进行校核"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-loss-estimation-zh"
+              ],
+              "slug": "soft-switching-zvs-and-zcs-zh",
+              "title": "软开关：零电压开关与零电流开关",
+              "translations": {
+                "en": "soft-switching-zvs-and-zcs"
+              },
+              "url": "/academy/power-electronics/soft-switching-zvs-and-zcs-zh/"
             },
             {
               "availability": "planned",

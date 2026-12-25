@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 193.49" width="720" height="316.63" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">损耗主要在关断或二极管上时，零电流开关才划算</title>
+<desc id="figure-desc">三根柱。代表性 IGBT 的关断（含拖尾）损耗 1.21 mJ。PiN 二极管的一次反向恢复损耗 1.82 mJ。MOSFET 的关断损耗 0.27 mJ。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">损耗主要在关断或二极管上时，零电流开关才划算</text>
+<text x="6" y="22.55" class="s secf">负载电流下每次开关中可由零电流开关避免的能量，单位 mJ；代表性器件</text>
+<g transform="translate(0 21.99)">
+<line x1="40" y1="113.05" x2="420" y2="113.05" class="grid thin"/>
+<text x="36.33" y="115.61" class="s secf num" text-anchor="end">0.5</text>
+<line x1="40" y1="82.1" x2="420" y2="82.1" class="grid thin"/>
+<text x="36.33" y="84.66" class="s secf num" text-anchor="end">1</text>
+<line x1="40" y1="51.14" x2="420" y2="51.14" class="grid thin"/>
+<text x="36.33" y="53.71" class="s secf num" text-anchor="end">1.5</text>
+<line x1="40" y1="20.19" x2="420" y2="20.19" class="grid thin"/>
+<text x="36.33" y="22.76" class="s secf num" text-anchor="end">2 mJ</text>
+<line x1="40" y1="144" x2="420" y2="144" class="zero thin"/>
+<line x1="40" y1="144" x2="420" y2="144" class="zero thin"/>
+<rect x="78.33" y="69.12" width="50" height="74.88" class="s2f" style="stroke:none"/>
+<text x="103.33" y="64.12" class="s num" text-anchor="middle">1.21 mJ</text>
+<rect x="205" y="31.08" width="50" height="112.92" class="s4f" style="stroke:none"/>
+<text x="230" y="26.08" class="s num" text-anchor="middle">1.82 mJ</text>
+<rect x="331.67" y="127.43" width="50" height="16.57" class="s1f" style="stroke:none"/>
+<text x="356.67" y="122.43" class="s num" text-anchor="middle">0.27 mJ</text>
+</g>
+<g transform="translate(0 169.66)">
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="16.27" y="17.23" class="s">IGBT 关断（含拖尾）</text>
+<rect x="102.13" y="11.59" width="6.6" height="6.6" rx="1.22" class="s4f f"/>
+<text x="112.4" y="17.23" class="s">PiN 二极管的反向恢复</text>
+<rect x="201.49" y="11.59" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="211.76" y="17.23" class="s">MOSFET 关断</text>
+</g>
+</svg>
