@@ -129,7 +129,7 @@ def fig_pole() -> Figure:
     s = size("small")
     fig.text(x0, 30.0 + s * 0.8, T("s-plane", "s 平面"), "s secf")
     fig.text(zero_x + units(5), 30.0 + s * 0.8, T("imaginary", "虚轴") if kit.lib.EDITION == "wide" else T("imag.", "虚轴"), "s secf")
-    fig.text(x0, 150.0, T("real axis", "实轴"), "s secf")
+    fig.text(x0, axis_y + s * 1.9, T("real axis", "实轴"), "s secf")
     fig.text(zero_x + units(5), axis_y + s * 1.25, "0", "s secf num")
     span = 148.0 / 10000.0  # canvas units per 1/s
     for row, cls, above in ((slow, "s1", False), (fast, "s2", True)):
@@ -185,7 +185,11 @@ def fig_decibels() -> Figure:
     right.curve([(x, tf_lab.gain_db(tf_lab.h_rc(10.0 ** x, r, c))) for x in (lo + (hi - lo) * k / 200 for k in range(201))], "s1 thick")
     right.marker(math.log10(corner), v(one["at_the_corner"]["gain_db"]), "s1f")
     right.xaxis()
-    right.xticks([lo, math.log10(corner), hi], [f"{corner / 100:.1f}", f"{corner:.0f}", f"{top / 1e3:.0f} kHz"])
+    if kit.lib.EDITION == "wide":
+        right.xticks([lo, math.log10(corner), hi], [f"{corner / 100:.1f} Hz", f"{corner:.0f} Hz", f"{top / 1e3:.0f} kHz"])
+    else:  # no room for three labels with their units: the corner is named by the note below
+        fig.text(right.x, right.y + right.h + s * 1.25, f"{corner / 100:.1f} Hz", "s secf num")
+        fig.text(right.x + right.w, right.y + right.h + s * 1.25, f"{top / 1e3:.0f} kHz", "s secf num", "end")
     fig.text(right.x, 26 - s * 0.9, T("in decibels", "用分贝表示"), "s")
     fig.note(T(f"The dot is the corner frequency, {corner:.0f} Hz, where the gain is {m(v(one['at_the_corner']['gain_db']), 1)} dB.",
                f"圆点是转折频率 {corner:.0f} Hz，该处增益为 {m(v(one['at_the_corner']['gain_db']), 1)} dB。"))
@@ -206,7 +210,7 @@ def fig_corner(resistance: float = 4.8) -> Figure:
     fig = Figure(y2 + 78 + s * 2.0, T("One pole: flat, then 20 dB down per decade; the phase turns from 0° to −90°",
                                       "一个极点：先平，到转折点，然后每十倍频程下降 20 dB；相位从 0° 变到 −90°"),
                  T(f"Gain in decibels and phase in degrees of the RC low-pass with {1e6 * c:.0f} {MU}F, against frequency",
-                   f"电容为 {1e6 * c:.0f} {MU}F 的 RC 低通的增益（分贝）和相位（度）随频率的变化"),
+                   f"电容为 {1e6 * c:.0f} {MU}F 的 RC 低通的增益和相位随频率的变化，单位分别为分贝和度"),
                  T(f"Two plots over a logarithmic frequency axis from 10 hertz to 100 kilohertz. Above, the gain: flat at 0 decibels, "
                    f"then falling by 20 decibels per decade; dashed straight lines meet at the corner frequency, where the exact curve "
                    f"is {v(errors['magnitude']):.1f} decibels below them. Below, the phase: from 0 to minus 90 degrees, minus 45 degrees at the corner.",
@@ -242,8 +246,8 @@ def corner_step(resistance: float) -> dict:
         "value": both(lambda: f"{resistance:.1f} {OMEGA}"),
         "alt": both(lambda: T(f"With {resistance:.1f} ohms the time constant is {tau:.2f} milliseconds and the corner stands at {corner:.0f} hertz: "
                               f"the gain is flat below it and falls by 20 decibels per decade above it; the phase is minus 45 degrees there.",
-                              f"电阻为 {resistance:.1f} 欧时，时间常数为 {tau:.2f} 毫秒，转折频率在 {corner:.0f} 赫：低于它增益是平的，"
-                              f"高于它每十倍频程下降 20 分贝；该处相位为 −45 度。")),
+                              f"电阻为 {resistance:.1f} {OMEGA} 时，时间常数为 {tau:.2f} ms，转折频率在 {corner:.0f} Hz：低于它增益是平的，"
+                              f"高于它每十倍频程下降 20 dB；该处相位为 −45{DEG}。")),
         "readouts": [
             {"label": both(lambda: T("Time constant", "时间常数")), "value": both(lambda: f"{tau:.2f} ms")},
             {"label": both(lambda: T("Corner frequency", "转折频率")), "value": both(lambda: f"{corner:.0f} Hz")},
@@ -257,19 +261,19 @@ def load_row(load: float) -> dict:
 
 def fig_damping(load: float = 4.8) -> Figure:
     row, l, c = load_row(load), v(tf()["inputs"]["inductance"]), v(tf()["inputs"]["capacitance"])
-    q, peak_db, peak_f = v(row["quality_factor"]), v(row["peak_db"]), v(row["peak_frequency"])
+    q, at_f0 = v(row["quality_factor"]), v(row["gain_at_the_resonant_frequency_db"])
     f0 = v(tf()["two_poles"]["resonant_frequency"])
     s = size("small")
     y1 = s * 1.7
     y2 = y1 + 110 + s * 1.2
-    fig = Figure(y2 + 72 + s * 2.0, T("Two poles: a peak at the resonant frequency, then 40 dB down per decade; the load sets the peak",
-                                      "两个极点：谐振频率处出现尖峰，之后每十倍频程下降 40 dB；尖峰的高低由负载决定"),
+    fig = Figure(y2 + 72 + s * 2.0, T("Two poles: at the resonant frequency the gain is the quality factor, then it falls by 40 dB per decade",
+                                      "两个极点：谐振频率处的增益等于品质因数，之后每十倍频程下降 40 dB"),
                  T(f"Gain in decibels and phase in degrees of the filter of {1e6 * l:.0f} {MU}H and {1e6 * c:.0f} {MU}F with its load, against frequency",
-                   f"{1e6 * l:.0f} {MU}H 和 {1e6 * c:.0f} {MU}F 组成的滤波器带负载时的增益（分贝）和相位（度）随频率的变化"),
+                   f"{1e6 * l:.0f} {MU}H 和 {1e6 * c:.0f} {MU}F 组成的滤波器带负载时的增益和相位随频率的变化，单位分别为分贝和度"),
                  T(f"Two plots over a logarithmic frequency axis from 100 hertz to 100 kilohertz. Above, the gain: flat at 0 decibels, a "
-                   f"peak near the resonant frequency of {f0 / 1e3:.2f} kilohertz, then a straight fall of 40 decibels per decade along a "
-                   f"dashed line. Below, the phase: it turns from 0 to minus 180 degrees around the resonant frequency, the more abruptly the higher the peak.",
-                   f"两幅图共用对数频率轴，从 100 赫到 100 千赫。上图是增益：先平在 0 分贝，在谐振频率 {f0 / 1e3:.2f} 千赫附近出现尖峰，"
+                   f"peak near the resonant frequency of {f0 / 1e3:.2f} kilohertz, where a dot marks the gain at that frequency, then a "
+                   f"straight fall of 40 decibels per decade along a dashed line. Below, the phase: it turns from 0 to minus 180 degrees around the resonant frequency, the more abruptly the higher the peak.",
+                   f"两幅图共用对数频率轴，从 100 赫到 100 千赫。上图是增益：先平在 0 分贝，在谐振频率 {f0 / 1e3:.2f} 千赫附近出现尖峰，圆点标出该频率处的增益，"
                    f"然后沿虚线每十倍频程下降 40 分贝。下图是相位：在谐振频率附近从 0 度转到 −180 度，尖峰越高转得越急。"), fixed=True)
     grid = sorted(set(tf_lab.log_grid(100.0, 1e5, 60)) | set(tf_lab.log_grid(f0 / 1.5, f0 * 1.5, 400)) | {f0})
     top = Plot(fig, 40, y1, 380, 110, (2.0, 5.0), (-80.0, 30.0))
@@ -282,12 +286,11 @@ def fig_damping(load: float = 4.8) -> Figure:
     low.grid([0.0, -90.0, -180.0], ["0" + DEG, f"{MINUS}90" + DEG, f"{MINUS}180" + DEG], zero=False)
     low.curve([(math.log10(f), tf_lab.phase_lc(f, l, c, load)) for f in grid], "s1 thick")
     fig.line(top.px(math.log10(f0)), top.y, top.px(math.log10(f0)), low.y + low.h, "sec dot")
-    if peak_f > 0.0:
-        top.marker(math.log10(peak_f), peak_db, "s1f")
+    top.marker(math.log10(f0), at_f0, "s1f")
     low.marker(math.log10(f0), -90.0, "s1f")
     decade_ticks(low, 2, 5)
-    fig.text(6.0, s * 1.0, T(f"load {load:.1f} {OMEGA}: quality factor {q:.2f}, peak {peak_db:.1f} dB",
-                             f"负载 {load:.1f} {OMEGA}：品质因数 {q:.2f}，尖峰 {peak_db:.1f} dB"), "s")
+    fig.text(6.0, s * 1.0, T(f"load {load:.1f} {OMEGA}: quality factor {q:.2f}, gain at resonance {m(at_f0, 1)} dB",
+                             f"负载 {load:.1f} {OMEGA}：品质因数 {q:.2f}，谐振频率处增益 {m(at_f0, 1)} dB"), "s")
     fig.cursor = s * 0.4
     fig.legend([("line", "s1", T("exact curve", "精确曲线")), ("dash", "sec", T(f"asymptotes: 0 dB, then {MINUS}40 dB per decade", f"渐近线：0 dB，之后每十倍频程 {MINUS}40 dB"))])
     return fig
@@ -295,20 +298,20 @@ def fig_damping(load: float = 4.8) -> Figure:
 
 def damping_step(load: float) -> dict:
     row = load_row(load)
-    q, peak_db = v(row["quality_factor"]), v(row["peak_db"])
+    q, at_f0 = v(row["quality_factor"]), v(row["gain_at_the_resonant_frequency_db"])
     return {
         "number": load,
         "value": both(lambda: f"{load:.1f} {OMEGA}"),
-        "alt": both(lambda: (T(f"With a load of {load:.1f} ohms the quality factor is {q:.2f} and the gain rises to a peak of {peak_db:.1f} decibels "
-                               f"near the resonant frequency before it falls by 40 decibels per decade.",
-                               f"负载为 {load:.1f} 欧时，品质因数为 {q:.2f}，增益在谐振频率附近升到 {peak_db:.1f} 分贝的尖峰，然后每十倍频程下降 40 分贝。")
+        "alt": both(lambda: (T(f"With a load of {load:.1f} ohms the quality factor is {q:.2f}: at the resonant frequency the gain is {m(at_f0, 1)} decibels, "
+                               f"close to the top of a peak, before it falls by 40 decibels per decade.",
+                               f"负载为 {load:.1f} {OMEGA} 时，品质因数为 {q:.2f}：谐振频率处的增益为 {m(at_f0, 1)} dB，接近尖峰的顶点，之后每十倍频程下降 40 dB。")
                              if v(row["peak_frequency"]) > 0.0 else
                              T(f"With a load of {load:.1f} ohms the quality factor is {q:.2f}: the filter is so heavily damped that the gain has "
-                               f"no peak and never rises above 0 decibels.",
-                               f"负载为 {load:.1f} 欧时，品质因数为 {q:.2f}：滤波器阻尼很大，增益没有尖峰，始终不超过 0 分贝。"))),
+                               f"no peak and never rises above 0 decibels; at the resonant frequency it is {m(at_f0, 1)} decibels.",
+                               f"负载为 {load:.1f} {OMEGA} 时，品质因数为 {q:.2f}：滤波器阻尼很大，增益没有尖峰，始终不超过 0 dB；谐振频率处为 {m(at_f0, 1)} dB。"))),
         "readouts": [
             {"label": both(lambda: T("Quality factor", "品质因数")), "value": both(lambda: f"{q:.2f}")},
-            {"label": both(lambda: T("Peak", "尖峰")), "value": both(lambda: f"{peak_db:.1f} dB")},
+            {"label": both(lambda: T("Gain at resonance", "谐振频率处增益")), "value": both(lambda: f"{m(at_f0, 1)} dB")},
         ],
     }
 
@@ -321,7 +324,7 @@ def fig_zero() -> Figure:
     fig = Figure(262, T(f"A zero undoes a pole: above {f_zero / 1e3:.1f} kHz the slope is back to {m(slope)} dB per decade and the phase returns to {m(back)}{DEG}",
                         f"零点抵消一个极点：高于 {f_zero / 1e3:.1f} kHz 后，斜率回到每十倍频程 {m(slope)} dB，相位回到 {m(back)}{DEG}"),
                  T(f"Gain in decibels and phase in degrees of the loaded LC filter, with an ideal capacitor and with {1e3 * esr:.0f} m{OMEGA} in series with it",
-                   f"带负载 LC 滤波器的增益（分贝）和相位（度）：电容为理想电容，以及电容串联 {1e3 * esr:.0f} m{OMEGA} 两种情况"),
+                   f"带负载 LC 滤波器的增益和相位，单位分别为分贝和度：电容为理想电容，以及电容串联 {1e3 * esr:.0f} m{OMEGA} 两种情况"),
                  T(f"Two plots over a logarithmic frequency axis from 1 kilohertz to 10 megahertz, each with two curves that agree up to "
                    f"about 20 kilohertz. With the ideal capacitor the gain keeps falling by 40 decibels per decade and the phase stays at minus "
                    f"180 degrees. With the series resistance the fall becomes half as steep above the zero at {f_zero / 1e3:.1f} kilohertz, "
@@ -392,7 +395,7 @@ def fig_three() -> Figure:
     fig.cursor = size("small") * 0.8
     words = ((T("well damped", "阻尼充足"), "s1"), (T("the usual aim", "通常的设计目标"), "s2"), (T("nearly unstable", "接近失稳"), "s3"))
     fig.legend([("line", cls, T(f"phase margin {margin:.0f}{DEG}: {word}, overshoot {100 * v(row['overshoot']):.0f} %",
-                                f"相位裕度 {margin:.0f}{DEG}：{word}，超调 {100 * v(row['overshoot']):.0f} %"))
+                                f"相位裕度 {margin:.0f}{DEG}：{word}，超调量 {100 * v(row['overshoot']):.0f} %"))
                 for row, margin, (word, cls) in zip(rows, margins, words)])
     return fig
 
@@ -403,9 +406,9 @@ def fig_loop() -> Figure:
         T("Block diagram of the loop of this lesson", "本课环路的方框图"),
         T("Placeholder for a block diagram. The reference enters a subtraction; the measured output is taken away from it and the "
           "difference, the error, goes through the controller, the delay and the plant to the output, which is fed back to the subtraction.",
-          "方框图的占位图。参考值进入一个减法点，减去测得的输出；差值即误差，依次经过控制器、延迟和被控对象得到输出，输出再反馈到减法点。"),
+          "方框图的占位图。参考值进入一个比较点，减去测得的输出；差值即误差，依次经过控制器、延迟和被控对象得到输出，输出再反馈到比较点。"),
         [T("reference minus measured output", "参考值减去测得的输出"), T("= error: controller, delay, plant", "= 误差：控制器、延迟、被控对象"),
-         T("output, fed back to the subtraction", "输出，反馈到减法点"), T("loop gain T: once round the loop", "环路增益 T：绕环路一圈")], height=46.0 + size("text") * 8.2)
+         T("output, fed back to the subtraction", "输出，反馈到比较点"), T("loop gain T: once round the loop", "环路增益 T：绕环路一圈")], height=46.0 + size("text") * 8.2)
 
 
 def fig_error() -> Figure:
@@ -442,7 +445,7 @@ def fig_return() -> Figure:
     fig = Figure(226, T(f"At {f_180 / 1e3:.1f} kHz the loop returns a sine in step with itself; with {factor:.1f} times the gain it returns all of it",
                         f"在 {f_180 / 1e3:.1f} kHz，环路送回来的正弦与送出去的同相；增益增大到 {factor:.1f} 倍时，送回来的和送出去的一样大"),
                  T("A sine sent once round the loop at the frequency where the loop turns the phase by 180°, and what comes back after the subtraction",
-                   "在环路相移为 180° 的频率下，让一个正弦绕环路一圈，再经过减法点之后回来的信号"),
+                   "在环路相移为 180° 的频率下，让一个正弦绕环路一圈，再经过比较点之后回来的信号"),
                  T(f"Three sine curves over two periods of {period:.0f} microseconds, all in step. A dashed one of amplitude 1 is the "
                    f"signal sent round the loop. At the gain of the design, {back:.2f} of it returns. With {factor:.1f} times that gain the "
                    f"returning sine lies exactly on the one that was sent: the loop keeps it going without any input.",
@@ -469,7 +472,7 @@ def fig_margins() -> Figure:
     pm, gm, at_c = v(d["phase_margin"]), v(d["gain_margin"]), v(d["phase_at_crossover"])
     fig = Figure(280, T(f"Both margins are read on the loop gain: {pm:.1f}{DEG} of phase at crossover, {gm:.1f} dB of gain at {MINUS}180{DEG}",
                         f"两个裕度都从环路增益上读：穿越频率处有 {pm:.1f}{DEG} 的相位裕度，{MINUS}180{DEG} 处有 {gm:.1f} dB 的增益裕度"),
-                 T("Loop gain in decibels and its phase in degrees, against frequency", "环路增益（分贝）及其相位（度）随频率的变化"),
+                 T("Loop gain in decibels and its phase in degrees, against frequency", "环路增益及其相位随频率的变化，单位分别为分贝和度"),
                  T(f"Two plots over a logarithmic frequency axis from 100 hertz to 100 kilohertz. Above, the loop gain falls through 0 "
                    f"decibels at the crossover frequency, {f_c / 1e3:.2f} kilohertz. Below, the phase is minus {-at_c:.0f} degrees there: "
                    f"a bar from the line of minus 180 degrees up to the curve is the phase margin. The phase reaches minus 180 degrees at "
@@ -513,7 +516,7 @@ def fig_step(gain: float = 20e3) -> Figure:
     window = 1e3 * v(loop()["inputs"]["window"])
     s = size("small")
     y1 = s * 3.1
-    fig = Figure(y1 + 160 + s * 2.0, T("More gain makes the loop faster and eats its phase margin: the overshoot grows", "增益越大环路越快，相位裕度却越小：超调随之增大"),
+    fig = Figure(y1 + 160 + s * 2.0, T("More gain makes the loop faster and eats its phase margin: the overshoot grows", "增益越大环路越快，相位裕度却越小：超调量随之增大"),
                  T("Output of the closed loop after a step of its reference from 0 to 1, against time", "参考值从 0 跳到 1 之后闭环的输出随时间的变化"),
                  T(f"A step response over {window:.1f} milliseconds with a dashed line at the reference, 1. With the gain of the design the "
                    f"output reaches the reference quickly and passes it by a few percent; a dotted line marks the highest point. With "
@@ -530,7 +533,7 @@ def fig_step(gain: float = 20e3) -> Figure:
         plot.marker(t_peak, 1.0 + over, "s1f")
     plot.xaxis()
     plot.xticks([0, 0.5, 1.0, 1.5], ["0", "0.5", "1", "1.5 ms"])
-    fig.text(6.0, s * 1.0, T(f"integrator gain {krad(gain)}: overshoot {100 * over:.1f} %", f"积分增益 {krad(gain)}：超调 {100 * over:.1f} %"), "s")
+    fig.text(6.0, s * 1.0, T(f"integrator gain {krad(gain)}: overshoot {100 * over:.1f} %", f"积分增益 {krad(gain)}：超调量 {100 * over:.1f} %"), "s")
     fig.text(6.0, s * 2.4, T(f"crossover {f_c / 1e3:.2f} kHz, phase margin {pm:.1f}{DEG}", f"穿越频率 {f_c / 1e3:.2f} kHz，相位裕度 {pm:.1f}{DEG}"), "s")
     return fig
 
@@ -542,13 +545,14 @@ def step_step(gain: float) -> dict:
         "number": gain,
         "value": both(lambda: krad(gain)),
         "alt": both(lambda: T(f"With an integrator gain of {gain / 1e3:.0f} thousand radians per second the loop crosses over at {f_c / 1e3:.2f} "
-                              f"kilohertz with a phase margin of {pm:.1f} degrees, and the step response passes the reference by {100 * over:.1f} percent.",
-                              f"积分增益为每秒 {gain / 1e3:.0f} 千弧度时，环路的穿越频率为 {f_c / 1e3:.2f} 千赫，相位裕度 {pm:.1f} 度，"
-                              f"阶跃响应超过参考值 {100 * over:.1f} %。")),
+                              f"kilohertz with a phase margin of {pm:.1f} degrees, and the step response "
+                              + (f"passes the reference by {100 * over:.1f} percent." if over > 0.0005 else "reaches the reference with no overshoot."),
+                              f"积分增益为 {krad(gain)} 时，环路的穿越频率为 {f_c / 1e3:.2f} kHz，相位裕度 {pm:.1f}{DEG}，"
+                              + (f"阶跃响应的超调量为 {100 * over:.1f} %。" if over > 0.0005 else "阶跃响应没有超调。"))),
         "readouts": [
             {"label": both(lambda: T("Crossover frequency", "穿越频率")), "value": both(lambda: f"{f_c / 1e3:.2f} kHz")},
             {"label": both(lambda: T("Phase margin", "相位裕度")), "value": both(lambda: f"{pm:.1f}{DEG}")},
-            {"label": both(lambda: T("Overshoot", "超调")), "value": both(lambda: f"{100 * over:.1f} %")},
+            {"label": both(lambda: T("Overshoot", "超调量")), "value": both(lambda: f"{100 * over:.1f} %")},
         ],
     }
 
