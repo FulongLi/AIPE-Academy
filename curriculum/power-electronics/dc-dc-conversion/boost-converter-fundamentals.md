@@ -12,7 +12,7 @@ A source of 12 V cannot push current into a load at 24 V, yet one inductor, one 
 
 ## The key picture
 
-![A circuit: a voltage source feeds an inductor; from the far end of the inductor a switch goes down to the return line and a diode goes on to a capacitor and a load](../../../assets/power-electronics/dc-dc-steady-state/b1-circuit.svg)
+![A circuit: a voltage source feeds an inductor; from the far end of the inductor a transistor goes down to the return line and a diode goes on to a capacitor and a load](../../../assets/power-electronics/dc-dc-steady-state/b1-circuit.svg)
 
 *Figure 1. The boost converter: the switching cell with the source at its low-voltage port and a diode in the upper position.*
 

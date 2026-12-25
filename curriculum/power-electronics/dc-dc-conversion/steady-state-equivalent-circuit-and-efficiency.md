@@ -12,7 +12,7 @@ The two balances of the first lesson gave a conversion ratio that no real conver
 
 ## The key picture
 
-![A DC circuit in a row: the high-voltage port, an ideal transformer whose ratio is the duty cycle, one resistor in series, and the low-voltage port](../../../assets/power-electronics/dc-dc-steady-state/e1-circuit.svg)
+![A DC circuit in a row: a source at the high-voltage port, an ideal transformer for DC whose ratio is the duty cycle, one resistor in series, and a load at the low-voltage port](../../../assets/power-electronics/dc-dc-steady-state/e1-circuit.svg)
 
 *Figure 1. The switching cell in steady state: an ideal transformer for DC and one series resistor.*
 

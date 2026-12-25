@@ -12,7 +12,7 @@
 
 ## 核心图
 
-![依次连接的直流电路：高压端口、变比等于占空比的理想变压器、一只串联电阻、低压端口](../../../assets/power-electronics/dc-dc-steady-state/e1-circuit.zh-CN.svg)
+![依次连接的直流电路：高压端口的电源、变比等于占空比的理想直流变压器、一只串联电阻、低压端口的负载](../../../assets/power-electronics/dc-dc-steady-state/e1-circuit.zh-CN.svg)
 
 *图 1　稳态下的开关单元：一只理想直流变压器和一只串联电阻。*
 
