@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "p6-slot",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "slot-length",
+    "kind": "range",
+    "label": {
+      "en": "Length of the slot",
+      "zh-CN": "槽的长度"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "p6-slot.f01",
+      "number": 0.0,
+      "value": {
+        "en": "no slot",
+        "zh-CN": "不开槽"
+      },
+      "alt": {
+        "en": "No slot between the pads: clearance 5.0 millimetres, creepage 5.0 millimetres; the given creepage is not reached.",
+        "zh-CN": "焊盘之间不开槽：电气间隙 5.0 毫米，爬电距离 5.0 毫米；达不到给定的爬电距离。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Clearance",
+            "zh-CN": "电气间隙"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Creepage",
+            "zh-CN": "爬电距离"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the given distances",
+            "zh-CN": "对照给定距离"
+          },
+          "value": {
+            "en": "creepage short by 2.5 mm",
+            "zh-CN": "爬电距离还差 2.5 mm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p6-slot.f02",
+      "number": 4.0,
+      "value": {
+        "en": "4 mm",
+        "zh-CN": "4 mm"
+      },
+      "alt": {
+        "en": "A slot 4 millimetres long between the pads: clearance 5.0 millimetres, creepage 5.0 millimetres; the given creepage is not reached.",
+        "zh-CN": "焊盘之间开一道长 4 毫米的槽：电气间隙 5.0 毫米，爬电距离 5.0 毫米；达不到给定的爬电距离。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Clearance",
+            "zh-CN": "电气间隙"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Creepage",
+            "zh-CN": "爬电距离"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the given distances",
+            "zh-CN": "对照给定距离"
+          },
+          "value": {
+            "en": "creepage short by 2.5 mm",
+            "zh-CN": "爬电距离还差 2.5 mm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p6-slot.f03",
+      "number": 6.0,
+      "value": {
+        "en": "6 mm",
+        "zh-CN": "6 mm"
+      },
+      "alt": {
+        "en": "A slot 6 millimetres long between the pads: clearance 5.0 millimetres, creepage 5.0 millimetres; the given creepage is not reached.",
+        "zh-CN": "焊盘之间开一道长 6 毫米的槽：电气间隙 5.0 毫米，爬电距离 5.0 毫米；达不到给定的爬电距离。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Clearance",
+            "zh-CN": "电气间隙"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Creepage",
+            "zh-CN": "爬电距离"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the given distances",
+            "zh-CN": "对照给定距离"
+          },
+          "value": {
+            "en": "creepage short by 2.5 mm",
+            "zh-CN": "爬电距离还差 2.5 mm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p6-slot.f04",
+      "number": 8.0,
+      "value": {
+        "en": "8 mm",
+        "zh-CN": "8 mm"
+      },
+      "alt": {
+        "en": "A slot 8 millimetres long between the pads: clearance 5.0 millimetres, creepage 5.6 millimetres; the given creepage is not reached.",
+        "zh-CN": "焊盘之间开一道长 8 毫米的槽：电气间隙 5.0 毫米，爬电距离 5.6 毫米；达不到给定的爬电距离。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Clearance",
+            "zh-CN": "电气间隙"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Creepage",
+            "zh-CN": "爬电距离"
+          },
+          "value": {
+            "en": "5.6 mm",
+            "zh-CN": "5.6 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the given distances",
+            "zh-CN": "对照给定距离"
+          },
+          "value": {
+            "en": "creepage short by 1.9 mm",
+            "zh-CN": "爬电距离还差 1.9 mm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p6-slot.f05",
+      "number": 10.0,
+      "value": {
+        "en": "10 mm",
+        "zh-CN": "10 mm"
+      },
+      "alt": {
+        "en": "A slot 10 millimetres long between the pads: clearance 5.0 millimetres, creepage 7.0 millimetres; the given creepage is not reached.",
+        "zh-CN": "焊盘之间开一道长 10 毫米的槽：电气间隙 5.0 毫米，爬电距离 7.0 毫米；达不到给定的爬电距离。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Clearance",
+            "zh-CN": "电气间隙"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Creepage",
+            "zh-CN": "爬电距离"
+          },
+          "value": {
+            "en": "7.0 mm",
+            "zh-CN": "7.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the given distances",
+            "zh-CN": "对照给定距离"
+          },
+          "value": {
+            "en": "creepage short by 0.5 mm",
+            "zh-CN": "爬电距离还差 0.5 mm"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p6-slot",
+      "number": 12.0,
+      "value": {
+        "en": "12 mm",
+        "zh-CN": "12 mm"
+      },
+      "alt": {
+        "en": "A slot 12 millimetres long between the pads: clearance 5.0 millimetres, creepage 8.7 millimetres; both given distances are kept.",
+        "zh-CN": "焊盘之间开一道长 12 毫米的槽：电气间隙 5.0 毫米，爬电距离 8.7 毫米；两个给定距离都满足。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Clearance",
+            "zh-CN": "电气间隙"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Creepage",
+            "zh-CN": "爬电距离"
+          },
+          "value": {
+            "en": "8.7 mm",
+            "zh-CN": "8.7 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the given distances",
+            "zh-CN": "对照给定距离"
+          },
+          "value": {
+            "en": "both distances kept",
+            "zh-CN": "两个给定距离都满足"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p6-slot.f07",
+      "number": 14.0,
+      "value": {
+        "en": "14 mm",
+        "zh-CN": "14 mm"
+      },
+      "alt": {
+        "en": "A slot 14 millimetres long between the pads: clearance 5.0 millimetres, creepage 10.5 millimetres; both given distances are kept.",
+        "zh-CN": "焊盘之间开一道长 14 毫米的槽：电气间隙 5.0 毫米，爬电距离 10.5 毫米；两个给定距离都满足。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Clearance",
+            "zh-CN": "电气间隙"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Creepage",
+            "zh-CN": "爬电距离"
+          },
+          "value": {
+            "en": "10.5 mm",
+            "zh-CN": "10.5 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the given distances",
+            "zh-CN": "对照给定距离"
+          },
+          "value": {
+            "en": "both distances kept",
+            "zh-CN": "两个给定距离都满足"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "p6-slot.f08",
+      "number": 16.0,
+      "value": {
+        "en": "16 mm",
+        "zh-CN": "16 mm"
+      },
+      "alt": {
+        "en": "A slot 16 millimetres long between the pads: clearance 5.0 millimetres, creepage 12.4 millimetres; both given distances are kept.",
+        "zh-CN": "焊盘之间开一道长 16 毫米的槽：电气间隙 5.0 毫米，爬电距离 12.4 毫米；两个给定距离都满足。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Clearance",
+            "zh-CN": "电气间隙"
+          },
+          "value": {
+            "en": "5.0 mm",
+            "zh-CN": "5.0 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Creepage",
+            "zh-CN": "爬电距离"
+          },
+          "value": {
+            "en": "12.4 mm",
+            "zh-CN": "12.4 mm"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the given distances",
+            "zh-CN": "对照给定距离"
+          },
+          "value": {
+            "en": "both distances kept",
+            "zh-CN": "两个给定距离都满足"
+          }
+        }
+      ]
+    }
+  ]
+}
