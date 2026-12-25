@@ -272,7 +272,7 @@ MIT 6.003 Signals and Systems (Fall 2011, undergraduate, Prof. Dennis Freeman) i
 | Available public resources | Problem Sets, Lecture Notes |
 | Main knowledge areas (AIPE tags) | electrostatics, electric-potential, gauss-law, capacitance-dielectrics, dc-circuits, magnetostatics, biot-savart-ampere, faraday-induction, inductance-transformers, rc-rl-rlc-transients, ac-resonance-phasors, maxwell-equations-em-waves |
 | Relevant AIPE modules | `f.electromagnetism` (core), `f.dynamics` (partial), `f.ac` (partial), `f.magnetism` (partial), `f.dc-circuits` (introductory), `ps.transformers` (introductory), `ps.machines` (introductory) |
-| Lessons citing this course | `dc-circuit-fundamentals` |
+| Lessons citing this course | `dc-circuit-fundamentals`, `fields-flux-and-induction`, `fields-flux-and-induction-zh` |
 | Access limitations | No calendar page: pages/calendar/ answers HTTP 301 into a self-referencing redirect loop at resources/calendar/index.html (curl stops at the redirect limit, exit 47) and the course menu has no Calendar entry; the schedu…; pages/assignments/ and pages/exams/ behave the same way (301 redirect loop, not in the menu); problem sets live under Problem Solving, and sessions 13, 24 and 34 are only 'Exam N information' sessions with no exam page.; No lecture videos: pages/video-lectures/ and pages/lecture-videos/ are the same redirect loop and the menu lists no video section; the Lecture Notes resource listing (resources/lecture-notes/index.html) shows 25 slide P…; (+4 more in the JSON source) |
 | Verification | verified on 2026-10-20 (HTTP 200; syllabus HTTP 200) |
 
@@ -306,7 +306,7 @@ MIT 8.02 (Spring 2007) is MIT's first-year electricity-and-magnetism course, the
 | Available public resources | Lecture Notes, Problem Sets, Problem Set Solutions, Exams, Exam Solutions |
 | Main knowledge areas (AIPE tags) | maxwell-equations, quasistatics, electrostatics-and-potential, dielectric-conducting-magnetic-media, plane-waves, transmission-lines, smith-chart, waveguides-and-resonators, field-energy-and-forces, magnetic-circuits, rotating-machines, antennas-and-radiation |
 | Relevant AIPE modules | `f.electromagnetism` (core), `f.magnetism` (partial), `ps.machines` (partial), `ps.components` (introductory), `f.dynamics` (introductory) |
-| Lessons citing this course | — |
+| Lessons citing this course | `fields-flux-and-induction`, `fields-flux-and-induction-zh`, `magnetic-circuits-and-inductance`, `magnetic-circuits-and-inductance-zh` |
 | Access limitations | No lecture videos are published for this course; the resource types listed are lecture notes, problem sets with solutions, and exams with solutions only.; All substantive material (20 lecture-note PDFs, 11 problem sets and 11 solution PDFs, 2 quizzes and 2 solution PDFs, 3 formula-sheet PDFs) is in PDF files that were not opened; only listing titles and counts were record…; The required text is the instructor's own course notes, referenced on the readings page by section numbers only and not published as a file on these pages; the Haus/Melcher text is described as out of print and is linke…; (+6 more in the JSON source) |
 | Verification | verified on 2026-10-20 (HTTP 200; syllabus HTTP 200) |
 
@@ -491,7 +491,7 @@ Also relevant (primary domain elsewhere): MIT 6.013, MIT 6.302, MIT 22.081J, MIT
 | Available public resources | Problem Sets, Problem Set Solutions, Exams, Exam Solutions, Open Textbooks |
 | Main knowledge areas (AIPE tags) | three-phase-circuits, complex-power, transmission-lines, transformers, per-unit-system, symmetrical-components, load-flow, faults-and-protection, hvdc, electromechanics, synchronous-machines, induction-machines, dc-and-pm-machines, motor-drives |
 | Relevant AIPE modules | `ps.three-phase` (core), `ps.components` (core), `ps.transformers` (partial), `ps.per-unit` (partial), `ps.faults` (core), `ps.machines` (core), `ps.power-flow` (partial), `f.magnetism` (partial), `ps.protection` (introductory), `pe.inverters` (introductory), `pe.rectifiers` (introductory), `pe.topologies` (introductory), `pe.buck` (introductory), `pe.boost` (introductory), `pe.applications` (introductory), `ps.dc-grids` (introductory) |
-| Lessons citing this course | `phasors-impedance-and-ac-power`, `phasors-impedance-and-ac-power-zh`, `three-phase-fundamentals` |
+| Lessons citing this course | `magnetic-circuits-and-inductance`, `magnetic-circuits-and-inductance-zh`, `phasors-impedance-and-ac-power`, `phasors-impedance-and-ac-power-zh`, `three-phase-fundamentals` |
 | Access limitations | No lecture-notes page and no lecture videos exist for this course: the learning-resource types are Problem Sets, Problem Set Solutions, Exams, Exam Solutions and Open Textbooks, and probes of pages/lecture-notes/, pages…; Chapter 7 of the course notes (Power electric motor drives) is stated on the readings page as not available on MIT OpenCourseWare; the readings page also points out that the notes have no power-electronics chapter.; PDF content (course-note chapters, the combined open textbook, problem sets, solutions, quizzes) and the assn07.m program file were not opened or downloaded, per the metadata-only rule; depth within each chapter or assi…; (+3 more in the JSON source) |
 | Verification | verified on 2026-10-20 (HTTP 200; syllabus HTTP 200) |
 

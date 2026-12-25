@@ -21,14 +21,14 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Engineering Mathematics | `f.quantities` Quantities, units and algebra | available | `dc-circuit-fundamentals` (available); `first-circuit-zh` (available) | MIT 22.081J (introductory); MIT 8.21 (introductory) | — |
 | Engineering Mathematics | `f.calculus` Calculus and differential equations | draft | `rates-areas-and-first-order-equations` (draft); `rates-areas-and-first-order-equations-zh` (draft) | MIT 18.01SC (core); MIT 18.02SC (core); MIT 18.03SC (partial) | `f.quantities` |
 | Engineering Mathematics | `f.linear-algebra` Linear algebra and state space | planned | — | MIT 18.06SC (core); MIT 18.02SC (partial); MIT 18.03SC (partial) | `f.quantities` |
-| Physics | `f.electromagnetism` Electricity and magnetism | planned | — | MIT 6.013 (core); MIT 8.02 (core); MIT 6.012 (partial); MIT 6.685 (partial); MIT 8.21 (introductory) | `f.quantities`, `f.calculus` |
+| Physics | `f.electromagnetism` Electricity and magnetism | draft | `fields-flux-and-induction` (draft); `fields-flux-and-induction-zh` (draft) | MIT 6.013 (core); MIT 8.02 (core); MIT 6.012 (partial); MIT 6.685 (partial); MIT 8.21 (introductory) | `f.quantities`, `f.calculus` |
 | Electrical Circuits | `f.dc-circuits` DC circuits | available | `dc-circuit-fundamentals` (available); `first-circuit-zh` (available) | MIT 6.002 (core); MIT 8.02 (introductory) | `f.quantities` |
 | Electrical Circuits | `f.dynamics` Energy storage dynamics | draft | `capacitors-inductors-and-rc-rl-transients` (draft); `capacitors-inductors-and-rc-rl-transients-zh` (draft) | MIT 6.002 (core); MIT 18.03SC (partial); MIT 8.02 (partial); MIT 6.013 (introductory) | `f.dc-circuits`, `f.calculus` |
 | Electrical Circuits | `f.ac` Waveforms and AC | draft | `periodic-waveforms-average-rms-and-harmonics` (draft); `periodic-waveforms-average-rms-and-harmonics-zh` (draft); `phasors-impedance-and-ac-power` (draft); `phasors-impedance-and-ac-power-zh` (draft) | MIT 18.03SC (partial); MIT 6.002 (partial); MIT 8.02 (partial) | `f.quantities`, `f.dynamics` |
 | Electronics Fundamentals | `f.electronics` Basic electronic devices | planned | — | MIT 6.002 (core); MIT 6.012 (core); MIT 2.627 (partial) | `f.dc-circuits`, `f.dynamics` |
 | Signals, Systems and Feedback | `f.signals` Signals and feedback | planned | — | MIT 18.03SC (core); MIT 6.003 (core); MIT 6.002 (partial); MIT 6.012 (partial); MIT 6.302 (partial); MIT 18.06SC (introductory) | `f.dynamics`, `f.ac` |
 | Programming, Scientific Computing and Numerical Methods | `f.computation` Computation and numerics | planned | — | MIT 6.691 (partial); MIT 18.01SC (introductory); MIT 18.03SC (introductory); MIT 6.003 (introductory); MIT EC.S07 (introductory) | `f.quantities`, `f.dynamics` |
-| Magnetism and Engineering Measurement | `f.magnetism` Magnetism and measurement | planned | — | MIT 6.013 (partial); MIT 6.061 (partial); MIT 6.685 (partial); MIT 8.02 (partial); MIT 6.002 (introductory); MIT 6.003 (introductory); MIT 6.334 (introductory) | `f.dynamics`, `f.electronics` |
+| Magnetism and Engineering Measurement | `f.magnetism` Magnetism and measurement | draft | `magnetic-circuits-and-inductance` (draft); `magnetic-circuits-and-inductance-zh` (draft) | MIT 6.013 (partial); MIT 6.061 (partial); MIT 6.685 (partial); MIT 8.02 (partial); MIT 6.002 (introductory); MIT 6.003 (introductory); MIT 6.334 (introductory) | `f.dynamics`, `f.electronics` |
 
 ### Power Electronics
 
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 12 |
+| draft | 14 |
 | outline | 9 |
-| planned | 42 |
+| planned | 40 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

@@ -2430,7 +2430,12 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "fields-flux-and-induction",
+        "fields-flux-and-induction-zh",
+        "magnetic-circuits-and-inductance",
+        "magnetic-circuits-and-inductance-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -2618,6 +2623,8 @@
         "Open Textbooks"
       ],
       "lessons": [
+        "magnetic-circuits-and-inductance",
+        "magnetic-circuits-and-inductance-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
         "three-phase-fundamentals"
@@ -4322,7 +4329,9 @@
         "Lecture Notes"
       ],
       "lessons": [
-        "dc-circuit-fundamentals"
+        "dc-circuit-fundamentals",
+        "fields-flux-and-induction",
+        "fields-flux-and-induction-zh"
       ],
       "level": [
         "Undergraduate"

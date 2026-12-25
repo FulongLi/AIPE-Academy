@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 425.58" width="290" height="280.5" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The same field strength gives 0.375 T in the core and 0.63 mT in air</title>
+<desc id="figure-desc">Two straight lines from the origin. The steep one is the core, with a relative permeability of 597: at 500 amperes per metre it reaches 0.375 tesla. The other is air and can hardly be told from the horizontal axis: at the same field strength it reaches only 0.63 millitesla.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The same field strength gives 0.375 T</text>
+<text x="6" y="51.28" class="t">in the core and 0.63 mT in air</text>
+<text x="6" y="75.48" class="s secf">Flux density in tesla against field strength</text>
+<text x="6" y="99.68" class="s secf">in amperes per metre, for the core and for</text>
+<text x="6" y="123.88" class="s secf">air</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="133.64" x2="420" y2="133.64" class="grid thin"/>
+<text x="48.9" y="139.48" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="97.27" x2="420" y2="97.27" class="grid thin"/>
+<text x="48.9" y="103.11" class="s secf num" text-anchor="end">0.2</text>
+<line x1="58" y1="60.91" x2="420" y2="60.91" class="grid thin"/>
+<text x="48.9" y="66.75" class="s secf num" text-anchor="end">0.3</text>
+<line x1="58" y1="24.55" x2="420" y2="24.55" class="grid thin"/>
+<text x="48.9" y="30.39" class="s secf num" text-anchor="end">0.4</text>
+<line x1="58" y1="170" x2="420" y2="170" class="zero thin"/>
+<polyline points="58,170 387.09,33.64" class="s1 thick"/>
+<polyline points="58,170 387.09,169.77" class="s2 thick"/>
+<circle cx="387.09" cy="33.64" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="387.09" cy="169.77" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="373.44" y="29.08" class="s" text-anchor="end">0.375 T</text>
+<text x="373.44" y="156.34" class="s" text-anchor="end">0.63 mT</text>
+<text x="58" y="190.86" class="s secf num" text-anchor="middle">0</text>
+<text x="222.55" y="190.86" class="s secf num" text-anchor="middle">250</text>
+<text x="387.09" y="190.86" class="s secf num" text-anchor="middle">500 A/m</text>
+</g>
+<g transform="translate(0 344.71)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">core, relative permeability 597 (assumed)</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s2 thick"/>
+<text x="48.48" y="65.09" class="s">air</text>
+</g>
+</svg>

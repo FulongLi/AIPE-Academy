@@ -72,7 +72,8 @@
         {
           "id": "f.electromagnetism",
           "lessons": [
-            "fields-flux-and-induction"
+            "fields-flux-and-induction",
+            "fields-flux-and-induction-zh"
           ]
         },
         {
@@ -84,7 +85,8 @@
         {
           "id": "f.magnetism",
           "lessons": [
-            "magnetic-circuits-and-inductance"
+            "magnetic-circuits-and-inductance",
+            "magnetic-circuits-and-inductance-zh"
           ]
         },
         {
@@ -596,18 +598,6 @@
       "language": "en",
       "learning_objective": "Decide from a circuit whether a diode or transistor conducts and estimate its on-state drop.",
       "prerequisites": [
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "magnetic-circuits-and-inductance",
-      "kind": "planned",
-      "title": "Magnetic circuits, inductance and saturation",
-      "module": "f.magnetism",
-      "language": "en",
-      "learning_objective": "Compute inductance and peak flux density of a gapped core from a reluctance model and say what saturation does to an inductor.",
-      "prerequisites": [
-        "fields-flux-and-induction",
         "capacitors-inductors-and-rc-rl-transients"
       ]
     },
@@ -1760,17 +1750,6 @@
       "learning_objective": "Estimate junction-to-ambient resistance from copper area and thermal vias and decide when a heat sink is needed.",
       "prerequisites": [
         "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
-      "slug": "fields-flux-and-induction",
-      "kind": "planned",
-      "title": "Electric and magnetic fields, flux and induction",
-      "module": "f.electromagnetism",
-      "language": "en",
-      "learning_objective": "Relate voltage to changing flux linkage and current to magnetic field with Faraday's and Ampere's laws.",
-      "prerequisites": [
-        "rates-areas-and-first-order-equations"
       ]
     },
     {
