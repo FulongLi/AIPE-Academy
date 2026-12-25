@@ -24,7 +24,7 @@ Every lesson of this course comes with a small Python program that computes its 
 
 To Python `150` is a number and nothing more. The unit lives in the head of whoever typed it, and a wrong prefix passes without a word. Figure 2 shows what that costs.
 
-The rule that prevents it: inside the program every quantity is in SI base units, such as volts, amperes, henries, farads, seconds and hertz. A prefix is applied once where a value is typed in and once where a result is printed.
+The rule that prevents it: inside the program every quantity is in SI units without prefixes, such as volts, amperes, henries, farads, seconds and hertz. A prefix is applied once where a value is typed in and once where a result is printed.
 
 ```python
 MILLI, MICRO, KILO = 1e-3, 1e-6, 1e3
@@ -46,7 +46,10 @@ print(f"{amps:.2f} A, or {amps / MILLI:.0f} mA")
 
 A calculation that will be used again is written as a function. Its arguments have names and default values, so a call states only what differs from the design point, and nobody has to remember the order of five numbers.
 
+The function `ripple` of the worked example lies in the lab. Start Python in the folder `labs/foundations` and import it; the blocks of this lesson continue one another in one session.
+
 ```python
+from engineering_calculation import ripple
 result = ripple(frequency=200e3)
 print(result["current_ripple"])
 ```
@@ -63,9 +66,10 @@ The function returns a dictionary in which every quantity is a pair of `value` a
 
 *Figure 4. A time built by adding 10 μs again and again, compared with the product it should be.*
 
-Python stores a number such as `0.1` in binary, with about 16 significant digits. Most decimal fractions do not fit exactly, so every operation rounds a little.
+Python stores a number such as `0.1` in binary, with about 16 significant digits. Most decimal fractions do not fit exactly, so most operations round a little.
 
 ```python
+import math
 print(0.1 + 0.2)
 print(0.1 + 0.2 == 0.3)
 print(math.isclose(0.1 + 0.2, 0.3))
@@ -77,7 +81,9 @@ False
 True
 ```
 
-Two habits follow. Never compare computed numbers with `==`; ask with `math.isclose` whether they agree within a tolerance. And do not build a time by adding a step again and again, because the roundings pile up as in Figure 4; a counter times the step rounds once.
+Two habits follow. Never compare computed numbers with `==`; ask with `math.isclose`, from the module `math` that comes with Python, whether they agree within a tolerance. That tolerance is relative, so for a value that should be zero give `abs_tol`.
+
+And do not build a time by adding a step again and again, because the roundings pile up as in Figure 4; a counter times the step rounds once.
 
 ## Checks that stop a wrong result
 
@@ -85,9 +91,11 @@ Two habits follow. Never compare computed numbers with `==`; ask with `math.iscl
 
 *Figure 5. Rise and fall of the inductor current in one period, by the formula and by a variant with one mistake.*
 
-A program that runs is not yet a program that is right. Three kinds of check cost a line each, and each compares two routes to the same quantity.
+A program that runs is not yet a program that is right. Three kinds of check cost a line or two each, and the last two compare two routes to the same quantity.
 
-Inputs are validated: a negative inductance, or an output voltage above the input, raises an error that says what is wrong. A balance is asserted: the current falls in a period by as much as it rises, the capacitor loses the charge it gains, and the source delivers the power the load takes. A limiting case is tried: at a thousand times the frequency the ripple must be a thousandth.
+Inputs are validated: a negative inductance, or an output voltage above the input, raises a `ValueError`. A balance is asserted: the current falls in a period by as much as it rises. A limiting case is tried: at 1000 times the frequency the ripple must be 1/1000 of what it was.
+
+An `assert` is for mistakes of the program itself, and Python drops it when started with `-O`; what a user may type wrongly is refused with `raise ValueError`.
 
 Figure 5 shows a balance at work. A variant of the function lets the current rise during the whole period, an easy slip, and the assertion stops it:
 
@@ -119,7 +127,7 @@ The rows of `#` are already a plot. The labs of this course print numbers only; 
 
 ## Worked example
 
-The small converter: 24 V in, 12 V out, 150 μH, 100 μF, a load of 4.8 Ω, switched at 100 kHz. The whole calculation is one function of the lab:
+The small converter: 24 V in, 12 V out, 150 μH, 100 μF, a load of 4.8 Ω, switched at 100 kHz. The ripple is one function of the lab; the load current, the power and two more balances, of charge and of power, are computed around it by the lab's `analyse`:
 
 ```python
 def ripple(v_in=24.0, v_out=12.0, inductance=150e-6, capacitance=100e-6, frequency=100e3):
@@ -136,10 +144,10 @@ def ripple(v_in=24.0, v_out=12.0, inductance=150e-6, capacitance=100e-6, frequen
             "voltage_ripple": {"value": rise / (8.0 * frequency * capacitance), "unit": "V"}}
 ```
 
-1. Givens: the defaults are the converter in SI units, and the two `if` statements refuse anything that is not positive and finite.
+1. Givens: the defaults are the converter in SI units. The first `if` refuses an input that is not positive and finite, the second an output voltage that is not below the input.
 2. Operating point: the duty cycle is 0.5 and the period 10 μs.
 3. Current ripple: the current rises by 0.40 A and falls by 0.40 A, so the assertion passes.
-4. Voltage ripple: 0.40 A/(8 × 100 kHz × 100 μF) = 5.0 mV.
+4. Voltage ripple: the last line of the function gives 5.0 mV.
 5. Against the load current of 2.5 A the ripple is 16 %, and the current peaks at 2.70 A.
 6. Power balance: 30 W from the source, 30 W in the load.
 7. The variant with the mistake finds a rise of 0.80 A against the fall of 0.40 A and is refused.
@@ -169,7 +177,7 @@ The third command is the prefix mistake of Figure 2. The script runs and prints 
 <details><summary>Answers</summary>
 
 1. 470 nF is `470e-9` in farads. The value typed is 1000 times too large.
-2. `False`, because the sum is stored as `0.30000000000000004`. Write `math.isclose(0.1 + 0.2, 0.3)`, which is `True`.
+2. `False`, because the sum is stored as a number that prints as `0.30000000000000004`. Write `math.isclose(0.1 + 0.2, 0.3)`, which is `True`.
 3. Twice the inductance, so 0.20 A; the voltage ripple is 0.20 A/(8 × 100 kHz × 100 μF) = 2.5 mV.
 4. Volt-second balance: the rise of the current during the on-time against its fall during the rest of the period. The true values are 0.4 A and 0.4 A; a rise of 0.8 A does not come down again.
 5. Every addition rounds, and the roundings pile up: after a million additions the lab finds a relative error of about `2e-11`, where one multiplication rounds once, by about `1e-16`.

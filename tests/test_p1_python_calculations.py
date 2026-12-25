@@ -47,6 +47,7 @@ class PythonCalculations(LessonChecks, unittest.TestCase):
             f(1e3 * v(ripple["voltage_ripple"]), 1, "mV"), f(100 * v(ripple["ripple_share"]), 0, "%"),
             f(v(ripple["peak_current"]), 2, "A"), f(v(wrong["rise"]), 2, "A"),
             f(1e6 * v(c["floating_point"]["accumulation"]["step"]), 0, MU + "s"),
+            f(v(c["checks"]["limiting_case"]["frequency"]) / v(i["frequency"]), 0),
         ]
 
     def code_blocks(self, language: str = "en") -> list[tuple[str, str]]:
@@ -56,14 +57,15 @@ class PythonCalculations(LessonChecks, unittest.TestCase):
     def test_statements_about_the_numbers_hold(self):
         d = lab.analyse()
         point, ripple, wrong = d["operating_point"], d["ripple"], d["wrong_formula"]
-        # The worked example: 0.40 A / (8 x 100 kHz x 100 uF) = 5.0 mV; 16 % of 2.5 A; the peak; the two powers.
+        # The worked example: the last line of the function, 0.40 A / (8 x 100 kHz x 100 uF), gives 5.0 mV; 16 % of 2.5 A;
+        # the peak; the two powers.
         self.assertAlmostEqual(v(ripple["voltage_ripple"]), v(ripple["current_ripple"]) / (8 * 100e3 * 100e-6))
         self.assertAlmostEqual(v(ripple["ripple_share"]), v(ripple["current_ripple"]) / v(point["output_current"]))
         self.assertAlmostEqual(v(ripple["peak_current"]), v(point["output_current"]) + v(ripple["current_ripple"]) / 2)
         self.assertAlmostEqual(v(d["checks"]["power_balance"]["from_the_source"]), v(point["power"]))
         self.assertTrue(wrong["refused"])
         self.assertGreater(v(wrong["rise"]), v(wrong["fall"]))
-        # "at a thousand times the frequency the ripple must be a thousandth"
+        # "at 1000 times the frequency the ripple must be 1/1000 of what it was"
         limit = d["checks"]["limiting_case"]
         self.assertAlmostEqual(v(limit["frequency"]), 1000 * v(d["inputs"]["frequency"]))
         self.assertAlmostEqual(1000 * v(limit["current_ripple"]), v(ripple["current_ripple"]))
@@ -76,24 +78,35 @@ class PythonCalculations(LessonChecks, unittest.TestCase):
             self.assertIn(("text", wrong["message"] + "\n"), self.code_blocks(language))
 
     def test_every_python_block_is_the_labs_or_prints_what_the_lesson_says(self):
+        # The blocks are run as a newcomer would type them: in the order printed, in one session that starts empty,
+        # with Python started in the folder of the lab. Nothing but what the lesson shows is there, so a block that
+        # needs an import the lesson does not show fails here.
         source = (ROOT / LAB).read_text(encoding="utf-8")
         blocks = self.code_blocks()
         python = [k for k, (kind, _) in enumerate(blocks) if kind == "python"]
         self.assertEqual(len(python), 5)
+        self.assertIn("folder `labs/foundations`", self.text())
+        self.assertIn("continue one another", self.text())
+        self.assertIn("`labs/foundations` 文件夹", self.text(language="zh-CN"))
+        session: dict = {}
         excerpts = runs = 0
         for k in python:
             body = blocks[k][1]
             self.assertLessEqual(len(body.splitlines()), 12, "a block of more than a dozen lines")
-            if body in source:
-                excerpts += 1
-                continue
-            self.assertEqual(blocks[k + 1][0], "text", f"a block that is not an excerpt needs its output after it:\n{body}")
             printed = io.StringIO()
             with contextlib.redirect_stdout(printed):
-                exec(body, dict(vars(lab)))
+                exec(body, session)
+            if body in source:
+                excerpts += 1
+                self.assertEqual(printed.getvalue(), "")
+                continue
+            self.assertEqual(blocks[k + 1][0], "text", f"a block that is not an excerpt needs its output after it:\n{body}")
             self.assertEqual(printed.getvalue(), blocks[k + 1][1], body)
             runs += 1
         self.assertEqual((excerpts, runs), (1, 4))
+        # The function the session imports is the one the worked example prints.
+        self.assertIs(session["ripple"].__globals__["math"], math)
+        self.assertEqual(session["ripple"]()["current_ripple"], lab.ripple()["current_ripple"])
         # The excerpt is the whole function of the worked example.
         function = next(body for kind, body in blocks if kind == "python" and body in source)
         self.assertTrue(function.startswith("def ripple("))
@@ -141,7 +154,13 @@ class PythonCalculations(LessonChecks, unittest.TestCase):
         for row in c["calls"]:
             self.assertIn(row["call"], calls)
             self.assertIn(f"{v(row['current_ripple']):.2f} A", calls)
-            self.assertIn(f"{1e3 * v(row['voltage_ripple']):.2f} mV", calls)
+            self.assertIn(figures.millivolts(v(row["voltage_ripple"])), calls)
+        self.assertEqual([figures.millivolts(v(row["voltage_ripple"])) for row in c["calls"]], ["5.0 mV", "1.25 mV", "15.96 mV"])
+        # The Chinese figures leave no English phrase beside the names of the program.
+        for name in ("p1-chain.zh-CN.svg", "p1-chain.zh-CN.narrow.svg"):
+            content = (ROOT / figures.OUT / name).read_text(encoding="utf-8")
+            self.assertNotIn("voltage ripple", content)
+            self.assertIn("电压纹波 = rise", content)
         balance = shown("p1-balance")
         for amps in (v(c["wrong_formula"]["rise"]), v(c["wrong_formula"]["fall"])):
             self.assertIn(f"{amps:.1f} A", balance)

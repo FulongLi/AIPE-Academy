@@ -154,6 +154,11 @@ def fig_order() -> Figure:
     return fig
 
 
+def constants(ratio: float) -> str:
+    """A step as a multiple of the time constant, in English: 0.5 time constants, 1 time constant."""
+    return f"{short(ratio)} time constant" + ("" if ratio == 1.0 else "s")
+
+
 def stability_row(ratio: float) -> dict:
     return next(row for row in stepping()["against_step_ratio"] if v(row["step_ratio"]) == ratio)
 
@@ -207,9 +212,9 @@ def fig_stability(ratio: float = DEFAULT_RATIO) -> Figure:
                    f"straight pieces runs a little above it and settles at {volts:.0f} V as well. A dashed line marks {volts:.0f} V. "
                    f"The limit of the method is a step of {limit:.2f} milliseconds, twice the time constant.",
                    f"精确曲线平滑地升到 {volts:.0f} V。步长为时间常数的 {short(DEFAULT_RATIO)} 倍时，折线略高于它，同样稳定在 {volts:.0f} V。"
-                   f"虚线标出 {volts:.0f} V。这种算法的极限步长是 {limit:.2f} 毫秒，即时间常数的两倍。"),
+                   f"虚线标出 {volts:.0f} V。这种方法的极限步长是 {limit:.2f} 毫秒，即时间常数的两倍。"),
                  fixed=True)
-    fig.text(6.0, s * 1.0, T(f"step {step}, {short(ratio)} time constants: {verdict}", f"步长 {step}，为时间常数的 {short(ratio)} 倍：{verdict}"), "s")
+    fig.text(6.0, s * 1.0, T(f"step {step}, {constants(ratio)}: {verdict}", f"步长 {step}，为时间常数的 {short(ratio)} 倍：{verdict}"), "s")
     fig.text(6.0, s * 2.45, T(f"each step multiplies the distance to {volts:.0f} V by {factor}", f"每走一步，到 {volts:.0f} V 的距离乘以 {factor}"), "s")
     fig.text(6.0, s * 3.9, T(f"largest error in the window: {error}", f"图示范围内的最大误差：{error}"), "s")
     plot = Plot(fig, 40, top, 380, 150, (0.0, ms(d["stability"]["window"])), (low, high))
@@ -241,20 +246,21 @@ def stability_step(ratio: float) -> dict:
         volts = v(stepping()["inputs"]["voltage"])
         factor = v(row["factor_per_step"])
         if not row["stable"]:
-            return T(f"Step {step}, {short(ratio)} time constants: unstable. The stepped voltage jumps from one side of {volts:.0f} V to "
-                     f"the other and further away at every step; the largest error in the window is {error}.",
-                     f"步长 {step}，为时间常数的 {short(ratio)} 倍：不稳定。算出的电压在 {volts:.0f} V 两侧来回跳，每一步都离得更远；图示范围内的最大误差为 {error}。")
+            outside = any(not -6.0 <= volt <= 30.0 for volt in row["points"]["voltage"]["values"])
+            return T(f"Step {step}, {constants(ratio)}: unstable. The stepped voltage jumps from one side of {volts:.0f} V to "
+                     f"the other and further away at every step{', partly off the scale of the picture' if outside else ''}; the largest error in the window is {error}.",
+                     f"步长 {step}，为时间常数的 {short(ratio)} 倍：不稳定。算出的电压在 {volts:.0f} V 两侧来回跳，每一步都离得更远{'，部分超出图的范围' if outside else ''}；图示范围内的最大误差为 {error}。")
         if factor < 0:
-            return T(f"Step {step}, {short(ratio)} time constants: stable. The stepped voltage jumps from one side of {volts:.0f} V to the "
+            return T(f"Step {step}, {constants(ratio)}: stable. The stepped voltage jumps from one side of {volts:.0f} V to the "
                      f"other and closer at every step; the largest error is {error}.",
                      f"步长 {step}，为时间常数的 {short(ratio)} 倍：稳定。算出的电压在 {volts:.0f} V 两侧来回跳，每一步都更靠近；最大误差为 {error}。")
-        return T(f"Step {step}, {short(ratio)} time constants: stable. The stepped voltage rises to {volts:.0f} V without crossing it; "
+        return T(f"Step {step}, {constants(ratio)}: stable. The stepped voltage rises to {volts:.0f} V without crossing it; "
                  f"the largest error against the exact curve is {error}.",
                  f"步长 {step}，为时间常数的 {short(ratio)} 倍：稳定。算出的电压升到 {volts:.0f} V，不越过它；与精确曲线相比的最大误差为 {error}。")
 
     return {
         "number": ratio,
-        "value": both(lambda: T(f"{short(ratio)} time constants", f"时间常数的 {short(ratio)} 倍")),
+        "value": both(lambda: T(f"{constants(ratio)}", f"时间常数的 {short(ratio)} 倍")),
         "alt": both(alt),
         "readouts": [
             {"label": both(lambda: T("Step", "步长")), "value": both(lambda: stability_readouts(ratio)[0])},
@@ -281,7 +287,7 @@ def fig_time_scales() -> Figure:
                    f"times with a period of about {natural:.0f} microseconds and settles; the ripple of the switching shows only as "
                    f"the thickness of the line. Below, the last {steps_module.ZOOM_PERIODS * period:.0f} microseconds, stretched: three "
                    f"triangles of {period:.0f} microseconds each with a ripple of {ripple:.1f} A.",
-                   f"同一电流的两幅图。上图是 {end:.0f} 毫秒：电流冲到 {highest:.1f} A，以约 {natural:.0f} 微秒的周期摆动几次后稳定下来；"
+                   f"同一电流的两幅图。上图是 {end:.0f} 毫秒：电流冲到 {highest:.1f} A，以约 {natural:.0f} 微秒的周期振荡几次后稳定下来；"
                    f"开关造成的纹波只表现为线条的粗细。下图把最后 {steps_module.ZOOM_PERIODS * period:.0f} 微秒拉开：三个三角形，每个 "
                    f"{period:.0f} 微秒，纹波 {ripple:.1f} A。"))
     top = Plot(fig, 40, 12, 380, 96, (0.0, end), (-2.0, 12.0))

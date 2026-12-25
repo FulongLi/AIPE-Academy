@@ -32,7 +32,8 @@ Outputs (JSON)
     rc                 time constant, exact curve, three stepped curves, the first two steps
     at_one_time_constant   values and errors of both rules at t = tau (the worked example)
     convergence        error at t = tau against the step for both rules, and the observed orders
-    stability          the limit of forward Euler, in theory and found by trying
+    stability          the limit of forward Euler, in theory and found by trying, for the RC step
+                       and for the filter with its load
     against_step_ratio the stepped curve for a list of steps (the steps of the lesson's figure)
     two_time_scales    the converter stepped through its start-up, and the count of steps; the
                        long curves are lists of values with one unit, every fourth period only
@@ -40,7 +41,7 @@ Outputs (JSON)
 
 Validation performed by the script
     The observed orders must lie near 1 and 2; the stability limit found by trying must agree
-    with twice the time constant; halving the step, the closed form and the energy balance of
+    with twice the time constant, and the one of forward Euler on the filter with theory; halving the step, the closed form and the energy balance of
     the filter must agree for the fine step; the stepped converter must end with the ripple
     that volt-second balance gives. The script raises if one of them fails.
 
@@ -135,6 +136,33 @@ def filter_step(i: float, v: float, dt: float, source: float, l: float, c: float
     di, dv = filter_slopes(i, v, source, l, c, r)
     di, dv = filter_slopes(i + 0.5 * dt * di, v + 0.5 * dt * dv, source, l, c, r)
     return i + dt * di, v + dt * dv
+
+
+def filter_euler_limit(l: float, c: float, r: float) -> float:
+    """The longest step in s for which forward Euler on the filter closes in on its end value (theory).
+
+    A step multiplies each mode of the circuit by 1 + s dt, s being a root of s^2 + s/(RC) + 1/(LC); that factor
+    is below 1 in size while dt < -2 Re(s)/|s|^2. For a filter that swings, both roots give L/R."""
+    middle, root = -1.0 / (2.0 * r * c), cmath.sqrt(1.0 / (2.0 * r * c) ** 2 - 1.0 / (l * c))
+    return min(-2.0 * s.real / abs(s) ** 2 for s in (middle + root, middle - root))
+
+
+def filter_euler_limit_by_trying(l: float, c: float, r: float) -> float:
+    """The same limit found by stepping: the step at which the distance from the end value stops shrinking, in s."""
+    def closes_in(dt: float) -> bool:
+        i, v = -1.0 / r, -1.0  # the distances of current and voltage from their end values, for a step of 1 V
+        start = 0.5 * l * i * i + 0.5 * c * v * v
+        for _ in range(4000):
+            di, dv = filter_slopes(i, v, 0.0, l, c, r)
+            i, v = i + dt * di, v + dt * dv
+            if 0.5 * l * i * i + 0.5 * c * v * v > 1e6 * start:
+                return False
+        return 0.5 * l * i * i + 0.5 * c * v * v < start
+    low, high = 1e-4 * math.sqrt(l * c), 100.0 * math.sqrt(l * c)
+    for _ in range(60):
+        middle = math.sqrt(low * high)
+        low, high = (middle, high) if closes_in(middle) else (low, middle)
+    return math.sqrt(low * high)
 
 
 def filter_exact(t: float, source: float, l: float, c: float, r: float) -> float:
@@ -255,6 +283,9 @@ def analyse(voltage: float = 12.0, resistance: float = 4.8, capacitance: float =
     limit_found = stability_limit_by_trying(tau)
     if not math.isclose(limit_found, 2.0 * tau, rel_tol=1e-6):
         raise ArithmeticError("the stability limit found by trying is not twice the time constant")
+    filter_limit, filter_limit_found = filter_euler_limit(l, c, r), filter_euler_limit_by_trying(l, c, r)
+    if not math.isclose(filter_limit_found, filter_limit, rel_tol=5e-3):
+        raise ArithmeticError("the stability limit of forward Euler on the filter, found by trying, is not the one theory gives")
     against = []
     for ratio in STABILITY_RATIOS:
         dt = ratio * tau
@@ -300,7 +331,9 @@ def analyse(voltage: float = 12.0, resistance: float = 4.8, capacitance: float =
         },
         "convergence": {"rows": rows, "observed_order": {name: fc.q(order, "1") for name, order in orders.items()}},
         "stability": {"limit": fc.q(2.0 * tau, "s"), "limit_found_by_trying": fc.q(limit_found, "s"),
-                      "window": fc.q(STABILITY_WINDOW * tau, "s")},
+                      "window": fc.q(STABILITY_WINDOW * tau, "s"),
+                      "forward_euler_on_the_filter": {"limit": fc.q(filter_limit, "s"), "limit_found_by_trying": fc.q(filter_limit_found, "s"),
+                                                      "note": "for a filter that swings this is L/R; the midpoint rule, which this lab uses on the filter, has another limit"}},
         "against_step_ratio": against,
         "two_time_scales": {
             "switching_period": fc.q(period, "s"), "filter_period": fc.q(natural_period, "s"), "load_time_constant": fc.q(tau, "s"),

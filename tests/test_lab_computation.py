@@ -200,6 +200,16 @@ class NumericalIntegration(unittest.TestCase):
             self.assertLessEqual(row["points"]["time"]["values"][-1], v(d["stability"]["window"]) * (1 + 1e-9))
             if not row["stable"]:
                 self.assertGreater(abs(values[-1] - 12.0), abs(values[1] - 12.0))
+        # Forward Euler on the filter with its load: stable below L/R while the filter swings, and found by stepping.
+        on_filter = d["stability"]["forward_euler_on_the_filter"]
+        self.assertAlmostEqual(v(on_filter["limit"]), 150e-6 / 4.8)
+        self.assertAlmostEqual(v(on_filter["limit_found_by_trying"]) / v(on_filter["limit"]), 1.0, delta=2e-3)
+        for step, grows in ((0.9 * 31.25e-6, False), (1.1 * 31.25e-6, True)):
+            i, volt = -2.5, -12.0
+            for _ in range(3000):
+                di, dv = steps_lab.filter_slopes(i, volt, 0.0, 150e-6, 100e-6, 4.8)
+                i, volt = i + step * di, volt + step * dv
+            self.assertEqual(abs(volt) > 12.0, grows, step)
         # With another time constant the limit moves with it.
         other = steps_lab.analyse(resistance=48.0)
         self.assertAlmostEqual(v(other["stability"]["limit_found_by_trying"]), 2 * 48.0 * 100e-6, delta=1e-8)

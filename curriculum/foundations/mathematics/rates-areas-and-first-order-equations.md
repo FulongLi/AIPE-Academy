@@ -82,7 +82,7 @@ After five time constants less than 1 % is left, which for most purposes is the 
 
 *Figure 6. Ten steps against the exact curve.*
 
-The equation can also be taken at its word. Compute the slope now, move along it for a short step, and repeat. The shorter the step, the closer the chain of straight pieces comes to the exact curve; this is how a circuit simulator works.
+The equation can also be taken at its word. Compute the slope now, move along it for a short step, and repeat. The shorter the step, the closer the chain of straight pieces comes to the exact curve; this is the idea behind every circuit simulator.
 
 ## Worked example
 

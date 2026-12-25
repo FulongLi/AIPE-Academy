@@ -151,11 +151,11 @@
       "frame": "p2-stability.f04",
       "number": 1.0,
       "value": {
-        "en": "1 time constants",
+        "en": "1 time constant",
         "zh-CN": "时间常数的 1 倍"
       },
       "alt": {
-        "en": "Step 0.48 ms, 1 time constants: stable. The stepped voltage rises to 12 V without crossing it; the largest error against the exact curve is 4.41 V.",
+        "en": "Step 0.48 ms, 1 time constant: stable. The stepped voltage rises to 12 V without crossing it; the largest error against the exact curve is 4.41 V.",
         "zh-CN": "步长 0.48 ms，为时间常数的 1 倍：稳定。算出的电压升到 12 V，不越过它；与精确曲线相比的最大误差为 4.41 V。"
       },
       "readouts": [
@@ -331,8 +331,8 @@
         "zh-CN": "时间常数的 2.5 倍"
       },
       "alt": {
-        "en": "Step 1.2 ms, 2.5 time constants: unstable. The stepped voltage jumps from one side of 12 V to the other and further away at every step; the largest error in the window is 60.75 V.",
-        "zh-CN": "步长 1.2 ms，为时间常数的 2.5 倍：不稳定。算出的电压在 12 V 两侧来回跳，每一步都离得更远；图示范围内的最大误差为 60.75 V。"
+        "en": "Step 1.2 ms, 2.5 time constants: unstable. The stepped voltage jumps from one side of 12 V to the other and further away at every step, partly off the scale of the picture; the largest error in the window is 60.75 V.",
+        "zh-CN": "步长 1.2 ms，为时间常数的 2.5 倍：不稳定。算出的电压在 12 V 两侧来回跳，每一步都离得更远，部分超出图的范围；图示范围内的最大误差为 60.75 V。"
       },
       "readouts": [
         {
