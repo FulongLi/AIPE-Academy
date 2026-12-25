@@ -135,7 +135,8 @@
     "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.md",
     "language": "en",
     "prerequisites": [
-      "orientation"
+      "orientation",
+      "quantities-units-and-estimation"
     ],
     "next": [
       "circuit-analysis-methods",
@@ -186,7 +187,8 @@
     "source": "curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "orientation"
+      "orientation",
+      "quantities-units-and-estimation-zh"
     ],
     "next": [
       "circuit-analysis-methods-zh",
@@ -543,7 +545,7 @@
     "source": "curriculum/foundations/mathematics/rates-areas-and-first-order-equations.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals"
+      "dc-circuit-fundamentals-zh"
     ],
     "next": [
       "capacitors-inductors-and-rc-rl-transients-zh"
@@ -633,7 +635,7 @@
     "source": "curriculum/foundations/electronics/diodes-and-transistors-as-switches.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals",
+      "dc-circuit-fundamentals-zh",
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
@@ -724,7 +726,7 @@
     "source": "curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals",
+      "dc-circuit-fundamentals-zh",
       "rates-areas-and-first-order-equations-zh"
     ],
     "next": [
@@ -1179,7 +1181,7 @@
     "source": "curriculum/foundations/computation/python-for-engineering-calculations.zh-CN.md",
     "language": "zh-CN",
     "prerequisites": [
-      "dc-circuit-fundamentals",
+      "dc-circuit-fundamentals-zh",
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [

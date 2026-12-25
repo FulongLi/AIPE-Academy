@@ -160,4 +160,4 @@ python labs/foundations/circuit_methods.py --wire 0.6 --load 9.6
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[直流电路基础](dc-circuit-fundamentals.zh-CN.md)。下一课：[变化率、面积与一阶方程](../mathematics/rates-areas-and-first-order-equations.zh-CN.md)。
+上一课：[直流电路基础：电压、电流、功率与电路定律](dc-circuit-fundamentals.zh-CN.md)。下一课：[变化率、面积与一阶方程](../mathematics/rates-areas-and-first-order-equations.zh-CN.md)。

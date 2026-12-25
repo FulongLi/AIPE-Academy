@@ -184,7 +184,8 @@
                 "Explain why a resistive divider cannot make 12 V from 24 V efficiently"
               ],
               "prerequisites": [
-                "orientation"
+                "orientation",
+                "quantities-units-and-estimation"
               ],
               "slug": "dc-circuit-fundamentals",
               "title": "DC circuit fundamentals: voltage, current, power and the circuit laws",
@@ -208,7 +209,8 @@
                 "解释为什么电阻分压器不能高效地把 24 V 变成 12 V"
               ],
               "prerequisites": [
-                "orientation"
+                "orientation",
+                "quantities-units-and-estimation-zh"
               ],
               "slug": "dc-circuit-fundamentals-zh",
               "title": "直流电路基础：电压、电流、功率与电路定律",
@@ -322,7 +324,7 @@
                 "画出并计算“变化率与到终值的距离成正比”的量"
               ],
               "prerequisites": [
-                "dc-circuit-fundamentals"
+                "dc-circuit-fundamentals-zh"
               ],
               "slug": "rates-areas-and-first-order-equations-zh",
               "title": "变化率、面积与一阶方程",
@@ -389,7 +391,7 @@
                 "说明伏秒平衡和电荷平衡对周期性工作的电路意味着什么"
               ],
               "prerequisites": [
-                "dc-circuit-fundamentals",
+                "dc-circuit-fundamentals-zh",
                 "rates-areas-and-first-order-equations-zh"
               ],
               "slug": "capacitors-inductors-and-rc-rl-transients-zh",
@@ -671,7 +673,7 @@
                 "加上能叫停错误结果的检查，并用容差来比较算出的数"
               ],
               "prerequisites": [
-                "dc-circuit-fundamentals",
+                "dc-circuit-fundamentals-zh",
                 "capacitors-inductors-and-rc-rl-transients-zh"
               ],
               "slug": "python-for-engineering-calculations-zh",
@@ -859,7 +861,7 @@
                 "计算流过矩形波电流的二极管和晶体管的压降与导通损耗"
               ],
               "prerequisites": [
-                "dc-circuit-fundamentals",
+                "dc-circuit-fundamentals-zh",
                 "capacitors-inductors-and-rc-rl-transients-zh"
               ],
               "slug": "diodes-and-transistors-as-switches-zh",

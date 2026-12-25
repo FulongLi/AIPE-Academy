@@ -52,8 +52,8 @@ Requires: `f.quantities`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | 一个简单电路用了多少电？ (`/academy/foundations/first-circuit-zh/`, zh-CN) | lesson | available | 区分电压、电流、功率和能量 | - |
-| DC circuit fundamentals: voltage, current, power and the circuit laws (`/academy/foundations/dc-circuit-fundamentals/`, en) | lesson | draft | Mark a voltage and a current with reference directions and tell whether an element takes or delivers power | `orientation` |
-| 直流电路基础：电压、电流、功率与电路定律 (`/academy/foundations/dc-circuit-fundamentals-zh/`, zh-CN) | lesson | draft | 给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率 | `orientation` |
+| DC circuit fundamentals: voltage, current, power and the circuit laws (`/academy/foundations/dc-circuit-fundamentals/`, en) | lesson | draft | Mark a voltage and a current with reference directions and tell whether an element takes or delivers power | `orientation`, `quantities-units-and-estimation` |
+| 直流电路基础：电压、电流、功率与电路定律 (`/academy/foundations/dc-circuit-fundamentals-zh/`, zh-CN) | lesson | draft | 给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率 | `orientation`, `quantities-units-and-estimation-zh` |
 | Node, mesh and equivalent-circuit methods (`/academy/foundations/circuit-analysis-methods/`, en) | lesson | draft | Solve a resistor network by node analysis, and say when mesh analysis is the shorter route | `dc-circuit-fundamentals` |
 | 节点法、网孔法与等效电路 (`/academy/foundations/circuit-analysis-methods-zh/`, zh-CN) | lesson | draft | 用节点法求解电阻网络，并说出什么时候网孔法更省事 | `dc-circuit-fundamentals-zh` |
 
@@ -66,7 +66,7 @@ Requires: `f.quantities`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Rates, areas and first-order equations (`/academy/foundations/rates-areas-and-first-order-equations/`, en) | lesson | draft | Read the slope of a waveform as a rate, with its unit | `dc-circuit-fundamentals` |
-| 变化率、面积与一阶方程 (`/academy/foundations/rates-areas-and-first-order-equations-zh/`, zh-CN) | lesson | draft | 把波形的斜率读成变化率，并带上单位 | `dc-circuit-fundamentals` |
+| 变化率、面积与一阶方程 (`/academy/foundations/rates-areas-and-first-order-equations-zh/`, zh-CN) | lesson | draft | 把波形的斜率读成变化率，并带上单位 | `dc-circuit-fundamentals-zh` |
 
 ### 1.5 Energy storage dynamics (`f.dynamics`)
 
@@ -77,7 +77,7 @@ Requires: `f.dc-circuits`, `f.calculus`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Capacitors, inductors and RC/RL transients (`/academy/foundations/capacitors-inductors-and-rc-rl-transients/`, en) | lesson | draft | Find the slope of a capacitor voltage from its current, and of an inductor current from its voltage | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations` |
-| 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals`, `rates-areas-and-first-order-equations-zh` |
+| 电容、电感与 RC/RL 暂态 (`/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/`, zh-CN) | lesson | draft | 由电流求电容电压的斜率，由电压求电感电流的斜率 | `dc-circuit-fundamentals-zh`, `rates-areas-and-first-order-equations-zh` |
 | RLC circuits and resonance (`/academy/foundations/rlc-circuits-and-resonance/`, en) | lesson | draft | Find the natural frequency and the characteristic impedance of an inductor and a capacitor | `capacitors-inductors-and-rc-rl-transients` |
 | RLC 电路与谐振 (`/academy/foundations/rlc-circuits-and-resonance-zh/`, zh-CN) | lesson | draft | 求出一只电感和一只电容的固有频率和特征阻抗 | `capacitors-inductors-and-rc-rl-transients-zh` |
 
@@ -105,7 +105,7 @@ Requires: `f.quantities`, `f.dynamics`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Python for engineering calculations (`/academy/foundations/python-for-engineering-calculations/`, en) | lesson | draft | Keep a calculation in SI units and convert only where a value enters or leaves the program | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
-| 用 Python 做工程计算 (`/academy/foundations/python-for-engineering-calculations-zh/`, zh-CN) | lesson | draft | 让计算全程使用国际单位，只在数值进入或离开程序的地方换算 | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| 用 Python 做工程计算 (`/academy/foundations/python-for-engineering-calculations-zh/`, zh-CN) | lesson | draft | 让计算全程使用国际单位，只在数值进入或离开程序的地方换算 | `dc-circuit-fundamentals-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 | Numerical integration of circuit equations (`/academy/foundations/numerical-integration-of-circuit-equations/`, en) | lesson | draft | Step a circuit equation forward in time with a fixed step, by forward Euler and by the midpoint rule | `python-for-engineering-calculations`, `rates-areas-and-first-order-equations` |
 | 电路方程的数值积分 (`/academy/foundations/numerical-integration-of-circuit-equations-zh/`, zh-CN) | lesson | draft | 用固定步长把电路方程在时间上逐步推进，会用前向欧拉法和中点法 | `python-for-engineering-calculations-zh`, `rates-areas-and-first-order-equations-zh` |
 
@@ -129,7 +129,7 @@ Requires: `f.dc-circuits`, `f.dynamics`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Diodes and transistors as switches (`/academy/foundations/diodes-and-transistors-as-switches/`, en) | lesson | draft | Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients` |
-| 用作开关的二极管与晶体管 (`/academy/foundations/diodes-and-transistors-as-switches-zh/`, zh-CN) | lesson | draft | 读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替 | `dc-circuit-fundamentals`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| 用作开关的二极管与晶体管 (`/academy/foundations/diodes-and-transistors-as-switches-zh/`, zh-CN) | lesson | draft | 读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替 | `dc-circuit-fundamentals-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 | Measuring voltage, current and time (`/academy/foundations/measuring-voltage-current-and-time/`, en) | lesson | draft | Say which number a DC voltmeter, a true-RMS meter and an average-responding meter show of a waveform | `periodic-waveforms-average-rms-and-harmonics`, `capacitors-inductors-and-rc-rl-transients`, `diodes-and-transistors-as-switches` |
 | 电压、电流和时间的测量 (`/academy/foundations/measuring-voltage-current-and-time-zh/`, zh-CN) | lesson | draft | 说出直流电压表、真有效值表和平均值响应表对同一个波形各显示哪个数 | `periodic-waveforms-average-rms-and-harmonics-zh`, `capacitors-inductors-and-rc-rl-transients-zh`, `diodes-and-transistors-as-switches-zh` |
 

@@ -250,7 +250,7 @@
         "rlc-circuits-and-resonance-zh"
       ],
       "prerequisites": [
-        "dc-circuit-fundamentals",
+        "dc-circuit-fundamentals-zh",
         "rates-areas-and-first-order-equations-zh"
       ],
       "references": [
@@ -307,7 +307,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "47d1a58a3c289383fb6ac517bc1a8ac246dee8cb3d8cf119013beb877757b439",
+      "sha256": "7516278f20757141baf8584dcc6271005dc1e7ea1b75211e865b2a1472d1b494",
       "slug": "circuit-analysis-methods",
       "source": "curriculum/foundations/circuits/circuit-analysis-methods.md",
       "sources_verification": "not-verified-online",
@@ -358,7 +358,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "9a0b873664aaebf908dfba6b3c9a5d166587a70819d894e2c7079877f3479160",
+      "sha256": "4e8eeee3c180845301f3477f8615c63adb6f5593615988e8df20faf1a082cfa6",
       "slug": "circuit-analysis-methods-zh",
       "source": "curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -842,7 +842,8 @@
         "three-phase-fundamentals"
       ],
       "prerequisites": [
-        "orientation"
+        "orientation",
+        "quantities-units-and-estimation"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
@@ -899,7 +900,8 @@
         "three-phase-fundamentals"
       ],
       "prerequisites": [
-        "orientation"
+        "orientation",
+        "quantities-units-and-estimation-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
@@ -1104,7 +1106,7 @@
         "switching-cells-and-steady-state-balance-zh"
       ],
       "prerequisites": [
-        "dc-circuit-fundamentals",
+        "dc-circuit-fundamentals-zh",
         "capacitors-inductors-and-rc-rl-transients-zh"
       ],
       "references": [
@@ -2840,7 +2842,7 @@
         "numerical-integration-of-circuit-equations-zh"
       ],
       "prerequisites": [
-        "dc-circuit-fundamentals",
+        "dc-circuit-fundamentals-zh",
         "capacitors-inductors-and-rc-rl-transients-zh"
       ],
       "references": [
@@ -3035,7 +3037,7 @@
         "capacitors-inductors-and-rc-rl-transients-zh"
       ],
       "prerequisites": [
-        "dc-circuit-fundamentals"
+        "dc-circuit-fundamentals-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
