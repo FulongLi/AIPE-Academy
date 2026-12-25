@@ -310,7 +310,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "8f0228e4d24d13aaa5f380b5b0db2e07e1aeade72b6ef0895ee94577346389e6",
+      "sha256": "33b3678d3faccb69a5826b4f032ff060ad75d7891f425faa84fa76e15b589ca3",
       "slug": "capacitors-in-power-converters",
       "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.md",
       "sources_verification": "not-verified-online",
@@ -363,7 +363,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "8d85253a4895fb672353446fefee585f7afc1c5283e84580a85554d5cb5103c3",
+      "sha256": "535bbde9c2093300cd5b73eb9d7e7c0bcd47b9390532273b003d908810582ecd",
       "slug": "capacitors-in-power-converters-zh",
       "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -552,7 +552,7 @@
       "level": "undergraduate",
       "module": "pe.devices",
       "next": [
-        "capacitors-in-power-converters"
+        "power-diodes-and-reverse-recovery"
       ],
       "prerequisites": [
         "reading-a-power-device-datasheet"
@@ -560,7 +560,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "250c42469ae2e2d1cc90cc6ec5692e52e4fccb404cbb8867f078a259f2584d88",
+      "sha256": "e86b21773e77226dc460357c8c5956e7ff3b26cde8786c1186be8435275a1a8a",
       "slug": "conduction-and-switching-behaviour",
       "source": "curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.md",
       "sources_verification": "not-verified-online",
@@ -610,7 +610,7 @@
       "level": "undergraduate",
       "module": "pe.devices",
       "next": [
-        "capacitors-in-power-converters-zh"
+        "power-diodes-and-reverse-recovery-zh"
       ],
       "prerequisites": [
         "reading-a-power-device-datasheet-zh"
@@ -618,7 +618,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "67e51b81a6f8244084584c1df9631ac1ea8ed485b9bbf07c32150043c5983898",
+      "sha256": "addd5b24cc6840430b6f86995cad8edbaa5ed220067b19f177f8dfc41631450c",
       "slug": "conduction-and-switching-behaviour-zh",
       "source": "curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1763,6 +1763,110 @@
       "url": "/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "mosfet-and-igbt-structure",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_structure.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the thickness of the drift region and its resistance for a rated voltage, in silicon and in silicon carbide",
+        "Explain from the structure why the capacitances fall with voltage and where the body diode comes from",
+        "Explain why an IGBT conducts with a low drop and turns off with a tail current"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "safe-operating-area"
+      ],
+      "prerequisites": [
+        "reading-a-power-device-datasheet",
+        "power-diodes-and-reverse-recovery"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "382468ccd0998bc260da581c1e89cbf3e50a417e532e171d59628768cf134ec5",
+      "slug": "mosfet-and-igbt-structure",
+      "source": "curriculum/power-electronics/devices-and-components/mosfet-and-igbt-structure.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Inside a power MOSFET and an IGBT",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "mosfet-and-igbt-structure",
+        "zh-CN": "mosfet-and-igbt-structure-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/mosfet-and-igbt-structure/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "mosfet-and-igbt-structure",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_structure.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "针对给定的额定电压，求出硅和碳化硅漂移区的厚度及其电阻",
+        "从结构上解释电容为什么随电压下降，体二极管从哪里来",
+        "解释 IGBT 为什么导通压降低，关断时却有拖尾电流"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "safe-operating-area-zh"
+      ],
+      "prerequisites": [
+        "reading-a-power-device-datasheet-zh",
+        "power-diodes-and-reverse-recovery-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "44319644238d2c3df1b23824bf00a904c04a3d58ec1f1ee4c45f05fd40d7eb14",
+      "slug": "mosfet-and-igbt-structure-zh",
+      "source": "curriculum/power-electronics/devices-and-components/mosfet-and-igbt-structure.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "功率 MOSFET 与 IGBT 的内部结构",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "mosfet-and-igbt-structure",
+        "zh-CN": "mosfet-and-igbt-structure-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/mosfet-and-igbt-structure-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "orientation",
       "covers": [],
@@ -2005,6 +2109,108 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/phasors-impedance-and-ac-power-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "power-diodes-and-reverse-recovery",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/diode_recovery.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Find the peak of the recovery current and the recovery time from the recovery charge and the rate at which the current is taken over",
+        "Estimate the extra turn-on energy and the peak current of the opposite switch, and the voltage spike when the recovery ends",
+        "Compare a PiN diode, a Schottky diode and the body diode of a MOSFET as freewheeling diodes"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "mosfet-and-igbt-structure"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "faa43dc1c6c5a4ecb8ada321d27bd8659ba78e99cf3a511f9837ab52716279be",
+      "slug": "power-diodes-and-reverse-recovery",
+      "source": "curriculum/power-electronics/devices-and-components/power-diodes-and-reverse-recovery.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Power diodes and reverse recovery",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "power-diodes-and-reverse-recovery",
+        "zh-CN": "power-diodes-and-reverse-recovery-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/power-diodes-and-reverse-recovery/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "power-diodes-and-reverse-recovery",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/diode_recovery.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由反向恢复电荷和电流的换流速率求出反向恢复电流的峰值和恢复时间",
+        "估算对侧开关增加的开通能量和峰值电流，以及恢复结束时的电压尖峰",
+        "比较 PiN 二极管、肖特基二极管和 MOSFET 体二极管作为续流二极管时的表现"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "mosfet-and-igbt-structure-zh"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ab2c14f0d3f198c84d81468648213b9904dee02bfee9529a577e5a8d57e2aa2e",
+      "slug": "power-diodes-and-reverse-recovery-zh",
+      "source": "curriculum/power-electronics/devices-and-components/power-diodes-and-reverse-recovery.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "功率二极管与反向恢复",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "power-diodes-and-reverse-recovery",
+        "zh-CN": "power-diodes-and-reverse-recovery-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/power-diodes-and-reverse-recovery-zh/"
     },
     {
       "academic_references": [],
@@ -2297,6 +2503,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/reading-a-power-device-datasheet-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "safe-operating-area",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_soa.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Name the four limits of a safe-operating-area diagram and say where each comes from",
+        "Find the power a device may dissipate in a single pulse from its thermal impedance and its case temperature",
+        "Check a pulse and the path of a switching edge against the area"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "capacitors-in-power-converters"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour",
+        "mosfet-and-igbt-structure"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "aea7af41dfacc6b161f506cbdd1358ed068f733fc6980ac2c7eebb3492ba90cd",
+      "slug": "safe-operating-area",
+      "source": "curriculum/power-electronics/devices-and-components/safe-operating-area.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Safe operating area",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "original",
+      "translations": {
+        "en": "safe-operating-area",
+        "zh-CN": "safe-operating-area-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/safe-operating-area/"
+    },
+    {
+      "academic_references": [
+        "mit-6-622-2023"
+      ],
+      "concept": "safe-operating-area",
+      "covers": [],
+      "domain": "power-electronics",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-electronics/device_soa.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出安全工作区图的四条界限，以及每一条的来历",
+        "由热阻抗和壳温求出器件在单个脉冲中允许耗散的功率",
+        "对照安全工作区校核一个脉冲和一次开关过程走过的路径"
+      ],
+      "level": "undergraduate",
+      "module": "pe.devices",
+      "next": [
+        "capacitors-in-power-converters-zh"
+      ],
+      "prerequisites": [
+        "conduction-and-switching-behaviour-zh",
+        "mosfet-and-igbt-structure-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "32ba2e7d8a53728410c379d4d42f90f8f5b611bd19c900171d1404a63d6ba440",
+      "slug": "safe-operating-area-zh",
+      "source": "curriculum/power-electronics/devices-and-components/safe-operating-area.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "安全工作区",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "devices-and-components",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "safe-operating-area",
+        "zh-CN": "safe-operating-area-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-electronics/safe-operating-area-zh/"
     },
     {
       "academic_references": [

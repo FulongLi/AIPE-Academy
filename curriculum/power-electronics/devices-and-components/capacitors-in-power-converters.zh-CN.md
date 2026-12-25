@@ -132,4 +132,4 @@ python labs/power-electronics/capacitor_selection.py --esr 0.01 --capacitance 47
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[MOSFET 与 IGBT 的导通和开关行为](conduction-and-switching-behaviour.zh-CN.md)。下一课：[Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md)（英文）。
+上一课：[安全工作区](safe-operating-area.zh-CN.md)。下一课：[Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md)（英文）。

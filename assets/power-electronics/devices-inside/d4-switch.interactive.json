@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "d4-switch",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "di-dt",
+    "kind": "range",
+    "label": {
+      "en": "Rate of rise of the switch current",
+      "zh-CN": "开关电流的上升率"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "d4-switch.f01",
+      "number": 200000000.0,
+      "value": {
+        "en": "0.2 kA/μs",
+        "zh-CN": "0.2 kA/μs"
+      },
+      "alt": {
+        "en": "Current rising at 0.2 kiloamperes per microsecond: the recovery current peaks at 20.0 A, the switch carries 42.7 A at the peak, and the event costs 3.01 mJ more than without recovery.",
+        "zh-CN": "电流上升率 0.2 kA/μs：恢复电流峰值 20.0 A，开关的峰值电流 42.7 A，这次开通比没有反向恢复时多消耗 3.01 mJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Recovery peak",
+            "zh-CN": "恢复电流峰值"
+          },
+          "value": {
+            "en": "20.0 A",
+            "zh-CN": "20.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch peak",
+            "zh-CN": "开关电流峰值"
+          },
+          "value": {
+            "en": "42.7 A",
+            "zh-CN": "42.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Extra energy",
+            "zh-CN": "额外能量"
+          },
+          "value": {
+            "en": "3.01 mJ",
+            "zh-CN": "3.01 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-switch.f02",
+      "number": 500000000.0,
+      "value": {
+        "en": "0.5 kA/μs",
+        "zh-CN": "0.5 kA/μs"
+      },
+      "alt": {
+        "en": "Current rising at 0.5 kiloamperes per microsecond: the recovery current peaks at 31.6 A, the switch carries 54.3 A at the peak, and the event costs 2.35 mJ more than without recovery.",
+        "zh-CN": "电流上升率 0.5 kA/μs：恢复电流峰值 31.6 A，开关的峰值电流 54.3 A，这次开通比没有反向恢复时多消耗 2.35 mJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Recovery peak",
+            "zh-CN": "恢复电流峰值"
+          },
+          "value": {
+            "en": "31.6 A",
+            "zh-CN": "31.6 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch peak",
+            "zh-CN": "开关电流峰值"
+          },
+          "value": {
+            "en": "54.3 A",
+            "zh-CN": "54.3 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Extra energy",
+            "zh-CN": "额外能量"
+          },
+          "value": {
+            "en": "2.35 mJ",
+            "zh-CN": "2.35 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-switch",
+      "number": 1000000000.0,
+      "value": {
+        "en": "1.0 kA/μs",
+        "zh-CN": "1.0 kA/μs"
+      },
+      "alt": {
+        "en": "Current rising at 1.0 kiloamperes per microsecond: the recovery current peaks at 44.7 A, the switch carries 67.4 A at the peak, and the event costs 2.01 mJ more than without recovery.",
+        "zh-CN": "电流上升率 1.0 kA/μs：恢复电流峰值 44.7 A，开关的峰值电流 67.4 A，这次开通比没有反向恢复时多消耗 2.01 mJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Recovery peak",
+            "zh-CN": "恢复电流峰值"
+          },
+          "value": {
+            "en": "44.7 A",
+            "zh-CN": "44.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch peak",
+            "zh-CN": "开关电流峰值"
+          },
+          "value": {
+            "en": "67.4 A",
+            "zh-CN": "67.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Extra energy",
+            "zh-CN": "额外能量"
+          },
+          "value": {
+            "en": "2.01 mJ",
+            "zh-CN": "2.01 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-switch.f04",
+      "number": 2000000000.0,
+      "value": {
+        "en": "2.0 kA/μs",
+        "zh-CN": "2.0 kA/μs"
+      },
+      "alt": {
+        "en": "Current rising at 2.0 kiloamperes per microsecond: the recovery current peaks at 63.2 A, the switch carries 85.9 A at the peak, and the event costs 1.77 mJ more than without recovery.",
+        "zh-CN": "电流上升率 2.0 kA/μs：恢复电流峰值 63.2 A，开关的峰值电流 85.9 A，这次开通比没有反向恢复时多消耗 1.77 mJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Recovery peak",
+            "zh-CN": "恢复电流峰值"
+          },
+          "value": {
+            "en": "63.2 A",
+            "zh-CN": "63.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch peak",
+            "zh-CN": "开关电流峰值"
+          },
+          "value": {
+            "en": "85.9 A",
+            "zh-CN": "85.9 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Extra energy",
+            "zh-CN": "额外能量"
+          },
+          "value": {
+            "en": "1.77 mJ",
+            "zh-CN": "1.77 mJ"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d4-switch.f05",
+      "number": 4000000000.0,
+      "value": {
+        "en": "4.0 kA/μs",
+        "zh-CN": "4.0 kA/μs"
+      },
+      "alt": {
+        "en": "Current rising at 4.0 kiloamperes per microsecond: the recovery current peaks at 89.4 A, the switch carries 112.1 A at the peak, and the event costs 1.61 mJ more than without recovery.",
+        "zh-CN": "电流上升率 4.0 kA/μs：恢复电流峰值 89.4 A，开关的峰值电流 112.1 A，这次开通比没有反向恢复时多消耗 1.61 mJ。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Recovery peak",
+            "zh-CN": "恢复电流峰值"
+          },
+          "value": {
+            "en": "89.4 A",
+            "zh-CN": "89.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Switch peak",
+            "zh-CN": "开关电流峰值"
+          },
+          "value": {
+            "en": "112.1 A",
+            "zh-CN": "112.1 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Extra energy",
+            "zh-CN": "额外能量"
+          },
+          "value": {
+            "en": "1.61 mJ",
+            "zh-CN": "1.61 mJ"
+          }
+        }
+      ]
+    }
+  ]
+}

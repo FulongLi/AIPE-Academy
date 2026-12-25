@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 392.41" width="290" height="258.63" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">An IGBT adds one layer at the bottom, which floods the drift region with holes while the device is on</title>
+<desc id="figure-desc">The cross-section of the MOSFET with one change: the bottom layer is p-plus instead of n-plus, and the terminals are called emitter and collector. Besides the arrows of the electrons, which go down from the gate region, a second set of arrows points upwards from the bottom layer into the drift region: holes that the p-plus layer injects.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">An IGBT adds one layer at the bottom,</text>
+<text x="6" y="51.28" class="t">which floods the drift region with</text>
+<text x="6" y="76.92" class="t">holes while the device is on</text>
+<text x="6" y="101.12" class="s secf">One cell of an IGBT in cross-section; a</text>
+<text x="6" y="125.32" class="s secf">schematic drawing, not to scale</text>
+<g transform="translate(0 119.93)">
+<rect x="70" y="48" width="300" height="104" rx="0" class="neutral f"/>
+<rect x="70" y="152" width="300" height="20" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="152" width="300" height="20" rx="0" class="ink o thin"/>
+<rect x="70" y="172" width="300" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="34" rx="0" class="t2" style="stroke:none"/>
+<rect x="70" y="48" width="96" height="34" rx="0" class="ink o thin"/>
+<rect x="84" y="48" width="48" height="14" rx="0" class="white" style="stroke:none"/>
+<rect x="84" y="48" width="48" height="14" rx="0" class="t1" style="stroke:none"/>
+<rect x="84" y="48" width="48" height="14" rx="0" class="ink o thin"/>
+<rect x="274" y="48" width="96" height="34" rx="0" class="t2" style="stroke:none"/>
+<rect x="274" y="48" width="96" height="34" rx="0" class="ink o thin"/>
+<rect x="308" y="48" width="48" height="14" rx="0" class="white" style="stroke:none"/>
+<rect x="308" y="48" width="48" height="14" rx="0" class="t1" style="stroke:none"/>
+<rect x="308" y="48" width="48" height="14" rx="0" class="ink o thin"/>
+<rect x="70" y="40" width="60" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="310" y="40" width="60" height="8" rx="0" class="inkf" style="stroke:none"/>
+<rect x="136" y="32" width="168" height="12" rx="0" class="accent f"/>
+<line x1="136" y1="46" x2="304" y2="46" class="sec thin"/>
+<polyline points="128,55 180,55 198,74" class="s1 thick"/>
+<line x1="198" y1="74" x2="198" y2="135.38" class="s1 thick"/>
+<polygon points="198,146 202.46,135.38 193.54,135.38" class="s1f" style="stroke:none"/>
+<polyline points="312,55 260,55 242,74" class="s1 thick"/>
+<line x1="242" y1="74" x2="242" y2="135.38" class="s1 thick"/>
+<polygon points="242,146 246.46,135.38 237.54,135.38" class="s1f" style="stroke:none"/>
+<line x1="150" y1="148" x2="150" y2="110.62" class="s2 thick"/>
+<polygon points="150,100 145.54,110.62 154.46,110.62" class="s2f" style="stroke:none"/>
+<line x1="290" y1="148" x2="290" y2="110.62" class="s2 thick"/>
+<polygon points="290,100 285.54,110.62 294.46,110.62" class="s2f" style="stroke:none"/>
+<text x="220" y="41.5" class="s" text-anchor="middle">gate</text>
+<text x="64" y="47" class="s secf" text-anchor="end">emitter</text>
+<text x="64" y="180" class="s secf" text-anchor="end">collector</text>
+<text x="376" y="59" class="s secf" text-anchor="start">n+</text>
+<text x="376" y="77" class="s secf" text-anchor="start">p body</text>
+<text x="376" y="122" class="s secf" text-anchor="start">n− drift</text>
+<text x="376" y="166" class="s secf" text-anchor="start">p+ layer</text>
+</g>
+<g transform="translate(0 314.88)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">electrons</text>
+<line x1="146.6" y1="30.54" x2="179.98" y2="30.54" class="s2 thick"/>
+<text x="189.08" y="35.88" class="s">holes from the p+ layer</text>
+<rect x="6" y="48.9" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="30.12" y="61.75" class="s">gate</text>
+<rect x="81.51" y="48.9" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="105.63" y="61.75" class="s">p-type</text>
+</g>
+</svg>

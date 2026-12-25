@@ -22,6 +22,7 @@ jobs:
       - run: python scripts/build_foundation_figures.py --check
       - run: python scripts/build_cell_figures.py --check
       - run: python scripts/build_dcdc_figures.py --check
+      - run: python scripts/build_semiconductor_figures.py --check
       - run: python -m unittest discover -s tests -v
       # Every reproducible lab runs with its lesson's default inputs.
       - run: python labs/buck_open.py
@@ -58,6 +59,10 @@ jobs:
       - run: python labs/power-electronics/converter_equivalent_circuit.py
       - run: python labs/power-electronics/capacitor_selection.py
       - run: python labs/power-electronics/boost_converter.py
+      # Diodes, device structure and safe operating area: standard library only, on the representative devices of device_core.py.
+      - run: python labs/power-electronics/diode_recovery.py
+      - run: python labs/power-electronics/device_structure.py
+      - run: python labs/power-electronics/device_soa.py
       # The shared companion command used by the Codex skill and the Claude Code plugin.
       - run: python skills/aipe-academy/scripts/academy.py status --json
       - run: python skills/aipe-academy/scripts/academy.py onboarding --goal "power electronics" --json

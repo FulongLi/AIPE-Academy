@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 49,
+    "draft": 55,
     "external": 34,
     "outline": 8,
-    "planned": 45
+    "planned": 42
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -730,10 +730,10 @@
     {
       "counts": {
         "available": 2,
-        "draft": 41,
+        "draft": 47,
         "external": 29,
         "outline": 5,
-        "planned": 30
+        "planned": 27
       },
       "domain": "power-electronics",
       "modules": [
@@ -1023,46 +1023,152 @@
               "url": "/academy/power-electronics/conduction-and-switching-behaviour-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/diode_recovery.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Estimate from the recovery charge the extra turn-on loss and current peak in the opposite switch, and compare a PiN diode, a Schottky diode and a body diode."
+                "Find the peak of the recovery current and the recovery time from the recovery charge and the rate at which the current is taken over",
+                "Estimate the extra turn-on energy and the peak current of the opposite switch, and the voltage spike when the recovery ends",
+                "Compare a PiN diode, a Schottky diode and the body diode of a MOSFET as freewheeling diodes"
               ],
               "prerequisites": [
                 "conduction-and-switching-behaviour"
               ],
               "slug": "power-diodes-and-reverse-recovery",
-              "title": "Power diodes and reverse recovery"
+              "title": "Power diodes and reverse recovery",
+              "translations": {
+                "zh-CN": "power-diodes-and-reverse-recovery-zh"
+              },
+              "url": "/academy/power-electronics/power-diodes-and-reverse-recovery/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
-              "language": "en",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/diode_recovery.py"
+              ],
+              "language": "zh-CN",
               "learning_objectives": [
-                "Relate on-resistance, blocking voltage, capacitances and the body diode of a power MOSFET, and the tail current of an IGBT, to the structure of the device."
+                "由反向恢复电荷和电流的换流速率求出反向恢复电流的峰值和恢复时间",
+                "估算对侧开关增加的开通能量和峰值电流，以及恢复结束时的电压尖峰",
+                "比较 PiN 二极管、肖特基二极管和 MOSFET 体二极管作为续流二极管时的表现"
               ],
               "prerequisites": [
-                "the-ideal-switch-and-real-devices"
+                "conduction-and-switching-behaviour-zh"
+              ],
+              "slug": "power-diodes-and-reverse-recovery-zh",
+              "title": "功率二极管与反向恢复",
+              "translations": {
+                "en": "power-diodes-and-reverse-recovery"
+              },
+              "url": "/academy/power-electronics/power-diodes-and-reverse-recovery-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/device_structure.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Find the thickness of the drift region and its resistance for a rated voltage, in silicon and in silicon carbide",
+                "Explain from the structure why the capacitances fall with voltage and where the body diode comes from",
+                "Explain why an IGBT conducts with a low drop and turns off with a tail current"
+              ],
+              "prerequisites": [
+                "reading-a-power-device-datasheet",
+                "power-diodes-and-reverse-recovery"
               ],
               "slug": "mosfet-and-igbt-structure",
-              "title": "Inside a power MOSFET and an IGBT"
+              "title": "Inside a power MOSFET and an IGBT",
+              "translations": {
+                "zh-CN": "mosfet-and-igbt-structure-zh"
+              },
+              "url": "/academy/power-electronics/mosfet-and-igbt-structure/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
-              "language": "en",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/device_structure.py"
+              ],
+              "language": "zh-CN",
               "learning_objectives": [
-                "Read a safe-operating-area diagram and check a switching trajectory and a pulse load against it."
+                "针对给定的额定电压，求出硅和碳化硅漂移区的厚度及其电阻",
+                "从结构上解释电容为什么随电压下降，体二极管从哪里来",
+                "解释 IGBT 为什么导通压降低，关断时却有拖尾电流"
               ],
               "prerequisites": [
-                "conduction-and-switching-behaviour"
+                "reading-a-power-device-datasheet-zh",
+                "power-diodes-and-reverse-recovery-zh"
+              ],
+              "slug": "mosfet-and-igbt-structure-zh",
+              "title": "功率 MOSFET 与 IGBT 的内部结构",
+              "translations": {
+                "en": "mosfet-and-igbt-structure"
+              },
+              "url": "/academy/power-electronics/mosfet-and-igbt-structure-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/device_soa.py"
+              ],
+              "language": "en",
+              "learning_objectives": [
+                "Name the four limits of a safe-operating-area diagram and say where each comes from",
+                "Find the power a device may dissipate in a single pulse from its thermal impedance and its case temperature",
+                "Check a pulse and the path of a switching edge against the area"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-behaviour",
+                "mosfet-and-igbt-structure"
               ],
               "slug": "safe-operating-area",
-              "title": "Safe operating area"
+              "title": "Safe operating area",
+              "translations": {
+                "zh-CN": "safe-operating-area-zh"
+              },
+              "url": "/academy/power-electronics/safe-operating-area/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-electronics/device_soa.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说出安全工作区图的四条界限，以及每一条的来历",
+                "由热阻抗和壳温求出器件在单个脉冲中允许耗散的功率",
+                "对照安全工作区校核一个脉冲和一次开关过程走过的路径"
+              ],
+              "prerequisites": [
+                "conduction-and-switching-behaviour-zh",
+                "mosfet-and-igbt-structure-zh"
+              ],
+              "slug": "safe-operating-area-zh",
+              "title": "安全工作区",
+              "translations": {
+                "en": "safe-operating-area"
+              },
+              "url": "/academy/power-electronics/safe-operating-area-zh/"
             }
           ],
           "requires": [

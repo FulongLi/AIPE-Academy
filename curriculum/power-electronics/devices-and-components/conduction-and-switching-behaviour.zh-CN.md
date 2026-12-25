@@ -144,4 +144,4 @@ AIPE 网站上的[《双脉冲测试》](https://aipel.co.uk/zh/resources/blog/d
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[读懂功率器件的数据手册](reading-a-power-device-datasheet.zh-CN.md)。下一节已写成的课：[Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md)（仅有英文版）。这只器件的驱动见[栅极驱动必须做到什么](../practical-design/gate-drive-requirements.zh-CN.md)。
+上一课：[读懂功率器件的数据手册](reading-a-power-device-datasheet.zh-CN.md)。下一课：[功率二极管与反向恢复](power-diodes-and-reverse-recovery.zh-CN.md)。这只器件的驱动见[栅极驱动必须做到什么](../practical-design/gate-drive-requirements.zh-CN.md)。
