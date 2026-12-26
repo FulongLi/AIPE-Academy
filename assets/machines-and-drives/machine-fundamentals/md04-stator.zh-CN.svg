@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 208.29" width="720" height="340.84" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">三个静止的绕组通入三个依次错开的电流，合成一个旋转的磁场</title>
+<desc id="figure-desc">沿转轴方向看的示意图：定子画成包着转子的圆环。从圆心出发的三条虚线是 a、b、c 三个绕组的轴线，彼此相隔 120°。每个绕组画成一个线圈，它的两条边在定子上，与轴线相差四分之一圈。此刻三相电流分别是峰值的 +0.50、+0.50 和 −1.00，因此电流流向读者的各边聚在定子的一侧，流离读者的各边聚在另一侧。穿过圆心的粗箭头是它们合成的磁场，指向 60°，定子外侧的弯箭头表示它逆时针旋转。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">三个静止的绕组通入三个依次错开的电流，合成一个旋转的磁场</text>
+<text x="6" y="22.55" class="s secf">沿转轴方向看定子，每个绕组画成一个线圈，时刻 ωt = 60°；圆点表示电流流向读者，叉号表示电流流离读者</text>
+<g transform="translate(0 12.35)">
+<circle cx="112" cy="108" r="74" class="ink thin"/>
+<circle cx="112" cy="108" r="53.28" class="ink thin"/>
+<circle cx="112" cy="108" r="47.36" class="neutral f"/>
+<line x1="112" y1="108" x2="193.4" y2="108" class="s1 thin dash"/>
+<text x="198.9" y="110.57" class="s" text-anchor="middle">a</text>
+<circle cx="112" cy="44.36" r="6.29" class="s1 white"/>
+<circle cx="112" cy="44.36" r="2.26" class="s1f" style="stroke:none"/>
+<circle cx="112" cy="171.64" r="6.29" class="s1 white"/>
+<line x1="108.23" y1="167.87" x2="115.77" y2="175.41" class="s1"/>
+<line x1="108.23" y1="175.41" x2="115.77" y2="167.87" class="s1"/>
+<line x1="112" y1="108" x2="71.3" y2="37.51" class="s2 thin dash"/>
+<text x="68.55" y="35.31" class="s" text-anchor="middle">b</text>
+<circle cx="56.89" cy="139.82" r="6.29" class="s2 white"/>
+<circle cx="56.89" cy="139.82" r="2.26" class="s2f" style="stroke:none"/>
+<circle cx="167.11" cy="76.18" r="6.29" class="s2 white"/>
+<line x1="163.34" y1="72.41" x2="170.89" y2="79.95" class="s2"/>
+<line x1="163.34" y1="79.95" x2="170.89" y2="72.41" class="s2"/>
+<line x1="112" y1="108" x2="71.3" y2="178.49" class="s3 thin dash"/>
+<text x="68.55" y="185.82" class="s" text-anchor="middle">c</text>
+<circle cx="167.11" cy="139.82" r="6.29" class="s3 white"/>
+<line x1="163.34" y1="136.05" x2="170.89" y2="143.59" class="s3"/>
+<line x1="163.34" y1="143.59" x2="170.89" y2="136.05" class="s3"/>
+<circle cx="56.89" cy="76.18" r="6.29" class="s3 white"/>
+<circle cx="56.89" cy="76.18" r="2.26" class="s3f" style="stroke:none"/>
+<line x1="100.9" y1="127.23" x2="130.58" y2="75.82" class="s4 thick"/>
+<polygon points="132.72,72.11 129.03,74.92 132.14,76.71" class="s4f" style="stroke:none"/>
+<polyline points="198.16,86.52 196.41,80.42 194.22,74.46 191.62,68.68 188.61,63.09 185.2,57.73 181.43,52.63 177.3,47.82 172.83,43.31 168.06,39.13 162.99,35.3 157.67,31.85 152.12,28.78 146.36,26.12 140.42,23.87 134.34,22.06 128.15,20.68 121.87,19.75 115.54,19.27 109.2,19.24 102.86,19.67 96.58,20.55" class="s4 thin"/>
+<line x1="98.11" y1="20.29" x2="94.11" y2="21.11" class="s4 thin"/>
+<polygon points="90.52,21.84 94.42,22.62 93.8,19.6" class="s4f" style="stroke:none"/>
+<text x="236" y="50" class="" text-anchor="start">绕组：固定在定子上，</text>
+<text x="236" y="60.33" class="s secf" text-anchor="start">轴线彼此相隔 120°</text>
+<text x="236" y="76.22" class="" text-anchor="start">此刻的电流（以峰值为 1）：</text>
+<text x="236" y="86.54" class="s secf" text-anchor="start">a +0.50,  b +0.50,  c −1.00</text>
+<text x="236" y="102.43" class="" text-anchor="start">磁场：此刻指向 60°</text>
+<text x="236" y="112.76" class="s secf" text-anchor="start">并随电流一起旋转</text>
+</g>
+<g transform="translate(0 204.62)">
+
+</g>
+</svg>

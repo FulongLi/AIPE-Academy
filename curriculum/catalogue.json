@@ -7262,7 +7262,9 @@
       "transformer-design-for-converters",
       "phasors-impedance-and-ac-power"
     ],
-    "next": [],
+    "next": [
+      "windings-mmf-and-the-rotating-field"
+    ],
     "learning_objectives": [
       "Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test",
       "Compute the efficiency against the load and find the load of best efficiency",
@@ -7303,7 +7305,9 @@
       "transformer-design-for-converters-zh",
       "phasors-impedance-and-ac-power-zh"
     ],
-    "next": [],
+    "next": [
+      "windings-mmf-and-the-rotating-field-zh"
+    ],
     "learning_objectives": [
       "把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数",
       "计算效率随负载的变化，找出效率最高的负载",
@@ -7315,6 +7319,96 @@
     "academic_references": [],
     "labs": [
       "labs/machines-and-drives/md_transformer_tests.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Windings and the rotating field",
+    "slug": "windings-mmf-and-the-rotating-field",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.rotating-fields",
+    "concept": "windings-mmf-and-the-rotating-field",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md",
+    "language": "en",
+    "prerequisites": [
+      "three-phase-fundamentals",
+      "magnetic-circuits-and-inductance",
+      "force-torque-and-back-emf",
+      "two-level-inverter-switching-states"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental",
+      "Show that three windings 120° apart with balanced currents make a field of constant size that turns, and relate it to the space vector of the inverter lessons",
+      "Compute the synchronous speed from frequency and pole pairs, and reverse the field by swapping two phases"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_rotating_field.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "绕组与旋转磁场",
+    "slug": "windings-mmf-and-the-rotating-field-zh",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.rotating-fields",
+    "concept": "windings-mmf-and-the-rotating-field",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "three-phase-fundamentals",
+      "magnetic-circuits-and-inductance-zh",
+      "force-torque-and-back-emf-zh",
+      "two-level-inverter-switching-states-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "画出一相绕组沿气隙圆周的磁动势，并指出它的基波",
+      "说明相隔 120° 的三个绕组通入对称电流后，合成一个大小不变的旋转磁场，并把它与逆变器各课的空间矢量联系起来",
+      "由频率和极对数计算同步转速，并通过对调两相使磁场反转"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_rotating_field.py"
     ],
     "estimated_time": 45,
     "tools": [

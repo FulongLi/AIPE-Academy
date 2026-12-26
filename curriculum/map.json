@@ -516,7 +516,8 @@
         {
           "id": "md.rotating-fields",
           "lessons": [
-            "windings-mmf-and-the-rotating-field"
+            "windings-mmf-and-the-rotating-field",
+            "windings-mmf-and-the-rotating-field-zh"
           ]
         },
         {
@@ -676,20 +677,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "windings-mmf-and-the-rotating-field",
-      "kind": "planned",
-      "title": "Windings and the rotating field",
-      "module": "md.rotating-fields",
-      "language": "en",
-      "learning_objective": "Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed.",
-      "prerequisites": [
-        "three-phase-fundamentals",
-        "magnetic-circuits-and-inductance",
-        "force-torque-and-back-emf",
-        "two-level-inverter-switching-states"
-      ]
     },
     {
       "slug": "dc-machine-model-and-torque-speed-curve",

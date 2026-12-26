@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 166,
+  "lesson_count": 168,
   "modules": [
     {
       "academic_references": [],
@@ -3490,13 +3490,16 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.rotating-fields",
-      "lessons": [],
+      "lessons": [
+        "windings-mmf-and-the-rotating-field",
+        "windings-mmf-and-the-rotating-field-zh"
+      ],
       "related": [],
       "requires": [
         "md.electromechanics",
         "ps.three-phase"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Distributed windings, MMF waves, the rotating field of a three-phase winding, pole pairs and synchronous speed.",
         "zh": "分布绕组、磁动势波、三相绕组的旋转磁场、极对数与同步转速。"

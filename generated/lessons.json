@@ -8012,7 +8012,9 @@
       ],
       "level": "undergraduate",
       "module": "md.transformers",
-      "next": [],
+      "next": [
+        "windings-mmf-and-the-rotating-field"
+      ],
       "prerequisites": [
         "transformer-design-for-converters",
         "phasors-impedance-and-ac-power"
@@ -8060,7 +8062,9 @@
       ],
       "level": "undergraduate",
       "module": "md.transformers",
-      "next": [],
+      "next": [
+        "windings-mmf-and-the-rotating-field-zh"
+      ],
       "prerequisites": [
         "transformer-design-for-converters-zh",
         "phasors-impedance-and-ac-power-zh"
@@ -8512,6 +8516,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "windings-mmf-and-the-rotating-field",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_rotating_field.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental",
+        "Show that three windings 120° apart with balanced currents make a field of constant size that turns, and relate it to the space vector of the inverter lessons",
+        "Compute the synchronous speed from frequency and pole pairs, and reverse the field by swapping two phases"
+      ],
+      "level": "undergraduate",
+      "module": "md.rotating-fields",
+      "next": [],
+      "prerequisites": [
+        "three-phase-fundamentals",
+        "magnetic-circuits-and-inductance",
+        "force-torque-and-back-emf",
+        "two-level-inverter-switching-states"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "482d36e123aa426552a401dd3554634bf914dd858d1819ff5163c79af37bc695",
+      "slug": "windings-mmf-and-the-rotating-field",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Windings and the rotating field",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "original",
+      "translations": {
+        "en": "windings-mmf-and-the-rotating-field",
+        "zh-CN": "windings-mmf-and-the-rotating-field-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "windings-mmf-and-the-rotating-field",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_rotating_field.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "画出一相绕组沿气隙圆周的磁动势，并指出它的基波",
+        "说明相隔 120° 的三个绕组通入对称电流后，合成一个大小不变的旋转磁场，并把它与逆变器各课的空间矢量联系起来",
+        "由频率和极对数计算同步转速，并通过对调两相使磁场反转"
+      ],
+      "level": "undergraduate",
+      "module": "md.rotating-fields",
+      "next": [],
+      "prerequisites": [
+        "three-phase-fundamentals",
+        "magnetic-circuits-and-inductance-zh",
+        "force-torque-and-back-emf-zh",
+        "two-level-inverter-switching-states-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "c9d224f08ef901b0ea559db889192ed88c6349948037d4dcc651440dd1945f2c",
+      "slug": "windings-mmf-and-the-rotating-field-zh",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "绕组与旋转磁场",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "windings-mmf-and-the-rotating-field",
+        "zh-CN": "windings-mmf-and-the-rotating-field-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/"
     }
   ],
   "schema_version": "0.2.0"

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 357" width="720" height="584.18" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One coil makes a square wave round the air gap; a few coils side by side come close to a sine</title>
+<desc id="figure-desc">Two plots over one turn of the air gap, from minus 180 to plus 180 degrees. Above, the MMF of one coil: plus 1 within 90 degrees of its axis and minus 1 elsewhere, a square wave. A dashed cosine is its fundamental, with a peak of 1.27. Below, 3 coils side by side, 20 degrees apart: the wave climbs in 3 steps on each side and lies closer to its dashed fundamental, whose peak is 1.22. The fifth harmonic is 20 % of the fundamental for one coil and 4.5 % for 3 coils.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One coil makes a square wave round the air gap; a few coils side by side come close</text>
+<text x="6" y="23.83" class="t">to a sine</text>
+<text x="6" y="34.47" class="s secf">MMF against the angle round the air gap, counted from the axis of the winding, in units of the height of</text>
+<text x="6" y="45.1" class="s secf">the wave. Above: one coil. Below: 3 coils side by side</text>
+<g transform="translate(0 42.35)">
+<line x1="46" y1="105.33" x2="418" y2="105.33" class="grid thin"/>
+<text x="42.33" y="107.9" class="s secf num" text-anchor="end">−1</text>
+<line x1="46" y1="72" x2="418" y2="72" class="grid thin"/>
+<text x="42.33" y="74.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="38.67" x2="418" y2="38.67" class="grid thin"/>
+<text x="42.33" y="41.23" class="s secf num" text-anchor="end">1</text>
+<line x1="46" y1="72" x2="418" y2="72" class="zero thin"/>
+<line x1="46" y1="22" x2="46" y2="122" class="grid thin"/>
+<line x1="139" y1="22" x2="139" y2="122" class="grid thin"/>
+<line x1="232" y1="22" x2="232" y2="122" class="grid thin"/>
+<line x1="325" y1="22" x2="325" y2="122" class="grid thin"/>
+<line x1="418" y1="22" x2="418" y2="122" class="grid thin"/>
+<polyline points="46,114.44 49.1,114.38 52.2,114.21 55.3,113.92 58.4,113.51 61.5,113 64.6,112.36 67.7,111.62 70.8,110.77 73.9,109.82 77,108.76 80.1,107.59 83.2,106.34 86.3,104.98 89.4,103.54 92.5,102.01 95.6,100.4 98.7,98.71 101.8,96.95 104.9,95.12 108,93.22 111.1,91.27 114.2,89.26 117.3,87.21 120.4,85.12 123.5,82.98 126.6,80.82 129.7,78.64 132.8,76.44 135.9,74.22 139,72 142.1,69.78 145.2,67.56 148.3,65.36 151.4,63.18 154.5,61.02 157.6,58.88 160.7,56.79 163.8,54.74 166.9,52.73 170,50.78 173.1,48.88 176.2,47.05 179.3,45.29 182.4,43.6 185.5,41.99 188.6,40.46 191.7,39.02 194.8,37.66 197.9,36.41 201,35.24 204.1,34.18 207.2,33.23 210.3,32.38 213.4,31.64 216.5,31 219.6,30.49 222.7,30.08 225.8,29.79 228.9,29.62 232,29.56 235.1,29.62 238.2,29.79 241.3,30.08 244.4,30.49 247.5,31 250.6,31.64 253.7,32.38 256.8,33.23 259.9,34.18 263,35.24 266.1,36.41 269.2,37.66 272.3,39.02 275.4,40.46 278.5,41.99 281.6,43.6 284.7,45.29 287.8,47.05 290.9,48.88 294,50.78 297.1,52.73 300.2,54.74 303.3,56.79 306.4,58.88 309.5,61.02 312.6,63.18 315.7,65.36 318.8,67.56 321.9,69.78 325,72 328.1,74.22 331.2,76.44 334.3,78.64 337.4,80.82 340.5,82.98 343.6,85.12 346.7,87.21 349.8,89.26 352.9,91.27 356,93.22 359.1,95.12 362.2,96.95 365.3,98.71 368.4,100.4 371.5,102.01 374.6,103.54 377.7,104.98 380.8,106.34 383.9,107.59 387,108.76 390.1,109.82 393.2,110.77 396.3,111.62 399.4,112.36 402.5,113 405.6,113.51 408.7,113.92 411.8,114.21 414.9,114.38 418,114.44" class="sec dash"/>
+<polyline points="46,105.33 139,105.33 139,38.67 325,38.67 325,105.33 418,105.33" class="s1 thick"/>
+<circle cx="232" cy="29.56" r="2.44" class="secf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="236.89" y="27.73" class="s" text-anchor="start">1.27</text>
+<text x="46" y="18.94" class="s secf" text-anchor="start">one coil</text>
+<line x1="46" y1="245.33" x2="418" y2="245.33" class="grid thin"/>
+<text x="42.33" y="247.9" class="s secf num" text-anchor="end">−1</text>
+<line x1="46" y1="212" x2="418" y2="212" class="grid thin"/>
+<text x="42.33" y="214.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="178.67" x2="418" y2="178.67" class="grid thin"/>
+<text x="42.33" y="181.23" class="s secf num" text-anchor="end">1</text>
+<line x1="46" y1="212" x2="418" y2="212" class="zero thin"/>
+<line x1="46" y1="162" x2="46" y2="262" class="grid thin"/>
+<line x1="139" y1="162" x2="139" y2="262" class="grid thin"/>
+<line x1="232" y1="162" x2="232" y2="262" class="grid thin"/>
+<line x1="325" y1="162" x2="325" y2="262" class="grid thin"/>
+<line x1="418" y1="162" x2="418" y2="262" class="grid thin"/>
+<polyline points="46,252.73 49.1,252.68 52.2,252.51 55.3,252.23 58.4,251.84 61.5,251.35 64.6,250.74 67.7,250.03 70.8,249.21 73.9,248.3 77,247.28 80.1,246.16 83.2,244.96 86.3,243.66 89.4,242.27 92.5,240.8 95.6,239.26 98.7,237.64 101.8,235.94 104.9,234.19 108,232.37 111.1,230.49 114.2,228.57 117.3,226.6 120.4,224.59 123.5,222.54 126.6,220.47 129.7,218.37 132.8,216.26 135.9,214.13 139,212 142.1,209.87 145.2,207.74 148.3,205.63 151.4,203.53 154.5,201.46 157.6,199.41 160.7,197.4 163.8,195.43 166.9,193.51 170,191.63 173.1,189.81 176.2,188.06 179.3,186.36 182.4,184.74 185.5,183.2 188.6,181.73 191.7,180.34 194.8,179.04 197.9,177.84 201,176.72 204.1,175.7 207.2,174.79 210.3,173.97 213.4,173.26 216.5,172.65 219.6,172.16 222.7,171.77 225.8,171.49 228.9,171.32 232,171.27 235.1,171.32 238.2,171.49 241.3,171.77 244.4,172.16 247.5,172.65 250.6,173.26 253.7,173.97 256.8,174.79 259.9,175.7 263,176.72 266.1,177.84 269.2,179.04 272.3,180.34 275.4,181.73 278.5,183.2 281.6,184.74 284.7,186.36 287.8,188.06 290.9,189.81 294,191.63 297.1,193.51 300.2,195.43 303.3,197.4 306.4,199.41 309.5,201.46 312.6,203.53 315.7,205.63 318.8,207.74 321.9,209.87 325,212 328.1,214.13 331.2,216.26 334.3,218.37 337.4,220.47 340.5,222.54 343.6,224.59 346.7,226.6 349.8,228.57 352.9,230.49 356,232.37 359.1,234.19 362.2,235.94 365.3,237.64 368.4,239.26 371.5,240.8 374.6,242.27 377.7,243.66 380.8,244.96 383.9,246.16 387,247.28 390.1,248.3 393.2,249.21 396.3,250.03 399.4,250.74 402.5,251.35 405.6,251.84 408.7,252.23 411.8,252.51 414.9,252.68 418,252.73" class="sec dash"/>
+<polyline points="46,245.33 118.33,245.33 118.33,223.11 139,223.11 139,200.89 159.67,200.89 159.67,178.67 304.33,178.67 304.33,200.89 325,200.89 325,223.11 345.67,223.11 345.67,245.33 418,245.33" class="s1 thick"/>
+<circle cx="232" cy="171.27" r="2.44" class="secf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="236.89" y="169.43" class="s" text-anchor="start">1.22</text>
+<text x="46" y="158.94" class="s secf" text-anchor="start">3 coils side by side</text>
+<text x="46" y="271.17" class="s secf num" text-anchor="middle">−180°</text>
+<text x="139" y="271.17" class="s secf num" text-anchor="middle">−90°</text>
+<text x="232" y="271.17" class="s secf num" text-anchor="middle">0°</text>
+<text x="325" y="271.17" class="s secf num" text-anchor="middle">90°</text>
+<text x="418" y="271.17" class="s secf num" text-anchor="middle">180°</text>
+</g>
+<g transform="translate(0 319.96)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">MMF of the winding</text>
+<line x1="111.03" y1="15.62" x2="124.48" y2="15.62" class="sec dash thick"/>
+<text x="128.14" y="17.97" class="s">its fundamental</text>
+<text x="6" y="31.53" class="s secf">Fifth harmonic, as a share of the fundamental: 20 % for one coil, 4.5 % for 3 coils.</text>
+</g>
+</svg>

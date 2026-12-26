@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 509.25" width="290" height="335.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">三相电流的空间矢量，指向磁场峰值所在的位置</title>
+<desc id="figure-desc">时刻 ωt = 40° 的箭头相加图。a 相的贡献 +0.77 沿 a 相绕组的轴线，指向右方。它的箭头尖上接着 b 相的贡献 +0.17，方向沿再转过 120° 的轴线；其后是 c 相的贡献：c 相电流为 −0.94，所以箭头与 c 相绕组的轴线反向。从原点出发的第四个箭头把这条链闭合：它是三者之和，长度 1.50，与 a 相轴线成 40°。图旁的文字说明：电流空间矢量的长度为 1.00，角度相同。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">三相电流的空间矢量，指向磁场峰值所在的位置</text>
+<text x="6" y="49.84" class="s secf">时刻 ωt = 40°：每一相的贡献画成沿其绕组轴线的箭</text>
+<text x="6" y="74.04" class="s secf">头；一相的峰值为 1</text>
+<g transform="translate(0 75.35)">
+<line x1="94.19" y1="225.83" x2="424" y2="225.83" class="zero thin"/>
+<polyline points="159.52,225.83 159.45,223.14 159.23,220.46 158.87,217.79 158.37,215.14 157.72,212.53 156.94,209.95 156.02,207.42 154.96,204.94 153.77,202.53 152.46,200.18 151.02,197.9 149.46,195.7 147.79,193.6" class="sec thin"/>
+<line x1="109.36" y1="225.83" x2="246.26" y2="225.83" class="s1 thick"/>
+<polygon points="256.88,225.83 246.26,221.37 246.26,230.3" class="s1f" style="stroke:none"/>
+<line x1="256.88" y1="225.83" x2="245.47" y2="206.07" class="s2 thick"/>
+<polygon points="240.16,196.88 241.61,208.3 249.33,203.84" class="s2f" style="stroke:none"/>
+<line x1="240.16" y1="196.88" x2="325.33" y2="49.36" class="s3 thick"/>
+<polygon points="330.64,40.17 321.46,47.13 329.19,51.59" class="s3f" style="stroke:none"/>
+<line x1="109.36" y1="225.83" x2="322.5" y2="46.99" class="s4 thick"/>
+<polygon points="330.64,40.17 319.63,43.58 325.37,50.41" class="s4f" style="stroke:none"/>
+<text x="270.35" y="245.15" class="" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="267.24" y="206.39" class="" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="304.12" y="135.17" class="" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="343.99" y="34.8" class="" text-anchor="middle"><tspan font-style="italic">F</tspan></text>
+<text x="173.32" y="208.4" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan font-style="italic">t</tspan></text>
+<text x="424" y="245.41" class="s secf" text-anchor="end">a 相轴线</text>
+<text x="8" y="278" class="" text-anchor="start">电流（以峰值为 1）：</text>
+<text x="8" y="299.7" class="s secf" text-anchor="start">a +0.77,  b +0.17,  c −0.94</text>
+<text x="8" y="333.08" class="" text-anchor="start">三个箭头之和：</text>
+<text x="8" y="354.77" class="s secf" text-anchor="start">长度 1.50，位于 40°</text>
+<text x="8" y="388.15" class="" text-anchor="start">电流的空间矢量：</text>
+<text x="8" y="409.85" class="s secf" text-anchor="start">长度 1.00，位于 40°</text>
+</g>
+<g transform="translate(0 500.15)">
+
+</g>
+</svg>
