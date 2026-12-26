@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 160,
+  "lesson_count": 162,
   "modules": [
     {
       "academic_references": [],
@@ -3436,14 +3436,17 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.electromechanics",
-      "lessons": [],
+      "lessons": [
+        "force-torque-and-back-emf",
+        "force-torque-and-back-emf-zh"
+      ],
       "related": [
         "f.electromagnetism"
       ],
       "requires": [
         "f.magnetism"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Force and torque from magnetic fields, back-EMF, energy and co-energy, losses and efficiency of an electromechanical converter.",
         "zh": "磁场产生的力与转矩、反电动势、能量与磁共能，机电变换的损耗与效率。"

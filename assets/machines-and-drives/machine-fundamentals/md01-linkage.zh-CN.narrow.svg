@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 497.75" width="290" height="328.06" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">单位转速的电压是磁链的斜率，也就是单位电流的转矩</title>
+<desc id="figure-desc">线圈转一圈内的两条曲线。上面是磁链：幅值 3.77 Wb 的正弦，线圈平面顺着磁场方向时为零，再转四分之一圈时最大。下面是磁链对角度的斜率：幅值 3.77 Wb/rad 的余弦，磁链为零处最大。圆点标出 30°，此处斜率为 3.26。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">单位转速的电压是磁链的斜率，也就是单位电流</text>
+<text x="6" y="51.28" class="t">的转矩</text>
+<text x="6" y="75.48" class="s secf">上：线圈的磁链（Wb）随角度的变化。下：它的斜率（</text>
+<text x="6" y="99.68" class="s secf">Wb/rad），也就是 V s/rad 和 N m/A</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="97.34" x2="418" y2="97.34" class="grid thin"/>
+<text x="48.9" y="103.18" class="s secf num" text-anchor="end">−3.77</text>
+<line x1="58" y1="58" x2="418" y2="58" class="grid thin"/>
+<text x="48.9" y="63.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="18.66" x2="418" y2="18.66" class="grid thin"/>
+<text x="48.9" y="24.5" class="s secf num" text-anchor="end">3.77</text>
+<line x1="58" y1="58" x2="418" y2="58" class="zero thin"/>
+<line x1="58" y1="10" x2="58" y2="106" class="grid thin"/>
+<line x1="148" y1="10" x2="148" y2="106" class="grid thin"/>
+<line x1="238" y1="10" x2="238" y2="106" class="grid thin"/>
+<line x1="328" y1="10" x2="328" y2="106" class="grid thin"/>
+<line x1="418" y1="10" x2="418" y2="106" class="grid thin"/>
+<polyline points="58,58 63,54.57 68,51.17 73,47.82 78,44.55 83,41.37 88,38.33 93,35.44 98,32.71 103,30.18 108,27.87 113,25.78 118,23.93 123,22.35 128,21.03 133,20 138,19.26 143,18.81 148,18.66 153,18.81 158,19.26 163,20 168,21.03 173,22.35 178,23.93 183,25.78 188,27.87 193,30.18 198,32.71 203,35.44 208,38.33 213,41.37 218,44.55 223,47.82 228,51.17 233,54.57 238,58 243,61.43 248,64.83 253,68.18 258,71.45 263,74.63 268,77.67 273,80.56 278,83.29 283,85.82 288,88.13 293,90.22 298,92.07 303,93.65 308,94.97 313,96 318,96.74 323,97.19 328,97.34 333,97.19 338,96.74 343,96 348,94.97 353,93.65 358,92.07 363,90.22 368,88.13 373,85.82 378,83.29 383,80.56 388,77.67 393,74.63 398,71.45 403,68.18 408,64.83 413,61.43 418,58" class="s2 thick"/>
+<circle cx="88" cy="38.33" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="229.34" x2="418" y2="229.34" class="grid thin"/>
+<text x="48.9" y="235.18" class="s secf num" text-anchor="end">−3.77</text>
+<line x1="58" y1="190" x2="418" y2="190" class="grid thin"/>
+<text x="48.9" y="195.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="150.66" x2="418" y2="150.66" class="grid thin"/>
+<text x="48.9" y="156.5" class="s secf num" text-anchor="end">3.77</text>
+<line x1="58" y1="190" x2="418" y2="190" class="zero thin"/>
+<line x1="58" y1="142" x2="58" y2="238" class="grid thin"/>
+<line x1="148" y1="142" x2="148" y2="238" class="grid thin"/>
+<line x1="238" y1="142" x2="238" y2="238" class="grid thin"/>
+<line x1="328" y1="142" x2="328" y2="238" class="grid thin"/>
+<line x1="418" y1="142" x2="418" y2="238" class="grid thin"/>
+<text x="58" y="258.86" class="s secf num" text-anchor="middle">0°</text>
+<text x="148" y="258.86" class="s secf num" text-anchor="middle">90°</text>
+<text x="238" y="258.86" class="s secf num" text-anchor="middle">180°</text>
+<text x="328" y="258.86" class="s secf num" text-anchor="middle">270°</text>
+<text x="418" y="258.86" class="s secf num" text-anchor="middle">360°</text>
+<polyline points="58,150.66 63,150.81 68,151.26 73,152 78,153.03 83,154.35 88,155.93 93,157.78 98,159.87 103,162.18 108,164.71 113,167.44 118,170.33 123,173.37 128,176.55 133,179.82 138,183.17 143,186.57 148,190 153,193.43 158,196.83 163,200.18 168,203.45 173,206.63 178,209.67 183,212.56 188,215.29 193,217.82 198,220.13 203,222.22 208,224.07 213,225.65 218,226.97 223,228 228,228.74 233,229.19 238,229.34 243,229.19 248,228.74 253,228 258,226.97 263,225.65 268,224.07 273,222.22 278,220.13 283,217.82 288,215.29 293,212.56 298,209.67 303,206.63 308,203.45 313,200.18 318,196.83 323,193.43 328,190 333,186.57 338,183.17 343,179.82 348,176.55 353,173.37 358,170.33 363,167.44 368,164.71 373,162.18 378,159.87 383,157.78 388,155.93 393,154.35 398,153.03 403,152 408,151.26 413,150.81 418,150.66" class="s1 thick"/>
+<circle cx="88" cy="155.93" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="100.14" y="146.83" class="s" text-anchor="start">30°: 3.26</text>
+</g>
+<g transform="translate(0 388.51)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s2 thick"/>
+<text x="48.48" y="40.89" class="s">磁链 <tspan font-style="italic">λ</tspan> = <tspan font-style="italic">K</tspan> sin <tspan font-style="italic">θ</tspan></text>
+<line x1="208.02" y1="35.55" x2="241.4" y2="35.55" class="s1 thick"/>
+<text x="250.5" y="40.89" class="s">斜率 <tspan font-style="italic">K</tspan> cos <tspan font-style="italic">θ</tspan></text>
+<text x="6" y="71.77" class="s secf">这个斜率就是线圈每 rad/s 的电压，也是每安培的转</text>
+<text x="6" y="95.97" class="s secf">矩。</text>
+</g>
+</svg>

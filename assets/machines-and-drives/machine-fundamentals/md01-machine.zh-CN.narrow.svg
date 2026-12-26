@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 444.63" width="290" height="293.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一个常数管两件事：把电流变成转矩，把转速变成电压</title>
+<desc id="figure-desc">一幅电路图：左侧的直流电源给直流电机的电枢供电，电机画成带两个电刷的圆；一个箭头表示流入上电刷的电流，电机旁的箭头表示它两端的反电动势。画成双线的转轴把电机与代表负载的方框连在一起。下方两行文字给出两侧的功率：电侧 376 V 乘以 16 A，机械侧 38.4 N m 乘以 156.7 rad/s，都是 6.0 kW。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">一个常数管两件事：把电流变成转矩，把转速变</text>
+<text x="6" y="51.28" class="t">成电压</text>
+<text x="6" y="75.48" class="s secf">课程传动系统的直流电机及其电、机两侧，电流 16 A、</text>
+<text x="6" y="99.68" class="s secf">角速度 156.7 rad/s；全部为假设值</text>
+<g transform="translate(0 111.2)">
+<rect x="313.92" y="80" width="75" height="30" rx="6.07" class="neutral f"/>
+<text x="351.42" y="100.84" class="s" text-anchor="middle">负载</text>
+<polyline points="88.92,65 88.92,35 223.92,35 223.92,65" class="ink"/>
+<polyline points="88.92,125 88.92,155 223.92,155 223.92,125" class="ink"/>
+<line x1="250.17" y1="92.75" x2="313.92" y2="92.75" class="ink"/>
+<line x1="250.17" y1="97.25" x2="313.92" y2="97.25" class="ink"/>
+<path d="M 88.92 110 L 88.92 125" class="ink"/>
+<path d="M 103.92 95 C 103.92 103.28 97.2 110 88.92 110 C 80.64 110 73.92 103.28 73.92 95 C 73.92 86.72 80.64 80 88.92 80 C 97.2 80 103.92 86.72 103.92 95 Z" class="ink"/>
+<path d="M 88.92 65 L 88.92 80" class="ink"/>
+<path d="M 84.42 88.25 L 93.42 88.25" class="ink"/>
+<path d="M 88.92 83.75 L 88.92 92.75" class="ink"/>
+<path d="M 84.42 101.75 L 93.42 101.75" class="ink"/>
+<path d="M 250.17 95 C 250.17 109.49 238.41 121.25 223.92 121.25 C 209.43 121.25 197.67 109.49 197.67 95 C 197.67 80.51 209.43 68.75 223.92 68.75 C 238.41 68.75 250.17 80.51 250.17 95" class="ink"/>
+<path d="M 217.17 65 L 230.67 65 L 230.67 69.2 L 217.17 69.2 Z" class="ink inkf"/>
+<path d="M 217.17 120.8 L 230.67 120.8 L 230.67 125 L 217.17 125 Z" class="ink inkf"/>
+<text x="223.92" y="101.01" class="s" text-anchor="middle">M</text>
+<line x1="133.92" y1="20" x2="168.3" y2="20" class="s2 thick"/>
+<polygon points="178.92,20 168.3,15.54 168.3,24.46" class="s2f" style="stroke:none"/>
+<line x1="178.92" y1="125" x2="178.92" y2="75.62" class="sec"/>
+<polygon points="178.92,65 174.46,75.62 183.38,75.62" class="secf" style="stroke:none"/>
+<line x1="223.92" y1="125" x2="178.92" y2="125" class="sec dot"/>
+<line x1="223.92" y1="65" x2="178.92" y2="65" class="sec dot"/>
+<text x="64.92" y="101.26" class="" text-anchor="end"><tspan font-style="italic">v</tspan></text>
+<text x="184.17" y="26.26" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="172.92" y="101.26" class="" text-anchor="end"><tspan font-style="italic">e</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">ω</tspan></text>
+<text x="320.67" y="71.26" class="s secf" text-anchor="start"><tspan font-style="italic">T</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">i</tspan></text>
+<text x="6" y="183.37" class="" text-anchor="start">电侧：<tspan font-style="italic">e</tspan><tspan font-style="italic">i</tspan></text>
+<text x="14" y="206.74" class="" text-anchor="start">= 376 V × 16 A = 6.0 kW</text>
+<text x="6" y="233.44" class="" text-anchor="start">机械侧：<tspan font-style="italic">T</tspan><tspan font-style="italic">ω</tspan></text>
+<text x="14" y="256.81" class="" text-anchor="start">= 38.4 N m × 156.7 rad/s = 6.0 kW</text>
+</g>
+<g transform="translate(0 382.96)">
+<text x="6" y="24.2" class="s secf">常数 k = 2.4 V s/rad = 2.4 N m/A。图中不计损</text>
+<text x="6" y="48.4" class="s secf">耗：这是气隙两侧的功率。</text>
+</g>
+</svg>

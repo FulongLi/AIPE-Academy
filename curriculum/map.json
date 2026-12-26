@@ -501,6 +501,7 @@
           "id": "md.electromechanics",
           "lessons": [
             "force-torque-and-back-emf",
+            "force-torque-and-back-emf-zh",
             "losses-efficiency-and-ratings-of-machines"
           ]
         },
@@ -673,18 +674,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "force-torque-and-back-emf",
-      "kind": "planned",
-      "title": "Force, torque and back-EMF: one coil in a field",
-      "module": "md.electromechanics",
-      "language": "en",
-      "learning_objective": "Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance.",
-      "prerequisites": [
-        "fields-flux-and-induction",
-        "magnetic-circuits-and-inductance"
-      ]
     },
     {
       "slug": "losses-efficiency-and-ratings-of-machines",

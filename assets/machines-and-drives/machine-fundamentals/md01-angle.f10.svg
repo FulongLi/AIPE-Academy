@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 336.4" width="720" height="550.47" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A coil alone gives a torque that changes sign every half turn; the commutator turns the current round and keeps the sign</title>
+<desc id="figure-desc">Drawn at 270 degrees. Above, a sketch of the coil between two poles with the forces on its sides and lines of text: the coil alone gives 0.0 N m and 0 V, and behind the commutator 0.0 N m and 0 V. Below, a plot over one turn: the constant of the coil alone is a cosine of 3.77 N m/A that goes negative for half the turn; behind the commutator it is the same curve folded upwards, with a mean of 2.4 N m/A drawn as a dashed line. A dot marks the angle.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A coil alone gives a torque that changes sign every half turn; the commutator turns</text>
+<text x="6" y="23.83" class="t">the current round and keeps the sign</text>
+<text x="6" y="34.47" class="s secf">One coil at 16 A and 156.7 rad/s: its constant in N m/A (which is V s/rad) against the angle, without</text>
+<text x="6" y="45.1" class="s secf">and with a commutator</text>
+<g transform="translate(0 51.7)">
+<rect x="29.12" y="33.4" width="15.12" height="61.2" rx="3" class="neutral f"/>
+<text x="36.68" y="66.78" class="" text-anchor="middle">N</text>
+<rect x="127.76" y="33.4" width="15.12" height="61.2" rx="3" class="neutral f"/>
+<text x="135.32" y="66.78" class="" text-anchor="middle">S</text>
+<line x1="44.24" y1="41.68" x2="124.09" y2="41.68" class="sec thin"/>
+<polygon points="127.76,41.68 124.09,40.14 124.09,43.22" class="secf" style="stroke:none"/>
+<line x1="44.24" y1="64" x2="124.09" y2="64" class="sec thin"/>
+<polygon points="127.76,64 124.09,62.46 124.09,65.54" class="secf" style="stroke:none"/>
+<line x1="44.24" y1="86.32" x2="124.09" y2="86.32" class="sec thin"/>
+<polygon points="127.76,86.32 124.09,84.78 124.09,87.86" class="secf" style="stroke:none"/>
+<circle cx="86" cy="64" r="36" class="ink thin"/>
+<line x1="86" y1="100" x2="86" y2="28" class="s1"/>
+<line x1="86" y1="100" x2="86" y2="118.04" class="s2 thick"/>
+<polygon points="86,122.32 87.8,118.04 84.2,118.04" class="s2f" style="stroke:none"/>
+<line x1="86" y1="28" x2="86" y2="9.96" class="s2 thick"/>
+<polygon points="86,5.68 84.2,9.96 87.8,9.96" class="s2f" style="stroke:none"/>
+<circle cx="86" cy="100" r="3.96" class="s1 white"/>
+<line x1="83.62" y1="97.62" x2="88.38" y2="102.38" class="s1"/>
+<line x1="83.62" y1="102.38" x2="88.38" y2="97.62" class="s1"/>
+<circle cx="86" cy="28" r="3.96" class="s1 white"/>
+<circle cx="86" cy="28" r="1.43" class="s1f" style="stroke:none"/>
+<text x="196" y="32" class="" text-anchor="start">Angle: 270°</text>
+<text x="196" y="43.92" class="" text-anchor="start">Coil alone: 0.0 N m</text>
+<text x="196" y="55.83" class="" text-anchor="start">Its voltage: 0 V</text>
+<text x="196" y="67.75" class="" text-anchor="start">With commutator: 0.0 N m and 0 V</text>
+<text x="196" y="79.67" class="s secf" text-anchor="start">Current in the coil: reversed</text>
+<line x1="46" y1="235.98" x2="418" y2="235.98" class="grid thin"/>
+<text x="42.33" y="238.55" class="s secf num" text-anchor="end">−3.77</text>
+<line x1="46" y1="188" x2="418" y2="188" class="grid thin"/>
+<text x="42.33" y="190.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="157.45" x2="418" y2="157.45" class="grid thin"/>
+<text x="42.33" y="160.02" class="s secf num" text-anchor="end">2.4</text>
+<line x1="46" y1="140.02" x2="418" y2="140.02" class="grid thin"/>
+<text x="42.33" y="142.59" class="s secf num" text-anchor="end">3.77</text>
+<line x1="46" y1="188" x2="418" y2="188" class="zero thin"/>
+<line x1="46" y1="132" x2="46" y2="244" class="grid thin"/>
+<line x1="139" y1="132" x2="139" y2="244" class="grid thin"/>
+<line x1="232" y1="132" x2="232" y2="244" class="grid thin"/>
+<line x1="325" y1="132" x2="325" y2="244" class="grid thin"/>
+<line x1="418" y1="132" x2="418" y2="244" class="grid thin"/>
+<text x="46" y="253.17" class="s secf num" text-anchor="middle">0°</text>
+<text x="139" y="253.17" class="s secf num" text-anchor="middle">90°</text>
+<text x="232" y="253.17" class="s secf num" text-anchor="middle">180°</text>
+<text x="325" y="253.17" class="s secf num" text-anchor="middle">270°</text>
+<text x="418" y="253.17" class="s secf num" text-anchor="middle">360°</text>
+<polyline points="46,140.02 49.1,140.09 52.2,140.28 55.3,140.61 58.4,141.07 61.5,141.65 64.6,142.37 67.7,143.21 70.8,144.17 73.9,145.25 77,146.45 80.1,147.76 83.2,149.18 86.3,150.71 89.4,152.34 92.5,154.07 95.6,155.89 98.7,157.8 101.8,159.8 104.9,161.87 108,164.01 111.1,166.22 114.2,168.48 117.3,170.81 120.4,173.17 123.5,175.58 126.6,178.02 129.7,180.49 132.8,182.98 135.9,185.49 139,188 142.1,190.51 145.2,193.02 148.3,195.51 151.4,197.98 154.5,200.42 157.6,202.83 160.7,205.19 163.8,207.52 166.9,209.78 170,211.99 173.1,214.13 176.2,216.2 179.3,218.2 182.4,220.11 185.5,221.93 188.6,223.66 191.7,225.29 194.8,226.82 197.9,228.24 201,229.55 204.1,230.75 207.2,231.83 210.3,232.79 213.4,233.63 216.5,234.35 219.6,234.93 222.7,235.39 225.8,235.72 228.9,235.91 232,235.98 235.1,235.91 238.2,235.72 241.3,235.39 244.4,234.93 247.5,234.35 250.6,233.63 253.7,232.79 256.8,231.83 259.9,230.75 263,229.55 266.1,228.24 269.2,226.82 272.3,225.29 275.4,223.66 278.5,221.93 281.6,220.11 284.7,218.2 287.8,216.2 290.9,214.13 294,211.99 297.1,209.78 300.2,207.52 303.3,205.19 306.4,202.83 309.5,200.42 312.6,197.98 315.7,195.51 318.8,193.02 321.9,190.51 325,188 328.1,185.49 331.2,182.98 334.3,180.49 337.4,178.02 340.5,175.58 343.6,173.17 346.7,170.81 349.8,168.48 352.9,166.22 356,164.01 359.1,161.87 362.2,159.8 365.3,157.8 368.4,155.89 371.5,154.07 374.6,152.34 377.7,150.71 380.8,149.18 383.9,147.76 387,146.45 390.1,145.25 393.2,144.17 396.3,143.21 399.4,142.37 402.5,141.65 405.6,141.07 408.7,140.61 411.8,140.28 414.9,140.09 418,140.02" class="sec thin dash"/>
+<polyline points="46,140.02 49.1,140.09 52.2,140.28 55.3,140.61 58.4,141.07 61.5,141.65 64.6,142.37 67.7,143.21 70.8,144.17 73.9,145.25 77,146.45 80.1,147.76 83.2,149.18 86.3,150.71 89.4,152.34 92.5,154.07 95.6,155.89 98.7,157.8 101.8,159.8 104.9,161.87 108,164.01 111.1,166.22 114.2,168.48 117.3,170.81 120.4,173.17 123.5,175.58 126.6,178.02 129.7,180.49 132.8,182.98 135.9,185.49 139,188 142.1,185.49 145.2,182.98 148.3,180.49 151.4,178.02 154.5,175.58 157.6,173.17 160.7,170.81 163.8,168.48 166.9,166.22 170,164.01 173.1,161.87 176.2,159.8 179.3,157.8 182.4,155.89 185.5,154.07 188.6,152.34 191.7,150.71 194.8,149.18 197.9,147.76 201,146.45 204.1,145.25 207.2,144.17 210.3,143.21 213.4,142.37 216.5,141.65 219.6,141.07 222.7,140.61 225.8,140.28 228.9,140.09 232,140.02 235.1,140.09 238.2,140.28 241.3,140.61 244.4,141.07 247.5,141.65 250.6,142.37 253.7,143.21 256.8,144.17 259.9,145.25 263,146.45 266.1,147.76 269.2,149.18 272.3,150.71 275.4,152.34 278.5,154.07 281.6,155.89 284.7,157.8 287.8,159.8 290.9,161.87 294,164.01 297.1,166.22 300.2,168.48 303.3,170.81 306.4,173.17 309.5,175.58 312.6,178.02 315.7,180.49 318.8,182.98 321.9,185.49 325,188 328.1,185.49 331.2,182.98 334.3,180.49 337.4,178.02 340.5,175.58 343.6,173.17 346.7,170.81 349.8,168.48 352.9,166.22 356,164.01 359.1,161.87 362.2,159.8 365.3,157.8 368.4,155.89 371.5,154.07 374.6,152.34 377.7,150.71 380.8,149.18 383.9,147.76 387,146.45 390.1,145.25 393.2,144.17 396.3,143.21 399.4,142.37 402.5,141.65 405.6,141.07 408.7,140.61 411.8,140.28 414.9,140.09 418,140.02" class="s1 thick"/>
+<line x1="46" y1="157.45" x2="418" y2="157.45" class="s2 dash"/>
+<circle cx="325" cy="188" r="2.44" class="secf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="325" cy="188" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 311.83)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="sec dash thick"/>
+<text x="23.11" y="17.97" class="s">coil alone</text>
+<line x1="78.18" y1="15.62" x2="91.62" y2="15.62" class="s1 thick"/>
+<text x="95.29" y="17.97" class="s">with commutator</text>
+<line x1="170.89" y1="15.62" x2="184.33" y2="15.62" class="s2 dash thick"/>
+<text x="188" y="17.97" class="s">mean 2.4 N m/A</text>
+</g>
+</svg>

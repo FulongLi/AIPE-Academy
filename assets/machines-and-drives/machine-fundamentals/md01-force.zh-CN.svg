@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 171.03" width="720" height="279.87" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">线圈的每一边都受到横穿磁场方向的力；两个力合起来使线圈转动</title>
+<desc id="figure-desc">沿转轴方向看的示意图。左侧的北极和右侧的南极产生自左向右穿过圆形转子的磁场。一个线圈横跨转子，线圈平面相对磁场方向转过 30°。线圈右边的电流流向读者，受力向上；左边的电流流离读者，受力向下。两个力使转子逆时针转动，力臂等于半径乘以该角度的余弦。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">线圈的每一边都受到横穿磁场方向的力；两个力合起来使线圈转动</text>
+<text x="6" y="22.55" class="s secf">沿转轴方向看一个线圈，线圈平面与磁场方向成 30°；圆点表示电流流向读者，叉号表示电流流离读者</text>
+<g transform="translate(0 8.74)">
+<rect x="29.52" y="44.4" width="23.52" height="95.2" rx="3" class="neutral f"/>
+<text x="41.28" y="94.78" class="" text-anchor="middle">N</text>
+<rect x="182.96" y="44.4" width="23.52" height="95.2" rx="3" class="neutral f"/>
+<text x="194.72" y="94.78" class="" text-anchor="middle">S</text>
+<line x1="53.04" y1="57.28" x2="179.29" y2="57.28" class="sec thin"/>
+<polygon points="182.96,57.28 179.29,55.74 179.29,58.82" class="secf" style="stroke:none"/>
+<line x1="53.04" y1="92" x2="179.29" y2="92" class="sec thin"/>
+<polygon points="182.96,92 179.29,90.46 179.29,93.54" class="secf" style="stroke:none"/>
+<line x1="53.04" y1="126.72" x2="179.29" y2="126.72" class="sec thin"/>
+<polygon points="182.96,126.72 179.29,125.18 179.29,128.26" class="secf" style="stroke:none"/>
+<circle cx="118" cy="92" r="56" class="ink thin"/>
+<line x1="166.5" y1="64" x2="69.5" y2="120" class="s1"/>
+<line x1="118" y1="92" x2="161.68" y2="92" class="sec thin dash"/>
+<polyline points="141.52,92 141.45,90.24 141.26,88.49 140.93,86.77 140.48,85.07 139.89,83.41 139.19,81.8 138.37,80.24" class="sec thin"/>
+<text x="148.29" y="86.45" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<line x1="166.5" y1="64" x2="166.5" y2="33.56" class="s2 thick"/>
+<polygon points="166.5,29.28 164.7,33.56 168.29,33.56" class="s2f" style="stroke:none"/>
+<line x1="69.5" y1="120" x2="69.5" y2="150.44" class="s2 thick"/>
+<polygon points="69.5,154.72 71.3,150.44 67.71,150.44" class="s2f" style="stroke:none"/>
+<text x="171.39" y="36.22" class="s" text-anchor="start"><tspan font-style="italic">F</tspan></text>
+<text x="64.61" y="152.18" class="s" text-anchor="end"><tspan font-style="italic">F</tspan></text>
+<circle cx="166.5" cy="64" r="6.16" class="s1 white"/>
+<circle cx="166.5" cy="64" r="2.22" class="s1f" style="stroke:none"/>
+<circle cx="69.5" cy="120" r="6.16" class="s1 white"/>
+<line x1="65.81" y1="116.3" x2="73.2" y2="123.7" class="s1"/>
+<line x1="65.81" y1="123.7" x2="73.2" y2="116.3" class="s1"/>
+<text x="29.52" y="40.12" class="s secf" text-anchor="start">磁场 <tspan font-style="italic">B</tspan></text>
+<text x="252" y="30" class="s secf" text-anchor="start">一边受到的力：</text>
+<text x="252" y="41.52" class="" text-anchor="start">  <tspan font-style="italic">F</tspan> = <tspan font-style="italic">N</tspan><tspan font-style="italic">B</tspan><tspan font-style="italic">i</tspan><tspan font-style="italic">l</tspan></text>
+<text x="252" y="56.61" class="s secf" text-anchor="start">线圈的转矩：</text>
+<text x="252" y="68.13" class="" text-anchor="start">  <tspan font-style="italic">T</tspan> = 2<tspan font-style="italic">F</tspan><tspan font-style="italic">r</tspan> cos <tspan font-style="italic">θ</tspan></text>
+<text x="252" y="83.23" class="s" text-anchor="start">线圈平面顺着磁场方向时最大，</text>
+<text x="252" y="94.75" class="s" text-anchor="start">与磁场垂直时为零。</text>
+</g>
+<g transform="translate(0 167.37)">
+
+</g>
+</svg>

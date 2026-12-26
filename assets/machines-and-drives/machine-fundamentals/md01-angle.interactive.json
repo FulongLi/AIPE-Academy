@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "md01-angle",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "rotor-angle",
+    "kind": "range",
+    "label": {
+      "en": "Angle of the coil",
+      "zh-CN": "线圈的角度"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "md01-angle.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0°",
+        "zh-CN": "0°"
+      },
+      "alt": {
+        "en": "At 0 degrees the coil alone gives +60.3 N m and +591 V; behind the commutator, which has not reversed the current, it gives 60.3 N m and 591 V.",
+        "zh-CN": "0° 时单个线圈给出 +60.3 N m 和 +591 V；换向器没有把电流反向，其后为 60.3 N m 和 591 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "+60.3 N m",
+            "zh-CN": "+60.3 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "+591 V",
+            "zh-CN": "+591 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "60.3 N m",
+            "zh-CN": "60.3 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle",
+      "number": 30.0,
+      "value": {
+        "en": "30°",
+        "zh-CN": "30°"
+      },
+      "alt": {
+        "en": "At 30 degrees the coil alone gives +52.2 N m and +511 V; behind the commutator, which has not reversed the current, it gives 52.2 N m and 511 V.",
+        "zh-CN": "30° 时单个线圈给出 +52.2 N m 和 +511 V；换向器没有把电流反向，其后为 52.2 N m 和 511 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "+52.2 N m",
+            "zh-CN": "+52.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "+511 V",
+            "zh-CN": "+511 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "52.2 N m",
+            "zh-CN": "52.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f03",
+      "number": 60.0,
+      "value": {
+        "en": "60°",
+        "zh-CN": "60°"
+      },
+      "alt": {
+        "en": "At 60 degrees the coil alone gives +30.2 N m and +295 V; behind the commutator, which has not reversed the current, it gives 30.2 N m and 295 V.",
+        "zh-CN": "60° 时单个线圈给出 +30.2 N m 和 +295 V；换向器没有把电流反向，其后为 30.2 N m 和 295 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "+30.2 N m",
+            "zh-CN": "+30.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "+295 V",
+            "zh-CN": "+295 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "30.2 N m",
+            "zh-CN": "30.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f04",
+      "number": 90.0,
+      "value": {
+        "en": "90°",
+        "zh-CN": "90°"
+      },
+      "alt": {
+        "en": "At 90 degrees the coil alone gives 0.0 N m and 0 V; behind the commutator, which has not reversed the current, it gives 0.0 N m and 0 V.",
+        "zh-CN": "90° 时单个线圈给出 0.0 N m 和 0 V；换向器没有把电流反向，其后为 0.0 N m 和 0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f05",
+      "number": 120.0,
+      "value": {
+        "en": "120°",
+        "zh-CN": "120°"
+      },
+      "alt": {
+        "en": "At 120 degrees the coil alone gives −30.2 N m and −295 V; behind the commutator, which has reversed the current, it gives 30.2 N m and 295 V.",
+        "zh-CN": "120° 时单个线圈给出 −30.2 N m 和 −295 V；换向器已把电流反向，其后为 30.2 N m 和 295 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "−30.2 N m",
+            "zh-CN": "−30.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "−295 V",
+            "zh-CN": "−295 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "30.2 N m",
+            "zh-CN": "30.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f06",
+      "number": 150.0,
+      "value": {
+        "en": "150°",
+        "zh-CN": "150°"
+      },
+      "alt": {
+        "en": "At 150 degrees the coil alone gives −52.2 N m and −511 V; behind the commutator, which has reversed the current, it gives 52.2 N m and 511 V.",
+        "zh-CN": "150° 时单个线圈给出 −52.2 N m 和 −511 V；换向器已把电流反向，其后为 52.2 N m 和 511 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "−52.2 N m",
+            "zh-CN": "−52.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "−511 V",
+            "zh-CN": "−511 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "52.2 N m",
+            "zh-CN": "52.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f07",
+      "number": 180.0,
+      "value": {
+        "en": "180°",
+        "zh-CN": "180°"
+      },
+      "alt": {
+        "en": "At 180 degrees the coil alone gives −60.3 N m and −591 V; behind the commutator, which has reversed the current, it gives 60.3 N m and 591 V.",
+        "zh-CN": "180° 时单个线圈给出 −60.3 N m 和 −591 V；换向器已把电流反向，其后为 60.3 N m 和 591 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "−60.3 N m",
+            "zh-CN": "−60.3 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "−591 V",
+            "zh-CN": "−591 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "60.3 N m",
+            "zh-CN": "60.3 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f08",
+      "number": 210.0,
+      "value": {
+        "en": "210°",
+        "zh-CN": "210°"
+      },
+      "alt": {
+        "en": "At 210 degrees the coil alone gives −52.2 N m and −511 V; behind the commutator, which has reversed the current, it gives 52.2 N m and 511 V.",
+        "zh-CN": "210° 时单个线圈给出 −52.2 N m 和 −511 V；换向器已把电流反向，其后为 52.2 N m 和 511 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "−52.2 N m",
+            "zh-CN": "−52.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "−511 V",
+            "zh-CN": "−511 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "52.2 N m",
+            "zh-CN": "52.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f09",
+      "number": 240.0,
+      "value": {
+        "en": "240°",
+        "zh-CN": "240°"
+      },
+      "alt": {
+        "en": "At 240 degrees the coil alone gives −30.2 N m and −295 V; behind the commutator, which has reversed the current, it gives 30.2 N m and 295 V.",
+        "zh-CN": "240° 时单个线圈给出 −30.2 N m 和 −295 V；换向器已把电流反向，其后为 30.2 N m 和 295 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "−30.2 N m",
+            "zh-CN": "−30.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "−295 V",
+            "zh-CN": "−295 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "30.2 N m",
+            "zh-CN": "30.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f10",
+      "number": 270.0,
+      "value": {
+        "en": "270°",
+        "zh-CN": "270°"
+      },
+      "alt": {
+        "en": "At 270 degrees the coil alone gives 0.0 N m and 0 V; behind the commutator, which has reversed the current, it gives 0.0 N m and 0 V.",
+        "zh-CN": "270° 时单个线圈给出 0.0 N m 和 0 V；换向器已把电流反向，其后为 0.0 N m 和 0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f11",
+      "number": 300.0,
+      "value": {
+        "en": "300°",
+        "zh-CN": "300°"
+      },
+      "alt": {
+        "en": "At 300 degrees the coil alone gives +30.2 N m and +295 V; behind the commutator, which has not reversed the current, it gives 30.2 N m and 295 V.",
+        "zh-CN": "300° 时单个线圈给出 +30.2 N m 和 +295 V；换向器没有把电流反向，其后为 30.2 N m 和 295 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "+30.2 N m",
+            "zh-CN": "+30.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "+295 V",
+            "zh-CN": "+295 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "30.2 N m",
+            "zh-CN": "30.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md01-angle.f12",
+      "number": 330.0,
+      "value": {
+        "en": "330°",
+        "zh-CN": "330°"
+      },
+      "alt": {
+        "en": "At 330 degrees the coil alone gives +52.2 N m and +511 V; behind the commutator, which has not reversed the current, it gives 52.2 N m and 511 V.",
+        "zh-CN": "330° 时单个线圈给出 +52.2 N m 和 +511 V；换向器没有把电流反向，其后为 52.2 N m 和 511 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the coil alone",
+            "zh-CN": "单个线圈的转矩"
+          },
+          "value": {
+            "en": "+52.2 N m",
+            "zh-CN": "+52.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage of the coil alone",
+            "zh-CN": "单个线圈的电压"
+          },
+          "value": {
+            "en": "+511 V",
+            "zh-CN": "+511 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Torque behind the commutator",
+            "zh-CN": "经换向器后的转矩"
+          },
+          "value": {
+            "en": "52.2 N m",
+            "zh-CN": "52.2 N m"
+          }
+        }
+      ]
+    }
+  ]
+}
