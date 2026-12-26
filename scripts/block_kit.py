@@ -27,21 +27,27 @@ Rules, which hold by construction or are checked:
     arrows         end at the edge of what they enter; none crosses a block; signs stand outside the junction,
                    beside the arrow they belong to
     signal names   above their arrow, never on it
+    two channels   a second forward path under the first (`channel()`), in the same columns: the d and the q axis of
+                   a current controller. The upper channel returns above its line, the lower below, so that the room
+                   between them is free for the links from one channel to a summing junction of the other (`link`);
+                   a block that both pass (`share`) is drawn once, across both lines. A link runs at right angles,
+                   on a lane of its own, and is refused where it would cross such a block
 
-Glyphs stand for what a formula would not say at a glance: saturation, PWM, sampler, hold, delay. The CC0 symbol
-sheet the schematic kit uses has only four signal symbols (a divider, a limiter and two look-up tables); the limiter
-is the model of the saturation glyph here, everything else is this module's own drawing.
+Glyphs stand for what a formula would not say at a glance: saturation, PWM, sampler, hold, delay, a comparator, a
+droop, a rate limit, a curve with a maximum, an integrator, a dead band. The CC0 symbol sheet the schematic kit uses
+has only four signal symbols (a divider, a limiter and two look-up tables); the limiter is the model of the
+saturation glyph here, everything else is this module's own drawing.
 
 House style: ink lines, neutral blocks, one accent for the block the figure is about. See scripts/figure_style.py.
 """
 from __future__ import annotations
 
 import figure_style as lib
-from figure_style import WIDTH, Figure, plain_length, size, units
+from figure_style import WIDTH, Figure, n, plain_length, size, units
 
 MINUS = "\u2212"
-GLYPHS = ("saturation", "pwm", "sampler", "hold", "delay", "comparator")
-GLYPH_HALF = {"comparator": 8.0}  # half the height of a glyph in units; 6 where nothing is said
+GLYPHS = ("saturation", "pwm", "sampler", "hold", "delay", "comparator", "droop", "rate", "curve", "integrator", "deadband")
+GLYPH_HALF = {"comparator": 8.0, "integrator": 8.0}  # half the height of a glyph in units; 6 where nothing is said
 # Width of a character in em, by class: a block is sized to its text, so the estimate is finer than the one used for
 # wrapping prose. It errs on the wide side; the padding of a block takes up what a fallback font adds.
 NARROW, WIDE = set("ijlI.,:;'!|()[]/ \u00b7"), set("mwMW@%\u2248")
@@ -69,6 +75,9 @@ class BlockDiagram:
         self.loops: list[dict] = []
         self.injections: list[dict] = []
         self.groups: list[dict] = []
+        self.links: list[dict] = []        # between two channels; one list for both
+        self.upper: BlockDiagram | None = None
+        self.lower: BlockDiagram | None = None
         self.drawn = False
 
     # ---- what a figure script says
@@ -117,7 +126,112 @@ class BlockDiagram:
             raise ValueError("Block diagram: an injected signal enters a summing junction that has a sign for what comes from above")
         self.injections.append({"to": to, "label": label})
 
+    # ---- two channels
+    def channel(self) -> "BlockDiagram":
+        """A second forward path under this one, in the same columns. It takes its elements like this one and is
+        drawn with it: `draw()` is called on the first channel only."""
+        if self.ring or self.lower is not None or self.upper is not None:
+            raise ValueError("Block diagram: a diagram has one second channel, and a ring has none")
+        self.lower = BlockDiagram(self.fig, self.y, self.left, self.right)
+        self.lower.upper, self.lower.links = self, self.links
+        return self.lower
+
+    def share(self, element: dict) -> dict:
+        """Pass a block of the other channel at this place of the forward path: it is drawn once, across both lines."""
+        mate = self.upper or self.lower
+        if mate is None or element.get("kind") != "block" or not any(item is element for item in mate.path):
+            raise ValueError("Block diagram: a shared block is a block of the other channel")
+        element["shared"] = True
+        self.path.append(element)
+        return element
+
+    def link(self, take: dict, to: dict, label: str | None = None) -> None:
+        """A signal taken after `take` in this channel that enters a summing junction of the other channel, from the
+        side that faces this one: a cross-coupling term, a decoupling term."""
+        mate = self.upper or self.lower
+        side = "above" if self.upper is None else "below"
+        if mate is None or not any(item is take for item in self.path) or not any(item is to for item in mate.path):
+            raise ValueError("Block diagram: a link leaves after an element of this channel and enters a summing junction of the other")
+        if to["kind"] != "sum" or to["signs"][side] is None:
+            raise ValueError(f"Block diagram: a link ends in a summing junction that has a sign for what comes from {side}")
+        self.links.append({"from": self, "take": take, "to": to, "label": label})
+
+    def pair_rules(self) -> None:
+        """What two channels keep to, so that the room between them is free for their links."""
+        lower = self.lower
+        if any(loop["level"] != 0 for loop in self.loops) or any(loop["level"] == 0 for loop in lower.loops):
+            raise ValueError("Block diagram: of two channels the upper returns above its line (level 0) and the lower below it, "
+                             "so that the room between them is free for the links")
+        if lower.injections or self.groups or lower.groups:
+            raise ValueError("Block diagram: two channels take no group, and the lower one no signal from above: the room between them belongs to the links")
+        ends, starts = [id(link["to"]) for link in self.links], [(id(link["from"]), id(link["take"])) for link in self.links]
+        if len(set(ends)) < len(ends) or len(set(starts)) < len(starts):
+            raise ValueError("Block diagram: a summing junction takes one link, and one link leaves after an element of a channel")
+        for link in self.links:  # a feedback path leaves the middle of an arrow between two elements, where a link would meet it
+            if link["take"] is not link["from"].named()[0][-1] and any(loop["take"] is link["take"] for loop in link["from"].loops):
+                raise ValueError("Block diagram: between two elements one signal is taken, by a link or by a feedback path, not by both")
+
+    def dotted(self) -> set[int]:
+        """The arrows, by their place, on which the dot of a link stands or may stand: those a link leaves and, of two
+        channels, the last. Their names stand at the end of the arrow, clear of the dots."""
+        if self.upper is None and self.lower is None:
+            return set()
+        return {next(i for i, e in enumerate(link["from"].named()[0]) if e is link["take"]) + 1 for link in self.links} | {len(self.named()[0])}
+
+    def between(self) -> float:
+        """The room between the blocks of two channels: a lane for every link and its name."""
+        return max(units(30.0), 2 * units(12.0) + len(self.links) * (size("small") * 1.25 + units(8.0)) + units(4.0))
+
+    def draw_links(self) -> None:
+        """The links of two channels: each leaves its line at a dot, runs on a lane of its own and enters a summing
+        junction of the other channel. Two links that couple the channels crosswise cross once, without a dot."""
+        fig, lower, h, r = self.fig, self.lower, self.height, self.radius
+        text, lane = size("small") * 1.25, size("small") * 1.25 + units(8.0)
+        ranks, runs = {True: 0, False: 0}, []
+        for link in self.links:
+            source, down = link["from"], link["from"] is self  # taken in the upper channel, a link goes down
+            name = plain_length(link["label"]) if link["label"] else "without a name"
+            arrow = source.arrows[next(i for i, e in enumerate(source.elements) if e is link["take"]) + 1]
+            tx = arrow["x0"] + units(18.0 if down else 27.0)  # beside the dot of a feedback path, each channel at its own place
+            sx = self.centre(link["to"])
+            ly = lower.y - h / 2 - units(12.0) - text - ranks[down] * lane if down else self.y + h / 2 + units(12.0) + text + ranks[down] * lane
+            ranks[down] += 1
+            for block in self.elements:
+                if block.get("shared") and block["x0"] < max(sx, tx) and block["x0"] + block["w"] > min(sx, tx):
+                    raise ValueError(f"Block diagram: the link {name!r} would cross the block {plain_length(block['title'] or block['glyph'])!r} "
+                                     "that both channels pass; take it and let it enter on one side of that block")
+            box = None
+            if link["label"]:
+                half = text_width(link["label"], "small") / 2
+                if 2 * half + units(10.0) > abs(tx - sx):
+                    raise ValueError(f"Block diagram: the name of the link {name!r} is longer than its line; shorten it")
+                box = ((sx + tx) / 2 - half, ly + units(3.0) if down else ly - units(3.0) - text, (sx + tx) / 2 + half, ly + units(3.0) + text if down else ly - units(3.0))
+            end = lower.y - r if down else self.y + r
+            runs.append({"name": name, "box": box, "upright": ((tx, min(source.y, ly), max(source.y, ly)), (sx, min(ly, end), max(ly, end)))})
+            fig.node(tx, source.y, "inkf")
+            fig.polyline([(tx, source.y), (tx, ly), (sx, ly)], "ink")
+            fig.arrow(sx, ly, sx, end, "ink", "inkf")
+            if box:
+                fig.text((sx + tx) / 2, box[3] - size("small") * 0.3, link["label"], "s secf", "middle", raw=True)
+        for run in runs:
+            for other in runs:
+                if run["box"] and other is not run and any(run["box"][0] - units(3.0) < x < run["box"][2] + units(3.0) and top < run["box"][3] and low > run["box"][1]
+                                                           for x, top, low in other["upright"]):
+                    raise ValueError(f"Block diagram: the name of the link {run['name']!r} lies on the link {other['name']!r}; shorten it")
+
     # ---- sizes
+    def named(self) -> tuple[list[dict], list[str | None]]:
+        """The elements of the forward path, and the names of the arrows: one before each element and one after the last."""
+        elements = [e for e in self.path if e["kind"] != "signal"]
+        names: list[str | None] = [None] * (len(elements) + 1)
+        index = 0
+        for item in self.path:
+            if item["kind"] == "signal":
+                names[index] = item["name"]
+            else:
+                index += 1
+        return elements, names
+
     def block_text_width(self, element: dict, pad: float | None = None) -> float:
         widths = [text_width(element["title"], "text")] if element["title"] else [units(34.0)]
         if element["sub"]:
@@ -125,7 +239,7 @@ class BlockDiagram:
         return max(widths) + 2 * units(self.pad if pad is None else pad)
 
     def layout(self) -> None:
-        elements = [e for e in self.path if e["kind"] != "signal"]
+        elements, names = self.named()
         if not elements:
             raise ValueError("Block diagram: no element on the forward path")
         if self.ring and (self.path[-1]["kind"] != "block" or self.path[0]["kind"] != "block" or len(self.loops) != 1):
@@ -136,27 +250,28 @@ class BlockDiagram:
         roomy = lib.EDITION == "wide"
         self.height = size("text") * 1.35 + size("small") * 1.35 + units(22.0 if roomy else 12.0)
         # The arrows: one before each element and one after the last. A named arrow is as long as its name needs.
-        names: list[str | None] = [None] * (len(elements) + 1)
-        index = 0
-        for item in self.path:
-            if item["kind"] == "signal":
-                names[index] = item["name"]
-            else:
-                index += 1
-        blocks = [e for e in elements if e["kind"] == "block"]
+        # Two channels share their columns: a block is as wide, and an arrow as long, as the wider of the two needs.
+        mate = self.upper or self.lower
+        mate_elements, mate_names = mate.named() if mate else ([], [])
+        if mate and [e["kind"] for e in mate_elements] != [e["kind"] for e in elements]:
+            raise ValueError("Block diagram: two channels have the same elements in the same order, so that their columns agree")
         room = self.right - self.left
         # From roomy to tight: one width for all blocks and one distance between all elements while the line has room;
         # then each block as wide as its text needs, in steps; then the least that still reads well on a phone.
         for self.pad, self.radius, plain, head, equal in ((14.0 if roomy else 9.0, units(10.0 if roomy else 9.0), 26.0 if roomy else 22.0, 16.0, True),
                                                           (9.0, units(9.0), 22.0, 16.0, False),
                                                           (7.0, units(8.0), 14.0, 8.0, False), (5.0, units(8.0), 10.0, 6.0, False)):
-            natural = {id(e): self.block_text_width(e) for e in blocks}
+            natural = {id(e): max(self.block_text_width(e), self.block_text_width(other)) for e, other in zip(elements, mate_elements or elements) if e["kind"] == "block"}
             step = units(12.0)
             widths = dict.fromkeys(natural, max(natural.values(), default=0.0)) if equal else {k: step * -(-v // step) for k, v in natural.items()}
             if self.pad == 5.0:
                 widths = natural
-            need = [units(plain) if name is None else max(units(plain), text_width(name, "small") + units(head)) for name in names]
+            need = [max(units(plain) if name is None else max(units(plain), text_width(name, "small") + units(head)) for name in pair)
+                    for pair in zip(names, mate_names or names)]
             need[-1] = max(need[-1], units(plain + 8.0))  # the last arrow also carries the take-off dot
+            for k in self.dotted():  # the dots of a feedback path and of two links, then the name, then the head
+                after = [text_width(name, "small") + units(13.0) for name in (names[k], (mate_names or names)[k]) if name]
+                need[k] = max(need[k], units(27.0) + max(after, default=units(10.0)))
             gaps = [max(need)] * len(need) if equal else need
             if not self.enter:
                 gaps[0] = 0.0
@@ -187,6 +302,8 @@ class BlockDiagram:
             self.arrows.append({"x0": start, "x1": x, "name": names[k]})
             x += element["w"]
         self.arrows.append({"x0": x, "x1": x + gaps[-1], "name": names[-1]})
+        for k in self.dotted():
+            self.arrows[k]["dotted"] = True
         self.elements = elements
         return True
 
@@ -307,9 +424,10 @@ class BlockDiagram:
         return element["x0"] + element["w"] / 2.0
 
     # ---- drawing
-    def draw_block(self, x0: float, yc: float, w: float, element: dict) -> None:
+    def draw_block(self, x0: float, yc: float, w: float, element: dict, tall: float = 0.0) -> None:
+        """A block about the height `yc`; one that two channels pass is `tall` units higher, to span both lines."""
         fig, h = self.fig, self.height
-        fig.rect(x0, yc - h / 2, w, h, "accent f" if element.get("accent") else "neutral f", units(5.0))
+        fig.rect(x0, yc - (h + tall) / 2, w, h + tall, "accent f" if element.get("accent") else "neutral f", units(5.0))
         # Two lines stand centred in the block, whatever its height; a glyph takes the place of the first line.
         both_lines = size("text") + size("small") * 1.35
         title_y = yc - both_lines / 2 + size("text") * 0.82
@@ -352,14 +470,35 @@ class BlockDiagram:
         elif name == "delay":
             fig.polyline([(cx - 13 * u, cy + 6 * u), (cx - 9 * u, cy + 6 * u), (cx - 9 * u, cy - 6 * u), (cx - 2 * u, cy - 6 * u)], "sec")
             fig.polyline([(cx - 2 * u, cy + 6 * u), (cx + 4 * u, cy + 6 * u), (cx + 4 * u, cy - 6 * u), (cx + 13 * u, cy - 6 * u)], "ink")
+        elif name == "droop":  # the output falls as the load rises
+            fig.line(cx - 13 * u, cy - 6 * u, cx + 13 * u, cy + 6 * u, "ink")
+        elif name == "rate":  # a step, in secondary ink, and what follows it at a limited slope
+            fig.polyline([(cx - 13 * u, cy + 6 * u), (cx - 7 * u, cy + 6 * u), (cx - 7 * u, cy - 6 * u), (cx + 13 * u, cy - 6 * u)], "sec")
+            fig.polyline([(cx - 13 * u, cy + 6 * u), (cx - 7 * u, cy + 6 * u), (cx + 7 * u, cy - 6 * u), (cx + 13 * u, cy - 6 * u)], "ink")
+        elif name == "curve":  # a characteristic with one maximum, steeper beyond it
+            fig.polyline([(cx + (x - 13.0) * u, cy - 6 * u + 12 * u * ((x - 16.0) / (16.0 if x < 16.0 else 10.0)) ** 2) for x in range(27)], "ink")
+        elif name == "integrator":  # the integral sign
+            fig.add(f'<path d="M{n(cx - 5 * u)} {n(cy + 6.4 * u)} C{n(cx - 4.6 * u)} {n(cy + 8.6 * u)} {n(cx - 1.7 * u)} {n(cy + 8.8 * u)} {n(cx - 1.1 * u)} {n(cy + 5 * u)} '
+                    f'L{n(cx + 1.1 * u)} {n(cy - 5 * u)} C{n(cx + 1.7 * u)} {n(cy - 8.8 * u)} {n(cx + 4.6 * u)} {n(cy - 8.6 * u)} {n(cx + 5 * u)} {n(cy - 6.4 * u)}" class="ink"/>')
+            fig.see(cy - 8 * u, cy + 8 * u)
+        elif name == "deadband":  # nothing passes round zero
+            fig.polyline([(cx - 13 * u, cy + 6 * u), (cx - 5 * u, cy), (cx + 5 * u, cy), (cx + 13 * u, cy - 6 * u)], "ink")
 
     def draw(self) -> None:
         if self.drawn:
             raise ValueError("Block diagram: drawn twice")
+        if self.upper is not None and not self.upper.drawn:
+            raise ValueError("Block diagram: the second channel is drawn with the first; call draw() on that one")
         self.drawn = True
+        if self.lower is not None:
+            self.pair_rules()
         if not self.layout():
+            if self.lower is not None:
+                raise ValueError("Block diagram: two channels do not run top to bottom, and these do not fit one line on a phone; shorten the path")
             self.draw_down()
             return
+        if self.lower is not None:
+            self.lower.y = self.y + self.height + self.between()
         fig, y, h, r = self.fig, self.y, self.height, self.radius
         if not fig.fixed:
             fig.grows = True  # the diagram decides its own depth: loops and the blocks on their way back
@@ -368,7 +507,9 @@ class BlockDiagram:
             if arrow["x1"] - arrow["x0"] < 1e-6:
                 continue
             fig.arrow(arrow["x0"], y, arrow["x1"], y, "ink", "inkf")
-            if arrow["name"]:
+            if arrow["name"] and arrow.get("dotted"):  # at the end of the arrow, clear of the dots and of what leaves them
+                fig.text(arrow["x1"] - units(9.0), y - units(6.0), arrow["name"], "s", "end", raw=True)
+            elif arrow["name"]:
                 fig.text((arrow["x0"] + arrow["x1"]) / 2 - units(3.0), y - units(6.0), arrow["name"], "s", "middle", raw=True)
         for element in self.elements:
             if element["kind"] == "sum":
@@ -381,8 +522,10 @@ class BlockDiagram:
                     fig.text(cx + units(5.0), y + r + size("small") * 0.95, signs["below"], "s secf")
                 if signs["above"]:
                     fig.text(cx + units(5.0), y - r - units(3.0), signs["above"], "s secf")
-            else:
+            elif not element.get("shared"):
                 self.draw_block(element["x0"], y, element["w"], element)
+            elif self.lower is not None:  # a block both channels pass: once, by the upper channel, across both lines
+                self.draw_block(element["x0"], (y + self.lower.y) / 2, element["w"], element, self.lower.y - y)
         # Injections from above.
         for injection in self.injections:
             cx = self.centre(injection["to"])
@@ -462,3 +605,6 @@ class BlockDiagram:
                 bottom = label_y + size("small") * 0.4
             deepest = max(deepest, bottom)
         fig.see(highest, max(deepest, y + h / 2))
+        if self.lower is not None:
+            self.lower.draw()
+            self.draw_links()

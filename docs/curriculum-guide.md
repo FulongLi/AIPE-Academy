@@ -179,10 +179,11 @@ A new lesson adds four things and edits no shared list:
 
 ### Schematics and block diagrams
 
-Both kits draw into a `Figure` of `scripts/figure_style.py`, in both editions
-and both languages, and both refuse a drawing that breaks a rule: the build
-fails with a sentence that names the part and the rule. A figure script says
-what stands where; it sets no line, no symbol and no label position by hand.
+The kits (circuits and single-line diagrams, block diagrams, phasor diagrams)
+draw into a `Figure` of `scripts/figure_style.py`, in both editions and both
+languages, and each refuses a drawing that breaks a rule: the build fails
+with a sentence that names the part and the rule. A figure script says what
+stands where; it sets no line, no symbol and no label position by hand.
 
 **A circuit** (`scripts/schematic_kit.py`):
 
@@ -254,6 +255,92 @@ sch.draw()
   symbol in the kit, with an entry in `THIRD_PARTY_NOTICES.md` where it comes
   from elsewhere. Ask the repository's steward.
 
+**A single-line diagram, a machine, a source of energy** (the same kit). The
+symbols are placed with `sch.part` like the others; a one-terminal symbol
+has its reference point at its terminal `t` and hangs from it (`orient` says
+where the terminal points, so a grid above its busbar is `"down"`).
+
+| Name | What it is | Terminals |
+| --- | --- | --- |
+| `machine` | a rotating machine on one line: a circle with its letters | `t` |
+| `machine_circuit`, `machine_dc` | the same circle in a circuit; `machine_dc` with the two brushes | `a`, `b` |
+| `transformer_2w` | a two-winding transformer: two circles | `p`, `s` |
+| `transformer_3w` | a three-winding transformer: three circles | `p`, and `s`, `t` two steps apart |
+| `breaker` | a circuit breaker: a small square on the line | `a`, `b` |
+| `disconnector` | an isolator: a blade and a bar | `a`, `b` |
+| `impedance` | a series impedance, such as a cable: a slim rectangle | `a`, `b` |
+| `ct` | a current transformer: a ring round the line, with a tap | `a`, `b` on the line, `s` the tap |
+| `converter` | a power converter: a square with a diagonal | `a`, `b` |
+| `load` | a load: an arrow that leaves the line | `t` |
+| `grid` | the external grid, a stiff source: a hatched square | `t` |
+| `pv_cell`, `pv_module` | a photovoltaic cell; a module of several cells | `p`, `n` |
+| `battery_cell`, `battery` | one cell; several cells, with a dashed middle | `p` (the long plate), `n` |
+| `wind_turbine` | three blades on a tower; always `orient="down"` | `t`, at the foot |
+
+- `inside=` says what stands inside a symbol. A machine: one to three
+  letters and, if wanted, the supply on a second line, `inside="G"` or
+  `inside=("IM", "3~")`. A converter: the supply at its first and at its
+  second terminal, each one of `"="`, `"~"`, `"3~"`, as in
+  `inside=("=", "3~")`. A transformer: the connection of each winding,
+  `"star"`, `"star_earthed"`, `"delta"` or `None`, as in
+  `inside=("delta", "star_earthed")`; the marks stand upright however the
+  symbol lies. Letters and marks are text of the figure's size, not part of
+  the outline, so the symbol (three and a half steps across) must be large
+  enough for them. In the wide edition it always is. In the narrow edition a
+  second line in a machine and `3~` in a converter need 12.5 canvas units a
+  step, which a drawing of at most 34 steps across, labels included, gets;
+  one or two letters alone and the marks `=` and `~` need 9; three letters
+  need as much as a second line, and three letters above a second line need
+  15, the most a drawing gets. A drawing too wide for its letters is refused;
+  make it taller instead of wider.
+- `bar = sch.bus(at, length, "h" | "v", label=, value=)` is a busbar, a thick
+  bar. A wire or a terminal that ends on it, at any grid point
+  (`bar.point(k)` is the point `k` steps along), is connected to it, and no
+  dot is drawn there. A wire that meets a bar ends there: one that crosses a
+  bar or lies on it is refused, because on a bar a crossing cannot be told
+  from a connection; a bar passes through no body. Two parts on opposite
+  sides of a bar still keep one step apart.
+- `sch.shaft(machine, to, label=)` is the shaft of a machine: a double line
+  from its circle to a point on the edge of what it turns (a `sch.box`,
+  another machine), level with the centre of the circle. It connects
+  nothing electrically.
+- A relay, a controller or a meter is `sch.box`; a wire from the tap of a
+  `ct` ends on its edge. A two-terminal source on one line (`pv_module`,
+  `battery`) is joined by one terminal and names the other in `open_pins`.
+  The light falls on a photovoltaic symbol from the side of its two arrows;
+  `mirror=True` puts them on the other side. Lead a wire one step straight
+  into a brush of `machine_dc`.
+
+**A phasor diagram** (`scripts/phasor_kit.py`):
+
+```python
+pd = PhasorDiagram(fig, 20, 8, 400, 170)         # the box the diagram is fitted to
+v = pd.phasor(230, sym("V"), "voltage", cls="s1")
+i = pd.phasor(cmath.rect(10, -0.6435), sym("I"), "current", cls="s2")
+drop = pd.phasor(1j * 4.0 * i.value, "j" + sym("X") + sym("I"), "voltage", cls="s4", on=v)
+e = pd.phasor(v.value + drop.value, sym("E"), "voltage", cls="s3")
+pd.axis()                                        # the reference axis
+pd.angle(v, e, "δ")
+pd.angle(v, i, "φ")
+pd.draw()
+```
+
+- A phasor is a complex number; the real part points right, the imaginary
+  part up. `on=` puts it on the tip of another phasor of the same scale, so
+  that a sum is drawn as a chain that its result closes.
+- The third argument names the scale. Phasors of one scale share one length
+  per unit; a second scale (the currents) is set so that its longest arrow is
+  `share` (0.6) times the longest of the first. The kit chooses the scales
+  and the origin; the frames of an interactive figure give `scales=` and
+  `origin=` (read them from a diagram drawn once: `pd.scales`, `pd.origin`).
+- `pd.angle(first, second, label)` marks the angle between two phasors that
+  start at one point, the short way round. Names are placed by the kit:
+  beyond the tip, or beside the middle of a phasor that stands on a tip
+  (`place="tip"` or `"middle"` changes where it looks first), never on an
+  arrow, an arc, the axis or another name and never outside the box. A name
+  that finds no place is refused with what is in its way; give the box more
+  height in the narrow edition, where a name is larger against the arrows.
+
 **A block diagram** (`scripts/block_kit.py`):
 
 ```python
@@ -279,9 +366,22 @@ bd.draw()
   of blocks that nothing enters or leaves.
 - Blocks have one height, and one width where the line has room. A block holds
   a title and at most one line under it, or a glyph (`saturation`, `pwm`,
-  `sampler`, `hold`, `delay`, `comparator`) and one line; the glyph stands
-  above its line, clear of it. Keep titles short: a transfer function or two
-  words.
+  `sampler`, `hold`, `delay`, `comparator`, `droop`, `rate` for a rate
+  limit, `curve` for a characteristic with a maximum, `integrator`,
+  `deadband`) and one line; the glyph stands above its line, clear of it.
+  Keep titles short: a transfer function or two words.
+- Two channels, such as the d and the q axis of a current controller:
+  `q = d.channel()` is a second forward path under the first, in the same
+  columns, so both name the same kinds of element in the same order. The
+  upper channel returns above its line (`d.feedback(to=..., take=...,
+  level=0)`), the lower below it; `q.share(block)` passes a block of the
+  other channel, which is drawn once across both lines; `d.link(take, to,
+  label)` leads the signal after `take` to a summing junction of the other
+  channel, which has a sign on the side that faces this one. Each link has
+  a lane of its own between the channels, two links that couple the channels
+  crosswise cross once without a dot, and a link that would cross a shared
+  block is refused. `d.draw()` draws both. Two channels do not run top to
+  bottom: keep the path short enough for one line on a phone.
 - In the narrow edition a path too long for a phone is drawn top to bottom by
   the kit; nothing has to be done for it, but look at both editions.
 - Signal names stand above their arrows; signs stand outside the junction.

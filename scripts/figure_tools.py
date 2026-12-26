@@ -12,11 +12,12 @@ lesson adds a module and edits no list. A module states
                  "value", "alt", "readouts" and, for kind "range", "number"; each text in both languages (`both`).
                  The contract is in docs/website-integration.md.
 
-and draws with the shared figure style and the two drawing kits, all of which this module hands on:
+and draws with the shared figure style and the drawing kits, all of which this module hands on:
 
     Figure, Plot, size, sym, units      scripts/figure_style.py
-    Schematic                           scripts/schematic_kit.py   every circuit
+    Schematic                           scripts/schematic_kit.py   every circuit and single-line diagram
     BlockDiagram                        scripts/block_kit.py       every block diagram
+    PhasorDiagram                       scripts/phasor_kit.py      every phasor diagram
 
 Texts are given in English and Chinese through T(); the builder renders every figure in both languages and in the
 wide and the narrow edition. While a lesson is being drafted, a schematic or block diagram that is not drawn yet may
@@ -27,6 +28,7 @@ from __future__ import annotations
 import figure_style as lib
 from block_kit import BlockDiagram  # noqa: F401  (handed on to the figure modules)
 from figure_style import Figure, Plot, size, sym, units  # noqa: F401
+from phasor_kit import PhasorDiagram  # noqa: F401
 from schematic_kit import Schematic  # noqa: F401
 
 LANG = "en"
