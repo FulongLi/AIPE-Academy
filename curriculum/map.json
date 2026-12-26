@@ -603,7 +603,8 @@
           "lessons": [
             "solar-resource-and-array-yield",
             "solar-resource-and-array-yield-zh",
-            "pv-inverter-architectures"
+            "pv-inverter-architectures",
+            "pv-inverter-architectures-zh"
           ]
         },
         {
@@ -1531,20 +1532,6 @@
       "estimated_time": 10,
       "source_path": "_posts/2026-09-10-mission-profile-lifetime-estimation.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "pv-inverter-architectures",
-      "kind": "planned",
-      "title": "From array to grid: system architectures and the DC link",
-      "module": "re.pv-systems",
-      "language": "en",
-      "learning_objective": "Compare string, central and module-level conversion and state what the grid-side inverter controls.",
-      "prerequisites": [
-        "solar-resource-and-array-yield",
-        "maximum-power-point-tracking",
-        "dq-frame-and-current-loop",
-        "cascaded-loops-limits-and-anti-windup"
-      ]
     },
     {
       "slug": "storage-technologies-and-sizing",

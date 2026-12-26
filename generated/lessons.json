@@ -5986,6 +5986,112 @@
     },
     {
       "academic_references": [
+        "mit-ec-s07-2004",
+        "mit-6-622-2023"
+      ],
+      "concept": "pv-inverter-architectures",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_pv_inverter_sizing.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compare central, string and module-level conversion by what each tracks and what shade costs in each",
+        "Size an array against an inverter: voltage window, current, the ratio of the two ratings and clipping",
+        "Explain the voltage loop of the DC link and list what the grid-side inverter does besides delivering power"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv-systems",
+      "next": [],
+      "prerequisites": [
+        "solar-resource-and-array-yield",
+        "maximum-power-point-tracking",
+        "dq-frame-and-current-loop",
+        "cascaded-loops-limits-and-anti-windup"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "bbf6437b56d3e2d0123b1bad067c023649a4dc1a06bd111fbb19d58f036a4ef6",
+      "slug": "pv-inverter-architectures",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/pv-inverter-architectures.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "From array to grid: system architectures and the DC link",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "original",
+      "translations": {
+        "en": "pv-inverter-architectures",
+        "zh-CN": "pv-inverter-architectures-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/pv-inverter-architectures/"
+    },
+    {
+      "academic_references": [
+        "mit-ec-s07-2004",
+        "mit-6-622-2023"
+      ],
+      "concept": "pv-inverter-architectures",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_pv_inverter_sizing.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少",
+        "按逆变器配置阵列：电压窗口、电流、两个额定功率之比和限功率",
+        "解释直流母线的电压环，并列出并网侧逆变器除了送出功率之外还要做什么"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv-systems",
+      "next": [],
+      "prerequisites": [
+        "solar-resource-and-array-yield-zh",
+        "maximum-power-point-tracking-zh",
+        "dq-frame-and-current-loop-zh",
+        "cascaded-loops-limits-and-anti-windup-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b512c731f21bc04681fd834e94df1583b83261639caaa43e917eb0fc6e6cf60d",
+      "slug": "pv-inverter-architectures-zh",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/pv-inverter-architectures.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "从阵列到电网：系统结构与直流母线",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "pv-inverter-architectures",
+        "zh-CN": "pv-inverter-architectures-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/pv-inverter-architectures-zh/"
+    },
+    {
+      "academic_references": [
         "mit-2-627-2013",
         "mit-ec-s07-2004"
       ],
@@ -7093,7 +7199,9 @@
       ],
       "level": "undergraduate",
       "module": "re.pv-systems",
-      "next": [],
+      "next": [
+        "pv-inverter-architectures"
+      ],
       "prerequisites": [
         "pv-modules-strings-and-partial-shading",
         "energy-power-and-conversion-efficiency"
@@ -7144,7 +7252,9 @@
       ],
       "level": "undergraduate",
       "module": "re.pv-systems",
-      "next": [],
+      "next": [
+        "pv-inverter-architectures-zh"
+      ],
       "prerequisites": [
         "pv-modules-strings-and-partial-shading-zh",
         "energy-power-and-conversion-efficiency-zh"
