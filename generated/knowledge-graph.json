@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 164,
+  "lesson_count": 166,
   "modules": [
     {
       "academic_references": [],
@@ -3463,7 +3463,10 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.transformers",
-      "lessons": [],
+      "lessons": [
+        "transformer-tests-losses-and-regulation",
+        "transformer-tests-losses-and-regulation-zh"
+      ],
       "related": [
         "ps.transformers",
         "pe.magnetics"
@@ -3472,7 +3475,7 @@
         "f.magnetism",
         "f.ac"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Ideal transformer, magnetising and leakage inductance, equivalent circuit, open- and short-circuit tests, losses and regulation.",
         "zh": "理想变压器、励磁电感与漏感、等效电路、空载与短路试验、损耗与电压调整率。"

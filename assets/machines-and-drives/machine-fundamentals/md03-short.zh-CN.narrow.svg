@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 303.7" width="290" height="200.16" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">额定电流下短路：只剩下串联支路</title>
+<desc id="figure-desc">一个电路。左侧的交流电源经串联的电阻和电抗接到 11 kV 端子，电流流过它们，用箭头标出。右侧一根导线把 400 V 端子短接。铁损电阻和励磁电抗被这根导线短接，画成虚线：其中没有电流。仪表读数为 440 V、5.25 A 和 1000 W，由此得到电阻 12.1 Ω、电抗 46.9 Ω。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">额定电流下短路：只剩下串联支路</text>
+<text x="6" y="49.84" class="s secf">T1 的短路试验：400 V 绕组短接，给 11 kV 绕组加电</text>
+<text x="6" y="74.04" class="s secf">压直到流过额定电流；电路折算到 11 kV 绕组</text>
+<g transform="translate(0 76.24)">
+<polyline points="40,75 40,60 100,60" class="ink"/>
+<polyline points="160,60 190,60" class="ink"/>
+<polyline points="250,60 430,60 430,150 40,150 40,135" class="ink"/>
+<polyline points="295,60 295,75" class="sec dash"/>
+<polyline points="295,135 295,150" class="sec dash"/>
+<polyline points="355,60 355,75" class="sec dash"/>
+<polyline points="355,135 355,150" class="sec dash"/>
+<path d="M 40 120 L 40 135" class="ink"/>
+<path d="M 55 105 C 55 113.28 48.28 120 40 120 C 31.72 120 25 113.28 25 105 C 25 96.72 31.72 90 40 90 C 48.28 90 55 96.72 55 105 Z" class="ink"/>
+<path d="M 40 75 L 40 90" class="ink"/>
+<path d="M 31.75 105 C 34.45 95.7 37.3 95.7 40 105 C 42.7 114.3 45.55 114.3 48.25 105" class="ink"/>
+<path d="M 160 60 L 145 60" class="ink"/>
+<path d="M 115 60 L 100 60" class="ink"/>
+<path d="M 130 67.5 L 115 67.5 L 115 52.5 L 145 52.5 L 145 67.5 L 130 67.5" class="ink"/>
+<path d="M 232 60 C 232 58.41 232.63 56.88 233.75 55.76 C 234.88 54.63 236.41 54 238 54 C 239.59 54 241.12 54.63 242.25 55.76 C 243.37 56.88 244 58.41 244 60" class="ink"/>
+<path d="M 220 60 C 220 56.69 222.69 54 226 54 C 229.31 54 232 56.69 232 60" class="ink"/>
+<path d="M 208 60 C 208 56.69 210.69 54 214 54 C 217.31 54 220 56.69 220 60" class="ink"/>
+<path d="M 196 60 C 196 56.69 198.69 54 202 54 C 203.59 54 205.12 54.63 206.25 55.76 C 207.37 56.88 208 58.41 208 60" class="ink"/>
+<path d="M 250 60 L 244 60" class="ink"/>
+<path d="M 190 60 L 196 60" class="ink"/>
+<path d="M 295 135 L 295 120" class="sec dash"/>
+<path d="M 295 90 L 295 75" class="sec dash"/>
+<path d="M 287.5 105 L 287.5 90 L 302.5 90 L 302.5 120 L 287.5 120 L 287.5 105" class="sec dash"/>
+<path d="M 355 117 C 356.59 117 358.12 117.63 359.25 118.75 C 360.37 119.88 361 121.41 361 123 C 361 124.59 360.37 126.12 359.25 127.24 C 358.12 128.37 356.59 129 355 129" class="sec dash"/>
+<path d="M 355 105 C 358.31 105 361 107.69 361 111 C 361 114.32 358.31 117 355 117" class="sec dash"/>
+<path d="M 355 93 C 358.31 93 361 95.68 361 99 C 361 102.31 358.31 105 355 105" class="sec dash"/>
+<path d="M 355 81 C 358.31 81 361 83.69 361 87 C 361 88.59 360.37 90.12 359.25 91.25 C 358.12 92.37 356.59 93 355 93" class="sec dash"/>
+<path d="M 355 135 L 355 129" class="sec dash"/>
+<path d="M 355 75 L 355 81" class="sec dash"/>
+<line x1="55" y1="45" x2="89.38" y2="45" class="s2 thick"/>
+<polygon points="100,45 89.38,40.54 89.38,49.46" class="s2f" style="stroke:none"/>
+<line x1="10" y1="135" x2="10" y2="85.62" class="sec"/>
+<polygon points="10,75 5.54,85.62 14.46,85.62" class="secf" style="stroke:none"/>
+<line x1="40" y1="135" x2="10" y2="135" class="sec dot"/>
+<line x1="40" y1="75" x2="10" y2="75" class="sec dot"/>
+<circle cx="295" cy="60" r="2.55" class="secf" style="stroke:none"/>
+<circle cx="295" cy="150" r="2.55" class="secf" style="stroke:none"/>
+<circle cx="355" cy="60" r="2.55" class="secf" style="stroke:none"/>
+<circle cx="355" cy="150" r="2.55" class="secf" style="stroke:none"/>
+<text x="130" y="39.33" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text x="220" y="40.83" class="" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
+<text x="278.5" y="111.26" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="370" y="111.26" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="77.5" y="35.58" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<text x="25" y="64.83" class="" text-anchor="middle"><tspan font-style="italic">V</tspan></text>
+<text x="423.25" y="81.26" class="s" text-anchor="end">短接</text>
+<text x="6" y="178.37" class="" text-anchor="start">仪表读数：440 V, 5.25 A, 1000 W</text>
+<text x="6" y="203.41" class="" text-anchor="start">由此得到：<tspan font-style="italic">R</tspan> = 12.1 Ω, <tspan font-style="italic">X</tspan> = 46.9 Ω</text>
+</g>
+<g transform="translate(0 294.59)">
+
+</g>
+</svg>

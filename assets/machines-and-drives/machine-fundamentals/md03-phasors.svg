@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260.16" width="720" height="425.72" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Regulation is the part of the voltage drop that lies along the secondary voltage</title>
+<desc id="figure-desc">A phasor diagram of the voltage drop alone. From the origin an arrow of 1.0 %, the drop in the resistance, points 26 degrees below the reference axis, along the current. On its tip stands an arrow of 3.87 %, the drop in the reactance, at right angles to it. An arrow from the origin to the end of that chain is the whole drop, 4 %. A second chain reaches the same point: 2.59 % along the axis, then 3.05 % at right angles to it.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Regulation is the part of the voltage drop that lies along the secondary voltage</text>
+<text x="6" y="22.55" class="s secf">The voltage drop of T1 at full load and power factor 0.9 lagging, in per cent of the rated voltage; the</text>
+<text x="6" y="33.18" class="s secf">reference axis is the direction of the secondary voltage</text>
+<g transform="translate(0 30.41)">
+<line x1="154.06" y1="163.43" x2="420" y2="163.43" class="zero thin"/>
+<polyline points="175.89,163.43 175.86,164.31 175.79,165.19 175.66,166.07 175.49,166.94 175.27,167.8 175,168.64 174.68,169.47 174.32,170.28" class="sec thin"/>
+<line x1="160.17" y1="163.43" x2="275.55" y2="163.43" class="s2 thick"/>
+<polygon points="279.83,163.43 275.55,161.63 275.55,165.22" class="s2f" style="stroke:none"/>
+<line x1="279.83" y1="163.43" x2="279.83" y2="26.7" class="sec thick"/>
+<polygon points="279.83,22.42 278.03,26.7 281.63,26.7" class="secf" style="stroke:none"/>
+<line x1="160.17" y1="163.43" x2="197.93" y2="181.71" class="s1 thick"/>
+<polygon points="201.78,183.58 198.71,180.1 197.15,183.33" class="s1f" style="stroke:none"/>
+<line x1="201.78" y1="183.58" x2="277.97" y2="26.27" class="s4 thick"/>
+<polygon points="279.83,22.42 276.35,25.49 279.58,27.06" class="s4f" style="stroke:none"/>
+<line x1="160.17" y1="163.43" x2="277.06" y2="25.68" class="s3 thick"/>
+<polygon points="279.83,22.42 275.69,24.52 278.43,26.85" class="s3f" style="stroke:none"/>
+<text x="285.93" y="172.3" class="" text-anchor="middle">2.59 %</text>
+<text x="296.69" y="95.7" class="" text-anchor="middle">3.05 %</text>
+<text x="209.17" y="189.94" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan font-style="italic">I</tspan></text>
+<text x="249.47" y="109.98" class="" text-anchor="middle">j<tspan font-style="italic">X</tspan><tspan font-style="italic">I</tspan></text>
+<text x="285.12" y="18.97" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan font-style="italic">I</tspan></text>
+<text x="184.16" y="171.5" class="s" text-anchor="middle">φ</text>
+<text x="420" y="171.86" class="s secf" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 226.8)">
+<text x="6" y="17.23" class="s secf">The secondary voltage, 100 %, ends at the origin of this drawing and the primary voltage at the tip of</text>
+<text x="6" y="27.87" class="s secf">ZI: only the drop is drawn, to scale.</text>
+</g>
+</svg>

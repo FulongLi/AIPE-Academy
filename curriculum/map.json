@@ -509,7 +509,8 @@
         {
           "id": "md.transformers",
           "lessons": [
-            "transformer-tests-losses-and-regulation"
+            "transformer-tests-losses-and-regulation",
+            "transformer-tests-losses-and-regulation-zh"
           ]
         },
         {
@@ -675,18 +676,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "transformer-tests-losses-and-regulation",
-      "kind": "planned",
-      "title": "The power transformer: tests, losses and regulation",
-      "module": "md.transformers",
-      "language": "en",
-      "learning_objective": "Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation.",
-      "prerequisites": [
-        "transformer-design-for-converters",
-        "phasors-impedance-and-ac-power"
-      ]
     },
     {
       "slug": "windings-mmf-and-the-rotating-field",

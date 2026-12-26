@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 259.91" width="720" height="425.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A lagging load lowers the secondary voltage; a leading load can raise it</title>
+<desc id="figure-desc">A curve of the full-load regulation against the angle of the load from 90 degrees leading to 90 degrees lagging, with the approximation as a dashed line close beside it. With the current lagging, the regulation is positive: 2.63 % at power factor 0.9, and 4 % at most. At unity power factor it is 1.07 %. It crosses zero at power factor 0.96 leading and is −0.71 % at power factor 0.9 leading.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A lagging load lowers the secondary voltage; a leading load can raise it</text>
+<text x="6" y="22.55" class="s secf">Regulation of T1 at full load in per cent, against the angle by which the load current lags the voltage;</text>
+<text x="6" y="33.18" class="s secf">left of 0° the current leads</text>
+<g transform="translate(0 34.63)">
+<rect x="46" y="12" width="186" height="150" class="t2" style="stroke:none"/>
+<line x1="46" y1="147" x2="418" y2="147" class="grid thin"/>
+<text x="42.33" y="149.57" class="s secf num" text-anchor="end">−4</text>
+<line x1="46" y1="117" x2="418" y2="117" class="grid thin"/>
+<text x="42.33" y="119.57" class="s secf num" text-anchor="end">−2</text>
+<line x1="46" y1="87" x2="418" y2="87" class="grid thin"/>
+<text x="42.33" y="89.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="57" x2="418" y2="57" class="grid thin"/>
+<text x="42.33" y="59.57" class="s secf num" text-anchor="end">2</text>
+<line x1="46" y1="27" x2="418" y2="27" class="grid thin"/>
+<text x="42.33" y="29.57" class="s secf num" text-anchor="end">4 %</text>
+<line x1="46" y1="87" x2="418" y2="87" class="zero thin"/>
+<line x1="46" y1="12" x2="46" y2="162" class="grid thin"/>
+<line x1="139" y1="12" x2="139" y2="162" class="grid thin"/>
+<line x1="232" y1="12" x2="232" y2="162" class="grid thin"/>
+<line x1="325" y1="12" x2="325" y2="162" class="grid thin"/>
+<line x1="418" y1="12" x2="418" y2="162" class="grid thin"/>
+<text x="46" y="171.17" class="s secf num" text-anchor="middle">−90°</text>
+<text x="139" y="171.17" class="s secf num" text-anchor="middle">−45°</text>
+<text x="232" y="171.17" class="s secf num" text-anchor="middle">0°</text>
+<text x="325" y="171.17" class="s secf num" text-anchor="middle">45°</text>
+<text x="418" y="171.17" class="s secf num" text-anchor="middle">90°</text>
+<polyline points="46,145.09 56.33,143.57 66.67,141.61 77,139.23 87.33,136.46 97.67,133.31 108,129.81 118.33,125.98 128.67,121.86 139,117.47 149.33,112.85 159.67,108.03 170,103.06 180.33,97.96 190.67,92.77 201,87.55 211.33,82.32 221.67,77.12 232,72 242.33,66.99 252.67,62.14 263,57.48 273.33,53.04 283.67,48.85 294,44.96 304.33,41.39 314.67,38.17 325,35.31 335.33,32.86 345.67,30.81 356,29.19 366.33,28.01 376.67,27.28 387,27 397.33,27.18 407.67,27.82 418,28.91" class="sec dash"/>
+<polyline points="46,145.02 56.33,143.43 66.67,141.39 77,138.93 87.33,136.06 97.67,132.81 108,129.21 118.33,125.27 128.67,121.05 139,116.56 149.33,111.86 159.67,106.97 170,101.93 180.33,96.79 190.67,91.58 201,86.35 211.33,81.13 221.67,75.96 232,70.89 242.33,65.94 252.67,61.16 263,56.58 273.33,52.24 283.67,48.16 294,44.37 304.33,40.9 314.67,37.77 325,35.02 335.33,32.64 345.67,30.67 356,29.11 366.33,27.97 376.67,27.27 387,27 397.33,27.18 407.67,27.79 418,28.83" class="s1 thick"/>
+<circle cx="285.41" cy="47.5" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="178.59" cy="97.66" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="232" cy="70.89" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="290.3" y="56.3" class="s" text-anchor="start">2.63 %</text>
+<text x="183.48" y="106.46" class="s" text-anchor="start">−0.71 %</text>
+<text x="49.67" y="24" class="s secf" text-anchor="start">leading</text>
+<text x="414.33" y="150" class="s secf" text-anchor="end">lagging</text>
+</g>
+<g transform="translate(0 212.24)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">exact</text>
+<line x1="57.64" y1="15.62" x2="71.09" y2="15.62" class="sec dash thick"/>
+<text x="74.76" y="17.97" class="s">approximation</text>
+<text x="6" y="31.53" class="s secf">The dots: power factor 0.9 leading, power factor 1 (1.07 %) and power factor 0.9 lagging. Zero at 15.6°</text>
+<text x="6" y="42.17" class="s secf">leading.</text>
+</g>
+</svg>

@@ -4358,7 +4358,9 @@
       ],
       "level": "undergraduate",
       "module": "md.electromechanics",
-      "next": [],
+      "next": [
+        "transformer-tests-losses-and-regulation"
+      ],
       "prerequisites": [
         "force-torque-and-back-emf",
         "thermal-networks-and-heatsink-selection"
@@ -4408,7 +4410,9 @@
       ],
       "level": "undergraduate",
       "module": "md.electromechanics",
-      "next": [],
+      "next": [
+        "transformer-tests-losses-and-regulation-zh"
+      ],
       "prerequisites": [
         "force-torque-and-back-emf-zh",
         "thermal-networks-and-heatsink-selection-zh"
@@ -7989,6 +7993,102 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/transformer-design-for-converters-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "transformer-tests-losses-and-regulation",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_transformer_tests.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test",
+        "Compute the efficiency against the load and find the load of best efficiency",
+        "Compute the voltage regulation at a power factor"
+      ],
+      "level": "undergraduate",
+      "module": "md.transformers",
+      "next": [],
+      "prerequisites": [
+        "transformer-design-for-converters",
+        "phasors-impedance-and-ac-power"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "c15d00250d20148f251c033f1fa3d20899d0363a59e6a5743aaf96681735b2d6",
+      "slug": "transformer-tests-losses-and-regulation",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The power transformer: tests, losses and regulation",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "original",
+      "translations": {
+        "en": "transformer-tests-losses-and-regulation",
+        "zh-CN": "transformer-tests-losses-and-regulation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation/"
+    },
+    {
+      "academic_references": [],
+      "concept": "transformer-tests-losses-and-regulation",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_transformer_tests.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数",
+        "计算效率随负载的变化，找出效率最高的负载",
+        "计算给定功率因数下的电压调整率"
+      ],
+      "level": "undergraduate",
+      "module": "md.transformers",
+      "next": [],
+      "prerequisites": [
+        "transformer-design-for-converters-zh",
+        "phasors-impedance-and-ac-power-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "87c1bfbadf29ead7aeca4c6196b13312f5f53d1c25c9b0271d1c113f387c9eef",
+      "slug": "transformer-tests-losses-and-regulation-zh",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电力变压器：试验、损耗与电压调整率",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "transformer-tests-losses-and-regulation",
+        "zh-CN": "transformer-tests-losses-and-regulation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/"
     },
     {
       "academic_references": [

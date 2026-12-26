@@ -7172,7 +7172,9 @@
       "force-torque-and-back-emf",
       "thermal-networks-and-heatsink-selection"
     ],
-    "next": [],
+    "next": [
+      "transformer-tests-losses-and-regulation"
+    ],
     "learning_objectives": [
       "Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load",
       "Say what each rating limits: temperature, insulation, saturation or mechanical strength",
@@ -7215,7 +7217,9 @@
       "force-torque-and-back-emf-zh",
       "thermal-networks-and-heatsink-selection-zh"
     ],
-    "next": [],
+    "next": [
+      "transformer-tests-losses-and-regulation-zh"
+    ],
     "learning_objectives": [
       "区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率",
       "说出每个额定值限制的是什么：温度、绝缘、饱和还是机械强度",
@@ -7229,6 +7233,88 @@
     ],
     "labs": [
       "labs/machines-and-drives/md_losses_ratings.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The power transformer: tests, losses and regulation",
+    "slug": "transformer-tests-losses-and-regulation",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.transformers",
+    "concept": "transformer-tests-losses-and-regulation",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.md",
+    "language": "en",
+    "prerequisites": [
+      "transformer-design-for-converters",
+      "phasors-impedance-and-ac-power"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test",
+      "Compute the efficiency against the load and find the load of best efficiency",
+      "Compute the voltage regulation at a power factor"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/machines-and-drives/md_transformer_tests.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电力变压器：试验、损耗与电压调整率",
+    "slug": "transformer-tests-losses-and-regulation-zh",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.transformers",
+    "concept": "transformer-tests-losses-and-regulation",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "transformer-design-for-converters-zh",
+      "phasors-impedance-and-ac-power-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数",
+      "计算效率随负载的变化，找出效率最高的负载",
+      "计算给定功率因数下的电压调整率"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/machines-and-drives/md_transformer_tests.py"
     ],
     "estimated_time": 45,
     "tools": [
