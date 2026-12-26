@@ -92,7 +92,7 @@ def fig_phases(current: float = lab.PACK["current"]) -> Figure:
     full, held, where = texts(current)
     trace = [(100 * v(r["state_of_charge"]), v(r["current"]), v(r["cell_voltage"])) for r in c["trace"]]
     small = size("small")
-    head = small * 4.9
+    head = small * 6.2
     fig = Figure(head + 70.0 + small * 1.2 + 90.0 + small * 2.0,
                  T("The larger the current, the earlier the cell meets its voltage limit and the longer the last part takes",
                    "电流越大，单体越早碰到电压上限，最后一段花的时间越长"),
@@ -104,8 +104,9 @@ def fig_phases(current: float = lab.PACK["current"]) -> Figure:
                    "两幅随荷电状态（10 % 到 100 %）变化的图。上图是电流：先保持不变，接近充满时下降。下图是单体电压，它高出虚线表示的开路电压，"
                    "电流越大高出越多；它碰到上限的地方，电流开始下降。"), fixed=True)
     fig.text(6.0, small * 1.0, T(f"Charging at {current:g} A", f"以 {current:g} A 充电"), "s")
-    fig.text(6.0, small * 2.3, T(f"full after {full}, {held} of it at constant voltage", f"{full} 充满，其中恒压阶段 {held}"), "s")
-    fig.text(6.0, small * 3.6, T(f"the voltage limit is met at {where}", f"在 {where} 时达到电压上限"), "s")
+    fig.text(6.0, small * 2.3, T(f"full after {full}", f"{full} 充满"), "s")
+    fig.text(6.0, small * 3.6, T(f"{held} of it at constant voltage", f"其中恒压阶段 {held}"), "s")
+    fig.text(6.0, small * 4.9, T(f"the voltage limit is met at {where}", f"在 {where} 时达到电压上限"), "s")
     top = Plot(fig, 40, head, 380, 70, (10.0, 100.0), (0.0, 30.0))
     top.grid([10.0, 20.0, 30.0], ["10", "20", unit("30", "A")])
     top.xaxis()
