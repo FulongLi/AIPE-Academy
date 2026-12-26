@@ -106,6 +106,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **Worked example:** The array of the course plant on its boost converter: a duty cycle of 0.333 at 533 V; steps of 4 V every 50 ms and the power they give away around the maximum.
 - **Interactive figure:** Size of the step, six values from 1 V to 32 V: the time to find the maximum again after the cloud and the power lost in steady state, on a logarithmic scale.
 - **Batch:** 1
+- **As written:** The time is counted from open circuit to the maximum, not from the end of the cloud. Under the cloud of the design the voltage of the maximum moves by 11 V only, because the cell temperature follows the irradiance, and every step finds it again within half a second, so that time would not have told the steps apart. What the cloud does show is how far the tracker strays while the edge passes (87.5 V with steps of 1 V, 20.8 V with the 4 V of the design); that is the third read-out, and each frame draws the array voltage through the edge above the two logarithmic curves. In the shade case one module of each string is shaded: with one string shaded alone the array has a single maximum and nothing traps the tracker.
 
 ### 4. `solar-resource-and-array-yield`
 

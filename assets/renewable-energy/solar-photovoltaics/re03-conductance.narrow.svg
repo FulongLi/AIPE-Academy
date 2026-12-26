@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 419.58" width="290" height="276.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">At the maximum the incremental conductance equals the conductance</title>
+<desc id="figure-desc">Two curves against voltage. The conductance falls gently. The incremental conductance starts near zero and rises ever more steeply. They cross at 533 volts, the maximum power point, where both are 31.1 millisiemens.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">At the maximum the incremental</text>
+<text x="6" y="51.28" class="t">conductance equals the conductance</text>
+<text x="6" y="75.48" class="s secf">Conductance I/V and incremental conductance</text>
+<text x="6" y="99.68" class="s secf">−dI/dV of the array in mS against its</text>
+<text x="6" y="123.88" class="s secf">voltage, standard test conditions</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="126.5" x2="420" y2="126.5" class="grid thin"/>
+<text x="48.9" y="132.34" class="s secf num" text-anchor="end">25</text>
+<line x1="58" y1="89" x2="420" y2="89" class="grid thin"/>
+<text x="48.9" y="94.84" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="51.5" x2="420" y2="51.5" class="grid thin"/>
+<text x="48.9" y="57.34" class="s secf num" text-anchor="end">75</text>
+<line x1="58" y1="14" x2="420" y2="14" class="grid thin"/>
+<text x="48.9" y="19.84" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<rect x="58" y="14" width="185.7" height="150" class="t1" style="stroke:none"/>
+<polyline points="58,97.25 61.48,97.67 64.96,98.09 68.44,98.51 71.92,98.93 75.4,99.33 78.88,99.74 82.37,100.14 85.85,100.54 89.33,100.93 92.81,101.32 96.29,101.71 99.77,102.09 103.25,102.47 106.73,102.85 110.21,103.22 113.69,103.59 117.17,103.96 120.65,104.32 124.13,104.69 127.62,105.05 131.1,105.41 134.58,105.77 138.06,106.12 141.54,106.48 145.02,106.83 148.5,107.18 151.98,107.53 155.46,107.88 158.94,108.23 162.42,108.58 165.9,108.93 169.38,109.28 172.87,109.63 176.35,109.99 179.83,110.34 183.31,110.69 186.79,111.05 190.27,111.4 193.75,111.76 197.23,112.13 200.71,112.49 204.19,112.86 207.67,113.23 211.15,113.61 214.63,113.99 218.12,114.37 221.6,114.76 225.08,115.16 228.56,115.56 232.04,115.97 235.52,116.38 239,116.8 242.48,117.23 245.96,117.67 249.44,118.12 252.92,118.57 256.4,119.04 259.88,119.52 263.37,120 266.85,120.5 270.33,121.01 273.81,121.53 277.29,122.07 280.77,122.62 284.25,123.18 287.73,123.75 291.21,124.34 294.69,124.95 298.17,125.57 301.65,126.2 305.13,126.85 308.62,127.52 312.1,128.2 315.58,128.9 319.06,129.61 322.54,130.34 326.02,131.09 329.5,131.86 332.98,132.64 336.46,133.44 339.94,134.25 343.42,135.09 346.9,135.94 350.38,136.8 353.87,137.68 357.35,138.58 360.83,139.49 364.31,140.42 367.79,141.36 371.27,142.32 374.75,143.29 378.23,144.28 381.71,145.28 385.19,146.3 388.67,147.32 392.15,148.36 395.63,149.41 399.12,150.48 402.6,151.55 406.08,152.64 409.56,153.73 413.04,154.84 416.52,155.96 420,157.08" class="s1 thick"/>
+<polyline points="58,162.08 61.48,161.99 64.96,161.88 68.44,161.77 71.92,161.65 75.4,161.52 78.88,161.39 82.37,161.24 85.85,161.08 89.33,160.92 92.81,160.74 96.29,160.55 99.77,160.34 103.25,160.12 106.73,159.88 110.21,159.63 113.69,159.36 117.17,159.08 120.65,158.77 124.13,158.44 127.62,158.09 131.1,157.71 134.58,157.31 138.06,156.88 141.54,156.42 145.02,155.93 148.5,155.41 151.98,154.85 155.46,154.25 158.94,153.62 162.42,152.94 165.9,152.21 169.38,151.44 172.87,150.62 176.35,149.75 179.83,148.82 183.31,147.83 186.79,146.77 190.27,145.65 193.75,144.47 197.23,143.2 200.71,141.86 204.19,140.44 207.67,138.93 211.15,137.34 214.63,135.65 218.12,133.86 221.6,131.98 225.08,129.98 228.56,127.88 232.04,125.67 235.52,123.34 239,120.89 242.48,118.31 245.96,115.61 249.44,112.78 252.92,109.82 256.4,106.72 259.88,103.49 263.37,100.12 266.85,96.61 270.33,92.96 273.81,89.17 277.29,85.24 280.77,81.18 284.25,76.98 287.73,72.64 291.21,68.18 294.69,63.59 298.17,58.88 301.65,54.06 305.13,49.12 308.62,44.08 312.1,38.94 315.58,33.71 319.06,28.39 322.54,23 326.02,17.55" class="s2 thick"/>
+<circle cx="243.7" cy="117.38" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="237.7" y="109.38" class="s" text-anchor="end">31.1 mS</text>
+<text x="63.57" y="26" class="s" text-anchor="start">raise the voltage</text>
+<text x="414.43" y="26" class="s" text-anchor="end">lower the voltage</text>
+<text x="58" y="184.86" class="s secf num" text-anchor="middle">400</text>
+<text x="127.62" y="184.86" class="s secf num" text-anchor="middle">450</text>
+<text x="197.23" y="184.86" class="s secf num" text-anchor="middle">500</text>
+<text x="266.85" y="184.86" class="s secf num" text-anchor="middle">550</text>
+<text x="336.46" y="184.86" class="s secf num" text-anchor="middle">600</text>
+<text x="406.08" y="184.86" class="s secf num" text-anchor="middle">650 V</text>
+</g>
+<g transform="translate(0 338.71)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">conductance I/V</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s2 thick"/>
+<text x="48.48" y="65.09" class="s">incremental conductance −dI/dV</text>
+</g>
+</svg>

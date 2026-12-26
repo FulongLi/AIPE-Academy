@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 147,
+    "draft": 153,
     "external": 34,
     "outline": 8,
-    "planned": 51
+    "planned": 48
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6441,7 +6441,8 @@
     {
       "counts": {
         "available": 1,
-        "planned": 15
+        "draft": 6,
+        "planned": 12
       },
       "domain": "renewable-energy",
       "modules": [
@@ -6450,19 +6451,54 @@
           "id": "re.conversion",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 40,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_energy_and_efficiency.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compare sources by energy, capacity factor and conversion efficiency."
+                "Compute the energy of a day from a power curve, and from it the full-load hours and the capacity factor of a source",
+                "Estimate what sunlight and wind offer per square metre",
+                "Multiply the efficiencies along a conversion chain and find its weakest link"
               ],
               "prerequisites": [
                 "quantities-units-and-estimation",
                 "rates-areas-and-first-order-equations"
               ],
               "slug": "energy-power-and-conversion-efficiency",
-              "title": "Energy, power and efficiency: counting what a source delivers"
+              "title": "Energy, power and efficiency: counting what a source delivers",
+              "translations": {
+                "zh-CN": "energy-power-and-conversion-efficiency-zh"
+              },
+              "url": "/academy/renewable-energy/energy-power-and-conversion-efficiency/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 40,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_energy_and_efficiency.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由功率曲线计算一天的能量，并由此得到一个电源的满发小时数和容量系数",
+                "估算阳光和风在每平方米上能提供多少功率",
+                "把一条转换链上各环节的效率相乘，并找出最弱的一环"
+              ],
+              "prerequisites": [
+                "quantities-units-and-estimation-zh",
+                "rates-areas-and-first-order-equations-zh"
+              ],
+              "slug": "energy-power-and-conversion-efficiency-zh",
+              "title": "能量、功率与效率：衡量一个电源能提供多少",
+              "translations": {
+                "en": "energy-power-and-conversion-efficiency"
+              },
+              "url": "/academy/renewable-energy/energy-power-and-conversion-efficiency-zh/"
             }
           ],
           "requires": [
@@ -6508,19 +6544,54 @@
               "url": "/academy/renewable-energy/solar-pv-fundamentals/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_pv_string_shading.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Predict the I-V curve of a string, also with a shaded module and bypass diodes."
+                "Build the curve of a string and of an array from the curve of a module, and check the string against the voltage of its converter, cold and hot",
+                "Predict the curve of a string with one shaded module, with and without bypass diodes, and its two maxima",
+                "Estimate what the mismatch costs and what a shaded cell has to stand"
               ],
               "prerequisites": [
                 "solar-pv-fundamentals",
                 "diodes-and-transistors-as-switches"
               ],
               "slug": "pv-modules-strings-and-partial-shading",
-              "title": "Modules, strings and shade"
+              "title": "Modules, strings and shade",
+              "translations": {
+                "zh-CN": "pv-modules-strings-and-partial-shading-zh"
+              },
+              "url": "/academy/renewable-energy/pv-modules-strings-and-partial-shading/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_pv_string_shading.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由组件的曲线得到组串和阵列的曲线，并在低温和高温下把组串电压与变换器的电压作比较",
+                "预测有一块组件被遮挡时组串的曲线（有旁路二极管和没有旁路二极管），以及它的两个极大值",
+                "估算失配的代价，以及被遮挡的电池片要承受什么"
+              ],
+              "prerequisites": [
+                "solar-pv-fundamentals",
+                "diodes-and-transistors-as-switches-zh"
+              ],
+              "slug": "pv-modules-strings-and-partial-shading-zh",
+              "title": "组件、组串与遮挡",
+              "translations": {
+                "en": "pv-modules-strings-and-partial-shading"
+              },
+              "url": "/academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/"
             }
           ],
           "requires": [
@@ -6542,19 +6613,54 @@
           "id": "re.mppt",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_mppt_tracking.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array."
+                "Explain why a fixed load misses the maximum power point and how the duty cycle of a boost converter sets the array voltage",
+                "Follow perturb and observe step by step, compute what its steady oscillation costs, and compare it with incremental conductance",
+                "Show how tracking fails: on a local maximum under shade, and during a fast change of irradiance"
               ],
               "prerequisites": [
                 "pv-modules-strings-and-partial-shading",
                 "boost-converter-fundamentals"
               ],
               "slug": "maximum-power-point-tracking",
-              "title": "Maximum power point tracking: how the converter finds the point and stays on it"
+              "title": "Maximum power point tracking: how the converter finds the point and stays on it",
+              "translations": {
+                "zh-CN": "maximum-power-point-tracking-zh"
+              },
+              "url": "/academy/renewable-energy/maximum-power-point-tracking/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_mppt_tracking.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "解释为什么固定负载对不准最大功率点，以及 Boost 变换器的占空比怎样决定阵列电压",
+                "一步一步跟随扰动观察法，计算它的稳态振荡损失多少功率，并与电导增量法比较",
+                "说明跟踪怎样失败：遮挡下停在局部极大值上，以及辐照度快速变化时走偏"
+              ],
+              "prerequisites": [
+                "pv-modules-strings-and-partial-shading-zh",
+                "boost-converter-fundamentals-zh"
+              ],
+              "slug": "maximum-power-point-tracking-zh",
+              "title": "最大功率点跟踪：变换器如何找到并守住最大功率点",
+              "translations": {
+                "en": "maximum-power-point-tracking"
+              },
+              "url": "/academy/renewable-energy/maximum-power-point-tracking-zh/"
             }
           ],
           "requires": [
