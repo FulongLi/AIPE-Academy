@@ -127,7 +127,7 @@ python labs/foundations/magnetic_circuits.py --saturation 0.3
 
 这里设计的电感就是[开关单元](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)里的那一只：它的纹波和峰值电流是本课的输入。
 
-这个模型没有考虑气隙周围磁通的边缘效应、不经过磁芯的漏磁通，以及磁芯和绕组中的损耗。它们将在电力电子课程计划中的两课里讨论：电感的分步设计，以及磁芯损耗和绕组损耗。本课不需要任何 AIPE 工具。
+这个模型没有考虑气隙周围磁通的边缘效应、不经过磁芯的漏磁通，以及磁芯和绕组中的损耗。它们在电力电子课程的两课里讨论：[电感设计：一步一步来](../../power-electronics/magnetics-design/inductor-design-step-by-step.zh-CN.md)和[磁芯损耗与绕组损耗](../../power-electronics/magnetics-design/core-loss-and-winding-loss.zh-CN.md)。本课不需要任何 AIPE 工具。
 
 ## 参考资料
 

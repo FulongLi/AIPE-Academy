@@ -34,7 +34,7 @@ $$
 T(s) = \frac{\omega_i}{s}\cdot\frac{\mathrm{e}^{-sT_d}}{1 + s/\omega_p}
 $$
 
-其中 $$\omega_i$$ = 20 krad/s（千弧度每秒），$$\omega_p$$ = 100 krad/s，$$T_d$$ = 15 μs，都是取整的假设值，不对应任何产品。延迟代表数字控制中的计算延迟和调制延迟，这是计划中的课程《数字控制：采样、延迟与离散补偿器》的内容。
+其中 $$\omega_i$$ = 20 krad/s（千弧度每秒），$$\omega_p$$ = 100 krad/s，$$T_d$$ = 15 μs，都是取整的假设值，不对应任何产品。延迟代表数字控制中的计算延迟和调制延迟，这是[数字控制：采样、延迟与离散补偿器](../../power-electronics/modelling-and-control/digital-control-sampling-and-delay.zh-CN.md)一课的内容。
 
 ## 环路增益使误差变小
 
@@ -140,7 +140,7 @@ python labs/foundations/feedback_margins.py --pole 50e3
 
 [dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)围绕逆变器的电感闭合了这样一个环路：它的控制器使环路增益成为 $$\omega_c/s$$，限制带宽（大致就是穿越频率）的是延迟，而不是电感。
 
-计划中的两课以本课为基础：《平均法与 Buck 变换器的小信号模型》给出被控对象，《电压模式控制与补偿器设计》为它设计控制器。本课不需要任何 AIPE 工具。
+有两课以本课为基础：[平均法与 Buck 变换器的小信号模型](../../power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md)给出被控对象，[电压模式控制与补偿器设计](../../power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.zh-CN.md)为它设计控制器。本课不需要任何 AIPE 工具。
 
 ## 参考资料
 

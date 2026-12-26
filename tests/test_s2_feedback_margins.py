@@ -101,11 +101,11 @@ class FeedbackLoopGainAndStabilityMargins(LessonChecks, unittest.TestCase):
         self.assertEqual((row["track"], row["level"]), ("signals-and-control", "undergraduate"))
         self.assertEqual(row["prerequisites"], ["transfer-functions-and-bode-plots"])
         self.assertEqual(row["academic_references"], ["mit-6-302-2007"])
-        # Planned lessons are named and not linked; assumed values are called assumed.
-        for language in ("en", "zh-CN"):
+        # The three lessons that build on this one are linked, each edition to its own language; assumed values are called assumed.
+        for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
             for name in ("averaging-and-the-buck-small-signal-model", "voltage-mode-control-and-compensator-design", "digital-control-sampling-and-delay"):
-                self.assertNotIn(name, self.text(language=language))
-        self.assertIn("Two planned lessons build on this one: *Averaging and the small-signal model of the buck converter*", self.text())
+                self.assertIn(f"](../../power-electronics/modelling-and-control/{name}{tail})", self.text(language=language))
+        self.assertIn("Two lessons build on this one: [Averaging and the small-signal model of the buck converter]", self.text())
         self.assertIn("assumed round values that describe no product", self.text())
         self.assertIn("假设值，不对应任何产品", self.text(language="zh-CN"))
 

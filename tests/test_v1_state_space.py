@@ -312,15 +312,13 @@ class StateSpace(LessonChecks, unittest.TestCase):
             self.assertIn("../electromagnetism/magnetic-circuits-and-inductance" + tail, last)
             self.assertIn("../signals/transfer-functions-and-bode-plots" + tail, last)
 
-    def test_a_planned_lesson_is_named_without_a_link_and_a_written_one_is_linked(self):
-        for language, name in (("en", "planned lesson on the small-signal model of the buck converter"),
-                               ("zh-CN", "计划中“Buck 变换器的小信号模型”一课")):
+    def test_the_lessons_it_names_are_linked(self):
+        for language, name in (("en", "Averaging and the small-signal model of the buck converter"),
+                               ("zh-CN", "平均法与 Buck 变换器的小信号模型")):
             body = self.text(language=language)
             self.assertIn(name, body)
-            self.assertNotIn("averaging-and-the-buck-small-signal-model", body)
-            self.assertNotIn("planned lesson on the numerical", body)
-            self.assertNotIn("计划中“电路方程", body)
             tail = ".md" if language == "en" else ".zh-CN.md"
+            self.assertIn("](../../power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model" + tail + ")", body)
             self.assertIn("../signals/transfer-functions-and-bode-plots" + tail, body)
             self.assertIn("../computation/numerical-integration-of-circuit-equations" + tail, body)
             self.assertTrue((ROOT / self.FOLDER / ("../computation/numerical-integration-of-circuit-equations" + tail)).is_file())

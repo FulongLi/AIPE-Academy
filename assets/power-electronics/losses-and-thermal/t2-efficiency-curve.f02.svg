@@ -31,7 +31,7 @@
 <text x="16.27" y="17.23" class="s">best: 99.16 % at 59 % load</text>
 <circle cx="140.34" cy="14.89" r="2.44" class="s1f" style="stroke:none"/>
 <text x="147.31" y="17.23" class="s">20 % load: 98.68 %</text>
-<text x="6" y="30.8" class="s secf">At this load: constant loss 22.0 W, square-law loss 2.5 W.</text>
+<text x="6" y="30.8" class="s secf">Loss at this load: constant 22.0 W, proportional 2.2 W, square-law 2.5 W; in all 26.7 W.</text>
 <text x="6" y="43.27" class="s secf">Representative device with assumed figures; model result.</text>
 </g>
 </svg>

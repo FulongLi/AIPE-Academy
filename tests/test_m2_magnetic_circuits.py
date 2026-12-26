@@ -103,8 +103,10 @@ class MagneticCircuitsAndInductance(LessonChecks, unittest.TestCase):
         for language, phrases in (("en", ("describes no product", "No AIPE tool is needed for this lesson.")), ("zh-CN", ("不对应任何产品",))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
-            self.assertNotIn("inductor-design-step-by-step", self.text(language=language))
-            self.assertNotIn("core-loss-and-winding-loss", self.text(language=language))
+            # The two lessons that treat what this model leaves out are linked, each edition to its own language.
+            tail = ".md" if language == "en" else ".zh-CN.md"
+            for target in ("inductor-design-step-by-step", "core-loss-and-winding-loss"):
+                self.assertIn(f"](../../power-electronics/magnetics-design/{target}{tail})", self.text(language=language))
         # The sketch of the core says of itself that its gap is not to scale.
         outputs = self.outputs()
         self.assertIn("drawn far wider than it is", outputs[f"{self.FIGURES.OUT}/m2-gapped-core.svg"])

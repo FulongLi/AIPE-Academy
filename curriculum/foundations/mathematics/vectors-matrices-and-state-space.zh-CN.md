@@ -161,7 +161,7 @@ python labs/foundations/state_space.py --resistance 0.5
 
 ## AIPE 中的应用
 
-[dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)用两个方程把一对电流转到旋转的坐标轴上：这两个方程就是一个 2×2 矩阵的两行。实验 `labs/power-electronics/buck_switching.py` 按开关区间逐段积分 Buck 变换器的两个状态方程。取平均的做法留给计划中“Buck 变换器的小信号模型”一课。
+[dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)用两个方程把一对电流转到旋转的坐标轴上：这两个方程就是一个 2×2 矩阵的两行。实验 `labs/power-electronics/buck_switching.py` 按开关区间逐段积分 Buck 变换器的两个状态方程。取平均的做法留给[平均法与 Buck 变换器的小信号模型](../../power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md)一课。
 
 本课不需要任何 AIPE 工具。
 

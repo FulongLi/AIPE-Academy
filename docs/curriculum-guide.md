@@ -219,6 +219,10 @@ sch.draw()
   it is measured at. With `offset=(dx, dy)` it stands that many steps beside
   the two points, with dotted leaders, so that it crosses nothing. It is a
   dimension, not a wire, so it may run at a slant.
+- A mesh current is shown by `sch.mesh(at, label)`: a curved arrow in the
+  middle of its mesh with the name in its centre, clockwise unless
+  `clockwise=False`. It grows to hold its name and is refused where it would
+  touch a wire or a part.
 - Lay the circuit out by these rules, which the kit checks where it can: the
   power path along one horizontal line; a shunt or a leg upright, hanging from
   it; parts in series two steps apart, parts on one node four, bodies never

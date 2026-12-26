@@ -145,6 +145,7 @@ class Schematic:
         self.arrows: list[dict] = []
         self.measures: list[dict] = []
         self.bands: list[tuple[float, float, float, float]] = []
+        self.meshes: list[dict] = []
         self.drawn = False
 
     # ---- canvas
@@ -241,6 +242,14 @@ class Schematic:
             box = (min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1]))
         self.labels.append({"lines": [label], "box": box, "preferred": side, "what": f"voltage arrow at {start}", "cls": cls, "near": 0.1 if slant else 0.4})
 
+    def mesh(self, at, label: str | None = None, radius: float = 1.0, clockwise: bool = True, cls: str = "sec") -> None:
+        """The curved arrow of a mesh current: three quarters of a circle round `at`, in the middle of a mesh, with
+        the name of the current in its centre. It may touch neither a wire nor a part."""
+        if radius < 0.75:
+            raise ValueError("Schematic: a mesh arrow of less than 0.75 steps is too small to hold a name")
+        self.meshes.append({"at": tuple(at), "label": label, "r": radius, "asked": radius, "clockwise": clockwise, "cls": cls,
+                            "box": (at[0] - radius, at[1] - radius, at[0] + radius, at[1] + radius)})
+
     def label(self, at, markup: str, side: str = "right", cls: str = "s") -> None:
         """A name for a node or a wire, placed beside the grid point by the same rules as a part's label."""
         self.labels.append({"lines": [markup], "box": (at[0], at[1], at[0], at[1]), "preferred": side, "what": f"label at {at}", "cls": cls, "near": 0.45})
@@ -306,6 +315,7 @@ class Schematic:
             for box, name, _ in bodies:
                 if self.crosses(a, b, box):
                     raise ValueError(f"{where}: the wire from {a} to {b} passes through {name}")
+        self.check_meshes()
         degree = self.connection_points()
         anchors = {t["at"] for t in self.terminals}
         edges = [block["box"] for block in self.boxes]
@@ -314,6 +324,20 @@ class Schematic:
                           or (abs(p[1] - e[1]) < EPS or abs(p[1] - e[3]) < EPS) and e[0] - EPS <= p[0] <= e[2] + EPS for e in edges)
             if count < 2 and p not in anchors and p not in self.open_pins and not on_edge:
                 raise ValueError(f"{where}: something ends in the air at {p}; join it, end it in a terminal, or name the terminal in open_pins")
+
+    def check_meshes(self) -> None:
+        """A mesh arrow stands clear of the wires and parts round it, at the radius it is drawn with."""
+        bodies = [(part.box, f"{part.kind} at {part.at}") for part in self.parts] + [(block["box"], "a block") for block in self.boxes]
+        for mesh in self.meshes:
+            grown = (mesh["box"][0] - 0.2, mesh["box"][1] - 0.2, mesh["box"][2] + 0.2, mesh["box"][3] + 0.2)
+            for a, b, _ in self.segments():
+                if self.crosses(a, b, grown):
+                    raise ValueError(f"Schematic: the mesh arrow at {mesh['at']} (radius {mesh['r']:.2f} steps with its name) touches the wire "
+                                     f"from {a} to {b}; give the mesh more room or put the arrow in its middle")
+            for box, name in bodies:
+                if self.overlap(grown, box):
+                    raise ValueError(f"Schematic: the mesh arrow at {mesh['at']} (radius {mesh['r']:.2f} steps with its name) touches {name}; "
+                                     f"give the mesh more room or put the arrow in its middle")
 
     def leg(self, x: float, top: float, upper: str = "mosfet", lower: str | None = None, gap: float = 2.0, *, cls: str | tuple[str, str] = "ink",
             labels: tuple[str | None, str | None] = (None, None), **options) -> tuple[Part, Part, tuple[float, float]]:
@@ -346,7 +370,7 @@ class Schematic:
     def place_labels(self) -> list[dict]:
         degree = self.connection_points()
         dots = [p for p, count in degree.items() if count >= 3] + [t["at"] for t in self.terminals] + list(self.marks)
-        solid = [part.box for part in self.parts] + [block["box"] for block in self.boxes]
+        solid = [part.box for part in self.parts] + [block["box"] for block in self.boxes] + [mesh["box"] for mesh in self.meshes]
         placed: list[dict] = []
         pad_x, pad_y = 0.3, 0.15
         for item in self.labels:
@@ -412,6 +436,10 @@ class Schematic:
         problem = None
         for g in sizes:
             self.g = g
+            for mesh in self.meshes:  # the arc is as large as asked, and large enough to hold its name at this scale
+                needs = (text_width(mesh["label"], "small") / 2 + size("small") * 0.6) / g if mesh["label"] else 0.0
+                mesh["r"] = max(mesh["asked"], needs)
+                mesh["box"] = (mesh["at"][0] - mesh["r"], mesh["at"][1] - mesh["r"], mesh["at"][0] + mesh["r"], mesh["at"][1] + mesh["r"])
             left, right = self.extent()
             self.x = given_x if given_x is not None else (WIDTH - (left + right) * g) / 2.0
             for block in self.boxes:  # a block holds its text at this scale, or the drawing is refused: a smaller scale would not help
@@ -473,6 +501,7 @@ class Schematic:
         self.drawn = True
         self.check()
         labels = self.fit()
+        self.check_meshes()  # again, at the radius the names need at the scale that was chosen
         fig, g = self.fig, self.g
         if not fig.fixed:
             fig.grows = True
@@ -521,6 +550,17 @@ class Schematic:
             if m["leaders"]:
                 for p, q in ((m["from"], m["a"]), (m["to"], m["b"])):
                     fig.line(self.cx(p[0]), self.cy(p[1]), self.cx(q[0]), self.cy(q[1]), "sec dot")
+        for mesh in self.meshes:
+            # From the left over the top to the bottom, where the head points back along the lower wire; mirrored if
+            # the current is counted the other way round. Drawn as a chain of short lines: a frame holds no arc.
+            (mx, my), r, turn = mesh["at"], mesh["r"] * g, 1.0 if mesh["clockwise"] else -1.0
+            start, sweep, head = math.pi if mesh["clockwise"] else 0.0, 1.5 * math.pi, units(6.0)
+            point = lambda angle: (self.cx(mx) + r * math.cos(angle), self.cy(my) + r * math.sin(angle))
+            last = start + turn * (sweep - head / r)
+            fig.polyline([point(start + (last - start) * k / 30) for k in range(31)], mesh["cls"])
+            fig.arrow(*point(last), *point(start + turn * sweep), mesh["cls"], mesh["cls"].split()[0] + "f", head)
+            if mesh["label"]:
+                fig.text(self.cx(mx), self.cy(my) + size("small") * 0.35, mesh["label"], "s", "middle", raw=True)
         for p, cls in self.marks.items():
             fig.add(f'<circle cx="{n(self.cx(p[0]))}" cy="{n(self.cy(p[1]))}" r="{n(g * 0.3)}" class="{cls}f" style="stroke:none"/>')
         for p, count in self.connection_points().items():

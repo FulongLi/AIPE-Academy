@@ -19,16 +19,16 @@ v0.2 新增了四领域知识体系、经核实的 [MIT OpenCourseWare 学术基
 
 ## 四个知识领域
 
-规范层级为 **领域 → 方向 → 模块 → 课程 → 实验**（[curriculum/taxonomy.json](curriculum/taxonomy.json)，57 个模块）。先修关系跨领域：Buck 变换器建立在直流电路与储能元件之上，潮流计算建立在交流电路与复功率之上，光伏逆变器建立在电力电子与电力系统之上。
+规范层级为 **领域 → 方向 → 模块 → 课程 → 实验**（[curriculum/taxonomy.json](curriculum/taxonomy.json)，71 个模块）。先修关系跨领域：Buck 变换器建立在直流电路与储能元件之上，潮流计算建立在交流电路与复功率之上，光伏逆变器建立在电力电子与电力系统之上。
 
-| 领域 | 方向 | 完整示范课（v0.2） | 实验 |
+| 领域 | 方向 | 入口课程 | 实验 |
 | --- | --- | --- | --- |
-| **基础** | 与 AI 一起学习、工程数学、物理、电路、电子学、信号与控制、计算、磁学与测量（保留 F00–F09） | [DC circuit fundamentals](curriculum/foundations/circuits/dc-circuit-fundamentals.md)（英文）· 中文：[第一节：一个简单电路用了多少电？](curriculum/01-foundations/first-lesson.zh-CN.md) | `labs/foundations/dc_circuits.py` |
+| **基础** | 与 AI 一起学习、工程数学、物理、电路、电子学、信号与控制、计算、磁学与测量（保留 F00–F09） | [直流电路基础](curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md)（图解课，草稿；[英文版](curriculum/foundations/circuits/dc-circuit-fundamentals.md)）· [第一节：一个简单电路用了多少电？](curriculum/01-foundations/first-lesson.zh-CN.md) | `labs/foundations/dc_circuits.py` |
 | **电力电子** | 器件与元件、DC/DC 变换、整流与逆变、隔离与谐振、损耗与热、建模与控制、磁性元件设计、工程实践、系统 | [Buck converter fundamentals](curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) → [开放 Buck 实验](curriculum/03-converters/buck-open-lab.md) → [Buck 设计教程](curriculum/03-converters/buck-converter.md) | `labs/buck_open.py`、`labs/power-electronics/buck_switching.py` |
 | **电力系统** | 交流电力网络、变压器与电机、潮流/故障/保护、稳定性与电网控制、变换器主导的现代电网 | [Three-phase system fundamentals](curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | `labs/power-systems/three_phase.py` |
 | **可再生能源** | 光伏、风能、储能、能量转换、并网与能源系统 | [Solar PV fundamentals](curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | `labs/renewable-energy/pv_model.py` |
 
-每节完整课程遵循同一套十三段式格式（[模板](templates/lesson-template.md)）：学习目标、先修、物理直觉、基本原理、数学推导、例题、数值或仿真实验、参数探索、常见误区、AI 导师练习、知识检测、学术参考、延伸学习。其余多数模块仍是大纲或规划中，目录会如实标注（[generated/lessons.json](generated/lessons.json)、[generated/knowledge-graph.json](generated/knowledge-graph.json)）。中文课程目前以基础领域为主，新课程的中文版本将在审核后另行发布，不会把机器翻译标为已审核。
+每节完整课程遵循同一套十三段式格式（[模板](templates/lesson-template.md)）：学习目标、先修、物理直觉、基本原理、数学推导、例题、数值或仿真实验、参数探索、常见误区、AI 导师练习、知识检测、学术参考、延伸学习。十三段式的完整示范课现有三节：Buck 变换器、三相系统和光伏。电力电子这门课另有 73 节图解课（基础 18 节、电力电子 55 节），每节都有中英文两个版本，均为草稿；中文版是机器翻译，尚未经人工审核，资料来源也尚未在线核对，目录会如实标注（[generated/lessons.json](generated/lessons.json)、[generated/knowledge-graph.json](generated/knowledge-graph.json)）。教学顺序见[课程地图](generated/curriculum-map.md)。电力系统、电机与可再生能源在各自的示范课之外，仍是大纲或规划中。
 
 ## 可复现的实验
 
@@ -111,7 +111,7 @@ flowchart TD
 | **F04 微积分与储能动态** | 斜率、面积、指数、微分方程、RC/RL 响应 | 能预测电容电压、电感电流与时间常数 |
 | **F05 周期波形与交流基础** | 周期、占空比、平均值、RMS、相量与阻抗 | 能区分平均值与 RMS，解释不同频率的影响 |
 | **F06 器件与基础电子电路** | 二极管、MOSFET、运放、工作点、小信号和损耗 | 能比较理想开关和实际开关的行为 |
-| **F07 信号、系统与反馈** | 阶跃、频率响应、拉普拉斯变换、极点、Bode 图 | 能解释滤波与负反馈，识别模型适用范围 |
+| **F07 信号、系统与反馈** | 阶跃、频率响应、拉普拉斯变换、极点、波特图 | 能解释滤波与负反馈，识别模型适用范围 |
 | **F08 磁学与工程测量** | 感应、磁路、饱和、量程、采样、误差与热 | 能说明模型与测量不一致的可能原因 |
 | **F09 线性代数与数值方法** | 方程组、矩阵、状态空间、步长、误差与统计入门 | 能比较仿真设置，记录误差并判断结论是否可靠 |
 

@@ -34,7 +34,7 @@ $$
 T(s) = \frac{\omega_i}{s}\cdot\frac{\mathrm{e}^{-sT_d}}{1 + s/\omega_p}
 $$
 
-with $$\omega_i$$ = 20 krad/s (thousands of radians per second), $$\omega_p$$ = 100 krad/s and $$T_d$$ = 15 μs, assumed round values that describe no product. The delay stands for the computing and modulation delay of digital control, the subject of the planned lesson *Digital control: sampling, delay and discrete compensators*.
+with $$\omega_i$$ = 20 krad/s (thousands of radians per second), $$\omega_p$$ = 100 krad/s and $$T_d$$ = 15 μs, assumed round values that describe no product. The delay stands for the computing and modulation delay of digital control, the subject of [Digital control: sampling, delay and discrete compensators](../../power-electronics/modelling-and-control/digital-control-sampling-and-delay.md).
 
 ## Loop gain shrinks the error
 
@@ -140,7 +140,7 @@ Predict first, then run the last command: does a pole at 50 krad/s instead of 10
 
 [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) closes such a loop around the inductor of the inverter: its controller leaves a loop gain $$\omega_c/s$$, and the delay, not the inductor, limits the bandwidth, roughly the crossover frequency.
 
-Two planned lessons build on this one: *Averaging and the small-signal model of the buck converter* supplies a plant, *Voltage-mode control and compensator design* its controller. No AIPE tool is needed for this lesson.
+Two lessons build on this one: [Averaging and the small-signal model of the buck converter](../../power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md) supplies a plant, [Voltage-mode control and compensator design](../../power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md) its controller. No AIPE tool is needed for this lesson.
 
 ## Sources
 

@@ -166,4 +166,4 @@ python labs/power-electronics/simulation_netlist.py --time-step 400e-9 --no-ngsp
 - *Ngspice User's Manual*，ngspice 项目：电路描述、独立源、开关、瞬态分析和 `.meas` 语句各章。
 - R. W. Erickson, D. Maksimović, *Fundamentals of Power Electronics*, 第 3 版, Springer, 2020：变换器稳态分析一章，仿真就是与其中的平衡关系对比。
 
-本课建立在 [Predict and check an ideal buck converter](../../03-converters/buck-open-lab.md)（英文）之上。按教学顺序，上一篇已写成的课：[死区、米勒误导通与保护](../practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md)；两者之间讲布局和磁性元件的几课尚在计划中。下一课：“二极管整流器：单相与三相”（计划中）。下一篇已写成的课：[从直流到三相交流：两电平逆变桥](../ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md)。
+本课建立在 [Predict and check an ideal buck converter](../../03-converters/buck-open-lab.md)（英文）之上。按教学顺序，上一课：[磁芯损耗与绕组损耗](../magnetics-design/core-loss-and-winding-loss.zh-CN.md)。下一课：[二极管整流：单相与三相](../ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.zh-CN.md)。

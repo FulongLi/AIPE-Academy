@@ -152,4 +152,4 @@ python labs/power-electronics/emi_grounding.py --shared-length 0.002 --star-leng
 - H. W. Ott, *Electromagnetic Compatibility Engineering*, Wiley, 2009：关于接地、屏蔽和电缆的各章。
 - C. R. Paul, *Introduction to Electromagnetic Compatibility*, 2nd edition, Wiley, 2006：关于串扰和屏蔽的各章。
 
-上一课：[传导 EMI 与滤波器设计](conducted-emi-and-filter-design.zh-CN.md)。下一课：电感设计步骤（计划中）。
+上一课：[传导 EMI 与滤波器设计](conducted-emi-and-filter-design.zh-CN.md)。下一课：[电感设计：一步一步来](../magnetics-design/inductor-design-step-by-step.zh-CN.md)。

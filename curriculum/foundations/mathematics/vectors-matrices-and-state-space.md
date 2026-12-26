@@ -161,7 +161,7 @@ It stops with an error if a check fails. Predict first: with 0.5 Ω, which of th
 
 ## Where AIPE uses this
 
-[The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) turns a pair of currents into rotating axes with two equations: the two rows of a 2×2 matrix. The lab `labs/power-electronics/buck_switching.py` integrates the two state equations of a buck converter one switching interval at a time. Averaging is left to the planned lesson on the small-signal model of the buck converter.
+[The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) turns a pair of currents into rotating axes with two equations: the two rows of a 2×2 matrix. The lab `labs/power-electronics/buck_switching.py` integrates the two state equations of a buck converter one switching interval at a time. Averaging is left to [Averaging and the small-signal model of the buck converter](../../power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md).
 
 No AIPE tool is needed for this lesson.
 

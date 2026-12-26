@@ -192,14 +192,15 @@ class RlcResonance(LessonChecks, unittest.TestCase):
             self.assertEqual(row["prerequisites"], ["capacitors-inductors-and-rc-rl-transients" + suffix])
             self.assertEqual(row["academic_references"], ["mit-6-002-2007"])
 
-    def test_the_bode_lesson_is_linked_and_the_planned_lesson_is_not(self):
-        for language, names in (("en", ("transfer functions and Bode plots", "planned lesson on soft switching")),
-                                ("zh-CN", ("传递函数与波特图", "计划中关于软开关"))):
+    def test_the_bode_lesson_and_the_lesson_on_soft_switching_are_linked(self):
+        for language, names in (("en", ("transfer functions and Bode plots", "Soft switching: ZVS and ZCS")),
+                                ("zh-CN", ("传递函数与波特图", "软开关：零电压开关与零电流开关"))):
             body = self.text(language=language)
             for name in names:
                 self.assertIn(name, body)
-            self.assertIn("../signals/transfer-functions-and-bode-plots" + (".md" if language == "en" else ".zh-CN.md"), body)
-            self.assertNotIn("soft-switching-zvs-and-zcs", body)
+            tail = ".md" if language == "en" else ".zh-CN.md"
+            self.assertIn("../signals/transfer-functions-and-bode-plots" + tail, body)
+            self.assertIn("](../../power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs" + tail + ")", body)
             self.assertIn("No AIPE tool is needed for this lesson." if language == "en" else "本课不需要任何 AIPE 工具。", body)
 
 

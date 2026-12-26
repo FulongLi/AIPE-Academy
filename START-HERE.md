@@ -24,8 +24,8 @@
 
 | 领域 | 入口课程（英文，含 Python 实验） | 中文内容 |
 |---|---|---|
-| 基础 Foundations | [DC circuit fundamentals](curriculum/foundations/circuits/dc-circuit-fundamentals.md) | [第一节：一个简单电路用了多少电？](curriculum/01-foundations/first-lesson.zh-CN.md)、[先修路线](curriculum/01-foundations/prerequisite-path.zh-CN.md) |
-| 电力电子 Power Electronics | [Buck converter fundamentals](curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) → [开放 Buck 实验](curriculum/03-converters/buck-open-lab.md) → [Buck 设计教程](curriculum/03-converters/buck-converter.md) | 十六节图解课（中英文对照，草稿），从[理想开关与逼近它的实际器件](curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md)开始；顺序见[课程地图](generated/curriculum-map.md) |
+| 基础 Foundations | [DC circuit fundamentals](curriculum/foundations/circuits/dc-circuit-fundamentals.md) | [第一节：一个简单电路用了多少电？](curriculum/01-foundations/first-lesson.zh-CN.md)、[先修路线](curriculum/01-foundations/prerequisite-path.zh-CN.md)；十八节图解课（中英文对照，草稿），如[直流电路基础](curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md)；顺序见[课程地图](generated/curriculum-map.md) |
+| 电力电子 Power Electronics | [Buck converter fundamentals](curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) → [开放 Buck 实验](curriculum/03-converters/buck-open-lab.md) → [Buck 设计教程](curriculum/03-converters/buck-converter.md) | 五十五节图解课（中英文对照，草稿），从[开关单元](curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)开始；顺序见[课程地图](generated/curriculum-map.md) |
 | 电力系统 Power Systems | [Three-phase system fundamentals](curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | 暂无；并网变换器几课在规划中，其余见[路线图](docs/roadmap.md) |
 | 电机与驱动 Electric Machines and Drives | 暂无课程 | 暂无；设想中的课程见[路线图](docs/roadmap.md) |
 | 可再生能源 Renewable Energy | [Solar PV fundamentals](curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | 暂无；设想中的课程见[路线图](docs/roadmap.md) |
