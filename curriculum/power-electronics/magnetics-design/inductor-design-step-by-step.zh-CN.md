@@ -142,4 +142,4 @@ python labs/power-electronics/inductor_design.py --gap 0.6e-3
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[死区、米勒误导通与保护](../practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md)。下一课：[磁芯损耗与绕组损耗](core-loss-and-winding-loss.zh-CN.md)。
+上一课：[接地与屏蔽](../practical-design/grounding-and-shielding.zh-CN.md)。下一课：[磁芯损耗与绕组损耗](core-loss-and-winding-loss.zh-CN.md)。

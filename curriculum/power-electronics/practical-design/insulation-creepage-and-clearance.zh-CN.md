@@ -146,4 +146,4 @@ python labs/power-electronics/practice_insulation.py --slot-width 0.001
 - E. Kuffel, W. S. Zaengl, J. Kuffel, *High Voltage Engineering: Fundamentals*, 第 2 版, Newnes, 2000：气体中的电击穿一章，涉及帕邢定律和不均匀电场的影响。
 - IEC 60664-1, *Insulation coordination for equipment within low-voltage supply systems – Part 1: Principles, requirements and tests*：定义本课所用术语的标准。这里仅为指明出处而列出，本课没有使用它的任何表格或数值；设计时应阅读其现行版本以及相应的产品标准。
 
-上一课：[预充电与变换器保护](precharge-and-converter-protection.zh-CN.md)。下一课：[从规格到设计评审](../systems-integration/converter-specification-to-design-review.zh-CN.md)。
+上一课：[预充电与变换器保护](precharge-and-converter-protection.zh-CN.md)。下一课：[变换器中的变压器：模型与设计](../isolated-and-resonant/transformer-design-for-converters.zh-CN.md)。

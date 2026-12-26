@@ -277,7 +277,7 @@ class WorkedExampleNumbers(unittest.TestCase):
 class Registration(unittest.TestCase):
     def test_the_lessons_follow_each_other(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
-        for chain in (["core-loss-and-winding-loss", RECTIFIER, PFC, "two-level-inverter-switching-states"],
+        for chain in (["switching-simulation-with-ngspice", RECTIFIER, PFC, "two-level-inverter-switching-states"],
                       ["inverter-device-and-dc-link-currents", SINGLE, FILTER, MULTI, "conduction-and-switching-loss-estimation"]):
             for before, after in zip(chain, chain[1:]):
                 self.assertIn(after, lessons[before]["next"], f"{before} does not lead to {after}")

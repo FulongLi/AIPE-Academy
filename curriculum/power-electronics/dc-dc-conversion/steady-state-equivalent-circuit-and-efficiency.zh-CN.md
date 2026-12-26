@@ -145,4 +145,4 @@ python labs/power-electronics/converter_equivalent_circuit.py --duty 0.2 --no-si
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[开关单元：Buck、Boost 与半桥](switching-cells-and-steady-state-balance.zh-CN.md)。下一篇已写成的课：[理想开关与逼近它的实际器件](../devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md)。
+上一课：[开关单元：Buck、Boost 与半桥](switching-cells-and-steady-state-balance.zh-CN.md)。下一课：[理想开关与逼近它的实际器件](../devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md)。

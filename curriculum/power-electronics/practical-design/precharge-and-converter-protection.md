@@ -163,4 +163,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the chapters on gate and base drive circuits (overcurrent protection) and on component temperature control.
 
-Previous lesson: [Measuring efficiency and loss](measuring-efficiency-and-loss.md). Next: [Insulation, creepage and clearance](insulation-creepage-and-clearance.md).
+Previous: [Measuring efficiency and loss](measuring-efficiency-and-loss.md). Next: [Insulation, creepage and clearance](insulation-creepage-and-clearance.md).

@@ -247,9 +247,13 @@ class WorkedExampleNumbers(unittest.TestCase):
 class Registration(unittest.TestCase):
     def test_the_lessons_follow_each_other(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
-        chain = ["dead-time-miller-turn-on-and-protection", *LESSONS]
+        # `next` is the reading order of the map: layout and EMI stand before the inductor, simulation and the rectifiers
+        # between the losses and the transformer, which builds on the losses by its prerequisites.
+        chain = ["grounding-and-shielding", INDUCTOR, LOSSES, "switching-simulation-with-ngspice"]
         for before, after in zip(chain, chain[1:]):
             self.assertIn(after, lessons[before]["next"], f"{before} does not lead to {after}")
+        self.assertIn(LOSSES, lessons[TRANSFORMER]["prerequisites"])
+        self.assertIn("magnetic-circuits-and-inductance", lessons[INDUCTOR]["prerequisites"])
 
     def test_every_lesson_says_what_kind_of_result_it_gives(self):
         for slug in LESSONS:

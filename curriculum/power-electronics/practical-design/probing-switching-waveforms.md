@@ -157,4 +157,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - H. W. Ott, *Electromagnetic Compatibility Engineering*, Wiley, 2009: common-mode voltages and loops that pick up fields.
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the switching waveforms that are measured here.
 
-Previous lesson: [Current and voltage sensing](current-and-voltage-sensing.md). Next: [Measuring efficiency and loss](measuring-efficiency-and-loss.md).
+Previous: [Current and voltage sensing](current-and-voltage-sensing.md). Next: [Measuring efficiency and loss](measuring-efficiency-and-loss.md).

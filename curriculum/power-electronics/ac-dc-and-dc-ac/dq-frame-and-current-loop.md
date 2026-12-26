@@ -140,4 +140,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-The operating point comes from [Sine-triangle PWM](sine-triangle-pwm.md). Previous lesson: [Digital control: sampling, delay and discrete compensators](../modelling-and-control/digital-control-sampling-and-delay.md).
+The operating point comes from [Sine-triangle PWM](sine-triangle-pwm.md). Previous: [Digital control: sampling, delay and discrete compensators](../modelling-and-control/digital-control-sampling-and-delay.md). Next: [From schematic to prototype: a bring-up plan](../practical-design/from-schematic-to-prototype.md).

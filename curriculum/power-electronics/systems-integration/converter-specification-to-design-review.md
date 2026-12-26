@@ -128,4 +128,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - NASA, *NASA Systems Engineering Handbook*, NASA/SP-2016-6105 Rev 2, 2016: the sections on requirements definition, verification and technical reviews.
 - On the AIPE website, [From Mission Profile to Lifetime](https://aipel.co.uk/resources/blog/mission-profile-lifetime-estimation/) treats the lifetime question this review leaves out, and [Double-Pulse Testing](https://aipel.co.uk/resources/blog/double-pulse-testing/) the measurement that would close the tightest row.
 
-Previous written lesson: [The dq frame and the current loop](../ac-dc-and-dc-ac/dq-frame-and-current-loop.md). This lesson closes the taught course; its numbers come from the lessons that end with [Electro-thermal iteration](../losses-and-thermal/electro-thermal-iteration.md).
+Previous: [LLC gain curve fundamentals](../isolated-and-resonant/llc-gain-curve-fundamentals.md). This lesson closes the taught course; its numbers come from the lessons that end with [Electro-thermal iteration](../losses-and-thermal/electro-thermal-iteration.md).

@@ -135,4 +135,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Inductor design step by step](inductor-design-step-by-step.md). Next: [The transformer in a converter: model and design](../isolated-and-resonant/transformer-design-for-converters.md).
+Previous: [Inductor design step by step](inductor-design-step-by-step.md). Next: [Switching simulation with ngspice](../modelling-and-control/switching-simulation-with-ngspice.md).

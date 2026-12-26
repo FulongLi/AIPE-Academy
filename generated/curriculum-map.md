@@ -180,8 +180,8 @@ Requires: `f.dynamics`, `f.ac`.
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
-| The switching cell: buck, boost and the half-bridge (`/academy/power-electronics/switching-cells-and-steady-state-balance/`, en) | lesson | draft | Find the conversion ratio of the cell from volt-second balance, in both directions of power flow | `capacitors-inductors-and-rc-rl-transients`, `periodic-waveforms-average-rms-and-harmonics` |
-| 开关单元：Buck、Boost 与半桥 (`/academy/power-electronics/switching-cells-and-steady-state-balance-zh/`, zh-CN) | lesson | draft | 用伏秒平衡求出开关单元在两个功率方向上的变比 | `capacitors-inductors-and-rc-rl-transients-zh`, `periodic-waveforms-average-rms-and-harmonics-zh` |
+| The switching cell: buck, boost and the half-bridge (`/academy/power-electronics/switching-cells-and-steady-state-balance/`, en) | lesson | draft | Find the conversion ratio of the cell from volt-second balance, in both directions of power flow | `capacitors-inductors-and-rc-rl-transients`, `periodic-waveforms-average-rms-and-harmonics`, `diodes-and-transistors-as-switches` |
+| 开关单元：Buck、Boost 与半桥 (`/academy/power-electronics/switching-cells-and-steady-state-balance-zh/`, zh-CN) | lesson | draft | 用伏秒平衡求出开关单元在两个功率方向上的变比 | `capacitors-inductors-and-rc-rl-transients-zh`, `periodic-waveforms-average-rms-and-harmonics-zh`, `diodes-and-transistors-as-switches-zh` |
 | The steady-state equivalent circuit: conversion ratio with losses (`/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/`, en) | lesson | draft | Replace a converter in steady state by a DC circuit: an ideal transformer with the conversion ratio, and a resistance in series | `switching-cells-and-steady-state-balance` |
 | 稳态等效电路：计入损耗的变比 (`/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/`, zh-CN) | lesson | draft | 把稳态下的变换器换成一个直流电路：理想变压器加一只串联电阻 | `switching-cells-and-steady-state-balance-zh` |
 
@@ -286,8 +286,8 @@ Requires: `f.magnetism`, `f.ac`.
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
-| Inductor design step by step (`/academy/power-electronics/inductor-design-step-by-step/`, en) | lesson | draft | Choose the number of turns from the peak current and the flux density the core material allows | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance` |
-| 电感设计：一步一步来 (`/academy/power-electronics/inductor-design-step-by-step-zh/`, zh-CN) | lesson | draft | 由峰值电流和磁芯材料允许的磁通密度选定匝数 | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance-zh` |
+| Inductor design step by step (`/academy/power-electronics/inductor-design-step-by-step/`, en) | lesson | draft | Choose the number of turns from the peak current and the flux density the core material allows | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance`, `magnetic-circuits-and-inductance` |
+| 电感设计：一步一步来 (`/academy/power-electronics/inductor-design-step-by-step-zh/`, zh-CN) | lesson | draft | 由峰值电流和磁芯材料允许的磁通密度选定匝数 | `buck-converter-fundamentals`, `switching-cells-and-steady-state-balance-zh`, `magnetic-circuits-and-inductance-zh` |
 | Core loss and winding loss (`/academy/power-electronics/core-loss-and-winding-loss/`, en) | lesson | draft | Estimate core loss from a Steinmetz model, for a sinusoidal and for a triangular flux | `inductor-design-step-by-step` |
 | 磁芯损耗与绕组损耗 (`/academy/power-electronics/core-loss-and-winding-loss-zh/`, zh-CN) | lesson | draft | 用 Steinmetz 模型估算正弦磁通和三角形磁通下的磁芯损耗 | `inductor-design-step-by-step-zh` |
 

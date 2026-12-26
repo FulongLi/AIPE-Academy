@@ -140,4 +140,4 @@ python labs/power-electronics/inverter_dq_current_loop.py --trace
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-工作点来自[正弦脉宽调制（SPWM）](sine-triangle-pwm.zh-CN.md)。上一课：[数字控制：采样、延迟与离散补偿器](../modelling-and-control/digital-control-sampling-and-delay.zh-CN.md)。
+工作点来自[正弦脉宽调制（SPWM）](sine-triangle-pwm.zh-CN.md)。上一课：[数字控制：采样、延迟与离散补偿器](../modelling-and-control/digital-control-sampling-and-delay.zh-CN.md)。下一课：[从原理图到样机：首次上电计划](../practical-design/from-schematic-to-prototype.zh-CN.md)。

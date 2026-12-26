@@ -137,4 +137,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - K. J. Åström and R. M. Murray, *Feedback Systems: An Introduction for Scientists and Engineers*, 2nd edition, Princeton University Press, 2021: the chapter on PID control, for integrator wind-up.
 - R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapters on controller design and on current-programmed control.
 
-Previous lesson: [Input filter design and its interaction with the control loop](input-filter-design-and-loop-interaction.md). Next: [Digital control: sampling, delay and discrete compensators](digital-control-sampling-and-delay.md).
+Previous: [Input filter design and its interaction with the control loop](input-filter-design-and-loop-interaction.md). Next: [Digital control: sampling, delay and discrete compensators](digital-control-sampling-and-delay.md).

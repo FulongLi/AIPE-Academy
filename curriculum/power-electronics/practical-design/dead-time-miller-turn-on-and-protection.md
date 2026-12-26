@@ -133,4 +133,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [High-side driving, bootstrap and isolation](high-side-driving-and-isolation.md). Next: [Inductor design step by step](../magnetics-design/inductor-design-step-by-step.md).
+Previous: [High-side driving, bootstrap and isolation](high-side-driving-and-isolation.md). Next: [Switching loops and PCB layout](switching-loops-and-pcb-layout.md).

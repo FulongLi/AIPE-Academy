@@ -127,4 +127,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Boost converter fundamentals](boost-converter-fundamentals.md). Next on the AIPE website: [Buck–Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/buck-boost-converter-from-zero-to-everything/).
+Previous: [Boost converter fundamentals](boost-converter-fundamentals.md). Next: [What a gate driver must do](../practical-design/gate-drive-requirements.md). On the AIPE website: [Buck–Boost Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/buck-boost-converter-from-zero-to-everything/).

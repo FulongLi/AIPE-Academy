@@ -155,4 +155,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - C. R. Paul, *Introduction to Electromagnetic Compatibility*, 2nd edition, Wiley, 2006: spectra of trapezoidal waveforms and conducted emissions.
 - R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapter on input filter design.
 
-Previous lesson: [Switching loops and PCB layout](switching-loops-and-pcb-layout.md). Next: [Grounding and shielding](grounding-and-shielding.md).
+Previous: [Switching loops and PCB layout](switching-loops-and-pcb-layout.md). Next: [Grounding and shielding](grounding-and-shielding.md).

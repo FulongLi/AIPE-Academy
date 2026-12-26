@@ -140,4 +140,4 @@ python labs/power-electronics/practice_bring_up.py --v-start 24
 
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 第 3 版, Wiley, 2003：关于变换器实际设计考虑的部分。
 
-本课不是安全或合规指导。上一篇：阶段大纲[磁性元件与实际设计](../../05-practical-design/README.md)。下一课：[电流与电压检测](current-and-voltage-sensing.zh-CN.md)，之后是[开关波形的探测](probing-switching-waveforms.zh-CN.md)和[效率与损耗的测量](measuring-efficiency-and-loss.zh-CN.md)。
+本课不是安全或合规指导。上一课：[dq 坐标系与电流环](../ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)。下一课：[电流与电压检测](current-and-voltage-sensing.zh-CN.md)，之后是[开关波形的探测](probing-switching-waveforms.zh-CN.md)和[效率与损耗的测量](measuring-efficiency-and-loss.zh-CN.md)。

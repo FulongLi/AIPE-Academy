@@ -138,8 +138,11 @@ class DiodesAndTransistors(LessonChecks, unittest.TestCase):
         self.assertEqual((row["domain"], row["track"], row["level"]), ("foundations", "electronics", "beginner"))
         self.assertEqual(row["labs"], ["labs/foundations/diodes_and_transistors.py"])
         self.assertEqual(row["prerequisites"], ["dc-circuit-fundamentals", "capacitors-inductors-and-rc-rl-transients"])
-        self.assertEqual(row["next"], ["switching-cells-and-steady-state-balance"])
-        self.assertEqual(zh["next"], ["switching-cells-and-steady-state-balance-zh"])
+        # `next` is the reading order; that the switching cell builds on this lesson is said by the cell's prerequisites.
+        self.assertEqual(row["next"], ["measuring-voltage-current-and-time"])
+        self.assertEqual(zh["next"], ["measuring-voltage-current-and-time-zh"])
+        for suffix in ("", "-zh"):
+            self.assertIn(self.SLUG + suffix, lessons["switching-cells-and-steady-state-balance" + suffix]["prerequisites"])
         for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
             for link in ("periodic-waveforms-average-rms-and-harmonics", "switching-cells-and-steady-state-balance", "the-ideal-switch-and-real-devices"):
                 self.assertIn(link + tail, self.text(language=language))

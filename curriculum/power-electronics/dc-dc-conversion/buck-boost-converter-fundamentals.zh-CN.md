@@ -127,4 +127,4 @@ AIPE 网站上的文章[Buck–Boost 变换器：从零开始的完整指南](ht
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[Boost 变换器基础](boost-converter-fundamentals.zh-CN.md)。接下来可读 AIPE 网站上的文章：[Buck–Boost 变换器：从零开始的完整指南](https://aipel.co.uk/zh/resources/blog/buck-boost-converter-from-zero-to-everything/)。
+上一课：[Boost 变换器基础](boost-converter-fundamentals.zh-CN.md)。下一课：[栅极驱动必须做到什么](../practical-design/gate-drive-requirements.zh-CN.md)。AIPE 网站上的文章：[Buck–Boost 变换器：从零开始的完整指南](https://aipel.co.uk/zh/resources/blog/buck-boost-converter-from-zero-to-everything/)。

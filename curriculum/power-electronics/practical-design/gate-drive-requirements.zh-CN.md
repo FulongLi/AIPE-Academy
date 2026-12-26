@@ -133,4 +133,4 @@ python labs/power-electronics/gate_drive_sizing.py --f-sw 50000
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一节已写成的课：[Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md)（仅有英文版）。这里驱动的器件见 [MOSFET 与 IGBT 的导通和开关行为](../devices-and-components/conduction-and-switching-behaviour.zh-CN.md)。下一课：[上管驱动、自举与隔离](high-side-driving-and-isolation.zh-CN.md)。
+上一课：[Buck-Boost 变换器基础](../dc-dc-conversion/buck-boost-converter-fundamentals.zh-CN.md)。这里驱动的器件见 [MOSFET 与 IGBT 的导通和开关行为](../devices-and-components/conduction-and-switching-behaviour.zh-CN.md)。下一课：[上管驱动、自举与隔离](high-side-driving-and-isolation.zh-CN.md)。

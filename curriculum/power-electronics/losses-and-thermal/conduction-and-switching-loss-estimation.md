@@ -135,4 +135,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous module: [What the switches and the DC link carry](../ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md). Next: [Loss budget and the efficiency curve](loss-breakdown-and-efficiency-curves.md).
+Previous: [Multilevel inverters: NPC, flying capacitor and cascaded H-bridge](../ac-dc-and-dc-ac/multilevel-inverters.md). Next: [Loss budget and the efficiency curve](loss-breakdown-and-efficiency-curves.md).

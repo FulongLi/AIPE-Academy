@@ -145,4 +145,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [The switching cell: buck, boost and the half-bridge](switching-cells-and-steady-state-balance.md). Next written lesson: [The ideal switch and the devices that approximate it](../devices-and-components/the-ideal-switch-and-real-devices.md).
+Previous: [The switching cell: buck, boost and the half-bridge](switching-cells-and-steady-state-balance.md). Next: [The ideal switch and the devices that approximate it](../devices-and-components/the-ideal-switch-and-real-devices.md).

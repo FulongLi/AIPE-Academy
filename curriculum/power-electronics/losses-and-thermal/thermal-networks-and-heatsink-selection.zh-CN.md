@@ -132,4 +132,4 @@ python labs/power-electronics/thermal_chain.py --t-ambient 60 --r-cs 0.1
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一模块：[损耗预算与效率曲线](loss-breakdown-and-efficiency-curves.zh-CN.md)。下一课：[瞬态热设计](transient-thermal-design.zh-CN.md)。
+上一课：[损耗预算与效率曲线](loss-breakdown-and-efficiency-curves.zh-CN.md)。下一课：[瞬态热设计](transient-thermal-design.zh-CN.md)。

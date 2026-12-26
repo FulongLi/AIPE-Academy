@@ -100,9 +100,7 @@
       "计算理想电阻电路并解释单位"
     ],
     "next": [
-      "dc-circuit-fundamentals-zh",
-      "dc-circuit-fundamentals",
-      "components"
+      "dc-circuit-fundamentals-zh"
     ],
     "estimated_time": 30,
     "tools": [],
@@ -139,11 +137,7 @@
       "quantities-units-and-estimation"
     ],
     "next": [
-      "circuit-analysis-methods",
-      "rates-areas-and-first-order-equations",
-      "components",
-      "buck-converter-fundamentals",
-      "three-phase-fundamentals"
+      "circuit-analysis-methods"
     ],
     "learning_objectives": [
       "Mark a voltage and a current with reference directions and tell whether an element takes or delivers power",
@@ -191,11 +185,7 @@
       "quantities-units-and-estimation-zh"
     ],
     "next": [
-      "circuit-analysis-methods-zh",
-      "rates-areas-and-first-order-equations-zh",
-      "components",
-      "buck-converter-fundamentals",
-      "three-phase-fundamentals"
+      "circuit-analysis-methods-zh"
     ],
     "learning_objectives": [
       "给电压和电流标上参考方向，并判断一个元件是吸收功率还是发出功率",
@@ -594,7 +584,7 @@
       "capacitors-inductors-and-rc-rl-transients"
     ],
     "next": [
-      "switching-cells-and-steady-state-balance"
+      "measuring-voltage-current-and-time"
     ],
     "learning_objectives": [
       "Read the current-voltage characteristic of a diode and of a transistor, and replace each by a simple model",
@@ -639,7 +629,7 @@
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
-      "switching-cells-and-steady-state-balance-zh"
+      "measuring-voltage-current-and-time-zh"
     ],
     "learning_objectives": [
       "读懂二极管和晶体管的电流-电压特性，并各用一个简单模型代替",
@@ -684,7 +674,6 @@
       "rates-areas-and-first-order-equations"
     ],
     "next": [
-      "periodic-waveforms-average-rms-and-harmonics",
       "rlc-circuits-and-resonance"
     ],
     "learning_objectives": [
@@ -730,7 +719,6 @@
       "rates-areas-and-first-order-equations-zh"
     ],
     "next": [
-      "periodic-waveforms-average-rms-and-harmonics-zh",
       "rlc-circuits-and-resonance-zh"
     ],
     "learning_objectives": [
@@ -776,7 +764,7 @@
       "capacitors-inductors-and-rc-rl-transients"
     ],
     "next": [
-      "magnetic-circuits-and-inductance"
+      "diodes-and-transistors-as-switches"
     ],
     "learning_objectives": [
       "Find the electric field between two plates, and the magnetic field strength that a winding produces in a core",
@@ -822,7 +810,7 @@
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
-      "magnetic-circuits-and-inductance-zh"
+      "diodes-and-transistors-as-switches-zh"
     ],
     "learning_objectives": [
       "求两块极板之间的电场，以及绕组在磁芯中产生的磁场强度",
@@ -868,7 +856,7 @@
       "capacitors-inductors-and-rc-rl-transients"
     ],
     "next": [
-      "switching-cells-and-steady-state-balance"
+      "vectors-matrices-and-state-space"
     ],
     "learning_objectives": [
       "Compute the reluctance of a core and of an air gap, and the inductance of a winding on them",
@@ -914,7 +902,7 @@
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
-      "switching-cells-and-steady-state-balance-zh"
+      "vectors-matrices-and-state-space-zh"
     ],
     "learning_objectives": [
       "计算磁芯和气隙的磁阻，以及绕在上面的绕组的电感",
@@ -959,7 +947,6 @@
       "capacitors-inductors-and-rc-rl-transients"
     ],
     "next": [
-      "phasors-impedance-and-ac-power",
       "complex-numbers-for-ac-circuits"
     ],
     "learning_objectives": [
@@ -1005,7 +992,6 @@
       "capacitors-inductors-and-rc-rl-transients-zh"
     ],
     "next": [
-      "phasors-impedance-and-ac-power-zh",
       "complex-numbers-for-ac-circuits-zh"
     ],
     "learning_objectives": [
@@ -1318,7 +1304,7 @@
       "complex-numbers-for-ac-circuits"
     ],
     "next": [
-      "switching-cells-and-steady-state-balance"
+      "python-for-engineering-calculations"
     ],
     "learning_objectives": [
       "Replace a sinusoidal voltage or current by a phasor, and add phasors",
@@ -1364,7 +1350,7 @@
       "complex-numbers-for-ac-circuits-zh"
     ],
     "next": [
-      "switching-cells-and-steady-state-balance-zh"
+      "python-for-engineering-calculations-zh"
     ],
     "learning_objectives": [
       "用相量表示正弦电压或电流，并做相量加法",
@@ -1498,7 +1484,9 @@
     "prerequisites": [
       "transfer-functions-and-bode-plots"
     ],
-    "next": [],
+    "next": [
+      "switching-cells-and-steady-state-balance"
+    ],
     "learning_objectives": [
       "Find the loop gain of a feedback loop and say what it does to the error",
       "Read crossover frequency, phase margin and gain margin on the Bode plot of a loop gain",
@@ -1540,7 +1528,9 @@
     "prerequisites": [
       "transfer-functions-and-bode-plots-zh"
     ],
-    "next": [],
+    "next": [
+      "switching-cells-and-steady-state-balance-zh"
+    ],
     "learning_objectives": [
       "求出反馈环路的环路增益，并说明它对误差的作用",
       "在环路增益的波特图上读出穿越频率、相位裕度和增益裕度",
@@ -1825,10 +1815,7 @@
       "State the limits of the ideal model and what losses, ESR and startup change"
     ],
     "next": [
-      "buck-open-lab",
-      "buck-converter",
-      "boost-converter-fundamentals",
-      "gate-drive-requirements"
+      "buck-open-lab"
     ],
     "estimated_time": 120,
     "tools": [
@@ -1877,7 +1864,7 @@
       "Connect averaged models to control and physical implementation limits"
     ],
     "next": [
-      "buck-open-lab"
+      "boost-converter-fundamentals"
     ],
     "estimated_time": 120,
     "tools": [
@@ -1926,7 +1913,7 @@
       "Detect failure of a continuous conduction assumption"
     ],
     "next": [
-      "dynamics-and-control"
+      "buck-converter"
     ],
     "estimated_time": 45,
     "tools": [
@@ -2435,8 +2422,7 @@
       "Turn these currents into the voltage, current and loss figures a device is selected on"
     ],
     "next": [
-      "single-phase-inverter-and-pwm",
-      "conduction-and-switching-loss-estimation"
+      "single-phase-inverter-and-pwm"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -2493,8 +2479,7 @@
       "把这些电流换算成器件选型所依据的电压、电流和损耗数据"
     ],
     "next": [
-      "single-phase-inverter-and-pwm-zh",
-      "conduction-and-switching-loss-estimation-zh"
+      "single-phase-inverter-and-pwm-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -2551,7 +2536,9 @@
       "Write the current plant per axis and say what the cross-coupling terms are",
       "Design a PI current controller for a chosen crossover and explain what limits it"
     ],
-    "next": [],
+    "next": [
+      "from-schematic-to-prototype"
+    ],
     "references": [
       "references/mit-ocw-catalogue.json"
     ],
@@ -2603,7 +2590,9 @@
       "写出每个轴的电流被控对象，说清交叉耦合项是什么",
       "按选定的穿越频率设计 PI 电流控制器，并解释它受什么限制"
     ],
-    "next": [],
+    "next": [
+      "from-schematic-to-prototype-zh"
+    ],
     "references": [
       "references/mit-ocw-catalogue.json"
     ],
@@ -2645,11 +2634,11 @@
     "language": "en",
     "prerequisites": [
       "capacitors-inductors-and-rc-rl-transients",
-      "periodic-waveforms-average-rms-and-harmonics"
+      "periodic-waveforms-average-rms-and-harmonics",
+      "diodes-and-transistors-as-switches"
     ],
     "next": [
-      "steady-state-equivalent-circuit-and-efficiency",
-      "the-ideal-switch-and-real-devices"
+      "steady-state-equivalent-circuit-and-efficiency"
     ],
     "learning_objectives": [
       "Find the conversion ratio of the cell from volt-second balance, in both directions of power flow",
@@ -2692,11 +2681,11 @@
     "language": "zh-CN",
     "prerequisites": [
       "capacitors-inductors-and-rc-rl-transients-zh",
-      "periodic-waveforms-average-rms-and-harmonics-zh"
+      "periodic-waveforms-average-rms-and-harmonics-zh",
+      "diodes-and-transistors-as-switches-zh"
     ],
     "next": [
-      "steady-state-equivalent-circuit-and-efficiency-zh",
-      "the-ideal-switch-and-real-devices-zh"
+      "steady-state-equivalent-circuit-and-efficiency-zh"
     ],
     "learning_objectives": [
       "用伏秒平衡求出开关单元在两个功率方向上的变比",
@@ -3210,8 +3199,7 @@
       "Budget the detection and turn-off of a short circuit against the withstand time of the device"
     ],
     "next": [
-      "inductor-design-step-by-step",
-      "two-level-inverter-switching-states"
+      "switching-loops-and-pcb-layout"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3255,8 +3243,7 @@
       "对照器件的短路耐受时间，安排短路检测与关断的时间预算"
     ],
     "next": [
-      "inductor-design-step-by-step-zh",
-      "two-level-inverter-switching-states-zh"
+      "switching-loops-and-pcb-layout-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3498,8 +3485,7 @@
       "Choose the largest heat-sink resistance that keeps the junction within its limit"
     ],
     "next": [
-      "transient-thermal-design",
-      "pcb-cooling-of-surface-mount-devices"
+      "transient-thermal-design"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3548,8 +3534,7 @@
       "选出能把结温保持在上限以内的最大散热器热阻"
     ],
     "next": [
-      "transient-thermal-design-zh",
-      "pcb-cooling-of-surface-mount-devices-zh"
+      "transient-thermal-design-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3696,7 +3681,7 @@
       "Recognise the condition for thermal runaway"
     ],
     "next": [
-      "averaging-and-the-buck-small-signal-model"
+      "pcb-cooling-of-surface-mount-devices"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3745,7 +3730,7 @@
       "认出热失控的条件"
     ],
     "next": [
-      "averaging-and-the-buck-small-signal-model-zh"
+      "pcb-cooling-of-surface-mount-devices-zh"
     ],
     "references": [
       "references/mit-ocw-catalogue.json"
@@ -3880,7 +3865,7 @@
       "switching-cells-and-steady-state-balance"
     ],
     "next": [
-      "buck-converter-fundamentals"
+      "boost-converter-fundamentals"
     ],
     "learning_objectives": [
       "Read the impedance curve of a capacitor and say what the part is at the switching frequency",
@@ -3926,7 +3911,7 @@
       "switching-cells-and-steady-state-balance-zh"
     ],
     "next": [
-      "gate-drive-requirements-zh"
+      "boost-converter-fundamentals-zh"
     ],
     "learning_objectives": [
       "读懂电容的阻抗曲线，说出它在开关频率下相当于什么元件",
@@ -4419,7 +4404,8 @@
     "language": "en",
     "prerequisites": [
       "buck-converter-fundamentals",
-      "switching-cells-and-steady-state-balance"
+      "switching-cells-and-steady-state-balance",
+      "magnetic-circuits-and-inductance"
     ],
     "next": [
       "core-loss-and-winding-loss"
@@ -4465,7 +4451,8 @@
     "language": "zh-CN",
     "prerequisites": [
       "buck-converter-fundamentals",
-      "switching-cells-and-steady-state-balance-zh"
+      "switching-cells-and-steady-state-balance-zh",
+      "magnetic-circuits-and-inductance-zh"
     ],
     "next": [
       "core-loss-and-winding-loss-zh"
@@ -4513,8 +4500,7 @@
       "inductor-design-step-by-step"
     ],
     "next": [
-      "transformer-design-for-converters",
-      "diode-rectifiers-single-and-three-phase"
+      "switching-simulation-with-ngspice"
     ],
     "learning_objectives": [
       "Estimate core loss from a Steinmetz model, for a sinusoidal and for a triangular flux",
@@ -4559,8 +4545,7 @@
       "inductor-design-step-by-step-zh"
     ],
     "next": [
-      "transformer-design-for-converters-zh",
-      "diode-rectifiers-single-and-three-phase-zh"
+      "switching-simulation-with-ngspice-zh"
     ],
     "learning_objectives": [
       "用 Steinmetz 模型估算正弦磁通和三角形磁通下的磁芯损耗",
@@ -4964,7 +4949,9 @@
     "prerequisites": [
       "soft-switching-zvs-and-zcs"
     ],
-    "next": [],
+    "next": [
+      "converter-specification-to-design-review"
+    ],
     "learning_objectives": [
       "Name the three elements of the LLC tank and its two resonant frequencies",
       "Sketch the gain against frequency for a light and a heavy load, by the fundamental approximation",
@@ -5007,7 +4994,9 @@
     "prerequisites": [
       "soft-switching-zvs-and-zcs-zh"
     ],
-    "next": [],
+    "next": [
+      "converter-specification-to-design-review-zh"
+    ],
     "learning_objectives": [
       "说出 LLC 谐振腔的三个元件和它的两个谐振频率",
       "用基波近似画出轻载和重载下增益随频率变化的曲线",
@@ -6038,7 +6027,9 @@
     "prerequisites": [
       "buck-open-lab"
     ],
-    "next": [],
+    "next": [
+      "diode-rectifiers-single-and-three-phase"
+    ],
     "learning_objectives": [
       "Write an open-loop buck converter as a netlist for ngspice",
       "Decide whether a transient run is in steady state and whether its time step is fine enough",
@@ -6081,7 +6072,9 @@
     "prerequisites": [
       "buck-open-lab"
     ],
-    "next": [],
+    "next": [
+      "diode-rectifiers-single-and-three-phase-zh"
+    ],
     "learning_objectives": [
       "把开环 Buck 变换器写成 ngspice 的网表",
       "判断瞬态仿真是否已到稳态、时间步长是否够细",
@@ -6124,7 +6117,9 @@
     "prerequisites": [
       "thermal-networks-and-heatsink-selection"
     ],
-    "next": [],
+    "next": [
+      "averaging-and-the-buck-small-signal-model"
+    ],
     "learning_objectives": [
       "Estimate the junction-to-ambient resistance of a device cooled by the copper of its board",
       "Say what copper area and thermal vias gain, and where each stops paying",
@@ -6162,7 +6157,9 @@
     "prerequisites": [
       "thermal-networks-and-heatsink-selection-zh"
     ],
-    "next": [],
+    "next": [
+      "averaging-and-the-buck-small-signal-model-zh"
+    ],
     "learning_objectives": [
       "估算靠电路板铜箔散热的器件的结到环境热阻",
       "说明铜面积和导热过孔各能带来什么，以及各自在哪里不再划算",
@@ -6520,7 +6517,9 @@
     "prerequisites": [
       "high-side-driving-and-isolation"
     ],
-    "next": [],
+    "next": [
+      "transformer-design-for-converters"
+    ],
     "learning_objectives": [
       "Say what clearance and creepage guard against, and which inputs push each of them up",
       "Measure both distances on a board with grooves, ribs, slots and an isolator",
@@ -6558,7 +6557,9 @@
     "prerequisites": [
       "high-side-driving-and-isolation-zh"
     ],
-    "next": [],
+    "next": [
+      "transformer-design-for-converters-zh"
+    ],
     "learning_objectives": [
       "说出电气间隙和爬电距离各自防范什么，以及哪些因素会使它们增大",
       "在带有槽、隔板、开槽和隔离器的电路板上量出这两个距离",
@@ -6832,7 +6833,9 @@
     "prerequisites": [
       "conducted-emi-and-filter-design"
     ],
-    "next": [],
+    "next": [
+      "inductor-design-step-by-step"
+    ],
     "learning_objectives": [
       "Trace the common-mode current of a jumping node: source, capacitance and return path",
       "Estimate the error voltage it raises in a signal that shares a conductor with it",
@@ -6870,7 +6873,9 @@
     "prerequisites": [
       "conducted-emi-and-filter-design-zh"
     ],
-    "next": [],
+    "next": [
+      "inductor-design-step-by-step-zh"
+    ],
     "learning_objectives": [
       "追踪跳变节点的共模电流：源头、电容和返回路径",
       "估算它在与它共用一段导体的信号中造成的误差电压",
