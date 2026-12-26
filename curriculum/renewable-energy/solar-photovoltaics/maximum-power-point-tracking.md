@@ -143,4 +143,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Modules, strings and shade](pv-modules-strings-and-partial-shading.md). This lesson builds on [The boost converter: a higher voltage from a lower one](../../power-electronics/dc-dc-conversion/boost-converter-fundamentals.md).
+Previous: [Modules, strings and shade](pv-modules-strings-and-partial-shading.md). Next: [Sun on the array: resource, temperature and yield](solar-resource-and-array-yield.md). This lesson builds on [The boost converter: a higher voltage from a lower one](../../power-electronics/dc-dc-conversion/boost-converter-fundamentals.md).

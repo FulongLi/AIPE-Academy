@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
-| Renewable Energy | 11 | 1 | 6 | 0 | 0 | 12 |
-| **All** | 71 | 5 | 153 | 8 | 34 | 48 |
+| Renewable Energy | 11 | 1 | 10 | 0 | 0 | 10 |
+| **All** | 71 | 5 | 157 | 8 | 34 | 46 |
 
 ## 1. Foundations
 
@@ -916,15 +916,14 @@ Requires: `re.pv`, `pe.buck`.
 
 Requires: `re.pv`, `re.mppt`, `pe.inverters`, `pe.control`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Sun on the array: resource, temperature and yield: Estimate the energy an array yields in a day from irradiance and temperature.
-- From array to grid: system architectures and the DC link: Compare string, central and module-level conversion and state what the grid-side inverter controls.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Sun on the array: resource, temperature and yield (`/academy/renewable-energy/solar-resource-and-array-yield/`, en) | lesson | draft | Say what tilt, orientation and season change in the irradiance an array receives | `pv-modules-strings-and-partial-shading`, `energy-power-and-conversion-efficiency` |
+| 阵列上的阳光：资源、温度与发电量 (`/academy/renewable-energy/solar-resource-and-array-yield-zh/`, zh-CN) | lesson | draft | 说出倾角、朝向和季节怎样改变阵列接收到的辐照度 | `pv-modules-strings-and-partial-shading-zh`, `energy-power-and-conversion-efficiency-zh` |
+| From array to grid: system architectures and the DC link (`/academy/renewable-energy/pv-inverter-architectures/`, en) | lesson | draft | Compare central, string and module-level conversion by what each tracks and what shade costs in each | `solar-resource-and-array-yield`, `maximum-power-point-tracking`, `dq-frame-and-current-loop`, `cascaded-loops-limits-and-anti-windup` |
+| 从阵列到电网：系统结构与直流母线 (`/academy/renewable-energy/pv-inverter-architectures-zh/`, zh-CN) | lesson | draft | 比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少 | `solar-resource-and-array-yield-zh`, `maximum-power-point-tracking-zh`, `dq-frame-and-current-loop-zh`, `cascaded-loops-limits-and-anti-windup-zh` |
 
 ### 5.5 Energy storage (`re.storage`)
 

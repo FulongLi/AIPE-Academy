@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 153,
+    "draft": 157,
     "external": 34,
     "outline": 8,
-    "planned": 48
+    "planned": 46
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6441,8 +6441,8 @@
     {
       "counts": {
         "available": 1,
-        "draft": 6,
-        "planned": 12
+        "draft": 10,
+        "planned": 10
       },
       "domain": "renewable-energy",
       "modules": [
@@ -6682,27 +6682,68 @@
           "id": "re.pv-systems",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_array_yield.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Estimate the energy an array yields in a day from irradiance and temperature."
+                "Say what tilt, orientation and season change in the irradiance an array receives",
+                "Compute the energy of a day from an irradiance curve and the rating of an array, in peak-sun hours",
+                "Correct for cell temperature and the losses on the way with the performance ratio, and say what a real yield estimate needs that a synthetic day does not have"
               ],
               "prerequisites": [
                 "pv-modules-strings-and-partial-shading",
                 "energy-power-and-conversion-efficiency"
               ],
               "slug": "solar-resource-and-array-yield",
-              "title": "Sun on the array: resource, temperature and yield"
+              "title": "Sun on the array: resource, temperature and yield",
+              "translations": {
+                "zh-CN": "solar-resource-and-array-yield-zh"
+              },
+              "url": "/academy/renewable-energy/solar-resource-and-array-yield/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_array_yield.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说出倾角、朝向和季节怎样改变阵列接收到的辐照度",
+                "由辐照度曲线和阵列的额定功率计算一天的能量，用峰值日照小时数表示",
+                "用性能比修正电池片温度和沿途的损耗，并说出实际的发电量估算还需要哪些合成日所没有的东西"
+              ],
+              "prerequisites": [
+                "pv-modules-strings-and-partial-shading-zh",
+                "energy-power-and-conversion-efficiency-zh"
+              ],
+              "slug": "solar-resource-and-array-yield-zh",
+              "title": "阵列上的阳光：资源、温度与发电量",
+              "translations": {
+                "en": "solar-resource-and-array-yield"
+              },
+              "url": "/academy/renewable-energy/solar-resource-and-array-yield-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_pv_inverter_sizing.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compare string, central and module-level conversion and state what the grid-side inverter controls."
+                "Compare central, string and module-level conversion by what each tracks and what shade costs in each",
+                "Size an array against an inverter: voltage window, current, the ratio of the two ratings and clipping",
+                "Explain the voltage loop of the DC link and list what the grid-side inverter does besides delivering power"
               ],
               "prerequisites": [
                 "solar-resource-and-array-yield",
@@ -6711,7 +6752,38 @@
                 "cascaded-loops-limits-and-anti-windup"
               ],
               "slug": "pv-inverter-architectures",
-              "title": "From array to grid: system architectures and the DC link"
+              "title": "From array to grid: system architectures and the DC link",
+              "translations": {
+                "zh-CN": "pv-inverter-architectures-zh"
+              },
+              "url": "/academy/renewable-energy/pv-inverter-architectures/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_pv_inverter_sizing.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少",
+                "按逆变器配置阵列：电压窗口、电流、两个额定功率之比和限功率",
+                "解释直流母线的电压环，并列出并网侧逆变器除了送出功率之外还要做什么"
+              ],
+              "prerequisites": [
+                "solar-resource-and-array-yield-zh",
+                "maximum-power-point-tracking-zh",
+                "dq-frame-and-current-loop-zh",
+                "cascaded-loops-limits-and-anti-windup-zh"
+              ],
+              "slug": "pv-inverter-architectures-zh",
+              "title": "从阵列到电网：系统结构与直流母线",
+              "translations": {
+                "en": "pv-inverter-architectures"
+              },
+              "url": "/academy/renewable-energy/pv-inverter-architectures-zh/"
             }
           ],
           "requires": [

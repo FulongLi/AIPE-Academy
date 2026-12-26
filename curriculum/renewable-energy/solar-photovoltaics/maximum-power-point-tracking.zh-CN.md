@@ -143,4 +143,4 @@ python labs/renewable-energy/re_mppt_tracking.py --step 32
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[组件、组串与遮挡](pv-modules-strings-and-partial-shading.zh-CN.md)。本课建立在 [Boost 变换器：从低电压得到高电压](../../power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md)之上。
+上一课：[组件、组串与遮挡](pv-modules-strings-and-partial-shading.zh-CN.md)。下一课：[阵列上的阳光：资源、温度与发电量](solar-resource-and-array-yield.zh-CN.md)。本课建立在 [Boost 变换器：从低电压得到高电压](../../power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md)之上。
