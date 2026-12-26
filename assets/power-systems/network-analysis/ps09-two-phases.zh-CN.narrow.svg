@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 503.88" width="290" height="332.1" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两相短路：正序与负序网络相连；两相接地时零序网络再并联进来</title>
+<desc id="figure-desc">上下两个电路。上面是两相短路：电压源和正序阻抗在一个回路中向负序阻抗供电，零序阻抗单独放在一旁，没有接入。下面是两相接地短路：同一个回路，零序阻抗并联在负序阻抗两端。短路电流分别为 1.13 kA 和 1.22 kA，三相短路为 1.31 kA。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">两相短路：正序与负序网络相连；两相接地时零</text>
+<text x="6" y="51.28" class="t">序网络再并联进来</text>
+<text x="6" y="75.48" class="s secf">母线 3 的 b、c 两相短路（不接地与接地）时序网络的</text>
+<text x="6" y="99.68" class="s secf">连接；以 100 kVA 为基准的标幺值。由假设数据计算，</text>
+<text x="6" y="123.88" class="s secf">不是测量值</text>
+<g transform="translate(0 138.9)">
+<polyline points="99.83,45 144.83,45" class="ink"/>
+<polyline points="204.83,45 249.83,45" class="ink"/>
+<polyline points="249.83,105 99.83,105" class="ink"/>
+<polyline points="99.83,210 144.83,210" class="ink"/>
+<polyline points="204.83,210 249.83,210" class="ink"/>
+<polyline points="249.83,270 99.83,270" class="ink"/>
+<polyline points="249.83,210 339.83,210" class="ink"/>
+<polyline points="249.83,270 339.83,270" class="ink"/>
+<path d="M 99.83 90 L 99.83 105" class="ink"/>
+<path d="M 114.83 75 C 114.83 83.28 108.11 90 99.83 90 C 91.55 90 84.83 83.28 84.83 75 C 84.83 66.72 91.55 60 99.83 60 C 108.11 60 114.83 66.72 114.83 75 Z" class="ink"/>
+<path d="M 99.83 45 L 99.83 60" class="ink"/>
+<path d="M 91.58 75 C 94.28 65.7 97.13 65.7 99.83 75 C 102.53 84.3 105.38 84.3 108.08 75" class="ink"/>
+<path d="M 144.83 45 L 156.08 45" class="ink"/>
+<path d="M 193.58 45 L 204.83 45" class="ink"/>
+<path d="M 156.08 51 L 156.08 39 L 193.58 39 L 193.58 51 Z" class="ink"/>
+<path d="M 249.83 45 L 249.83 56.25" class="ink"/>
+<path d="M 249.83 93.75 L 249.83 105" class="ink"/>
+<path d="M 243.83 56.25 L 255.83 56.25 L 255.83 93.75 L 243.83 93.75 Z" class="ink"/>
+<path d="M 339.83 45 L 339.83 56.25" class="sec"/>
+<path d="M 339.83 93.75 L 339.83 105" class="sec"/>
+<path d="M 333.83 56.25 L 345.83 56.25 L 345.83 93.75 L 333.83 93.75 Z" class="sec"/>
+<path d="M 99.83 255 L 99.83 270" class="ink"/>
+<path d="M 114.83 240 C 114.83 248.28 108.11 255 99.83 255 C 91.55 255 84.83 248.28 84.83 240 C 84.83 231.72 91.55 225 99.83 225 C 108.11 225 114.83 231.72 114.83 240 Z" class="ink"/>
+<path d="M 99.83 210 L 99.83 225" class="ink"/>
+<path d="M 91.58 240 C 94.28 230.7 97.13 230.7 99.83 240 C 102.53 249.3 105.38 249.3 108.08 240" class="ink"/>
+<path d="M 144.83 210 L 156.08 210" class="ink"/>
+<path d="M 193.58 210 L 204.83 210" class="ink"/>
+<path d="M 156.08 216 L 156.08 204 L 193.58 204 L 193.58 216 Z" class="ink"/>
+<path d="M 249.83 210 L 249.83 221.25" class="ink"/>
+<path d="M 249.83 258.75 L 249.83 270" class="ink"/>
+<path d="M 243.83 221.25 L 255.83 221.25 L 255.83 258.75 L 243.83 258.75 Z" class="ink"/>
+<path d="M 339.83 210 L 339.83 221.25" class="ink"/>
+<path d="M 339.83 258.75 L 339.83 270" class="ink"/>
+<path d="M 333.83 221.25 L 345.83 221.25 L 345.83 258.75 L 333.83 258.75 Z" class="ink"/>
+<circle cx="249.83" cy="210" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="249.83" cy="270" r="2.55" class="inkf" style="stroke:none"/>
+<text x="75.83" y="81.26" class="" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+<text x="174.83" y="25.83" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="264.83" y="81.26" class="" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="354.83" y="81.26" class="" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="226.58" y="21.26" class="s" text-anchor="start">两相短路</text>
+<text x="75.83" y="246.26" class="" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+<text x="174.83" y="190.83" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="264.83" y="246.26" class="" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="354.83" y="246.26" class="" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="219.83" y="154.08" class="s" text-anchor="middle">两相接地短路</text>
+</g>
+<g transform="translate(0 418.01)">
+<text x="6" y="24.2" class="s secf">两相短路：每个故障相 1.13 kA，为三相短路 1.31 kA</text>
+<text x="6" y="48.4" class="s secf">的 87 %，没有入地电流。两相接地短路：1.22 kA，入</text>
+<text x="6" y="72.6" class="s secf">地电流 0.54 kA。均为有效值。</text>
+</g>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 721.8" width="290" height="475.73" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A fault further along the cable draws less current and leaves more voltage at the busbar behind it</title>
+<desc id="figure-desc">Two curves over the 400 metres of cable A, from bus 2 on the left to bus 3 on the right. The upper one, the fault current, falls from 3.22 kA to 1.31 kA. The lower one, the voltage that remains at bus 2, rises from zero to 0.748 per unit. A marker stands at 350 metres: 1.43 kA, 0.716 pu, with 0.1007 pu between the source and the fault.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A fault further along the cable draws</text>
+<text x="6" y="51.28" class="t">less current and leaves more voltage</text>
+<text x="6" y="76.92" class="t">at the busbar behind it</text>
+<text x="6" y="101.12" class="s secf">Three-phase fault on cable A against its</text>
+<text x="6" y="125.32" class="s secf">distance from bus 2 in m: above, the fault</text>
+<text x="6" y="149.52" class="s secf">current from the grid in kA (RMS,</text>
+<text x="6" y="173.72" class="s secf">symmetrical); below, the voltage that remains</text>
+<text x="6" y="197.92" class="s secf">at bus 2 during the fault, per unit. Load</text>
+<text x="6" y="222.12" class="s secf">neglected. Calculated from assumed data, not</text>
+<text x="6" y="246.32" class="s secf">measured</text>
+<g transform="translate(0 261.34)">
+<line x1="58" y1="122.7" x2="430" y2="122.7" class="grid thin"/>
+<text x="48.9" y="128.54" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="95.27" x2="430" y2="95.27" class="grid thin"/>
+<text x="48.9" y="101.12" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="67.85" x2="430" y2="67.85" class="grid thin"/>
+<text x="48.9" y="73.69" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="40.42" x2="430" y2="40.42" class="grid thin"/>
+<text x="48.9" y="46.26" class="s secf num" text-anchor="end">3 kA</text>
+<polyline points="58,34.45 67.3,36.32 76.6,38.24 85.9,40.18 95.2,42.15 104.5,44.11 113.8,46.05 123.1,47.97 132.4,49.86 141.7,51.71 151,53.52 160.3,55.28 169.6,56.99 178.9,58.64 188.2,60.24 197.5,61.79 206.8,63.29 216.1,64.73 225.4,66.13 234.7,67.47 244,68.76 253.3,70.01 262.6,71.21 271.9,72.37 281.2,73.48 290.5,74.56 299.8,75.59 309.1,76.59 318.4,77.55 327.7,78.48 337,79.38 346.3,80.24 355.6,81.07 364.9,81.88 374.2,82.65 383.5,83.41 392.8,84.13 402.1,84.83 411.4,85.51 420.7,86.17 430,86.8" class="s1 thick"/>
+<line x1="58" y1="268.77" x2="430" y2="268.77" class="grid thin"/>
+<text x="48.9" y="274.61" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="244.77" x2="430" y2="244.77" class="grid thin"/>
+<text x="48.9" y="250.61" class="s secf num" text-anchor="end">0.25</text>
+<line x1="58" y1="220.77" x2="430" y2="220.77" class="grid thin"/>
+<text x="48.9" y="226.61" class="s secf num" text-anchor="end">0.50</text>
+<line x1="58" y1="196.77" x2="430" y2="196.77" class="grid thin"/>
+<text x="48.9" y="202.61" class="s secf num" text-anchor="end">0.75</text>
+<line x1="58" y1="172.77" x2="430" y2="172.77" class="grid thin"/>
+<text x="48.9" y="178.61" class="s secf num" text-anchor="end">1.00</text>
+<polyline points="58,268.77 67.3,264.45 76.6,260.33 85.9,256.4 95.2,252.66 104.5,249.13 113.8,245.78 123.1,242.62 132.4,239.64 141.7,236.83 151,234.19 160.3,231.7 169.6,229.35 178.9,227.14 188.2,225.06 197.5,223.1 206.8,221.25 216.1,219.51 225.4,217.86 234.7,216.31 244,214.84 253.3,213.46 262.6,212.14 271.9,210.9 281.2,209.72 290.5,208.6 299.8,207.54 309.1,206.53 318.4,205.58 327.7,204.66 337,203.79 346.3,202.97 355.6,202.18 364.9,201.42 374.2,200.7 383.5,200.01 392.8,199.36 402.1,198.73 411.4,198.12 420.7,197.54 430,196.99" class="s2 thick"/>
+<circle cx="58" cy="34.45" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="58" cy="268.77" r="3.34" class="s2f" style="stroke:none"/>
+<circle cx="104.5" cy="44.11" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="104.5" cy="249.13" r="3.34" class="s2f" style="stroke:none"/>
+<circle cx="151" cy="53.52" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="151" cy="234.19" r="3.34" class="s2f" style="stroke:none"/>
+<circle cx="197.5" cy="61.79" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="197.5" cy="223.1" r="3.34" class="s2f" style="stroke:none"/>
+<circle cx="244" cy="68.76" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="244" cy="214.84" r="3.34" class="s2f" style="stroke:none"/>
+<circle cx="290.5" cy="74.56" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="290.5" cy="208.6" r="3.34" class="s2f" style="stroke:none"/>
+<circle cx="337" cy="79.38" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="337" cy="203.79" r="3.34" class="s2f" style="stroke:none"/>
+<circle cx="383.5" cy="83.41" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="383.5" cy="200.01" r="3.34" class="s2f" style="stroke:none"/>
+<circle cx="430" cy="86.8" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="430" cy="196.99" r="3.34" class="s2f" style="stroke:none"/>
+<line x1="383.5" y1="26.7" x2="383.5" y2="122.7" class="sec thin dash"/>
+<line x1="58" y1="122.7" x2="430" y2="122.7" class="zero thin"/>
+<line x1="383.5" y1="172.77" x2="383.5" y2="268.77" class="sec thin dash"/>
+<line x1="58" y1="268.77" x2="430" y2="268.77" class="zero thin"/>
+<text x="58" y="143.57" class="s secf num" text-anchor="middle">bus 2</text>
+<text x="438" y="143.57" class="s secf num" text-anchor="end">bus 3</text>
+<text x="58" y="289.63" class="s secf num" text-anchor="middle">0</text>
+<text x="151" y="289.63" class="s secf num" text-anchor="middle">100</text>
+<text x="244" y="289.63" class="s secf num" text-anchor="middle">200</text>
+<text x="337" y="289.63" class="s secf num" text-anchor="middle">300</text>
+<text x="438" y="289.63" class="s secf num" text-anchor="end">400</text>
+<circle cx="383.5" cy="83.41" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="383.5" cy="200.01" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="6" y="327.19" class="num" text-anchor="start">fault 350 m from bus 2: 1.43 kA from the grid</text>
+<text x="6" y="352.22" class="num" text-anchor="start">voltage that remains at bus 2: 0.716 pu</text>
+<text x="6" y="377.26" class="num" text-anchor="start">impedance up to the fault: 0.1007 pu</text>
+</g>
+<g transform="translate(0 649.28)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">fault current from the grid</text>
+<line x1="6" y1="51.4" x2="39.38" y2="51.4" class="s2 thick"/>
+<text x="48.48" y="56.74" class="s">voltage that remains at bus 2</text>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 343.03" width="720" height="561.33" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">故障点沿电缆越远，短路电流越小，它后面母线上剩下的电压越高</title>
+<desc id="figure-desc">电缆 A 全长 400 米上的两条曲线，左端是母线 2，右端是母线 3。上面一条是短路电流，从 3.22 kA 降到 1.31 kA。下面一条是母线 2 的残余电压，从零升到 0.748 标幺值。标记点位于 100 米处：2.52 kA，0.360 pu，电源到故障点之间的阻抗为 0.0572 pu。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">故障点沿电缆越远，短路电流越小，它后面母线上剩下的电压越高</text>
+<text x="6" y="22.55" class="s secf">电缆 A 上的三相短路，横轴为故障点到母线 2 的距离（m）：上图是电网提供的短路电流，单位 kA（有效值，对称分量）；下图</text>
+<text x="6" y="33.18" class="s secf">是故障期间母线 2 的残余电压，标幺值。忽略负载。由假设数据计算，不是测量值</text>
+<g transform="translate(0 39.78)">
+<line x1="44" y1="107.73" x2="430" y2="107.73" class="grid thin"/>
+<text x="40.33" y="110.3" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="80.3" x2="430" y2="80.3" class="grid thin"/>
+<text x="40.33" y="82.87" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="52.88" x2="430" y2="52.88" class="grid thin"/>
+<text x="40.33" y="55.44" class="s secf num" text-anchor="end">2</text>
+<line x1="44" y1="25.45" x2="430" y2="25.45" class="grid thin"/>
+<text x="40.33" y="28.01" class="s secf num" text-anchor="end">3 kA</text>
+<polyline points="44,19.48 53.65,21.35 63.3,23.27 72.95,25.21 82.6,27.18 92.25,29.14 101.9,31.08 111.55,33 121.2,34.89 130.85,36.74 140.5,38.55 150.15,40.31 159.8,42.02 169.45,43.67 179.1,45.27 188.75,46.82 198.4,48.32 208.05,49.76 217.7,51.16 227.35,52.5 237,53.79 246.65,55.04 256.3,56.24 265.95,57.4 275.6,58.51 285.25,59.59 294.9,60.62 304.55,61.62 314.2,62.58 323.85,63.51 333.5,64.41 343.15,65.27 352.8,66.1 362.45,66.91 372.1,67.68 381.75,68.44 391.4,69.16 401.05,69.86 410.7,70.54 420.35,71.2 430,71.83" class="s1 thick"/>
+<line x1="44" y1="225.73" x2="430" y2="225.73" class="grid thin"/>
+<text x="40.33" y="228.3" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="201.73" x2="430" y2="201.73" class="grid thin"/>
+<text x="40.33" y="204.3" class="s secf num" text-anchor="end">0.25</text>
+<line x1="44" y1="177.73" x2="430" y2="177.73" class="grid thin"/>
+<text x="40.33" y="180.3" class="s secf num" text-anchor="end">0.50</text>
+<line x1="44" y1="153.73" x2="430" y2="153.73" class="grid thin"/>
+<text x="40.33" y="156.3" class="s secf num" text-anchor="end">0.75</text>
+<line x1="44" y1="129.73" x2="430" y2="129.73" class="grid thin"/>
+<text x="40.33" y="132.3" class="s secf num" text-anchor="end">1.00 pu</text>
+<polyline points="44,225.73 53.65,221.41 63.3,217.29 72.95,213.36 82.6,209.63 92.25,206.09 101.9,202.74 111.55,199.58 121.2,196.6 130.85,193.79 140.5,191.15 150.15,188.66 159.8,186.31 169.45,184.1 179.1,182.02 188.75,180.06 198.4,178.21 208.05,176.47 217.7,174.82 227.35,173.27 237,171.8 246.65,170.42 256.3,169.1 265.95,167.86 275.6,166.68 285.25,165.56 294.9,164.5 304.55,163.49 314.2,162.54 323.85,161.62 333.5,160.76 343.15,159.93 352.8,159.14 362.45,158.38 372.1,157.66 381.75,156.98 391.4,156.32 401.05,155.69 410.7,155.08 420.35,154.5 430,153.95" class="s2 thick"/>
+<circle cx="44" cy="19.48" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="44" cy="225.73" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="92.25" cy="29.14" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="92.25" cy="206.09" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="140.5" cy="38.55" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="140.5" cy="191.15" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="188.75" cy="46.82" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="188.75" cy="180.06" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="237" cy="53.79" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="237" cy="171.8" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="285.25" cy="59.59" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="285.25" cy="165.56" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="333.5" cy="64.41" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="333.5" cy="160.76" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="381.75" cy="68.44" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="381.75" cy="156.98" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="430" cy="71.83" r="1.34" class="s1f" style="stroke:none"/>
+<circle cx="430" cy="153.95" r="1.34" class="s2f" style="stroke:none"/>
+<line x1="140.5" y1="11.73" x2="140.5" y2="107.73" class="sec thin dash"/>
+<line x1="44" y1="107.73" x2="430" y2="107.73" class="zero thin"/>
+<line x1="140.5" y1="129.73" x2="140.5" y2="225.73" class="sec thin dash"/>
+<line x1="44" y1="225.73" x2="430" y2="225.73" class="zero thin"/>
+<text x="44" y="116.9" class="s secf num" text-anchor="middle">母线 2</text>
+<text x="434.4" y="116.9" class="s secf num" text-anchor="end">母线 3</text>
+<text x="44" y="234.9" class="s secf num" text-anchor="middle">0</text>
+<text x="140.5" y="234.9" class="s secf num" text-anchor="middle">100</text>
+<text x="237" y="234.9" class="s secf num" text-anchor="middle">200</text>
+<text x="333.5" y="234.9" class="s secf num" text-anchor="middle">300</text>
+<text x="434.4" y="234.9" class="s secf num" text-anchor="end">400 m</text>
+<circle cx="140.5" cy="38.55" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="140.5" cy="191.15" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="6" y="252.07" class="num" text-anchor="start">故障点距母线 2 100 m：电网提供 2.52 kA</text>
+<text x="6" y="263.99" class="num" text-anchor="start">母线 2 的残余电压：0.360 pu</text>
+<text x="6" y="275.91" class="num" text-anchor="start">电源到故障点的阻抗：0.0572 pu</text>
+</g>
+<g transform="translate(0 322.87)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">电网提供的短路电流</text>
+<line x1="103.11" y1="11.22" x2="116.56" y2="11.22" class="s2 thick"/>
+<text x="120.22" y="13.57" class="s">母线 2 的残余电压</text>
+</g>
+</svg>

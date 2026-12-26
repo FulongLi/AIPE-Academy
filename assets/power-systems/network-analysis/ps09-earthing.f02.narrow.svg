@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 750.32" width="290" height="494.53" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A larger zero-sequence impedance means less current in an earth fault and more voltage on the healthy phases</title>
+<desc id="figure-desc">Two plots against the zero-sequence impedance of the cable, from 1 to 6 times its positive-sequence impedance. Above, the earth-fault current falls along a curve, with a dashed line at the three-phase fault current of 1.31 kA. Below, the voltages of the two healthy phases rise along two curves towards a dashed line at 1.73 per unit, the value with an isolated star point. At 2 times the current is 1.07 kA, 81 % of the three-phase current, and the healthy phases stand at 1.05 pu and 1.16 pu.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A larger zero-sequence impedance means</text>
+<text x="6" y="51.28" class="t">less current in an earth fault and</text>
+<text x="6" y="76.92" class="t">more voltage on the healthy phases</text>
+<text x="6" y="101.12" class="s secf">Fault of phase a to earth at bus 3 against</text>
+<text x="6" y="125.32" class="s secf">the zero-sequence impedance of the cable, in</text>
+<text x="6" y="149.52" class="s secf">multiples of its positive-sequence impedance:</text>
+<text x="6" y="173.72" class="s secf">current in kA (RMS) above, voltages of phases</text>
+<text x="6" y="197.92" class="s secf">b and c in per unit of the phase voltage</text>
+<text x="6" y="222.12" class="s secf">before the fault below. Calculated from</text>
+<text x="6" y="246.32" class="s secf">assumed data, not measured</text>
+<g transform="translate(0 261.34)">
+<line x1="58" y1="116.03" x2="424" y2="116.03" class="grid thin"/>
+<text x="48.9" y="121.87" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="89.36" x2="424" y2="89.36" class="grid thin"/>
+<text x="48.9" y="95.2" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="62.69" x2="424" y2="62.69" class="grid thin"/>
+<text x="48.9" y="68.54" class="s secf num" text-anchor="end">1.0</text>
+<line x1="58" y1="36.03" x2="424" y2="36.03" class="grid thin"/>
+<text x="48.9" y="41.87" class="s secf num" text-anchor="end">1.5</text>
+<line x1="58" y1="116.03" x2="424" y2="116.03" class="zero thin"/>
+<line x1="58" y1="46.22" x2="424" y2="46.22" class="sec dash"/>
+<text x="417.93" y="38.71" class="s secf" text-anchor="end">three-phase fault: 1.31 kA</text>
+<line x1="139.33" y1="59.18" x2="139.33" y2="116.03" class="sec thin"/>
+<polyline points="71.56,45.61 78.33,47.24 85.11,48.79 91.89,50.28 98.67,51.71 105.44,53.08 112.22,54.39 119,55.66 125.78,56.88 132.56,58.05 139.33,59.18 146.11,60.26 152.89,61.31 159.67,62.32 166.44,63.3 173.22,64.24 180,65.15 186.78,66.03 193.56,66.88 200.33,67.7 207.11,68.5 213.89,69.27 220.67,70.01 227.44,70.74 234.22,71.44 241,72.12 247.78,72.79 254.56,73.43 261.33,74.05 268.11,74.66 274.89,75.25 281.67,75.82 288.44,76.38 295.22,76.92 302,77.45 308.78,77.97 315.56,78.47 322.33,78.95 329.11,79.43 335.89,79.9 342.67,80.35 349.44,80.79 356.22,81.22 363,81.64 369.78,82.05 376.56,82.45 383.33,82.85 390.11,83.23 396.89,83.61 403.67,83.97 410.44,84.33" class="s1 thick"/>
+<circle cx="139.33" cy="59.18" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="116.03" x2="424" y2="116.03" class="zero thin"/>
+<line x1="58" y1="244.08" x2="424" y2="244.08" class="grid thin"/>
+<text x="48.9" y="249.92" class="s secf num" text-anchor="end">1.0</text>
+<line x1="58" y1="222.08" x2="424" y2="222.08" class="grid thin"/>
+<text x="48.9" y="227.92" class="s secf num" text-anchor="end">1.2</text>
+<line x1="58" y1="200.08" x2="424" y2="200.08" class="grid thin"/>
+<text x="48.9" y="205.92" class="s secf num" text-anchor="end">1.4</text>
+<line x1="58" y1="178.08" x2="424" y2="178.08" class="grid thin"/>
+<text x="48.9" y="183.92" class="s secf num" text-anchor="end">1.6</text>
+<line x1="58" y1="163.56" x2="424" y2="163.56" class="sec dash"/>
+<text x="64.07" y="181.92" class="s secf" text-anchor="start">star point isolated: 1.73 pu</text>
+<line x1="139.33" y1="226.44" x2="139.33" y2="266.08" class="sec thin"/>
+<polyline points="71.56,245.75 78.33,245.22 85.11,244.61 91.89,243.93 98.67,243.2 105.44,242.42 112.22,241.61 119,240.77 125.78,239.92 132.56,239.04 139.33,238.16 146.11,237.28 152.89,236.39 159.67,235.5 166.44,234.61 173.22,233.73 180,232.86 186.78,231.99 193.56,231.14 200.33,230.29 207.11,229.46 213.89,228.64 220.67,227.83 227.44,227.04 234.22,226.25 241,225.48 247.78,224.73 254.56,223.99 261.33,223.26 268.11,222.54 274.89,221.84 281.67,221.15 288.44,220.48 295.22,219.81 302,219.16 308.78,218.52 315.56,217.9 322.33,217.28 329.11,216.68 335.89,216.09 342.67,215.51 349.44,214.94 356.22,214.39 363,213.84 369.78,213.3 376.56,212.78 383.33,212.26 390.11,211.76 396.89,211.26 403.67,210.77 410.44,210.29" class="s2 thick"/>
+<circle cx="139.33" cy="238.16" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="71.56,243.35 78.33,241.3 85.11,239.33 91.89,237.46 98.67,235.67 105.44,233.96 112.22,232.32 119,230.76 125.78,229.25 132.56,227.82 139.33,226.44 146.11,225.11 152.89,223.84 159.67,222.61 166.44,221.43 173.22,220.3 180,219.21 186.78,218.16 193.56,217.14 200.33,216.16 207.11,215.22 213.89,214.3 220.67,213.42 227.44,212.57 234.22,211.74 241,210.94 247.78,210.17 254.56,209.42 261.33,208.69 268.11,207.99 274.89,207.3 281.67,206.64 288.44,206 295.22,205.37 302,204.76 308.78,204.17 315.56,203.6 322.33,203.04 329.11,202.49 335.89,201.97 342.67,201.45 349.44,200.95 356.22,200.46 363,199.98 369.78,199.52 376.56,199.06 383.33,198.62 390.11,198.19 396.89,197.77 403.67,197.36 410.44,196.96" class="s3 thick"/>
+<circle cx="139.33" cy="226.44" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="71.56" y="286.94" class="s secf num" text-anchor="middle">1</text>
+<text x="139.33" y="286.94" class="s secf num" text-anchor="middle">2</text>
+<text x="207.11" y="286.94" class="s secf num" text-anchor="middle">3</text>
+<text x="274.89" y="286.94" class="s secf num" text-anchor="middle">4</text>
+<text x="342.67" y="286.94" class="s secf num" text-anchor="middle">5</text>
+<text x="420.46" y="286.94" class="s secf num" text-anchor="end">6 times</text>
+<line x1="58" y1="266.08" x2="424" y2="266.08" class="zero thin"/>
+<text x="6" y="327.83" class="num" text-anchor="start">cable zero sequence × 2: earth fault 1.07 kA</text>
+<text x="6" y="352.87" class="num" text-anchor="start">81 % of the three-phase current</text>
+<text x="6" y="377.9" class="num" text-anchor="start">healthy phases: 1.05 pu, 1.16 pu</text>
+</g>
+<g transform="translate(0 651.92)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">current of phase a, into the fault</text>
+<line x1="6" y1="51.4" x2="39.38" y2="51.4" class="s2 thick"/>
+<text x="48.48" y="56.74" class="s">voltage of phase b</text>
+<line x1="6" y1="77.27" x2="39.38" y2="77.27" class="s3 thick"/>
+<text x="48.48" y="82.61" class="s">voltage of phase c</text>
+</g>
+</svg>

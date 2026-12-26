@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 417.16" width="720" height="682.63" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">潮流解出之后：每条母线有电压，每条支路有潮流，剩下的功率由电网补足</title>
+<desc id="figure-desc">一幅自上而下的单线图，结果直接标在图上。电网在母线 1 送入 31.93 kW 和 20.38 kvar，母线 1 保持 1.000 标幺值。变压器 T1 后面的母线 2 为 0.989 标幺值。电缆 A 以 67.4 A 送电到母线 3，40 kW 的负载在那里得到 0.951 标幺值。电缆 B 把变换器的 10 kW 从母线 4 送来，母线 4 为 0.993 标幺值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">潮流解出之后：每条母线有电压，每条支路有潮流，剩下的功率由电网补足</text>
+<text x="6" y="22.55" class="s secf">课程网络的单线图，标出基本工况的结果：电压为标幺值，母线 1 是平衡节点；发电机组断开，图中未画。由假设数据计算，不是</text>
+<text x="6" y="33.18" class="s secf">测量值</text>
+<g transform="translate(0 13.73)">
+<rect x="171.9" y="236.5" width="18.2" height="39" rx="2.44" class="accent f"/>
+<polyline points="220,61 220,113" class="ink"/>
+<polyline points="220,165 220,204" class="ink"/>
+<polyline points="181,204 181,230" class="ink"/>
+<polyline points="181,282 181,308" class="ink"/>
+<polyline points="259,204 259,230" class="ink"/>
+<polyline points="259,282 259,308" class="ink"/>
+<polyline points="259,308 259,321" class="ink"/>
+<rect x="194" y="59.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="155" y="202.62" width="130" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="155" y="306.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="233" y="306.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 220 61 L 220 54.5" class="ink"/>
+<path d="M 233 54.5 L 207 54.5 L 207 28.5 L 233 28.5 Z" class="ink"/>
+<path d="M 233 41.5 L 220 54.5" class="ink"/>
+<path d="M 233 28.5 L 207 54.5" class="ink"/>
+<path d="M 220 28.5 L 207 41.5" class="ink"/>
+<path d="M 220 54.5 L 207 41.5" class="ink"/>
+<path d="M 233 54.5 L 207 28.5" class="ink"/>
+<path d="M 233 41.5 L 220 28.5" class="ink"/>
+<path d="M 236.25 129.25 C 236.25 138.22 228.97 145.5 220 145.5 C 211.03 145.5 203.75 138.22 203.75 129.25 C 203.75 120.28 211.03 113 220 113 C 228.97 113 236.25 120.28 236.25 129.25" class="ink"/>
+<path d="M 236.25 148.75 C 236.25 157.72 228.97 165 220 165 C 211.03 165 203.75 157.72 203.75 148.75 C 203.75 139.78 211.03 132.5 220 132.5 C 228.97 132.5 236.25 139.78 236.25 148.75" class="ink"/>
+<path d="M 220 117.94 L 225.46 127.3 L 214.54 127.3 Z" class="ink"/>
+<path d="M 220 152 L 220 157.46" class="ink"/>
+<path d="M 220 152 L 215.06 148.1" class="ink"/>
+<path d="M 220 152 L 224.94 148.1" class="ink"/>
+<path d="M 215.84 157.46 L 224.16 157.46" class="ink"/>
+<path d="M 217.4 159.41 L 222.6 159.41" class="ink"/>
+<path d="M 218.96 161.36 L 221.04 161.36" class="ink"/>
+<path d="M 181 230 L 181 239.75" class="ink"/>
+<path d="M 181 272.25 L 181 282" class="ink"/>
+<path d="M 175.8 239.75 L 186.2 239.75 L 186.2 272.25 L 175.8 272.25 Z" class="ink"/>
+<path d="M 181 308 L 181 323.6" class="ink"/>
+<path d="M 181 334 L 176.84 323.6 L 185.16 323.6 Z" class="inkf" style="stroke:none"/>
+<path d="M 259 230 L 259 239.75" class="ink"/>
+<path d="M 259 272.25 L 259 282" class="ink"/>
+<path d="M 253.8 239.75 L 264.2 239.75 L 264.2 272.25 L 253.8 272.25 Z" class="ink"/>
+<path d="M 259 321 L 259 324.25" class="ink"/>
+<path d="M 259 369.75 L 259 373" class="ink"/>
+<path d="M 236.25 324.25 L 281.75 324.25 L 281.75 369.75 L 236.25 369.75 Z" class="ink"/>
+<path d="M 236.25 324.25 L 281.75 369.75" class="ink"/>
+<text x="274.6" y="332.39" class="s" text-anchor="middle">3~</text>
+<text x="241.2" y="366.89" class="s" text-anchor="middle">=</text>
+<text x="199.2" y="42.76" class="" text-anchor="end">31.93 kW</text>
+<text x="199.2" y="52.69" class="secf" text-anchor="end">20.38 kvar</text>
+<text x="252.5" y="59.01" class="" text-anchor="start">母线 1</text>
+<text x="252.5" y="68.94" class="secf" text-anchor="start">1.000 pu</text>
+<text x="244.05" y="137.01" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="244.05" y="146.94" class="secf" text-anchor="start">0.14 kW</text>
+<text x="291.5" y="202.01" class="" text-anchor="start">母线 2</text>
+<text x="291.5" y="211.94" class="secf" text-anchor="start">0.989 pu</text>
+<text x="168" y="254.01" class="" text-anchor="end">67.4 A</text>
+<text x="168" y="263.94" class="secf" text-anchor="end">1.75 kW</text>
+<text x="148.5" y="306.01" class="" text-anchor="end">母线 3</text>
+<text x="148.5" y="315.94" class="secf" text-anchor="end">0.951 pu</text>
+<text x="194" y="332.01" class="" text-anchor="start">负载</text>
+<text x="194" y="341.94" class="secf" text-anchor="start">40 kW</text>
+<text x="272" y="254.01" class="" text-anchor="start">14.5 A</text>
+<text x="272" y="263.94" class="secf" text-anchor="start">0.04 kW</text>
+<text x="291.5" y="306.01" class="" text-anchor="start">母线 4</text>
+<text x="291.5" y="315.94" class="secf" text-anchor="start">0.993 pu</text>
+<text x="289.55" y="345.01" class="" text-anchor="start">变换器</text>
+<text x="289.55" y="354.94" class="secf" text-anchor="start">10 kW</text>
+</g>
+<g transform="translate(0 390.39)">
+<text x="6" y="10.63" class="s secf">电网旁边：它在母线 1 送入的功率。T1 和两条电缆（左边是 A，右边是 B）旁边：损耗；电缆的损耗上方是它的电流。全网损</text>
+<text x="6" y="21.27" class="s secf">耗：1.93 kW。母线 3 电压最低，刚好在假设的 5 % 允许范围之内。</text>
+</g>
+</svg>

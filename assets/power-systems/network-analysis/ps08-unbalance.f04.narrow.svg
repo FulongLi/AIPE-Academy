@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 899.69" width="290" height="592.98" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The further phase a departs from the other two, the larger the negative- and zero-sequence sets and the unbalance</title>
+<desc id="figure-desc">Four phasor pictures for phase a at 0.75 × the current of the other two. Top left: the three line currents, 48.1 / 64.2 / 64.2 A. Top right: the positive-sequence set, 58.8 A in each phase. Bottom left: the negative-sequence set, 5.3 A. Bottom right: the zero-sequence set, as large as the negative-sequence set. With phase a below the others these two sets point against phase a, with phase a above them they point along it, and when the three currents are equal both sets vanish. The unbalance, negative over positive, is 9.1 %.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The further phase a departs from the</text>
+<text x="6" y="51.28" class="t">other two, the larger the negative-</text>
+<text x="6" y="76.92" class="t">and zero-sequence sets and the</text>
+<text x="6" y="102.57" class="t">unbalance</text>
+<text x="6" y="126.77" class="s secf">Phasors of three line currents, phases b and</text>
+<text x="6" y="150.97" class="s secf">c at 64.2 A RMS and phase a at a multiple of</text>
+<text x="6" y="175.17" class="s secf">that, and of their three sequence sets. The</text>
+<text x="6" y="199.37" class="s secf">negative and the zero set are drawn 3 times</text>
+<text x="6" y="223.57" class="s secf">larger. A calculation on assumed data, not a</text>
+<text x="6" y="247.77" class="s secf">measurement</text>
+<g transform="translate(0 262.79)">
+<text x="4" y="19.15" class="s secf" text-anchor="start">line currents a, b, c</text>
+<text x="4" y="41.68" class="num" text-anchor="start">48.1 / 64.2 / 64.2 A</text>
+<line x1="60" y1="136.06" x2="104.23" y2="136.06" class="s1 thick"/>
+<polygon points="114.85,136.06 104.23,131.6 104.23,140.52" class="s1f" style="stroke:none"/>
+<line x1="60" y1="136.06" x2="28.74" y2="190.2" class="s2 thick"/>
+<polygon points="23.43,199.4 32.61,192.43 24.88,187.97" class="s2f" style="stroke:none"/>
+<line x1="60" y1="136.06" x2="28.74" y2="81.93" class="s3 thick"/>
+<polygon points="23.43,72.73 24.88,84.16 32.61,79.7" class="s3f" style="stroke:none"/>
+<text x="131.38" y="141.9" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="15.1" y="219.67" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="15.1" y="64.13" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="247" y="19.15" class="s secf" text-anchor="start">positive sequence</text>
+<text x="247" y="41.68" class="num" text-anchor="start">58.8 A</text>
+<line x1="318" y1="136.06" x2="374.42" y2="136.06" class="s1 thick"/>
+<polygon points="385.04,136.06 374.42,131.6 374.42,140.52" class="s1f" style="stroke:none"/>
+<line x1="318" y1="136.06" x2="289.79" y2="184.92" class="s2 thick"/>
+<polygon points="284.48,194.12 293.66,187.15 285.93,182.69" class="s2f" style="stroke:none"/>
+<line x1="318" y1="136.06" x2="289.79" y2="87.2" class="s3 thick"/>
+<polygon points="284.48,78.01 285.93,89.43 293.66,84.97" class="s3f" style="stroke:none"/>
+<text x="351.52" y="157.15" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="321.96" y="182.9" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="280.52" y="124.84" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="4" y="258.35" class="s secf" text-anchor="start">negative sequence</text>
+<text x="4" y="280.88" class="num" text-anchor="start">5.3 A</text>
+<line x1="87" y1="354.26" x2="79.34" y2="354.26" class="s1 thick"/>
+<polygon points="68.72,354.26 79.34,358.72 79.34,349.8" class="s1f" style="stroke:none"/>
+<line x1="87" y1="354.26" x2="90.83" y2="360.9" class="s2 thick"/>
+<polygon points="96.14,370.1 94.69,358.67 86.97,363.13" class="s2f" style="stroke:none"/>
+<line x1="87" y1="354.26" x2="90.83" y2="347.63" class="s3 thick"/>
+<polygon points="96.14,338.43 86.97,345.4 94.69,349.86" class="s3f" style="stroke:none"/>
+<text x="74.2" y="344.86" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="70.85" y="379.99" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="112.29" y="364.15" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="179" y="258.35" class="s secf" text-anchor="start">zero sequence</text>
+<text x="179" y="280.88" class="num" text-anchor="start">5.3 A</text>
+<line x1="307.5" y1="327.26" x2="299.84" y2="327.26" class="s1 thick"/>
+<polygon points="289.22,327.26 299.84,331.72 299.84,322.8" class="s1f" style="stroke:none"/>
+<text x="267.68" y="333.1" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="307.5" y1="354.26" x2="299.84" y2="354.26" class="s2 thick"/>
+<polygon points="289.22,354.26 299.84,358.72 299.84,349.8" class="s2f" style="stroke:none"/>
+<text x="267.68" y="360.1" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="307.5" y1="381.26" x2="299.84" y2="381.26" class="s3 thick"/>
+<polygon points="289.22,381.26 299.84,385.72 299.84,376.8" class="s3f" style="stroke:none"/>
+<text x="267.68" y="387.1" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="449.3" class="num" text-anchor="start">unbalance, negative over positive: 9.1 %</text>
+</g>
+<g transform="translate(0 727.86)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">phase a</text>
+<line x1="127.91" y1="25.54" x2="161.29" y2="25.54" class="s2 thick"/>
+<text x="170.39" y="30.88" class="s">phase b</text>
+<line x1="249.81" y1="25.54" x2="283.19" y2="25.54" class="s3 thick"/>
+<text x="292.3" y="30.88" class="s">phase c</text>
+<text x="6" y="61.75" class="s secf">Phases b and c keep 64.2 A at their balanced</text>
+<text x="6" y="85.95" class="s secf">angles; only the size of phase a changes. The</text>
+<text x="6" y="110.15" class="s secf">negative and the zero set are drawn 3 times</text>
+<text x="6" y="134.35" class="s secf">larger than the line currents and the</text>
+<text x="6" y="158.55" class="s secf">positive set.</text>
+</g>
+</svg>

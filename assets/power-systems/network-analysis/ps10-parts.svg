@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 715.08" width="720" height="1170.13" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A current transformer measures, a relay decides, a breaker opens: two such sets stand in series between the grid and the load</title>
+<desc id="figure-desc">A single-line diagram from top to bottom. The grid feeds bus 1, a breaker and the transformer T1. Below the transformer a current transformer feeds a relay with a pick-up current of 180 A, which trips the breaker of the incomer of bus 2. From bus 2 cable A leaves through a second current transformer, a relay with a pick-up current of 100 A and its breaker, and leads to bus 3, where a fuse stands in front of the load. Cable B leads from bus 2 to bus 4 and the converter.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A current transformer measures, a relay decides, a breaker opens: two such sets</text>
+<text x="6" y="23.83" class="t">stand in series between the grid and the load</text>
+<text x="6" y="34.47" class="s secf">Single-line diagram of the course network with its protection: a ring on a line is a current</text>
+<text x="6" y="45.1" class="s secf">transformer, a small square a circuit breaker. Pick-up currents assumed</text>
+<g transform="translate(0 25.64)">
+<rect x="72.25" y="282" width="78" height="52" rx="2.44" class="neutral f"/>
+<text x="111.25" y="305.98" class="s" text-anchor="middle">relay</text>
+<text x="111.25" y="315.15" class="s secf" text-anchor="middle">180 A</text>
+<rect x="72.25" y="425" width="78" height="52" rx="2.44" class="neutral f"/>
+<text x="111.25" y="448.98" class="s" text-anchor="middle">relay</text>
+<text x="111.25" y="458.15" class="s secf" text-anchor="middle">100 A</text>
+<polyline points="202.25,61 202.25,74" class="ink"/>
+<polyline points="202.25,126 202.25,139" class="ink"/>
+<polyline points="202.25,191 202.25,217" class="ink"/>
+<polyline points="202.25,269 202.25,282" class="ink"/>
+<polyline points="202.25,334 202.25,347" class="ink"/>
+<polyline points="189.25,243 111.25,243 111.25,282" class="ink"/>
+<polyline points="202.25,347 202.25,360" class="ink"/>
+<polyline points="202.25,412 202.25,425" class="ink"/>
+<polyline points="202.25,477 202.25,490" class="ink"/>
+<polyline points="202.25,542 202.25,555" class="ink"/>
+<polyline points="202.25,555 202.25,568" class="ink"/>
+<polyline points="202.25,620 202.25,633" class="ink"/>
+<polyline points="189.25,386 111.25,386 111.25,425" class="ink"/>
+<polyline points="293.25,347 293.25,360" class="ink"/>
+<polyline points="293.25,412 293.25,425" class="ink"/>
+<polyline points="293.25,425 293.25,438" class="ink"/>
+<rect x="163.25" y="59.62" width="78" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="150.25" y="345.62" width="182" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="176.25" y="553.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="267.25" y="423.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 202.25 61 L 202.25 54.5" class="ink"/>
+<path d="M 215.25 54.5 L 189.25 54.5 L 189.25 28.5 L 215.25 28.5 Z" class="ink"/>
+<path d="M 215.25 41.5 L 202.25 54.5" class="ink"/>
+<path d="M 215.25 28.5 L 189.25 54.5" class="ink"/>
+<path d="M 202.25 28.5 L 189.25 41.5" class="ink"/>
+<path d="M 202.25 54.5 L 189.25 41.5" class="ink"/>
+<path d="M 215.25 54.5 L 189.25 28.5" class="ink"/>
+<path d="M 215.25 41.5 L 202.25 28.5" class="ink"/>
+<path d="M 202.25 74 L 202.25 92.2" class="ink"/>
+<path d="M 202.25 107.8 L 202.25 126" class="ink"/>
+<path d="M 194.45 92.2 L 210.05 92.2 L 210.05 107.8 L 194.45 107.8 Z" class="ink"/>
+<path d="M 218.5 155.25 C 218.5 164.22 211.22 171.5 202.25 171.5 C 193.28 171.5 186 164.22 186 155.25 C 186 146.28 193.28 139 202.25 139 C 211.22 139 218.5 146.28 218.5 155.25" class="ink"/>
+<path d="M 218.5 174.75 C 218.5 183.72 211.22 191 202.25 191 C 193.28 191 186 183.72 186 174.75 C 186 165.78 193.28 158.5 202.25 158.5 C 211.22 158.5 218.5 165.78 218.5 174.75" class="ink"/>
+<path d="M 202.25 143.94 L 207.71 153.3 L 196.79 153.3 Z" class="ink"/>
+<path d="M 202.25 178 L 202.25 183.46" class="ink"/>
+<path d="M 202.25 178 L 197.31 174.1" class="ink"/>
+<path d="M 202.25 178 L 207.19 174.1" class="ink"/>
+<path d="M 198.09 183.46 L 206.41 183.46" class="ink"/>
+<path d="M 199.65 185.41 L 204.85 185.41" class="ink"/>
+<path d="M 201.21 187.36 L 203.29 187.36" class="ink"/>
+<path d="M 202.25 217 L 202.25 269" class="ink"/>
+<path d="M 194.45 243 C 194.45 247.3 197.95 250.8 202.25 250.8 C 206.56 250.8 210.05 247.3 210.05 243 C 210.05 238.7 206.56 235.2 202.25 235.2 C 197.95 235.2 194.45 238.7 194.45 243" class="ink"/>
+<path d="M 194.45 243 L 189.25 243" class="ink"/>
+<path d="M 202.25 282 L 202.25 300.2" class="ink"/>
+<path d="M 202.25 315.8 L 202.25 334" class="ink"/>
+<path d="M 194.45 300.2 L 210.05 300.2 L 210.05 315.8 L 194.45 315.8 Z" class="ink"/>
+<path d="M 202.25 360 L 202.25 412" class="ink"/>
+<path d="M 194.45 386 C 194.45 390.3 197.95 393.8 202.25 393.8 C 206.56 393.8 210.05 390.3 210.05 386 C 210.05 381.7 206.56 378.2 202.25 378.2 C 197.95 378.2 194.45 381.7 194.45 386" class="ink"/>
+<path d="M 194.45 386 L 189.25 386" class="ink"/>
+<path d="M 202.25 425 L 202.25 443.2" class="ink"/>
+<path d="M 202.25 458.8 L 202.25 477" class="ink"/>
+<path d="M 194.45 443.2 L 210.05 443.2 L 210.05 458.8 L 194.45 458.8 Z" class="ink"/>
+<path d="M 202.25 490 L 202.25 499.75" class="ink"/>
+<path d="M 202.25 532.25 L 202.25 542" class="ink"/>
+<path d="M 197.05 499.75 L 207.45 499.75 L 207.45 532.25 L 197.05 532.25 Z" class="ink"/>
+<path d="M 202.25 620 L 202.25 568" class="ink"/>
+<path d="M 195.75 594 L 195.75 581 L 208.75 581 L 208.75 607 L 195.75 607 L 195.75 594" class="ink"/>
+<path d="M 202.25 633 L 202.25 648.6" class="ink"/>
+<path d="M 202.25 659 L 198.09 648.6 L 206.41 648.6 Z" class="inkf" style="stroke:none"/>
+<path d="M 293.25 360 L 293.25 369.75" class="ink"/>
+<path d="M 293.25 402.25 L 293.25 412" class="ink"/>
+<path d="M 288.05 369.75 L 298.45 369.75 L 298.45 402.25 L 288.05 402.25 Z" class="ink"/>
+<path d="M 293.25 438 L 293.25 441.25" class="ink"/>
+<path d="M 293.25 486.75 L 293.25 490" class="ink"/>
+<path d="M 270.5 441.25 L 316 441.25 L 316 486.75 L 270.5 486.75 Z" class="ink"/>
+<path d="M 270.5 441.25 L 316 486.75" class="ink"/>
+<text x="308.86" y="449.39" class="s" text-anchor="middle">3~</text>
+<text x="275.45" y="483.89" class="s" text-anchor="middle">=</text>
+<line x1="150.25" y1="308" x2="187.58" y2="308" class="s2"/>
+<polygon points="191.85,308 187.58,306.2 187.58,309.8" class="s2f" style="stroke:none"/>
+<line x1="150.25" y1="451" x2="187.58" y2="451" class="s2"/>
+<polygon points="191.85,451 187.58,449.2 187.58,452.8" class="s2f" style="stroke:none"/>
+<text x="181.45" y="47.73" class="" text-anchor="end">grid</text>
+<text x="247.75" y="59.01" class="" text-anchor="start">bus 1</text>
+<text x="247.75" y="68.94" class="secf" text-anchor="start">11 kV</text>
+<text x="226.3" y="167.98" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="217.85" y="245.98" class="" text-anchor="start">current transformer</text>
+<text x="217.85" y="310.98" class="" text-anchor="start">breaker</text>
+<text x="338.75" y="345.01" class="" text-anchor="start">bus 2</text>
+<text x="338.75" y="354.94" class="secf" text-anchor="start">400 V</text>
+<text x="171.05" y="319.88" class="s secf" text-anchor="middle">trip</text>
+<text x="189.25" y="518.98" class="" text-anchor="end">cable A</text>
+<text x="169.75" y="557.98" class="" text-anchor="end">bus 3</text>
+<text x="187.95" y="596.98" class="" text-anchor="end">fuse</text>
+<text x="189.25" y="648.98" class="" text-anchor="end">load</text>
+<text x="171.05" y="462.88" class="s secf" text-anchor="middle">trip</text>
+<text x="306.25" y="388.98" class="" text-anchor="start">cable B</text>
+<text x="325.75" y="427.98" class="" text-anchor="start">bus 4</text>
+<text x="323.8" y="466.98" class="" text-anchor="start">converter</text>
+</g>
+<g transform="translate(0 688.31)">
+<text x="6" y="10.63" class="s secf">An assumed network that describes no real site. The upper relay belongs to the incomer of bus 2, the</text>
+<text x="6" y="21.27" class="s secf">lower one to cable A; each trips the breaker beside it.</text>
+</g>
+</svg>

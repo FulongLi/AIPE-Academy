@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps10-grading",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "fault-current",
+    "kind": "range",
+    "label": {
+      "en": "Fault current through both relays",
+      "zh-CN": "流过两台继电器的短路电流"
+    }
+  },
+  "default": 6,
+  "steps": [
+    {
+      "frame": "ps10-grading.f01",
+      "number": 150.0,
+      "value": {
+        "en": "150 A",
+        "zh-CN": "150 A"
+      },
+      "alt": {
+        "en": "Fault current of 150 A through both relays: the relay of cable A operates after 7.253 s; the incomer relay: does not operate; margin: does not apply; below the incomer's pick-up of 180 A.",
+        "zh-CN": "两台继电器流过 150 A 的短路电流：电缆 A 的继电器动作时间为 7.253 s；进线继电器：不动作；时间级差：不适用；低于进线继电器的动作电流 180 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "7.253 s",
+            "zh-CN": "7.253 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "does not operate",
+            "zh-CN": "不动作"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "does not apply",
+            "zh-CN": "不适用"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading.f02",
+      "number": 200.0,
+      "value": {
+        "en": "200 A",
+        "zh-CN": "200 A"
+      },
+      "alt": {
+        "en": "Fault current of 200 A through both relays: the relay of cable A operates after 3.627 s; the incomer relay: 33.865 s; margin: 30.239 s; the margin of 0.3 s is kept.",
+        "zh-CN": "两台继电器流过 200 A 的短路电流：电缆 A 的继电器动作时间为 3.627 s；进线继电器：33.865 s；时间级差：30.239 s；满足 0.3 s 的时间级差。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "3.627 s",
+            "zh-CN": "3.627 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "33.865 s",
+            "zh-CN": "33.865 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "30.239 s",
+            "zh-CN": "30.239 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading.f03",
+      "number": 300.0,
+      "value": {
+        "en": "300 A",
+        "zh-CN": "300 A"
+      },
+      "alt": {
+        "en": "Fault current of 300 A through both relays: the relay of cable A operates after 1.813 s; the incomer relay: 5.644 s; margin: 3.831 s; the margin of 0.3 s is kept.",
+        "zh-CN": "两台继电器流过 300 A 的短路电流：电缆 A 的继电器动作时间为 1.813 s；进线继电器：5.644 s；时间级差：3.831 s；满足 0.3 s 的时间级差。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "1.813 s",
+            "zh-CN": "1.813 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "5.644 s",
+            "zh-CN": "5.644 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "3.831 s",
+            "zh-CN": "3.831 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading.f04",
+      "number": 450.0,
+      "value": {
+        "en": "450 A",
+        "zh-CN": "450 A"
+      },
+      "alt": {
+        "en": "Fault current of 450 A through both relays: the relay of cable A operates after 1.036 s; the incomer relay: 2.509 s; margin: 1.472 s; the margin of 0.3 s is kept.",
+        "zh-CN": "两台继电器流过 450 A 的短路电流：电缆 A 的继电器动作时间为 1.036 s；进线继电器：2.509 s；时间级差：1.472 s；满足 0.3 s 的时间级差。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "1.036 s",
+            "zh-CN": "1.036 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "2.509 s",
+            "zh-CN": "2.509 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "1.472 s",
+            "zh-CN": "1.472 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading.f05",
+      "number": 650.0,
+      "value": {
+        "en": "650 A",
+        "zh-CN": "650 A"
+      },
+      "alt": {
+        "en": "Fault current of 650 A through both relays: the relay of cable A operates after 0.659 s; the incomer relay: 1.441 s; margin: 0.782 s; the margin of 0.3 s is kept.",
+        "zh-CN": "两台继电器流过 650 A 的短路电流：电缆 A 的继电器动作时间为 0.659 s；进线继电器：1.441 s；时间级差：0.782 s；满足 0.3 s 的时间级差。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "0.659 s",
+            "zh-CN": "0.659 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "1.441 s",
+            "zh-CN": "1.441 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "0.782 s",
+            "zh-CN": "0.782 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading.f06",
+      "number": 900.0,
+      "value": {
+        "en": "900 A",
+        "zh-CN": "900 A"
+      },
+      "alt": {
+        "en": "Fault current of 900 A through both relays: the relay of cable A operates after 0.453 s; the incomer relay: 0.941 s; margin: 0.487 s; the margin of 0.3 s is kept.",
+        "zh-CN": "两台继电器流过 900 A 的短路电流：电缆 A 的继电器动作时间为 0.453 s；进线继电器：0.941 s；时间级差：0.487 s；满足 0.3 s 的时间级差。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "0.453 s",
+            "zh-CN": "0.453 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "0.941 s",
+            "zh-CN": "0.941 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "0.487 s",
+            "zh-CN": "0.487 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading",
+      "number": 1300.0,
+      "value": {
+        "en": "1300 A",
+        "zh-CN": "1300 A"
+      },
+      "alt": {
+        "en": "Fault current of 1300 A through both relays: the relay of cable A operates after 0.302 s; the incomer relay: 0.605 s; margin: 0.303 s; the margin of 0.3 s is kept.",
+        "zh-CN": "两台继电器流过 1300 A 的短路电流：电缆 A 的继电器动作时间为 0.302 s；进线继电器：0.605 s；时间级差：0.303 s；满足 0.3 s 的时间级差。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "0.302 s",
+            "zh-CN": "0.302 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "0.605 s",
+            "zh-CN": "0.605 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "0.303 s",
+            "zh-CN": "0.303 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading.f08",
+      "number": 1800.0,
+      "value": {
+        "en": "1800 A",
+        "zh-CN": "1800 A"
+      },
+      "alt": {
+        "en": "Fault current of 1800 A through both relays: the relay of cable A operates after 0.213 s; the incomer relay: 0.418 s; margin: 0.205 s; shorter than the margin of 0.3 s.",
+        "zh-CN": "两台继电器流过 1800 A 的短路电流：电缆 A 的继电器动作时间为 0.213 s；进线继电器：0.418 s；时间级差：0.205 s；小于要求的时间级差 0.3 s。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "0.213 s",
+            "zh-CN": "0.213 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "0.418 s",
+            "zh-CN": "0.418 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "0.205 s",
+            "zh-CN": "0.205 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading.f09",
+      "number": 2400.0,
+      "value": {
+        "en": "2400 A",
+        "zh-CN": "2400 A"
+      },
+      "alt": {
+        "en": "Fault current of 2400 A through both relays: the relay of cable A operates after 0.158 s; the incomer relay: 0.305 s; margin: 0.147 s; shorter than the margin of 0.3 s.",
+        "zh-CN": "两台继电器流过 2400 A 的短路电流：电缆 A 的继电器动作时间为 0.158 s；进线继电器：0.305 s；时间级差：0.147 s；小于要求的时间级差 0.3 s。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "0.158 s",
+            "zh-CN": "0.158 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "0.305 s",
+            "zh-CN": "0.305 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "0.147 s",
+            "zh-CN": "0.147 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps10-grading.f10",
+      "number": 3200.0,
+      "value": {
+        "en": "3200 A",
+        "zh-CN": "3200 A"
+      },
+      "alt": {
+        "en": "Fault current of 3200 A through both relays: the relay of cable A operates after 0.117 s; the incomer relay: 0.224 s; margin: 0.107 s; shorter than the margin of 0.3 s.",
+        "zh-CN": "两台继电器流过 3200 A 的短路电流：电缆 A 的继电器动作时间为 0.117 s；进线继电器：0.224 s；时间级差：0.107 s；小于要求的时间级差 0.3 s。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Relay of cable A operates after",
+            "zh-CN": "电缆 A 的继电器动作时间"
+          },
+          "value": {
+            "en": "0.117 s",
+            "zh-CN": "0.117 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Incomer relay operates after",
+            "zh-CN": "进线继电器动作时间"
+          },
+          "value": {
+            "en": "0.224 s",
+            "zh-CN": "0.224 s"
+          }
+        },
+        {
+          "label": {
+            "en": "Margin between the two",
+            "zh-CN": "两者之间的时间级差"
+          },
+          "value": {
+            "en": "0.107 s",
+            "zh-CN": "0.107 s"
+          }
+        }
+      ]
+    }
+  ]
+}

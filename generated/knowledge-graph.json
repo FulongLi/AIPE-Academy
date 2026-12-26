@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 168,
+  "lesson_count": 180,
   "modules": [
     {
       "academic_references": [],
@@ -2669,7 +2669,12 @@
       "domain": "power-systems",
       "id": "ps.power-flow",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "newton-raphson-power-flow",
+        "newton-raphson-power-flow-zh",
+        "power-flow-problem-and-bus-admittance",
+        "power-flow-problem-and-bus-admittance-zh"
+      ],
       "related": [],
       "requires": [
         "ps.three-phase",
@@ -2677,7 +2682,7 @@
         "f.computation",
         "f.linear-algebra"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Network models and the power-flow problem: bus voltages, line flows and losses in a grid.",
         "zh": "电网模型与潮流问题：母线电压、线路潮流与网络损耗。"
@@ -2702,14 +2707,21 @@
       "domain": "power-systems",
       "id": "ps.faults",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "symmetrical-components",
+        "symmetrical-components-zh",
+        "symmetrical-fault-currents",
+        "symmetrical-fault-currents-zh",
+        "unbalanced-faults",
+        "unbalanced-faults-zh"
+      ],
       "related": [
         "ps.protection"
       ],
       "requires": [
         "ps.power-flow"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Balanced and unbalanced faults, sequence networks and fault currents.",
         "zh": "对称与不对称故障、序网络与故障电流。"
@@ -2734,12 +2746,15 @@
       "domain": "power-systems",
       "id": "ps.protection",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "overcurrent-protection-and-coordination",
+        "overcurrent-protection-and-coordination-zh"
+      ],
       "related": [],
       "requires": [
         "ps.faults"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Protection principles, relays, coordination and the challenges of converter-fed faults.",
         "zh": "保护原理、继电器、配合，以及变换器馈电故障带来的挑战。"

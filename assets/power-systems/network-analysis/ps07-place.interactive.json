@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps07-place",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "fault-place",
+    "kind": "range",
+    "label": {
+      "en": "Place of the fault on cable A, from bus 2",
+      "zh-CN": "故障点在电缆 A 上的位置（距母线 2）"
+    }
+  },
+  "default": 8,
+  "steps": [
+    {
+      "frame": "ps07-place.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 m",
+        "zh-CN": "0 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 0 m from bus 2: the grid gives 3.22 kA through 0.0449 pu, and 0.000 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 0 m 处三相短路：电网经 0.0449 pu 的阻抗提供 3.22 kA，母线 2 的残余电压为 0.000 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "3.22 kA",
+            "zh-CN": "3.22 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.000 pu",
+            "zh-CN": "0.000 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.0449 pu",
+            "zh-CN": "0.0449 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps07-place.f02",
+      "number": 50.0,
+      "value": {
+        "en": "50 m",
+        "zh-CN": "50 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 50 m from bus 2: the grid gives 2.87 kA through 0.0504 pu, and 0.205 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 50 m 处三相短路：电网经 0.0504 pu 的阻抗提供 2.87 kA，母线 2 的残余电压为 0.205 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "2.87 kA",
+            "zh-CN": "2.87 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.205 pu",
+            "zh-CN": "0.205 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.0504 pu",
+            "zh-CN": "0.0504 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps07-place.f03",
+      "number": 100.0,
+      "value": {
+        "en": "100 m",
+        "zh-CN": "100 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 100 m from bus 2: the grid gives 2.52 kA through 0.0572 pu, and 0.360 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 100 m 处三相短路：电网经 0.0572 pu 的阻抗提供 2.52 kA，母线 2 的残余电压为 0.360 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "2.52 kA",
+            "zh-CN": "2.52 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.360 pu",
+            "zh-CN": "0.360 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.0572 pu",
+            "zh-CN": "0.0572 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps07-place.f04",
+      "number": 150.0,
+      "value": {
+        "en": "150 m",
+        "zh-CN": "150 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 150 m from bus 2: the grid gives 2.22 kA through 0.0650 pu, and 0.476 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 150 m 处三相短路：电网经 0.0650 pu 的阻抗提供 2.22 kA，母线 2 的残余电压为 0.476 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "2.22 kA",
+            "zh-CN": "2.22 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.476 pu",
+            "zh-CN": "0.476 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.0650 pu",
+            "zh-CN": "0.0650 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps07-place.f05",
+      "number": 200.0,
+      "value": {
+        "en": "200 m",
+        "zh-CN": "200 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 200 m from bus 2: the grid gives 1.97 kA through 0.0734 pu, and 0.562 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 200 m 处三相短路：电网经 0.0734 pu 的阻抗提供 1.97 kA，母线 2 的残余电压为 0.562 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "1.97 kA",
+            "zh-CN": "1.97 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.562 pu",
+            "zh-CN": "0.562 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.0734 pu",
+            "zh-CN": "0.0734 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps07-place.f06",
+      "number": 250.0,
+      "value": {
+        "en": "250 m",
+        "zh-CN": "250 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 250 m from bus 2: the grid gives 1.76 kA through 0.0822 pu, and 0.627 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 250 m 处三相短路：电网经 0.0822 pu 的阻抗提供 1.76 kA，母线 2 的残余电压为 0.627 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "1.76 kA",
+            "zh-CN": "1.76 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.627 pu",
+            "zh-CN": "0.627 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.0822 pu",
+            "zh-CN": "0.0822 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps07-place.f07",
+      "number": 300.0,
+      "value": {
+        "en": "300 m",
+        "zh-CN": "300 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 300 m from bus 2: the grid gives 1.58 kA through 0.0914 pu, and 0.677 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 300 m 处三相短路：电网经 0.0914 pu 的阻抗提供 1.58 kA，母线 2 的残余电压为 0.677 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "1.58 kA",
+            "zh-CN": "1.58 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.677 pu",
+            "zh-CN": "0.677 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.0914 pu",
+            "zh-CN": "0.0914 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps07-place.f08",
+      "number": 350.0,
+      "value": {
+        "en": "350 m",
+        "zh-CN": "350 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 350 m from bus 2: the grid gives 1.43 kA through 0.1007 pu, and 0.716 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 350 m 处三相短路：电网经 0.1007 pu 的阻抗提供 1.43 kA，母线 2 的残余电压为 0.716 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "1.43 kA",
+            "zh-CN": "1.43 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.716 pu",
+            "zh-CN": "0.716 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.1007 pu",
+            "zh-CN": "0.1007 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps07-place",
+      "number": 400.0,
+      "value": {
+        "en": "400 m",
+        "zh-CN": "400 m"
+      },
+      "alt": {
+        "en": "Three-phase fault on cable A, 400 m from bus 2: the grid gives 1.31 kA through 0.1103 pu, and 0.748 pu of the voltage remains at bus 2.",
+        "zh-CN": "电缆 A 上距母线 2 400 m 处三相短路：电网经 0.1103 pu 的阻抗提供 1.31 kA，母线 2 的残余电压为 0.748 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Fault current from the grid",
+            "zh-CN": "电网提供的短路电流"
+          },
+          "value": {
+            "en": "1.31 kA",
+            "zh-CN": "1.31 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage that remains at bus 2",
+            "zh-CN": "母线 2 的残余电压"
+          },
+          "value": {
+            "en": "0.748 pu",
+            "zh-CN": "0.748 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Impedance up to the fault",
+            "zh-CN": "到故障点的阻抗"
+          },
+          "value": {
+            "en": "0.1103 pu",
+            "zh-CN": "0.1103 pu"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 605.94" width="290" height="399.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The further from the transformer, the smaller the fault current and the weaker the bus</title>
+<desc id="figure-desc">Three horizontal bars with two scales, kiloamperes below and megavolt-amperes above. Bus 2: an impedance of 0.0449 per unit gives 3.22 kA and 2.229 MVA. Bus 4: an impedance of 0.0734 per unit gives 1.97 kA and 1.362 MVA. Bus 3: an impedance of 0.1103 per unit gives 1.31 kA and 0.907 MVA.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The further from the transformer, the</text>
+<text x="6" y="51.28" class="t">smaller the fault current and the</text>
+<text x="6" y="76.92" class="t">weaker the bus</text>
+<text x="6" y="101.12" class="s secf">Three-phase fault current from the grid at</text>
+<text x="6" y="125.32" class="s secf">each 400 V bus in kA (RMS, symmetrical; lower</text>
+<text x="6" y="149.52" class="s secf">scale) and the same as a short-circuit power</text>
+<text x="6" y="173.72" class="s secf">in MVA (upper scale). Nominal voltage before</text>
+<text x="6" y="197.92" class="s secf">the fault, load neglected. A calculation on</text>
+<text x="6" y="222.12" class="s secf">assumed data, not a measurement</text>
+<g transform="translate(0 214.84)">
+<line x1="58" y1="53.41" x2="58" y2="218.51" class="grid thin"/>
+<line x1="111.14" y1="53.41" x2="111.14" y2="218.51" class="grid thin"/>
+<line x1="164.29" y1="53.41" x2="164.29" y2="218.51" class="grid thin"/>
+<line x1="217.43" y1="53.41" x2="217.43" y2="218.51" class="grid thin"/>
+<line x1="270.57" y1="53.41" x2="270.57" y2="218.51" class="grid thin"/>
+<line x1="323.71" y1="53.41" x2="323.71" y2="218.51" class="grid thin"/>
+<line x1="376.86" y1="53.41" x2="376.86" y2="218.51" class="grid thin"/>
+<line x1="430" y1="53.41" x2="430" y2="218.51" class="grid thin"/>
+<text x="58" y="239.37" class="s secf num" text-anchor="middle">0</text>
+<text x="111.14" y="239.37" class="s secf num" text-anchor="middle">0.5</text>
+<text x="164.29" y="239.37" class="s secf num" text-anchor="middle">1</text>
+<text x="217.43" y="239.37" class="s secf num" text-anchor="middle">1.5</text>
+<text x="270.57" y="239.37" class="s secf num" text-anchor="middle">2</text>
+<text x="323.71" y="239.37" class="s secf num" text-anchor="middle">2.5</text>
+<text x="376.86" y="239.37" class="s secf num" text-anchor="middle">3</text>
+<text x="438" y="239.37" class="s secf num" text-anchor="end">3.5</text>
+<line x1="58" y1="218.51" x2="430" y2="218.51" class="zero thin"/>
+<line x1="58" y1="53.41" x2="430" y2="53.41" class="zero thin"/>
+<line x1="58" y1="50.41" x2="58" y2="53.41" class="sec thin"/>
+<text x="58" y="43.39" class="s secf num" text-anchor="middle">0</text>
+<line x1="134.71" y1="50.41" x2="134.71" y2="53.41" class="sec thin"/>
+<text x="134.71" y="43.39" class="s secf num" text-anchor="middle">0.5</text>
+<line x1="211.41" y1="50.41" x2="211.41" y2="53.41" class="sec thin"/>
+<text x="211.41" y="43.39" class="s secf num" text-anchor="middle">1</text>
+<line x1="288.12" y1="50.41" x2="288.12" y2="53.41" class="sec thin"/>
+<text x="288.12" y="43.39" class="s secf num" text-anchor="middle">1.5</text>
+<line x1="364.82" y1="50.41" x2="364.82" y2="53.41" class="sec thin"/>
+<text x="364.82" y="43.39" class="s secf num" text-anchor="middle">2 MVA</text>
+<text x="64.07" y="74.1" class="s num" text-anchor="start">bus 2: 0.0449 pu → 3.22 kA, 2.229 MVA</text>
+<rect x="58.00" y="82.44" width="341.99" height="18.00" class="s1f" style="stroke:none"/>
+<text x="64.07" y="129.13" class="s num" text-anchor="start">bus 4: 0.0734 pu → 1.97 kA, 1.362 MVA</text>
+<rect x="58.00" y="137.48" width="209.02" height="18.00" class="s1f" style="stroke:none"/>
+<text x="64.07" y="184.17" class="s num" text-anchor="start">bus 3: 0.1103 pu → 1.31 kA, 0.907 MVA</text>
+<rect x="58.00" y="192.51" width="139.11" height="18.00" class="s1f" style="stroke:none"/>
+</g>
+<g transform="translate(0 469.16)">
+<text x="6" y="50.9" class="s secf">Impedance seen from the fault, per unit on</text>
+<text x="6" y="75.1" class="s secf">100 kVA: bus 2 0.01 + j0.0437; bus 4 0.05 +</text>
+<text x="6" y="99.3" class="s secf">j0.0537; bus 3 0.09 + j0.0637. Generator set</text>
+<text x="6" y="123.5" class="s secf">off.</text>
+</g>
+</svg>

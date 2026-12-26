@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 538.68" width="290" height="355.04" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">母线 2 短路时，发电机组提供数倍于额定值的电流，变换器只比自身额定电流略多</title>
+<desc id="figure-desc">一个电路：竖直的母线 2，右边是从母线到参考点的短路。三条支路从左边接到母线上。第一条是电网和变压器：0.01 + j0.0437 标幺值后面的 1 标幺值电源，提供 3.22 kA。第二条是发电机组：次暂态电抗 j0.25 标幺值后面的 1 标幺值电源，提供 577 A。第三条是电缆 B 后面的变换器：限制在 1.2 × 16.04 A 的电流源，提供 19 A。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">母线 2 短路时，发电机组提供数倍于额定值的电</text>
+<text x="6" y="51.28" class="t">流，变换器只比自身额定电流略多</text>
+<text x="6" y="75.48" class="s secf">母线 2 的短路和向它供电的三个电源，取一相，以</text>
+<text x="6" y="99.68" class="s secf">100 kVA 为基准的标幺值：两个阻抗后面的电压源和一个</text>
+<text x="6" y="123.88" class="s secf">处于限值的电流源。电流为有效值、对称分量、最初几个</text>
+<text x="6" y="148.08" class="s secf">周波。由假设数据计算；变换器的电流限值是假设值</text>
+<g transform="translate(0 163.1)">
+<rect x="95.32" y="219" width="36.4" height="42" rx="6.07" class="accent f"/>
+<polyline points="113.52,44 183.52,44" class="ink"/>
+<polyline points="239.52,44 295.52,44" class="ink"/>
+<polyline points="113.52,128 183.52,128" class="ink"/>
+<polyline points="239.52,128 295.52,128" class="ink"/>
+<polyline points="113.52,212 183.52,212" class="ink"/>
+<polyline points="239.52,212 295.52,212" class="ink"/>
+<polyline points="295.52,128 365.52,128 365.52,156" class="ink"/>
+<rect x="292.56" y="30" width="5.92" height="196" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 183.52 44 L 194.02 44" class="ink"/>
+<path d="M 229.02 44 L 239.52 44" class="ink"/>
+<path d="M 194.02 49.6 L 194.02 38.4 L 229.02 38.4 L 229.02 49.6 Z" class="ink"/>
+<path d="M 113.52 86 L 113.52 100" class="ink"/>
+<path d="M 127.52 72 C 127.52 79.73 121.25 86 113.52 86 C 105.79 86 99.52 79.73 99.52 72 C 99.52 64.27 105.79 58 113.52 58 C 121.25 58 127.52 64.27 127.52 72 Z" class="ink"/>
+<path d="M 113.52 44 L 113.52 58" class="ink"/>
+<path d="M 105.82 72 C 108.34 63.32 111 63.32 113.52 72 C 116.04 80.68 118.7 80.68 121.22 72" class="ink"/>
+<path d="M 106.52 107 L 120.52 107" class="ink"/>
+<path d="M 109.32 109.8 L 117.72 109.8" class="ink"/>
+<path d="M 112.12 112.6 L 114.92 112.6" class="ink"/>
+<path d="M 113.52 100 L 113.52 107" class="ink"/>
+<path d="M 183.52 128 L 194.02 128" class="ink"/>
+<path d="M 229.02 128 L 239.52 128" class="ink"/>
+<path d="M 194.02 133.6 L 194.02 122.4 L 229.02 122.4 L 229.02 133.6 Z" class="ink"/>
+<path d="M 113.52 170 L 113.52 184" class="ink"/>
+<path d="M 127.52 156 C 127.52 163.73 121.25 170 113.52 170 C 105.79 170 99.52 163.73 99.52 156 C 99.52 148.27 105.79 142 113.52 142 C 121.25 142 127.52 148.27 127.52 156 Z" class="ink"/>
+<path d="M 113.52 128 L 113.52 142" class="ink"/>
+<path d="M 105.82 156 C 108.34 147.32 111 147.32 113.52 156 C 116.04 164.68 118.7 164.68 121.22 156" class="ink"/>
+<path d="M 106.52 191 L 120.52 191" class="ink"/>
+<path d="M 109.32 193.8 L 117.72 193.8" class="ink"/>
+<path d="M 112.12 196.6 L 114.92 196.6" class="ink"/>
+<path d="M 113.52 184 L 113.52 191" class="ink"/>
+<path d="M 183.52 212 L 194.02 212" class="ink"/>
+<path d="M 229.02 212 L 239.52 212" class="ink"/>
+<path d="M 194.02 217.6 L 194.02 206.4 L 229.02 206.4 L 229.02 217.6 Z" class="ink"/>
+<path d="M 113.52 254 L 113.52 268" class="ink"/>
+<path d="M 127.52 240 C 127.52 247.73 121.25 254 113.52 254 C 105.79 254 99.52 247.73 99.52 240 C 99.52 232.27 105.79 226 113.52 226 C 121.25 226 127.52 232.27 127.52 240 Z" class="ink"/>
+<path d="M 113.52 212 L 113.52 226" class="ink"/>
+<path d="M 113.52 248.4 L 113.52 235.8" class="ink"/>
+<path d="M 113.52 230.9 L 110.16 237.2 L 116.88 237.2 Z" class="inkf" style="stroke:none"/>
+<path d="M 106.52 275 L 120.52 275" class="ink"/>
+<path d="M 109.32 277.8 L 117.72 277.8" class="ink"/>
+<path d="M 112.12 280.6 L 114.92 280.6" class="ink"/>
+<path d="M 113.52 268 L 113.52 275" class="ink"/>
+<path d="M 358.52 163 L 372.52 163" class="ink"/>
+<path d="M 361.32 165.8 L 369.72 165.8" class="ink"/>
+<path d="M 364.12 168.6 L 366.92 168.6" class="ink"/>
+<path d="M 365.52 156 L 365.52 163" class="ink"/>
+<text x="295.52" y="18.83" class="" text-anchor="middle">母线 2</text>
+<text x="211.52" y="74.69" class="" text-anchor="middle">电网、<tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="211.52" y="95.55" class="secf" text-anchor="middle">0.01 + j0.0437</text>
+<text x="91.12" y="67.83" class="" text-anchor="end">1 pu</text>
+<text x="91.12" y="88.69" class="secf" text-anchor="end">3.22 kA</text>
+<text x="211.52" y="158.69" class="" text-anchor="middle">发电机组</text>
+<text x="211.52" y="179.55" class="secf" text-anchor="middle">j0.25</text>
+<text x="91.12" y="151.83" class="" text-anchor="end">1 pu</text>
+<text x="91.12" y="172.69" class="secf" text-anchor="end">577 A</text>
+<text x="211.52" y="242.69" class="" text-anchor="middle">电缆 B</text>
+<text x="91.12" y="235.83" class="" text-anchor="end">限值</text>
+<text x="91.12" y="256.69" class="secf" text-anchor="end">19 A</text>
+<text x="380.92" y="168.56" class="" text-anchor="start">短路</text>
+</g>
+<g transform="translate(0 452.81)">
+<text x="6" y="24.2" class="s secf">每个电源旁标出它提供的电流。变换器：1.2 × 16.04 A</text>
+<text x="6" y="48.4" class="s secf">= 19 A，这是假设的限值。发电机组：起初为 577 A，</text>
+<text x="6" y="72.6" class="s secf">按暂态电抗为 346 A，按同步电抗为 48 A。</text>
+</g>
+</svg>

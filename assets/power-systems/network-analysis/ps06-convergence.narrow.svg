@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 650.03" width="290" height="428.43" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Newton-Raphson squares its error at every step; substitution only shrinks it by a fixed factor</title>
+<desc id="figure-desc">Two falling curves on a logarithmic scale from 1 down to ten to the minus fifteen per unit, against the number of rounds from 0 to 63. The Newton-Raphson curve starts at 0.4 and drops ever more steeply, to 0.019 after the first step, and reaches the rounding error of the computer after 4 iterations. The curve of repeated substitution is a straight line on this scale and needs 63 sweeps.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Newton-Raphson squares its error at</text>
+<text x="6" y="51.28" class="t">every step; substitution only shrinks</text>
+<text x="6" y="76.92" class="t">it by a fixed factor</text>
+<text x="6" y="101.12" class="s secf">Largest mismatch of the power balance, in per</text>
+<text x="6" y="125.32" class="s secf">unit on 100 kVA, logarithmic scale, against</text>
+<text x="6" y="149.52" class="s secf">the number of rounds, for the base case. A</text>
+<text x="6" y="173.72" class="s secf">calculation on assumed data, not a</text>
+<text x="6" y="197.92" class="s secf">measurement</text>
+<g transform="translate(0 209)">
+<line x1="58" y1="25.97" x2="428" y2="25.97" class="grid thin"/>
+<text x="48.9" y="31.81" class="s secf num" text-anchor="end">1 pu</text>
+<line x1="58" y1="61.59" x2="428" y2="61.59" class="grid thin"/>
+<text x="48.9" y="67.43" class="s secf num" text-anchor="end">10⁻³</text>
+<line x1="58" y1="97.22" x2="428" y2="97.22" class="grid thin"/>
+<text x="48.9" y="103.06" class="s secf num" text-anchor="end">10⁻⁶</text>
+<line x1="58" y1="132.84" x2="428" y2="132.84" class="grid thin"/>
+<text x="48.9" y="138.68" class="s secf num" text-anchor="end">10⁻⁹</text>
+<line x1="58" y1="168.47" x2="428" y2="168.47" class="grid thin"/>
+<text x="48.9" y="174.31" class="s secf num" text-anchor="end">10⁻¹²</text>
+<line x1="58" y1="204.09" x2="428" y2="204.09" class="grid thin"/>
+<text x="48.9" y="209.93" class="s secf num" text-anchor="end">10⁻¹⁵</text>
+<text x="58" y="230.89" class="s secf num" text-anchor="middle">0</text>
+<text x="114.06" y="230.89" class="s secf num" text-anchor="middle">10</text>
+<text x="170.12" y="230.89" class="s secf num" text-anchor="middle">20</text>
+<text x="226.18" y="230.89" class="s secf num" text-anchor="middle">30</text>
+<text x="282.24" y="230.89" class="s secf num" text-anchor="middle">40</text>
+<text x="338.3" y="230.89" class="s secf num" text-anchor="middle">50</text>
+<text x="394.36" y="230.89" class="s secf num" text-anchor="middle">60</text>
+<polyline points="58,30.15 63.61,31.28 69.21,32.91 74.82,34.82 80.42,36.78 86.03,38.8 91.64,40.83 97.24,42.8 102.85,44.71 108.45,46.57 114.06,48.44 119.67,50.38 125.27,52.37 130.88,54.4 136.48,56.4 142.09,58.34 147.7,60.22 153.3,62.08 158.91,63.99 164.52,65.97 170.12,67.99 175.73,70.01 181.33,71.97 186.94,73.86 192.55,75.73 198.15,77.61 203.76,79.56 209.36,81.57 214.97,83.6 220.58,85.59 226.18,87.51 231.79,89.37 237.39,91.25 243,93.17 248.61,95.16 254.21,97.19 259.82,99.2 265.42,101.14 271.03,103.02 276.64,104.89 282.24,106.79 287.85,108.75 293.45,110.77 299.06,112.79 304.67,114.77 310.27,116.67 315.88,118.53 321.48,120.41 327.09,122.35 332.7,124.36 338.3,126.38 343.91,128.38 349.52,130.31 355.12,132.18 360.73,134.05 366.33,135.96 371.94,137.94 377.55,139.97 383.15,141.99 388.76,143.94 394.36,145.83 399.97,147.69 405.58,149.58 411.18,151.54" class="s2 thick"/>
+<polyline points="58,30.69 63.61,46.5 69.21,77.07 74.82,137.96 80.42,194.03" class="s1 thick"/>
+<circle cx="58" cy="30.69" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="63.61" cy="46.5" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="69.21" cy="77.07" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="74.82" cy="137.96" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="80.42" cy="194.03" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="411.18" cy="151.54" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="210.03" x2="428" y2="210.03" class="zero thin"/>
+</g>
+<g transform="translate(0 454.83)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">Newton-Raphson: 4 iterations</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s2 thick"/>
+<text x="48.48" y="78.44" class="s">repeated substitution: 63 sweeps</text>
+<text x="6" y="109.32" class="s secf">Newton-Raphson, round by round: 4.0e−1,</text>
+<text x="6" y="133.52" class="s secf">1.9e−2, 5.0e−5, 3.7e−10, 7.0e−15 pu. The last</text>
+<text x="6" y="157.72" class="s secf">value is the rounding error of the</text>
+<text x="6" y="181.92" class="s secf">arithmetic.</text>
+</g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 343.28" width="720" height="561.72" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Seen from bus 3 the course network is three separate circuits, and the zero-sequence one stops at the delta of T1</title>
+<desc id="figure-desc">Three circuits one above the other, each from a reference bar at the left to bus 3 at the right. The positive-sequence network holds a voltage source of 1 per unit, then the grid, the transformer T1 and cable A in series: 0.09 + j0.0637 per unit. The negative-sequence network has the same three impedances and no source. In the zero-sequence network the grid is drawn in grey and is connected to nothing: T1 is joined to the reference directly, and cable A counts 4 times, which gives 0.33 + j0.1187 per unit.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Seen from bus 3 the course network is three separate circuits, and the</text>
+<text x="6" y="23.83" class="t">zero-sequence one stops at the delta of T1</text>
+<text x="6" y="34.47" class="s secf">The positive-, negative- and zero-sequence network between the reference and bus 3, one phase each, per</text>
+<text x="6" y="45.1" class="s secf">unit on 100 kVA; generator set off. Calculated from assumed data, not measured</text>
+<g transform="translate(0 31.58)">
+<rect x="303.94" y="228.8" width="59.8" height="10.4" rx="2.44" class="accent f"/>
+<polyline points="281.84,52 307.84,52" class="ink"/>
+<polyline points="359.84,52 382.98,52" class="ink"/>
+<polyline points="203.84,52 229.84,52" class="ink"/>
+<polyline points="60.84,52 73.84,52" class="ink"/>
+<polyline points="125.84,52 151.84,52" class="ink"/>
+<polyline points="281.84,143 307.84,143" class="ink"/>
+<polyline points="359.84,143 382.98,143" class="ink"/>
+<polyline points="203.84,143 229.84,143" class="ink"/>
+<polyline points="60.84,143 151.84,143" class="ink"/>
+<polyline points="281.84,234 307.84,234" class="ink"/>
+<polyline points="359.84,234 382.98,234" class="ink"/>
+<polyline points="60.84,260 229.84,260 229.84,234" class="ink"/>
+<rect x="59.46" y="39" width="2.75" height="26" rx="0" class="inkf" style="stroke:none"/>
+<rect x="59.46" y="130" width="2.75" height="26" rx="0" class="inkf" style="stroke:none"/>
+<rect x="59.46" y="221" width="2.75" height="39" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 229.84 52 L 239.59 52" class="ink"/>
+<path d="M 272.09 52 L 281.84 52" class="ink"/>
+<path d="M 239.59 57.2 L 239.59 46.8 L 272.09 46.8 L 272.09 57.2 Z" class="ink"/>
+<path d="M 307.84 52 L 317.59 52" class="ink"/>
+<path d="M 350.09 52 L 359.84 52" class="ink"/>
+<path d="M 317.59 57.2 L 317.59 46.8 L 350.09 46.8 L 350.09 57.2 Z" class="ink"/>
+<path d="M 151.84 52 L 161.59 52" class="ink"/>
+<path d="M 194.09 52 L 203.84 52" class="ink"/>
+<path d="M 161.59 57.2 L 161.59 46.8 L 194.09 46.8 L 194.09 57.2 Z" class="ink"/>
+<path d="M 112.84 52 L 125.84 52" class="ink"/>
+<path d="M 99.84 39 C 107.01 39 112.84 44.82 112.84 52 C 112.84 59.18 107.01 65 99.84 65 C 92.66 65 86.84 59.18 86.84 52 C 86.84 44.82 92.66 39 99.84 39 Z" class="ink"/>
+<path d="M 73.84 52 L 86.84 52" class="ink"/>
+<path d="M 99.84 59.15 C 91.78 56.81 91.78 54.34 99.84 52 C 107.9 49.66 107.9 47.19 99.84 44.85" class="ink"/>
+<path d="M 229.84 143 L 239.59 143" class="ink"/>
+<path d="M 272.09 143 L 281.84 143" class="ink"/>
+<path d="M 239.59 148.2 L 239.59 137.8 L 272.09 137.8 L 272.09 148.2 Z" class="ink"/>
+<path d="M 307.84 143 L 317.59 143" class="ink"/>
+<path d="M 350.09 143 L 359.84 143" class="ink"/>
+<path d="M 317.59 148.2 L 317.59 137.8 L 350.09 137.8 L 350.09 148.2 Z" class="ink"/>
+<path d="M 151.84 143 L 161.59 143" class="ink"/>
+<path d="M 194.09 143 L 203.84 143" class="ink"/>
+<path d="M 161.59 148.2 L 161.59 137.8 L 194.09 137.8 L 194.09 148.2 Z" class="ink"/>
+<path d="M 229.84 234 L 239.59 234" class="ink"/>
+<path d="M 272.09 234 L 281.84 234" class="ink"/>
+<path d="M 239.59 239.2 L 239.59 228.8 L 272.09 228.8 L 272.09 239.2 Z" class="ink"/>
+<path d="M 307.84 234 L 317.59 234" class="ink"/>
+<path d="M 350.09 234 L 359.84 234" class="ink"/>
+<path d="M 317.59 239.2 L 317.59 228.8 L 350.09 228.8 L 350.09 239.2 Z" class="ink"/>
+<path d="M 151.84 234 L 161.59 234" class="sec"/>
+<path d="M 194.09 234 L 203.84 234" class="sec"/>
+<path d="M 161.59 239.2 L 161.59 228.8 L 194.09 228.8 L 194.09 239.2 Z" class="sec"/>
+<circle cx="385.84" cy="52" r="2.86" class="ink white"/>
+<circle cx="385.84" cy="143" r="2.86" class="ink white"/>
+<circle cx="385.84" cy="234" r="2.86" class="ink white"/>
+<text x="60.84" y="30.51" class="" text-anchor="middle">positive</text>
+<text x="255.84" y="37.01" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="333.84" y="37.01" class="" text-anchor="middle">cable A</text>
+<text x="385.84" y="71.64" class="" text-anchor="middle">bus 3</text>
+<text x="177.84" y="37.01" class="" text-anchor="middle">grid</text>
+<text x="99.84" y="80.74" class="" text-anchor="middle">1.0 pu</text>
+<text x="60.84" y="121.51" class="" text-anchor="middle">negative</text>
+<text x="255.84" y="128.01" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="333.84" y="128.01" class="" text-anchor="middle">cable A</text>
+<text x="385.84" y="162.64" class="" text-anchor="middle">bus 3</text>
+<text x="177.84" y="128.01" class="" text-anchor="middle">grid</text>
+<text x="60.84" y="212.51" class="" text-anchor="middle">zero</text>
+<text x="255.84" y="219.01" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="333.84" y="219.01" class="" text-anchor="middle">4 × cable A</text>
+<text x="385.84" y="253.64" class="" text-anchor="middle">bus 3</text>
+<text x="177.84" y="219.17" class="s secf" text-anchor="middle">grid</text>
+</g>
+<g transform="translate(0 295.24)">
+<text x="6" y="10.63" class="s secf">Per unit: grid j0.005, T1 0.01 + j0.0387, cable A 0.08 + j0.02. Positive and negative sequence: 0.09 +</text>
+<text x="6" y="21.27" class="s secf">j0.0637 pu, a magnitude of 0.110 pu. Zero sequence: 0.33 + j0.1187 pu, a magnitude of 0.351 pu. The</text>
+<text x="6" y="31.9" class="s secf">thick bar is the reference of each network; the delta winding of T1 is the way to it and keeps the grid</text>
+<text x="6" y="42.53" class="s secf">out.</text>
+</g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230.89" width="720" height="377.82" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">离变压器越远，短路电流越小，母线越弱</title>
+<desc id="figure-desc">三条水平条形，带两条刻度：下方是千安，上方是兆伏安。母线 2：0.0449 标幺值的阻抗给出 3.22 kA 和 2.229 MVA。母线 4：0.0734 标幺值的阻抗给出 1.97 kA 和 1.362 MVA。母线 3：0.1103 标幺值的阻抗给出 1.31 kA 和 0.907 MVA。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">离变压器越远，短路电流越小，母线越弱</text>
+<text x="6" y="22.55" class="s secf">各 400 V 母线上由电网提供的三相短路电流，单位 kA（有效值，对称分量；下方刻度），以及同一个量表示成的短路容量，单位</text>
+<text x="6" y="33.18" class="s secf">MVA（上方刻度）。故障前为额定电压，忽略负载。基于假设数据的计算结果，不是测量值</text>
+<g transform="translate(0 30.31)">
+<line x1="58" y1="23.47" x2="58" y2="146.47" class="grid thin"/>
+<line x1="111.14" y1="23.47" x2="111.14" y2="146.47" class="grid thin"/>
+<line x1="164.29" y1="23.47" x2="164.29" y2="146.47" class="grid thin"/>
+<line x1="217.43" y1="23.47" x2="217.43" y2="146.47" class="grid thin"/>
+<line x1="270.57" y1="23.47" x2="270.57" y2="146.47" class="grid thin"/>
+<line x1="323.71" y1="23.47" x2="323.71" y2="146.47" class="grid thin"/>
+<line x1="376.86" y1="23.47" x2="376.86" y2="146.47" class="grid thin"/>
+<line x1="430" y1="23.47" x2="430" y2="146.47" class="grid thin"/>
+<text x="58" y="155.63" class="s secf num" text-anchor="middle">0</text>
+<text x="111.14" y="155.63" class="s secf num" text-anchor="middle">0.5</text>
+<text x="164.29" y="155.63" class="s secf num" text-anchor="middle">1</text>
+<text x="217.43" y="155.63" class="s secf num" text-anchor="middle">1.5</text>
+<text x="270.57" y="155.63" class="s secf num" text-anchor="middle">2</text>
+<text x="323.71" y="155.63" class="s secf num" text-anchor="middle">2.5</text>
+<text x="376.86" y="155.63" class="s secf num" text-anchor="middle">3</text>
+<text x="434.4" y="155.63" class="s secf num" text-anchor="end">3.5 kA</text>
+<line x1="58" y1="146.47" x2="430" y2="146.47" class="zero thin"/>
+<line x1="58" y1="23.47" x2="430" y2="23.47" class="zero thin"/>
+<line x1="58" y1="20.47" x2="58" y2="23.47" class="sec thin"/>
+<text x="58" y="19.07" class="s secf num" text-anchor="middle">0</text>
+<line x1="134.71" y1="20.47" x2="134.71" y2="23.47" class="sec thin"/>
+<text x="134.71" y="19.07" class="s secf num" text-anchor="middle">0.5</text>
+<line x1="211.41" y1="20.47" x2="211.41" y2="23.47" class="sec thin"/>
+<text x="211.41" y="19.07" class="s secf num" text-anchor="middle">1</text>
+<line x1="288.12" y1="20.47" x2="288.12" y2="23.47" class="sec thin"/>
+<text x="288.12" y="19.07" class="s secf num" text-anchor="middle">1.5</text>
+<line x1="364.82" y1="20.47" x2="364.82" y2="23.47" class="sec thin"/>
+<text x="364.82" y="19.07" class="s secf num" text-anchor="middle">2 MVA</text>
+<text x="60.44" y="34.8" class="s num" text-anchor="start">母线 2：0.0449 pu → 3.22 kA，2.229 MVA</text>
+<rect x="58.00" y="38.47" width="341.99" height="18.00" class="s1f" style="stroke:none"/>
+<text x="60.44" y="75.8" class="s num" text-anchor="start">母线 4：0.0734 pu → 1.97 kA，1.362 MVA</text>
+<rect x="58.00" y="79.47" width="209.02" height="18.00" class="s1f" style="stroke:none"/>
+<text x="60.44" y="116.8" class="s num" text-anchor="start">母线 3：0.1103 pu → 1.31 kA，0.907 MVA</text>
+<rect x="58.00" y="120.47" width="139.11" height="18.00" class="s1f" style="stroke:none"/>
+</g>
+<g transform="translate(0 192.39)">
+<text x="6" y="22.37" class="s secf">从故障点看进去的阻抗，以 100 kVA 为基准的标幺值：母线 2 0.01 + j0.0437；母线 4 0.05 + j0.0537；母线 3 0.09 +</text>
+<text x="6" y="33" class="s secf">j0.0637。发电机组断开。</text>
+</g>
+</svg>

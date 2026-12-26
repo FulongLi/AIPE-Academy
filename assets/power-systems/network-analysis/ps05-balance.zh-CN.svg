@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 305.78" width="720" height="500.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">恒功率负载在电压下降时取用更大的电流：电流与电压不成正比</title>
+<desc id="figure-desc">电流对电压的曲线图，电压从 0.85 到 1.05 标幺值。恒功率负载的曲线自左向右下降：0.85 处电流为 0.523 标幺值，1 处为 0.444。表示恒阻抗的虚直线向上穿过 1 处的同一点。曲线上的圆点标出潮流的解：电压 0.951 标幺值，电流 0.467 标幺值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">恒功率负载在电压下降时取用更大的电流：电流与电压不成正比</text>
+<text x="6" y="22.55" class="s secf">母线 3 负载的电流随其电压幅值的变化，均为以 100 kVA 为基准的标幺值：课程设计中的恒功率负载，以及作为对照、在 1 pu</text>
+<text x="6" y="33.18" class="s secf">下取用相同电流的阻抗。基于假设数据的计算结果，不是测量值</text>
+<g transform="translate(0 37.83)">
+<line x1="44" y1="156.58" x2="424" y2="156.58" class="grid thin"/>
+<text x="40.33" y="159.14" class="s secf num" text-anchor="end">0.40</text>
+<line x1="44" y1="103.8" x2="424" y2="103.8" class="grid thin"/>
+<text x="40.33" y="106.37" class="s secf num" text-anchor="end">0.45</text>
+<line x1="44" y1="51.02" x2="424" y2="51.02" class="grid thin"/>
+<text x="40.33" y="53.59" class="s secf num" text-anchor="end">0.50 pu</text>
+<text x="44" y="207.97" class="s secf num" text-anchor="middle">0.85</text>
+<text x="139" y="207.97" class="s secf num" text-anchor="middle">0.90</text>
+<text x="234" y="207.97" class="s secf num" text-anchor="middle">0.95</text>
+<text x="329" y="207.97" class="s secf num" text-anchor="middle">1.00</text>
+<text x="428.4" y="207.97" class="s secf num" text-anchor="end">1.05 pu</text>
+<polyline points="44,180.03 53.5,177.69 63,175.34 72.5,173 82,170.65 91.5,168.31 101,165.96 110.5,163.61 120,161.27 129.5,158.92 139,156.58 148.5,154.23 158,151.89 167.5,149.54 177,147.2 186.5,144.85 196,142.5 205.5,140.16 215,137.81 224.5,135.47 234,133.12 243.5,130.78 253,128.43 262.5,126.08 272,123.74 281.5,121.39 291,119.05 300.5,116.7 310,114.36 319.5,112.01 329,109.66 338.5,107.32 348,104.97 357.5,102.63 367,100.28 376.5,97.94 386,95.59 395.5,93.24 405,90.9 414.5,88.55 424,86.21" class="sec dash"/>
+<polyline points="44,26.88 53.5,30.1 63,33.29 72.5,36.45 82,39.56 91.5,42.64 101,45.69 110.5,48.7 120,51.68 129.5,54.63 139,57.54 148.5,60.42 158,63.27 167.5,66.08 177,68.87 186.5,71.63 196,74.35 205.5,77.05 215,79.72 224.5,82.36 234,84.97 243.5,87.56 253,90.12 262.5,92.65 272,95.15 281.5,97.64 291,100.09 300.5,102.52 310,104.93 319.5,107.31 329,109.66 338.5,112 348,114.31 357.5,116.6 367,118.86 376.5,121.11 386,123.33 395.5,125.53 405,127.71 414.5,129.87 424,132" class="s1 thick"/>
+<circle cx="329" cy="109.66" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="236.33" cy="85.61" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="198.8" x2="424" y2="198.8" class="zero thin"/>
+</g>
+<g transform="translate(0 252.24)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">恒功率：电流 = 功率 / 电压</text>
+<line x1="135.08" y1="20.75" x2="148.53" y2="20.75" class="sec dash thick"/>
+<text x="152.2" y="23.1" class="s">恒阻抗：电流与电压成正比</text>
+<circle cx="257.5" cy="20.75" r="2.44" class="s1f" style="stroke:none"/>
+<text x="264.46" y="23.1" class="s">潮流的解：0.951 pu，0.467 pu</text>
+<circle cx="9.3" cy="32.12" r="2.44" class="inkf" style="stroke:none"/>
+<text x="16.27" y="34.47" class="s">1 pu 处：0.444 pu</text>
+<text x="6" y="48.03" class="s secf">横轴：母线 3 的电压幅值。纵轴：负载电流的幅值。负载的视在功率为 0.444 pu（0.4 pu，功率因数 0.9）。</text>
+</g>
+</svg>
