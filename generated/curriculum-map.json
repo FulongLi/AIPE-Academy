@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 147,
+    "draft": 149,
     "external": 34,
     "outline": 8,
-    "planned": 51
+    "planned": 50
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -5972,7 +5972,8 @@
     },
     {
       "counts": {
-        "planned": 16
+        "draft": 2,
+        "planned": 15
       },
       "domain": "machines-and-drives",
       "modules": [
@@ -5981,19 +5982,54 @@
           "id": "md.electromechanics",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_force_torque.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance."
+                "Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number",
+                "Tell a motor from a generator by the direction of the power",
+                "Compute the torque of an inductance that changes with angle"
               ],
               "prerequisites": [
                 "fields-flux-and-induction",
                 "magnetic-circuits-and-inductance"
               ],
               "slug": "force-torque-and-back-emf",
-              "title": "Force, torque and back-EMF: one coil in a field"
+              "title": "Force, torque and back-EMF: one coil in a field",
+              "translations": {
+                "zh-CN": "force-torque-and-back-emf-zh"
+              },
+              "url": "/academy/machines-and-drives/force-torque-and-back-emf/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_force_torque.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数",
+                "根据功率的方向区分电动机和发电机",
+                "计算电感随角度变化时产生的转矩"
+              ],
+              "prerequisites": [
+                "fields-flux-and-induction-zh",
+                "magnetic-circuits-and-inductance-zh"
+              ],
+              "slug": "force-torque-and-back-emf-zh",
+              "title": "力、转矩与反电动势：磁场中的一个线圈",
+              "translations": {
+                "en": "force-torque-and-back-emf"
+              },
+              "url": "/academy/machines-and-drives/force-torque-and-back-emf-zh/"
             },
             {
               "availability": "planned",

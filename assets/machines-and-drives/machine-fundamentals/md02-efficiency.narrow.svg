@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 486.33" width="290" height="320.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The efficiency is flat near the rated load and collapses at light load, where the constant losses are all that is left</title>
+<desc id="figure-desc">Two curves over the armature current from zero to 16 A. At the rated speed the efficiency rises steeply from zero, is 69.3 % at 4 A and 81.8 % at 8 A, and flattens towards 86.5 % at 16 A. At half the speed the curve has the same shape and lies lower: 80.5 % at 16 A.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The efficiency is flat near the rated</text>
+<text x="6" y="51.28" class="t">load and collapses at light load,</text>
+<text x="6" y="76.92" class="t">where the constant losses are all that</text>
+<text x="6" y="102.57" class="t">is left</text>
+<text x="6" y="126.77" class="s secf">Efficiency in % against the armature current</text>
+<text x="6" y="150.97" class="s secf">in A, at the rated speed and at half of it</text>
+<g transform="translate(0 165.99)">
+<line x1="58" y1="202" x2="406" y2="202" class="grid thin"/>
+<text x="48.9" y="207.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="107" x2="406" y2="107" class="grid thin"/>
+<text x="48.9" y="112.84" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="12" x2="406" y2="12" class="grid thin"/>
+<text x="48.9" y="17.84" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="202" x2="406" y2="202" class="zero thin"/>
+<line x1="145" y1="12" x2="145" y2="202" class="grid thin"/>
+<line x1="232" y1="12" x2="232" y2="202" class="grid thin"/>
+<line x1="319" y1="12" x2="319" y2="202" class="grid thin"/>
+<line x1="406" y1="12" x2="406" y2="202" class="grid thin"/>
+<text x="58" y="222.86" class="s secf num" text-anchor="middle">0</text>
+<text x="145" y="222.86" class="s secf num" text-anchor="middle">4</text>
+<text x="232" y="222.86" class="s secf num" text-anchor="middle">8</text>
+<text x="319" y="222.86" class="s secf num" text-anchor="middle">12</text>
+<text x="406" y="222.86" class="s secf num" text-anchor="middle">16 A</text>
+<polyline points="58,202 61.48,202 64.96,202 68.44,202 71.92,199.34 75.4,183.31 78.88,169.83 82.36,158.36 85.84,148.48 89.32,139.89 92.8,132.36 96.28,125.7 99.76,119.78 103.24,114.49 106.72,109.73 110.2,105.43 113.68,101.53 117.16,97.98 120.64,94.73 124.12,91.76 127.6,89.03 131.08,86.5 134.56,84.18 138.04,82.02 141.52,80.02 145,78.16 148.48,76.42 151.96,74.81 155.44,73.29 158.92,71.88 162.4,70.56 165.88,69.31 169.36,68.14 172.84,67.05 176.32,66.01 179.8,65.04 183.28,64.12 186.76,63.26 190.24,62.44 193.72,61.67 197.2,60.94 200.68,60.25 204.16,59.6 207.64,58.98 211.12,58.4 214.6,57.84 218.08,57.32 221.56,56.82 225.04,56.34 228.52,55.9 232,55.47 235.48,55.07 238.96,54.69 242.44,54.32 245.92,53.98 249.4,53.65 252.88,53.34 256.36,53.05 259.84,52.77 263.32,52.51 266.8,52.26 270.28,52.02 273.76,51.8 277.24,51.59 280.72,51.39 284.2,51.2 287.68,51.02 291.16,50.85 294.64,50.69 298.12,50.54 301.6,50.4 305.08,50.27 308.56,50.14 312.04,50.03 315.52,49.92 319,49.82 322.48,49.72 325.96,49.64 329.44,49.55 332.92,49.48 336.4,49.41 339.88,49.35 343.36,49.29 346.84,49.24 350.32,49.19 353.8,49.15 357.28,49.11 360.76,49.08 364.24,49.05 367.72,49.03 371.2,49.01 374.68,48.99 378.16,48.98 381.64,48.98 385.12,48.97 388.6,48.97 392.08,48.97 395.56,48.98 399.04,48.99 402.52,49 406,49.02" class="s2 thick"/>
+<polyline points="58,202 61.48,202 64.96,202 68.44,202 71.92,202 75.4,202 78.88,183.66 82.36,167.09 85.84,153.48 89.32,142.09 92.8,132.43 96.28,124.13 99.76,116.93 103.24,110.63 106.72,105.07 110.2,100.12 113.68,95.7 117.16,91.73 120.64,88.14 124.12,84.89 127.6,81.92 131.08,79.21 134.56,76.72 138.04,74.42 141.52,72.31 145,70.35 148.48,68.53 151.96,66.84 155.44,65.27 158.92,63.8 162.4,62.42 165.88,61.14 169.36,59.93 172.84,58.79 176.32,57.72 179.8,56.72 183.28,55.77 186.76,54.87 190.24,54.02 193.72,53.22 197.2,52.46 200.68,51.74 204.16,51.05 207.64,50.41 211.12,49.79 214.6,49.2 218.08,48.64 221.56,48.11 225.04,47.6 228.52,47.12 232,46.66 235.48,46.22 238.96,45.8 242.44,45.4 245.92,45.01 249.4,44.65 252.88,44.29 256.36,43.96 259.84,43.64 263.32,43.33 266.8,43.04 270.28,42.76 273.76,42.49 277.24,42.23 280.72,41.98 284.2,41.75 287.68,41.52 291.16,41.3 294.64,41.09 298.12,40.89 301.6,40.7 305.08,40.52 308.56,40.35 312.04,40.18 315.52,40.02 319,39.86 322.48,39.72 325.96,39.57 329.44,39.44 332.92,39.31 336.4,39.19 339.88,39.07 343.36,38.96 346.84,38.85 350.32,38.74 353.8,38.65 357.28,38.55 360.76,38.46 364.24,38.38 367.72,38.3 371.2,38.22 374.68,38.15 378.16,38.08 381.64,38.01 385.12,37.95 388.6,37.89 392.08,37.83 395.56,37.78 399.04,37.73 402.52,37.68 406,37.64" class="s1 thick"/>
+<circle cx="145" cy="70.35" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="151.07" y="102.06" class="s num" text-anchor="start">69.3 %</text>
+<circle cx="232" cy="46.66" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="238.07" y="78.37" class="s num" text-anchor="start">81.8 %</text>
+<circle cx="406" cy="37.64" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="399.93" y="23.99" class="s num" text-anchor="end">86.5 %</text>
+<circle cx="406" cy="49.02" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="393.86" y="70.71" class="s num" text-anchor="end">80.5 %</text>
+</g>
+<g transform="translate(0 403.79)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">at the rated speed</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s2 thick"/>
+<text x="48.48" y="66.76" class="s">at half the rated speed</text>
+</g>
+</svg>

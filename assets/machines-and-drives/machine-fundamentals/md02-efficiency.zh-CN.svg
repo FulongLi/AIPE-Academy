@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226.36" width="720" height="370.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">效率在额定负载附近变化平缓，轻载时急剧下降：这时只剩下不变的损耗</title>
+<desc id="figure-desc">两条曲线，横轴为电枢电流，从零到 16 A。额定转速下效率从零迅速上升，4 A 时为 69.3 %，8 A 时为 81.8 %，到 16 A 时趋于平缓，为 86.5 %。一半转速下曲线形状相同，位置更低：16 A 时为 80.5 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">效率在额定负载附近变化平缓，轻载时急剧下降：这时只剩下不变的损耗</text>
+<text x="6" y="22.55" class="s secf">效率（%）随电枢电流（A）的变化，分别在额定转速和一半额定转速下</text>
+<g transform="translate(0 24.18)">
+<line x1="46" y1="162" x2="406" y2="162" class="grid thin"/>
+<text x="42.33" y="164.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="87" x2="406" y2="87" class="grid thin"/>
+<text x="42.33" y="89.57" class="s secf num" text-anchor="end">50</text>
+<line x1="46" y1="12" x2="406" y2="12" class="grid thin"/>
+<text x="42.33" y="14.57" class="s secf num" text-anchor="end">100 %</text>
+<line x1="46" y1="162" x2="406" y2="162" class="zero thin"/>
+<line x1="136" y1="12" x2="136" y2="162" class="grid thin"/>
+<line x1="226" y1="12" x2="226" y2="162" class="grid thin"/>
+<line x1="316" y1="12" x2="316" y2="162" class="grid thin"/>
+<line x1="406" y1="12" x2="406" y2="162" class="grid thin"/>
+<text x="46" y="171.17" class="s secf num" text-anchor="middle">0</text>
+<text x="136" y="171.17" class="s secf num" text-anchor="middle">4</text>
+<text x="226" y="171.17" class="s secf num" text-anchor="middle">8</text>
+<text x="316" y="171.17" class="s secf num" text-anchor="middle">12</text>
+<text x="406" y="171.17" class="s secf num" text-anchor="middle">16 A</text>
+<polyline points="46,162 49.6,162 53.2,162 56.8,162 60.4,159.9 64,147.24 67.6,136.61 71.2,127.55 74.8,119.75 78.4,112.97 82,107.02 85.6,101.77 89.2,97.09 92.8,92.91 96.4,89.16 100,85.76 103.6,82.68 107.2,79.88 110.8,77.32 114.4,74.97 118,72.81 121.6,70.82 125.2,68.98 128.8,67.28 132.4,65.7 136,64.23 139.6,62.86 143.2,61.58 146.8,60.39 150.4,59.27 154,58.23 157.6,57.25 161.2,56.32 164.8,55.46 168.4,54.64 172,53.88 175.6,53.15 179.2,52.47 182.8,51.82 186.4,51.21 190,50.64 193.6,50.09 197.2,49.58 200.8,49.09 204.4,48.63 208,48.19 211.6,47.78 215.2,47.38 218.8,47.01 222.4,46.65 226,46.32 229.6,46 233.2,45.7 236.8,45.41 240.4,45.14 244,44.88 247.6,44.64 251.2,44.41 254.8,44.19 258.4,43.98 262,43.78 265.6,43.6 269.2,43.42 272.8,43.25 276.4,43.09 280,42.94 283.6,42.8 287.2,42.67 290.8,42.54 294.4,42.43 298,42.32 301.6,42.21 305.2,42.11 308.8,42.02 312.4,41.94 316,41.86 319.6,41.78 323.2,41.71 326.8,41.65 330.4,41.59 334,41.54 337.6,41.49 341.2,41.44 344.8,41.4 348.4,41.36 352,41.33 355.6,41.3 359.2,41.27 362.8,41.25 366.4,41.23 370,41.22 373.6,41.21 377.2,41.2 380.8,41.19 384.4,41.19 388,41.19 391.6,41.19 395.2,41.19 398.8,41.2 402.4,41.21 406,41.22" class="s2 thick"/>
+<polyline points="46,162 49.6,162 53.2,162 56.8,162 60.4,162 64,162 67.6,147.52 71.2,134.44 74.8,123.69 78.4,114.7 82,107.07 85.6,100.52 89.2,94.84 92.8,89.86 96.4,85.47 100,81.57 103.6,78.08 107.2,74.95 110.8,72.11 114.4,69.54 118,67.2 121.6,65.06 125.2,63.09 128.8,61.28 132.4,59.61 136,58.06 139.6,56.63 143.2,55.3 146.8,54.05 150.4,52.89 154,51.81 157.6,50.79 161.2,49.84 164.8,48.94 168.4,48.1 172,47.3 175.6,46.55 179.2,45.85 182.8,45.18 186.4,44.54 190,43.94 193.6,43.37 197.2,42.83 200.8,42.32 204.4,41.83 208,41.37 211.6,40.93 215.2,40.51 218.8,40.11 222.4,39.72 226,39.36 229.6,39.01 233.2,38.68 236.8,38.36 240.4,38.06 244,37.77 247.6,37.5 251.2,37.23 254.8,36.98 258.4,36.74 262,36.5 265.6,36.28 269.2,36.07 272.8,35.87 276.4,35.67 280,35.48 283.6,35.3 287.2,35.13 290.8,34.97 294.4,34.81 298,34.66 301.6,34.52 305.2,34.38 308.8,34.25 312.4,34.12 316,34 319.6,33.88 323.2,33.77 326.8,33.66 330.4,33.56 334,33.46 337.6,33.37 341.2,33.28 344.8,33.2 348.4,33.11 352,33.04 355.6,32.96 359.2,32.89 362.8,32.82 366.4,32.76 370,32.7 373.6,32.64 377.2,32.59 380.8,32.54 384.4,32.49 388,32.44 391.6,32.39 395.2,32.35 398.8,32.31 402.4,32.28 406,32.24" class="s1 thick"/>
+<circle cx="136" cy="58.06" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="138.44" y="72" class="s num" text-anchor="start">69.3 %</text>
+<circle cx="226" cy="39.36" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="228.44" y="53.29" class="s num" text-anchor="start">81.8 %</text>
+<circle cx="406" cy="32.24" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="403.56" y="26.74" class="s num" text-anchor="end">86.5 %</text>
+<circle cx="406" cy="41.22" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="401.11" y="50.76" class="s num" text-anchor="end">80.5 %</text>
+</g>
+<g transform="translate(0 201.79)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">额定转速</text>
+<line x1="66.44" y1="15.62" x2="79.89" y2="15.62" class="s2 thick"/>
+<text x="83.56" y="17.97" class="s">一半额定转速</text>
+</g>
+</svg>

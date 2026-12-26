@@ -7082,7 +7082,9 @@
       "fields-flux-and-induction",
       "magnetic-circuits-and-inductance"
     ],
-    "next": [],
+    "next": [
+      "losses-efficiency-and-ratings-of-machines"
+    ],
     "learning_objectives": [
       "Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number",
       "Tell a motor from a generator by the direction of the power",
@@ -7125,7 +7127,9 @@
       "fields-flux-and-induction-zh",
       "magnetic-circuits-and-inductance-zh"
     ],
-    "next": [],
+    "next": [
+      "losses-efficiency-and-ratings-of-machines-zh"
+    ],
     "learning_objectives": [
       "计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数",
       "根据功率的方向区分电动机和发电机",
@@ -7139,6 +7143,92 @@
     ],
     "labs": [
       "labs/machines-and-drives/md_force_torque.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Losses, efficiency and ratings: what a nameplate promises",
+    "slug": "losses-efficiency-and-ratings-of-machines",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.electromechanics",
+    "concept": "losses-efficiency-and-ratings-of-machines",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.md",
+    "language": "en",
+    "prerequisites": [
+      "force-torque-and-back-emf",
+      "thermal-networks-and-heatsink-selection"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load",
+      "Say what each rating limits: temperature, insulation, saturation or mechanical strength",
+      "Compute from a thermal time constant how long an overload may last"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_losses_ratings.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "损耗、效率与额定值：铭牌承诺了什么",
+    "slug": "losses-efficiency-and-ratings-of-machines-zh",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.electromechanics",
+    "concept": "losses-efficiency-and-ratings-of-machines",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "force-torque-and-back-emf-zh",
+      "thermal-networks-and-heatsink-selection-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率",
+      "说出每个额定值限制的是什么：温度、绝缘、饱和还是机械强度",
+      "根据热时间常数计算过载可以持续多久"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_losses_ratings.py"
     ],
     "estimated_time": 45,
     "tools": [

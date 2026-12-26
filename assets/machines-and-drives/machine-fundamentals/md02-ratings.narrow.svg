@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 628.26" width="290" height="414.08" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The rated values fence in where the machine may work without end: each stands for a different limit</title>
+<desc id="figure-desc">A plane of armature current against speed. A shaded region reaches from standstill to the right and from zero current upwards. Its upper edge is the rated current of 16 A, which stands for the temperature of the winding. Its right edge leans slightly to the left: it is where the rated voltage of 400 V is used up, at 1592 rpm without current and at 1496 rpm with the rated current; the voltage stands for the insulation. The corner of the two edges is the rated point, 5.71 kW at the shaft. Above the upper edge a band is marked as overload, allowed for a limited time only.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The rated values fence in where the</text>
+<text x="6" y="51.28" class="t">machine may work without end: each</text>
+<text x="6" y="76.92" class="t">stands for a different limit</text>
+<text x="6" y="101.12" class="s secf">Armature current in A against speed in rpm:</text>
+<text x="6" y="125.32" class="s secf">the region of continuous operation of the DC</text>
+<text x="6" y="149.52" class="s secf">machine of the course drive; assumed values</text>
+<g transform="translate(0 164.54)">
+<polygon points="58,82.77 357.21,82.77 345.27,12 58,12" class="t2"/>
+<polygon points="58,196 376.31,196 357.21,82.77 58,82.77" class="t1"/>
+<line x1="58" y1="196" x2="418" y2="196" class="grid thin"/>
+<text x="48.9" y="201.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="82.77" x2="418" y2="82.77" class="grid thin"/>
+<text x="48.9" y="88.61" class="s secf num" text-anchor="end">16 A</text>
+<line x1="58" y1="196" x2="418" y2="196" class="zero thin"/>
+<line x1="58" y1="196" x2="418" y2="196" class="zero thin"/>
+<text x="58" y="216.86" class="s secf num" text-anchor="middle">0</text>
+<text x="357.21" y="216.86" class="s secf num" text-anchor="middle">1496 rpm</text>
+<polyline points="58,82.77 357.21,82.77" class="s2 thick"/>
+<polyline points="376.31,196 357.21,82.77" class="s1 thick"/>
+<circle cx="357.21" cy="82.77" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="70.14" y="106.64" class="s" text-anchor="start">rated current 16 A:</text>
+<text x="70.14" y="128.33" class="s secf" text-anchor="start">temperature</text>
+<text x="335.97" y="161.29" class="s" text-anchor="end">rated voltage 400 V:</text>
+<text x="335.97" y="182.98" class="s secf" text-anchor="end">insulation</text>
+<text x="70.14" y="38.04" class="s secf" text-anchor="start">overload: for a limited time</text>
+<text x="372.38" y="89.28" class="s num" text-anchor="start">5.71 kW</text>
+</g>
+<g transform="translate(0 396.35)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s2 thick"/>
+<text x="48.48" y="40.89" class="s">limit of the current</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s1 thick"/>
+<text x="48.48" y="66.76" class="s">limit of the voltage</text>
+<text x="6" y="97.63" class="s secf">Without current the rated voltage is used up</text>
+<text x="6" y="121.83" class="s secf">at 1592 rpm. Two more limits are not lines in</text>
+<text x="6" y="146.03" class="s secf">this plane: the rated field is the flux the</text>
+<text x="6" y="170.23" class="s secf">iron carries before it saturates, and the</text>
+<text x="6" y="194.43" class="s secf">rotor is built for the forces of the rated</text>
+<text x="6" y="218.63" class="s secf">speed.</text>
+</g>
+</svg>

@@ -502,7 +502,8 @@
           "lessons": [
             "force-torque-and-back-emf",
             "force-torque-and-back-emf-zh",
-            "losses-efficiency-and-ratings-of-machines"
+            "losses-efficiency-and-ratings-of-machines",
+            "losses-efficiency-and-ratings-of-machines-zh"
           ]
         },
         {
@@ -674,18 +675,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "losses-efficiency-and-ratings-of-machines",
-      "kind": "planned",
-      "title": "Losses, efficiency and ratings: what a nameplate promises",
-      "module": "md.electromechanics",
-      "language": "en",
-      "learning_objective": "Separate the losses of a machine and say what its ratings limit.",
-      "prerequisites": [
-        "force-torque-and-back-emf",
-        "thermal-networks-and-heatsink-selection"
-      ]
     },
     {
       "slug": "transformer-tests-losses-and-regulation",

@@ -3183,7 +3183,9 @@
       ],
       "level": "undergraduate",
       "module": "md.electromechanics",
-      "next": [],
+      "next": [
+        "losses-efficiency-and-ratings-of-machines"
+      ],
       "prerequisites": [
         "fields-flux-and-induction",
         "magnetic-circuits-and-inductance"
@@ -3233,7 +3235,9 @@
       ],
       "level": "undergraduate",
       "module": "md.electromechanics",
-      "next": [],
+      "next": [
+        "losses-efficiency-and-ratings-of-machines-zh"
+      ],
       "prerequisites": [
         "fields-flux-and-induction-zh",
         "magnetic-circuits-and-inductance-zh"
@@ -4333,6 +4337,106 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "losses-efficiency-and-ratings-of-machines",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_losses_ratings.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load",
+        "Say what each rating limits: temperature, insulation, saturation or mechanical strength",
+        "Compute from a thermal time constant how long an overload may last"
+      ],
+      "level": "undergraduate",
+      "module": "md.electromechanics",
+      "next": [],
+      "prerequisites": [
+        "force-torque-and-back-emf",
+        "thermal-networks-and-heatsink-selection"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "5e2bbbe906813addf1dca1c29c6916f14cf96b3c20a9307f344de3af19de511e",
+      "slug": "losses-efficiency-and-ratings-of-machines",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Losses, efficiency and ratings: what a nameplate promises",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "original",
+      "translations": {
+        "en": "losses-efficiency-and-ratings-of-machines",
+        "zh-CN": "losses-efficiency-and-ratings-of-machines-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "losses-efficiency-and-ratings-of-machines",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_losses_ratings.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率",
+        "说出每个额定值限制的是什么：温度、绝缘、饱和还是机械强度",
+        "根据热时间常数计算过载可以持续多久"
+      ],
+      "level": "undergraduate",
+      "module": "md.electromechanics",
+      "next": [],
+      "prerequisites": [
+        "force-torque-and-back-emf-zh",
+        "thermal-networks-and-heatsink-selection-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ba6bdb8133eb26e4c8f5add8d41cbf0a66432f4aec7bf3fb96c90b43c1d92444",
+      "slug": "losses-efficiency-and-ratings-of-machines-zh",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "损耗、效率与额定值：铭牌承诺了什么",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "losses-efficiency-and-ratings-of-machines",
+        "zh-CN": "losses-efficiency-and-ratings-of-machines-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/"
     },
     {
       "academic_references": [

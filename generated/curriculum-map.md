@@ -11,9 +11,9 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
-| Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
+| Electric Machines and Drives | 11 | 0 | 2 | 0 | 0 | 15 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 15 |
-| **All** | 71 | 5 | 147 | 8 | 34 | 51 |
+| **All** | 71 | 5 | 149 | 8 | 34 | 50 |
 
 ## 1. Foundations
 
@@ -730,12 +730,15 @@ Why this order: Torque and back-EMF from one coil first, with the losses and rat
 
 Requires: `f.magnetism`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Force, torque and back-EMF: one coil in a field (`/academy/machines-and-drives/force-torque-and-back-emf/`, en) | lesson | draft | Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number | `fields-flux-and-induction`, `magnetic-circuits-and-inductance` |
+| 力、转矩与反电动势：磁场中的一个线圈 (`/academy/machines-and-drives/force-torque-and-back-emf-zh/`, zh-CN) | lesson | draft | 计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数 | `fields-flux-and-induction-zh`, `magnetic-circuits-and-inductance-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Force, torque and back-EMF: one coil in a field: Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance.
 - Losses, efficiency and ratings: what a nameplate promises: Separate the losses of a machine and say what its ratings limit.
 
 </details>

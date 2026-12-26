@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 460.69" width="290" height="303.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Friction and iron loss follow the speed; at standstill the copper and the field still take their power</title>
+<desc id="figure-desc">Four layers stacked over the speed from standstill to 1496 rpm. The field, 200 W, and the copper loss of the armature, 384 W, are bands of constant height: 584 W at standstill, where the shaft delivers nothing. Above them the friction grows in proportion to the speed, to 157 W, and the iron loss with its square, to 150 W. The total at 1496 rpm is 891 W.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Friction and iron loss follow the</text>
+<text x="6" y="51.28" class="t">speed; at standstill the copper and</text>
+<text x="6" y="76.92" class="t">the field still take their power</text>
+<text x="6" y="101.12" class="s secf">Losses in W, stacked, against the speed in</text>
+<text x="6" y="125.32" class="s secf">rpm at the rated current of 16 A</text>
+<g transform="translate(0 140.34)">
+<polygon points="58,202 58,91.04 75.4,89.48 92.8,87.78 110.2,85.93 127.6,83.95 145,81.82 162.4,79.55 179.8,77.13 197.2,74.57 214.6,71.87 232,69.03 249.4,66.05 266.8,62.92 284.2,59.65 301.6,56.24 319,52.68 336.4,48.99 353.8,45.15 371.2,41.16 388.6,37.04 406,32.77 406,202" class="s4f" style="stroke:none"/>
+<polygon points="58,202 58,91.04 75.4,89.55 92.8,88.06 110.2,86.57 127.6,85.09 145,83.6 162.4,82.11 179.8,80.62 197.2,79.13 214.6,77.65 232,76.16 249.4,74.67 266.8,73.18 284.2,71.69 301.6,70.2 319,68.72 336.4,67.23 353.8,65.74 371.2,64.25 388.6,62.76 406,61.27 406,202" class="s3f" style="stroke:none"/>
+<polygon points="58,202 58,91.04 75.4,91.04 92.8,91.04 110.2,91.04 127.6,91.04 145,91.04 162.4,91.04 179.8,91.04 197.2,91.04 214.6,91.04 232,91.04 249.4,91.04 266.8,91.04 284.2,91.04 301.6,91.04 319,91.04 336.4,91.04 353.8,91.04 371.2,91.04 388.6,91.04 406,91.04 406,202" class="s2f" style="stroke:none"/>
+<polygon points="58,202 58,164 75.4,164 92.8,164 110.2,164 127.6,164 145,164 162.4,164 179.8,164 197.2,164 214.6,164 232,164 249.4,164 266.8,164 284.2,164 301.6,164 319,164 336.4,164 353.8,164 371.2,164 388.6,164 406,164 406,202" class="s1f" style="stroke:none"/>
+<polyline points="58,91.04 75.4,89.48 92.8,87.78 110.2,85.93 127.6,83.95 145,81.82 162.4,79.55 179.8,77.13 197.2,74.57 214.6,71.87 232,69.03 249.4,66.05 266.8,62.92 284.2,59.65 301.6,56.24 319,52.68 336.4,48.99 353.8,45.15 371.2,41.16 388.6,37.04 406,32.77" class="ink"/>
+<line x1="58" y1="202" x2="406" y2="202" class="grid thin"/>
+<text x="48.9" y="207.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="107" x2="406" y2="107" class="grid thin"/>
+<text x="48.9" y="112.84" class="s secf num" text-anchor="end">500</text>
+<line x1="58" y1="12" x2="406" y2="12" class="grid thin"/>
+<text x="48.9" y="17.84" class="s secf num" text-anchor="end">1000</text>
+<line x1="58" y1="202" x2="406" y2="202" class="zero thin"/>
+<text x="58" y="222.86" class="s secf num" text-anchor="middle">0</text>
+<text x="232" y="222.86" class="s secf num" text-anchor="middle">748</text>
+<text x="416.01" y="222.86" class="s secf num" text-anchor="end">1496 rpm</text>
+<circle cx="58" cy="91.04" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="406" cy="32.77" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="70.14" y="78.9" class="s num" text-anchor="start">584 W</text>
+<text x="393.86" y="20.64" class="s num" text-anchor="end">891 W</text>
+</g>
+<g transform="translate(0 378.15)">
+<rect x="6" y="28.04" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="30.12" y="40.89" class="s">iron</text>
+<rect x="81.51" y="28.04" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="105.63" y="40.89" class="s">friction</text>
+<rect x="194.4" y="28.04" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="218.53" y="40.89" class="s">armature copper</text>
+<rect x="6" y="53.91" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="66.76" class="s">field</text>
+</g>
+</svg>
