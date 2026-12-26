@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 298.08" width="720" height="487.76" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 324.16" width="720" height="530.45" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The pole voltage follows the reference on average</title>
-<desc id="figure-desc">Top: a sinusoidal reference of amplitude 0.84 and a triangular carrier with nine periods per fundamental period. Bottom: the pole voltage of leg a, plus 400 V while the reference is above the carrier and minus 400 V otherwise. Its local average follows the reference, shown dashed.</desc>
+<desc id="figure-desc">Top: a sinusoidal reference of amplitude 0.84 and a triangular carrier with nine periods per fundamental period. Bottom: the pole voltage of leg a, plus 400 V while the reference is above the carrier and minus 400 V otherwise. Its local average follows the reference, shown dashed, with a peak of 335 V.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">The pole voltage follows the reference on average</text>
 <text x="6" y="22.55" class="s secf">Top: reference and carrier. Bottom: pole voltage in volts. M = 0.84; 9 carrier periods per cycle here,</text>
 <text x="6" y="33.18" class="s secf">201 in the example</text>
-<g transform="translate(0 38.63)">
+<g transform="translate(0 39.78)">
 <line x1="46" y1="92.33" x2="386" y2="92.33" class="grid thin"/>
 <text x="42.33" y="94.9" class="s secf num" text-anchor="end">−1</text>
 <line x1="46" y1="15.67" x2="386" y2="15.67" class="grid thin"/>
@@ -29,10 +29,12 @@
 <text x="301" y="229.17" class="s secf num" text-anchor="middle">270°</text>
 <text x="386" y="229.17" class="s secf num" text-anchor="middle">360°</text>
 </g>
-<g transform="translate(0 274.24)">
+<g transform="translate(0 275.4)">
 <line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s4 thick"/>
 <text x="23.11" y="17.23" class="s">carrier</text>
 <line x1="65.86" y1="14.89" x2="79.3" y2="14.89" class="sec dash thick"/>
-<text x="82.97" y="17.23" class="s">local average of the pole voltage</text>
+<text x="82.97" y="17.23" class="s">local average of the pole voltage, peak 335 V</text>
+<text x="6" y="30.8" class="s secf">Fundamental of the line voltage: 410 V RMS</text>
+<text x="6" y="43.27" class="s secf">Duty cycle of the upper switch: 8 % to 92 %</text>
 </g>
 </svg>

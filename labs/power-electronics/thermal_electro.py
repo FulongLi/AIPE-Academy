@@ -26,6 +26,10 @@ Outputs (JSON)
                     limit, and the sink resistance at which it does so at this load
     runaway         whether a second, unstable point exists, the load beyond which no operating
                     point exists, and the same for the steep device
+    against_sink_resistance
+                    the first passes of the iteration for heat sinks from 0.6 to 2.7 K/W, in
+                    the steps of the lesson's figure: where it settles, after how many passes
+                    and with which loop gain, or that it does not settle
     aipe_thermal    comparison with AIPE Thermal Design, if installed
 
 Validation performed by the script
@@ -51,6 +55,8 @@ import loss_core as lc
 MODEL = "thermal-electro-v1"
 STEEP = dataclasses.replace(lc.MOSFET, r_on_tc1=4.0e-3, r_on_tc2=3.2e-5)   # R_on(150 degC) = 2.0 R_on(25 degC)
 T_SEARCH = 400.0     # degC, upper end of the search for intersections; far outside the device's range
+SINK_STEPS = (0.6, 0.9, lc.R_SA, 1.5, 1.8, 2.1, 2.7)   # K/W, the sweep of the heat sink; at the last one the iteration does not settle
+PASSES = 8           # passes of the iteration printed for each heat sink of the sweep
 
 
 def loss(i_peak: float, t_j: float, device=lc.MOSFET) -> float:
@@ -115,6 +121,24 @@ def solve(load: float, r_sa: float, t_ambient: float, device) -> dict:
     slope = (loss(i_peak, t_j + 0.01, device) - loss(i_peak, t_j - 0.01, device)) / 0.02
     return {"exists": True, "t_j": t_j, "loss": loss(i_peak, t_j, device), "gain": r_eff * slope, "iterates": iterates, "r_eff": r_eff,
             "unstable": unstable_point(i_peak, r_eff, t_ambient, device, t_j)}
+
+
+def sink_row(load: float, r_sa: float, t_ambient: float, device) -> dict:
+    """The iteration with another heat sink: its first passes, and where it settles if it does.
+
+    A run that does not settle has no junction temperature, no loop gain and no number of passes: they are None, and
+    its passes are the first ones of a run that goes on to leave T_SEARCH. A run that settles before the last pass
+    printed stays there."""
+    point = solve(load, r_sa, t_ambient, device)
+    passes = point["iterates"][:PASSES + 1]
+    if not point["exists"]:
+        return {"sink_to_ambient": lc.q(r_sa, "K/W"), "settles": False, "junction_temperature": None, "loop_gain": None,
+                "iterations_to_within_one_kelvin": None, "iterates": lc.q(passes, "degC"), "outside_the_fitted_range": True}
+    passes += [point["t_j"]] * (PASSES + 1 - len(passes))
+    return {"sink_to_ambient": lc.q(r_sa, "K/W"), "settles": True, "junction_temperature": lc.q(point["t_j"], "degC"),
+            "loop_gain": lc.q(point["gain"], "1"),
+            "iterations_to_within_one_kelvin": next(k for k, t in enumerate(point["iterates"]) if abs(t - point["t_j"]) < 1.0),
+            "iterates": lc.q(passes, "degC"), "outside_the_fitted_range": load > 1.25 or point["t_j"] > lc.MOSFET.t_j_max}
 
 
 def limits(r_sa: float, t_ambient: float, device) -> dict:
@@ -213,6 +237,7 @@ def analyse(load: float = 1.0, r_sa: float = lc.R_SA, t_ambient: float = lc.T_AM
             "this_device": runaway_block(own), "other_device": runaway_block(other),
             "other_device_is": "representative" if steep else "steep",
         },
+        "against_sink_resistance": [sink_row(load, r, t_ambient, device) for r in SINK_STEPS],
         "aipe_thermal": aipe_comparison(i_peak, r_sa, t_ambient, device, t_j),
         "assumptions": [lc.DEVICE_NOTE, lc.COOLING_NOTE, "Six equal devices on one sink; equal current sharing.",
                         "The steep device differs only in the temperature coefficients of its on-resistance."],

@@ -74,7 +74,7 @@ The right one is the temperature the device reaches, which the last lesson of th
 
 ![Loss of one position against switching frequency: conduction is constant, switching rises in proportion, and the two are equal at 25.4 kHz](../../../assets/power-electronics/losses-and-thermal/t1-frequency.svg)
 
-*Figure 6. Loss of one position against switching frequency.*
+*Figure 6. Loss of one position against switching frequency. On the AIPE website the switching frequency can be changed.*
 
 Conduction loss does not depend on the switching frequency; switching loss and dead-time loss are proportional to it. The frequency at which switching and conduction loss are equal is a useful marker.
 

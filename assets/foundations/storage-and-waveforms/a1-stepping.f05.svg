@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240.6" width="720" height="393.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The equation is a recipe: move by rate times step, then look again</title>
+<desc id="figure-desc">The first 120 seconds of the cooling. A smooth curve is the exact solution. A chain of 50 straight pieces follows it downward, below it: each piece keeps the slope found at its beginning. After 50 steps the chain is at 48.7 degrees, the exact curve at 48.9.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The equation is a recipe: move by rate times step, then look again</text>
+<text x="6" y="22.55" class="s secf">50 steps of 2.4 s against the exact curve, over one time constant</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="142.55" x2="420" y2="142.55" class="grid thin"/>
+<text x="36.33" y="145.11" class="s secf num" text-anchor="end">50</text>
+<line x1="40" y1="83.64" x2="420" y2="83.64" class="grid thin"/>
+<text x="36.33" y="86.2" class="s secf num" text-anchor="end">70</text>
+<line x1="40" y1="24.73" x2="420" y2="24.73" class="grid thin"/>
+<text x="36.33" y="27.29" class="s secf num" text-anchor="end">90 °C</text>
+<polyline points="40,24.73 46.33,27.89 52.67,31 59,34.06 65.33,37.07 71.67,40.04 78,42.95 84.33,45.81 90.67,48.63 97,51.4 103.33,54.12 109.67,56.8 116,59.43 122.33,62.02 128.67,64.57 135,67.08 141.33,69.54 147.67,71.97 154,74.35 160.33,76.69 166.67,79 173,81.27 179.33,83.5 185.67,85.69 192,87.85 198.33,89.97 204.67,92.05 211,94.11 217.33,96.12 223.67,98.11 230,100.06 236.33,101.98 242.67,103.87 249,105.72 255.33,107.55 261.67,109.34 268,111.11 274.33,112.85 280.67,114.55 287,116.23 293.33,117.89 299.67,119.51 306,121.11 312.33,122.68 318.67,124.23 325,125.75 331.33,127.24 337.67,128.71 344,130.16 350.33,131.58 356.67,132.98 363,134.35 369.33,135.7 375.67,137.03 382,138.34 388.33,139.63 394.67,140.89 401,142.14 407.33,143.36 413.67,144.57 420,145.75" class="s1 thick"/>
+<polyline points="40,24.73 47.6,28.56 55.2,32.31 62.8,35.99 70.4,39.59 78,43.12 85.6,46.58 93.2,49.98 100.8,53.3 108.4,56.56 116,59.75 123.6,62.88 131.2,65.94 138.8,68.95 146.4,71.89 154,74.78 161.6,77.61 169.2,80.38 176.8,83.09 184.4,85.76 192,88.37 199.6,90.92 207.2,93.43 214.8,95.88 222.4,98.29 230,100.65 237.6,102.96 245.2,105.22 252.8,107.44 260.4,109.62 268,111.75 275.6,113.84 283.2,115.88 290.8,117.89 298.4,119.85 306,121.78 313.6,123.67 321.2,125.52 328.8,127.33 336.4,129.11 344,130.85 351.6,132.56 359.2,134.23 366.8,135.87 374.4,137.47 382,139.05 389.6,140.59 397.2,142.1 404.8,143.59 412.4,145.04 420,146.46" class="s2"/>
+<line x1="40" y1="172" x2="420" y2="172" class="zero thin"/>
+<text x="40" y="181.17" class="s secf num" text-anchor="middle">0</text>
+<text x="230" y="181.17" class="s secf num" text-anchor="middle">60</text>
+<text x="420" y="181.17" class="s secf num" text-anchor="middle">120 s</text>
+</g>
+<g transform="translate(0 216.76)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s1 thick"/>
+<text x="23.11" y="17.23" class="s">exact: 48.9 °C at the end</text>
+<line x1="139.78" y1="14.89" x2="153.22" y2="14.89" class="s2 thick"/>
+<text x="156.89" y="17.23" class="s">50 steps: 48.7 °C, off by −0.2 K</text>
+</g>
+</svg>

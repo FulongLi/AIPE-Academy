@@ -14,7 +14,7 @@ Six switches and a DC voltage are enough to make three-phase AC. This lesson sho
 
 ![Three half-bridge legs between the DC rails feed a star-connected load; leg a is connected to the positive rail, legs b and c to the negative rail](../../../assets/power-electronics/three-phase-inverter/l1-bridge-state.svg)
 
-*Figure 1. The two-level bridge in state (1, 0, 0) with an 800 V DC link. Each leg connects its output to one of the two rails; that is all the bridge can do.*
+*Figure 1. The two-level bridge in state (1, 0, 0) with an 800 V DC link. Each leg connects its output to one of the two rails; that is all the bridge can do. On the AIPE website the switching state can be changed.*
 
 ## One leg, two states
 

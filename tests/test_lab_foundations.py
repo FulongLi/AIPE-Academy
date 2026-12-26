@@ -101,6 +101,33 @@ class StorageTransients(unittest.TestCase):
         ripple = storage_lab.analyse()["balance"]["capacitor_taking_the_ripple"]
         self.assertAlmostEqual(v(ripple["voltage_ripple_peak_to_peak"]), 0.4 / (8 * 100e3 * 100e-6))
 
+    def test_the_balance_for_every_positive_share_is_that_of_a_run_with_this_share(self):
+        rows = storage_lab.analyse()["balance"]["against_positive_share"]
+        self.assertEqual([v(r["positive_share"]) for r in rows], list(storage_lab.POSITIVE_SHARES))
+        for row in rows:
+            alone = storage_lab.analyse(share=v(row["positive_share"]))["balance"]
+            self.assertEqual(v(row["positive_duration"]), v(alone["positive_part"]["duration"]))
+            self.assertEqual(v(row["negative_duration"]), v(alone["negative_part"]["duration"]))
+            self.assertEqual(v(row["positive_volt_seconds"]), v(alone["positive_part"]["volt_seconds"]))
+            self.assertEqual(v(row["negative_volt_seconds"]), v(alone["negative_part"]["volt_seconds"]))
+            self.assertEqual(v(row["net_volt_seconds"]), v(alone["net_volt_seconds"]))
+            self.assertEqual(v(row["rise_in_the_positive_part"]), v(alone["positive_part"]["change_of_current"]))
+            self.assertEqual(v(row["fall_in_the_negative_part"]), v(alone["negative_part"]["change_of_current"]))
+            self.assertEqual(v(row["change_of_current_per_period"]), v(alone["change_of_current_per_period"]))
+            self.assertEqual(row["periodic"], alone["periodic"])
+            # The current is followed over three periods: it turns twice in each and ends three changes away.
+            turns = row["current_at_every_turn"]
+            self.assertEqual(len(turns), 1 + 2 * storage_lab.PERIODS_FOLLOWED)
+            times = [v(t["time"]) for t in turns]
+            self.assertEqual(times, sorted(times))
+            self.assertAlmostEqual(times[-1], storage_lab.PERIODS_FOLLOWED * 10e-6, places=15)
+            self.assertEqual(v(turns[0]["change_of_current"]), 0.0)
+            self.assertAlmostEqual(v(turns[1]["change_of_current"]), v(row["rise_in_the_positive_part"]), places=12)
+            self.assertAlmostEqual(v(turns[-1]["change_of_current"]), storage_lab.PERIODS_FOLLOWED * v(row["change_of_current_per_period"]), places=12)
+        # The rows follow the inputs of the run, not its positive share.
+        other = storage_lab.analyse(l=300e-6, share=0.6)["balance"]["against_positive_share"]
+        self.assertAlmostEqual(v(other[0]["change_of_current_per_period"]), v(rows[0]["change_of_current_per_period"]) / 2.0, places=12)
+
 
 class PeriodicWaveforms(unittest.TestCase):
     def test_default_values(self):
@@ -121,6 +148,29 @@ class PeriodicWaveforms(unittest.TestCase):
             self.assertEqual(shares, sorted(shares))
             self.assertLess(shares[-1], 1.0)
             self.assertGreater(shares[-1], 0.9)
+
+    def test_the_spectrum_for_every_duty_cycle_is_that_of_a_run_with_this_duty_cycle(self):
+        # One run at a duty cycle of 0.1 holds the rows of every duty cycle; its own row is the run itself.
+        rect = waves_lab.analyse(duty=0.1)["rectangle"]
+        rows = rect["against_duty"]
+        self.assertEqual([v(r["duty"]) for r in rows], list(waves_lab.DUTIES))
+        self.assertEqual(v(rows[0]["average"]), v(rect["average"]))
+        self.assertEqual(v(rows[0]["rms"]), v(rect["rms"]))
+        self.assertEqual([(h["order"], v(h["peak"])) for h in rows[0]["harmonics"]], [(h["order"], v(h["peak"])) for h in rect["harmonics"]])
+        for row in rows:
+            duty, peaks = v(row["duty"]), [v(h["peak"]) for h in row["harmonics"]]
+            self.assertEqual(len(peaks), waves_lab.HARMONICS)
+            self.assertAlmostEqual(v(row["average"]), 24.0 * duty)
+            self.assertAlmostEqual(v(row["rms"]), 24.0 * math.sqrt(duty))
+            for order, peak in enumerate(peaks, start=1):
+                self.assertAlmostEqual(peak, 48.0 / (order * math.pi) * abs(math.sin(order * math.pi * duty)), places=9)
+            # The average and the first fifteen harmonics carry most of the mean square, and never more than all of it.
+            carried = v(row["average"]) ** 2 + sum(peak * peak / 2.0 for peak in peaks)
+            self.assertLess(carried, v(row["rms"]) ** 2)
+            self.assertGreater(carried, 0.9 * v(row["rms"]) ** 2)
+        # A harmonic vanishes where its order times the duty cycle is a whole number.
+        self.assertEqual([h["order"] for h in rows[1]["harmonics"] if v(h["peak"]) == 0.0], [5, 10, 15])
+        self.assertEqual([h["order"] for h in rows[4]["harmonics"] if v(h["peak"]) == 0.0], [2, 4, 6, 8, 10, 12, 14])
 
     def test_trends(self):
         rms = [v(waves_lab.analyse(duty=d)["rectangle"]["rms"]) for d in (0.1, 0.3, 0.6, 0.9)]
@@ -149,6 +199,28 @@ class PhasorsAndPower(unittest.TestCase):
         self.assertAlmostEqual(v(unity["power"]["per_phase_at_the_source"]["reactive"]), 0.0, places=9)
         self.assertGreater(v(unity["sending_end"]["voltage_rms"]), v(unity["phase"]["voltage_rms"]))
         self.assertLess(v(unity["sending_end"]["voltage_rms"]) - v(unity["phase"]["voltage_rms"]), 0.5)
+
+    def test_the_arrows_for_every_power_factor_are_those_of_a_run_with_this_power_factor(self):
+        rows = phasor_lab.analyse()["sending_end"]["against_power_factor"]
+        self.assertEqual([v(r["power_factor"]) for r in rows], list(phasor_lab.POWER_FACTORS))
+        for row in rows:
+            alone = phasor_lab.analyse(power_factor=v(row["power_factor"]))
+            self.assertEqual(v(row["current_lags_by"]), v(alone["phase"]["current_lags_by"]))
+            self.assertEqual(v(row["current_rms"]), v(alone["phase"]["current_rms"]))
+            self.assertEqual(v(row["inductor_voltage_rms"]), v(alone["inductor"]["voltage_rms"]))
+            self.assertEqual(v(row["sending_end_voltage_rms"]), v(alone["sending_end"]["voltage_rms"]))
+            self.assertEqual(v(row["sending_end_leads_the_source_by"]), v(alone["sending_end"]["leads_the_source_by"]))
+            self.assertEqual(v(row["plain_sum_of_the_magnitudes"]), v(alone["sending_end"]["plain_sum_of_the_magnitudes"]))
+            # An independent solution with complex numbers: the inductor voltage is a quarter turn ahead of the current.
+            e = 400.0 / math.sqrt(3.0)
+            current = 10e3 / (3.0 * e * v(row["power_factor"])) * cmath.exp(-1j * math.acos(v(row["power_factor"])))
+            drop = 1j * 2 * math.pi * 50 * 2.5e-3 * current
+            self.assertAlmostEqual(v(row["inductor_voltage_along_the_source_voltage"]), drop.real)
+            self.assertAlmostEqual(v(row["inductor_voltage_at_a_right_angle_to_it"]), drop.imag)
+            self.assertAlmostEqual(v(row["sending_end_voltage_rms"]), abs(e + drop))
+        # The rows follow the inputs of the run, not its power factor.
+        other = phasor_lab.analyse(inductance=5e-3, power_factor=1.0)["sending_end"]["against_power_factor"]
+        self.assertAlmostEqual(v(other[2]["inductor_voltage_rms"]), 2.0 * v(rows[2]["inductor_voltage_rms"]))
 
 
 class SwitchingCell(unittest.TestCase):

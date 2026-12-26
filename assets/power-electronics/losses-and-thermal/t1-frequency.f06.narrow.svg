@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 566.21" width="290" height="373.18" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Every kilohertz costs 0.29 W; at 25.4 kHz switching loss equals conduction loss</title>
+<desc id="figure-desc">Conduction loss is a horizontal line at 7.2 W. Switching loss is a straight line through zero that reaches the conduction loss at 25.4 kHz. A frequency of 25 kHz is marked on the total, at 14.4 W.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Every kilohertz costs 0.29 W; at</text>
+<text x="6" y="51.28" class="t">25.4 kHz switching loss equals</text>
+<text x="6" y="76.92" class="t">conduction loss</text>
+<text x="6" y="101.12" class="s secf">Loss of one position in watts against</text>
+<text x="6" y="125.32" class="s secf">switching frequency, at rated current and</text>
+<text x="6" y="149.52" class="s secf">150 °C</text>
+<g transform="translate(0 164.54)">
+<line x1="58" y1="132.5" x2="420" y2="132.5" class="grid thin"/>
+<text x="48.9" y="138.34" class="s secf num" text-anchor="end">5</text>
+<line x1="58" y1="91" x2="420" y2="91" class="grid thin"/>
+<text x="48.9" y="96.84" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="49.5" x2="420" y2="49.5" class="grid thin"/>
+<text x="48.9" y="55.34" class="s secf num" text-anchor="end">15</text>
+<line x1="58" y1="8" x2="420" y2="8" class="grid thin"/>
+<text x="48.9" y="13.84" class="s secf num" text-anchor="end">20 W</text>
+<line x1="58" y1="174" x2="420" y2="174" class="zero thin"/>
+<line x1="284.25" y1="54.28" x2="284.25" y2="174" class="sec dot"/>
+<polyline points="58,114.23 62.52,114.23 67.05,114.23 71.58,114.23 76.1,114.23 80.62,114.23 85.15,114.23 89.67,114.23 94.2,114.23 98.72,114.23 103.25,114.23 107.78,114.23 112.3,114.23 116.83,114.23 121.35,114.23 125.88,114.23 130.4,114.23 134.93,114.23 139.45,114.23 143.97,114.23 148.5,114.23 153.03,114.23 157.55,114.23 162.07,114.23 166.6,114.23 171.12,114.23 175.65,114.23 180.18,114.23 184.7,114.23 189.22,114.23 193.75,114.23 198.28,114.23 202.8,114.23 207.32,114.23 211.85,114.23 216.38,114.23 220.9,114.23 225.43,114.23 229.95,114.23 234.47,114.23 239,114.23 243.53,114.23 248.05,114.23 252.57,114.23 257.1,114.23 261.62,114.23 266.15,114.23 270.68,114.23 275.2,114.23 279.73,114.23 284.25,114.23 288.77,114.23 293.3,114.23 297.82,114.23 302.35,114.23 306.88,114.23 311.4,114.23 315.93,114.23 320.45,114.23 324.98,114.23 329.5,114.23 334.02,114.23 338.55,114.23 343.07,114.23 347.6,114.23 352.12,114.23 356.65,114.23 361.18,114.23 365.7,114.23 370.23,114.23 374.75,114.23 379.27,114.23 383.8,114.23 388.32,114.23 392.85,114.23 397.38,114.23 401.9,114.23 406.43,114.23 410.95,114.23 415.48,114.23 420,114.23" class="s2"/>
+<polyline points="58,174 62.52,172.82 67.05,171.65 71.58,170.47 76.1,169.3 80.62,168.12 85.15,166.94 89.67,165.77 94.2,164.59 98.72,163.41 103.25,162.24 107.78,161.06 112.3,159.89 116.83,158.71 121.35,157.53 125.88,156.36 130.4,155.18 134.93,154.01 139.45,152.83 143.97,151.65 148.5,150.48 153.03,149.3 157.55,148.12 162.07,146.95 166.6,145.77 171.12,144.6 175.65,143.42 180.18,142.24 184.7,141.07 189.22,139.89 193.75,138.72 198.28,137.54 202.8,136.36 207.32,135.19 211.85,134.01 216.38,132.83 220.9,131.66 225.43,130.48 229.95,129.31 234.47,128.13 239,126.95 243.53,125.78 248.05,124.6 252.57,123.43 257.1,122.25 261.62,121.07 266.15,119.9 270.68,118.72 275.2,117.54 279.73,116.37 284.25,115.19 288.77,114.02 293.3,112.84 297.82,111.66 302.35,110.49 306.88,109.31 311.4,108.13 315.93,106.96 320.45,105.78 324.98,104.61 329.5,103.43 334.02,102.25 338.55,101.08 343.07,99.9 347.6,98.73 352.12,97.55 356.65,96.37 361.18,95.2 365.7,94.02 370.23,92.84 374.75,91.67 379.27,90.49 383.8,89.32 388.32,88.14 392.85,86.96 397.38,85.79 401.9,84.61 406.43,83.44 410.95,82.26 415.48,81.08 420,79.91" class="s3"/>
+<polyline points="58,114.23 62.52,113.03 67.05,111.83 71.58,110.63 76.1,109.43 80.62,108.23 85.15,107.03 89.67,105.83 94.2,104.63 98.72,103.44 103.25,102.24 107.78,101.04 112.3,99.84 116.83,98.64 121.35,97.44 125.88,96.24 130.4,95.04 134.93,93.84 139.45,92.64 143.97,91.45 148.5,90.25 153.03,89.05 157.55,87.85 162.07,86.65 166.6,85.45 171.12,84.25 175.65,83.05 180.18,81.85 184.7,80.66 189.22,79.46 193.75,78.26 198.28,77.06 202.8,75.86 207.32,74.66 211.85,73.46 216.38,72.26 220.9,71.06 225.43,69.86 229.95,68.67 234.47,67.47 239,66.27 243.53,65.07 248.05,63.87 252.57,62.67 257.1,61.47 261.62,60.27 266.15,59.07 270.68,57.88 275.2,56.68 279.73,55.48 284.25,54.28 288.77,53.08 293.3,51.88 297.82,50.68 302.35,49.48 306.88,48.28 311.4,47.08 315.93,45.89 320.45,44.69 324.98,43.49 329.5,42.29 334.02,41.09 338.55,39.89 343.07,38.69 347.6,37.49 352.12,36.29 356.65,35.09 361.18,33.9 365.7,32.7 370.23,31.5 374.75,30.3 379.27,29.1 383.8,27.9 388.32,26.7 392.85,25.5 397.38,24.3 401.9,23.11 406.43,21.91 410.95,20.71 415.48,19.51 420,18.31" class="s1 thick"/>
+<circle cx="287.96" cy="114.23" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="284.25" cy="54.28" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="194.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="194.86" class="s secf num" text-anchor="middle">10</text>
+<text x="239" y="194.86" class="s secf num" text-anchor="middle">20</text>
+<text x="329.5" y="194.86" class="s secf num" text-anchor="middle">30</text>
+<text x="430.01" y="194.86" class="s secf num" text-anchor="end">40 kHz</text>
+</g>
+<g transform="translate(0 374.35)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">total</text>
+<line x1="109.21" y1="33.88" x2="142.59" y2="33.88" class="s2 thick"/>
+<text x="151.7" y="39.22" class="s">conduction: 7.20 W (50 %)</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="s3 thick"/>
+<text x="48.48" y="65.09" class="s">switching: 7.09 W (49 %)</text>
+<circle cx="13.51" cy="92.29" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="97.63" class="s">here: 14.4 W at 25 kHz</text>
+<circle cx="13.51" cy="118.16" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="123.5" class="s">switching = conduction at 25.4 kHz</text>
+<text x="6" y="154.38" class="s secf">Representative device with assumed figures;</text>
+<text x="6" y="178.58" class="s secf">model result.</text>
+</g>
+</svg>

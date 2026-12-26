@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 679.41" width="290" height="447.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A device is described by the current it carries and the voltage it blocks</title>
+<desc id="figure-desc">Five small current-voltage planes. A diode carries current in one direction and blocks one voltage polarity, without control. A transistor carries one current direction and blocks one polarity. A transistor with an anti-parallel diode carries both current directions and blocks one polarity. A reverse-blocking switch carries one current direction and blocks both polarities. Two transistors back to back carry both directions and block both polarities.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A device is described by the current</text>
+<text x="6" y="51.28" class="t">it carries and the voltage it blocks</text>
+<text x="6" y="75.48" class="s secf">Five arrangements in the current-voltage</text>
+<text x="6" y="99.68" class="s secf">plane of a switch position</text>
+<g transform="translate(0 114.7)">
+<rect x="8" y="-4.18" width="208" height="121.08" rx="4" class="accent thin"/>
+<line x1="82" y1="36" x2="142" y2="36" class="zero thin"/>
+<line x1="112" y1="6" x2="112" y2="66" class="zero thin"/>
+<line x1="112" y1="36" x2="112" y2="62.4" class="s1 thick"/>
+<line x1="112" y1="36" x2="138.4" y2="36" class="s2 thick"/>
+<circle cx="112" cy="36" r="3.64" class="inkf" style="stroke:none"/>
+<text x="145" y="41.84" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="116" y="11.01" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="112" y="87.7" class="" text-anchor="middle">diode</text>
+<text x="112" y="108.56" class="s secf" text-anchor="middle">no gate</text>
+<line x1="298" y1="36" x2="358" y2="36" class="zero thin"/>
+<line x1="328" y1="6" x2="328" y2="66" class="zero thin"/>
+<line x1="328" y1="36" x2="328" y2="9.6" class="s1 thick"/>
+<line x1="328" y1="36" x2="354.4" y2="36" class="s2 thick"/>
+<circle cx="328" cy="36" r="3.64" class="inkf" style="stroke:none"/>
+<text x="361" y="41.84" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="332" y="11.01" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="328" y="87.7" class="" text-anchor="middle">transistor</text>
+<text x="328" y="108.56" class="s secf" text-anchor="middle">1 quadrant</text>
+<line x1="82" y1="169.43" x2="142" y2="169.43" class="zero thin"/>
+<line x1="112" y1="139.43" x2="112" y2="199.43" class="zero thin"/>
+<line x1="112" y1="169.43" x2="112" y2="143.03" class="s1 thick"/>
+<line x1="112" y1="169.43" x2="112" y2="195.83" class="s1 thick"/>
+<line x1="112" y1="169.43" x2="138.4" y2="169.43" class="s2 thick"/>
+<circle cx="112" cy="169.43" r="3.64" class="inkf" style="stroke:none"/>
+<text x="145" y="175.28" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="116" y="144.44" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="112" y="221.13" class="" text-anchor="middle">transistor + diode</text>
+<text x="112" y="241.99" class="s secf" text-anchor="middle">2 quadrants</text>
+<line x1="298" y1="169.43" x2="358" y2="169.43" class="zero thin"/>
+<line x1="328" y1="139.43" x2="328" y2="199.43" class="zero thin"/>
+<line x1="328" y1="169.43" x2="328" y2="143.03" class="s1 thick"/>
+<line x1="328" y1="169.43" x2="354.4" y2="169.43" class="s2 thick"/>
+<line x1="328" y1="169.43" x2="301.6" y2="169.43" class="s2 thick"/>
+<circle cx="328" cy="169.43" r="3.64" class="inkf" style="stroke:none"/>
+<text x="361" y="175.28" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="332" y="144.44" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="328" y="221.13" class="" text-anchor="middle">reverse-blocking</text>
+<text x="328" y="241.99" class="" text-anchor="middle">switch</text>
+<text x="328" y="262.86" class="s secf" text-anchor="middle">2 quadrants</text>
+<line x1="190" y1="323.73" x2="250" y2="323.73" class="zero thin"/>
+<line x1="220" y1="293.73" x2="220" y2="353.73" class="zero thin"/>
+<line x1="220" y1="323.73" x2="220" y2="297.33" class="s1 thick"/>
+<line x1="220" y1="323.73" x2="220" y2="350.13" class="s1 thick"/>
+<line x1="220" y1="323.73" x2="246.4" y2="323.73" class="s2 thick"/>
+<line x1="220" y1="323.73" x2="193.6" y2="323.73" class="s2 thick"/>
+<circle cx="220" cy="323.73" r="3.64" class="inkf" style="stroke:none"/>
+<text x="253" y="329.57" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="224" y="298.74" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="220" y="375.43" class="" text-anchor="middle">bidirectional switch</text>
+<text x="220" y="396.29" class="s secf" text-anchor="middle">4 quadrants</text>
+</g>
+<g transform="translate(0 528.44)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">carries current while on</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s2 thick"/>
+<text x="48.48" y="58.41" class="s">blocks voltage while off</text>
+<text x="6" y="89.29" class="s secf">Diode: carries current in the direction</text>
+<text x="6" y="113.49" class="s secf">opposite to a transistor's and blocks one</text>
+<text x="6" y="137.69" class="s secf">voltage polarity; it has no gate.</text>
+</g>
+</svg>

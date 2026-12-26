@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236.58" width="720" height="387.13" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 237.47" width="720" height="388.58" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">变换器的每个开关位置都要求特定的象限</title>
 <desc id="figure-desc">五个开关位置在电流-电压平面上的要求。Buck 的开关管承载一个方向的电流、阻断一种极性：用晶体管；其续流位置：用二极管。逆变器桥臂的每个位置承载两个方向的电流、阻断一种极性：用晶体管加反并联二极管。电流源型桥臂需要逆阻型开关；接在两个交流节点之间的开关需要双向开关。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
@@ -55,7 +55,7 @@
 <text x="292" y="170.15" class="" text-anchor="middle">交流开关</text>
 <text x="292" y="180.08" class="s secf" text-anchor="middle">→ 双向开关</text>
 </g>
-<g transform="translate(0 215.68)">
+<g transform="translate(0 216.57)">
 <line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
 <text x="23.11" y="14.3" class="s">导通时承载的电流方向</text>
 <line x1="110.44" y1="11.95" x2="123.89" y2="11.95" class="s2 thick"/>

@@ -17,6 +17,7 @@ Assumptions
 Outputs (JSON)
     operating_point   source and bridge voltages, current, modulation index M
     linear_range      what M = 1 delivers, and the ratio to six-step operation
+    against_modulation_index   fundamental and duty-cycle range for a few modulation indices and that of the operating point
     fundamental       from the switching instants, against M V_dc / 2
     harmonics         the largest harmonics of pole and line voltage, the carrier group checked
                       against the Bessel-function closed form
@@ -47,6 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inverter_core as core  # noqa: E402
 
 MODEL = "three-phase-two-level-spwm-natural-sampling"
+MODULATION_STEPS = (0.2, 0.4, 0.6, 1.0)  # modulation indices tabulated beside that of the operating point
 
 
 def harmonic_spectrum(op: core.OperatingPoint, scheme: str = "spwm", max_order: int | None = None) -> list[dict]:
@@ -65,6 +67,24 @@ def line_voltage_rms(op: core.OperatingPoint, scheme: str = "spwm") -> float:
     solution = core.solve(op, scheme)
     differing = sum(t1 - t0 for (t0, t1), state in zip(zip(solution.times, solution.times[1:]), solution.states) if state[0] != state[1])
     return op.v_dc * math.sqrt(differing / op.period)
+
+
+def modulation_sweep(op: core.OperatingPoint) -> list[dict]:
+    """What other modulation indices give from the same DC link: the fundamental read from the switching instants of
+    this pulse number, and the range the duty cycle of the upper switch covers. One row per index, ascending; the
+    index of the operating point is one of them."""
+    rows = []
+    for m_index in sorted({*MODULATION_STEPS, op.modulation_index}):
+        windows = [core.gate_windows(m_index, op.bridge_angle, op.pulses, phase) for phase in range(2)]
+        pole_a, pole_b = (core.pole_harmonic(w, op.v_dc, 1) for w in windows)
+        rows.append({
+            "modulation_index": core.q(m_index, "1"), "is_the_operating_point": m_index == op.modulation_index,
+            "pole_voltage_fundamental_peak": core.q(abs(pole_a), "V"),
+            "line_voltage_fundamental_rms": core.q(abs(pole_a - pole_b) / math.sqrt(2.0), "V"),
+            "duty_cycle_smallest": core.q(core.duty_cycle(-m_index), "1"),
+            "duty_cycle_largest": core.q(core.duty_cycle(m_index), "1"),
+        })
+    return rows
 
 
 def tool_comparison(op: core.OperatingPoint, metrics: dict) -> dict:
@@ -137,6 +157,7 @@ def analyse(op: core.OperatingPoint | None = None) -> dict:
             "fraction_of_six_step_at_limit": core.q(full / six_step, "1"),
             "margin_left": core.q(1.0 - m_index, "1"),
         },
+        "against_modulation_index": modulation_sweep(op),
         "fundamental": {
             "pole_voltage_peak_from_switching_instants": core.q(fundamental_peak, "V"),
             "pole_voltage_peak_expected": core.q(m_index * v_dc / 2.0, "V"),

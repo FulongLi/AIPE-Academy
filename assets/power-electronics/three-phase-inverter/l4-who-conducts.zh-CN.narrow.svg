@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 409.74" width="290" height="270.05" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 463.98" width="290" height="305.8" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">上桥臂只承担相电流的一部分</title>
-<desc id="figure-desc">一个周期内的相电流，以及其中由 a 相上桥臂承担的部分（按载波周期平均）。电流为正时由上管按占空比承担，为负时由上二极管承担。10 kW 工作点上，开关平均电流 5.7 A，二极管平均电流 1.5 A。</desc>
+<desc id="figure-desc">一个周期内的相电流，以及其中由 a 相上桥臂承担的部分（按载波周期平均）。电流为正时由上管按占空比承担，为负时由上二极管承担。电流滞后电源电压 25.8° 时，开关平均电流 5.7 A，二极管平均电流 1.5 A。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">上桥臂只承担相电流的一部分</text>
 <text x="6" y="49.84" class="s secf">相电流及其中由 a 相上桥臂承担的部分（按载波周期平</text>
@@ -28,5 +28,8 @@
 <text x="30.12" y="39.22" class="s">上管：平均 5.7 A，有效值 10.2 A</text>
 <rect x="6" y="52.24" width="15.02" height="15.02" rx="3.03" class="t2 s2 f"/>
 <text x="30.12" y="65.09" class="s">上二极管：平均 1.5 A，有效值 4.9 A</text>
+<line x1="6" y1="85.62" x2="39.38" y2="85.62" class="sec dash thick"/>
+<text x="48.48" y="90.96" class="s">相电流，滞后电源电压 25.8°</text>
+<text x="6" y="121.83" class="s secf">桥侧的 M cos φ：0.73</text>
 </g>
 </svg>

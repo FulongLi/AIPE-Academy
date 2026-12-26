@@ -50,6 +50,10 @@ def text(slug: str, language: str = "en") -> str:
 f = checks.f
 
 
+def v(quantity: dict) -> float:
+    return quantity["value"]
+
+
 def quoted_numbers() -> dict[str, list[str]]:
     """For each lesson: what its labs compute now, formatted as the lessons print it. A lesson quotes some of these
     and its lab prints them all; no other computed number may appear in the lesson."""
@@ -186,6 +190,154 @@ class FigureTests(unittest.TestCase):
 
     def test_figures_are_static_accessible_vector_images(self):
         checks.figures_are_static_accessible_vector_images(self, figures.OUT)
+
+
+# The interactive figures of the five lessons, in the order each lesson links them.
+STEPPED = dict(zip(LESSONS, (["l1-bridge-state"], ["l2-carrier-reference"], ["l3-references"], ["l4-who-conducts"], ["l5-step-response"])))
+
+
+def volts(quantity: dict) -> str:
+    """A voltage of the state table as the figures print it: signed, and a plain 0 for zero."""
+    return "0 V" if round(quantity["value"]) == 0 else f(quantity["value"], 0, "V", sign=True)
+
+
+def trimmed(value: float, digits: int) -> str:
+    """A number without the zeros it does not need: 45, 25.8, 0.18, 0."""
+    return f(value, digits).rstrip("0").rstrip(".")
+
+
+def overshoot_percent(fraction: float) -> str:
+    """An overshoot as the lessons print it: one decimal below ten percent, none above."""
+    return f(max(100 * fraction, 0.0), 1 if 100 * fraction < 9.95 else 0)
+
+
+class InverterInteractiveFigures(unittest.TestCase):
+    """One figure of each lesson can be stepped through on the website; every frame shows what the lab computes."""
+
+    def test_they_follow_the_contract(self):
+        checks.interactive_figures_follow_the_contract(self, text, figures.OUT, STEPPED)
+
+    def test_the_bridge_shows_the_lab_voltages_in_each_of_its_eight_states(self):
+        rows = states_lab.analyse(800.0)["states"]
+        self.assertEqual([tuple(row["state"][leg] for leg in "abc") for row in rows], list(states_lab.STATES))
+        values, wanted = [], []
+        for row in rows:
+            triple = "({a}, {b}, {c})".format(**row["state"])
+            shown = {name: volts(q) for name, q in row["line_voltages"].items()}
+            shown.update({leg + "n": volts(q) for leg, q in row["phase_voltages_vs_n"].items()})
+            shown["nO"] = volts(row["common_mode_voltage_nO"])
+            readouts = [shown["ab"], shown["an"], shown["nO"]]
+            values.append(f"{row['name']} {triple}")
+            wanted.append({"readouts": {"en": readouts, "zh-CN": readouts}, "drawn": [triple] + [f"v{name} = {text}" for name, text in shown.items()]})
+            # What a physicist checks in every state: no voltage is left over round the load, and a pole voltage is
+            # the phase voltage plus that of the star point.
+            self.assertAlmostEqual(sum(q["value"] for q in row["line_voltages"].values()), 0.0)
+            self.assertAlmostEqual(sum(q["value"] for q in row["phase_voltages_vs_n"].values()), 0.0)
+            for leg in "abc":
+                self.assertAlmostEqual(row["phase_voltages_vs_n"][leg]["value"] + row["common_mode_voltage_nO"]["value"], row["pole_voltages_vs_O"][leg]["value"])
+        checks.frames_show(self, figures.OUT, "l1-bridge-state", values, wanted)
+        # The plain figure is the state the caption names, and the state of the worked example shows its numbers.
+        self.assertEqual(checks.manifest(figures.OUT, "l1-bridge-state")["default"], values.index("V1 (1, 0, 0)"))
+        self.assertIn("state (1, 0, 0)", text(LESSONS[0]))
+        example = dict(catalogue.split_sections(text(LESSONS[0])))["Worked example"]
+        self.assertIn("V2 = (1, 1, 0)", example)
+        for string in wanted[values.index("V2 (1, 1, 0)")]["drawn"][1:]:
+            self.assertIn(string.split(" = ")[1], example)
+        # The two zero states put no voltage on the load, and only they do.
+        for value, row in zip(values, wanted):
+            self.assertEqual(row["drawn"][1:7] == [f"v{name} = 0 V" for name in ("ab", "bc", "ca", "an", "bn", "cn")], value[:2] in ("V0", "V7"))
+
+    def test_carrier_and_reference_show_the_lab_values_for_every_modulation_index(self):
+        result = spwm_lab.analyse(core.OperatingPoint())
+        rows, values, wanted = result["against_modulation_index"], [], []
+        for row in rows:
+            m_index, low, high = v(row["modulation_index"]), 100 * v(row["duty_cycle_smallest"]), 100 * v(row["duty_cycle_largest"])
+            pole, line = f(v(row["pole_voltage_fundamental_peak"]), 0, "V"), f(v(row["line_voltage_fundamental_rms"]), 0, "V")
+            values.append(f"M = {f(m_index, 2)}")
+            wanted.append({"readouts": {"en": [pole, line, f"{f(low, 0)} % to {f(high, 0)} %"], "zh-CN": [pole, line, f"{f(low, 0)}% 至 {f(high, 0)}%"]},
+                           "drawn": [f"M = {f(m_index, 2)}", pole, line]})
+        checks.frames_show(self, figures.OUT, "l2-carrier-reference", values, wanted)
+        # The fundamental is proportional to the modulation index; the plain figure is the operating point of the
+        # worked example, and the last step is the end of the linear range.
+        gains = [v(row["line_voltage_fundamental_rms"]) / v(row["modulation_index"]) for row in rows]
+        self.assertAlmostEqual(max(gains), min(gains), places=6)
+        default = rows[checks.manifest(figures.OUT, "l2-carrier-reference")["default"]]
+        self.assertTrue(default["is_the_operating_point"])
+        self.assertEqual(v(default["modulation_index"]), v(result["operating_point"]["modulation_index"]))
+        self.assertIn(f"= {f(v(default['modulation_index']), 3)}", dict(catalogue.split_sections(text(LESSONS[1])))["Worked example"])
+        self.assertAlmostEqual(v(rows[-1]["line_voltage_fundamental_rms"]), v(result["linear_range"]["line_voltage_rms_at_limit"]), places=6)
+        self.assertEqual((v(rows[-1]["duty_cycle_smallest"]), v(rows[-1]["duty_cycle_largest"])), (0.0, 1.0))
+
+    def test_the_references_show_the_lab_values_for_each_added_signal(self):
+        sag = zero_lab.analyse(core.OperatingPoint(), 620.0)["sagging_dc_link"]
+        rows, needed, wanted = sag["by_scheme"], f(v(sag["modulation_index_needed"]), 2), []
+        self.assertEqual([row["scheme"] for row in rows], list(zero_lab.SCHEMES))
+        for row in rows:
+            peak, added = f(v(row["reference_peak"]), 2), trimmed(v(row["injected_signal_peak"]), 2)
+            inside = row["inside_carrier_range"]
+            wanted.append({"readouts": {"en": [peak, added, "inside the carrier range" if inside else "beyond the carrier range"],
+                                        "zh-CN": [peak, added, "在载波范围之内" if inside else "超出载波范围"]},
+                           "drawn": [f" {peak}", f" {added}", f" {needed}"]})  # its own peak, that of the added signal, and that of the sine alone
+        checks.frames_show(self, figures.OUT, "l3-references", ["Sine alone", "One-sixth third harmonic", "Min-max (space-vector)"], wanted)
+        # The sine alone has the peak the lesson names and leaves the range; both added signals bring it back to the
+        # same peak, which the lesson's caption and text describe for the third harmonic, the plain figure.
+        self.assertEqual([row["inside_carrier_range"] for row in rows], [False, True, True])
+        self.assertEqual(f(v(rows[0]["reference_peak"]), 2), needed)
+        self.assertAlmostEqual(v(rows[1]["reference_peak"]), v(rows[2]["reference_peak"]), places=6)
+        self.assertEqual(rows[checks.manifest(figures.OUT, "l3-references")["default"]]["scheme"], "thi")
+        self.assertIn(f"one-sixth third harmonic, at $$M$$ = {needed}", text(LESSONS[2]))
+
+    def test_who_conducts_shows_the_lab_values_for_every_angle_of_lag(self):
+        result = currents_lab.analyse(core.OperatingPoint(), run_ngspice=False)
+        rows, values, wanted = result["against_current_angle"], [], []
+        for row in rows:
+            angle = trimmed(v(row["current_lag_angle"]), 1) + "°"
+            amps = [f(v(row[key]), 1, "A") for key in ("forward_current_avg", "reverse_current_avg", "forward_current_rms", "reverse_current_rms")]
+            readouts = amps[:2] + [f(v(row["modulation_index_times_displacement_factor"]), 2)]
+            values.append(angle)
+            wanted.append({"readouts": {"en": readouts, "zh-CN": readouts}, "drawn": readouts + amps[2:] + [f" {angle}"]})
+        checks.frames_show(self, figures.OUT, "l4-who-conducts", values, wanted)
+        # The further the current falls behind, the more of it the diode carries; the plain figure is the operating
+        # point of the worked example.
+        switch, diode = [v(row["forward_current_avg"]) for row in rows], [v(row["reverse_current_avg"]) for row in rows]
+        self.assertEqual(switch, sorted(switch, reverse=True))
+        self.assertEqual(diode, sorted(diode))
+        default = rows[checks.manifest(figures.OUT, "l4-who-conducts")["default"]]
+        self.assertTrue(default["is_the_operating_point"])
+        position = result["switched_model"]["high_side_position"]
+        self.assertEqual(v(default["forward_current_avg"]), v(position["forward_current_avg"]))
+        self.assertEqual(v(default["reverse_current_avg"]), v(position["reverse_current_avg"]))
+        self.assertIn(f"= {f(v(default['modulation_index_times_displacement_factor']), 3)}", dict(catalogue.split_sections(text(LESSONS[3])))["Worked example"])
+
+    def test_the_step_response_shows_the_lab_values_for_every_crossover(self):
+        result = dq_lab.analyse(core.OperatingPoint())
+        rows, values, wanted = result["step_response_sweep"], [], []
+        for row, divisor in zip(rows, dq_lab.STEP_DIVISORS):
+            margin, settled = f(v(row["phase_margin"]), 1) + "°", f(1000 * v(row["settling_time_2_percent"]), 2, "ms")
+            overshoot = overshoot_percent(v(row["overshoot"]))
+            values.append(f"1/{divisor:g}")
+            wanted.append({"readouts": {"en": [margin, f"{overshoot} %", settled], "zh-CN": [margin, f"{overshoot}%", settled]},
+                           "drawn": [f" 1/{divisor:g}", margin, settled, f" {overshoot}"]})
+        checks.frames_show(self, figures.OUT, "l5-step-response", values, wanted)
+        # A higher crossover costs phase margin and buys overshoot; the plain figure is the design of the worked
+        # example, with the numbers the lesson quotes for it.
+        margins, overshoots = [v(row["phase_margin"]) for row in rows], [v(row["overshoot"]) for row in rows]
+        self.assertEqual(margins, sorted(margins, reverse=True))
+        self.assertEqual(overshoots, sorted(overshoots))
+        default = checks.manifest(figures.OUT, "l5-step-response")["default"]
+        self.assertEqual(values[default], "1/20")
+        self.assertEqual(v(rows[default]["overshoot"]), v(result["step_response"]["overshoot"]))
+        self.assertAlmostEqual(v(rows[default]["phase_margin"]), v(result["margins"]["phase_margin"]))
+        example = dict(catalogue.split_sections(text(LESSONS[4])))["Worked example"]
+        self.assertIn(wanted[default]["readouts"]["en"][0], example)
+        self.assertIn(wanted[default]["readouts"]["en"][1], example)
+        # Every response stays inside the axes of the frames, which are the same for all steps.
+        state = dq_lab.steady_state(core.OperatingPoint(), 0.02)
+        for row in rows:
+            for decoupling in (True, False):
+                trace = dq_lab.simulate_step(core.OperatingPoint(), 0.02, v(row["kp"]), v(row["ki"]), 0.1, decoupling=decoupling, periods=30)["trace"]
+                self.assertTrue(all(18.0 < d < 22.2 for _, d, *_ in trace), row["crossover_target"])
+                self.assertTrue(all(-0.45 < q_ - state["i_q"] < 0.25 for _, _, q_, *_ in trace), row["crossover_target"])
 
 
 class PictureFirstFormRules(unittest.TestCase):

@@ -90,6 +90,9 @@ def stepped(start: float, end: float, tau: float, until: float, steps: int) -> f
     return x
 
 
+STEP_COUNTS = (2, 5, 10, 20, 50, 100)  # how many steps the stepped solution takes over one time constant
+
+
 def analyse(rise: float = 0.004, flat: float = 0.006, fall: float = 0.002, top: float = 2.0,
             start: float = 90.0, end: float = 25.0, tau: float = 120.0, threshold: float = 40.0) -> dict:
     for name, value in (("rise-time", rise), ("flat-time", flat), ("fall-time", fall), ("top", top), ("tau", tau)):
@@ -146,6 +149,9 @@ def analyse(rise: float = 0.004, flat: float = 0.006, fall: float = 0.002, top: 
             "stepped": {
                 "ten_steps": fc.q(coarse, "degC"), "ten_steps_error": fc.q(coarse - exact, "K"),
                 "hundred_steps": fc.q(fine, "degC"), "hundred_steps_error": fc.q(fine - exact, "K"),
+                "against_step_count": [{"steps": fc.q(float(n), "1"), "step": fc.q(tau / n, "s"),
+                                        "value": fc.q(stepped(start, end, tau, tau, n), "degC"),
+                                        "error": fc.q(stepped(start, end, tau, tau, n) - exact, "K")} for n in STEP_COUNTS],
             },
             "curve": [{"time": fc.q(5 * tau * k / 100, "s"), "value": fc.q(settle(5 * tau * k / 100, start, end, tau), "degC")} for k in range(101)],
         },

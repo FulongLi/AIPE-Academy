@@ -21,7 +21,8 @@ Outputs (JSON)
                        voltage for this operating point, fundamental and third harmonic read from the
                        switching instants, current ripple
     space_vector       hexagon geometry, and the dwell-time check of the min-max scheme
-    sagging_dc_link    which schemes still reach the operating point at the lower DC-link voltage
+    sagging_dc_link    which schemes still reach the operating point at the lower DC-link voltage, and per scheme the
+                       peak of the reference and of the injected signal there
 
 Validation performed by the script
     The fundamental of the line voltage is the same for the three schemes within 1e-4; the third
@@ -49,11 +50,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inverter_core as core  # noqa: E402
 
 MODEL = "three-phase-two-level-zero-sequence-injection"
+SCHEMES = core.SCHEMES  # the three modulators compared, in the order the lab prints them
 
 
 def reference_peak(m_index: float, scheme: str, samples: int = 7200) -> float:
     """Largest magnitude of a modulating signal over one period, in units of V_dc / 2."""
     return max(abs(core.references(m_index, 2.0 * math.pi * k / samples, scheme)[0]) for k in range(samples))
+
+
+def injected_peak(m_index: float, scheme: str, samples: int = 7200) -> float:
+    """Largest magnitude of the signal added to all three references, in units of V_dc / 2."""
+    return max(abs(core.zero_sequence(m_index, 2.0 * math.pi * k / samples, scheme)) for k in range(samples))
 
 
 def space_vector_dwell(m_index: float, theta: float) -> dict:
@@ -163,6 +170,10 @@ def analyse(op: core.OperatingPoint | None = None, sag_v_dc: float = 620.0) -> d
             "modulation_index_needed": core.q(sagged.modulation_index, "1"),
             "reachable": {scheme: sagged.modulation_index <= core.LINEAR_LIMIT[scheme] + 1e-12 for scheme in core.SCHEMES},
             "reference_peak": {scheme: core.q(reference_peak(sagged.modulation_index, scheme), "1") for scheme in core.SCHEMES},
+            "by_scheme": [{"scheme": scheme, "reference_peak": core.q(reference_peak(sagged.modulation_index, scheme), "1"),
+                           "injected_signal_peak": core.q(injected_peak(sagged.modulation_index, scheme), "1"),
+                           "inside_carrier_range": sagged.modulation_index <= core.LINEAR_LIMIT[scheme] + 1e-12}
+                          for scheme in SCHEMES],
         },
         "aipe_electrical": {
             "available": False,

@@ -2,11 +2,17 @@
 figures are current, referenced, static, accessible and in the AIPE figure style. Each function takes the test case
 that calls it."""
 import importlib.util
+import json
 from pathlib import Path
 import re
+import sys
 import xml.dom.minidom
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import figure_style  # noqa: E402
+import interactive_figures as interactive  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("catalogue", ROOT / "scripts/build_catalogue.py")
 catalogue = importlib.util.module_from_spec(spec)
@@ -92,7 +98,7 @@ def committed_figures_are_drawn_by(case, figures, script: str) -> None:
     outputs = figures.build()
     for relative, content in outputs.items():
         case.assertEqual((ROOT / relative).read_text(encoding="utf-8"), content, f"{relative} is stale: run {script}")
-    committed = {p.name for p in (ROOT / figures.OUT).glob("*.svg")}
+    committed = {p.name for p in (ROOT / figures.OUT).iterdir()}  # figures, frames and manifests, and nothing else
     case.assertEqual(committed, {Path(r).name for r in outputs})
 
 
@@ -101,8 +107,137 @@ def every_figure_is_used(case, text, lessons, out: str) -> None:
     for slug in lessons:
         for language in ("en", "zh-CN"):
             used |= {Path(target).name for _, target in catalogue.IMAGE.findall(text(slug, language))}
-    # Each figure a lesson links has a narrow twin for phones; nothing else is committed.
-    case.assertEqual(used | {name[:-4] + ".narrow.svg" for name in used}, {p.name for p in (ROOT / out).glob("*.svg")})
+    # Each figure a lesson links has a narrow twin for phones; the frames of the interactive figures are the only
+    # other pictures of the folder.
+    expected = used | {name[:-4] + ".narrow.svg" for name in used}
+    for path in (ROOT / out).glob("*.interactive.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for step in data["steps"]:
+            expected |= {file.name for file in interactive.variants(path.parent, step["frame"], data["languages"]).values()}
+    case.assertEqual(expected, {p.name for p in (ROOT / out).glob("*.svg")})
+
+
+TEXT_ELEMENT = re.compile(r'<text x="([-0-9.]+)" y="[-0-9.]+" class="([^"]*)"(?: text-anchor="(\w+)")?>(.*?)</text>')
+
+
+def texts_past_the_canvas(path: Path, slack: float = 0.0) -> list[str]:
+    """The texts of one figure file that reach past the left or right edge of its canvas, each as a sentence.
+
+    The width of a text is estimated as the figure style estimates it when it wraps a title
+    (figure_style.text_width), which errs on the wide side: a text named here may still fit in the font of the build
+    machine, but it would be cut in a font a tenth wider, and a reader's device chooses the font. A text element this
+    function cannot read is named too, so that nothing passes unread."""
+    content, found = path.read_text(encoding="utf-8"), []
+    kept = figure_style.EDITION
+    figure_style.set_edition("narrow" if path.name.endswith(".narrow.svg") else "wide")
+    try:
+        read = TEXT_ELEMENT.findall(content)
+        if len(read) != len(re.findall(r"<text\b", content)):
+            found.append(f"{path.name}: a text element is not written as the figure style writes it")
+        for x, cls, anchor, body in read:
+            classes = cls.split()
+            kind = "title" if "t" in classes else "small" if "s" in classes else "text"
+            plain = figure_style.plain_length(body).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+            width = figure_style.text_width(plain, kind)
+            left = float(x) - (width if anchor == "end" else width / 2.0 if anchor == "middle" else 0.0)
+            if left < -slack:
+                found.append(f"{path.name}: the text {plain!r} starts left of the canvas")
+            if left + width > figure_style.WIDTH + slack:
+                found.append(f"{path.name}: the text {plain!r} runs past the right edge of the canvas")
+    finally:
+        figure_style.set_edition(kept)
+    return found
+
+
+def text_stays_on_the_canvas(case, out: str, prefix: str = "", slack: float = 0.0) -> None:
+    """No text of a figure of the folder reaches past the left or right edge of its canvas, in any edition."""
+    found = [line for path in sorted((ROOT / out).glob(prefix + "*.svg")) for line in texts_past_the_canvas(path, slack)]
+    case.assertEqual(found, [], "give the text room or shorten it")
+
+
+# ---- interactive figures (docs/website-integration.md)
+# Lower-case Latin that is no English word left untranslated: functions and subscripts in common use, and units
+# written in lower case, with a prefix or without (krad/s, kvar).
+LATIN_IN_CHINESE = re.compile(r"sin|cos|tan|exp|log|max|min|rms|avg|[kmnpu]?(?:rad|var|deg|ppm|dec|div|bit)")
+
+
+def chinese_texts(node):
+    """Every Chinese text of a manifest."""
+    if isinstance(node, dict):
+        if isinstance(node.get("zh-CN"), str):
+            yield node["zh-CN"]
+        for value in node.values():
+            yield from chinese_texts(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from chinese_texts(value)
+
+
+def untranslated(data: dict, allowed=()) -> list[tuple[str, str]]:
+    """English words left in the Chinese texts of a manifest: (word, text). Names, abbreviations and units are none."""
+    return [(word, string) for string in chinese_texts(data) for word in re.findall(r"(?<![A-Za-z])[a-z]{3,}(?![A-Za-z])", string)
+            if not LATIN_IN_CHINESE.fullmatch(word) and word not in allowed]
+
+
+def visible_text(svg: str) -> str:
+    """What a reader sees drawn in a figure: its text without markup; title, description and style sheet left out."""
+    return re.sub(r"<[^>]+>", "", re.sub(r"<(title|desc|style)\b.*?</\1>", "", svg, flags=re.S))
+
+
+def manifest(out: str, name: str) -> dict:
+    return json.loads((ROOT / out / f"{name}.interactive.json").read_text(encoding="utf-8"))
+
+
+def frame_texts(out: str, name: str, step: dict) -> dict[str, str]:
+    """The drawn text of every file of a step's frame, without markup: file name -> text."""
+    return {file.name: visible_text(file.read_text(encoding="utf-8"))
+            for file in interactive.variants(ROOT / out, step["frame"], manifest(out, name)["languages"]).values()}
+
+
+def frames_show(case, out: str, name: str, values: list[str], rows: list[dict]) -> None:
+    """Step by step: the value of the parameter, the read-outs, and that every file of the frame prints them.
+
+    `values`: the value text of each step (English). `rows`: for each step {"readouts": {"en": [...], "zh-CN":
+    [...]}, "drawn": [...]} with the read-out texts as the test formats them from the lab and the strings every file
+    of the step's frame must show."""
+    data = manifest(out, name)
+    case.assertEqual([step["value"]["en"] for step in data["steps"]], values, name)
+    case.assertEqual(len(rows), len(data["steps"]), name)
+    for step, row in zip(data["steps"], rows):
+        for language in ("en", "zh-CN"):
+            case.assertEqual([r["value"][language] for r in step["readouts"]], row["readouts"][language], f"{name} {step['value']['en']} ({language})")
+        for file, content in frame_texts(out, name, step).items():
+            for string in row["drawn"]:
+                case.assertIn(string, content, f"{file} does not show {string}")
+
+
+def interactive_figures_follow_the_contract(case, text, out: str, expected: dict[str, list[str]], allowed=()) -> None:
+    """The interactive figures of a folder: `expected` names them lesson by lesson, in the order the lesson links them."""
+    schema = json.loads((ROOT / interactive.SCHEMA_PATH).read_text(encoding="utf-8"))
+    case.assertEqual(sorted(name for names in expected.values() for name in names),
+                     sorted(p.name[:-len(".interactive.json")] for p in (ROOT / out).glob("*.interactive.json")))
+    for slug, names in expected.items():
+        linked = [Path(target).name for _, target in catalogue.IMAGE.findall(text(slug))]
+        found = [name[:-4] for name in linked if (ROOT / out / name.replace(".svg", ".interactive.json")).is_file()]
+        case.assertEqual(found, names, slug)
+        case.assertLessEqual(len(found), interactive.MAX_PER_LESSON, slug)
+        for name in names:
+            data = interactive.check(ROOT / out / f"{name}.interactive.json", schema)
+            case.assertEqual(data["languages"], ["en", "zh-CN"])
+            case.assertEqual(data["steps"][data["default"]]["frame"], data["figure"])  # the default step is the plain figure
+            case.assertEqual(untranslated(data, allowed), [], name)
+            for step in data["steps"]:
+                case.assertRegex(step["alt"]["zh-CN"], r"[\u4e00-\u9fff]")
+                # What a read-out says stands in the picture of its step, in both languages and editions.
+                for file, content in frame_texts(out, name, step).items():
+                    language = "zh-CN" if ".zh-CN" in file else "en"
+                    for readout in step["readouts"]:
+                        case.assertIn(readout["value"][language], content, f"{file} does not show {readout['value'][language]}")
+            # The caption of the figure says, in the lesson, that it can be changed on the website.
+            for language, phrase in (("en", "AIPE website"), ("zh-CN", "AIPE 网站")):
+                body = text(slug, language)
+                caption = body[body.index(f"{name}{'.zh-CN' if language == 'zh-CN' else ''}.svg"):].split("\n\n")[1]
+                case.assertIn(phrase, caption, f"{slug} ({language}): the caption of {name} does not say that the figure is interactive")
 
 
 def figures_are_static_accessible_vector_images(case, out: str) -> None:
@@ -132,3 +267,4 @@ def figures_are_static_accessible_vector_images(case, out: str) -> None:
             case.assertRegex(document.getElementsByTagName("title")[0].firstChild.data, r"[\u4e00-\u9fff]", path.name)
         # No drawn text may reach past the canvas.
         case.assertNotRegex(content, r'<text x="-', path.name)
+        case.assertEqual(texts_past_the_canvas(path), [], "give the text room or shorten it")

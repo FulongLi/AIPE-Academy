@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "t2-efficiency-curve",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load",
+    "kind": "range",
+    "label": {
+      "en": "Load",
+      "zh-CN": "负载率"
+    }
+  },
+  "default": 9,
+  "steps": [
+    {
+      "frame": "t2-efficiency-curve.f01",
+      "number": 0.1,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10%"
+      },
+      "alt": {
+        "en": "At 10 percent load the efficiency is 97.69 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 0.6 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "10% 负载时效率为 97.69%。恒定损耗 22.0 W，随负载平方增长的损耗 0.6 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "97.69 %",
+            "zh-CN": "97.69%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "0.6 W",
+            "zh-CN": "0.6 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve.f02",
+      "number": 0.2,
+      "value": {
+        "en": "20 %",
+        "zh-CN": "20%"
+      },
+      "alt": {
+        "en": "At 20 percent load the efficiency is 98.68 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 2.5 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "20% 负载时效率为 98.68%。恒定损耗 22.0 W，随负载平方增长的损耗 2.5 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.68 %",
+            "zh-CN": "98.68%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "2.5 W",
+            "zh-CN": "2.5 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve.f03",
+      "number": 0.3,
+      "value": {
+        "en": "30 %",
+        "zh-CN": "30%"
+      },
+      "alt": {
+        "en": "At 30 percent load the efficiency is 98.98 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 5.7 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "30% 负载时效率为 98.98%。恒定损耗 22.0 W，随负载平方增长的损耗 5.7 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.98 %",
+            "zh-CN": "98.98%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "5.7 W",
+            "zh-CN": "5.7 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve.f04",
+      "number": 0.4,
+      "value": {
+        "en": "40 %",
+        "zh-CN": "40%"
+      },
+      "alt": {
+        "en": "At 40 percent load the efficiency is 99.10 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 10.1 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "40% 负载时效率为 99.10%。恒定损耗 22.0 W，随负载平方增长的损耗 10.1 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.10 %",
+            "zh-CN": "99.10%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "10.1 W",
+            "zh-CN": "10.1 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve.f05",
+      "number": 0.5,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50%"
+      },
+      "alt": {
+        "en": "At 50 percent load the efficiency is 99.14 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 15.7 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "50% 负载时效率为 99.14%。恒定损耗 22.0 W，随负载平方增长的损耗 15.7 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.14 %",
+            "zh-CN": "99.14%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "15.7 W",
+            "zh-CN": "15.7 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve.f06",
+      "number": 0.6,
+      "value": {
+        "en": "60 %",
+        "zh-CN": "60%"
+      },
+      "alt": {
+        "en": "At 60 percent load the efficiency is 99.16 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 22.6 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "60% 负载时效率为 99.16%。恒定损耗 22.0 W，随负载平方增长的损耗 22.6 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.16 %",
+            "zh-CN": "99.16%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "22.6 W",
+            "zh-CN": "22.6 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve.f07",
+      "number": 0.7,
+      "value": {
+        "en": "70 %",
+        "zh-CN": "70%"
+      },
+      "alt": {
+        "en": "At 70 percent load the efficiency is 99.14 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 30.8 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "70% 负载时效率为 99.14%。恒定损耗 22.0 W，随负载平方增长的损耗 30.8 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.14 %",
+            "zh-CN": "99.14%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "30.8 W",
+            "zh-CN": "30.8 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve.f08",
+      "number": 0.8,
+      "value": {
+        "en": "80 %",
+        "zh-CN": "80%"
+      },
+      "alt": {
+        "en": "At 80 percent load the efficiency is 99.12 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 40.2 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "80% 负载时效率为 99.12%。恒定损耗 22.0 W，随负载平方增长的损耗 40.2 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.12 %",
+            "zh-CN": "99.12%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "40.2 W",
+            "zh-CN": "40.2 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve.f09",
+      "number": 0.9,
+      "value": {
+        "en": "90 %",
+        "zh-CN": "90%"
+      },
+      "alt": {
+        "en": "At 90 percent load the efficiency is 99.09 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 50.9 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "90% 负载时效率为 99.09%。恒定损耗 22.0 W，随负载平方增长的损耗 50.9 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.09 %",
+            "zh-CN": "99.09%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "50.9 W",
+            "zh-CN": "50.9 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t2-efficiency-curve",
+      "number": 1.0,
+      "value": {
+        "en": "100 %",
+        "zh-CN": "100%"
+      },
+      "alt": {
+        "en": "At 100 percent load the efficiency is 99.05 percent. The constant loss is 22.0 W and the loss that grows with the square of the load is 62.8 W. The best efficiency, 99.16 percent, lies at 59 percent load.",
+        "zh-CN": "100% 负载时效率为 99.05%。恒定损耗 22.0 W，随负载平方增长的损耗 62.8 W。最高效率 99.16% 出现在 59% 负载处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.05 %",
+            "zh-CN": "99.05%"
+          }
+        },
+        {
+          "label": {
+            "en": "Constant loss",
+            "zh-CN": "恒定损耗"
+          },
+          "value": {
+            "en": "22.0 W",
+            "zh-CN": "22.0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Square-law loss",
+            "zh-CN": "平方项损耗"
+          },
+          "value": {
+            "en": "62.8 W",
+            "zh-CN": "62.8 W"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -70,7 +70,7 @@ Drives are derated at low output frequency for this reason; here the margin of t
 
 ![Mean and peak junction temperature against time during an overload of 125 percent on a logarithmic time axis: the peak is at 129.6 degrees after 10 seconds and reaches the design limit of 150 degrees after 159 seconds](../../../assets/power-electronics/losses-and-thermal/t4-overload.svg)
 
-*Figure 6. Junction temperature after a step from rated load to 125 %.*
+*Figure 6. Junction temperature after a step from rated load to 125 %. On the AIPE website the duration of the overload can be changed.*
 
 A short overload is a step of loss on top of a steady state. An extra loss $$\Delta P$$ raises the junction by
 

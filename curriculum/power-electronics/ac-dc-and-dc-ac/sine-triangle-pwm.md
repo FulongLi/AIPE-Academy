@@ -14,7 +14,7 @@ The bridge can only switch between two levels, yet the load should see a sine wa
 
 ![A sinusoidal reference and a triangular carrier on top; below, the two-level pole voltage whose local average follows the reference](../../../assets/power-electronics/three-phase-inverter/l2-carrier-reference.svg)
 
-*Figure 1. Each leg compares its reference with a common triangular carrier: upper switch on while the reference is above the carrier.*
+*Figure 1. Each leg compares its reference with a common triangular carrier: upper switch on while the reference is above the carrier. On the AIPE website the modulation index can be changed.*
 
 ## The duty cycle follows the reference
 

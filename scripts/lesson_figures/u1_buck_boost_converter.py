@@ -4,7 +4,7 @@ from __future__ import annotations
 import functools
 
 import buck_boost_converter as lab  # noqa: E402
-from figure_tools import Schematic, sym, Figure, Plot, size, T, both, v, unit, MINUS, MU
+from figure_tools import Schematic, sym, Figure, Plot, size, T, both, narrow, v, unit, MINUS, MU
 
 OUT = "assets/power-electronics/buck-boost"
 PREFIX = "u1-"
@@ -75,7 +75,9 @@ def fig_waveforms(duty: float = 0.3) -> Figure:
     plot.xticks([0.0, 5.0, 10.0, 15.0, 20.0], ["0", "5", "10", "15", f"20 {MU}s"])
     fig.text(6.0, s * 1.0, T(f"Duty cycle {duty:.1f}: {MINUS}{v(row['output_voltage']):.1f} V at the output",
                              f"占空比 {duty:.1f}：输出 {MINUS}{v(row['output_voltage']):.1f} V"), "s")
-    fig.text(6.0, s * 2.4, T(f"inductor {v(row['inductor_current']):.2f} A on average; the devices block {v(row['blocking_voltage']):.1f} V",
+    # In the narrow edition the line is worded shorter, so that it ends inside the canvas at the size of a phone's text.
+    fig.text(6.0, s * 2.4, T(f"inductor average {v(row['inductor_current']):.2f} A; devices block {v(row['blocking_voltage']):.1f} V" if narrow() else
+                             f"inductor {v(row['inductor_current']):.2f} A on average; the devices block {v(row['blocking_voltage']):.1f} V",
                              f"电感电流平均 {v(row['inductor_current']):.2f} A；器件阻断 {v(row['blocking_voltage']):.1f} V"), "s secf")
     fig.cursor = s * 0.8
     fig.legend([("line", "s1", T("switch on", "开关导通")), ("line", "s2", T("diode conducts", "二极管导通"))])

@@ -20,7 +20,7 @@ A datasheet states dozens of figures, and each one is true only under the condit
 
 ![On-resistance against junction temperature: the typical curve rises from 40 milliohms at 25 degrees to 56 at 150 degrees, the maximum curve lies 30 percent higher](../../../assets/power-electronics/devices-and-gate-driving/d2-r-on-temperature.svg)
 
-*Figure 2. On-resistance of the representative device against junction temperature.*
+*Figure 2. On-resistance of the representative device against junction temperature. On the AIPE website the temperature at which it is read can be changed.*
 
 The headline $$R_{DS(on)}$$ is a typical value at 25 °C and at the full gate voltage. A device at work is hot, and the resistance of the example is then 1.4 times as high. Silicon MOSFETs rise more, often to twice the value.
 

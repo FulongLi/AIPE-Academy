@@ -53,6 +53,57 @@ def manifest(figure: str, parameter: dict, steps: list[dict], default: int, lang
             "default": default, "steps": steps}
 
 
+LANGUAGES = ("en", "zh-CN")
+
+
+def both(function, set_language) -> dict[str, str]:
+    """The value a function returns in each language, for the texts of a manifest.
+
+    `set_language(code)` sets the language of the figure script that calls and returns the one it had."""
+    out, kept = {}, set_language(LANGUAGES[0])
+    for language in LANGUAGES:
+        set_language(language)
+        out[language] = function()
+    set_language(kept)
+    return out
+
+
+def render_all(draw, set_language) -> dict[str, str]:
+    """One drawing in both languages and both editions: file-name suffix -> SVG text."""
+    import figure_style  # the checker itself needs no drawing code
+
+    out, kept = {}, set_language(LANGUAGES[0])
+    for language in LANGUAGES:
+        set_language(language)
+        for edition, tail in (("wide", ""), ("narrow", ".narrow")):
+            figure_style.set_edition(edition)
+            out[f"{'' if language == LANGUAGES[0] else '.' + language}{tail}.svg"] = draw().render()
+    set_language(kept)
+    figure_style.set_edition("wide")
+    return out
+
+
+def outputs(out: str, name: str, spec: dict, render_all, both) -> dict[str, str]:
+    """The frames and the manifest of one interactive figure: relative path -> text.
+
+    `spec` holds what a figure script says of the figure: `parameter` (id, kind, label as a function of the
+    language), `steps` (the values of the parameter), `default` (the value the plain figure shows), `frame` (value ->
+    Figure) and `describe` (value -> the step's value text, alt text and read-outs, each in both languages, and its
+    `number` where the parameter is a range). `render_all(draw)` and `both(function)` are the script's own, or
+    these of this module with its `set_language`."""
+    files, steps = {}, []
+    for index, value in enumerate(spec["steps"]):
+        frame = name if value == spec["default"] else frame_name(name, index)
+        if value != spec["default"]:
+            for tail, text in render_all(lambda: spec["frame"](value)).items():
+                files[f"{out}/{frame}{tail}"] = text
+        steps.append({"frame": frame, **spec["describe"](value)})
+    parameter = {"id": spec["parameter"]["id"], "kind": spec["parameter"]["kind"], "label": both(spec["parameter"]["label"])}
+    data = manifest(name, parameter, steps, list(spec["steps"]).index(spec["default"]), list(LANGUAGES))
+    files[f"{out}/{name}.interactive.json"] = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    return files
+
+
 def variants(folder: Path, frame: str, languages: list[str]) -> dict[tuple[str, str], Path]:
     """The files of one frame: (language, edition) -> path."""
     return {(language, edition): folder / f"{frame}{'' if language == 'en' else '.' + language}{tail}.svg"

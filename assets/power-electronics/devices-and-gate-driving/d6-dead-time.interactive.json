@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "d6-dead-time",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "dead-time",
+    "kind": "range",
+    "label": {
+      "en": "Dead time",
+      "zh-CN": "死区时间"
+    }
+  },
+  "default": 0,
+  "steps": [
+    {
+      "frame": "d6-dead-time",
+      "number": 150,
+      "value": {
+        "en": "150 ns",
+        "zh-CN": "150 ns"
+      },
+      "alt": {
+        "en": "Gate commands and output of a leg with a dead time of 150 ns, drawn much too long: in truth 0.15 % of the period. The output pulse is shorter or longer by one dead time, 1.206 V of average voltage; the fundamental is off by 0.46 %.",
+        "zh-CN": "死区为 150 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.15 %。输出脉冲缩短或加长一个死区，相当于平均电压 1.206 V；基波偏差 0.46 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Share of the period",
+            "zh-CN": "占周期的比例"
+          },
+          "value": {
+            "en": "0.15 %",
+            "zh-CN": "0.15 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Average voltage error",
+            "zh-CN": "平均电压偏差"
+          },
+          "value": {
+            "en": "1.206 V",
+            "zh-CN": "1.206 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental error",
+            "zh-CN": "基波偏差"
+          },
+          "value": {
+            "en": "0.46 %",
+            "zh-CN": "0.46 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d6-dead-time.f02",
+      "number": 200,
+      "value": {
+        "en": "200 ns",
+        "zh-CN": "200 ns"
+      },
+      "alt": {
+        "en": "Gate commands and output of a leg with a dead time of 200 ns, drawn much too long: in truth 0.20 % of the period. The output pulse is shorter or longer by one dead time, 1.608 V of average voltage; the fundamental is off by 0.61 %.",
+        "zh-CN": "死区为 200 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.20 %。输出脉冲缩短或加长一个死区，相当于平均电压 1.608 V；基波偏差 0.61 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Share of the period",
+            "zh-CN": "占周期的比例"
+          },
+          "value": {
+            "en": "0.20 %",
+            "zh-CN": "0.20 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Average voltage error",
+            "zh-CN": "平均电压偏差"
+          },
+          "value": {
+            "en": "1.608 V",
+            "zh-CN": "1.608 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental error",
+            "zh-CN": "基波偏差"
+          },
+          "value": {
+            "en": "0.61 %",
+            "zh-CN": "0.61 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d6-dead-time.f03",
+      "number": 300,
+      "value": {
+        "en": "300 ns",
+        "zh-CN": "300 ns"
+      },
+      "alt": {
+        "en": "Gate commands and output of a leg with a dead time of 300 ns, drawn much too long: in truth 0.30 % of the period. The output pulse is shorter or longer by one dead time, 2.412 V of average voltage; the fundamental is off by 0.92 %.",
+        "zh-CN": "死区为 300 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.30 %。输出脉冲缩短或加长一个死区，相当于平均电压 2.412 V；基波偏差 0.92 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Share of the period",
+            "zh-CN": "占周期的比例"
+          },
+          "value": {
+            "en": "0.30 %",
+            "zh-CN": "0.30 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Average voltage error",
+            "zh-CN": "平均电压偏差"
+          },
+          "value": {
+            "en": "2.412 V",
+            "zh-CN": "2.412 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental error",
+            "zh-CN": "基波偏差"
+          },
+          "value": {
+            "en": "0.92 %",
+            "zh-CN": "0.92 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d6-dead-time.f04",
+      "number": 400,
+      "value": {
+        "en": "400 ns",
+        "zh-CN": "400 ns"
+      },
+      "alt": {
+        "en": "Gate commands and output of a leg with a dead time of 400 ns, drawn much too long: in truth 0.40 % of the period. The output pulse is shorter or longer by one dead time, 3.216 V of average voltage; the fundamental is off by 1.22 %.",
+        "zh-CN": "死区为 400 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.40 %。输出脉冲缩短或加长一个死区，相当于平均电压 3.216 V；基波偏差 1.22 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Share of the period",
+            "zh-CN": "占周期的比例"
+          },
+          "value": {
+            "en": "0.40 %",
+            "zh-CN": "0.40 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Average voltage error",
+            "zh-CN": "平均电压偏差"
+          },
+          "value": {
+            "en": "3.216 V",
+            "zh-CN": "3.216 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental error",
+            "zh-CN": "基波偏差"
+          },
+          "value": {
+            "en": "1.22 %",
+            "zh-CN": "1.22 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d6-dead-time.f05",
+      "number": 500,
+      "value": {
+        "en": "500 ns",
+        "zh-CN": "500 ns"
+      },
+      "alt": {
+        "en": "Gate commands and output of a leg with a dead time of 500 ns, drawn much too long: in truth 0.50 % of the period. The output pulse is shorter or longer by one dead time, 4.020 V of average voltage; the fundamental is off by 1.53 %.",
+        "zh-CN": "死区为 500 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.50 %。输出脉冲缩短或加长一个死区，相当于平均电压 4.020 V；基波偏差 1.53 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Share of the period",
+            "zh-CN": "占周期的比例"
+          },
+          "value": {
+            "en": "0.50 %",
+            "zh-CN": "0.50 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Average voltage error",
+            "zh-CN": "平均电压偏差"
+          },
+          "value": {
+            "en": "4.020 V",
+            "zh-CN": "4.020 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental error",
+            "zh-CN": "基波偏差"
+          },
+          "value": {
+            "en": "1.53 %",
+            "zh-CN": "1.53 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d6-dead-time.f06",
+      "number": 600,
+      "value": {
+        "en": "600 ns",
+        "zh-CN": "600 ns"
+      },
+      "alt": {
+        "en": "Gate commands and output of a leg with a dead time of 600 ns, drawn much too long: in truth 0.60 % of the period. The output pulse is shorter or longer by one dead time, 4.824 V of average voltage; the fundamental is off by 1.83 %.",
+        "zh-CN": "死区为 600 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.60 %。输出脉冲缩短或加长一个死区，相当于平均电压 4.824 V；基波偏差 1.83 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Share of the period",
+            "zh-CN": "占周期的比例"
+          },
+          "value": {
+            "en": "0.60 %",
+            "zh-CN": "0.60 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Average voltage error",
+            "zh-CN": "平均电压偏差"
+          },
+          "value": {
+            "en": "4.824 V",
+            "zh-CN": "4.824 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental error",
+            "zh-CN": "基波偏差"
+          },
+          "value": {
+            "en": "1.83 %",
+            "zh-CN": "1.83 %"
+          }
+        }
+      ]
+    }
+  ]
+}

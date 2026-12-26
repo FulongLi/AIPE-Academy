@@ -1,20 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 275.44" width="720" height="450.72" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 315.06" width="720" height="515.56" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">只有正负伏秒相互抵消，电流才会周而复始</title>
 <desc id="figure-desc">并排的两种情况，上面是电感电压，下面是电感电流。左边：每个周期电压一半时间为正、一半时间为负，两块阴影面积相等，电流是 0.4 A 的三角波，每个周期回到起点。右边：正电压在 10 微秒中占 6 微秒，面积更大，每个周期结束时电流比开始时高 0.16 A。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">只有正负伏秒相互抵消，电流才会周而复始</text>
 <text x="6" y="22.55" class="s secf">150 μH 上加 ±12 V，三个 10 μs 的周期；左边正负各半，右边为 6 μs 对 4 μs</text>
-<g transform="translate(0 27.99)">
+<g transform="translate(0 29.15)">
 <line x1="40" y1="71" x2="216" y2="71" class="grid thin"/>
 <text x="36.33" y="73.57" class="s secf num" text-anchor="end">−12</text>
 <line x1="40" y1="15" x2="216" y2="15" class="grid thin"/>
 <text x="36.33" y="17.57" class="s secf num" text-anchor="end">12 V</text>
 <line x1="40" y1="43" x2="216" y2="43" class="zero thin"/>
-<line x1="40" y1="158" x2="216" y2="158" class="grid thin"/>
-<text x="36.33" y="160.57" class="s secf num" text-anchor="end">0.4</text>
-<line x1="40" y1="118" x2="216" y2="118" class="grid thin"/>
-<text x="36.33" y="120.57" class="s secf num" text-anchor="end">0.8 A</text>
-<line x1="40" y1="198" x2="216" y2="198" class="zero thin"/>
+<line x1="40" y1="234" x2="216" y2="234" class="grid thin"/>
+<line x1="40" y1="211.6" x2="216" y2="211.6" class="grid thin"/>
+<text x="36.33" y="214.17" class="s secf num" text-anchor="end">−0.8</text>
+<line x1="40" y1="189.2" x2="216" y2="189.2" class="grid thin"/>
+<line x1="40" y1="144.4" x2="216" y2="144.4" class="grid thin"/>
+<text x="36.33" y="146.97" class="s secf num" text-anchor="end">0.4</text>
+<line x1="40" y1="122" x2="216" y2="122" class="grid thin"/>
+<text x="36.33" y="124.57" class="s secf num" text-anchor="end">0.8 A</text>
+<line x1="40" y1="99.6" x2="216" y2="99.6" class="grid thin"/>
+<line x1="40" y1="166.8" x2="216" y2="166.8" class="zero thin"/>
 <polygon points="40,43 40,15 69.33,15 69.33,43" class="t1" style="stroke:none"/>
 <polygon points="69.33,43 69.33,71 98.67,71 98.67,43" class="t2" style="stroke:none"/>
 <polygon points="98.67,43 98.67,15 128,15 128,43" class="t1" style="stroke:none"/>
@@ -22,18 +27,21 @@
 <polygon points="157.33,43 157.33,15 186.67,15 186.67,43" class="t1" style="stroke:none"/>
 <polygon points="186.67,43 186.67,71 216,71 216,43" class="t2" style="stroke:none"/>
 <polyline points="40,15 69.33,15 69.33,71 98.67,71 98.67,15 128,15 128,71 157.33,71 157.33,15 186.67,15 186.67,71 216,71" class="s2 thick"/>
-<polyline points="40,198 69.33,158 98.67,198 128,158 157.33,198 186.67,158 216,198" class="s1 thick"/>
-<line x1="40" y1="208" x2="216" y2="208" class="zero thin"/>
-<text x="40" y="217.17" class="s secf num" text-anchor="middle">0</text>
-<text x="98.67" y="217.17" class="s secf num" text-anchor="middle">T</text>
-<text x="157.33" y="217.17" class="s secf num" text-anchor="middle">2T</text>
-<text x="216" y="217.17" class="s secf num" text-anchor="middle">3T</text>
+<polyline points="40,166.8 69.33,144.4 98.67,166.8 128,144.4 157.33,166.8 186.67,144.4 216,166.8" class="s1 thick"/>
+<text x="40" y="243.17" class="s secf num" text-anchor="middle">0</text>
+<text x="98.67" y="243.17" class="s secf num" text-anchor="middle">T</text>
+<text x="157.33" y="243.17" class="s secf num" text-anchor="middle">2T</text>
+<text x="216" y="243.17" class="s secf num" text-anchor="middle">3T</text>
 <line x1="240" y1="71" x2="416" y2="71" class="grid thin"/>
 <line x1="240" y1="15" x2="416" y2="15" class="grid thin"/>
 <line x1="240" y1="43" x2="416" y2="43" class="zero thin"/>
-<line x1="240" y1="158" x2="416" y2="158" class="grid thin"/>
-<line x1="240" y1="118" x2="416" y2="118" class="grid thin"/>
-<line x1="240" y1="198" x2="416" y2="198" class="zero thin"/>
+<line x1="240" y1="234" x2="416" y2="234" class="grid thin"/>
+<line x1="240" y1="211.6" x2="416" y2="211.6" class="grid thin"/>
+<line x1="240" y1="189.2" x2="416" y2="189.2" class="grid thin"/>
+<line x1="240" y1="144.4" x2="416" y2="144.4" class="grid thin"/>
+<line x1="240" y1="122" x2="416" y2="122" class="grid thin"/>
+<line x1="240" y1="99.6" x2="416" y2="99.6" class="grid thin"/>
+<line x1="240" y1="166.8" x2="416" y2="166.8" class="zero thin"/>
 <polygon points="240,43 240,15 275.2,15 275.2,43" class="t1" style="stroke:none"/>
 <polygon points="275.2,43 275.2,71 298.67,71 298.67,43" class="t2" style="stroke:none"/>
 <polygon points="298.67,43 298.67,15 333.87,15 333.87,43" class="t1" style="stroke:none"/>
@@ -41,14 +49,13 @@
 <polygon points="357.33,43 357.33,15 392.53,15 392.53,43" class="t1" style="stroke:none"/>
 <polygon points="392.53,43 392.53,71 416,71 416,43" class="t2" style="stroke:none"/>
 <polyline points="240,15 275.2,15 275.2,71 298.67,71 298.67,15 333.87,15 333.87,71 357.33,71 357.33,15 392.53,15 392.53,71 416,71" class="s2 thick"/>
-<polyline points="240,198 275.2,150 298.67,182 333.87,134 357.33,166 392.53,118 416,150" class="s1 thick"/>
-<line x1="240" y1="208" x2="416" y2="208" class="zero thin"/>
-<text x="240" y="217.17" class="s secf num" text-anchor="middle">0</text>
-<text x="298.67" y="217.17" class="s secf num" text-anchor="middle">T</text>
-<text x="357.33" y="217.17" class="s secf num" text-anchor="middle">2T</text>
-<text x="416" y="217.17" class="s secf num" text-anchor="middle">3T</text>
+<polyline points="240,166.8 275.2,139.92 298.67,157.84 333.87,130.96 357.33,148.88 392.53,122 416,139.92" class="s1 thick"/>
+<text x="240" y="243.17" class="s secf num" text-anchor="middle">0</text>
+<text x="298.67" y="243.17" class="s secf num" text-anchor="middle">T</text>
+<text x="357.33" y="243.17" class="s secf num" text-anchor="middle">2T</text>
+<text x="416" y="243.17" class="s secf num" text-anchor="middle">3T</text>
 </g>
-<g transform="translate(0 251.61)">
+<g transform="translate(0 278.76)">
 <line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s2 thick"/>
 <text x="23.11" y="17.23" class="s">电感电压</text>
 <line x1="66.44" y1="14.89" x2="79.89" y2="14.89" class="s1 thick"/>
@@ -57,5 +64,6 @@
 <text x="185.26" y="17.23" class="s">正伏秒</text>
 <rect x="221.26" y="11.59" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
 <text x="231.53" y="17.23" class="s">负伏秒</text>
+<text x="6" y="30.8" class="s secf">右边：每个周期 +72 μV·s 和 −48 μV·s；电流每个周期变化 +0.16 A。</text>
 </g>
 </svg>

@@ -21,7 +21,9 @@ Assumptions
 Outputs (JSON)
     phase           voltage, current and angle of one phase at the source
     inductor        reactance, voltage and reactive power of the inductor
-    sending_end     voltage in front of the inductor (magnitude, peak, angle), power factor there
+    sending_end     voltage in front of the inductor (magnitude, peak, angle), power factor there;
+                    against_power_factor holds the current, the inductor voltage and that voltage
+                    for power factors from 0.99 to 0.5 at the same active power
     power           active, reactive and apparent power per phase and for three phases, at both ends
     series_rl       the impedance view of the same numbers: an equivalent resistance and reactance
 
@@ -52,6 +54,27 @@ import foundation_core as fc  # noqa: E402
 
 MODEL = "aipe-academy-phasors-ac-power-1"
 SAMPLES = 3600
+# Power factors at the source for which the sum of the arrows is also printed, in ascending order of the angle of lag.
+POWER_FACTORS = (0.99, 0.95, 0.9, 0.8, 0.7, 0.6, 0.5)
+
+
+def sending_end_row(e: float, power: float, power_factor: float, x: float) -> dict:
+    """The arrows of one phase for one power factor at the source: current, inductor voltage and their sum with E."""
+    phi = math.acos(power_factor)
+    i_rms = power / (3.0 * e * power_factor)
+    current = cmath.rect(i_rms, -phi)
+    v_l = 1j * x * current
+    u = e + v_l
+    if abs((u * current.conjugate()).real - power / 3.0) > 1e-9 * power:
+        raise ValueError("internal check failed: the active power differs between the two ends of the inductor")
+    return {
+        "power_factor": fc.q(power_factor, "1"), "current_lags_by": fc.q(math.degrees(phi), "deg"), "current_rms": fc.q(i_rms, "A"),
+        "inductor_voltage_rms": fc.q(abs(v_l), "V"),
+        "inductor_voltage_along_the_source_voltage": fc.q(v_l.real, "V"),
+        "inductor_voltage_at_a_right_angle_to_it": fc.q(v_l.imag, "V"),
+        "sending_end_voltage_rms": fc.q(abs(u), "V"), "sending_end_leads_the_source_by": fc.q(math.degrees(cmath.phase(u)), "deg"),
+        "plain_sum_of_the_magnitudes": fc.q(e + abs(v_l), "V"),
+    }
 
 
 def analyse(v_ll: float = 400.0, frequency: float = 50.0, power: float = 10e3, power_factor: float = 0.9, inductance: float = 2.5e-3) -> dict:
@@ -103,6 +126,7 @@ def analyse(v_ll: float = 400.0, frequency: float = 50.0, power: float = 10e3, p
             "leads_the_source_by": fc.q(math.degrees(cmath.phase(u)), "deg"),
             "plain_sum_of_the_magnitudes": fc.q(e + abs(v_l), "V"),
             "power_factor": fc.q(s_sending.real / abs(s_sending), "1"),
+            "against_power_factor": [sending_end_row(e, power, pf, x) for pf in POWER_FACTORS],
         },
         "power": {
             "per_phase_at_the_source": {"active": fc.q(s_source.real, "W"), "reactive": fc.q(s_source.imag, "var"), "apparent": fc.q(abs(s_source), "VA")},

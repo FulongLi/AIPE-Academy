@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "l5-step-response",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "crossover",
+    "kind": "range",
+    "label": {
+      "en": "Crossover frequency over switching frequency",
+      "zh-CN": "穿越频率 / 开关频率"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "l5-step-response.f01",
+      "number": 0.025,
+      "value": {
+        "en": "1/40",
+        "zh-CN": "1/40"
+      },
+      "alt": {
+        "en": "Crossover at 1/40 of the switching frequency, 251.25 Hz: the phase margin is 76.5°, the step overshoots by 0.0 % and stays within 2 % of the reference after 1.99 ms.",
+        "zh-CN": "穿越频率为开关频率的 1/40，即 251.25 Hz：相位裕度 76.5°，阶跃超调 0.0%，1.99 ms 后保持在给定的 ±2% 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "76.5°",
+            "zh-CN": "76.5°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调"
+          },
+          "value": {
+            "en": "0.0 %",
+            "zh-CN": "0.0%"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 2 % of the reference after",
+            "zh-CN": "进入给定 ±2% 所需时间"
+          },
+          "value": {
+            "en": "1.99 ms",
+            "zh-CN": "1.99 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l5-step-response.f02",
+      "number": 0.03333,
+      "value": {
+        "en": "1/30",
+        "zh-CN": "1/30"
+      },
+      "alt": {
+        "en": "Crossover at 1/30 of the switching frequency, 335 Hz: the phase margin is 72.0°, the step overshoots by 0.0 % and stays within 2 % of the reference after 1.29 ms.",
+        "zh-CN": "穿越频率为开关频率的 1/30，即 335 Hz：相位裕度 72.0°，阶跃超调 0.0%，1.29 ms 后保持在给定的 ±2% 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "72.0°",
+            "zh-CN": "72.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调"
+          },
+          "value": {
+            "en": "0.0 %",
+            "zh-CN": "0.0%"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 2 % of the reference after",
+            "zh-CN": "进入给定 ±2% 所需时间"
+          },
+          "value": {
+            "en": "1.29 ms",
+            "zh-CN": "1.29 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l5-step-response",
+      "number": 0.05,
+      "value": {
+        "en": "1/20",
+        "zh-CN": "1/20"
+      },
+      "alt": {
+        "en": "Crossover at 1/20 of the switching frequency, 502.5 Hz: the phase margin is 62.9°, the step overshoots by 2.2 % and stays within 2 % of the reference after 0.80 ms.",
+        "zh-CN": "穿越频率为开关频率的 1/20，即 502.5 Hz：相位裕度 62.9°，阶跃超调 2.2%，0.80 ms 后保持在给定的 ±2% 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "62.9°",
+            "zh-CN": "62.9°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调"
+          },
+          "value": {
+            "en": "2.2 %",
+            "zh-CN": "2.2%"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 2 % of the reference after",
+            "zh-CN": "进入给定 ±2% 所需时间"
+          },
+          "value": {
+            "en": "0.80 ms",
+            "zh-CN": "0.80 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l5-step-response.f04",
+      "number": 0.06667,
+      "value": {
+        "en": "1/15",
+        "zh-CN": "1/15"
+      },
+      "alt": {
+        "en": "Crossover at 1/15 of the switching frequency, 670 Hz: the phase margin is 53.7°, the step overshoots by 15 % and stays within 2 % of the reference after 0.80 ms.",
+        "zh-CN": "穿越频率为开关频率的 1/15，即 670 Hz：相位裕度 53.7°，阶跃超调 15%，0.80 ms 后保持在给定的 ±2% 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "53.7°",
+            "zh-CN": "53.7°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调"
+          },
+          "value": {
+            "en": "15 %",
+            "zh-CN": "15%"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 2 % of the reference after",
+            "zh-CN": "进入给定 ±2% 所需时间"
+          },
+          "value": {
+            "en": "0.80 ms",
+            "zh-CN": "0.80 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l5-step-response.f05",
+      "number": 0.1,
+      "value": {
+        "en": "1/10",
+        "zh-CN": "1/10"
+      },
+      "alt": {
+        "en": "Crossover at 1/10 of the switching frequency, 1005 Hz: the phase margin is 35.0°, the step overshoots by 49 % and stays within 2 % of the reference after 1.59 ms.",
+        "zh-CN": "穿越频率为开关频率的 1/10，即 1005 Hz：相位裕度 35.0°，阶跃超调 49%，1.59 ms 后保持在给定的 ±2% 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "35.0°",
+            "zh-CN": "35.0°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调"
+          },
+          "value": {
+            "en": "49 %",
+            "zh-CN": "49%"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 2 % of the reference after",
+            "zh-CN": "进入给定 ±2% 所需时间"
+          },
+          "value": {
+            "en": "1.59 ms",
+            "zh-CN": "1.59 ms"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l5-step-response.f06",
+      "number": 0.125,
+      "value": {
+        "en": "1/8",
+        "zh-CN": "1/8"
+      },
+      "alt": {
+        "en": "Crossover at 1/8 of the switching frequency, 1256.25 Hz: the phase margin is 20.6°, the step overshoots by 74 % and stays within 2 % of the reference after 3.08 ms.",
+        "zh-CN": "穿越频率为开关频率的 1/8，即 1256.25 Hz：相位裕度 20.6°，阶跃超调 74%，3.08 ms 后保持在给定的 ±2% 以内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "20.6°",
+            "zh-CN": "20.6°"
+          }
+        },
+        {
+          "label": {
+            "en": "Overshoot",
+            "zh-CN": "超调"
+          },
+          "value": {
+            "en": "74 %",
+            "zh-CN": "74%"
+          }
+        },
+        {
+          "label": {
+            "en": "Within 2 % of the reference after",
+            "zh-CN": "进入给定 ±2% 所需时间"
+          },
+          "value": {
+            "en": "3.08 ms",
+            "zh-CN": "3.08 ms"
+          }
+        }
+      ]
+    }
+  ]
+}

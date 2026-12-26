@@ -14,7 +14,7 @@ Loss leaves the device as heat, and the path it takes decides how hot the juncti
 
 ![Four temperatures along the heat path: junction 120.3, case 115.3, heat sink 112.8 and ambient 40 degrees Celsius, below the design limit of 150 and the device limit of 175 degrees](../../../assets/power-electronics/losses-and-thermal/t3-ladder.svg)
 
-*Figure 1. Temperatures along the heat path of one device at rated power.*
+*Figure 1. Temperatures along the heat path of one device at rated power. On the AIPE website the thermal resistance of the heat sink can be changed.*
 
 ## Heat flow as a circuit
 

@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "figure": "a3-spectrum",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "duty",
+    "kind": "range",
+    "label": {
+      "en": "Duty cycle of the rectangle",
+      "zh-CN": "矩形波的占空比"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "a3-spectrum.f01",
+      "number": 0.1,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10 %"
+      },
+      "alt": {
+        "en": "Duty cycle 10 percent: the bar of the average is 2.4 V high, the fundamental 4.72 V and the second harmonic 4.49 V. The harmonic of order 10 is missing.",
+        "zh-CN": "占空比 10 %：平均值的柱高 2.4 V，基波 4.72 V，2 次谐波 4.49 V。10 次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "2.4 V",
+            "zh-CN": "2.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "4.72 V",
+            "zh-CN": "4.72 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "4.49 V",
+            "zh-CN": "4.49 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a3-spectrum.f02",
+      "number": 0.2,
+      "value": {
+        "en": "20 %",
+        "zh-CN": "20 %"
+      },
+      "alt": {
+        "en": "Duty cycle 20 percent: the bar of the average is 4.8 V high, the fundamental 8.98 V and the second harmonic 7.27 V. The harmonics of order 5, 10 and 15 are missing.",
+        "zh-CN": "占空比 20 %：平均值的柱高 4.8 V，基波 8.98 V，2 次谐波 7.27 V。5、10、15 次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "4.8 V",
+            "zh-CN": "4.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "8.98 V",
+            "zh-CN": "8.98 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "7.27 V",
+            "zh-CN": "7.27 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a3-spectrum.f03",
+      "number": 0.3,
+      "value": {
+        "en": "30 %",
+        "zh-CN": "30 %"
+      },
+      "alt": {
+        "en": "Duty cycle 30 percent: the bar of the average is 7.2 V high, the fundamental 12.36 V and the second harmonic 7.27 V. The harmonic of order 10 is missing.",
+        "zh-CN": "占空比 30 %：平均值的柱高 7.2 V，基波 12.36 V，2 次谐波 7.27 V。10 次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "7.2 V",
+            "zh-CN": "7.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "12.36 V",
+            "zh-CN": "12.36 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "7.27 V",
+            "zh-CN": "7.27 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a3-spectrum.f04",
+      "number": 0.4,
+      "value": {
+        "en": "40 %",
+        "zh-CN": "40 %"
+      },
+      "alt": {
+        "en": "Duty cycle 40 percent: the bar of the average is 9.6 V high, the fundamental 14.53 V and the second harmonic 4.49 V. The harmonics of order 5, 10 and 15 are missing.",
+        "zh-CN": "占空比 40 %：平均值的柱高 9.6 V，基波 14.53 V，2 次谐波 4.49 V。5、10、15 次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "9.6 V",
+            "zh-CN": "9.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "14.53 V",
+            "zh-CN": "14.53 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "4.49 V",
+            "zh-CN": "4.49 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a3-spectrum",
+      "number": 0.5,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "Duty cycle 50 percent: the bar of the average is 12.0 V high, the fundamental 15.28 V and the second harmonic 0.00 V. The even multiples are missing.",
+        "zh-CN": "占空比 50 %：平均值的柱高 12.0 V，基波 15.28 V，2 次谐波 0.00 V。偶数次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "12.0 V",
+            "zh-CN": "12.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "15.28 V",
+            "zh-CN": "15.28 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "0.00 V",
+            "zh-CN": "0.00 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a3-spectrum.f06",
+      "number": 0.6,
+      "value": {
+        "en": "60 %",
+        "zh-CN": "60 %"
+      },
+      "alt": {
+        "en": "Duty cycle 60 percent: the bar of the average is 14.4 V high, the fundamental 14.53 V and the second harmonic 4.49 V. The harmonics of order 5, 10 and 15 are missing.",
+        "zh-CN": "占空比 60 %：平均值的柱高 14.4 V，基波 14.53 V，2 次谐波 4.49 V。5、10、15 次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "14.4 V",
+            "zh-CN": "14.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "14.53 V",
+            "zh-CN": "14.53 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "4.49 V",
+            "zh-CN": "4.49 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a3-spectrum.f07",
+      "number": 0.7,
+      "value": {
+        "en": "70 %",
+        "zh-CN": "70 %"
+      },
+      "alt": {
+        "en": "Duty cycle 70 percent: the bar of the average is 16.8 V high, the fundamental 12.36 V and the second harmonic 7.27 V. The harmonic of order 10 is missing.",
+        "zh-CN": "占空比 70 %：平均值的柱高 16.8 V，基波 12.36 V，2 次谐波 7.27 V。10 次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "16.8 V",
+            "zh-CN": "16.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "12.36 V",
+            "zh-CN": "12.36 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "7.27 V",
+            "zh-CN": "7.27 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a3-spectrum.f08",
+      "number": 0.8,
+      "value": {
+        "en": "80 %",
+        "zh-CN": "80 %"
+      },
+      "alt": {
+        "en": "Duty cycle 80 percent: the bar of the average is 19.2 V high, the fundamental 8.98 V and the second harmonic 7.27 V. The harmonics of order 5, 10 and 15 are missing.",
+        "zh-CN": "占空比 80 %：平均值的柱高 19.2 V，基波 8.98 V，2 次谐波 7.27 V。5、10、15 次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "19.2 V",
+            "zh-CN": "19.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "8.98 V",
+            "zh-CN": "8.98 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "7.27 V",
+            "zh-CN": "7.27 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a3-spectrum.f09",
+      "number": 0.9,
+      "value": {
+        "en": "90 %",
+        "zh-CN": "90 %"
+      },
+      "alt": {
+        "en": "Duty cycle 90 percent: the bar of the average is 21.6 V high, the fundamental 4.72 V and the second harmonic 4.49 V. The harmonic of order 10 is missing.",
+        "zh-CN": "占空比 90 %：平均值的柱高 21.6 V，基波 4.72 V，2 次谐波 4.49 V。10 次谐波不存在。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Average",
+            "zh-CN": "平均值"
+          },
+          "value": {
+            "en": "21.6 V",
+            "zh-CN": "21.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Fundamental",
+            "zh-CN": "基波"
+          },
+          "value": {
+            "en": "4.72 V",
+            "zh-CN": "4.72 V"
+          }
+        },
+        {
+          "label": {
+            "en": "2nd harmonic",
+            "zh-CN": "2 次谐波"
+          },
+          "value": {
+            "en": "4.49 V",
+            "zh-CN": "4.49 V"
+          }
+        }
+      ]
+    }
+  ]
+}

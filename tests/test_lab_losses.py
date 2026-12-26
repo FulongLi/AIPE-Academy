@@ -126,6 +126,15 @@ class PositionLabTests(unittest.TestCase):
         self.assertAlmostEqual(result["igbt"]["total"]["value"], 20.94, places=2)
         self.assertLess(result["fit"]["largest_difference_of_stored_coefficients_in_loss"]["value"], 0.005)
 
+    def test_the_sweep_of_the_switching_frequency_is_the_lab_run_at_each_of_them(self):
+        sweep = self.result["against_frequency"]["sweep"]
+        self.assertEqual([r["switching_frequency"]["value"] for r in sweep], list(position_lab.FREQUENCY_STEPS))
+        self.assertIn(lc.F_SW, position_lab.FREQUENCY_STEPS)
+        for row in sweep:
+            alone = position_lab.analyse(f_sw=row["switching_frequency"]["value"], fit=False, chain=False)["loss"]["at_junction_temperature"]
+            self.assertEqual({key: row[key] for key in alone}, alone)
+            self.assertAlmostEqual(row["conduction"]["value"] + row["switching"]["value"] + row["dead_time"]["value"], row["total"]["value"])
+
     def test_trends(self):
         rows = self.result["against_temperature"]
         self.assertEqual([r["conduction"]["value"] for r in rows], sorted(r["conduction"]["value"] for r in rows))
@@ -195,6 +204,21 @@ class BudgetLabTests(unittest.TestCase):
                                6 * lc.F_SW * lc.MOSFET.q_oss(lc.V_DC) * lc.V_DC)
         self.assertGreater(light["difference"]["value"], 0.0)
         self.assertAlmostEqual(sum(w["weight"]["value"] for w in result["weighted"]["weights"]), 1.0)
+
+    def test_the_sweep_of_the_load_is_the_budget_at_each_of_them(self):
+        rows, shape = self.result["against_load"], self.result["shape"]
+        self.assertEqual([r["load_share"]["value"] for r in rows], list(budget_lab.LOAD_STEPS))
+        for row in rows:
+            x = row["load_share"]["value"]
+            point = budget_lab.budget(x, 150.0, lc.F_SW, 1)
+            self.assertEqual((row["total_loss"]["value"], row["efficiency"]["value"]), (point["total"], point["efficiency"]))
+            self.assertAlmostEqual(row["output_power"]["value"] / (row["output_power"]["value"] + row["total_loss"]["value"]), row["efficiency"]["value"])
+            # The three parts are those of the fitted loss, which follows the budget closely.
+            self.assertEqual(row["constant_loss"]["value"], shape["constant_loss_a"]["value"])
+            self.assertAlmostEqual(row["proportional_loss"]["value"], shape["linear_loss_b_at_rated_load"]["value"] * x)
+            self.assertAlmostEqual(row["quadratic_loss"]["value"], shape["quadratic_loss_c_at_rated_load"]["value"] * x * x)
+            self.assertAlmostEqual(sum(row[key]["value"] for key in ("constant_loss", "proportional_loss", "quadratic_loss")), point["total"], delta=0.05)
+        self.assertEqual(rows[-1]["efficiency"]["value"], self.result["budget"]["efficiency"]["value"])
 
     def test_the_peak_lies_where_constant_and_quadratic_loss_are_equal(self):
         shape = self.result["shape"]
@@ -266,6 +290,16 @@ class ChainLabTests(unittest.TestCase):
         self.assertAlmostEqual(base - grease, self.result["interface"]["junction_lower_by"]["value"])
         self.assertAlmostEqual(chain_lab.analyse(t_ambient=55.0)["temperatures"]["junction"]["value"] - base, 15.0)
 
+    def test_the_sweep_of_the_heat_sink_is_the_lab_run_with_each_of_them(self):
+        rows = self.result["against_sink_resistance"]
+        self.assertEqual([r["sink_to_ambient"]["value"] for r in rows], list(chain_lab.SINK_STEPS))
+        self.assertIn(lc.R_SA, chain_lab.SINK_STEPS)
+        for row in rows:
+            alone = chain_lab.analyse(r_sa=row["sink_to_ambient"]["value"])
+            self.assertEqual({key: row[key] for key in alone["temperatures"]}, alone["temperatures"])
+            self.assertAlmostEqual(row["margin_to_design_limit"]["value"], alone["heat_sink"]["margin_to_design_limit"]["value"])
+            self.assertEqual(row["within_design_limit"], alone["heat_sink"]["within_design_limit"])
+
     def test_invalid_input_and_cli(self):
         for kwargs, pattern in (({"load": 1.5}, "outside the currents"), ({"t_ambient": 160.0}, "t_ambient must lie"), ({"r_sa": 0.0}, "positive")):
             with self.assertRaisesRegex(ValueError, pattern):
@@ -302,6 +336,20 @@ class TransientLabTests(unittest.TestCase):
         self.assertAlmostEqual(over["time_to_design_limit"]["value"], 208.6, delta=0.5)
         self.assertAlmostEqual(over["peak_at_end"]["value"], over["junction_at_end"]["value"] + over["peak_above_mean_during_overload"]["value"])
         self.assertLess(over["time_until_the_peak_reaches_the_design_limit"]["value"], over["time_to_design_limit"]["value"])
+
+    def test_the_sweep_of_the_overload_is_the_lab_run_for_each_duration(self):
+        over = self.result["overload"]
+        rows = over["against_duration"]
+        self.assertEqual([r["time"]["value"] for r in rows], list(transient_lab.OVERLOAD_TIMES))
+        default = rows[transient_lab.OVERLOAD_TIMES.index(10.0)]
+        self.assertEqual((default["junction"], default["rise"], default["peak"]), (over["junction_at_end"], over["rise"], over["peak_at_end"]))
+        for duration in (60.0, 300.0):
+            row, alone = rows[transient_lab.OVERLOAD_TIMES.index(duration)], transient_lab.analyse(overload_time=duration)["overload"]
+            self.assertEqual((row["junction"], row["rise"], row["peak"]), (alone["junction_at_end"], alone["rise"], alone["peak_at_end"]))
+        for row in rows:
+            self.assertAlmostEqual(row["peak_margin_to_design_limit"]["value"], lc.T_J_DESIGN - row["peak"]["value"])
+            self.assertEqual(row["peak_within_design_limit"], row["peak"]["value"] <= lc.T_J_DESIGN)
+        self.assertEqual([r["peak_within_design_limit"] for r in rows], [r["time"]["value"] < over["time_until_the_peak_reaches_the_design_limit"]["value"] for r in rows])
 
     def test_more_windows_do_not_change_the_ripple(self):
         coarse = transient_lab.junction_over_period(lc.loss_profile(I, 150.0, transient_lab.WINDOWS), 0.5)
@@ -392,6 +440,40 @@ class ElectroLabTests(unittest.TestCase):
         runaway = result["runaway"]
         self.assertAlmostEqual(runaway["this_device"]["load_at_design_limit"]["value"], 1.198, places=3)
         self.assertAlmostEqual(runaway["other_device"]["load_beyond_which_no_operating_point_exists"]["value"], 1.132, places=3)
+
+    def test_the_sweep_of_the_heat_sink_settles_until_the_last_step(self):
+        rows = self.result["against_sink_resistance"]
+        self.assertEqual([r["sink_to_ambient"]["value"] for r in rows], list(electro_lab.SINK_STEPS))
+        self.assertIn(lc.R_SA, electro_lab.SINK_STEPS)
+        self.assertTrue(no_nan(rows))
+        for row in rows[:-1]:
+            alone = electro_lab.analyse(r_sa=row["sink_to_ambient"]["value"])["loop"]
+            self.assertTrue(row["settles"])
+            for key in ("junction_temperature", "loop_gain", "iterations_to_within_one_kelvin", "outside_the_fitted_range"):
+                self.assertEqual(row[key], alone[key], key)
+            passes = row["iterates"]["value"]
+            self.assertEqual(len(passes), electro_lab.PASSES + 1)
+            self.assertEqual(passes, alone["iterates"]["value"][:electro_lab.PASSES + 1])
+            self.assertLess(row["loop_gain"]["value"], 1.0)
+        # The last heat sink leaves no operating point: the row says so and carries no number that does not exist,
+        # and the lab refuses that heat sink when it is asked for the operating point.
+        last = rows[-1]
+        self.assertFalse(last["settles"])
+        self.assertEqual([last[key] for key in ("junction_temperature", "loop_gain", "iterations_to_within_one_kelvin")], [None, None, None])
+        run = electro_lab.solve(1.0, last["sink_to_ambient"]["value"], 40.0, lc.MOSFET)["iterates"]
+        self.assertEqual(last["iterates"]["value"], run[:electro_lab.PASSES + 1])       # the first passes of a run ...
+        self.assertEqual(run, sorted(run))
+        self.assertGreater(run[-1], electro_lab.T_SEARCH)                               # ... that goes on to leave the search
+        self.assertGreater(run[-1] - run[-2], run[-2] - run[-3])                        # with steps that grow again: it runs away
+        with self.assertRaisesRegex(ValueError, "runs away"):
+            electro_lab.analyse(r_sa=last["sink_to_ambient"]["value"])
+        failed = run_cli("thermal_electro.py", "--r-sa", str(last["sink_to_ambient"]["value"]))
+        self.assertEqual(failed.returncode, 2)
+        # A run that has converged before the last pass printed stays at the temperature it settled at.
+        quick = electro_lab.sink_row(0.2, 0.05, 40.0, lc.MOSFET)
+        self.assertLess(len(electro_lab.solve(0.2, 0.05, 40.0, lc.MOSFET)["iterates"]), electro_lab.PASSES + 1)
+        self.assertEqual(len(quick["iterates"]["value"]), electro_lab.PASSES + 1)
+        self.assertEqual(quick["iterates"]["value"][-1], quick["junction_temperature"]["value"])
 
     def test_the_last_operating_point_is_where_loss_and_cooling_touch(self):
         last = self.result["runaway"]["other_device"]["load_beyond_which_no_operating_point_exists"]["value"]

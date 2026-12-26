@@ -23,13 +23,16 @@ Assumptions
 Outputs (JSON)
     switch_node         swing and slope the high-side driver rides on
     bootstrap           voltage, charge per period, smallest capacitance for ordinary PWM and
-                        for the clamp, recharge time and the duty-cycle limit it sets
+                        for the clamp, recharge time and the duty-cycle limit it sets; and, for a
+                        row of on-times of the upper switch, the bootstrap voltage over three
+                        switching periods that begin fully charged
     isolated            supply power, common-mode current through the barrier, immunity needed
     choice              which solution fits this design and a contrasting low-voltage one, with reasons
 
 Validation performed by the script
     The charge taken from the capacitor between recharges, computed from the gate-charge curve,
-    equals the capacitance times the droop for the capacitance returned.
+    equals the capacitance times the droop for the capacitance returned. Where the recharge
+    lasts three time constants or more, the voltage is restored to within 5 % of what was taken.
 
 Limits
     A model result, not a measurement. No leakage of the bootstrap diode or the capacitor, no
@@ -52,6 +55,10 @@ MODEL = "gate-drive-high-side-v1"
 V_SUPPLY, V_BOOT_DIODE, R_BOOT, V_UVLO = 18.0, 0.8, 5.0, 13.0
 I_Q_ISOLATED, C_ISOLATOR, C_SUPPLY = 5e-3, 2e-12, 10e-12
 E6 = (1.0, 1.5, 2.2, 3.3, 4.7, 6.8)
+# Shares of the switching period for which the upper switch is on, as the figure of the lesson steps through them;
+# the largest one that still leaves three time constants for the recharge is added to the row.
+UPPER_ON_SHARES = (0.2, 0.4, 0.6, 0.8, 0.95, 0.98)
+TRACE_PERIODS = 3
 
 
 def next_e6(value: float) -> float:
@@ -61,6 +68,44 @@ def next_e6(value: float) -> float:
         if step * decade >= value * (1.0 - 1e-9):
             return step * decade
     raise ValueError("unreachable")
+
+
+def bootstrap_trace(share: float, period: float, v_boot: float, q_gate: float, quiescent: float, capacitance: float,
+                    periods: int = TRACE_PERIODS, samples: int = 20) -> list[tuple[float, float]]:
+    """Bootstrap voltage over a few switching periods that begin fully charged: corner points (time, voltage).
+
+    At each turn-on of the upper switch the capacitor gives up the gate charge, while the switch is on it feeds the
+    quiescent current, and while the lower switch is on it recharges towards the bootstrap voltage through the
+    bootstrap resistance, as an RC circuit with the time constant R_BOOT times the capacitance.
+    """
+    tau, on_time = R_BOOT * capacitance, share * period
+    window = period - on_time
+    points, start, voltage = [], 0.0, v_boot
+    for _ in range(periods):
+        after_gate = voltage - q_gate / capacitance
+        lowest = after_gate - quiescent * on_time / capacitance
+        points += [(start, voltage), (start, after_gate), (start + on_time, lowest)]
+        points += [(start + on_time + window * k / samples, v_boot - (v_boot - lowest) * math.exp(-window * k / samples / tau))
+                   for k in range(1, samples + 1)]
+        start, voltage = start + period, points[-1][1]
+    return points
+
+
+def bootstrap_row(share: float, period: float, v_boot: float, q_gate: float, quiescent: float, capacitance: float) -> dict:
+    """What the trace of bootstrap_trace shows for one share of the period, and where the voltage would settle."""
+    on_time = share * period
+    window, tau = period - on_time, R_BOOT * capacitance
+    fall = (q_gate + quiescent * on_time) / capacitance
+    trace = bootstrap_trace(share, period, v_boot, q_gate, quiescent, capacitance)
+    kept = math.exp(-window / tau)          # share of the missing voltage that one recharge leaves missing
+    return {
+        "upper_switch_on_share": dev.q(share, "1"), "on_time": dev.q(on_time, "s"),
+        "recharge_time": dev.q(window, "s"), "recharge_time_in_time_constants": dev.q(window / tau, "1"),
+        "step_at_turn_on": dev.q(q_gate / capacitance, "V"), "fall_per_period": dev.q(fall, "V"),
+        "lowest_voltage_in_three_periods": dev.q(min(v for _, v in trace), "V"),
+        "voltage_after_three_periods": dev.q(trace[-1][1], "V"),
+        "lowest_voltage_in_steady_state": dev.q(v_boot - fall / (1.0 - kept), "V"),
+    }
 
 
 def choose(needs_negative_off_voltage: bool, longest_on_time: float, f_sw: float, capacitance_for_longest_on_time: float) -> dict:
@@ -112,9 +157,16 @@ def analyse(f_sw: float = dev.F_SW, droop: float = 0.5, clamp_time: float = 1.0 
     if recharge >= period:
         raise ValueError(f"recharging {c_chosen * 1e6:.2f} uF through {R_BOOT:.0f} Ohm takes {recharge * 1e6:.1f} us, longer than the switching "
                          f"period of {period * 1e6:.1f} us: allow more droop or use an isolated supply")
+    largest_share = 1.0 - recharge * f_sw
+    shares = sorted({*UPPER_ON_SHARES, largest_share})
     c_chosen_clamp = next_e6(2.0 * c_clamp)
     recharge_clamp = 3.0 * R_BOOT * c_chosen_clamp
 
+    rows = [bootstrap_row(share, period, v_boot, q_gate, quiescent, c_chosen) for share in shares]
+    for row in rows:    # three time constants or more restore all but 5 % of the fall
+        missing = v_boot - row["voltage_after_three_periods"]["value"]
+        if row["recharge_time_in_time_constants"]["value"] >= 3.0 - 1e-9 and missing > 0.06 * row["fall_per_period"]["value"]:
+            raise ValueError("internal check failed: three time constants do not restore the bootstrap voltage")
     bipolar = dev.gate_charge(device)
     swing = device.v_gs_on - device.v_gs_off
     gate_power = bipolar["q_g"] * swing * f_sw
@@ -139,8 +191,9 @@ def analyse(f_sw: float = dev.F_SW, droop: float = 0.5, clamp_time: float = 1.0 
                 "smallest_capacitance": dev.q(c_pwm, "F"), "chosen_capacitance": dev.q(c_chosen, "F"),
                 "droop_with_chosen_capacitance": dev.q(q_pwm / c_chosen, "V"),
                 "recharge_time_3_tau": dev.q(recharge, "s"),
-                "largest_duty_cycle_of_upper_switch": dev.q(1.0 - recharge * f_sw, "1"),
+                "largest_duty_cycle_of_upper_switch": dev.q(largest_share, "1"),
                 "average_recharge_current": dev.q(q_pwm * f_sw, "A"),
+                "against_on_time": rows,
             },
             "with_clamp": {
                 "on_time": dev.q(clamp_time, "s"), "charge": dev.q(q_clamp, "C"),

@@ -34,7 +34,7 @@ The constant part holds the control supply, the gate drivers, the core loss and 
 
 ![Efficiency against load: a steep rise at light load, a flat maximum of 99.16 percent at 59 percent load and a slow fall to 99.05 percent at rated power](../../../assets/power-electronics/losses-and-thermal/t2-efficiency-curve.svg)
 
-*Figure 3. Efficiency of the inverter against load.*
+*Figure 3. Efficiency of the inverter against load. On the AIPE website the load can be changed.*
 
 Efficiency compares the loss with the power $$P_{out}$$ delivered to the AC side:
 

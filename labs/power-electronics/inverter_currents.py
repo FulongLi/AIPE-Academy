@@ -22,6 +22,8 @@ Outputs (JSON)
     closed_forms       the same quantities for a sinusoidal current and a continuous duty cycle
     difference         closed form against switched model: the switching ripple the closed forms leave out
     device_stress      blocking voltage, peak, average and RMS current, and the conduction-loss example
+    against_current_angle   switch and diode current of the upper position for the same current amplitude at other
+                       angles of lag behind the source voltage, and at that of the operating point
     aipe_electrical    cross-check against AIPE-Electrical-Design v0.6.0 (sine-triangle PWM only)
     ngspice            cross-check against the executed ideal-element circuit, or why it was skipped
 
@@ -43,6 +45,7 @@ Reproduce
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import math
 import sys
 import tempfile
@@ -52,6 +55,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inverter_core as core  # noqa: E402
 
 MODEL = "three-phase-two-level-switch-and-dc-link-currents"
+LAG_ANGLES_DEG = (0.0, 45.0, 60.0, 75.0, 85.0)  # angles of lag tabulated beside that of the operating point
 
 
 def tool_comparison(op: core.OperatingPoint, scheme: str, position: dict, link: dict) -> dict:
@@ -116,6 +120,41 @@ def ngspice_comparison(op: core.OperatingPoint, scheme: str, enabled: bool) -> d
         "note": "Circuit of ideal elements generated and reduced by AIPE-Electrical-Design v0.6.0 (nearly lossless on purpose); "
                 "the 'switched_model' column is that package's own analytical model. A simulation, not a measurement.",
     }
+
+
+def at_lag_angle(op: core.OperatingPoint, degrees: float) -> core.OperatingPoint:
+    """The operating point with the same current amplitude lagging the source voltage by another angle: the active
+    power follows the cosine of the angle."""
+    factor = math.cos(math.radians(degrees))
+    return dataclasses.replace(op, power_factor=factor, power=op.power * factor / op.power_factor, leading=False)
+
+
+def angle_sweep(op: core.OperatingPoint, scheme: str = "spwm") -> list[dict]:
+    """How switch and diode of the upper position share the same current amplitude as the current falls behind the
+    source voltage. One row per angle, ascending; the angle of the operating point is one of them. Switched model."""
+    own = math.degrees(op.phi)
+    rows = []
+    for degrees in sorted({*LAG_ANGLES_DEG, own}):
+        point = op if degrees == own else at_lag_angle(op, degrees)
+        row = {
+            "current_lag_angle": core.q(degrees, "deg"), "is_the_operating_point": degrees == own,
+            "power_factor_at_source": core.q(point.power_factor, "1"), "power": core.q(point.power, "W"),
+            "phase_current_peak_fundamental": core.q(point.current_peak, "A"),
+            "modulation_index": core.q(point.modulation_index, "1"),
+            "bridge_voltage_lead_angle": core.q(math.degrees(point.bridge_angle), "deg"),
+            "displacement_factor_at_bridge": core.q(point.bridge_displacement_factor, "1"),
+            "modulation_index_times_displacement_factor": core.q(point.modulation_index * point.bridge_displacement_factor, "1"),
+        }
+        if point.modulation_index > core.LINEAR_LIMIT[scheme] + 1e-12:
+            row["skipped"] = "switching pattern not computed: at this angle the bridge voltage is outside the linear range of the scheme"
+        else:
+            position = core.position_currents(core.solve(point, scheme), phase=0, high_side=True)
+            row.update({
+                "forward_current_avg": core.q(position["forward_avg"], "A"), "forward_current_rms": core.q(position["forward_rms"], "A"),
+                "reverse_current_avg": core.q(position["reverse_avg"], "A"), "reverse_current_rms": core.q(position["reverse_rms"], "A"),
+            })
+        rows.append(row)
+    return rows
 
 
 def analyse(op: core.OperatingPoint | None = None, scheme: str = "spwm", r_on: float = 0.040, v_ce0: float = 1.0,
@@ -198,6 +237,7 @@ def analyse(op: core.OperatingPoint | None = None, scheme: str = "spwm", r_on: f
                 "six_positions_igbt_with_diode": core.q(6.0 * (igbt + diode), "W"),
             },
         },
+        "against_current_angle": angle_sweep(op, scheme),
         "aipe_electrical": tool_comparison(op, scheme, position, link),
         "ngspice": ngspice_comparison(op, scheme, run_ngspice),
         "assumptions": core.COMMON_ASSUMPTIONS + [

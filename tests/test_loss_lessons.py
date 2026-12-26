@@ -263,6 +263,178 @@ class FigureTests(unittest.TestCase):
         checks.figures_are_static_accessible_vector_images(self, figures.OUT)
 
 
+# The interactive figures of the five lessons, in the order each lesson links them.
+STEPPED = dict(zip(LESSONS, (["t1-frequency"], ["t2-efficiency-curve"], ["t3-ladder"], ["t4-overload"], ["t5-iteration"])))
+
+
+def against_limit(margin: float) -> dict[str, str]:
+    """Where a temperature stands against a limit, as a frame says it in each language."""
+    return {"en": f"{abs(margin):.1f} K {'below' if margin >= 0.0 else 'above'}", "zh-CN": f"{'低' if margin >= 0.0 else '高'} {abs(margin):.1f} K"}
+
+
+class LossInteractiveFigures(unittest.TestCase):
+    """One figure of each lesson can be stepped through on the website; every frame shows what the lab computes."""
+
+    def test_they_follow_the_contract(self):
+        checks.interactive_figures_follow_the_contract(self, text, figures.OUT, STEPPED)
+
+    def test_the_loss_against_frequency_shows_the_lab_values_at_every_frequency(self):
+        position = position_lab.analyse(fit=False, chain=False)
+        rows, hot = position["against_frequency"]["sweep"], position["loss"]["at_junction_temperature"]
+        self.assertEqual([v(r["switching_frequency"]) for r in rows], list(position_lab.FREQUENCY_STEPS))
+        wanted = []
+        for row in rows:
+            total = f(v(row["total"]), 1, "W")
+            parts = [(f(v(row[key]), 2, "W"), f(100 * v(row[key + "_share"]), 0)) for key in ("conduction", "switching")]
+            wanted.append({"readouts": {"en": [total] + [f"{watts} ({share} %)" for watts, share in parts],
+                                        "zh-CN": [total] + [f"{watts}（{share}%）" for watts, share in parts]},
+                           "drawn": [total, f"{v(row['switching_frequency']) / 1000:g} kHz"] + [watts for watts, _ in parts]})
+        checks.frames_show(self, figures.OUT, "t1-frequency", [f"{x / 1000:g} kHz" for x in position_lab.FREQUENCY_STEPS], wanted)
+        # Conduction does not move with the frequency and switching is in proportion to it; the two change places at
+        # the frequency the lesson names; the default step is the position of the worked example.
+        self.assertEqual(len({v(r["conduction"]) for r in rows}), 1)
+        for row in rows:
+            self.assertAlmostEqual(v(row["switching"]) / v(row["switching_frequency"]), v(hot["switching"]) / lc.F_SW)
+            self.assertEqual(v(row["switching"]) > v(row["conduction"]),
+                             v(row["switching_frequency"]) > v(position["against_frequency"]["frequency_where_switching_equals_conduction"]))
+        default = rows[position_lab.FREQUENCY_STEPS.index(lc.F_SW)]
+        self.assertEqual([v(default[key]) for key in ("conduction", "switching", "total")], [v(hot[key]) for key in ("conduction", "switching", "total")])
+
+    def test_the_efficiency_curve_shows_the_lab_values_at_every_load(self):
+        budget = budget_lab.analyse()
+        rows, shape = budget["against_load"], budget["shape"]
+        self.assertEqual([v(r["load_share"]) for r in rows], list(budget_lab.LOAD_STEPS))
+        wanted = []
+        for row in rows:
+            constant, square = f(v(row["constant_loss"]), 1, "W"), f(v(row["quadratic_loss"]), 1, "W")
+            wanted.append({"readouts": {"en": [f(100 * v(row["efficiency"]), 2, "%"), constant, square],
+                                        "zh-CN": [f(100 * v(row["efficiency"]), 2) + "%", constant, square]},
+                           "drawn": [f(100 * v(row["efficiency"]), 2), constant, square]})
+        checks.frames_show(self, figures.OUT, "t2-efficiency-curve", [f"{100 * x:.0f} %" for x in budget_lab.LOAD_STEPS], wanted)
+        # The three parts are the fitted loss and add up to the loss of the budget; the square-law part passes the
+        # constant one where the curve has its peak, and no step lies above that peak; the default step is rated power.
+        best = v(shape["load_of_best_efficiency_on_curve"])
+        for row in rows:
+            x = v(row["load_share"])
+            self.assertEqual(v(row["constant_loss"]), v(shape["constant_loss_a"]))
+            self.assertAlmostEqual(v(row["quadratic_loss"]), v(shape["quadratic_loss_c_at_rated_load"]) * x * x)
+            self.assertAlmostEqual(v(row["constant_loss"]) + v(row["proportional_loss"]) + v(row["quadratic_loss"]), v(row["total_loss"]), delta=0.05)
+            self.assertEqual(v(row["quadratic_loss"]) > v(row["constant_loss"]), x > best)
+            self.assertLessEqual(v(row["efficiency"]), v(shape["best_efficiency_on_curve"]))
+        self.assertEqual(max(rows, key=lambda r: v(r["efficiency"])), min(rows, key=lambda r: abs(v(r["load_share"]) - best)))
+        self.assertEqual(v(rows[-1]["efficiency"]), v(budget["budget"]["efficiency"]))
+
+    def test_the_ladder_shows_the_lab_values_for_every_heat_sink(self):
+        chain = chain_lab.analyse()
+        rows = chain["against_sink_resistance"]
+        self.assertEqual([v(r["sink_to_ambient"]) for r in rows], list(chain_lab.SINK_STEPS))
+        wanted = []
+        for row in rows:
+            junction, sink, margin = f(v(row["junction"]), 1, "°C"), f(v(row["sink"]), 1, "°C"), against_limit(v(row["margin_to_design_limit"]))
+            wanted.append({"readouts": {language: [junction, sink, margin[language]] for language in ("en", "zh-CN")},
+                           "drawn": [junction, f(v(row["case"]), 1, "°C"), sink, f(v(row["ambient"]), 0, "°C"), f(v(row["rise_sink_to_ambient"]), 1, "K"),
+                                     f"{v(row['sink_to_ambient']):.1f} K/W"]})
+        checks.frames_show(self, figures.OUT, "t3-ladder", [f"{r:.1f} K/W" for r in chain_lab.SINK_STEPS], wanted)
+        # Only the step across the heat sink grows, by the loss of the six devices on every K/W; the junction passes
+        # its design limit at the largest resistance the lab allows; the default step is the ladder of the lesson and
+        # the last one is the weak heat sink of its worked example.
+        loss, largest = v(chain["loss"]["on_the_sink"]), v(chain["heat_sink"]["largest_resistance_for_design_limit"])
+        for row in rows:
+            self.assertAlmostEqual(v(row["rise_sink_to_ambient"]), loss * v(row["sink_to_ambient"]))
+            self.assertAlmostEqual(v(row["junction"]) - v(row["sink"]), v(rows[0]["junction"]) - v(rows[0]["sink"]))
+            self.assertEqual(row["within_design_limit"], v(row["sink_to_ambient"]) <= largest)
+            self.assertEqual(row["within_design_limit"], v(row["margin_to_design_limit"]) >= 0.0)
+        default = rows[chain_lab.SINK_STEPS.index(lc.R_SA)]
+        self.assertEqual({key: default[key] for key in chain["temperatures"]}, chain["temperatures"])
+        self.assertEqual(v(default["margin_to_design_limit"]), v(chain["heat_sink"]["margin_to_design_limit"]))
+        self.assertAlmostEqual(v(rows[-1]["junction"]), v(chain_lab.analyse(r_sa=1.8)["temperatures"]["junction"]))
+
+    def test_the_overload_shows_the_lab_values_for_every_duration(self):
+        overload = transient_lab.analyse()["overload"]
+        rows = overload["against_duration"]
+        self.assertEqual([v(r["time"]) for r in rows], list(transient_lab.OVERLOAD_TIMES))
+        wanted = []
+        for row in rows:
+            mean, peak, margin = f(v(row["junction"]), 1, "°C"), f(v(row["peak"]), 1, "°C"), against_limit(v(row["peak_margin_to_design_limit"]))
+            wanted.append({"readouts": {language: [mean, peak, margin[language]] for language in ("en", "zh-CN")},
+                           "drawn": [mean, peak, f"{v(row['time']):g} s"]})
+        checks.frames_show(self, figures.OUT, "t4-overload", [f"{t:g} s" for t in transient_lab.OVERLOAD_TIMES], wanted)
+        # The longer the overload, the hotter; the peak rides on the mean by the same amount throughout and is below
+        # the limit exactly until the time the lab names; the longest step has all but reached the temperature the
+        # overload would settle at; the default step is the overload of 10 s of the worked example.
+        means = [v(r["junction"]) for r in rows]
+        self.assertEqual(means, sorted(means))
+        for row in rows:
+            self.assertAlmostEqual(v(row["peak"]) - v(row["junction"]), v(overload["peak_above_mean_during_overload"]))
+            self.assertEqual(row["peak_within_design_limit"], v(row["time"]) < v(overload["time_until_the_peak_reaches_the_design_limit"]))
+            self.assertAlmostEqual(v(row["rise"]), v(row["junction"]) - v(overload["junction_before"]))
+        self.assertLess(means[-1], v(overload["junction_if_it_lasted"]))
+        self.assertAlmostEqual(means[-1], v(overload["junction_if_it_lasted"]), delta=0.1)
+        default = rows[transient_lab.OVERLOAD_TIMES.index(10.0)]
+        self.assertEqual((v(default["junction"]), v(default["peak"])), (v(overload["junction_at_end"]), v(overload["peak_at_end"])))
+
+    def test_the_iteration_shows_the_lab_values_for_every_heat_sink_and_says_where_it_does_not_settle(self):
+        electro = electro_lab.analyse()
+        rows, loop = electro["against_sink_resistance"], electro["loop"]
+        self.assertEqual([v(r["sink_to_ambient"]) for r in rows], list(electro_lab.SINK_STEPS))
+        wanted, top = [], figures.ITERATION_SCALE[1]
+        for row in rows:
+            # A frame prints the passes it draws: the first five, or those before the line leaves the scale.
+            passes = v(row["iterates"])
+            drawn = [f"{v(row['sink_to_ambient']):.1f} K/W"] + [f(t, 1) for t in passes[:min(5, next((k for k, t in enumerate(passes) if t > top), 5))]]
+            if row["settles"]:
+                final, passes, gain = f(v(row["junction_temperature"]), 1, "°C"), row["iterations_to_within_one_kelvin"], f(v(row["loop_gain"]), 2)
+                wanted.append({"readouts": {"en": [f"settles at {final}", f"{passes} pass{'' if passes == 1 else 'es'}", gain],
+                                            "zh-CN": [f"稳定在 {final}", f"{passes} 圈", gain]}, "drawn": drawn + [final]})
+            else:
+                wanted.append({"readouts": {"en": ["does not settle", "never", "no operating point"], "zh-CN": ["不会稳定", "永远不会", "没有工作点"]},
+                               "drawn": drawn})
+        checks.frames_show(self, figures.OUT, "t5-iteration", [f"{r:.1f} K/W" for r in electro_lab.SINK_STEPS], wanted)
+        # A run that does not settle has no settled temperature, no loop gain and no number of passes: its frame
+        # says so in words and prints none of them.
+        manifest = checks.manifest(figures.OUT, "t5-iteration")
+        for step, row in zip(manifest["steps"], rows):
+            for file, content in checks.frame_texts(figures.OUT, "t5-iteration", step).items():
+                for phrase in ("稳定在", "环路增益") if ".zh-CN" in file else ("settles at", "loop gain"):
+                    self.assertEqual(phrase in content, row["settles"], f"{file}: {phrase}")
+                # The scale is the one of the lesson's own figure. A run that settles stays on it; the one that
+                # does not leaves it, and its frame says so and prints no pass from beyond the scale.
+                beyond = [f(t, 1) for t in v(row["iterates"]) if t > top]
+                self.assertEqual(bool(beyond), not row["settles"], file)
+                self.assertEqual(("超出刻度" if ".zh-CN" in file else "leaves the scale") in content, not row["settles"], file)
+                for number in beyond:
+                    self.assertNotIn(number, content, f"{file} prints {number}, which lies beyond its scale")
+            self.assertEqual("does not settle" in step["alt"]["en"], not row["settles"])
+            self.assertEqual("sketch" in step["alt"]["en"], row["settles"] and row["outside_the_fitted_range"])
+        # Only the last heat sink of the sweep leaves no operating point, and the lab refuses it when asked for one.
+        # Until then a worse heat sink gives a hotter junction, a larger loop gain below one and more passes.
+        self.assertEqual([r["settles"] for r in rows], [True] * (len(rows) - 1) + [False])
+        settled = rows[:-1]
+        for key in ("junction_temperature", "loop_gain"):
+            self.assertEqual([v(r[key]) for r in settled], sorted(v(r[key]) for r in settled))
+        self.assertLess(v(settled[-1]["loop_gain"]), 1.0)
+        counts = [r["iterations_to_within_one_kelvin"] for r in settled]
+        self.assertEqual(counts, sorted(counts))
+        for row in settled:
+            self.assertEqual(row["outside_the_fitted_range"], v(row["junction_temperature"]) > lc.MOSFET.t_j_max)
+            self.assertEqual(len(v(row["iterates"])), electro_lab.PASSES + 1)
+        last = rows[-1]
+        self.assertEqual((last["junction_temperature"], last["loop_gain"], last["iterations_to_within_one_kelvin"]), (None, None, None))
+        run = electro_lab.solve(1.0, v(last["sink_to_ambient"]), lc.T_AMBIENT, lc.MOSFET)["iterates"]
+        self.assertEqual(v(last["iterates"]), run[:electro_lab.PASSES + 1])
+        self.assertEqual(run, sorted(run))
+        self.assertGreater(run[-1], electro_lab.T_SEARCH)
+        self.assertGreater(run[-1] - run[-2], run[-2] - run[-3])                  # the steps grow again: it runs away
+        with self.assertRaisesRegex(ValueError, "runs away"):
+            electro_lab.analyse(r_sa=v(last["sink_to_ambient"]))
+        # The default step is the iteration of the worked example.
+        default = rows[electro_lab.SINK_STEPS.index(lc.R_SA)]
+        self.assertEqual(v(default["iterates"]), v(loop["iterates"])[:electro_lab.PASSES + 1])
+        self.assertLess(figures.ITERATION_SCALE[0], lc.T_AMBIENT)                  # the first pass starts on the scale
+        self.assertEqual((v(default["junction_temperature"]), v(default["loop_gain"]), default["iterations_to_within_one_kelvin"]),
+                         (v(loop["junction_temperature"]), v(loop["loop_gain"]), loop["iterations_to_within_one_kelvin"]))
+
+
 class Registration(unittest.TestCase):
     def test_the_lessons_are_registered_in_the_picture_first_form(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}

@@ -7,6 +7,10 @@ Every figure is drawn here, from the same lab code the lessons use, as an origin
     assets/power-electronics/devices-and-gate-driving/<name>.narrow.svg      narrow, for a phone
     assets/power-electronics/devices-and-gate-driving/<name>.zh-CN.svg and <name>.zh-CN.narrow.svg
 
+One figure of each lesson can be stepped through on the website (INTERACTIVE, below): its frames <name>.fNN.svg, with
+the same twins, and its manifest <name>.interactive.json are written beside it (scripts/interactive_figures.py). The
+plain figure is the frame of the default step, and every number a frame shows is a row of the lesson's lab.
+
     python scripts/build_device_figures.py          # redraw
     python scripts/build_device_figures.py --check  # fail if a committed figure is stale
 
@@ -19,6 +23,7 @@ datasheet or site.
 from __future__ import annotations
 
 import argparse
+import functools
 import math
 import sys
 from pathlib import Path
@@ -30,11 +35,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import device_core as dev  # noqa: E402
 import device_datasheet as datasheet_lab  # noqa: E402
 import device_quadrants as quadrants_lab  # noqa: E402
-import device_switching as switching_lab  # noqa: E402,F401
+import device_switching as switching_lab  # noqa: E402
 import gate_drive_dead_time as dead_time_lab  # noqa: E402
 import gate_drive_high_side as high_side_lab  # noqa: E402
 import gate_drive_sizing as sizing_lab  # noqa: E402
 import figure_style as lib  # noqa: E402
+import interactive_figures as interactive  # noqa: E402
 from figure_style import Figure, Plot, size, sym, units  # noqa: E402
 from schematic_kit import Schematic  # noqa: E402
 
@@ -59,6 +65,54 @@ def ns(seconds: float) -> float:
 
 def log_ticks(low: int, high: int) -> list[float]:
     return [float(k) for k in range(low, high + 1)]
+
+
+def v(quantity: dict) -> float:
+    return quantity["value"]
+
+
+@functools.lru_cache(maxsize=None)
+def lab(name: str) -> dict:
+    """The result of a lab with its default inputs; every number of a frame, a read-out or an alt text is read from it."""
+    return {"quadrants": quadrants_lab.analyse, "datasheet": datasheet_lab.analyse,
+            "switching": lambda: switching_lab.analyse(average=False), "sizing": sizing_lab.analyse,
+            "high_side": high_side_lab.analyse, "dead_time": dead_time_lab.analyse}[name]()
+
+
+def row_at(rows: list[dict], key: str, value: float) -> dict:
+    """The row of a sweep of a lab that belongs to one value of the parameter."""
+    return next(row for row in rows if v(row[key]) == value)
+
+
+def level(fig: Figure, write, every, own) -> None:
+    """Write what stands below the drawing area for the step `own` with `write(figure, step)` and leave the room
+    that the tallest of all steps needs, so that every frame of an interactive figure has the same canvas."""
+    tallest = 0.0
+    for step in every:
+        scratch = Figure(0.0, "", "", "")
+        scratch.cursor = fig.cursor
+        write(scratch, step)
+        tallest = max(tallest, scratch.cursor)
+    write(fig, own)
+    fig.cursor = tallest
+
+
+def fitted(fig: Figure) -> Figure:
+    """The drawing area of a frame is as high as what was drawn, which is the same in every step."""
+    fig.height = fig.bottom + units(6)
+    return fig
+
+
+def thin(points: list[tuple[float, float]], most: int = 420) -> list[tuple[float, float]]:
+    """A trace with no more points than a frame needs, the last one kept."""
+    stride = max(1, math.ceil(len(points) / most))
+    return points[::stride] + ([points[-1]] if (len(points) - 1) % stride else [])
+
+
+def turn_on_event(r_g: float, t_end: float) -> dev.Event:
+    """The turn-on of the circuit model with an external gate resistance, integrated at least to the end of the time axis."""
+    event = dev.simulate("on", r_g_ext=r_g)
+    return event if event.time[-1] >= t_end else dev.simulate("on", r_g_ext=r_g, duration=t_end)
 
 
 def note_model(fig: Figure, extra_en: str = "", extra_zh: str = "") -> None:
@@ -99,8 +153,10 @@ def quadrant_icon(fig: Figure, cx: float, cy: float, r: float, carries: set, blo
     fig.text(cx + 4, cy - r + size("small") * 0.3, sym("i"), "s secf", raw=True)
 
 
-def icon_grid(fig: Figure, items: list[tuple[set, set, str, str]]) -> None:
-    """Icons with a name and a secondary line each: three to a row in the wide edition, two in the narrow one."""
+def icon_grid(fig: Figure, items: list[tuple[set, set, str, str]], chosen: int | None = None) -> None:
+    """Icons with a name and a secondary line each: three to a row in the wide edition, two in the narrow one.
+
+    The icon numbered `chosen` stands on a tinted ground; the others are drawn as without it."""
     columns = 2 if lib.EDITION == "narrow" else 3
     r, cell = 30.0, 432.0 / columns
     top = 6.0
@@ -110,12 +166,19 @@ def icon_grid(fig: Figure, items: list[tuple[set, set, str, str]]) -> None:
         lowest = top
         for k, (carries, blocks, name, second) in enumerate(row):
             cx, cy = 4.0 + offset + cell * (k + 0.5), top + r
+            names, seconds = lib.wrap(name, "text", cell - 8.0), lib.wrap(second, "small", cell - 8.0) if second else []
+            last = cy + r + size("text") * (0.05 + 1.25 * len(names)) + size("small") * 1.25 * len(seconds)   # the last baseline
+            foot = last + (size("text") * 1.25 - size("small") * 1.25 if seconds else 0.0) + size("small") * 0.5
+            fig.see(foot)   # the ground of a chosen icon reaches as far, so every frame is as high
+            if start + k == chosen:
+                head = size("small") * 0.55 + 1.0   # above the letter i at the top of the plane
+                fig.rect(cx - cell / 2.0 + 4.0, top - head, cell - 8.0, foot - top + head, "accent thin", 4.0)
             quadrant_icon(fig, cx, cy, r, carries, blocks)
             y = cy + r + size("text") * 1.3
-            for line in lib.wrap(name, "text", cell - 8.0):
+            for line in names:
                 fig.text(cx, y, line, "", "middle")
                 y += size("text") * 1.25
-            for line in lib.wrap(second, "small", cell - 8.0) if second else []:
+            for line in seconds:
                 fig.text(cx, y, line, "s secf", "middle")
                 y += size("small") * 1.25
             lowest = max(lowest, y)
@@ -128,7 +191,27 @@ def icon_legend(fig: Figure) -> None:
                 ("line", "s2", T("blocks voltage while off", "关断时阻断的电压极性"))])
 
 
-def fig_arrangements() -> Figure:
+ARRANGEMENT_STEPS = ("all", *quadrants_lab.ARRANGEMENTS)   # the plain figure marks none of the five
+
+
+def arrangement_sentence(key: str) -> str:
+    """What one arrangement carries and blocks, in words, from the table of the lab."""
+    row = lab("quadrants")["arrangements"][key]
+    both_ways, both_signs = len(row["carries_current"]) == 2, len(row["blocks_voltage"]) == 2
+    name = T(*ARRANGEMENT_NAMES[key])
+    if LANG == "zh-CN":
+        carries = "两个方向的电流" if both_ways else ("与晶体管方向相反的电流" if row["carries_current"] == ["-"] else "一个方向的电流")
+        blocks = "两种极性的电压" if both_signs else "一种极性的电压"
+        return f"{name}：承载{carries}，阻断{blocks}" + (f"：{row['quadrants']} 象限。" if row["controlled"] else "；不可控。")
+    carries = "current in both directions" if both_ways else (
+        "current in the direction opposite to a transistor's" if row["carries_current"] == ["-"] else "current in one direction")
+    blocks = "both voltage polarities" if both_signs else "one voltage polarity"
+    tail = f": {row['quadrants']} quadrant" + ("s" if row["quadrants"] > 1 else "") if row["controlled"] else "; it has no gate"
+    return f"{name[0].upper()}{name[1:]}: carries {carries} and blocks {blocks}{tail}."
+
+
+def fig_arrangements(chosen: str = "all") -> Figure:
+    """The five arrangements; with `chosen` one of them stands on a tinted ground and a line says what it does."""
     fig = Figure(520, T("A device is described by the current it carries and the voltage it blocks", "一个器件由它能承载的电流方向和能阻断的电压极性来描述"),
                  T("Five arrangements in the current-voltage plane of a switch position", "五种器件组合在开关位置电流-电压平面上的表示"),
                  T("Five small current-voltage planes. A diode carries current in one direction and blocks one voltage polarity, "
@@ -136,16 +219,30 @@ def fig_arrangements() -> Figure:
                    "anti-parallel diode carries both current directions and blocks one polarity. A reverse-blocking switch carries "
                    "one current direction and blocks both polarities. Two transistors back to back carry both directions and block both polarities.",
                    "五个小的电流-电压平面。二极管只承载一个方向的电流、阻断一种极性的电压，且不可控；晶体管承载一个方向的电流、阻断一种极性；"
-                   "晶体管加反并联二极管承载两个方向的电流、阻断一种极性；逆阻型开关承载一个方向的电流、阻断两种极性；两个晶体管反向串联则两个方向、两种极性都可以。"))
+                   "晶体管加反并联二极管承载两个方向的电流、阻断一种极性；逆阻型开关承载一个方向的电流、阻断两种极性；两个晶体管反向串联则两个方向、两种极性都可以。"), fixed=True)
     items = []
     for key, value in quadrants_lab.ARRANGEMENTS.items():
         count = quadrants_lab.quadrants(value)
         second = T("no gate" if not value["controlled"] else f"{count} quadrant" + ("s" if count > 1 else ""),
                    "不可控" if not value["controlled"] else f"{count} 象限")
         items.append((value["carries"], value["blocks"], T(*ARRANGEMENT_NAMES[key]), second))
-    icon_grid(fig, items)
+    icon_grid(fig, items, None if chosen == "all" else ARRANGEMENT_STEPS.index(chosen) - 1)
+    fitted(fig)
     icon_legend(fig)
+    level(fig, lambda figure, key: None if key == "all" else figure.note(arrangement_sentence(key)), ARRANGEMENT_STEPS, chosen)
     return fig
+
+
+def arrangements_step(chosen: str) -> dict:
+    return {
+        "value": both(lambda: T("all five", "全部五种") if chosen == "all" else T(*ARRANGEMENT_NAMES[chosen])),
+        "alt": both(lambda: T("Five small current-voltage planes: diode, transistor, transistor with diode, reverse-blocking switch and "
+                              "bidirectional switch, each with the current directions it carries and the voltage polarities it blocks.",
+                              "五个小的电流-电压平面：二极管、晶体管、晶体管加反并联二极管、逆阻型开关和双向开关，各自标出能承载的电流方向和能阻断的电压极性。")
+                    if chosen == "all" else
+                    T("The five current-voltage planes, with one of them on a tinted ground. ", "五个电流-电压平面，其中一个带有底色。") + arrangement_sentence(chosen)),
+        "readouts": [],
+    }
 
 
 def fig_ideal_switch() -> Figure:
@@ -302,28 +399,66 @@ def fig_datasheet_map() -> Figure:
     return fig
 
 
-def fig_r_on_temperature() -> Figure:
-    spread = 1.3
+def r_on_row(t_j: float) -> dict:
+    return row_at(lab("datasheet")["on_resistance_against_temperature"], "junction_temperature", t_j)
+
+
+def fig_r_on_temperature(t_j: float = dev.T_HOT) -> Figure:
+    """On-resistance against junction temperature, read at `t_j`; one frame of the interactive figure."""
+    row, cold = r_on_row(t_j), r_on_row(25.0)
+    spread = v(lab("datasheet")["inputs"]["maximum_over_typical_on_resistance"])
+    typical, maximum = 1e3 * v(row["typical"]), 1e3 * v(row["maximum"])
     fig = Figure(240, T("On-resistance when hot is 1.4 times the headline figure", "热态导通电阻是标称值的 1.4 倍"),
                  T("On-resistance in milliohms against junction temperature", "导通电阻（毫欧）与结温"),
                  T("On-resistance against junction temperature from 25 to 175 degrees. The typical curve rises from 40 milliohms at 25 "
                    "degrees to 56 at 150 degrees. The maximum curve lies 30 percent higher and reaches 73 milliohms at 150 degrees.",
-                   "导通电阻随结温（25～175 °C）的变化。典型值曲线从 25 °C 的 40 mΩ 上升到 150 °C 的 56 mΩ；最大值曲线高 30%，150 °C 时达 73 mΩ。"))
+                   "导通电阻随结温（25～175 °C）的变化。典型值曲线从 25 °C 的 40 mΩ 上升到 150 °C 的 56 mΩ；最大值曲线高 30%，150 °C 时达 73 mΩ。"), fixed=True)
     plot = Plot(fig, 40, 8, 350, 190, (25.0, 175.0), (0.0, 90.0))
     plot.grid([20, 40, 60, 80], ["20", "40", "60", "80"], zero=False)
     plot.xaxis()
     ts = [25.0 + 1.5 * k for k in range(101)]
     plot.curve([(t, 1e3 * M.r_on(t)) for t in ts], "s1 thick")
     plot.curve([(t, 1e3 * spread * M.r_on(t)) for t in ts], "s1 thick dash")
-    for t in (25.0, 150.0):
-        plot.marker(t, 1e3 * M.r_on(t), "s1f")
-    plot.label(25, 40, "40", dx=6, dy=size("small") * 1.4)
-    plot.label(150, 56, "56", dx=-4, dy=size("small") * 1.5, anchor="middle")
+    fig.line(plot.px(t_j), plot.py(maximum), plot.px(t_j), plot.y + plot.h, "sec dash thin")   # where the two curves are read
+    plot.marker(25.0, 1e3 * v(cold["typical"]), "s1f")
+    plot.marker(t_j, typical, "s1f")
+    plot.marker(t_j, maximum, "s1f")
+    first = t_j == 25.0   # at the left edge the label of the maximum stands to the right of its marker
+    if not first:
+        plot.label(25, 1e3 * v(cold["typical"]), f"{1e3 * v(cold['typical']):.0f}", dx=6, dy=size("small") * 1.4)
+    plot.label(t_j, typical, f"{typical:.1f}", dx=6, dy=size("small") * 1.4)   # below the curve, clear of the dashed line
+    plot.label(t_j, maximum, f"{maximum:.1f}", dx=6 if first else -4, dy=-size("small") * 0.8, anchor="start" if first else "middle")
     plot.xticks([25, 75, 125, 150, 175], ["25 \u00b0C", "75", "125", "150", "175"])
+    fitted(fig)
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s1", T("typical", "典型值")), ("dash", "s1", T("maximum (1.3 times typical, assumed)", "最大值（取典型值的 1.3 倍，假设）"))])
-    note_model(fig)
+
+    def below(figure: Figure, t: float) -> None:
+        r = r_on_row(t)
+        figure.legend([("line", "s1", T(f"typical: {1e3 * v(r['typical']):.1f} m\u03a9 at {t:.0f} \u00b0C, {v(r['relative_to_25C']):.2f} times the value at 25 \u00b0C",
+                                        f"典型值：{t:.0f} \u00b0C 时 {1e3 * v(r['typical']):.1f} m\u03a9，为 25 \u00b0C 时的 {v(r['relative_to_25C']):.2f} 倍")),
+                       ("dash", "s1", T(f"maximum: {1e3 * v(r['maximum']):.1f} m\u03a9 ({spread:g} times typical, assumed)",
+                                        f"最大值：{1e3 * v(r['maximum']):.1f} m\u03a9（取典型值的 {spread:g} 倍，假设）"))])
+        note_model(figure)
+
+    level(fig, below, datasheet_lab.STEP_TEMPERATURES, t_j)
     return fig
+
+
+def r_on_step(t_j: float) -> dict:
+    row = r_on_row(t_j)
+    typical, maximum, ratio = 1e3 * v(row["typical"]), 1e3 * v(row["maximum"]), v(row["relative_to_25C"])
+    return {
+        "number": t_j,
+        "value": both(lambda: f"{t_j:.0f} \u00b0C"),
+        "alt": both(lambda: T(f"On-resistance against junction temperature, read at {t_j:.0f} degrees: typical {typical:.1f} milliohms, "
+                              f"{ratio:.2f} times the value at 25 degrees; maximum {maximum:.1f} milliohms.",
+                              f"导通电阻随结温变化的曲线，读数位置为 {t_j:.0f} \u00b0C：典型值 {typical:.1f} m\u03a9，为 25 \u00b0C 时的 {ratio:.2f} 倍；最大值 {maximum:.1f} m\u03a9。")),
+        "readouts": [
+            {"label": both(lambda: T("Typical", "典型值")), "value": both(lambda: f"{typical:.1f} m\u03a9")},
+            {"label": both(lambda: T("Maximum", "最大值")), "value": both(lambda: f"{maximum:.1f} m\u03a9")},
+            {"label": both(lambda: T("Relative to 25 \u00b0C", "相对 25 \u00b0C")), "value": both(lambda: T(f"{ratio:.2f} times", f"{ratio:.2f} 倍"))},
+        ],
+    }
 
 
 def fig_capacitances() -> Figure:
@@ -435,23 +570,27 @@ def window(event: dev.Event, t_end: float, series) -> list[tuple[float, float]]:
     return [(ns(t), y) for t, y in zip(event.time, series) if t <= t_end]
 
 
-def fig_turn_on() -> Figure:
-    on = dev.simulate("on")
-    t_end = 60e-9
-    t1 = dead_time_lab.threshold_time(on, M.v_th())
-    t2 = next(t for t, i in zip(on.time, on.i_drain) if i >= I_L)
-    t3 = next(t for t, v in zip(on.time, on.v_ds) if v <= 0.05 * V_DC)
+def turn_on_row(r_g: float) -> dict:
+    return row_at(lab("switching")["circuit_model"]["turn_on_against_gate_resistance"], "external_gate_resistance", r_g)
+
+
+def fig_turn_on(r_g: float = dev.R_G_EXT) -> Figure:
+    """The turn-on of the circuit model with the external gate resistance `r_g`; one frame of the interactive figure."""
+    row = turn_on_row(r_g)
+    t1, t2, t3 = v(row["gate_at_threshold_after"]), v(row["current_at_load_current_after"]), v(row["voltage_fallen_to_5_percent_after"])
+    t_end = 100e-9   # holds the slowest step
+    on = turn_on_event(r_g, t_end)
     fig = Figure(292, T("Turn-on: first the current rises, then the voltage falls", "开通：先是电流上升，然后电压才下降"),
                  T("Gate voltage, drain current and drain voltage against time in nanoseconds; the gate driver steps at 0", "栅极电压、漏极电流、漏极电压随时间（纳秒）的变化；驱动在 0 时刻跳变"),
                  T(f"Three traces of a turn-on at 800 V and 22.7 A. For {ns(t1):.0f} nanoseconds the gate voltage rises and nothing else "
                    f"happens. Then the drain current rises and reaches the load current after {ns(t2):.0f} nanoseconds, while the drain "
                    f"voltage stays near 800 V. Only then does the voltage fall, until about {ns(t3):.0f} nanoseconds, while the gate "
-                   f"voltage stays near its plateau and the current overshoots to {max(on.i_drain):.0f} A.",
+                   f"voltage stays near its plateau and the current overshoots to {v(row['drain_current_peak']):.0f} A.",
                    f"800 V、22.7 A 下一次开通的三条波形。前 {ns(t1):.0f} ns 只有栅压上升；随后漏极电流上升，在 {ns(t2):.0f} ns 时达到负载电流，此间漏极电压仍接近 800 V；"
-                   f"之后电压才下降，到约 {ns(t3):.0f} ns 结束，此间栅压停留在平台附近，电流过冲到 {max(on.i_drain):.0f} A。"))
+                   f"之后电压才下降，到约 {ns(t3):.0f} ns 结束，此间栅压停留在平台附近，电流过冲到 {v(row['drain_current_peak']):.0f} A。"), fixed=True)
     x, w, h, gap = 56.0, 340.0, 72.0, 22.0
     rows = [(on.v_gs, (-5.0, 19.0), [0, 10], ["0", "10 V"], "s1", sym("v", "GS")),
-            (on.i_drain, (-3.0, 44.0), [0, 20, 40], ["0", "20", "40 A"], "s2", sym("i", "D")),
+            (on.i_drain, (-3.0, 50.0), [0, 20, 40], ["0", "20", "40 A"], "s2", sym("i", "D")),
             (on.v_ds, (-60.0, 880.0), [0, 400, 800], ["0", "400", "800 V"], "s3", sym("v", "DS"))]
     for k, (series, yr, ticks, labels, cls, name) in enumerate(rows):
         plot = Plot(fig, x, 14.0 + k * (h + gap), w, h, (0.0, ns(t_end)), yr)
@@ -459,17 +598,47 @@ def fig_turn_on() -> Figure:
         plot.grid(ticks, labels)
         for t in (t1, t2):
             fig.line(plot.px(ns(t)), plot.y, plot.px(ns(t)), plot.y + plot.h, "sec dash thin")
-        plot.curve(window(on, t_end, series), cls + " thick")
-        plot.end(series[min(len(series) - 1, int(len(series) * t_end / on.time[-1]))], name)
+        trace = thin(window(on, t_end, series))
+        plot.curve(trace, cls + " thick")
+        plot.end(trace[-1][1], name)
         if k == 0:
             for number, (a, b) in zip("123", ((0.0, t1), (t1, t2), (t2, t3))):
                 fig.text(plot.px(ns((a + b) / 2)), plot.y - units(3), number, "s secf", "middle")
         if k == 2:
-            plot.xticks([0, 20, 40, 60], ["0", "20", "40", "60 ns"])
+            plot.xticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100 ns"])
+    fitted(fig)
     fig.cursor = size("small") * 0.9
-    fig.note(T("1 delay, 2 current rise, 3 voltage fall (gate at its plateau).", "1 延迟；2 电流上升；3 电压下降（栅压处于平台）。"))
-    note_model(fig)
+
+    def below(figure: Figure, r: float) -> None:
+        other = turn_on_row(r)
+        figure.note(T("1 delay, 2 current rise, 3 voltage fall (gate at its plateau).", "1 延迟；2 电流上升；3 电压下降（栅压处于平台）。"))
+        figure.note(T(f"External gate resistance {r:g} \u03a9: the voltage is down after {ns(v(other['voltage_fallen_to_5_percent_after'])):.1f} ns, "
+                      f"the current peaks at {v(other['drain_current_peak']):.1f} A, and the turn-on costs {1e6 * v(other['energy_dissipated_in_channel']):.1f} \u03bcJ.",
+                      f"外部栅极电阻 {r:g} \u03a9：电压在 {ns(v(other['voltage_fallen_to_5_percent_after'])):.1f} ns 时降完，"
+                      f"电流峰值 {v(other['drain_current_peak']):.1f} A，开通能量 {1e6 * v(other['energy_dissipated_in_channel']):.1f} \u03bcJ。"))
+        note_model(figure)
+
+    level(fig, below, switching_lab.GATE_RESISTANCES, r_g)
     return fig
+
+
+def turn_on_step(r_g: float) -> dict:
+    row = turn_on_row(r_g)
+    t1, t2, t3 = (ns(v(row[key])) for key in ("gate_at_threshold_after", "current_at_load_current_after", "voltage_fallen_to_5_percent_after"))
+    peak, energy = v(row["drain_current_peak"]), 1e6 * v(row["energy_dissipated_in_channel"])
+    return {
+        "number": r_g,
+        "value": both(lambda: f"{r_g:g} \u03a9"),
+        "alt": both(lambda: T(f"Turn-on with {r_g:g} ohms of external gate resistance: gate at its threshold after {t1:.1f} ns, load current reached "
+                              f"after {t2:.1f} ns, voltage down after {t3:.1f} ns. Current peak {peak:.1f} A, turn-on energy {energy:.1f} microjoules.",
+                              f"外部栅极电阻 {r_g:g} \u03a9 时的开通：栅压在 {t1:.1f} ns 时达到阈值，电流在 {t2:.1f} ns 时达到负载电流，电压在 {t3:.1f} ns 时降完。"
+                              f"电流峰值 {peak:.1f} A，开通能量 {energy:.1f} \u03bcJ。")),
+        "readouts": [
+            {"label": both(lambda: T("Voltage down after", "电压降完的时刻")), "value": both(lambda: f"{t3:.1f} ns")},
+            {"label": both(lambda: T("Current peak", "电流峰值")), "value": both(lambda: f"{peak:.1f} A")},
+            {"label": both(lambda: T("Turn-on energy", "开通能量")), "value": both(lambda: f"{energy:.1f} \u03bcJ")},
+        ],
+    }
 
 
 def fig_switching_circuit() -> Figure:
@@ -686,29 +855,63 @@ def fig_drive_power() -> Figure:
     return fig
 
 
-def fig_gate_current() -> Figure:
-    on = dev.simulate("on")
-    estimate = dev.switching_estimate()
-    peak = (M.v_gs_on - M.v_gs_off) / estimate["gate_resistance_total"]
-    t_end = 90e-9
+def gate_current_row(r_g: float) -> dict:
+    return row_at(lab("sizing")["peak_current"]["against_gate_resistance"], "external_gate_resistance", r_g)
+
+
+def fig_gate_current(r_g: float = dev.R_G_EXT) -> Figure:
+    """The gate current of a turn-on with the external gate resistance `r_g`; one frame of the interactive figure."""
+    row = gate_current_row(r_g)
+    swing = v(lab("sizing")["drive_power"]["gate_voltage_swing"])
+    total, peak, during = v(row["total_gate_resistance"]), v(row["peak_gate_current"]), v(row["gate_current_while_voltage_falls_from_model"])
+    t2, t3 = v(row["voltage_starts_to_fall_after"]), v(row["voltage_fallen_to_5_percent_after"])
+    t_end = 150e-9   # holds the slowest step
+    on = turn_on_event(r_g, t_end)
     fig = Figure(236, T("The resistance sets the peak current; the plateau current sets the voltage slope", "电阻决定峰值电流；平台处的电流决定电压变化率"),
-                 T("Gate current in amperes against time in nanoseconds during turn-on, with 10 \u03a9 external resistance", "开通过程中的栅极电流（安）随时间（纳秒）的变化，外部电阻 10 \u03a9"),
-                 T("The gate current during a turn-on. It jumps to 1.83 A, which is the 22 V swing divided by 12 ohms, and decays as the "
-                   "gate charges. While the drain voltage falls it stays near 0.7 A, then decays to zero.",
-                   "一次开通过程中的栅极电流。它先跳到 1.83 A（22 V 摆幅除以 12 \u03a9），随栅极充电而衰减；漏极电压下降期间保持在约 0.7 A，之后衰减到零。"))
-    plot = Plot(fig, 50, 8, 340, 186, (0.0, ns(t_end)), (-0.1, 2.0))
-    t2 = next(t for t, i in zip(on.time, on.i_drain) if i >= I_L)
-    t3 = next(t for t, v in zip(on.time, on.v_ds) if v <= 0.05 * V_DC)
+                 T(f"Gate current in amperes against time in nanoseconds during turn-on, with {r_g:g} \u03a9 external resistance", f"开通过程中的栅极电流（安）随时间（纳秒）的变化，外部电阻 {r_g:g} \u03a9"),
+                 T(f"The gate current during a turn-on. It jumps to {peak:.2f} A, which is the {swing:.0f} V swing divided by {total:g} ohms, and decays as the "
+                   f"gate charges. While the drain voltage falls it stays near {during:.1f} A, then decays to zero.",
+                   f"一次开通过程中的栅极电流。它先跳到 {peak:.2f} A（{swing:.0f} V 摆幅除以 {total:g} \u03a9），随栅极充电而衰减；漏极电压下降期间保持在约 {during:.1f} A，之后衰减到零。"), fixed=True)
+    plot = Plot(fig, 50, 8, 340, 186, (0.0, ns(t_end)), (-0.15, 3.4))
     plot.band(ns(t2), ns(t3))
-    plot.grid([0, 0.5, 1.0, 1.5], ["0", "0.5", "1.0", "1.5 A"])
-    plot.curve(window(on, t_end, on.i_gate), "s1 thick")
+    plot.grid([0, 1.0, 2.0, 3.0], ["0", "1", "2", "3 A"])
+    plot.curve(thin(window(on, t_end, on.i_gate)), "s1 thick")
     plot.marker(0.0, peak, "s1f")
-    plot.label(0.0, peak, f"{peak:.2f} A", dx=units(9), dy=size("small") * 0.35)
-    plot.xticks([0, 30, 60, 90], ["0", "30", "60", "90 ns"])
+    plot.label(0.0, peak, f"{peak:.2f} A", dx=units(9), dy=-size("small") * 0.45)   # above the curve, which falls from here
+    plot.xticks([0, 50, 100, 150], ["0", "50", "100", "150 ns"])
+    fitted(fig)
     fig.cursor = size("small") * 0.8
-    fig.legend([("box", "accent", T("the drain voltage falls", "漏极电压下降的时段"))])
-    note_model(fig)
+
+    def below(figure: Figure, r: float) -> None:
+        other = gate_current_row(r)
+        figure.legend([("box", "accent", T(f"the drain voltage falls: gate current about {v(other['gate_current_while_voltage_falls_from_model']):.2f} A",
+                                           f"漏极电压下降的时段：栅极电流约 {v(other['gate_current_while_voltage_falls_from_model']):.2f} A"))])
+        figure.note(T(f"Peak: {swing:.0f} V across {v(other['total_gate_resistance']):g} \u03a9 in total, {r:g} \u03a9 of it outside the device, "
+                      f"is {v(other['peak_gate_current']):.2f} A.",
+                      f"峰值：{swing:.0f} V 加在总共 {v(other['total_gate_resistance']):g} \u03a9 上（其中 {r:g} \u03a9 在器件外部），即 {v(other['peak_gate_current']):.2f} A。"))
+        note_model(figure)
+
+    level(fig, below, sizing_lab.GATE_CURRENT_STEPS, r_g)
     return fig
+
+
+def gate_current_step(r_g: float) -> dict:
+    row = gate_current_row(r_g)
+    total, peak, during = v(row["total_gate_resistance"]), v(row["peak_gate_current"]), v(row["gate_current_while_voltage_falls_from_model"])
+    t2, t3 = ns(v(row["voltage_starts_to_fall_after"])), ns(v(row["voltage_fallen_to_5_percent_after"]))
+    return {
+        "number": r_g,
+        "value": both(lambda: f"{r_g:g} \u03a9"),
+        "alt": both(lambda: T(f"Gate current of a turn-on with {r_g:g} ohms outside the device, {total:g} ohms in total: it jumps to {peak:.2f} A, "
+                              f"decays, and stays near {during:.2f} A while the drain voltage falls, from {t2:.0f} to {t3:.0f} nanoseconds.",
+                              f"器件外部电阻 {r_g:g} \u03a9、总电阻 {total:g} \u03a9 时一次开通的栅极电流：先跳到 {peak:.2f} A，随后衰减；"
+                              f"在 {t2:.0f} ns 到 {t3:.0f} ns 漏极电压下降期间保持在约 {during:.2f} A。")),
+        "readouts": [
+            {"label": both(lambda: T("Total gate resistance", "栅极总电阻")), "value": both(lambda: f"{total:g} \u03a9")},
+            {"label": both(lambda: T("Peak gate current", "栅极电流峰值")), "value": both(lambda: f"{peak:.2f} A")},
+            {"label": both(lambda: T("While the voltage falls", "电压下降期间")), "value": both(lambda: f"{during:.2f} A")},
+        ],
+    }
 
 
 SWEEP_POINTS = [round(2.0 * (47.0 / 2.0) ** (k / 12.0), 2) for k in range(13)]   # thirteen values, evenly spaced on a logarithmic axis
@@ -868,40 +1071,70 @@ def fig_bootstrap_circuit() -> Figure:
     return fig
 
 
-def fig_bootstrap_voltage() -> Figure:
-    boot = high_side_lab.analyse()["bootstrap"]
-    v0, c = boot["bootstrap_voltage"]["value"], boot["ordinary_pwm"]["chosen_capacitance"]["value"]
-    q_gate, period = boot["gate_charge_0V_to_bootstrap_voltage"]["value"], boot["ordinary_pwm"]["on_time"]["value"]
-    recharge = boot["ordinary_pwm"]["recharge_time_3_tau"]["value"]
-    quiescent, tau = 1e-3, recharge / 3.0
-    on_time = period - recharge
-    points, t = [], 0.0
-    for _ in range(3):
-        low = v0 - q_gate / c
-        end = low - quiescent * on_time / c
-        points += [(t, v0), (t, low), (t + on_time, end)]
-        points += [(t + on_time + recharge * k / 20.0, v0 - (v0 - end) * math.exp(-recharge * k / 20.0 / tau)) for k in range(1, 21)]
-        t += period
-        v0_next = points[-1][1]
-        v0 = v0_next
+def bootstrap_rows() -> list[dict]:
+    return lab("high_side")["bootstrap"]["ordinary_pwm"]["against_on_time"]
+
+
+BOOTSTRAP_SHARES = tuple(v(row["upper_switch_on_share"]) for row in bootstrap_rows())
+BOOTSTRAP_DEFAULT = v(lab("high_side")["bootstrap"]["ordinary_pwm"]["largest_duty_cycle_of_upper_switch"])   # three time constants are left
+
+
+def fig_bootstrap_voltage(share: float = BOOTSTRAP_DEFAULT) -> Figure:
+    """The bootstrap voltage with the upper switch on for `share` of the period; one frame of the interactive figure."""
+    result = lab("high_side")
+    boot, row = result["bootstrap"], row_at(bootstrap_rows(), "upper_switch_on_share", share)
+    v0, c = v(boot["bootstrap_voltage"]), v(boot["ordinary_pwm"]["chosen_capacitance"])
+    q_gate, period = v(boot["gate_charge_0V_to_bootstrap_voltage"]), v(boot["ordinary_pwm"]["on_time"])
+    quiescent, on_time = v(result["inputs"]["driver_quiescent_current"]), v(row["on_time"])
     us = lambda value: value * 1e6
     fig = Figure(236, T("Between two recharges the capacitor loses the gate charge and feeds the driver", "两次补充之间，电容要付出栅极电荷并给驱动器供电"),
-                 T(f"Bootstrap voltage in volts over three switching periods, with {c * 1e6:.2f} \u03bcF and the upper switch on for {100 * on_time / period:.0f} % of the period",
-                   f"三个开关周期内的自举电压（伏），电容 {c * 1e6:.2f} \u03bcF，上管在 {100 * on_time / period:.0f}% 的周期内导通"),
-                 T("The bootstrap voltage over three switching periods. At each turn-on of the upper switch it steps down by 0.10 V, "
-                   "the gate charge divided by the capacitance, then falls slowly as the driver draws its quiescent current, and is "
-                   "restored within 10 microseconds while the lower switch is on. It stays within a quarter of a volt of 17.2 V.",
-                   "三个开关周期内的自举电压。上管每次开通时电压下跳 0.10 V（栅极电荷除以电容），随后因驱动器的静态电流而缓慢下降，下管导通时在 10 μs 内恢复。电压始终保持在 17.2 V 以下不到四分之一伏的范围内。"))
-    plot = Plot(fig, 60, 8, 332, 184, (0.0, us(3 * period)), (16.85, 17.3))
-    plot.grid([16.9, 17.0, 17.1, 17.2], ["16.9", "17.0", "17.1", "17.2 V"], zero=False)
-    for k in range(3):
+                 T(f"Bootstrap voltage in volts over three switching periods, with {c * 1e6:.2f} \u03bcF and the upper switch on for {100 * share:.0f} % of the period",
+                   f"三个开关周期内的自举电压（伏），电容 {c * 1e6:.2f} \u03bcF，上管在 {100 * share:.0f}% 的周期内导通"),
+                 T(f"The bootstrap voltage over three switching periods that begin at {v0:.1f} V. At each turn-on of the upper switch it steps down by "
+                   f"{v(row['step_at_turn_on']):.2f} V, the gate charge divided by the capacitance, then falls slowly as the driver draws its quiescent "
+                   f"current, and recharges for {us(v(row['recharge_time'])):.0f} microseconds while the lower switch is on. Its lowest value is "
+                   f"{v(row['lowest_voltage_in_three_periods']):.2f} V; after the third recharge it is at {v(row['voltage_after_three_periods']):.2f} V.",
+                   f"三个开关周期内的自举电压，起始值 {v0:.1f} V。上管每次开通时电压下跳 {v(row['step_at_turn_on']):.2f} V（栅极电荷除以电容），随后因驱动器的静态电流而缓慢下降，"
+                   f"下管导通时补充电荷 {us(v(row['recharge_time'])):.0f} \u03bcs。最低值为 {v(row['lowest_voltage_in_three_periods']):.2f} V；"
+                   f"第三次补充之后为 {v(row['voltage_after_three_periods']):.2f} V。"), fixed=True)
+    plot = Plot(fig, 60, 8, 332, 184, (0.0, us(3 * period)), (16.65, 17.3))
+    plot.grid([16.7, 16.8, 16.9, 17.0, 17.1, 17.2], ["16.7", "16.8", "16.9", "17.0", "17.1", "17.2 V"], zero=False)
+    for k in range(high_side_lab.TRACE_PERIODS):
         plot.band(us(k * period + on_time), us((k + 1) * period))
-    plot.curve([(us(a), b) for a, b in points], "s1 thick")
+    plot.curve([(us(a), b) for a, b in high_side_lab.bootstrap_trace(share, period, v0, q_gate, quiescent, c)], "s1 thick")
     plot.xticks([0, us(period), us(2 * period), us(3 * period)], ["0", "100", "199", "299 \u03bcs"])
+    fitted(fig)
     fig.cursor = size("small") * 0.8
-    fig.legend([("box", "accent", T("lower switch on: recharge", "下管导通：补充电荷"))])
-    fig.note(T("Driver supply 18 V, diode drop 0.8 V, quiescent current 1 mA: assumed values.", "驱动电源 18 V、二极管压降 0.8 V、静态电流 1 mA，均为假设值。"))
+
+    def below(figure: Figure, other: float) -> None:
+        r = row_at(bootstrap_rows(), "upper_switch_on_share", other)
+        figure.legend([("box", "accent", T(f"lower switch on: recharge for {us(v(r['recharge_time'])):.1f} \u03bcs", f"下管导通：补充电荷 {us(v(r['recharge_time'])):.1f} \u03bcs"))])
+        figure.note(T(f"Lowest voltage {v(r['lowest_voltage_in_three_periods']):.2f} V; after the third recharge {v(r['voltage_after_three_periods']):.2f} V.",
+                      f"最低电压 {v(r['lowest_voltage_in_three_periods']):.2f} V；第三次补充之后 {v(r['voltage_after_three_periods']):.2f} V。"))
+        figure.note(T("Driver supply 18 V, diode drop 0.8 V, quiescent current 1 mA: assumed values.", "驱动电源 18 V、二极管压降 0.8 V、静态电流 1 mA，均为假设值。"))
+
+    level(fig, below, BOOTSTRAP_SHARES, share)
     return fig
+
+
+def bootstrap_step(share: float) -> dict:
+    row = row_at(bootstrap_rows(), "upper_switch_on_share", share)
+    recharge, lowest, after = 1e6 * v(row["recharge_time"]), v(row["lowest_voltage_in_three_periods"]), v(row["voltage_after_three_periods"])
+    constants = v(row["recharge_time_in_time_constants"])
+    return {
+        "number": share,
+        "value": both(lambda: f"{100 * share:.0f} %"),
+        "alt": both(lambda: T(f"Upper switch on for {100 * share:.0f} percent of each period: the capacitor recharges for {recharge:.1f} microseconds, "
+                              f"{constants:.1f} time constants. Over three periods the bootstrap voltage falls to {lowest:.2f} V at the lowest and is at "
+                              f"{after:.2f} V after the third recharge.",
+                              f"上管在每个周期的 {100 * share:.0f} % 内导通：电容补充电荷的时间为 {recharge:.1f} \u03bcs，即 {constants:.1f} 个时间常数。"
+                              f"三个周期内自举电压最低降到 {lowest:.2f} V，第三次补充之后为 {after:.2f} V。")),
+        "readouts": [
+            {"label": both(lambda: T("Recharge time", "补充电荷的时间")), "value": both(lambda: f"{recharge:.1f} \u03bcs")},
+            {"label": both(lambda: T("Lowest voltage", "最低电压")), "value": both(lambda: f"{lowest:.2f} V")},
+            {"label": both(lambda: T("After the third recharge", "第三次补充之后")), "value": both(lambda: f"{after:.2f} V")},
+        ],
+    }
 
 
 def fig_capacitance_vs_on_time() -> Figure:
@@ -988,16 +1221,25 @@ def fig_common_mode_current() -> Figure:
 
 # ----------------------------------------------------------------------------- lesson 6
 
-def fig_dead_time() -> Figure:
+def dead_time_row(dead_time: float) -> dict:
+    return row_at(lab("dead_time")["cost"]["against_dead_time"], "dead_time", dead_time)
+
+
+DEAD_TIME_DEFAULT = dead_time_lab.DEAD_TIME_STEPS[0]   # the dead time the design takes, the default of the lab
+DEAD_TIME_DRAWN = 0.06 / DEAD_TIME_DEFAULT   # share of the drawn period per second of dead time: about forty times too long
+
+
+def fig_dead_time(dead_time: float = DEAD_TIME_DEFAULT) -> Figure:
+    """Gate commands and output of a leg with the dead time `dead_time`; one frame of the interactive figure."""
     fig = Figure(262, T("During the dead time both switches are off and the current picks the voltage", "死区内两个开关都关断，输出电压由电流方向决定"),
                  T("One switching period of a leg: gate commands and output voltage (dead time drawn much too long)", "一个桥臂的一个开关周期：栅极指令与输出电压（死区画得远比实际长）"),
                  T("Three rows over one switching period. The gate commands of the upper and the lower switch never overlap: between "
                    "them lie two dead times. During a dead time the output is at the negative rail if the current flows out of the "
                    "leg, so the positive pulse becomes shorter by one dead time, and at the positive rail if the current flows in, so "
                    "the pulse becomes longer.",
-                   "一个开关周期内的三行波形。上、下管的栅极指令从不重叠，中间隔着两段死区。死区内，若电流流出桥臂，输出位于负母线，正脉冲因此缩短一个死区；若电流流入桥臂，输出位于正母线，脉冲因此加长。"))
-    x, w, h = 64.0, 330.0, 44.0
-    t_d, a, b = 0.06, 0.25, 0.75
+                   "一个开关周期内的三行波形。上、下管的栅极指令从不重叠，中间隔着两段死区。死区内，若电流流出桥臂，输出位于负母线，正脉冲因此缩短一个死区；若电流流入桥臂，输出位于正母线，脉冲因此加长。"), fixed=True)
+    x, w, h = (70.0, 324.0, 44.0) if lib.EDITION == "narrow" else (64.0, 330.0, 44.0)  # room for the row names on a phone
+    t_d, a, b = DEAD_TIME_DRAWN * dead_time, 0.25, 0.75
     rows = [(T("upper", "上管"), [(0, 0), (a + t_d, 1), (b, 0), (1, 0)], "s1"),
             (T("lower", "下管"), [(0, 1), (a, 0), (b + t_d, 1), (1, 1)], "s2")]
     plots = []
@@ -1014,10 +1256,41 @@ def fig_dead_time() -> Figure:
     out.steps([(0, 0), (a + t_d, 1), (b, 0), (1, 0), (1, 0)], "s3 thick")
     out.steps([(0, 0), (a, 1), (b + t_d, 0), (1, 0), (1, 0)], "s3 thick dash")
     fig.text(x - units(8), out.py(0.5) + size("small") * 0.35, T("output", "输出"), "s", "end")
+    fitted(fig)
     fig.cursor = size("small") * 0.9
-    fig.legend([("box", "accent", T("dead time", "死区")), ("line", "s3", T("output, current out of the leg", "输出，电流流出桥臂")),
-                ("dash", "s3", T("output, current into the leg", "输出，电流流入桥臂"))])
+
+    def below(figure: Figure, other: float) -> None:
+        r = dead_time_row(other)
+        figure.legend([("box", "accent", T("dead time", "死区")), ("line", "s3", T("output, current out of the leg", "输出，电流流出桥臂")),
+                       ("dash", "s3", T("output, current into the leg", "输出，电流流入桥臂"))])
+        figure.note(T(f"Dead time {ns(other):.0f} ns, in truth {100 * v(r['share_of_switching_period']):.2f} % of the period: each period loses or gains "
+                      f"{v(r['average_voltage_error_per_period']):.3f} V of average output voltage, which shifts the fundamental by "
+                      f"{100 * v(r['fundamental_error_over_bridge_voltage']):.2f} %.",
+                      f"死区 {ns(other):.0f} ns，实际只占周期的 {100 * v(r['share_of_switching_period']):.2f} %：每个周期的平均输出电压减少或增加 "
+                      f"{v(r['average_voltage_error_per_period']):.3f} V，使基波偏差 {100 * v(r['fundamental_error_over_bridge_voltage']):.2f} %。"))
+
+    level(fig, below, dead_time_lab.DEAD_TIME_STEPS, dead_time)
     return fig
+
+
+def dead_time_step(dead_time: float) -> dict:
+    row = dead_time_row(dead_time)
+    share, error = 100 * v(row["share_of_switching_period"]), v(row["average_voltage_error_per_period"])
+    fundamental = 100 * v(row["fundamental_error_over_bridge_voltage"])
+    return {
+        "number": round(ns(dead_time)),
+        "value": both(lambda: f"{ns(dead_time):.0f} ns"),
+        "alt": both(lambda: T(f"Gate commands and output of a leg with a dead time of {ns(dead_time):.0f} ns, drawn much too long: in truth {share:.2f} % "
+                              f"of the period. The output pulse is shorter or longer by one dead time, {error:.3f} V of average voltage; "
+                              f"the fundamental is off by {fundamental:.2f} %.",
+                              f"死区为 {ns(dead_time):.0f} ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 {share:.2f} %。"
+                              f"输出脉冲缩短或加长一个死区，相当于平均电压 {error:.3f} V；基波偏差 {fundamental:.2f} %。")),
+        "readouts": [
+            {"label": both(lambda: T("Share of the period", "占周期的比例")), "value": both(lambda: f"{share:.2f} %")},
+            {"label": both(lambda: T("Average voltage error", "平均电压偏差")), "value": both(lambda: f"{error:.3f} V")},
+            {"label": both(lambda: T("Fundamental error", "基波偏差")), "value": both(lambda: f"{fundamental:.2f} %")},
+        ],
+    }
 
 
 def fig_dead_time_timing() -> Figure:
@@ -1210,8 +1483,54 @@ FIGURES = {
 }
 
 
+def set_language(code: str) -> str:
+    """Set the language the figures are drawn in; returns the one it was."""
+    global LANG
+    kept, LANG = LANG, code
+    return kept
+
+
+def both(function) -> dict[str, str]:
+    """The value a function returns in each language, for the texts of a manifest."""
+    return interactive.both(function, set_language)
+
+
+def render_all(draw) -> dict[str, str]:
+    return interactive.render_all(draw, set_language)
+
+
+# The figures that can be stepped through on the website: name -> parameter, steps, default, frame and describe
+# (scripts/interactive_figures.py, outputs). The plain figure is the frame of the default step.
+INTERACTIVE: dict[str, dict] = {
+    "d1-arrangements": {
+        "parameter": {"id": "arrangement", "kind": "steps", "label": lambda: T("Arrangement of devices", "器件组合")},
+        "steps": ARRANGEMENT_STEPS, "default": "all", "frame": fig_arrangements, "describe": arrangements_step,
+    },
+    "d2-r-on-temperature": {
+        "parameter": {"id": "junction-temperature", "kind": "range", "label": lambda: T("Junction temperature", "结温")},
+        "steps": datasheet_lab.STEP_TEMPERATURES, "default": dev.T_HOT, "frame": fig_r_on_temperature, "describe": r_on_step,
+    },
+    "d3-turn-on": {
+        "parameter": {"id": "gate-resistance", "kind": "range", "label": lambda: T("External gate resistance", "外部栅极电阻")},
+        "steps": switching_lab.GATE_RESISTANCES, "default": dev.R_G_EXT, "frame": fig_turn_on, "describe": turn_on_step,
+    },
+    "d4-gate-current": {
+        "parameter": {"id": "gate-resistance", "kind": "range", "label": lambda: T("External gate resistance", "外部栅极电阻")},
+        "steps": sizing_lab.GATE_CURRENT_STEPS, "default": dev.R_G_EXT, "frame": fig_gate_current, "describe": gate_current_step,
+    },
+    "d5-bootstrap-voltage": {
+        "parameter": {"id": "on-share", "kind": "range", "label": lambda: T("Share of the period the upper switch is on", "上管导通时间占周期的比例")},
+        "steps": BOOTSTRAP_SHARES, "default": BOOTSTRAP_DEFAULT, "frame": fig_bootstrap_voltage, "describe": bootstrap_step,
+    },
+    "d6-dead-time": {
+        "parameter": {"id": "dead-time", "kind": "range", "label": lambda: T("Dead time", "死区时间")},
+        "steps": dead_time_lab.DEAD_TIME_STEPS, "default": DEAD_TIME_DEFAULT, "frame": fig_dead_time, "describe": dead_time_step,
+    },
+}
+
+
 def build() -> dict[str, str]:
-    """Every figure in both languages and both editions: relative path -> SVG text."""
+    """Every file of the folder, in both languages and both editions: relative path -> text (figures, frames, manifests)."""
     global LANG
     outputs = {}
     for language, suffix in (("en", ""), ("zh-CN", ".zh-CN")):
@@ -1222,6 +1541,8 @@ def build() -> dict[str, str]:
                 outputs[f"{OUT}/{name}{suffix}{tail}.svg"] = function().render()
     LANG = "en"
     lib.set_edition("wide")
+    for name, spec in INTERACTIVE.items():
+        outputs.update(interactive.outputs(OUT, name, spec, render_all, both))
     return outputs
 
 
@@ -1240,10 +1561,10 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8", newline="\n")
     expected = {Path(r).name for r in outputs}
-    extra = sorted(p.name for p in (ROOT / OUT).glob("*.svg") if p.name not in expected)
+    extra = sorted(p.name for p in (ROOT / OUT).glob("*") if p.is_file() and p.name not in expected)
     if args.check and (stale or extra):
         parser.error(f"Stale or unexpected figures: {', '.join(stale + extra)}; run python scripts/build_device_figures.py")
-    print(f"{len(outputs)} figures in {OUT}")
+    print(f"{sum(1 for r in outputs if r.endswith('.svg'))} figures and {len(INTERACTIVE)} manifests in {OUT}")
 
 
 if __name__ == "__main__":

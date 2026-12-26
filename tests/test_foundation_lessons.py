@@ -1,6 +1,6 @@
 """The picture-first Foundations lessons and the lesson on the switching cell: every number taught is computed by its
 lab, the statements the lessons make about those numbers hold, the English and Chinese editions are in step, the
-figures are current, safe to serve and referenced, and the two interactive figures follow their contract."""
+figures are current, safe to serve and referenced, and the interactive figures follow their contract."""
 import json
 import math
 from pathlib import Path
@@ -206,6 +206,118 @@ class FigureTests(unittest.TestCase):
     def test_figures_are_static_accessible_vector_images(self):
         checks.figures_are_static_accessible_vector_images(self, figures.OUT)
         checks.figures_are_static_accessible_vector_images(self, cell_figures.OUT)
+
+
+# The interactive figures of the four Foundations lessons, in the order each lesson links them.
+STEPPED = {LESSONS[0]: ["a1-stepping"], LESSONS[1]: ["a2-balance"], LESSONS[2]: ["a3-spectrum"], LESSONS[3]: ["a4-adding"]}
+
+
+class FoundationInteractiveFigures(unittest.TestCase):
+    """One figure of each lesson can be stepped through on the website; every frame shows what the lab computes."""
+
+    def test_they_follow_the_contract(self):
+        checks.interactive_figures_follow_the_contract(self, text, figures.OUT, STEPPED)
+
+    def test_the_stepped_solution_shows_the_lab_values_for_every_number_of_steps(self):
+        first = rates_lab.analyse()["first_order"]
+        rows, exact = first["stepped"]["against_step_count"], f(v(first["after_one_time_constant"]), 1, "°C")
+        self.assertEqual([round(v(r["steps"])) for r in rows], list(rates_lab.STEP_COUNTS))
+        wanted = []
+        for row in rows:
+            self.assertAlmostEqual(v(row["value"]), rates_lab.stepped(90.0, 25.0, 120.0, 120.0, round(v(row["steps"]))))
+            readouts = [f(v(row["value"]), 1, "°C"), exact, f(v(row["error"]), 1, "K", sign=True)]
+            wanted.append({"readouts": {"en": readouts, "zh-CN": readouts}, "drawn": readouts + [f"{v(row['step']):g} s"]})
+        checks.frames_show(self, figures.OUT, "a1-stepping", [f"{n} steps" for n in rates_lab.STEP_COUNTS], wanted)
+        # More steps come closer, and the default step is the one the worked example computes.
+        errors = [abs(v(r["error"])) for r in rows]
+        self.assertEqual(errors, sorted(errors, reverse=True))
+        self.assertEqual(v(rows[2]["value"]), v(first["stepped"]["ten_steps"]))
+
+    def test_the_balance_shows_the_lab_values_for_every_positive_share(self):
+        storage = storage_lab.analyse()
+        rows, inductance = storage["balance"]["against_positive_share"], v(storage["inputs"]["inductance"])
+        self.assertEqual([v(r["positive_share"]) for r in rows], list(storage_lab.POSITIVE_SHARES))
+        wanted = []
+        for row in rows:
+            readouts = [f(1e6 * v(row["positive_volt_seconds"]), 0, MU + "V·s", sign=True), f(1e6 * v(row["negative_volt_seconds"]), 0, MU + "V·s", sign=True),
+                        f(v(row["change_of_current_per_period"]), 2, "A", sign=not row["periodic"])]
+            parts = [f"{1e6 * v(row[part]):g} {MU}s" for part in ("positive_duration", "negative_duration")]
+            wanted.append({"readouts": {"en": readouts, "zh-CN": readouts}, "drawn": readouts + parts})
+            # The current changes by the net area under the voltage, divided by the inductance.
+            self.assertAlmostEqual(v(row["change_of_current_per_period"]), v(row["net_volt_seconds"]) / inductance, places=12)
+        checks.frames_show(self, figures.OUT, "a2-balance", [f"{100 * share:.0f} %" for share in storage_lab.POSITIVE_SHARES], wanted)
+        # A longer positive part leaves more current behind; equal parts leave none, and exchanging the parts changes only the sign.
+        changes = [v(r["change_of_current_per_period"]) for r in rows]
+        self.assertEqual(changes, sorted(changes))
+        self.assertEqual([r["periodic"] for r in rows], [share == 0.5 for share in storage_lab.POSITIVE_SHARES])
+        for change, mirrored in zip(changes, reversed(changes)):
+            self.assertAlmostEqual(change, -mirrored, places=12)
+        # The default step is the unbalanced case of the worked example; the balanced one is the row of equal parts.
+        default = rows[storage_lab.POSITIVE_SHARES.index(0.6)]
+        self.assertEqual(v(default["change_of_current_per_period"]), v(storage_lab.analyse(share=0.6)["balance"]["change_of_current_per_period"]))
+        self.assertEqual(v(rows[2]["positive_volt_seconds"]), v(storage["balance"]["positive_part"]["volt_seconds"]))
+
+    def test_the_spectrum_shows_the_lab_values_for_every_duty_cycle(self):
+        waves = waves_lab.analyse()
+        rect, high = waves["rectangle"], v(waves["inputs"]["high"])
+        rows = rect["against_duty"]
+        self.assertEqual([v(r["duty"]) for r in rows], list(waves_lab.DUTIES))
+        wanted = []
+        for row in rows:
+            peaks = [v(h["peak"]) for h in row["harmonics"]]
+            readouts = [f(v(row["average"]), 1, "V"), f(peaks[0], 2, "V"), f(peaks[1], 2, "V")]
+            wanted.append({"readouts": {"en": readouts, "zh-CN": readouts}, "drawn": readouts + [f"{100 * v(row['duty']):.0f} %"]})
+            self.assertAlmostEqual(v(row["average"]), v(row["duty"]) * high)
+        checks.frames_show(self, figures.OUT, "a3-spectrum", [f"{100 * d:.0f} %" for d in waves_lab.DUTIES], wanted)
+        # Every frame draws one bar for each harmonic that exists, and none for one that vanishes.
+        data = checks.manifest(figures.OUT, "a3-spectrum")
+        for step, row in zip(data["steps"], rows):
+            bars = sum(v(h["peak"]) > 0.0 for h in row["harmonics"])
+            for file in interactive.variants(ROOT / figures.OUT, step["frame"], data["languages"]).values():
+                self.assertEqual(len(re.findall(r'<rect [^>]*class="s1f"', file.read_text(encoding="utf-8"))), bars, file.name)
+        # All even harmonics vanish at a duty cycle of one half and nowhere else; a pulse and the gap of the same
+        # length have the same harmonics and differ in the average only.
+        for row in rows:
+            even = [v(h["peak"]) for h in row["harmonics"] if h["order"] % 2 == 0]
+            self.assertEqual(all(peak == 0.0 for peak in even), v(row["duty"]) == 0.5, v(row["duty"]))
+        for row, mirrored in zip(rows, reversed(rows)):
+            for a, b in zip(row["harmonics"], mirrored["harmonics"]):
+                self.assertAlmostEqual(v(a["peak"]), v(b["peak"]), places=9)
+        # The default step is the rectangle of the worked example.
+        default = rows[waves_lab.DUTIES.index(0.5)]
+        self.assertEqual(v(default["average"]), v(rect["average"]))
+        self.assertEqual([v(h["peak"]) for h in default["harmonics"]], [v(h["peak"]) for h in rect["harmonics"]])
+
+    def test_the_sum_of_arrows_shows_the_lab_values_for_every_power_factor(self):
+        phasors = phasor_lab.analyse()
+        rows, e = phasors["sending_end"]["against_power_factor"], v(phasors["phase"]["voltage_rms"])
+        self.assertEqual([v(r["power_factor"]) for r in rows], list(phasor_lab.POWER_FACTORS))
+        values, wanted = [], []
+        for row in rows:
+            lag = f(v(row["current_lags_by"]), 1) + "°"
+            readouts = [f(v(row["current_rms"]), 2, "A"), f(v(row["inductor_voltage_rms"]), 1, "V"), f(v(row["sending_end_voltage_rms"]), 1, "V")]
+            values.append(f"{lag} (power factor {v(row['power_factor']):g})")
+            wanted.append({"readouts": {"en": readouts, "zh-CN": readouts},
+                           "drawn": readouts + [lag, f(e, 1, "V"), f(v(row["plain_sum_of_the_magnitudes"]), 1, "V")]})
+            # The two voltages add as the sides of a right triangle, to less than the sum of their sizes.
+            along, across = v(row["inductor_voltage_along_the_source_voltage"]), v(row["inductor_voltage_at_a_right_angle_to_it"])
+            self.assertAlmostEqual(v(row["sending_end_voltage_rms"]), math.hypot(e + along, across), places=9)
+            self.assertLess(v(row["sending_end_voltage_rms"]), v(row["plain_sum_of_the_magnitudes"]))
+            self.assertAlmostEqual(math.cos(math.radians(v(row["current_lags_by"]))), v(row["power_factor"]), places=12)
+        checks.frames_show(self, figures.OUT, "a4-adding", values, wanted)
+        self.assertEqual([step["number"] for step in checks.manifest(figures.OUT, "a4-adding")["steps"]], [round(v(r["current_lags_by"]), 2) for r in rows])
+        # At the same active power a larger lag needs more current, so the inductor takes more voltage and the converter
+        # end stands higher; the part of the inductor voltage at a right angle to E belongs to the active current and stays.
+        for key in ("current_lags_by", "current_rms", "inductor_voltage_rms", "sending_end_voltage_rms"):
+            column = [v(r[key]) for r in rows]
+            self.assertEqual(column, sorted(column), key)
+        for row in rows:
+            self.assertAlmostEqual(v(row["inductor_voltage_at_a_right_angle_to_it"]), v(rows[0]["inductor_voltage_at_a_right_angle_to_it"]), places=9)
+        # The default step is the worked example.
+        default = rows[phasor_lab.POWER_FACTORS.index(0.9)]
+        self.assertEqual(v(default["current_rms"]), v(phasors["phase"]["current_rms"]))
+        self.assertEqual(v(default["inductor_voltage_rms"]), v(phasors["inductor"]["voltage_rms"]))
+        self.assertEqual(v(default["sending_end_voltage_rms"]), v(phasors["sending_end"]["voltage_rms"]))
 
 
 class InteractiveFigures(unittest.TestCase):

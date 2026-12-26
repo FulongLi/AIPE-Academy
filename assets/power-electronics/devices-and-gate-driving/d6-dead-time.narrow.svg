@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 466.41" width="290" height="307.41" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 567.39" width="290" height="373.96" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">During the dead time both switches are off and the current picks the voltage</title>
 <desc id="figure-desc">Three rows over one switching period. The gate commands of the upper and the lower switch never overlap: between them lie two dead times. During a dead time the output is at the negative rail if the current flows out of the leg, so the positive pulse becomes shorter by one dead time, and at the positive rail if the current flows in, so the pulse becomes longer.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -8,19 +8,19 @@
 <text x="6" y="99.68" class="s secf">and output voltage (dead time drawn much too</text>
 <text x="6" y="123.88" class="s secf">long)</text>
 <g transform="translate(0 138.9)">
-<rect x="146.5" y="14" width="19.8" height="44" class="accent" style="stroke:none"/>
-<rect x="311.5" y="14" width="19.8" height="44" class="accent" style="stroke:none"/>
-<polyline points="64,50.9 166.3,50.9 166.3,22.52 311.5,22.52 311.5,50.9 394,50.9 394,50.9 394,50.9" class="s1 thick"/>
-<text x="51.86" y="42.55" class="s" text-anchor="end">upper</text>
-<rect x="146.5" y="78" width="19.8" height="44" class="accent" style="stroke:none"/>
-<rect x="311.5" y="78" width="19.8" height="44" class="accent" style="stroke:none"/>
-<polyline points="64,86.52 146.5,86.52 146.5,114.9 331.3,114.9 331.3,86.52 394,86.52 394,86.52 394,86.52" class="s2 thick"/>
-<text x="51.86" y="106.55" class="s" text-anchor="end">lower</text>
-<rect x="146.5" y="148" width="19.8" height="62" class="accent" style="stroke:none"/>
-<rect x="311.5" y="148" width="19.8" height="62" class="accent" style="stroke:none"/>
-<polyline points="64,200 166.3,200 166.3,160 311.5,160 311.5,200 394,200 394,200 394,200" class="s3 thick"/>
-<polyline points="64,200 146.5,200 146.5,160 331.3,160 331.3,200 394,200 394,200 394,200" class="s3 thick dash"/>
-<text x="51.86" y="185.84" class="s" text-anchor="end">output</text>
+<rect x="151" y="14" width="19.44" height="44" class="accent" style="stroke:none"/>
+<rect x="313" y="14" width="19.44" height="44" class="accent" style="stroke:none"/>
+<polyline points="70,50.9 170.44,50.9 170.44,22.52 313,22.52 313,50.9 394,50.9 394,50.9 394,50.9" class="s1 thick"/>
+<text x="57.86" y="42.55" class="s" text-anchor="end">upper</text>
+<rect x="151" y="78" width="19.44" height="44" class="accent" style="stroke:none"/>
+<rect x="313" y="78" width="19.44" height="44" class="accent" style="stroke:none"/>
+<polyline points="70,86.52 151,86.52 151,114.9 332.44,114.9 332.44,86.52 394,86.52 394,86.52 394,86.52" class="s2 thick"/>
+<text x="57.86" y="106.55" class="s" text-anchor="end">lower</text>
+<rect x="151" y="148" width="19.44" height="62" class="accent" style="stroke:none"/>
+<rect x="313" y="148" width="19.44" height="62" class="accent" style="stroke:none"/>
+<polyline points="70,200 170.44,200 170.44,160 313,160 313,200 394,200 394,200 394,200" class="s3 thick"/>
+<polyline points="70,200 151,200 151,160 332.44,160 332.44,200 394,200 394,200 394,200" class="s3 thick dash"/>
+<text x="57.86" y="185.84" class="s" text-anchor="end">output</text>
 </g>
 <g transform="translate(0 358.01)">
 <rect x="6" y="28.04" width="15.02" height="15.02" rx="3.03" class="accent f"/>
@@ -29,5 +29,9 @@
 <text x="48.48" y="66.76" class="s">output, current out of the leg</text>
 <line x1="6" y1="87.29" x2="39.38" y2="87.29" class="s3 dash thick"/>
 <text x="48.48" y="92.63" class="s">output, current into the leg</text>
+<text x="6" y="123.5" class="s secf">Dead time 150 ns, in truth 0.15 % of the</text>
+<text x="6" y="147.7" class="s secf">period: each period loses or gains 1.206 V of</text>
+<text x="6" y="171.9" class="s secf">average output voltage, which shifts the</text>
+<text x="6" y="196.1" class="s secf">fundamental by 0.46 %.</text>
 </g>
 </svg>

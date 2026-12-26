@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 326.43" width="720" height="534.16" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The current repeats only if the positive and negative volt-seconds cancel</title>
+<desc id="figure-desc">Two cases side by side, each with the inductor voltage above and its current below. Left: the voltage is positive for half of each period and negative for the other half; the two shaded areas are equal and the current is a triangle of 0.4 A that returns to its starting value every period. Right: the positive part lasts 4 of the 10 microseconds; its area is smaller, and the current ends each period 0.16 A lower than it began.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The current repeats only if the positive and negative volt-seconds cancel</text>
+<text x="6" y="22.55" class="s secf">±12 V on 150 μH, over three periods of 10 μs; left equal parts, right 4 μs against 6 μs</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="71" x2="216" y2="71" class="grid thin"/>
+<text x="36.33" y="73.57" class="s secf num" text-anchor="end">−12</text>
+<line x1="40" y1="15" x2="216" y2="15" class="grid thin"/>
+<text x="36.33" y="17.57" class="s secf num" text-anchor="end">12 V</text>
+<line x1="40" y1="43" x2="216" y2="43" class="zero thin"/>
+<line x1="40" y1="234" x2="216" y2="234" class="grid thin"/>
+<line x1="40" y1="211.6" x2="216" y2="211.6" class="grid thin"/>
+<text x="36.33" y="214.17" class="s secf num" text-anchor="end">−0.8</text>
+<line x1="40" y1="189.2" x2="216" y2="189.2" class="grid thin"/>
+<line x1="40" y1="144.4" x2="216" y2="144.4" class="grid thin"/>
+<text x="36.33" y="146.97" class="s secf num" text-anchor="end">0.4</text>
+<line x1="40" y1="122" x2="216" y2="122" class="grid thin"/>
+<text x="36.33" y="124.57" class="s secf num" text-anchor="end">0.8 A</text>
+<line x1="40" y1="99.6" x2="216" y2="99.6" class="grid thin"/>
+<line x1="40" y1="166.8" x2="216" y2="166.8" class="zero thin"/>
+<polygon points="40,43 40,15 69.33,15 69.33,43" class="t1" style="stroke:none"/>
+<polygon points="69.33,43 69.33,71 98.67,71 98.67,43" class="t2" style="stroke:none"/>
+<polygon points="98.67,43 98.67,15 128,15 128,43" class="t1" style="stroke:none"/>
+<polygon points="128,43 128,71 157.33,71 157.33,43" class="t2" style="stroke:none"/>
+<polygon points="157.33,43 157.33,15 186.67,15 186.67,43" class="t1" style="stroke:none"/>
+<polygon points="186.67,43 186.67,71 216,71 216,43" class="t2" style="stroke:none"/>
+<polyline points="40,15 69.33,15 69.33,71 98.67,71 98.67,15 128,15 128,71 157.33,71 157.33,15 186.67,15 186.67,71 216,71" class="s2 thick"/>
+<polyline points="40,166.8 69.33,144.4 98.67,166.8 128,144.4 157.33,166.8 186.67,144.4 216,166.8" class="s1 thick"/>
+<text x="40" y="243.17" class="s secf num" text-anchor="middle">0</text>
+<text x="98.67" y="243.17" class="s secf num" text-anchor="middle">T</text>
+<text x="157.33" y="243.17" class="s secf num" text-anchor="middle">2T</text>
+<text x="216" y="243.17" class="s secf num" text-anchor="middle">3T</text>
+<line x1="240" y1="71" x2="416" y2="71" class="grid thin"/>
+<line x1="240" y1="15" x2="416" y2="15" class="grid thin"/>
+<line x1="240" y1="43" x2="416" y2="43" class="zero thin"/>
+<line x1="240" y1="234" x2="416" y2="234" class="grid thin"/>
+<line x1="240" y1="211.6" x2="416" y2="211.6" class="grid thin"/>
+<line x1="240" y1="189.2" x2="416" y2="189.2" class="grid thin"/>
+<line x1="240" y1="144.4" x2="416" y2="144.4" class="grid thin"/>
+<line x1="240" y1="122" x2="416" y2="122" class="grid thin"/>
+<line x1="240" y1="99.6" x2="416" y2="99.6" class="grid thin"/>
+<line x1="240" y1="166.8" x2="416" y2="166.8" class="zero thin"/>
+<polygon points="240,43 240,15 263.47,15 263.47,43" class="t1" style="stroke:none"/>
+<polygon points="263.47,43 263.47,71 298.67,71 298.67,43" class="t2" style="stroke:none"/>
+<polygon points="298.67,43 298.67,15 322.13,15 322.13,43" class="t1" style="stroke:none"/>
+<polygon points="322.13,43 322.13,71 357.33,71 357.33,43" class="t2" style="stroke:none"/>
+<polygon points="357.33,43 357.33,15 380.8,15 380.8,43" class="t1" style="stroke:none"/>
+<polygon points="380.8,43 380.8,71 416,71 416,43" class="t2" style="stroke:none"/>
+<polyline points="240,15 263.47,15 263.47,71 298.67,71 298.67,15 322.13,15 322.13,71 357.33,71 357.33,15 380.8,15 380.8,71 416,71" class="s2 thick"/>
+<polyline points="240,166.8 263.47,148.88 298.67,175.76 322.13,157.84 357.33,184.72 380.8,166.8 416,193.68" class="s1 thick"/>
+<text x="240" y="243.17" class="s secf num" text-anchor="middle">0</text>
+<text x="298.67" y="243.17" class="s secf num" text-anchor="middle">T</text>
+<text x="357.33" y="243.17" class="s secf num" text-anchor="middle">2T</text>
+<text x="416" y="243.17" class="s secf num" text-anchor="middle">3T</text>
+</g>
+<g transform="translate(0 278.76)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s2 thick"/>
+<text x="23.11" y="17.23" class="s">inductor voltage</text>
+<line x1="102.82" y1="14.89" x2="116.26" y2="14.89" class="s1 thick"/>
+<text x="119.93" y="17.23" class="s">change of the inductor current, in A</text>
+<rect x="281.77" y="11.59" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
+<text x="292.04" y="17.23" class="s">positive volt-seconds</text>
+<rect x="6" y="22.95" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="16.27" y="28.6" class="s">negative volt-seconds</text>
+<text x="6" y="42.17" class="s secf">Right: +48 μV·s and −72 μV·s in each period; the current changes by −0.16 A per period.</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290.48" width="720" height="475.34" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">During the dead time both switches are off and the current picks the voltage</title>
+<desc id="figure-desc">Three rows over one switching period. The gate commands of the upper and the lower switch never overlap: between them lie two dead times. During a dead time the output is at the negative rail if the current flows out of the leg, so the positive pulse becomes shorter by one dead time, and at the positive rail if the current flows in, so the pulse becomes longer.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">During the dead time both switches are off and the current picks the voltage</text>
+<text x="6" y="22.55" class="s secf">One switching period of a leg: gate commands and output voltage (dead time drawn much too long)</text>
+<g transform="translate(0 29.15)">
+<rect x="146.5" y="14" width="39.6" height="44" class="accent" style="stroke:none"/>
+<rect x="311.5" y="14" width="39.6" height="44" class="accent" style="stroke:none"/>
+<polyline points="64,50.9 186.1,50.9 186.1,22.52 311.5,22.52 311.5,50.9 394,50.9 394,50.9 394,50.9" class="s1 thick"/>
+<text x="59.11" y="39.28" class="s" text-anchor="end">upper</text>
+<rect x="146.5" y="78" width="39.6" height="44" class="accent" style="stroke:none"/>
+<rect x="311.5" y="78" width="39.6" height="44" class="accent" style="stroke:none"/>
+<polyline points="64,86.52 146.5,86.52 146.5,114.9 351.1,114.9 351.1,86.52 394,86.52 394,86.52 394,86.52" class="s2 thick"/>
+<text x="59.11" y="103.28" class="s" text-anchor="end">lower</text>
+<rect x="146.5" y="148" width="39.6" height="62" class="accent" style="stroke:none"/>
+<rect x="311.5" y="148" width="39.6" height="62" class="accent" style="stroke:none"/>
+<polyline points="64,200 186.1,200 186.1,160 311.5,160 311.5,200 394,200 394,200 394,200" class="s3 thick"/>
+<polyline points="64,200 146.5,200 146.5,160 351.1,160 351.1,200 394,200 394,200 394,200" class="s3 thick dash"/>
+<text x="59.11" y="182.57" class="s" text-anchor="end">output</text>
+</g>
+<g transform="translate(0 242.82)">
+<rect x="6" y="12.32" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="16.27" y="17.97" class="s">dead time</text>
+<line x1="67.23" y1="15.62" x2="80.67" y2="15.62" class="s3 thick"/>
+<text x="84.34" y="17.97" class="s">output, current out of the leg</text>
+<line x1="221.54" y1="15.62" x2="234.98" y2="15.62" class="s3 dash thick"/>
+<text x="238.65" y="17.97" class="s">output, current into the leg</text>
+<text x="6" y="31.53" class="s secf">Dead time 300 ns, in truth 0.30 % of the period: each period loses or gains 2.412 V of average output</text>
+<text x="6" y="42.17" class="s secf">voltage, which shifts the fundamental by 0.92 %.</text>
+</g>
+</svg>

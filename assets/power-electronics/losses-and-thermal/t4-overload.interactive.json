@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "t4-overload",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "overload-duration",
+    "kind": "range",
+    "label": {
+      "en": "Duration of the overload",
+      "zh-CN": "过载持续时间"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "t4-overload.f01",
+      "number": 1.0,
+      "value": {
+        "en": "1 s",
+        "zh-CN": "1 s"
+      },
+      "alt": {
+        "en": "After 1 second of overload the mean junction temperature is 123.4 degrees Celsius and the peak of its ripple 126.8 degrees, 23.2 kelvin below the design limit of 150 degrees. The peak reaches the limit after 159 seconds.",
+        "zh-CN": "过载 1 s 后，结温的平均值为 123.4 °C，波动峰值为 126.8 °C，比 150 °C 的设计上限低 23.2 K。峰值在 159 s 后到达上限。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean junction temperature",
+            "zh-CN": "结温平均值"
+          },
+          "value": {
+            "en": "123.4 °C",
+            "zh-CN": "123.4 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the ripple",
+            "zh-CN": "波动峰值"
+          },
+          "value": {
+            "en": "126.8 °C",
+            "zh-CN": "126.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak against the design limit",
+            "zh-CN": "峰值相对设计上限"
+          },
+          "value": {
+            "en": "23.2 K below",
+            "zh-CN": "低 23.2 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t4-overload.f02",
+      "number": 3.0,
+      "value": {
+        "en": "3 s",
+        "zh-CN": "3 s"
+      },
+      "alt": {
+        "en": "After 3 seconds of overload the mean junction temperature is 124.4 degrees Celsius and the peak of its ripple 127.8 degrees, 22.2 kelvin below the design limit of 150 degrees. The peak reaches the limit after 159 seconds.",
+        "zh-CN": "过载 3 s 后，结温的平均值为 124.4 °C，波动峰值为 127.8 °C，比 150 °C 的设计上限低 22.2 K。峰值在 159 s 后到达上限。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean junction temperature",
+            "zh-CN": "结温平均值"
+          },
+          "value": {
+            "en": "124.4 °C",
+            "zh-CN": "124.4 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the ripple",
+            "zh-CN": "波动峰值"
+          },
+          "value": {
+            "en": "127.8 °C",
+            "zh-CN": "127.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak against the design limit",
+            "zh-CN": "峰值相对设计上限"
+          },
+          "value": {
+            "en": "22.2 K below",
+            "zh-CN": "低 22.2 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t4-overload",
+      "number": 10.0,
+      "value": {
+        "en": "10 s",
+        "zh-CN": "10 s"
+      },
+      "alt": {
+        "en": "After 10 seconds of overload the mean junction temperature is 126.2 degrees Celsius and the peak of its ripple 129.6 degrees, 20.4 kelvin below the design limit of 150 degrees. The peak reaches the limit after 159 seconds.",
+        "zh-CN": "过载 10 s 后，结温的平均值为 126.2 °C，波动峰值为 129.6 °C，比 150 °C 的设计上限低 20.4 K。峰值在 159 s 后到达上限。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean junction temperature",
+            "zh-CN": "结温平均值"
+          },
+          "value": {
+            "en": "126.2 °C",
+            "zh-CN": "126.2 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the ripple",
+            "zh-CN": "波动峰值"
+          },
+          "value": {
+            "en": "129.6 °C",
+            "zh-CN": "129.6 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak against the design limit",
+            "zh-CN": "峰值相对设计上限"
+          },
+          "value": {
+            "en": "20.4 K below",
+            "zh-CN": "低 20.4 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t4-overload.f04",
+      "number": 30.0,
+      "value": {
+        "en": "30 s",
+        "zh-CN": "30 s"
+      },
+      "alt": {
+        "en": "After 30 seconds of overload the mean junction temperature is 130.2 degrees Celsius and the peak of its ripple 133.7 degrees, 16.3 kelvin below the design limit of 150 degrees. The peak reaches the limit after 159 seconds.",
+        "zh-CN": "过载 30 s 后，结温的平均值为 130.2 °C，波动峰值为 133.7 °C，比 150 °C 的设计上限低 16.3 K。峰值在 159 s 后到达上限。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean junction temperature",
+            "zh-CN": "结温平均值"
+          },
+          "value": {
+            "en": "130.2 °C",
+            "zh-CN": "130.2 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the ripple",
+            "zh-CN": "波动峰值"
+          },
+          "value": {
+            "en": "133.7 °C",
+            "zh-CN": "133.7 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak against the design limit",
+            "zh-CN": "峰值相对设计上限"
+          },
+          "value": {
+            "en": "16.3 K below",
+            "zh-CN": "低 16.3 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t4-overload.f05",
+      "number": 60.0,
+      "value": {
+        "en": "60 s",
+        "zh-CN": "60 s"
+      },
+      "alt": {
+        "en": "After 60 seconds of overload the mean junction temperature is 135.4 degrees Celsius and the peak of its ripple 138.8 degrees, 11.2 kelvin below the design limit of 150 degrees. The peak reaches the limit after 159 seconds.",
+        "zh-CN": "过载 60 s 后，结温的平均值为 135.4 °C，波动峰值为 138.8 °C，比 150 °C 的设计上限低 11.2 K。峰值在 159 s 后到达上限。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean junction temperature",
+            "zh-CN": "结温平均值"
+          },
+          "value": {
+            "en": "135.4 °C",
+            "zh-CN": "135.4 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the ripple",
+            "zh-CN": "波动峰值"
+          },
+          "value": {
+            "en": "138.8 °C",
+            "zh-CN": "138.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak against the design limit",
+            "zh-CN": "峰值相对设计上限"
+          },
+          "value": {
+            "en": "11.2 K below",
+            "zh-CN": "低 11.2 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t4-overload.f06",
+      "number": 100.0,
+      "value": {
+        "en": "100 s",
+        "zh-CN": "100 s"
+      },
+      "alt": {
+        "en": "After 100 seconds of overload the mean junction temperature is 140.8 degrees Celsius and the peak of its ripple 144.2 degrees, 5.8 kelvin below the design limit of 150 degrees. The peak reaches the limit after 159 seconds.",
+        "zh-CN": "过载 100 s 后，结温的平均值为 140.8 °C，波动峰值为 144.2 °C，比 150 °C 的设计上限低 5.8 K。峰值在 159 s 后到达上限。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean junction temperature",
+            "zh-CN": "结温平均值"
+          },
+          "value": {
+            "en": "140.8 °C",
+            "zh-CN": "140.8 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the ripple",
+            "zh-CN": "波动峰值"
+          },
+          "value": {
+            "en": "144.2 °C",
+            "zh-CN": "144.2 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak against the design limit",
+            "zh-CN": "峰值相对设计上限"
+          },
+          "value": {
+            "en": "5.8 K below",
+            "zh-CN": "低 5.8 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t4-overload.f07",
+      "number": 300.0,
+      "value": {
+        "en": "300 s",
+        "zh-CN": "300 s"
+      },
+      "alt": {
+        "en": "After 300 seconds of overload the mean junction temperature is 153.9 degrees Celsius and the peak of its ripple 157.4 degrees, 7.4 kelvin above the design limit of 150 degrees. The peak reaches the limit after 159 seconds.",
+        "zh-CN": "过载 300 s 后，结温的平均值为 153.9 °C，波动峰值为 157.4 °C，比 150 °C 的设计上限高 7.4 K。峰值在 159 s 后到达上限。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean junction temperature",
+            "zh-CN": "结温平均值"
+          },
+          "value": {
+            "en": "153.9 °C",
+            "zh-CN": "153.9 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the ripple",
+            "zh-CN": "波动峰值"
+          },
+          "value": {
+            "en": "157.4 °C",
+            "zh-CN": "157.4 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak against the design limit",
+            "zh-CN": "峰值相对设计上限"
+          },
+          "value": {
+            "en": "7.4 K above",
+            "zh-CN": "高 7.4 K"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "t4-overload.f08",
+      "number": 1000.0,
+      "value": {
+        "en": "1000 s",
+        "zh-CN": "1000 s"
+      },
+      "alt": {
+        "en": "After 1000 seconds of overload the mean junction temperature is 158.6 degrees Celsius and the peak of its ripple 162.0 degrees, 12.0 kelvin above the design limit of 150 degrees. The peak reaches the limit after 159 seconds.",
+        "zh-CN": "过载 1000 s 后，结温的平均值为 158.6 °C，波动峰值为 162.0 °C，比 150 °C 的设计上限高 12.0 K。峰值在 159 s 后到达上限。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Mean junction temperature",
+            "zh-CN": "结温平均值"
+          },
+          "value": {
+            "en": "158.6 °C",
+            "zh-CN": "158.6 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the ripple",
+            "zh-CN": "波动峰值"
+          },
+          "value": {
+            "en": "162.0 °C",
+            "zh-CN": "162.0 °C"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak against the design limit",
+            "zh-CN": "峰值相对设计上限"
+          },
+          "value": {
+            "en": "12.0 K above",
+            "zh-CN": "高 12.0 K"
+          }
+        }
+      ]
+    }
+  ]
+}

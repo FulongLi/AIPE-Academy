@@ -67,7 +67,7 @@ class LessonChecks:
     def frame_texts(self, name: str, step: dict) -> dict[str, str]:
         """The drawn text of every file of a step's frame, without markup: file name -> text."""
         data = self.manifest(name)
-        return {file.name: re.sub(r"<[^>]+>", "", file.read_text(encoding="utf-8"))
+        return {file.name: checks.visible_text(file.read_text(encoding="utf-8"))
                 for file in interactive.variants(ROOT / self.FIGURES.OUT, step["frame"], data["languages"]).values()}
 
     def frames_show(self, name: str, values: list[str], rows: list[dict]) -> None:
@@ -118,6 +118,9 @@ class LessonChecks:
         for file in sorted((ROOT / self.FIGURES.OUT).glob(self.FIGURES.PREFIX + "*.svg")):
             interactive.check_frame(file, "narrow" if file.name.endswith(".narrow.svg") else "wide")
 
+    def test_no_text_of_a_figure_runs_past_the_canvas(self):
+        checks.text_stays_on_the_canvas(self, self.FIGURES.OUT, self.FIGURES.PREFIX)
+
     def test_interactive_figures_follow_the_contract(self):
         schema = json.loads((ROOT / interactive.SCHEMA_PATH).read_text(encoding="utf-8"))
         linked = [Path(target).name for _, target in catalogue.IMAGE.findall(self.text())]
@@ -146,8 +149,7 @@ class LessonChecks:
         # Chinese edition. Names (Buck, Bode), abbreviations (PWM, ESR) and units are not words in this sense.
         for name in self.INTERACTIVE:
             for string in chinese_texts(self.manifest(name)):
-                words = {word for word in re.findall(r"(?<![A-Za-z])[a-z]{3,}(?![A-Za-z])", string)
-                         if not LATIN_IN_CHINESE.fullmatch(word) and word not in self.LATIN_ALLOWED}
+                words = {word for word, _ in checks.untranslated({"zh-CN": string}, self.LATIN_ALLOWED)}
                 self.assertFalse(words, f"{name}: untranslated {sorted(words)} in {string!r}; if it is a symbol, name it in LATIN_ALLOWED")
 
     def test_the_lesson_is_registered_in_the_picture_first_form(self):
@@ -166,21 +168,7 @@ class LessonChecks:
         self.assertIn("不是测量值", self.text(language="zh-CN"))
 
 
-# Lower-case Latin that is no English word left untranslated: functions and subscripts in common use, and units
-# written in lower case, with a prefix or without (krad/s, kvar).
-LATIN_IN_CHINESE = re.compile(r"sin|cos|tan|exp|log|max|min|rms|avg|[kmnpu]?(?:rad|var|deg|ppm|dec|div|bit)")
-
-
-def chinese_texts(node):
-    """Every Chinese text of a manifest."""
-    if isinstance(node, dict):
-        if isinstance(node.get("zh-CN"), str):
-            yield node["zh-CN"]
-        for value in node.values():
-            yield from chinese_texts(value)
-    elif isinstance(node, list):
-        for value in node:
-            yield from chinese_texts(value)
+chinese_texts = checks.chinese_texts  # every Chinese text of a manifest
 
 
 # ---- for the tests of the labs

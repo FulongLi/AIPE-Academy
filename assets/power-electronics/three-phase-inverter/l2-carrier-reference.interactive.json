@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "l2-carrier-reference",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "modulation-index",
+    "kind": "range",
+    "label": {
+      "en": "Modulation index M",
+      "zh-CN": "调制比 M"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "l2-carrier-reference.f01",
+      "number": 0.2,
+      "value": {
+        "en": "M = 0.20",
+        "zh-CN": "M = 0.20"
+      },
+      "alt": {
+        "en": "Modulation index 0.20: the fundamental of the pole voltage has a peak of 80 V and that of the line voltage is 98 V RMS. The duty cycle of the upper switch runs from 40 % to 60 %.",
+        "zh-CN": "调制比 0.20：桥臂电压基波峰值 80 V，线电压基波有效值 98 V，上管占空比为 40% 至 60%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Pole voltage, fundamental peak",
+            "zh-CN": "桥臂电压基波峰值"
+          },
+          "value": {
+            "en": "80 V",
+            "zh-CN": "80 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Line voltage, fundamental RMS",
+            "zh-CN": "线电压基波有效值"
+          },
+          "value": {
+            "en": "98 V",
+            "zh-CN": "98 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Duty cycle of the upper switch",
+            "zh-CN": "上管占空比"
+          },
+          "value": {
+            "en": "40 % to 60 %",
+            "zh-CN": "40% 至 60%"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l2-carrier-reference.f02",
+      "number": 0.4,
+      "value": {
+        "en": "M = 0.40",
+        "zh-CN": "M = 0.40"
+      },
+      "alt": {
+        "en": "Modulation index 0.40: the fundamental of the pole voltage has a peak of 160 V and that of the line voltage is 196 V RMS. The duty cycle of the upper switch runs from 30 % to 70 %.",
+        "zh-CN": "调制比 0.40：桥臂电压基波峰值 160 V，线电压基波有效值 196 V，上管占空比为 30% 至 70%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Pole voltage, fundamental peak",
+            "zh-CN": "桥臂电压基波峰值"
+          },
+          "value": {
+            "en": "160 V",
+            "zh-CN": "160 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Line voltage, fundamental RMS",
+            "zh-CN": "线电压基波有效值"
+          },
+          "value": {
+            "en": "196 V",
+            "zh-CN": "196 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Duty cycle of the upper switch",
+            "zh-CN": "上管占空比"
+          },
+          "value": {
+            "en": "30 % to 70 %",
+            "zh-CN": "30% 至 70%"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l2-carrier-reference.f03",
+      "number": 0.6,
+      "value": {
+        "en": "M = 0.60",
+        "zh-CN": "M = 0.60"
+      },
+      "alt": {
+        "en": "Modulation index 0.60: the fundamental of the pole voltage has a peak of 240 V and that of the line voltage is 294 V RMS. The duty cycle of the upper switch runs from 20 % to 80 %.",
+        "zh-CN": "调制比 0.60：桥臂电压基波峰值 240 V，线电压基波有效值 294 V，上管占空比为 20% 至 80%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Pole voltage, fundamental peak",
+            "zh-CN": "桥臂电压基波峰值"
+          },
+          "value": {
+            "en": "240 V",
+            "zh-CN": "240 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Line voltage, fundamental RMS",
+            "zh-CN": "线电压基波有效值"
+          },
+          "value": {
+            "en": "294 V",
+            "zh-CN": "294 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Duty cycle of the upper switch",
+            "zh-CN": "上管占空比"
+          },
+          "value": {
+            "en": "20 % to 80 %",
+            "zh-CN": "20% 至 80%"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l2-carrier-reference",
+      "number": 0.8369,
+      "value": {
+        "en": "M = 0.84",
+        "zh-CN": "M = 0.84"
+      },
+      "alt": {
+        "en": "Modulation index 0.84: the fundamental of the pole voltage has a peak of 335 V and that of the line voltage is 410 V RMS. The duty cycle of the upper switch runs from 8 % to 92 %.",
+        "zh-CN": "调制比 0.84：桥臂电压基波峰值 335 V，线电压基波有效值 410 V，上管占空比为 8% 至 92%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Pole voltage, fundamental peak",
+            "zh-CN": "桥臂电压基波峰值"
+          },
+          "value": {
+            "en": "335 V",
+            "zh-CN": "335 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Line voltage, fundamental RMS",
+            "zh-CN": "线电压基波有效值"
+          },
+          "value": {
+            "en": "410 V",
+            "zh-CN": "410 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Duty cycle of the upper switch",
+            "zh-CN": "上管占空比"
+          },
+          "value": {
+            "en": "8 % to 92 %",
+            "zh-CN": "8% 至 92%"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "l2-carrier-reference.f05",
+      "number": 1.0,
+      "value": {
+        "en": "M = 1.00",
+        "zh-CN": "M = 1.00"
+      },
+      "alt": {
+        "en": "Modulation index 1.00: the fundamental of the pole voltage has a peak of 400 V and that of the line voltage is 490 V RMS. The duty cycle of the upper switch runs from 0 % to 100 %.",
+        "zh-CN": "调制比 1.00：桥臂电压基波峰值 400 V，线电压基波有效值 490 V，上管占空比为 0% 至 100%。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Pole voltage, fundamental peak",
+            "zh-CN": "桥臂电压基波峰值"
+          },
+          "value": {
+            "en": "400 V",
+            "zh-CN": "400 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Line voltage, fundamental RMS",
+            "zh-CN": "线电压基波有效值"
+          },
+          "value": {
+            "en": "490 V",
+            "zh-CN": "490 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Duty cycle of the upper switch",
+            "zh-CN": "上管占空比"
+          },
+          "value": {
+            "en": "0 % to 100 %",
+            "zh-CN": "0% 至 100%"
+          }
+        }
+      ]
+    }
+  ]
+}

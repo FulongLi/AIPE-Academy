@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 327.43" width="720" height="535.8" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">热量从高温流向低温：从结的 132 °C 到空气的 40 °C</title>
+<desc id="figure-desc">四级温度台阶：结 132.5 °C、壳 127.4 °C、散热器 124.9 °C、环境 40 °C。散热器到环境的一级最大，为 84.9 K。150 °C 的设计上限和 175 °C 的器件上限都在结温之上。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">热量从高温流向低温：从结的 132 °C 到空气的 40 °C</text>
+<text x="6" y="22.55" class="s secf">额定功率下沿散热路径的温度（°C）</text>
+<g transform="translate(0 29.15)">
+<line x1="40" y1="167.16" x2="420" y2="167.16" class="grid thin"/>
+<text x="36.33" y="169.72" class="s secf num" text-anchor="end">50</text>
+<line x1="40" y1="110.32" x2="420" y2="110.32" class="grid thin"/>
+<text x="36.33" y="112.88" class="s secf num" text-anchor="end">100</text>
+<line x1="40" y1="53.47" x2="420" y2="53.47" class="grid thin"/>
+<text x="36.33" y="56.04" class="s secf num" text-anchor="end">150 °C</text>
+<line x1="40" y1="224" x2="420" y2="224" class="zero thin"/>
+<line x1="40" y1="25.05" x2="420" y2="25.05" class="sec dash"/>
+<text x="417.56" y="21.75" class="s secf" text-anchor="end">器件上限 175 °C</text>
+<line x1="40" y1="53.47" x2="420" y2="53.47" class="sec dash"/>
+<text x="417.56" y="50.17" class="s secf" text-anchor="end">设计上限 150 °C</text>
+<rect x="51.4" y="73.41" width="72.2" height="150.59" rx="2" class="s1f" style="stroke:none"/>
+<text x="87.5" y="243.07" class="s num" text-anchor="middle">132.5 °C</text>
+<rect x="146.4" y="79.16" width="72.2" height="144.84" rx="2" class="s1f" style="stroke:none"/>
+<text x="182.5" y="243.07" class="s num" text-anchor="middle">127.4 °C</text>
+<rect x="241.4" y="82.03" width="72.2" height="141.97" rx="2" class="s1f" style="stroke:none"/>
+<text x="277.5" y="243.07" class="s num" text-anchor="middle">124.9 °C</text>
+<rect x="336.4" y="178.53" width="72.2" height="45.47" rx="2" class="secf" style="stroke:none"/>
+<text x="372.5" y="243.07" class="s num" text-anchor="middle">40 °C</text>
+<text x="87.5" y="233.17" class="s secf num" text-anchor="middle">结</text>
+<text x="182.5" y="233.17" class="s secf num" text-anchor="middle">壳</text>
+<text x="277.5" y="233.17" class="s secf num" text-anchor="middle">散热器</text>
+<text x="372.5" y="233.17" class="s secf num" text-anchor="middle">环境</text>
+</g>
+<g transform="translate(0 278.66)">
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="17.23" class="s">结温比设计上限低 17.5 K</text>
+<text x="6" y="30.8" class="s secf">散热器 1.4 K/W。三级温差：5.1 K、2.5 K、84.9 K。损耗按 150 °C 取值。</text>
+<text x="6" y="43.27" class="s secf">器件和散热路径的参数均为假设值；模型计算结果。</text>
+</g>
+</svg>

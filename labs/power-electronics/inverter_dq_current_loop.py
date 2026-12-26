@@ -30,7 +30,7 @@ Model
     fourth-order Runge-Kutta step; it does not limit the voltage.
 
 Outputs (JSON)
-    transform, steady_state, plant, controller, margins, step_response, bandwidth_sweep,
+    transform, steady_state, plant, controller, margins, step_response, bandwidth_sweep, step_response_sweep,
     aipe_electrical (the same design by AIPE-Electrical-Design v0.6.0, if installed)
 
 Validation performed by the script
@@ -57,6 +57,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inverter_core as core  # noqa: E402
 
 MODEL = "three-phase-inverter-dq-current-loop-averaged"
+STEP_DIVISORS = (40.0, 30.0, 20.0, 15.0, 10.0, 8.0)  # crossover targets f_sw / n whose step response is tabulated
 
 
 def park(alpha: float, beta: float, theta: float) -> tuple[float, float]:
@@ -217,6 +218,34 @@ def simulate_step(op: core.OperatingPoint, r_phase: float, kp: float, ki: float,
     }
 
 
+def step_sweep(op: core.OperatingPoint, r_phase: float, step_fraction: float) -> list[dict]:
+    """The simulated step of the i_d reference for several crossover targets, each designed by the rule of this lab.
+    One row per target, ascending in crossover frequency."""
+    rows = []
+    for divisor in STEP_DIVISORS:
+        f_c = op.f_sw / divisor
+        kp, ki = 2.0 * math.pi * f_c * op.l_phase, 2.0 * math.pi * f_c * r_phase
+        m = margins(kp, ki, op.l_phase, r_phase, op.t_sw)
+        row = {
+            "crossover_target": f"f_sw / {divisor:g}", "crossover_target_hz": core.q(f_c, "Hz"),
+            "crossover_over_switching_frequency": core.q(1.0 / divisor, "1"),
+            "kp": core.q(kp, "V/A"), "ki": core.q(ki, "V/(A s)"), "phase_margin": core.q(m["phase_margin_deg"], "deg"),
+        }
+        if m["phase_margin_deg"] <= 0.0 or m.get("gain_margin_db", 1.0) <= 0.0:
+            row["skipped"] = "step not simulated: the loop is unstable at this crossover"
+        else:
+            step = simulate_step(op, r_phase, kp, ki, step_fraction, decoupling=True)
+            coupled = simulate_step(op, r_phase, kp, ki, step_fraction, decoupling=False)
+            row.update({
+                "overshoot": core.q(step["overshoot"], "1"), "rise_time_10_90": core.q(step["rise_time_10_90"], "s"),
+                "settling_time_2_percent": core.q(step["settling_time_2_percent"], "s"),
+                "i_q_peak_deviation_with_decoupling": core.q(step["i_q_peak_deviation"], "A"),
+                "i_q_peak_deviation_without_decoupling": core.q(coupled["i_q_peak_deviation"], "A"),
+            })
+        rows.append(row)
+    return rows
+
+
 def tool_comparison(op: core.OperatingPoint, r_phase: float, crossover_hz: float, kp: float, ki: float, own: dict) -> dict:
     try:
         from aipe_electrical.topologies.three_phase_inverter import control
@@ -313,6 +342,7 @@ def analyse(op: core.OperatingPoint | None = None, r_phase: float = 0.02, crosso
             "within_sine_triangle_limit": step["bridge_voltage_peak"] <= limit_spwm,
         },
         "bandwidth_sweep": sweep,
+        "step_response_sweep": step_sweep(op, r_phase, step_fraction),
         "aipe_electrical": tool_comparison(op, r_phase, crossover_hz, kp, ki, own),
         "assumptions": [
             "Averaged plant: switching ripple neglected; valid well below the switching frequency.",

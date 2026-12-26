@@ -127,6 +127,17 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
   read-out comes from the lab and is asserted by a test, and the caption says
   in one clause that the figure can be changed on the website. The contract is
   in `docs/website-integration.md`.
+- What experience with the first twenty figures adds: the default step is the
+  case the lesson teaches, and the plain figure must stay as good a picture of
+  it as before (do not flatten it to make room for an extreme step; clip the
+  extreme step at the edge of the plot and say so). The lab exports the tuple
+  of step values and returns one row per step. A read-out stands in what is
+  drawn, on a line short enough not to be broken in the narrow edition; the
+  description of a frame does not count. The canvas of a frame depends on how
+  its title, legend and notes wrap, so keep those texts of one length from
+  step to step, or put what changes on lines of its own. A step outside the
+  range in which the lab's model is checked says so in its picture and its
+  alt text.
 - Where an AIPE tool does the calculation, the lab compares itself with that
   tool installed from its release tag (`requirements-labs.txt`) and reports the
   differences; without the tool or without ngspice it says which part it

@@ -34,7 +34,7 @@ Here $$R_{th}$$ is the rise of the junction per watt in the device, with a share
 
 ![Junction temperature after each pass round the loop, starting at 40 degrees: 104.8, 111.9, 113.0 and 113.2 degrees, closing in on 113.2](../../../assets/power-electronics/losses-and-thermal/t5-iteration.svg)
 
-*Figure 3. Junction temperature after each pass, starting from the ambient temperature.*
+*Figure 3. Junction temperature after each pass, starting from the ambient temperature. On the AIPE website the thermal resistance of the heat sink can be changed.*
 
 The simplest method starts with a guess, computes the loss, then the temperature, and repeats:
 

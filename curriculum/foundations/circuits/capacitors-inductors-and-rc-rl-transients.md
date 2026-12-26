@@ -76,7 +76,7 @@ At the first instant the inductor, still without current, looks like an open cir
 
 ![Left: equal positive and negative volt-seconds and a triangular current that repeats. Right: a longer positive part and a current that ends each period 0.16 A higher](../../../assets/foundations/storage-and-waveforms/a2-balance.svg)
 
-*Figure 6. An inductor driven by a voltage that repeats, balanced and unbalanced.*
+*Figure 6. An inductor driven by a voltage that repeats, balanced and unbalanced. On the AIPE website the length of the positive part can be changed.*
 
 Over a time interval the current of an inductor changes by the area under its voltage, divided by $$L$$. If a circuit repeats, the current must return to its starting value, so the area over one period is zero:
 

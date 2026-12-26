@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 271.44" width="720" height="444.18" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 307.8" width="720" height="503.67" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">三次谐波把波顶压平，基波不变</title>
-<desc id="figure-desc">调制比 1.08 时的两条调制波。纯正弦在峰值附近超出载波范围 ±1；加入六分之一的三次谐波后波顶被压平，峰值为 0.94，回到范围之内。</desc>
+<desc id="figure-desc">调制比 1.08 时的调制波。纯正弦（虚线）在峰值附近超出载波范围 ±1。加入六分之一的三次谐波后波顶被压平：峰值为 0.94，在载波范围之内。加到三个桥臂上的信号峰值为 0.18。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">三次谐波把波顶压平，基波不变</text>
 <text x="6" y="22.55" class="s secf">M = 1.08 时 a 相调制波一个周期的波形，单位为半母线电压</text>
-<g transform="translate(0 27.99)">
+<g transform="translate(0 29.15)">
 <rect x="46" y="8" width="380" height="22.62" rx="0" class="neutral" style="stroke:none"/>
 <rect x="46" y="181.38" width="380" height="22.62" rx="0" class="neutral" style="stroke:none"/>
 <line x1="46" y1="181.38" x2="426" y2="181.38" class="grid thin"/>
@@ -22,12 +22,13 @@
 <text x="331" y="213.17" class="s secf num" text-anchor="middle">270°</text>
 <text x="426" y="213.17" class="s secf num" text-anchor="middle">360°</text>
 </g>
-<g transform="translate(0 247.61)">
+<g transform="translate(0 248.76)">
 <line x1="6" y1="14.89" x2="19.44" y2="14.89" class="sec dash thick"/>
 <text x="23.11" y="17.23" class="s">纯正弦，峰值 1.08</text>
-<line x1="101.64" y1="14.89" x2="115.09" y2="14.89" class="s1 thick"/>
-<text x="118.76" y="17.23" class="s">注入后，峰值 0.94</text>
-<line x1="197.29" y1="14.89" x2="210.73" y2="14.89" class="s4 thick"/>
-<text x="214.4" y="17.23" class="s">注入信号，三个桥臂相同</text>
+<line x1="6" y1="26.25" x2="19.44" y2="26.25" class="s1 thick"/>
+<text x="23.11" y="28.6" class="s">加入三次谐波，峰值 0.94</text>
+<line x1="6" y1="37.62" x2="19.44" y2="37.62" class="s4 thick"/>
+<text x="23.11" y="39.97" class="s">加到三个桥臂上的信号：三次谐波，峰值 0.18</text>
+<text x="6" y="53.53" class="s secf">调制波在载波范围之内。</text>
 </g>
 </svg>

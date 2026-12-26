@@ -7,6 +7,11 @@ Every figure is drawn here, from the same lab code the lessons use, as an origin
     assets/power-electronics/three-phase-inverter/<name>.narrow.svg      narrow, for a phone
     assets/power-electronics/three-phase-inverter/<name>.zh-CN.svg and <name>.zh-CN.narrow.svg
 
+One figure of each lesson can be stepped through on the website (INTERACTIVE, at the end): its function takes the
+value of one parameter and draws one frame, and the script writes a frame for every step and one manifest,
+<name>.fNN.svg in the same four editions and <name>.interactive.json (scripts/interactive_figures.py). What a frame
+shows of its step is a row of the sweep that the lesson's lab prints.
+
     python scripts/build_inverter_figures.py          # redraw
     python scripts/build_inverter_figures.py --check  # fail if a committed figure is stale
 
@@ -19,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import functools
 import math
 import sys
 from pathlib import Path
@@ -28,12 +34,13 @@ sys.path.insert(0, str(ROOT / "labs/power-electronics"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import inverter_core as core  # noqa: E402
-import inverter_currents  # noqa: E402,F401
+import inverter_currents as currents_lab  # noqa: E402
 import inverter_dq_current_loop as dq_lab  # noqa: E402
 import inverter_spwm as spwm_lab  # noqa: E402
 import inverter_switching_states as states_lab  # noqa: E402
 import inverter_zero_sequence as zero_lab  # noqa: E402
 import figure_style as lib  # noqa: E402
+import interactive_figures as interactive  # noqa: E402
 from figure_style import Figure, Plot, size, sym, units  # noqa: E402
 from block_kit import MINUS, BlockDiagram  # noqa: E402
 from schematic_kit import Schematic  # noqa: E402
@@ -67,23 +74,89 @@ def num(value: float, digits: int = 1) -> str:
 PHASE = ("s1", "s2", "s3")  # phase a blue, b orange, c green in every figure
 
 
+# ----------------------------------------------------------------------------- frames of the interactive figures
+
+def frame(fig: Figure) -> Figure:
+    """Close the drawing area of a frame of an interactive figure where the drawing ends. That is the same place in
+    every frame of a figure, because only what depends on the parameter moves and it stays inside the axes; the
+    script's own check of the manifest refuses frames whose canvases differ."""
+    fig.height = fig.bottom + units(6)
+    return fig
+
+
+def rows_below(fig: Figure, rows: list[list]) -> None:
+    """Legend entries in rows that the script fixes, so that a number with one digit more moves nothing."""
+    for k, row in enumerate(rows):
+        if k:
+            fig.cursor -= size("small") * 0.4
+        fig.legend(row)
+
+
+def trim(value: float, digits: int = 1) -> str:
+    """A number without the zeros it does not need: 45, 25.8."""
+    text = f"{value:.{digits}f}"
+    return (text.rstrip("0").rstrip(".") if "." in text else text).replace("-", "\u2212")
+
+
 # ----------------------------------------------------------------------------- schematic parts
 
 # ----------------------------------------------------------------------------- lesson 1
 
-def fig_bridge_state() -> Figure:
-    state = (1, 0, 0)
-    line, phase = core.line_voltages(state, OP.v_dc), core.phase_voltages(state, OP.v_dc)
-    fig = Figure(208, T("State (1, 0, 0): leg a to the positive rail, b and c to the negative", "状态 (1, 0, 0)：a 相接正母线，b、c 相接负母线"),
+BRIDGE_GRID = {"wide": 13.0, "narrow": 12.5}  # the eight frames share one scale and one place in each edition
+BRIDGE_X = {"wide": -1.0, "narrow": 7.5}
+BRIDGE_TOP = 8.0
+
+
+@functools.lru_cache(maxsize=None)
+def states() -> dict:
+    return states_lab.analyse(OP.v_dc)
+
+
+def state_row(state: tuple[int, int, int]) -> dict:
+    return {tuple(row["state"][leg] for leg in "abc"): row for row in states()["states"]}[state]
+
+
+def state_connection(state: tuple[int, int, int]) -> tuple[str, str]:
+    """Which legs a state connects to which rail, as a title says it and as a sentence says it."""
+    high, low = [leg for leg, s in zip("abc", state) if s], [leg for leg, s in zip("abc", state) if not s]
+    if not high or not low:
+        rail = T("negative", "负") if not high else T("positive", "正")
+        return (T(f"all three legs to the {rail} rail, no voltage at the load", f"三个桥臂都接{rail}母线，负载上没有电压"),
+                T(f"All three legs are connected to the {rail} rail, so the load sees no voltage.", f"三个桥臂都接{rail}母线，负载上没有电压。"))
+    if len(high) == 1:
+        return (T(f"leg {high[0]} to the positive rail, {low[0]} and {low[1]} to the negative", f"{high[0]} 相接正母线，{low[0]}、{low[1]} 相接负母线"),
+                T(f"Leg {high[0]} is connected to the positive rail, legs {low[0]} and {low[1]} to the negative rail.",
+                  f"{high[0]} 相接正母线，{low[0]}、{low[1]} 相接负母线。"))
+    return (T(f"legs {high[0]} and {high[1]} to the positive rail, {low[0]} to the negative", f"{high[0]}、{high[1]} 相接正母线，{low[0]} 相接负母线"),
+            T(f"Legs {high[0]} and {high[1]} are connected to the positive rail, leg {low[0]} to the negative rail.",
+              f"{high[0]}、{high[1]} 相接正母线，{low[0]} 相接负母线。"))
+
+
+def state_voltages(state: tuple[int, int, int]) -> dict[str, str]:
+    """The voltages of a state as the figure and its read-outs print them, from the state table of the lab."""
+    row = state_row(state)
+    out = {name: f"{signed(q['value'])} V" for name, q in row["line_voltages"].items()}
+    out.update({leg + "n": f"{signed(q['value'])} V" for leg, q in row["phase_voltages_vs_n"].items()})
+    out["nO"] = f"{signed(row['common_mode_voltage_nO']['value'])} V"
+    return out
+
+
+def fig_bridge_state(state: tuple[int, int, int] = (1, 0, 0)) -> Figure:
+    """The bridge in one of its eight switching states; one frame of the interactive figure."""
+    volts, triple = state_voltages(state), f"({state[0]}, {state[1]}, {state[2]})"
+    short, sentence = state_connection(state)
+    grid, small = BRIDGE_GRID[lib.EDITION], size("small")
+    fig = Figure(0.0, T(f"State {triple}: {short}", f"状态 {triple}：{short}"),
                  T(f"Two-level bridge, DC link {OP.v_dc:.0f} V, star-connected load without neutral", f"两电平逆变桥，直流母线 {OP.v_dc:.0f} V，星形联结负载，不接中性线"),
-                 T("Three half-bridge legs between the DC rails feed a star-connected load. Leg a is connected to the positive rail, "
-                   "legs b and c to the negative rail. With an 800 V DC link the line voltage a to b is 800 V, the phase voltage of a "
-                   "is 533 V and those of b and c are minus 267 V.",
-                   "三个半桥桥臂接在直流母线之间，向星形联结的负载供电。a 相接正母线，b、c 相接负母线。直流母线 800 V 时，线电压 ab 为 800 V，"
-                   "a 相相电压 533 V，b、c 相各为 −267 V。"))
+                 T(f"Three half-bridge legs between the DC rails feed a star-connected load. {sentence} With an {OP.v_dc:.0f} V DC link "
+                   f"the line voltages a to b, b to c and c to a are {volts['ab']}, {volts['bc']} and {volts['ca']}; the phase voltages of a, b and c "
+                   f"are {volts['an']}, {volts['bn']} and {volts['cn']}; the star point of the load is at {volts['nO']} against the midpoint O.",
+                   f"三个半桥桥臂接在直流母线之间，向星形联结的负载供电。{sentence}直流母线 {OP.v_dc:.0f} V 时，线电压 ab、bc、ca 分别为 "
+                   f"{volts['ab']}、{volts['bc']}、{volts['ca']}；a、b、c 三相相电压分别为 {volts['an']}、{volts['bn']}、{volts['cn']}；"
+                   f"负载中性点相对中点 O 为 {volts['nO']}。"), fixed=True)
     # The conventional drawing: three equal legs at one pitch; each output is tapped one row lower than the leg before,
     # leaves horizontally to the right across the legs it passes (a crossing without a dot), and ends in its load.
-    sch = Schematic(fig, y=12.0)
+    sch = Schematic(fig, x=BRIDGE_X[lib.EDITION], y=BRIDGE_TOP, g=grid)
     upper_source = sch.part("source_dc", (2, 4))
     lower_source = sch.part("source_dc", (2, 12))
     sch.wire(upper_source.pin("p"), (2, 0), (22, 0))
@@ -108,10 +181,35 @@ def fig_bridge_state() -> Figure:
     sch.label(loads[1].pin("b"), "n", "right", "")
     sch.label((30, 5.5), T("load", "负载"), "above", "s secf")
     sch.draw()
-    fig.legend([("dot", "inkf", sym("v", "ab", f" = {signed(line[0])} V")), ("dot", "inkf", sym("v", "bc", f" = {signed(line[1])} V")),
-                ("dot", "s1f", sym("v", "an", f" = {signed(phase[0])} V")),
-                ("dot", "s2f", sym("v", "bn", " = ") + sym("v", "cn", f" = {signed(phase[1])} V"))])
-    return fig
+    # The voltages of the state in three rows at fixed places: between two legs, across each load phase, and of the
+    # star point. A dot wears the colour of its phase.
+    pitch, line, top = (104.0 if lib.EDITION == "wide" else 144.0), small * 1.55, sch.cy(16) + small * 1.1
+    table = ((("inkf", "ab"), ("inkf", "bc"), ("inkf", "ca")), (("s1f", "an"), ("s2f", "bn"), ("s3f", "cn")), (("secf", "nO"),))
+    for r, entries in enumerate(table):
+        base = top + (r + 1) * line
+        for c, (dot, name) in enumerate(entries):
+            x = 6.0 + c * pitch
+            fig.disc(x + units(4), base - small * 0.32, units(4), dot)
+            tail = T(": star point against midpoint O", "：中性点相对中点 O") if name == "nO" else ""
+            fig.text(x + units(14), base, sym("v", name, f" = {volts[name]}{tail}"), "s", raw=True)
+    return frame(fig)
+
+
+def bridge_state_step(state: tuple[int, int, int]) -> dict:
+    volts, name = state_voltages(state), state_row(state)["name"]
+    triple = f"({state[0]}, {state[1]}, {state[2]})"
+    return {
+        "value": both(lambda: f"{name} {triple}"),
+        "alt": both(lambda: T(f"State {name} {triple}. {state_connection(state)[1]} Line voltage a to b {volts['ab']}, phase voltage of a "
+                              f"{volts['an']}, star point against the midpoint {volts['nO']}.",
+                              f"状态 {name} {triple}。{state_connection(state)[1]}线电压 ab 为 {volts['ab']}，a 相相电压 {volts['an']}，"
+                              f"中性点相对中点为 {volts['nO']}。")),
+        "readouts": [
+            {"label": both(lambda: T("Line voltage a to b", "线电压 ab")), "value": both(lambda: volts["ab"])},
+            {"label": both(lambda: T("Phase voltage of a", "a 相相电压")), "value": both(lambda: volts["an"])},
+            {"label": both(lambda: T("Star point against midpoint O", "中性点相对中点 O")), "value": both(lambda: volts["nO"])},
+        ],
+    }
 
 
 def fig_pole_voltage() -> Figure:
@@ -278,23 +376,48 @@ def carrier_points(pulses: int) -> list[tuple[float, float]]:
 
 
 def pwm_steps(windows: list[tuple[float, float]], high: float, low: float) -> list[tuple[float, float]]:
-    points = [(0.0, low)]
+    """The two-level signal of the on-windows of one period. A window of no width is no pulse, and a window that
+    begins or ends with the period has no edge there."""
+    windows = [(on, off) for on, off in windows if off - on > 1e-9]
+    points = [(0.0, high if windows and windows[0][0] < 1e-9 else low)]
     for on, off in windows:
-        points += [(on, high), (off, low)]
-    return points + [(1.0, low)]
+        if on > 1e-9:
+            points.append((on, high))
+        if off < 1.0 - 1e-9:
+            points.append((off, low))
+    return points + [(1.0, points[-1][1])]
 
 
-def fig_carrier_reference() -> Figure:
-    pulses, m_index = 9, OP.modulation_index
+@functools.lru_cache(maxsize=None)
+def modulation_rows() -> tuple:
+    return tuple(spwm_lab.modulation_sweep(OP))
+
+
+def modulation_row(m_index: float) -> dict:
+    return {row["modulation_index"]["value"]: row for row in modulation_rows()}[m_index]
+
+
+def modulation_texts(m_index: float) -> dict[str, str]:
+    """What the lab prints for a modulation index, as the figure and its read-outs show it."""
+    row = modulation_row(m_index)
+    low, high = 100 * row["duty_cycle_smallest"]["value"], 100 * row["duty_cycle_largest"]["value"]
+    return {"m": f"{m_index:.2f}", "pole": f"{row['pole_voltage_fundamental_peak']['value']:.0f} V",
+            "line": f"{row['line_voltage_fundamental_rms']['value']:.0f} V",
+            "duty": T(f"{low:.0f} % to {high:.0f} %", f"{low:.0f}% 至 {high:.0f}%")}
+
+
+def fig_carrier_reference(m_index: float = OP.modulation_index) -> Figure:
+    """Reference, carrier and pole voltage for one modulation index; one frame of the interactive figure."""
+    pulses, texts = 9, modulation_texts(m_index)
     windows = core.gate_windows(m_index, 0.0, pulses, 0)
     fig = Figure(252, T("The pole voltage follows the reference on average", "桥臂电压的平均值跟随调制波"),
-                 T(f"Top: reference and carrier. Bottom: pole voltage in volts. M = {m_index:.2f}; 9 carrier periods per cycle here, 201 in the example",
-                   f"上：调制波与载波。下：桥臂电压（伏）。M = {m_index:.2f}；图中每周期 9 个载波周期，算例为 201 个"),
-                 T("Top: a sinusoidal reference of amplitude 0.84 and a triangular carrier with nine periods per fundamental period. "
-                   "Bottom: the pole voltage of leg a, plus 400 V while the reference is above the carrier and minus 400 V otherwise. "
-                   "Its local average follows the reference, shown dashed.",
-                   "上：幅值 0.84 的正弦调制波与每个基波周期九个周期的三角载波。下：a 相桥臂电压，调制波高于载波时为 +400 V，否则为 −400 V；"
-                   "其局部平均值跟随调制波（虚线）。"))
+                 T(f"Top: reference and carrier. Bottom: pole voltage in volts. M = {texts['m']}; 9 carrier periods per cycle here, 201 in the example",
+                   f"上：调制波与载波。下：桥臂电压（伏）。M = {texts['m']}；图中每周期 9 个载波周期，算例为 201 个"),
+                 T(f"Top: a sinusoidal reference of amplitude {texts['m']} and a triangular carrier with nine periods per fundamental period. "
+                   f"Bottom: the pole voltage of leg a, plus {OP.v_dc / 2:.0f} V while the reference is above the carrier and minus {OP.v_dc / 2:.0f} V "
+                   f"otherwise. Its local average follows the reference, shown dashed, with a peak of {texts['pole']}.",
+                   f"上：幅值 {texts['m']} 的正弦调制波与每个基波周期九个周期的三角载波。下：a 相桥臂电压，调制波高于载波时为 +{OP.v_dc / 2:.0f} V，"
+                   f"否则为 −{OP.v_dc / 2:.0f} V；其局部平均值跟随调制波（虚线），峰值 {texts['pole']}。"), fixed=True)
     reference = [(x, m_index * math.cos(2 * PI * x)) for x in CYCLE]
     top = Plot(fig, 46, 8, 340, 92, (0.0, 1.0), (-1.2, 1.2))
     top.grid([-1.0, 1.0], ["\u22121", "+1"])
@@ -307,9 +430,30 @@ def fig_carrier_reference() -> Figure:
     bottom.curve(reference, "sec dash")
     bottom.end(1.0, sym("v", "aO"))
     bottom.xticks(*DEGREES)
+    frame(fig)
     fig.cursor = size("small") * 0.8
-    fig.legend([("line", "s4", T("carrier", "载波")), ("dash", "sec", T("local average of the pole voltage", "桥臂电压的局部平均值"))])
+    average = ("dash", "sec", T(f"local average of the pole voltage, peak {texts['pole']}", f"桥臂电压的局部平均值，峰值 {texts['pole']}"))
+    rows_below(fig, [[("line", "s4", T("carrier", "载波")), average]] if lib.EDITION == "wide" else [[("line", "s4", T("carrier", "载波"))], [average]])
+    fig.note(T(f"Fundamental of the line voltage: {texts['line']} RMS", f"线电压基波有效值：{texts['line']}"))
+    fig.note(T(f"Duty cycle of the upper switch: {texts['duty']}", f"上管占空比：{texts['duty']}"))
     return fig
+
+
+def carrier_reference_step(m_index: float) -> dict:
+    return {
+        "number": round(m_index, 4),
+        "value": both(lambda: f"M = {modulation_texts(m_index)['m']}"),
+        "alt": both(lambda: T(f"Modulation index {modulation_texts(m_index)['m']}: the fundamental of the pole voltage has a peak of "
+                              f"{modulation_texts(m_index)['pole']} and that of the line voltage is {modulation_texts(m_index)['line']} RMS. "
+                              f"The duty cycle of the upper switch runs from {modulation_texts(m_index)['duty']}.",
+                              f"调制比 {modulation_texts(m_index)['m']}：桥臂电压基波峰值 {modulation_texts(m_index)['pole']}，线电压基波有效值 "
+                              f"{modulation_texts(m_index)['line']}，上管占空比为 {modulation_texts(m_index)['duty']}。")),
+        "readouts": [
+            {"label": both(lambda: T("Pole voltage, fundamental peak", "桥臂电压基波峰值")), "value": both(lambda: modulation_texts(m_index)["pole"])},
+            {"label": both(lambda: T("Line voltage, fundamental RMS", "线电压基波有效值")), "value": both(lambda: modulation_texts(m_index)["line"])},
+            {"label": both(lambda: T("Duty cycle of the upper switch", "上管占空比")), "value": both(lambda: modulation_texts(m_index)["duty"])},
+        ],
+    }
 
 
 def fig_duty_cycle() -> Figure:
@@ -322,8 +466,9 @@ def fig_duty_cycle() -> Figure:
                    "is above the carrier, which is 70 percent of the period. The pole voltage averaged over the period is 0.4 times "
                    "half the DC-link voltage.",
                    "一个三角载波周期，调制波恒为 0.4。调制波高于载波时上管导通，占周期的 70%；桥臂电压在该周期内的平均值为 0.4 倍的半母线电压。"))
-    top = Plot(fig, 58, 8, 300, 88, (0.0, 1.0), (-1.2, 1.2))
-    bottom = Plot(fig, 58, 128, 300, 80, (0.0, 1.0), (-1.3, 1.3))
+    left = 64 if lib.EDITION == "narrow" else 58  # room for the labels of the lower axis at the size of a phone's text
+    top = Plot(fig, left, 8, 358 - left, 88, (0.0, 1.0), (-1.2, 1.2))
+    bottom = Plot(fig, left, 128, 358 - left, 80, (0.0, 1.0), (-1.3, 1.3))
     top.band(on, off)
     bottom.band(on, off)
     top.grid([-1.0, 1.0], ["\u22121", "+1"])
@@ -331,8 +476,8 @@ def fig_duty_cycle() -> Figure:
     top.curve([(0.0, m_value), (1.0, m_value)], "s1 thick")
     top.end(m_value, sym("m", "", f" = {m_value}"))
     bottom.grid([-1.0, 1.0], [None, None])
-    fig.text(52, bottom.py(1.0) + 5, sym("+V", "dc", "/2"), "s secf", "end", raw=True)
-    fig.text(52, bottom.py(-1.0) + 5, sym("\u2212V", "dc", "/2"), "s secf", "end", raw=True)
+    fig.text(left - 6, bottom.py(1.0) + 5, sym("+V", "dc", "/2"), "s secf", "end", raw=True)
+    fig.text(left - 6, bottom.py(-1.0) + 5, sym("\u2212V", "dc", "/2"), "s secf", "end", raw=True)
     bottom.steps([(0.0, -1.0), (on, 1.0), (off, -1.0), (1.0, -1.0)], "s1 thick")
     bottom.curve([(0.0, m_value), (1.0, m_value)], "sec dash")
     bottom.end(m_value, T("average", "平均值"))
@@ -426,28 +571,82 @@ def fig_current_ripple() -> Figure:
 SAG = dataclasses.replace(OP, v_dc=620.0)
 
 
-def fig_references() -> Figure:
-    m_index = SAG.modulation_index
-    peak = zero_lab.reference_peak(m_index, "thi")
-    fig = Figure(250, T("A third harmonic flattens the top and keeps the fundamental", "三次谐波把波顶压平，基波不变"),
-                 T(f"Reference of leg a over one period for M = {m_index:.2f}, in units of half the DC-link voltage", f"M = {m_index:.2f} 时 a 相调制波一个周期的波形，单位为半母线电压"),
-                 T(f"Two modulating signals for a modulation index of {m_index:.2f}. The plain sine exceeds the carrier range of plus and "
-                   f"minus one near its peaks. With one-sixth third harmonic added the signal is flattened to a peak of {peak:.2f} and stays inside.",
-                   f"调制比 {m_index:.2f} 时的两条调制波。纯正弦在峰值附近超出载波范围 ±1；加入六分之一的三次谐波后波顶被压平，峰值为 {peak:.2f}，回到范围之内。"))
+@functools.lru_cache(maxsize=None)
+def zero() -> dict:
+    return zero_lab.analyse(OP, SAG.v_dc)
+
+
+def scheme_texts(scheme: str) -> dict[str, str]:
+    """What the lab prints for a modulator at the lower DC-link voltage, as the figure and its read-outs show it."""
+    row = {r["scheme"]: r for r in zero()["sagging_dc_link"]["by_scheme"]}[scheme]
+    return {"m": f"{zero()['sagging_dc_link']['modulation_index_needed']['value']:.2f}",
+            "peak": f"{row['reference_peak']['value']:.2f}", "added": trim(row["injected_signal_peak"]["value"], 2),
+            "range": T("inside the carrier range", "在载波范围之内") if row["inside_carrier_range"] else T("beyond the carrier range", "超出载波范围")}
+
+
+def scheme_words(scheme: str) -> dict[str, str]:
+    """How a figure names a modulator: its title, the reference, the signal it adds and the name of the step."""
+    return {
+        "spwm": {"title": T("Without injection the sine leaves the carrier range", "不注入时，正弦调制波超出载波范围"),
+                 "reference": T("without injection", "不注入"), "signal": T("none", "无"), "name": T("Sine alone", "纯正弦"),
+                 "desc": T("Nothing is added, so the reference is the sine itself", "不加入任何信号，调制波就是这条正弦")},
+        "thi": {"title": T("A third harmonic flattens the top and keeps the fundamental", "三次谐波把波顶压平，基波不变"),
+                "reference": T("with third harmonic", "加入三次谐波"), "signal": T("third harmonic", "三次谐波"),
+                "name": T("One-sixth third harmonic", "六分之一三次谐波"),
+                "desc": T("With one-sixth third harmonic added the signal is flattened", "加入六分之一的三次谐波后波顶被压平")},
+        "svm": {"title": T("The min-max signal flattens the top and keeps the fundamental", "min-max 信号把波顶压平，基波不变"),
+                "reference": T("with min-max signal", "加入 min-max"), "signal": T("min-max", "min-max"),
+                "name": T("Min-max (space-vector)", "min-max（空间矢量）"),
+                "desc": T("With the min-max signal of space-vector modulation added the signal is flattened", "加入空间矢量调制的 min-max 信号后波顶被压平")},
+    }[scheme]
+
+
+def fig_references(scheme: str = "thi") -> Figure:
+    """The reference of leg a with the signal one modulator adds; one frame of the interactive figure."""
+    texts, words = scheme_texts(scheme), scheme_words(scheme)
+    m_index, sine = zero()["sagging_dc_link"]["modulation_index_needed"]["value"], scheme_texts("spwm")["peak"]
+    fig = Figure(250, words["title"],
+                 T(f"Reference of leg a over one period for M = {texts['m']}, in units of half the DC-link voltage", f"M = {texts['m']} 时 a 相调制波一个周期的波形，单位为半母线电压"),
+                 T(f"Modulating signals for a modulation index of {texts['m']}. The plain sine, dashed, exceeds the carrier range of plus and "
+                   f"minus one near its peaks. {words['desc']}: its peak is {texts['peak']}, {texts['range']}. The signal added to all three legs "
+                   f"has a peak of {texts['added']}.",
+                   f"调制比 {texts['m']} 时的调制波。纯正弦（虚线）在峰值附近超出载波范围 ±1。{words['desc']}：峰值为 {texts['peak']}，{texts['range']}。"
+                   f"加到三个桥臂上的信号峰值为 {texts['added']}。"), fixed=True)
     plot = Plot(fig, 46, 8, 380, 196, (0.0, 1.0), (-1.3, 1.3))
     fig.fill_rect(plot.x, plot.py(1.3), plot.w, plot.py(1.0) - plot.py(1.3), "neutral")
     fig.fill_rect(plot.x, plot.py(-1.0), plot.w, plot.py(-1.3) - plot.py(-1.0), "neutral")
     plot.grid([-1.0, 1.0], ["\u22121", "+1"])
     plot.label(0.5, 1.15, T("outside the carrier range", "超出载波范围"), "middle", dy=5, cls="s secf")
-    plot.curve([(x, core.zero_sequence(m_index, 2 * PI * x, "thi")) for x in CYCLE], "s4")
+    plot.curve([(x, core.zero_sequence(m_index, 2 * PI * x, scheme)) for x in CYCLE], "s4")
     plot.curve([(x, core.references(m_index, 2 * PI * x, "spwm")[0]) for x in CYCLE], "sec dash")
-    plot.curve([(x, core.references(m_index, 2 * PI * x, "thi")[0]) for x in CYCLE], "s1 thick")
+    plot.curve([(x, core.references(m_index, 2 * PI * x, scheme)[0]) for x in CYCLE], "s1 thick")
     plot.xticks(*DEGREES)
+    frame(fig)
     fig.cursor = size("small") * 0.8
-    fig.legend([("dash", "sec", T(f"sine alone, peak {m_index:.2f}", f"纯正弦，峰值 {m_index:.2f}")),
-                ("line", "s1", T(f"with injection, peak {peak:.2f}", f"注入后，峰值 {peak:.2f}")),
-                ("line", "s4", T("injected signal, the same in all three legs", "注入信号，三个桥臂相同"))])
+    rows_below(fig, [
+        [("dash", "sec", T(f"sine alone, peak {sine}", f"纯正弦，峰值 {sine}"))],
+        [("line", "s1", T(f"{words['reference']}, peak {texts['peak']}", f"{words['reference']}，峰值 {texts['peak']}"))],
+        [("line", "s4", T(f"signal added to all three legs: {words['signal']}, peak {texts['added']}", f"加到三个桥臂上的信号：{words['signal']}，峰值 {texts['added']}"))],
+    ])
+    # On a line of its own, so that the words of the read-out stand unbroken in the narrow edition too.
+    fig.note(T(f"The reference is {texts['range']}.", f"调制波{texts['range']}。"))
     return fig
+
+
+def references_step(scheme: str) -> dict:
+    return {
+        "value": both(lambda: scheme_words(scheme)["name"]),
+        "alt": both(lambda: T(f"{scheme_words(scheme)['name']} at a modulation index of {scheme_texts(scheme)['m']}: the reference of leg a has a peak of "
+                              f"{scheme_texts(scheme)['peak']}, {scheme_texts(scheme)['range']}. The signal added to all three legs has a peak of "
+                              f"{scheme_texts(scheme)['added']}.",
+                              f"{scheme_words(scheme)['name']}，调制比 {scheme_texts(scheme)['m']}：a 相调制波峰值 {scheme_texts(scheme)['peak']}，"
+                              f"{scheme_texts(scheme)['range']}。加到三个桥臂上的信号峰值为 {scheme_texts(scheme)['added']}。")),
+        "readouts": [
+            {"label": both(lambda: T("Peak of the reference", "调制波峰值")), "value": both(lambda: scheme_texts(scheme)["peak"])},
+            {"label": both(lambda: T("Peak of the added signal", "加入信号的峰值")), "value": both(lambda: scheme_texts(scheme)["added"])},
+            {"label": both(lambda: T("Reference against the carrier", "调制波与载波相比")), "value": both(lambda: scheme_texts(scheme)["range"])},
+        ],
+    }
 
 
 def fig_zero_sequence() -> Figure:
@@ -593,18 +792,38 @@ def fig_commutation() -> Figure:
     return fig
 
 
-def fig_who_conducts() -> Figure:
-    solution = core.solve(OP)
-    position = core.position_currents(solution)
-    m_index, delta, phi, peak = OP.modulation_index, OP.bridge_angle, OP.phi, OP.current_peak
+@functools.lru_cache(maxsize=None)
+def angle_rows() -> tuple:
+    return tuple(currents_lab.angle_sweep(OP, "spwm"))
+
+
+def angle_row(angle: float) -> dict:
+    return {row["current_lag_angle"]["value"]: row for row in angle_rows()}[angle]
+
+
+def angle_texts(angle: float) -> dict[str, str]:
+    """What the lab prints for an angle of lag, as the figure and its read-outs show it."""
+    row = angle_row(angle)
+    amps = lambda key: f"{row[key]['value']:.1f} A"  # noqa: E731
+    return {"angle": trim(angle) + DEG, "switch_avg": amps("forward_current_avg"), "switch_rms": amps("forward_current_rms"),
+            "diode_avg": amps("reverse_current_avg"), "diode_rms": amps("reverse_current_rms"),
+            "product": f"{row['modulation_index_times_displacement_factor']['value']:.2f}"}
+
+
+def fig_who_conducts(angle: float = math.degrees(OP.phi)) -> Figure:
+    """What the upper position of leg a carries when the current lags by an angle; one frame of the interactive figure."""
+    row, texts = angle_row(angle), angle_texts(angle)
+    m_index, peak = row["modulation_index"]["value"], row["phase_current_peak_fundamental"]["value"]
+    delta, phi = math.radians(row["bridge_voltage_lead_angle"]["value"]), math.radians(angle)
     fig = Figure(240, T("The upper position carries only part of the phase current", "上桥臂只承担相电流的一部分"),
                  T("Phase current and the part carried by the upper position of leg a, averaged over each carrier period, in amperes; the diode share is shown with the sign of the phase current",
                    "相电流及其中由 a 相上桥臂承担的部分（按载波周期平均，安）；二极管部分按相电流的符号画出"),
                  T("Over one period, the phase current and the part of it that the upper position of leg a carries, averaged over each "
                    "carrier period. While the current is positive the upper switch carries it for the duty cycle; while it is negative "
-                   "the upper diode does. At the 10 kW point the switch averages 5.7 A and the diode 1.5 A.",
+                   f"the upper diode does. With the current lagging the source voltage by {texts['angle']} the switch averages {texts['switch_avg']} "
+                   f"and the diode {texts['diode_avg']}.",
                    "一个周期内的相电流，以及其中由 a 相上桥臂承担的部分（按载波周期平均）。电流为正时由上管按占空比承担，为负时由上二极管承担。"
-                   "10 kW 工作点上，开关平均电流 5.7 A，二极管平均电流 1.5 A。"))
+                   f"电流滞后电源电压 {texts['angle']} 时，开关平均电流 {texts['switch_avg']}，二极管平均电流 {texts['diode_avg']}。"), fixed=True)
     plot = Plot(fig, 46, 8, 346, 196, (0.0, 1.0), (-26.0, 26.0))
     current = lambda x: peak * math.cos(2 * PI * x - phi)
     share = [(x, 0.5 * (1.0 + m_index * math.cos(2 * PI * x + delta)) * current(x)) for x in CYCLE]
@@ -616,12 +835,31 @@ def fig_who_conducts() -> Figure:
     plot.curve([(x, min(y, 0.0)) for x, y in share], "s2 thick")
     plot.end(current(1.0), sym("i", "a"))
     plot.xticks(*DEGREES)
+    frame(fig)
     fig.cursor = size("small") * 0.8
-    fig.legend([("box", "t1 s1", T(f"upper switch: average {position['forward_avg']:.1f} A, RMS {position['forward_rms']:.1f} A",
-                                   f"上管：平均 {position['forward_avg']:.1f} A，有效值 {position['forward_rms']:.1f} A")),
-                ("box", "t2 s2", T(f"upper diode: average {position['reverse_avg']:.1f} A, RMS {position['reverse_rms']:.1f} A",
-                                   f"上二极管：平均 {position['reverse_avg']:.1f} A，有效值 {position['reverse_rms']:.1f} A"))])
+    switch = ("box", "t1 s1", T(f"upper switch: average {texts['switch_avg']}, RMS {texts['switch_rms']}", f"上管：平均 {texts['switch_avg']}，有效值 {texts['switch_rms']}"))
+    diode = ("box", "t2 s2", T(f"upper diode: average {texts['diode_avg']}, RMS {texts['diode_rms']}", f"上二极管：平均 {texts['diode_avg']}，有效值 {texts['diode_rms']}"))
+    lag = ("dash", "sec", T(f"phase current, lagging the source voltage by {texts['angle']}", f"相电流，滞后电源电压 {texts['angle']}"))
+    rows_below(fig, [[switch, diode], [lag]] if lib.EDITION == "wide" else [[switch], [diode], [lag]])
+    fig.note(T(f"M cos \u03c6 at the bridge: {texts['product']}", f"桥侧的 M cos \u03c6：{texts['product']}"))
     return fig
+
+
+def who_conducts_step(angle: float) -> dict:
+    return {
+        "number": round(angle, 3),
+        "value": both(lambda: angle_texts(angle)["angle"]),
+        "alt": both(lambda: T(f"The phase current lags the source voltage by {angle_texts(angle)['angle']}. The upper switch carries "
+                              f"{angle_texts(angle)['switch_avg']} on average and the upper diode {angle_texts(angle)['diode_avg']}; "
+                              f"M cos \u03c6 at the bridge is {angle_texts(angle)['product']}.",
+                              f"相电流滞后电源电压 {angle_texts(angle)['angle']}。上管平均电流 {angle_texts(angle)['switch_avg']}，上二极管平均电流 "
+                              f"{angle_texts(angle)['diode_avg']}；桥侧的 M cos \u03c6 为 {angle_texts(angle)['product']}。")),
+        "readouts": [
+            {"label": both(lambda: T("Upper switch, average", "上管平均电流")), "value": both(lambda: angle_texts(angle)["switch_avg"])},
+            {"label": both(lambda: T("Upper diode, average", "上二极管平均电流")), "value": both(lambda: angle_texts(angle)["diode_avg"])},
+            {"label": both(lambda: T("M cos \u03c6 at the bridge", "桥侧的 M cos \u03c6")), "value": both(lambda: angle_texts(angle)["product"])},
+        ],
+    }
 
 
 def fig_currents_vs_mcos() -> Figure:
@@ -719,12 +957,13 @@ def fig_abc_to_dq() -> Figure:
                    "currents in the dq frame aligned with the source voltage are two constants, i d of 20.4 A and i q of minus 9.9 A.",
                    "上：10 kW 工作点的三相电流，峰值 22.7 A、互差 120 度的正弦波。下：在与电源电压对齐的 dq 坐标系中，同样的电流是两个恒定量："
                    "i d 为 20.4 A，i q 为 −9.9 A。"))
-    top = Plot(fig, 46, 8, 300, 96, (0.0, 1.0), (-27.0, 27.0))
+    left = 40 if lib.EDITION == "narrow" else 46  # room at the right for the two values at the size of a phone's text
+    top = Plot(fig, left, 8, 300, 96, (0.0, 1.0), (-27.0, 27.0))
     top.grid([-20, 20], ["\u221220", "+20"])
     for lag, cls, name in zip(core.PHASE_LAGS, PHASE, "abc"):
         top.curve([(x, peak * math.cos(2 * PI * x - lag - phi)) for x in CYCLE], cls + " thick")
         top.end(peak * math.cos(-lag - phi), sym("i", name), dot=cls + "f")
-    bottom = Plot(fig, 46, 136, 300, 96, (0.0, 1.0), (-27.0, 27.0))
+    bottom = Plot(fig, left, 136, 300, 96, (0.0, 1.0), (-27.0, 27.0))
     bottom.grid([-20, 20], ["\u221220", "+20"])
     bottom.curve([(0.0, state["i_d"]), (1.0, state["i_d"])], "ink thick")
     bottom.curve([(0.0, state["i_q"]), (1.0, state["i_q"])], "s4 thick")
@@ -796,37 +1035,97 @@ def fig_loop_block_diagram() -> Figure:
     return fig
 
 
-def fig_step_response() -> Figure:
-    w_c = 2.0 * PI * OP.f_sw / 20.0
-    kp, ki = w_c * OP.l_phase, w_c * R_PHASE
-    step = dq_lab.simulate_step(OP, R_PHASE, kp, ki, 0.1, periods=30)
-    coupled = dq_lab.simulate_step(OP, R_PHASE, kp, ki, 0.1, decoupling=False, periods=30)
+STEP_FRACTION = 0.1
+
+
+@functools.lru_cache(maxsize=None)
+def step_rows() -> tuple:
+    return tuple(dq_lab.step_sweep(OP, R_PHASE, STEP_FRACTION))
+
+
+def step_row(divisor: float) -> dict:
+    return {row["crossover_target"]: row for row in step_rows()}[f"f_sw / {divisor:g}"]
+
+
+def percent(fraction: float) -> str:
+    """An overshoot as the lessons print it: one decimal below ten percent, none above; never a negative zero."""
+    value = max(100.0 * fraction, 0.0)
+    return f"{value:.1f}" if value < 9.95 else f"{value:.0f}"
+
+
+def step_texts(divisor: float) -> dict[str, str]:
+    """What the lab prints for a crossover target, as the figure and its read-outs show it."""
+    row = step_row(divisor)
+    return {"ratio": f"1/{divisor:g}", "hertz": trim(row["crossover_target_hz"]["value"], 2) + " Hz", "margin": f"{row['phase_margin']['value']:.1f}{DEG}",
+            "margin_round": f"{row['phase_margin']['value']:.0f}{DEG}", "overshoot": percent(row["overshoot"]["value"]) + T(" %", "%"),
+            "settled": f"{1000 * row['settling_time_2_percent']['value']:.2f} ms", "settled_round": f"{1000 * row['settling_time_2_percent']['value']:.1f} ms",
+            "rise": f"{1000 * row['rise_time_10_90']['value']:.1f} ms",
+            "with": f"{row['i_q_peak_deviation_with_decoupling']['value']:.2f} A", "without": f"{row['i_q_peak_deviation_without_decoupling']['value']:.2f} A"}
+
+
+def step_title(divisor: float) -> str:
+    """What the step of a crossover target shows first: a large overshoot, a slow approach, or neither."""
+    row, texts = step_row(divisor), step_texts(divisor)
+    if row["overshoot"]["value"] >= 0.05:
+        return T(f"A 10 % step overshoots by {texts['overshoot']}: the phase margin is {texts['margin_round']}", f"10% 阶跃超调 {texts['overshoot']}：相位裕度为 {texts['margin_round']}")
+    if row["settling_time_2_percent"]["value"] >= 1e-3:
+        return T(f"A 10 % step settles in {texts['settled_round']} with no overshoot", f"10% 阶跃在 {texts['settled_round']} 内稳定，没有超调")
+    return T("A 10 % step settles in under a millisecond with almost no overshoot", "10% 阶跃在 1 ms 内稳定，几乎没有超调")
+
+
+def fig_step_response(divisor: float = 20.0) -> Figure:
+    """The simulated step for a crossover at the switching frequency over `divisor`; one frame of the interactive figure."""
+    row, texts = step_row(divisor), step_texts(divisor)
+    kp, ki = row["kp"]["value"], row["ki"]["value"]
+    step = dq_lab.simulate_step(OP, R_PHASE, kp, ki, STEP_FRACTION, periods=30)
+    coupled = dq_lab.simulate_step(OP, R_PHASE, kp, ki, STEP_FRACTION, decoupling=False, periods=30)
     target = dq_lab.steady_state(OP, R_PHASE)
-    fig = Figure(278, T("A 10 % step settles in under a millisecond with almost no overshoot", "10% 阶跃在 1 ms 内稳定，几乎没有超调"),
-                 T("Simulated step of the d-axis reference, crossover at a twentieth of the switching frequency. Top: d-axis current in amperes. Bottom: change of the q-axis current",
-                   "d 轴给定阶跃的仿真，穿越频率为开关频率的二十分之一。上：d 轴电流（安）。下：q 轴电流的变化量"),
-                 T("Simulated response to a 10 percent step of the d-axis current reference, from 18.4 A to 20.4 A, with a crossover "
-                   "at one twentieth of the switching frequency. The current starts to move after one sampling period, reaches the "
-                   "reference in about 0.5 ms and overshoots by 2 percent. The q-axis current is disturbed by less than 0.1 A with "
-                   "decoupling and by 0.2 A without it.",
-                   "d 轴电流给定阶跃 10%（18.4 A → 20.4 A）的仿真响应，穿越频率为开关频率的二十分之一。电流在一个采样周期后开始变化，"
-                   "约 0.5 ms 到达给定，超调 2%。有解耦时 q 轴电流扰动小于 0.1 A，无解耦时为 0.2 A。"))
+    fig = Figure(278, step_title(divisor),
+                 T(f"Simulated step of the d-axis reference, crossover at {texts['ratio']} of the switching frequency. Top: d-axis current in amperes, its reference dashed. Bottom: change of the q-axis current",
+                   f"d 轴给定阶跃仿真，穿越频率为开关频率的 {texts['ratio']}。上：d 轴电流（安），虚线为给定。下：q 轴电流变化量"),
+                 T(f"Simulated response to a 10 percent step of the d-axis current reference, from {step['i_d_start']:.1f} A to {step['i_d_final']:.1f} A, with a crossover "
+                   f"at {texts['ratio']} of the switching frequency. The current starts to move after one sampling period, rises from 10 to 90 percent in "
+                   f"{texts['rise']}, overshoots by {texts['overshoot']} and stays within 2 percent of the reference after {texts['settled']}. "
+                   f"The q-axis current is disturbed by {texts['with']} with decoupling and by {texts['without']} without it.",
+                   f"d 轴电流给定阶跃 10%（{step['i_d_start']:.1f} A → {step['i_d_final']:.1f} A）的仿真响应，穿越频率为开关频率的 {texts['ratio']}。"
+                   f"电流在一个采样周期后开始变化，从 10% 升到 90% 用时 {texts['rise']}，超调 {texts['overshoot']}，{texts['settled']} 后保持在给定的 ±2% 以内。"
+                   f"有解耦时 q 轴电流扰动 {texts['with']}，无解耦时为 {texts['without']}。"), fixed=True)
     t_end = 30 * OP.t_sw
-    top = Plot(fig, 46, 8, 340, 126, (0.0, t_end), (18.0, 20.8))
-    top.grid([18.5, 19.5, 20.5], ["18.5", "19.5", "20.5"], zero=False)
-    top.reference(step["i_d_final"], T("reference", "给定"))
+    top = Plot(fig, 46, 8, 340, 126, (0.0, t_end), (18.0, 22.2))
+    top.grid([18.5, 19.5, 20.5, 21.5], ["18.5", "19.5", "20.5", "21.5"], zero=False)
+    top.reference(step["i_d_final"])
     top.curve([(t, d) for t, d, *_ in step["trace"]], "s1 thick")
     top.end(step["trace"][-1][1], sym("i", "d"), dot="s1f")
-    bottom = Plot(fig, 46, 164, 340, 80, (0.0, t_end), (-0.27, 0.1))
-    bottom.grid([-0.2, 0.0], ["\u22120.2", "0"], zero=False)
+    bottom = Plot(fig, 46, 164, 340, 80, (0.0, t_end), (-0.45, 0.25))
+    bottom.grid([-0.4, -0.2, 0.0, 0.2], ["\u22120.4", "\u22120.2", "0", "+0.2"], zero=False)
     bottom.curve([(t, q_ - target["i_q"]) for t, _, q_, *_ in coupled["trace"]], "sec dash")
     bottom.curve([(t, q_ - target["i_q"]) for t, _, q_, *_ in step["trace"]], "s4 thick")
     bottom.end(0.0, sym("\u0394i", "q"))
     bottom.xticks([0.0, 0.001, 0.002, 0.003], ["0", "1 ms", "2 ms", "3 ms"])
+    frame(fig)
     fig.cursor = size("small") * 0.8
+    fig.legend([("line", "s1", T(f"phase margin {texts['margin']}, overshoot {texts['overshoot']}", f"相位裕度 {texts['margin']}，超调 {texts['overshoot']}"))])
+    fig.note(T(f"Within 2 % of the reference after {texts['settled']}", f"{texts['settled']} 后保持在给定的 ±2% 以内"))
     fig.legend([("line", "s4", T("with decoupling", "有解耦")),
                 ("dash", "sec", T("without decoupling: decays with L/R = 125 ms", "无解耦：按 L/R = 125 ms 衰减"))])
     return fig
+
+
+def step_response_step(divisor: float) -> dict:
+    return {
+        "number": round(1.0 / divisor, 5),
+        "value": both(lambda: step_texts(divisor)["ratio"]),
+        "alt": both(lambda: T(f"Crossover at {step_texts(divisor)['ratio']} of the switching frequency, {step_texts(divisor)['hertz']}: the phase margin is "
+                              f"{step_texts(divisor)['margin']}, the step overshoots by {step_texts(divisor)['overshoot']} and stays within 2 % of the "
+                              f"reference after {step_texts(divisor)['settled']}.",
+                              f"穿越频率为开关频率的 {step_texts(divisor)['ratio']}，即 {step_texts(divisor)['hertz']}：相位裕度 {step_texts(divisor)['margin']}，"
+                              f"阶跃超调 {step_texts(divisor)['overshoot']}，{step_texts(divisor)['settled']} 后保持在给定的 ±2% 以内。")),
+        "readouts": [
+            {"label": both(lambda: T("Phase margin", "相位裕度")), "value": both(lambda: step_texts(divisor)["margin"])},
+            {"label": both(lambda: T("Overshoot", "超调")), "value": both(lambda: step_texts(divisor)["overshoot"])},
+            {"label": both(lambda: T("Within 2 % of the reference after", "进入给定 ±2% 所需时间")), "value": both(lambda: step_texts(divisor)["settled"])},
+        ],
+    }
 
 
 def fig_phase_margin() -> Figure:
@@ -887,8 +1186,53 @@ FIGURES = {
 }
 
 
+def set_language(code: str) -> str:
+    """Set the language the figures are drawn in; returns the one it was."""
+    global LANG
+    kept, LANG = LANG, code
+    return kept
+
+
+def both(function) -> dict[str, str]:
+    """The value a function returns in each language, for the texts of a manifest."""
+    return interactive.both(function, set_language)
+
+
+def render_all(draw) -> dict[str, str]:
+    return interactive.render_all(draw, set_language)
+
+
+# The figures that can be stepped through on the website: name -> parameter, steps, default, frame and describe
+# (scripts/interactive_figures.py, outputs). The plain figure is the frame of the default step.
+INTERACTIVE: dict[str, dict] = {
+    "l1-bridge-state": {
+        "parameter": {"id": "state", "kind": "steps", "label": lambda: T("Switching state", "开关状态")},
+        "steps": states_lab.STATES, "default": (1, 0, 0), "frame": fig_bridge_state, "describe": bridge_state_step,
+    },
+    "l2-carrier-reference": {
+        "parameter": {"id": "modulation-index", "kind": "range", "label": lambda: T("Modulation index M", "调制比 M")},
+        "steps": tuple(row["modulation_index"]["value"] for row in modulation_rows()), "default": OP.modulation_index,
+        "frame": fig_carrier_reference, "describe": carrier_reference_step,
+    },
+    "l3-references": {
+        "parameter": {"id": "added-signal", "kind": "steps", "label": lambda: T("Signal added to all three references", "加到三相调制波上的信号")},
+        "steps": zero_lab.SCHEMES, "default": "thi", "frame": fig_references, "describe": references_step,
+    },
+    "l4-who-conducts": {
+        "parameter": {"id": "lag-angle", "kind": "range",
+                      "label": lambda: T("Angle by which the current lags the source voltage", "电流滞后电源电压的角度")},
+        "steps": tuple(row["current_lag_angle"]["value"] for row in angle_rows()), "default": math.degrees(OP.phi),
+        "frame": fig_who_conducts, "describe": who_conducts_step,
+    },
+    "l5-step-response": {
+        "parameter": {"id": "crossover", "kind": "range", "label": lambda: T("Crossover frequency over switching frequency", "穿越频率 / 开关频率")},
+        "steps": dq_lab.STEP_DIVISORS, "default": 20.0, "frame": fig_step_response, "describe": step_response_step,
+    },
+}
+
+
 def build() -> dict[str, str]:
-    """Every figure in both languages and both editions: relative path -> SVG text."""
+    """Every file of the folder, in both languages and both editions: relative path -> text (figures, frames, manifests)."""
     global LANG
     outputs = {}
     for language, suffix in (("en", ""), ("zh-CN", ".zh-CN")):
@@ -899,6 +1243,8 @@ def build() -> dict[str, str]:
                 outputs[f"{OUT}/{name}{suffix}{tail}.svg"] = function().render()
     LANG = "en"
     lib.set_edition("wide")
+    for name, spec in INTERACTIVE.items():
+        outputs.update(interactive.outputs(OUT, name, spec, render_all, both))
     return outputs
 
 
@@ -917,10 +1263,10 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8", newline="\n")
     expected = {Path(r).name for r in outputs}
-    extra = sorted(p.name for p in (ROOT / OUT).glob("*.svg") if p.name not in expected)
+    extra = sorted(p.name for p in (ROOT / OUT).glob("*") if p.is_file() and p.name not in expected)
     if args.check and (stale or extra):
         parser.error(f"Stale or unexpected figures: {', '.join(stale + extra)}; run python scripts/build_inverter_figures.py")
-    print(f"{len(outputs)} figures in {OUT}")
+    print(f"{sum(1 for r in outputs if r.endswith('.svg'))} figures and {len(INTERACTIVE)} manifests in {OUT}")
 
 
 if __name__ == "__main__":
