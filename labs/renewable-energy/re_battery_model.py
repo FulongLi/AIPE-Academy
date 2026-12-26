@@ -149,7 +149,7 @@ def analyse(soc: float = plant.SOC_START, current: float = PACK["current"]) -> d
                   "slow_step_after_two_time_constants": q(slow * (1.0 - math.exp(-2.0)), "V"),
                   "share_after_two_time_constants": q(1.0 - math.exp(-2.0), "1"),
                   "charge_taken": q(current * PULSE / 3600.0, "Ah"), "read_back": back,
-                  "trace": [{"time": q(t, "s"), "voltage": q(u, "V")} for t, u, _ in rows[::4] + [rows[-1]]]},
+                  "trace": [{"time": q(t, "s"), "voltage": q(u, "V")} for t, u, _ in [rows[0], (0.0, rows[0][1], soc)] + rows[1::4] + [rows[-1]]]},
         "at_the_current": steady,
         "against_current": [at_current(soc, value) for value in CURRENTS],
         "against_state_of_charge": [{"state_of_charge": q(s, "1"), **{name: value for name, value in at_current(s, current).items() if name != "current"}} for s in SOCS],

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 427.4" width="290" height="281.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">计数电荷会随时间漂移；静置时读电压只有在曲线陡的地方才准</title>
+<desc id="figure-desc">两幅图。上图是误差随时间变化的直线，24 小时后达到 48 %。下图有六根柱，对应开路电压曲线的各段：0 % 到 10 %：0.025，10 % 到 20 %：0.2，20 % 到 50 %：0.6，50 % 到 80 %：1，80 % 到 90 %：0.5，90 % 到 100 %：0.0333。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">计数电荷会随时间漂移；静置时读电压只有在曲</text>
+<text x="6" y="51.28" class="t">线陡的地方才准</text>
+<text x="6" y="75.48" class="s secf">上：电流传感器每偏差 1 A 时，计数所得荷电状态的误</text>
+<text x="6" y="99.68" class="s secf">差（%）。下：单体电压每误差 1 mV 时的误差（%），按</text>
+<text x="6" y="123.88" class="s secf">曲线分段</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="90.8" x2="420" y2="90.8" class="grid thin"/>
+<text x="48.9" y="96.64" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="71.6" x2="420" y2="71.6" class="grid thin"/>
+<text x="48.9" y="77.44" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="52.4" x2="420" y2="52.4" class="grid thin"/>
+<text x="48.9" y="58.24" class="s secf num" text-anchor="end">30</text>
+<line x1="58" y1="33.2" x2="420" y2="33.2" class="grid thin"/>
+<text x="48.9" y="39.04" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="14" x2="420" y2="14" class="grid thin"/>
+<text x="48.9" y="19.84" class="s secf num" text-anchor="end">50 %</text>
+<line x1="58" y1="110" x2="420" y2="110" class="zero thin"/>
+<line x1="58" y1="110" x2="420" y2="110" class="zero thin"/>
+<polyline points="58,110 420,17.84" class="s2 thick"/>
+<text x="58" y="130.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="130.86" class="s secf num" text-anchor="middle">6</text>
+<text x="239" y="130.86" class="s secf num" text-anchor="middle">12</text>
+<text x="329.5" y="130.86" class="s secf num" text-anchor="middle">18</text>
+<text x="430.01" y="130.86" class="s secf num" text-anchor="end">24 h</text>
+<line x1="58" y1="227.57" x2="420" y2="227.57" class="grid thin"/>
+<text x="48.9" y="233.42" class="s secf num" text-anchor="end">0.25</text>
+<line x1="58" y1="205.76" x2="420" y2="205.76" class="grid thin"/>
+<text x="48.9" y="211.6" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="183.94" x2="420" y2="183.94" class="grid thin"/>
+<text x="48.9" y="189.78" class="s secf num" text-anchor="end">0.75</text>
+<line x1="58" y1="162.12" x2="420" y2="162.12" class="grid thin"/>
+<text x="48.9" y="167.96" class="s secf num" text-anchor="end">1 %</text>
+<line x1="58" y1="249.39" x2="420" y2="249.39" class="zero thin"/>
+<line x1="58" y1="249.39" x2="420" y2="249.39" class="zero thin"/>
+<rect x="59.50" y="247.21" width="33.20" height="2.18" class="s4f" style="stroke:none"/>
+<text x="59.5" y="243.21" class="s num" text-anchor="start">0.025</text>
+<rect x="95.70" y="231.94" width="33.20" height="17.45" class="s4f" style="stroke:none"/>
+<text x="112.3" y="227.94" class="s num" text-anchor="middle">0.2</text>
+<rect x="131.90" y="197.03" width="105.60" height="52.36" class="s4f" style="stroke:none"/>
+<text x="184.7" y="193.03" class="s num" text-anchor="middle">0.6</text>
+<rect x="240.50" y="162.12" width="105.60" height="87.27" class="s4f" style="stroke:none"/>
+<text x="293.3" y="158.12" class="s num" text-anchor="middle">1</text>
+<rect x="349.10" y="205.76" width="33.20" height="43.64" class="s4f" style="stroke:none"/>
+<text x="365.7" y="201.76" class="s num" text-anchor="middle">0.5</text>
+<rect x="385.30" y="246.48" width="33.20" height="2.91" class="s4f" style="stroke:none"/>
+<text x="418.5" y="242.48" class="s num" text-anchor="end">0.033</text>
+<text x="58" y="270.26" class="s secf num" text-anchor="middle">0</text>
+<text x="130.4" y="270.26" class="s secf num" text-anchor="middle">20</text>
+<text x="239" y="270.26" class="s secf num" text-anchor="middle">50</text>
+<text x="347.6" y="270.26" class="s secf num" text-anchor="middle">80</text>
+<text x="430.01" y="270.26" class="s secf num" text-anchor="end">100 %</text>
+</g>
+<g transform="translate(0 418.3)">
+
+</g>
+</svg>

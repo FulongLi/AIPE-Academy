@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "re06-duration",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "discharge-power",
+    "kind": "range",
+    "label": {
+      "en": "Power of the discharge",
+      "zh-CN": "放电功率"
+    }
+  },
+  "default": 9,
+  "steps": [
+    {
+      "frame": "re06-duration.f01",
+      "number": 1.0,
+      "value": {
+        "en": "1 kW",
+        "zh-CN": "1 kW"
+      },
+      "alt": {
+        "en": "Discharged at 1 kW at the DC bus, the usable energy of the battery lasts 16.46 h and delivers 16.46 kWh; the resistance of the cells takes 0.4 % of what leaves them.",
+        "zh-CN": "以直流母线处 1 kW 的功率放电时，电池的可用能量可持续 16.46 h，送出 16.46 kWh；单体电阻损失了流出能量的 0.4 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "16.46 h",
+            "zh-CN": "16.46 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "16.46 kWh",
+            "zh-CN": "16.46 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "0.4 %",
+            "zh-CN": "0.4 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration.f02",
+      "number": 2.0,
+      "value": {
+        "en": "2 kW",
+        "zh-CN": "2 kW"
+      },
+      "alt": {
+        "en": "Discharged at 2 kW at the DC bus, the usable energy of the battery lasts 8.20 h and delivers 16.40 kWh; the resistance of the cells takes 0.7 % of what leaves them.",
+        "zh-CN": "以直流母线处 2 kW 的功率放电时，电池的可用能量可持续 8.20 h，送出 16.40 kWh；单体电阻损失了流出能量的 0.7 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "8.20 h",
+            "zh-CN": "8.20 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "16.40 kWh",
+            "zh-CN": "16.40 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "0.7 %",
+            "zh-CN": "0.7 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration.f03",
+      "number": 3.0,
+      "value": {
+        "en": "3 kW",
+        "zh-CN": "3 kW"
+      },
+      "alt": {
+        "en": "Discharged at 3 kW at the DC bus, the usable energy of the battery lasts 5.44 h and delivers 16.33 kWh; the resistance of the cells takes 1.1 % of what leaves them.",
+        "zh-CN": "以直流母线处 3 kW 的功率放电时，电池的可用能量可持续 5.44 h，送出 16.33 kWh；单体电阻损失了流出能量的 1.1 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "5.44 h",
+            "zh-CN": "5.44 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "16.33 kWh",
+            "zh-CN": "16.33 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "1.1 %",
+            "zh-CN": "1.1 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration.f04",
+      "number": 4.0,
+      "value": {
+        "en": "4 kW",
+        "zh-CN": "4 kW"
+      },
+      "alt": {
+        "en": "Discharged at 4 kW at the DC bus, the usable energy of the battery lasts 4.07 h and delivers 16.27 kWh; the resistance of the cells takes 1.5 % of what leaves them.",
+        "zh-CN": "以直流母线处 4 kW 的功率放电时，电池的可用能量可持续 4.07 h，送出 16.27 kWh；单体电阻损失了流出能量的 1.5 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "4.07 h",
+            "zh-CN": "4.07 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "16.27 kWh",
+            "zh-CN": "16.27 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "1.5 %",
+            "zh-CN": "1.5 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration.f05",
+      "number": 5.0,
+      "value": {
+        "en": "5 kW",
+        "zh-CN": "5 kW"
+      },
+      "alt": {
+        "en": "Discharged at 5 kW at the DC bus, the usable energy of the battery lasts 3.24 h and delivers 16.21 kWh; the resistance of the cells takes 1.9 % of what leaves them.",
+        "zh-CN": "以直流母线处 5 kW 的功率放电时，电池的可用能量可持续 3.24 h，送出 16.21 kWh；单体电阻损失了流出能量的 1.9 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "3.24 h",
+            "zh-CN": "3.24 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "16.21 kWh",
+            "zh-CN": "16.21 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "1.9 %",
+            "zh-CN": "1.9 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration.f06",
+      "number": 6.0,
+      "value": {
+        "en": "6 kW",
+        "zh-CN": "6 kW"
+      },
+      "alt": {
+        "en": "Discharged at 6 kW at the DC bus, the usable energy of the battery lasts 2.69 h and delivers 16.15 kWh; the resistance of the cells takes 2.3 % of what leaves them.",
+        "zh-CN": "以直流母线处 6 kW 的功率放电时，电池的可用能量可持续 2.69 h，送出 16.15 kWh；单体电阻损失了流出能量的 2.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "2.69 h",
+            "zh-CN": "2.69 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "16.15 kWh",
+            "zh-CN": "16.15 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "2.3 %",
+            "zh-CN": "2.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration.f07",
+      "number": 7.0,
+      "value": {
+        "en": "7 kW",
+        "zh-CN": "7 kW"
+      },
+      "alt": {
+        "en": "Discharged at 7 kW at the DC bus, the usable energy of the battery lasts 2.30 h and delivers 16.09 kWh; the resistance of the cells takes 2.6 % of what leaves them.",
+        "zh-CN": "以直流母线处 7 kW 的功率放电时，电池的可用能量可持续 2.30 h，送出 16.09 kWh；单体电阻损失了流出能量的 2.6 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "2.30 h",
+            "zh-CN": "2.30 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "16.09 kWh",
+            "zh-CN": "16.09 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "2.6 %",
+            "zh-CN": "2.6 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration.f08",
+      "number": 8.0,
+      "value": {
+        "en": "8 kW",
+        "zh-CN": "8 kW"
+      },
+      "alt": {
+        "en": "Discharged at 8 kW at the DC bus, the usable energy of the battery lasts 2.00 h and delivers 16.02 kWh; the resistance of the cells takes 3.0 % of what leaves them.",
+        "zh-CN": "以直流母线处 8 kW 的功率放电时，电池的可用能量可持续 2.00 h，送出 16.02 kWh；单体电阻损失了流出能量的 3.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "2.00 h",
+            "zh-CN": "2.00 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "16.02 kWh",
+            "zh-CN": "16.02 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "3.0 %",
+            "zh-CN": "3.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration.f09",
+      "number": 9.0,
+      "value": {
+        "en": "9 kW",
+        "zh-CN": "9 kW"
+      },
+      "alt": {
+        "en": "Discharged at 9 kW at the DC bus, the usable energy of the battery lasts 1.77 h and delivers 15.96 kWh; the resistance of the cells takes 3.4 % of what leaves them.",
+        "zh-CN": "以直流母线处 9 kW 的功率放电时，电池的可用能量可持续 1.77 h，送出 15.96 kWh；单体电阻损失了流出能量的 3.4 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "1.77 h",
+            "zh-CN": "1.77 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "15.96 kWh",
+            "zh-CN": "15.96 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "3.4 %",
+            "zh-CN": "3.4 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re06-duration",
+      "number": 10.0,
+      "value": {
+        "en": "10 kW",
+        "zh-CN": "10 kW"
+      },
+      "alt": {
+        "en": "Discharged at 10 kW at the DC bus, the usable energy of the battery lasts 1.60 h and delivers 15.89 kWh; the resistance of the cells takes 3.8 % of what leaves them.",
+        "zh-CN": "以直流母线处 10 kW 的功率放电时，电池的可用能量可持续 1.60 h，送出 15.89 kWh；单体电阻损失了流出能量的 3.8 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Lasts",
+            "zh-CN": "持续时间"
+          },
+          "value": {
+            "en": "1.60 h",
+            "zh-CN": "1.60 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Delivered to the DC bus",
+            "zh-CN": "送到直流母线的能量"
+          },
+          "value": {
+            "en": "15.89 kWh",
+            "zh-CN": "15.89 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Taken by the resistance",
+            "zh-CN": "电阻损失的份额"
+          },
+          "value": {
+            "en": "3.8 %",
+            "zh-CN": "3.8 %"
+          }
+        }
+      ]
+    }
+  ]
+}

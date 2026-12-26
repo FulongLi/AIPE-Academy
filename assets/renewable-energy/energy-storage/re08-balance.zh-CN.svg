@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 205.27" width="720" height="335.9" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 225.44" width="720" height="368.9" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">被动均衡很慢：用一只小电阻给超前的单体放电，直到其他单体赶上</title>
 <desc id="figure-desc">三条随时间下降的直线，表示某个单体多出的电荷量。从 1 安时出发的那条在 10 小时后降到零；从半安时出发的只需一半时间，从 2 安时出发的需要两倍时间。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
@@ -27,6 +27,11 @@
 <text x="420" y="173.17" class="s secf num" text-anchor="middle">20 h</text>
 </g>
 <g transform="translate(0 201.61)">
-
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s3 thick"/>
+<text x="23.11" y="17.23" class="s">超前 0.5 Ah</text>
+<line x1="80.52" y1="14.89" x2="93.97" y2="14.89" class="s4 thick"/>
+<text x="97.64" y="17.23" class="s">超前 1 Ah</text>
+<line x1="146.84" y1="14.89" x2="160.28" y2="14.89" class="s1 thick"/>
+<text x="163.95" y="17.23" class="s">超前 2 Ah</text>
 </g>
 </svg>
