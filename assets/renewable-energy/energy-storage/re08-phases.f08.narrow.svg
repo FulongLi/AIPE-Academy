@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 533.92" width="290" height="351.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The larger the current, the earlier the cell meets its voltage limit and the longer the last part takes</title>
+<desc id="figure-desc">Two plots against the state of charge from 10 to 100 per cent. Above, the current: level, then falling near the end. Below, the cell voltage above the dashed open-circuit voltage by a distance that grows with the current; where it meets the limit, the current begins to fall.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The larger the current, the earlier</text>
+<text x="6" y="51.28" class="t">the cell meets its voltage limit and</text>
+<text x="6" y="76.92" class="t">the longer the last part takes</text>
+<text x="6" y="101.12" class="s secf">Charging current in A and cell voltage in V</text>
+<text x="6" y="125.32" class="s secf">against the state of charge in %; dashed: the</text>
+<text x="6" y="149.52" class="s secf">open-circuit voltage</text>
+<g transform="translate(0 164.54)">
+<text x="6" y="16.69" class="s" text-anchor="start">Charging at 20 A</text>
+<text x="6" y="38.39" class="s" text-anchor="start">full after 2.35 h, of which 0.18 h at constant voltage</text>
+<text x="6" y="60.08" class="s" text-anchor="start">the voltage limit is met at 96.7 %</text>
+<line x1="58" y1="128.45" x2="420" y2="128.45" class="grid thin"/>
+<text x="48.9" y="134.29" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="105.11" x2="420" y2="105.11" class="grid thin"/>
+<text x="48.9" y="110.95" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="81.78" x2="420" y2="81.78" class="grid thin"/>
+<text x="48.9" y="87.62" class="s secf num" text-anchor="end">30 A</text>
+<line x1="58" y1="151.78" x2="420" y2="151.78" class="zero thin"/>
+<line x1="58" y1="151.78" x2="420" y2="151.78" class="zero thin"/>
+<polyline points="58,105.11 60.67,105.11 63.34,105.11 66,105.11 68.67,105.11 71.34,105.11 74.01,105.11 76.68,105.11 79.34,105.11 82.01,105.11 84.68,105.11 87.35,105.11 90.02,105.11 92.68,105.11 95.35,105.11 98.02,105.11 100.69,105.11 103.36,105.11 106.03,105.11 108.69,105.11 111.36,105.11 114.03,105.11 116.7,105.11 119.37,105.11 122.03,105.11 124.7,105.11 127.37,105.11 130.04,105.11 132.71,105.11 135.37,105.11 138.04,105.11 140.71,105.11 143.38,105.11 146.05,105.11 148.71,105.11 151.38,105.11 154.05,105.11 156.72,105.11 159.39,105.11 162.05,105.11 164.72,105.11 167.39,105.11 170.06,105.11 172.73,105.11 175.4,105.11 178.06,105.11 180.73,105.11 183.4,105.11 186.07,105.11 188.74,105.11 191.4,105.11 194.07,105.11 196.74,105.11 199.41,105.11 202.08,105.11 204.74,105.11 207.41,105.11 210.08,105.11 212.75,105.11 215.42,105.11 218.08,105.11 220.75,105.11 223.42,105.11 226.09,105.11 228.76,105.11 231.42,105.11 234.09,105.11 236.76,105.11 239.43,105.11 242.1,105.11 244.77,105.11 247.43,105.11 250.1,105.11 252.77,105.11 255.44,105.11 258.11,105.11 260.77,105.11 263.44,105.11 266.11,105.11 268.78,105.11 271.45,105.11 274.11,105.11 276.78,105.11 279.45,105.11 282.12,105.11 284.79,105.11 287.45,105.11 290.12,105.11 292.79,105.11 295.46,105.11 298.13,105.11 300.79,105.11 303.46,105.11 306.13,105.11 308.8,105.11 311.47,105.11 314.14,105.11 316.8,105.11 319.47,105.11 322.14,105.11 324.81,105.11 327.48,105.11 330.14,105.11 332.81,105.11 335.48,105.11 338.15,105.11 340.82,105.11 343.48,105.11 346.15,105.11 348.82,105.11 351.49,105.11 354.16,105.11 356.82,105.11 359.49,105.11 362.16,105.11 364.83,105.11 367.5,105.11 370.16,105.11 372.83,105.11 375.5,105.11 378.17,105.11 380.84,105.11 383.51,105.11 386.17,105.11 388.84,105.11 391.51,105.11 394.18,105.11 396.85,105.11 399.51,105.11 402.18,105.11 404.85,105.11 407.47,109.4 409.66,117.24 411.46,123.26 412.95,128.23 414.18,132.33 415.19,135.71 416.03,138.51 416.72,140.82 417.29,142.73 417.76,144.3 418.15,145.6 418.25,145.95 418.25,145.95" class="s4 thick"/>
+<line x1="58" y1="246.81" x2="420" y2="246.81" class="grid thin"/>
+<text x="48.9" y="252.65" class="s secf num" text-anchor="end">3.2</text>
+<line x1="58" y1="216.81" x2="420" y2="216.81" class="grid thin"/>
+<text x="48.9" y="222.65" class="s secf num" text-anchor="end">3.4</text>
+<line x1="58" y1="186.81" x2="420" y2="186.81" class="grid thin"/>
+<text x="48.9" y="192.65" class="s secf num" text-anchor="end">3.6</text>
+<line x1="58" y1="261.81" x2="420" y2="261.81" class="zero thin"/>
+<line x1="58" y1="179.31" x2="420" y2="179.31" class="sec dot"/>
+<polyline points="58,246.81 98.22,239.31 218.89,231.81 339.56,227.31 379.78,224.31 420,179.31" class="sec dash"/>
+<polyline points="58,237.81 60.67,232.09 63.34,230.91 66,230.33 68.67,229.82 71.34,229.32 74.01,228.82 76.68,228.32 79.34,227.83 82.01,227.33 84.68,226.83 87.35,226.33 90.02,225.84 92.68,225.34 95.35,224.84 98.02,224.34 100.69,224.15 103.36,223.99 106.03,223.82 108.69,223.66 111.36,223.49 114.03,223.32 116.7,223.16 119.37,222.99 122.03,222.83 124.7,222.66 127.37,222.5 130.04,222.33 132.71,222.16 135.37,222 138.04,221.83 140.71,221.67 143.38,221.5 146.05,221.33 148.71,221.17 151.38,221 154.05,220.84 156.72,220.67 159.39,220.51 162.05,220.34 164.72,220.17 167.39,220.01 170.06,219.84 172.73,219.68 175.4,219.51 178.06,219.34 180.73,219.18 183.4,219.01 186.07,218.85 188.74,218.68 191.4,218.52 194.07,218.35 196.74,218.18 199.41,218.02 202.08,217.85 204.74,217.69 207.41,217.52 210.08,217.35 212.75,217.19 215.42,217.02 218.08,216.86 220.75,216.74 223.42,216.64 226.09,216.54 228.76,216.44 231.42,216.34 234.09,216.24 236.76,216.14 239.43,216.04 242.1,215.94 244.77,215.84 247.43,215.74 250.1,215.64 252.77,215.54 255.44,215.44 258.11,215.34 260.77,215.24 263.44,215.15 266.11,215.05 268.78,214.95 271.45,214.85 274.11,214.75 276.78,214.65 279.45,214.55 282.12,214.45 284.79,214.35 287.45,214.25 290.12,214.15 292.79,214.05 295.46,213.95 298.13,213.85 300.79,213.75 303.46,213.65 306.13,213.55 308.8,213.45 311.47,213.35 314.14,213.25 316.8,213.16 319.47,213.06 322.14,212.96 324.81,212.86 327.48,212.76 330.14,212.66 332.81,212.56 335.48,212.46 338.15,212.36 340.82,212.21 343.48,212.01 346.15,211.81 348.82,211.62 351.49,211.42 354.16,211.22 356.82,211.02 359.49,210.82 362.16,210.62 364.83,210.42 367.5,210.22 370.16,210.02 372.83,209.82 375.5,209.63 378.17,209.43 380.84,208.12 383.51,205.14 386.17,202.15 388.84,199.17 391.51,196.18 394.18,193.2 396.85,190.21 399.51,187.23 402.18,184.24 404.85,181.26 407.47,179.31 409.66,179.31 411.46,179.31 412.95,179.31 414.18,179.31 415.19,179.31 416.03,179.31 416.72,179.31 417.29,179.31 417.76,179.31 418.15,179.31 418.25,179.31 418.25,179.31" class="s1 thick"/>
+<circle cx="406.63" cy="179.31" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="282.67" class="s secf num" text-anchor="middle">10</text>
+<text x="118.33" y="282.67" class="s secf num" text-anchor="middle">25</text>
+<text x="218.89" y="282.67" class="s secf num" text-anchor="middle">50</text>
+<text x="319.44" y="282.67" class="s secf num" text-anchor="middle">75</text>
+<text x="430.01" y="282.67" class="s secf num" text-anchor="end">100 %</text>
+</g>
+<g transform="translate(0 459.73)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s4 thick"/>
+<text x="48.48" y="32.54" class="s">current</text>
+<line x1="127.91" y1="27.2" x2="161.29" y2="27.2" class="s1 thick"/>
+<text x="170.39" y="32.54" class="s">cell voltage</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="sec dash thick"/>
+<text x="48.48" y="58.41" class="s">open-circuit voltage</text>
+</g>
+</svg>
