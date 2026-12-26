@@ -127,7 +127,7 @@ It also solves the field equations of core and gap and steps Faraday's law throu
 
 The inductor designed here is the one of [the switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md): its ripple and its peak current are the inputs of this lesson.
 
-The model leaves out the fringing of the flux around the gap, the leakage flux that misses the core, and the losses in the core and in the winding. They are treated in two planned lessons of the power-electronics course, on inductor design step by step and on core loss and winding loss. No AIPE tool is needed for this lesson.
+The model leaves out the fringing of the flux around the gap, the leakage flux that misses the core, and the losses in the core and in the winding. They are treated in two lessons of the power-electronics course: [Inductor design step by step](../../power-electronics/magnetics-design/inductor-design-step-by-step.md) and [Core loss and winding loss](../../power-electronics/magnetics-design/core-loss-and-winding-loss.md). No AIPE tool is needed for this lesson.
 
 ## Sources
 

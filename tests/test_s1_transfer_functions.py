@@ -106,10 +106,10 @@ class TransferFunctionsAndBodePlots(LessonChecks, unittest.TestCase):
         self.assertEqual(row["next"], ["feedback-loop-gain-and-stability-margins"])
         self.assertEqual(row["academic_references"], ["mit-6-003-2011"])
         self.assertIn("(../circuits/rlc-circuits-and-resonance.md)", self.text())
-        # Planned lessons are named and not linked; an assumed value is called assumed.
-        for language in ("en", "zh-CN"):
+        # The two lessons that build on this one are linked, each edition to its own language; an assumed value is called assumed.
+        for language, tail in (("en", ".md"), ("zh-CN", ".zh-CN.md")):
             for name in ("averaging-and-the-buck-small-signal-model", "voltage-mode-control-and-compensator-design"):
-                self.assertNotIn(name, self.text(language=language))
+                self.assertIn(f"](../../power-electronics/modelling-and-control/{name}{tail})", self.text(language=language))
         self.assertIn("assumed, describes no product", self.text())
         self.assertIn("假设值，不对应任何产品", self.text(language="zh-CN"))
 

@@ -110,7 +110,7 @@ Push a swing at its own rhythm and each push adds to the last. Here the source f
 
 It stops growing when the heat per cycle equals the energy fed in. In this circuit that is at $$Q$$ times the drive: 3.92 V from 1 V. This is resonance.
 
-The small converter switches at 100 kHz, far above the 1299 Hz of its filter, so its switching never pushes the filter at its own rhythm; a disturbance near 1299 Hz would. Resonant converters, the subject of a planned lesson on soft switching, use resonance on purpose. Other frequencies are left to the lesson on [transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md).
+The small converter switches at 100 kHz, far above the 1299 Hz of its filter, so its switching never pushes the filter at its own rhythm; a disturbance near 1299 Hz would. Resonant converters, the subject of [Soft switching: ZVS and ZCS](../../power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md), use resonance on purpose. Other frequencies are left to the lesson on [transfer functions and Bode plots](../signals/transfer-functions-and-bode-plots.md).
 
 ## Worked example
 

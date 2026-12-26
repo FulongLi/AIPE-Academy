@@ -129,7 +129,7 @@ python labs/power-electronics/loss_budget.py --parallel 2
 
 ## AIPE 中的应用
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) 计算一个工作点下各元件承载的电流，[AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/loss-evaluation.md) 把开关器件的电流换算成损耗，做法与上一课相同。目前还没有 AIPE 工具把磁性元件、电容和辅助电路一起汇总成完整的预算。本实验对这些部分全部采用假设参数来完成这件事；磁芯损耗的模型属于磁性元件模块，该模块尚在规划中。
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) 计算一个工作点下各元件承载的电流，[AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/loss-evaluation.md) 把开关器件的电流换算成损耗，做法与上一课相同。目前还没有 AIPE 工具把磁性元件、电容和辅助电路一起汇总成完整的预算。本实验对这些部分全部采用假设参数来完成这件事；磁芯损耗的模型见[磁芯损耗与绕组损耗](../magnetics-design/core-loss-and-winding-loss.zh-CN.md)一课。
 
 ## 参考资料
 

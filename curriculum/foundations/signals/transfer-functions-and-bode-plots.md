@@ -140,7 +140,7 @@ Predict first, then run the second command: what does twice the load resistance 
 
 The next lesson reads the stability of a loop from the same plot. [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) writes the inductor of the inverter as the one-pole transfer function $$1/(R + sL)$$ and gives its controller a zero that sits on that pole.
 
-Two planned lessons build on this one: *Averaging and the small-signal model of the buck converter* and *Voltage-mode control and compensator design*. No AIPE tool is needed for this lesson.
+Two lessons build on this one: [Averaging and the small-signal model of the buck converter](../../power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md) and [Voltage-mode control and compensator design](../../power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md). No AIPE tool is needed for this lesson.
 
 ## Sources
 

@@ -129,7 +129,7 @@ The script needs only Python. Predict first: at half load, which parts of the bu
 
 ## Where AIPE uses this
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) computes the currents each part carries at an operating point, and the [AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/loss-evaluation.md) turns those of the switches into loss, as in the lesson before. No AIPE tool assembles the whole budget with magnetic parts, capacitors and auxiliaries yet. This lab does it with assumed figures for all of those; a model of core loss belongs to the magnetics module, which is planned.
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) computes the currents each part carries at an operating point, and the [AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/loss-evaluation.md) turns those of the switches into loss, as in the lesson before. No AIPE tool assembles the whole budget with magnetic parts, capacitors and auxiliaries yet. This lab does it with assumed figures for all of those; a model of core loss is the subject of [Core loss and winding loss](../magnetics-design/core-loss-and-winding-loss.md).
 
 ## Sources
 

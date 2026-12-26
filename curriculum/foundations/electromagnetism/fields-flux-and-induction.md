@@ -92,7 +92,7 @@ $$
 \frac{v_2}{v_1} = \frac{N_2}{N_1}
 $$
 
-This is a transformer. It passes no DC: a constant voltage would make the flux rise for ever, so the volt-seconds of each winding have to balance over a period. The currents, and what a real transformer adds, are left to planned lessons.
+This is a transformer. It passes no DC: a constant voltage would make the flux rise for ever, so the volt-seconds of each winding have to balance over a period. Currents and the real transformer follow in [The transformer in a converter: model and design](../../power-electronics/isolated-and-resonant/transformer-design-for-converters.md).
 
 ## Worked example
 
@@ -141,7 +141,7 @@ Predict first: with 40 turns on the same ring and the same inductance, what happ
 
 The inductor of [the switching cell](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md) is the one of this lesson, and its volt-second balance says that the flux of its core repeats. The next lesson designs that inductor on a core with an air gap.
 
-Lessons on inductor design and on core and winding loss are planned. No AIPE tool is needed for this lesson.
+See [Inductor design step by step](../../power-electronics/magnetics-design/inductor-design-step-by-step.md) and [Core loss and winding loss](../../power-electronics/magnetics-design/core-loss-and-winding-loss.md). No AIPE tool is needed for this lesson.
 
 ## Sources
 

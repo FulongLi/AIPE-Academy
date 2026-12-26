@@ -81,9 +81,11 @@ class FieldsFluxAndInduction(LessonChecks, unittest.TestCase):
         for language, phrases in (("en", ("describes no product", "No AIPE tool is needed for this lesson.")), ("zh-CN", ("不对应任何产品",))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
-            # Planned lessons are named as planned and not linked.
-            self.assertNotIn("inductor-design-step-by-step", self.text(language=language))
-            self.assertNotIn("core-loss-and-winding-loss", self.text(language=language))
+            # The lessons that build on this one, planned when it was written, are linked, each edition to its own language.
+            tail = ".md" if language == "en" else ".zh-CN.md"
+            for target in ("magnetics-design/inductor-design-step-by-step", "magnetics-design/core-loss-and-winding-loss",
+                           "isolated-and-resonant/transformer-design-for-converters"):
+                self.assertIn(f"](../../power-electronics/{target}{tail})", self.text(language=language))
 
     def test_every_frame_of_the_turns_shows_what_the_lab_computes(self):
         w = fields_lab.analyse()["two_windings"]

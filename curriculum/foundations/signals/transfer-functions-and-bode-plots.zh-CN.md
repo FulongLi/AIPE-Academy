@@ -140,7 +140,7 @@ python labs/foundations/transfer_functions.py --esr 0.05
 
 下一课在同样的图上读出环路的稳定性。[dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)把逆变器的电感写成只有一个极点的传递函数 $$1/(R + sL)$$，并让控制器的零点正好落在这个极点上。
 
-计划中的两课以本课为基础：《平均法与 Buck 变换器的小信号模型》和《电压模式控制与补偿器设计》。本课不需要任何 AIPE 工具。
+有两课以本课为基础：[平均法与 Buck 变换器的小信号模型](../../power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md)和[电压模式控制与补偿器设计](../../power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.zh-CN.md)。本课不需要任何 AIPE 工具。
 
 ## 参考资料
 

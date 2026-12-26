@@ -92,7 +92,7 @@ $$
 \frac{v_2}{v_1} = \frac{N_2}{N_1}
 $$
 
-这就是变压器。它不能传递直流：恒定的电压会让磁通一直增加下去，所以每个绕组的伏秒在一个周期内必须平衡。电流如何分配、实际变压器还多出些什么，留给计划中的课。
+这就是变压器。它不能传递直流：恒定的电压会让磁通一直增加下去，所以每个绕组的伏秒在一个周期内必须平衡。电流如何分配、实际变压器还多出些什么，见[变换器中的变压器：模型与设计](../../power-electronics/isolated-and-resonant/transformer-design-for-converters.zh-CN.md)一课。
 
 ## 算例
 
@@ -141,7 +141,7 @@ python labs/foundations/fields_and_induction.py --secondary-turns 60
 
 [开关单元](../../power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)里的电感就是本课的这一只，它的伏秒平衡说的是磁芯中的磁通周而复始。下一课把这只电感设计在带气隙的磁芯上。
 
-关于电感设计以及磁芯损耗和绕组损耗的各课尚在计划中。本课不需要任何 AIPE 工具。
+见[电感设计：一步一步来](../../power-electronics/magnetics-design/inductor-design-step-by-step.zh-CN.md)和[磁芯损耗与绕组损耗](../../power-electronics/magnetics-design/core-loss-and-winding-loss.zh-CN.md)两课。本课不需要任何 AIPE 工具。
 
 ## 参考资料
 

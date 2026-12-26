@@ -152,4 +152,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - H. W. Ott, *Electromagnetic Compatibility Engineering*, Wiley, 2009: the chapters on grounding, on shielding and on cabling.
 - C. R. Paul, *Introduction to Electromagnetic Compatibility*, 2nd edition, Wiley, 2006: the chapters on crosstalk and on shielding.
 
-Previous: [Conducted EMI and filter design](conducted-emi-and-filter-design.md). Next: Inductor design step by step (planned).
+Previous: [Conducted EMI and filter design](conducted-emi-and-filter-design.md). Next: [Inductor design step by step](../magnetics-design/inductor-design-step-by-step.md).
