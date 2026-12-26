@@ -153,4 +153,4 @@ python labs/power-electronics/switching_cell.py --inductance 47e-6 --no-simulati
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[相量、阻抗与交流功率](../../foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md)。下一课：[稳态等效电路：计入损耗的变比](steady-state-equivalent-circuit-and-efficiency.zh-CN.md)。
+上一课：[反馈、环路增益与稳定裕度](../../foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md)。下一课：[稳态等效电路：计入损耗的变比](steady-state-equivalent-circuit-and-efficiency.zh-CN.md)。

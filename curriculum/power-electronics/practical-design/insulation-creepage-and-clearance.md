@@ -146,4 +146,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - E. Kuffel, W. S. Zaengl and J. Kuffel, *High Voltage Engineering: Fundamentals*, 2nd edition, Newnes, 2000: the chapter on electrical breakdown in gases, for Paschen's law and the effect of non-uniform fields.
 - IEC 60664-1, *Insulation coordination for equipment within low-voltage supply systems – Part 1: Principles, requirements and tests*: the standard that defines the terms used here. It is named for orientation only; none of its tables or values is used in this lesson, and a design reads it in its current edition together with its product standard.
 
-Previous lesson: [Pre-charge and converter protection](precharge-and-converter-protection.md). Next: [From specification to design review](../systems-integration/converter-specification-to-design-review.md).
+Previous: [Pre-charge and converter protection](precharge-and-converter-protection.md). Next: [The transformer in a converter: model and design](../isolated-and-resonant/transformer-design-for-converters.md).

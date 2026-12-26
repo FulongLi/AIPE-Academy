@@ -26,7 +26,7 @@
         "transfer-functions-and-bode-plots"
       ],
       "references": [],
-      "sha256": "183849d95939aab45dc713bbbd196ccee6a0d6c3e114e12a7d7d46a4325638ff",
+      "sha256": "78ab41459cfe8cdc72d0fd79b00239cf6af48e10a2eff90aef18b3251fba0cc2",
       "slug": "averaging-and-the-buck-small-signal-model",
       "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.md",
       "sources_verification": "not-verified-online",
@@ -74,7 +74,7 @@
         "transfer-functions-and-bode-plots-zh"
       ],
       "references": [],
-      "sha256": "eb85eac2fc2d45b8afc4e6ac946004b98f32f3b51deab9a62283a8199dbabd7f",
+      "sha256": "6646b800c79d1687ed92709d854cce2a39fbfbae69fc23f2de78ba81f6a15796",
       "slug": "averaging-and-the-buck-small-signal-model-zh",
       "source": "curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -127,7 +127,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "93b727bb51a0bc3fbe15b35d064ffbcd1e384f9c6b071a9cd4e63290d16940ce",
+      "sha256": "c291527879c1260a98fa7c121d94f06559f69840f734fd7ff3ae338824d029cd",
       "slug": "boost-converter-fundamentals",
       "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.md",
       "sources_verification": "not-verified-online",
@@ -180,7 +180,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "c2a8aaa941f8f4ee62a1ea10248b8ff598486e1343f4e6cbfd65335c4174fe94",
+      "sha256": "0e377ef247128ff5fcc72a80b3b714871efee393efb24344c544e0768b421fe5",
       "slug": "boost-converter-fundamentals-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -232,7 +232,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "af7c76f751b81b33fe3325352fbcbd3c27e00217371da354cae2e669d68770d1",
+      "sha256": "a25cf819c304c6c2cbc29868ccfec2ef67e3d52adbe93517b52502c195cb490c",
       "slug": "buck-boost-converter-fundamentals",
       "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.md",
       "sources_verification": "not-verified-online",
@@ -284,7 +284,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "3a30c544dbb1753c34c01a538c50a3f3d46f85328f42924e44424f283ec5b81e",
+      "sha256": "182233b2d5d8d5000e03813559a18ead02df52d3d12c4242eb2decd2ca00e05a",
       "slug": "buck-boost-converter-fundamentals-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -329,7 +329,7 @@
       "level": "undergraduate",
       "module": "pe.buck",
       "next": [
-        "buck-open-lab"
+        "boost-converter-fundamentals"
       ],
       "prerequisites": [
         "converters"
@@ -396,10 +396,7 @@
       "level": "undergraduate",
       "module": "pe.buck",
       "next": [
-        "buck-open-lab",
-        "buck-converter",
-        "boost-converter-fundamentals",
-        "gate-drive-requirements"
+        "buck-open-lab"
       ],
       "prerequisites": [
         "dc-circuit-fundamentals",
@@ -450,7 +447,7 @@
       "level": "undergraduate",
       "module": "pe.buck",
       "next": [
-        "dynamics-and-control"
+        "buck-converter"
       ],
       "prerequisites": [
         "converters"
@@ -500,7 +497,7 @@
       "level": "undergraduate",
       "module": "pe.passives",
       "next": [
-        "buck-converter-fundamentals"
+        "boost-converter-fundamentals"
       ],
       "prerequisites": [
         "components",
@@ -510,7 +507,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "33b3678d3faccb69a5826b4f032ff060ad75d7891f425faa84fa76e15b589ca3",
+      "sha256": "599e775648c0d712743bfd36e7909484124cc08cd0e7a442ec6d5b677bd69581",
       "slug": "capacitors-in-power-converters",
       "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.md",
       "sources_verification": "not-verified-online",
@@ -553,7 +550,7 @@
       "level": "undergraduate",
       "module": "pe.passives",
       "next": [
-        "gate-drive-requirements-zh"
+        "boost-converter-fundamentals-zh"
       ],
       "prerequisites": [
         "components",
@@ -563,7 +560,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "535bbde9c2093300cd5b73eb9d7e7c0bcd47b9390532273b003d908810582ecd",
+      "sha256": "95676a0568a6b81063343d7fc13d2a741227373d101f05d36fed4906250d94b6",
       "slug": "capacitors-in-power-converters-zh",
       "source": "curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -606,7 +603,6 @@
       "level": "beginner",
       "module": "f.dynamics",
       "next": [
-        "periodic-waveforms-average-rms-and-harmonics",
         "rlc-circuits-and-resonance"
       ],
       "prerequisites": [
@@ -659,7 +655,6 @@
       "level": "beginner",
       "module": "f.dynamics",
       "next": [
-        "periodic-waveforms-average-rms-and-harmonics-zh",
         "rlc-circuits-and-resonance-zh"
       ],
       "prerequisites": [
@@ -716,7 +711,7 @@
         "current-mode-control"
       ],
       "references": [],
-      "sha256": "7f7e18b33f461da8fd7b7aec274817c0c740343c4786dcc0be900a7a1288d4ab",
+      "sha256": "90721b182e2c86dd11119a4b82bf7f853425848a218938dc642faaa53d2f71a8",
       "slug": "cascaded-loops-limits-and-anti-windup",
       "source": "curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md",
       "sources_verification": "not-verified-online",
@@ -1056,7 +1051,7 @@
         "switching-loops-and-pcb-layout"
       ],
       "references": [],
-      "sha256": "a98d7c3768735eb8c97e5b0674f96ef2f3c6a258587a1cf2ba49869bcf06b724",
+      "sha256": "202c1feeab1e2dd4073670917e64b714fcca6744ee043b1fb2f411a8a93060c2",
       "slug": "conducted-emi-and-filter-design",
       "source": "curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.md",
       "sources_verification": "not-verified-online",
@@ -1271,7 +1266,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "6aaf07012972709b843436e62a6c75f63f86e64c3e46d281b539eb14d1b3f04b",
+      "sha256": "f440ca0d48d53746f0de79a1ab101629272388df9bc1767fbfc20e972612372b",
       "slug": "conduction-and-switching-loss-estimation",
       "source": "curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.md",
       "sources_verification": "not-verified-online",
@@ -1333,7 +1328,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "c8a7ae2c9c69bd2f26071ee5a8845486b900ba76f0df318c740e51fe6e575192",
+      "sha256": "5c4193f1c7be007d93b5cc30a1559214f2cc042018927a4aa0247ef73e43c8a6",
       "slug": "conduction-and-switching-loss-estimation-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1388,7 +1383,7 @@
         "systems-applications"
       ],
       "references": [],
-      "sha256": "b3ce852ef01361695c1812fa93c25c45098ef90725320b5ac8510866119bedee",
+      "sha256": "6ee7402af9cc6faff7e39546a654c4ebabe0ee25d72e03d49a1d1281202f339d",
       "slug": "converter-specification-to-design-review",
       "source": "curriculum/power-electronics/systems-integration/converter-specification-to-design-review.md",
       "sources_verification": "not-verified-online",
@@ -1433,7 +1428,7 @@
         "systems-applications"
       ],
       "references": [],
-      "sha256": "4f1ba26d3e1180fd323edecc42f242e9763a455726ca28134e1a211097341194",
+      "sha256": "0b6286079b814e0fc11907ca691d330af2de5507987b74efa750f6b2efcb4a6a",
       "slug": "converter-specification-to-design-review-zh",
       "source": "curriculum/power-electronics/systems-integration/converter-specification-to-design-review.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1524,8 +1519,7 @@
       "level": "undergraduate",
       "module": "pe.magnetics",
       "next": [
-        "transformer-design-for-converters",
-        "diode-rectifiers-single-and-three-phase"
+        "switching-simulation-with-ngspice"
       ],
       "prerequisites": [
         "inductor-design-step-by-step"
@@ -1534,7 +1528,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "11abebac341d0c6c7610688b07149836eaa04db1e2262ac94c6fd1b6ab31e3fd",
+      "sha256": "5777c27df469b262338e252f853288676e11faf03d7a99b2322a2d7d674c0308",
       "slug": "core-loss-and-winding-loss",
       "source": "curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.md",
       "sources_verification": "not-verified-online",
@@ -1577,8 +1571,7 @@
       "level": "undergraduate",
       "module": "pe.magnetics",
       "next": [
-        "transformer-design-for-converters-zh",
-        "diode-rectifiers-single-and-three-phase-zh"
+        "switching-simulation-with-ngspice-zh"
       ],
       "prerequisites": [
         "inductor-design-step-by-step-zh"
@@ -1587,7 +1580,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "9ecd8be3e993f5d9297861c118b9e10c84c245ee011371e91bef1e154fee124e",
+      "sha256": "8e42b6e625260a92900631a6a690072ed36e5341e8e2b8735d70445e071113a0",
       "slug": "core-loss-and-winding-loss-zh",
       "source": "curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -1634,7 +1627,7 @@
         "from-schematic-to-prototype"
       ],
       "references": [],
-      "sha256": "ed8089c5f24f9ae555a97172084a207542defa03e76d15c96048476edf2dada0",
+      "sha256": "49c99bab4236d2ecf410a977b75f56cc318b091e6b7d5a634f983e37b74d9ed8",
       "slug": "current-and-voltage-sensing",
       "source": "curriculum/power-electronics/practical-design/current-and-voltage-sensing.md",
       "sources_verification": "not-verified-online",
@@ -1732,7 +1725,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "cb0fd87ff4cc4368d2f6c3bcacf86e6ab62365cc462e4736efa836d2404a42e3",
+      "sha256": "421e6b6e66d70cb5ba456906a89edb5ff5f4e554ddb65f5d63fbfe00e428dc1d",
       "slug": "current-mode-control",
       "source": "curriculum/power-electronics/modelling-and-control/current-mode-control.md",
       "sources_verification": "not-verified-online",
@@ -1828,11 +1821,7 @@
       "level": "beginner",
       "module": "f.dc-circuits",
       "next": [
-        "circuit-analysis-methods",
-        "rates-areas-and-first-order-equations",
-        "components",
-        "buck-converter-fundamentals",
-        "three-phase-fundamentals"
+        "circuit-analysis-methods"
       ],
       "prerequisites": [
         "orientation",
@@ -1886,11 +1875,7 @@
       "level": "beginner",
       "module": "f.dc-circuits",
       "next": [
-        "circuit-analysis-methods-zh",
-        "rates-areas-and-first-order-equations-zh",
-        "components",
-        "buck-converter-fundamentals",
-        "three-phase-fundamentals"
+        "circuit-analysis-methods-zh"
       ],
       "prerequisites": [
         "orientation",
@@ -1942,8 +1927,7 @@
       "level": "undergraduate",
       "module": "pe.gate-driving",
       "next": [
-        "inductor-design-step-by-step",
-        "two-level-inverter-switching-states"
+        "switching-loops-and-pcb-layout"
       ],
       "prerequisites": [
         "high-side-driving-and-isolation"
@@ -1951,7 +1935,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "4d8e461fb36523639b9fd10c700278031c1eff55ad448cca7c710d8bb6a49837",
+      "sha256": "1df601bc7890d8f2abe7e5d29404e680357bda5a4c23177a143312aab89ff9c3",
       "slug": "dead-time-miller-turn-on-and-protection",
       "source": "curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.md",
       "sources_verification": "not-verified-online",
@@ -1994,8 +1978,7 @@
       "level": "undergraduate",
       "module": "pe.gate-driving",
       "next": [
-        "inductor-design-step-by-step-zh",
-        "two-level-inverter-switching-states-zh"
+        "switching-loops-and-pcb-layout-zh"
       ],
       "prerequisites": [
         "high-side-driving-and-isolation-zh"
@@ -2003,7 +1986,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "3f052c11bf74d985ae939e18227a59ad48656ca0d5d552cc2dae85d0df21faa5",
+      "sha256": "a0a42d162b6744c7c5838e8340dd777848c12ea865a623bbfc19d6cb8bef69cc",
       "slug": "dead-time-miller-turn-on-and-protection-zh",
       "source": "curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2054,7 +2037,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "12d5517cba76d4a86103416cd90740427efcdde9b598c020b21fc428a3e7dead",
+      "sha256": "57c98fdbfb5ab6de7896f12aaff2d4a4692b57f9a53d1f561926965228a7aaf2",
       "slug": "design-oriented-analysis-of-transfer-functions",
       "source": "curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.md",
       "sources_verification": "not-verified-online",
@@ -2271,7 +2254,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "6735611785ccc5934ee9a07c96dd61aa5cbf968abb901074d795f35bf3da29a2",
+      "sha256": "da3a9a0f8e4f0e8b21d2b2af484be1d77f1f8981378d6e01a8ac828d853c675a",
       "slug": "diode-rectifiers-single-and-three-phase",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.md",
       "sources_verification": "not-verified-online",
@@ -2323,7 +2306,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "039296e78a07a263fd02394ca34b3751082189b272e6b2d826a47484ebe6694f",
+      "sha256": "9b6af5713a025b8480ee54d9582ddfbbb21ddd2e96bb49ea5e39978b32cc72aa",
       "slug": "diode-rectifiers-single-and-three-phase-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2366,7 +2349,7 @@
       "level": "beginner",
       "module": "f.electronics",
       "next": [
-        "switching-cells-and-steady-state-balance"
+        "measuring-voltage-current-and-time"
       ],
       "prerequisites": [
         "dc-circuit-fundamentals",
@@ -2418,7 +2401,7 @@
       "level": "beginner",
       "module": "f.electronics",
       "next": [
-        "switching-cells-and-steady-state-balance-zh"
+        "measuring-voltage-current-and-time-zh"
       ],
       "prerequisites": [
         "dc-circuit-fundamentals-zh",
@@ -2473,14 +2456,16 @@
       ],
       "level": "undergraduate",
       "module": "pe.control",
-      "next": [],
+      "next": [
+        "from-schematic-to-prototype"
+      ],
       "prerequisites": [
         "inverter-device-and-dc-link-currents"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "98d9f5d68fffe1b53c8e1389e034634f5b48e37409f241ee5a7f689e2f2ba449",
+      "sha256": "e02bec4296d5b2805ba9a7ae9952dd4ad149eda35063e465a095b47ab4793592",
       "slug": "dq-frame-and-current-loop",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md",
       "sources_verification": "not-verified-online",
@@ -2531,14 +2516,16 @@
       ],
       "level": "undergraduate",
       "module": "pe.control",
-      "next": [],
+      "next": [
+        "from-schematic-to-prototype-zh"
+      ],
       "prerequisites": [
         "inverter-device-and-dc-link-currents-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "9605dde7ddaec7c249290bca85269dd66e90cc64c5f44d2504df66a6e69ba6b5",
+      "sha256": "9f987f12148c7e34c13a4de1ca82f51a031c7d13d2e2d32802566fcd59f21046",
       "slug": "dq-frame-and-current-loop-zh",
       "source": "curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2731,7 +2718,7 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "averaging-and-the-buck-small-signal-model"
+        "pcb-cooling-of-surface-mount-devices"
       ],
       "prerequisites": [
         "transient-thermal-design"
@@ -2739,7 +2726,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "74073199575c7410ad7c86be9f6fb5447912dd386b6c95c5d3e3347914c76389",
+      "sha256": "abb1c3c5e7f2b354617d5069fcb5da43939dfeac1d25ca92bbd4a168cae85f45",
       "slug": "electro-thermal-iteration",
       "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.md",
       "sources_verification": "not-verified-online",
@@ -2787,7 +2774,7 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "averaging-and-the-buck-small-signal-model-zh"
+        "pcb-cooling-of-surface-mount-devices-zh"
       ],
       "prerequisites": [
         "transient-thermal-design-zh"
@@ -2795,7 +2782,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "c33a08899d7936529968414da95e474a16634475fbabb75efc22cac3c83846fe",
+      "sha256": "93796b9c0a929a944a906c5f17242f63e119542acd3dc8c5f1513a07558cc526",
       "slug": "electro-thermal-iteration-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2842,7 +2829,9 @@
       ],
       "level": "undergraduate",
       "module": "f.signals",
-      "next": [],
+      "next": [
+        "switching-cells-and-steady-state-balance"
+      ],
       "prerequisites": [
         "transfer-functions-and-bode-plots"
       ],
@@ -2891,7 +2880,9 @@
       ],
       "level": "undergraduate",
       "module": "f.signals",
-      "next": [],
+      "next": [
+        "switching-cells-and-steady-state-balance-zh"
+      ],
       "prerequisites": [
         "transfer-functions-and-bode-plots-zh"
       ],
@@ -2942,7 +2933,7 @@
       "level": "beginner",
       "module": "f.electromagnetism",
       "next": [
-        "magnetic-circuits-and-inductance"
+        "diodes-and-transistors-as-switches"
       ],
       "prerequisites": [
         "rates-areas-and-first-order-equations",
@@ -2995,7 +2986,7 @@
       "level": "beginner",
       "module": "f.electromagnetism",
       "next": [
-        "magnetic-circuits-and-inductance-zh"
+        "diodes-and-transistors-as-switches-zh"
       ],
       "prerequisites": [
         "rates-areas-and-first-order-equations-zh",
@@ -3046,9 +3037,7 @@
       "level": "beginner",
       "module": "f.dc-circuits",
       "next": [
-        "dc-circuit-fundamentals-zh",
-        "dc-circuit-fundamentals",
-        "components"
+        "dc-circuit-fundamentals-zh"
       ],
       "prerequisites": [],
       "references": [
@@ -3240,7 +3229,7 @@
         "practical-design"
       ],
       "references": [],
-      "sha256": "ab893e921ca566877d54af979b91b19358819003399bb305fc962a1ad985236a",
+      "sha256": "1ddd63cf6e64ef2c87c9f16d99f255e22efaddcb97b524699606d2c71d34eb25",
       "slug": "from-schematic-to-prototype",
       "source": "curriculum/power-electronics/practical-design/from-schematic-to-prototype.md",
       "sources_verification": "not-verified-online",
@@ -3287,7 +3276,7 @@
         "practical-design"
       ],
       "references": [],
-      "sha256": "f936ecaae9f17de192f77156c36bec87b5ecd7e5d5bbc1ada23c85cb2c3a8b43",
+      "sha256": "c162c822b1790c087696f7ce10878c7ca65da34ac49374c4269b025aec02f8af",
       "slug": "from-schematic-to-prototype-zh",
       "source": "curriculum/power-electronics/practical-design/from-schematic-to-prototype.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3338,7 +3327,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "77d89ff1c756bc0e1fc168ed7093747c176df4fcd645030da8adb808f9237f7e",
+      "sha256": "f6d10c6eced3b156dbfa7c3fd2ed3c9830eec3e0a147c29d1378bc7782e64848",
       "slug": "gate-drive-requirements",
       "source": "curriculum/power-electronics/practical-design/gate-drive-requirements.md",
       "sources_verification": "not-verified-online",
@@ -3389,7 +3378,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "1802fdf3f7ad8b81af274b0fb530bde50996989a30133ac97cee4141cab61f3a",
+      "sha256": "7e6532ca81bbf6c43196106164108064302e52cb69b4ac5eaabb0e0bf63b1f92",
       "slug": "gate-drive-requirements-zh",
       "source": "curriculum/power-electronics/practical-design/gate-drive-requirements.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3429,7 +3418,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.emi-pcb",
-      "next": [],
+      "next": [
+        "inductor-design-step-by-step"
+      ],
       "prerequisites": [
         "conducted-emi-and-filter-design"
       ],
@@ -3474,7 +3465,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.emi-pcb",
-      "next": [],
+      "next": [
+        "inductor-design-step-by-step-zh"
+      ],
       "prerequisites": [
         "conducted-emi-and-filter-design-zh"
       ],
@@ -3628,13 +3621,14 @@
       ],
       "prerequisites": [
         "buck-converter-fundamentals",
-        "switching-cells-and-steady-state-balance"
+        "switching-cells-and-steady-state-balance",
+        "magnetic-circuits-and-inductance"
       ],
       "references": [
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "e8c451fc1e080527d641697bc898db1fa02597e95cdebab49be6bdc407dca3ca",
+      "sha256": "9d6017e8a17f535a657137b29bbcb8312676ecd9a98aa381952abef83edf5623",
       "slug": "inductor-design-step-by-step",
       "source": "curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.md",
       "sources_verification": "not-verified-online",
@@ -3681,13 +3675,14 @@
       ],
       "prerequisites": [
         "buck-converter-fundamentals",
-        "switching-cells-and-steady-state-balance-zh"
+        "switching-cells-and-steady-state-balance-zh",
+        "magnetic-circuits-and-inductance-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "6812049665e5fd3b1e05b4ce9dec2b2dad710028637aceac2825fdb1e691041f",
+      "sha256": "a3c3db2a92c29e14ed0d09e39982609e07fe499d02bbc35729edf25c1123a8b8",
       "slug": "inductor-design-step-by-step-zh",
       "source": "curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3739,7 +3734,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "04e6fb2281f044c798e6a105bb5b6b5122f5429f21280900399fafa93febc813",
+      "sha256": "13d08771ce646a70e912a3ae5b2da190e01d1ef9bee7dabf36751d3d1626ed8c",
       "slug": "input-filter-design-and-loop-interaction",
       "source": "curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.md",
       "sources_verification": "not-verified-online",
@@ -3831,12 +3826,14 @@
       ],
       "level": "undergraduate",
       "module": "pe.practical",
-      "next": [],
+      "next": [
+        "transformer-design-for-converters"
+      ],
       "prerequisites": [
         "high-side-driving-and-isolation"
       ],
       "references": [],
-      "sha256": "854f7b308e39a71d896deb6ad4de2a28200797af1116860928e69b466b974b9e",
+      "sha256": "c0c3470f343c253659b02ead2200c727bc209f342d0b2aa89a94aa1e49a0f7e7",
       "slug": "insulation-creepage-and-clearance",
       "source": "curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.md",
       "sources_verification": "not-verified-online",
@@ -3876,12 +3873,14 @@
       ],
       "level": "undergraduate",
       "module": "pe.practical",
-      "next": [],
+      "next": [
+        "transformer-design-for-converters-zh"
+      ],
       "prerequisites": [
         "high-side-driving-and-isolation-zh"
       ],
       "references": [],
-      "sha256": "edf6b07985181081f34cce2e77df461d7c0f28d7e634958a6cb2c3d002c41385",
+      "sha256": "e37ba1cbbaaf3d3733ceaa6203798f0d825ae2f7f65dc9b94c5daed46eb29c3f",
       "slug": "insulation-creepage-and-clearance-zh",
       "source": "curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -3926,8 +3925,7 @@
       "level": "undergraduate",
       "module": "pe.inverters",
       "next": [
-        "single-phase-inverter-and-pwm",
-        "conduction-and-switching-loss-estimation"
+        "single-phase-inverter-and-pwm"
       ],
       "prerequisites": [
         "third-harmonic-injection-and-svm"
@@ -3990,8 +3988,7 @@
       "level": "undergraduate",
       "module": "pe.inverters",
       "next": [
-        "single-phase-inverter-and-pwm-zh",
-        "conduction-and-switching-loss-estimation-zh"
+        "single-phase-inverter-and-pwm-zh"
       ],
       "prerequisites": [
         "third-harmonic-injection-and-svm-zh"
@@ -4051,7 +4048,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.resonant",
-      "next": [],
+      "next": [
+        "converter-specification-to-design-review"
+      ],
       "prerequisites": [
         "soft-switching-zvs-and-zcs"
       ],
@@ -4059,7 +4058,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "57828ea431a4bda5542430709bb74275db6bff226fa5c294afbbb0bf1be8b4ee",
+      "sha256": "a64515e121e9734b64ed7d1e1d867bf92df3196f63a432fa0ea0fc2bab55d685",
       "slug": "llc-gain-curve-fundamentals",
       "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md",
       "sources_verification": "not-verified-online",
@@ -4101,7 +4100,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.resonant",
-      "next": [],
+      "next": [
+        "converter-specification-to-design-review-zh"
+      ],
       "prerequisites": [
         "soft-switching-zvs-and-zcs-zh"
       ],
@@ -4109,7 +4110,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "7d38c30dd8c5ec17e861a0c0f00ac9cf6e80413f58c911ed78b48cf619fd9fee",
+      "sha256": "f79928571c2a55e1e5b15562e49bc84ca364deab94d7222dbb854cf0ebabcb38",
       "slug": "llc-gain-curve-fundamentals-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -4160,7 +4161,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "892c5ec40f3db241cf6a8801ae9103951c996cbb5399b285a25d96ea5fc0fa1e",
+      "sha256": "6aeafc38cadfbb028ed5bb61ed9775b593a38365794f84779d6525667b7f92ca",
       "slug": "loss-breakdown-and-efficiency-curves",
       "source": "curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.md",
       "sources_verification": "not-verified-online",
@@ -4211,7 +4212,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "8e57106857d4ccd99ca30daedc954a3bba0e5768012244e8221f8d0cb3c51963",
+      "sha256": "6615f6c8d5752ab782bfb0d6ccf4ed34ca9af7a73b40527462c8b1919e350777",
       "slug": "loss-breakdown-and-efficiency-curves-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -4255,7 +4256,7 @@
       "level": "undergraduate",
       "module": "f.magnetism",
       "next": [
-        "switching-cells-and-steady-state-balance"
+        "vectors-matrices-and-state-space"
       ],
       "prerequisites": [
         "fields-flux-and-induction",
@@ -4308,7 +4309,7 @@
       "level": "undergraduate",
       "module": "f.magnetism",
       "next": [
-        "switching-cells-and-steady-state-balance-zh"
+        "vectors-matrices-and-state-space-zh"
       ],
       "prerequisites": [
         "fields-flux-and-induction-zh",
@@ -5009,7 +5010,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.thermal",
-      "next": [],
+      "next": [
+        "averaging-and-the-buck-small-signal-model"
+      ],
       "prerequisites": [
         "thermal-networks-and-heatsink-selection"
       ],
@@ -5054,7 +5057,9 @@
       ],
       "level": "undergraduate",
       "module": "pe.thermal",
-      "next": [],
+      "next": [
+        "averaging-and-the-buck-small-signal-model-zh"
+      ],
       "prerequisites": [
         "thermal-networks-and-heatsink-selection-zh"
       ],
@@ -5103,7 +5108,6 @@
       "level": "beginner",
       "module": "f.ac",
       "next": [
-        "phasors-impedance-and-ac-power",
         "complex-numbers-for-ac-circuits"
       ],
       "prerequisites": [
@@ -5156,7 +5160,6 @@
       "level": "beginner",
       "module": "f.ac",
       "next": [
-        "phasors-impedance-and-ac-power-zh",
         "complex-numbers-for-ac-circuits-zh"
       ],
       "prerequisites": [
@@ -5209,7 +5212,7 @@
       "level": "beginner",
       "module": "f.ac",
       "next": [
-        "switching-cells-and-steady-state-balance"
+        "python-for-engineering-calculations"
       ],
       "prerequisites": [
         "periodic-waveforms-average-rms-and-harmonics",
@@ -5262,7 +5265,7 @@
       "level": "beginner",
       "module": "f.ac",
       "next": [
-        "switching-cells-and-steady-state-balance-zh"
+        "python-for-engineering-calculations-zh"
       ],
       "prerequisites": [
         "periodic-waveforms-average-rms-and-harmonics-zh",
@@ -5567,7 +5570,7 @@
         "dead-time-miller-turn-on-and-protection"
       ],
       "references": [],
-      "sha256": "5ef674e6fdc26c9a3c4d9b4c48fb9eaca58026b2cf0f67db38d5de31ff60de73",
+      "sha256": "a1a1e16d3929578d800fbd9ba4a797c3d8cfcbdb76b123c3d76c52698703dcd1",
       "slug": "precharge-and-converter-protection",
       "source": "curriculum/power-electronics/practical-design/precharge-and-converter-protection.md",
       "sources_verification": "not-verified-online",
@@ -5700,7 +5703,7 @@
         "dead-time-miller-turn-on-and-protection"
       ],
       "references": [],
-      "sha256": "42ddb7f763c3f28a5f97e69b65e73d271254d07b9616e3d6142d021f04844a28",
+      "sha256": "c8f97b7b47766587691082e3e5017a87c80898dd118361acc2a0b91ad91348d1",
       "slug": "probing-switching-waveforms",
       "source": "curriculum/power-electronics/practical-design/probing-switching-waveforms.md",
       "sources_verification": "not-verified-online",
@@ -6779,7 +6782,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "b3929cd28d25817552e287aa90d1bb24df5042a29422aa573b032af4aafd0dff",
+      "sha256": "5e7d114a946d992423bb6763cefd4c003a58e91ab4785f5997a4c6a6b4634a83",
       "slug": "steady-state-equivalent-circuit-and-efficiency",
       "source": "curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md",
       "sources_verification": "not-verified-online",
@@ -6831,7 +6834,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "7a6241608fe8aabd3f662c78c5e3dc7e0167ffc665de1610194f06ce7fb9cc6c",
+      "sha256": "12c14b34ead01197dae8d2234146deb1a99631e5eded51afc0e67c7a875799ba",
       "slug": "steady-state-equivalent-circuit-and-efficiency-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -6874,18 +6877,18 @@
       "level": "undergraduate",
       "module": "pe.topologies",
       "next": [
-        "steady-state-equivalent-circuit-and-efficiency",
-        "the-ideal-switch-and-real-devices"
+        "steady-state-equivalent-circuit-and-efficiency"
       ],
       "prerequisites": [
         "capacitors-inductors-and-rc-rl-transients",
-        "periodic-waveforms-average-rms-and-harmonics"
+        "periodic-waveforms-average-rms-and-harmonics",
+        "diodes-and-transistors-as-switches"
       ],
       "references": [
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "374b11e556a4d67f628f9bb354dee917be50a2d3d3883dace96ba16123338bc0",
+      "sha256": "72b246f250b868525c7eb48aa9fda578d7f06bff00dd771f42b6752adf53e3d9",
       "slug": "switching-cells-and-steady-state-balance",
       "source": "curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md",
       "sources_verification": "not-verified-online",
@@ -6928,18 +6931,18 @@
       "level": "undergraduate",
       "module": "pe.topologies",
       "next": [
-        "steady-state-equivalent-circuit-and-efficiency-zh",
-        "the-ideal-switch-and-real-devices-zh"
+        "steady-state-equivalent-circuit-and-efficiency-zh"
       ],
       "prerequisites": [
         "capacitors-inductors-and-rc-rl-transients-zh",
-        "periodic-waveforms-average-rms-and-harmonics-zh"
+        "periodic-waveforms-average-rms-and-harmonics-zh",
+        "diodes-and-transistors-as-switches-zh"
       ],
       "references": [
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "7a86c9464665669456e11c8b37f6d254711acb795f739f1663f1f852d476b55b",
+      "sha256": "02c57398d7d13887138cb2c10540e58a9fa8390f9399c153f7312f6e6b3e6d31",
       "slug": "switching-cells-and-steady-state-balance-zh",
       "source": "curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -6991,7 +6994,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "845f92ebffc52f3a4d723fadb6059702ef2ba0e9b32bed401ff3eada6c5ae0d1",
+      "sha256": "907270559552785b51f8f82276d1bcdd93bca14d267dcc964553dc815a2bc3f8",
       "slug": "switching-loops-and-pcb-layout",
       "source": "curriculum/power-electronics/practical-design/switching-loops-and-pcb-layout.md",
       "sources_verification": "not-verified-online",
@@ -7083,12 +7086,14 @@
       ],
       "level": "undergraduate",
       "module": "pe.simulation",
-      "next": [],
+      "next": [
+        "diode-rectifiers-single-and-three-phase"
+      ],
       "prerequisites": [
         "buck-open-lab"
       ],
       "references": [],
-      "sha256": "d9f0f9c424461a39f286d3e7ff6539f10075ae6fc8ff0e2adfe42edebae4a258",
+      "sha256": "ef9dce52c7e6f2aca6ccc51c25bf8b291a2e07c6971a166bbc2f0049d73a5ef4",
       "slug": "switching-simulation-with-ngspice",
       "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.md",
       "sources_verification": "not-verified-online",
@@ -7133,12 +7138,14 @@
       ],
       "level": "undergraduate",
       "module": "pe.simulation",
-      "next": [],
+      "next": [
+        "diode-rectifiers-single-and-three-phase-zh"
+      ],
       "prerequisites": [
         "buck-open-lab"
       ],
       "references": [],
-      "sha256": "3d82289b14899436cddfc26eb5f2cadd15fb99cef02e1aed81e321f7e815ec02",
+      "sha256": "7d64f8a0803743db8ac25a6573dfb93e507f28ea2a8d9dd99e5dbf954adb5c52",
       "slug": "switching-simulation-with-ngspice-zh",
       "source": "curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -7231,7 +7238,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "233a8b45a4abfb7f0a35711e8b2cce5a8e14c0b4798f6b35a08c66785b49987a",
+      "sha256": "5d8f7452da345d3c3a8f8601ffa4c884356cfb44f01cd40f1deebe8ee4025541",
       "slug": "the-ideal-switch-and-real-devices",
       "source": "curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md",
       "sources_verification": "not-verified-online",
@@ -7283,7 +7290,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "a6114a51b7c907f42f036d182a23ef46136b1220a3564fe8d2cad141ec3b442b",
+      "sha256": "6607f6d55f01a7d4e269228b0474f12a8f3d52eb40a701ebf2a65b28b0f561e3",
       "slug": "the-ideal-switch-and-real-devices-zh",
       "source": "curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -7326,8 +7333,7 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "transient-thermal-design",
-        "pcb-cooling-of-surface-mount-devices"
+        "transient-thermal-design"
       ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation"
@@ -7335,7 +7341,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "66ac11b4ab3c14a5e9f4bd2912cec6a2187eedbd913418bddb7b01da1cb93292",
+      "sha256": "bb296d661addfa45f3f25129c90bb74ea25cdb2464541dfc888b42787fe742e2",
       "slug": "thermal-networks-and-heatsink-selection",
       "source": "curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.md",
       "sources_verification": "not-verified-online",
@@ -7383,8 +7389,7 @@
       "level": "undergraduate",
       "module": "pe.thermal",
       "next": [
-        "transient-thermal-design-zh",
-        "pcb-cooling-of-surface-mount-devices-zh"
+        "transient-thermal-design-zh"
       ],
       "prerequisites": [
         "conduction-and-switching-loss-estimation-zh"
@@ -7392,7 +7397,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "56a6ca7b777a1b7bac94d9ee09a3c26c5895b1d021dd0787abdba37fe07d7051",
+      "sha256": "04a1157a2052c62185f275b1d74c418e8a1407cf52d16602630853f3e6f1a8bd",
       "slug": "thermal-networks-and-heatsink-selection-zh",
       "source": "curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -7709,7 +7714,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "8dfe3b1f901c43aa0e5b7b8685d0dd65d54450607c34b50c86304b4d3b38ebb1",
+      "sha256": "6bbcc5862d1b09beb59d1401e2d9feb248659324e3b5d6935a794013cfd36c79",
       "slug": "transformer-design-for-converters",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.md",
       "sources_verification": "not-verified-online",
@@ -7761,7 +7766,7 @@
         "references/mit-ocw-catalogue.json",
         "references/erickson-sources.json"
       ],
-      "sha256": "da0cbb67ee8d0afa953fe5249faf234b5b3887a7875f89e7348377731bd1dc72",
+      "sha256": "d94f535176b8db060c17d9f12406ee9f100cbf735f88c5c829e9cb4534012707",
       "slug": "transformer-design-for-converters-zh",
       "source": "curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -8131,7 +8136,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "29ad427f2fd057fbc57f516fbb9e43110c8cd4ba677bccf45d1991c9c4ff46e5",
+      "sha256": "c456bc25e0db163a8e21e86c0cb4a29ee32f659de3c2d9bd1d55834550dd6c5b",
       "slug": "voltage-mode-control-and-compensator-design",
       "source": "curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md",
       "sources_verification": "not-verified-online",

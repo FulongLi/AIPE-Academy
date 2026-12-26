@@ -212,6 +212,16 @@ Ten lesson pages are new under `/academy/power-electronics/` (five English, five
 
 The five were `planned` entries of the map and are now lessons. These are practice lessons: every figure is a calculation or a model and says so, no instrument is imitated, and the assumed limit line of the EMI lesson is no standard's limit; no page should present them as measurements or as compliance guidance.
 
+## What changes for the website with the reading order
+
+No page, address, figure or manifest is new or gone. Three things changed in `generated/lessons.json`:
+
+- **`next` has one meaning: the reading order.** On every picture-first lesson of Foundations and Power Electronics it holds exactly one slug, the picture-first lesson that follows it in `curriculum/map.json` in the same language, and it is empty on the last lesson (`converter-specification-to-design-review` and its `-zh` twin). The order is the same step for step in both languages: the `-zh` record names the `-zh` record. It changed on 46 records; lists that named several lessons "that build on this one" are gone, and that statement is made by `prerequisites` alone. A page may draw its Previous and Next from `next`, from the map (`generated/curriculum-map.json`) or from the last line of the lesson: the three agree, and `tests/test_reading_order.py` holds them together.
+- **Four older steps are side entrances**, not part of that order: `first-circuit-zh`, `buck-converter-fundamentals`, `buck-open-lab` and `buck-converter`. No lesson has one of them as its Previous or Next; each keeps one `next` that leads on (`first-circuit-zh` to `dc-circuit-fundamentals-zh`; the buck lesson to its lab, the lab to the tutorial, the tutorial to `boost-converter-fundamentals`). The capacitor lesson and the boost lesson still link the buck reference lesson, in other words than "Next" and "Previous". Stage outlines keep the `next` of the seven-stage path, and `three-phase-fundamentals` and `solar-pv-fundamentals` theirs.
+- **`prerequisites`** gained one entry on four records: `diodes-and-transistors-as-switches` on `switching-cells-and-steady-state-balance`, and `magnetic-circuits-and-inductance` on `inductor-design-step-by-step` (and the `-zh` twins).
+
+`sha256` changed on the 56 lesson files whose last line changed: the line now reads `Previous: […](…). Next: […](…).` (`上一课：…。下一课：…。`) in every picture-first lesson, with labels such as "Previous written lesson" and "Next module" gone. Nothing else in a lesson changed.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

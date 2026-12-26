@@ -155,7 +155,10 @@ class Registration(unittest.TestCase):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
         self.assertIn(EQ, lessons["switching-cells-and-steady-state-balance"]["next"])
         self.assertIn(CAP, lessons["safe-operating-area"]["next"])   # the last lesson on devices leads to the capacitors
-        self.assertIn(BOOST, lessons["buck-converter-fundamentals"]["next"])
+        # `next` is the reading order of the map: the buck lesson, its lab, its tutorial, then the boost converter.
+        for before, after in zip(("buck-converter-fundamentals", "buck-open-lab", "buck-converter"), ("buck-open-lab", "buck-converter", BOOST)):
+            self.assertEqual(lessons[before]["next"], [after])
+        self.assertIn("buck-converter-fundamentals", lessons[BOOST]["prerequisites"])
 
     def test_every_lesson_says_what_kind_of_result_it_gives(self):
         for slug in LESSONS:

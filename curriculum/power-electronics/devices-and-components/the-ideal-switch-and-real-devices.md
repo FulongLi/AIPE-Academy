@@ -137,4 +137,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-The inverter this switch position belongs to is built in a later module, [Three-phase inverter and modulation](../ac-dc-and-dc-ac/two-level-inverter-switching-states.md). Next: [Reading a power-device datasheet](reading-a-power-device-datasheet.md).
+The inverter this switch position belongs to is built in a later module, [Three-phase inverter and modulation](../ac-dc-and-dc-ac/two-level-inverter-switching-states.md). Previous: [The steady-state equivalent circuit](../dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md). Next: [Reading a power-device datasheet](reading-a-power-device-datasheet.md).

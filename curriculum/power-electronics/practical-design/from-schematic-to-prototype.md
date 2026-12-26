@@ -140,4 +140,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 - N. Mohan, T. M. Undeland and W. P. Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd edition, Wiley, 2003: the part on practical converter design considerations.
 
-This lesson is not safety or compliance guidance. Previous: the stage outline [Magnetics and practical design](../../05-practical-design/README.md). Next: [Current and voltage sensing](current-and-voltage-sensing.md), then [Probing switching waveforms](probing-switching-waveforms.md) and [Measuring efficiency and loss](measuring-efficiency-and-loss.md).
+This lesson is not safety or compliance guidance. Previous: [The dq frame and the current loop](../ac-dc-and-dc-ac/dq-frame-and-current-loop.md). Next: [Current and voltage sensing](current-and-voltage-sensing.md), then [Probing switching waveforms](probing-switching-waveforms.md) and [Measuring efficiency and loss](measuring-efficiency-and-loss.md).

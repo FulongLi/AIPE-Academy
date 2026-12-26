@@ -64,7 +64,7 @@ class FieldsFluxAndInduction(LessonChecks, unittest.TestCase):
         self.assertEqual(v(m["inputs"]["inductance"]), v(d["inputs"]["inductance"]))
         self.assertAlmostEqual(v(m["inputs"]["ripple"]), v(d["core"]["swing"]["current"]))
         lessons = {row["slug"]: row for row in lesson_checks.catalogue.build()[lesson_checks.catalogue.LESSONS_OUT]["lessons"]}
-        self.assertIn("magnetic-circuits-and-inductance", lessons[self.SLUG]["next"])
+        self.assertIn(self.SLUG, lessons["magnetic-circuits-and-inductance"]["prerequisites"])
         self.assertIn("capacitors-inductors-and-rc-rl-transients", lessons[self.SLUG]["prerequisites"])
         self.assertEqual(lessons[self.SLUG]["track"], "physics")
 

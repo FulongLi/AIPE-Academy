@@ -142,4 +142,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Dead time, Miller turn-on and protection](../practical-design/dead-time-miller-turn-on-and-protection.md). Next: [Core loss and winding loss](core-loss-and-winding-loss.md).
+Previous: [Grounding and shielding](../practical-design/grounding-and-shielding.md). Next: [Core loss and winding loss](core-loss-and-winding-loss.md).

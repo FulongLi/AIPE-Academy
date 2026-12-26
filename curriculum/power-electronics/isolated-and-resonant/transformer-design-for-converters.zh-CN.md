@@ -132,4 +132,4 @@ AIPE 网站上的文章[固态变压器高频变压器设计：从伏秒到可�
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[磁芯损耗与绕组损耗](../magnetics-design/core-loss-and-winding-loss.zh-CN.md)。下一课：[反激变换器基础](flyback-converter-fundamentals.zh-CN.md)。
+上一课：[绝缘、爬电距离与电气间隙](../practical-design/insulation-creepage-and-clearance.zh-CN.md)。下一课：[反激变换器基础](flyback-converter-fundamentals.zh-CN.md)。

@@ -1267,7 +1267,8 @@
               ],
               "prerequisites": [
                 "capacitors-inductors-and-rc-rl-transients",
-                "periodic-waveforms-average-rms-and-harmonics"
+                "periodic-waveforms-average-rms-and-harmonics",
+                "diodes-and-transistors-as-switches"
               ],
               "slug": "switching-cells-and-steady-state-balance",
               "title": "The switching cell: buck, boost and the half-bridge",
@@ -1292,7 +1293,8 @@
               ],
               "prerequisites": [
                 "capacitors-inductors-and-rc-rl-transients-zh",
-                "periodic-waveforms-average-rms-and-harmonics-zh"
+                "periodic-waveforms-average-rms-and-harmonics-zh",
+                "diodes-and-transistors-as-switches-zh"
               ],
               "slug": "switching-cells-and-steady-state-balance-zh",
               "title": "开关单元：Buck、Boost 与半桥",
@@ -2426,7 +2428,8 @@
               ],
               "prerequisites": [
                 "buck-converter-fundamentals",
-                "switching-cells-and-steady-state-balance"
+                "switching-cells-and-steady-state-balance",
+                "magnetic-circuits-and-inductance"
               ],
               "slug": "inductor-design-step-by-step",
               "title": "Inductor design step by step",
@@ -2451,7 +2454,8 @@
               ],
               "prerequisites": [
                 "buck-converter-fundamentals",
-                "switching-cells-and-steady-state-balance-zh"
+                "switching-cells-and-steady-state-balance-zh",
+                "magnetic-circuits-and-inductance-zh"
               ],
               "slug": "inductor-design-step-by-step-zh",
               "title": "电感设计：一步一步来",

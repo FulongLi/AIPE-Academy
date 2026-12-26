@@ -128,4 +128,4 @@ python labs/power-electronics/design_review.py --dc-link-tolerance 0.1 --efficie
 - NASA, *NASA Systems Engineering Handbook*, NASA/SP-2016-6105 Rev 2, 2016：需求定义、验证和技术评审各节。
 - AIPE 网站上的[《从任务剖面到寿命》](https://aipel.co.uk/zh/resources/blog/mission-profile-lifetime-estimation/)讨论本次评审没有涉及的寿命问题，[《双脉冲测试》](https://aipel.co.uk/zh/resources/blog/double-pulse-testing/)介绍能够关闭最紧一行的那项测量。
 
-上一节已完成的课：[dq 坐标系与电流环](../ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)。本课是本课程正文的最后一课；它的数字来自以[电热迭代](../losses-and-thermal/electro-thermal-iteration.zh-CN.md)结束的各课。
+上一课：[LLC 增益曲线基础](../isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md)。本课是本课程正文的最后一课；它的数字来自以[电热迭代](../losses-and-thermal/electro-thermal-iteration.zh-CN.md)结束的各课。

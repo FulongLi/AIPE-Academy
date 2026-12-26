@@ -83,3 +83,5 @@ Further reading; nothing below is reproduced here.
 - MIT <number> — <official title> (<Term Year>), <official URL from references/mit-ocw-catalogue.json>
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
+
+Previous: [<title of the lesson before this one in curriculum/map.json>](<relative path>). Next: [<title of the lesson after it>](<relative path>).

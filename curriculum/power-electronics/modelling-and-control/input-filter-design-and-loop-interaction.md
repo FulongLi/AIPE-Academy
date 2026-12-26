@@ -137,4 +137,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous lesson: [Current-mode control](current-mode-control.md). Next: [Cascaded loops, limits and anti-windup](cascaded-loops-limits-and-anti-windup.md). This lesson builds on [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md).
+Previous: [Current-mode control](current-mode-control.md). Next: [Cascaded loops, limits and anti-windup](cascaded-loops-limits-and-anti-windup.md). This lesson builds on [Voltage-mode control and compensator design](voltage-mode-control-and-compensator-design.md).

@@ -575,9 +575,15 @@ class Registration(unittest.TestCase):
 
     def test_the_lessons_follow_one_another(self):
         lessons = {row["slug"]: row for row in checks.catalogue.build()[checks.catalogue.LESSONS_OUT]["lessons"]}
+        # Lessons written since stand between these five; `next` is the reading order of the map (tests/test_reading_order.py),
+        # so what is asserted here is that the five are still read in this order.
         chain = ["dc-circuit-fundamentals", *LESSONS, "the-ideal-switch-and-real-devices"]
+        place, slug, at = {}, "quantities-units-and-estimation", 0
+        while slug:
+            place[slug], at = at, at + 1
+            slug = (lessons[slug]["next"] or [None])[0]
         for before, after in zip(chain, chain[1:]):
-            self.assertIn(after, lessons[before]["next"], f"{before} does not lead to {after}")
+            self.assertLess(place[before], place[after], f"{before} is not read before {after}")
 
 
 if __name__ == "__main__":

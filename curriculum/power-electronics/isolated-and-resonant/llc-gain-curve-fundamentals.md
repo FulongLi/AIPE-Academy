@@ -131,4 +131,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Soft switching: ZVS and ZCS](soft-switching-zvs-and-zcs.md). Next on the AIPE website: [LLC Resonant Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/llc-resonant-converter/).
+Previous: [Soft switching: ZVS and ZCS](soft-switching-zvs-and-zcs.md). Next: [From specification to design review](../systems-integration/converter-specification-to-design-review.md). On the AIPE website: [LLC Resonant Converter: From Zero to Everything](https://aipel.co.uk/resources/blog/llc-resonant-converter/).

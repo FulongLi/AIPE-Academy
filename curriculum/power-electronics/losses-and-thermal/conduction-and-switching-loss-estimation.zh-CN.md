@@ -135,4 +135,4 @@ python labs/power-electronics/loss_position.py --f-sw 20000 --no-chain
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一模块：[开关和直流母线承受什么](../ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md)。下一课：[损耗预算与效率曲线](loss-breakdown-and-efficiency-curves.zh-CN.md)。
+上一课：[多电平逆变器：中点钳位、飞跨电容与级联 H 桥](../ac-dc-and-dc-ac/multilevel-inverters.zh-CN.md)。下一课：[损耗预算与效率曲线](loss-breakdown-and-efficiency-curves.zh-CN.md)。

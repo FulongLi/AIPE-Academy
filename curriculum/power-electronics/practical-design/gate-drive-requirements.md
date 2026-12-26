@@ -133,4 +133,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous written lesson: [Buck converter fundamentals](../dc-dc-conversion/buck-converter-fundamentals.md). The device driven here is that of [Conduction and switching behaviour of MOSFETs and IGBTs](../devices-and-components/conduction-and-switching-behaviour.md). Next: [High-side driving, bootstrap and isolation](high-side-driving-and-isolation.md).
+Previous: [Buck-boost converter fundamentals](../dc-dc-conversion/buck-boost-converter-fundamentals.md). The device driven here is that of [Conduction and switching behaviour of MOSFETs and IGBTs](../devices-and-components/conduction-and-switching-behaviour.md). Next: [High-side driving, bootstrap and isolation](high-side-driving-and-isolation.md).

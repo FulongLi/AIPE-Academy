@@ -166,4 +166,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - *Ngspice User's Manual*, the ngspice project: the chapters on circuit description, independent sources, switches, transient analysis and the `.meas` statement.
 - R. W. Erickson and D. Maksimović, *Fundamentals of Power Electronics*, 3rd edition, Springer, 2020: the chapter on steady-state converter analysis, for the balances the simulation is compared with.
 
-This lesson builds on [Predict and check an ideal buck converter](../../03-converters/buck-open-lab.md). Previous in the teaching order: [Core loss and winding loss](../magnetics-design/core-loss-and-winding-loss.md). Next: [Diode rectifiers, single- and three-phase](../ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.md).
+This lesson builds on [Predict and check an ideal buck converter](../../03-converters/buck-open-lab.md). Previous: [Core loss and winding loss](../magnetics-design/core-loss-and-winding-loss.md). Next: [Diode rectifiers, single- and three-phase](../ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.md).

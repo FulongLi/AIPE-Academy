@@ -137,4 +137,4 @@ python labs/power-electronics/device_quadrants.py --current 60
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-这个开关位置所在的逆变器，在后面的[三相逆变器与调制](../ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md)模块中搭建。下一课：[读懂功率器件的数据手册](reading-a-power-device-datasheet.zh-CN.md)。
+这个开关位置所在的逆变器，在后面的[三相逆变器与调制](../ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md)模块中搭建。上一课：[稳态等效电路：计入损耗的变比](../dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.zh-CN.md)。下一课：[读懂功率器件的数据手册](reading-a-power-device-datasheet.zh-CN.md)。

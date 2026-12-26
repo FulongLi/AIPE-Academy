@@ -225,7 +225,7 @@ class DcCircuitFundamentals(LessonChecks, unittest.TestCase):
             self.assertEqual(row["estimated_time"], 50)
             self.assertEqual(row["covers"], ["f.quantities"])
             self.assertEqual(row["academic_references"], ["mit-6-002-2007"])
-            self.assertEqual(row["next"][:2], ["circuit-analysis-methods" + suffix, "rates-areas-and-first-order-equations" + suffix])
+            self.assertEqual(row["next"], ["circuit-analysis-methods" + suffix])
             self.assertEqual(row["url"], f"/academy/foundations/{SLUG}{suffix}/")
         self.assertEqual(lessons[SLUG]["translation_status"], "original")
         self.assertEqual(lessons["first-circuit-zh"]["next"][0], SLUG + "-zh")

@@ -153,4 +153,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Phasors, impedance and AC power](../../foundations/circuits/phasors-impedance-and-ac-power.md). Next: [The steady-state equivalent circuit: conversion ratio with losses](steady-state-equivalent-circuit-and-efficiency.md).
+Previous: [Feedback, loop gain and stability margins](../../foundations/signals/feedback-loop-gain-and-stability-margins.md). Next: [The steady-state equivalent circuit: conversion ratio with losses](steady-state-equivalent-circuit-and-efficiency.md).

@@ -134,4 +134,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Core loss and winding loss](../magnetics-design/core-loss-and-winding-loss.md). Next: [Power factor correction with a boost rectifier](power-factor-correction-boost-rectifier.md).
+Previous: [Switching simulation with ngspice](../modelling-and-control/switching-simulation-with-ngspice.md). Next: [Power factor correction with a boost rectifier](power-factor-correction-boost-rectifier.md).
