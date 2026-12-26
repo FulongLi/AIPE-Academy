@@ -11,9 +11,9 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
-| Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
+| Electric Machines and Drives | 11 | 0 | 18 | 0 | 0 | 7 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 15 |
-| **All** | 71 | 5 | 155 | 8 | 34 | 47 |
+| **All** | 71 | 5 | 165 | 8 | 34 | 42 |
 
 ## 1. Foundations
 
@@ -765,42 +765,38 @@ Requires: `md.electromechanics`, `ps.three-phase`.
 
 Requires: `md.electromechanics`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The DC machine: armature circuit and torque-speed line: Use the armature circuit and the machine constant to predict speed, torque and current at a load.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The DC machine: armature circuit and torque-speed line (`/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/`, en) | lesson | draft | Write the equation of the armature circuit and predict speed, current and torque at a load from the voltage, the resistance and the machine constant | `force-torque-and-back-emf`, `capacitors-inductors-and-rc-rl-transients` |
+| 直流电机：电枢回路与机械特性 (`/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/`, zh-CN) | lesson | draft | 写出电枢回路的方程，并由电压、电阻和电机常数预测带负载时的转速、电流和转矩 | `force-torque-and-back-emf-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 4.5 Drive systems (`md.drive-systems`)
 
 Requires: `md.dc-machines`, `pe.buck`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The mechanical side: load, inertia and four quadrants: Write the equation of motion of a drive and identify motoring and braking quadrants.
-- The DC drive: a current loop inside a speed loop: Design the inner current loop and the outer speed loop of a chopper-fed DC drive.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The mechanical side: load, inertia and four quadrants (`/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/`, en) | lesson | draft | Write the equation of motion of a drive and find the time it takes to change its speed | `dc-machine-model-and-torque-speed-curve`, `rates-areas-and-first-order-equations` |
+| 机械侧：负载、转动惯量与四象限运行 (`/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/`, zh-CN) | lesson | draft | 写出传动系统的运动方程，求出转速变化所需的时间 | `dc-machine-model-and-torque-speed-curve-zh`, `rates-areas-and-first-order-equations-zh` |
+| The DC drive: a current loop inside a speed loop (`/academy/machines-and-drives/dc-drive-with-cascaded-control/`, en) | lesson | draft | Draw the drive (chopper, machine, load and the two loops) and say why the current loop is the inner one | `mechanical-load-and-four-quadrant-operation`, `cascaded-loops-limits-and-anti-windup`, `single-phase-inverter-and-pwm` |
+| 直流调速系统：电流内环与转速外环 (`/academy/machines-and-drives/dc-drive-with-cascaded-control-zh/`, zh-CN) | lesson | draft | 画出整套系统（斩波器、电机、负载和两个环路），并说明电流环为什么是内环 | `mechanical-load-and-four-quadrant-operation-zh`, `cascaded-loops-limits-and-anti-windup-zh`, `single-phase-inverter-and-pwm-zh` |
 
 ### 4.6 Induction machines (`md.induction-machines`)
 
 Requires: `md.rotating-fields`, `md.transformers`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The induction machine: slip and the equivalent circuit: Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.
-- The torque-speed curve, starting and the two tests: Draw the torque-speed curve from the machine parameters and say how two tests give them.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The induction machine: slip and the equivalent circuit (`/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/`, en) | lesson | draft | Explain how the turning field induces the rotor currents and why torque needs slip | `windings-mmf-and-the-rotating-field`, `transformer-tests-losses-and-regulation` |
+| 感应电机：转差率与等效电路 (`/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/`, zh-CN) | lesson | draft | 解释旋转磁场怎样在转子中感应出电流，以及为什么有转差才有转矩 | `windings-mmf-and-the-rotating-field-zh`, `transformer-tests-losses-and-regulation-zh` |
+| The torque-speed curve, starting and the two tests (`/academy/machines-and-drives/induction-machine-torque-speed-and-starting/`, en) | lesson | draft | Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve: motor, generator, brake | `induction-machine-slip-and-equivalent-circuit`, `circuit-analysis-methods` |
+| 机械特性、起动与两项试验 (`/academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/`, zh-CN) | lesson | draft | 用戴维南等效电路推导机械特性，求出最大转矩和临界转差率，并说出曲线的三个区域：电动机、发电机、制动 | `induction-machine-slip-and-equivalent-circuit-zh`, `circuit-analysis-methods-zh` |
 
 ### 4.7 Scalar control of induction machines (`md.scalar-control`)
 

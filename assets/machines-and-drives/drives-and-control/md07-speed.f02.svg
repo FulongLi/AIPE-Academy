@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 313.79" width="720" height="513.48" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A faster speed loop holds the speed more stiffly and keeps less phase margin</title>
+<desc id="figure-desc">Drawn with the speed loop crossing at 10 Hz. Lines of text give the gain of the speed controller, 2.6 A s/rad, the phase margin, 81.1°, and the largest deviation of the speed, +0.90 rad/s. Above, the speed against time: it rises when the load falls and the controller brings it back to the rated speed; the curve leaves the top of the plot. Below, the armature current: it falls from 12.8 A to 9.6 A.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A faster speed loop holds the speed more stiffly and keeps less phase margin</text>
+<text x="6" y="22.55" class="s secf">Speed, as its deviation from the rated speed in rad/s, and armature current in A, when 7.68 N m of load</text>
+<text x="6" y="33.18" class="s secf">is taken off the shaft at time zero; current loop at 502.5 Hz (simulation)</text>
+<g transform="translate(0 39.78)">
+<text x="6" y="11.52" class="" text-anchor="start">Speed loop crosses at: 10 Hz</text>
+<text x="6" y="23.04" class="" text-anchor="start">Gain of the speed controller: 2.6 A s/rad</text>
+<text x="6" y="34.56" class="" text-anchor="start">Phase margin: 81.1°</text>
+<text x="6" y="46.08" class="" text-anchor="start">Largest deviation: +0.90 rad/s</text>
+<line x1="46" y1="148.48" x2="418" y2="148.48" class="grid thin"/>
+<text x="42.33" y="151.04" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="115.14" x2="418" y2="115.14" class="grid thin"/>
+<text x="42.33" y="117.71" class="s secf num" text-anchor="end">0.2</text>
+<line x1="46" y1="81.81" x2="418" y2="81.81" class="grid thin"/>
+<text x="42.33" y="84.38" class="s secf num" text-anchor="end">0.4 rad/s</text>
+<line x1="63.71" y1="65.14" x2="63.71" y2="165.14" class="grid thin"/>
+<line x1="152.29" y1="65.14" x2="152.29" y2="165.14" class="grid thin"/>
+<line x1="240.86" y1="65.14" x2="240.86" y2="165.14" class="grid thin"/>
+<line x1="329.43" y1="65.14" x2="329.43" y2="165.14" class="grid thin"/>
+<line x1="418" y1="65.14" x2="418" y2="165.14" class="grid thin"/>
+<line x1="46" y1="148.48" x2="418" y2="148.48" class="sec dash"/>
+<polyline points="46,148.48 63.71,148.48 63.71,148.48 65.12,143.39 66.53,138.4 67.94,133.55 69.35,128.82 70.76,124.23 72.17,119.76 73.58,115.42 74.99,111.2 76.4,107.1 77.81,103.11 79.22,99.24 80.63,95.47 82.05,91.81 83.46,88.26 84.87,84.81 86.28,81.47 87.69,78.22 89.1,75.06 90.51,72 91.92,69.03 93.33,66.16" class="s1 thick"/>
+<polyline points="389.44,65.17 390.85,65.64 392.26,66.1 393.67,66.56 395.08,67.02 396.49,67.48 397.9,67.93 399.31,68.38 400.73,68.84 402.14,69.28 403.55,69.73 404.96,70.18 406.37,70.62 407.78,71.06 409.19,71.5 410.6,71.94 412.01,72.37 413.42,72.81 414.83,73.24 416.24,73.67 417.65,74.09" class="s1 thick"/>
+<text x="240.86" y="73.94" class="s secf" text-anchor="middle">leaves the plot</text>
+<line x1="46" y1="235.54" x2="418" y2="235.54" class="grid thin"/>
+<text x="42.33" y="238.11" class="s secf num" text-anchor="end">9.6</text>
+<line x1="46" y1="198.21" x2="418" y2="198.21" class="grid thin"/>
+<text x="42.33" y="200.78" class="s secf num" text-anchor="end">12.8 A</text>
+<line x1="63.71" y1="184.21" x2="63.71" y2="254.21" class="grid thin"/>
+<line x1="152.29" y1="184.21" x2="152.29" y2="254.21" class="grid thin"/>
+<line x1="240.86" y1="184.21" x2="240.86" y2="254.21" class="grid thin"/>
+<line x1="329.43" y1="184.21" x2="329.43" y2="254.21" class="grid thin"/>
+<line x1="418" y1="184.21" x2="418" y2="254.21" class="grid thin"/>
+<text x="63.71" y="263.38" class="s secf num" text-anchor="middle">0</text>
+<text x="152.29" y="263.38" class="s secf num" text-anchor="middle">25</text>
+<text x="240.86" y="263.38" class="s secf num" text-anchor="middle">50</text>
+<text x="329.43" y="263.38" class="s secf num" text-anchor="middle">75</text>
+<text x="418" y="263.38" class="s secf num" text-anchor="middle">100 ms</text>
+<polyline points="46,198.21 63.71,198.21 63.71,198.21 65.12,198.44 66.53,199.35 67.94,200.29 69.35,201.2 70.76,202.09 72.17,202.96 73.58,203.8 74.99,204.63 76.4,205.44 77.81,206.24 79.22,207.01 80.63,207.77 82.05,208.51 83.46,209.23 84.87,209.94 86.28,210.63 87.69,211.31 89.1,211.97 90.51,212.61 91.92,213.24 93.33,213.86 94.74,214.46 96.15,215.05 97.56,215.62 98.97,216.18 100.38,216.73 101.79,217.27 103.2,217.79 104.61,218.31 106.02,218.81 107.43,219.3 108.84,219.78 110.25,220.24 111.66,220.7 113.07,221.15 114.48,221.58 115.89,222.01 117.3,222.42 118.71,222.83 120.12,223.23 121.53,223.62 122.94,223.99 124.35,224.36 125.76,224.73 127.17,225.08 128.58,225.43 129.99,225.76 131.4,226.09 132.81,226.41 134.22,226.73 135.63,227.04 137.04,227.33 138.45,227.63 139.86,227.91 141.27,228.19 142.68,228.47 144.09,228.73 145.5,228.99 146.91,229.25 148.32,229.49 149.73,229.74 151.14,229.97 152.55,230.2 153.96,230.43 155.37,230.65 156.78,230.86 158.19,231.07 159.6,231.28 161.01,231.48 162.42,231.67 163.83,231.86 165.24,232.05 166.65,232.23 168.06,232.4 169.47,232.58 170.88,232.74 172.29,232.91 173.7,233.07 175.11,233.22 176.52,233.38 177.93,233.52 179.34,233.67 180.75,233.81 182.16,233.95 183.57,234.08 184.98,234.21 186.39,234.34 187.8,234.46 189.21,234.59 190.62,234.7 192.03,234.82 193.44,234.93 194.85,235.04 196.26,235.15 197.67,235.25 199.08,235.35 200.49,235.45 201.9,235.54 203.31,235.64 204.72,235.73 206.13,235.82 207.54,235.9 208.95,235.99 210.36,236.07 211.77,236.15 213.18,236.22 214.59,236.3 216,236.37 217.41,236.44 218.82,236.51 220.23,236.58 221.64,236.64 223.05,236.7 224.46,236.77 225.87,236.83 227.28,236.88 228.69,236.94 230.1,236.99 231.51,237.05 232.92,237.1 234.33,237.15 235.74,237.2 237.15,237.24 238.56,237.29 239.97,237.33 241.39,237.38 242.8,237.42 244.21,237.46 245.62,237.49 247.03,237.53 248.44,237.57 249.85,237.6 251.26,237.64 252.67,237.67 254.08,237.7 255.49,237.73 256.9,237.76 258.31,237.79 259.72,237.82 261.13,237.84 262.54,237.87 263.95,237.89 265.36,237.92 266.77,237.94 268.18,237.96 269.59,237.98 271,238 272.41,238.02 273.82,238.04 275.23,238.06 276.64,238.07 278.05,238.09 279.46,238.11 280.87,238.12 282.28,238.13 283.69,238.15 285.1,238.16 286.51,238.17 287.92,238.18 289.33,238.19 290.74,238.2 292.15,238.21 293.56,238.22 294.97,238.23 296.38,238.24 297.79,238.25 299.2,238.25 300.61,238.26 302.02,238.26 303.43,238.27 304.84,238.27 306.25,238.28 307.66,238.28 309.07,238.29 310.48,238.29 311.89,238.29 313.3,238.29 314.71,238.3 316.12,238.3 317.53,238.3 318.94,238.3 320.35,238.3 321.76,238.3 323.17,238.3 324.58,238.3 325.99,238.3 327.4,238.3 328.81,238.29 330.22,238.29 331.63,238.29 333.04,238.29 334.45,238.29 335.86,238.28 337.27,238.28 338.68,238.28 340.09,238.27 341.5,238.27 342.91,238.26 344.32,238.26 345.73,238.25 347.14,238.25 348.55,238.24 349.96,238.24 351.37,238.23 352.78,238.23 354.19,238.22 355.6,238.22 357.01,238.21 358.42,238.2 359.83,238.2 361.24,238.19 362.65,238.18 364.06,238.18 365.47,238.17 366.88,238.16 368.29,238.16 369.7,238.15 371.11,238.14 372.52,238.13 373.93,238.12 375.34,238.12 376.75,238.11 378.16,238.1 379.57,238.09 380.98,238.08 382.39,238.08 383.8,238.07 385.21,238.06 386.62,238.05 388.03,238.04 389.44,238.03 390.85,238.02 392.26,238.01 393.67,238.01 395.08,238 396.49,237.99 397.9,237.98 399.31,237.97 400.73,237.96 402.14,237.95 403.55,237.94 404.96,237.93 406.37,237.92 407.78,237.91 409.19,237.9 410.6,237.89 412.01,237.88 413.42,237.87 414.83,237.86 416.24,237.85 417.65,237.84" class="s2 thick"/>
+<text x="6" y="58.54" class="s secf" text-anchor="start">speed deviation</text>
+<text x="6" y="177.61" class="s secf" text-anchor="start">armature current</text>
+</g>
+<g transform="translate(0 310.13)">
+
+</g>
+</svg>

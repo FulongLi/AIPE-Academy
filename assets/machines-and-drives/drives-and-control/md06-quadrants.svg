@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 285.13" width="720" height="466.57" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Torque and speed of the same sign: the machine drives. Of opposite sign: it brakes, and power comes back</title>
+<desc id="figure-desc">A plane with the speed on the horizontal axis and the torque on the vertical axis, divided into four quadrants. Upper right: motoring forwards, torque and speed positive, power from the supply to the load. Lower right: braking forwards, speed positive and torque negative, power from the load back to the supply. Lower left: motoring backwards, both negative, power to the load. Upper left: braking backwards, speed negative and torque positive, power back to the supply. At the rated torque and speed of the course drive the power is 6.02 kW in either direction.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Torque and speed of the same sign: the machine drives. Of opposite sign: it brakes,</text>
+<text x="6" y="23.83" class="t">and power comes back</text>
+<text x="6" y="34.47" class="s secf">The plane of torque (upwards) and speed (to the right) with its four quadrants; the power is the product</text>
+<text x="6" y="45.1" class="s secf">of the two</text>
+<g transform="translate(0 44.69)">
+<rect x="223" y="10" width="209" height="97" rx="4" class="t1" style="stroke:none"/>
+<rect x="223" y="113" width="209" height="97" rx="4" class="t2" style="stroke:none"/>
+<rect x="8" y="113" width="209" height="97" rx="4" class="t1" style="stroke:none"/>
+<rect x="8" y="10" width="209" height="97" rx="4" class="t2" style="stroke:none"/>
+<line x1="8" y1="110" x2="429.72" y2="110" class="ink"/>
+<polygon points="434,110 429.72,108.2 429.72,111.8" class="inkf" style="stroke:none"/>
+<line x1="220" y1="210" x2="220" y2="10.28" class="ink"/>
+<polygon points="220,6 218.2,10.28 221.8,10.28" class="inkf" style="stroke:none"/>
+<text x="430" y="105.6" class="s" text-anchor="end"><tspan font-style="italic">ω</tspan></text>
+<text x="224.89" y="16.6" class="s" text-anchor="start"><tspan font-style="italic">T</tspan></text>
+<text x="326" y="51.36" class="" text-anchor="middle">motoring forwards</text>
+<text x="326" y="62.88" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan> &gt; 0, <tspan font-style="italic">ω</tspan> &gt; 0</text>
+<text x="326" y="74.4" class="s secf" text-anchor="middle">supply → load</text>
+<text x="326" y="151.36" class="" text-anchor="middle">braking forwards</text>
+<text x="326" y="162.88" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan> &lt; 0, <tspan font-style="italic">ω</tspan> &gt; 0</text>
+<text x="326" y="174.4" class="s secf" text-anchor="middle">load → supply</text>
+<text x="114" y="151.36" class="" text-anchor="middle">motoring backwards</text>
+<text x="114" y="162.88" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan> &lt; 0, <tspan font-style="italic">ω</tspan> &lt; 0</text>
+<text x="114" y="174.4" class="s secf" text-anchor="middle">supply → load</text>
+<text x="114" y="51.36" class="" text-anchor="middle">braking backwards</text>
+<text x="114" y="62.88" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan> &gt; 0, <tspan font-style="italic">ω</tspan> &lt; 0</text>
+<text x="114" y="74.4" class="s secf" text-anchor="middle">load → supply</text>
+</g>
+<g transform="translate(0 258.36)">
+<text x="6" y="10.63" class="s secf">At the rated torque and the rated speed of the course drive 6.02 kW cross the air gap, to the load when</text>
+<text x="6" y="21.27" class="s secf">motoring and back when braking.</text>
+</g>
+</svg>

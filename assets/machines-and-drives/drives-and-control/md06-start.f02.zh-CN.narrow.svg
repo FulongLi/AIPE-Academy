@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 579.05" width="290" height="381.65" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电流限值越低，用来加速的转矩越少；低于额定转速下的负载转矩时，传动系统永远到不了额定转速</title>
+<desc id="figure-desc">图中电流限值为 11 A，对应转矩 26.4 N m。三行文字给出转矩、最终稳定的转速 1383 rpm，以及到达额定转速的时间：达不到。下方是两秒内的转速曲线：从静止迅速上升，随着负载转矩增大而变平。它稳定在 1383 rpm，低于额定转速 1496 rpm 的虚线；此时负载转矩等于电机转矩。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电流限值越低，用来加速的转矩越少；低于额定</text>
+<text x="6" y="51.28" class="t">转速下的负载转矩时，传动系统永远到不了额定</text>
+<text x="6" y="76.92" class="t">转速</text>
+<text x="6" y="101.12" class="s secf">电流保持在限值、从静止起动时的转速（rpm），横轴为</text>
+<text x="6" y="125.32" class="s secf">时间（s）；风机负载在额定转速下需要 30.72 N m，即</text>
+<text x="6" y="149.52" class="s secf">12.8 A</text>
+<g transform="translate(0 164.54)">
+<text x="6" y="15.02" class="" text-anchor="start">11 A 时的转矩：26.4 N m</text>
+<text x="6" y="40.06" class="" text-anchor="start">稳定在：1383 rpm</text>
+<text x="6" y="65.09" class="" text-anchor="start">到达额定转速用时：达不到</text>
+<line x1="58" y1="321.12" x2="418" y2="321.12" class="grid thin"/>
+<text x="48.9" y="326.96" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="257.23" x2="418" y2="257.23" class="grid thin"/>
+<text x="48.9" y="263.07" class="s secf num" text-anchor="end">500</text>
+<line x1="58" y1="193.34" x2="418" y2="193.34" class="grid thin"/>
+<text x="48.9" y="199.18" class="s secf num" text-anchor="end">1000</text>
+<line x1="58" y1="129.95" x2="418" y2="129.95" class="grid thin"/>
+<text x="48.9" y="135.8" class="s secf num" text-anchor="end">1496</text>
+<line x1="58" y1="321.12" x2="418" y2="321.12" class="zero thin"/>
+<line x1="148" y1="91.12" x2="148" y2="321.12" class="grid thin"/>
+<line x1="238" y1="91.12" x2="238" y2="321.12" class="grid thin"/>
+<line x1="328" y1="91.12" x2="328" y2="321.12" class="grid thin"/>
+<line x1="418" y1="91.12" x2="418" y2="321.12" class="grid thin"/>
+<text x="58" y="341.98" class="s secf num" text-anchor="middle">0</text>
+<text x="148" y="341.98" class="s secf num" text-anchor="middle">0.5</text>
+<text x="238" y="341.98" class="s secf num" text-anchor="middle">1</text>
+<text x="328" y="341.98" class="s secf num" text-anchor="middle">1.5</text>
+<text x="418" y="341.98" class="s secf num" text-anchor="middle">2 s</text>
+<line x1="58" y1="129.95" x2="418" y2="129.95" class="sec dash"/>
+<polyline points="58,321.12 61.6,314.92 65.2,308.74 68.8,302.59 72.4,296.48 76,290.44 79.6,284.47 83.2,278.58 86.8,272.79 90.4,267.11 94,261.55 97.6,256.13 101.2,250.84 104.8,245.69 108.4,240.7 112,235.86 115.6,231.19 119.2,226.68 122.8,222.33 126.4,218.15 130,214.14 133.6,210.3 137.2,206.62 140.8,203.11 144.4,199.75 148,196.55 151.6,193.51 155.2,190.62 158.8,187.87 162.4,185.27 166,182.8 169.6,180.46 173.2,178.25 176.8,176.17 180.4,174.19 184,172.34 187.6,170.58 191.2,168.93 194.8,167.38 198.4,165.92 202,164.54 205.6,163.25 209.2,162.03 212.8,160.9 216.4,159.83 220,158.82 223.6,157.88 227.2,157 230.8,156.18 234.4,155.4 238,154.68 241.6,154 245.2,153.37 248.8,152.77 252.4,152.22 256,151.7 259.6,151.21 263.2,150.76 266.8,150.34 270.4,149.94 274,149.57 277.6,149.22 281.2,148.9 284.8,148.6 288.4,148.32 292,148.05 295.6,147.81 299.2,147.58 302.8,147.36 306.4,147.17 310,146.98 313.6,146.8 317.2,146.64 320.8,146.49 324.4,146.35 328,146.22 331.6,146.09 335.2,145.98 338.8,145.87 342.4,145.77 346,145.68 349.6,145.59 353.2,145.51 356.8,145.44 360.4,145.37 364,145.3 367.6,145.24 371.2,145.18 374.8,145.13 378.4,145.08 382,145.03 385.6,144.99 389.2,144.95 392.8,144.91 396.4,144.88 400,144.84 403.6,144.81 407.2,144.78 410.8,144.76 414.4,144.73 418,144.71" class="s1 thick"/>
+<circle cx="418" cy="144.71" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="405.86" y="171.1" class="s num" text-anchor="end">1383 rpm</text>
+</g>
+<g transform="translate(0 522.38)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">转速</text>
+<line x1="95.86" y1="35.55" x2="129.24" y2="35.55" class="sec dash thick"/>
+<text x="138.34" y="40.89" class="s">额定转速</text>
+</g>
+</svg>

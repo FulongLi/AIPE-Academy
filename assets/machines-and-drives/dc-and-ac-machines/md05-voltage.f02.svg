@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 301.8" width="720" height="493.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The armature voltage moves the line sideways without turning it; the operating point follows along the load</title>
+<desc id="figure-desc">Drawn at an armature voltage of 50 V. Nine steep parallel lines, one for each voltage from 0 V to 400 V in steps of 50 V, each falling to zero torque at its no-load speed; the line of 50 V is drawn thick and reaches zero at 199 rpm. The fan load rises with the square of the speed from its friction torque. A dot marks where the thick line meets the load: 195 rpm, 0.6 A and 1.5 N m. A dashed line marks the rated torque of 38.4 N m.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The armature voltage moves the line sideways without turning it; the operating</text>
+<text x="6" y="23.83" class="t">point follows along the load</text>
+<text x="6" y="34.47" class="s secf">Air-gap torque in N m against the speed in rpm: the line of the machine at nine armature voltages, and</text>
+<text x="6" y="45.1" class="s secf">the fan load with its friction</text>
+<g transform="translate(0 51.7)">
+<text x="8" y="11.92" class="" text-anchor="start">Armature voltage: 50 V</text>
+<text x="8" y="23.83" class="" text-anchor="start">Speed: 195 rpm</text>
+<text x="8" y="35.75" class="" text-anchor="start">Current: 0.6 A</text>
+<text x="8" y="47.67" class="" text-anchor="start">Torque: 1.5 N m</text>
+<line x1="46" y1="193.31" x2="418" y2="193.31" class="grid thin"/>
+<text x="42.33" y="195.87" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="141.8" x2="418" y2="141.8" class="grid thin"/>
+<text x="42.33" y="144.37" class="s secf num" text-anchor="end">19.2</text>
+<line x1="46" y1="90.3" x2="418" y2="90.3" class="grid thin"/>
+<text x="42.33" y="92.87" class="s secf num" text-anchor="end">38.4 N m</text>
+<line x1="46" y1="193.31" x2="418" y2="193.31" class="zero thin"/>
+<line x1="46" y1="59.4" x2="46" y2="209.4" class="grid thin"/>
+<line x1="155.22" y1="59.4" x2="155.22" y2="209.4" class="grid thin"/>
+<line x1="264.44" y1="59.4" x2="264.44" y2="209.4" class="grid thin"/>
+<line x1="373.67" y1="59.4" x2="373.67" y2="209.4" class="grid thin"/>
+<text x="46" y="218.57" class="s secf num" text-anchor="middle">0</text>
+<text x="155.22" y="218.57" class="s secf num" text-anchor="middle">500</text>
+<text x="264.44" y="218.57" class="s secf num" text-anchor="middle">1000</text>
+<text x="373.67" y="218.57" class="s secf num" text-anchor="middle">1500 rpm</text>
+<line x1="46" y1="90.3" x2="418" y2="90.3" class="sec dash"/>
+<polyline points="105.8,59.4 136.18,209.4" class="sec thin"/>
+<polyline points="149.26,59.4 179.63,209.4" class="sec thin"/>
+<polyline points="192.71,59.4 223.09,209.4" class="sec thin"/>
+<polyline points="236.17,59.4 266.55,209.4" class="sec thin"/>
+<polyline points="279.63,59.4 310.01,209.4" class="sec thin"/>
+<polyline points="323.09,59.4 353.46,209.4" class="sec thin"/>
+<polyline points="366.55,59.4 396.92,209.4" class="sec thin"/>
+<polyline points="46,190.62 47.55,190.62 49.1,190.62 50.65,190.61 52.2,190.59 53.75,190.58 55.3,190.56 56.85,190.54 58.4,190.51 59.95,190.48 61.5,190.44 63.05,190.41 64.6,190.36 66.15,190.32 67.7,190.27 69.25,190.22 70.8,190.16 72.35,190.1 73.9,190.04 75.45,189.98 77,189.91 78.55,189.83 80.1,189.76 81.65,189.67 83.2,189.59 84.75,189.5 86.3,189.41 87.85,189.32 89.4,189.22 90.95,189.11 92.5,189.01 94.05,188.9 95.6,188.79 97.15,188.67 98.7,188.55 100.25,188.43 101.8,188.3 103.35,188.17 104.9,188.03 106.45,187.9 108,187.75 109.55,187.61 111.1,187.46 112.65,187.31 114.2,187.15 115.75,186.99 117.3,186.83 118.85,186.66 120.4,186.49 121.95,186.32 123.5,186.14 125.05,185.96 126.6,185.77 128.15,185.59 129.7,185.39 131.25,185.2 132.8,185 134.35,184.8 135.9,184.59 137.45,184.38 139,184.17 140.55,183.95 142.1,183.73 143.65,183.51 145.2,183.28 146.75,183.05 148.3,182.81 149.85,182.57 151.4,182.33 152.95,182.09 154.5,181.84 156.05,181.58 157.6,181.33 159.15,181.07 160.7,180.8 162.25,180.54 163.8,180.26 165.35,179.99 166.9,179.71 168.45,179.43 170,179.15 171.55,178.86 173.1,178.56 174.65,178.27 176.2,177.97 177.75,177.67 179.3,177.36 180.85,177.05 182.4,176.74 183.95,176.42 185.5,176.1 187.05,175.77 188.6,175.44 190.15,175.11 191.7,174.78 193.25,174.44 194.8,174.1 196.35,173.75 197.9,173.4 199.45,173.05 201,172.69 202.55,172.33 204.1,171.97 205.65,171.6 207.2,171.23 208.75,170.85 210.3,170.47 211.85,170.09 213.4,169.71 214.95,169.32 216.5,168.92 218.05,168.53 219.6,168.13 221.15,167.72 222.7,167.32 224.25,166.91 225.8,166.49 227.35,166.07 228.9,165.65 230.45,165.23 232,164.8 233.55,164.37 235.1,163.93 236.65,163.49 238.2,163.05 239.75,162.6 241.3,162.15 242.85,161.7 244.4,161.24 245.95,160.78 247.5,160.32 249.05,159.85 250.6,159.38 252.15,158.9 253.7,158.42 255.25,157.94 256.8,157.45 258.35,156.96 259.9,156.47 261.45,155.97 263,155.47 264.55,154.97 266.1,154.46 267.65,153.95 269.2,153.44 270.75,152.92 272.3,152.4 273.85,151.87 275.4,151.34 276.95,150.81 278.5,150.27 280.05,149.73 281.6,149.19 283.15,148.64 284.7,148.09 286.25,147.54 287.8,146.98 289.35,146.42 290.9,145.85 292.45,145.29 294,144.71 295.55,144.14 297.1,143.56 298.65,142.98 300.2,142.39 301.75,141.8 303.3,141.21 304.85,140.61 306.4,140.01 307.95,139.4 309.5,138.8 311.05,138.18 312.6,137.57 314.15,136.95 315.7,136.33 317.25,135.7 318.8,135.07 320.35,134.44 321.9,133.8 323.45,133.16 325,132.52 326.55,131.87 328.1,131.22 329.65,130.57 331.2,129.91 332.75,129.25 334.3,128.58 335.85,127.91 337.4,127.24 338.95,126.56 340.5,125.88 342.05,125.2 343.6,124.51 345.15,123.82 346.7,123.13 348.25,122.43 349.8,121.73 351.35,121.03 352.9,120.32 354.45,119.61 356,118.89 357.55,118.17 359.1,117.45 360.65,116.72 362.2,115.99 363.75,115.26 365.3,114.52 366.85,113.78 368.4,113.04 369.95,112.29 371.5,111.54 373.05,110.78 374.6,110.02 376.15,109.26 377.7,108.5 379.25,107.73 380.8,106.95 382.35,106.18 383.9,105.4 385.45,104.61 387,103.83 388.55,103.03 390.1,102.24 391.65,101.44 393.2,100.64 394.75,99.84 396.3,99.03 397.85,98.21 399.4,97.4 400.95,96.58 402.5,95.76 404.05,94.93 405.6,94.1 407.15,93.26 408.7,92.43 410.25,91.59 411.8,90.74 413.35,89.89 414.9,89.04 416.45,88.19 418,87.33" class="s2 thick"/>
+<polyline points="62.34,59.4 92.72,209.4" class="s1 thick"/>
+<circle cx="88.64" cy="189.27" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 277.23)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">machine at this voltage</text>
+<line x1="131.56" y1="15.62" x2="145.01" y2="15.62" class="s2 thick"/>
+<text x="148.68" y="17.97" class="s">fan load</text>
+<line x1="195.53" y1="15.62" x2="208.97" y2="15.62" class="sec dash thick"/>
+<text x="212.64" y="17.97" class="s">rated torque</text>
+</g>
+</svg>

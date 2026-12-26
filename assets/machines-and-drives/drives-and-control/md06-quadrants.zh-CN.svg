@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 251.94" width="720" height="412.27" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">转矩与转速同号：电机驱动负载。异号：电机制动，功率往回送</title>
+<desc id="figure-desc">横轴为转速、纵轴为转矩的平面，分成四个象限。右上：正向电动，转矩和转速都为正，功率从电源流向负载。右下：正向制动，转速为正、转矩为负，功率从负载回到电源。左下：反向电动，两者都为负，功率流向负载。左上：反向制动，转速为负、转矩为正，功率回到电源。在课程传动系统的额定转矩和额定转速下，两个方向的功率都是 6.02 kW。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">转矩与转速同号：电机驱动负载。异号：电机制动，功率往回送</text>
+<text x="6" y="22.55" class="s secf">转矩（向上为正）与转速（向右为正）的平面及其四个象限；功率是两者的乘积</text>
+<g transform="translate(0 22.14)">
+<rect x="223" y="10" width="209" height="97" rx="4" class="t1" style="stroke:none"/>
+<rect x="223" y="113" width="209" height="97" rx="4" class="t2" style="stroke:none"/>
+<rect x="8" y="113" width="209" height="97" rx="4" class="t1" style="stroke:none"/>
+<rect x="8" y="10" width="209" height="97" rx="4" class="t2" style="stroke:none"/>
+<line x1="8" y1="110" x2="429.72" y2="110" class="ink"/>
+<polygon points="434,110 429.72,108.2 429.72,111.8" class="inkf" style="stroke:none"/>
+<line x1="220" y1="210" x2="220" y2="10.28" class="ink"/>
+<polygon points="220,6 218.2,10.28 221.8,10.28" class="inkf" style="stroke:none"/>
+<text x="430" y="105.6" class="s" text-anchor="end"><tspan font-style="italic">ω</tspan></text>
+<text x="224.89" y="16.6" class="s" text-anchor="start"><tspan font-style="italic">T</tspan></text>
+<text x="326" y="51.36" class="" text-anchor="middle">正向电动</text>
+<text x="326" y="62.88" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan> &gt; 0, <tspan font-style="italic">ω</tspan> &gt; 0</text>
+<text x="326" y="74.4" class="s secf" text-anchor="middle">电源 → 负载</text>
+<text x="326" y="151.36" class="" text-anchor="middle">正向制动</text>
+<text x="326" y="162.88" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan> &lt; 0, <tspan font-style="italic">ω</tspan> &gt; 0</text>
+<text x="326" y="174.4" class="s secf" text-anchor="middle">负载 → 电源</text>
+<text x="114" y="151.36" class="" text-anchor="middle">反向电动</text>
+<text x="114" y="162.88" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan> &lt; 0, <tspan font-style="italic">ω</tspan> &lt; 0</text>
+<text x="114" y="174.4" class="s secf" text-anchor="middle">电源 → 负载</text>
+<text x="114" y="51.36" class="" text-anchor="middle">反向制动</text>
+<text x="114" y="62.88" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan> &gt; 0, <tspan font-style="italic">ω</tspan> &lt; 0</text>
+<text x="114" y="74.4" class="s secf" text-anchor="middle">负载 → 电源</text>
+</g>
+<g transform="translate(0 235.81)">
+<text x="6" y="10.63" class="s secf">在课程传动系统的额定转矩和额定转速下，有 6.02 kW 穿过气隙：电动时流向负载，制动时往回流。</text>
+</g>
+</svg>

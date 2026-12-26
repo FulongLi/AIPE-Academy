@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 688.92" width="290" height="454.06" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">More slip brings more power to the shaft, and leaves a growing share of it in the two windings</title>
+<desc id="figure-desc">Drawn at a slip of 1 %, where the rotor turns at 1485 rpm, the current is 8.1 A and the efficiency 88.1 %. Three bars on one scale of power show 3.18 kW at the terminals, 2.90 kW across the air gap and 2.80 kW at the shaft. Four bars on one scale of loss show what leaves on the way: 160 W in the core, 113 W in the copper of the stator, 29 W in the copper of the rotor and 75 W of friction and windage. The scales are the same at every slip.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">More slip brings more power to the</text>
+<text x="6" y="51.28" class="t">shaft, and leaves a growing share of</text>
+<text x="6" y="76.92" class="t">it in the two windings</text>
+<text x="6" y="101.12" class="s secf">The induction machine of the course drive at</text>
+<text x="6" y="125.32" class="s secf">400 V and 50 Hz: the power at three places on</text>
+<text x="6" y="149.52" class="s secf">its way, and the four losses; all values</text>
+<text x="6" y="173.72" class="s secf">assumed</text>
+<g transform="translate(0 188.74)">
+<text x="8" y="25.36" class="" text-anchor="start">Slip: 1 %</text>
+<text x="228" y="25.36" class="" text-anchor="start">Speed: 1485 rpm</text>
+<text x="8" y="49.56" class="" text-anchor="start">Current: 8.1 A</text>
+<text x="228" y="49.56" class="" text-anchor="start">Efficiency: 88.1 %</text>
+<text x="8" y="79.81" class="s secf" text-anchor="start">Power on its way; a full bar is 24 kW</text>
+<text x="8" y="102.8" class="" text-anchor="start">At the terminals: 3.18 kW</text>
+<rect x="8" y="108.85" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="108.85" width="56.1" height="11" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="145" class="" text-anchor="start">Across the air gap: 2.90 kW</text>
+<rect x="8" y="151.05" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="151.05" width="51.28" height="11" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="187.2" class="" text-anchor="start">At the shaft: 2.80 kW</text>
+<rect x="8" y="193.25" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="193.25" width="49.44" height="11" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="225.77" class="s secf" text-anchor="start">Losses; a full bar is 2800 W</text>
+<text x="8" y="248.76" class="" text-anchor="start">Core: 160 W</text>
+<rect x="8" y="254.81" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="254.81" width="24.23" height="11" rx="2" class="s4f" style="stroke:none"/>
+<text x="8" y="290.96" class="" text-anchor="start">Stator copper: 113 W</text>
+<rect x="8" y="297.01" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="297.01" width="17.13" height="11" rx="2" class="s2f" style="stroke:none"/>
+<text x="8" y="333.16" class="" text-anchor="start">Rotor copper: 29 W</text>
+<rect x="8" y="339.21" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="339.21" width="4.4" height="11" rx="2" class="s1f" style="stroke:none"/>
+<text x="8" y="375.36" class="" text-anchor="start">Friction and windage: 75 W</text>
+<rect x="8" y="381.41" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="381.41" width="11.36" height="11" rx="2" class="s3f" style="stroke:none"/>
+</g>
+<g transform="translate(0 603.04)">
+<text x="6" y="24.2" class="s secf">Rated: slip 2.84 %, 14.3 A. At a larger slip</text>
+<text x="6" y="48.4" class="s secf">the machine carries more than its rated</text>
+<text x="6" y="72.6" class="s secf">current.</text>
+</g>
+</svg>

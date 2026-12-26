@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 514.13" width="290" height="338.86" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Seen from the rotor, supply and stator are one source behind one impedance</title>
+<desc id="figure-desc">A circuit of one loop. An AC source of 222.7 V at the left feeds, in the upper line, a resistor of 0.56 Ω and an inductor of 1.22 Ω: the Thevenin impedance. A dashed outline holds these three parts. Outside it follow the rotor leakage reactance of 1.26 Ω in the upper line and, at the right, a resistor whose value is the rotor resistance divided by the slip, which closes the loop.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Seen from the rotor, supply and stator</text>
+<text x="6" y="51.28" class="t">are one source behind one impedance</text>
+<text x="6" y="75.48" class="s secf">Thevenin equivalent of the supply, the stator</text>
+<text x="6" y="99.68" class="s secf">winding and the magnetising branch, with the</text>
+<text x="6" y="123.88" class="s secf">rotor branch connected to it; one phase,</text>
+<text x="6" y="148.08" class="s secf">rotor referred to the stator</text>
+<g transform="translate(0 160.92)">
+<rect x="9.75" y="8.25" width="275.5" height="159.5" rx="7.59" class="sec dash o"/>
+<polyline points="75,73.5 75,59 118.5,59" class="ink"/>
+<polyline points="176.5,59 205.5,59" class="ink"/>
+<polyline points="263.5,59 321.5,59" class="ink"/>
+<polyline points="379.5,59 423,59 423,73.5" class="ink"/>
+<polyline points="423,131.5 423,146 75,146 75,131.5" class="ink"/>
+<path d="M 75 117 L 75 131.5" class="ink"/>
+<path d="M 89.5 102.5 C 89.5 110.5 83 117 75 117 C 67 117 60.5 110.5 60.5 102.5 C 60.5 94.5 67 88 75 88 C 83 88 89.5 94.5 89.5 102.5 Z" class="ink"/>
+<path d="M 75 73.5 L 75 88" class="ink"/>
+<path d="M 67.03 102.5 C 69.63 93.51 72.39 93.51 75 102.5 C 77.61 111.49 80.37 111.49 82.97 102.5" class="ink"/>
+<path d="M 176.5 59 L 162 59" class="ink"/>
+<path d="M 133 59 L 118.5 59" class="ink"/>
+<path d="M 147.5 66.25 L 133 66.25 L 133 51.75 L 162 51.75 L 162 66.25 L 147.5 66.25" class="ink"/>
+<path d="M 246.1 59 C 246.1 57.46 246.71 55.98 247.8 54.9 C 248.88 53.81 250.36 53.2 251.9 53.2 C 253.44 53.2 254.92 53.81 256 54.9 C 257.09 55.98 257.7 57.46 257.7 59" class="ink"/>
+<path d="M 234.5 59 C 234.5 55.8 237.1 53.2 240.3 53.2 C 243.5 53.2 246.1 55.8 246.1 59" class="ink"/>
+<path d="M 222.9 59 C 222.9 55.8 225.5 53.2 228.7 53.2 C 231.9 53.2 234.5 55.8 234.5 59" class="ink"/>
+<path d="M 211.3 59 C 211.3 55.8 213.9 53.2 217.1 53.2 C 218.64 53.2 220.12 53.81 221.2 54.9 C 222.29 55.98 222.9 57.46 222.9 59" class="ink"/>
+<path d="M 263.5 59 L 257.7 59" class="ink"/>
+<path d="M 205.5 59 L 211.3 59" class="ink"/>
+<path d="M 362.1 59 C 362.1 57.46 362.71 55.98 363.8 54.9 C 364.88 53.81 366.36 53.2 367.9 53.2 C 369.44 53.2 370.92 53.81 372 54.9 C 373.09 55.98 373.7 57.46 373.7 59" class="ink"/>
+<path d="M 350.5 59 C 350.5 55.8 353.1 53.2 356.3 53.2 C 359.5 53.2 362.1 55.8 362.1 59" class="ink"/>
+<path d="M 338.9 59 C 338.9 55.8 341.5 53.2 344.7 53.2 C 347.9 53.2 350.5 55.8 350.5 59" class="ink"/>
+<path d="M 327.3 59 C 327.3 55.8 329.9 53.2 333.1 53.2 C 334.64 53.2 336.12 53.81 337.2 54.9 C 338.29 55.98 338.9 57.46 338.9 59" class="ink"/>
+<path d="M 379.5 59 L 373.7 59" class="ink"/>
+<path d="M 321.5 59 L 327.3 59" class="ink"/>
+<path d="M 423 131.5 L 423 117" class="ink"/>
+<path d="M 423 88 L 423 73.5" class="ink"/>
+<path d="M 415.75 102.5 L 415.75 88 L 430.25 88 L 430.25 117 L 415.75 117 L 415.75 102.5" class="ink"/>
+<line x1="299.75" y1="44.5" x2="318.13" y2="44.5" class="s2 thick"/>
+<polygon points="328.75,44.5 318.13,40.04 318.13,48.96" class="s2f" style="stroke:none"/>
+<text x="51.8" y="108.76" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="147.5" y="38.88" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="234.5" y="40.33" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">th</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="365" y="40.33" class="" text-anchor="middle"><tspan font-style="italic">X′</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="407.05" y="108.76" class="" text-anchor="end"><tspan font-style="italic">R′</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
+<text x="176.5" y="193.14" class="s secf" text-anchor="middle">supply, stator, magnetising branch</text>
+<text x="314.25" y="35.25" class="s secf" text-anchor="middle"><tspan font-style="italic">I′</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="227.35" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">th</tspan><tspan dy="-0.21em">&#8203;</tspan> = 222.7 V, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">th</tspan><tspan dy="-0.21em">&#8203;</tspan> = 0.56 Ω, <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">th</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1.22 Ω</text>
+<text x="6" y="252.39" class="" text-anchor="start"><tspan font-style="italic">X′</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1.26 Ω, <tspan font-style="italic">R′</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan> = 0.50 Ω</text>
+</g>
+<g transform="translate(0 428.26)">
+<text x="6" y="24.2" class="s secf">The core-loss resistance lies across the</text>
+<text x="6" y="48.4" class="s secf">terminals: it draws current from the supply</text>
+<text x="6" y="72.6" class="s secf">and has no part in the torque.</text>
+</g>
+</svg>

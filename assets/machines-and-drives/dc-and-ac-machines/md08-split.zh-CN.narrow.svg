@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 354.37" width="290" height="233.56" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">转子支路的电阻中，一小部分是转子的铜，其余部分代表转轴</title>
+<desc id="figure-desc">一个电路。左侧两个端子是功率穿过气隙的地方，其后串联着转子漏抗和 0.50 Ω 的转子电阻，转子电阻上有 222 W 变成热。右端一只突出显示的 17.1 Ω 电阻把电路闭合：它上面的功率 7575 W 就是机械功率。两只电阻合计 17.6 Ω，吸收 7797 W 的气隙功率。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">转子支路的电阻中，一小部分是转子的铜，其余</text>
+<text x="6" y="51.28" class="t">部分代表转轴</text>
+<text x="6" y="75.48" class="s secf">额定转差率 2.84 % 下电路的转子支路，每相，折算到定</text>
+<text x="6" y="99.68" class="s secf">子；功率为三相之和</text>
+<g transform="translate(0 101.88)">
+<rect x="364.94" y="82.5" width="24" height="45" rx="6.07" class="accent f"/>
+<polyline points="110.24,60 166.94,60" class="ink"/>
+<polyline points="226.94,60 256.94,60" class="ink"/>
+<polyline points="316.94,60 376.94,60 376.94,75" class="ink"/>
+<polyline points="376.94,135 376.94,150 110.24,150" class="ink"/>
+<path d="M 208.94 60 C 208.94 58.41 209.57 56.88 210.69 55.76 C 211.82 54.63 213.35 54 214.94 54 C 216.53 54 218.06 54.63 219.18 55.76 C 220.31 56.88 220.94 58.41 220.94 60" class="ink"/>
+<path d="M 196.94 60 C 196.94 56.69 199.62 54 202.94 54 C 206.25 54 208.94 56.69 208.94 60" class="ink"/>
+<path d="M 184.94 60 C 184.94 56.69 187.62 54 190.94 54 C 194.25 54 196.94 56.69 196.94 60" class="ink"/>
+<path d="M 172.94 60 C 172.94 56.69 175.62 54 178.94 54 C 180.53 54 182.06 54.63 183.18 55.76 C 184.31 56.88 184.94 58.41 184.94 60" class="ink"/>
+<path d="M 226.94 60 L 220.94 60" class="ink"/>
+<path d="M 166.94 60 L 172.94 60" class="ink"/>
+<path d="M 316.94 60 L 301.94 60" class="ink"/>
+<path d="M 271.94 60 L 256.94 60" class="ink"/>
+<path d="M 286.94 67.5 L 271.94 67.5 L 271.94 52.5 L 301.94 52.5 L 301.94 67.5 L 286.94 67.5" class="ink"/>
+<path d="M 376.94 135 L 376.94 120" class="ink"/>
+<path d="M 376.94 90 L 376.94 75" class="ink"/>
+<path d="M 369.44 105 L 369.44 90 L 384.44 90 L 384.44 120 L 369.44 120 L 369.44 105" class="ink"/>
+<line x1="121.94" y1="45" x2="148.82" y2="45" class="s2 thick"/>
+<polygon points="159.44,45 148.82,40.54 148.82,49.46" class="s2f" style="stroke:none"/>
+<circle cx="106.94" cy="60" r="3.3" class="ink white"/>
+<circle cx="106.94" cy="150" r="3.3" class="ink white"/>
+<text x="196.94" y="40.83" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="286.94" y="39.33" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="360.44" y="111.26" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′(1 − </tspan><tspan font-style="italic">s</tspan>)/<tspan font-style="italic">s</tspan></text>
+<text x="93.44" y="66.26" class="" text-anchor="end">气隙</text>
+<text x="140.69" y="35.58" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="6" y="178.37" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan> = 0.50 Ω: 转子铜耗 222 W</text>
+<text x="6" y="203.41" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′(1 − </tspan><tspan font-style="italic">s</tspan>)/<tspan font-style="italic">s</tspan> = 17.1 Ω: 机械功率 7575 W</text>
+<text x="6" y="228.44" class="" text-anchor="start">合计 <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan> = 17.6 Ω: 气隙功率 7797 W</text>
+</g>
+<g transform="translate(0 345.27)">
+
+</g>
+</svg>

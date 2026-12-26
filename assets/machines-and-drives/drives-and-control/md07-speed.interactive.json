@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "md07-speed",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "speed-crossover",
+    "kind": "range",
+    "label": {
+      "en": "Crossover of the speed loop",
+      "zh-CN": "转速环的穿越频率"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "md07-speed.f01",
+      "number": 5.0,
+      "value": {
+        "en": "5 Hz",
+        "zh-CN": "5 Hz"
+      },
+      "alt": {
+        "en": "Speed loop crossing at 5 Hz round a current loop at 502.5 Hz: gain 1.3 A s/rad, phase margin 85.1°; when the load is taken off, the speed deviates by +1.72 rad/s at most and returns to the rated speed.",
+        "zh-CN": "转速环在 5 Hz 处穿越，电流环在 502.5 Hz：增益 1.3 A s/rad，相位裕度 85.1°；卸去负载后转速最多偏离 +1.72 rad/s，随后回到额定转速。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Gain of the speed controller",
+            "zh-CN": "转速控制器增益"
+          },
+          "value": {
+            "en": "1.3 A s/rad",
+            "zh-CN": "1.3 A s/rad"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "85.1°",
+            "zh-CN": "85.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the speed",
+            "zh-CN": "转速的最大偏差"
+          },
+          "value": {
+            "en": "+1.72 rad/s",
+            "zh-CN": "+1.72 rad/s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md07-speed.f02",
+      "number": 10.0,
+      "value": {
+        "en": "10 Hz",
+        "zh-CN": "10 Hz"
+      },
+      "alt": {
+        "en": "Speed loop crossing at 10 Hz round a current loop at 502.5 Hz: gain 2.6 A s/rad, phase margin 81.1°; when the load is taken off, the speed deviates by +0.90 rad/s at most and returns to the rated speed.",
+        "zh-CN": "转速环在 10 Hz 处穿越，电流环在 502.5 Hz：增益 2.6 A s/rad，相位裕度 81.1°；卸去负载后转速最多偏离 +0.90 rad/s，随后回到额定转速。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Gain of the speed controller",
+            "zh-CN": "转速控制器增益"
+          },
+          "value": {
+            "en": "2.6 A s/rad",
+            "zh-CN": "2.6 A s/rad"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "81.1°",
+            "zh-CN": "81.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the speed",
+            "zh-CN": "转速的最大偏差"
+          },
+          "value": {
+            "en": "+0.90 rad/s",
+            "zh-CN": "+0.90 rad/s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md07-speed.f03",
+      "number": 20.0,
+      "value": {
+        "en": "20 Hz",
+        "zh-CN": "20 Hz"
+      },
+      "alt": {
+        "en": "Speed loop crossing at 20 Hz round a current loop at 502.5 Hz: gain 5.2 A s/rad, phase margin 78.3°; when the load is taken off, the speed deviates by +0.46 rad/s at most and returns to the rated speed.",
+        "zh-CN": "转速环在 20 Hz 处穿越，电流环在 502.5 Hz：增益 5.2 A s/rad，相位裕度 78.3°；卸去负载后转速最多偏离 +0.46 rad/s，随后回到额定转速。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Gain of the speed controller",
+            "zh-CN": "转速控制器增益"
+          },
+          "value": {
+            "en": "5.2 A s/rad",
+            "zh-CN": "5.2 A s/rad"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "78.3°",
+            "zh-CN": "78.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the speed",
+            "zh-CN": "转速的最大偏差"
+          },
+          "value": {
+            "en": "+0.46 rad/s",
+            "zh-CN": "+0.46 rad/s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md07-speed.f04",
+      "number": 30.0,
+      "value": {
+        "en": "30 Hz",
+        "zh-CN": "30 Hz"
+      },
+      "alt": {
+        "en": "Speed loop crossing at 30 Hz round a current loop at 502.5 Hz: gain 7.9 A s/rad, phase margin 76.6°; when the load is taken off, the speed deviates by +0.31 rad/s at most and returns to the rated speed.",
+        "zh-CN": "转速环在 30 Hz 处穿越，电流环在 502.5 Hz：增益 7.9 A s/rad，相位裕度 76.6°；卸去负载后转速最多偏离 +0.31 rad/s，随后回到额定转速。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Gain of the speed controller",
+            "zh-CN": "转速控制器增益"
+          },
+          "value": {
+            "en": "7.9 A s/rad",
+            "zh-CN": "7.9 A s/rad"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "76.6°",
+            "zh-CN": "76.6°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the speed",
+            "zh-CN": "转速的最大偏差"
+          },
+          "value": {
+            "en": "+0.31 rad/s",
+            "zh-CN": "+0.31 rad/s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md07-speed",
+      "number": 50.25,
+      "value": {
+        "en": "50.25 Hz",
+        "zh-CN": "50.25 Hz"
+      },
+      "alt": {
+        "en": "Speed loop crossing at 50.25 Hz round a current loop at 502.5 Hz: gain 13.2 A s/rad, phase margin 73.8°; when the load is taken off, the speed deviates by +0.19 rad/s at most and returns to the rated speed.",
+        "zh-CN": "转速环在 50.25 Hz 处穿越，电流环在 502.5 Hz：增益 13.2 A s/rad，相位裕度 73.8°；卸去负载后转速最多偏离 +0.19 rad/s，随后回到额定转速。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Gain of the speed controller",
+            "zh-CN": "转速控制器增益"
+          },
+          "value": {
+            "en": "13.2 A s/rad",
+            "zh-CN": "13.2 A s/rad"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "73.8°",
+            "zh-CN": "73.8°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the speed",
+            "zh-CN": "转速的最大偏差"
+          },
+          "value": {
+            "en": "+0.19 rad/s",
+            "zh-CN": "+0.19 rad/s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md07-speed.f06",
+      "number": 75.0,
+      "value": {
+        "en": "75 Hz",
+        "zh-CN": "75 Hz"
+      },
+      "alt": {
+        "en": "Speed loop crossing at 75 Hz round a current loop at 502.5 Hz: gain 19.6 A s/rad, phase margin 70.7°; when the load is taken off, the speed deviates by +0.13 rad/s at most and returns to the rated speed.",
+        "zh-CN": "转速环在 75 Hz 处穿越，电流环在 502.5 Hz：增益 19.6 A s/rad，相位裕度 70.7°；卸去负载后转速最多偏离 +0.13 rad/s，随后回到额定转速。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Gain of the speed controller",
+            "zh-CN": "转速控制器增益"
+          },
+          "value": {
+            "en": "19.6 A s/rad",
+            "zh-CN": "19.6 A s/rad"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "70.7°",
+            "zh-CN": "70.7°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the speed",
+            "zh-CN": "转速的最大偏差"
+          },
+          "value": {
+            "en": "+0.13 rad/s",
+            "zh-CN": "+0.13 rad/s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md07-speed.f07",
+      "number": 100.0,
+      "value": {
+        "en": "100 Hz",
+        "zh-CN": "100 Hz"
+      },
+      "alt": {
+        "en": "Speed loop crossing at 100 Hz round a current loop at 502.5 Hz: gain 26.2 A s/rad, phase margin 67.7°; when the load is taken off, the speed deviates by +0.10 rad/s at most and returns to the rated speed.",
+        "zh-CN": "转速环在 100 Hz 处穿越，电流环在 502.5 Hz：增益 26.2 A s/rad，相位裕度 67.7°；卸去负载后转速最多偏离 +0.10 rad/s，随后回到额定转速。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Gain of the speed controller",
+            "zh-CN": "转速控制器增益"
+          },
+          "value": {
+            "en": "26.2 A s/rad",
+            "zh-CN": "26.2 A s/rad"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "67.7°",
+            "zh-CN": "67.7°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the speed",
+            "zh-CN": "转速的最大偏差"
+          },
+          "value": {
+            "en": "+0.10 rad/s",
+            "zh-CN": "+0.10 rad/s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md07-speed.f08",
+      "number": 150.0,
+      "value": {
+        "en": "150 Hz",
+        "zh-CN": "150 Hz"
+      },
+      "alt": {
+        "en": "Speed loop crossing at 150 Hz round a current loop at 502.5 Hz: gain 39.3 A s/rad, phase margin 61.8°; when the load is taken off, the speed deviates by +0.07 rad/s at most and returns to the rated speed.",
+        "zh-CN": "转速环在 150 Hz 处穿越，电流环在 502.5 Hz：增益 39.3 A s/rad，相位裕度 61.8°；卸去负载后转速最多偏离 +0.07 rad/s，随后回到额定转速。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Gain of the speed controller",
+            "zh-CN": "转速控制器增益"
+          },
+          "value": {
+            "en": "39.3 A s/rad",
+            "zh-CN": "39.3 A s/rad"
+          }
+        },
+        {
+          "label": {
+            "en": "Phase margin",
+            "zh-CN": "相位裕度"
+          },
+          "value": {
+            "en": "61.8°",
+            "zh-CN": "61.8°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the speed",
+            "zh-CN": "转速的最大偏差"
+          },
+          "value": {
+            "en": "+0.07 rad/s",
+            "zh-CN": "+0.07 rad/s"
+          }
+        }
+      ]
+    }
+  ]
+}
