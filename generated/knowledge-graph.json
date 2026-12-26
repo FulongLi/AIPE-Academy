@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 166,
+  "lesson_count": 168,
   "modules": [
     {
       "academic_references": [],
@@ -3036,7 +3036,10 @@
       "domain": "renewable-energy",
       "id": "re.pv-systems",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "solar-resource-and-array-yield",
+        "solar-resource-and-array-yield-zh"
+      ],
       "related": [
         "re.system-design",
         "ps.grid-converters"
@@ -3047,7 +3050,7 @@
         "pe.inverters",
         "pe.control"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Arrays, string and central inverters, grid-connected and off-grid PV systems.",
         "zh": "阵列、组串式与集中式逆变器、并网与离网光伏系统。"

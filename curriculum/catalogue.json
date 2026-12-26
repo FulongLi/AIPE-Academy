@@ -2321,7 +2321,9 @@
       "pv-modules-strings-and-partial-shading",
       "boost-converter-fundamentals"
     ],
-    "next": [],
+    "next": [
+      "solar-resource-and-array-yield"
+    ],
     "learning_objectives": [
       "Explain why a fixed load misses the maximum power point and how the duty cycle of a boost converter sets the array voltage",
       "Follow perturb and observe step by step, compute what its steady oscillation costs, and compare it with incremental conductance",
@@ -2365,7 +2367,9 @@
       "pv-modules-strings-and-partial-shading-zh",
       "boost-converter-fundamentals-zh"
     ],
-    "next": [],
+    "next": [
+      "solar-resource-and-array-yield-zh"
+    ],
     "learning_objectives": [
       "解释为什么固定负载对不准最大功率点，以及 Boost 变换器的占空比怎样决定阵列电压",
       "一步一步跟随扰动观察法，计算它的稳态振荡损失多少功率，并与电导增量法比较",
@@ -2382,6 +2386,94 @@
       "labs/renewable-energy/re_mppt_tracking.py"
     ],
     "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Sun on the array: resource, temperature and yield",
+    "slug": "solar-resource-and-array-yield",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv-systems",
+    "concept": "solar-resource-and-array-yield",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.md",
+    "language": "en",
+    "prerequisites": [
+      "pv-modules-strings-and-partial-shading",
+      "energy-power-and-conversion-efficiency"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Say what tilt, orientation and season change in the irradiance an array receives",
+      "Compute the energy of a day from an irradiance curve and the rating of an array, in peak-sun hours",
+      "Correct for cell temperature and the losses on the way with the performance ratio, and say what a real yield estimate needs that a synthetic day does not have"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-2-627-2013",
+      "mit-ec-s07-2004"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_array_yield.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "阵列上的阳光：资源、温度与发电量",
+    "slug": "solar-resource-and-array-yield-zh",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv-systems",
+    "concept": "solar-resource-and-array-yield",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "pv-modules-strings-and-partial-shading-zh",
+      "energy-power-and-conversion-efficiency-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "说出倾角、朝向和季节怎样改变阵列接收到的辐照度",
+      "由辐照度曲线和阵列的额定功率计算一天的能量，用峰值日照小时数表示",
+      "用性能比修正电池片温度和沿途的损耗，并说出实际的发电量估算还需要哪些合成日所没有的东西"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-2-627-2013",
+      "mit-ec-s07-2004"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_array_yield.py"
+    ],
+    "estimated_time": 45,
     "tools": [
       {
         "id": "python",

@@ -602,6 +602,7 @@
           "id": "re.pv-systems",
           "lessons": [
             "solar-resource-and-array-yield",
+            "solar-resource-and-array-yield-zh",
             "pv-inverter-architectures"
           ]
         },
@@ -1530,18 +1531,6 @@
       "estimated_time": 10,
       "source_path": "_posts/2026-09-10-mission-profile-lifetime-estimation.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "solar-resource-and-array-yield",
-      "kind": "planned",
-      "title": "Sun on the array: resource, temperature and yield",
-      "module": "re.pv-systems",
-      "language": "en",
-      "learning_objective": "Estimate the energy an array yields in a day from irradiance and temperature.",
-      "prerequisites": [
-        "pv-modules-strings-and-partial-shading",
-        "energy-power-and-conversion-efficiency"
-      ]
     },
     {
       "slug": "pv-inverter-architectures",

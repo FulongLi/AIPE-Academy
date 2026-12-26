@@ -4467,7 +4467,9 @@
       ],
       "level": "undergraduate",
       "module": "re.mppt",
-      "next": [],
+      "next": [
+        "solar-resource-and-array-yield"
+      ],
       "prerequisites": [
         "pv-modules-strings-and-partial-shading",
         "boost-converter-fundamentals"
@@ -4518,7 +4520,9 @@
       ],
       "level": "undergraduate",
       "module": "re.mppt",
-      "next": [],
+      "next": [
+        "solar-resource-and-array-yield-zh"
+      ],
       "prerequisites": [
         "pv-modules-strings-and-partial-shading-zh",
         "boost-converter-fundamentals-zh"
@@ -7067,6 +7071,108 @@
       },
       "type": "lesson",
       "url": "/academy/renewable-energy/solar-pv-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-2-627-2013",
+        "mit-ec-s07-2004"
+      ],
+      "concept": "solar-resource-and-array-yield",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_array_yield.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what tilt, orientation and season change in the irradiance an array receives",
+        "Compute the energy of a day from an irradiance curve and the rating of an array, in peak-sun hours",
+        "Correct for cell temperature and the losses on the way with the performance ratio, and say what a real yield estimate needs that a synthetic day does not have"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv-systems",
+      "next": [],
+      "prerequisites": [
+        "pv-modules-strings-and-partial-shading",
+        "energy-power-and-conversion-efficiency"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "5c2b59cd08936ddee8ace945f62af44c012637306539f94a6b9b966aa2f7470f",
+      "slug": "solar-resource-and-array-yield",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Sun on the array: resource, temperature and yield",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "original",
+      "translations": {
+        "en": "solar-resource-and-array-yield",
+        "zh-CN": "solar-resource-and-array-yield-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/solar-resource-and-array-yield/"
+    },
+    {
+      "academic_references": [
+        "mit-2-627-2013",
+        "mit-ec-s07-2004"
+      ],
+      "concept": "solar-resource-and-array-yield",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_array_yield.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出倾角、朝向和季节怎样改变阵列接收到的辐照度",
+        "由辐照度曲线和阵列的额定功率计算一天的能量，用峰值日照小时数表示",
+        "用性能比修正电池片温度和沿途的损耗，并说出实际的发电量估算还需要哪些合成日所没有的东西"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv-systems",
+      "next": [],
+      "prerequisites": [
+        "pv-modules-strings-and-partial-shading-zh",
+        "energy-power-and-conversion-efficiency-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "760e32481c8deb11faf0cd0b49b4a7f104d3960cb9982497c7454412eab792ab",
+      "slug": "solar-resource-and-array-yield-zh",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "阵列上的阳光：资源、温度与发电量",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "solar-resource-and-array-yield",
+        "zh-CN": "solar-resource-and-array-yield-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/solar-resource-and-array-yield-zh/"
     },
     {
       "academic_references": [
