@@ -27,8 +27,8 @@ takes main into a branch before it is merged, and merges.
 | What | Where | Name |
 | --- | --- | --- |
 | lesson, both editions | `curriculum/<domain>/<track>/` | `<slug>.md`, `<slug>.zh-CN.md`; the track is the track of the lesson's module |
-| lab | `labs/power-systems/`, `labs/machines-and-drives/`, `labs/renewable-energy/` | a name no other lab of the repository has (every folder of labs is on one path) |
-| figure module | `scripts/lesson_figures/` | `ps01_<topic>.py`, `md01_<topic>.py`, `re01_<topic>.py`: the letters of the subject and the number of the lesson in its plan; `PREFIX` is the same with a hyphen (`ps01-`); `OUT` is a folder under `assets/<domain>/` |
+| lab | `labs/power-systems/`, `labs/machines-and-drives/`, `labs/renewable-energy/` | `ps_<topic>.py`, `md_<topic>.py`, `re_<topic>.py`: every folder of labs is on one path, so no two labs of the repository may share a name |
+| figure module | `scripts/lesson_figures/` | `ps01_<topic>.py`, `md01_<topic>.py`, `re01_<topic>.py`: the letters of the subject and the number of the lesson in its plan; `PREFIX` is the same with a hyphen (`ps01-`); `OUT` is `assets/<domain>/<track>`, the track of the lesson's module |
 | test | `tests/` | `test_ps01_<topic>.py` and so on: one file per lesson, its class built on `tests/lesson_checks.py` |
 | catalogue records | `curriculum/catalogue.json` | at the place of its subject (below) |
 | map | `curriculum/map.json` | its own planned entries and the lesson lists of its own modules |
@@ -38,7 +38,9 @@ takes main into a branch before it is merged, and merges.
 **A writer does not edit** (and says so to the steward when something there is in the way)
 
 - the running designs: `network_design.py`, `drive_design.py`, `plant_design.py`. A number of a design changes for all
-  lessons at once or not at all; ask.
+  lessons at once or not at all; ask. A parameter that a lesson needs and no design holds (a time constant, a limit,
+  a setting) is not made a constant of a lab: ask, and the steward adds it to the design, with its test and its line
+  in the plan.
 - the drawing kits and the figure style: `scripts/schematic_kit.py`, `scripts/block_kit.py`, `scripts/phasor_kit.py`,
   `scripts/figure_style.py`, `scripts/figure_tools.py`, `scripts/interactive_figures.py`,
   `scripts/schematic_symbols.json`, and every `scripts/build_*.py`. When a kit refuses a drawing, the drawing gets
@@ -68,13 +70,16 @@ neighbouring lines.
    `status` is `draft`, the Chinese `translation_status` is `machine-translation`, `sources_verification` is
    `not-verified-online`. `academic_references` names only courses that `references/mit-ocw-catalogue.json` already
    holds, and the lesson links the official address of each; it may be empty.
-2. **Prerequisites across subjects.** A record can only name a lesson that exists. A prerequisite of the plan that is
-   still planned is left out of the record and named in the pull request; it enters the record when the later of the
-   two lessons is merged, and `tests/test_course_plans.py` fails until it does. The batch table of each plan says
-   which batch needs what.
+2. **Prerequisites across subjects.** A record can only name a lesson that exists. Normally that is no question: a
+   batch is merged only when the lessons it needs from another subject are on main. While a writer works ahead on a
+   batch whose needs are not on main yet, the record leaves that prerequisite out and the lesson does not link it;
+   both are added, by the writer, when main with the needed lesson is taken in before the batch is sent.
+   `tests/test_course_plans.py` fails on main if a record lacks a prerequisite of its plan that is written. The
+   batch table of each plan says which batch needs what.
 3. **Map** (`curriculum/map.json`): delete the planned entry of the lesson and put the Chinese slug after the English
    one in the lesson list of the module. Nothing else in the map changes.
-4. **Reading order.** `next` of a record is the next picture-first lesson of the course in the map, in the same
+4. **Reading order.** A course here is a subject: each of the three has its own order, with a first and a last
+   lesson. `next` of a record is the next picture-first lesson of the course in the map, in the same
    language, and the last line of a lesson is `Previous: […](…). Next: […](…).` (`上一课：[…](…)。下一课：[…](…)。`)
    with those two neighbours and nothing else under those two labels (`docs/curriculum-guide.md`, section 2b). A
    course that is being written ends at its last written lesson: that lesson has no `next` and no "Next", and the pull
@@ -96,12 +101,14 @@ A subject is written in the order of its plan, in the batches its plan names, on
   branch that starts from the head of the last one; its pull request is opened when the batch before it is merged and
   main has been taken in. No pull request is based on another branch.
 - A batch is sent for checking when: main is taken in; everything is regenerated; the whole suite passes; every lab
-  runs in a clean environment with the standard library alone; every lesson has been read by a reader who did not
-  write it, and what that reader found is dealt with; and the pull request says plainly what was not checked.
+  runs in a clean environment with the standard library alone; every lesson has been read by an independent reader
+  (a fresh session or a person who is given the lesson, its figures and its lab, and none of the writer's notes) who
+  recomputes its numbers, and what that reader found is dealt with; and the pull request says plainly what was not
+  checked.
 - Merging is serial. The order between subjects is free, with one condition: a batch is merged when the lessons it
   needs from another new subject are on main. Those are few and point backwards: batch 3 of Electric Machines and
-  Drives needs batch 1 of Power Systems; batch 3 of Renewable Energy needs batch 1 of Power Systems and batch 2 of
-  Electric Machines and Drives. A batch that waits is not held up otherwise: its writer goes on.
+  Drives needs batch 1 of Power Systems; batch 3 of Renewable Energy needs batch 1 of Power Systems and batches 1
+  and 2 of Electric Machines and Drives. A batch that waits is not held up otherwise: its writer goes on.
 - The steward takes main into the branch, regenerates, runs the suite and merges on the word of the planning session.
   Where a merge of lists needs more than a union, or a kit rule or a shared check refuses something, the steward comes
   back to the writer.
@@ -117,10 +124,10 @@ writer does so that it does not happen again.
 | Two branches appended to the same end of a list, and every merge was a conflict resolved by hand. | The places above. Do not reformat a list, do not reorder it, do not touch lines of another subject. |
 | `next` named "lessons that build on this one" in some records and the next lesson in others, and the last lines of lessons drifted from the map. | `next` and the last line are the reading order and nothing else (point 4 above). What builds on a lesson is said by the prerequisites of the later lesson. |
 | Lessons said of another lesson that it was "planned" or "the next lesson will show", and the sentence became untrue on the day that lesson was merged, in a file nobody touched. | Never write that a lesson is planned, coming or next unless it is on main or in the same pull request, and then link it. Where a later lesson would be the natural thing to point to, name the question and leave the lesson out. `tests/test_planned_mentions.py` reads every lesson for this. |
-| Two lessons used slightly different values for the same circuit. | Every parameter comes from the running design by import. A lab restates none; a lesson states no number its lab does not print; a test asserts every number of the worked example. Where the plan quotes a number, the lab must reproduce it, and if it does not, the plan or the design is wrong: say so. |
+| Two lessons used slightly different values for the same circuit. | Every parameter comes from the running design by import. A lab restates none; a lesson states no number its lab does not print; a test asserts every number of the worked example. Where the plan quotes a number, the lab must reproduce it, and if it does not, the plan or the design is wrong: say so. A number is said with what it is: peak or RMS, air gap or shaft, at nominal voltage or from the power flow. |
 | A worked example held thirty numbers. | Fifteen at most, fractions and multiples in words included; the lab prints the rest. |
 | A figure had text outside the canvas in the narrow Chinese edition, or a read-out of an interactive figure that no frame showed. | Look at every figure and every frame in all four editions before sending, the narrow Chinese one first. The common checks test the canvas and that each read-out stands in drawn text; they do not test that a figure can be read. |
-| An interactive figure flattened the lesson's own figure, or its steps left the range the lesson speaks about. | The interactive figure is the one of the plan: one parameter, twelve steps at most, each frame a complete figure drawn by the same function, the default frame equal to the plain figure, the axis fixed across the frames. |
+| An interactive figure flattened the lesson's own figure, or its steps left the range the lesson speaks about. | The interactive figure is the one of the plan: one parameter, twelve frames at most, each frame a complete figure drawn by the same function, the default frame equal to the plain figure, the axis fixed across the frames. If the frames of a planned figure turn out not to differ visibly, say so and propose another parameter; do not ship a figure in which nothing moves. |
 | A schematic drawn with hand-placed lines had to be redrawn with the kit. | Every circuit and single-line diagram through `Schematic`, every block diagram through `BlockDiagram`, every phasor diagram through `PhasorDiagram`. |
 | The same term had two Chinese words in two lessons. | The table of terms at the foot of each plan. A term that is missing there is added to the plan in the pull request that first uses it. |
 | A percentage was written "125 %" in lessons and "125%" in figures. | With a space, in both editions, in text and in figures. |

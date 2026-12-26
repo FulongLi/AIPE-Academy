@@ -21,12 +21,23 @@ The network (single-line, all of it assumed and describing no real site)
     bus 4   the converter-interfaced source: the three-phase inverter of the course (labs/power-electronics/inverter_core.py),
             behind which the plant of Renewable Energy stands (labs/renewable-energy/plant_design.py)
 
-One per-unit base: 100 kVA; 11 kV on the high-voltage side, 400 V on the low-voltage side.
+One per-unit base: 100 kVA; 11 kV on the high-voltage side, 400 V on the low-voltage side. In a power flow bus 1 is the
+slack bus at 1.0 pu; the reactance of the grid behind it is used in fault studies only.
+
+Two cases and one variant
+-------------------------
+    base case        the generator set is off; the converter injects 10 kW at unity power factor
+    generator on     G delivers 30 kW at bus 2 and holds its voltage at 1.0 pu (a bus that holds P and V)
+    island           the breaker at bus 1 is open; G forms the island, alone or beside the converter
+    weak connection  the converter alone behind a pure reactance, sized for a short-circuit ratio from 20 down to 1.5 on
+                     the converter's own rating. At bus 4 the ratio is about 123: the converter is small against this
+                     network, so the lessons on the converter in the grid compute with this variant as well.
 
 What is assumed
 ---------------
 Every parameter is representative and assumed. None is a manufacturer's value, none is taken from a standard, and the
-voltage band, the relay law and the fault-current limit of the converter are no standard's and no grid code's numbers.
+voltage band, the relay law, the fault-current limit of the converter and its behaviour in a voltage dip are no
+standard's and no grid code's numbers.
 Nothing here is a measurement.
 
 Conventions
@@ -58,7 +69,7 @@ GRID_FAULT_LEVEL = 20e6          # VA, three-phase short-circuit power at bus 1;
 
 # ----------------------------------------------------------------------------- transformer T1, bus 1 to bus 2
 T1_RATING = 100e3                # VA
-T1_VECTOR_GROUP = "Dyn11"        # delta on 11 kV, star with earthed star point on 400 V, low voltage lags by 30 degrees
+T1_VECTOR_GROUP = "Dyn11"        # delta on 11 kV, star with earthed star point on 400 V, low voltage leads by 30 degrees
 T1_IMPEDANCE = 0.04              # per unit on its rating: the short-circuit impedance
 T1_RESISTANCE = 0.01             # per unit on its rating: the load loss at rated current is 1 % of the rating
 T1_NO_LOAD_LOSS = 200.0          # W
@@ -83,6 +94,13 @@ LOAD_POWER_FACTOR = 0.9          # lagging; a constant-power load
 INVERTER = inverter_core.OperatingPoint()       # 800 V DC link, 400 V, 50 Hz, 10 kW at power factor 0.9
 CONVERTER_POWER = INVERTER.power                # W, injected at unity power factor in the base case
 CONVERTER_CURRENT_LIMIT = 1.2    # per unit of its rated current: what it can feed into a fault
+PLL_BANDWIDTH = 20.0             # Hz, of the phase-locked loop of the converter
+DIP_THRESHOLD = 0.9              # per unit: below this voltage the converter gives reactive current
+DIP_GAIN = 2.0                   # per unit of reactive current for each per unit of voltage below nominal
+VOLT_VAR_DEADBAND = 0.02         # per unit either side of nominal without reactive power
+VOLT_VAR_FULL = 0.05             # per unit of deviation at which the converter gives all the reactive power it has
+VIRTUAL_INERTIA = 2.0            # s on its rating, when the converter forms a grid
+WEAK_GRID_RATIOS = (20.0, 10.0, 5.0, 3.0, 2.0, 1.5)   # short-circuit ratios of the weak connection
 
 # ----------------------------------------------------------------------------- generator set G at bus 2
 G_RATING = 60e3                  # VA
@@ -92,6 +110,10 @@ G_XD_TRANSIENT = 0.25            # per unit on its rating
 G_XD_SUBTRANSIENT = 0.15         # per unit on its rating
 G_INERTIA_CONSTANT = 1.0         # s on its rating: kinetic energy at rated speed / rated apparent power
 G_DROOP = 0.04                   # per unit of frequency for rated power
+G_GOVERNOR_LAG = 0.5             # s, first-order lag between the frequency and the power of the prime mover
+G_DISPATCH = 30e3                # W that G delivers in the case "generator on", holding bus 2 at 1.0 pu
+ISLAND_LOAD = 30e3               # W that G carries alone on the island before a load step
+ISLAND_STEP = 10e3               # W, the load step on the island
 CONVERTER_DROOP = 0.04           # the same droop for the converter when it forms the grid of the island
 
 # ----------------------------------------------------------------------------- limits the lessons judge by
@@ -100,6 +122,8 @@ RELAY_LAW = "t = TMS * A / (M ** B - 1), M = current / pick-up current"
 RELAY_A = 10.0                   # s
 RELAY_B = 1.0
 GRADING_MARGIN = 0.3             # s between two relays in series
+FEEDER_PICKUP = 100.0            # A, pick-up current of the relay of cable A at bus 2
+INCOMER_PICKUP = 180.0           # A, pick-up current of the relay of the incomer of bus 2
 
 # ----------------------------------------------------------------------------- the DC variant of feeder B
 DC_VOLTAGE = INVERTER.v_dc       # V between the two poles: the DC link of the inverter
@@ -107,11 +131,11 @@ DC_DROOP = 0.05                  # per unit of the DC voltage for rated current,
 
 ASSUMED = [
     "Every parameter is representative and assumed; none is a manufacturer's value and none describes a real site.",
-    "The voltage band of 5 %, the relay law with its constants and the converter's fault current of 1.2 times rated "
-    "current are assumed; they are no standard's and no grid code's numbers.",
+    "The voltage band of 5 %, the relay law with its constants and pick-up currents, the converter's fault current of "
+    "1.2 times rated current and its reactive current in a voltage dip are assumed; they are no standard's and no grid "
+    "code's numbers.",
     "The grid behind bus 1 is a source behind a pure reactance; zero-sequence impedance equals positive-sequence "
     "impedance in T1 and is four times it in the cable.",
-    "The time series a lesson needs (load over a day) are synthetic and come from labs/renewable-energy/plant_design.py.",
 ]
 BUSES = {1: "11 kV busbar (slack)", 2: "400 V busbar", 3: "load", 4: "converter"}
 
@@ -167,6 +191,23 @@ def converter_rating() -> float:
 
 def converter_rated_current() -> float:
     return converter_rating() / (math.sqrt(3.0) * INVERTER.v_ll_rms)
+
+
+def converter_base_impedance() -> float:
+    """Base impedance in Ohm on the converter's own rating at 400 V."""
+    return INVERTER.v_ll_rms ** 2 / converter_rating()
+
+
+def weak_grid_reactance(ratio: float) -> float:
+    """Reactance in Ohm per phase of the weak connection for a short-circuit ratio on the converter's rating."""
+    return converter_base_impedance() / ratio
+
+
+def dip_reactive_current(voltage: float) -> float:
+    """Reactive current in per unit of rated current that the converter gives at a voltage in per unit (assumed)."""
+    if voltage >= DIP_THRESHOLD:
+        return 0.0
+    return min(CONVERTER_CURRENT_LIMIT, DIP_GAIN * (1.0 - voltage))
 
 
 def generator_reactance(own: float) -> float:
@@ -238,20 +279,27 @@ def design() -> dict:
                       "rated_current": q(converter_rated_current(), "A"), "p": q(CONVERTER_POWER / S_BASE, "pu"),
                       "current_limit": q(CONVERTER_CURRENT_LIMIT, "pu"),
                       "fault_current": q(CONVERTER_CURRENT_LIMIT * converter_rated_current(), "A"),
-                      "dc_link_voltage": q(INVERTER.v_dc, "V"), "droop": q(CONVERTER_DROOP, "pu")},
+                      "dc_link_voltage": q(INVERTER.v_dc, "V"), "droop": q(CONVERTER_DROOP, "pu"),
+                      "pll_bandwidth": q(PLL_BANDWIDTH, "Hz"), "dip_threshold": q(DIP_THRESHOLD, "pu"), "dip_gain": q(DIP_GAIN, "pu/pu"),
+                      "volt_var_deadband": q(VOLT_VAR_DEADBAND, "pu"), "volt_var_full": q(VOLT_VAR_FULL, "pu"),
+                      "virtual_inertia": q(VIRTUAL_INERTIA, "s"), "base_impedance": q(converter_base_impedance(), "Ohm")},
+        "weak_connection": [{"short_circuit_ratio": q(ratio, "1"), "reactance": q(weak_grid_reactance(ratio), "Ohm"),
+                             "inductance": q(weak_grid_reactance(ratio) / (2.0 * math.pi * FREQUENCY), "H")} for ratio in WEAK_GRID_RATIOS],
         "generator": {"bus": 2, "rating": q(G_RATING, "VA"), "power_factor": q(G_POWER_FACTOR, "1"),
                       "rated_power": q(G_RATING * G_POWER_FACTOR, "W"),
                       "xd": q(G_XD, "pu"), "xd_transient": q(G_XD_TRANSIENT, "pu"), "xd_subtransient": q(G_XD_SUBTRANSIENT, "pu"),
                       "xd_common_base": q(generator_reactance(G_XD), "pu"),
                       "xd_transient_common_base": q(generator_reactance(G_XD_TRANSIENT), "pu"),
                       "xd_subtransient_common_base": q(generator_reactance(G_XD_SUBTRANSIENT), "pu"),
-                      "inertia_constant": q(G_INERTIA_CONSTANT, "s"), "droop": q(G_DROOP, "pu")},
+                      "inertia_constant": q(G_INERTIA_CONSTANT, "s"), "droop": q(G_DROOP, "pu"), "governor_lag": q(G_GOVERNOR_LAG, "s"),
+                      "dispatch": q(G_DISPATCH, "W"), "island_load": q(ISLAND_LOAD, "W"), "island_step": q(ISLAND_STEP, "W")},
         "faults": {str(bus): {"thevenin_r": q(thevenin(bus).real, "pu"), "thevenin_x": q(thevenin(bus).imag, "pu"),
                               "fault_level": q(fault_level(bus), "VA"), "fault_current": q(fault_current(bus), "A")}
                    for bus in BUSES},
         "short_circuit_ratio_at_converter": q(short_circuit_ratio(), "1"),
         "limits": {"voltage_band": q(VOLTAGE_BAND, "pu"), "relay_law": RELAY_LAW, "relay_a": q(RELAY_A, "s"),
-                   "relay_b": q(RELAY_B, "1"), "grading_margin": q(GRADING_MARGIN, "s")},
+                   "relay_b": q(RELAY_B, "1"), "grading_margin": q(GRADING_MARGIN, "s"),
+                   "feeder_pickup": q(FEEDER_PICKUP, "A"), "incomer_pickup": q(INCOMER_PICKUP, "A")},
         "dc_variant": {"voltage": q(DC_VOLTAGE, "V"), "droop": q(DC_DROOP, "pu")},
         "assumed": ASSUMED,
     }
@@ -286,14 +334,23 @@ def table() -> list[str]:
                                      f"x_d'' {G_XD_SUBTRANSIENT:.2f} pu on its rating"),
         ("G on the common base", f"x_d {generator_reactance(G_XD):.3f}, x_d' {generator_reactance(G_XD_TRANSIENT):.4f}, "
                                  f"x_d'' {generator_reactance(G_XD_SUBTRANSIENT):.3f} pu"),
-        ("G dynamics", f"inertia constant {G_INERTIA_CONSTANT:.1f} s on its rating; droop {G_DROOP * 100:.0f} %; converter droop {CONVERTER_DROOP * 100:.0f} %"),
+        ("G dynamics", f"inertia constant {G_INERTIA_CONSTANT:.1f} s on its rating; droop {G_DROOP * 100:.0f} %, governor lag {G_GOVERNOR_LAG:.1f} s; "
+                       f"converter droop {CONVERTER_DROOP * 100:.0f} %, virtual inertia {VIRTUAL_INERTIA:.0f} s"),
+        ("Case: generator on", f"G delivers {G_DISPATCH / 1e3:.0f} kW and holds bus 2 at 1.0 pu"),
+        ("Case: island", f"G carries {ISLAND_LOAD / 1e3:.0f} kW alone; load step {ISLAND_STEP / 1e3:.0f} kW"),
+        ("Converter in a dip", f"below {DIP_THRESHOLD:.1f} pu: {DIP_GAIN:.0f} pu of reactive current per pu of missing voltage, within {CONVERTER_CURRENT_LIMIT:.1f} pu in all"),
+        ("Converter, voltage support", f"no reactive power within {VOLT_VAR_DEADBAND * 100:.0f} % of nominal, all of it at {VOLT_VAR_FULL * 100:.0f} %; PLL bandwidth {PLL_BANDWIDTH:.0f} Hz"),
     ]
     for bus in (2, 3, 4):
         rows.append((f"Three-phase fault at bus {bus}", f"{pu(thevenin(bus))}; {fault_level(bus) / 1e6:.3f} MVA, {fault_current(bus) / 1e3:.2f} kA from the grid"))
     rows += [
         ("Short-circuit ratio at bus 4", f"{short_circuit_ratio():.0f} for the one converter"),
+        ("Weak connection", "pure reactance for a ratio of " + ", ".join(f"{ratio:g}" for ratio in WEAK_GRID_RATIOS)
+                            + f": {weak_grid_reactance(WEAK_GRID_RATIOS[0]):.2f} to {weak_grid_reactance(WEAK_GRID_RATIOS[-1]):.1f} Ohm "
+                              f"on the converter's base of {converter_base_impedance():.1f} Ohm"),
         ("Voltage band", f"{VOLTAGE_BAND * 100:.0f} % either side of nominal"),
         ("Relay law", f"{RELAY_LAW}; A = {RELAY_A:.0f} s, B = {RELAY_B:.0f}; grading margin {GRADING_MARGIN:.1f} s"),
+        ("Relay pick-up", f"{FEEDER_PICKUP:.0f} A on cable A, {INCOMER_PICKUP:.0f} A on the incomer of bus 2"),
         ("DC variant of feeder B", f"{DC_VOLTAGE:.0f} V between the poles; droop {DC_DROOP * 100:.0f} % of that at rated current"),
     ]
     width = max(len(name) for name, _ in rows)

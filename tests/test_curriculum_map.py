@@ -117,10 +117,10 @@ class CurriculumMapTests(unittest.TestCase):
         self.assertEqual(len(listed), len(set(listed)), "a lesson is listed once")
         self.assertFalse(set(listed) & (placed | written), "a lesson cannot be in the roadmap and in the map or the catalogue at once")
         self.assertLessEqual({module for _, module in rows}, modules)
-        for slug in ("buck-discontinuous-conduction", "ideal-and-real-transformer", "dc-power-flow-and-sensitivities"):
+        for slug in ("buck-discontinuous-conduction", "ideal-and-real-transformer", "dc-power-flow-and-sensitivities", "per-unit-system"):
             self.assertIn(slug, listed)
         # The lessons of the three subjects that were deferred here are planned in the map now.
-        for slug in ("per-unit-system", "newton-raphson-power-flow", "dc-machine-model-and-torque-speed-curve", "maximum-power-point-tracking"):
+        for slug in ("lines-and-cables", "newton-raphson-power-flow", "dc-machine-model-and-torque-speed-curve", "maximum-power-point-tracking"):
             self.assertIn(slug, placed)
         # A lesson named as the replacement of another exists: it is written or placed in the map.
         for line in roadmap[roadmap.index("## Removed because another lesson covers them"):].splitlines():

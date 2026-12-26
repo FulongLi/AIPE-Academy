@@ -23,6 +23,7 @@ earlier lists that the plans did not take up are in the second table.
 | DC machine simulation lab (`dc-machine-lab`) | `md.dc-machines` | a lab without a lesson; `dc-machine-model-and-torque-speed-curve` and `dc-drive-with-cascaded-control` carry their own labs |
 | Synchronous machine: phasor diagram and power angle (`synchronous-machine-phasor-diagram-and-power-angle`) | `md.synchronous-machines` | the phasor diagram and the power angle are taught once, in `synchronous-generator-in-the-network`; `synchronous-machine-field-and-reluctance-torque` says where the EMF and the reactance come from and adds the reluctance torque |
 | PMSM operating limits and field weakening (`pmsm-operating-limits-and-field-weakening`) | `md.pmsm` | the limits are drawn in the plane of the two currents, which needs the dq model; they are taught in `mtpa-and-field-weakening`, after field-oriented control |
+| The per-unit system (`per-unit-system`) | `ps.per-unit` | the reference lesson `three-phase-fundamentals` already teaches the bases, the change of base and why the ideal transformer vanishes; `per-unit-network-and-single-line-diagram` applies them to a whole network |
 | Loads and generators as network elements (`loads-and-generators-as-network-elements`) | `ps.components` | the three kinds of bus are taught where they are used, in `power-flow-problem-and-bus-admittance`; the generator has `synchronous-generator-in-the-network` |
 
 ## Not taken up when the three subjects were planned

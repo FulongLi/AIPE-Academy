@@ -5299,13 +5299,13 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
-                "Convert a network with two voltage levels to per unit on a common base and back."
+                "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram."
               ],
               "prerequisites": [
                 "three-phase-fundamentals"
               ],
-              "slug": "per-unit-system",
-              "title": "The per-unit system: one base for the whole network"
+              "slug": "per-unit-network-and-single-line-diagram",
+              "title": "The network in per unit: from single-line diagram to impedance diagram"
             }
           ],
           "requires": [
@@ -5317,7 +5317,7 @@
           },
           "title": {
             "en": "Per-unit system",
-            "zh": "标幺值系统"
+            "zh": "标幺制"
           },
           "track": "ac-power-networks"
         },
@@ -5334,7 +5334,7 @@
                 "Find the voltage drop and the loss of a feeder from the power it carries."
               ],
               "prerequisites": [
-                "per-unit-system"
+                "per-unit-network-and-single-line-diagram"
               ],
               "slug": "lines-and-cables",
               "title": "Lines and cables: resistance, reactance and voltage drop"
@@ -5363,10 +5363,10 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
-                "Predict the ratio, the phase shift and the voltage drop of a three-phase transformer, and choose a tap."
+                "Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap."
               ],
               "prerequisites": [
-                "per-unit-system",
+                "lines-and-cables",
                 "transformer-design-for-converters"
               ],
               "slug": "three-phase-transformer-connections",
@@ -5402,7 +5402,7 @@
                 "Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance."
               ],
               "prerequisites": [
-                "per-unit-system",
+                "per-unit-network-and-single-line-diagram",
                 "phasors-impedance-and-ac-power"
               ],
               "slug": "synchronous-generator-in-the-network",
@@ -5453,6 +5453,7 @@
               ],
               "prerequisites": [
                 "power-flow-problem-and-bus-admittance",
+                "synchronous-generator-in-the-network",
                 "python-for-engineering-calculations"
               ],
               "slug": "newton-raphson-power-flow",
@@ -5601,8 +5602,8 @@
                 "Draw the curve of voltage against delivered power and find its limit."
               ],
               "prerequisites": [
-                "lines-and-cables",
-                "newton-raphson-power-flow"
+                "newton-raphson-power-flow",
+                "symmetrical-fault-currents"
               ],
               "slug": "voltage-stability-and-the-pv-curve",
               "title": "Voltage stability: how much power a feeder can deliver"
@@ -5632,7 +5633,7 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
-                "Compute the first rate of change of frequency, the steady deviation and the sharing between units after a load step."
+                "Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it."
               ],
               "prerequisites": [
                 "swing-equation-and-equal-area-criterion",
@@ -5694,7 +5695,6 @@
                 "Explain how a PLL-synchronised current-controlled converter injects active and reactive power."
               ],
               "prerequisites": [
-                "three-phase-fundamentals",
                 "dq-frame-and-current-loop",
                 "feedback-loop-gain-and-stability-margins"
               ],
@@ -6073,7 +6073,8 @@
               "prerequisites": [
                 "three-phase-fundamentals",
                 "magnetic-circuits-and-inductance",
-                "force-torque-and-back-emf"
+                "force-torque-and-back-emf",
+                "two-level-inverter-switching-states"
               ],
               "slug": "windings-mmf-and-the-rotating-field",
               "title": "Windings and the rotating field"
@@ -6155,7 +6156,8 @@
               ],
               "prerequisites": [
                 "mechanical-load-and-four-quadrant-operation",
-                "cascaded-loops-limits-and-anti-windup"
+                "cascaded-loops-limits-and-anti-windup",
+                "single-phase-inverter-and-pwm"
               ],
               "slug": "dc-drive-with-cascaded-control",
               "title": "The DC drive: a current loop inside a speed loop"
@@ -6200,7 +6202,7 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
-                "Draw the torque-speed curve from the machine parameters and obtain them from two tests."
+                "Draw the torque-speed curve from the machine parameters and say how two tests give them."
               ],
               "prerequisites": [
                 "induction-machine-slip-and-equivalent-circuit",
@@ -6238,6 +6240,7 @@
               ],
               "prerequisites": [
                 "induction-machine-torque-speed-and-starting",
+                "mechanical-load-and-four-quadrant-operation",
                 "third-harmonic-injection-and-svm"
               ],
               "slug": "volts-per-hertz-control",
@@ -6306,7 +6309,8 @@
               ],
               "prerequisites": [
                 "synchronous-machine-field-and-reluctance-torque",
-                "two-level-inverter-switching-states"
+                "third-harmonic-injection-and-svm",
+                "dq-frame-and-current-loop"
               ],
               "slug": "pmsm-construction-flux-and-back-emf",
               "title": "The permanent-magnet machine: magnets, flux linkage and back-EMF"
@@ -6335,12 +6339,11 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
-                "Write the dq voltage and torque equations of a permanent-magnet and an induction machine with a stated convention."
+                "Write the dq voltage and torque equations of a permanent-magnet machine with a stated convention, and say what changes for the induction machine."
               ],
               "prerequisites": [
                 "pmsm-construction-flux-and-back-emf",
-                "induction-machine-slip-and-equivalent-circuit",
-                "dq-frame-and-current-loop"
+                "induction-machine-slip-and-equivalent-circuit"
               ],
               "slug": "space-vectors-and-machine-dq-equations",
               "title": "dq models of AC machines: the machine as two DC circuits"
@@ -6513,7 +6516,8 @@
                 "Predict the I-V curve of a string, also with a shaded module and bypass diodes."
               ],
               "prerequisites": [
-                "solar-pv-fundamentals"
+                "solar-pv-fundamentals",
+                "diodes-and-transistors-as-switches"
               ],
               "slug": "pv-modules-strings-and-partial-shading",
               "title": "Modules, strings and shade"
@@ -6550,7 +6554,7 @@
                 "boost-converter-fundamentals"
               ],
               "slug": "maximum-power-point-tracking",
-              "title": "Maximum power point tracking: letting the converter find the knee"
+              "title": "Maximum power point tracking: how the converter finds the point and stays on it"
             }
           ],
           "requires": [
@@ -6580,7 +6584,7 @@
                 "Estimate the energy an array yields in a day from irradiance and temperature."
               ],
               "prerequisites": [
-                "maximum-power-point-tracking",
+                "pv-modules-strings-and-partial-shading",
                 "energy-power-and-conversion-efficiency"
               ],
               "slug": "solar-resource-and-array-yield",
@@ -6596,6 +6600,7 @@
               ],
               "prerequisites": [
                 "solar-resource-and-array-yield",
+                "maximum-power-point-tracking",
                 "dq-frame-and-current-loop",
                 "cascaded-loops-limits-and-anti-windup"
               ],
@@ -6629,7 +6634,7 @@
               "kind": "planned",
               "language": "en",
               "learning_objectives": [
-                "Size storage by energy, power and cycle count for a given duty."
+                "Describe a store by energy, power and duration and size one for a duty."
               ],
               "prerequisites": [
                 "energy-power-and-conversion-efficiency",
@@ -6644,7 +6649,7 @@
           ],
           "summary": {
             "en": "Storage technologies and their roles, energy and power ratings, round-trip efficiency, and bidirectional converter interfaces.",
-            "zh": "储能技术及其作用、能量与功率额定值、循环效率，以及双向变换器接口。"
+            "zh": "储能技术及其作用、能量与功率额定值、充放电效率，以及双向变换器接口。"
           },
           "title": {
             "en": "Energy storage",
@@ -6729,7 +6734,8 @@
               "prerequisites": [
                 "wind-turbine-power-and-control-regions",
                 "induction-machine-slip-and-equivalent-circuit",
-                "diode-rectifiers-single-and-three-phase"
+                "force-torque-and-back-emf",
+                "two-level-inverter-switching-states"
               ],
               "slug": "wind-generator-and-converter-concepts",
               "title": "Wind generators and their converters"
@@ -6778,7 +6784,7 @@
                 "Quantify the ramp of a plant under a passing cloud and size what smooths it."
               ],
               "prerequisites": [
-                "hosting-capacity-and-voltage-rise",
+                "pv-inverter-architectures",
                 "storage-technologies-and-sizing"
               ],
               "slug": "variability-ramps-and-smoothing",
@@ -6792,7 +6798,7 @@
           ],
           "summary": {
             "en": "Connecting variable renewable generation and storage to the grid: grid codes, hosting capacity and stability.",
-            "zh": "把波动性可再生能源与储能接入电网：并网规范、承载能力与稳定性。"
+            "zh": "把波动性可再生能源与储能接入电网：并网导则、承载力与稳定性。"
           },
           "title": {
             "en": "Grid integration and stability",
@@ -6884,6 +6890,7 @@
               ],
               "prerequisites": [
                 "rule-based-and-optimal-dispatch",
+                "hosting-capacity-and-voltage-rise",
                 "converter-specification-to-design-review"
               ],
               "slug": "renewable-system-design-study",

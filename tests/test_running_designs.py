@@ -107,6 +107,26 @@ class TheCourseNetwork(unittest.TestCase):
         self.assertLess(drop, 1.1 * network.VOLTAGE_BAND)
         self.assertLess(abs(demand) * network.i_base(network.V_BASE_LV), network.CABLE_AMPACITY)
 
+    def test_the_converter_is_small_against_this_network_and_the_weak_connection_is_not(self):
+        self.assertAlmostEqual(network.converter_base_impedance(), 14.4)
+        for ratio in network.WEAK_GRID_RATIOS:
+            self.assertAlmostEqual(network.converter_base_impedance() / network.weak_grid_reactance(ratio), ratio)
+        self.assertGreater(network.short_circuit_ratio(), 5.0 * max(network.WEAK_GRID_RATIOS))
+        # The reactive current in a dip, assumed: nothing above the threshold, then with the missing voltage, up to the limit.
+        self.assertEqual(network.dip_reactive_current(0.95), 0.0)
+        self.assertAlmostEqual(network.dip_reactive_current(0.75), 0.5)
+        self.assertEqual(network.dip_reactive_current(0.2), network.CONVERTER_CURRENT_LIMIT)
+
+    def test_the_island_stays_within_the_generator_set(self):
+        rated = network.G_RATING * network.G_POWER_FACTOR
+        self.assertLess(network.ISLAND_LOAD + network.ISLAND_STEP, rated)
+        self.assertLess(network.G_DISPATCH, rated)
+        self.assertAlmostEqual(network.ISLAND_STEP * network.FREQUENCY / (2.0 * network.G_INERTIA_CONSTANT * network.G_RATING), 4.17, places=2)
+        self.assertAlmostEqual(network.G_DROOP * network.FREQUENCY * network.ISLAND_STEP / rated, 0.417, places=3)
+        self.assertLess(network.LOAD_POWER / math.sqrt(3.0) / 400.0 / network.LOAD_POWER_FACTOR, network.FEEDER_PICKUP)   # the relay does not pick up on load
+        self.assertLess(network.FEEDER_PICKUP, network.INCOMER_PICKUP)
+        self.assertLess(network.INCOMER_PICKUP, network.fault_current(3))
+
     def test_the_generator_set_and_the_converter_share_by_their_ratings(self):
         rated = network.G_RATING * network.G_POWER_FACTOR
         share = network.LOAD_POWER * rated / (rated + network.CONVERTER_POWER)
@@ -122,11 +142,22 @@ class TheCourseDrive(unittest.TestCase):
         self.assertLess(induction["stator_current"], drive.inverter_current())
         self.assertLess(induction["input_power"], drive.INVERTER.power)
         magnets = drive.pm_rated()
-        self.assertLess(drive.PM_CURRENT, drive.inverter_current())
+        self.assertLess(magnets["current_rms"], drive.inverter_current())
         self.assertLess(magnets["voltage_rated"], drive.phase_voltage_limit())
-        self.assertGreater(magnets["voltage_rated"], 0.9 * drive.phase_voltage_limit())   # sized to use the inverter fully
+        self.assertGreater(magnets["voltage_rated"], 0.85 * drive.phase_voltage_limit())   # sized to use the inverter
         self.assertLess(magnets["shaft_power"] + magnets["copper_loss"], drive.INVERTER.power)
         self.assertGreater(magnets["base_speed"], drive.PM_SPEED)
+
+    def test_every_drive_has_torque_left_to_accelerate_with(self):
+        # The fan asks for 80 % of the rated torque at rated speed, and no drive may ask its machine for more current
+        # than the limit of the design: without that margin a start never ends and a load step has no answer.
+        self.assertEqual(drive.LOAD_SHARE, 0.8)
+        dc = drive.dc_rated()
+        k = drive.fan_coefficient(dc["torque"], drive.DC_FRICTION, dc["omega"])
+        self.assertAlmostEqual(drive.DC_FRICTION + k * dc["omega"] ** 2, 0.8 * dc["torque"])
+        magnets = drive.pm_rated()
+        self.assertAlmostEqual(magnets["current_limit_peak"], drive.inverter_current() * math.sqrt(2.0))
+        self.assertGreater(magnets["torque_mtpa"], 1.15 * drive.PM_TORQUE)
 
     def test_the_dc_machine_the_plan_quotes(self):
         rated = drive.dc_rated()
@@ -134,8 +165,14 @@ class TheCourseDrive(unittest.TestCase):
         self.assertAlmostEqual(rated["torque"], 38.4)
         self.assertAlmostEqual(drive.rpm(rated["omega"]), 1496.0, places=0)
         self.assertAlmostEqual(rated["emf"] * drive.DC_CURRENT, rated["torque"] * rated["omega"])   # electrical power in is mechanical power out
-        self.assertAlmostEqual(rated["shaft_power"] / (drive.DC_VOLTAGE * drive.DC_CURRENT), 0.9155, places=4)
-        self.assertAlmostEqual(0.5 * drive.DC_INERTIA * rated["omega"] ** 2, 1227.0, places=0)
+        self.assertAlmostEqual(rated["copper_loss"], 384.0)
+        self.assertAlmostEqual(rated["friction_loss"], 157.0, places=0)
+        self.assertAlmostEqual(rated["shaft_power"] / 1e3, 5.71, places=2)
+        self.assertAlmostEqual(rated["efficiency"], 0.865, places=3)
+        # What goes in is what comes out and what is lost.
+        self.assertAlmostEqual(drive.DC_VOLTAGE * drive.DC_CURRENT + drive.DC_FIELD_POWER,
+                               rated["shaft_power"] + rated["copper_loss"] + rated["friction_loss"] + drive.DC_IRON_LOSS + drive.DC_FIELD_POWER)
+        self.assertAlmostEqual(rated["kinetic_energy"], 1227.0, places=0)
         self.assertAlmostEqual(2.0 * math.pi * drive.CURRENT_LOOP_CROSSOVER * drive.DC_INDUCTANCE, 63.1, places=1)
         self.assertAlmostEqual(2.0 * math.pi * drive.SPEED_LOOP_CROSSOVER * drive.DC_INERTIA / drive.DC_CONSTANT, 13.2, places=1)
 
@@ -143,42 +180,74 @@ class TheCourseDrive(unittest.TestCase):
         rated, top, start = drive.im_rated(), drive.im_breakdown(), drive.im_point(1.0)
         self.assertAlmostEqual(rated["shaft_power"], drive.IM_POWER, places=3)
         self.assertAlmostEqual(rated["slip"], 0.0284, places=4)
-        self.assertAlmostEqual(rated["stator_current"], 14.09, places=2)
-        self.assertAlmostEqual(rated["power_factor"], 0.835, places=3)
+        self.assertAlmostEqual(rated["stator_current"], 14.29, places=2)
+        self.assertAlmostEqual(rated["power_factor"], 0.840, places=3)
         self.assertAlmostEqual(rated["shaft_torque"], 49.1, places=1)
-        self.assertAlmostEqual(rated["efficiency"], 0.903, places=3)
+        self.assertAlmostEqual(rated["torque"], 49.6, places=1)
+        self.assertAlmostEqual(rated["efficiency"], 0.902, places=3)
+        # The rated point agrees with itself: current, voltage and power factor give the input power, and the input
+        # power is the shaft power plus every loss.
+        self.assertAlmostEqual(math.sqrt(3.0) * drive.IM_VOLTAGE * rated["stator_current"] * rated["power_factor"], rated["input_power"], places=6)
+        winding = 3.0 * (drive.IM_VOLTAGE / math.sqrt(3.0)) ** 2 / drive.IM_CORE_RESISTANCE
+        self.assertAlmostEqual(rated["core_loss"], winding)
+        self.assertAlmostEqual(rated["core_loss"], 160.0)
+        copper = rated["input_power"] - rated["core_loss"] - rated["air_gap_power"]            # what the stator winding takes
+        self.assertGreater(copper, 0.0)
+        self.assertAlmostEqual(rated["input_power"], rated["shaft_power"] + copper + rated["air_gap_power"] * rated["slip"]
+                               + rated["core_loss"] + drive.IM_FRICTION_LOSS, places=6)
         self.assertAlmostEqual(top["torque"], 153.0, places=0)
         self.assertAlmostEqual(top["slip"], 0.197, places=3)
         # The breakdown torque of the closed form is the largest torque of the circuit, at the slip it names.
         self.assertAlmostEqual(drive.im_point(top["slip"])["torque"], top["torque"], places=6)
         for slip in (0.5 * top["slip"], 1.5 * top["slip"]):
             self.assertLess(drive.im_point(slip)["torque"], top["torque"])
-        self.assertAlmostEqual(start["stator_current"], 85.7, places=1)
+        self.assertAlmostEqual(start["stator_current"], 85.8, places=1)
         self.assertGreater(start["stator_current"] / rated["stator_current"], 5.0)
         self.assertAlmostEqual((drive.IM_LM + drive.IM_LLR) / drive.IM_RR, 0.224)
-        # The power the circuit takes is the power it gives plus its losses.
-        losses = (3.0 * rated["stator_current"] ** 2 * drive.IM_RS + rated["air_gap_power"] * rated["slip"] + drive.IM_CORE_LOSS + drive.IM_FRICTION_LOSS)
-        self.assertAlmostEqual(rated["input_power"], rated["shaft_power"] + losses, places=6)
 
     def test_the_permanent_magnet_machine_the_plan_quotes(self):
         magnets = drive.pm_rated()
-        self.assertAlmostEqual(1.5 * drive.PM_POLE_PAIRS * drive.PM_FLUX, 1.8)
-        self.assertAlmostEqual(magnets["i_q_rated_torque"], 16.667, places=3)
+        self.assertAlmostEqual(1.5 * drive.PM_POLE_PAIRS * drive.PM_FLUX, 1.5)
+        self.assertAlmostEqual(magnets["current_peak"], 20.0)
+        self.assertAlmostEqual(magnets["current_rms"], 14.14, places=2)
+        self.assertAlmostEqual(drive.pm_torque(0.0, magnets["current_peak"]), drive.PM_TORQUE)
         self.assertAlmostEqual(magnets["frequency"], 200.0)
-        self.assertAlmostEqual(magnets["back_emf_peak"], 377.0, places=0)
-        self.assertAlmostEqual(magnets["voltage_rated"], 438.6, places=1)
-        self.assertAlmostEqual(magnets["torque_at_rated_current_id_zero"], 30.55, places=2)
-        self.assertAlmostEqual(magnets["torque_mtpa"], 32.11, places=2)
-        self.assertAlmostEqual(magnets["i_d_mtpa"], -4.83, places=2)
-        self.assertAlmostEqual(math.hypot(magnets["i_d_mtpa"], magnets["i_q_mtpa"]), drive.PM_CURRENT * math.sqrt(2.0))
+        self.assertAlmostEqual(magnets["back_emf_peak"], 314.0, places=0)
+        self.assertAlmostEqual(magnets["v_d"], -251.0, places=0)
+        self.assertAlmostEqual(magnets["v_q"], 324.0, places=0)
+        self.assertAlmostEqual(magnets["voltage_rated"], 410.2, places=1)
+        self.assertAlmostEqual(magnets["voltage_rated"], math.hypot(magnets["v_d"], magnets["v_q"]))
+        self.assertAlmostEqual(magnets["x_d"], 7.54, places=2)
+        self.assertAlmostEqual(magnets["x_q"], 12.57, places=2)
+        self.assertAlmostEqual(magnets["torque_at_limit_id_zero"], 34.02, places=2)
+        self.assertAlmostEqual(magnets["torque_mtpa"], 35.99, places=2)
+        self.assertAlmostEqual(magnets["i_d_mtpa"], -6.77, places=2)
+        self.assertAlmostEqual(math.hypot(magnets["i_d_mtpa"], magnets["i_q_mtpa"]), magnets["current_limit_peak"])
         # No other current angle of the same current gives more torque.
-        peak = drive.PM_CURRENT * math.sqrt(2.0)
+        peak = magnets["current_limit_peak"]
         angle = math.atan2(-magnets["i_d_mtpa"], magnets["i_q_mtpa"])
         for other in (angle - 0.05, angle + 0.05):
             self.assertLess(drive.pm_torque(-peak * math.sin(other), peak * math.cos(other)), magnets["torque_mtpa"])
-        self.assertAlmostEqual(magnets["base_speed"], 3213.0, places=0)
-        self.assertAlmostEqual(magnets["no_load_speed_limit"], 4750.0, places=0)
-        self.assertAlmostEqual(drive.pm_voltage(0.0, magnets["i_q_rated_torque"], 0.0), drive.PM_RS * magnets["i_q_rated_torque"])
+        # The base speed is where the currents named need all the voltage, resistance included.
+        self.assertAlmostEqual(magnets["base_speed"], 3386.0, places=0)
+        self.assertAlmostEqual(drive.pm_voltage(0.0, magnets["current_peak"], drive.pm_omega(magnets["base_speed"])), drive.phase_voltage_limit(), places=6)
+        self.assertAlmostEqual(magnets["base_speed_at_limit"], 3582.0, places=0)
+        self.assertAlmostEqual(magnets["no_load_speed_limit"], 9679.0, places=0)
+        self.assertLess(magnets["characteristic_current"], 2.0 * magnets["current_limit_peak"])   # so that field weakening has a range
+        self.assertAlmostEqual(drive.pm_voltage(0.0, magnets["current_peak"], 0.0), drive.PM_RS * magnets["current_peak"])
+
+    def test_field_weakening_has_a_range_of_nearly_constant_power(self):
+        torques = [drive.pm_capability(speed)["torque"] for speed in drive.PM_SPEEDS]
+        for value, quoted in zip(torques, (36.0, 34.9, 29.3, 23.4)):
+            self.assertAlmostEqual(value, quoted, places=1)
+        self.assertEqual(torques, sorted(torques, reverse=True))
+        powers = [torque * speed * math.pi / 30.0 for torque, speed in zip(torques, drive.PM_SPEEDS)]
+        self.assertLess(max(powers[1:]) / min(powers[1:]), 1.1)       # from 4000 rpm to 6000 rpm the power stays within a tenth
+        for speed in drive.PM_SPEEDS:
+            point = drive.pm_capability(speed)
+            self.assertLessEqual(math.hypot(point["i_d"], point["i_q"]), drive.pm_current_limit() + 1e-9)
+            self.assertLessEqual(drive.pm_voltage(point["i_d"], point["i_q"], drive.pm_omega(speed)), drive.phase_voltage_limit() + 1e-6)
+        self.assertAlmostEqual(drive.pm_capability(1000.0)["torque"], drive.pm_rated()["torque_mtpa"], places=2)
 
     def test_the_transformer_is_the_one_of_the_course_network(self):
         design = drive.design()["transformer"]
@@ -208,10 +277,16 @@ class TheCoursePlant(unittest.TestCase):
         self.assertAlmostEqual(pack["usable_energy"], 16384.0)
         self.assertLess(pack["max_voltage"], plant.DC_BUS)   # the pack stays below the bus: one half-bridge joins them
         self.assertAlmostEqual(pack["power"], 10240.0)
-        self.assertAlmostEqual(pack["r0"] + pack["r1"], 0.384)
+        self.assertAlmostEqual(pack["r0"] + pack["r1"], 0.64)
+        self.assertAlmostEqual(pack["r0"] * 25.0, 9.6)
         voltages = [plant.open_circuit_voltage(k / 100.0) for k in range(101)]
         self.assertEqual(voltages, sorted(voltages))
-        self.assertTrue(plant.CELL_MIN < voltages[0] and voltages[-1] < plant.CELL_MAX)
+        # Full is where the cell rests at its end-of-charge voltage: a charge at constant voltage then tapers to nothing.
+        self.assertTrue(plant.CELL_MIN < voltages[0] and voltages[-1] == plant.CELL_MAX)
+        resistance = plant.CELL_R0 + plant.CELL_R1
+        self.assertLess(plant.open_circuit_voltage(0.9) + pack["current"] * resistance, plant.CELL_MAX)    # constant current up to 90 %
+        self.assertGreater(plant.open_circuit_voltage(0.98) + pack["current"] * resistance, plant.CELL_MAX)  # and not to the end
+        self.assertEqual(plant.CHARGE_CUT_OFF * plant.CELL_CAPACITY, 2.5)
         self.assertAlmostEqual(plant.CELLS * plant.open_circuit_voltage(0.5), 422.4)
         with self.assertRaises(ValueError):
             plant.open_circuit_voltage(1.2)
@@ -235,14 +310,35 @@ class TheCoursePlant(unittest.TestCase):
         self.assertEqual({clear["irradiance"][k] for k in range(96) if not plant.SUNRISE < clear["hour"][k] < plant.SUNSET}, {0.0})
         self.assertAlmostEqual(max(clear["irradiance"]), plant.IRRADIANCE_PEAK)
         self.assertLess(cloudy["energy"]["pv_power"], clear["energy"]["pv_power"])
-        for name, kilowatt_hours in (("pv_power", 53.1), ("wind_power", 24.6), ("load", 50.6)):
+        for name, kilowatt_hours in (("pv_power", 53.1), ("wind_power", 24.1), ("load", 101.2)):
             self.assertAlmostEqual(clear["energy"][name] / 1e3, kilowatt_hours, places=1)
         self.assertAlmostEqual(clear["energy"]["irradiance"] / 1e3, 6.68, places=2)
         self.assertTrue(all(plant.CUT_IN <= speed < plant.rated_wind_speed() for speed in clear["wind_speed"]))
         self.assertLess(max(p + w for p, w in zip(clear["pv_power"], clear["wind_power"])), plant.INVERTER.power)
+        self.assertLess(max(clear["load"]), plant.INVERTER.power)
+        # The day has a surplus at noon and a deficit in the evening, each larger than nothing and smaller than everything:
+        # a battery has work to do and cannot do all of it.
+        net = [p + w - load for p, w, load in zip(clear["pv_power"], clear["wind_power"], clear["load"])]
+        surplus = sum(x for x in net if x > 0.0) * plant.DAY_STEP
+        deficit = -sum(x for x in net if x < 0.0) * plant.DAY_STEP
+        usable = plant.battery()["usable_energy"]
+        self.assertGreater(surplus, usable)
+        self.assertGreater(deficit, 2.0 * usable)
+        self.assertAlmostEqual(plant.wind_speed(0.0), plant.wind_speed(24.0))      # the day closes on itself
+        self.assertAlmostEqual(plant.site_load(0.0), plant.site_load(24.0), places=3)
         self.assertEqual(sorted(set(clear["tariff"])), [0.15, 0.30])
         self.assertTrue(any("synthetic" in line and "no measured series" in line for line in plant.ASSUMED))
         self.assertIn("synthetic", plant.design()["validation_status"])
+
+    def test_the_cloud_has_edges_and_the_ramp_exceeds_the_limit(self):
+        before, under = plant.CLOUD[0] - 1.0 / 3600.0, plant.CLOUD[0] + (plant.CLOUD_EDGE + 1.0) / 3600.0
+        self.assertAlmostEqual(plant.irradiance(under, cloud=True) / plant.irradiance(under), plant.CLOUD[2])
+        self.assertEqual(plant.irradiance(before, cloud=True), plant.irradiance(before))
+        middle = plant.CLOUD[0] + 0.5 * plant.CLOUD_EDGE / 3600.0
+        self.assertAlmostEqual(plant.irradiance(middle, cloud=True) / plant.irradiance(middle), 0.5 * (1.0 + plant.CLOUD[2]))
+        fall = plant.pv_power(before, cloud=True) - plant.pv_power(under, cloud=True)
+        ramp = fall / plant.INVERTER.power / (plant.CLOUD_EDGE / 60.0)
+        self.assertGreater(ramp, 5.0 * plant.RAMP_LIMIT)        # per minute: the battery has something to smooth
 
     def test_the_plant_stands_at_bus_4_of_the_course_network(self):
         design = plant.design()["inverter"]

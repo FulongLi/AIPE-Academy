@@ -540,7 +540,7 @@ Requires: `ps.three-phase`.
 
 <details><summary>Planned, not written: 1</summary>
 
-- The per-unit system: one base for the whole network: Convert a network with two voltage levels to per unit on a common base and back.
+- The network in per unit: from single-line diagram to impedance diagram: Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.
 
 </details>
 
@@ -566,7 +566,7 @@ Requires: `ps.three-phase`, `ps.per-unit`, `f.magnetism`, `pe.isolated`.
 
 <details><summary>Planned, not written: 1</summary>
 
-- Transformers in the network: connections, vector groups and taps: Predict the ratio, the phase shift and the voltage drop of a three-phase transformer, and choose a tap.
+- Transformers in the network: connections, vector groups and taps: Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.
 
 </details>
 
@@ -648,7 +648,7 @@ Requires: `ps.stability`.
 
 <details><summary>Planned, not written: 1</summary>
 
-- Frequency control: inertia, droop and bringing the frequency back: Compute the first rate of change of frequency, the steady deviation and the sharing between units after a load step.
+- Frequency control: inertia, droop and bringing the frequency back: Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.
 
 </details>
 
@@ -803,7 +803,7 @@ Requires: `md.rotating-fields`, `md.transformers`.
 <details><summary>Planned, not written: 2</summary>
 
 - The induction machine: slip and the equivalent circuit: Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.
-- The torque-speed curve, starting and the two tests: Draw the torque-speed curve from the machine parameters and obtain them from two tests.
+- The torque-speed curve, starting and the two tests: Draw the torque-speed curve from the machine parameters and say how two tests give them.
 
 </details>
 
@@ -855,7 +855,7 @@ Requires: `md.pmsm`, `md.induction-machines`, `pe.inverters`.
 
 <details><summary>Planned, not written: 1</summary>
 
-- dq models of AC machines: the machine as two DC circuits: Write the dq voltage and torque equations of a permanent-magnet and an induction machine with a stated convention.
+- dq models of AC machines: the machine as two DC circuits: Write the dq voltage and torque equations of a permanent-magnet machine with a stated convention, and say what changes for the induction machine.
 
 </details>
 
@@ -916,7 +916,7 @@ Requires: `re.pv`, `pe.buck`.
 
 <details><summary>Planned, not written: 1</summary>
 
-- Maximum power point tracking: letting the converter find the knee: Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.
+- Maximum power point tracking: how the converter finds the point and stays on it: Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.
 
 </details>
 
@@ -943,7 +943,7 @@ Requires: `pe.topologies`.
 
 <details><summary>Planned, not written: 1</summary>
 
-- Storage: energy, power and how often: Size storage by energy, power and cycle count for a given duty.
+- Storage: energy, power and how often: Describe a store by energy, power and duration and size one for a duty.
 
 </details>
 

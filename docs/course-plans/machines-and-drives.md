@@ -28,7 +28,7 @@ No module was merged or dropped. Against the earlier list (`docs/roadmap.md` say
 
 ## The running design: the course drive
 
-Three machines and one inverter. A DC machine gives the simplest plant and the first complete drive. A 7.5 kW induction machine carries the equivalent circuit, volts-per-hertz and rotor-flux orientation. A permanent-magnet machine with buried magnets, sized so that it uses the 10 kW, 800 V inverter of the power-electronics course fully, carries the dq model, field-oriented control, maximum torque per ampere and field weakening. The transformer of the transformer lesson is T1 of the course network. `labs/machines-and-drives/drive_design.py` holds every number once, with the conventions of the dq quantities in its head.
+Three machines and one inverter. A DC machine gives the simplest plant and the first complete drive. A 7.5 kW induction machine carries the equivalent circuit, volts-per-hertz and rotor-flux orientation. A permanent-magnet machine with buried magnets, sized for the 10 kW, 800 V inverter of the power-electronics course, carries the dq model, field-oriented control, maximum torque per ampere and field weakening; its inductances are chosen so that field weakening has a range of nearly constant power. Every machine drives a fan that asks for 80 % of the rated torque at rated speed, so that a drive has torque left to accelerate with, and the design says which current each drive is limited to. The transformer of the transformer lesson is T1 of the course network. `labs/machines-and-drives/drive_design.py` holds every number once, with the conventions of the dq quantities in its head.
 
 `python labs/machines-and-drives/drive_design.py` prints the design; this is its output, and a test keeps it so:
 
@@ -36,24 +36,29 @@ Three machines and one inverter. A DC machine gives the simplest plant and the f
 Inverter                               800 V DC link, 10 kW, 16.04 A RMS, 10.05 kHz
 Inverter voltage limit                 461.9 V peak per phase (end of the linear range)
 Loops                                  current loop crossover 502.5 Hz, speed loop crossover 50.25 Hz
+Load                                   a fan: friction plus a torque with the square of speed, 80 % of the rated torque at rated speed; gear ratio 3 where a gear is used
 DC machine                             400 V, 16 A, 1.5 Ohm, 20 mH, 2.4 V s/rad, 0.10 kg m2, friction 1.0 N m
-DC machine, rated                      back-EMF 376 V, 1496 rpm, 38.4 N m, 5.86 kW at the shaft
-DC machine, limits                     no-load speed 1592 rpm, stall current 267 A
-DC machine, time constants             electrical 13.3 ms, mechanical 26.0 ms
+DC machine, rated                      back-EMF 376 V, 1496 rpm, 38.4 N m in the air gap, 5.71 kW at the shaft
+DC machine, losses                     armature 384 W, friction 157 W, iron 150 W, field 200 W: efficiency 86.5 %; thermal time constant 20 min
+DC machine, limits                     no-load speed 1592 rpm, stall current 267 A; the drive limits the current to 16 A
+DC machine, dynamics                   electrical 13.3 ms, mechanical 26.0 ms; kinetic energy at rated speed 1.23 kJ
 Induction machine                      7.5 kW, 400 V, 50 Hz, 4 poles, star
-Induction machine, circuit             R_s 0.60 Ohm, R_r' 0.50 Ohm, L_ls 4.0 mH, L_lr' 4.0 mH, L_m 108 mH
-Induction machine, losses              core 150 W, friction and windage 75 W; inertia 0.05 kg m2
-Induction machine, rated               slip 2.84 %, 1457 rpm, 14.09 A, power factor 0.835, 49.1 N m, efficiency 90.3 %
-Induction machine, curve               synchronous speed 1500 rpm, breakdown 153 N m at slip 19.7 %, start 65.2 N m at 85.7 A
-PM machine                             8 poles, 0.30 Wb, L_d 4 mH, L_q 10 mH, 0.5 Ohm, 0.006 kg m2
-PM machine, rated                      30 N m, 3000 rpm (200 Hz), 9.42 kW, 12 A RMS
-PM machine, rated torque with i_d = 0  i_q 16.67 A peak; back-EMF 377 V, terminal 438.6 V peak per phase
-PM machine, voltage limit              base speed 3213 rpm at rated torque; no-load limit 4750 rpm with rated current against the magnets
-PM machine, rated current              30.55 N m with i_d = 0; 32.11 N m at i_d -4.83 A, i_q 16.27 A
+Induction machine, circuit             R_s 0.60 Ohm, R_r' 0.50 Ohm, L_ls 4.0 mH, L_lr' 4.0 mH, L_m 108 mH; core loss 1000 Ohm across the terminals
+Induction machine, losses              core 160 W, friction and windage 75 W; inertia 0.05 kg m2
+Induction machine, rated               slip 2.84 %, 1457 rpm, 14.29 A, power factor 0.840, 8.31 kW in, efficiency 90.2 %
+Induction machine, torque              rated 49.6 N m in the air gap, 49.1 N m at the shaft; breakdown 153 N m at slip 19.7 %; start 65.2 N m at 85.8 A
+Induction machine, field               synchronous speed 1500 rpm; rotor time constant 224 ms
+PM machine                             8 poles, 0.25 Wb, L_d 6 mH, L_q 10 mH, 0.5 Ohm, 0.006 kg m2
+PM machine, rated                      30 N m, 3000 rpm (200 Hz), 9.42 kW; 20 A peak (14.14 A RMS) on the q axis, 1.5 N m/A
+PM machine, rated voltages             back-EMF 314 V; v_d -251 V, v_q 324 V, 410.2 V peak per phase in all
+PM machine, reactances at rated speed  7.54 Ohm on the d axis, 12.57 Ohm on the q axis
+PM machine, current limit              22.68 A peak (the inverter's 16.04 A RMS): 34.02 N m on the q axis alone, 35.99 N m at i_d -6.77 A, i_q 21.65 A
+PM machine, voltage limit              base speed 3386 rpm at rated torque with i_d = 0, 3582 rpm at the current limit; characteristic current 41.7 A; no-load limit 9679 rpm
+PM machine, largest torque             36.0 N m at 3000 rpm; 34.9 N m at 4000 rpm; 29.3 N m at 5000 rpm; 23.4 N m at 6000 rpm (within the current and the voltage of the inverter, which is more than the 10 kW of its operating point)
 Transformer                            T1 of the course network: 100 kVA, 11 kV / 400 V, 4 % impedance, 200 W no load, 1000 W load loss
 ```
 
-**Rules for the labs.** A lab of this subject imports `drive_design` and takes every parameter of the machines, the inverter and the loops from it; it restates none. A lesson that needs a variation (another rotor resistance, another speed-loop crossover) makes it an argument of its lab with the course drive as the default. The load of every machine is the fan load of the design. The dq convention is the one stated in the design module, which is the one of the inverter lessons; a lesson states it where it first uses it. Nothing is a measurement and no nameplate is a real one.
+**Rules for the labs.** A lab of this subject imports `drive_design` and takes every parameter of the machines, the inverter and the loops from it; it restates none. A lesson that needs a variation (another rotor resistance, another speed-loop crossover) makes it an argument of its lab with the course drive as the default. A parameter that a lesson needs and the design does not hold is asked for and added to the design, not to a lab. Where a lesson needs a load, it is the fan load of the design; the field-weakening lesson shows the largest torque at each speed and needs none. The dq convention is the one stated in the design module: the scaling of the inverter lessons, with the d axis on the rotor flux, where the inverter lessons have it on the source voltage; a lesson states it where it first uses it. Currents of the dq plane are peak values and are called so; ratings are RMS. Torques of the induction machine are air-gap torques unless the shaft is named. Nothing is a measurement and no nameplate is a real one.
 
 ## Lessons
 
@@ -70,7 +75,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. tell motor from generator by the direction of the power
   4. compute the torque of an inductance that changes with angle: reluctance torque
 - **Prerequisites:** `fields-flux-and-induction`, `magnetic-circuits-and-inductance`
-- **Worked example:** The DC machine of the course drive: 2.4 V s/rad, so 16 A give 38.4 N m and 156.7 rad/s give 376 V; 6.0 kW on both sides.
+- **Worked example:** The DC machine of the course drive: 2.4 V s/rad, so 16 A give 38.4 N m and 156.7 rad/s give 376 V; 6.0 kW on both sides of the air gap.
 - **Interactive figure:** Rotor angle, twelve steps of 30°: torque and induced voltage of one coil, and what the commutator makes of them.
 - **Batch:** 1
 
@@ -81,12 +86,12 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **In one line:** Separate the losses of a machine and say what its ratings limit.
 - **The reader can:**
   1. separate copper, iron and mechanical losses and say how each grows with load and speed
-  2. compute efficiency from the losses at a load and find the load of best efficiency
+  2. compute efficiency from the losses at a load
   3. say what each rating limits: temperature, insulation, saturation, mechanical strength
   4. compute how long an overload may last from a thermal time constant
 - **Prerequisites:** `force-torque-and-back-emf`, `thermal-networks-and-heatsink-selection`
-- **Worked example:** The DC machine of the course drive at its rated point: 384 W in the armature and 157 W of friction beside 5.86 kW at the shaft: 91.6 %; twice the current gives four times the copper loss.
-- **Interactive figure:** Load, eleven steps from 0 to 125 % of rated torque: the losses stacked and the efficiency.
+- **Worked example:** The DC machine of the course drive at its rated point: 384 W in the armature, 157 W of friction, 150 W in the iron and 200 W for the field beside 5.71 kW at the shaft: 86.5 %. Its winding follows the loss with a time constant of 20 min.
+- **Interactive figure:** Overload, eight steps from 1.1 to 2.5 times the rated current: the temperature of the winding against time and how long the overload may last.
 - **Batch:** 1
 
 ### 3. `transformer-tests-losses-and-regulation`
@@ -114,14 +119,14 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   2. show that three windings 120° apart with balanced currents make a field of constant size that turns at synchronous speed
   3. compute the synchronous speed from frequency and pole pairs, and reverse the field by swapping two phases
   4. relate the turning field to the space vector of the inverter lessons
-- **Prerequisites:** `three-phase-fundamentals`, `magnetic-circuits-and-inductance`, `force-torque-and-back-emf`
+- **Prerequisites:** `three-phase-fundamentals`, `magnetic-circuits-and-inductance`, `force-torque-and-back-emf`, `two-level-inverter-switching-states`
 - **Worked example:** The two AC machines of the course drive: four poles at 50 Hz turn the field at 1500 rpm, eight poles at 200 Hz at 3000 rpm.
 - **Interactive figure:** Time within one period, twelve steps of 30°: the three phase contributions and their sum moving round the air gap.
 - **Batch:** 1
 
 ### 5. `dc-machine-model-and-torque-speed-curve`
 
-- **Title:** The DC machine: armature circuit and torque-speed line · 直流电机：电枢回路与转矩-转速特性
+- **Title:** The DC machine: armature circuit and torque-speed line · 直流电机：电枢回路与机械特性
 - **Module:** `md.dc-machines`
 - **In one line:** Use the armature circuit and the machine constant to predict speed, torque and current at a load.
 - **The reader can:**
@@ -145,13 +150,13 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. identify the four quadrants and the direction of power in each, and say where braking energy goes
   4. refer an inertia and a torque through a gear
 - **Prerequisites:** `dc-machine-model-and-torque-speed-curve`, `rates-areas-and-first-order-equations`
-- **Worked example:** The DC machine of the course drive with its fan load and 0.10 kg m²: the run-up to 1496 rpm at rated torque, and the 1.23 kJ that braking sends back to the DC link.
-- **Interactive figure:** Torque limit of the drive, seven steps from 10 N m to 40 N m: speed against time during a start.
+- **Worked example:** The DC machine of the course drive with its fan load, which asks for 80 % of the rated torque at rated speed, and 0.10 kg m²: the run-up to rated speed under the 16 A limit, and the 1.23 kJ of kinetic energy that braking has to take out of the drive.
+- **Interactive figure:** Current limit of the drive, seven steps from 10 A to 16 A: speed against time during a start, and the limit below which the drive never reaches rated speed.
 - **Batch:** 2
 
 ### 7. `dc-drive-with-cascaded-control`
 
-- **Title:** The DC drive: a current loop inside a speed loop · 直流驱动：电流内环与转速外环
+- **Title:** The DC drive: a current loop inside a speed loop · 直流调速系统：电流内环与转速外环
 - **Module:** `md.drive-systems`
 - **In one line:** Design the inner current loop and the outer speed loop of a chopper-fed DC drive.
 - **The reader can:**
@@ -159,8 +164,8 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   2. tune the current controller on the armature circuit for the crossover of the course
   3. tune the speed controller a decade below it with the inertia as the plant, and read the phase margin
   4. set the current limit with anti-windup and follow a start and a load step
-- **Prerequisites:** `mechanical-load-and-four-quadrant-operation`, `cascaded-loops-limits-and-anti-windup`
-- **Worked example:** The DC machine of the course drive: a current loop at 502.5 Hz needs 63.1 Ω of proportional gain, a speed loop at 50.25 Hz needs 13.2 A s/rad; the start under the 16 A limit.
+- **Prerequisites:** `mechanical-load-and-four-quadrant-operation`, `cascaded-loops-limits-and-anti-windup`, `single-phase-inverter-and-pwm`
+- **Worked example:** The DC machine of the course drive on two legs of the inverter: a current loop at 502.5 Hz needs 63.1 Ω of proportional gain, a speed loop at 50.25 Hz needs 13.2 A s/rad; the start under the 16 A limit.
 - **Interactive figure:** Crossover of the speed loop, eight steps from 5 Hz to 150 Hz: the speed after a load step and the phase margin.
 - **Batch:** 2
 
@@ -175,22 +180,22 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. compute current, power factor, torque and efficiency at a slip, and follow the power from the terminals to the shaft
   4. read a nameplate against the circuit
 - **Prerequisites:** `windings-mmf-and-the-rotating-field`, `transformer-tests-losses-and-regulation`
-- **Worked example:** The induction machine of the course drive at 7.5 kW: slip 2.84 %, 1457 rpm, 14.1 A, power factor 0.835, 49.1 N m, efficiency 90.3 %.
+- **Worked example:** The induction machine of the course drive at 7.5 kW: slip 2.84 %, 1457 rpm, 14.3 A, power factor 0.840, 49.1 N m at the shaft, efficiency 90.2 %.
 - **Interactive figure:** Slip, ten steps from 0.5 % to 10 %: the power from the terminals to the shaft and the losses on the way.
 - **Batch:** 2
 
 ### 9. `induction-machine-torque-speed-and-starting`
 
-- **Title:** The torque-speed curve, starting and the two tests · 转矩-转速曲线、起动与两项试验
+- **Title:** The torque-speed curve, starting and the two tests · 机械特性、起动与两项试验
 - **Module:** `md.induction-machines`
-- **In one line:** Draw the torque-speed curve from the machine parameters and obtain them from two tests.
+- **In one line:** Draw the torque-speed curve from the machine parameters and say how two tests give them.
 - **The reader can:**
   1. derive the torque-speed curve with a Thévenin equivalent and find the breakdown torque and its slip
   2. compute the starting current and torque and compare the ways of starting
-  3. obtain the parameters from the no-load test and the locked-rotor test
+  3. say how the no-load test and the locked-rotor test give the parameters, as the two tests of the transformer do
   4. name the regions of the curve: motor, generator, brake
 - **Prerequisites:** `induction-machine-slip-and-equivalent-circuit`, `circuit-analysis-methods`
-- **Worked example:** The induction machine of the course drive: breakdown at 153 N m and a slip of 19.7 %; a direct start draws 85.7 A, six times the rated current, for 65 N m.
+- **Worked example:** The induction machine of the course drive: breakdown at 153 N m in the air gap and a slip of 19.7 %; a direct start draws 85.8 A, six times the rated current, for 65 N m.
 - **Interactive figure:** Rotor resistance, eight steps from 0.25 Ω to 2 Ω: the torque-speed curve, whose breakdown torque stays while its slip moves.
 - **Batch:** 2
 
@@ -202,11 +207,11 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **The reader can:**
   1. explain why a constant ratio of voltage to frequency keeps the flux, and draw the family of torque-speed curves it gives
   2. compute the voltage boost that the stator resistance asks for at low frequency
-  3. describe the region of constant torque and the region above base frequency, where the inverter has no more voltage
+  3. describe the region of constant torque and the region above rated frequency, where the voltage stays at the rated value of the machine and the flux falls
   4. state what open-loop control cannot do: hold the speed under load, answer fast
-- **Prerequisites:** `induction-machine-torque-speed-and-starting`, `third-harmonic-injection-and-svm`
-- **Worked example:** The induction machine of the course drive at 25 Hz and 200 V: the breakdown torque with and without boost, and the speed at rated torque.
-- **Interactive figure:** Frequency, twelve steps from 5 Hz to 75 Hz: the torque-speed curve and the operating point on the fan load.
+- **Prerequisites:** `induction-machine-torque-speed-and-starting`, `mechanical-load-and-four-quadrant-operation`, `third-harmonic-injection-and-svm`
+- **Worked example:** The induction machine of the course drive at 25 Hz and 200 V: the breakdown torque with and without the boost for the stator resistance, and the speed on the fan load.
+- **Interactive figure:** Frequency, twelve steps from 5 Hz to 60 Hz: the torque-speed curve and the operating point on the fan load.
 - **Batch:** 3
 
 ### 11. `synchronous-machine-field-and-reluctance-torque`
@@ -217,10 +222,10 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **The reader can:**
   1. explain how the field of the rotor and the field of the stator make a torque that depends on the angle between them, and why the rotor must turn at synchronous speed
   2. say where the EMF and the synchronous reactance of the network model come from
-  3. add the reluctance torque of a salient rotor and the two reactances that describe it
+  3. add the reluctance torque of a rotor whose two axes differ, and the two reactances that describe it
   4. describe the machine as a motor: excitation and power factor, starting and synchronising
 - **Prerequisites:** `windings-mmf-and-the-rotating-field`, `synchronous-generator-in-the-network`
-- **Worked example:** The permanent-magnet machine of the course drive read as a salient synchronous machine at 200 Hz: 5.0 Ω on the d axis, 12.6 Ω on the q axis; the two torques against the load angle and where their sum peaks.
+- **Worked example:** The permanent-magnet machine of the course drive read as a synchronous machine at 200 Hz: 7.5 Ω on the d axis, 12.6 Ω on the q axis. With buried magnets the d axis has the smaller reactance, the reverse of a wound rotor with salient poles, so the reluctance torque adds beyond 90° of load angle and the sum peaks there.
 - **Interactive figure:** Load angle, twelve steps from 0° to 165°: the torque of the excitation, the reluctance torque and their sum.
 - **Batch:** 3
 
@@ -234,23 +239,23 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   2. relate flux linkage, pole pairs and speed to the back-EMF and to the torque constant
   3. compute the torque of a current on the q axis and say what a current on the d axis adds
   4. read the ratings against the DC-link voltage of the inverter
-- **Prerequisites:** `synchronous-machine-field-and-reluctance-torque`, `two-level-inverter-switching-states`
-- **Worked example:** The permanent-magnet machine of the course drive: 0.30 Wb and four pole pairs give 1.8 N m/A; 30 N m takes 16.7 A; at 3000 rpm the back-EMF is 377 V against the 462 V the inverter can give.
-- **Interactive figure:** Speed, ten steps from 0 to 4500 rpm: the back-EMF against the voltage the inverter can give.
+- **Prerequisites:** `synchronous-machine-field-and-reluctance-torque`, `third-harmonic-injection-and-svm`, `dq-frame-and-current-loop`
+- **Worked example:** The permanent-magnet machine of the course drive: 0.25 Wb and four pole pairs give 1.5 N m/A; 30 N m takes 20 A peak (14.1 A RMS) on the q axis; at 3000 rpm the back-EMF is 314 V peak per phase against the 462 V the inverter can give.
+- **Interactive figure:** Speed, twelve steps from 500 rpm to 6000 rpm: the back-EMF against the voltage the inverter can give.
 - **Batch:** 3
 
 ### 13. `space-vectors-and-machine-dq-equations`
 
 - **Title:** dq models of AC machines: the machine as two DC circuits · 交流电机的 dq 模型：把电机看成两个直流回路
 - **Module:** `md.machine-dq-models`
-- **In one line:** Write the dq voltage and torque equations of a permanent-magnet and an induction machine with a stated convention.
+- **In one line:** Write the dq voltage and torque equations of a permanent-magnet machine with a stated convention, and say what changes for the induction machine.
 - **The reader can:**
   1. apply the transform of the inverter lessons to the stator of a machine, with the rotor angle and a stated convention
   2. write the dq voltage equations of the permanent-magnet machine and name the three kinds of term
   3. write the torque in dq and separate the torque of the magnets from the reluctance torque
-  4. write the induction machine in the frame of its rotor flux: the flux follows one current slowly, the torque the other at once
-- **Prerequisites:** `pmsm-construction-flux-and-back-emf`, `induction-machine-slip-and-equivalent-circuit`, `dq-frame-and-current-loop`
-- **Worked example:** The permanent-magnet machine of the course drive at 30 N m and 3000 rpm with no d-axis current: −209 V and 385 V on the two axes, 438.6 V in all, inside the 461.9 V of the inverter.
+  4. say what changes for the induction machine: no magnet stands behind its flux, a stator current builds it and it follows that current with the rotor time constant
+- **Prerequisites:** `pmsm-construction-flux-and-back-emf`, `induction-machine-slip-and-equivalent-circuit`
+- **Worked example:** The permanent-magnet machine of the course drive at 30 N m and 3000 rpm with no d-axis current: −251 V and 324 V on the two axes, 410.2 V in all, inside the 461.9 V of the inverter.
 - **Interactive figure:** Speed, seven steps from 0 to 3000 rpm: the voltage vector in the dq plane built from its terms, against the circle of the inverter.
 - **Batch:** 4
 
@@ -265,7 +270,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. close the speed loop a decade below with a torque limit and anti-windup
   4. simulate a start and a load step and read the two currents
 - **Prerequisites:** `space-vectors-and-machine-dq-equations`, `dc-drive-with-cascaded-control`
-- **Worked example:** The permanent-magnet machine of the course drive: proportional gains of 12.6 Ω and 31.6 Ω for the two axes at 502.5 Hz, a speed loop at 50.25 Hz, and the start to 3000 rpm under the current limit.
+- **Worked example:** The permanent-magnet machine of the course drive: proportional gains of 18.9 Ω and 31.6 Ω for the two axes at 502.5 Hz, 1.26 A s/rad for a speed loop at 50.25 Hz, and the start to 3000 rpm on the fan load under the current limit of 22.7 A peak.
 - **Interactive figure:** Speed at which a torque step arrives, seven steps from 0 to 3000 rpm: the two currents without decoupling, where the disturbance grows with speed.
 - **Batch:** 4
 
@@ -277,11 +282,11 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **The reader can:**
   1. draw the current limit and the voltage limit in the plane of the two currents and say how the voltage limit shrinks with speed
   2. find the current angle of most torque per ampere and what it gains over a current on the q axis alone
-  3. find the base speed and the current references above it, and where the range ends
+  3. find the base speed and the current references above it, and the largest torque at a speed
   4. state the risk at high speed: the back-EMF against the DC link if the inverter stops switching
 - **Prerequisites:** `field-oriented-control-of-pmsm`
-- **Worked example:** The permanent-magnet machine of the course drive at 12 A: 30.55 N m on the q axis alone, 32.11 N m at −4.83 A and 16.27 A; base speed 3213 rpm, the end of the range at 4750 rpm.
-- **Interactive figure:** Speed, twelve steps from 2000 rpm to 4750 rpm: the voltage limit closing over the current limit and the operating point moving along it.
+- **Worked example:** The permanent-magnet machine of the course drive at the current limit of 22.7 A peak: 34.0 N m on the q axis alone, 36.0 N m at −6.8 A and 21.7 A; base speed 3386 rpm at rated torque; 29.3 N m at 5000 rpm and 23.4 N m at 6000 rpm, nearly constant power; at 9000 rpm the back-EMF alone is twice what the DC link can take.
+- **Interactive figure:** Speed, twelve steps from 2500 rpm to 8000 rpm: the voltage limit closing over the current limit and the point of largest torque moving along it.
 - **Batch:** 4
 
 ### 16. `field-oriented-control-of-induction-machines`
@@ -290,7 +295,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **Module:** `md.foc`
 - **In one line:** Explain rotor-flux orientation and the slip relation of indirect field-oriented control.
 - **The reader can:**
-  1. explain orientation on the rotor flux: one current sets the flux slowly, the other the torque at once
+  1. explain why the controller must compute where the rotor flux is, and how it does so from the two currents and the speed
   2. compute the flux current, the torque current and the slip frequency that keeps the orientation
   3. show what a wrong rotor time constant in the controller does to torque and flux
   4. compare the result with volts-per-hertz control, and direct with indirect orientation
@@ -324,9 +329,12 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | rotating field | 旋转磁场 |
 | synchronous speed | 同步转速 |
 | pole pairs | 极对数 |
-| slip | 转差率 |
+| slip; slip at breakdown | 转差率；临界转差率 |
 | breakdown torque | 最大转矩 |
+| torque-speed characteristic | 机械特性 |
 | no-load test, locked-rotor test | 空载试验、堵转试验 |
+| converter | 变换器 |
+| DC drive | 直流调速系统 |
 | open-circuit test, short-circuit test | 空载试验、短路试验 |
 | voltage regulation | 电压调整率 |
 | volts-per-hertz control | 恒压频比控制 |
@@ -340,7 +348,7 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | four quadrants | 四象限 |
 | moment of inertia | 转动惯量 |
 | rotor time constant | 转子时间常数 |
-| rotor-flux orientation | 转子磁场定向 |
+| rotor-flux orientation | 转子磁链定向 |
 | permanent-magnet synchronous machine | 永磁同步电机 |
-| induction machine | 感应电机 |
+| induction machine (also 异步电机) | 感应电机 |
 | nameplate | 铭牌 |

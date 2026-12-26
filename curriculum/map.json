@@ -398,7 +398,7 @@
         {
           "id": "ps.per-unit",
           "lessons": [
-            "per-unit-system"
+            "per-unit-network-and-single-line-diagram"
           ]
         },
         {
@@ -720,7 +720,8 @@
       "prerequisites": [
         "three-phase-fundamentals",
         "magnetic-circuits-and-inductance",
-        "force-torque-and-back-emf"
+        "force-torque-and-back-emf",
+        "two-level-inverter-switching-states"
       ]
     },
     {
@@ -756,7 +757,8 @@
       "learning_objective": "Design the inner current loop and the outer speed loop of a chopper-fed DC drive.",
       "prerequisites": [
         "mechanical-load-and-four-quadrant-operation",
-        "cascaded-loops-limits-and-anti-windup"
+        "cascaded-loops-limits-and-anti-windup",
+        "single-phase-inverter-and-pwm"
       ]
     },
     {
@@ -777,7 +779,7 @@
       "title": "The torque-speed curve, starting and the two tests",
       "module": "md.induction-machines",
       "language": "en",
-      "learning_objective": "Draw the torque-speed curve from the machine parameters and obtain them from two tests.",
+      "learning_objective": "Draw the torque-speed curve from the machine parameters and say how two tests give them.",
       "prerequisites": [
         "induction-machine-slip-and-equivalent-circuit",
         "circuit-analysis-methods"
@@ -792,6 +794,7 @@
       "learning_objective": "Explain why voltage is scaled with frequency and what limits open-loop scalar control.",
       "prerequisites": [
         "induction-machine-torque-speed-and-starting",
+        "mechanical-load-and-four-quadrant-operation",
         "third-harmonic-injection-and-svm"
       ]
     },
@@ -816,7 +819,8 @@
       "learning_objective": "Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant.",
       "prerequisites": [
         "synchronous-machine-field-and-reluctance-torque",
-        "two-level-inverter-switching-states"
+        "third-harmonic-injection-and-svm",
+        "dq-frame-and-current-loop"
       ]
     },
     {
@@ -825,11 +829,10 @@
       "title": "dq models of AC machines: the machine as two DC circuits",
       "module": "md.machine-dq-models",
       "language": "en",
-      "learning_objective": "Write the dq voltage and torque equations of a permanent-magnet and an induction machine with a stated convention.",
+      "learning_objective": "Write the dq voltage and torque equations of a permanent-magnet machine with a stated convention, and say what changes for the induction machine.",
       "prerequisites": [
         "pmsm-construction-flux-and-back-emf",
-        "induction-machine-slip-and-equivalent-circuit",
-        "dq-frame-and-current-loop"
+        "induction-machine-slip-and-equivalent-circuit"
       ]
     },
     {
@@ -1545,13 +1548,14 @@
       "language": "en",
       "learning_objective": "Predict the I-V curve of a string, also with a shaded module and bypass diodes.",
       "prerequisites": [
-        "solar-pv-fundamentals"
+        "solar-pv-fundamentals",
+        "diodes-and-transistors-as-switches"
       ]
     },
     {
       "slug": "maximum-power-point-tracking",
       "kind": "planned",
-      "title": "Maximum power point tracking: letting the converter find the knee",
+      "title": "Maximum power point tracking: how the converter finds the point and stays on it",
       "module": "re.mppt",
       "language": "en",
       "learning_objective": "Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.",
@@ -1568,7 +1572,7 @@
       "language": "en",
       "learning_objective": "Estimate the energy an array yields in a day from irradiance and temperature.",
       "prerequisites": [
-        "maximum-power-point-tracking",
+        "pv-modules-strings-and-partial-shading",
         "energy-power-and-conversion-efficiency"
       ]
     },
@@ -1581,6 +1585,7 @@
       "learning_objective": "Compare string, central and module-level conversion and state what the grid-side inverter controls.",
       "prerequisites": [
         "solar-resource-and-array-yield",
+        "maximum-power-point-tracking",
         "dq-frame-and-current-loop",
         "cascaded-loops-limits-and-anti-windup"
       ]
@@ -1591,7 +1596,7 @@
       "title": "Storage: energy, power and how often",
       "module": "re.storage",
       "language": "en",
-      "learning_objective": "Size storage by energy, power and cycle count for a given duty.",
+      "learning_objective": "Describe a store by energy, power and duration and size one for a duty.",
       "prerequisites": [
         "energy-power-and-conversion-efficiency",
         "steady-state-equivalent-circuit-and-efficiency"
@@ -1642,7 +1647,8 @@
       "prerequisites": [
         "wind-turbine-power-and-control-regions",
         "induction-machine-slip-and-equivalent-circuit",
-        "diode-rectifiers-single-and-three-phase"
+        "force-torque-and-back-emf",
+        "two-level-inverter-switching-states"
       ]
     },
     {
@@ -1665,7 +1671,7 @@
       "language": "en",
       "learning_objective": "Quantify the ramp of a plant under a passing cloud and size what smooths it.",
       "prerequisites": [
-        "hosting-capacity-and-voltage-rise",
+        "pv-inverter-architectures",
         "storage-technologies-and-sizing"
       ]
     },
@@ -1703,6 +1709,7 @@
       "learning_objective": "Size PV, storage and converter ratings for a site from load and resource data.",
       "prerequisites": [
         "rule-based-and-optimal-dispatch",
+        "hosting-capacity-and-voltage-rise",
         "converter-specification-to-design-review"
       ]
     },
@@ -1775,12 +1782,12 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "per-unit-system",
+      "slug": "per-unit-network-and-single-line-diagram",
       "kind": "planned",
-      "title": "The per-unit system: one base for the whole network",
+      "title": "The network in per unit: from single-line diagram to impedance diagram",
       "module": "ps.per-unit",
       "language": "en",
-      "learning_objective": "Convert a network with two voltage levels to per unit on a common base and back.",
+      "learning_objective": "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.",
       "prerequisites": [
         "three-phase-fundamentals"
       ]
@@ -1793,7 +1800,7 @@
       "language": "en",
       "learning_objective": "Find the voltage drop and the loss of a feeder from the power it carries.",
       "prerequisites": [
-        "per-unit-system"
+        "per-unit-network-and-single-line-diagram"
       ]
     },
     {
@@ -1802,9 +1809,9 @@
       "title": "Transformers in the network: connections, vector groups and taps",
       "module": "ps.transformers",
       "language": "en",
-      "learning_objective": "Predict the ratio, the phase shift and the voltage drop of a three-phase transformer, and choose a tap.",
+      "learning_objective": "Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.",
       "prerequisites": [
-        "per-unit-system",
+        "lines-and-cables",
         "transformer-design-for-converters"
       ]
     },
@@ -1816,7 +1823,7 @@
       "language": "en",
       "learning_objective": "Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance.",
       "prerequisites": [
-        "per-unit-system",
+        "per-unit-network-and-single-line-diagram",
         "phasors-impedance-and-ac-power"
       ]
     },
@@ -1842,6 +1849,7 @@
       "learning_objective": "Solve the course network in Python and interpret voltages, flows and losses.",
       "prerequisites": [
         "power-flow-problem-and-bus-admittance",
+        "synchronous-generator-in-the-network",
         "python-for-engineering-calculations"
       ]
     },
@@ -1915,8 +1923,8 @@
       "language": "en",
       "learning_objective": "Draw the curve of voltage against delivered power and find its limit.",
       "prerequisites": [
-        "lines-and-cables",
-        "newton-raphson-power-flow"
+        "newton-raphson-power-flow",
+        "symmetrical-fault-currents"
       ]
     },
     {
@@ -1925,7 +1933,7 @@
       "title": "Frequency control: inertia, droop and bringing the frequency back",
       "module": "ps.grid-control",
       "language": "en",
-      "learning_objective": "Compute the first rate of change of frequency, the steady deviation and the sharing between units after a load step.",
+      "learning_objective": "Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.",
       "prerequisites": [
         "swing-equation-and-equal-area-criterion",
         "feedback-loop-gain-and-stability-margins"
@@ -1962,7 +1970,6 @@
       "language": "en",
       "learning_objective": "Explain how a PLL-synchronised current-controlled converter injects active and reactive power.",
       "prerequisites": [
-        "three-phase-fundamentals",
         "dq-frame-and-current-loop",
         "feedback-loop-gain-and-stability-margins"
       ]

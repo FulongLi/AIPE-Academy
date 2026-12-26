@@ -13,7 +13,8 @@ The plant (all of it assumed and describing no product and no site)
     PV array      2 strings of 18 modules; the module is the synthetic 60-cell module of labs/renewable-energy/pv_model.py
     PV converter  a boost converter from the array to the DC bus; it tracks the maximum power point
     battery       128 cells in series, 50 Ah, on the DC bus through a bidirectional converter
-    wind turbine  4.6 m rotor, 5 kW, a permanent-magnet generator with a rectifier on the DC bus
+    wind turbine  4.6 m rotor, 5 kW, a permanent-magnet generator with an active rectifier on the DC bus (a three-phase
+                  bridge like the inverter's, which sets the torque of the generator and so the speed of the rotor)
     DC bus        800 V: the DC link of the three-phase inverter of the course (labs/power-electronics/inverter_core.py)
     inverter      10 kW to the 400 V network; it stands at bus 4 of the course network (labs/power-systems/network_design.py)
     site load     a daily profile on the AC side of the inverter
@@ -21,7 +22,8 @@ The plant (all of it assumed and describing no product and no site)
 The day (synthetic)
 -------------------
 Irradiance, ambient temperature, wind speed, load and tariff over one day are formulas of the hour, written here. They
-are synthetic: no measured series and no data set stand behind them, and they describe no place and no date.
+are synthetic: no measured series and no data set stand behind them, and they describe no place and no date. The day
+is one of many alike: the battery ends it at the state of charge it began with.
 
 What is assumed
 ---------------
@@ -55,6 +57,7 @@ MODEL = "aipe-academy-course-plant-1"
 INVERTER = inverter_core.OperatingPoint()   # 800 V DC link, 400 V, 50 Hz, 10 kW
 DC_BUS = INVERTER.v_dc                       # V
 INVERTER_EFFICIENCY = 0.988                  # at rated power: the requirement of the design review of the course
+DC_LINK_CAPACITANCE = 1.0e-3                 # F, the capacitor of the DC bus that the voltage loop of the inverter holds
 
 # ----------------------------------------------------------------------------- the PV array
 PV_MODULE = pv_model.default_parameters()    # 60 cells, 9.0 A, 37.5 V at standard test conditions
@@ -74,11 +77,13 @@ CELL_CAPACITY = 50.0             # Ah
 CELL_NOMINAL = 3.2               # V
 CELL_MAX = 3.65                  # V, end of charge
 CELL_MIN = 2.50                  # V, end of discharge
-CELL_R0 = 2.0e-3                 # Ohm, series resistance
-CELL_R1 = 1.0e-3                 # Ohm, of the one RC pair
+CELL_R0 = 3.0e-3                 # Ohm, series resistance
+CELL_R1 = 2.0e-3                 # Ohm, of the one RC pair
 CELL_TAU = 30.0                  # s, of the one RC pair
-OCV_CURVE = ((0.0, 2.80), (0.1, 3.20), (0.2, 3.25), (0.5, 3.30), (0.8, 3.33), (0.9, 3.35), (1.0, 3.60))  # (state of charge, V per cell)
+OCV_CURVE = ((0.0, 2.80), (0.1, 3.20), (0.2, 3.25), (0.5, 3.30), (0.8, 3.33), (0.9, 3.35), (1.0, 3.65))  # (state of charge, V per cell)
 SOC_WINDOW = (0.10, 0.90)        # the state of charge the plant keeps the battery within
+SOC_START = 0.50                 # at midnight; the day ends where it began
+CHARGE_CUT_OFF = 0.05            # 1/h: a full charge ends when the current has fallen to this share of the capacity
 BATTERY_C_RATE = 0.5             # 1/h: largest charge and discharge current over the capacity
 BATTERY_CONVERTER_EFFICIENCY = 0.98   # each way, taken as constant
 COULOMBIC_EFFICIENCY = 0.995     # charge returned over charge stored
@@ -89,7 +94,7 @@ ROTOR_DIAMETER = 4.6             # m
 WIND_RATED_POWER = 5.0e3         # W, electrical, at the DC bus
 CP_MAX = 0.42                    # largest power coefficient
 TIP_SPEED_RATIO = 7.0            # at which the power coefficient is largest
-WIND_EFFICIENCY = 0.90           # generator and rectifier, taken as constant
+WIND_EFFICIENCY = 0.90           # generator and active rectifier, taken as constant
 CUT_IN = 3.0                     # m/s
 CUT_OUT = 20.0                   # m/s
 AIR_DENSITY = 1.225              # kg/m^3
@@ -102,10 +107,12 @@ SUNRISE, SUNSET = 6.0, 18.0      # h
 IRRADIANCE_PEAK = 1000.0         # W/m^2 in the plane of the array, at noon
 IRRADIANCE_EXPONENT = 1.5        # of the sine that shapes the clear day
 CLOUD = (13.0, 14.5, 0.35)       # from, to (h) and the share of the clear-day irradiance that remains under the cloud
+CLOUD_EDGE = 30.0                # s that the edge of the cloud takes to cross the array, at its coming and at its going
+RAMP_LIMIT = 0.10                # of the inverter rating per minute: the ramp the plant holds its output to
 AMBIENT_MEAN, AMBIENT_SWING, AMBIENT_WARMEST = 15.0, 7.0, 15.0   # degC, K, h
-WIND_DAY = (6.0, 2.0, 21.0, 1.0, 5.0)   # mean (m/s), daily swing (m/s), hour of its peak, gust swing (m/s), gust period (h)
-LOAD_BASE = 1.2e3                # W
-LOAD_BUMPS = ((7.5, 1.2, 2.0e3), (19.0, 1.8, 3.5e3))   # (hour of the peak, width in h, height in W)
+WIND_DAY = (6.0, 2.0, 21.0, 1.0, 4.8)   # mean (m/s), daily swing (m/s), hour of its peak, gust swing (m/s), gust period (h)
+LOAD_BASE = 2.4e3                # W
+LOAD_BUMPS = ((7.5, 1.2, 4.0e3), (19.0, 1.8, 7.0e3))   # (hour of the peak, width in h, height in W)
 TARIFF_PEAK = (17.0, 21.0)       # h: the hours of the high price
 TARIFF = {"peak": 0.30, "off_peak": 0.15, "export": 0.05}   # money per kWh; a made-up tariff in no currency
 
@@ -198,11 +205,18 @@ def hours() -> list[float]:
 
 
 def irradiance(hour: float, cloud: bool = False) -> float:
-    """W/m^2 in the plane of the array on the clear day; with `cloud`, the same day with one passing cloud."""
+    """W/m^2 in the plane of the array on the clear day; with `cloud`, the same day with one passing cloud.
+
+    The cloud comes at CLOUD[0] and goes at CLOUD[1]; each edge takes CLOUD_EDGE seconds, over which the irradiance
+    changes in a straight line. The 15-minute samples of `day` fall beside the edges; a lesson on ramps samples finer."""
     if not SUNRISE < hour < SUNSET:
         return 0.0
     clear = IRRADIANCE_PEAK * math.sin(math.pi * (hour - SUNRISE) / (SUNSET - SUNRISE)) ** IRRADIANCE_EXPONENT
-    return clear * (CLOUD[2] if cloud and CLOUD[0] <= hour < CLOUD[1] else 1.0)
+    if not cloud:
+        return clear
+    edge = CLOUD_EDGE / 3600.0
+    depth = min(1.0, max(0.0, (hour - CLOUD[0]) / edge)) - min(1.0, max(0.0, (hour - CLOUD[1]) / edge))
+    return clear * (1.0 - (1.0 - CLOUD[2]) * depth)
 
 
 def ambient(hour: float) -> float:
@@ -215,7 +229,10 @@ def wind_speed(hour: float) -> float:
 
 
 def site_load(hour: float) -> float:
-    return LOAD_BASE + sum(height * math.exp(-0.5 * ((hour - centre) / width) ** 2) for centre, width, height in LOAD_BUMPS)
+    """W drawn on the AC side: a base and two bumps, each counted by its distance round the clock so that the day closes."""
+    def distance(centre: float) -> float:
+        return min(abs(hour - centre), 24.0 - abs(hour - centre))
+    return LOAD_BASE + sum(height * math.exp(-0.5 * (distance(centre) / width) ** 2) for centre, width, height in LOAD_BUMPS)
 
 
 def tariff(hour: float) -> float:
@@ -248,7 +265,7 @@ def design() -> dict:
     return {
         "model": MODEL,
         "validation_status": "assumed design data and a synthetic day; not a measurement",
-        "dc_bus": q(DC_BUS, "V"),
+        "dc_bus": q(DC_BUS, "V"), "dc_link_capacitance": q(DC_LINK_CAPACITANCE, "F"),
         "inverter": {"power": q(INVERTER.power, "W"), "efficiency": q(INVERTER_EFFICIENCY, "1"), "network_bus": 4,
                      "cable_r": q(network_design.cable_ohms(network_design.CABLE_B_LENGTH).real, "Ohm"),
                      "cable_x": q(network_design.cable_ohms(network_design.CABLE_B_LENGTH).imag, "Ohm")},
@@ -261,7 +278,8 @@ def design() -> dict:
                "duty_at_mpp": q(1.0 - stc["v_mp"] / DC_BUS, "1"), "mppt_step": q(MPPT_STEP, "V"), "mppt_period": q(MPPT_PERIOD, "s")},
         "battery": {"cells": CELLS, "capacity": q(CELL_CAPACITY, "Ah"), "cell_nominal": q(CELL_NOMINAL, "V"), "cell_max": q(CELL_MAX, "V"),
                     "cell_min": q(CELL_MIN, "V"), "cell_r0": q(CELL_R0, "Ohm"), "cell_r1": q(CELL_R1, "Ohm"), "cell_tau": q(CELL_TAU, "s"),
-                    "ocv_curve": [list(point) for point in OCV_CURVE], "soc_window": list(SOC_WINDOW),
+                    "ocv_curve": [list(point) for point in OCV_CURVE], "soc_window": list(SOC_WINDOW), "soc_start": q(SOC_START, "1"),
+                    "charge_cut_off_current": q(CHARGE_CUT_OFF * CELL_CAPACITY, "A"),
                     "nominal_voltage": q(pack["nominal_voltage"], "V"), "max_voltage": q(pack["max_voltage"], "V"),
                     "min_voltage": q(pack["min_voltage"], "V"), "energy": q(pack["energy"], "Wh"), "usable_energy": q(pack["usable_energy"], "Wh"),
                     "current": q(pack["current"], "A"), "power": q(pack["power"], "W"), "r0": q(pack["r0"], "Ohm"), "r1": q(pack["r1"], "Ohm"),
@@ -278,6 +296,7 @@ def design() -> dict:
                 "with_cloud": {name: q(value, "Wh/m2" if name == "irradiance" else "Wh") for name, value in cloudy["energy"].items()},
                 "load_peak": q(max(clear["load"]), "W"), "pv_peak": q(max(clear["pv_power"]), "W"),
                 "wind_speed_range": [q(min(clear["wind_speed"]), "m/s"), q(max(clear["wind_speed"]), "m/s")],
+                "cloud_edge": q(CLOUD_EDGE, "s"), "ramp_limit": q(RAMP_LIMIT, "1/min"),
                 "tariff": dict(TARIFF), "tariff_peak_hours": list(TARIFF_PEAK)},
         "assumed": ASSUMED,
     }
@@ -288,7 +307,8 @@ def table() -> list[str]:
     stc, cold, pack, clear, cloudy = array_point(), array_point(cell_temperature=PV_COLD_CELL), battery(), day(), day(cloud=True)
     module = module_point()
     rows = [
-        ("DC bus and inverter", f"{DC_BUS:.0f} V; {INVERTER.power / 1e3:.0f} kW to the 400 V network at bus 4 of the course network, efficiency {INVERTER_EFFICIENCY * 100:.1f} %"),
+        ("DC bus and inverter", f"{DC_BUS:.0f} V, {DC_LINK_CAPACITANCE * 1e3:.0f} mF; {INVERTER.power / 1e3:.0f} kW to the 400 V network at bus 4 of the course network, "
+                                f"efficiency {INVERTER_EFFICIENCY * 100:.1f} %"),
         ("PV module", f"60 cells, {module['p_mp']:.1f} W at {module['v_mp']:.2f} V and {module['i_mp']:.3f} A, open circuit {module['v_oc']:.1f} V (standard test conditions)"),
         ("PV array", f"{PV_STRINGS} strings of {PV_MODULES_PER_STRING} modules: {stc['p_mp'] / 1e3:.2f} kW at {stc['v_mp']:.1f} V and {stc['i_mp']:.2f} A; "
                      f"open circuit {stc['v_oc']:.0f} V, short circuit {stc['i_sc']:.0f} A"),
@@ -303,15 +323,18 @@ def table() -> list[str]:
         ("Battery cell, open circuit", ", ".join(f"{v:.2f} V at {s * 100:.0f} %" for s, v in OCV_CURVE)),
         ("Battery pack", f"{pack['min_voltage']:.0f} V to {pack['max_voltage']:.1f} V; {pack['r0'] * 1e3:.0f} mOhm in series, {pack['r1'] * 1e3:.0f} mOhm with {pack['c1']:.0f} F"),
         ("Battery limits", f"{pack['current']:.0f} A ({BATTERY_C_RATE:.1f} C), {pack['power'] / 1e3:.2f} kW at nominal voltage; "
-                           f"state of charge {SOC_WINDOW[0] * 100:.0f} % to {SOC_WINDOW[1] * 100:.0f} %: {pack['usable_energy'] / 1e3:.2f} kWh"),
+                           f"state of charge {SOC_WINDOW[0] * 100:.0f} % to {SOC_WINDOW[1] * 100:.0f} %: {pack['usable_energy'] / 1e3:.2f} kWh; "
+                           f"{SOC_START * 100:.0f} % at midnight, at the start and at the end of the day"),
+        ("Battery, full charge", f"at {pack['current']:.0f} A up to {CELL_MAX:.2f} V per cell, then at that voltage until the current has fallen to {CHARGE_CUT_OFF * CELL_CAPACITY:.1f} A"),
         ("Battery efficiencies", f"converter {BATTERY_CONVERTER_EFFICIENCY * 100:.0f} % each way, coulombic {COULOMBIC_EFFICIENCY * 100:.1f} %; balancing current {BALANCING_CURRENT:.1f} A"),
         ("Wind turbine", f"{ROTOR_DIAMETER:.1f} m rotor ({swept_area():.2f} m2), {WIND_RATED_POWER / 1e3:.0f} kW at the DC bus; "
-                         f"power coefficient {CP_MAX:.2f} at tip-speed ratio {TIP_SPEED_RATIO:.0f}; generator and rectifier {WIND_EFFICIENCY * 100:.0f} %"),
+                         f"power coefficient {CP_MAX:.2f} at tip-speed ratio {TIP_SPEED_RATIO:.0f}; generator and active rectifier {WIND_EFFICIENCY * 100:.0f} %"),
         ("Wind turbine, speeds", f"cut-in {CUT_IN:.0f} m/s, rated {rated_wind_speed():.2f} m/s "
                                  f"({TIP_SPEED_RATIO * rated_wind_speed() / (ROTOR_DIAMETER / 2.0) * 30.0 / math.pi:.0f} rpm), cut-out {CUT_OUT:.0f} m/s; air {AIR_DENSITY:.3f} kg/m3"),
         ("Wind at the site", f"Weibull distribution, shape {WEIBULL_SHAPE:.0f}, scale {weibull_scale():.2f} m/s, mean {WIND_MEAN:.0f} m/s"),
         ("Synthetic day", f"{len(hours())} samples of {DAY_STEP * 60:.0f} min; sun from {SUNRISE:.0f} h to {SUNSET:.0f} h, {IRRADIANCE_PEAK:.0f} W/m2 at noon; "
-                          f"cloud from {CLOUD[0]:.0f} h to {CLOUD[1]:.1f} h leaves {CLOUD[2] * 100:.0f} %"),
+                          f"cloud from {CLOUD[0]:.0f} h to {CLOUD[1]:.1f} h leaves {CLOUD[2] * 100:.0f} %, each edge in {CLOUD_EDGE:.0f} s"),
+        ("Ramp limit", f"{RAMP_LIMIT * 100:.0f} % of the inverter rating per minute"),
         ("Synthetic day, energies", f"sun {clear['energy']['irradiance'] / 1e3:.2f} kWh/m2, PV {clear['energy']['pv_power'] / 1e3:.1f} kWh "
                                     f"({cloudy['energy']['pv_power'] / 1e3:.1f} kWh with the cloud), wind {clear['energy']['wind_power'] / 1e3:.1f} kWh, "
                                     f"load {clear['energy']['load'] / 1e3:.1f} kWh"),

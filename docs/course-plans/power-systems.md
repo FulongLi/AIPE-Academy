@@ -12,23 +12,24 @@ textbook was opened, quoted or followed for it, and every figure of the lessons 
 
 ## Scope and order
 
-Twenty lessons in fifteen modules, in the order of the map, after the reference lesson on three-phase systems that the subject already has. The course goes from per-unit, through cables, transformers and the generator, to power flow, faults and protection; then stability and frequency control; then the converter in the grid, which is where this project's own work lies: the grid-following converter and its PLL, grid codes and fault ride-through, weak grids, grid-forming control, converter-dominated systems, DC networks and microgrids. The module on solid-state transformers keeps its three articles of the AIPE website and gets no lesson.
+Twenty lessons in fifteen modules, in the order of the map, after the reference lesson on three-phase systems that the subject already has. The course goes from the network in per unit, through cables, transformers and the generator, to power flow, faults and protection; then stability and frequency control; then the converter in the grid, which is where this project's own work lies: the grid-following converter and its PLL, grid codes and fault ride-through, weak grids, grid-forming control, converter-dominated systems, DC networks and microgrids. The module on solid-state transformers keeps its three articles of the AIPE website and gets no lesson.
 
-No module was merged or dropped: each of the fifteen holds at least one lesson or article, and the module ids stay as they are. Three lessons of the earlier list were not taken up (`docs/roadmap.md` says why): bus types are taught with the power-flow problem and not in a lesson of their own; the linear (DC) power flow is a transmission method that fails in a network whose cables have more resistance than reactance, as this one's do; and small-signal stability of machines gave way to voltage stability, which the weak-grid lesson builds on.
+No module was merged or dropped: each of the fifteen holds at least one lesson or article, and the module ids stay as they are. Against the earlier list (`docs/roadmap.md` says why for each): the reference lesson already teaches the per-unit system, so the first lesson applies it to a whole network and does not teach it again; bus types are taught with the power-flow problem and not in a lesson of their own; the linear (DC) power flow is a transmission method that fails in a network whose cables have more resistance than reactance, as this one's do; and small-signal stability of machines gave way to voltage stability, which the weak-grid lesson builds on. Voltage and reactive-power control has no lesson of its own: taps are in the transformer lesson, excitation in the generator lesson, compensation in the voltage-stability lesson and the converter's part in the grid-code lesson.
 
 ## Taught elsewhere, and not again here
 
-- **Three-phase quantities, and a first look at per unit:** `three-phase-fundamentals`, the reference lesson of this subject (thirteen-section form, English only). It stays as it is: a side entrance of the reading order that leads into the course, as the buck reference lesson does in Power Electronics. `per-unit-system` takes the per-unit idea it introduces to a network with two voltage levels and a change of base.
+- **Three-phase quantities and the per-unit system** (bases, change of base, why the ideal transformer vanishes): `three-phase-fundamentals`, the reference lesson of this subject (thirteen-section form, English only). It stays as it is: a side entrance of the reading order that leads into the course, as the buck reference lesson does in Power Electronics. The first lesson here applies its rules to the whole course network and teaches none of them again.
 - **Phasors and complex power:** `phasors-impedance-and-ac-power`, `complex-numbers-for-ac-circuits` (Foundations).
 - **The transformer as a circuit** (ideal transformer, magnetising and leakage inductance): `transformer-design-for-converters` (Power Electronics). The transformer lesson here places it in the network; its tests, losses and regulation are `transformer-tests-losses-and-regulation` (Machines and Drives).
 - **The dq frame and the current loop of the inverter:** `dq-frame-and-current-loop`. The grid-following lesson adds the PLL and the references; it does not teach the loop again.
 - **Where the EMF and the reactance of a synchronous machine come from:** `synchronous-machine-field-and-reluctance-torque` (Machines and Drives). The generator lesson here takes the machine as a voltage behind a reactance and derives the phasor diagram and the power angle, once, for both subjects.
+- **Sharing a load by droop** is computed once for each pair: one unit and its deviation in `frequency-control-and-droop`, the converter alone in `grid-forming-converters`, generator set and converter together in `microgrid-structure-and-droop-control`.
 - **Feedback, margins and the impedance view of two connected systems:** `feedback-loop-gain-and-stability-margins`, `input-filter-design-and-loop-interaction`.
 - **Voltage rise from generation on a feeder and hosting capacity:** `hosting-capacity-and-voltage-rise` (Renewable Energy), which uses the feeder of this course.
 
 ## The running design: the course network
 
-One small low-voltage network behind an 11 kV connection: four buses, one transformer, two cables, one load, a generator set and the three-phase inverter of the power-electronics course as the converter-interfaced source. Every lesson computes with it, on one base of 100 kVA. `labs/power-systems/network_design.py` holds every number once; its head has the single-line sketch. In the base case the generator set is off and bus 3 sits just inside the voltage band, which is what makes taps, reactive power and the converter worth a lesson each.
+One small low-voltage network behind an 11 kV connection: four buses, one transformer, two cables, one load, a generator set and the three-phase inverter of the power-electronics course as the converter-interfaced source. Every lesson computes with it, on one base of 100 kVA. `labs/power-systems/network_design.py` holds every number once; its head has the single-line sketch. In a power flow bus 1 is the slack bus. In the base case the generator set is off and bus 3 sits just inside the voltage band, which gives the tap changer and the power factor of the load something to do. The converter is small against this network (a short-circuit ratio of 123 at bus 4): its reactive power moves its bus by a quarter of a per cent. The lessons on the converter in the grid therefore also compute with the weak connection of the design, the converter behind a pure reactance for a short-circuit ratio from 20 down to 1.5. The design also holds the two other cases the lessons use: the generator set on, holding the voltage of bus 2, and the island.
 
 `python labs/power-systems/network_design.py` prints the design; this is its output, and a test keeps it so:
 
@@ -47,35 +48,41 @@ Load at bus 3                 40 kW at power factor 0.9 lagging: 0.400 + j0.1937
 Converter at bus 4            10 kW (0.1 pu), rating 11.11 kVA, 16.04 A; into a fault 1.2 times that: 19.2 A
 Generator set G at bus 2      60 kVA, 48 kW; x_d 1.80, x_d' 0.25, x_d'' 0.15 pu on its rating
 G on the common base          x_d 3.000, x_d' 0.4167, x_d'' 0.250 pu
-G dynamics                    inertia constant 1.0 s on its rating; droop 4 %; converter droop 4 %
+G dynamics                    inertia constant 1.0 s on its rating; droop 4 %, governor lag 0.5 s; converter droop 4 %, virtual inertia 2 s
+Case: generator on            G delivers 30 kW and holds bus 2 at 1.0 pu
+Case: island                  G carries 30 kW alone; load step 10 kW
+Converter in a dip            below 0.9 pu: 2 pu of reactive current per pu of missing voltage, within 1.2 pu in all
+Converter, voltage support    no reactive power within 2 % of nominal, all of it at 5 %; PLL bandwidth 20 Hz
 Three-phase fault at bus 2    0.0100 + j0.0437 pu; 2.229 MVA, 3.22 kA from the grid
 Three-phase fault at bus 3    0.0900 + j0.0637 pu; 0.907 MVA, 1.31 kA from the grid
 Three-phase fault at bus 4    0.0500 + j0.0537 pu; 1.362 MVA, 1.97 kA from the grid
 Short-circuit ratio at bus 4  123 for the one converter
+Weak connection               pure reactance for a ratio of 20, 10, 5, 3, 2, 1.5: 0.72 to 9.6 Ohm on the converter's base of 14.4 Ohm
 Voltage band                  5 % either side of nominal
 Relay law                     t = TMS * A / (M ** B - 1), M = current / pick-up current; A = 10 s, B = 1; grading margin 0.3 s
+Relay pick-up                 100 A on cable A, 180 A on the incomer of bus 2
 DC variant of feeder B        800 V between the poles; droop 5 % of that at rated current
 ```
 
-**Rules for the labs.** A lab of this subject imports `network_design` and takes every parameter of the network from it; it restates none. A lesson that needs a variation (a longer cable, a weaker grid, the island) makes it an argument of its lab with the course network as the default, and says in its text what was varied. The voltage band, the relay law and the converter's fault current are assumed and are said to be assumed wherever they are used; a grid code or a relay standard is described in words and none of its numbers is reproduced. Nothing is a measurement.
+**Rules for the labs.** A lab of this subject imports `network_design` and takes every parameter of the network from it; it restates none. A lesson that needs a variation (a longer cable, a weaker grid, the island) makes it an argument of its lab with the course network as the default, and says in its text what was varied. A parameter that a lesson needs and the design does not hold is asked for and added to the design, not to a lab. The voltage band, the relay law and its pick-up currents, the converter's fault current and its reactive current in a dip are assumed and are said to be assumed wherever they are used; a grid code or a relay standard is described in words and none of its numbers is reproduced. Nothing is a measurement.
 
 ## Lessons
 
 Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-template-visual.md`, `docs/curriculum-guide.md`). The worked example and the interactive figure named here are the ones the lesson carries; the numbers quoted are what the running design gives, and the lab of the lesson computes them again.
 
-### 1. `per-unit-system`
+### 1. `per-unit-network-and-single-line-diagram`
 
-- **Title:** The per-unit system: one base for the whole network · 标幺值系统：全网一个基准
+- **Title:** The network in per unit: from single-line diagram to impedance diagram · 标幺制下的电网：从单线图到阻抗图
 - **Module:** `ps.per-unit`
-- **In one line:** Convert a network with two voltage levels to per unit on a common base and back.
+- **In one line:** Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.
 - **The reader can:**
-  1. choose a power base and the voltage base of each zone of a network, and derive base current and base impedance
-  2. convert a transformer, a cable, a load and a machine to per unit on the common base, and a percentage given on a rating to that base
-  3. show that the ideal transformer disappears from the per-unit circuit, and say when it does not (a tap away from nominal)
-  4. read a single-line diagram and draw the per-unit impedance diagram that belongs to it
+  1. read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers
+  2. bring every element of a network, each given in ohms or on its own rating, to one common base with the rule of the reference lesson
+  3. draw the per-unit impedance diagram and find the impedance between the source and a bus
+  4. say what a tap away from the nominal ratio leaves in the diagram
 - **Prerequisites:** `three-phase-fundamentals`
-- **Worked example:** The course network on 100 kVA: base impedance 1210 Ω at 11 kV and 1.60 Ω at 400 V; cable A of 0.128 + j0.032 Ω becomes 0.08 + j0.02 pu; the generator's 0.25 pu on 60 kVA becomes 0.417 pu.
-- **Interactive figure:** Power base, from 25 kVA to 1 MVA in seven steps: the per-unit impedances of the elements scale with it while every voltage in volts and every current in amperes stays where it was.
+- **Worked example:** The course network on 100 kVA: cable A of 0.128 + j0.032 Ω becomes 0.08 + j0.02 pu, the generator's 0.25 pu on 60 kVA becomes 0.417 pu, the grid of 20 MVA becomes 0.005 pu; from the grid to bus 3 there are 0.09 + j0.0637 pu.
+- **Interactive figure:** Fault level of the grid behind bus 1, seven steps from 5 MVA to 100 MVA: the shares of grid, transformer and cable in the impedance from the source to bus 3.
 - **Batch:** 1
 
 ### 2. `lines-and-cables`
@@ -88,23 +95,23 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   2. find the voltage drop and the loss of a feeder from P and Q with the short-line model, from the phasor diagram and from the approximation r p + x q
   3. explain why the ratio of resistance to reactance decides whether active or reactive power moves the voltage
   4. check a feeder against its current rating and against a voltage band
-- **Prerequisites:** `per-unit-system`
-- **Worked example:** Cable A of the course network carrying the 40 kW load: 0.08 + j0.02 pu, a drop of about 3.6 %, a loss of about 1.6 kW, and 6 var of charging that may be left out.
-- **Interactive figure:** Length of the cable, from 100 m to 1200 m in twelve steps: the phasor diagram of the two ends, the voltage at the far end against the band and the loss.
+- **Prerequisites:** `per-unit-network-and-single-line-diagram`
+- **Worked example:** Cable A of the course network carrying the 40 kW load at nominal voltage: 0.08 + j0.02 pu, a drop of about 3.6 %, a loss of about 1.6 kW, and 6 var of charging that may be left out.
+- **Interactive figure:** Length of the cable, twelve steps from 100 m to 1200 m: the phasor diagram of the two ends, the voltage at the far end against the band and the loss.
 - **Batch:** 1
 
 ### 3. `three-phase-transformer-connections`
 
 - **Title:** Transformers in the network: connections, vector groups and taps · 电网中的变压器：联结方式、联结组别与分接头
 - **Module:** `ps.transformers`
-- **In one line:** Predict the ratio, the phase shift and the voltage drop of a three-phase transformer, and choose a tap.
+- **In one line:** Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.
 - **The reader can:**
   1. predict the ratio and the phase shift of star and delta connections and read a vector group such as Dyn11
-  2. place a transformer in the per-unit circuit as r + jx and compute its voltage drop and loss at a load
+  2. place a transformer in the per-unit network as r + jx and read what voltage it costs at a load
   3. say which connections let zero-sequence current pass and what an earthed star point does
   4. choose a tap position that brings a busbar back into the voltage band
-- **Prerequisites:** `per-unit-system`, `transformer-design-for-converters`
-- **Worked example:** T1 of the course network at the base case: 0.01 + j0.0387 pu, a drop of about 1.1 %; one tap step of 2.5 % on the 11 kV winding and what it does to bus 2 and bus 3.
+- **Prerequisites:** `lines-and-cables`, `transformer-design-for-converters`
+- **Worked example:** T1 of the course network at the base case: Dyn11, the low voltage 30° ahead; 0.01 + j0.0387 pu, a drop of about 1.1 %; one tap step of 2.5 % on the 11 kV winding and what it does to bus 2 and bus 3.
 - **Interactive figure:** Tap position, the five positions of T1: the voltages of bus 2 and bus 3 against the band.
 - **Batch:** 1
 
@@ -118,7 +125,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   2. derive the power-angle relation from that diagram and say what the prime mover and the excitation each control
   3. sketch the operating limits in the P-Q plane: stator current, field current, prime mover and steady-state stability
   4. say which reactance stands for the machine in a fault study, a stability study and a steady-state study, and what the inertia constant measures
-- **Prerequisites:** `per-unit-system`, `phasors-impedance-and-ac-power`
+- **Prerequisites:** `per-unit-network-and-single-line-diagram`, `phasors-impedance-and-ac-power`
 - **Worked example:** The generator set G of the course network at 48 kW and power factor 0.8 lagging on bus 2: EMF 2.53 pu at a power angle of 34.7°, and the largest power that excitation can carry.
 - **Interactive figure:** Excitation, eight values of the EMF at a constant 48 kW: the phasor diagram turns from absorbing to supplying reactive power while the power angle shrinks.
 - **Batch:** 1
@@ -148,9 +155,9 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   2. solve the four-bus network with the lab and read bus voltages, branch flows and losses
   3. check a solution by the power balance of every bus and of the whole network
   4. predict how a tap, the converter's injection or a generator holding its voltage moves the result, and confirm it by solving again
-- **Prerequisites:** `power-flow-problem-and-bus-admittance`, `python-for-engineering-calculations`
-- **Worked example:** The base case of the course network: bus 3 at about 0.951 pu, just inside the band of 5 %; the grid supplies about 31.9 kW and 20.4 kvar, of which about 1.9 kW is lost.
-- **Interactive figure:** Load at bus 3, from 0 to 60 kW in twelve steps: the voltages of the four buses against the band and the loss of the network.
+- **Prerequisites:** `power-flow-problem-and-bus-admittance`, `synchronous-generator-in-the-network`, `python-for-engineering-calculations`
+- **Worked example:** The base case of the course network with bus 1 as the slack bus: bus 3 at about 0.951 pu, just inside the band of 5 %; the grid supplies about 31.9 kW and 20.4 kvar, of which about 1.9 kW is lost. With the generator set on, bus 2 holds its voltage.
+- **Interactive figure:** Load at bus 3, twelve steps from 5 kW to 60 kW: the voltages of the four buses against the band and the loss of the network.
 - **Batch:** 2
 
 ### 7. `symmetrical-fault-currents`
@@ -180,7 +187,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   4. compute the unbalance of a set of voltages or currents
 - **Prerequisites:** `three-phase-transformer-connections`, `complex-numbers-for-ac-circuits`
 - **Worked example:** A single-phase load of 64.2 A on phase a alone: each sequence current is 21.4 A; the zero-sequence network of the course network stops at the delta winding of T1.
-- **Interactive figure:** Current of phase a against the other two, from 0 to 2 times in nine steps: the three sequence sets redrawn.
+- **Interactive figure:** Current of phase a against the other two, nine steps from 0 to 2 times: the three sequence sets redrawn.
 - **Batch:** 2
 
 ### 9. `unbalanced-faults`
@@ -195,7 +202,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   4. say what a converter feeds into an unbalanced fault and why its negative-sequence behaviour matters
 - **Prerequisites:** `symmetrical-components`, `symmetrical-fault-currents`
 - **Worked example:** Faults at bus 3 of the course network: about 0.76 kA for one phase to earth and 1.13 kA between two phases, against 1.31 kA for the three-phase fault.
-- **Interactive figure:** Kind of fault, four choices: the phasors of the three currents and of the three voltages at the fault.
+- **Interactive figure:** Zero-sequence impedance of the cable, six steps from 1 to 6 times its positive-sequence impedance: the earth-fault current against the three-phase fault current, and the voltages of the healthy phases.
 - **Batch:** 2
 
 ### 10. `overcurrent-protection-and-coordination`
@@ -209,7 +216,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. grade two inverse-time relays in series with a time margin and read their curves
   4. explain why a fault fed by converters can stay below the pick-up current, and name what is used instead
 - **Prerequisites:** `symmetrical-fault-currents`, `unbalanced-faults`
-- **Worked example:** The relay of cable A and the relay of the incomer of bus 2 with the assumed relay law: time settings that keep 0.3 s between them for a fault at bus 3; the 19 A of the converter in the island, which neither relay sees.
+- **Worked example:** The relay of cable A (pick-up 100 A) and the relay of the incomer of bus 2 (180 A) with the assumed relay law: time settings that keep 0.3 s between them for a fault at bus 3; the 19 A of the converter in the island, which neither relay sees.
 - **Interactive figure:** Fault current, ten steps from 150 A to 3.2 kA on a logarithmic scale: the operating times of the two relays and the margin between them.
 - **Batch:** 2
 
@@ -236,10 +243,10 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **The reader can:**
   1. derive the voltage at the end of a feeder as a function of the power delivered and draw the curve
   2. find the largest power a feeder can deliver at a given power factor and the voltage at which it does
-  3. explain what reactive support does to that limit, and what a constant-power load does beyond it
+  3. explain what reactive support (a capacitor bank, the excitation of a generator, a converter) does to that limit, and what a constant-power load does beyond it
   4. relate the limit to the short-circuit power of the bus
-- **Prerequisites:** `lines-and-cables`, `newton-raphson-power-flow`
-- **Worked example:** Bus 3 of the course network behind 0.09 + j0.0637 pu: at power factor 0.9 lagging the limit is about 205 kW at a voltage near 0.50 pu, five times the load it carries.
+- **Prerequisites:** `newton-raphson-power-flow`, `symmetrical-fault-currents`
+- **Worked example:** Bus 3 of the course network behind 0.09 + j0.0637 pu: at power factor 0.9 lagging the limit is about 205 kW at a voltage near 0.50 pu. That is five times the load and far more than the cable and T1 may carry: here the current rating and the voltage band bind first, and the lesson says so.
 - **Interactive figure:** Power factor of the load, eight steps from 0.8 lagging to 0.95 leading: the curve of voltage against power and its nose.
 - **Batch:** 3
 
@@ -247,14 +254,14 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 
 - **Title:** Frequency control: inertia, droop and bringing the frequency back · 频率控制：惯量、下垂与频率恢复
 - **Module:** `ps.grid-control`
-- **In one line:** Compute the first rate of change of frequency, the steady deviation and the sharing between units after a load step.
+- **In one line:** Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.
 - **The reader can:**
   1. explain why frequency shows the balance of generation and load, and compute the first rate of change of frequency from the inertia
-  2. compute the steady frequency deviation and the share each unit takes from the droops
+  2. compute the steady frequency deviation from the droop, and say how two units with droop share a step
   3. tell primary, secondary and tertiary control apart by what each does and how fast
   4. simulate a load step with inertia, droop and a governor lag
 - **Prerequisites:** `swing-equation-and-equal-area-criterion`, `feedback-loop-gain-and-stability-margins`
-- **Worked example:** The generator set G alone on the island of the course network: a step of 10 kW gives 4.2 Hz/s at first and settles 0.42 Hz low with a droop of 4 %.
+- **Worked example:** The generator set G alone on the island of the course network, carrying 30 kW: a step of 10 kW gives 4.2 Hz/s at first and settles 0.42 Hz low with a droop of 4 % and a governor lag of 0.5 s.
 - **Interactive figure:** Inertia constant, eight steps from 0.5 s to 6 s: the frequency after the same load step, its first slope and its lowest point.
 - **Batch:** 3
 
@@ -268,23 +275,23 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   2. set the d- and q-axis current references for a wanted P and Q and state the limit the current rating sets
   3. follow a phase jump of the grid through the loop and say what the converter injects meanwhile
   4. say why this converter needs a grid that others form
-- **Prerequisites:** `three-phase-fundamentals`, `dq-frame-and-current-loop`, `feedback-loop-gain-and-stability-margins`
-- **Worked example:** The inverter of the course at bus 4: a d-axis voltage of 326.6 V, 20.4 A on the d axis for 10 kW, the q-axis current its 11.1 kVA leaves for reactive power, and the gains of a 20 Hz PLL.
+- **Prerequisites:** `dq-frame-and-current-loop`, `feedback-loop-gain-and-stability-margins`
+- **Worked example:** The inverter of the course at bus 4: a d-axis voltage of 326.6 V, 20.4 A on the d axis for 10 kW, the q-axis current its 11.1 kVA leaves for reactive power, and the gains of its 20 Hz PLL.
 - **Interactive figure:** Bandwidth of the PLL, eight steps from 5 Hz to 100 Hz: the estimated angle after a phase jump of 20°.
 - **Batch:** 3
 
 ### 15. `grid-codes-and-fault-ride-through`
 
-- **Title:** Grid codes, reactive support and fault ride-through · 并网规范、无功支撑与故障穿越
+- **Title:** Grid codes, reactive support and fault ride-through · 并网导则、无功支撑与故障穿越
 - **Module:** `ps.grid-converters`
 - **In one line:** State what a grid code asks of a converter in normal operation and during faults.
 - **The reader can:**
   1. state the kinds of requirement a grid code makes: ranges of voltage and frequency, reactive capability, behaviour in a dip, power quality; and why each is made, without the numbers of any one code
   2. compute the voltage dip at the converter for a fault elsewhere in the network, and the reactive current the converter can add within its limit
-  3. apply a characteristic of reactive power against voltage and find what it does to the bus voltage
+  3. apply a characteristic of reactive power against voltage and find what it does to the bus voltage, in a strong and in a weak connection
   4. explain riding through a fault: stay connected, limit the current, support the voltage, return to power
 - **Prerequisites:** `grid-following-converter-and-pll`, `symmetrical-fault-currents`
-- **Worked example:** A three-phase fault at bus 3 of the course network leaves about 0.75 pu at bus 2 and bus 4; within 1.2 times its rated current the converter trades active for reactive current under an assumed characteristic.
+- **Worked example:** A three-phase fault at bus 3 of the course network leaves about 0.75 pu at bus 2 and bus 4, where the assumed characteristic asks for 0.5 pu of reactive current. All the reactive power of the converter moves bus 4 by about a quarter of a per cent; on the weak connection with a ratio of 5 it moves the voltage by about 9 %.
 - **Interactive figure:** Voltage that remains during the dip, eleven steps from 0 to 1 pu: the active and the reactive current of the converter under the assumed characteristic, inside its current limit.
 - **Batch:** 3
 
@@ -299,8 +306,8 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. explain how the grid impedance enters the loop of the PLL and why a fast PLL on a weak grid loses stability
   4. name the remedies: a slower PLL, voltage support, grid-forming control
 - **Prerequisites:** `grid-codes-and-fault-ride-through`, `voltage-stability-and-the-pv-curve`
-- **Worked example:** Bus 4 of the course network has a short-circuit ratio of 123 for the one converter; the same converter behind a ratio of 3, 2 and 1.5, where the power limit comes down to its rating.
-- **Interactive figure:** Short-circuit ratio, six steps from 20 down to 1.5: the voltage at the connection point against injected power, with its limit.
+- **Worked example:** Bus 4 of the course network has a short-circuit ratio of 123 for the one converter. On the weak connection of the design the limit of power at unity power factor is half the ratio: 1.5, 1.0 and 0.75 times the rating at ratios of 3, 2 and 1.5.
+- **Interactive figure:** Short-circuit ratio, the six values of the weak connection from 20 down to 1.5: the voltage at the connection point against injected power, with its limit.
 - **Batch:** 4
 
 ### 17. `grid-forming-converters`
@@ -310,12 +317,12 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **In one line:** Contrast grid-forming with grid-following control and explain droop and virtual inertia.
 - **The reader can:**
   1. contrast a converter that behaves as a voltage source with one that behaves as a current source, at a load step and at a fault
-  2. derive the droop of frequency against power from the power-angle relation and compute the sharing it gives
+  2. derive the droop of frequency against power from the power-angle relation
   3. add virtual inertia and compute the first rate of change of frequency and the lowest point after a step
   4. state the limit: what the converter does when its current limit is reached
 - **Prerequisites:** `weak-grids-and-short-circuit-ratio`, `frequency-control-and-droop`
-- **Worked example:** The inverter of the course forming the island of the course network with a droop of 4 %: its share of a load step beside the generator set, and the frequency with a virtual inertia constant of 2 s.
-- **Interactive figure:** Virtual inertia constant, seven steps from 0 to 5 s: the frequency of the island after a load step.
+- **Worked example:** The inverter of the course alone, forming an island with 5 kW of load: a step of 3 kW settles 0.6 Hz low with a droop of 4 %, and falls at first at 3.4 Hz/s with a virtual inertia constant of 2 s.
+- **Interactive figure:** Virtual inertia constant, seven steps from 0 to 5 s: the frequency of the island after the load step.
 - **Batch:** 4
 
 ### 18. `low-inertia-systems`
@@ -340,7 +347,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 - **In one line:** Compare AC and DC transfer of the same power and explain voltage control in a DC network.
 - **The reader can:**
   1. compare the transfer of the same power over the same conductors with AC and with DC: current, loss and voltage drop, and say which limits of AC have no counterpart
-  2. describe a line-commutated and a voltage-source converter station by what each controls
+  2. describe a DC link between two AC networks by what each of its two converter stations controls
   3. share a load between two sources on a DC bus by voltage droop and find what the cable resistance does to the sharing
   4. name what is harder with DC: breaking a fault current
 - **Prerequisites:** `lines-and-cables`, `grid-following-converter-and-pll`, `multilevel-inverters`
@@ -359,7 +366,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. walk through islanding and through coming back: what is detected, what is shed, and what must agree before the breaker closes
   4. say what secondary control restores
 - **Prerequisites:** `grid-forming-converters`, `newton-raphson-power-flow`
-- **Worked example:** The course network islanded at bus 1: the 40 kW load shared by the generator set and the converter, both with 4 % droop: 33.1 kW and 6.9 kW at 48.62 Hz.
+- **Worked example:** The course network islanded at bus 1: the generator set and the converter, both with 4 % droop, share the 40 kW of the load as their ratings are, 48 to 10: 33.1 kW and 6.9 kW, each with its part of the cable losses on top, near 48.6 Hz.
 - **Interactive figure:** Droop of the converter, eight steps from 1 % to 8 %: the share of the load each source takes and the frequency of the island.
 - **Batch:** 4
 
@@ -369,7 +376,7 @@ One pull request per batch, in this order; a batch is merged when the lessons it
 
 | Batch | Lessons | Needs on main from another new subject |
 | --- | --- | --- |
-| 1 | `per-unit-system`, `lines-and-cables`, `three-phase-transformer-connections`, `synchronous-generator-in-the-network` | nothing |
+| 1 | `per-unit-network-and-single-line-diagram`, `lines-and-cables`, `three-phase-transformer-connections`, `synchronous-generator-in-the-network` | nothing |
 | 2 | `power-flow-problem-and-bus-admittance`, `newton-raphson-power-flow`, `symmetrical-fault-currents`, `symmetrical-components`, `unbalanced-faults`, `overcurrent-protection-and-coordination` | nothing |
 | 3 | `swing-equation-and-equal-area-criterion`, `voltage-stability-and-the-pv-curve`, `frequency-control-and-droop`, `grid-following-converter-and-pll`, `grid-codes-and-fault-ride-through` | nothing |
 | 4 | `weak-grids-and-short-circuit-ratio`, `grid-forming-converters`, `low-inertia-systems`, `hvdc-and-dc-distribution`, `microgrid-structure-and-droop-control` | nothing |
@@ -380,12 +387,13 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 
 | English | Chinese |
 | --- | --- |
-| per unit | 标幺值 |
+| per-unit system; per-unit value | 标幺制；标幺值 |
 | base (power, voltage, impedance) | 基准值（基准功率、基准电压、基准阻抗） |
 | single-line diagram | 单线图 |
+| converter | 变换器 |
 | bus, busbar | 母线 |
 | feeder | 馈线 |
-| voltage drop | 电压降 |
+| voltage drop (of the phasors); voltage loss (of the magnitudes) | 电压降落；电压损耗 |
 | voltage band | 电压允许范围 |
 | short-circuit level, short-circuit power | 短路容量 |
 | fault current | 短路电流 |
@@ -399,11 +407,12 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | power angle | 功角 |
 | synchronous reactance | 同步电抗 |
 | transient, subtransient reactance | 暂态电抗、次暂态电抗 |
-| inertia constant | 惯性时间常数 |
+| inertia constant H (the inertia time constant 惯性时间常数 is twice H) | 惯性常数 |
 | swing equation | 摇摆方程 |
 | equal-area criterion | 等面积定则 |
 | critical clearing time | 极限切除时间 |
-| droop | 下垂 |
+| droop; droop coefficient | 下垂；调差系数 |
+| primary, secondary frequency control | 一次调频、二次调频 |
 | rate of change of frequency | 频率变化率 |
 | grid-following | 跟网型 |
 | grid-forming | 构网型 |
@@ -411,7 +420,7 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | short-circuit ratio | 短路比 |
 | weak grid | 弱电网 |
 | fault ride-through | 故障穿越 |
-| grid code | 并网规范 |
+| grid code | 并网导则 |
 | virtual inertia | 虚拟惯量 |
 | microgrid | 微电网 |
 | islanding, island | 孤岛运行、孤岛 |
