@@ -309,7 +309,8 @@ class LossInteractiveFigures(unittest.TestCase):
             constant, square = f(v(row["constant_loss"]), 1, "W"), f(v(row["quadratic_loss"]), 1, "W")
             wanted.append({"readouts": {"en": [f(100 * v(row["efficiency"]), 2, "%"), constant, square],
                                         "zh-CN": [f(100 * v(row["efficiency"]), 2) + "%", constant, square]},
-                           "drawn": [f(100 * v(row["efficiency"]), 2), constant, square]})
+                           # The frame names all three parts of the loss and their sum, so that the efficiency can be checked by adding.
+                           "drawn": [f(100 * v(row["efficiency"]), 2), constant, square, f(v(row["proportional_loss"]), 1, "W"), f(v(row["total_loss"]), 1, "W")]})
         checks.frames_show(self, figures.OUT, "t2-efficiency-curve", [f"{100 * x:.0f} %" for x in budget_lab.LOAD_STEPS], wanted)
         # The three parts are the fitted loss and add up to the loss of the budget; the square-law part passes the
         # constant one where the curve has its peak, and no step lies above that peak; the default step is rated power.

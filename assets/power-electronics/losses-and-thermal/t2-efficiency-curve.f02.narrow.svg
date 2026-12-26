@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 510.52" width="290" height="336.48" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 534.72" width="290" height="352.43" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Efficiency peaks at 59 % of rated power, not at full load</title>
 <desc id="figure-desc">The efficiency rises steeply at light load, reaches 99.16 percent at 59 percent load and falls slowly to 99.05 percent at rated power. The point at 20 percent load is marked: 98.68 percent.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -33,9 +33,10 @@
 <text x="30.12" y="39.22" class="s">best: 99.16 % at 59 % load</text>
 <circle cx="13.51" cy="59.75" r="6.07" class="s1f" style="stroke:none"/>
 <text x="30.12" y="65.09" class="s">20 % load: 98.68 %</text>
-<text x="6" y="95.97" class="s secf">At this load: constant loss 22.0 W,</text>
-<text x="6" y="120.17" class="s secf">square-law loss 2.5 W.</text>
-<text x="6" y="148.54" class="s secf">Representative device with assumed figures;</text>
-<text x="6" y="172.74" class="s secf">model result.</text>
+<text x="6" y="95.97" class="s secf">Loss at this load: constant 22.0 W,</text>
+<text x="6" y="120.17" class="s secf">proportional 2.2 W, square-law 2.5 W; in all</text>
+<text x="6" y="144.37" class="s secf">26.7 W.</text>
+<text x="6" y="172.74" class="s secf">Representative device with assumed figures;</text>
+<text x="6" y="196.94" class="s secf">model result.</text>
 </g>
 </svg>

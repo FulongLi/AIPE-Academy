@@ -439,7 +439,7 @@ def fig_efficiency_curve(load: float = 1.0) -> Figure:
     s, row = budget()["shape"], load_row(load)
     best_x, best = v(s["load_of_best_efficiency_on_curve"]), 100.0 * v(s["best_efficiency_on_curve"])
     rated, here = 100.0 * v(load_row(1.0)["efficiency"]), 100.0 * v(row["efficiency"])
-    constant, square = v(row["constant_loss"]), v(row["quadratic_loss"])
+    constant, square, linear, total = v(row["constant_loss"]), v(row["quadratic_loss"]), v(row["proportional_loss"]), v(row["total_loss"])
     fig = Figure(fitted(174.0), T(f"Efficiency peaks at {100 * best_x:.0f} % of rated power, not at full load",
                                   f"效率在 {100 * best_x:.0f}% 负载处最高，而不是在满载"),
                  T("Efficiency in percent against load as a share of rated power", "效率（%）与负载率"),
@@ -460,7 +460,9 @@ def fig_efficiency_curve(load: float = 1.0) -> Figure:
     fig.legend([("dot", "inkf", T(f"best: {best:.2f} % at {100 * best_x:.0f} % load", f"最高：{100 * best_x:.0f}% 负载时 {best:.2f}%")),
                 ("dot", "s1f", T(f"rated power: {here:.2f} %", f"额定功率：{here:.2f}%") if load == 1.0
                  else T(f"{100 * load:.0f} % load: {here:.2f} %", f"{100 * load:.0f}% 负载：{here:.2f}%"))])
-    fig.note(T(f"At this load: constant loss {constant:.1f} W, square-law loss {square:.1f} W.", f"此负载下：恒定损耗 {constant:.1f} W，平方项损耗 {square:.1f} W。"))
+    # All three parts of the fitted loss, so that a reader who adds them gets the loss behind the efficiency shown.
+    fig.note(T(f"Loss at this load: constant {constant:.1f} W, proportional {linear:.1f} W, square-law {square:.1f} W; in all {total:.1f} W.",
+               f"此负载下的损耗：恒定项 {constant:.1f} W，比例项 {linear:.1f} W，平方项 {square:.1f} W；合计 {total:.1f} W。"))
     note_model(fig)
     return fig
 
