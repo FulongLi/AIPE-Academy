@@ -10,9 +10,10 @@ or more connections meet, finds a place for every label and refuses a drawing th
     sch.wire(q.pin("s"), (10, 6), l.pin("a"))
     sch.draw()
 
-Where it comes from. The symbols are those of the CC0 sheet "Electric Symbols for Inkscape" (Paderborn University,
-LEA), taken as outlines into schematic_symbols.json by scripts/tools/extract_schematic_symbols.py. The rules are
-those of AIPE Sketcher (docs/layout-rules.md, MIT), carried out here by the author's placement and checked by the kit:
+Where it comes from. The symbols of circuits are those of the CC0 sheet "Electric Symbols for Inkscape" (Paderborn
+University, LEA), taken as outlines into schematic_symbols.json by scripts/tools/extract_schematic_symbols.py; the
+symbols of single-line diagrams, machines and sources of energy are this module's own drawings (CUSTOM). The rules
+are those of AIPE Sketcher (docs/layout-rules.md, MIT), carried out here by the author's placement and checked by the kit:
 
     grid          every terminal, corner and label anchor lies on the half step; a two-terminal symbol is 4 steps long
     spacing       bodies keep one step apart; parts in series 2 steps, parts on one node 4, legs of a bridge at one pitch
@@ -21,6 +22,10 @@ those of AIPE Sketcher (docs/layout-rules.md, MIT), carried out here by the auth
     junctions     a filled dot where three or more connections meet, nothing where two wires merely cross
     terminals     an open circle for a port that leaves the drawing, with the wire ending on its rim
     labels        beside their part, on the side the kind prefers; never on a body, a wire, a dot or another label
+    busbars       a thick bar on which a wire may end at any grid point, and is then connected; a wire that meets a
+                  bar ends there: none crosses it or lies on it, and a bar passes through no body
+    inside        the letters of a machine and the marks of a converter are text of the figure's size: they must fit
+                  their symbol at the scale the drawing gets, or the drawing is refused
 
 House style: ink strokes, secondary ink for what is inactive, a series colour only for what the colour means (a
 conducting path, a phase), one accent for the element the figure is about. See scripts/figure_style.py.
@@ -33,6 +38,7 @@ import re
 from pathlib import Path
 
 import figure_style as lib
+from block_kit import text_width as fitted_width  # by the width of each character: for text that must fit a shape
 from figure_style import WIDTH, Figure, n, size, text_width, units
 
 SYMBOLS = json.loads(Path(__file__).with_name("schematic_symbols.json").read_text(encoding="utf-8"))["symbols"]
@@ -72,6 +78,101 @@ CUSTOM.update({
     # Two coupled windings without a core: the ideal transformer of an averaged model, a coupled inductor.
     "transformer_ideal": {"base": "transformer", "drop_core": True, "pins": SYMBOLS["transformer"]["pins"], "outline": []},
 })
+
+
+def _n(value: float) -> str:
+    text = f"{value:.3f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
+
+
+def circle(cx: float, cy: float, r: float) -> str:
+    """A circle as four curves, the way the sheet draws the circle of a source."""
+    k = 0.552 * r
+    spots = [f"{_n(cx + x)} {_n(cy + y)}" for x, y in ((r, 0), (r, k), (k, r), (0, r), (-k, r), (-r, k), (-r, 0), (-r, -k), (-k, -r), (0, -r), (k, -r), (r, -k), (r, 0))]
+    return f"M{spots[0]} " + " ".join("C" + " ".join(spots[i:i + 3]) for i in (1, 4, 7, 10))
+
+
+def ray(x0: float, y0: float, x1: float, y1: float, head: float = 0.42) -> list[dict]:
+    """A short arrow: its line and a filled head at (x1, y1)."""
+    length = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / length, (y1 - y0) / length
+    bx, by = x1 - head * ux, y1 - head * uy
+    return [{"d": f"M{_n(x0)} {_n(y0)} L{_n(bx)} {_n(by)}"},
+            {"d": f"M{_n(x1)} {_n(y1)} L{_n(bx - 0.4 * head * uy)} {_n(by + 0.4 * head * ux)} L{_n(bx + 0.4 * head * uy)} {_n(by - 0.4 * head * ux)} Z",
+             "fill": True, "stroke": False}]
+
+
+def blade(angle: float, hub: tuple[float, float] = (0.0, 3.8), length: float = 1.7) -> dict:
+    """One blade of a wind turbine: a slender outline from the hub to its tip, `angle` in degrees."""
+    ux, uy = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    spots = [(hub[0] + 0.2 * ux - 0.13 * uy, hub[1] + 0.2 * uy + 0.13 * ux), (hub[0] + length * ux, hub[1] + length * uy),
+             (hub[0] + 0.2 * ux + 0.13 * uy, hub[1] + 0.2 * uy - 0.13 * ux)]
+    return {"d": "M" + " L".join(f"{_n(x)} {_n(y)}" for x, y in spots) + " Z"}
+
+
+# Single-line diagrams, machines and sources of energy: this repository's own drawings, made of lines, circles and
+# text to the conventions of electrical drawings. What stands inside a symbol is chosen by the figure script:
+#   letters    one to three letters of a machine and, on a second line, the kind of its supply
+#   marks      the kind of supply on either side of a converter
+#   windings   how each winding of a transformer is connected, drawn upright whichever way the symbol lies
+SUPPLY = ("=", "~", "3~")
+WINDINGS = {
+    "star": [{"d": "M0 0.05 L0 0.5"}, {"d": "M0 0.05 L-0.4 -0.28"}, {"d": "M0 0.05 L0.4 -0.28"}],
+    "star_earthed": [{"d": "M0 -0.2 L0 0.22"}, {"d": "M0 -0.2 L-0.38 -0.5"}, {"d": "M0 -0.2 L0.38 -0.5"},
+                     {"d": "M-0.32 0.22 L0.32 0.22"}, {"d": "M-0.2 0.37 L0.2 0.37"}, {"d": "M-0.08 0.52 L0.08 0.52"}],
+    "delta": [{"d": "M0 -0.42 L0.42 0.3 L-0.42 0.3 Z"}],
+}
+LEADS = [{"d": "M0 -2 L0 -1.75"}, {"d": "M0 1.75 L0 2"}]  # of a body three and a half steps across
+LIGHT = ray(-2.3, -1.45, -1.45, -0.8) + ray(-2.3, -0.55, -1.45, 0.1)
+CUSTOM.update({
+    # A rotating machine. Single-line form: one terminal, the circle hanging from it. Circuit form: two terminals,
+    # with the brushes of a DC machine where they are wanted. The letters inside are given with `inside`.
+    "machine": {"pins": {"t": [0.0, 0.0]}, "box": [-1.75, 0.0, 1.75, 3.75], "outline": [{"d": "M0 0 L0 0.25"}, {"d": circle(0, 2, 1.75)}],
+                "inside": {"takes": "letters", "at": [[0.0, 2.0]], "r": 1.75}, "hub": [0.0, 2.0, 1.75]},
+    "machine_circuit": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-1.75, -2.0, 1.75, 2.0], "outline": LEADS + [{"d": circle(0, 0, 1.75)}],
+                        "inside": {"takes": "letters", "at": [[0.0, 0.0]], "r": 1.75}, "hub": [0.0, 0.0, 1.75]},
+    "machine_dc": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-1.75, -2.0, 1.75, 2.0], "outline": [
+        {"d": circle(0, 0, 1.75)}, {"d": "M-0.45 -2 L0.45 -2 L0.45 -1.72 L-0.45 -1.72 Z", "fill": True},
+        {"d": "M-0.45 1.72 L0.45 1.72 L0.45 2 L-0.45 2 Z", "fill": True}],
+                   "inside": {"takes": "letters", "at": [[0.0, 0.0]], "r": 1.75}, "hub": [0.0, 0.0, 1.75]},
+    # Transformers of a single-line diagram: one circle for each winding.
+    "transformer_2w": {"pins": {"p": [0.0, -2.0], "s": [0.0, 2.0]}, "box": [-1.25, -2.0, 1.25, 2.0],
+                       "outline": [{"d": circle(0, -0.75, 1.25)}, {"d": circle(0, 0.75, 1.25)}],
+                       "inside": {"takes": "windings", "at": [[0.0, -1.2], [0.0, 1.2]]}},
+    "transformer_3w": {"pins": {"p": [0.0, -2.0], "s": [-1.0, 2.0], "t": [1.0, 2.0]}, "box": [-2.25, -2.0, 2.25, 2.0],
+                       "outline": [{"d": circle(0, -0.75, 1.25)}, {"d": circle(-1, 0.75, 1.25)}, {"d": circle(1, 0.75, 1.25)}],
+                       "inside": {"takes": "windings", "at": [[0.0, -1.25], [-1.3, 1.05], [1.3, 1.05]]}},
+    # Switchgear and what hangs from a line.
+    "breaker": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-0.6, -2.0, 0.6, 2.0], "outline": [
+        {"d": "M0 -2 L0 -0.6"}, {"d": "M0 0.6 L0 2"}, {"d": "M-0.6 -0.6 L0.6 -0.6 L0.6 0.6 L-0.6 0.6 Z"}]},
+    "disconnector": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-0.45, -2.0, 0.9, 2.0], "outline": [
+        {"d": "M0 -2 L0 -0.8"}, {"d": "M-0.45 -0.8 L0.45 -0.8"}, {"d": "M0 2 L0 0.8"}, {"d": "M0 0.8 L0.85 -0.65"}]},
+    "impedance": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-0.4, -2.0, 0.4, 2.0], "outline": [
+        {"d": "M0 -2 L0 -1.25"}, {"d": "M0 1.25 L0 2"}, {"d": "M-0.4 -1.25 L0.4 -1.25 L0.4 1.25 L-0.4 1.25 Z"}]},
+    "ct": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0], "s": [1.0, 0.0]}, "box": [-0.6, -2.0, 1.0, 2.0], "outline": [
+        {"d": "M0 -2 L0 2"}, {"d": circle(0, 0, 0.6)}, {"d": "M0.6 0 L1 0"}]},
+    "load": {"pins": {"t": [0.0, 0.0]}, "box": [-0.4, 0.0, 0.4, 2.0], "outline": ray(0, 0, 0, 2, 0.8)},
+    "grid": {"pins": {"t": [0.0, 0.0]}, "box": [-1.0, 0.0, 1.0, 2.5], "outline": [
+        {"d": "M0 0 L0 0.5"}, {"d": "M-1 0.5 L1 0.5 L1 2.5 L-1 2.5 Z"}, {"d": "M-1 1.5 L0 0.5"}, {"d": "M-1 2.5 L1 0.5"}, {"d": "M0 2.5 L1 1.5"},
+        {"d": "M0 0.5 L1 1.5"}, {"d": "M-1 0.5 L1 2.5"}, {"d": "M-1 1.5 L0 2.5"}]},
+    "converter": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-1.75, -2.0, 1.75, 2.0], "outline": LEADS + [
+        {"d": "M-1.75 -1.75 L1.75 -1.75 L1.75 1.75 L-1.75 1.75 Z"}, {"d": "M-1.75 -1.75 L1.75 1.75"}],
+                  "inside": {"takes": "marks", "at": [[1.75, -1.75], [-1.75, 1.75]]}},
+    # Sources of energy. The light falls on the side of the first two arrows; `mirror=True` puts it on the other.
+    "pv_cell": {"pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "box": [-2.3, -2.0, 0.9, 2.0], "outline": [
+        {"d": "M0 -2 L0 -0.9"}, {"d": "M0 0.9 L0 2"}, {"d": "M-0.9 -0.9 L0.9 -0.9 L0.9 0.9 L-0.9 0.9 Z"}, {"d": "M-0.9 -0.9 L0 0 L0.9 -0.9"}] + LIGHT},
+    "pv_module": {"pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "box": [-2.3, -2.0, 1.1, 2.0], "outline": [
+        {"d": "M0 -2 L0 -1.5"}, {"d": "M0 1.5 L0 2"}, {"d": "M-1.1 -1.5 L1.1 -1.5 L1.1 1.5 L-1.1 1.5 Z"}, {"d": "M-1.1 -1.5 L0 -0.4 L1.1 -1.5"},
+        {"d": "M-1.1 0.2 L1.1 0.2"}, {"d": "M-1.1 0.85 L1.1 0.85"}, {"d": "M0 0.2 L0 1.5"}] + LIGHT},
+    "battery_cell": {"pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "box": [-0.8, -2.0, 0.8, 2.0], "outline": [
+        {"d": "M0 -2 L0 -0.2"}, {"d": "M0 0.2 L0 2"}, {"d": "M-0.8 -0.2 L0.8 -0.2"}, {"d": "M-0.4 0.2 L0.4 0.2"}]},
+    "battery": {"pins": {"p": [0.0, -2.0], "n": [0.0, 2.0]}, "box": [-0.8, -2.0, 0.8, 2.0], "outline": [
+        {"d": "M0 -2 L0 -1"}, {"d": "M0 1 L0 2"}, {"d": "M-0.8 -1 L0.8 -1"}, {"d": "M-0.4 -0.6 L0.4 -0.6"}, {"d": "M-0.8 0.6 L0.8 0.6"},
+        {"d": "M-0.4 1 L0.4 1"}, {"d": "M0 -0.4 L0 -0.2"}, {"d": "M0 -0.05 L0 0.15"}, {"d": "M0 0.3 L0 0.5"}]},
+    # A wind turbine stands on its foot, so it is placed with orient "down": the terminal at the foot of the tower.
+    "wind_turbine": {"pins": {"t": [0.0, 0.0]}, "box": [-1.5, 0.0, 1.5, 5.5], "stands": "down", "outline": [
+        {"d": "M0 0 L0 3.6"}, {"d": circle(0, 3.8, 0.2)}, blade(90), blade(210), blade(330)]},
+})
 for _name, _spec in CUSTOM.items():
     if "base" in _spec:
         _base = SYMBOLS[_spec.pop("base")]
@@ -89,6 +190,7 @@ LARGEST = {"wide": 13.0, "narrow": 15.0}  # canvas units of one grid step when t
 SMALLEST = 6.5
 STEP = 0.5        # everything lies on the half step
 CLEARANCE = 1.0   # between two bodies, in steps
+SHAFT = 0.3       # between the two lines of a shaft, in steps
 EPS = 1e-6
 
 ROTATIONS = {"up": (1, 0, 0, 1), "right": (0, 1, -1, 0), "down": (-1, 0, 0, -1), "left": (0, -1, 1, 0)}
@@ -101,13 +203,16 @@ def on_grid(value: float) -> bool:
 class Part:
     """One symbol at a grid point. `orient` says where its first terminal points: up, right, down or left."""
 
-    def __init__(self, kind: str, at: tuple[float, float], orient: str, mirror: bool, cls: str):
+    def __init__(self, kind: str, at: tuple[float, float], orient: str, mirror: bool, cls: str, inside: str | tuple = ()):
         if kind not in KINDS:
             raise ValueError(f"unknown symbol {kind!r}; the kit knows {', '.join(sorted(KINDS))}")
         if orient not in ROTATIONS:
             raise ValueError(f"orientation {orient!r}; one of {', '.join(ROTATIONS)}")
         self.kind, self.at, self.orient, self.mirror, self.cls = kind, at, orient, mirror, cls
         self.spec = KINDS[kind]
+        if self.spec.get("stands", orient) != orient:
+            raise ValueError(f"{kind} stands on its foot: place it with orient {self.spec['stands']!r}, its terminal at the foot")
+        self.inside = self.holds((inside,) if isinstance(inside, str) else tuple(inside))
         self.pins = {name: self.place(p) for name, p in self.spec["pins"].items()}
         x0, y0, x1, y1 = self.spec["box"]
         corners = [self.place(p) for p in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
@@ -125,6 +230,38 @@ class Part:
         if name not in self.pins:
             raise ValueError(f"{self.kind} has no terminal {name!r}; it has {', '.join(self.pins)}")
         return self.pins[name]
+
+    def holds(self, inside: tuple) -> tuple:
+        """What stands inside the symbol, as its kind takes it: letters, marks or the connections of windings."""
+        rule = self.spec.get("inside")
+        takes, places = (rule["takes"], len(rule["at"])) if rule else (None, 0)
+        if takes is None and inside:
+            raise ValueError(f"{self.kind} holds nothing inside")
+        if takes == "letters" and not (1 <= len(inside) <= 2 and 1 <= len(inside[0]) <= 3 and all(line in SUPPLY for line in inside[1:])):
+            raise ValueError(f"{self.kind} is named inside by one to three letters and, on a second line, one of {' '.join(SUPPLY)}")
+        if takes == "marks" and not (len(inside) == places and all(mark in SUPPLY for mark in inside)):
+            raise ValueError(f"{self.kind} carries two marks inside, each one of {' '.join(SUPPLY)}: that of its first terminal, then that of its second")
+        if takes == "windings" and inside and not (len(inside) == places and all(mark is None or mark in WINDINGS for mark in inside)):
+            raise ValueError(f"{self.kind} takes one connection for each of its {places} windings: None or one of {', '.join(WINDINGS)}")
+        return inside
+
+
+class Bus:
+    """A busbar: a thick bar from `a` to `b` on which a wire may end at any grid point."""
+
+    def __init__(self, a: tuple[float, float], b: tuple[float, float], cls: str = "ink"):
+        self.a, self.b, self.cls = a, b, cls
+        self.flat = abs(a[1] - b[1]) < EPS
+
+    def point(self, along: float) -> tuple[float, float]:
+        """The grid point so many steps from the bar's first end."""
+        length = self.b[0] - self.a[0] + self.b[1] - self.a[1]
+        if not (on_grid(along) and -EPS <= along <= length + EPS):
+            raise ValueError(f"Schematic: the busbar at {self.a} is {length:g} steps long and has no grid point {along:g} steps along it")
+        return (self.a[0] + along, self.a[1]) if self.flat else (self.a[0], self.a[1] + along)
+
+    def touches(self, p) -> bool:
+        return self.a[0] - EPS <= p[0] <= self.b[0] + EPS and self.a[1] - EPS <= p[1] <= self.b[1] + EPS
 
 
 class Schematic:
@@ -146,6 +283,8 @@ class Schematic:
         self.measures: list[dict] = []
         self.bands: list[tuple[float, float, float, float]] = []
         self.meshes: list[dict] = []
+        self.buses: list[Bus] = []
+        self.shafts: list[dict] = []
         self.drawn = False
 
     # ---- canvas
@@ -158,9 +297,11 @@ class Schematic:
     # ---- what a figure script says
     def part(self, kind: str, at, orient: str = "up", *, label: str | None = None, value: str | None = None, cls: str = "ink",
              mirror: bool = False, side: str | None = None, accent: bool = False, open_pins: tuple[str, ...] = (),
-             label_cls: str = "") -> Part:
-        """A symbol with its reference point at a grid point. `label` and `value` are markup (figure_style.sym)."""
-        part = Part(kind, tuple(at), orient, mirror, cls)
+             label_cls: str = "", inside: str | tuple = ()) -> Part:
+        """A symbol with its reference point at a grid point. `label` and `value` are markup (figure_style.sym);
+        `inside` is what the figure script chooses to stand inside the symbol: the letters of a machine ("M", or
+        ("IM", "3~")), the two marks of a converter (("=", "3~")), the connections of a transformer's windings."""
+        part = Part(kind, tuple(at), orient, mirror, cls, inside)
         self.parts.append(part)
         if accent:
             self.accents.append(part)
@@ -193,6 +334,39 @@ class Schematic:
             r = 0.3
             self.labels.append({"lines": [label], "box": (at[0] - r, at[1] - r, at[0] + r, at[1] + r), "preferred": side, "what": f"terminal at {at}"})
         return tuple(at)
+
+    def bus(self, at, length: float, orient: str = "h", label: str | None = None, *, value: str | None = None, side: str | None = None,
+            cls: str = "ink") -> Bus:
+        """A busbar `length` steps long from `at`, to the right ("h") or downwards ("v"). A wire or a terminal of a
+        part that ends on it, at any grid point, is connected to it; `bar.point(k)` is the point k steps along."""
+        if orient not in ("h", "v"):
+            raise ValueError(f"Schematic: a busbar lies flat (\"h\") or stands upright (\"v\"), not {orient!r}")
+        if length < 1.0:
+            raise ValueError("Schematic: a busbar is one step long at least")
+        a = tuple(at)
+        bar = Bus(a, (a[0] + length, a[1]) if orient == "h" else (a[0], a[1] + length), cls)
+        self.buses.append(bar)
+        if label or value:
+            lines = [text for text in (label, value) if text]
+            self.labels.append({"lines": lines, "box": (*bar.a, *bar.b), "preferred": side or ("right" if bar.flat else "above"), "what": f"busbar at {a}", "near": 0.5})
+        return bar
+
+    def shaft(self, machine: Part, to, label: str | None = None, side: str = "above") -> None:
+        """The shaft of a machine: a double line from its circle to a point on the edge of what it turns (a block,
+        another machine), level with the centre of the circle. It is no wire and connects nothing electrically."""
+        hub = machine.spec.get("hub")
+        if hub is None:
+            raise ValueError(f"Schematic: {machine.kind} has no shaft; a shaft leaves a machine")
+        centre, to = machine.place(hub[:2]), tuple(to)
+        length = math.hypot(to[0] - centre[0], to[1] - centre[1])
+        if (abs(to[0] - centre[0]) > EPS and abs(to[1] - centre[1]) > EPS) or length <= hub[2] + EPS:
+            raise ValueError(f"Schematic: the shaft of the {machine.kind} at {machine.at} runs level with its centre ({centre[0]:g}, {centre[1]:g}), "
+                             f"to the left, the right, up or down, and ends outside the circle; not to {to}")
+        start = (round(centre[0] + hub[2] * (to[0] - centre[0]) / length, 4), round(centre[1] + hub[2] * (to[1] - centre[1]) / length, 4))
+        self.shafts.append({"from": start, "to": to, "what": f"shaft of the {machine.kind} at {machine.at}", "cls": machine.cls.split()[0]})
+        if label:
+            box = (min(start[0], to[0]), min(start[1], to[1]), max(start[0], to[0]), max(start[1], to[1]))
+            self.labels.append({"lines": [label], "box": box, "preferred": side, "what": f"shaft of the {machine.kind} at {machine.at}", "cls": "s secf", "near": 0.45})
 
     def box(self, x0: float, y0: float, w: float, h: float, lines: list[str], cls: str = "neutral f") -> dict:
         """A block that stands for a circuit not drawn (a driver, a supply). Wires end on its edge."""
@@ -273,7 +447,18 @@ class Schematic:
             for p in list(degree):
                 if p not in (a, b) and self.inside(p, a, b):
                     degree[p] += 2
+        for p in degree:
+            if self.on_bus(p):
+                degree[p] += 2
         return degree
+
+    def on_bus(self, p) -> bool:
+        return any(bar.touches(p) for bar in self.buses)
+
+    def bus_box(self, bar: Bus) -> tuple[float, float, float, float]:
+        """The bar as it is drawn: three times as thick as a line, whatever the scale."""
+        half = units(1.5 * lib.EDITIONS[lib.EDITION]["mid"]) / self.g
+        return (bar.a[0] - (0.0 if bar.flat else half), bar.a[1] - (half if bar.flat else 0.0), bar.b[0] + (0.0 if bar.flat else half), bar.b[1] + (half if bar.flat else 0.0))
 
     @staticmethod
     def inside(p, a, b) -> bool:
@@ -315,15 +500,48 @@ class Schematic:
             for box, name, _ in bodies:
                 if self.crosses(a, b, box):
                     raise ValueError(f"{where}: the wire from {a} to {b} passes through {name}")
+        self.check_buses(bodies)
+        for shaft in self.shafts:  # a shaft joins the circle of its machine to the edge of what it turns
+            if not any(self.on_edge(shaft["to"], box) for box, _, _ in bodies):
+                raise ValueError(f"{where}: the {shaft['what']} ends in the air at {shaft['to']}; end it on the edge of a block or of another machine")
+            for box, name, _ in bodies:
+                if self.crosses(shaft["from"], shaft["to"], box):
+                    raise ValueError(f"{where}: the {shaft['what']} passes through {name}")
         self.check_meshes()
         degree = self.connection_points()
         anchors = {t["at"] for t in self.terminals}
         edges = [block["box"] for block in self.boxes]
         for p, count in degree.items():
-            on_edge = any((abs(p[0] - e[0]) < EPS or abs(p[0] - e[2]) < EPS) and e[1] - EPS <= p[1] <= e[3] + EPS
-                          or (abs(p[1] - e[1]) < EPS or abs(p[1] - e[3]) < EPS) and e[0] - EPS <= p[0] <= e[2] + EPS for e in edges)
+            on_edge = any(self.on_edge(p, e) for e in edges)
             if count < 2 and p not in anchors and p not in self.open_pins and not on_edge:
                 raise ValueError(f"{where}: something ends in the air at {p}; join it, end it in a terminal, or name the terminal in open_pins")
+
+    @staticmethod
+    def on_edge(p, e) -> bool:
+        """Whether p lies on the edge of the box e."""
+        return ((abs(p[0] - e[0]) < EPS or abs(p[0] - e[2]) < EPS) and e[1] - EPS <= p[1] <= e[3] + EPS
+                or (abs(p[1] - e[1]) < EPS or abs(p[1] - e[3]) < EPS) and e[0] - EPS <= p[0] <= e[2] + EPS)
+
+    def check_buses(self, bodies: list) -> None:
+        """A bar lies on the grid and passes through no body; a wire that meets a bar ends on it."""
+        for bar in self.buses:
+            if not all(on_grid(value) for value in (*bar.a, *bar.b)):
+                raise ValueError(f"Schematic: the busbar at {bar.a} is off the half-step grid")
+            for box, name, _ in bodies:
+                if self.crosses(bar.a, bar.b, box):
+                    raise ValueError(f"Schematic: the busbar at {bar.a} passes through {name}")
+            for a, b, _ in self.segments():
+                along = (abs(a[1] - b[1]) < EPS) == bar.flat
+                level = abs(a[1] - bar.a[1]) < EPS if bar.flat else abs(a[0] - bar.a[0]) < EPS
+                if along and level:
+                    k = 0 if bar.flat else 1
+                    if min(max(a[k], b[k]), bar.b[k]) - max(min(a[k], b[k]), bar.a[k]) > EPS:
+                        raise ValueError(f"Schematic: the wire from {a} to {b} lies on the busbar at {bar.a}; a wire ends on a bar, it does not run along it")
+                elif not along:
+                    meet = (a[0], bar.a[1]) if bar.flat else (bar.a[0], a[1])
+                    if bar.touches(meet) and self.inside(meet, a, b):
+                        raise ValueError(f"Schematic: the wire from {a} to {b} crosses the busbar at {bar.a} without ending on it; "
+                                         f"a wire that meets a bar is connected to it, so end the wire at {meet} or lead it round the bar")
 
     def check_meshes(self) -> None:
         """A mesh arrow stands clear of the wires and parts round it, at the radius it is drawn with."""
@@ -371,6 +589,7 @@ class Schematic:
         degree = self.connection_points()
         dots = [p for p, count in degree.items() if count >= 3] + [t["at"] for t in self.terminals] + list(self.marks)
         solid = [part.box for part in self.parts] + [block["box"] for block in self.boxes] + [mesh["box"] for mesh in self.meshes]
+        solid += [self.bus_box(bar) for bar in self.buses] + [self.shaft_box(shaft) for shaft in self.shafts]
         placed: list[dict] = []
         pad_x, pad_y = 0.3, 0.15
         for item in self.labels:
@@ -421,9 +640,45 @@ class Schematic:
             placed.append(found)
         return placed
 
+    def shaft_box(self, shaft: dict) -> tuple[float, float, float, float]:
+        """The two lines of a shaft, as a box."""
+        (ax, ay), (bx, by), half = shaft["from"], shaft["to"], SHAFT / 2
+        flat = abs(ay - by) < EPS
+        return (min(ax, bx) - (0.0 if flat else half), min(ay, by) - (half if flat else 0.0), max(ax, bx) + (0.0 if flat else half), max(ay, by) + (half if flat else 0.0))
+
+    def inside_texts(self, part: Part) -> list[tuple[float, float, str]]:
+        """Where the letters or marks inside a symbol stand on the canvas, as (x, baseline, text); they are text of
+        the figure's size, so the symbol must be large enough for them at the scale of the drawing."""
+        rule = part.spec.get("inside")
+        if not rule or rule["takes"] == "windings":
+            return []
+        g, cap, pitch, clear = self.g, size("small") * 0.72, size("small") * 1.1, units(1.0)
+        problem = ValueError(f"Schematic: {' '.join(part.inside)!r} does not fit inside the {part.kind} at {part.at} at {g:g} units a step "
+                             f"in the {lib.EDITION} edition; it needs a larger scale, so make the drawing fewer steps wide")
+        out = []
+        if rule["takes"] == "letters":  # one or two lines in the middle of the circle
+            x, y = part.place(rule["at"][0])
+            first = self.cy(y) - (len(part.inside) - 1) * pitch / 2 + cap / 2
+            for k, line in enumerate(part.inside):
+                reach = math.hypot(fitted_width(line, "small") / 2, max(abs(first + k * pitch - self.cy(y)), abs(first + k * pitch - cap - self.cy(y))))
+                if reach > rule["r"] * g - clear:
+                    raise problem
+                out.append((self.cx(x), first + k * pitch, line))
+            return out
+        for corner, mark in zip(rule["at"], part.inside):  # each mark in its corner of the square, clear of the diagonal
+            x, y = part.place(corner)
+            sx, sy = (1.0 if x > part.at[0] else -1.0), (1.0 if y > part.at[1] else -1.0)
+            half, pad = fitted_width(mark, "small") / 2, 0.22 * g
+            mx, my = self.cx(x) - sx * (pad + half), self.cy(y) - sy * (pad + cap / 2)
+            if sx * (mx - sx * half - self.cx(part.at[0])) + sy * (my - sy * cap / 2 - self.cy(part.at[1])) < clear * math.sqrt(2.0):
+                raise problem
+            out.append((mx, my + cap / 2, mark))
+        return out
+
     def extent(self, labels: list[dict] | None = None) -> tuple[float, float]:
         """Left and right end of the drawing in grid steps, with or without its labels."""
         boxes = [p.box for p in self.parts] + [b["box"] for b in self.boxes] + [f["box"] for f in self.frames] + list(self.bands)
+        boxes += [(*bar.a, *bar.b) for bar in self.buses] + [(*shaft["from"], *shaft["to"]) for shaft in self.shafts]
         boxes += [(t["at"][0] - 0.3, 0, t["at"][0] + 0.3, 0) for t in self.terminals] + [(min(a[0], b[0]), 0, max(a[0], b[0]), 0) for a, b, _ in self.segments()]
         boxes += [(min(m["a"][0], m["b"][0]), 0, max(m["a"][0], m["b"][0]), 0) for m in self.measures]
         boxes += [label["grown"] for label in labels or []]
@@ -453,6 +708,11 @@ class Schematic:
             except ValueError as error:
                 problem = error
                 continue
+            try:  # what stands inside a symbol fits it at this scale; at a smaller one it would fit still less
+                for part in self.parts:
+                    self.inside_texts(part)
+            except ValueError as error:
+                raise ValueError(f"{error}" + (f". At a larger scale: {problem}" if problem else "")) from None
             if given_x is None and not self.fig.fixed:  # centre what is drawn, labels included
                 left, right = self.extent(labels)
                 if (right - left) * g > WIDTH - 8.0:
@@ -473,14 +733,19 @@ class Schematic:
     # ---- drawing
     def outline(self, part: Part) -> None:
         fig, cls = self.fig, part.cls
-        for item in part.spec["outline"]:
+        items = [(item, part.place) for item in part.spec["outline"]]
+        if part.inside and part.spec["inside"]["takes"] == "windings":  # the marks of the windings stand upright
+            for spot, mark in zip(part.spec["inside"]["at"], part.inside):
+                x, y = part.place(spot)
+                items += [(item, lambda point, x=x, y=y: (x + point[0], y + point[1])) for item in WINDINGS.get(mark, [])]
+        for item, place in items:
             tokens, out, i = TOKENS.findall(item["d"]), [], 0
             while i < len(tokens):
                 if tokens[i] in "MLCZ":
                     out.append(tokens[i])
                     i += 1
                     continue
-                gx, gy = part.place((float(tokens[i]), float(tokens[i + 1])))
+                gx, gy = place((float(tokens[i]), float(tokens[i + 1])))
                 out.append(f"{n(self.cx(gx))} {n(self.cy(gy))}")
                 i += 2
             d = " ".join(out)
@@ -492,6 +757,8 @@ class Schematic:
         for dot in part.spec.get("dots", []):
             gx, gy = part.place(dot)
             fig.add(f'<circle cx="{n(self.cx(gx))}" cy="{n(self.cy(gy))}" r="{n(self.g * 0.14)}" class="{cls.split()[0]}f" style="stroke:none"/>')
+        for x, y, text in self.inside_texts(part):
+            fig.text(x, y, text, "s secf" if cls.split()[0] == "sec" else "s", "middle")
         fig.see(self.cy(part.box[1]), self.cy(part.box[3]))
 
     def draw(self) -> None:
@@ -530,6 +797,14 @@ class Schematic:
                     length = math.hypot(q[0] - p[0], q[1] - p[1])
                     shown[end] = (p[0] + radius * (q[0] - p[0]) / length, p[1] + radius * (q[1] - p[1]) / length)
             fig.polyline([(self.cx(px), self.cy(py)) for px, py in shown], cls)
+        for bar in self.buses:
+            x0, y0, x1, y1 = self.bus_box(bar)
+            fig.fill_rect(self.cx(x0), self.cy(y0), (x1 - x0) * g, (y1 - y0) * g, bar.cls.split()[0] + "f")
+        for shaft in self.shafts:
+            x0, y0, x1, y1 = self.shaft_box(shaft)
+            flat = abs(shaft["from"][1] - shaft["to"][1]) < EPS
+            for a, b in (((x0, y0), (x1, y0)), ((x0, y1), (x1, y1))) if flat else (((x0, y0), (x0, y1)), ((x1, y0), (x1, y1))):  # two lines side by side
+                fig.line(self.cx(a[0]), self.cy(a[1]), self.cx(b[0]), self.cy(b[1]), shaft["cls"])
         for part in self.parts:
             self.outline(part)
         met: dict[tuple[float, float], set[str]] = {}
@@ -564,7 +839,7 @@ class Schematic:
         for p, cls in self.marks.items():
             fig.add(f'<circle cx="{n(self.cx(p[0]))}" cy="{n(self.cy(p[1]))}" r="{n(g * 0.3)}" class="{cls}f" style="stroke:none"/>')
         for p, count in self.connection_points().items():
-            if count >= 3 and p not in rims and p not in self.marks:
+            if count >= 3 and p not in rims and p not in self.marks and not self.on_bus(p):
                 fig.add(f'<circle cx="{n(self.cx(p[0]))}" cy="{n(self.cy(p[1]))}" r="{n(g * 0.17)}" class="{colours.get(p, "ink")}f" style="stroke:none"/>')
         for terminal in self.terminals:
             px, py = terminal["at"]
