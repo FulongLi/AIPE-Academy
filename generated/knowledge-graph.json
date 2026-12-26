@@ -113,10 +113,10 @@
         "zh": "可再生能源"
       },
       "tracks": [
-        "solar-photovoltaics",
-        "wind-energy",
-        "energy-storage",
         "energy-conversion",
+        "solar-photovoltaics",
+        "energy-storage",
+        "wind-energy",
         "grid-integration-and-systems"
       ]
     }
@@ -2579,12 +2579,13 @@
       "legacy": {},
       "lessons": [],
       "related": [
-        "ps.per-unit"
+        "md.transformers"
       ],
       "requires": [
         "ps.three-phase",
+        "ps.per-unit",
         "f.magnetism",
-        "md.transformers"
+        "pe.isolated"
       ],
       "status": "planned",
       "summary": {
@@ -2625,12 +2626,12 @@
       "legacy": {},
       "lessons": [],
       "related": [
-        "re.wind"
+        "re.wind",
+        "md.synchronous-machines"
       ],
       "requires": [
         "ps.transformers",
-        "f.magnetism",
-        "md.synchronous-machines"
+        "f.magnetism"
       ],
       "status": "planned",
       "summary": {
@@ -3033,12 +3034,14 @@
       "legacy": {},
       "lessons": [],
       "related": [
-        "re.system-design"
+        "re.system-design",
+        "ps.grid-converters"
       ],
       "requires": [
         "re.pv",
+        "re.mppt",
         "pe.inverters",
-        "ps.grid-converters"
+        "pe.control"
       ],
       "status": "planned",
       "summary": {
@@ -3075,11 +3078,13 @@
       "legacy": {},
       "lessons": [],
       "related": [
-        "ps.machines"
+        "ps.machines",
+        "ps.grid-converters"
       ],
       "requires": [
-        "f.magnetism",
-        "ps.grid-converters"
+        "re.conversion",
+        "md.induction-machines",
+        "pe.rectifiers"
       ],
       "status": "planned",
       "summary": {
@@ -3243,11 +3248,14 @@
         "re.pv-systems",
         "re.wind",
         "re.storage",
-        "ps.converter-dominated"
-      ],
-      "requires": [
+        "ps.converter-dominated",
         "ps.grid-converters",
         "ps.stability"
+      ],
+      "requires": [
+        "re.pv-systems",
+        "re.storage",
+        "ps.components"
       ],
       "status": "planned",
       "summary": {
@@ -3266,10 +3274,13 @@
       "id": "re.hybrid-systems",
       "legacy": {},
       "lessons": [],
-      "related": [],
+      "related": [
+        "ps.microgrids"
+      ],
       "requires": [
         "re.integration",
-        "ps.microgrids"
+        "re.batteries",
+        "re.wind"
       ],
       "status": "planned",
       "summary": {
@@ -3534,11 +3545,10 @@
       "domain": "machines-and-drives",
       "id": "md.synchronous-machines",
       "lessons": [],
-      "related": [
-        "ps.machines"
-      ],
+      "related": [],
       "requires": [
-        "md.rotating-fields"
+        "md.rotating-fields",
+        "ps.machines"
       ],
       "status": "planned",
       "summary": {
@@ -4042,13 +4052,29 @@
     },
     {
       "domain": "renewable-energy",
+      "id": "energy-conversion",
+      "modules": [
+        "re.conversion"
+      ],
+      "order": 1,
+      "summary": {
+        "en": "Physical and thermodynamic foundations of renewable energy conversion.",
+        "zh": "可再生能源转换的物理与热力学基础。"
+      },
+      "title": {
+        "en": "Energy Conversion Fundamentals",
+        "zh": "能量转换基础"
+      }
+    },
+    {
+      "domain": "renewable-energy",
       "id": "solar-photovoltaics",
       "modules": [
         "re.pv",
         "re.mppt",
         "re.pv-systems"
       ],
-      "order": 1,
+      "order": 2,
       "summary": {
         "en": "PV physics, I-V characteristics, maximum power point tracking and PV systems.",
         "zh": "光伏物理、I-V 特性、最大功率点跟踪与光伏系统。"
@@ -4056,22 +4082,6 @@
       "title": {
         "en": "Solar Photovoltaics",
         "zh": "光伏"
-      }
-    },
-    {
-      "domain": "renewable-energy",
-      "id": "wind-energy",
-      "modules": [
-        "re.wind"
-      ],
-      "order": 2,
-      "summary": {
-        "en": "Wind resource, turbines, generators and their grid interfaces.",
-        "zh": "风资源、风机、发电机及其并网接口。"
-      },
-      "title": {
-        "en": "Wind Energy",
-        "zh": "风能"
       }
     },
     {
@@ -4093,18 +4103,18 @@
     },
     {
       "domain": "renewable-energy",
-      "id": "energy-conversion",
+      "id": "wind-energy",
       "modules": [
-        "re.conversion"
+        "re.wind"
       ],
       "order": 4,
       "summary": {
-        "en": "Physical and thermodynamic foundations of renewable energy conversion.",
-        "zh": "可再生能源转换的物理与热力学基础。"
+        "en": "Wind resource, turbines, generators and their grid interfaces.",
+        "zh": "风资源、风机、发电机及其并网接口。"
       },
       "title": {
-        "en": "Energy Conversion Fundamentals",
-        "zh": "能量转换基础"
+        "en": "Wind Energy",
+        "zh": "风能"
       }
     },
     {

@@ -10,10 +10,10 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
-| Power Systems | 15 | 1 | 0 | 0 | 4 | 4 |
-| Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 0 |
-| Renewable Energy | 11 | 1 | 0 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 147 | 8 | 34 | 4 |
+| Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
+| Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
+| Renewable Energy | 11 | 1 | 0 | 0 | 0 | 15 |
+| **All** | 71 | 5 | 147 | 8 | 34 | 51 |
 
 ## 1. Foundations
 
@@ -519,9 +519,7 @@ Requires: `pe.device-characterisation`, `pe.thermal`.
 
 ## 3. Power Systems
 
-Why this order: Three-phase quantities and per-unit first, because every later calculation is written in them; then the components (lines, transformers, machines) that fill the network model; power flow before faults, since fault analysis reuses the network matrices; protection, stability and frequency control next; converter-connected and converter-dominated grids last, where power electronics and power systems meet.
-
-**Partly deferred.** 12 of the 15 modules of this subject hold no lesson for now; the lessons thought of for them are listed in `docs/roadmap.md`. They are: Per-unit system (`ps.per-unit`), Power system components, transmission and distribution (`ps.components`), Transformers in power networks (`ps.transformers`), Machines in power systems (`ps.machines`), Power flow (`ps.power-flow`), Fault analysis and symmetrical components (`ps.faults`), Protection and relaying (`ps.protection`), Power system stability and dynamics (`ps.stability`), Grid operation and control (`ps.grid-control`), Converter-dominated power systems (`ps.converter-dominated`), AC and DC power networks (`ps.dc-grids`), Microgrids (`ps.microgrids`).
+Why this order: Three-phase quantities and per-unit first, because every later calculation is written in them; then the components that fill the network model: cables, transformers and the generator. Power flow comes before faults, since fault analysis reuses the network and its Thévenin equivalents; protection follows the fault currents it has to see. Stability and frequency control come next, and only then the converter in the grid: the grid-following converter, what grid codes ask of it, weak grids and grid-forming control, where power electronics and power systems meet. Converter-dominated systems, DC networks and microgrids close the course, because each needs all of the above. One small network is computed with throughout.
 
 ### 3.1 Three-phase systems (`ps.three-phase`)
 
@@ -532,6 +530,127 @@ Requires: `f.ac`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Three-phase system fundamentals: balanced operation, power and the per-unit system (`/academy/power-systems/three-phase-fundamentals/`, en) | lesson | available | Explain why balanced three-phase systems deliver constant power and relate phase and line quantities | `dc-circuit-fundamentals` |
+
+### 3.2 Per-unit system (`ps.per-unit`)
+
+Requires: `ps.three-phase`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- The per-unit system: one base for the whole network: Convert a network with two voltage levels to per unit on a common base and back.
+
+</details>
+
+### 3.3 Power system components, transmission and distribution (`ps.components`)
+
+Requires: `ps.three-phase`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Lines and cables: resistance, reactance and voltage drop: Find the voltage drop and the loss of a feeder from the power it carries.
+
+</details>
+
+### 3.4 Transformers in power networks (`ps.transformers`)
+
+Requires: `ps.three-phase`, `ps.per-unit`, `f.magnetism`, `pe.isolated`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Transformers in the network: connections, vector groups and taps: Predict the ratio, the phase shift and the voltage drop of a three-phase transformer, and choose a tap.
+
+</details>
+
+### 3.5 Machines in power systems (`ps.machines`)
+
+Requires: `ps.transformers`, `f.magnetism`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- The synchronous generator in the network: a voltage behind a reactance: Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance.
+
+</details>
+
+### 3.6 Power flow (`ps.power-flow`)
+
+Requires: `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- The power-flow problem and the bus admittance matrix: Build the bus admittance matrix of a small network and write the power-flow equations.
+- Newton-Raphson power flow: voltages, flows and losses: Solve the course network in Python and interpret voltages, flows and losses.
+
+</details>
+
+### 3.7 Fault analysis and symmetrical components (`ps.faults`)
+
+Requires: `ps.power-flow`.
+
+**0 of 3 lessons written** · 0 website articles · 3 planned
+
+
+<details><summary>Planned, not written: 3</summary>
+
+- Three-phase faults and the short-circuit level: Compute the three-phase fault current and the short-circuit level at a bus from a Thévenin equivalent.
+- Symmetrical components: three balanced sets for one unbalanced one: Decompose an unbalanced set into positive, negative and zero sequence and draw the sequence networks.
+- Unbalanced faults: one phase to earth, two phases, two phases to earth: Compute the currents of the unbalanced faults from the connected sequence networks.
+
+</details>
+
+### 3.8 Protection and relaying (`ps.protection`)
+
+Requires: `ps.faults`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Overcurrent protection: seeing a fault and clearing it in order: Set and grade two overcurrent relays on a radial feeder.
+
+</details>
+
+### 3.9 Power system stability and dynamics (`ps.stability`)
+
+Requires: `ps.power-flow`, `pe.modelling`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- The swing equation and the equal-area criterion: Find the critical clearing angle and time of one machine against a stiff grid.
+- Voltage stability: how much power a feeder can deliver: Draw the curve of voltage against delivered power and find its limit.
+
+</details>
+
+### 3.10 Grid operation and control (`ps.grid-control`)
+
+Requires: `ps.stability`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Frequency control: inertia, droop and bringing the frequency back: Compute the first rate of change of frequency, the steady deviation and the sharing between units after a load step.
+
+</details>
 
 ### 3.11 Grid-connected converters (`ps.grid-converters`)
 
@@ -546,9 +665,48 @@ Requires: `pe.control`, `ps.three-phase`.
 <details><summary>Planned, not written: 4</summary>
 
 - The grid-following converter and its PLL: Explain how a PLL-synchronised current-controlled converter injects active and reactive power.
-- Grid codes, reactive support and fault ride-through: State what a grid code asks of a converter during normal operation and faults.
-- Weak grids and short-circuit ratio: Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.
-- Grid-forming converters: Contrast grid-forming with grid-following control and explain droop and virtual inertia.
+- Grid codes, reactive support and fault ride-through: State what a grid code asks of a converter in normal operation and during faults.
+- Weak grids and the short-circuit ratio: Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.
+- Grid-forming converters: droop and virtual inertia: Contrast grid-forming with grid-following control and explain droop and virtual inertia.
+
+</details>
+
+### 3.12 Converter-dominated power systems (`ps.converter-dominated`)
+
+Requires: `ps.grid-converters`, `ps.stability`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Converter-dominated grids: less inertia, less fault current: Explain how replacing synchronous machines with converters changes frequency dynamics and fault currents.
+
+</details>
+
+### 3.13 AC and DC power networks (`ps.dc-grids`)
+
+Requires: `ps.grid-converters`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- DC networks: from the DC link to HVDC: Compare AC and DC transfer of the same power and explain voltage control in a DC network.
+
+</details>
+
+### 3.14 Microgrids (`ps.microgrids`)
+
+Requires: `ps.grid-converters`, `ps.power-flow`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Microgrids: islanding, sharing and coming back: Describe a microgrid and share its load between a generator set and a converter by droop.
 
 </details>
 
@@ -566,22 +724,306 @@ Requires: `pe.isolated`, `ps.grid-converters`.
 
 ## 4. Electric Machines and Drives
 
-Why this order: Torque and back-EMF from one conductor loop first; the transformer next, because the induction machine is explained as a rotating transformer; then the rotating field. The DC machine comes before AC machines and brings the first complete drive (cascaded current and speed loops) with the simplest plant. Induction machine and volts-per-hertz control follow, then synchronous and permanent-magnet machines, the dq machine model and field-oriented control, which reuses the dq current loop taught with the control of the inverter.
+Why this order: Torque and back-EMF from one coil first, with the losses and ratings every later machine is judged by; the power transformer next, because the induction machine is explained as a transformer whose secondary turns; then the rotating field. The DC machine comes before the AC machines and brings the first complete drive, a current loop inside a speed loop, on the simplest plant. The induction machine and volts-per-hertz control follow, then the synchronous machine and the permanent-magnet machine, the dq model of both AC machines, and field-oriented control, which reuses the dq current loop taught with the inverter. Three machines and the inverter of the power-electronics course are computed with throughout.
 
-**Deferred.** No module of this subject holds a lesson for now; the lessons thought of for it are listed in `docs/roadmap.md`. Its modules: Electromechanical energy conversion (`md.electromechanics`), Transformer principles (`md.transformers`), Windings and rotating fields (`md.rotating-fields`), DC machines (`md.dc-machines`), Drive systems (`md.drive-systems`), Induction machines (`md.induction-machines`), Scalar control of induction machines (`md.scalar-control`), Synchronous machines (`md.synchronous-machines`), Permanent-magnet synchronous machines (`md.pmsm`), dq models of AC machines (`md.machine-dq-models`), Field-oriented control (`md.foc`).
+### 4.1 Electromechanical energy conversion (`md.electromechanics`)
+
+Requires: `f.magnetism`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- Force, torque and back-EMF: one coil in a field: Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance.
+- Losses, efficiency and ratings: what a nameplate promises: Separate the losses of a machine and say what its ratings limit.
+
+</details>
+
+### 4.2 Transformer principles (`md.transformers`)
+
+Requires: `f.magnetism`, `f.ac`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- The power transformer: tests, losses and regulation: Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation.
+
+</details>
+
+### 4.3 Windings and rotating fields (`md.rotating-fields`)
+
+Requires: `md.electromechanics`, `ps.three-phase`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Windings and the rotating field: Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed.
+
+</details>
+
+### 4.4 DC machines (`md.dc-machines`)
+
+Requires: `md.electromechanics`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- The DC machine: armature circuit and torque-speed line: Use the armature circuit and the machine constant to predict speed, torque and current at a load.
+
+</details>
+
+### 4.5 Drive systems (`md.drive-systems`)
+
+Requires: `md.dc-machines`, `pe.buck`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- The mechanical side: load, inertia and four quadrants: Write the equation of motion of a drive and identify motoring and braking quadrants.
+- The DC drive: a current loop inside a speed loop: Design the inner current loop and the outer speed loop of a chopper-fed DC drive.
+
+</details>
+
+### 4.6 Induction machines (`md.induction-machines`)
+
+Requires: `md.rotating-fields`, `md.transformers`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- The induction machine: slip and the equivalent circuit: Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.
+- The torque-speed curve, starting and the two tests: Draw the torque-speed curve from the machine parameters and obtain them from two tests.
+
+</details>
+
+### 4.7 Scalar control of induction machines (`md.scalar-control`)
+
+Requires: `md.induction-machines`, `pe.inverters`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Volts-per-hertz control: changing the speed and keeping the flux: Explain why voltage is scaled with frequency and what limits open-loop scalar control.
+
+</details>
+
+### 4.8 Synchronous machines (`md.synchronous-machines`)
+
+Requires: `md.rotating-fields`, `ps.machines`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- The synchronous machine: a rotor locked to the field: Explain where the EMF, the synchronous reactance and the two torques of a synchronous machine come from.
+
+</details>
+
+### 4.9 Permanent-magnet synchronous machines (`md.pmsm`)
+
+Requires: `md.synchronous-machines`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- The permanent-magnet machine: magnets, flux linkage and back-EMF: Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant.
+
+</details>
+
+### 4.10 dq models of AC machines (`md.machine-dq-models`)
+
+Requires: `md.pmsm`, `md.induction-machines`, `pe.inverters`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- dq models of AC machines: the machine as two DC circuits: Write the dq voltage and torque equations of a permanent-magnet and an induction machine with a stated convention.
+
+</details>
+
+### 4.11 Field-oriented control (`md.foc`)
+
+Requires: `md.machine-dq-models`, `pe.control`.
+
+**0 of 3 lessons written** · 0 website articles · 3 planned
+
+
+<details><summary>Planned, not written: 3</summary>
+
+- Field-oriented control of the permanent-magnet machine: Design decoupled dq current loops and a speed loop for a permanent-magnet machine and simulate a start.
+- More torque per ampere, more speed per volt: MTPA and field weakening: Choose the dq current references for the most torque per ampere and for speeds above base speed.
+- Field-oriented control of the induction machine: Explain rotor-flux orientation and the slip relation of indirect field-oriented control.
+
+</details>
 
 ## 5. Renewable Energy
 
-Why this order: Energy and conversion basics, then photovoltaics from cell to maximum power point, storage and wind as the other sources, and only then the system questions that need all of them: PV plants, grid integration, hybrid systems, energy management and system design.
+Why this order: Energy, power and efficiency first, because every later lesson counts in them; then photovoltaics from the cell to the string, the tracking converter and the array on its inverter. Storage follows as the second element of a plant, from the kinds of store to the battery as a circuit and its management, and wind as the third. Only then the questions that need all of them: what a feeder can take and how variable the output is, the plant as one power balance, its energy management, and a design study that sizes it. One plant around the inverter of the power-electronics course is computed with throughout.
 
-**Partly deferred.** 10 of the 11 modules of this subject hold no lesson for now; the lessons thought of for them are listed in `docs/roadmap.md`. They are: Energy conversion fundamentals (`re.conversion`), Maximum power point tracking (`re.mppt`), Energy storage (`re.storage`), Battery technologies and management (`re.batteries`), Wind energy (`re.wind`), PV systems, inverters and grid interfaces (`re.pv-systems`), Grid integration and stability (`re.integration`), Microgrids and hybrid energy systems (`re.hybrid-systems`), Energy management (`re.energy-management`), Renewable energy system design (`re.system-design`).
+### 5.1 Energy conversion fundamentals (`re.conversion`)
+
+Requires: `f.quantities`, `f.calculus`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Energy, power and efficiency: counting what a source delivers: Compare sources by energy, capacity factor and conversion efficiency.
+
+</details>
 
 ### 5.2 Solar PV fundamentals (`re.pv`)
 
 Requires: `f.electronics`, `f.dc-circuits`.
 
-**1 of 1 lessons written** · 0 website articles · 0 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Solar PV fundamentals: from photons to the maximum power point (`/academy/renewable-energy/solar-pv-fundamentals/`, en) | lesson | available | Explain photovoltaic energy conversion and the current-source-plus-diode picture of a solar cell | `dc-circuit-fundamentals`, `buck-converter-fundamentals` |
+
+<details><summary>Planned, not written: 1</summary>
+
+- Modules, strings and shade: Predict the I-V curve of a string, also with a shaded module and bypass diodes.
+
+</details>
+
+### 5.3 Maximum power point tracking (`re.mppt`)
+
+Requires: `re.pv`, `pe.buck`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Maximum power point tracking: letting the converter find the knee: Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.
+
+</details>
+
+### 5.4 PV systems, inverters and grid interfaces (`re.pv-systems`)
+
+Requires: `re.pv`, `re.mppt`, `pe.inverters`, `pe.control`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- Sun on the array: resource, temperature and yield: Estimate the energy an array yields in a day from irradiance and temperature.
+- From array to grid: system architectures and the DC link: Compare string, central and module-level conversion and state what the grid-side inverter controls.
+
+</details>
+
+### 5.5 Energy storage (`re.storage`)
+
+Requires: `pe.topologies`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Storage: energy, power and how often: Size storage by energy, power and cycle count for a given duty.
+
+</details>
+
+### 5.6 Battery technologies and management (`re.batteries`)
+
+Requires: `re.storage`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- The battery as a circuit: open-circuit voltage, resistance and state of charge: Describe a battery by an equivalent circuit and estimate its state of charge.
+- Battery management: limits, balancing and charging: Explain what a battery management system watches and follow a charge at constant current and constant voltage.
+
+</details>
+
+### 5.7 Wind energy (`re.wind`)
+
+Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- Wind turbines: the power in the wind and the power curve: Compute the power a turbine takes from the wind and explain the regions of its power curve.
+- Wind generators and their converters: Compare doubly-fed and full-converter wind turbines.
+
+</details>
+
+### 5.8 Grid integration and stability (`re.integration`)
+
+Requires: `re.pv-systems`, `re.storage`, `ps.components`.
+
+**0 of 2 lessons written** · 0 website articles · 2 planned
+
+
+<details><summary>Planned, not written: 2</summary>
+
+- Voltage rise and hosting capacity: how much a feeder can take: Estimate the voltage rise a plant causes on a feeder and how reactive power limits it.
+- Variability: ramps, smoothing and curtailment: Quantify the ramp of a plant under a passing cloud and size what smooths it.
+
+</details>
+
+### 5.9 Microgrids and hybrid energy systems (`re.hybrid-systems`)
+
+Requires: `re.integration`, `re.batteries`, `re.wind`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- A hybrid plant: array, turbine and battery on one DC bus: Simulate the power balance of a plant with PV, wind and a battery over a day.
+
+</details>
+
+### 5.10 Energy management (`re.energy-management`)
+
+Requires: `re.hybrid-systems`, `f.computation`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- Energy management: a rule, and something better than a rule: Schedule storage against a tariff with a rule and with a small optimisation.
+
+</details>
+
+### 5.11 Renewable energy system design (`re.system-design`)
+
+Requires: `re.pv-systems`, `re.storage`, `re.integration`.
+
+**0 of 1 lessons written** · 0 website articles · 1 planned
+
+
+<details><summary>Planned, not written: 1</summary>
+
+- A design study: sizing array, battery and inverter for a site: Size PV, storage and converter ratings for a site from load and resource data.
+
+</details>
