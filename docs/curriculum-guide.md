@@ -110,9 +110,11 @@ Rules a test of the module enforces (see `tests/test_inverter_lessons.py`):
   `<name>.svg` (shown 720 px wide) and `<name>.narrow.svg` (about 290 px, the lesson column of a 390 px phone), with text
   between 11 and 15 px at those widths; the lesson links `<name>.svg`. Give each
   a `<title>` and a `<desc>`, and no script or external file.
-- Every circuit schematic is drawn through `scripts/schematic_kit.py` and every
-  block diagram through `scripts/block_kit.py`, never by hand-placed lines,
-  boxes or symbols. The section "Schematics and block diagrams" below says how.
+- Every circuit schematic and every single-line diagram is drawn through
+  `scripts/schematic_kit.py`, every block diagram through `scripts/block_kit.py`
+  and every phasor diagram through `scripts/phasor_kit.py`, never by hand-placed
+  lines, boxes, arrows or symbols. The section "Schematics and block diagrams"
+  below says how.
 - Each lesson should have one figure that can be stepped through on the
   website, where a quantity is worth exploring: the duty cycle against the
   output voltage, a gate resistance against a switching time, a load against
