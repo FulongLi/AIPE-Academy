@@ -398,7 +398,8 @@
         {
           "id": "ps.per-unit",
           "lessons": [
-            "per-unit-network-and-single-line-diagram"
+            "per-unit-network-and-single-line-diagram",
+            "per-unit-network-and-single-line-diagram-zh"
           ]
         },
         {
@@ -1780,17 +1781,6 @@
       "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
       "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "per-unit-network-and-single-line-diagram",
-      "kind": "planned",
-      "title": "The network in per unit: from single-line diagram to impedance diagram",
-      "module": "ps.per-unit",
-      "language": "en",
-      "learning_objective": "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.",
-      "prerequisites": [
-        "three-phase-fundamentals"
-      ]
     },
     {
       "slug": "lines-and-cables",

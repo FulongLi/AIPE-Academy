@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 394.66" width="290" height="260.11" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Away from the nominal ratio an ideal transformer stays in the diagram, with a ratio close to one</title>
+<desc id="figure-desc">A circuit from left to right: bus 1, an ideal transformer with the ratio 0.975 : 1, the transformer impedance 0.01 + j0.0387 per unit, bus 2. With 0.975 per unit of turns on the 11 kV side, 1 per unit at bus 1 gives 1.0256 per unit at bus 2 without load.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Away from the nominal ratio an ideal</text>
+<text x="6" y="51.28" class="t">transformer stays in the diagram, with</text>
+<text x="6" y="76.92" class="t">a ratio close to one</text>
+<text x="6" y="101.12" class="s secf">Per-unit model of T1 one tap step below the</text>
+<text x="6" y="125.32" class="s secf">nominal ratio on the 11 kV winding: an ideal</text>
+<text x="6" y="149.52" class="s secf">ratio in front of the transformer impedance.</text>
+<text x="6" y="173.72" class="s secf">Assumed data</text>
+<g transform="translate(0 179.68)">
+<rect x="126.13" y="52.5" width="46.5" height="45" rx="6.07" class="accent f"/>
+<polyline points="55.63,45 130.63,45" class="ink"/>
+<polyline points="130.63,105 55.63,105" class="ink"/>
+<polyline points="168.13,45 220.63,45" class="ink"/>
+<polyline points="280.63,45 325.63,45" class="ink"/>
+<polyline points="168.13,105 325.63,105" class="ink"/>
+<rect x="52.68" y="30" width="5.92" height="90" rx="0" class="inkf" style="stroke:none"/>
+<rect x="322.68" y="30" width="5.92" height="90" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 163.15 49.5 C 163.15 50.88 162.03 52.01 160.63 52.01 C 159.24 52.01 158.11 50.88 158.11 49.5 C 158.11 48.12 159.24 47 160.63 47 C 162.03 47 163.15 48.12 163.15 49.5 Z" class="ink inkf"/>
+<path d="M 140.65 49.5 C 140.65 50.88 139.53 52.01 138.13 52.01 C 136.74 52.01 135.61 50.88 135.61 49.5 C 135.61 48.12 136.74 47 138.13 47 C 139.53 47 140.65 48.12 140.65 49.5 Z" class="ink inkf"/>
+<path d="M 130.63 87 C 132.22 87 133.75 87.63 134.88 88.75 C 136 89.88 136.63 91.41 136.63 93 C 136.63 94.59 136 96.12 134.88 97.24 C 133.75 98.37 132.22 99 130.63 99" class="ink"/>
+<path d="M 130.63 75 C 133.95 75 136.63 77.69 136.63 81 C 136.63 84.31 133.95 87 130.63 87" class="ink"/>
+<path d="M 130.63 63 C 133.95 63 136.63 65.69 136.63 69 C 136.63 72.31 133.95 75 130.63 75" class="ink"/>
+<path d="M 130.63 51 C 133.95 51 136.63 53.69 136.63 57 C 136.63 58.59 136 60.12 134.88 61.25 C 133.75 62.37 132.22 63 130.63 63" class="ink"/>
+<path d="M 130.63 105 L 130.63 99" class="ink"/>
+<path d="M 130.63 45 L 130.63 51" class="ink"/>
+<path d="M 168.13 63 C 166.54 63 165.01 62.37 163.89 61.25 C 162.76 60.12 162.13 58.59 162.13 57 C 162.13 55.41 162.76 53.88 163.89 52.75 C 165.01 51.63 166.54 51 168.13 51" class="ink"/>
+<path d="M 168.13 75 C 164.82 75 162.13 72.31 162.13 69 C 162.13 65.69 164.82 63 168.13 63" class="ink"/>
+<path d="M 168.13 87 C 164.82 87 162.13 84.31 162.13 81 C 162.13 77.69 164.82 75 168.13 75" class="ink"/>
+<path d="M 168.13 99 C 164.82 99 162.13 96.31 162.13 93 C 162.13 91.41 162.76 89.88 163.89 88.75 C 165.01 87.63 166.54 87 168.13 87" class="ink"/>
+<path d="M 168.13 45 L 168.13 51" class="ink"/>
+<path d="M 168.13 105 L 168.13 99" class="ink"/>
+<path d="M 220.63 45 L 231.88 45" class="ink"/>
+<path d="M 269.38 45 L 280.63 45" class="ink"/>
+<path d="M 231.88 51 L 231.88 39 L 269.38 39 L 269.38 51 Z" class="ink"/>
+<text x="63.13" y="81.26" class="" text-anchor="start">bus 1</text>
+<text x="149.38" y="31.83" class="" text-anchor="middle">0.975 : 1</text>
+<text x="250.63" y="76.69" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="250.63" y="97.55" class="secf" text-anchor="middle">0.01 + j0.0387</text>
+<text x="333.13" y="81.26" class="" text-anchor="start">bus 2</text>
+</g>
+<g transform="translate(0 308.78)">
+<text x="6" y="24.2" class="s secf">Without load, 1 pu at bus 1 gives 1 / 0.975 =</text>
+<text x="6" y="48.4" class="s secf">1.0256 pu at bus 2. At the nominal ratio the</text>
+<text x="6" y="72.6" class="s secf">ideal transformer is 1 : 1 and vanishes.</text>
+</g>
+</svg>

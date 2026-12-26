@@ -2047,7 +2047,9 @@
       "Convert network quantities to per-unit values and explain why the per-unit system simplifies analysis",
       "Reproduce every result with an open Python lab and recognise the limits of the balanced model"
     ],
-    "next": [],
+    "next": [
+      "per-unit-network-and-single-line-diagram"
+    ],
     "estimated_time": 120,
     "tools": [
       {
@@ -2069,6 +2071,90 @@
     ],
     "source": "curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md",
     "language": "en"
+  },
+  {
+    "title": "The network in per unit: from single-line diagram to impedance diagram",
+    "slug": "per-unit-network-and-single-line-diagram",
+    "domain": "power-systems",
+    "track": "ac-power-networks",
+    "module": "ps.per-unit",
+    "concept": "per-unit-network-and-single-line-diagram",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.md",
+    "language": "en",
+    "prerequisites": [
+      "three-phase-fundamentals"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers",
+      "Bring every element of a network to one common base and draw its per-unit impedance diagram",
+      "Find the impedance between the source and a bus, and say what a tap away from the nominal ratio leaves in the diagram"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_per_unit.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "标幺制下的电网：从单线图到阻抗图",
+    "slug": "per-unit-network-and-single-line-diagram-zh",
+    "domain": "power-systems",
+    "track": "ac-power-networks",
+    "module": "ps.per-unit",
+    "concept": "per-unit-network-and-single-line-diagram",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "three-phase-fundamentals"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器",
+      "把电网中每个元件换算到同一个公共基准，并画出标幺值阻抗图",
+      "求出电源与某条母线之间的阻抗，并说出分接头偏离额定变比时图中留下什么"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_per_unit.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
   },
   {
     "title": "Solar PV fundamentals: from photons to the maximum power point",

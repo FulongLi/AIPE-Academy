@@ -5088,6 +5088,104 @@
     },
     {
       "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "per-unit-network-and-single-line-diagram",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_per_unit.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers",
+        "Bring every element of a network to one common base and draw its per-unit impedance diagram",
+        "Find the impedance between the source and a bus, and say what a tap away from the nominal ratio leaves in the diagram"
+      ],
+      "level": "undergraduate",
+      "module": "ps.per-unit",
+      "next": [],
+      "prerequisites": [
+        "three-phase-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "56e44e428731c5c09b9ce107c2c239a87e4c3c4562995a080e33511651d3082b",
+      "slug": "per-unit-network-and-single-line-diagram",
+      "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The network in per unit: from single-line diagram to impedance diagram",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "original",
+      "translations": {
+        "en": "per-unit-network-and-single-line-diagram",
+        "zh-CN": "per-unit-network-and-single-line-diagram-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/per-unit-network-and-single-line-diagram/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "per-unit-network-and-single-line-diagram",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_per_unit.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器",
+        "把电网中每个元件换算到同一个公共基准，并画出标幺值阻抗图",
+        "求出电源与某条母线之间的阻抗，并说出分接头偏离额定变比时图中留下什么"
+      ],
+      "level": "undergraduate",
+      "module": "ps.per-unit",
+      "next": [],
+      "prerequisites": [
+        "three-phase-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "18878d15afc7d675564245885d58b8431ec9633b4a94349ae44f7468b9f938d8",
+      "slug": "per-unit-network-and-single-line-diagram-zh",
+      "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "标幺制下的电网：从单线图到阻抗图",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "per-unit-network-and-single-line-diagram",
+        "zh-CN": "per-unit-network-and-single-line-diagram-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/per-unit-network-and-single-line-diagram-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-002-2007",
         "mit-6-003-2011"
       ],
@@ -7550,7 +7648,9 @@
       ],
       "level": "undergraduate",
       "module": "ps.three-phase",
-      "next": [],
+      "next": [
+        "per-unit-network-and-single-line-diagram"
+      ],
       "prerequisites": [
         "dc-circuit-fundamentals"
       ],
