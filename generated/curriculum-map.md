@@ -11,9 +11,9 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
-| Electric Machines and Drives | 11 | 0 | 2 | 0 | 0 | 15 |
+| Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
 | Renewable Energy | 11 | 1 | 0 | 0 | 0 | 15 |
-| **All** | 71 | 5 | 149 | 8 | 34 | 50 |
+| **All** | 71 | 5 | 155 | 8 | 34 | 47 |
 
 ## 1. Foundations
 
@@ -730,44 +730,36 @@ Why this order: Torque and back-EMF from one coil first, with the losses and rat
 
 Requires: `f.magnetism`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Force, torque and back-EMF: one coil in a field (`/academy/machines-and-drives/force-torque-and-back-emf/`, en) | lesson | draft | Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number | `fields-flux-and-induction`, `magnetic-circuits-and-inductance` |
 | 力、转矩与反电动势：磁场中的一个线圈 (`/academy/machines-and-drives/force-torque-and-back-emf-zh/`, zh-CN) | lesson | draft | 计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数 | `fields-flux-and-induction-zh`, `magnetic-circuits-and-inductance-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Losses, efficiency and ratings: what a nameplate promises: Separate the losses of a machine and say what its ratings limit.
-
-</details>
+| Losses, efficiency and ratings: what a nameplate promises (`/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/`, en) | lesson | draft | Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load | `force-torque-and-back-emf`, `thermal-networks-and-heatsink-selection` |
+| 损耗、效率与额定值：铭牌承诺了什么 (`/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/`, zh-CN) | lesson | draft | 区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率 | `force-torque-and-back-emf-zh`, `thermal-networks-and-heatsink-selection-zh` |
 
 ### 4.2 Transformer principles (`md.transformers`)
 
 Requires: `f.magnetism`, `f.ac`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The power transformer: tests, losses and regulation: Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The power transformer: tests, losses and regulation (`/academy/machines-and-drives/transformer-tests-losses-and-regulation/`, en) | lesson | draft | Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test | `transformer-design-for-converters`, `phasors-impedance-and-ac-power` |
+| 电力变压器：试验、损耗与电压调整率 (`/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/`, zh-CN) | lesson | draft | 把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数 | `transformer-design-for-converters-zh`, `phasors-impedance-and-ac-power-zh` |
 
 ### 4.3 Windings and rotating fields (`md.rotating-fields`)
 
 Requires: `md.electromechanics`, `ps.three-phase`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Windings and the rotating field: Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Windings and the rotating field (`/academy/machines-and-drives/windings-mmf-and-the-rotating-field/`, en) | lesson | draft | Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental | `three-phase-fundamentals`, `magnetic-circuits-and-inductance`, `force-torque-and-back-emf`, `two-level-inverter-switching-states` |
+| 绕组与旋转磁场 (`/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/`, zh-CN) | lesson | draft | 画出一相绕组沿气隙圆周的磁动势，并指出它的基波 | `three-phase-fundamentals`, `magnetic-circuits-and-inductance-zh`, `force-torque-and-back-emf-zh`, `two-level-inverter-switching-states-zh` |
 
 ### 4.4 DC machines (`md.dc-machines`)
 

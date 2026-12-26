@@ -57,7 +57,7 @@ def fig_circuit() -> Figure:
                    f"resistor, the core-loss resistance, and an inductor, the magnetising reactance, lie side by side across the line, and then "
                    f"come the two terminals of the {lv} winding.",
                    f"一个电路。左侧 {hv} 绕组的两个端子接到理想变压器。从理想变压器的副边起，上面一条线里串联着 {pct(v(pu['resistance']))} 的电阻和 "
-                   f"{pct(v(pu['reactance']), 2)} 的电感。其后，代表铁损的电阻和代表励磁电抗的电感并排跨接在两线之间，最后是 {lv} 绕组的两个端子。"))
+                   f"{pct(v(pu['reactance']), 2)} 的电感。其后，代表铁耗的电阻和代表励磁电抗的电感并排跨接在两线之间，最后是 {lv} 绕组的两个端子。"))
     sch = Schematic(fig, y=30.0)
     ideal = sch.part("transformer_ideal", (5.25, 5), label=f"{hv} : {lv}")
     r = sch.part("resistor", (11, 2), "left", label=sym("R"), value=pct(v(pu["resistance"])))
@@ -102,9 +102,9 @@ def fig_open() -> Figure:
                    f"across the source and carry the current, which an arrow marks. The series resistance and reactance lead to two open "
                    f"terminals at the left and are drawn dashed: they carry no current. The meters read {volts}, {amps} and {watts}, which "
                    f"give a core-loss resistance of {rc} and a magnetising reactance of {xm}.",
-                   f"一个电路。右侧的交流电源接在 {lv} 端子上。铁损电阻和励磁电抗跨接在电源两端，电流流过它们，用箭头标出。"
+                   f"一个电路。右侧的交流电源接在 {lv} 端子上。铁耗电阻和励磁电抗跨接在电源两端，电流流过它们，用箭头标出。"
                    f"串联的电阻和电抗通向左侧两个开路的端子，画成虚线：其中没有电流。仪表读数为 {volts}、{amps} 和 {watts}，"
-                   f"由此得到铁损电阻 {rc}、励磁电抗 {xm}。"))
+                   f"由此得到铁耗电阻 {rc}、励磁电抗 {xm}。"))
     sch = Schematic(fig, y=30.0)
     r = sch.part("resistor", (7, 2), "left", label=sym("R"), cls="sec dash")
     x = sch.part("inductor", (13, 2), "left", label=sym("X"), cls="sec dash")
@@ -147,7 +147,7 @@ def fig_short() -> Figure:
                    f"reactance lie across that short circuit and are drawn dashed: they carry no current. The meters read {volts}, {amps} and "
                    f"{watts}, which give a resistance of {r_ohm} and a reactance of {x_ohm}.",
                    f"一个电路。左侧的交流电源经串联的电阻和电抗接到 {hv} 端子，电流流过它们，用箭头标出。右侧一根导线把 {lv} 端子短接。"
-                   f"铁损电阻和励磁电抗被这根导线短接，画成虚线：其中没有电流。仪表读数为 {volts}、{amps} 和 {watts}，"
+                   f"铁耗电阻和励磁电抗被这根导线短接，画成虚线：其中没有电流。仪表读数为 {volts}、{amps} 和 {watts}，"
                    f"由此得到电阻 {r_ohm}、电抗 {x_ohm}。"))
     sch = Schematic(fig, y=30.0)
     source = sch.part("source_ac", (2, 5))
