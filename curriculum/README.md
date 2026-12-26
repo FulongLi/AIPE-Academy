@@ -33,7 +33,7 @@ follow the [shared skill](../skills/aipe-academy/SKILL.md) and the
 | Power Electronics, flyback, dual active bridge, soft switching and LLC | `power-electronics/isolated-and-resonant/` | Four picture-first lessons in English and Chinese (draft): [flyback converter fundamentals](power-electronics/isolated-and-resonant/flyback-converter-fundamentals.md), [dual active bridge fundamentals](power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md), [soft switching, ZVS and ZCS](power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md) and [the LLC gain curve](power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md) |
 | Power Electronics, picture-first modules | `power-electronics/losses-and-thermal/` | Switching losses and efficiency (two lessons) and Thermal management (three lessons) in English and Chinese (draft), starting with [estimating conduction and switching loss](power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.md) |
 | Power Systems | `power-systems/` | [Three-phase system fundamentals](power-systems/ac-power-networks/three-phase-fundamentals.md) |
-| Electric Machines and Drives | none yet | modules mapped in [map.json](map.json); no lesson in this repository yet, lessons thought of are in the [roadmap](../docs/roadmap.md) |
+| Electric Machines and Drives | none yet | no lesson in this repository yet; 16 lessons are planned in [map.json](map.json), with their plan in [docs/course-plans/](../docs/course-plans/machines-and-drives.md) |
 | Renewable Energy | `renewable-energy/` | [Solar PV fundamentals](renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) |
 
 Lesson URLs on the website are `/academy/<domain>/<slug>/` and never depend on
@@ -50,7 +50,9 @@ one teaching order, that of the [curriculum map](../generated/curriculum-map.md)
 the stages below group its modules in that order. The folders of v0.1 keep
 their names and their outlines, which were written for the earlier grouping;
 where a folder and the map differ, the map decides. Lessons that were thought of but are
-not planned for now are kept in [docs/roadmap.md](../docs/roadmap.md).
+not planned for now are kept in [docs/roadmap.md](../docs/roadmap.md). The courses in Power
+Systems, Electric Machines and Drives and Renewable Energy are planned lesson by lesson; their
+plans are in [docs/course-plans/](../docs/course-plans/README.md), and none of those lessons is written yet.
 
 1. [Orientation](00-orientation/README.md): understand what power electronics is and why it matters.
 2. [Foundations](01-foundations/README.md): build the electrical, mathematical and measurement intuition needed for the field (F00–F09), introduced as tasks require them.

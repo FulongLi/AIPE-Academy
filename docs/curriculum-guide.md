@@ -413,8 +413,10 @@ anything missing or placed twice. When a planned lesson is written, add its
 catalogue record and replace the map entry by the catalogue slug.
 
 The map is the only place where the reading order is decided: the
-picture-first lessons of Foundations and Power Electronics in the order of the
-map, the same step for step in English and in Chinese. Two places repeat it
+picture-first lessons of a course in the order of the map, the same step for
+step in English and in Chinese. Foundations and Power Electronics are one
+course, read one after the other; Power Systems, Electric Machines and Drives
+and Renewable Energy are a course each. Two places repeat it
 and are held to it by `tests/test_reading_order.py`: `next` in the catalogue
 record, and the last line of a picture-first lesson, `Previous: […](…). Next:
 […](…).` (`上一课：[…](…)。下一课：[…](…)。`), which names the two
@@ -422,9 +424,16 @@ neighbours in that order and nothing else under those two labels. A lesson it
 builds on, an older step of the map, or an article on the website is named in
 the same line in other words (`This lesson builds on …`, `On the AIPE
 website: …`). Placing a lesson between two others therefore changes three
-lessons in each language: the new one and its two neighbours. The four steps
+lessons in each language: the new one and its two neighbours. The steps
 written before the picture-first form are side entrances: no lesson has one
 as its Previous or Next, and each leads into the order by its `next`.
+
+The three courses that are being written have a plan each in
+`docs/course-plans/`: the lessons with their objectives, prerequisites, worked
+example and interactive figure, the running design every lesson of the
+course computes with, and how three writers work side by side.
+`tests/test_course_plans.py` holds plan, map and catalogue together, and
+`tests/test_running_designs.py` the three designs.
 
 ## 3. The catalogue record
 
@@ -441,7 +450,7 @@ Add one object to `curriculum/catalogue.json` (schema: `schemas/lesson.schema.js
 | `status` | `outline` (planned coverage), `draft` (complete enough to study with care), `available` (ready) |
 | `format` | `aipe-lesson-v2`, `aipe-lesson-v3` (picture-first) or `legacy` |
 | `prerequisites` | slugs of the lessons this one builds on, cross-domain allowed, acyclic; what builds on a lesson is said here, by the lessons that need it |
-| `next` | reading order, one meaning only: for a picture-first lesson of Foundations and Power Electronics, the one picture-first lesson that follows it in the map, in its own language; empty on the last. The four older steps (`first-circuit-zh`, `buck-converter-fundamentals`, `buck-open-lab`, `buck-converter`) are side entrances: each names the step the map puts after it and so leads into the order. Stage outlines keep the order of the seven-stage path |
+| `next` | reading order, one meaning only: for a picture-first lesson, the one picture-first lesson that follows it in the map in its course and its own language; empty on the last lesson of a course, and on the last written lesson of a course that is being written. The older steps (`first-circuit-zh`, `buck-converter-fundamentals`, `buck-open-lab`, `buck-converter`, `three-phase-fundamentals`, `solar-pv-fundamentals`) are side entrances: each names the step the map puts after it and so leads into the order. Stage outlines keep the order of the seven-stage path |
 | `labs` | lab scripts the lesson uses (`labs/**/*.py`, must exist) |
 | `academic_references` | ids from `references/mit-ocw-catalogue.json` |
 | `tools` | open-source tools are the core path; proprietary tools must be `optional: true` |

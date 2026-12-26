@@ -385,8 +385,8 @@
     },
     {
       "domain": "power-systems",
-      "plan": "partly-deferred",
-      "order_rationale": "Three-phase quantities and per-unit first, because every later calculation is written in them; then the components (lines, transformers, machines) that fill the network model; power flow before faults, since fault analysis reuses the network matrices; protection, stability and frequency control next; converter-connected and converter-dominated grids last, where power electronics and power systems meet.",
+      "plan": "active",
+      "order_rationale": "Three-phase quantities and per-unit first, because every later calculation is written in them; then the components that fill the network model: cables, transformers and the generator. Power flow comes before faults, since fault analysis reuses the network and its Thévenin equivalents; protection follows the fault currents it has to see. Stability and frequency control come next, and only then the converter in the grid: the grid-following converter, what grid codes ask of it, weak grids and grid-forming control, where power electronics and power systems meet. Converter-dominated systems, DC networks and microgrids close the course, because each needs all of the above. One small network is computed with throughout.",
       "overview": [],
       "modules": [
         {
@@ -397,39 +397,61 @@
         },
         {
           "id": "ps.per-unit",
-          "lessons": []
+          "lessons": [
+            "per-unit-network-and-single-line-diagram"
+          ]
         },
         {
           "id": "ps.components",
-          "lessons": []
+          "lessons": [
+            "lines-and-cables"
+          ]
         },
         {
           "id": "ps.transformers",
-          "lessons": []
+          "lessons": [
+            "three-phase-transformer-connections"
+          ]
         },
         {
           "id": "ps.machines",
-          "lessons": []
+          "lessons": [
+            "synchronous-generator-in-the-network"
+          ]
         },
         {
           "id": "ps.power-flow",
-          "lessons": []
+          "lessons": [
+            "power-flow-problem-and-bus-admittance",
+            "newton-raphson-power-flow"
+          ]
         },
         {
           "id": "ps.faults",
-          "lessons": []
+          "lessons": [
+            "symmetrical-fault-currents",
+            "symmetrical-components",
+            "unbalanced-faults"
+          ]
         },
         {
           "id": "ps.protection",
-          "lessons": []
+          "lessons": [
+            "overcurrent-protection-and-coordination"
+          ]
         },
         {
           "id": "ps.stability",
-          "lessons": []
+          "lessons": [
+            "swing-equation-and-equal-area-criterion",
+            "voltage-stability-and-the-pv-curve"
+          ]
         },
         {
           "id": "ps.grid-control",
-          "lessons": []
+          "lessons": [
+            "frequency-control-and-droop"
+          ]
         },
         {
           "id": "ps.grid-converters",
@@ -443,15 +465,21 @@
         },
         {
           "id": "ps.converter-dominated",
-          "lessons": []
+          "lessons": [
+            "low-inertia-systems"
+          ]
         },
         {
           "id": "ps.dc-grids",
-          "lessons": []
+          "lessons": [
+            "hvdc-and-dc-distribution"
+          ]
         },
         {
           "id": "ps.microgrids",
-          "lessons": []
+          "lessons": [
+            "microgrid-structure-and-droop-control"
+          ]
         },
         {
           "id": "ps.sst",
@@ -465,107 +493,159 @@
     },
     {
       "domain": "machines-and-drives",
-      "plan": "deferred",
-      "order_rationale": "Torque and back-EMF from one conductor loop first; the transformer next, because the induction machine is explained as a rotating transformer; then the rotating field. The DC machine comes before AC machines and brings the first complete drive (cascaded current and speed loops) with the simplest plant. Induction machine and volts-per-hertz control follow, then synchronous and permanent-magnet machines, the dq machine model and field-oriented control, which reuses the dq current loop taught with the control of the inverter.",
+      "plan": "active",
+      "order_rationale": "Torque and back-EMF from one coil first, with the losses and ratings every later machine is judged by; the power transformer next, because the induction machine is explained as a transformer whose secondary turns; then the rotating field. The DC machine comes before the AC machines and brings the first complete drive, a current loop inside a speed loop, on the simplest plant. The induction machine and volts-per-hertz control follow, then the synchronous machine and the permanent-magnet machine, the dq model of both AC machines, and field-oriented control, which reuses the dq current loop taught with the inverter. Three machines and the inverter of the power-electronics course are computed with throughout.",
       "overview": [],
       "modules": [
         {
           "id": "md.electromechanics",
-          "lessons": []
+          "lessons": [
+            "force-torque-and-back-emf",
+            "losses-efficiency-and-ratings-of-machines"
+          ]
         },
         {
           "id": "md.transformers",
-          "lessons": []
+          "lessons": [
+            "transformer-tests-losses-and-regulation"
+          ]
         },
         {
           "id": "md.rotating-fields",
-          "lessons": []
+          "lessons": [
+            "windings-mmf-and-the-rotating-field"
+          ]
         },
         {
           "id": "md.dc-machines",
-          "lessons": []
+          "lessons": [
+            "dc-machine-model-and-torque-speed-curve"
+          ]
         },
         {
           "id": "md.drive-systems",
-          "lessons": []
+          "lessons": [
+            "mechanical-load-and-four-quadrant-operation",
+            "dc-drive-with-cascaded-control"
+          ]
         },
         {
           "id": "md.induction-machines",
-          "lessons": []
+          "lessons": [
+            "induction-machine-slip-and-equivalent-circuit",
+            "induction-machine-torque-speed-and-starting"
+          ]
         },
         {
           "id": "md.scalar-control",
-          "lessons": []
+          "lessons": [
+            "volts-per-hertz-control"
+          ]
         },
         {
           "id": "md.synchronous-machines",
-          "lessons": []
+          "lessons": [
+            "synchronous-machine-field-and-reluctance-torque"
+          ]
         },
         {
           "id": "md.pmsm",
-          "lessons": []
+          "lessons": [
+            "pmsm-construction-flux-and-back-emf"
+          ]
         },
         {
           "id": "md.machine-dq-models",
-          "lessons": []
+          "lessons": [
+            "space-vectors-and-machine-dq-equations"
+          ]
         },
         {
           "id": "md.foc",
-          "lessons": []
+          "lessons": [
+            "field-oriented-control-of-pmsm",
+            "mtpa-and-field-weakening",
+            "field-oriented-control-of-induction-machines"
+          ]
         }
       ]
     },
     {
       "domain": "renewable-energy",
-      "plan": "partly-deferred",
-      "order_rationale": "Energy and conversion basics, then photovoltaics from cell to maximum power point, storage and wind as the other sources, and only then the system questions that need all of them: PV plants, grid integration, hybrid systems, energy management and system design.",
+      "plan": "active",
+      "order_rationale": "Energy, power and efficiency first, because every later lesson counts in them; then photovoltaics from the cell to the string, the tracking converter and the array on its inverter. Storage follows as the second element of a plant, from the kinds of store to the battery as a circuit and its management, and wind as the third. Only then the questions that need all of them: what a feeder can take and how variable the output is, the plant as one power balance, its energy management, and a design study that sizes it. One plant around the inverter of the power-electronics course is computed with throughout.",
       "overview": [],
       "modules": [
         {
           "id": "re.conversion",
-          "lessons": []
+          "lessons": [
+            "energy-power-and-conversion-efficiency"
+          ]
         },
         {
           "id": "re.pv",
           "lessons": [
-            "solar-pv-fundamentals"
+            "solar-pv-fundamentals",
+            "pv-modules-strings-and-partial-shading"
           ]
         },
         {
           "id": "re.mppt",
-          "lessons": []
-        },
-        {
-          "id": "re.storage",
-          "lessons": []
-        },
-        {
-          "id": "re.batteries",
-          "lessons": []
-        },
-        {
-          "id": "re.wind",
-          "lessons": []
+          "lessons": [
+            "maximum-power-point-tracking"
+          ]
         },
         {
           "id": "re.pv-systems",
-          "lessons": []
+          "lessons": [
+            "solar-resource-and-array-yield",
+            "pv-inverter-architectures"
+          ]
+        },
+        {
+          "id": "re.storage",
+          "lessons": [
+            "storage-technologies-and-sizing"
+          ]
+        },
+        {
+          "id": "re.batteries",
+          "lessons": [
+            "battery-models-and-state-of-charge",
+            "battery-management-and-charging"
+          ]
+        },
+        {
+          "id": "re.wind",
+          "lessons": [
+            "wind-turbine-power-and-control-regions",
+            "wind-generator-and-converter-concepts"
+          ]
         },
         {
           "id": "re.integration",
-          "lessons": []
+          "lessons": [
+            "hosting-capacity-and-voltage-rise",
+            "variability-ramps-and-smoothing"
+          ]
         },
         {
           "id": "re.hybrid-systems",
-          "lessons": []
+          "lessons": [
+            "pv-storage-hybrid-system"
+          ]
         },
         {
           "id": "re.energy-management",
-          "lessons": []
+          "lessons": [
+            "rule-based-and-optimal-dispatch"
+          ]
         },
         {
           "id": "re.system-design",
-          "lessons": []
+          "lessons": [
+            "renewable-system-design-study"
+          ]
         }
       ]
     }
@@ -593,6 +673,202 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
+    },
+    {
+      "slug": "force-torque-and-back-emf",
+      "kind": "planned",
+      "title": "Force, torque and back-EMF: one coil in a field",
+      "module": "md.electromechanics",
+      "language": "en",
+      "learning_objective": "Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance.",
+      "prerequisites": [
+        "fields-flux-and-induction",
+        "magnetic-circuits-and-inductance"
+      ]
+    },
+    {
+      "slug": "losses-efficiency-and-ratings-of-machines",
+      "kind": "planned",
+      "title": "Losses, efficiency and ratings: what a nameplate promises",
+      "module": "md.electromechanics",
+      "language": "en",
+      "learning_objective": "Separate the losses of a machine and say what its ratings limit.",
+      "prerequisites": [
+        "force-torque-and-back-emf",
+        "thermal-networks-and-heatsink-selection"
+      ]
+    },
+    {
+      "slug": "transformer-tests-losses-and-regulation",
+      "kind": "planned",
+      "title": "The power transformer: tests, losses and regulation",
+      "module": "md.transformers",
+      "language": "en",
+      "learning_objective": "Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation.",
+      "prerequisites": [
+        "transformer-design-for-converters",
+        "phasors-impedance-and-ac-power"
+      ]
+    },
+    {
+      "slug": "windings-mmf-and-the-rotating-field",
+      "kind": "planned",
+      "title": "Windings and the rotating field",
+      "module": "md.rotating-fields",
+      "language": "en",
+      "learning_objective": "Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed.",
+      "prerequisites": [
+        "three-phase-fundamentals",
+        "magnetic-circuits-and-inductance",
+        "force-torque-and-back-emf",
+        "two-level-inverter-switching-states"
+      ]
+    },
+    {
+      "slug": "dc-machine-model-and-torque-speed-curve",
+      "kind": "planned",
+      "title": "The DC machine: armature circuit and torque-speed line",
+      "module": "md.dc-machines",
+      "language": "en",
+      "learning_objective": "Use the armature circuit and the machine constant to predict speed, torque and current at a load.",
+      "prerequisites": [
+        "force-torque-and-back-emf",
+        "capacitors-inductors-and-rc-rl-transients"
+      ]
+    },
+    {
+      "slug": "mechanical-load-and-four-quadrant-operation",
+      "kind": "planned",
+      "title": "The mechanical side: load, inertia and four quadrants",
+      "module": "md.drive-systems",
+      "language": "en",
+      "learning_objective": "Write the equation of motion of a drive and identify motoring and braking quadrants.",
+      "prerequisites": [
+        "dc-machine-model-and-torque-speed-curve",
+        "rates-areas-and-first-order-equations"
+      ]
+    },
+    {
+      "slug": "dc-drive-with-cascaded-control",
+      "kind": "planned",
+      "title": "The DC drive: a current loop inside a speed loop",
+      "module": "md.drive-systems",
+      "language": "en",
+      "learning_objective": "Design the inner current loop and the outer speed loop of a chopper-fed DC drive.",
+      "prerequisites": [
+        "mechanical-load-and-four-quadrant-operation",
+        "cascaded-loops-limits-and-anti-windup",
+        "single-phase-inverter-and-pwm"
+      ]
+    },
+    {
+      "slug": "induction-machine-slip-and-equivalent-circuit",
+      "kind": "planned",
+      "title": "The induction machine: slip and the equivalent circuit",
+      "module": "md.induction-machines",
+      "language": "en",
+      "learning_objective": "Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.",
+      "prerequisites": [
+        "windings-mmf-and-the-rotating-field",
+        "transformer-tests-losses-and-regulation"
+      ]
+    },
+    {
+      "slug": "induction-machine-torque-speed-and-starting",
+      "kind": "planned",
+      "title": "The torque-speed curve, starting and the two tests",
+      "module": "md.induction-machines",
+      "language": "en",
+      "learning_objective": "Draw the torque-speed curve from the machine parameters and say how two tests give them.",
+      "prerequisites": [
+        "induction-machine-slip-and-equivalent-circuit",
+        "circuit-analysis-methods"
+      ]
+    },
+    {
+      "slug": "volts-per-hertz-control",
+      "kind": "planned",
+      "title": "Volts-per-hertz control: changing the speed and keeping the flux",
+      "module": "md.scalar-control",
+      "language": "en",
+      "learning_objective": "Explain why voltage is scaled with frequency and what limits open-loop scalar control.",
+      "prerequisites": [
+        "induction-machine-torque-speed-and-starting",
+        "mechanical-load-and-four-quadrant-operation",
+        "third-harmonic-injection-and-svm"
+      ]
+    },
+    {
+      "slug": "synchronous-machine-field-and-reluctance-torque",
+      "kind": "planned",
+      "title": "The synchronous machine: a rotor locked to the field",
+      "module": "md.synchronous-machines",
+      "language": "en",
+      "learning_objective": "Explain where the EMF, the synchronous reactance and the two torques of a synchronous machine come from.",
+      "prerequisites": [
+        "windings-mmf-and-the-rotating-field",
+        "synchronous-generator-in-the-network"
+      ]
+    },
+    {
+      "slug": "pmsm-construction-flux-and-back-emf",
+      "kind": "planned",
+      "title": "The permanent-magnet machine: magnets, flux linkage and back-EMF",
+      "module": "md.pmsm",
+      "language": "en",
+      "learning_objective": "Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant.",
+      "prerequisites": [
+        "synchronous-machine-field-and-reluctance-torque",
+        "third-harmonic-injection-and-svm",
+        "dq-frame-and-current-loop"
+      ]
+    },
+    {
+      "slug": "space-vectors-and-machine-dq-equations",
+      "kind": "planned",
+      "title": "dq models of AC machines: the machine as two DC circuits",
+      "module": "md.machine-dq-models",
+      "language": "en",
+      "learning_objective": "Write the dq voltage and torque equations of a permanent-magnet machine with a stated convention, and say what changes for the induction machine.",
+      "prerequisites": [
+        "pmsm-construction-flux-and-back-emf",
+        "induction-machine-slip-and-equivalent-circuit"
+      ]
+    },
+    {
+      "slug": "field-oriented-control-of-pmsm",
+      "kind": "planned",
+      "title": "Field-oriented control of the permanent-magnet machine",
+      "module": "md.foc",
+      "language": "en",
+      "learning_objective": "Design decoupled dq current loops and a speed loop for a permanent-magnet machine and simulate a start.",
+      "prerequisites": [
+        "space-vectors-and-machine-dq-equations",
+        "dc-drive-with-cascaded-control"
+      ]
+    },
+    {
+      "slug": "mtpa-and-field-weakening",
+      "kind": "planned",
+      "title": "More torque per ampere, more speed per volt: MTPA and field weakening",
+      "module": "md.foc",
+      "language": "en",
+      "learning_objective": "Choose the dq current references for the most torque per ampere and for speeds above base speed.",
+      "prerequisites": [
+        "field-oriented-control-of-pmsm"
+      ]
+    },
+    {
+      "slug": "field-oriented-control-of-induction-machines",
+      "kind": "planned",
+      "title": "Field-oriented control of the induction machine",
+      "module": "md.foc",
+      "language": "en",
+      "learning_objective": "Explain rotor-flux orientation and the slip relation of indirect field-oriented control.",
+      "prerequisites": [
+        "field-oriented-control-of-pmsm",
+        "volts-per-hertz-control"
+      ]
     },
     {
       "slug": "buck-converter-from-zero-to-everything",
@@ -1253,70 +1529,188 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "sst-ac-dc-front-end",
-      "kind": "article",
-      "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
-      "module": "ps.grid-converters",
-      "language": "en",
-      "url": "https://aipel.co.uk/resources/blog/sst-ac-dc-front-end/",
-      "translations": {
-        "zh-CN": {
-          "title": "固态变压器的 AC–DC 前端：电路、建模与控制",
-          "url": "https://aipel.co.uk/zh/resources/blog/sst-ac-dc-front-end/",
-          "source_path": "_posts/zh/2026-09-10-sst-ac-dc-front-end.md"
-        }
-      },
-      "learning_objective": "Derive the input-current plant of an active front end, regulate DC-link energy and balance cascaded H-bridge cells.",
-      "prerequisites": [
-        "three-phase-fundamentals"
-      ],
-      "estimated_time": 10,
-      "note": "Assumes the dq transform taught in the power-electronics lesson 'dq-frame-and-current-loop'.",
-      "source_path": "_posts/2026-09-10-sst-ac-dc-front-end.md",
-      "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "grid-following-converter-and-pll",
+      "slug": "energy-power-and-conversion-efficiency",
       "kind": "planned",
-      "title": "The grid-following converter and its PLL",
-      "module": "ps.grid-converters",
+      "title": "Energy, power and efficiency: counting what a source delivers",
+      "module": "re.conversion",
       "language": "en",
-      "learning_objective": "Explain how a PLL-synchronised current-controlled converter injects active and reactive power.",
+      "learning_objective": "Compare sources by energy, capacity factor and conversion efficiency.",
       "prerequisites": [
-        "three-phase-fundamentals"
+        "quantities-units-and-estimation",
+        "rates-areas-and-first-order-equations"
       ]
     },
     {
-      "slug": "grid-codes-and-fault-ride-through",
+      "slug": "pv-modules-strings-and-partial-shading",
       "kind": "planned",
-      "title": "Grid codes, reactive support and fault ride-through",
-      "module": "ps.grid-converters",
+      "title": "Modules, strings and shade",
+      "module": "re.pv",
       "language": "en",
-      "learning_objective": "State what a grid code asks of a converter during normal operation and faults.",
+      "learning_objective": "Predict the I-V curve of a string, also with a shaded module and bypass diodes.",
       "prerequisites": [
-        "grid-following-converter-and-pll"
+        "solar-pv-fundamentals",
+        "diodes-and-transistors-as-switches"
       ]
     },
     {
-      "slug": "weak-grids-and-short-circuit-ratio",
+      "slug": "maximum-power-point-tracking",
       "kind": "planned",
-      "title": "Weak grids and short-circuit ratio",
-      "module": "ps.grid-converters",
+      "title": "Maximum power point tracking: how the converter finds the point and stays on it",
+      "module": "re.mppt",
       "language": "en",
-      "learning_objective": "Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.",
+      "learning_objective": "Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.",
       "prerequisites": [
-        "grid-codes-and-fault-ride-through"
+        "pv-modules-strings-and-partial-shading",
+        "boost-converter-fundamentals"
       ]
     },
     {
-      "slug": "grid-forming-converters",
+      "slug": "solar-resource-and-array-yield",
       "kind": "planned",
-      "title": "Grid-forming converters",
-      "module": "ps.grid-converters",
+      "title": "Sun on the array: resource, temperature and yield",
+      "module": "re.pv-systems",
       "language": "en",
-      "learning_objective": "Contrast grid-forming with grid-following control and explain droop and virtual inertia.",
+      "learning_objective": "Estimate the energy an array yields in a day from irradiance and temperature.",
       "prerequisites": [
-        "weak-grids-and-short-circuit-ratio"
+        "pv-modules-strings-and-partial-shading",
+        "energy-power-and-conversion-efficiency"
+      ]
+    },
+    {
+      "slug": "pv-inverter-architectures",
+      "kind": "planned",
+      "title": "From array to grid: system architectures and the DC link",
+      "module": "re.pv-systems",
+      "language": "en",
+      "learning_objective": "Compare string, central and module-level conversion and state what the grid-side inverter controls.",
+      "prerequisites": [
+        "solar-resource-and-array-yield",
+        "maximum-power-point-tracking",
+        "dq-frame-and-current-loop",
+        "cascaded-loops-limits-and-anti-windup"
+      ]
+    },
+    {
+      "slug": "storage-technologies-and-sizing",
+      "kind": "planned",
+      "title": "Storage: energy, power and how often",
+      "module": "re.storage",
+      "language": "en",
+      "learning_objective": "Describe a store by energy, power and duration and size one for a duty.",
+      "prerequisites": [
+        "energy-power-and-conversion-efficiency",
+        "steady-state-equivalent-circuit-and-efficiency"
+      ]
+    },
+    {
+      "slug": "battery-models-and-state-of-charge",
+      "kind": "planned",
+      "title": "The battery as a circuit: open-circuit voltage, resistance and state of charge",
+      "module": "re.batteries",
+      "language": "en",
+      "learning_objective": "Describe a battery by an equivalent circuit and estimate its state of charge.",
+      "prerequisites": [
+        "storage-technologies-and-sizing",
+        "capacitors-inductors-and-rc-rl-transients"
+      ]
+    },
+    {
+      "slug": "battery-management-and-charging",
+      "kind": "planned",
+      "title": "Battery management: limits, balancing and charging",
+      "module": "re.batteries",
+      "language": "en",
+      "learning_objective": "Explain what a battery management system watches and follow a charge at constant current and constant voltage.",
+      "prerequisites": [
+        "battery-models-and-state-of-charge",
+        "cascaded-loops-limits-and-anti-windup"
+      ]
+    },
+    {
+      "slug": "wind-turbine-power-and-control-regions",
+      "kind": "planned",
+      "title": "Wind turbines: the power in the wind and the power curve",
+      "module": "re.wind",
+      "language": "en",
+      "learning_objective": "Compute the power a turbine takes from the wind and explain the regions of its power curve.",
+      "prerequisites": [
+        "energy-power-and-conversion-efficiency"
+      ]
+    },
+    {
+      "slug": "wind-generator-and-converter-concepts",
+      "kind": "planned",
+      "title": "Wind generators and their converters",
+      "module": "re.wind",
+      "language": "en",
+      "learning_objective": "Compare doubly-fed and full-converter wind turbines.",
+      "prerequisites": [
+        "wind-turbine-power-and-control-regions",
+        "induction-machine-slip-and-equivalent-circuit",
+        "force-torque-and-back-emf",
+        "two-level-inverter-switching-states"
+      ]
+    },
+    {
+      "slug": "hosting-capacity-and-voltage-rise",
+      "kind": "planned",
+      "title": "Voltage rise and hosting capacity: how much a feeder can take",
+      "module": "re.integration",
+      "language": "en",
+      "learning_objective": "Estimate the voltage rise a plant causes on a feeder and how reactive power limits it.",
+      "prerequisites": [
+        "pv-inverter-architectures",
+        "lines-and-cables"
+      ]
+    },
+    {
+      "slug": "variability-ramps-and-smoothing",
+      "kind": "planned",
+      "title": "Variability: ramps, smoothing and curtailment",
+      "module": "re.integration",
+      "language": "en",
+      "learning_objective": "Quantify the ramp of a plant under a passing cloud and size what smooths it.",
+      "prerequisites": [
+        "pv-inverter-architectures",
+        "storage-technologies-and-sizing"
+      ]
+    },
+    {
+      "slug": "pv-storage-hybrid-system",
+      "kind": "planned",
+      "title": "A hybrid plant: array, turbine and battery on one DC bus",
+      "module": "re.hybrid-systems",
+      "language": "en",
+      "learning_objective": "Simulate the power balance of a plant with PV, wind and a battery over a day.",
+      "prerequisites": [
+        "variability-ramps-and-smoothing",
+        "battery-management-and-charging",
+        "wind-turbine-power-and-control-regions"
+      ]
+    },
+    {
+      "slug": "rule-based-and-optimal-dispatch",
+      "kind": "planned",
+      "title": "Energy management: a rule, and something better than a rule",
+      "module": "re.energy-management",
+      "language": "en",
+      "learning_objective": "Schedule storage against a tariff with a rule and with a small optimisation.",
+      "prerequisites": [
+        "pv-storage-hybrid-system",
+        "python-for-engineering-calculations"
+      ]
+    },
+    {
+      "slug": "renewable-system-design-study",
+      "kind": "planned",
+      "title": "A design study: sizing array, battery and inverter for a site",
+      "module": "re.system-design",
+      "language": "en",
+      "learning_objective": "Size PV, storage and converter ratings for a site from load and resource data.",
+      "prerequisites": [
+        "rule-based-and-optimal-dispatch",
+        "hosting-capacity-and-voltage-rise",
+        "converter-specification-to-design-review"
       ]
     },
     {
@@ -1386,6 +1780,272 @@
       "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
       "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
       "objective_basis": "headings-and-description"
+    },
+    {
+      "slug": "per-unit-network-and-single-line-diagram",
+      "kind": "planned",
+      "title": "The network in per unit: from single-line diagram to impedance diagram",
+      "module": "ps.per-unit",
+      "language": "en",
+      "learning_objective": "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.",
+      "prerequisites": [
+        "three-phase-fundamentals"
+      ]
+    },
+    {
+      "slug": "lines-and-cables",
+      "kind": "planned",
+      "title": "Lines and cables: resistance, reactance and voltage drop",
+      "module": "ps.components",
+      "language": "en",
+      "learning_objective": "Find the voltage drop and the loss of a feeder from the power it carries.",
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram"
+      ]
+    },
+    {
+      "slug": "three-phase-transformer-connections",
+      "kind": "planned",
+      "title": "Transformers in the network: connections, vector groups and taps",
+      "module": "ps.transformers",
+      "language": "en",
+      "learning_objective": "Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.",
+      "prerequisites": [
+        "lines-and-cables",
+        "transformer-design-for-converters"
+      ]
+    },
+    {
+      "slug": "synchronous-generator-in-the-network",
+      "kind": "planned",
+      "title": "The synchronous generator in the network: a voltage behind a reactance",
+      "module": "ps.machines",
+      "language": "en",
+      "learning_objective": "Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance.",
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram",
+        "phasors-impedance-and-ac-power"
+      ]
+    },
+    {
+      "slug": "power-flow-problem-and-bus-admittance",
+      "kind": "planned",
+      "title": "The power-flow problem and the bus admittance matrix",
+      "module": "ps.power-flow",
+      "language": "en",
+      "learning_objective": "Build the bus admittance matrix of a small network and write the power-flow equations.",
+      "prerequisites": [
+        "lines-and-cables",
+        "three-phase-transformer-connections",
+        "vectors-matrices-and-state-space"
+      ]
+    },
+    {
+      "slug": "newton-raphson-power-flow",
+      "kind": "planned",
+      "title": "Newton-Raphson power flow: voltages, flows and losses",
+      "module": "ps.power-flow",
+      "language": "en",
+      "learning_objective": "Solve the course network in Python and interpret voltages, flows and losses.",
+      "prerequisites": [
+        "power-flow-problem-and-bus-admittance",
+        "synchronous-generator-in-the-network",
+        "python-for-engineering-calculations"
+      ]
+    },
+    {
+      "slug": "symmetrical-fault-currents",
+      "kind": "planned",
+      "title": "Three-phase faults and the short-circuit level",
+      "module": "ps.faults",
+      "language": "en",
+      "learning_objective": "Compute the three-phase fault current and the short-circuit level at a bus from a Thévenin equivalent.",
+      "prerequisites": [
+        "lines-and-cables",
+        "three-phase-transformer-connections",
+        "synchronous-generator-in-the-network",
+        "capacitors-inductors-and-rc-rl-transients"
+      ]
+    },
+    {
+      "slug": "symmetrical-components",
+      "kind": "planned",
+      "title": "Symmetrical components: three balanced sets for one unbalanced one",
+      "module": "ps.faults",
+      "language": "en",
+      "learning_objective": "Decompose an unbalanced set into positive, negative and zero sequence and draw the sequence networks.",
+      "prerequisites": [
+        "three-phase-transformer-connections",
+        "complex-numbers-for-ac-circuits"
+      ]
+    },
+    {
+      "slug": "unbalanced-faults",
+      "kind": "planned",
+      "title": "Unbalanced faults: one phase to earth, two phases, two phases to earth",
+      "module": "ps.faults",
+      "language": "en",
+      "learning_objective": "Compute the currents of the unbalanced faults from the connected sequence networks.",
+      "prerequisites": [
+        "symmetrical-components",
+        "symmetrical-fault-currents"
+      ]
+    },
+    {
+      "slug": "overcurrent-protection-and-coordination",
+      "kind": "planned",
+      "title": "Overcurrent protection: seeing a fault and clearing it in order",
+      "module": "ps.protection",
+      "language": "en",
+      "learning_objective": "Set and grade two overcurrent relays on a radial feeder.",
+      "prerequisites": [
+        "symmetrical-fault-currents",
+        "unbalanced-faults"
+      ]
+    },
+    {
+      "slug": "swing-equation-and-equal-area-criterion",
+      "kind": "planned",
+      "title": "The swing equation and the equal-area criterion",
+      "module": "ps.stability",
+      "language": "en",
+      "learning_objective": "Find the critical clearing angle and time of one machine against a stiff grid.",
+      "prerequisites": [
+        "synchronous-generator-in-the-network",
+        "numerical-integration-of-circuit-equations"
+      ]
+    },
+    {
+      "slug": "voltage-stability-and-the-pv-curve",
+      "kind": "planned",
+      "title": "Voltage stability: how much power a feeder can deliver",
+      "module": "ps.stability",
+      "language": "en",
+      "learning_objective": "Draw the curve of voltage against delivered power and find its limit.",
+      "prerequisites": [
+        "newton-raphson-power-flow",
+        "symmetrical-fault-currents"
+      ]
+    },
+    {
+      "slug": "frequency-control-and-droop",
+      "kind": "planned",
+      "title": "Frequency control: inertia, droop and bringing the frequency back",
+      "module": "ps.grid-control",
+      "language": "en",
+      "learning_objective": "Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.",
+      "prerequisites": [
+        "swing-equation-and-equal-area-criterion",
+        "feedback-loop-gain-and-stability-margins"
+      ]
+    },
+    {
+      "slug": "sst-ac-dc-front-end",
+      "kind": "article",
+      "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
+      "module": "ps.grid-converters",
+      "language": "en",
+      "url": "https://aipel.co.uk/resources/blog/sst-ac-dc-front-end/",
+      "translations": {
+        "zh-CN": {
+          "title": "固态变压器的 AC–DC 前端：电路、建模与控制",
+          "url": "https://aipel.co.uk/zh/resources/blog/sst-ac-dc-front-end/",
+          "source_path": "_posts/zh/2026-09-10-sst-ac-dc-front-end.md"
+        }
+      },
+      "learning_objective": "Derive the input-current plant of an active front end, regulate DC-link energy and balance cascaded H-bridge cells.",
+      "prerequisites": [
+        "three-phase-fundamentals"
+      ],
+      "estimated_time": 10,
+      "note": "Assumes the dq transform taught in the power-electronics lesson 'dq-frame-and-current-loop'.",
+      "source_path": "_posts/2026-09-10-sst-ac-dc-front-end.md",
+      "objective_basis": "headings-and-description"
+    },
+    {
+      "slug": "grid-following-converter-and-pll",
+      "kind": "planned",
+      "title": "The grid-following converter and its PLL",
+      "module": "ps.grid-converters",
+      "language": "en",
+      "learning_objective": "Explain how a PLL-synchronised current-controlled converter injects active and reactive power.",
+      "prerequisites": [
+        "dq-frame-and-current-loop",
+        "feedback-loop-gain-and-stability-margins"
+      ]
+    },
+    {
+      "slug": "grid-codes-and-fault-ride-through",
+      "kind": "planned",
+      "title": "Grid codes, reactive support and fault ride-through",
+      "module": "ps.grid-converters",
+      "language": "en",
+      "learning_objective": "State what a grid code asks of a converter in normal operation and during faults.",
+      "prerequisites": [
+        "grid-following-converter-and-pll",
+        "symmetrical-fault-currents"
+      ]
+    },
+    {
+      "slug": "weak-grids-and-short-circuit-ratio",
+      "kind": "planned",
+      "title": "Weak grids and the short-circuit ratio",
+      "module": "ps.grid-converters",
+      "language": "en",
+      "learning_objective": "Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.",
+      "prerequisites": [
+        "grid-codes-and-fault-ride-through",
+        "voltage-stability-and-the-pv-curve"
+      ]
+    },
+    {
+      "slug": "grid-forming-converters",
+      "kind": "planned",
+      "title": "Grid-forming converters: droop and virtual inertia",
+      "module": "ps.grid-converters",
+      "language": "en",
+      "learning_objective": "Contrast grid-forming with grid-following control and explain droop and virtual inertia.",
+      "prerequisites": [
+        "weak-grids-and-short-circuit-ratio",
+        "frequency-control-and-droop"
+      ]
+    },
+    {
+      "slug": "low-inertia-systems",
+      "kind": "planned",
+      "title": "Converter-dominated grids: less inertia, less fault current",
+      "module": "ps.converter-dominated",
+      "language": "en",
+      "learning_objective": "Explain how replacing synchronous machines with converters changes frequency dynamics and fault currents.",
+      "prerequisites": [
+        "grid-forming-converters",
+        "input-filter-design-and-loop-interaction"
+      ]
+    },
+    {
+      "slug": "hvdc-and-dc-distribution",
+      "kind": "planned",
+      "title": "DC networks: from the DC link to HVDC",
+      "module": "ps.dc-grids",
+      "language": "en",
+      "learning_objective": "Compare AC and DC transfer of the same power and explain voltage control in a DC network.",
+      "prerequisites": [
+        "lines-and-cables",
+        "grid-following-converter-and-pll",
+        "multilevel-inverters"
+      ]
+    },
+    {
+      "slug": "microgrid-structure-and-droop-control",
+      "kind": "planned",
+      "title": "Microgrids: islanding, sharing and coming back",
+      "module": "ps.microgrids",
+      "language": "en",
+      "learning_objective": "Describe a microgrid and share its load between a generator set and a converter by droop.",
+      "prerequisites": [
+        "grid-forming-converters",
+        "newton-raphson-power-flow"
+      ]
     }
   ]
 }

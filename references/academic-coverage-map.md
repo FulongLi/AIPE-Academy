@@ -64,8 +64,8 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | AC Power Networks | `ps.three-phase` Three-phase systems | available | `three-phase-fundamentals` (available) | MIT 6.061 (core); MIT 6.622 (partial); MIT 6.691 (partial); MIT 6.334 (introductory) | `f.ac` |
 | AC Power Networks | `ps.per-unit` Per-unit system | available | `three-phase-fundamentals` (available) | MIT 6.061 (partial); MIT 6.685 (partial); MIT 6.691 (introductory) | `ps.three-phase` |
 | AC Power Networks | `ps.components` Power system components, transmission and distribution | planned | — | MIT 6.061 (core); MIT 6.691 (partial); MIT 22.081J (introductory); MIT 6.013 (introductory) | `ps.three-phase` |
-| Transformers and Electric Machines | `ps.transformers` Transformers in power networks | planned | — | MIT 6.061 (partial); MIT 6.334 (introductory); MIT 6.685 (introductory); MIT 6.691 (introductory); MIT 8.02 (introductory) | `ps.three-phase`, `f.magnetism`, `md.transformers` |
-| Transformers and Electric Machines | `ps.machines` Machines in power systems | planned | — | MIT 6.061 (core); MIT 6.685 (core); MIT 6.013 (partial); MIT 6.691 (partial); MIT 8.02 (introductory) | `ps.transformers`, `f.magnetism`, `md.synchronous-machines` |
+| Transformers and Electric Machines | `ps.transformers` Transformers in power networks | planned | — | MIT 6.061 (partial); MIT 6.334 (introductory); MIT 6.685 (introductory); MIT 6.691 (introductory); MIT 8.02 (introductory) | `ps.three-phase`, `ps.per-unit`, `f.magnetism`, `pe.isolated` |
+| Transformers and Electric Machines | `ps.machines` Machines in power systems | planned | — | MIT 6.061 (core); MIT 6.685 (core); MIT 6.013 (partial); MIT 6.691 (partial); MIT 8.02 (introductory) | `ps.transformers`, `f.magnetism` |
 | Power Flow, Faults and Protection | `ps.power-flow` Power flow | planned | — | MIT 6.691 (core); MIT 6.061 (partial) | `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra` |
 | Power Flow, Faults and Protection | `ps.faults` Fault analysis and symmetrical components | planned | — | MIT 6.061 (core); MIT 6.691 (core) | `ps.power-flow` |
 | Power Flow, Faults and Protection | `ps.protection` Protection and relaying | planned | — | MIT 6.691 (partial); MIT 6.061 (introductory) | `ps.faults` |
@@ -81,15 +81,15 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 
 | Track | Module | AIPE status | AIPE lessons | MIT courses covering it | Prerequisite modules |
 | --- | --- | --- | --- | --- | --- |
+| Energy Conversion Fundamentals | `re.conversion` Energy conversion fundamentals | planned | — | MIT 2.60J (core); MIT 22.081J (core); MIT 8.21 (core); MIT 10.626 (partial); MIT 2.627 (partial); MIT EC.S07 (partial); MIT 15.031J (introductory) | `f.quantities`, `f.calculus` |
 | Solar Photovoltaics | `re.pv` Solar PV fundamentals | available | `solar-pv-fundamentals` (available) | MIT 2.627 (core); MIT 8.21 (partial); MIT EC.S07 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory) | `f.electronics`, `f.dc-circuits` |
 | Solar Photovoltaics | `re.mppt` Maximum power point tracking | available | `solar-pv-fundamentals` (available) | MIT EC.S07 (introductory) | `re.pv`, `pe.buck` |
-| Solar Photovoltaics | `re.pv-systems` PV systems, inverters and grid interfaces | planned | — | MIT EC.S07 (core); MIT 2.627 (introductory) | `re.pv`, `pe.inverters`, `ps.grid-converters` |
-| Wind Energy | `re.wind` Wind energy | planned | — | MIT 8.21 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory); MIT 6.685 (introductory) | `f.magnetism`, `ps.grid-converters` |
+| Solar Photovoltaics | `re.pv-systems` PV systems, inverters and grid interfaces | planned | — | MIT EC.S07 (core); MIT 2.627 (introductory) | `re.pv`, `re.mppt`, `pe.inverters`, `pe.control` |
 | Energy Storage | `re.storage` Energy storage | planned | — | MIT 10.626 (partial); MIT 2.60J (partial); MIT 22.081J (partial); MIT EC.S07 (partial); MIT 8.21 (introductory) | `pe.topologies` |
 | Energy Storage | `re.batteries` Battery technologies and management | planned | — | MIT 10.626 (core); MIT 2.60J (partial); MIT 22.081J (introductory); MIT EC.S07 (introductory) | `re.storage` |
-| Energy Conversion Fundamentals | `re.conversion` Energy conversion fundamentals | planned | — | MIT 2.60J (core); MIT 22.081J (core); MIT 8.21 (core); MIT 10.626 (partial); MIT 2.627 (partial); MIT EC.S07 (partial); MIT 15.031J (introductory) | `f.quantities`, `f.calculus` |
-| Grid Integration and Energy Systems | `re.integration` Grid integration and stability | planned | — | MIT EC.S07 (introductory) | `ps.grid-converters`, `ps.stability` |
-| Grid Integration and Energy Systems | `re.hybrid-systems` Microgrids and hybrid energy systems | planned | — | — | `re.integration`, `ps.microgrids` |
+| Wind Energy | `re.wind` Wind energy | planned | — | MIT 8.21 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory); MIT 6.685 (introductory) | `re.conversion`, `md.induction-machines`, `pe.rectifiers` |
+| Grid Integration and Energy Systems | `re.integration` Grid integration and stability | planned | — | MIT EC.S07 (introductory) | `re.pv-systems`, `re.storage`, `ps.components` |
+| Grid Integration and Energy Systems | `re.hybrid-systems` Microgrids and hybrid energy systems | planned | — | — | `re.integration`, `re.batteries`, `re.wind` |
 | Grid Integration and Energy Systems | `re.energy-management` Energy management | planned | — | MIT EC.S07 (introductory) | `re.hybrid-systems`, `f.computation` |
 | Grid Integration and Energy Systems | `re.system-design` Renewable energy system design | planned | — | MIT EC.S07 (core); MIT 15.031J (partial); MIT 2.627 (partial); MIT 22.081J (partial); MIT 2.60J (introductory) | `re.pv-systems`, `re.storage`, `re.integration` |
 

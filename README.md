@@ -15,8 +15,9 @@ reproducible calculations and simulations.
   Power Electronics, Power Systems, Electric Machines and Drives, Renewable Energy, with cross-domain
   prerequisites and learning paths, including the seven-stage power-electronics path with G1/G2/G3 gates
 - A [curriculum map](generated/curriculum-map.md) that puts every module and lesson in teaching order,
-  places the technical articles of the AIPE website in the learning path and lists what is planned next;
-  lessons thought of for later are kept in the [roadmap](docs/roadmap.md)
+  places the technical articles of the AIPE website in the learning path and lists what is planned next:
+  the courses in Power Systems, Electric Machines and Drives and Renewable Energy, 51 lessons that are not
+  written yet, each with its plan in [docs/course-plans/](docs/course-plans/README.md)
 - A course in power electronics of 73 picture-first lessons, each in English and Chinese (draft; the
   Chinese editions are machine translations, and the sources are not yet verified online): 18 Foundations
   lessons from quantities and DC circuits to feedback and magnetic circuits, and 55 Power Electronics
@@ -68,7 +69,7 @@ the labs with you and keeps progress in a local, never-committed `learning/` fol
 - Version: 0.2.0 (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`)
 - Status: Prototype (`aipe.yaml`: `active` / `prototype`); the Foundations and Power Electronics lessons
   are drafts awaiting review, three reference lessons are available, and Power Systems, Electric Machines
-  and Renewable Energy are outlined or planned beyond their reference lessons
+  and Drives and Renewable Energy are planned, lesson by lesson, beyond their reference lessons
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
 - License: CC BY 4.0 ([LICENSE.md](LICENSE.md)) for the content, code and metadata here. External academic

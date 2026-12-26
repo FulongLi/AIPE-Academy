@@ -28,8 +28,12 @@ jobs:
       - run: python labs/buck_open.py
       - run: python labs/foundations/dc_circuits.py
       - run: python labs/power-electronics/buck_switching.py
-      - run: python labs/power-systems/three_phase.py
-      - run: python labs/renewable-energy/pv_model.py
+      # Every lab of the three courses being written, found by its folder: a new lab adds no line here.
+      - run: |
+          for lab in labs/power-systems/*.py labs/machines-and-drives/*.py labs/renewable-energy/*.py; do
+            echo "== $lab"
+            python "$lab" > /dev/null
+          done
       # The inverter labs run on the standard library alone and report the cross-checks they skipped.
       - run: python labs/power-electronics/inverter_switching_states.py
       - run: python labs/power-electronics/inverter_spwm.py

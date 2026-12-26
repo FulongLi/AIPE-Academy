@@ -222,6 +222,28 @@ No page, address, figure or manifest is new or gone. Three things changed in `ge
 
 `sha256` changed on the 56 lesson files whose last line changed: the line now reads `Previous: […](…). Next: […](…).` (`上一课：…。下一课：…。`) in every picture-first lesson, with labels such as "Previous written lesson" and "Next module" gone. Nothing else in a lesson changed.
 
+## What changes for the website with the plans of three further subjects
+
+No page, address, figure or manifest is new or gone. Power Systems, Electric Machines and Drives and Renewable Energy are planned lesson by lesson, and nothing of them is written yet beyond the two reference lessons they had.
+
+- **`generated/curriculum-map.json`.** `plan` is `active` for all five subjects and `modules_deferred` is 0 everywhere. The map holds 51 planned entries: 20 of Power Systems, 16 of Electric Machines and Drives and 15 of Renewable Energy. A planned entry has a title, a one-line objective and prerequisites and no address; it must not be shown as available. The four entries on converters in the grid that were planned before keep their slugs; two of them have a longer title, and their prerequisites follow the new plan. The modules of Renewable Energy stand in a new order (PV systems after tracking, storage before wind).
+- **`generated/knowledge-graph.json`.** The tracks of Renewable Energy have a new `order`: energy conversion first, then photovoltaics, storage, wind, and grid integration, which is the order in which the map reaches them. `requires` and `related` changed on seven modules, so that the requirements between modules say what the plans say between lessons: `ps.transformers`, `ps.machines`, `md.synchronous-machines`, `re.pv-systems`, `re.wind`, `re.integration` and `re.hybrid-systems`. The one reversal: the synchronous machine of Electric Machines and Drives now builds on the generator lesson of Power Systems, not the other way round. No module id changed.
+- **`generated/lessons.json`.** `next` of `three-phase-fundamentals` is empty: the record no longer leads to the lesson of another subject. It and `solar-pv-fundamentals` are side entrances of their courses, and each will name the first lesson written after it.
+
+The plans themselves (`docs/course-plans/`) and the three running designs (`labs/*/…_design.py`) are not consumed by the website.
+
+## What changes for the website with the lessons of Power Systems
+
+One paragraph per batch of lessons is added here as it is merged. No lesson of the plan is written yet.
+
+## What changes for the website with the lessons of Electric Machines and Drives
+
+One paragraph per batch of lessons is added here as it is merged. No lesson of the plan is written yet.
+
+## What changes for the website with the lessons of Renewable Energy
+
+One paragraph per batch of lessons is added here as it is merged. No lesson of the plan is written yet.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.
