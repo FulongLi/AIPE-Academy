@@ -225,6 +225,42 @@ class MoreSymbols(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not fit it; make the block wider"):
             sch.draw()
 
+    def test_a_mesh_current_is_a_curved_arrow_that_holds_its_name_and_touches_nothing(self):
+        def two_meshes(sch):
+            source = sch.part("source_dc", (0, 4), label="V", side="left")
+            first, shared = sch.part("resistor", (4, 0), "left"), sch.part("resistor", (8, 4))
+            second, last = sch.part("resistor", (12, 0), "left"), sch.part("resistor", (16, 4))
+            sch.wire(source.pin("p"), (0, 0), first.pin("a"))
+            sch.wire(first.pin("b"), second.pin("a"))
+            sch.wire((8, 0), shared.pin("a"))
+            sch.wire(second.pin("b"), (16, 0), last.pin("a"))
+            sch.wire(last.pin("b"), (16, 8), (0, 8), source.pin("n"))
+            sch.wire(shared.pin("b"), (8, 8))
+
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            fig = figure()
+            sch = Schematic(fig, y=30)
+            two_meshes(sch)
+            sch.mesh((4, 4.5), "i1")
+            sch.mesh((12.5, 4.5), "i2", clockwise=False)
+            sch.draw()
+            svg = fig.render()
+            self.assertEqual(len(re.findall(r'<polyline[^>]*class="sec"', svg)), 2, edition)  # an arc is a chain of lines: a frame holds no arc
+            for mesh in sch.meshes:                                                 # the arc holds its name at the scale chosen
+                self.assertGreaterEqual(mesh["r"] * sch.g, lib.text_width(mesh["label"], "small") / 2 + lib.size("small") * 0.6 - 1e-9)
+            with tempfile.TemporaryDirectory() as folder:
+                file = Path(folder) / ("m.narrow.svg" if edition == "narrow" else "m.svg")
+                file.write_text(svg, encoding="utf-8")
+                interactive.check_frame(file, edition)
+        lib.set_edition("wide")
+        for at, radius, pattern in (((7, 4.5), 1.0, "touches resistor"), ((4, 7.5), 1.0, "touches the wire"), ((4, 4.5), 0.5, "too small")):
+            sch = Schematic(figure(), y=30)
+            two_meshes(sch)
+            with self.assertRaisesRegex(ValueError, pattern):
+                sch.mesh(at, "i", radius=radius)
+                sch.draw()
+
     def test_a_band_lies_behind_the_drawing_and_a_thin_arrow_is_a_signal(self):
         fig = figure()
         sch = Schematic(fig, y=20)
