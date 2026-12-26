@@ -119,9 +119,9 @@ class CurriculumMapTests(unittest.TestCase):
         self.assertLessEqual({module for _, module in rows}, modules)
         for slug in ("buck-discontinuous-conduction", "ideal-and-real-transformer", "dc-power-flow-and-sensitivities", "per-unit-system"):
             self.assertIn(slug, listed)
-        # The lessons of the three subjects that were deferred here are planned in the map now.
+        # The lessons of the three subjects that were deferred here are in the map now, planned or written.
         for slug in ("lines-and-cables", "newton-raphson-power-flow", "dc-machine-model-and-torque-speed-curve", "maximum-power-point-tracking"):
-            self.assertIn(slug, placed)
+            self.assertIn(slug, placed | written)
         # A lesson named as the replacement of another exists: it is written or placed in the map.
         for line in roadmap[roadmap.index("## Removed because another lesson covers them"):].splitlines():
             if line.startswith("| ") and "(`" in line:
