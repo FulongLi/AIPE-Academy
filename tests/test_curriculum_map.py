@@ -191,17 +191,35 @@ class CurriculumMapTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "states the plan"):
             curriculum_map.build(self.root)
 
+        # Power Systems is emptied, because it holds every kind of thing a subject can hold: a written lesson that
+        # lessons of another subject require, planned entries and articles. All of it goes, from the map and from what
+        # names it in the catalogue and the learning paths, so that the one thing left to refuse is the claim.
+        gone = set()
+
         def empty(data):
-            subject = next(s for s in data["subjects"] if s["domain"] == "machines-and-drives")
-            subject["plan"] = "active"
-            gone = {slug for module in subject["modules"] for slug in module["lessons"]}
+            next(s for s in data["subjects"] if s["domain"] == "machines-and-drives")["plan"] = "active"
+            subject = next(s for s in data["subjects"] if s["domain"] == "power-systems")
+            gone.update(slug for module in subject["modules"] for slug in module["lessons"])
             data["entries"] = [e for e in data["entries"] if e["slug"] not in gone]
             for entry in data["entries"]:
                 entry["prerequisites"] = [p for p in entry["prerequisites"] if p not in gone]
             for module in subject["modules"]:
                 module["lessons"] = []
         self.mutate(empty)
-        with self.assertRaisesRegex(ValueError, "states the plan 'active'"):
+        records = self.root / "curriculum/catalogue.json"
+        rows = [row for row in json.loads(records.read_text(encoding="utf-8")) if row["slug"] not in gone]
+        for row in rows:
+            for key in ("prerequisites", "next"):
+                row[key] = [slug for slug in row.get(key, []) if slug not in gone]
+        records.write_text(json.dumps(rows), encoding="utf-8")
+        paths = self.root / "curriculum/taxonomy.json"
+        taxonomy = json.loads(paths.read_text(encoding="utf-8"))
+        for path in taxonomy["learning_paths"]:
+            for stage in path["stages"]:
+                stage["lessons"] = [slug for slug in stage["lessons"] if slug not in gone]
+        paths.write_text(json.dumps(taxonomy), encoding="utf-8")
+        self.assertIn("three-phase-fundamentals", gone)
+        with self.assertRaisesRegex(ValueError, "Subject power-systems states the plan 'active'"):
             curriculum_map.build(self.root)
 
     def test_stage_outline_pages_list_the_modules_of_their_stage(self):
