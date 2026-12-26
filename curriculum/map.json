@@ -427,21 +427,27 @@
           "id": "ps.power-flow",
           "lessons": [
             "power-flow-problem-and-bus-admittance",
-            "newton-raphson-power-flow"
+            "power-flow-problem-and-bus-admittance-zh",
+            "newton-raphson-power-flow",
+            "newton-raphson-power-flow-zh"
           ]
         },
         {
           "id": "ps.faults",
           "lessons": [
             "symmetrical-fault-currents",
+            "symmetrical-fault-currents-zh",
             "symmetrical-components",
-            "unbalanced-faults"
+            "symmetrical-components-zh",
+            "unbalanced-faults",
+            "unbalanced-faults-zh"
           ]
         },
         {
           "id": "ps.protection",
           "lessons": [
-            "overcurrent-protection-and-coordination"
+            "overcurrent-protection-and-coordination",
+            "overcurrent-protection-and-coordination-zh"
           ]
         },
         {
@@ -1784,82 +1790,6 @@
       "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
       "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "power-flow-problem-and-bus-admittance",
-      "kind": "planned",
-      "title": "The power-flow problem and the bus admittance matrix",
-      "module": "ps.power-flow",
-      "language": "en",
-      "learning_objective": "Build the bus admittance matrix of a small network and write the power-flow equations.",
-      "prerequisites": [
-        "lines-and-cables",
-        "three-phase-transformer-connections",
-        "vectors-matrices-and-state-space"
-      ]
-    },
-    {
-      "slug": "newton-raphson-power-flow",
-      "kind": "planned",
-      "title": "Newton-Raphson power flow: voltages, flows and losses",
-      "module": "ps.power-flow",
-      "language": "en",
-      "learning_objective": "Solve the course network in Python and interpret voltages, flows and losses.",
-      "prerequisites": [
-        "power-flow-problem-and-bus-admittance",
-        "synchronous-generator-in-the-network",
-        "python-for-engineering-calculations"
-      ]
-    },
-    {
-      "slug": "symmetrical-fault-currents",
-      "kind": "planned",
-      "title": "Three-phase faults and the short-circuit level",
-      "module": "ps.faults",
-      "language": "en",
-      "learning_objective": "Compute the three-phase fault current and the short-circuit level at a bus from a Thévenin equivalent.",
-      "prerequisites": [
-        "lines-and-cables",
-        "three-phase-transformer-connections",
-        "synchronous-generator-in-the-network",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "symmetrical-components",
-      "kind": "planned",
-      "title": "Symmetrical components: three balanced sets for one unbalanced one",
-      "module": "ps.faults",
-      "language": "en",
-      "learning_objective": "Decompose an unbalanced set into positive, negative and zero sequence and draw the sequence networks.",
-      "prerequisites": [
-        "three-phase-transformer-connections",
-        "complex-numbers-for-ac-circuits"
-      ]
-    },
-    {
-      "slug": "unbalanced-faults",
-      "kind": "planned",
-      "title": "Unbalanced faults: one phase to earth, two phases, two phases to earth",
-      "module": "ps.faults",
-      "language": "en",
-      "learning_objective": "Compute the currents of the unbalanced faults from the connected sequence networks.",
-      "prerequisites": [
-        "symmetrical-components",
-        "symmetrical-fault-currents"
-      ]
-    },
-    {
-      "slug": "overcurrent-protection-and-coordination",
-      "kind": "planned",
-      "title": "Overcurrent protection: seeing a fault and clearing it in order",
-      "module": "ps.protection",
-      "language": "en",
-      "learning_objective": "Set and grade two overcurrent relays on a radial feeder.",
-      "prerequisites": [
-        "symmetrical-fault-currents",
-        "unbalanced-faults"
-      ]
     },
     {
       "slug": "swing-equation-and-equal-area-criterion",
