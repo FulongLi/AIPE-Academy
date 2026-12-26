@@ -17,11 +17,14 @@ reproducible calculations and simulations.
 - A [curriculum map](generated/curriculum-map.md) that puts every module and lesson in teaching order,
   places the technical articles of the AIPE website in the learning path and lists what is planned next;
   lessons thought of for later are kept in the [roadmap](docs/roadmap.md)
-- One complete thirteen-section reference lesson with a Python lab in each of the four original domains,
-  and picture-first modules in English and Chinese (draft): "Three-phase inverter and modulation" (four
-  lessons) with the current-loop lesson of "Feedback and digital control", "Power semiconductor devices" and "Gate driving and protection" (three lessons each),
-  "Switching losses and efficiency" (two) and "Thermal management" (three); the
-  catalogue and the map say which other modules are outlines or planned
+- A course in power electronics of 73 picture-first lessons, each in English and Chinese (draft; the
+  Chinese editions are machine translations, and the sources are not yet verified online): 18 Foundations
+  lessons from quantities and DC circuits to feedback and magnetic circuits, and 55 Power Electronics
+  lessons from the switching cell through devices, converters, magnetics, losses, control and practice to
+  isolated and resonant converters and a design review. Every number of a worked example is printed by a
+  lab and asserted by a test; 78 figures can be stepped through on the website
+- Three thirteen-section reference lessons with a Python lab (available): the buck converter, three-phase
+  systems and solar PV; the catalogue and the map say which other modules are outlines or planned
 - Reproducible standard-library Python labs: JSON output with units, stated assumptions, invalid inputs
   rejected
 - Verified MIT OpenCourseWare baseline (22 courses) mapped to modules; metadata and links only
@@ -63,8 +66,9 @@ the labs with you and keeps progress in a local, never-committed `learning/` fol
 ## Project Information
 
 - Version: 0.2.0 (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`)
-- Status: Prototype (`aipe.yaml`: `active` / `prototype`); four complete reference lessons, most modules
-  outlined or planned
+- Status: Prototype (`aipe.yaml`: `active` / `prototype`); the Foundations and Power Electronics lessons
+  are drafts awaiting review, three reference lessons are available, and Power Systems, Electric Machines
+  and Renewable Energy are outlined or planned beyond their reference lessons
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
 - License: CC BY 4.0 ([LICENSE.md](LICENSE.md)) for the content, code and metadata here. External academic
