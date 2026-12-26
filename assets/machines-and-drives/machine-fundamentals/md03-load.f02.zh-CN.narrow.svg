@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 648.25" width="290" height="427.25" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">负载损耗增大到与空载损耗相等时，效率最高</title>
-<desc id="figure-desc">图中负载为 12.5 %。几行文字给出效率 98.1 %、空载损耗 200 W、负载损耗 16 W 以及两者之和 216 W。上面是效率随负载的变化：空载时为零，随后迅速上升，在额定值的 45 % 处达到最高值 99.0 %，之后缓慢下降；纵轴从 97 % 到 100 %，所以曲线从下方进入。下面，空载损耗是一条水平线，负载损耗是一条抛物线，两者在效率最高的负载处相交，两幅图中都用虚线标出。每条曲线上的圆点标出当前负载。</desc>
+<desc id="figure-desc">图中负载为 12.5 %。几行文字给出效率 98.1 %、空载损耗 200 W、负载损耗 15.6 W 以及两者之和 215.6 W。上面是效率随负载的变化：空载时为零，随后迅速上升，在额定值的 45 % 处达到最高值 99.0 %，之后缓慢下降；纵轴从 97 % 到 100 %，所以曲线从下方进入。下面，空载损耗是一条水平线，负载损耗是一条抛物线，两者在效率最高的负载处相交，两幅图中都用虚线标出。每条曲线上的圆点标出当前负载。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">负载损耗增大到与空载损耗相等时，效率最高</text>
 <text x="6" y="49.84" class="s secf">功率因数 0.9 时的 T1。上：效率（%）随负载（额定值</text>
@@ -8,8 +8,8 @@
 <g transform="translate(0 89.06)">
 <text x="8" y="28.03" class="" text-anchor="start">负载：12.5 %</text>
 <text x="8" y="53.06" class="" text-anchor="start">效率：98.1 %</text>
-<text x="8" y="78.1" class="" text-anchor="start">负载损耗：16 W</text>
-<text x="8" y="103.13" class="" text-anchor="start">总损耗：216 W</text>
+<text x="8" y="78.1" class="" text-anchor="start">负载损耗：15.6 W</text>
+<text x="8" y="103.13" class="" text-anchor="start">总损耗：215.6 W</text>
 <line x1="58" y1="248.17" x2="418" y2="248.17" class="grid thin"/>
 <text x="48.9" y="254.01" class="s secf num" text-anchor="end">97</text>
 <line x1="58" y1="208.17" x2="418" y2="208.17" class="grid thin"/>
@@ -62,7 +62,7 @@
 <text x="138.34" y="40.89" class="s">空载损耗 200 W</text>
 <line x1="275.18" y1="35.55" x2="308.56" y2="35.55" class="s3 thick"/>
 <text x="317.66" y="40.89" class="s">负载损耗</text>
-<text x="6" y="71.77" class="s secf">负载低于额定值的约 6 % 时，效率落在纵轴范围以下；</text>
+<text x="6" y="71.77" class="s secf">负载低于额定值的约 7 % 时，效率落在纵轴范围以下；</text>
 <text x="6" y="95.97" class="s secf">完全空载时为 0 %。</text>
 </g>
 </svg>

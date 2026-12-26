@@ -12,7 +12,8 @@ Inputs (the defaults are the course drive, labs/machines-and-drives/drive_design
     --overload   armature current of the overload as a multiple of the rated current, above 1 (default 1.5, the
                  step the lesson is drawn at)
     --preload    armature current before the overload as a share of the rated current, 0 to 1 (default: the share
-                 of the rated torque that the fan load of the course drive asks for; 0 is a start from cold)
+                 of the rated torque that the fan load of the course drive asks for, taken as the same share of the
+                 rated current, the small torque of the iron loss left aside; 0 is a start from cold)
 
 Model
     armature     voltage = k w + R i; copper loss R i^2, with the square of the current
@@ -166,7 +167,8 @@ def analyse(current: float = drive.DC_CURRENT, omega: float | None = None, overl
                 "current": "the temperature of the winding: the copper loss grows with the square of the current",
                 "voltage": "the insulation, and with the flux the speed at which the back-EMF uses the voltage up",
                 "flux": "saturation: beyond the rated field more field current adds little flux",
-                "speed": "mechanical strength: the forces on the rotor, the bearings and the commutator",
+                "speed": "none of its own: the rated speed is the speed reached at rated voltage and rated current. The largest speed the rotor, "
+                         "the bearings and the commutator may turn at is a separate, mechanical limit, which the design does not state",
             },
         },
         "thermal": {
@@ -183,7 +185,8 @@ def analyse(current: float = drive.DC_CURRENT, omega: float | None = None, overl
                         "The temperature rise of the winding follows the armature copper loss alone, with the one thermal time constant of the course drive; "
                         "it is counted in per cent of the rise of continuous operation at the rated current, which is taken as the rise the rating allows.",
                         "Before the overload the machine has run long enough on the preload for its winding to be in the steady state; "
-                        "the default preload is the share of the rated torque that the fan load of the course drive asks for at rated speed, taken as the same share of the rated current."],
+                        "the default preload is the share of the rated torque that the fan load of the course drive asks for at rated speed, taken as the same share of the rated current. "
+                        "The torque of the iron loss, which the armature current must also supply and which would raise that current and the rise slightly, is left aside."],
         "limitations": core.LIMITATIONS + ["No temperature is computed: the design holds no ambient, no thermal resistance and no limit of the insulation.",
                                            "One time constant and one source of heat; the resistance does not grow with temperature; the cooling does not depend on the speed."],
     }

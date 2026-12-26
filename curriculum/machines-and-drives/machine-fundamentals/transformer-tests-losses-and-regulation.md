@@ -16,11 +16,11 @@ A power transformer is judged by two things: how much power it loses, and how fa
 
 *Figure 1. The equivalent circuit of T1, one phase, referred to the 400 V winding.*
 
-The transformer is T1 of the course network: 100 kVA, 11 kV / 400 V, three-phase, of which the circuit shows one phase. All its parameters are representative and assumed; they describe no product.
+The transformer is T1 of the course network: 100 kVA, 11 kV / 400 V, three-phase, of which the circuit shows one phase of the star equivalent. Voltages are quoted line to line and powers for three phases, so a phase sees 400 V / $$\sqrt{3}$$ = 231 V. All its parameters are representative and assumed; they describe no product.
 
 [The transformer in a converter](../../power-electronics/isolated-and-resonant/transformer-design-for-converters.md) introduced the ideal transformer with a magnetising and a leakage inductance. A power transformer adds two resistances: $$R$$ for the copper of the windings and $$R_c$$ for the loss in the core.
 
-Referring moves every element to one side of the ideal transformer; an impedance changes by the square of the voltage ratio on the way. Divide each impedance by the base impedance of its own side, $$Z_\text{base} = V^2/S$$ with the rated voltage $$V$$ and the rated apparent power $$S$$, and the result is the same on both sides. So T1 has $$R$$ = 1.0 % and $$X$$ = 3.87 % on either winding.
+Referring moves every element to one side of the ideal transformer; an impedance changes by the square of the voltage ratio on the way. Divide each impedance by the base impedance of its own side, $$Z_\text{base} = V_r^2/S$$ with the rated voltage $$V_r$$ and the rated apparent power $$S$$, and the result is the same on both sides. So T1 has $$R$$ = 1.0 % and $$X$$ = 3.87 % on either winding.
 
 ## The open-circuit test finds the core
 
@@ -28,13 +28,13 @@ Referring moves every element to one side of the ideal transformer; an impedance
 
 *Figure 2. Open-circuit test of T1, made on the 400 V winding.*
 
-Apply the rated voltage to one winding and leave the other open. The only current is the one the core needs, 1.5 % of the rated current, so $$R$$ and $$X$$ carry next to nothing and the wattmeter reads the core loss alone. From the line-to-line voltage $$V$$, the current $$I_0$$ and the power $$P_0$$:
+Apply the rated voltage to one winding and leave the other open. The only current is what the core needs, 1.5 % of the rated current, so $$R$$ and $$X$$ carry next to nothing and the wattmeter reads the core loss alone. From the rated line-to-line voltage $$V_r$$, the current $$I_0$$ and the power $$P_0$$:
 
 $$
-R_c = \frac{V^2}{P_0}, \qquad \lvert Y_0 \rvert = \frac{\sqrt{3}\,I_0}{V}, \qquad X_m = \frac{1}{\sqrt{\lvert Y_0 \rvert^2 - 1/R_c^2}}
+R_c = \frac{V_r^2}{P_0}, \qquad \lvert Y_0 \rvert = \frac{\sqrt{3}\,I_0}{V_r}, \qquad X_m = \frac{1}{\sqrt{\lvert Y_0 \rvert^2 - 1/R_c^2}}
 $$
 
-The test is made on the low-voltage winding, where the rated voltage is easier to supply.
+It is made on the low-voltage winding, where the rated voltage is easier to supply.
 
 ## The short-circuit test finds the windings
 
@@ -42,13 +42,15 @@ The test is made on the low-voltage winding, where the rated voltage is easier t
 
 *Figure 3. Short-circuit test of T1, fed from the 11 kV winding.*
 
-Short one winding and raise the voltage on the other until the rated current $$I$$ flows. That takes only 4 % of the rated voltage, so the core is hardly magnetised and the wattmeter reads the loss in the windings alone: the load loss $$P_k$$.
+Short one winding and raise the voltage on the other until the rated current $$I_r$$ flows. The voltage $$V_k$$ this takes is only 4 % of the rated voltage, so the core is hardly magnetised and the wattmeter reads the loss in the windings alone: the load loss $$P_k$$.
 
 $$
-R = \frac{P_k}{3\,I^2}, \qquad \lvert Z \rvert = \frac{V}{\sqrt{3}\,I}, \qquad X = \sqrt{\lvert Z \rvert^2 - R^2}
+R = \frac{P_k}{3\,I_r^2}, \qquad \lvert Z \rvert = \frac{V_k}{\sqrt{3}\,I_r}, \qquad X = \sqrt{\lvert Z \rvert^2 - R^2}
 $$
 
-In per cent the test reads the circuit directly: the voltage as a share of the rated voltage is $$\lvert Z \rvert$$, and $$P_k$$ as a share of the rating is $$R$$.
+In ohms the test gives $$R$$ = 12.1 Ω on the 11 kV winding. Divided by the square of the turns ratio, 27.5, that is 16.0 mΩ on the 400 V winding; both are 1.0 % of the base impedance of their side.
+
+In per cent the test reads the circuit directly: $$V_k/V_r$$ is $$\lvert Z \rvert$$, and $$P_k/S$$ is $$R$$.
 
 ## Efficiency: one loss is constant, one grows with the load
 
@@ -70,7 +72,7 @@ It is best where the two losses are equal, at $$x = \sqrt{P_0/P_k}$$. For T1 tha
 
 *Figure 5. The voltage drop of T1 at full load and power factor 0.9 lagging.*
 
-Regulation is the rise of the secondary voltage when the load is taken off, as a share of the rated voltage, with the primary voltage held. Take the secondary voltage at its rated value as the reference phasor ([Phasors, impedance and AC power](../../foundations/circuits/phasors-impedance-and-ac-power.md)) and the current $$I$$ in per unit, of magnitude $$x$$ and lagging it by $$\varphi$$. Then the regulation $$\varepsilon$$ is
+Regulation is the rise of the secondary voltage when the load is taken off, as a share of the rated voltage, with the primary voltage held. Take the secondary voltage at its rated value as the reference phasor ([Phasors, impedance and AC power](../../foundations/circuits/phasors-impedance-and-ac-power.md)) and the current phasor $$I$$ in per unit, of magnitude $$x$$ and lagging it by $$\varphi$$. With $$R$$ and $$X$$ in per unit, the regulation $$\varepsilon$$ is
 
 $$
 \varepsilon = \lvert 1 + (R + jX)\,I \rvert - 1 \approx x\,(R\cos\varphi + X\sin\varphi)
@@ -131,7 +133,7 @@ Predict first: at half load and the same power factor, which loss changes and by
 
 ## Where AIPE uses this
 
-T1 is the transformer of the course network, and its circuit in per cent is the per-unit model of [Three-phase system fundamentals: balanced operation, power and the per-unit system](../../power-systems/ac-power-networks/three-phase-fundamentals.md). The equivalent circuit of an induction machine has the same shape and is found by the same pair of tests. No AIPE tool is needed for this lesson.
+T1 is the transformer of the course network, and its circuit in per cent is the per-unit model of [Three-phase system fundamentals: balanced operation, power and the per-unit system](../../power-systems/ac-power-networks/three-phase-fundamentals.md). An induction machine is described by a circuit of the same kind, with a secondary resistance that depends on the speed. No AIPE tool is needed for this lesson.
 
 ## Sources
 

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 292.46" width="720" height="478.57" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 303.09" width="720" height="495.97" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The rated values fence in where the machine may work without end: each stands for a different limit</title>
-<desc id="figure-desc">A plane of armature current against speed. A shaded region reaches from standstill to the right and from zero current upwards. Its upper edge is the rated current of 16 A, which stands for the temperature of the winding. Its right edge leans slightly to the left: it is where the rated voltage of 400 V is used up, at 1592 rpm without current and at 1496 rpm with the rated current; the voltage stands for the insulation. The corner of the two edges is the rated point, 5.71 kW at the shaft. Above the upper edge a band is marked as overload, allowed for a limited time only.</desc>
+<desc id="figure-desc">A plane of armature current against speed. A shaded region reaches from standstill to the right and from zero current upwards. Its upper edge is the rated current of 16 A, which stands for the temperature of the winding. Its right edge leans slightly to the left: it is where the rated voltage of 400 V is used up, at 1592 rpm without current and at 1496 rpm, the rated speed, with the rated current; the voltage stands for the insulation. The corner of the two edges is the rated point, 5.71 kW at the shaft. Above the upper edge a band is marked as overload, allowed for a limited time only.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">The rated values fence in where the machine may work without end: each stands for a</text>
 <text x="6" y="23.83" class="t">different limit</text>
@@ -32,8 +32,9 @@
 <text x="23.11" y="17.97" class="s">limit of the current</text>
 <line x1="119.24" y1="15.62" x2="132.69" y2="15.62" class="s1 thick"/>
 <text x="136.36" y="17.97" class="s">limit of the voltage</text>
-<text x="6" y="31.53" class="s secf">Without current the rated voltage is used up at 1592 rpm. Two more limits are not lines in this plane:</text>
-<text x="6" y="42.17" class="s secf">the rated field is the flux the iron carries before it saturates, and the rotor is built for the forces</text>
-<text x="6" y="52.8" class="s secf">of the rated speed.</text>
+<text x="6" y="31.53" class="s secf">Without current the rated voltage is used up at 1592 rpm; the rated speed, 1496 rpm, is where rated</text>
+<text x="6" y="42.17" class="s secf">voltage and rated current meet. Two more limits are not lines in this plane: the rated field is the flux</text>
+<text x="6" y="52.8" class="s secf">the iron carries before it saturates, and the largest speed the rotor may turn at is a mechanical limit,</text>
+<text x="6" y="63.43" class="s secf">which this design does not state.</text>
 </g>
 </svg>

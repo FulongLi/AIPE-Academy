@@ -5,58 +5,58 @@
 <text x="6" y="11.92" class="t">额定电压下空载：只有代表铁心的支路里有电流</text>
 <text x="6" y="22.55" class="s secf">T1 的空载试验：400 V 绕组加额定电压，11 kV 绕组开路；电路折算到 400 V 绕组</text>
 <g transform="translate(0 2.31)">
-<polyline points="49.83,56 85.97,56" class="sec dash"/>
-<polyline points="137.97,56 163.97,56" class="sec dash"/>
-<polyline points="215.97,56 254.97,56" class="sec dash"/>
-<polyline points="254.97,56 384.97,56 384.97,69" class="ink"/>
-<polyline points="49.83,134 254.97,134" class="sec dash"/>
-<polyline points="254.97,134 384.97,134 384.97,121" class="ink"/>
-<polyline points="254.97,56 254.97,69" class="ink"/>
-<polyline points="254.97,121 254.97,134" class="ink"/>
-<polyline points="306.97,56 306.97,69" class="ink"/>
-<polyline points="306.97,121 306.97,134" class="ink"/>
-<path d="M 137.97 56 L 124.97 56" class="sec dash"/>
-<path d="M 98.97 56 L 85.97 56" class="sec dash"/>
-<path d="M 111.97 62.5 L 98.97 62.5 L 98.97 49.5 L 124.97 49.5 L 124.97 62.5 L 111.97 62.5" class="sec dash"/>
-<path d="M 200.37 56 C 200.37 54.62 200.92 53.3 201.89 52.32 C 202.87 51.35 204.19 50.8 205.57 50.8 C 206.95 50.8 208.27 51.35 209.25 52.32 C 210.22 53.3 210.77 54.62 210.77 56" class="sec dash"/>
-<path d="M 189.97 56 C 189.97 53.13 192.3 50.8 195.17 50.8 C 198.04 50.8 200.37 53.13 200.37 56" class="sec dash"/>
-<path d="M 179.57 56 C 179.57 53.13 181.9 50.8 184.77 50.8 C 187.64 50.8 189.97 53.13 189.97 56" class="sec dash"/>
-<path d="M 169.17 56 C 169.17 53.13 171.5 50.8 174.37 50.8 C 175.75 50.8 177.07 51.35 178.05 52.32 C 179.02 53.3 179.57 54.62 179.57 56" class="sec dash"/>
-<path d="M 215.97 56 L 210.77 56" class="sec dash"/>
-<path d="M 163.97 56 L 169.17 56" class="sec dash"/>
-<path d="M 254.97 121 L 254.97 108" class="ink"/>
-<path d="M 254.97 82 L 254.97 69" class="ink"/>
-<path d="M 248.47 95 L 248.47 82 L 261.47 82 L 261.47 108 L 248.47 108 L 248.47 95" class="ink"/>
-<path d="M 306.97 105.4 C 308.35 105.4 309.67 105.95 310.65 106.92 C 311.62 107.9 312.17 109.22 312.17 110.6 C 312.17 111.98 311.62 113.3 310.65 114.28 C 309.67 115.25 308.35 115.8 306.97 115.8" class="ink"/>
-<path d="M 306.97 95 C 309.84 95 312.17 97.33 312.17 100.2 C 312.17 103.07 309.84 105.4 306.97 105.4" class="ink"/>
-<path d="M 306.97 84.6 C 309.84 84.6 312.17 86.93 312.17 89.8 C 312.17 92.67 309.84 95 306.97 95" class="ink"/>
-<path d="M 306.97 74.2 C 309.84 74.2 312.17 76.53 312.17 79.4 C 312.17 80.78 311.62 82.1 310.65 83.08 C 309.67 84.05 308.35 84.6 306.97 84.6" class="ink"/>
-<path d="M 306.97 121 L 306.97 115.8" class="ink"/>
-<path d="M 306.97 69 L 306.97 74.2" class="ink"/>
-<path d="M 384.97 108 L 384.97 121" class="ink"/>
-<path d="M 397.97 95 C 397.97 102.18 392.15 108 384.97 108 C 377.79 108 371.97 102.18 371.97 95 C 371.97 87.82 377.79 82 384.97 82 C 392.15 82 397.97 87.82 397.97 95 Z" class="ink"/>
-<path d="M 384.97 69 L 384.97 82" class="ink"/>
-<path d="M 377.82 95 C 380.16 86.94 382.63 86.94 384.97 95 C 387.31 103.06 389.78 103.06 392.12 95" class="ink"/>
-<line x1="371.97" y1="43" x2="337.25" y2="43" class="s2 thick"/>
-<polygon points="332.97,43 337.25,44.8 337.25,41.2" class="s2f" style="stroke:none"/>
-<line x1="410.97" y1="121" x2="410.97" y2="73.28" class="sec"/>
-<polygon points="410.97,69 409.17,73.28 412.77,73.28" class="secf" style="stroke:none"/>
-<line x1="384.97" y1="121" x2="410.97" y2="121" class="sec dot"/>
-<line x1="384.97" y1="69" x2="410.97" y2="69" class="sec dot"/>
-<circle cx="254.97" cy="56" r="2.21" class="inkf" style="stroke:none"/>
-<circle cx="254.97" cy="134" r="2.21" class="inkf" style="stroke:none"/>
-<circle cx="306.97" cy="56" r="2.21" class="inkf" style="stroke:none"/>
-<circle cx="306.97" cy="134" r="2.21" class="inkf" style="stroke:none"/>
-<circle cx="46.97" cy="56" r="2.86" class="ink white"/>
-<circle cx="46.97" cy="134" r="2.86" class="ink white"/>
-<text x="111.97" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
-<text x="189.97" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
-<text x="240.67" y="97.98" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="319.97" y="97.98" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="35.27" y="58.98" class="" text-anchor="end">开路</text>
-<text x="352.47" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="416.17" y="97.98" class="" text-anchor="start"><tspan font-style="italic">V</tspan></text>
-<text x="6" y="147.51" class="" text-anchor="start">仪表读数：400 V, 2.17 A, 200 W</text>
+<polyline points="47.61,56 83.75,56" class="sec dash"/>
+<polyline points="135.75,56 161.75,56" class="sec dash"/>
+<polyline points="213.75,56 252.75,56" class="sec dash"/>
+<polyline points="252.75,56 382.75,56 382.75,69" class="ink"/>
+<polyline points="47.61,134 252.75,134" class="sec dash"/>
+<polyline points="252.75,134 382.75,134 382.75,121" class="ink"/>
+<polyline points="252.75,56 252.75,69" class="ink"/>
+<polyline points="252.75,121 252.75,134" class="ink"/>
+<polyline points="304.75,56 304.75,69" class="ink"/>
+<polyline points="304.75,121 304.75,134" class="ink"/>
+<path d="M 135.75 56 L 122.75 56" class="sec dash"/>
+<path d="M 96.75 56 L 83.75 56" class="sec dash"/>
+<path d="M 109.75 62.5 L 96.75 62.5 L 96.75 49.5 L 122.75 49.5 L 122.75 62.5 L 109.75 62.5" class="sec dash"/>
+<path d="M 198.15 56 C 198.15 54.62 198.69 53.3 199.67 52.32 C 200.64 51.35 201.97 50.8 203.35 50.8 C 204.72 50.8 206.05 51.35 207.02 52.32 C 208 53.3 208.55 54.62 208.55 56" class="sec dash"/>
+<path d="M 187.75 56 C 187.75 53.13 190.07 50.8 192.95 50.8 C 195.82 50.8 198.15 53.13 198.15 56" class="sec dash"/>
+<path d="M 177.35 56 C 177.35 53.13 179.67 50.8 182.55 50.8 C 185.42 50.8 187.75 53.13 187.75 56" class="sec dash"/>
+<path d="M 166.95 56 C 166.95 53.13 169.27 50.8 172.15 50.8 C 173.52 50.8 174.85 51.35 175.82 52.32 C 176.8 53.3 177.35 54.62 177.35 56" class="sec dash"/>
+<path d="M 213.75 56 L 208.55 56" class="sec dash"/>
+<path d="M 161.75 56 L 166.95 56" class="sec dash"/>
+<path d="M 252.75 121 L 252.75 108" class="ink"/>
+<path d="M 252.75 82 L 252.75 69" class="ink"/>
+<path d="M 246.25 95 L 246.25 82 L 259.25 82 L 259.25 108 L 246.25 108 L 246.25 95" class="ink"/>
+<path d="M 304.75 105.4 C 306.12 105.4 307.45 105.95 308.42 106.92 C 309.4 107.9 309.95 109.22 309.95 110.6 C 309.95 111.98 309.4 113.3 308.42 114.28 C 307.45 115.25 306.12 115.8 304.75 115.8" class="ink"/>
+<path d="M 304.75 95 C 307.62 95 309.95 97.33 309.95 100.2 C 309.95 103.07 307.62 105.4 304.75 105.4" class="ink"/>
+<path d="M 304.75 84.6 C 307.62 84.6 309.95 86.93 309.95 89.8 C 309.95 92.67 307.62 95 304.75 95" class="ink"/>
+<path d="M 304.75 74.2 C 307.62 74.2 309.95 76.53 309.95 79.4 C 309.95 80.78 309.4 82.1 308.42 83.08 C 307.45 84.05 306.12 84.6 304.75 84.6" class="ink"/>
+<path d="M 304.75 121 L 304.75 115.8" class="ink"/>
+<path d="M 304.75 69 L 304.75 74.2" class="ink"/>
+<path d="M 382.75 108 L 382.75 121" class="ink"/>
+<path d="M 395.75 95 C 395.75 102.18 389.92 108 382.75 108 C 375.57 108 369.75 102.18 369.75 95 C 369.75 87.82 375.57 82 382.75 82 C 389.92 82 395.75 87.82 395.75 95 Z" class="ink"/>
+<path d="M 382.75 69 L 382.75 82" class="ink"/>
+<path d="M 375.6 95 C 377.94 86.94 380.41 86.94 382.75 95 C 385.09 103.06 387.56 103.06 389.9 95" class="ink"/>
+<line x1="369.75" y1="43" x2="335.02" y2="43" class="s2 thick"/>
+<polygon points="330.75,43 335.02,44.8 335.02,41.2" class="s2f" style="stroke:none"/>
+<line x1="408.75" y1="121" x2="408.75" y2="73.28" class="sec"/>
+<polygon points="408.75,69 406.95,73.28 410.54,73.28" class="secf" style="stroke:none"/>
+<line x1="382.75" y1="121" x2="408.75" y2="121" class="sec dot"/>
+<line x1="382.75" y1="69" x2="408.75" y2="69" class="sec dot"/>
+<circle cx="252.75" cy="56" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="252.75" cy="134" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="304.75" cy="56" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="304.75" cy="134" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="44.75" cy="56" r="2.86" class="ink white"/>
+<circle cx="44.75" cy="134" r="2.86" class="ink white"/>
+<text x="109.75" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text x="187.75" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
+<text x="238.45" y="97.98" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="317.75" y="97.98" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="33.05" y="58.98" class="" text-anchor="end">开路</text>
+<text x="350.25" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="413.95" y="97.98" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="147.51" class="" text-anchor="start">仪表读数：<tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan> = 400 V, <tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan> = 2.17 A, <tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan> = 200 W</text>
 <text x="6" y="159.42" class="" text-anchor="start">由此得到：<tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan> = 800 Ω, <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 108 Ω</text>
 </g>
 <g transform="translate(0 168.18)">

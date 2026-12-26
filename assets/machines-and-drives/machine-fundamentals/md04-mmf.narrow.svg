@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 633.99" width="290" height="417.86" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">One coil makes a square wave round the air gap; a few coils side by side come close to a sine</title>
-<desc id="figure-desc">Two plots over one turn of the air gap, from minus 180 to plus 180 degrees. Above, the MMF of one coil: plus 1 within 90 degrees of its axis and minus 1 elsewhere, a square wave. A dashed cosine is its fundamental, with a peak of 1.27. Below, 3 coils side by side, 20 degrees apart: the wave climbs in 3 steps on each side and lies closer to its dashed fundamental, whose peak is 1.22. The fifth harmonic is 20 % of the fundamental for one coil and 4.5 % for 3 coils.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 734.97" width="290" height="484.41" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One coil makes a square wave round the air gap; a few coils side by side come closer to a sine</title>
+<desc id="figure-desc">Two plots over one turn of the air gap, from minus 180 to plus 180 degrees. Above, the MMF of one coil: plus 1 within 90 degrees of its axis and minus 1 elsewhere, a square wave. A dashed cosine is its fundamental, with a peak of 1.27. Below, 3 coils side by side, 20 degrees apart: the wave climbs in 3 steps on each side and lies closer to its dashed fundamental, whose peak is 1.22. The fifth harmonic is 20 % of the fundamental for one coil and 4.5 % for 3 coils, the third harmonic 33 % and 23 %. A note says that with balanced currents the third harmonics of the three phases cancel in their sum.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">One coil makes a square wave round the</text>
 <text x="6" y="51.28" class="t">air gap; a few coils side by side come</text>
-<text x="6" y="76.92" class="t">close to a sine</text>
+<text x="6" y="76.92" class="t">closer to a sine</text>
 <text x="6" y="101.12" class="s secf">MMF against the angle round the air gap,</text>
 <text x="6" y="125.32" class="s secf">counted from the axis of the winding, in</text>
 <text x="6" y="149.52" class="s secf">units of the height of the wave. Above: one</text>
-<text x="6" y="173.72" class="s secf">coil. Below: 3 coils side by side</text>
+<text x="6" y="173.72" class="s secf">coil. Below: 3 coils side by side, 20° apart</text>
 <g transform="translate(0 188.74)">
 <line x1="58" y1="105.33" x2="418" y2="105.33" class="grid thin"/>
 <text x="48.9" y="111.17" class="s secf num" text-anchor="end">−1</text>
@@ -55,8 +55,12 @@
 <text x="48.48" y="40.89" class="s">MMF of the winding</text>
 <line x1="230.71" y1="35.55" x2="264.09" y2="35.55" class="sec dash thick"/>
 <text x="273.2" y="40.89" class="s">its fundamental</text>
-<text x="6" y="71.77" class="s secf">Fifth harmonic, as a share of the</text>
-<text x="6" y="95.97" class="s secf">fundamental: 20 % for one coil, 4.5 % for</text>
-<text x="6" y="120.17" class="s secf">3 coils.</text>
+<text x="6" y="71.77" class="s secf">The 3 coils are 20° apart. Share of the</text>
+<text x="6" y="95.97" class="s secf">fundamental, one coil and 3 coils: third</text>
+<text x="6" y="120.17" class="s secf">harmonic 33 % and 23 %, fifth harmonic 20 %</text>
+<text x="6" y="144.37" class="s secf">and 4.5 %.</text>
+<text x="6" y="172.74" class="s secf">The third harmonic remains in one phase; with</text>
+<text x="6" y="196.94" class="s secf">balanced currents those of the three phases</text>
+<text x="6" y="221.14" class="s secf">cancel in their sum.</text>
 </g>
 </svg>

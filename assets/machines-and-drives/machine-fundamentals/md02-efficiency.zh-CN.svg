@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226.36" width="720" height="370.4" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 238.82" width="720" height="390.8" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">效率在额定负载附近变化平缓，轻载时急剧下降：这时只剩下不变的损耗</title>
-<desc id="figure-desc">两条曲线，横轴为电枢电流，从零到 16 A。额定转速下效率从零迅速上升，4 A 时为 69.3 %，8 A 时为 81.8 %，到 16 A 时趋于平缓，为 86.5 %。一半转速下曲线形状相同，位置更低：16 A 时为 80.5 %。</desc>
+<desc id="figure-desc">两条曲线，横轴为电枢电流，从零到 16 A。每条曲线从电机开始向转轴输出功率的电流处起始，小于这个电流时效率按零画出。额定转速下效率从那里迅速上升，4 A 时为 69.3 %，8 A 时为 81.8 %，到 16 A 时趋于平缓，为 86.5 %。一半转速下曲线形状相同，除了电流极小的一段以外位置更低：16 A 时为 80.5 %。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">效率在额定负载附近变化平缓，轻载时急剧下降：这时只剩下不变的损耗</text>
 <text x="6" y="22.55" class="s secf">效率（%）随电枢电流（A）的变化，分别在额定转速和一半额定转速下</text>
@@ -37,5 +37,6 @@
 <text x="23.11" y="17.97" class="s">额定转速</text>
 <line x1="66.44" y1="15.62" x2="79.89" y2="15.62" class="s2 thick"/>
 <text x="83.56" y="17.97" class="s">一半额定转速</text>
+<text x="6" y="31.53" class="s secf">电流小到只够抵偿电机自身的损耗时，转轴没有输出：这一段的效率按零画出。</text>
 </g>
 </svg>

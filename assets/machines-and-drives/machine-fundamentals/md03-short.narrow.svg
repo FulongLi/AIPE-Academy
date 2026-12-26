@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 377.74" width="290" height="248.96" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 402.77" width="290" height="265.46" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Short circuit at rated current: only the series branch is left</title>
-<desc id="figure-desc">A circuit. An AC source at the left feeds the 11 kV terminals through the series resistance and reactance, which carry the current that an arrow marks. A wire at the right shorts the 400 V terminals. The core-loss resistance and the magnetising reactance lie across that short circuit and are drawn dashed: they carry no current. The meters read 440 V, 5.25 A and 1000 W, which give a resistance of 12.1 Ω and a reactance of 46.9 Ω.</desc>
+<desc id="figure-desc">A circuit. An AC source at the left feeds the 11 kV terminals through the series resistance and reactance, which carry the current that an arrow marks. A wire at the right shorts the 400 V terminals. The core-loss resistance and the magnetising reactance lie across that short circuit and are drawn dashed: they carry no current. The meters read 440 V, 5.25 A and 1000 W, which give a resistance of 12.1 Ω and a reactance of 46.9 Ω on the 11 kV winding; divided by the square of the ratio, 27.5, the resistance is 16.0 mΩ on the 400 V winding.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">Short circuit at rated current: only</text>
 <text x="6" y="51.28" class="t">the series branch is left</text>
@@ -52,13 +52,14 @@
 <text x="220" y="40.83" class="" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
 <text x="278.5" y="111.26" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="370" y="111.26" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="77.5" y="35.58" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
-<text x="25" y="64.83" class="" text-anchor="middle"><tspan font-style="italic">V</tspan></text>
+<text x="77.5" y="35.58" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="25" y="64.83" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="423.25" y="81.26" class="s" text-anchor="end">short</text>
-<text x="6" y="178.37" class="" text-anchor="start">Meters: 440 V, 5.25 A, 1000 W</text>
+<text x="6" y="178.37" class="" text-anchor="start">Meters: <tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan> = 440 V, <tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan> = 5.25 A, <tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1000 W</text>
 <text x="6" y="203.41" class="" text-anchor="start">They give: <tspan font-style="italic">R</tspan> = 12.1 Ω, <tspan font-style="italic">X</tspan> = 46.9 Ω</text>
+<text x="6" y="228.44" class="" text-anchor="start">400 V side: <tspan font-style="italic">R</tspan> = 12.1 Ω / 27.5² = 16.0 mΩ</text>
 </g>
-<g transform="translate(0 368.64)">
+<g transform="translate(0 393.67)">
 
 </g>
 </svg>

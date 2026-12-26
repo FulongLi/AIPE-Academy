@@ -152,8 +152,9 @@ def fig_current() -> Figure:
                    f"铁耗 {watts(v(last['iron_loss']))} 是高度不变的带：即使没有电流，合计也有 {watts(v(first['total_loss']))}。"
                    f"最上面是电枢铜耗，一条抛物线，{rated:.0f} A 时达到 {watts(v(last['copper_loss']))}，此时损耗合计 {watts(v(last['total_loss']))}。"))
     plot = Plot(fig, 46, 12, 360, tall(), (0.0, rated), (0.0, 1000.0))
+    plot.grid([0.0, 500.0, 1000.0], ["0", "500", unit("1000", "W")])    # below the layers: no line shows through a band
     stacked(plot, rows, lambda row: v(row["current"]), ("field", "friction", "iron", "copper"))
-    plot.grid([0.0, 500.0, 1000.0], ["0", "500", unit("1000", "W")])
+    plot.xaxis()
     ticks = [0.0, 0.25 * rated, 0.5 * rated, 0.75 * rated, rated]
     plot.xticks(ticks, [f"{x:.0f}" for x in ticks[:-1]] + [f"{rated:.0f} A"])
     plot.marker(0.0, v(first["total_loss"]), "inkf")
@@ -181,8 +182,9 @@ def fig_speed() -> Figure:
                    f"是高度不变的带：静止时合计 {watts(v(first['total_loss']))}，而此时转轴没有任何输出。其上，摩擦损耗与转速成正比，增至 "
                    f"{watts(v(last['friction_loss']))}；铁耗随转速的平方增大，增至 {watts(v(last['iron_loss']))}。{rated:.0f} rpm 时合计 {watts(v(last['total_loss']))}。"))
     plot = Plot(fig, 46, 12, 360, tall(), (0.0, rated), (0.0, 1000.0))
+    plot.grid([0.0, 500.0, 1000.0], ["0", "500", unit("1000", "W")])    # below the layers: no line shows through a band
     stacked(plot, rows, lambda row: v(row["speed_rpm"]), ("field", "copper", "friction", "iron"))
-    plot.grid([0.0, 500.0, 1000.0], ["0", "500", unit("1000", "W")])
+    plot.xaxis()
     plot.xticks([0.0, 0.5 * rated, rated], ["0", f"{0.5 * rated:.0f}", f"{rated:.0f} rpm"])
     plot.marker(0.0, v(first["total_loss"]), "inkf")
     plot.marker(rated, v(last["total_loss"]), "inkf")
@@ -202,13 +204,14 @@ def fig_efficiency() -> Figure:
                           "效率在额定负载附近变化平缓，轻载时急剧下降：这时只剩下不变的损耗"),
                  T("Efficiency in % against the armature current in A, at the rated speed and at half of it",
                    "效率（%）随电枢电流（A）的变化，分别在额定转速和一半额定转速下"),
-                 T(f"Two curves over the armature current from zero to {rated:.0f} A. At the rated speed the efficiency rises steeply from zero, is "
+                 T(f"Two curves over the armature current from zero to {rated:.0f} A. Each curve starts where the machine first delivers power to the shaft; below that current "
+                   f"the efficiency is drawn as zero. At the rated speed it rises steeply from there, is "
                    f"{percent(v(marks[0]['efficiency']))} at {v(marks[0]['current']):.0f} A and {percent(v(marks[1]['efficiency']))} at "
                    f"{v(marks[1]['current']):.0f} A, and flattens towards {percent(v(marks[2]['efficiency']))} at {rated:.0f} A. At half the speed the "
-                   f"curve has the same shape and lies lower: {percent(v(half[-1]['efficiency']))} at {rated:.0f} A.",
-                   f"两条曲线，横轴为电枢电流，从零到 {rated:.0f} A。额定转速下效率从零迅速上升，{v(marks[0]['current']):.0f} A 时为 "
+                   f"curve has the same shape and, at all but the smallest currents, lies lower: {percent(v(half[-1]['efficiency']))} at {rated:.0f} A.",
+                   f"两条曲线，横轴为电枢电流，从零到 {rated:.0f} A。每条曲线从电机开始向转轴输出功率的电流处起始，小于这个电流时效率按零画出。额定转速下效率从那里迅速上升，{v(marks[0]['current']):.0f} A 时为 "
                    f"{percent(v(marks[0]['efficiency']))}，{v(marks[1]['current']):.0f} A 时为 {percent(v(marks[1]['efficiency']))}，"
-                   f"到 {rated:.0f} A 时趋于平缓，为 {percent(v(marks[2]['efficiency']))}。一半转速下曲线形状相同，位置更低："
+                   f"到 {rated:.0f} A 时趋于平缓，为 {percent(v(marks[2]['efficiency']))}。一半转速下曲线形状相同，除了电流极小的一段以外位置更低："
                    f"{rated:.0f} A 时为 {percent(v(half[-1]['efficiency']))}。"))
     plot = Plot(fig, 46, 12, 360, tall(), (0.0, rated), (0.0, 100.0))
     plot.grid([0.0, 50.0, 100.0], ["0", "50", unit("100", "%")])
@@ -228,6 +231,8 @@ def fig_efficiency() -> Figure:
     plot.label(rated, 100.0 * v(half[-1]["efficiency"]), percent(v(half[-1]["efficiency"])), "end", -units(8), size("small") * 1.3, "s num")
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T("at the rated speed", "额定转速")), ("line", "s2", T("at half the rated speed", "一半额定转速"))])
+    fig.note(T("Below the current that only covers the machine's own losses the shaft delivers nothing: the efficiency is drawn as zero there.",
+               "电流小到只够抵偿电机自身的损耗时，转轴没有输出：这一段的效率按零画出。"))
     return fig
 
 
@@ -243,10 +248,10 @@ def fig_ratings() -> Figure:
                  T(f"A plane of armature current against speed. A shaded region reaches from standstill to the right and from zero current upwards. "
                    f"Its upper edge is the rated current of {current:.0f} A, which stands for the temperature of the winding. Its right edge leans "
                    f"slightly to the left: it is where the rated voltage of {voltage:.0f} V is used up, at {free:.0f} rpm without current and at "
-                   f"{speed:.0f} rpm with the rated current; the voltage stands for the insulation. The corner of the two edges is the rated point, "
+                   f"{speed:.0f} rpm, the rated speed, with the rated current; the voltage stands for the insulation. The corner of the two edges is the rated point, "
                    f"{kw(v(r['shaft_power']))} at the shaft. Above the upper edge a band is marked as overload, allowed for a limited time only.",
                    f"电枢电流与转速的平面。阴影区域从静止向右、从零电流向上展开。上边界是额定电流 {current:.0f} A，它对应绕组的温度。"
-                   f"右边界略向左倾斜：这是额定电压 {voltage:.0f} V 用尽的地方，无电流时为 {free:.0f} rpm，额定电流时为 {speed:.0f} rpm；"
+                   f"右边界略向左倾斜：这是额定电压 {voltage:.0f} V 用尽的地方，无电流时为 {free:.0f} rpm，额定电流时为 {speed:.0f} rpm，即额定转速；"
                    f"电压对应绝缘。两条边界的交点是额定点，转轴功率 {kw(v(r['shaft_power']))}。上边界以上的一条带标为过载，只允许有限的时间。"))
     height = 160.0 if not narrow() else 184.0
     plot = Plot(fig, 46, 12, 372, height, (0.0, 1800.0), (0.0, 26.0))
@@ -269,9 +274,11 @@ def fig_ratings() -> Figure:
     plot.label(speed, current, kw(v(r["shaft_power"])), "start", units(10), step * 0.3, "s num")
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s2", T("limit of the current", "电流的限制")), ("line", "s1", T("limit of the voltage", "电压的限制"))])
-    fig.note(T(f"Without current the rated voltage is used up at {free:.0f} rpm. Two more limits are not lines in this plane: the rated field is the "
-               f"flux the iron carries before it saturates, and the rotor is built for the forces of the rated speed.",
-               f"无电流时，额定电压在 {free:.0f} rpm 用尽。还有两种限制不是这个平面上的线：额定励磁是铁心饱和之前所能承载的磁通，转子则按额定转速下的受力制造。"))
+    fig.note(T(f"Without current the rated voltage is used up at {free:.0f} rpm; the rated speed, {speed:.0f} rpm, is where rated voltage and rated "
+               f"current meet. Two more limits are not lines in this plane: the rated field is the flux the iron carries before it saturates, and the "
+               f"largest speed the rotor may turn at is a mechanical limit, which this design does not state.",
+               f"无电流时，额定电压在 {free:.0f} rpm 用尽；额定转速 {speed:.0f} rpm 是额定电压与额定电流同时达到的转速。还有两种限制不是这个平面上的线："
+               f"额定励磁是铁心饱和之前所能承载的磁通；转子允许的最高转速是机械上的限制，本设计没有给出。"))
     return fig
 
 
@@ -306,10 +313,12 @@ def fig_overload(overload: float = lab.DEFAULT_OVERLOAD) -> Figure:
                    f"current, the copper loss of {watts(v(row['copper_loss']))}, the rise the winding would settle at, {num(steady, 0, '%')}, and the "
                    f"time the overload may last, {minutes(row)}. Below, a plot: the rise starts at {num(start, 0, '%')} and climbs along an exponential "
                    f"curve; a dot marks where it crosses the dashed line of {num(allowed, 0, '%')}, after {minutes(row)}. Beyond the dot the curve "
-                   f"continues dashed, as it would if the overload went on.",
+                   f"continues dashed, as it would if the overload went on; the plot ends at {num(top, 0, '%')}, and a dashed curve that climbs "
+                   f"higher leaves it at the top.",
                    f"图中过载为额定电流的 {overload:.1f} 倍，即 {num(v(row['current']), 1, 'A')}。四行文字给出电流、铜耗 {watts(v(row['copper_loss']))}、"
                    f"绕组最终会稳定到的温升 {num(steady, 0, '%')}，以及过载可以持续的时间 {minutes(row)}。下方的曲线：温升从 {num(start, 0, '%')} 开始，"
-                   f"沿指数曲线上升；圆点标出它在 {minutes(row)} 后越过 {num(allowed, 0, '%')} 虚线的位置。圆点之后曲线用虚线延续，表示过载继续下去的情形。"),
+                   f"沿指数曲线上升；圆点标出它在 {minutes(row)} 后越过 {num(allowed, 0, '%')} 虚线的位置。圆点之后曲线用虚线延续，表示过载继续下去的情形；"
+                   f"图框上端为 {num(top, 0, '%')}，升得更高的虚线从上端离开图框。"),
                  fixed=True)
     y = line(0.9)
     fig.text(6, y, T("Current: ", "电流：") + multiple(overload) + f" = {num(v(row['current']), 1, 'A')}")
@@ -317,7 +326,8 @@ def fig_overload(overload: float = lab.DEFAULT_OVERLOAD) -> Figure:
     fig.text(6, y + 2 * line(), T("Would settle at: ", "最终会稳定在：") + num(steady, 0, "%"))
     fig.text(6, y + 3 * line(), T("May last: ", "可以持续：") + minutes(row))
     plot = Plot(fig, 46, rows + 6.0, 372, deep, (0.0, last), (0.0, top))
-    plot.grid([0.0, start, allowed], ["0", num(start, 0, "" if narrow() else "%"), num(allowed, 0, "" if narrow() else "%")])
+    sign = "" if narrow() else "%"            # the narrow margin has no room for "100 %"
+    plot.grid([0.0, start, allowed, top], ["0", num(start, 0, sign), num(allowed, 0, sign), num(top, 0, sign)])
     ticks = [0.0, 5.0, 10.0, 15.0, 20.0]
     for x in ticks[1:]:
         fig.line(plot.px(x), plot.y, plot.px(x), plot.y + plot.h, "grid thin")
@@ -339,6 +349,8 @@ def fig_overload(overload: float = lab.DEFAULT_OVERLOAD) -> Figure:
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T("during the overload", "过载期间")), ("dash", "s2", T("if it went on", "若继续过载")),
                 ("dash", "sec", T("the rating allows", "额定值允许"))])
+    fig.note(T(f"The plot ends at {num(top, 0, '%')}: a dashed curve that climbs higher leaves it at the top.",
+               f"图框上端为 {num(top, 0, '%')}：升得更高的虚线从上端离开图框。"))
     return fig
 
 

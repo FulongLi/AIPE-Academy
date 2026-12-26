@@ -24,15 +24,17 @@ The pole pairs and frequencies of this lesson are those of the two AC machines o
 
 *Figure 2. The MMF of one coil and of 3 coils side by side, with the fundamental of each.*
 
-The magnetomotive force (MMF) at a place $$\theta$$ of the air gap is the current, in ampere-turns, that drives flux across the gap there, as in [Magnetic circuits, inductance and saturation](../../foundations/electromagnetism/magnetic-circuits-and-inductance.md). One coil drives flux outwards on one side of itself and inwards on the other: a square wave. Its fundamental, the sine wave of one period per turn that fits it best, is $$4/\pi$$ = 1.27 times as high.
+The magnetomotive force (MMF) at a place $$\theta$$ of the air gap is the current, in ampere-turns, that drives flux across the gap there, as in [Magnetic circuits, inductance and saturation](../../foundations/electromagnetism/magnetic-circuits-and-inductance.md). One coil drives flux outwards on one side of itself and inwards on the other: a square wave between plus and minus half the coil's ampere-turns. Its fundamental, the sine wave of one period per turn that fits it best, is $$4/\pi$$ = 1.27 times as high.
 
-A real winding spreads its turns over several slots. With 3 coils side by side the wave climbs in steps, and its fifth harmonic falls from 20 % of the fundamental to 4.5 %. From here on only the fundamental counts. With the current $$\cos\omega t$$ in phase a it is
+A real winding spreads its turns over several slots. With 3 coils side by side, 20° of $$\theta$$ apart, the wave climbs in steps: its fifth harmonic falls from 20 % of the fundamental to 4.5 %. Its third harmonic only falls from 33 % to 23 %, but with balanced currents those of the three phases cancel in the sum.
+
+From here on only the fundamental counts. With the current $$\cos\omega t$$ in phase a it is
 
 $$
 F_a(\theta, t) = \cos\omega t\,\cos\theta
 $$
 
-This wave stays at the axis of its winding and only changes size. One phase alone makes a field that pulsates.
+This wave stays at the axis of its winding and only changes size: one phase alone makes a field that pulsates.
 
 ## Three windings make a wave that travels
 
@@ -46,7 +48,7 @@ $$
 F(\theta, t) = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ) = \tfrac32 \cos(\theta - \omega t)
 $$
 
-The sum is one wave of the constant size 1.50, and its peak sits at $$\theta = \omega t$$. At the instant of the figure the currents are +0.50, +0.50 and −1.00 of their peak, and the peak of the field is at 60°. The lab finds the same at every one of twelve instants 30° apart.
+The sum is one wave of the constant size 1.50, and its peak sits at $$\theta = \omega t$$. At the instant of the figure the currents are +0.50, +0.50 and −1.00 of their peak, and the peak of the field is at 60°. The lab finds the same at twelve instants 30° apart.
 
 The reason: each pulsating wave is two waves of size 0.50 that travel in opposite directions. The three forward waves coincide; the three backward waves are 120° apart and cancel.
 
@@ -56,7 +58,7 @@ The reason: each pulsating wave is two waves of size 0.50 that travel in opposit
 
 *Figure 4. The poles of the field in the two AC machines of the course drive.*
 
-So far $$\theta$$ ran through 360° for one north and one south pole. A winding can repeat that pattern $$p$$ times round the stator: the machine then has $$p$$ pole pairs, and $$\theta$$ is $$p$$ times the angle on the stator. In one period the field still moves one pole pair, which is now only $$1/p$$ of a turn. At the frequency $$f$$ (Hz) its speed in rpm, the synchronous speed, is
+So far $$\theta$$ ran through 360° for one north and one south pole. A winding can repeat that pattern $$p$$ times round the stator: the machine then has $$p$$ pole pairs, and $$\theta$$, the electrical angle, is $$p$$ times the angle on the stator. In one period the field still moves one pole pair, which is now only $$1/p$$ of a turn. At the frequency $$f$$ (Hz) its speed in rpm, the synchronous speed, is
 
 $$
 n_s = \frac{60\,f}{p}
@@ -97,7 +99,7 @@ The two AC machines of the course drive; every value is assumed.
 5. On the stator that peak is 30° from the axis of phase a in the induction machine and 15° in the permanent-magnet machine.
 6. With two leads swapped the field of the induction machine turns at −1500 rpm.
 
-A calculation on ideal windings with assumed values, not a measurement: of each phase only the fundamental is added.
+A calculation on ideal windings with assumed values, not a measurement.
 
 ## Try it
 
@@ -107,7 +109,7 @@ python labs/machines-and-drives/md_rotating_field.py --angle 150
 python labs/machines-and-drives/md_rotating_field.py --frequency 60
 ```
 
-The script needs only Python. Its part `field` answers for the frequency and the pole pairs you give.
+The script needs only Python; `field` answers for the frequency and pole pairs you give.
 
 Predict first: the induction machine is fed at 60 Hz. How fast does its field turn, and how far round the stator does it move in one period?
 
@@ -116,7 +118,7 @@ Predict first: the induction machine is fed at 60 Hz. How fast does its field tu
 1. A machine with six poles is fed at 50 Hz. How fast does its field turn, and which frequency does it need for 1800 rpm?
 2. A four-pole induction machine on a 50 Hz supply turns its fan the wrong way. What do you change, and how fast does the field turn afterwards?
 3. Balanced currents with a peak of 10 A flow in a four-pole machine. At $$\omega t$$ = 90°, what are the three currents, and where is the peak of the field?
-4. The square wave of one coil is 200 A high. How large are its fundamental and its fifth harmonic?
+4. The square wave of one coil steps between ±200 A. How large are its fundamental and its fifth harmonic?
 5. At one instant the currents are $$i_a$$ = 6 A, $$i_b$$ = −2 A and $$i_c$$ = −4 A. Find the space vector and say where the peak of the field is.
 
 <details><summary>Answers</summary>

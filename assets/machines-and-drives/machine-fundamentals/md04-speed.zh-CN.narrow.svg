@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 878.47" width="290" height="578.99" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">每个周期磁场前进一对极：极数越多，磁场转得越慢</title>
-<desc id="figure-desc">沿转轴方向看的两个圆环，各自分成依次标着 N 和 S 的磁极。左环有 4 个极，右环有 8 个极。环外的箭头表示磁场在一个周期内转过多远：从一个 N 极到下一个 N 极，左边是定子圆周的 180°，右边是 90°。下方的文字给出电源频率和同步转速：左边 50 Hz、1500 rpm，右边 200 Hz、3000 rpm。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 939.39" width="290" height="619.14" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每个周期磁场前进一对极：频率相同时，极数越多，磁场转得越慢</title>
+<desc id="figure-desc">沿转轴方向看的两个圆环，各自分成依次标着 N 和 S 的磁极。左环有 4 个极，右环有 8 个极。环外的箭头表示磁场在一个周期内转过多远：从一个 N 极到下一个 N 极，左边是定子圆周的 180°，右边是 90°。下方的文字给出电源频率和同步转速：左边 50 Hz、1500 rpm，右边 200 Hz、3000 rpm。图下的说明指出：右边电机的供电频率是左边的 4 倍。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">每个周期磁场前进一对极：极数越多，磁场转得</text>
-<text x="6" y="51.28" class="t">越慢</text>
+<text x="6" y="25.64" class="t">每个周期磁场前进一对极：频率相同时，极数越</text>
+<text x="6" y="51.28" class="t">多，磁场转得越慢</text>
 <text x="6" y="75.48" class="s secf">课程传动系统两台交流电机气隙圆周上的磁极，以及磁场</text>
 <text x="6" y="99.68" class="s secf">在一个周期内转过的弧</text>
 <g transform="translate(0 114.7)">
@@ -24,7 +24,7 @@
 <line x1="119.45" y1="160" x2="101.24" y2="160" class="s4 thin"/>
 <text x="220" y="39.72" class="s" text-anchor="middle">180°</text>
 <text x="8" y="302.12" class="" text-anchor="start">感应电机</text>
-<text x="8" y="324.66" class="s secf" text-anchor="start">2 对极（4 个极），50 Hz</text>
+<text x="8" y="324.66" class="s secf" text-anchor="start">2 对极，即 4 个极，50 Hz</text>
 <text x="8" y="347.19" class="s secf" text-anchor="start">一个周期 20 ms：转过定子的 180°</text>
 <text x="8" y="369.72" class="" text-anchor="start">同步转速：1500 rpm</text>
 <polygon points="308.69,566.74 310.91,560.86 312.73,554.85 314.16,548.73 315.18,542.53 315.79,536.28 316,530 315.79,523.72 315.18,517.47 314.16,511.27 312.73,505.15 310.91,499.14 308.69,493.26 274.99,507.22 276.36,510.87 277.49,514.6 278.38,518.39 279.01,522.23 279.39,526.11 279.52,530 279.39,533.89 279.01,537.77 278.38,541.61 277.49,545.4 276.36,549.13 274.99,552.78" class="t1"/>
@@ -52,11 +52,12 @@
 <line x1="220" y1="429.45" x2="220" y2="411.24" class="s4 thin"/>
 <text x="305.94" y="447.1" class="s" text-anchor="start">90°</text>
 <text x="8" y="672.12" class="" text-anchor="start">永磁电机</text>
-<text x="8" y="694.66" class="s secf" text-anchor="start">4 对极（8 个极），200 Hz</text>
+<text x="8" y="694.66" class="s secf" text-anchor="start">4 对极，即 8 个极，200 Hz</text>
 <text x="8" y="717.19" class="s secf" text-anchor="start">一个周期 5 ms：转过定子的 90°</text>
 <text x="8" y="739.72" class="" text-anchor="start">同步转速：3000 rpm</text>
 </g>
 <g transform="translate(0 869.37)">
-
+<text x="6" y="32.54" class="s secf">永磁电机的极数是感应电机的两倍，但供电频率是它的 4</text>
+<text x="6" y="56.74" class="s secf">倍，所以磁场反而转得更快。</text>
 </g>
 </svg>

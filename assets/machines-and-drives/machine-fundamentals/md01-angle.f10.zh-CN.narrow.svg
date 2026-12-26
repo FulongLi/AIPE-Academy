@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 738.35" width="290" height="486.64" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">单个线圈的转矩每转半圈变一次号；换向器把电流反过来，使转矩不变号</title>
-<desc id="figure-desc">图中角度为 270°。上方是两个磁极之间线圈的示意图和两边受到的力，旁边的文字给出：单个线圈为 0.0 N m 和 0 V，经过换向器后为 0.0 N m 和 0 V。下方是一圈内的曲线：单个线圈的常数是幅值 3.77 N m/A 的余弦，有半圈为负；经过换向器后是同一条曲线向上翻折，平均值 2.4 N m/A 用虚线画出。圆点标出当前角度。</desc>
+<desc id="figure-desc">图中标为 a 的一边位于 270°。上方是两个磁极之间线圈的示意图和两边受到的力，旁边的文字给出：单个线圈为 0.0 N m 和 0 V，电刷上为 0.0 N m 和 0 V。下方是一圈内的曲线：单个线圈的常数是幅值 3.77 N m/A 的余弦，有半圈为负；有换向器时是同一条曲线向上翻折，平均值 2.4 N m/A 用虚线画出。圆点标出当前角度。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">单个线圈的转矩每转半圈变一次号；换向器把电</text>
 <text x="6" y="51.28" class="t">流反过来，使转矩不变号</text>
@@ -12,28 +12,29 @@
 <text x="137.8" y="109.84" class="" text-anchor="middle">N</text>
 <rect x="289.6" y="53" width="25.2" height="102" rx="3" class="neutral f"/>
 <text x="302.2" y="109.84" class="" text-anchor="middle">S</text>
-<line x1="150.4" y1="66.8" x2="280.5" y2="66.8" class="sec thin"/>
-<polygon points="289.6,66.8 280.5,62.98 280.5,70.62" class="secf" style="stroke:none"/>
-<line x1="150.4" y1="104" x2="280.5" y2="104" class="sec thin"/>
-<polygon points="289.6,104 280.5,100.18 280.5,107.82" class="secf" style="stroke:none"/>
-<line x1="150.4" y1="141.2" x2="280.5" y2="141.2" class="sec thin"/>
-<polygon points="289.6,141.2 280.5,137.38 280.5,145.02" class="secf" style="stroke:none"/>
+<line x1="150.4" y1="66.8" x2="289.6" y2="66.8" class="sec thin"/>
+<line x1="150.4" y1="104" x2="289.6" y2="104" class="sec thin"/>
+<line x1="150.4" y1="141.2" x2="289.6" y2="141.2" class="sec thin"/>
+<line x1="150.4" y1="104" x2="191.7" y2="104" class="sec thin"/>
+<polygon points="200.8,104 191.7,100.18 191.7,107.82" class="secf" style="stroke:none"/>
 <circle cx="220" cy="104" r="60" class="ink thin"/>
 <line x1="220" y1="164" x2="220" y2="44" class="s1"/>
+<line x1="220" y1="104" x2="220" y2="164" class="s1 thick"/>
 <line x1="220" y1="164" x2="220" y2="190.58" class="s2 thick"/>
 <polygon points="220,201.2 224.46,190.58 215.54,190.58" class="s2f" style="stroke:none"/>
 <line x1="220" y1="44" x2="220" y2="17.42" class="s2 thick"/>
 <polygon points="220,6.8 215.54,17.42 224.46,17.42" class="s2f" style="stroke:none"/>
-<circle cx="220" cy="164" r="7.59" class="s1 white"/>
-<line x1="215.45" y1="159.45" x2="224.55" y2="168.55" class="s1"/>
-<line x1="215.45" y1="168.55" x2="224.55" y2="159.45" class="s1"/>
-<circle cx="220" cy="44" r="7.59" class="s1 white"/>
-<circle cx="220" cy="44" r="2.73" class="s1f" style="stroke:none"/>
-<text x="8" y="228" class="" text-anchor="start">角度：270°</text>
+<circle cx="220" cy="164" r="9.86" class="s1 white"/>
+<line x1="214.08" y1="158.08" x2="225.92" y2="169.92" class="s1"/>
+<line x1="214.08" y1="169.92" x2="225.92" y2="158.08" class="s1"/>
+<circle cx="220" cy="44" r="9.86" class="s1 white"/>
+<circle cx="220" cy="44" r="3.55" class="s1f" style="stroke:none"/>
+<text x="204.98" y="147.46" class="s s1f" text-anchor="middle">a</text>
+<text x="8" y="228" class="" text-anchor="start">a 边的角度：270°</text>
 <text x="8" y="253.03" class="" text-anchor="start">单个线圈：0.0 N m</text>
 <text x="8" y="278.07" class="" text-anchor="start">线圈电压：0 V</text>
 <text x="8" y="303.1" class="" text-anchor="start">经换向器：0.0 N m，0 V</text>
-<text x="8" y="328.14" class="s secf" text-anchor="start">线圈中的电流：已反向</text>
+<text x="8" y="328.14" class="s secf" text-anchor="start">换向器：此刻正在换接</text>
 <line x1="58" y1="472.17" x2="418" y2="472.17" class="grid thin"/>
 <text x="48.9" y="478.02" class="s secf num" text-anchor="end">−3.77</text>
 <line x1="58" y1="424.19" x2="418" y2="424.19" class="grid thin"/>

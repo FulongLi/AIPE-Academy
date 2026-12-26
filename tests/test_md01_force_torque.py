@@ -99,7 +99,9 @@ class ForceTorqueAndBackEmf(LessonChecks, unittest.TestCase):
     def test_self_check_answers(self):
         k = 2 * 50 * 0.8 * 0.2 * 0.05
         answers = [f(0.8 * 30 * 0.2, 1, "N"), f(k, 1, "Wb"), f(k * 5, 0, "N m"), f(k * 100, 0, "V"), f(k * 100 * math.cos(math.radians(60)), 0, "V"),
-                   f(0.5 * 200, 0, "V"), f(0.5 * -10, 0, "N m"), f(0.5 * 200 * -10, 0, "W"), f(0.5 * 4 ** 2 * 2 * 0.015, 2, "N m")]
+                   f(0.5 * 200, 0, "V"), f(0.5 * -10, 0, "N m"), f(0.5 * 200 * -10, 0, "W")]
+        # Question 5: T = ½ i² dL/dθ with dL/dθ = −2 × 15 mH × sin 2θ; opposite signs at 45° and at 135°.
+        answers += [f(0.5 * 4 ** 2 * -2 * 0.015 * math.sin(math.radians(2 * angle)), 2, "N m", sign=True) for angle in (45, 135)]
         for language in ("en", "zh-CN"):
             body = self.text(language=language).partition("<details>")[2]
             for string in answers:
@@ -126,6 +128,13 @@ class ForceTorqueAndBackEmf(LessonChecks, unittest.TestCase):
             wanted.append({"readouts": {"en": readouts, "zh-CN": readouts},
                            "drawn": readouts + [f(v(row["commutated_emf"]) + 0.0, 0, "V"), f"{v(row['angle']):.0f}{DEGREE}"]})
         self.frames_show("md01-angle", [f"{v(r['angle']):.0f}{DEGREE}" for r in rows], wanted)
+        # Where the coil stands across the field the frame says that the commutator is changing over, not which way it stands.
+        for step in data["steps"]:
+            changing = step["number"] in (90.0, 270.0)
+            self.assertEqual("changing over" in step["alt"]["en"], changing, step["number"])
+            self.assertEqual("正在换接" in step["alt"]["zh-CN"], changing, step["number"])
+            self.assertIn("at the brushes", step["alt"]["en"])
+            self.assertIn("电刷上为", step["alt"]["zh-CN"])
 
 
 if __name__ == "__main__":

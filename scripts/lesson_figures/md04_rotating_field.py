@@ -102,8 +102,9 @@ def fig_stator() -> Figure:
                  T("Three windings that stand still and three currents out of step make one field that turns",
                    "三个静止的绕组通入三个依次错开的电流，合成一个旋转的磁场"),
                  T(f"A stator seen along the shaft, each winding drawn as one coil, at the instant {"ωt"} = {deg(v(row['angle']))}; "
-                   f"a dot is current towards the viewer, a cross current away",
-                   f"沿转轴方向看定子，每个绕组画成一个线圈，时刻 {"ωt"} = {deg(v(row['angle']))}；圆点表示电流流向读者，叉号表示电流流离读者"),
+                   f"a dot is current towards the viewer at this instant, a cross current away: they show the current, not the sense of the winding",
+                   f"沿转轴方向看定子，每个绕组画成一个线圈，时刻 {"ωt"} = {deg(v(row['angle']))}；圆点表示此刻电流流向读者，叉号表示流离读者："
+                   f"它们表示的是电流的方向，不是绕组的绕向"),
                  T(f"A sketch seen along the shaft: a ring for the stator round a rotor. Three dashed lines from the centre are the axes of "
                    f"the windings a, b and c, {spacing:.0f} degrees apart. Each winding is drawn as one coil with its two sides in the stator, "
                    f"a quarter turn from its axis. At this instant the currents are {rel(three[0])}, {rel(three[1])} and {rel(three[2])} of their peak, "
@@ -111,7 +112,7 @@ def fig_stator() -> Figure:
                    f"the other. A thick arrow through the centre is the field they make together; it points at {deg(v(row['peak_at']))} and a "
                    f"curved arrow outside the stator shows that it turns anticlockwise.",
                    f"沿转轴方向看的示意图：定子画成包着转子的圆环。从圆心出发的三条虚线是 a、b、c 三个绕组的轴线，彼此相隔 {spacing:.0f}°。"
-                   f"每个绕组画成一个线圈，它的两条边在定子上，与轴线相差四分之一圈。此刻三相电流分别是峰值的 {rel(three[0])}、{rel(three[1])} 和 {rel(three[2])}，"
+                   f"每个绕组画成一个线圈，它的两条边在定子上，与轴线相差四分之一周。此刻三相电流分别是峰值的 {rel(three[0])}、{rel(three[1])} 和 {rel(three[2])}，"
                    f"因此电流流向读者的各边聚在定子的一侧，流离读者的各边聚在另一侧。穿过圆心的粗箭头是它们合成的磁场，指向 {deg(v(row['peak_at']))}，"
                    f"定子外侧的弯箭头表示它逆时针旋转。"))
     cx, cy, radius = (112.0, 108.0, 74.0) if not narrow() else (220.0, 152.0, 118.0)
@@ -119,7 +120,7 @@ def fig_stator() -> Figure:
     x, y = (236.0, 50.0) if not narrow() else (8.0, 318.0)
     rows = [(T("Windings: fixed in the stator,", "绕组：固定在定子上，"), ""),
             (T(f"their axes {spacing:.0f}{DEGREE} apart", f"轴线彼此相隔 {spacing:.0f}{DEGREE}"), "s secf"),
-            (T("Currents now, of their peak:", "此刻的电流（以峰值为 1）："), ""),
+            (T("Currents now, of their peak:", "此刻各相电流与峰值之比："), ""),
             (f"a {rel(three[0])},  b {rel(three[1])},  c {rel(three[2])}", "s secf"),
             (T(f"Field: points at {deg(v(row['peak_at']))} now", f"磁场：此刻指向 {deg(v(row['peak_at']))}"), ""),
             (T("and turns with the currents", "并随电流一起旋转"), "s secf")]
@@ -144,21 +145,26 @@ def fig_mmf() -> Figure:
     d = R()
     one, many = d["coil"], d["winding"]
     coils = many["coils"]
-    fifth = lambda block: 100.0 * v(next(row for row in block["harmonics"] if row["harmonic"] == 5)["share_of_fundamental"])
-    fig = Figure(320.0, T("One coil makes a square wave round the air gap; a few coils side by side come close to a sine",
-                          "一个线圈沿气隙产生方波；几个线圈并排，就接近正弦"),
+    share = lambda block, h: 100.0 * v(next(row for row in block["harmonics"] if row["harmonic"] == h)["share_of_fundamental"])
+    fifth, third = (lambda block: share(block, 5)), (lambda block: share(block, 3))
+    step = deg(v(many["step"]))
+    fig = Figure(320.0, T("One coil makes a square wave round the air gap; a few coils side by side come closer to a sine",
+                          "一个线圈沿气隙产生方波；几个线圈并排，就更接近正弦"),
                  T(f"MMF against the angle round the air gap, counted from the axis of the winding, in units of the height of the wave. "
-                   f"Above: one coil. Below: {coils} coils side by side",
-                   f"磁动势随气隙圆周角度的变化，角度从绕组轴线算起，磁动势以波的高度为 1。上：一个线圈。下：{coils} 个线圈并排"),
+                   f"Above: one coil. Below: {coils} coils side by side, {step} apart",
+                   f"磁动势随气隙圆周角度的变化，角度从绕组轴线算起，磁动势以波的高度为 1。上：一个线圈。下：{coils} 个线圈并排，彼此相隔 {step}"),
                  T(f"Two plots over one turn of the air gap, from minus 180 to plus 180 degrees. Above, the MMF of one coil: plus 1 within 90 "
                    f"degrees of its axis and minus 1 elsewhere, a square wave. A dashed cosine is its fundamental, with a peak of "
                    f"{v(one['fundamental']):.2f}. Below, {coils} coils side by side, {v(many['step']):.0f} degrees apart: the wave climbs in "
                    f"{coils} steps on each side and lies closer to its dashed fundamental, whose peak is {v(many['fundamental']):.2f}. The "
-                   f"fifth harmonic is {fifth(one):.0f} % of the fundamental for one coil and {fifth(many):.1f} % for {coils} coils.",
+                   f"fifth harmonic is {fifth(one):.0f} % of the fundamental for one coil and {fifth(many):.1f} % for {coils} coils, the third "
+                   f"harmonic {third(one):.0f} % and {third(many):.0f} %. A note says that with balanced currents the third harmonics of the "
+                   f"three phases cancel in their sum.",
                    f"气隙一周（{MINUS}180° 到 +180°）内的两幅曲线。上图是一个线圈的磁动势：在轴线两侧 90° 以内为 +1，其余为 {MINUS}1，是方波；"
                    f"虚线余弦是它的基波，峰值 {v(one['fundamental']):.2f}。下图是 {coils} 个线圈并排，彼此相隔 {v(many['step']):.0f}°："
                    f"波形每侧分 {coils} 级上升，更贴近虚线所示的基波，基波峰值 {v(many['fundamental']):.2f}。"
-                   f"五次谐波占基波的比例，一个线圈时为 {fifth(one):.0f} %，{coils} 个线圈时为 {fifth(many):.1f} %。"))
+                   f"五次谐波占基波的比例，一个线圈时为 {fifth(one):.0f} %，{coils} 个线圈时为 {fifth(many):.1f} %；三次谐波分别为 {third(one):.0f} % 和 {third(many):.0f} %。"
+                   f"图下的说明指出：电流对称时，三相的三次谐波在合成中互相抵消。"))
     ticks = [-180.0, -90.0, 0.0, 90.0, 180.0]
     labels = [num(x, 0) + DEGREE for x in ticks]
     for k, (block, count) in enumerate(((one, 1), (many, coils))):
@@ -176,8 +182,12 @@ def fig_mmf() -> Figure:
             plot.xticks(ticks, labels)
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T("MMF of the winding", "绕组的磁动势")), ("dash", "sec", T("its fundamental", "它的基波"))])
-    fig.note(T(f"Fifth harmonic, as a share of the fundamental: {fifth(one):.0f} % for one coil, {fifth(many):.1f} % for {coils} coils.",
-               f"五次谐波占基波的比例：一个线圈 {fifth(one):.0f} %，{coils} 个线圈 {fifth(many):.1f} %。"))
+    fig.note(T(f"The {coils} coils are {step} apart. Share of the fundamental, one coil and {coils} coils: "
+               f"third harmonic {third(one):.0f} % and {third(many):.0f} %, fifth harmonic {fifth(one):.0f} % and {fifth(many):.1f} %.",
+               f"{coils} 个线圈彼此相隔 {step}。占基波的比例，一个线圈和 {coils} 个线圈依次为："
+               f"三次谐波 {third(one):.0f} % 和 {third(many):.0f} %，五次谐波 {fifth(one):.0f} % 和 {fifth(many):.1f} %。"))
+    fig.note(T("The third harmonic remains in one phase; with balanced currents those of the three phases cancel in their sum.",
+               "三次谐波在一相中仍然存在；电流对称时，三相的三次谐波在合成中互相抵消。"))
     return fig
 
 
@@ -192,7 +202,7 @@ def fig_field(angle: float = lab.DEFAULT_ANGLE) -> Figure:
     amplitude, place = v(row["size"]), v(row["peak_at"])
     x, y = (186.0, 34.0) if not narrow() else (8.0, 272.0)
     top = 156.0 if not narrow() else y + 4 * line() + size("small") * 2.6
-    tall = 118.0 if not narrow() else 150.0
+    tall = 118.0 if not narrow() else 190.0
     fig = Figure(top + tall + line(1.0) + size("small") * 2.2,
                  T("Each phase makes a wave that stands still and pulsates; their sum keeps its size and moves round the air gap",
                    "每一相的磁动势原地脉振；三相之和大小不变，沿气隙移动"),
@@ -201,11 +211,11 @@ def fig_field(angle: float = lab.DEFAULT_ANGLE) -> Figure:
                    "各相磁动势的基波及其合成随气隙圆周角度的变化，角度为电角度，从 a 相轴线算起；一相的峰值为 1"),
                  T(f"Drawn at the instant omega t = {deg(angle)}. Above, a sketch of the stator with its three windings: the currents are "
                    f"{rel(three[0])}, {rel(three[1])} and {rel(three[2])} of their peak, and a thick arrow shows the field pointing at {deg(place)}. "
-                   f"Lines of text give these values. Below, a plot over one turn of the air gap: three cosines that stand at the axes of their "
+                   f"A side without current is an empty circle. Lines of text give these values. Below, a plot over one turn of the air gap: three cosines that stand at the axes of their "
                    f"windings, 0, 120 and 240 degrees, each as large as the current of its phase is now, and their sum, a cosine of size "
                    f"{rel(amplitude, False)} whose peak is marked at {deg(place)}.",
                    f"图中时刻为 ωt = {deg(angle)}。上方是定子及三个绕组的示意图：三相电流分别是峰值的 {rel(three[0])}、{rel(three[1])} 和 {rel(three[2])}，"
-                   f"粗箭头表示磁场指向 {deg(place)}，旁边的文字给出这些数值。下方是气隙一周内的曲线：三条余弦分别固定在各自绕组的轴线 0°、120° 和 240° 上，"
+                   f"粗箭头表示磁场指向 {deg(place)}，没有电流的线圈边画成空心圆，旁边的文字给出这些数值。下方是气隙一周内的曲线：三条余弦分别固定在各自绕组的轴线 0°、120° 和 240° 上，"
                    f"大小等于该相此刻的电流；它们的和是幅值 {rel(amplitude, False)} 的余弦，峰值标在 {deg(place)} 处。"),
                  fixed=True)
     cx, cy, radius = (84.0, 78.0, 58.0) if not narrow() else (220.0, 126.0, 104.0)
@@ -216,7 +226,7 @@ def fig_field(angle: float = lab.DEFAULT_ANGLE) -> Figure:
     fig.text(x, y + 4 * line(), T("Sum: size ", "合成：幅值 ") + rel(amplitude, False))
     fig.text(x, y + 5 * line(), T("Its peak is at ", "峰值位于 ") + deg(place))
     plot = Plot(fig, 46, top + line(1.0), 372, tall, (0.0, 360.0), (-1.75, 1.75))
-    plot.grid([-1.5, -1.0, 0.0, 1.0, 1.5], [num(-1.5, 1), "", "0", "", "1.5"])
+    plot.grid([-1.5, -1.0, 0.0, 1.0, 1.5], [num(-1.5, 1), num(-1.0, 0), "0", "1", "1.5"])
     ticks = [0.0, 90.0, 180.0, 270.0, 360.0]
     for t in ticks:
         fig.line(plot.px(t), plot.y, plot.px(t), plot.y + plot.h, "grid thin")
@@ -229,6 +239,9 @@ def fig_field(angle: float = lab.DEFAULT_ANGLE) -> Figure:
     plot.marker(place, amplitude, "s4f")
     fig.cursor = size("small") * 0.9
     fig.legend([("line", colour, T(f"phase {name}", f"{name} 相")) for name, colour in zip(PHASES, COLOURS)] + [("line", "s4", T("sum", "合成"))])
+    fig.note(T("In the sketch a dot is current towards the viewer at this instant, a cross current away, an empty circle no current: "
+               "the marks show the current, not the sense of the winding.",
+               "示意图中，圆点表示此刻电流流向读者，叉号表示流离读者，空心圆表示此刻该相电流为零：这些标记表示电流的方向，不是绕组的绕向。"))
     return fig
 
 
@@ -282,8 +295,8 @@ def fig_speed() -> Figure:
     rows = (m["induction"], m["permanent_magnet"])
     names = (T("Induction machine", "感应电机"), T("Permanent-magnet machine", "永磁电机"))
     fig = Figure(262.0 if not narrow() else 800.0,
-                 T("In one period the field moves on by one pair of poles: more poles, slower field",
-                   "每个周期磁场前进一对极：极数越多，磁场转得越慢"),
+                 T("In one period the field moves on by one pair of poles: at the same frequency, more poles mean a slower field",
+                   "每个周期磁场前进一对极：频率相同时，极数越多，磁场转得越慢"),
                  T("The poles of the field round the air gap of the two AC machines of the course drive, and the arc the field moves through in one period",
                    "课程传动系统两台交流电机气隙圆周上的磁极，以及磁场在一个周期内转过的弧"),
                  T(f"Two rings seen along the shaft, each divided into poles marked N and S in turn. The left ring has {rows[0]['poles']} poles, "
@@ -291,11 +304,14 @@ def fig_speed() -> Figure:
                    f"pole to the next, {v(rows[0]['stator_angle_per_period']):.0f} degrees of the stator at the left and "
                    f"{v(rows[1]['stator_angle_per_period']):.0f} degrees at the right. Text below gives the supply frequency and the synchronous "
                    f"speed: {v(rows[0]['frequency']):.0f} Hz and {v(rows[0]['synchronous_speed']):.0f} rpm at the left, "
-                   f"{v(rows[1]['frequency']):.0f} Hz and {v(rows[1]['synchronous_speed']):.0f} rpm at the right.",
+                   f"{v(rows[1]['frequency']):.0f} Hz and {v(rows[1]['synchronous_speed']):.0f} rpm at the right. A note says that the machine "
+                   f"at the right is fed with {v(rows[1]['frequency']) / v(rows[0]['frequency']):.0f} times the frequency.",
                    f"沿转轴方向看的两个圆环，各自分成依次标着 N 和 S 的磁极。左环有 {rows[0]['poles']} 个极，右环有 {rows[1]['poles']} 个极。"
                    f"环外的箭头表示磁场在一个周期内转过多远：从一个 N 极到下一个 N 极，左边是定子圆周的 {v(rows[0]['stator_angle_per_period']):.0f}°，"
                    f"右边是 {v(rows[1]['stator_angle_per_period']):.0f}°。下方的文字给出电源频率和同步转速："
-                   f"左边 {v(rows[0]['frequency']):.0f} Hz、{v(rows[0]['synchronous_speed']):.0f} rpm，右边 {v(rows[1]['frequency']):.0f} Hz、{v(rows[1]['synchronous_speed']):.0f} rpm。"))
+                   f"左边 {v(rows[0]['frequency']):.0f} Hz、{v(rows[0]['synchronous_speed']):.0f} rpm，右边 {v(rows[1]['frequency']):.0f} Hz、{v(rows[1]['synchronous_speed']):.0f} rpm。"
+                   f"图下的说明指出：右边电机的供电频率是左边的 {v(rows[1]['frequency']) / v(rows[0]['frequency']):.0f} 倍。"))
+    ratio = v(rows[1]["frequency"]) / v(rows[0]["frequency"])
     radius = 58.0 if not narrow() else 96.0
     for k, (row, name) in enumerate(zip(rows, names)):
         cx, cy = (112.0 + k * 216.0, 92.0) if not narrow() else (220.0, 160.0 + k * 370.0)
@@ -303,13 +319,17 @@ def fig_speed() -> Figure:
         x, y = (cx - 96.0, cy + radius + units(15) + line(1.5)) if not narrow() else (8.0, cy + radius + units(15) + line(1.4))
         texts = [(name, ""),
                  (T(f"{row['pole_pairs']} pole pairs ({row['poles']} poles), {v(row['frequency']):.0f} Hz",
-                    f"{row['pole_pairs']} 对极（{row['poles']} 个极），{v(row['frequency']):.0f} Hz"), "s secf"),
+                    f"{row['pole_pairs']} 对极，即 {row['poles']} 个极，{v(row['frequency']):.0f} Hz"), "s secf"),
                  (T(f"One period, {1e3 * v(row['period']):.0f} ms: {deg(v(row['stator_angle_per_period']))} of the stator",
                     f"一个周期 {1e3 * v(row['period']):.0f} ms：转过定子的 {deg(v(row['stator_angle_per_period']))}"), "s secf"),
                  (T(f"Synchronous speed: {v(row['synchronous_speed']):.0f} rpm", f"同步转速：{v(row['synchronous_speed']):.0f} rpm"), "")]
         for text, cls in texts:
             fig.text(x, y, text, cls)
             y += line(1.35)
+    fig.cursor = size("small") * 0.5
+    fig.note(T(f"The permanent-magnet machine has twice the poles but is fed with {ratio:.0f} times the frequency, "
+               f"so its field turns faster, not slower.",
+               f"永磁电机的极数是感应电机的两倍，但供电频率是它的 {ratio:.0f} 倍，所以磁场反而转得更快。"))
     return fig
 
 
@@ -381,7 +401,7 @@ def fig_vector() -> Figure:
     diagram.angle(a, total, OMEGA_T)
     diagram.draw()
     x, y = (268.0, 40.0) if not narrow() else (8.0, 278.0)
-    rows = [(T("Currents, of their peak:", "电流（以峰值为 1）："), ""),
+    rows = [(T("Currents, of their peak:", "各相电流与峰值之比："), ""),
             (f"a {rel(three[0])},  b {rel(three[1])},  c {rel(three[2])}", "s secf"),
             (T("Sum of the three arrows:", "三个箭头之和："), ""),
             (T(f"length {rel(amplitude, False)}, at {deg(v(s['peak_at']))}", f"长度 {rel(amplitude, False)}，位于 {deg(v(s['peak_at']))}"), "s secf"),

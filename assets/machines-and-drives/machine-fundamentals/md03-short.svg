@@ -1,61 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 182.48" width="720" height="298.6" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 194.4" width="720" height="318.1" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Short circuit at rated current: only the series branch is left</title>
-<desc id="figure-desc">A circuit. An AC source at the left feeds the 11 kV terminals through the series resistance and reactance, which carry the current that an arrow marks. A wire at the right shorts the 400 V terminals. The core-loss resistance and the magnetising reactance lie across that short circuit and are drawn dashed: they carry no current. The meters read 440 V, 5.25 A and 1000 W, which give a resistance of 12.1 Ω and a reactance of 46.9 Ω.</desc>
+<desc id="figure-desc">A circuit. An AC source at the left feeds the 11 kV terminals through the series resistance and reactance, which carry the current that an arrow marks. A wire at the right shorts the 400 V terminals. The core-loss resistance and the magnetising reactance lie across that short circuit and are drawn dashed: they carry no current. The meters read 440 V, 5.25 A and 1000 W, which give a resistance of 12.1 Ω and a reactance of 46.9 Ω on the 11 kV winding; divided by the square of the ratio, 27.5, the resistance is 16.0 mΩ on the 400 V winding.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">Short circuit at rated current: only the series branch is left</text>
 <text x="6" y="22.55" class="s secf">Short-circuit test of T1: the 400 V winding shorted, the 11 kV winding fed until the rated current</text>
 <text x="6" y="33.18" class="s secf">flows; the circuit referred to the 11 kV winding</text>
 <g transform="translate(0 12.94)">
-<polyline points="55.63,69 55.63,56 107.63,56" class="ink"/>
-<polyline points="159.63,56 185.63,56" class="ink"/>
-<polyline points="237.63,56 393.63,56 393.63,134 55.63,134 55.63,121" class="ink"/>
-<polyline points="276.63,56 276.63,69" class="sec dash"/>
-<polyline points="276.63,121 276.63,134" class="sec dash"/>
-<polyline points="328.63,56 328.63,69" class="sec dash"/>
-<polyline points="328.63,121 328.63,134" class="sec dash"/>
-<path d="M 55.63 108 L 55.63 121" class="ink"/>
-<path d="M 68.63 95 C 68.63 102.18 62.81 108 55.63 108 C 48.46 108 42.63 102.18 42.63 95 C 42.63 87.82 48.46 82 55.63 82 C 62.81 82 68.63 87.82 68.63 95 Z" class="ink"/>
-<path d="M 55.63 69 L 55.63 82" class="ink"/>
-<path d="M 48.48 95 C 50.82 86.94 53.29 86.94 55.63 95 C 57.97 103.06 60.44 103.06 62.78 95" class="ink"/>
-<path d="M 159.63 56 L 146.63 56" class="ink"/>
-<path d="M 120.63 56 L 107.63 56" class="ink"/>
-<path d="M 133.63 62.5 L 120.63 62.5 L 120.63 49.5 L 146.63 49.5 L 146.63 62.5 L 133.63 62.5" class="ink"/>
-<path d="M 222.03 56 C 222.03 54.62 222.58 53.3 223.55 52.32 C 224.53 51.35 225.85 50.8 227.23 50.8 C 228.61 50.8 229.94 51.35 230.91 52.32 C 231.89 53.3 232.43 54.62 232.43 56" class="ink"/>
-<path d="M 211.63 56 C 211.63 53.13 213.96 50.8 216.83 50.8 C 219.71 50.8 222.03 53.13 222.03 56" class="ink"/>
-<path d="M 201.23 56 C 201.23 53.13 203.56 50.8 206.43 50.8 C 209.31 50.8 211.63 53.13 211.63 56" class="ink"/>
-<path d="M 190.83 56 C 190.83 53.13 193.16 50.8 196.03 50.8 C 197.41 50.8 198.74 51.35 199.71 52.32 C 200.69 53.3 201.23 54.62 201.23 56" class="ink"/>
-<path d="M 237.63 56 L 232.43 56" class="ink"/>
-<path d="M 185.63 56 L 190.83 56" class="ink"/>
-<path d="M 276.63 121 L 276.63 108" class="sec dash"/>
-<path d="M 276.63 82 L 276.63 69" class="sec dash"/>
-<path d="M 270.13 95 L 270.13 82 L 283.13 82 L 283.13 108 L 270.13 108 L 270.13 95" class="sec dash"/>
-<path d="M 328.63 105.4 C 330.01 105.4 331.34 105.95 332.31 106.92 C 333.29 107.9 333.83 109.22 333.83 110.6 C 333.83 111.98 333.29 113.3 332.31 114.28 C 331.34 115.25 330.01 115.8 328.63 115.8" class="sec dash"/>
-<path d="M 328.63 95 C 331.51 95 333.83 97.33 333.83 100.2 C 333.83 103.07 331.51 105.4 328.63 105.4" class="sec dash"/>
-<path d="M 328.63 84.6 C 331.51 84.6 333.83 86.93 333.83 89.8 C 333.83 92.67 331.51 95 328.63 95" class="sec dash"/>
-<path d="M 328.63 74.2 C 331.51 74.2 333.83 76.53 333.83 79.4 C 333.83 80.78 333.29 82.1 332.31 83.08 C 331.34 84.05 330.01 84.6 328.63 84.6" class="sec dash"/>
-<path d="M 328.63 121 L 328.63 115.8" class="sec dash"/>
-<path d="M 328.63 69 L 328.63 74.2" class="sec dash"/>
-<line x1="68.63" y1="43" x2="103.35" y2="43" class="s2 thick"/>
-<polygon points="107.63,43 103.35,41.2 103.35,44.8" class="s2f" style="stroke:none"/>
-<line x1="29.63" y1="121" x2="29.63" y2="73.28" class="sec"/>
-<polygon points="29.63,69 27.84,73.28 31.43,73.28" class="secf" style="stroke:none"/>
-<line x1="55.63" y1="121" x2="29.63" y2="121" class="sec dot"/>
-<line x1="55.63" y1="69" x2="29.63" y2="69" class="sec dot"/>
-<circle cx="276.63" cy="56" r="2.21" class="secf" style="stroke:none"/>
-<circle cx="276.63" cy="134" r="2.21" class="secf" style="stroke:none"/>
-<circle cx="328.63" cy="56" r="2.21" class="secf" style="stroke:none"/>
-<circle cx="328.63" cy="134" r="2.21" class="secf" style="stroke:none"/>
-<text x="133.63" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
-<text x="211.63" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
-<text x="262.33" y="97.98" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="341.63" y="97.98" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="88.13" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
-<text x="24.43" y="97.98" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
-<text x="399.48" y="97.75" class="s" text-anchor="start">short</text>
-<text x="6" y="147.51" class="" text-anchor="start">Meters: 440 V, 5.25 A, 1000 W</text>
+<polyline points="57.86,69 57.86,56 109.86,56" class="ink"/>
+<polyline points="161.86,56 187.86,56" class="ink"/>
+<polyline points="239.86,56 395.86,56 395.86,134 57.86,134 57.86,121" class="ink"/>
+<polyline points="278.86,56 278.86,69" class="sec dash"/>
+<polyline points="278.86,121 278.86,134" class="sec dash"/>
+<polyline points="330.86,56 330.86,69" class="sec dash"/>
+<polyline points="330.86,121 330.86,134" class="sec dash"/>
+<path d="M 57.86 108 L 57.86 121" class="ink"/>
+<path d="M 70.86 95 C 70.86 102.18 65.03 108 57.86 108 C 50.68 108 44.86 102.18 44.86 95 C 44.86 87.82 50.68 82 57.86 82 C 65.03 82 70.86 87.82 70.86 95 Z" class="ink"/>
+<path d="M 57.86 69 L 57.86 82" class="ink"/>
+<path d="M 50.71 95 C 53.05 86.94 55.52 86.94 57.86 95 C 60.2 103.06 62.67 103.06 65.01 95" class="ink"/>
+<path d="M 161.86 56 L 148.86 56" class="ink"/>
+<path d="M 122.86 56 L 109.86 56" class="ink"/>
+<path d="M 135.86 62.5 L 122.86 62.5 L 122.86 49.5 L 148.86 49.5 L 148.86 62.5 L 135.86 62.5" class="ink"/>
+<path d="M 224.26 56 C 224.26 54.62 224.8 53.3 225.78 52.32 C 226.75 51.35 228.08 50.8 229.46 50.8 C 230.84 50.8 232.16 51.35 233.14 52.32 C 234.11 53.3 234.66 54.62 234.66 56" class="ink"/>
+<path d="M 213.86 56 C 213.86 53.13 216.18 50.8 219.06 50.8 C 221.93 50.8 224.26 53.13 224.26 56" class="ink"/>
+<path d="M 203.46 56 C 203.46 53.13 205.78 50.8 208.66 50.8 C 211.53 50.8 213.86 53.13 213.86 56" class="ink"/>
+<path d="M 193.06 56 C 193.06 53.13 195.38 50.8 198.26 50.8 C 199.64 50.8 200.96 51.35 201.94 52.32 C 202.91 53.3 203.46 54.62 203.46 56" class="ink"/>
+<path d="M 239.86 56 L 234.66 56" class="ink"/>
+<path d="M 187.86 56 L 193.06 56" class="ink"/>
+<path d="M 278.86 121 L 278.86 108" class="sec dash"/>
+<path d="M 278.86 82 L 278.86 69" class="sec dash"/>
+<path d="M 272.36 95 L 272.36 82 L 285.36 82 L 285.36 108 L 272.36 108 L 272.36 95" class="sec dash"/>
+<path d="M 330.86 105.4 C 332.24 105.4 333.56 105.95 334.54 106.92 C 335.51 107.9 336.06 109.22 336.06 110.6 C 336.06 111.98 335.51 113.3 334.54 114.28 C 333.56 115.25 332.24 115.8 330.86 115.8" class="sec dash"/>
+<path d="M 330.86 95 C 333.73 95 336.06 97.33 336.06 100.2 C 336.06 103.07 333.73 105.4 330.86 105.4" class="sec dash"/>
+<path d="M 330.86 84.6 C 333.73 84.6 336.06 86.93 336.06 89.8 C 336.06 92.67 333.73 95 330.86 95" class="sec dash"/>
+<path d="M 330.86 74.2 C 333.73 74.2 336.06 76.53 336.06 79.4 C 336.06 80.78 335.51 82.1 334.54 83.08 C 333.56 84.05 332.24 84.6 330.86 84.6" class="sec dash"/>
+<path d="M 330.86 121 L 330.86 115.8" class="sec dash"/>
+<path d="M 330.86 69 L 330.86 74.2" class="sec dash"/>
+<line x1="70.86" y1="43" x2="105.58" y2="43" class="s2 thick"/>
+<polygon points="109.86,43 105.58,41.2 105.58,44.8" class="s2f" style="stroke:none"/>
+<line x1="31.86" y1="121" x2="31.86" y2="73.28" class="sec"/>
+<polygon points="31.86,69 30.06,73.28 33.65,73.28" class="secf" style="stroke:none"/>
+<line x1="57.86" y1="121" x2="31.86" y2="121" class="sec dot"/>
+<line x1="57.86" y1="69" x2="31.86" y2="69" class="sec dot"/>
+<circle cx="278.86" cy="56" r="2.21" class="secf" style="stroke:none"/>
+<circle cx="278.86" cy="134" r="2.21" class="secf" style="stroke:none"/>
+<circle cx="330.86" cy="56" r="2.21" class="secf" style="stroke:none"/>
+<circle cx="330.86" cy="134" r="2.21" class="secf" style="stroke:none"/>
+<text x="135.86" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text x="213.86" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
+<text x="264.56" y="97.98" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="343.86" y="97.98" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="90.36" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="26.66" y="97.98" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="401.71" y="97.75" class="s" text-anchor="start">short</text>
+<text x="6" y="147.51" class="" text-anchor="start">Meters: <tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan> = 440 V, <tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan> = 5.25 A, <tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1000 W</text>
 <text x="6" y="159.42" class="" text-anchor="start">They give: <tspan font-style="italic">R</tspan> = 12.1 Ω, <tspan font-style="italic">X</tspan> = 46.9 Ω</text>
+<text x="6" y="171.34" class="" text-anchor="start">400 V side: <tspan font-style="italic">R</tspan> = 12.1 Ω / 27.5² = 16.0 mΩ</text>
 </g>
-<g transform="translate(0 178.81)">
+<g transform="translate(0 190.73)">
 
 </g>
 </svg>

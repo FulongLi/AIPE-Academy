@@ -33,7 +33,7 @@ class LossesEfficiencyAndRatings(LessonChecks, unittest.TestCase):
             f(100.0 * v(p["efficiency"]), 1, "%"), f(v(at[0]["total_loss"]), 0, "W"), f(v(speeds[0]["total_loss"]), 0, "W"),
             f(100.0 * v(at[50]["efficiency"]), 1, "%"), f(100.0 * v(at[25]["efficiency"]), 1, "%"),
             f(100.0 * v(half_speed[-1]["efficiency"]), 1, "%"), f(v(r["speed_rpm"]), 0, "rpm"),
-            f(v(t["rise_before_the_overload"]), 0, "%"), f(v(t["overload"]["overload"]), 1), f(v(t["overload"]["steady_rise"]), 0, "%"),
+            f(100.0 * v(d["inputs"]["preload"]), 0, "%"), f(v(t["rise_before_the_overload"]), 0, "%"), f(v(t["overload"]["overload"]), 1), f(v(t["overload"]["steady_rise"]), 0, "%"),
             f(v(t["time_constant_min"]), 0, "min"), f(v(t["overload"]["allowed_time_min"]), 1, "min"),
         ]
 
@@ -121,13 +121,19 @@ class LossesEfficiencyAndRatings(LessonChecks, unittest.TestCase):
 
     def test_what_the_lesson_must_say(self):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.",
-                                          "one time constant", "only source of heat")),
-                                  ("zh-CN", ("假设值", "不对应任何产品", "只有一个时间常数", "热源只有电枢铜耗"))):
+                                          "one time constant", "only source of heat", "the small torque of the iron loss left aside",
+                                          "this design states none", "the design states no temperature")),
+                                  ("zh-CN", ("假设值", "不对应任何产品", "只有一个时间常数", "热源只有电枢铜耗", "略去铁耗对应的那一小部分转矩",
+                                            "本设计没有给出这个数值", "本设计没有给出温度", "机械损耗（摩擦）", "间歇性负载"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
         result = lab.analyse()
         self.assertTrue(any("assumed" in line for line in result["assumptions"]))
         self.assertTrue(any("No temperature is computed" in line for line in result["limitations"]))
+        # The 80 % before the overload is the fan's share of the rated torque, taken as a share of the rated current, and the lab says so.
+        self.assertEqual(f(100.0 * v(result["inputs"]["preload"]), 0, "%"), f(v(result["thermal"]["preload_share"]), 0, "%"))
+        self.assertTrue(any("torque of the iron loss" in line and "left aside" in line for line in result["assumptions"]))
+        self.assertIn("design does not state", result["ratings"]["what_each_limits"]["speed"])
 
     def test_every_frame_of_the_overload_shows_what_the_lab_computes(self):
         d = lab.analyse()

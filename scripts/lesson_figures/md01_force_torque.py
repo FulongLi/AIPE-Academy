@@ -53,7 +53,7 @@ def fig_machine() -> Figure:
                    f"times {current:.0f} A on the electrical side and {v(m['torque']):.1f} N m times {omega:.1f} rad/s on the mechanical side, "
                    f"both {kw(v(m['electrical_power']))}.",
                    f"一幅电路图：左侧的直流电源给直流电机的电枢供电，电机画成带两个电刷的圆；一个箭头表示流入上电刷的电流，电机旁的箭头表示它两端的反电动势。"
-                   f"画成双线的转轴把电机与代表负载的方框连在一起。下方两行文字给出两侧的功率：电侧 {v(m['emf']):.0f} V 乘以 {current:.0f} A，"
+                   f"画成双线的转轴把电机与代表负载的方框连在一起。下方两行文字给出两侧的功率：电气侧 {v(m['emf']):.0f} V 乘以 {current:.0f} A，"
                    f"机械侧 {v(m['torque']):.1f} N m 乘以 {omega:.1f} rad/s，都是 {kw(v(m['electrical_power']))}。"))
     sch = Schematic(fig, y=20)
     source = sch.part("source_dc", (2, 5), label=sym("v"), side="left")
@@ -66,7 +66,7 @@ def fig_machine() -> Figure:
     sch.shaft(machine, (17, 5), label=sym("T") + " = " + sym("k") + sym("i"))
     sch.draw()
     y = fig.bottom + line(1.7)
-    rows = [(T("Electrical side: ", "电侧：") + sym("e") + sym("i"), f" = {v(m['emf']):.0f} V × {current:.0f} A = {kw(v(m['electrical_power']))}"),
+    rows = [(T("Electrical side: ", "电气侧：") + sym("e") + sym("i"), f" = {v(m['emf']):.0f} V × {current:.0f} A = {kw(v(m['electrical_power']))}"),
             (T("Mechanical side: ", "机械侧：") + sym("T") + sym("ω"), f" = {v(m['torque']):.1f} N m × {omega:.1f} rad/s = {kw(v(m['mechanical_power']))}")]
     for head, tail in rows:
         if narrow():                      # two lines on a phone: the name of the side, then its product
@@ -90,15 +90,15 @@ def fig_force() -> Figure:
                  T(f"One coil seen along the shaft, {angle:.0f}{DEGREE} from the direction of the field; the dot is current towards the viewer, the cross current away",
                    f"沿转轴方向看一个线圈，线圈平面与磁场方向成 {angle:.0f}{DEGREE}；圆点表示电流流向读者，叉号表示电流流离读者"),
                  T(f"A sketch seen along the shaft. Two pole pieces, north at the left and south at the right, make a field that runs from left to "
-                   f"right through a round rotor. One coil lies across the rotor, its plane turned {angle:.0f} degrees from the field. Its right side "
-                   f"carries current towards the viewer and is pushed upwards; its left side carries current away and is pushed downwards. The two "
+                   f"right through a round rotor. One coil lies across the rotor, its plane turned {angle:.0f} degrees from the field. Its right side, "
+                   f"marked a and drawn thicker, carries current towards the viewer and is pushed upwards; its left side carries current away and is pushed downwards. The two "
                    f"forces turn the rotor anticlockwise. Their lever arm is the radius times the cosine of the angle.",
                    f"沿转轴方向看的示意图。左侧的北极和右侧的南极产生自左向右穿过圆形转子的磁场。一个线圈横跨转子，线圈平面相对磁场方向转过 {angle:.0f}°。"
-                   f"线圈右边的电流流向读者，受力向上；左边的电流流离读者，受力向下。两个力使转子逆时针转动，力臂等于半径乘以该角度的余弦。"))
+                   f"线圈右边（标为 a，画得较粗）的电流流向读者，受力向上；左边的电流流离读者，受力向下。两个力使转子逆时针转动，力臂等于半径乘以该角度的余弦。"))
     cx, cy, radius = (118.0, 92.0, 56.0) if not narrow() else (220.0, 122.0, 84.0)
-    coil_in_field(fig, cx, cy, radius, angle, forces=True, arm=True, names=True)
+    coil_in_field(fig, cx, cy, radius, angle, forces=True, arm=True, names=True, mark=True)
     column, y = (252.0, 30.0) if not narrow() else (8.0, 262.0)
-    rows = [T("Force on one side:", "一边受到的力："), "  " + sym("F") + " = " + sym("N") + sym("B") + sym("i") + sym("l"),
+    rows = [T("Force on one side of " + sym("N") + " turns:", sym("N") + " 匝线圈一边受到的力："), "  " + sym("F") + " = " + sym("N") + sym("B") + sym("i") + sym("l"),
             T("Torque of the coil:", "线圈的转矩："), "  " + sym("T") + " = 2" + sym("F") + sym("r") + " cos " + sym("θ"),
             T("Largest where the plane lies along the field,", "线圈平面顺着磁场方向时最大，"), T("zero where it stands across it.", "与磁场垂直时为零。")]
     for k, row in enumerate(rows):
@@ -113,7 +113,7 @@ def fig_linkage() -> Figure:
     peak, angle = v(c["peak_constant"]), v(R()["inputs"]["angle"])
     here = c["at_the_angle"]
     fig = Figure(292.0, T("The voltage per unit of speed is the slope of the flux linkage, and it is the torque per ampere",
-                          "单位转速的电压是磁链的斜率，也就是单位电流的转矩"),
+                          "单位角速度的电压是磁链的斜率，也就是单位电流的转矩"),
                  T("Above: flux linkage of the coil in Wb against its angle. Below: its slope in Wb/rad, which is V s/rad and N m/A",
                    "上：线圈的磁链（Wb）随角度的变化。下：它的斜率（Wb/rad），也就是 V s/rad 和 N m/A"),
                  T(f"Two curves over one turn of the coil. Above, the flux linkage: a sine of {peak:.2f} Wb, zero where the plane of the coil lies "
@@ -155,11 +155,22 @@ def volts_text(value: float, sign: bool = False) -> str:
     return num(value + 0.0, 0, "V", sign=sign and abs(value) >= 0.5)
 
 
+def is_reversed(angle: float) -> bool:
+    """Whether the commutator has turned the current of the coil round: in the half turn where the cosine is negative."""
+    constant = v(angle_row(angle)["constant"])
+    return constant < -1e-9 or (abs(constant) <= 1e-9 and angle > 180.0)
+
+
+def is_changing(angle: float) -> bool:
+    """Whether the coil stands across the field, where the commutator changes over."""
+    return abs(v(angle_row(angle)["constant"])) <= 1e-9
+
+
 def fig_angle(angle: float = lab.DEFAULT_ANGLE) -> Figure:
     c, row = R()["coil"], angle_row(angle)
     peak, k = v(c["peak_constant"]), v(R()["machine"]["constant"])
     current, omega = v(R()["inputs"]["current"]), v(R()["inputs"]["speed"])
-    reversed_ = v(row["constant"]) < 0.0 or (v(row["constant"]) == 0.0 and angle > 180.0)
+    reversed_, changing = is_reversed(angle), is_changing(angle)
     x, y = (196.0, 32.0) if not narrow() else (8.0, 228.0)
     top = 132.0 if not narrow() else y + 4 * line() + size("small") * 2.4
     fig = Figure(top + 112.0 + size("small") * 2.2,
@@ -167,23 +178,25 @@ def fig_angle(angle: float = lab.DEFAULT_ANGLE) -> Figure:
                    "单个线圈的转矩每转半圈变一次号；换向器把电流反过来，使转矩不变号"),
                  T(f"One coil at {current:.0f} A and {omega:.1f} rad/s: its constant in N m/A (which is V s/rad) against the angle, without and with a commutator",
                    f"电流 {current:.0f} A、角速度 {omega:.1f} rad/s 下的一个线圈：线圈的常数（N m/A，也就是 V s/rad）随角度的变化，无换向器与有换向器"),
-                 T(f"Drawn at {angle:.0f} degrees. Above, a sketch of the coil between two poles with the forces on its sides and lines of text: the "
-                   f"coil alone gives {torque_text(v(row['torque']), True)} and {volts_text(v(row['emf']), True)}, and behind the commutator "
+                 T(f"Drawn with the side marked a at {angle:.0f} degrees. Above, a sketch of the coil between two poles with the forces on its sides "
+                   f"and lines of text: the coil alone gives {torque_text(v(row['torque']), True)} and {volts_text(v(row['emf']), True)}, and at the brushes "
                    f"{torque_text(v(row['commutated_torque']))} and {volts_text(v(row['commutated_emf']))}. Below, a plot over one turn: the constant "
-                   f"of the coil alone is a cosine of {peak:.2f} N m/A that goes negative for half the turn; behind the commutator it is the same "
+                   f"of the coil alone is a cosine of {peak:.2f} N m/A that goes negative for half the turn; with the commutator it is the same "
                    f"curve folded upwards, with a mean of {k:.1f} N m/A drawn as a dashed line. A dot marks the angle.",
-                   f"图中角度为 {angle:.0f}°。上方是两个磁极之间线圈的示意图和两边受到的力，旁边的文字给出：单个线圈为 {torque_text(v(row['torque']), True)} 和 "
-                   f"{volts_text(v(row['emf']), True)}，经过换向器后为 {torque_text(v(row['commutated_torque']))} 和 {volts_text(v(row['commutated_emf']))}。"
-                   f"下方是一圈内的曲线：单个线圈的常数是幅值 {peak:.2f} N m/A 的余弦，有半圈为负；经过换向器后是同一条曲线向上翻折，"
+                   f"图中标为 a 的一边位于 {angle:.0f}°。上方是两个磁极之间线圈的示意图和两边受到的力，旁边的文字给出：单个线圈为 {torque_text(v(row['torque']), True)} 和 "
+                   f"{volts_text(v(row['emf']), True)}，电刷上为 {torque_text(v(row['commutated_torque']))} 和 {volts_text(v(row['commutated_emf']))}。"
+                   f"下方是一圈内的曲线：单个线圈的常数是幅值 {peak:.2f} N m/A 的余弦，有半圈为负；有换向器时是同一条曲线向上翻折，"
                    f"平均值 {k:.1f} N m/A 用虚线画出。圆点标出当前角度。"),
                  fixed=True)
     cx, cy, radius = (86.0, 64.0, 36.0) if not narrow() else (220.0, 104.0, 60.0)
-    coil_in_field(fig, cx, cy, radius, angle, forces=True, reverse=reversed_)
-    fig.text(x, y, T("Angle: ", "角度：") + f"{angle:.0f}{DEGREE}")
+    coil_in_field(fig, cx, cy, radius, angle, forces=True, reverse=reversed_, mark=True)
+    fig.text(x, y, T("Angle of side a: ", "a 边的角度：") + f"{angle:.0f}{DEGREE}")
     fig.text(x, y + line(), T("Coil alone: ", "单个线圈：") + torque_text(v(row["torque"]), True))
     fig.text(x, y + 2 * line(), T("Its voltage: ", "线圈电压：") + volts_text(v(row["emf"]), True))
     fig.text(x, y + 3 * line(), T("With commutator: ", "经换向器：") + torque_text(v(row["commutated_torque"])) + T(" and ", "，") + volts_text(v(row["commutated_emf"])))
-    fig.text(x, y + 4 * line(), T("Current in the coil: ", "线圈中的电流：") + (T("reversed", "已反向") if reversed_ else T("as supplied", "未反向")), "s secf")
+    status = (T("Commutator: changing over now", "换向器：此刻正在换接") if changing else
+              T("Current in the coil: ", "线圈中的电流：") + (T("reversed", "已反向") if reversed_ else T("as supplied", "未反向")))
+    fig.text(x, y + 4 * line(), status, "s secf")
     plot = Plot(fig, 46, top, 372, 112, (0.0, 360.0), (-4.4, 4.4))
     plot.grid([-peak, 0.0, k, peak], [num(-peak, 2), "0", "" if narrow() else num(k, 1), num(peak, 2)])
     angle_ticks(plot, [0.0, 90.0, 180.0, 270.0, 360.0], 360.0)
@@ -201,20 +214,22 @@ def fig_angle(angle: float = lab.DEFAULT_ANGLE) -> Figure:
 
 def angle_step(angle: float) -> dict:
     row = angle_row(angle)
-    reversed_ = v(row["constant"]) < 0.0 or (v(row["constant"]) == 0.0 and angle > 180.0)
+    reversed_, changing = is_reversed(angle), is_changing(angle)
+    en = ("the commutator is changing over at this instant, and at the brushes it gives" if changing else
+          f"at the brushes, where the commutator has {'reversed' if reversed_ else 'not reversed'} the current, it gives")
+    zh = "此刻换向器正在换接，电刷上为" if changing else f"换向器{'已' if reversed_ else '没有'}把电流反向，电刷上为"
     return {
         "number": angle,
         "value": both(lambda: f"{angle:.0f}{DEGREE}"),
         "alt": both(lambda: T(
             f"At {angle:.0f} degrees the coil alone gives {torque_text(v(row['torque']), True)} and {volts_text(v(row['emf']), True)}; "
-            f"behind the commutator, which has {'reversed' if reversed_ else 'not reversed'} the current, it gives "
-            f"{torque_text(v(row['commutated_torque']))} and {volts_text(v(row['commutated_emf']))}.",
+            f"{en} {torque_text(v(row['commutated_torque']))} and {volts_text(v(row['commutated_emf']))}.",
             f"{angle:.0f}° 时单个线圈给出 {torque_text(v(row['torque']), True)} 和 {volts_text(v(row['emf']), True)}；"
-            f"换向器{'已' if reversed_ else '没有'}把电流反向，其后为 {torque_text(v(row['commutated_torque']))} 和 {volts_text(v(row['commutated_emf']))}。")),
+            f"{zh} {torque_text(v(row['commutated_torque']))} 和 {volts_text(v(row['commutated_emf']))}。")),
         "readouts": [
             {"label": both(lambda: T("Torque of the coil alone", "单个线圈的转矩")), "value": both(lambda: torque_text(v(row["torque"]), True))},
             {"label": both(lambda: T("Voltage of the coil alone", "单个线圈的电压")), "value": both(lambda: volts_text(v(row["emf"]), True))},
-            {"label": both(lambda: T("Torque behind the commutator", "经换向器后的转矩")), "value": both(lambda: torque_text(v(row["commutated_torque"])))},
+            {"label": both(lambda: T("Torque with the commutator", "有换向器时的转矩")), "value": both(lambda: torque_text(v(row["commutated_torque"])))},
         ],
     }
 
@@ -231,7 +246,7 @@ def fig_power() -> Figure:
                  T(f"A straight line through the origin: power from the electrical side to the shaft against the armature current, from minus "
                    f"{current:.0f} A to plus {current:.0f} A at a fixed speed. At plus {current:.0f} A the machine is a motor: {num(torque, 1)} N m "
                    f"and {kw(power)} to the shaft. At minus {current:.0f} A the torque is reversed and {kw(power)} comes back from the shaft: a generator.",
-                   f"一条过原点的直线：转速不变时，由电侧送往转轴的功率随电枢电流的变化，电流从 {MINUS}{current:.0f} A 到 +{current:.0f} A。"
+                   f"一条过原点的直线：转速不变时，由电气侧送往转轴的功率随电枢电流的变化，电流从 {MINUS}{current:.0f} A 到 +{current:.0f} A。"
                    f"+{current:.0f} A 时电机是电动机：{num(torque, 1)} N m，{kw(power)} 送往转轴。{MINUS}{current:.0f} A 时转矩反向，{kw(power)} 由转轴送回：是发电机。"))
     span = current * 1.25
     plot = Plot(fig, 46, 12, 372, 150, (-span, span), (-power * 1.35 / 1e3, power * 1.35 / 1e3))
@@ -246,8 +261,8 @@ def fig_power() -> Figure:
     plot.marker(-current, -power / 1e3, "s1f")
     plot.label(current, power / 1e3, num(torque, 1, "N m", sign=True), "end", -units(9), -units(4))
     plot.label(-current, -power / 1e3, num(-torque, 1, "N m"), "start", units(9), size("small") * 1.1)
-    plot.label(span, -power * 1.2 / 1e3, T("motor", "电动机"), "end", -units(6), 0.0, "s secf")
-    plot.label(-span, power * 1.2 / 1e3, T("generator", "发电机"), "start", units(6), size("small") * 0.7, "s secf")
+    plot.label(span, power * 0.5 / 1e3, T("motor", "电动机"), "end", -units(6), 0.0, "s secf")
+    plot.label(-span, -power * 0.42 / 1e3, T("generator", "发电机"), "start", units(6), 0.0, "s secf")
     return fig
 
 

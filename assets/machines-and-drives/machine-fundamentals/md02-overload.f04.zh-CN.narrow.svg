@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 578.44" width="290" height="381.25" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 606.81" width="290" height="399.95" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">过载越重，绕组越快达到额定值允许的温升：铜耗随电流的平方增大</title>
-<desc id="figure-desc">图中过载为额定电流的 1.7 倍，即 27.2 A。四行文字给出电流、铜耗 1110 W、绕组最终会稳定到的温升 289 %，以及过载可以持续的时间 3.5 min。下方的曲线：温升从 64 % 开始，沿指数曲线上升；圆点标出它在 3.5 min 后越过 100 % 虚线的位置。圆点之后曲线用虚线延续，表示过载继续下去的情形。</desc>
+<desc id="figure-desc">图中过载为额定电流的 1.7 倍，即 27.2 A。四行文字给出电流、铜耗 1110 W、绕组最终会稳定到的温升 289 %，以及过载可以持续的时间 3.5 min。下方的曲线：温升从 64 % 开始，沿指数曲线上升；圆点标出它在 3.5 min 后越过 100 % 虚线的位置。圆点之后曲线用虚线延续，表示过载继续下去的情形；图框上端为 180 %，升得更高的虚线从上端离开图框。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">过载越重，绕组越快达到额定值允许的温升：铜</text>
 <text x="6" y="51.28" class="t">耗随电流的平方增大</text>
@@ -18,6 +18,8 @@
 <text x="48.9" y="270.22" class="s secf num" text-anchor="end">64</text>
 <line x1="58" y1="218.37" x2="418" y2="218.37" class="grid thin"/>
 <text x="48.9" y="224.22" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="116.15" x2="418" y2="116.15" class="grid thin"/>
+<text x="48.9" y="121.99" class="s secf num" text-anchor="end">180</text>
 <line x1="58" y1="346.15" x2="418" y2="346.15" class="zero thin"/>
 <line x1="133" y1="116.15" x2="133" y2="346.15" class="grid thin"/>
 <line x1="208" y1="116.15" x2="208" y2="346.15" class="grid thin"/>
@@ -43,5 +45,6 @@
 <text x="171.72" y="40.89" class="s">若继续过载</text>
 <line x1="269.17" y1="35.55" x2="302.55" y2="35.55" class="sec dash thick"/>
 <text x="311.66" y="40.89" class="s">额定值允许</text>
+<text x="6" y="71.77" class="s secf">图框上端为 180 %：升得更高的虚线从上端离开图框。</text>
 </g>
 </svg>

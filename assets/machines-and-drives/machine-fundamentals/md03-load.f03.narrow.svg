@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 773.8" width="290" height="510" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The efficiency is best where the load loss has grown to equal the no-load loss</title>
-<desc id="figure-desc">Drawn at a load of 25 %. Lines of text give the efficiency, 98.8 %, the no-load loss, 200 W, the load loss, 62 W, and their sum, 262 W. Above, the efficiency against the load: it rises steeply from zero at no load, peaks at 99.0 % at 45 % of the rating and falls slowly beyond; the axis runs from 97 to 100 per cent, so the curve enters it from below. Below, the no-load loss is a level line and the load loss a parabola that crosses it at the load of best efficiency, which a dashed line marks in both plots. A dot on each curve marks the load.</desc>
+<desc id="figure-desc">Drawn at a load of 25 %. Lines of text give the efficiency, 98.8 %, the no-load loss, 200 W, the load loss, 62.5 W, and their sum, 262.5 W. Above, the efficiency against the load: it rises steeply from zero at no load, peaks at 99.0 % at 45 % of the rating and falls slowly beyond; the axis runs from 97 to 100 per cent, so the curve enters it from below. Below, the no-load loss is a level line and the load loss a parabola that crosses it at the load of best efficiency, which a dashed line marks in both plots. A dot on each curve marks the load.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The efficiency is best where the load</text>
 <text x="6" y="51.28" class="t">loss has grown to equal the no-load</text>
@@ -11,8 +11,8 @@
 <g transform="translate(0 164.54)">
 <text x="8" y="28.03" class="" text-anchor="start">Load: 25 %</text>
 <text x="8" y="53.06" class="" text-anchor="start">Efficiency: 98.8 %</text>
-<text x="8" y="78.1" class="" text-anchor="start">Load loss: 62 W</text>
-<text x="8" y="103.13" class="" text-anchor="start">Loss in all: 262 W</text>
+<text x="8" y="78.1" class="" text-anchor="start">Load loss: 62.5 W</text>
+<text x="8" y="103.13" class="" text-anchor="start">Loss in all: 262.5 W</text>
 <line x1="58" y1="248.17" x2="418" y2="248.17" class="grid thin"/>
 <text x="48.9" y="254.01" class="s secf num" text-anchor="end">97</text>
 <line x1="58" y1="208.17" x2="418" y2="208.17" class="grid thin"/>
@@ -65,7 +65,7 @@
 <text x="198.43" y="40.89" class="s">no-load loss, 200 W</text>
 <line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s3 thick"/>
 <text x="48.48" y="66.76" class="s">load loss</text>
-<text x="6" y="97.63" class="s secf">Below about 6 % of the rating the efficiency</text>
+<text x="6" y="97.63" class="s secf">Below about 7 % of the rating the efficiency</text>
 <text x="6" y="121.83" class="s secf">lies under this axis; with no load at all it</text>
 <text x="6" y="146.03" class="s secf">is 0 %.</text>
 </g>

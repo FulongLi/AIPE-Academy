@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 415.07" width="290" height="273.57" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">电压调整率就是电压降中与副边电压同方向的那一部分</title>
-<desc id="figure-desc">只画电压降的相量图。从原点出发，一个 1.0 % 的箭头表示电阻上的压降，它沿电流方向，指向参考轴下方 26°。它的末端接着一个 3.87 % 的箭头，表示电抗上的压降，与前者垂直。从原点指向这条折线终点的箭头是全部压降 4 %。第二条折线到达同一点：先沿参考轴 2.59 %，再垂直于参考轴 3.05 %。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 471.81" width="290" height="310.97" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压调整率近似等于电压降中与二次电压同方向的那一部分</title>
+<desc id="figure-desc">只画电压降的相量图。从原点出发，一个 1.0 % 的箭头表示电阻上的压降，它沿电流方向，指向参考轴下方 26°。它的末端接着一个 3.87 % 的箭头，表示电抗上的压降，与前者垂直。从原点指向这条折线终点的箭头是全部压降 4 %。第二条折线到达同一点：先沿参考轴 2.59 %，再垂直于参考轴 3.05 %。沿参考轴的部分是电压调整率的近似值；精确值是 2.63 %。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">电压调整率就是电压降中与副边电压同方向的那</text>
-<text x="6" y="51.28" class="t">一部分</text>
+<text x="6" y="25.64" class="t">电压调整率近似等于电压降中与二次电压同方向</text>
+<text x="6" y="51.28" class="t">的那一部分</text>
 <text x="6" y="75.48" class="s secf">T1 在满载、功率因数 0.9（滞后）时的电压降，单位为</text>
-<text x="6" y="99.68" class="s secf">额定电压的百分数；参考轴是副边电压的方向</text>
+<text x="6" y="99.68" class="s secf">额定电压的百分数；参考轴是二次电压的方向</text>
 <g transform="translate(0 103.59)">
 <line x1="143.32" y1="185.12" x2="420" y2="185.12" class="zero thin"/>
 <polyline points="188.84,185.12 188.79,186.83 188.65,188.53 188.41,190.23 188.07,191.9 187.64,193.56 187.12,195.19 186.51,196.78 185.8,198.34" class="sec thin"/>
@@ -28,7 +28,9 @@
 <text x="420" y="204.69" class="s secf" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 </g>
 <g transform="translate(0 338.37)">
-<text x="6" y="39.22" class="s secf">副边电压（100 %）的终点是本图的原点，原边电压的终</text>
-<text x="6" y="63.42" class="s secf">点是 ZI 的箭头尖：图中只按比例画出电压降。</text>
+<text x="6" y="39.22" class="s secf">沿参考轴的部分：2.59 %，是电压调整率的近似值。</text>
+<text x="6" y="67.59" class="s secf">精确的电压调整率是 2.63 %。</text>
+<text x="6" y="95.97" class="s secf">二次电压（100 %）的终点是本图的原点，一次电压的终</text>
+<text x="6" y="120.17" class="s secf">点是 ZI 的箭头尖：图中只按比例画出电压降。</text>
 </g>
 </svg>

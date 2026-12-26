@@ -24,15 +24,15 @@ The machine is the DC machine of the course drive, the design every lesson of th
 
 *Figure 2. One coil between two poles, seen along the shaft.*
 
-A conductor of length $$l$$ (m) that carries a current $$i$$ (A) across a field of flux density $$B$$ (T) feels the force $$F = B\,i\,l$$ (N), at right angles to both. The two sides of a coil carry opposite currents, so their forces form a pair that turns the coil.
+A conductor of length $$l$$ (m) that carries a current $$i$$ (A) across a field of flux density $$B$$ (T) feels the force $$B\,i\,l$$ (N), at right angles to both. One side of a coil of $$N$$ turns is $$N$$ such conductors, so the force on it is $$F = N B\,i\,l$$. The two sides carry opposite currents, so their forces form a pair that turns the coil.
 
-With $$N$$ turns on a rotor of radius $$r$$ (m), and the plane of the coil at the angle $$\theta$$ from the field, the torque $$T$$ (N m) is
+With the coil on a rotor of radius $$r$$ (m), and the plane of the coil at the angle $$\theta$$ from the field, the torque $$T$$ (N m) is
 
 $$
 T = 2\,N B\,l\,r\,\cos\theta \cdot i = K\cos\theta \cdot i
 $$
 
-$$K = 2NBlr$$ is the largest flux the coil can link, in Wb: turns times flux density times the area $$2rl$$ of the coil.
+$$K = 2NBlr$$ is the largest flux linkage of the coil, in Wb: turns times flux density times the area $$2rl$$ of the coil.
 
 ## A coil that turns has a voltage induced in it
 
@@ -40,7 +40,7 @@ $$K = 2NBlr$$ is the largest flux the coil can link, in Wb: turns times flux den
 
 *Figure 3. Flux linkage of the coil and its slope against the angle.*
 
-The coil links the flux $$\lambda = K\sin\theta$$. When it turns at the angular speed $$\omega$$ (rad/s), Faraday's law gives the voltage $$e$$ (V) between its ends:
+The flux linkage of the coil is $$\lambda = K\sin\theta$$. When it turns at the angular speed $$\omega$$ (rad/s), Faraday's law gives the voltage $$e$$ (V) between its ends:
 
 $$
 e = \frac{d\lambda}{dt} = K\cos\theta \cdot \omega
@@ -78,7 +78,7 @@ Reverse the current at the same speed and the torque reverses with it. It now op
 
 *Figure 6. A coil whose inductance depends on the angle of the rotor.*
 
-A coil also turns a piece of iron that carries no current and no magnet. If the rotor is longer in one direction than in the other, the inductance $$L$$ (H) of the coil depends on the angle of the rotor, and at a constant current the torque is
+A coil also turns a piece of iron that carries no current and no magnet. If the rotor is longer in one direction than in the other, the inductance $$L$$ (H) of the coil depends on the angle $$\theta$$ of the rotor's long axis from the axis of the coil. The coil stores the energy $$\tfrac12 L\,i^2$$, and at a constant current a rotor that can raise the inductance is pulled that way, with the torque
 
 $$
 T = \tfrac12\, i^2\,\frac{dL}{d\theta}
@@ -121,11 +121,11 @@ Predict first: at half the speed and the same current, what happens to the torqu
 
 <details><summary>Answers</summary>
 
-1. $$F = B\,i\,l$$ = 0.8 T × 30 A × 0.2 m = 4.8 N.
+1. One conductor: $$B\,i\,l$$ = 0.8 T × 30 A × 0.2 m = 4.8 N.
 2. $$K = 2NBlr$$ = 2 × 50 × 0.8 T × 0.2 m × 0.05 m = 0.8 Wb. With the plane along the field $$\cos\theta$$ = 1, so $$T$$ = 0.8 Wb × 5 A = 4 N m.
 3. $$e = K\omega\cos\theta$$ = 0.8 Wb × 100 rad/s = 80 V; after 60° it is 80 V × cos 60° = 40 V.
 4. $$e$$ = 0.5 V s/rad × 200 rad/s = 100 V and $$T$$ = 0.5 N m/A × (−10 A) = −5 N m. The power $$e\,i$$ = −1000 W is negative: the machine is a generator and delivers 1 kW to its terminals.
-5. $$dL/d\theta$$ = −30 mH × sin 2θ, so $$T$$ = ½ × (4 A)² × (−0.03 H) × sin 2θ = −0.24 N m × sin 2θ. The largest torque is 0.24 N m, at 45° and at 135°; there is none at 0° and at 90°.
+5. $$dL/d\theta$$ = −30 mH × sin 2θ, so $$T$$ = ½ × (4 A)² × (−0.03 H) × sin 2θ = −0.24 N m × sin 2θ. The torque is −0.24 N m at 45° and +0.24 N m at 135°: opposite signs, and both pull the rotor towards the nearest position of the largest inductance, 0° or 180°. There is none at 0° and at 90°.
 
 </details>
 

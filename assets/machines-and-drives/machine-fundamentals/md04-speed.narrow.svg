@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 928.31" width="290" height="611.84" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">In one period the field moves on by one pair of poles: more poles, slower field</title>
-<desc id="figure-desc">Two rings seen along the shaft, each divided into poles marked N and S in turn. The left ring has 4 poles, the right ring 8. An arrow round each ring shows how far the field moves in one period: from one north pole to the next, 180 degrees of the stator at the left and 90 degrees at the right. Text below gives the supply frequency and the synchronous speed: 50 Hz and 1500 rpm at the left, 200 Hz and 3000 rpm at the right.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1039.07" width="290" height="684.84" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In one period the field moves on by one pair of poles: at the same frequency, more poles mean a slower field</title>
+<desc id="figure-desc">Two rings seen along the shaft, each divided into poles marked N and S in turn. The left ring has 4 poles, the right ring 8. An arrow round each ring shows how far the field moves in one period: from one north pole to the next, 180 degrees of the stator at the left and 90 degrees at the right. Text below gives the supply frequency and the synchronous speed: 50 Hz and 1500 rpm at the left, 200 Hz and 3000 rpm at the right. A note says that the machine at the right is fed with 4 times the frequency.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">In one period the field moves on by</text>
-<text x="6" y="51.28" class="t">one pair of poles: more poles, slower</text>
-<text x="6" y="76.92" class="t">field</text>
-<text x="6" y="101.12" class="s secf">The poles of the field round the air gap of</text>
-<text x="6" y="125.32" class="s secf">the two AC machines of the course drive, and</text>
-<text x="6" y="149.52" class="s secf">the arc the field moves through in one period</text>
-<g transform="translate(0 164.54)">
+<text x="6" y="51.28" class="t">one pair of poles: at the same</text>
+<text x="6" y="76.92" class="t">frequency, more poles mean a slower</text>
+<text x="6" y="102.57" class="t">field</text>
+<text x="6" y="126.77" class="s secf">The poles of the field round the air gap of</text>
+<text x="6" y="150.97" class="s secf">the two AC machines of the course drive, and</text>
+<text x="6" y="175.17" class="s secf">the arc the field moves through in one period</text>
+<g transform="translate(0 190.19)">
 <polygon points="287.88,227.88 296.16,218.44 303.14,208 308.69,196.74 312.73,184.85 315.18,172.53 316,160 315.18,147.47 312.73,135.15 308.69,123.26 303.14,112 296.16,101.56 287.88,92.12 262.09,117.91 267.22,123.77 271.55,130.24 274.99,137.22 277.49,144.6 279.01,152.23 279.52,160 279.01,167.77 277.49,175.4 274.99,182.78 271.55,189.76 267.22,196.23 262.09,202.09" class="t1"/>
 <text x="297.76" y="165.84" class="s" text-anchor="middle">N</text>
 <polygon points="287.88,92.12 278.44,83.84 268,76.86 256.74,71.31 244.85,67.27 232.53,64.82 220,64 207.47,64.82 195.15,67.27 183.26,71.31 172,76.86 161.56,83.84 152.12,92.12 177.91,117.91 183.77,112.78 190.24,108.45 197.22,105.01 204.6,102.51 212.23,100.99 220,100.48 227.77,100.99 235.4,102.51 242.78,105.01 249.76,108.45 256.23,112.78 262.09,117.91" class="t2"/>
@@ -58,7 +59,9 @@
 <text x="8" y="717.19" class="s secf" text-anchor="start">One period, 5 ms: 90° of the stator</text>
 <text x="8" y="739.72" class="" text-anchor="start">Synchronous speed: 3000 rpm</text>
 </g>
-<g transform="translate(0 919.21)">
-
+<g transform="translate(0 944.85)">
+<text x="6" y="32.54" class="s secf">The permanent-magnet machine has twice the</text>
+<text x="6" y="56.74" class="s secf">poles but is fed with 4 times the frequency,</text>
+<text x="6" y="80.94" class="s secf">so its field turns faster, not slower.</text>
 </g>
 </svg>

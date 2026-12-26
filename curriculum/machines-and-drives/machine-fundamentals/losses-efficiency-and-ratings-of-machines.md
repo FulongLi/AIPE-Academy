@@ -34,13 +34,13 @@ The field winding has a copper loss too, but it is fed separately with a constan
 
 *Figure 3. The losses against the speed, at the rated current.*
 
-The iron of the rotor turns through the field, so its magnetisation reverses again and again. Hysteresis and eddy currents heat it: the iron loss, which in this model grows with the square of the speed. Bearings and brushes brake the rotor with a friction torque $$T_\mathrm{f}$$ (N m), here constant, so the friction takes the power $$T_\mathrm{f}\,\omega$$, in proportion to the angular speed $$\omega$$ (rad/s).
+The iron of the rotor turns through the field, so its magnetisation reverses again and again. Hysteresis and eddy currents heat it: the iron loss, which here grows with the square of the speed. Bearings and brushes brake the rotor with a friction torque $$T_\mathrm{f}$$ (N m), here constant, so this mechanical (friction) loss takes the power $$T_\mathrm{f}\,\omega$$, in proportion to the angular speed $$\omega$$ (rad/s).
 
 At standstill both are gone, but the copper and the field still take 584 W, and the shaft delivers nothing.
 
 ## Efficiency: what arrives over what is paid
 
-![Two curves of efficiency over the armature current. Both rise steeply from zero and flatten towards the rated current; the curve at half the rated speed lies below the curve at the rated speed](../../../assets/machines-and-drives/machine-fundamentals/md02-efficiency.svg)
+![Two curves of efficiency over the armature current. Each starts where the machine first delivers power to the shaft, rises steeply and flattens towards the rated current; at all but the smallest currents the curve at half the rated speed lies below the curve at the rated speed](../../../assets/machines-and-drives/machine-fundamentals/md02-efficiency.svg)
 
 *Figure 4. The efficiency against the armature current, at two speeds.*
 
@@ -50,7 +50,7 @@ $$
 \eta = \frac{P_\mathrm{out}}{P_\mathrm{in}} = \frac{P_\mathrm{in} - P_\mathrm{loss}}{P_\mathrm{in}}
 $$
 
-At the rated speed it is 86.5 % at the rated current, 81.8 % at half of it and 69.3 % at a quarter. A light load is expensive, because the losses that do not follow the current are paid in full. A low speed is expensive too: at half the rated speed and the rated current the efficiency is 80.5 %, because the copper loss stays while the output halves.
+At the rated speed it is 86.5 % at the rated current, 81.8 % at half of it and 69.3 % at a quarter. A light load is expensive, because the losses that do not follow the current are paid in full. At the rated current a low speed is expensive too: at half the rated speed the efficiency is 80.5 %, because the copper loss stays while the output halves.
 
 ## Four ratings, four limits
 
@@ -60,7 +60,7 @@ At the rated speed it is 86.5 % at the rated current, 81.8 % at half of it and 6
 
 Every loss ends as heat, and a nameplate states the values at which the machine may run without end. The rated current guards the temperature of the winding: an insulation that runs too warm ages quickly, and standards sort insulation into classes by the temperature it may reach. The rated voltage guards the insulation itself, between the turns and against the frame.
 
-The rated field is the flux the iron carries before it saturates; beyond it, more field current adds little flux. The rated speed is what the rotor, the bearings and the commutator are built for, since the forces on a rotor grow with the square of its speed.
+The rated field is the flux the iron carries before it saturates; beyond it, more field current adds little flux. The rated speed is no mechanical limit: it is the speed reached at rated voltage and rated current. The largest speed the rotor, bearings and commutator may turn at is a separate limit, since forces grow with the square of speed; this design states none.
 
 Current and voltage fence in the region of Figure 5: at 16 A the back-EMF and the drop across the resistance use up the 400 V at 1496 rpm. The rated power is what the shaft delivers at that corner.
 
@@ -68,7 +68,7 @@ Current and voltage fence in the region of Figure 5: at 16 A the back-EMF and th
 
 ![Four lines of text with the overload current, the copper loss, the rise the winding would settle at and the time the overload may last. Below, a plot of the temperature rise of the winding against time: it climbs from its starting value along an exponential curve and a dot marks where it crosses the dashed line of the allowed rise](../../../assets/machines-and-drives/machine-fundamentals/md02-overload.svg)
 
-*Figure 6. The temperature rise of the winding during an overload of 1.5 times the rated current. On the AIPE website the overload current can be changed.*
+*Figure 6. The temperature rise of the winding, in per cent of the allowed rise (the design states no temperature), during an overload of 1.5 times the rated current. On the AIPE website the overload current can be changed.*
 
 A winding does not heat at once: its temperature rise follows the loss with a thermal time constant $$\tau$$, as in [Transient thermal design](../../power-electronics/losses-and-thermal/transient-thermal-design.md). Count the rise $$\vartheta$$ in per cent of the rise that continuous rated operation ends at, which is the rise the rating allows. A current of $$x$$ times the rated current then ends at $$\vartheta_\infty = x^2 \cdot 100\,\%$$, and from the rise $$\vartheta_0$$ the winding follows
 
@@ -82,6 +82,8 @@ $$
 t_\mathrm{max} = \tau \ln\frac{\vartheta_\infty - \vartheta_0}{\vartheta_\infty - 100\,\%}
 $$
 
+Before the overload the machine drives the fan of the course drive, which asks for 80 % of the rated torque, taken here as 80 % of the rated current (the small torque of the iron loss left aside): the winding sits at 64 % of the allowed rise.
+
 The model is deliberately simple: one time constant, and the armature copper loss as the only source of heat. Standards name duty types for loads that come and go like this.
 
 ## Worked example
@@ -92,10 +94,10 @@ The DC machine of the course drive at its rated point; every value is assumed.
 2. Armature copper: $$R\,i^2$$ = 1.5 Ω × (16 A)² = 384 W.
 3. Friction takes 157 W and the iron 150 W.
 4. Shaft: the input less the four losses leaves 5.71 kW, an efficiency of 86.5 %.
-5. Before the overload the machine drives the fan of the course drive, and its winding has settled at 64 % of the allowed rise. At 1.5 times the rated current it would settle at 225 %.
+5. The winding starts at 64 % of the allowed rise; at 1.5 times the rated current it would settle at 225 %.
 6. With $$\tau$$ = 20 min the overload may last 5.1 min.
 
-A calculation on a model with assumed parameters, not a measurement: the thermal model has one time constant and one source of heat, and it computes no temperature.
+A calculation on a model with assumed parameters, not a measurement: one time constant, one source of heat, no temperature computed.
 
 ## Try it
 
@@ -105,7 +107,7 @@ python labs/machines-and-drives/md_losses_ratings.py --overload 2.5
 python labs/machines-and-drives/md_losses_ratings.py --preload 0
 ```
 
-The script needs only Python. The values of this lesson are in `point`, `against_current`, `against_speed`, `ratings` and `thermal`.
+The script needs only Python; this lesson's values are in `point`, `against_current`, `against_speed`, `ratings` and `thermal`.
 
 Predict first: with `--preload 0` the winding starts from cold. Will the same overload be allowed for about twice as long, or for more than that?
 

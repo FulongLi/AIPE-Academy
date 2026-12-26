@@ -17,6 +17,12 @@ MINUS = lesson_checks.MINUS
 SCRIPT = "labs/machines-and-drives/md_transformer_tests.py"
 
 
+def watts(value: float) -> str:
+    """A power as the frames print it: whole where it is whole, otherwise with one decimal (62.5 W, never 62 W)."""
+    value = round(value, 6) + 0.0
+    return f(value, 0 if value == round(value) else 1, "W")
+
+
 class TransformerTestsLossesAndRegulation(LessonChecks, unittest.TestCase):
     SLUG, FOLDER, MODULE = "transformer-tests-losses-and-regulation", "curriculum/machines-and-drives/machine-fundamentals", "md.transformers"
     FIGURES = md03_transformer_tests
@@ -40,6 +46,9 @@ class TransformerTestsLossesAndRegulation(LessonChecks, unittest.TestCase):
             f(100 * v(reg["exact"]), 1, "%"), f(100 * v(reg["exact"]), 2, "%"), f(100 * v(reg["approximate"]), 2, "%"),
             f(100 * v(reg["drop_in_quadrature"]), 2, "%"), f(100 * v(full["unity"]), 2, "%"), f(100 * v(full["leading"]), 2, "%"),
             f(v(full["zero_at_power_factor"]), 2),
+            f(v(t["phase_voltage_low_voltage"]), 0, "V"), f(v(t["ratio"]), 1),
+            f(v(d["recovered"]["from_the_short_circuit_test"]["resistance"]), 1, OMEGA),
+            f(1e3 * v(d["recovered"]["from_the_short_circuit_test"]["resistance_low_voltage_side"]), 1, "m" + OMEGA),
         ]
 
     def test_the_numbers_are_those_of_the_course_network_and_of_the_plan(self):
@@ -99,6 +108,18 @@ class TransformerTestsLossesAndRegulation(LessonChecks, unittest.TestCase):
         # "In per cent the test reads the circuit directly."
         self.assertAlmostEqual(v(short["readings"]["voltage_share"]), v(c["per_unit"]["impedance"]))
         self.assertAlmostEqual(v(short["readings"]["power_share"]), v(c["per_unit"]["resistance"]))
+        # Referring, with the numbers of the lesson: 12.1 Ohm on the 11 kV winding over the square of the ratio, 27.5,
+        # is 16.0 mOhm on the 400 V winding, and both are 1.0 % of the base impedance of their side.
+        t, short_found = d["transformer"], found["from_the_short_circuit_test"]
+        self.assertEqual((f(v(short_found["resistance"]), 1), f(v(t["ratio"]), 1), f(1e3 * v(short_found["resistance_low_voltage_side"]), 1),
+                          f(100 * v(short_found["resistance_share"]), 1)), ("12.1", "27.5", "16.0", "1.0"))
+        self.assertAlmostEqual(v(short_found["resistance"]) / v(t["ratio"]) ** 2, v(short_found["resistance_low_voltage_side"]))
+        self.assertAlmostEqual(v(short_found["resistance_low_voltage_side"]), v(c["low_voltage_side"]["resistance"]))
+        self.assertAlmostEqual(v(short_found["resistance_low_voltage_side"]) / v(t["base_impedance_low_voltage"]), v(c["per_unit"]["resistance"]))
+        self.assertAlmostEqual(v(short_found["resistance"]) / v(t["base_impedance_high_voltage"]), v(c["per_unit"]["resistance"]))
+        # One phase of the star equivalent sees the line-to-line voltage over the square root of three.
+        self.assertAlmostEqual(v(t["phase_voltage_low_voltage"]), 400.0 / math.sqrt(3))
+        self.assertEqual(f(v(t["phase_voltage_low_voltage"]), 0), "231")
         # The figures print the ohms.
         self.assertEqual((f(1e3 * v(c["low_voltage_side"]["resistance"]), 1), f(1e3 * v(c["low_voltage_side"]["reactance"]), 1),
                           f(v(c["low_voltage_side"]["core_loss_resistance"]), 0), f(v(c["low_voltage_side"]["magnetising_reactance"]), 0),
@@ -139,6 +160,14 @@ class TransformerTestsLossesAndRegulation(LessonChecks, unittest.TestCase):
         by_angle = {v(row["angle"]): row for row in d["against_power_factor"]}
         self.assertTrue(all(v(row["exact"]) > 0.0 for angle, row in by_angle.items() if angle >= 0.0))
         self.assertTrue(all(v(row["exact"]) < 0.0 for angle, row in by_angle.items() if angle <= -20.0))
+        # The figure of the power factor draws the exact curve alone and says how far the approximation lies from it:
+        # 0.08 % of the rated voltage at most, half the square of the largest drop across the voltage.
+        apart = max(abs(lab.regulation(1.0, math.cos(math.radians(a)), a < 0)["exact"] - lab.regulation(1.0, math.cos(math.radians(a)), a < 0)["approximate"])
+                    for a in range(-90, 91))
+        self.assertAlmostEqual(v(full["largest_error_of_the_approximation"]), apart)
+        self.assertEqual(f(100 * apart, 2), "0.08")
+        self.assertLess(abs(apart - 0.5 * net.T1_IMPEDANCE ** 2), 1e-6)
+        self.assertTrue(all(abs(v(row["exact"]) - v(row["approximate"])) <= apart + 1e-12 for row in by_angle.values()))
         leading = lab.analyse(leading=True)["regulation"]
         self.assertAlmostEqual(v(leading["exact"]), v(full["leading"]))
         # What "Try it" asks to predict: at half load the load loss falls to a quarter, the no-load loss stays, the efficiency rises.
@@ -173,10 +202,14 @@ class TransformerTestsLossesAndRegulation(LessonChecks, unittest.TestCase):
                 self.assertIn(string, body, f"({language}): the answers do not hold {string!r}")
 
     def test_what_the_lesson_must_say(self):
-        for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.", "one phase")),
-                                  ("zh-CN", ("假设值", "不对应任何产品", "空载试验", "短路试验", "电压调整率"))):
+        for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.",
+                                          "one phase of the star equivalent", "line to line", "V_k", "I_r", "V_r")),
+                                  ("zh-CN", ("假设值", "不对应任何产品", "空载试验", "短路试验", "电压调整率", "星形等效的一相", "线电压",
+                                             "一次电压", "二次电压", "部分抵消", "负载功率因数角", "电流超前（容性）", "V_k", "I_r", "V_r"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
+        for word in ("原边", "副边", "负载角度", "相抵"):
+            self.assertNotIn(word, self.text(language="zh-CN"))
         self.assertTrue(any("assumed" in line for line in lab.analyse()["assumptions"]))
 
     def test_every_frame_of_the_load_shows_what_the_lab_computes(self):
@@ -190,13 +223,65 @@ class TransformerTestsLossesAndRegulation(LessonChecks, unittest.TestCase):
         self.assertEqual(data["steps"][data["default"]]["number"], 100.0 * v(d["inputs"]["load"]))
         # With no load nothing is delivered: the efficiency is zero and the loss is the no-load loss alone.
         self.assertEqual((v(rows[0]["efficiency"]), v(rows[0]["load_loss"]), v(rows[0]["loss"])), (0.0, 0.0, net.T1_NO_LOAD_LOSS))
+        # The note under the plot: the efficiency enters the axis, whose lower end is 97 %, at about 7 % of the rating.
+        axis = d["efficiency_axis"]
+        enters = v(axis["load_at_the_floor"])
+        self.assertEqual((md03_transformer_tests.FLOOR, v(axis["floor"])), (97.0, lab.AXIS_FLOOR))
+        self.assertAlmostEqual(lab.efficiency(enters, net.LOAD_POWER_FACTOR)["efficiency"], lab.AXIS_FLOOR)
+        self.assertLess(enters, v(d["best_efficiency"]["load"]))
+        self.assertEqual((f(100 * enters, 0), f(100 * enters, 1)), ("7", "7.4"))
+        below = [row for row in rows if v(row["efficiency"]) < lab.AXIS_FLOOR]
+        self.assertEqual(below, rows[:1], "only the frame of no load lies under the axis")
+        self.assertTrue(all(v(row["load"]) > enters for row in rows[1:]))
+        notes = {"en": f"Below about {f(100 * enters, 0, '%')} of the rating", "zh-CN": f"负载低于额定值的约 {f(100 * enters, 0, '%')} 时"}
+        off_scale = {"en": f"{f(0.0, 1, '%')}: below this axis", "zh-CN": f"{f(0.0, 1, '%')}：在此轴以下"}
+        # The losses are printed whole or with one decimal: a student who computes 62.5 W finds 62.5 W.
+        self.assertEqual([watts(v(row["load_loss"])) for row in rows],
+                         ["0 W", "15.6 W", "62.5 W", "140.6 W", "250 W", "390.6 W", "562.5 W", "765.6 W", "1000 W", "1265.6 W", "1562.5 W"])
+        for row in rows:
+            self.assertLess(abs(float(watts(v(row["load_loss"])).split()[0]) - v(row["load_loss"])), 0.05)
         values, wanted = [], []
         for row in rows:
             values.append(f"{100.0 * v(row['load']):g} %")
-            readouts = [f(100 * v(row["efficiency"]), 1, "%"), f(v(row["load_loss"]) + 0.0, 0, "W"), f(v(row["loss"]), 0, "W")]
+            readouts = [f(100 * v(row["efficiency"]), 1, "%"), watts(v(row["load_loss"])), watts(v(row["loss"]))]
             wanted.append({"readouts": {"en": readouts, "zh-CN": readouts},
-                           "drawn": readouts + [values[-1], f(v(row["no_load_loss"]), 0, "W"), f(100 * v(d["best_efficiency"]["load"]), 0, "%")]})
+                           "drawn": readouts + [values[-1], watts(v(row["no_load_loss"])), f(100 * v(d["best_efficiency"]["load"]), 0, "%")]})
         self.frames_show("md03-load", values, wanted)
+        for step, row in zip(data["steps"], rows):
+            for file, content in self.frame_texts("md03-load", step).items():
+                language = "zh-CN" if ".zh-CN" in file else "en"
+                self.assertIn(notes[language], content, file)
+                # Only a value that lies under the axis is marked as such, and then no dot stands for it.
+                self.assertEqual(off_scale[language] in content, row in below, file)
+
+    def test_the_figures_say_how_to_read_them(self):
+        d = lab.analyse()
+        t, reg = d["transformer"], d["regulation"]
+        shown = {relative.rsplit("/", 1)[-1]: lesson_checks.checks.visible_text(content) for relative, content in self.outputs().items() if relative.endswith(".svg")}
+
+        def files(stem):
+            found = {name: shown[name] for name in (f"{stem}{language}{edition}.svg" for language in ("", ".zh-CN") for edition in ("", ".narrow"))}
+            self.assertEqual(len(found), 4, stem)
+            return found
+
+        phase = f(v(t["phase_voltage_low_voltage"]), 0, "V")
+        for name, content in files("md03-circuit").items():
+            self.assertIn(f"= {phase}", content, name)
+            self.assertIn("星形等效的一相" if ".zh-CN" in name else "One phase of the star equivalent", content, name)
+        # The phasor diagram shows the approximation and names the exact value beside it.
+        self.assertNotEqual(f(100 * v(reg["exact"]), 2), f(100 * v(reg["approximate"]), 2))
+        for name, content in files("md03-phasors").items():
+            for string in (f(100 * v(reg["approximate"]), 2, "%"), f(100 * v(reg["exact"]), 2, "%")):
+                self.assertIn(string, content, name)
+            self.assertIn("近似等于" if ".zh-CN" in name else "is nearly", content, name)
+        for name, content in files("md03-power-factor").items():
+            self.assertIn(f(100 * v(reg["at_full_load"]["largest_error_of_the_approximation"]), 2, "%"), content, name)
+        for name, content in files("md03-short").items():
+            for string in ("12.1 " + OMEGA, "27.5", "16.0 m" + OMEGA):
+                self.assertIn(string, content, name)
+        for name, content in shown.items():
+            for word in ("原边", "副边", "负载角度"):
+                self.assertNotIn(word, content, name)
 
 
 if __name__ == "__main__":

@@ -38,8 +38,10 @@ class WindingsAndTheRotatingField(LessonChecks, unittest.TestCase):
         d = lab.analyse()
         i, now, s = d["inputs"], d["instant"], d["space_vector"]
         im, pm = d["machines"]["induction"], d["machines"]["permanent_magnet"]
-        fifth = lambda block: 100.0 * v(next(row for row in block["harmonics"] if row["harmonic"] == 5)["share_of_fundamental"])
+        share = lambda block, h: 100.0 * v(next(row for row in block["harmonics"] if row["harmonic"] == h)["share_of_fundamental"])
+        fifth = lambda block: share(block, 5)
         return [
+            deg(v(d["winding"]["step"])), f(share(d["coil"], 3), 0, "%"), f(share(d["winding"], 3), 0, "%"),
             deg(v(i["spacing_of_the_windings"])), deg(2.0 * v(i["spacing_of_the_windings"])), deg(v(i["one_pole_pair"])),
             deg(v(i["step_of_the_instants"])), deg(v(i["angle"])),
             f(v(d["coil"]["fundamental"]), 2), f(fifth(d["coil"]), 0, "%"), f(fifth(d["winding"]), 1, "%"),
@@ -83,6 +85,26 @@ class WindingsAndTheRotatingField(LessonChecks, unittest.TestCase):
         fifth = lambda block: v(next(row for row in block["harmonics"] if row["harmonic"] == 5)["share_of_fundamental"])
         self.assertLess(fifth(d["winding"]), fifth(d["coil"]))
         self.assertLess(fifth(lab.analyse(coils=5)["winding"]), fifth(d["coil"]))
+        # "3 coils side by side, 20 degrees apart": the spacing is that of the lab, a third of the 60 degrees of a phase.
+        self.assertEqual((d["winding"]["coils"], deg(v(d["winding"]["step"]))), (3, "20" + DEGREE))
+        self.assertAlmostEqual(v(d["winding"]["step"]) * d["winding"]["coils"], lab.BELT)
+        self.assertEqual(lab.coil_offsets(3), [-20.0, 0.0, 20.0])
+        # "Its third harmonic only falls from 33 % to 23 %": it remains in one phase, and is larger than the fifth.
+        third = lambda block: v(next(row for row in block["harmonics"] if row["harmonic"] == 3)["share_of_fundamental"])
+        self.assertLess(third(d["winding"]), third(d["coil"]))
+        self.assertGreater(third(d["winding"]), 5.0 * fifth(d["winding"]))
+        self.assertAlmostEqual(v(d["full_waves"]["third_harmonic_of_one_phase"]), third(d["winding"]))
+        # "With balanced currents the third harmonics of the three phases cancel in the sum": the three staircases
+        # with all their harmonics, added at several instants; the fifth harmonic does not cancel.
+        self.assertEqual(v(d["full_waves"]["third_harmonic_of_the_sum"]), 0.0)
+        self.assertAlmostEqual(v(d["full_waves"]["fifth_harmonic_of_the_sum"]), fifth(d["winding"]), places=3)
+        for a in (0.0, 40.0, 75.0, 200.0):
+            balanced = tuple(math.cos(math.radians(a - k * 120.0)) for k in range(3))
+            for coils in (1, 3):
+                self.assertLess(lab.harmonic_of_the_sum(balanced, 3, coils), 1e-3)
+                self.assertGreater(lab.harmonic_of_the_sum(balanced, 5, coils), 0.05)
+        # Not so for currents that do not add up to zero: the third harmonic of one phase alone is there.
+        self.assertAlmostEqual(lab.harmonic_of_the_sum((1.0, 0.0, 0.0), 3, 3), abs(v(d["winding"]["harmonics"][0]["size"])), places=3)
         # One phase alone stays at its axis: the peak of its wave is at 0 or at 180 degrees at every instant.
         for a in (20.0, 75.0, 130.0, 250.0):
             _, place = lab.peak((math.cos(math.radians(a)), 0.0, 0.0))

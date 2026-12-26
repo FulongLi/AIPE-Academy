@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 313.85" width="720" height="513.57" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">单个线圈的转矩每转半圈变一次号；换向器把电流反过来，使转矩不变号</title>
-<desc id="figure-desc">图中角度为 0°。上方是两个磁极之间线圈的示意图和两边受到的力，旁边的文字给出：单个线圈为 +60.3 N m 和 +591 V，经过换向器后为 60.3 N m 和 591 V。下方是一圈内的曲线：单个线圈的常数是幅值 3.77 N m/A 的余弦，有半圈为负；经过换向器后是同一条曲线向上翻折，平均值 2.4 N m/A 用虚线画出。圆点标出当前角度。</desc>
+<desc id="figure-desc">图中标为 a 的一边位于 0°。上方是两个磁极之间线圈的示意图和两边受到的力，旁边的文字给出：单个线圈为 +60.3 N m 和 +591 V，电刷上为 60.3 N m 和 591 V。下方是一圈内的曲线：单个线圈的常数是幅值 3.77 N m/A 的余弦，有半圈为负；有换向器时是同一条曲线向上翻折，平均值 2.4 N m/A 用虚线画出。圆点标出当前角度。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">单个线圈的转矩每转半圈变一次号；换向器把电流反过来，使转矩不变号</text>
 <text x="6" y="22.55" class="s secf">电流 16 A、角速度 156.7 rad/s 下的一个线圈：线圈的常数（N m/A，也就是 V s/rad）随角度的变化，无换向器与有换向器</text>
@@ -9,24 +9,25 @@
 <text x="36.68" y="66.78" class="" text-anchor="middle">N</text>
 <rect x="127.76" y="33.4" width="15.12" height="61.2" rx="3" class="neutral f"/>
 <text x="135.32" y="66.78" class="" text-anchor="middle">S</text>
-<line x1="44.24" y1="41.68" x2="124.09" y2="41.68" class="sec thin"/>
-<polygon points="127.76,41.68 124.09,40.14 124.09,43.22" class="secf" style="stroke:none"/>
-<line x1="44.24" y1="64" x2="124.09" y2="64" class="sec thin"/>
-<polygon points="127.76,64 124.09,62.46 124.09,65.54" class="secf" style="stroke:none"/>
-<line x1="44.24" y1="86.32" x2="124.09" y2="86.32" class="sec thin"/>
-<polygon points="127.76,86.32 124.09,84.78 124.09,87.86" class="secf" style="stroke:none"/>
+<line x1="44.24" y1="41.68" x2="127.76" y2="41.68" class="sec thin"/>
+<line x1="44.24" y1="64" x2="127.76" y2="64" class="sec thin"/>
+<line x1="44.24" y1="86.32" x2="127.76" y2="86.32" class="sec thin"/>
+<line x1="44.24" y1="64" x2="70.81" y2="64" class="sec thin"/>
+<polygon points="74.48,64 70.81,62.46 70.81,65.54" class="secf" style="stroke:none"/>
 <circle cx="86" cy="64" r="36" class="ink thin"/>
 <line x1="122" y1="64" x2="50" y2="64" class="s1"/>
+<line x1="86" y1="64" x2="122" y2="64" class="s1 thick"/>
 <line x1="122" y1="64" x2="122" y2="45.96" class="s2 thick"/>
 <polygon points="122,41.68 120.2,45.96 123.8,45.96" class="s2f" style="stroke:none"/>
 <line x1="50" y1="64" x2="50" y2="82.04" class="s2 thick"/>
 <polygon points="50,86.32 51.8,82.04 48.2,82.04" class="s2f" style="stroke:none"/>
-<circle cx="122" cy="64" r="3.96" class="s1 white"/>
-<circle cx="122" cy="64" r="1.43" class="s1f" style="stroke:none"/>
-<circle cx="50" cy="64" r="3.96" class="s1 white"/>
-<line x1="47.62" y1="61.62" x2="52.38" y2="66.38" class="s1"/>
-<line x1="47.62" y1="66.38" x2="52.38" y2="61.62" class="s1"/>
-<text x="196" y="32" class="" text-anchor="start">角度：0°</text>
+<circle cx="122" cy="64" r="4.68" class="s1 white"/>
+<circle cx="122" cy="64" r="1.68" class="s1f" style="stroke:none"/>
+<circle cx="50" cy="64" r="4.68" class="s1 white"/>
+<line x1="47.19" y1="61.19" x2="52.81" y2="66.81" class="s1"/>
+<line x1="47.19" y1="66.81" x2="52.81" y2="61.19" class="s1"/>
+<text x="111.82" y="73.17" class="s s1f" text-anchor="middle">a</text>
+<text x="196" y="32" class="" text-anchor="start">a 边的角度：0°</text>
 <text x="196" y="43.92" class="" text-anchor="start">单个线圈：+60.3 N m</text>
 <text x="196" y="55.83" class="" text-anchor="start">线圈电压：+591 V</text>
 <text x="196" y="67.75" class="" text-anchor="start">经换向器：60.3 N m，591 V</text>

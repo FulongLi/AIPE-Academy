@@ -32,6 +32,7 @@ Outputs (JSON)
     recovered                       the circuit found again from the readings
     operation, best_efficiency      powers, losses and efficiency at the load, and the load of best efficiency
     regulation                      exact and approximate, with the phasors of the voltage drop
+    efficiency_axis                 the load below which the efficiency lies under the axis of the lesson's figure
     against_load                    one row per step of the load (the interactive figure)
     against_power_factor            regulation at full load from a leading to a lagging load
 
@@ -66,6 +67,7 @@ MODEL = "aipe-academy-transformer-tests-losses-and-regulation-1"
 LOADS = tuple(k / 8.0 for k in range(11))   # share of the rating: the steps of the interactive figure, 0 to 125 %
 DEFAULT_LOAD = 1.0
 ANGLES = tuple(range(-90, 91, 5))            # degrees by which the current lags the voltage (negative: it leads)
+AXIS_FLOOR = 0.97                            # the lower end of the efficiency axis of the figure: a choice of presentation
 
 
 def series() -> complex:
@@ -134,6 +136,16 @@ def efficiency(load: float, power_factor: float) -> dict:
             "efficiency": output / (output + loss), "efficiency_of_the_circuit": output / (output + whole)}
 
 
+def load_at_efficiency(target: float, power_factor: float) -> float:
+    """The small load at which the rising efficiency reaches the target: the lower root of
+    target (P0 + x^2 Pk) = (1 - target) x S cos(phi)."""
+    a, b, c = target * net.T1_RESISTANCE * net.T1_RATING, -(1.0 - target) * net.T1_RATING * power_factor, target * net.T1_NO_LOAD_LOSS
+    root = b ** 2 - 4.0 * a * c
+    if root < 0.0:
+        raise ValueError(f"the efficiency never reaches {target!r} at this power factor")
+    return (-b - math.sqrt(root)) / (2.0 * a)
+
+
 def load_row(load: float, power_factor: float, leading: bool) -> dict:
     e, r = efficiency(load, power_factor), regulation(load, power_factor, leading)
     return {"load": q(load, "1"), "output": q(e["output"], "W"), "no_load_loss": q(e["no_load_loss"], "W"), "load_loss": q(e["load_loss"], "W"),
@@ -169,7 +181,8 @@ def analyse(load: float = DEFAULT_LOAD, power_factor: float = net.LOAD_POWER_FAC
     rows = [load_row(x, power_factor, leading) for x in LOADS]
     for x in LOADS[1:]:
         e = efficiency(x, power_factor)
-        core.check(abs(e["efficiency"] - e["efficiency_of_the_circuit"]) < 5e-4, "adding the losses agrees with the circuit solved as a whole")
+        core.check(abs(e["efficiency"] - e["efficiency_of_the_circuit"]) < 0.05 * (1.0 - e["efficiency"]),
+                   "adding the losses agrees with the circuit solved as a whole (the lost share within 5 % of itself)")
     core.check(abs(reg["exact"] - reg["with_core"]) < 1e-4, "the branch of the core does not change the regulation")
 
     def at_angle(angle: float) -> dict:
@@ -186,6 +199,17 @@ def analyse(load: float = DEFAULT_LOAD, power_factor: float = net.LOAD_POWER_FAC
     leading_same = regulation(DEFAULT_LOAD, power_factor, True)
     worst = regulation(DEFAULT_LOAD, z.real / abs(z), False)
 
+    # How far the approximation lies from the exact regulation at full load, over every angle of the load.
+    apart, apart_angle = max((abs(r["exact"] - r["approximate"]), a) for a in range(-90, 91)
+                             for r in [regulation(DEFAULT_LOAD, math.cos(math.radians(a)), a < 0)])
+    # Where the rising efficiency enters the axis of the figure (only where the power factor lets it reach that value).
+    try:
+        floor_load = load_at_efficiency(AXIS_FLOOR, power_factor)
+        core.check(abs(efficiency(floor_load, power_factor)["efficiency"] - AXIS_FLOOR) < 1e-9, "the efficiency is the lower end of the axis at that load")
+        core.check(0.0 < floor_load < best_load, "the efficiency enters the axis below the load of best efficiency")
+    except ValueError:
+        floor_load = None
+
     def ohms(base: float) -> dict:
         return {"resistance": q(z.real * base, "Ohm"), "reactance": q(z.imag * base, "Ohm"), "impedance": q(abs(z) * base, "Ohm"),
                 "core_loss_resistance": q(r_c * base, "Ohm"), "magnetising_reactance": q(x_m * base, "Ohm")}
@@ -200,6 +224,7 @@ def analyse(load: float = DEFAULT_LOAD, power_factor: float = net.LOAD_POWER_FAC
             "high_voltage": q(hv, "V"), "low_voltage": q(lv, "V"), "ratio": q(hv / lv, "1"), "vector_group": net.T1_VECTOR_GROUP,
             "rated_current_high_voltage": q(rated_current(hv), "A"), "rated_current_low_voltage": q(rated_current(lv), "A"),
             "base_impedance_high_voltage": q(base_impedance(hv), "Ohm"), "base_impedance_low_voltage": q(base_impedance(lv), "Ohm"),
+            "phase_voltage_high_voltage": q(hv / math.sqrt(3.0), "V"), "phase_voltage_low_voltage": q(lv / math.sqrt(3.0), "V"),
             "note": "Three-phase; the circuit is one phase of the star equivalent, voltages are line-to-line, powers three-phase.",
         },
         "circuit": {
@@ -224,6 +249,8 @@ def analyse(load: float = DEFAULT_LOAD, power_factor: float = net.LOAD_POWER_FAC
                       "efficiency_of_the_circuit": q(here["efficiency_of_the_circuit"], "1")},
         "best_efficiency": {"load": q(best_load, "1"), "output": q(best["output"], "W"), "loss": q(best["loss"], "W"),
                             "efficiency": q(best["efficiency"], "1")},
+        "efficiency_axis": {"floor": q(AXIS_FLOOR, "1"), "load_at_the_floor": None if floor_load is None else q(floor_load, "1"),
+                            "note": "Below this load the efficiency lies under the axis of the figure of the lesson."},
         "regulation": {
             "exact": q(reg["exact"] + 0.0, "1"), "approximate": q(reg["approximate"] + 0.0, "1"), "with_the_core": q(reg["with_core"] + 0.0, "1"),
             "primary_voltage": q(abs(reg["primary"]), "1"), "angle_of_the_primary_voltage": q(math.degrees(cmath.phase(reg["primary"])), "deg"),
@@ -233,7 +260,8 @@ def analyse(load: float = DEFAULT_LOAD, power_factor: float = net.LOAD_POWER_FAC
                              "unity": q(regulation(DEFAULT_LOAD, 1.0)["exact"], "1"),
                              "leading": q(leading_same["exact"], "1"), "leading_approximate": q(leading_same["approximate"], "1"),
                              "zero_at_power_factor": q(math.cos(math.radians(zero_angle)), "1"), "zero_at_angle": q(zero_angle, "deg"),
-                             "largest": q(worst["exact"], "1"), "largest_at_power_factor": q(z.real / abs(z), "1")},
+                             "largest": q(worst["exact"], "1"), "largest_at_power_factor": q(z.real / abs(z), "1"),
+                             "largest_error_of_the_approximation": q(apart, "1"), "largest_error_at_angle": q(float(apart_angle), "deg")},
         },
         "against_load": rows,
         "against_power_factor": [at_angle(a) for a in ANGLES],

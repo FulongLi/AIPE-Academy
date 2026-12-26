@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 303.7" width="290" height="200.16" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 328.73" width="290" height="216.66" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">额定电流下短路：只剩下串联支路</title>
-<desc id="figure-desc">一个电路。左侧的交流电源经串联的电阻和电抗接到 11 kV 端子，电流流过它们，用箭头标出。右侧一根导线把 400 V 端子短接。铁耗电阻和励磁电抗被这根导线短接，画成虚线：其中没有电流。仪表读数为 440 V、5.25 A 和 1000 W，由此得到电阻 12.1 Ω、电抗 46.9 Ω。</desc>
+<desc id="figure-desc">一个电路。左侧的交流电源经串联的电阻和电抗接到 11 kV 端子，电流流过它们，用箭头标出。右侧一根导线把 400 V 端子短接。铁耗电阻和励磁电抗被这根导线短接，画成虚线：其中没有电流。仪表读数为 440 V、5.25 A 和 1000 W，由此得到 11 kV 绕组上的电阻 12.1 Ω、电抗 46.9 Ω；除以变比 27.5 的平方，400 V 绕组上的电阻是 16.0 mΩ。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">额定电流下短路：只剩下串联支路</text>
 <text x="6" y="49.84" class="s secf">T1 的短路试验：400 V 绕组短接，给 11 kV 绕组加电</text>
@@ -49,13 +49,14 @@
 <text x="220" y="40.83" class="" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
 <text x="278.5" y="111.26" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="370" y="111.26" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="77.5" y="35.58" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
-<text x="25" y="64.83" class="" text-anchor="middle"><tspan font-style="italic">V</tspan></text>
+<text x="77.5" y="35.58" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="25" y="64.83" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="423.25" y="81.26" class="s" text-anchor="end">短接</text>
-<text x="6" y="178.37" class="" text-anchor="start">仪表读数：440 V, 5.25 A, 1000 W</text>
+<text x="6" y="178.37" class="" text-anchor="start">仪表读数：<tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan> = 440 V, <tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan> = 5.25 A, <tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">k</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1000 W</text>
 <text x="6" y="203.41" class="" text-anchor="start">由此得到：<tspan font-style="italic">R</tspan> = 12.1 Ω, <tspan font-style="italic">X</tspan> = 46.9 Ω</text>
+<text x="6" y="228.44" class="" text-anchor="start">400 V 侧：<tspan font-style="italic">R</tspan> = 12.1 Ω / 27.5² = 16.0 mΩ</text>
 </g>
-<g transform="translate(0 294.59)">
+<g transform="translate(0 319.63)">
 
 </g>
 </svg>

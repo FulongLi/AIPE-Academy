@@ -24,6 +24,10 @@ Model (relative quantities: the course drive holds no turns, slots or winding cu
     one phase    n coils side by side, spread evenly over the 60 degrees a phase has under each pole, each carrying
                  1/n of the height: a staircase. Its harmonic h is that of one coil times
                  sin(h 30 deg) / (n sin(h 30 deg / n)).
+    third        with every harmonic of its staircase kept, phase k makes i_k w(theta - k 120 deg). The third harmonic
+    harmonic     of w is the same wave for all three phases (3 times 120 degrees is a full turn), so in the sum it is
+                 multiplied by i_a + i_b + i_c, which is zero for balanced currents: it remains in one phase and
+                 cancels in the sum of the three. The fifth harmonic does not cancel.
     three        from here on only the fundamentals, in units of the peak that one phase has at the peak of its
     phases       current. Phase k has its axis at k times 120 degrees and the current cos(omega t - k 120 deg):
                      F(theta) = sum of  i_k cos(theta - k 120 deg)  =  1.5 cos(theta - omega t)
@@ -32,7 +36,9 @@ Model (relative quantities: the course drive holds no turns, slots or winding cu
     speed        n = 60 f / p in rpm; in one period the field moves one pole pair, 360/p degrees of the stator
 
 Outputs (JSON)
-    coil, winding   the fundamental and the harmonics 3, 5 and 7 of one coil and of the coils of one phase
+    coil, winding   the fundamental and the harmonics 3, 5 and 7 of one coil and of the coils of one phase, and the
+                    angle between neighbouring coils
+    full_waves      the third and the fifth harmonic of the sum of the three staircases, largest value over the steps
     instant         the three currents at --angle, the size of the sum and the place of its peak
     against_time    the same for twelve steps of 30 degrees, with the phase sequence reversed and the space vector
     one_phase       the two fields of opposite direction that one phase alone is made of
@@ -41,14 +47,15 @@ Outputs (JSON)
     space_vector    currents, vector and field at an instant of 40 degrees, at which no contribution vanishes
 
 Validation performed by the script
-    The harmonics of the rectangular wave and of the staircase are found a second time by numerical integration. At
+    The harmonics of the rectangular wave and of the staircase are found a second time by numerical integration. The
+    three staircases are added at every step and the third harmonic of the sum, found by integration, is zero. At
     every step the peak of the sum is found by a scan round the air gap and compared with the closed form: its size
     is 1.5 and its place is omega t (minus omega t with two phases swapped). The sum equals 1.5 times the space
     vector at every step. One phase alone equals its two counter-rotating halves at every sampled angle.
 
 Limits
-    A calculation on ideal models with assumed parameters, not a measurement. Only the fundamental of each phase is
-    added; a real winding also has harmonics, slots and end windings, and iron that saturates.
+    A calculation on ideal models with assumed parameters, not a measurement. From `instant` on only the fundamental
+    of each phase is added; a real winding also has slots and end windings, and iron that saturates.
 
 Reproduce
     python labs/machines-and-drives/md_rotating_field.py
@@ -117,6 +124,36 @@ def shape(coils: int) -> dict:
         rows.append({"harmonic": h, "size": q(clean(size), "1"), "share_of_fundamental": q(abs(size) / fundamental, "1")})
     return {"coils": coils, "step": q(BELT / coils, "deg"), "fundamental": q(fundamental, "1"),
             "distribution_factor": q(distribution(1, coils), "1"), "harmonics": rows}
+
+
+def harmonic_of_the_sum(three: tuple[float, float, float], harmonic: int, coils: int) -> float:
+    """Size of one space harmonic of the sum of the three staircases, each scaled by the current of its phase."""
+    step = 360.0 / SAMPLES
+    coefficient = 0j
+    for s in range(SAMPLES):
+        theta = (s + 0.5) * step
+        value = sum(i * winding_wave(theta - k * SPACING, coils) for k, i in enumerate(three))
+        coefficient += value * cmath.exp(-1j * math.radians(harmonic * theta))
+    return abs(2.0 / SAMPLES * coefficient)
+
+
+def full_waves(coils: int) -> dict:
+    """The three staircases with all their harmonics, added at every step of balanced currents."""
+    block = shape(coils)
+    share = {row["harmonic"]: row["share_of_fundamental"]["value"] for row in block["harmonics"]}
+    fundamental = block["fundamental"]["value"]
+    third = fifth = 0.0
+    for a in STEPS:
+        three = tuple(math.cos(math.radians(a - k * SPACING)) for k in range(3))
+        core.check(abs(harmonic_of_the_sum(three, 1, coils) - 1.5 * fundamental) < 1e-3, "the fundamentals add up to 1.5 times that of one phase")
+        third = max(third, harmonic_of_the_sum(three, 3, coils))
+        fifth = max(fifth, harmonic_of_the_sum(three, 5, coils))
+    core.check(third < 1e-3, "the third harmonics of the three phases cancel in the sum for balanced currents")
+    core.check(abs(fifth - 1.5 * share[5] * fundamental) < 1e-3, "the fifth harmonics of the three phases do not cancel")
+    return {"third_harmonic_of_one_phase": q(share[3], "1"), "third_harmonic_of_the_sum": q(clean(third, 1e-3), "1"),
+            "fifth_harmonic_of_the_sum": q(fifth / (1.5 * fundamental), "1"),
+            "note": "Shares of the fundamental. The staircases of the three phases are added with all their harmonics, with balanced currents, "
+                    "at each of the twelve steps; the largest value is given."}
 
 
 def currents(angle_deg: float, swapped: bool = False) -> tuple[float, float, float]:
@@ -198,6 +235,7 @@ def analyse(angle: float = DEFAULT_ANGLE, coils: int = DEFAULT_COILS, frequency:
                    "one_pole_pair": q(360.0, "deg")},
         "coil": shape(1),
         "winding": shape(coils),
+        "full_waves": full_waves(coils),
         "instant": instant_row(angle),
         "against_time": rows,
         "one_phase": {"forward": q(0.5, "1"), "backward": q(0.5, "1"),
@@ -208,8 +246,8 @@ def analyse(angle: float = DEFAULT_ANGLE, coils: int = DEFAULT_COILS, frequency:
         "assumptions": [core.ASSUMED,
                         "The course drive holds no winding data. Every MMF is relative: the fundamental of one phase at the peak of its current is 1.",
                         "The number of coils side by side is an illustration of how a winding is spread, not a property of the machines of the course drive.",
-                        "Balanced sinusoidal currents; of each phase only the fundamental of its MMF is added. A uniform air gap and iron that does not saturate."],
-        "limitations": core.LIMITATIONS + ["A real winding also has harmonics, slots and end windings, which are not modelled here."],
+                        "Balanced sinusoidal currents; from `instant` on, of each phase only the fundamental of its MMF is added. A uniform air gap and iron that does not saturate."],
+        "limitations": core.LIMITATIONS + ["A real winding also has slots and end windings, which are not modelled here; its harmonics are shown only in `coil`, `winding` and `full_waves`."],
     }
 
 
