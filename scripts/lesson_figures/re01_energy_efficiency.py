@@ -25,7 +25,7 @@ def series() -> dict:
 def fig_plant() -> Figure:
     d = data()["day"]
     fig = Figure(520 if narrow() else 330,
-                 T("The course plant: three sources on one DC bus, one inverter to the network", "课程电站：三个电源接在一条直流母线上，经一台逆变器并网"),
+                 T("The course plant: array, battery and turbine on one DC bus, one inverter to the network", "课程电站：阵列、电池和风力机接在一条直流母线上，经一台逆变器并网"),
                  T("Single-line diagram; every square with a diagonal is a power converter. All values are assumed.",
                    "单线图；带对角线的方框是电力电子变换器。所有数值均为假设。"),
                  T("A single-line diagram from top to bottom. A photovoltaic array, a battery and a wind turbine each stand behind "
@@ -69,8 +69,8 @@ def fig_day(hour: float = 24.0) -> Figure:
     fig = Figure(small * 4.9 + 150.0 + small * 2.0,
                  T("Power is a height, energy is an area: the day's energy is the area under each curve",
                    "功率是高度，能量是面积：一天的能量就是曲线下的面积"),
-                 T(f"Power of array, turbine and load in kW over the {synthetic()}; shaded: the energy gathered so far",
-                   f"{synthetic()}中阵列、风力机和负载的功率，单位 kW；阴影为到此刻累计的能量"),
+                 T(f"Power in kW over the {synthetic()}: array and turbine at the DC bus, load on the AC side; shaded: energy so far",
+                   f"{synthetic()}中的功率，单位 kW：阵列和风力机在直流母线处，负载在交流侧；阴影为累计的能量"),
                  T("A plot over 24 hours with three curves. The array rises after six, peaks at noon and is back at zero at eighteen. "
                    "The turbine wanders between almost nothing and about half its rating. The load has a small bump in the morning "
                    "and a large one in the evening. The areas under the array and the turbine curves are shaded up to a vertical line.",

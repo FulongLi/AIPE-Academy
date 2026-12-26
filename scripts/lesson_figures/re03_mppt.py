@@ -25,26 +25,30 @@ def fig_converter() -> Figure:
                  T("The boost converter holds the array at the voltage the tracker asks for", "Boost 变换器把阵列保持在跟踪器要求的电压上"),
                  T(f"The array on the {v(a['dc_bus']):.0f} V bus; the duty cycle of the switch sets the array voltage",
                    f"接在 {v(a['dc_bus']):.0f} V 母线上的阵列；开关的占空比决定阵列电压"),
-                 T("A circuit. A photovoltaic array at the left feeds an inductor in the upper line. After the inductor a transistor leads "
+                 T("A circuit. A photovoltaic array at the left, with a capacitor across it, feeds an inductor in the upper line. After the inductor a transistor leads "
                    "down to the lower line and a diode leads on to a capacitor, which is the DC bus. A block named tracker below the circuit "
                    "takes the voltage and the current of the array and sets the duty cycle of the transistor.",
-                   "一个电路。左边的光伏阵列接到上方导线中的电感。电感之后，一只晶体管向下接到下方导线，一只二极管通向电容，这只电容就是直流母线。"
+                   "一个电路。左边的光伏阵列两端并联一只电容，并接到上方导线中的电感。电感之后，一只晶体管向下接到下方导线，一只二极管通向电容，这只电容就是直流母线。"
                    "电路下方名为跟踪器的方框取得阵列的电压和电流，并设定晶体管的占空比。"))
     sch = Schematic(fig, y=22.0)
     array = sch.part("pv_module", (2, 5), mirror=True, label=T("array", "阵列"), side="left")
-    coil = sch.part("inductor", (8, 2), "left", label=sym("L"))
-    switch = sch.part("mosfet", (13, 5), label=sym("Q"), side="right")
-    diode = sch.part("diode", (18, 2), "right", label=sym("D"))
-    cap = sch.part("capacitor", (23, 5), label=T("DC bus", "直流母线"), value=f"{v(a['dc_bus']):.0f} V")
+    store = sch.part("capacitor", (7, 5), label=sym("C", "in"))
+    coil = sch.part("inductor", (12, 2), "left", label=sym("L"))
+    switch = sch.part("mosfet", (17, 5), label=sym("Q"), side="right")
+    diode = sch.part("diode", (22, 2), "right", label=sym("D"))
+    cap = sch.part("capacitor", (27, 5), label=T("DC bus", "直流母线"), value=f"{v(a['dc_bus']):.0f} V")
     sch.wire(array.pin("p"), (2, 2), coil.pin("a"))
-    sch.wire(coil.pin("b"), (13, 2), diode.pin("a"))
-    sch.wire((13, 2), switch.pin("d"))
-    sch.wire(diode.pin("k"), (23, 2), cap.pin("a"))
-    sch.wire(array.pin("n"), (2, 8), (23, 8), cap.pin("b"))
-    sch.wire(switch.pin("s"), (13, 8))
+    sch.wire((7, 2), store.pin("a"))
+    sch.wire(coil.pin("b"), (17, 2), diode.pin("a"))
+    sch.wire((17, 2), switch.pin("d"))
+    sch.wire(diode.pin("k"), (27, 2), cap.pin("a"))
+    sch.wire(array.pin("n"), (2, 8), (27, 8), cap.pin("b"))
+    sch.wire(store.pin("b"), (7, 8))
+    sch.wire(switch.pin("s"), (17, 8))
     gate = switch.pin("g")
     sch.box(gate[0] - 3, 11, 6, 3, [T("tracker", "跟踪器")], "accent f")
-    sch.arrow((2, 12.5), (gate[0] - 3, 12.5), sym("v") + ", " + sym("i"), side="below", thick=False)
+    sch.arrow((4, 8), (4, 12.5), cls="s2", thick=False)
+    sch.arrow((4, 12.5), (gate[0] - 3, 12.5), sym("v") + ", " + sym("i"), side="below", thick=False)
     sch.arrow((gate[0], 11), gate, sym("d"), side="right", thick=False)
     sch.draw()
     return fig
@@ -78,7 +82,7 @@ def fig_duty() -> Figure:
     plot.marker(v(a["v_mp"]), v(a["p_mp"]) / 1e3, "s2f")
     plot.marker(v(load["voltage_of_that_maximum"]), v(load["maximum_power_there"]) / 1e3, "s1f")
     plot.marker(v(load["voltage"]), v(load["power"]) / 1e3, "s4f")
-    plot.label(v(load["voltage"]), v(load["power"]) / 1e3, kw(v(load["power"])), "end", dx=-8.0, dy=-4.0)
+    plot.label(v(load["voltage"]), v(load["power"]) / 1e3, kw(v(load["power"])), "start", dx=6.0, dy=17.0)
     ticks = [0.0, 200.0, 400.0, 600.0]
     plot.xticks(ticks, ["0", "200", "400", "600 V"])
     for x in ticks:
@@ -135,7 +139,7 @@ def fig_conductance() -> Figure:
     plot.marker(v(a["v_mp"]), 1e3 * g, "inkf")
     plot.label(v(a["v_mp"]), 1e3 * g, f"{1e3 * g:.1f} mS", "end", dx=-6.0, dy=-8.0)
     plot.label(404.0, 92.0, T("raise the voltage", "升高电压"), "start")
-    plot.label(656.0, 92.0, T("lower the voltage", "降低电压"), "end")
+    plot.label(656.0, 40.0, T("lower the voltage", "降低电压"), "end")
     plot.xticks([400.0, 450.0, 500.0, 550.0, 600.0, 650.0], ["400", "450", "500", "550", "600", "650 V"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("conductance I/V", "电导 I/V")), ("line", "s2", T("incremental conductance −dI/dV", "电导增量 −dI/dV"))])
@@ -198,14 +202,14 @@ def fig_step(step: float = plant.MPPT_STEP) -> Figure:
                    "下图用对数坐标表示随步长的变化：从开路到达最大功率点的时间下降，稳态损失的功率上升。"), fixed=True)
     fig.text(6.0, small * 1.0, T(f"Step of {step:.0f} V: {reach} from open circuit", f"步长 {step:.0f} V：从开路出发需 {reach}"), "s")
     fig.text(6.0, small * 2.3, T(f"lost in steady state: {lost}", f"稳态损失：{lost}"), "s")
-    fig.text(6.0, small * 3.6, T(f"strays by up to {stray} while the edge passes", f"云的边缘经过时最多偏离 {stray}"), "s")
+    fig.text(6.0, small * 3.6, T(f"strays by up to {stray} under the cloud edge", f"云的边缘经过时离最大功率点最远 {stray}"), "s")
     plot = Plot(fig, 40, head, 380, upper, (-5.0, 45.0), (400.0, 560.0))
     plot.band(0.0, lab.EDGE)
     plot.grid([400.0, 450.0, 500.0, 550.0], ["400", "450", "500", unit("550", "V")], zero=False)
     plot.xaxis()
-    plot.curve([(t, lab.maximum_at(t)[0]) for t in range(-5, 46)], "sec dash")
     samples = [(t, x) for t, x, _ in lab.cloud(step)["samples"] if -5.0 <= t <= 45.0]
-    plot.curve(samples, "s2")
+    plot.curve(samples, "s2 thin")
+    plot.curve([(t, lab.maximum_at(t)[0]) for t in range(-5, 46)], "ink dash")
     plot.xticks([0.0, 15.0, 30.0, 45.0], ["0", "15", "30", "45 s"])
     low = Plot(fig, 40, head + upper + small * 2.4, 380, lower, (-0.3, 5.3), (-1.2, 2.6))
     for exponent, label in ((-1.0, "0.1"), (0.0, "1"), (1.0, "10"), (2.0, "100")):
@@ -219,7 +223,7 @@ def fig_step(step: float = plant.MPPT_STEP) -> Figure:
     low.marker(math.log2(step), math.log10(v(here["power_lost_at_standard_test_conditions"])), "s4f")
     low.xticks([math.log2(x) for x in lab.STEPS], [f"{x:.0f}" if x < lab.STEPS[-1] else f"{x:.0f} V" for x in lab.STEPS])
     fig.cursor = small * 0.4
-    fig.legend([("line", "s2", T("array voltage", "阵列电压")), ("dash", "sec", T("true maximum", "真实最大功率点")),
+    fig.legend([("line", "s2", T("array voltage", "阵列电压")), ("dash", "ink", T("true maximum", "真实最大功率点")),
                 ("box", "accent", T("edge of the cloud", "云的边缘")), ("line", "s1", T("time from open circuit, s", "从开路出发的时间，s")),
                 ("line", "s4", T("steady loss, W", "稳态损失，W"))])
     return fig
@@ -231,12 +235,12 @@ def step_step(step: float) -> dict:
         "number": step,
         "value": both(lambda: f"{step:.0f} V"),
         "alt": both(lambda: T(f"With steps of {step:.0f} V the tracker needs {reach} from open circuit to the maximum and loses {lost} in steady state; "
-                              f"while the edge of the cloud passes it strays by up to {stray} from the true maximum.",
-                              f"步长为 {step:.0f} V 时，跟踪器从开路到达最大功率点需 {reach}，稳态损失 {lost}；云的边缘经过时，它最多偏离真实最大功率点 {stray}。")),
+                              f"while the edge of the cloud passes it is up to {stray} away from the true maximum.",
+                              f"步长为 {step:.0f} V 时，跟踪器从开路到达最大功率点需 {reach}，稳态损失 {lost}；云的边缘经过时，它离真实最大功率点最远 {stray}。")),
         "readouts": [
             {"label": both(lambda: T("Open circuit to maximum", "从开路到最大功率点")), "value": both(lambda: reach)},
             {"label": both(lambda: T("Lost in steady state", "稳态损失")), "value": both(lambda: lost)},
-            {"label": both(lambda: T("Strays under the cloud edge by", "云的边缘经过时最多偏离")), "value": both(lambda: stray)},
+            {"label": both(lambda: T("Farthest from the maximum, cloud edge", "云的边缘经过时离最大功率点最远")), "value": both(lambda: stray)},
         ],
     }
 

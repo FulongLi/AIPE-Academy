@@ -22,7 +22,8 @@ Model
     perturb and observe      keep the direction if the power rose, reverse it if the power fell
     incremental conductance  raise the voltage if dI/dV > -I/V, lower it otherwise (the same step and period)
     cloud       the going of the cloud of the synthetic day: the irradiance rises in a straight line over the edge,
-                and the cell temperature follows the irradiance at once, as in plant_design.py
+                and the cell temperature follows the irradiance at once, as in plant_design.py; the tracker is
+                started five times in different places of its oscillation, and the start that strays farthest counts
 
 Assumptions
 -----------
@@ -108,11 +109,14 @@ def steady_conditions(seconds: float) -> tuple[float, float]:
 
 
 def track(step: float, start: float, begin: float, seconds: float, conditions=steady_conditions, method: str = "perturb-and-observe",
-          current=array_current) -> list[tuple[float, float, float]]:
-    """The tracker's samples (time in s, array voltage in V, array power in W), one per period."""
+          current=array_current, first: float | None = None) -> list[tuple[float, float, float]]:
+    """The tracker's samples (time in s, array voltage in V, array power in W), one per period.
+
+    `first` is the direction of the first step (+1 up, -1 down); left out, the tracker steps down from near open circuit and up otherwise."""
     voltage = start
     amps = current(voltage, *conditions(begin))
-    power, direction = voltage * amps, -1.0 if start > 0.9 * N * plant.PV_MODULE["v_oc_stc"] else 1.0
+    power = voltage * amps
+    direction = first if first is not None else (-1.0 if start > 0.9 * N * plant.PV_MODULE["v_oc_stc"] else 1.0)
     out = [(begin, voltage, power)]
     for k in range(1, round(seconds / PERIOD) + 1):
         time = begin + k * PERIOD
@@ -158,15 +162,28 @@ def climb(step: float, current=array_current, method: str = "perturb-and-observe
             "mean_voltage": q(sum(voltage for _, voltage, _ in tail) / len(tail), "V"), "mean_power": q(mean, "W"), "samples": samples}
 
 
+STARTS = ((0, 1.0), (1, 1.0), (2, 1.0), (3, 1.0), (0, -1.0))   # (periods later, direction of the first step)
+
+
+@functools.lru_cache(maxsize=None)
 def cloud(step: float, method: str = "perturb-and-observe") -> dict:
-    """The tracker while the cloud of the synthetic day uncovers the array."""
-    begin = CLOUD_WINDOW[0]
-    samples = track(step, maximum_at(begin)[0], begin, CLOUD_WINDOW[1] - begin, cloud_conditions, method)
-    stray = max(abs(voltage - maximum_at(time)[0]) for time, voltage, _ in samples if 0.0 <= time <= EDGE)
+    """The tracker while the cloud of the synthetic day uncovers the array.
+
+    Where the tracker stands in its oscillation when the edge arrives is chance, and how far it strays depends on
+    it. The tracker is therefore started five times, each from the true maximum under the cloud: one to three
+    periods later, and with its first step down instead of up. The start that strays farthest is the one reported."""
+    worst = None
+    for later, first in STARTS:
+        begin = CLOUD_WINDOW[0] + later * PERIOD
+        samples = track(step, maximum_at(begin)[0], begin, CLOUD_WINDOW[1] - begin, cloud_conditions, method, first=first)
+        stray = max(abs(voltage - maximum_at(time)[0]) for time, voltage, _ in samples if 0.0 <= time <= EDGE)
+        if worst is None or stray > worst[0]:
+            worst = (stray, samples)
+    stray, samples = worst
     late = [time for time, voltage, _ in samples if time >= EDGE and abs(voltage - maximum_at(time)[0]) > SETTLED * step]
     tail = [maximum_at(time)[1] - power for time, _, power in samples if time >= CLOUD_WINDOW[1] - 10.0]
     missed = sum((maximum_at(time)[1] - power) * PERIOD for time, _, power in samples if 0.0 <= time <= EDGE)
-    return {"largest_distance_from_the_maximum_during_the_edge": q(stray, "V"),
+    return {"largest_distance_from_the_maximum_during_the_edge": q(stray, "V"), "largest_distance_in_steps": q(stray / step, "1"),
             "time_to_find_the_maximum_after_the_edge": q(late[-1] + PERIOD - EDGE if late else 0.0, "s"),
             "power_lost_in_steady_state": q(sum(tail) / len(tail), "W"), "energy_missed_during_the_edge": q(missed, "J"), "samples": samples}
 

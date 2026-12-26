@@ -22,7 +22,7 @@ $$
 V_{array} = (1-d)\,V_{bus}
 $$
 
-The tracker is a small program. It measures the voltage $$v$$ and the current $$i$$ of the array and moves $$d$$, and with it the array voltage, to where their product is largest.
+The tracker is a small program. It measures the voltage and the current of the array, $$v$$ and $$i$$ in the figure, and moves $$d$$, and with it the array voltage, to where their product is largest. The capacitor across the array keeps that voltage steady while the switch works.
 
 ## A fixed load is right only once
 
@@ -42,13 +42,13 @@ The converter does better because it sets a voltage, not a resistance. The secon
 
 The simplest tracker knows nothing about the array. Every period it changes the voltage by one step $$\Delta V$$ and compares the power with the power before. If the power rose it keeps its direction; if it fell it turns round.
 
-It therefore never rests. At the maximum it steps past, turns, and steps past on the other side: three voltages, visited for ever. Near the maximum the curve is a parabola with a curvature $$k$$,
+It therefore never rests. At the maximum it steps past, turns, and steps past on the other side: three voltages, visited for ever. Near the maximum power $$P_{mp}$$, which lies at the voltage $$V_{mp}$$, the curve is close to a parabola with a constant $$k$$,
 
 $$
 P \approx P_{mp} - k\,(V - V_{mp})^2
 $$
 
-so the power given away grows with the square of the step. A step half as large costs a quarter of the power and takes twice as long to arrive.
+so the power given away grows roughly with the square of the step. A step half as large costs about a quarter of the power and takes twice as long to arrive.
 
 ## Incremental conductance
 
@@ -62,7 +62,9 @@ $$
 \frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0 \quad\Longrightarrow\quad -\frac{dI}{dV} = \frac{I}{V}
 $$
 
-Left of the maximum the incremental conductance $$-dI/dV$$ is smaller than the conductance $$I/V$$, and the voltage must rise; right of it the reverse. This is the same condition, read from the same two samples: in steady light and with the step of the design, the lab finds both methods taking the same decisions, sample for sample. What incremental conductance adds is a measure of how far the maximum is, which a tracker can use to shrink its step or to stand still.
+Left of the maximum the incremental conductance $$-dI/dV$$ is smaller than the conductance $$I/V$$, and the voltage must rise; right of it the reverse. This is the same condition, read from the same two samples. With a fixed step the two are one algorithm: at the step of the design the lab finds them taking the same decisions, sample for sample, and straying as far under a passing cloud.
+
+What the conductance form offers a designer is a quantity that falls to zero at the maximum, on which a step that shrinks, or a pause, can be built.
 
 ## A hill that is not the highest
 
@@ -80,9 +82,11 @@ Only a look at the whole curve, a sweep of the voltage from time to time, finds 
 
 *Figure 6. The tracker while the cloud of the synthetic day goes, and what the step costs. On the AIPE website the size of the step can be changed.*
 
-While the light changes, the power changes whatever the tracker does. Under a rising irradiance every step seems to help, so the tracker keeps its direction until the curve itself pushes back. With steps of 1 V it strays by up to 87.5 V while the cloud uncovers the array; with the 4 V of the design by 20.8 V.
+While the light changes, the power changes whatever the tracker does. Under a rising irradiance every step seems to help, so the tracker keeps its direction until the curve itself pushes back.
 
-A large step is not fooled, but it wastes power all day. The step of a design sits between the two, and ripple and noise, which this model leaves out, set a lower bound of their own.
+With steps of 1 V it strays by up to 111.6 V while the cloud uncovers the array; with the 4 V of the design by 21.0 V. How far depends on where in its oscillation the edge finds it; these are the worst of five starts.
+
+A large step is fooled less, but it wastes power all day. The step of a design sits between the two, and ripple and noise, which this model leaves out, set a lower bound of their own.
 
 ## Worked example
 
@@ -121,7 +125,7 @@ Predict first: with steps of 32 V, does the tracker still rest on the lower hill
 1. $$d = 1 - 480/800$$ = 0.40.
 2. It lowers the voltage: the power fell, so the step led away from the maximum, and the direction is reversed.
 3. $$-dI/dV$$ = 0.2 A/5 V = 0.040 S, and $$I/V$$ = 10 A/500 V = 0.020 S. The incremental conductance is the larger: right of the maximum. Check: 505 V × 9.8 A = 4949 W, less than 5000 W.
-4. The power given away falls to a quarter, because it goes with the square of the step. The time doubles.
+4. The power given away falls to about a quarter, because it goes roughly with the square of the step. The time doubles.
 5. No. The power would have risen without the step. The tracker cannot tell the effect of its step from the effect of the light, and it may be walking away from the maximum.
 
 </details>

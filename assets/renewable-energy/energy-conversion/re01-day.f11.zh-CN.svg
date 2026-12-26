@@ -3,7 +3,7 @@
 <desc id="figure-desc">一幅 24 小时的图，有三条曲线。阵列的功率在 6 时后上升，正午最大，18 时回到零。风力机的功率在接近零和约一半额定值之间起伏。负载在早晨有一个小峰，在傍晚有一个大峰。阵列和风力机曲线下的面积涂了阴影，直到一条竖线为止。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">功率是高度，能量是面积：一天的能量就是曲线下的面积</text>
-<text x="6" y="22.55" class="s secf">课程电站的合成日中阵列、风力机和负载的功率，单位 kW；阴影为到此刻累计的能量</text>
+<text x="6" y="22.55" class="s secf">课程电站的合成日中的功率，单位 kW：阵列和风力机在直流母线处，负载在交流侧；阴影为累计的能量</text>
 <g transform="translate(0 29.15)">
 <text x="6" y="7.33" class="s" text-anchor="start">到 22 时：</text>
 <text x="6" y="16.87" class="s" text-anchor="start">阵列 53.1 kWh，风力机 21.4 kWh</text>

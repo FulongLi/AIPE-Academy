@@ -32,7 +32,9 @@ $$
 E = \int_0^{T} P(t)\,dt \approx \sum_k P_k\,\Delta t
 $$
 
-The lab adds the samples $$P_k$$ of the day, one every quarter of an hour ($$\Delta t$$), which is the sum of [Rates, areas and first-order equations](../../foundations/mathematics/rates-areas-and-first-order-equations.md). The curves show why the two quantities must be kept apart. The array reaches the highest power of the two sources, yet the load, lower for most of the day, takes the largest area.
+Here $$T$$ is the period counted, one day. The lab adds the samples $$P_k$$ of the day, one every quarter of an hour ($$\Delta t$$), which is the sum of [Rates, areas and first-order equations](../../foundations/mathematics/rates-areas-and-first-order-equations.md).
+
+The curves show why the two quantities must be kept apart. The array reaches by far the highest power of the two sources for a few hours, yet the load takes the largest area, because it never stops.
 
 ## Full-load hours and capacity factor
 
@@ -46,7 +48,9 @@ $$
 t_{FL} = \frac{E}{P_{rated}}, \qquad CF = \frac{E}{P_{rated}\,T}
 $$
 
-A capacity factor belongs to a source at a site over a period, not to the machine alone: the sun sets and the wind drops, whatever the hardware could do. One synthetic day shows the idea. The value of a year needs the sun and the wind of a year.
+A capacity factor belongs to a source at a site over a period, not to the machine alone: the sun sets and the wind drops, whatever the hardware could do. Even at noon the array stays below its rating, which holds for cool cells, and the energy is counted at the DC bus, behind its converter.
+
+One synthetic day shows the idea. The value of a year needs the sun and the wind of a year.
 
 ## What the resource offers
 
@@ -60,7 +64,7 @@ $$
 p_{wind} = \tfrac{1}{2}\,\rho\,v^3
 $$
 
-The cube rules everything in wind power: a wind twice as fast carries eight times the power. At 6 m/s, the mean speed of the site, a square metre of wind carries 132 W, far less than full sunlight, but it may do so at night as well.
+The cube rules everything in wind power: a wind twice as fast carries eight times the power. At 6 m/s, the mean speed of the site, a square metre of wind carries 132 W, far less than full sunlight, but it may do so at night as well. The mean power of a wind that varies is higher than that, because the cube weighs the windy hours most.
 
 ## A chain multiplies
 
@@ -74,7 +78,9 @@ $$
 \eta = \eta_1\,\eta_2 \cdots \eta_n
 $$
 
-A chain is therefore never better than its weakest link. From the wind to the network that link is the rotor, which takes less than half of the power of the wind that meets it. The electronic links lose a few per cent each, and no improvement there repairs a poor first link.
+A chain is therefore never better than its weakest link. From the wind to the network that link is the rotor, which takes less than half of the power of the wind that meets it. That is physics more than workmanship: the air must still flow away behind the rotor, so no rotor can take it all.
+
+The electronic links lose a few per cent each.
 
 ## Worked example
 
@@ -82,7 +88,7 @@ The course plant on its synthetic day. Every value is assumed.
 
 1. The array is rated 8.84 kW and delivers 53.1 kWh to the DC bus: 6.0 h at full load, a capacity factor of 25.0 %.
 2. The turbine is rated 5 kW and delivers 24.1 kWh: 4.8 h at full load, a capacity factor of 20.1 %.
-3. The load takes 101.2 kWh. The two sources together deliver 77.2 kWh, which is 76.3 % of it, and not at the hours at which the load asks for it.
+3. The load takes 101.2 kWh. The two sources together deliver 77.2 kWh to the DC bus, which is 76.3 % of it before the loss of the inverter, and not at the hours at which the load asks for it.
 4. From the wind to the network: 0.42 for the rotor, 0.90 for generator and rectifier and 0.988 for the inverter multiply to 0.373.
 
 These are calculations on an assumed plant and a synthetic day, not a measurement.
@@ -97,7 +103,7 @@ python labs/renewable-energy/re_energy_and_efficiency.py --wind-speed 6
 
 The script needs only Python. It takes every parameter from [the design file of the plant](../../../labs/renewable-energy/plant_design.py), which prints the whole design when it is run.
 
-Predict first: by noon, has the array gathered half of the energy of its day? Has the load taken half of its own?
+Predict first: by noon, has the load taken half of the energy of its day?
 
 ## Check yourself
 

@@ -27,7 +27,8 @@ Assumptions
 -----------
 All parameters are representative and assumed. The bypass diode is ideal (no forward voltage) and there is one per
 module; modules in the field have several, each across a group of cells. The single-diode model has no reverse
-breakdown: a real cell breaks down long before the reverse voltages this model reaches without a diode.
+breakdown, and its reverse branch is its assumed shunt resistance: the reverse voltages and the heat it gives
+without a diode are those of the model, not of a real cell.
 
 Outputs
 -------
@@ -255,7 +256,7 @@ def analyse(shade: float = 500.0) -> dict:
                         "17 modules of the string at 1000 W/m2, one at the irradiance given."],
         "limitations": ["A calculation on an assumed module, not a measurement.",
                         "The single-diode model has no reverse breakdown: the reverse voltages without a diode are those of the model, "
-                        "and a real cell breaks down long before them.",
+                        "and the reverse branch is the assumed shunt resistance: they are not those of a real cell.",
                         "Modules in the field have several bypass diodes, each across a group of cells."],
     }
 

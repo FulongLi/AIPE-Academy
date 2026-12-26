@@ -23,8 +23,8 @@
         "zh-CN": "1 V"
       },
       "alt": {
-        "en": "With steps of 1 V the tracker needs 7.15 s from open circuit to the maximum and loses 0.1 W in steady state; while the edge of the cloud passes it strays by up to 87.5 V from the true maximum.",
-        "zh-CN": "步长为 1 V 时，跟踪器从开路到达最大功率点需 7.15 s，稳态损失 0.1 W；云的边缘经过时，它最多偏离真实最大功率点 87.5 V。"
+        "en": "With steps of 1 V the tracker needs 7.15 s from open circuit to the maximum and loses 0.1 W in steady state; while the edge of the cloud passes it is up to 111.6 V away from the true maximum.",
+        "zh-CN": "步长为 1 V 时，跟踪器从开路到达最大功率点需 7.15 s，稳态损失 0.1 W；云的边缘经过时，它离真实最大功率点最远 111.6 V。"
       },
       "readouts": [
         {
@@ -49,12 +49,12 @@
         },
         {
           "label": {
-            "en": "Strays under the cloud edge by",
-            "zh-CN": "云的边缘经过时最多偏离"
+            "en": "Farthest from the maximum, cloud edge",
+            "zh-CN": "云的边缘经过时离最大功率点最远"
           },
           "value": {
-            "en": "87.5 V",
-            "zh-CN": "87.5 V"
+            "en": "111.6 V",
+            "zh-CN": "111.6 V"
           }
         }
       ]
@@ -67,8 +67,8 @@
         "zh-CN": "2 V"
       },
       "alt": {
-        "en": "With steps of 2 V the tracker needs 3.60 s from open circuit to the maximum and loses 0.5 W in steady state; while the edge of the cloud passes it strays by up to 41.0 V from the true maximum.",
-        "zh-CN": "步长为 2 V 时，跟踪器从开路到达最大功率点需 3.60 s，稳态损失 0.5 W；云的边缘经过时，它最多偏离真实最大功率点 41.0 V。"
+        "en": "With steps of 2 V the tracker needs 3.60 s from open circuit to the maximum and loses 0.5 W in steady state; while the edge of the cloud passes it is up to 44.6 V away from the true maximum.",
+        "zh-CN": "步长为 2 V 时，跟踪器从开路到达最大功率点需 3.60 s，稳态损失 0.5 W；云的边缘经过时，它离真实最大功率点最远 44.6 V。"
       },
       "readouts": [
         {
@@ -93,12 +93,12 @@
         },
         {
           "label": {
-            "en": "Strays under the cloud edge by",
-            "zh-CN": "云的边缘经过时最多偏离"
+            "en": "Farthest from the maximum, cloud edge",
+            "zh-CN": "云的边缘经过时离最大功率点最远"
           },
           "value": {
-            "en": "41.0 V",
-            "zh-CN": "41.0 V"
+            "en": "44.6 V",
+            "zh-CN": "44.6 V"
           }
         }
       ]
@@ -111,8 +111,8 @@
         "zh-CN": "4 V"
       },
       "alt": {
-        "en": "With steps of 4 V the tracker needs 1.80 s from open circuit to the maximum and loses 2.4 W in steady state; while the edge of the cloud passes it strays by up to 20.8 V from the true maximum.",
-        "zh-CN": "步长为 4 V 时，跟踪器从开路到达最大功率点需 1.80 s，稳态损失 2.4 W；云的边缘经过时，它最多偏离真实最大功率点 20.8 V。"
+        "en": "With steps of 4 V the tracker needs 1.80 s from open circuit to the maximum and loses 2.4 W in steady state; while the edge of the cloud passes it is up to 21.0 V away from the true maximum.",
+        "zh-CN": "步长为 4 V 时，跟踪器从开路到达最大功率点需 1.80 s，稳态损失 2.4 W；云的边缘经过时，它离真实最大功率点最远 21.0 V。"
       },
       "readouts": [
         {
@@ -137,12 +137,12 @@
         },
         {
           "label": {
-            "en": "Strays under the cloud edge by",
-            "zh-CN": "云的边缘经过时最多偏离"
+            "en": "Farthest from the maximum, cloud edge",
+            "zh-CN": "云的边缘经过时离最大功率点最远"
           },
           "value": {
-            "en": "20.8 V",
-            "zh-CN": "20.8 V"
+            "en": "21.0 V",
+            "zh-CN": "21.0 V"
           }
         }
       ]
@@ -155,8 +155,8 @@
         "zh-CN": "8 V"
       },
       "alt": {
-        "en": "With steps of 8 V the tracker needs 0.95 s from open circuit to the maximum and loses 8.0 W in steady state; while the edge of the cloud passes it strays by up to 17.6 V from the true maximum.",
-        "zh-CN": "步长为 8 V 时，跟踪器从开路到达最大功率点需 0.95 s，稳态损失 8.0 W；云的边缘经过时，它最多偏离真实最大功率点 17.6 V。"
+        "en": "With steps of 8 V the tracker needs 0.95 s from open circuit to the maximum and loses 8.0 W in steady state; while the edge of the cloud passes it is up to 17.6 V away from the true maximum.",
+        "zh-CN": "步长为 8 V 时，跟踪器从开路到达最大功率点需 0.95 s，稳态损失 8.0 W；云的边缘经过时，它离真实最大功率点最远 17.6 V。"
       },
       "readouts": [
         {
@@ -181,8 +181,8 @@
         },
         {
           "label": {
-            "en": "Strays under the cloud edge by",
-            "zh-CN": "云的边缘经过时最多偏离"
+            "en": "Farthest from the maximum, cloud edge",
+            "zh-CN": "云的边缘经过时离最大功率点最远"
           },
           "value": {
             "en": "17.6 V",
@@ -199,8 +199,8 @@
         "zh-CN": "16 V"
       },
       "alt": {
-        "en": "With steps of 16 V the tracker needs 0.50 s from open circuit to the maximum and loses 28.4 W in steady state; while the edge of the cloud passes it strays by up to 25.4 V from the true maximum.",
-        "zh-CN": "步长为 16 V 时，跟踪器从开路到达最大功率点需 0.50 s，稳态损失 28.4 W；云的边缘经过时，它最多偏离真实最大功率点 25.4 V。"
+        "en": "With steps of 16 V the tracker needs 0.50 s from open circuit to the maximum and loses 28.4 W in steady state; while the edge of the cloud passes it is up to 25.5 V away from the true maximum.",
+        "zh-CN": "步长为 16 V 时，跟踪器从开路到达最大功率点需 0.50 s，稳态损失 28.4 W；云的边缘经过时，它离真实最大功率点最远 25.5 V。"
       },
       "readouts": [
         {
@@ -225,12 +225,12 @@
         },
         {
           "label": {
-            "en": "Strays under the cloud edge by",
-            "zh-CN": "云的边缘经过时最多偏离"
+            "en": "Farthest from the maximum, cloud edge",
+            "zh-CN": "云的边缘经过时离最大功率点最远"
           },
           "value": {
-            "en": "25.4 V",
-            "zh-CN": "25.4 V"
+            "en": "25.5 V",
+            "zh-CN": "25.5 V"
           }
         }
       ]
@@ -243,8 +243,8 @@
         "zh-CN": "32 V"
       },
       "alt": {
-        "en": "With steps of 32 V the tracker needs 0.25 s from open circuit to the maximum and loses 195.9 W in steady state; while the edge of the cloud passes it strays by up to 42.8 V from the true maximum.",
-        "zh-CN": "步长为 32 V 时，跟踪器从开路到达最大功率点需 0.25 s，稳态损失 195.9 W；云的边缘经过时，它最多偏离真实最大功率点 42.8 V。"
+        "en": "With steps of 32 V the tracker needs 0.25 s from open circuit to the maximum and loses 195.9 W in steady state; while the edge of the cloud passes it is up to 42.9 V away from the true maximum.",
+        "zh-CN": "步长为 32 V 时，跟踪器从开路到达最大功率点需 0.25 s，稳态损失 195.9 W；云的边缘经过时，它离真实最大功率点最远 42.9 V。"
       },
       "readouts": [
         {
@@ -269,12 +269,12 @@
         },
         {
           "label": {
-            "en": "Strays under the cloud edge by",
-            "zh-CN": "云的边缘经过时最多偏离"
+            "en": "Farthest from the maximum, cloud edge",
+            "zh-CN": "云的边缘经过时离最大功率点最远"
           },
           "value": {
-            "en": "42.8 V",
-            "zh-CN": "42.8 V"
+            "en": "42.9 V",
+            "zh-CN": "42.9 V"
           }
         }
       ]

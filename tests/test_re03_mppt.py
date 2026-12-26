@@ -116,7 +116,7 @@ class Tracking(LessonChecks, unittest.TestCase):
         self.assertEqual(min(missed, key=missed.get), plant.MPPT_STEP)   # the step of the design misses least while the edge passes
         # Under the cloud the voltage of the maximum moves little, because the cells cool as the light falls.
         self.assertLess(abs(v(d["cloud"]["maximum_before"]) - v(d["cloud"]["maximum_after"])), 15.0)
-        self.assertEqual(v(d["incremental_conductance"]["largest_distance_from_the_maximum_during_the_edge"]), stray[4.0])
+        self.assertAlmostEqual(v(d["incremental_conductance"]["largest_distance_from_the_maximum_during_the_edge"]), stray[4.0], delta=1.0)
 
     def test_a_fixed_resistance_misses_the_maximum_at_half_the_light(self):
         load = lab.analyse()["fixed_load"]

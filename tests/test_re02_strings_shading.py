@@ -36,7 +36,7 @@ class StringsAndShade(LessonChecks, unittest.TestCase):
             f(v(stc["module"]["p_mp"]), 1, "W"), f(stc["string"]["modules"], 0), kw(v(stc["string"]["p_mp"])), f(v(stc["string"]["v_mp"]), 0, "V"),
             kw(v(stc["array"]["p_mp"])), f(v(window["cold"]["cell_temperature"]), 0, "°C"), f(v(window["cold"]["v_oc"]), 0, "V"),
             f(v(window["dc_bus"]), 0, "V"), f(v(window["hot"]["v_mp"]), 0, "V"), f(v(d["inputs"]["shade"]), 0, "W/m²"),
-            kw(v(diodes["largest"]["power"])), kw(v(diodes["second"]["power"])), f(v(diodes["second"]["voltage"]), 0, "V"),
+            kw(v(diodes["largest"]["power"])), kw(v(diodes["second"]["power"])), kw(v(shade["sum_of_the_module_maxima"])),
             kw(v(bare["lost_to_mismatch"])), kw(v(diodes["lost_to_mismatch"])),
             f(v(cell["voltage_of_the_shaded_cell"]), 1, "V"), f(v(cell["heat_in_the_shaded_cell"]), 0, "W"),
             f(v(cell["power_of_one_cell_in_full_light"]), 1, "W"),
@@ -112,7 +112,7 @@ class StringsAndShade(LessonChecks, unittest.TestCase):
 
     def test_statements_of_the_lesson(self):
         text, zh = self.text(), self.text(language="zh-CN")
-        for phrase in ("Every value is assumed", "breaks down long before", "several bypass diodes"):
+        for phrase in ("Every value is assumed", "in this model", "several bypass diodes"):
             self.assertIn(phrase, text)
         for phrase in ("所有数值均为假设", "击穿", "（英文）"):
             self.assertIn(phrase, zh)
