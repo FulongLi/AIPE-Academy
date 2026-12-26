@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 610.18" width="290" height="402.17" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Dyn11：11 kV 绕组接成三角形，400 V 绕组接成中性点接地的星形</title>
+<desc id="figure-desc">一个电路，三个变压器铁心柱上下排列。左边，11 kV 绕组首尾相接成环，即三角形，线路 A、B、C 从它的三个角引出，所以每个绕组承受 11 kV 的线电压。右边，每个 400 V 绕组的一端接到线路 a、b 或 c，另一端汇接在中性点，中性点接地并引出为中性线 n，所以每个绕组承受 230.9 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Dyn11：11 kV 绕组接成三角形，400 V 绕组接</text>
+<text x="6" y="51.28" class="t">成中性点接地的星形</text>
+<text x="6" y="75.48" class="s secf">T1 的绕组联结：三个铁心柱，每柱上各有两侧的一个绕</text>
+<text x="6" y="99.68" class="s secf">组。理想绕组；数值为假设值</text>
+<g transform="translate(0 79.2)">
+<polyline points="88.3,52 205,52" class="ink"/>
+<polyline points="242.5,52 351.7,52" class="ink"/>
+<polyline points="242.5,112 295,112" class="ink"/>
+<polyline points="88.3,172 205,172" class="ink"/>
+<polyline points="242.5,172 351.7,172" class="ink"/>
+<polyline points="242.5,232 295,232" class="ink"/>
+<polyline points="88.3,292 205,292" class="ink"/>
+<polyline points="242.5,292 351.7,292" class="ink"/>
+<polyline points="242.5,352 295,352" class="ink"/>
+<polyline points="205,112 205,172" class="ink"/>
+<polyline points="205,232 205,292" class="ink"/>
+<polyline points="205,352 205,382 145,382 145,52" class="ink"/>
+<polyline points="295,112 295,382" class="ink"/>
+<polyline points="295,382 351.7,382" class="ink"/>
+<polyline points="295,382 295,412" class="ink"/>
+<path d="M 219.98 112 L 219.98 52" class="ink"/>
+<path d="M 227.5 52 L 227.5 112" class="ink"/>
+<path d="M 237.52 56.5 C 237.52 57.88 236.39 59.01 235 59.01 C 233.6 59.01 232.48 57.88 232.48 56.5 C 232.48 55.12 233.6 54 235 54 C 236.39 54 237.52 55.12 237.52 56.5 Z" class="ink inkf"/>
+<path d="M 215.02 56.5 C 215.02 57.88 213.89 59.01 212.5 59.01 C 211.1 59.01 209.98 57.88 209.98 56.5 C 209.98 55.12 211.1 54 212.5 54 C 213.89 54 215.02 55.12 215.02 56.5 Z" class="ink inkf"/>
+<path d="M 205 94 C 206.59 94 208.12 94.63 209.24 95.75 C 210.37 96.88 211 98.41 211 100 C 211 101.59 210.37 103.12 209.24 104.24 C 208.12 105.37 206.59 106 205 106" class="ink"/>
+<path d="M 205 82 C 208.31 82 211 84.69 211 88 C 211 91.32 208.31 94 205 94" class="ink"/>
+<path d="M 205 70 C 208.31 70 211 72.69 211 76 C 211 79.31 208.31 82 205 82" class="ink"/>
+<path d="M 205 58 C 208.31 58 211 60.69 211 64 C 211 65.59 210.37 67.12 209.24 68.25 C 208.12 69.37 206.59 70 205 70" class="ink"/>
+<path d="M 205 112 L 205 106" class="ink"/>
+<path d="M 205 52 L 205 58" class="ink"/>
+<path d="M 242.5 70 C 240.91 70 239.38 69.37 238.25 68.25 C 237.13 67.12 236.5 65.59 236.5 64 C 236.5 62.41 237.13 60.88 238.25 59.75 C 239.38 58.63 240.91 58 242.5 58" class="ink"/>
+<path d="M 242.5 82 C 239.18 82 236.5 79.31 236.5 76 C 236.5 72.69 239.18 70 242.5 70" class="ink"/>
+<path d="M 242.5 94 C 239.18 94 236.5 91.32 236.5 88 C 236.5 84.69 239.18 82 242.5 82" class="ink"/>
+<path d="M 242.5 106 C 239.18 106 236.5 103.31 236.5 100 C 236.5 98.41 237.13 96.88 238.25 95.75 C 239.38 94.63 240.91 94 242.5 94" class="ink"/>
+<path d="M 242.5 52 L 242.5 58" class="ink"/>
+<path d="M 242.5 112 L 242.5 106" class="ink"/>
+<path d="M 219.98 232 L 219.98 172" class="ink"/>
+<path d="M 227.5 172 L 227.5 232" class="ink"/>
+<path d="M 237.52 176.5 C 237.52 177.88 236.39 179 235 179 C 233.6 179 232.48 177.88 232.48 176.5 C 232.48 175.12 233.6 173.99 235 173.99 C 236.39 173.99 237.52 175.12 237.52 176.5 Z" class="ink inkf"/>
+<path d="M 215.02 176.5 C 215.02 177.88 213.89 179 212.5 179 C 211.1 179 209.98 177.88 209.98 176.5 C 209.98 175.12 211.1 173.99 212.5 173.99 C 213.89 173.99 215.02 175.12 215.02 176.5 Z" class="ink inkf"/>
+<path d="M 205 214 C 206.59 214 208.12 214.63 209.24 215.75 C 210.37 216.88 211 218.41 211 220 C 211 221.59 210.37 223.12 209.24 224.25 C 208.12 225.37 206.59 226 205 226" class="ink"/>
+<path d="M 205 202 C 208.31 202 211 204.69 211 208 C 211 211.31 208.31 214 205 214" class="ink"/>
+<path d="M 205 190 C 208.31 190 211 192.69 211 196 C 211 199.31 208.31 202 205 202" class="ink"/>
+<path d="M 205 178 C 208.31 178 211 180.69 211 184 C 211 185.59 210.37 187.12 209.24 188.25 C 208.12 189.37 206.59 190 205 190" class="ink"/>
+<path d="M 205 232 L 205 226" class="ink"/>
+<path d="M 205 172 L 205 178" class="ink"/>
+<path d="M 242.5 190 C 240.91 190 239.38 189.37 238.25 188.25 C 237.13 187.12 236.5 185.59 236.5 184 C 236.5 182.41 237.13 180.88 238.25 179.75 C 239.38 178.63 240.91 178 242.5 178" class="ink"/>
+<path d="M 242.5 202 C 239.18 202 236.5 199.31 236.5 196 C 236.5 192.69 239.18 190 242.5 190" class="ink"/>
+<path d="M 242.5 214 C 239.18 214 236.5 211.31 236.5 208 C 236.5 204.69 239.18 202 242.5 202" class="ink"/>
+<path d="M 242.5 226 C 239.18 226 236.5 223.31 236.5 220 C 236.5 218.41 237.13 216.88 238.25 215.75 C 239.38 214.63 240.91 214 242.5 214" class="ink"/>
+<path d="M 242.5 172 L 242.5 178" class="ink"/>
+<path d="M 242.5 232 L 242.5 226" class="ink"/>
+<path d="M 219.98 352 L 219.98 292" class="ink"/>
+<path d="M 227.5 292 L 227.5 352" class="ink"/>
+<path d="M 237.52 296.5 C 237.52 297.88 236.39 299 235 299 C 233.6 299 232.48 297.88 232.48 296.5 C 232.48 295.12 233.6 294 235 294 C 236.39 294 237.52 295.12 237.52 296.5 Z" class="ink inkf"/>
+<path d="M 215.02 296.5 C 215.02 297.88 213.89 299 212.5 299 C 211.1 299 209.98 297.88 209.98 296.5 C 209.98 295.12 211.1 294 212.5 294 C 213.89 294 215.02 295.12 215.02 296.5 Z" class="ink inkf"/>
+<path d="M 205 334 C 206.59 334 208.12 334.63 209.24 335.75 C 210.37 336.88 211 338.41 211 340 C 211 341.59 210.37 343.12 209.24 344.25 C 208.12 345.37 206.59 346 205 346" class="ink"/>
+<path d="M 205 322 C 208.31 322 211 324.69 211 328 C 211 331.31 208.31 334 205 334" class="ink"/>
+<path d="M 205 310 C 208.31 310 211 312.69 211 316 C 211 319.31 208.31 322 205 322" class="ink"/>
+<path d="M 205 298 C 208.31 298 211 300.69 211 304 C 211 305.59 210.37 307.12 209.24 308.25 C 208.12 309.37 206.59 310 205 310" class="ink"/>
+<path d="M 205 352 L 205 346" class="ink"/>
+<path d="M 205 292 L 205 298" class="ink"/>
+<path d="M 242.5 310 C 240.91 310 239.38 309.37 238.25 308.25 C 237.13 307.12 236.5 305.59 236.5 304 C 236.5 302.41 237.13 300.88 238.25 299.75 C 239.38 298.63 240.91 298 242.5 298" class="ink"/>
+<path d="M 242.5 322 C 239.18 322 236.5 319.31 236.5 316 C 236.5 312.69 239.18 310 242.5 310" class="ink"/>
+<path d="M 242.5 334 C 239.18 334 236.5 331.31 236.5 328 C 236.5 324.69 239.18 322 242.5 322" class="ink"/>
+<path d="M 242.5 346 C 239.18 346 236.5 343.31 236.5 340 C 236.5 338.41 237.13 336.88 238.25 335.75 C 239.38 334.63 240.91 334 242.5 334" class="ink"/>
+<path d="M 242.5 292 L 242.5 298" class="ink"/>
+<path d="M 242.5 352 L 242.5 346" class="ink"/>
+<path d="M 287.5 427 L 302.5 427" class="ink"/>
+<path d="M 290.5 430 L 299.5 430" class="ink"/>
+<path d="M 293.5 433 L 296.5 433" class="ink"/>
+<path d="M 295 412 L 295 427" class="ink"/>
+<path d="M 304 427 C 304 431.96 299.96 436 295 436 C 290.02 436 286 431.96 286 427 C 286 422.04 290.02 418 295 418 C 299.96 418 304 422.04 304 427 Z" class="ink"/>
+<circle cx="205" cy="172" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="295" cy="232" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="205" cy="292" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="295" cy="352" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="145" cy="52" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="295" cy="382" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="85" cy="52" r="3.3" class="ink white"/>
+<circle cx="355" cy="52" r="3.3" class="ink white"/>
+<circle cx="85" cy="172" r="3.3" class="ink white"/>
+<circle cx="355" cy="172" r="3.3" class="ink white"/>
+<circle cx="85" cy="292" r="3.3" class="ink white"/>
+<circle cx="355" cy="292" r="3.3" class="ink white"/>
+<circle cx="355" cy="382" r="3.3" class="ink white"/>
+<text x="71.5" y="58.26" class="" text-anchor="end">A</text>
+<text x="368.5" y="58.26" class="" text-anchor="start">a</text>
+<text x="71.5" y="178.26" class="" text-anchor="end">B</text>
+<text x="368.5" y="178.26" class="" text-anchor="start">b</text>
+<text x="71.5" y="298.26" class="" text-anchor="end">C</text>
+<text x="368.5" y="298.26" class="" text-anchor="start">c</text>
+<text x="368.5" y="388.26" class="" text-anchor="start">n</text>
+<text x="175" y="206.08" class="s" text-anchor="middle">三角形</text>
+<text x="258.25" y="253.26" class="s" text-anchor="end">星形</text>
+</g>
+<g transform="translate(0 524.31)">
+<text x="6" y="24.2" class="s secf">每个 11 kV 绕组承受 11 kV，每个 400 V 绕组承受</text>
+<text x="6" y="48.4" class="s secf">230.9 V：匝数比为 47.6。A、B 之间的绕组与 a 相绕</text>
+<text x="6" y="72.6" class="s secf">组在同一个铁心柱上。</text>
+</g>
+</svg>

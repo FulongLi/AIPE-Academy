@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 606.32" width="290" height="399.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电缆越长，电压降落越大：远在电流达到载流量之前，末端电压就已离开允许范围</title>
+<desc id="figure-desc">上图是 600 m 电缆对应的两个同一原点的箭头：电压降落 5.83 %，比末端电压所在的轴线低 11.8 度；电流 68.0 A，方向更低。下图是末端电压随长度变化的曲线，从 1 标幺值开始下降；虚线是允许范围的下限 0.95 标幺值，曲线在 529 m 处穿过它。在 600 m 处末端电压为 0.943 pu，低于允许范围，电缆损耗为 2.67 kW。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电缆越长，电压降落越大：远在电流达到载流量</text>
+<text x="6" y="51.28" class="t">之前，末端电压就已离开允许范围</text>
+<text x="6" y="75.48" class="s secf">上：电压降落和电流的相量，末端电压沿轴线方向，各长</text>
+<text x="6" y="99.68" class="s secf">度共用同一比例。下：首端为额定电压时，末端电压（标</text>
+<text x="6" y="123.88" class="s secf">幺值）随长度的变化。由假设数据计算，不是测量值</text>
+<g transform="translate(0 138.9)">
+<line x1="20.83" y1="30" x2="420" y2="30" class="zero thin"/>
+<line x1="36" y1="30" x2="179.7" y2="60.04" class="s4 thick"/>
+<polygon points="190.1,62.21 180.61,55.67 178.79,64.4" class="s4f" style="stroke:none"/>
+<line x1="36" y1="30" x2="90.08" y2="56.19" class="s2 thick"/>
+<polygon points="99.64,60.82 92.02,52.18 88.13,60.21" class="s2f" style="stroke:none"/>
+<text x="210.42" y="72.3" class="" text-anchor="middle">Δ<tspan font-style="italic">V</tspan></text>
+<text x="110.8" y="72.07" class="" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<line x1="58" y1="218.7" x2="424" y2="218.7" class="grid thin"/>
+<text x="48.9" y="224.54" class="s secf num" text-anchor="end">0.90</text>
+<line x1="58" y1="178.7" x2="424" y2="178.7" class="grid thin"/>
+<text x="48.9" y="184.54" class="s secf num" text-anchor="end">0.95</text>
+<line x1="58" y1="138.7" x2="424" y2="138.7" class="grid thin"/>
+<text x="48.9" y="144.54" class="s secf num" text-anchor="end">1.00</text>
+<text x="58" y="271.57" class="s secf num" text-anchor="middle">0</text>
+<text x="116.56" y="271.57" class="s secf num" text-anchor="middle">200</text>
+<text x="175.12" y="271.57" class="s secf num" text-anchor="middle">400</text>
+<text x="233.68" y="271.57" class="s secf num" text-anchor="middle">600</text>
+<text x="292.24" y="271.57" class="s secf num" text-anchor="middle">800</text>
+<text x="350.8" y="271.57" class="s secf num" text-anchor="middle">1000</text>
+<text x="409.36" y="271.57" class="s secf num" text-anchor="middle">1200</text>
+<line x1="58" y1="178.7" x2="424" y2="178.7" class="sec dash"/>
+<polyline points="58,138.7 87.28,145.95 116.56,153.33 145.84,160.85 175.12,168.54 204.4,176.39 233.68,184.42 262.96,192.64 292.24,201.06 321.52,209.7 350.8,218.59 380.08,227.72 409.36,237.15" class="s1 thick"/>
+<circle cx="87.28" cy="145.95" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="116.56" cy="153.33" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="145.84" cy="160.85" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="175.12" cy="168.54" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="204.4" cy="176.39" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="233.68" cy="184.42" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="262.96" cy="192.64" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="292.24" cy="201.06" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="321.52" cy="209.7" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="350.8" cy="218.59" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="380.08" cy="227.72" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="409.36" cy="237.15" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="233.68" cy="184.42" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="250.7" x2="424" y2="250.7" class="zero thin"/>
+<text x="6" y="309.12" class="num" text-anchor="start">600 m：末端电压 0.943 pu</text>
+<text x="6" y="334.15" class="num" text-anchor="start">低于允许范围</text>
+<text x="6" y="359.19" class="num" text-anchor="start">电缆损耗：2.67 kW</text>
+<text x="6" y="384.22" class="num" text-anchor="start">电流：68.0 A，载流量 200 A</text>
+</g>
+<g transform="translate(0 533.8)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s4 thick"/>
+<text x="48.48" y="30.88" class="s">电压降落</text>
+<line x1="129.24" y1="25.54" x2="162.62" y2="25.54" class="s2 thick"/>
+<text x="171.72" y="30.88" class="s">电流</text>
+<line x1="219.1" y1="25.54" x2="252.48" y2="25.54" class="s1 thick"/>
+<text x="261.59" y="30.88" class="s">末端电压</text>
+<line x1="6" y1="51.4" x2="39.38" y2="51.4" class="sec dash thick"/>
+<text x="48.48" y="56.74" class="s">假设的允许范围下限 0.95 pu</text>
+</g>
+</svg>

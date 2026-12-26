@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 563.46" width="290" height="371.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">四条极限围出发电机可以输出的范围，额定点正是其中三条的交点</title>
+<desc id="figure-desc">一个平面：横轴为无功功率，从 −40 到 70 kvar；纵轴为有功功率，从 0 到 60 kW。允许运行的区域右边以励磁电流极限的圆弧和 60 kVA 的定子电流极限圆弧为界，上边以原动机在 48 kW 的水平线为界，左边以静态稳定极限在 −33.3 kvar 的竖线为界。额定点（48 kW、36 kvar）位于两条圆弧与水平线的交点。水平线上的八个点是相量图中的八个励磁值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">四条极限围出发电机可以输出的范围，额定点正</text>
+<text x="6" y="51.28" class="t">是其中三条的交点</text>
+<text x="6" y="75.48" class="s secf">发电机组的有功功率与无功功率，单位 kW 和 kvar；向</text>
+<text x="6" y="99.68" class="s secf">右表示发电机发出无功。极限由假设的设计推出，不是测</text>
+<text x="6" y="123.88" class="s secf">量值</text>
+<g transform="translate(0 133.29)">
+<polygon points="80.18,221.7 80.18,221.7 80.18,66.86 310.87,66.86 310.87,66.86 313.26,70.26 315.6,73.7 317.89,77.17 320.12,80.68 322.29,84.21 324.41,87.78 326.47,91.38 328.48,95.01 330.43,98.67 332.32,102.36 334.15,106.07 335.93,109.81 337.65,113.58 339.31,117.37 340.91,121.19 342.45,125.02 343.93,128.88 345.34,132.76 346.7,136.67 348,140.59 349.24,144.53 350.41,148.49 351.52,152.46 352.57,156.45 353.56,160.46 354.48,164.47 355.35,168.51 356.15,172.55 356.88,176.61 357.55,180.67 358.16,184.75 358.71,188.83 359.19,192.92 359.61,197.02 359.96,201.13 360.25,205.23 360.47,209.35 360.63,213.46 360.73,217.58 360.76,221.7 360.76,221.7" class="t1" style="stroke:none"/>
+<line x1="58" y1="221.7" x2="424" y2="221.7" class="grid thin"/>
+<text x="48.9" y="227.54" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="157.18" x2="424" y2="157.18" class="grid thin"/>
+<text x="48.9" y="163.02" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="92.66" x2="424" y2="92.66" class="grid thin"/>
+<text x="48.9" y="98.51" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="28.15" x2="424" y2="28.15" class="grid thin"/>
+<text x="48.9" y="33.99" class="s secf num" text-anchor="end">60</text>
+<line x1="58" y1="221.7" x2="424" y2="221.7" class="zero thin"/>
+<line x1="58" y1="21.7" x2="58" y2="221.7" class="grid thin"/>
+<line x1="124.55" y1="21.7" x2="124.55" y2="221.7" class="grid thin"/>
+<line x1="191.09" y1="21.7" x2="191.09" y2="221.7" class="grid thin"/>
+<line x1="257.64" y1="21.7" x2="257.64" y2="221.7" class="grid thin"/>
+<line x1="324.18" y1="21.7" x2="324.18" y2="221.7" class="grid thin"/>
+<line x1="390.73" y1="21.7" x2="390.73" y2="221.7" class="grid thin"/>
+<text x="124.55" y="242.56" class="s secf num" text-anchor="middle">−20</text>
+<text x="191.09" y="242.56" class="s secf num" text-anchor="middle">0</text>
+<text x="257.64" y="242.56" class="s secf num" text-anchor="middle">20</text>
+<text x="324.18" y="242.56" class="s secf num" text-anchor="middle">40</text>
+<text x="390.73" y="242.56" class="s secf num" text-anchor="middle">60</text>
+<polyline points="390.73,221.7 390.61,214.94 390.24,208.2 389.63,201.47 388.78,194.76 387.69,188.09 386.36,181.46 384.8,174.87 382.99,168.35 380.96,161.89 378.69,155.5 376.19,149.19 373.47,142.97 370.52,136.85 367.36,130.83 363.98,124.92 360.39,119.13 356.6,113.47 352.6,107.93 348.41,102.54 344.02,97.29 339.45,92.19 334.7,87.25 329.77,82.47 324.67,77.86 319.41,73.43 314,69.18 308.43,65.11 302.73,61.24 296.88,57.56 290.91,54.08 284.81,50.8 278.61,47.74 272.29,44.88 265.88,42.24 259.37,39.82 252.78,37.62 246.12,35.65 239.39,33.9 232.6,32.38 225.76,31.09 218.87,30.03 211.96,29.21 205.02,28.62 198.06,28.27 191.09,28.15 184.12,28.27 177.16,28.62 170.22,29.21 163.31,30.03 156.42,31.09 149.58,32.38 142.79,33.9 136.06,35.65 129.4,37.62 122.81,39.82 116.31,42.24 109.89,44.88 103.58,47.74 97.37,50.8 91.27,54.08 85.3,57.56 79.46,61.24 73.75,65.11 68.18,69.18 62.77,73.43" class="s1 thick"/>
+<polyline points="360.76,221.7 360.75,219.32 360.72,216.95 360.67,214.58 360.59,212.2 360.5,209.83 360.38,207.46 360.24,205.09 360.08,202.72 359.9,200.35 359.69,197.99 359.47,195.62 359.23,193.26 358.96,190.9 358.67,188.55 358.36,186.19 358.03,183.84 357.68,181.49 357.31,179.14 356.91,176.8 356.5,174.46 356.06,172.12 355.61,169.79 355.13,167.46 354.63,165.14 354.11,162.82 353.57,160.5 353.01,158.19 352.43,155.89 351.82,153.59 351.2,151.29 350.56,149 349.89,146.72 349.21,144.44 348.5,142.16 347.78,139.9 347.03,137.64 346.26,135.38 345.48,133.13 344.67,130.89 343.84,128.66 342.99,126.43 342.13,124.21 341.24,122 340.33,119.79 339.4,117.6 338.46,115.41 337.49,113.23 336.5,111.05 335.5,108.89 334.47,106.73 333.43,104.59 332.37,102.45 331.28,100.32 330.18,98.2 329.06,96.09 327.92,93.99 326.76,91.9 325.58,89.82 324.39,87.75 323.17,85.68 321.94,83.63 320.69,81.59 319.42,79.56 318.13,77.55 316.82,75.54 315.5,73.54 314.15,71.56 312.79,69.58 311.42,67.62 310.02,65.67 308.61,63.73 307.18,61.8 305.73,59.89 304.26,57.99 302.78,56.1 301.28,54.22 299.77,52.36 298.23,50.51 296.68,48.67 295.12,46.84 293.54,45.03 291.94,43.23 290.32,41.45 288.69,39.68 287.05,37.92 285.39,36.18 283.71,34.45 282.01,32.73 280.31,31.03 278.58,29.35 276.84,27.68 275.09,26.02 273.32,24.38 271.54,22.75" class="s3 thick"/>
+<polyline points="58,66.86 424,66.86" class="s2 thick"/>
+<polyline points="80.18,221.7 80.18,21.7" class="s4 thick"/>
+<circle cx="126.76" cy="66.86" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="157.53" cy="66.86" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="190.47" cy="66.86" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="217.66" cy="66.86" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="242.01" cy="66.86" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="264.65" cy="66.86" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="286.15" cy="66.86" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="310.87" cy="66.86" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="321.49" y="56.24" class="s" text-anchor="start">额定点</text>
+<line x1="58" y1="221.7" x2="424" y2="221.7" class="zero thin"/>
+</g>
+<g transform="translate(0 390.79)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">定子电流：60 kVA</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s3 thick"/>
+<text x="48.48" y="78.44" class="s">励磁电流：电动势 2.53 pu</text>
+<line x1="270.77" y1="73.1" x2="304.15" y2="73.1" class="s2 thick"/>
+<text x="313.25" y="78.44" class="s">原动机：48 kW</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="s4 thick"/>
+<text x="48.48" y="104.31" class="s">静态稳定：−33.3 kvar</text>
+<circle cx="246.9" cy="98.97" r="6.07" class="secf" style="stroke:none"/>
+<text x="263.52" y="104.31" class="s">图 2 的八个励磁值</text>
+<text x="6" y="135.19" class="s secf">阴影：发电机可以运行的区域。稳定线是这个模型在功角</text>
+<text x="6" y="159.39" class="s secf">90° 处的极限；实际电机要与它保持裕度。</text>
+</g>
+</svg>

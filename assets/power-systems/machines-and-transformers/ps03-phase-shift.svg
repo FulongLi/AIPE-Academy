@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 316.3" width="720" height="517.59" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The voltage across a delta winding is the difference of two phase voltages: 30° ahead and longer by the square root of three</title>
+<desc id="figure-desc">A phasor diagram. The three phase voltages of the 11 kV side, A, B and C, are 120 degrees apart, A pointing right. The negative of B stands on the tip of A, and the sum, the line voltage from A to B, points 30° above A and is 1.73 times as long. The phase voltage a of the 400 V side lies along that line voltage: 1 per unit long and 30° ahead of A.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The voltage across a delta winding is the difference of two phase voltages: 30°</text>
+<text x="6" y="23.83" class="t">ahead and longer by the square root of three</text>
+<text x="6" y="34.47" class="s secf">Phasors in per unit of the phase voltage of each side: the 11 kV phase voltages, the voltage of the</text>
+<text x="6" y="45.1" class="s secf">winding between A and B, and the 400 V phase voltage that this winding induces. Ideal windings</text>
+<g transform="translate(0 42.58)">
+<line x1="114.26" y1="114" x2="420" y2="114" class="zero thin"/>
+<polyline points="203.08,114 203.03,112.12 202.88,110.24 202.64,108.38 202.3,106.52 201.86,104.69 201.32,102.89 200.69,101.12 199.97,99.38 199.16,97.68 198.26,96.02" class="sec thin"/>
+<line x1="167.13" y1="114" x2="268.59" y2="114" class="s1 thick"/>
+<polygon points="272.87,114 268.59,112.2 268.59,115.8" class="s1f" style="stroke:none"/>
+<line x1="167.13" y1="114" x2="116.39" y2="201.87" class="s2 thick"/>
+<polygon points="114.26,205.58 117.95,202.77 114.84,200.97" class="s2f" style="stroke:none"/>
+<line x1="167.13" y1="114" x2="116.39" y2="26.13" class="s3 thick"/>
+<polygon points="114.26,22.42 114.84,27.03 117.95,25.23" class="s3f" style="stroke:none"/>
+<line x1="272.87" y1="114" x2="323.61" y2="26.13" class="s2 dash thick"/>
+<polygon points="325.74,22.42 322.05,25.23 325.16,27.03" class="s2f" style="stroke:none"/>
+<line x1="167.13" y1="114" x2="322.04" y2="24.56" class="sec thick"/>
+<polygon points="325.74,22.42 321.14,23.01 322.94,26.12" class="secf" style="stroke:none"/>
+<line x1="167.13" y1="114" x2="255" y2="63.27" class="s4 thick"/>
+<polygon points="258.71,61.13 254.1,61.71 255.9,64.82" class="s4f" style="stroke:none"/>
+<text x="278.97" y="122.88" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">A</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="110.51" y="214.84" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">B</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="110.51" y="18.72" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">C</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="308.99" y="76.58" class="" text-anchor="middle">−<tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">B</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="335.43" y="19.61" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">AB</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="241.22" y="65.35" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="211.34" y="104.72" class="s" text-anchor="middle">30°</text>
+</g>
+<g transform="translate(0 263.87)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s1 thick"/>
+<text x="23.11" y="11.37" class="s">11 kV phase voltages A, B, C (blue, orange, green)</text>
+<line x1="6" y1="20.39" x2="19.44" y2="20.39" class="sec thick"/>
+<text x="23.11" y="22.73" class="s">voltage of the delta winding between A and B</text>
+<line x1="217.8" y1="20.39" x2="231.25" y2="20.39" class="s4 thick"/>
+<text x="234.92" y="22.73" class="s">400 V phase voltage a: 30° ahead of A</text>
+<text x="6" y="36.3" class="s secf">On a clock face with the 11 kV phasor at twelve, the 400 V phasor points to eleven: 30° ahead. That is</text>
+<text x="6" y="46.93" class="s secf">the 11 of Dyn11.</text>
+</g>
+</svg>

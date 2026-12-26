@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 219.29" width="720" height="358.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The transformer costs voltage mainly through reactive power, the cable through active power</title>
+<desc id="figure-desc">Two stacked bars on one scale from 0 to 4 per cent. The transformer costs 1.10 %: 0.32 % from its resistance and the active power and 0.78 % from its reactance and the reactive power. Cable A costs 3.77 %: 3.36 % from resistance and active power and 0.41 % from reactance and reactive power.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The transformer costs voltage mainly through reactive power, the cable through</text>
+<text x="6" y="23.83" class="t">active power</text>
+<text x="6" y="34.47" class="s secf">Voltage that each element costs in the base case, in per cent of nominal: the parts r p and x q of the</text>
+<text x="6" y="45.1" class="s secf">approximation. Calculated from assumed data, not measured</text>
+<g transform="translate(0 45.89)">
+<line x1="58" y1="15.07" x2="58" y2="111.07" class="grid thin"/>
+<line x1="151" y1="15.07" x2="151" y2="111.07" class="grid thin"/>
+<line x1="244" y1="15.07" x2="244" y2="111.07" class="grid thin"/>
+<line x1="337" y1="15.07" x2="337" y2="111.07" class="grid thin"/>
+<line x1="430" y1="15.07" x2="430" y2="111.07" class="grid thin"/>
+<text x="58" y="120.23" class="s secf num" text-anchor="middle">0</text>
+<text x="151" y="120.23" class="s secf num" text-anchor="middle">1</text>
+<text x="244" y="120.23" class="s secf num" text-anchor="middle">2</text>
+<text x="337" y="120.23" class="s secf num" text-anchor="middle">3</text>
+<text x="430" y="120.23" class="s secf num" text-anchor="middle">4 %</text>
+<line x1="58" y1="111.07" x2="430" y2="111.07" class="zero thin"/>
+<text x="58" y="15.4" class="s num" text-anchor="start">transformer T1: 1.10 %</text>
+<rect x="58.00" y="23.07" width="28.89" height="20.00" class="s1f" style="stroke:none"/>
+<rect x="87.89" y="23.07" width="71.18" height="20.00" class="s2f" style="stroke:none"/>
+<text x="58" y="79.4" class="s num" text-anchor="start">cable A: 3.77 %</text>
+<rect x="58.00" y="87.07" width="311.86" height="20.00" class="s1f" style="stroke:none"/>
+<rect x="370.86" y="87.07" width="36.88" height="20.00" class="s2f" style="stroke:none"/>
+</g>
+<g transform="translate(0 173.83)">
+<rect x="6" y="10.12" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="15.77" class="s">r p: resistance times active power</text>
+<rect x="169.89" y="10.12" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="180.16" y="15.77" class="s">x q: reactance times reactive power</text>
+<text x="6" y="29.33" class="s secf">T1 is 0.01 + j0.0387 pu and delivers 31.8 kW and 19.8 kvar to bus 2; cable A is 0.08 + j0.02 pu. The</text>
+<text x="6" y="39.97" class="s secf">solver gives 1.10 % for the transformer and 3.77 % for the cable.</text>
+</g>
+</svg>
