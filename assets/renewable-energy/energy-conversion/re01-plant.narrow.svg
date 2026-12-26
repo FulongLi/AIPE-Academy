@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 665.61" width="290" height="438.7" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">The course plant: three sources on one DC bus, one inverter to the network</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 691.26" width="290" height="455.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The course plant: array, battery and turbine on one DC bus, one inverter to the network</title>
 <desc id="figure-desc">A single-line diagram from top to bottom. A photovoltaic array, a battery and a wind turbine each stand behind a converter of their own on a common DC bus of 800 V. Below the bus an inverter leads to the AC bus, from which the site load hangs and a line leads on to the network.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">The course plant: three sources on one</text>
-<text x="6" y="51.28" class="t">DC bus, one inverter to the network</text>
-<text x="6" y="75.48" class="s secf">Single-line diagram; every square with a</text>
-<text x="6" y="99.68" class="s secf">diagonal is a power converter. All values are</text>
-<text x="6" y="123.88" class="s secf">assumed.</text>
-<g transform="translate(0 130.33)">
+<text x="6" y="25.64" class="t">The course plant: array, battery and</text>
+<text x="6" y="51.28" class="t">turbine on one DC bus, one inverter to</text>
+<text x="6" y="76.92" class="t">the network</text>
+<text x="6" y="101.12" class="s secf">Single-line diagram; every square with a</text>
+<text x="6" y="125.32" class="s secf">diagonal is a power converter. All values are</text>
+<text x="6" y="149.52" class="s secf">assumed.</text>
+<g transform="translate(0 155.98)">
 <polyline points="87.77,127 87.77,157" class="ink"/>
 <polyline points="192.77,127 192.77,157" class="ink"/>
 <polyline points="297.77,127 297.77,157" class="ink"/>
@@ -89,7 +90,7 @@
 <text x="132.77" y="418.26" class="" text-anchor="end">site load</text>
 <text x="261.77" y="452.01" class="" text-anchor="start">network</text>
 </g>
-<g transform="translate(0 603.94)">
+<g transform="translate(0 629.58)">
 <text x="6" y="24.2" class="s secf">Array 8.84 kW, battery 20.48 kWh, turbine</text>
 <text x="6" y="48.4" class="s secf">5 kW, inverter 10 kW</text>
 </g>

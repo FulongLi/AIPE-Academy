@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 461.51" width="290" height="304.18" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">组串：每块组件流过同一个电流，每块组件旁并联一只旁路二极管</title>
-<desc id="figure-desc">一个电路。三块光伏组件自上而下串联，上端是正端子，下端是负端子。每块组件两端并联一只方向朝上的二极管。中间的组件被标为受遮挡，电流路径经过上下两块组件，并从中间那块组件的二极管流过。</desc>
+<desc id="figure-desc">一个电路。三块光伏组件自上而下串联，上端是正端子，下端是负端子。每块组件两端并联一只方向朝上的二极管。中间的组件被标为受遮挡，电流路径经过上下两块组件，并从中间那块组件的二极管流过。每只二极管的阴极接在组件的正极一侧。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">组串：每块组件流过同一个电流，每块组件旁并</text>
 <text x="6" y="51.28" class="t">联一只旁路二极管</text>
@@ -33,11 +33,11 @@
 <path d="M 216.94 70 L 223.48 68.17 L 220.42 64.16 Z" class="inkf" style="stroke:none"/>
 <path d="M 229.69 73.75 L 221.95 79.68" class="ink"/>
 <path d="M 216.94 83.5 L 223.48 81.67 L 220.42 77.66 Z" class="inkf" style="stroke:none"/>
-<path d="M 285.19 89.5 L 277.69 74.5" class="ink"/>
-<path d="M 292.69 74.5 L 285.19 89.5" class="ink"/>
-<path d="M 277.69 74.5 L 292.69 74.5" class="ink"/>
+<path d="M 285.19 74.5 L 292.69 89.5" class="ink"/>
+<path d="M 277.69 89.5 L 285.19 74.5" class="ink"/>
 <path d="M 292.69 89.5 L 277.69 89.5" class="ink"/>
-<path d="M 285.19 112 L 285.19 52" class="ink"/>
+<path d="M 277.69 74.5 L 292.69 74.5" class="ink"/>
+<path d="M 285.19 52 L 285.19 112" class="ink"/>
 <path d="M 195.19 142 L 195.19 149.5" class="ink"/>
 <path d="M 195.19 194.5 L 195.19 202" class="ink"/>
 <path d="M 211.69 149.5 L 178.69 149.5 L 178.69 194.5 L 211.69 194.5 Z" class="ink"/>
@@ -49,11 +49,11 @@
 <path d="M 216.94 160 L 223.48 158.17 L 220.42 154.16 Z" class="inkf" style="stroke:none"/>
 <path d="M 229.69 163.75 L 221.95 169.68" class="ink"/>
 <path d="M 216.94 173.5 L 223.48 171.67 L 220.42 167.66 Z" class="inkf" style="stroke:none"/>
-<path d="M 285.19 179.5 L 277.69 164.5" class="s2 thick"/>
-<path d="M 292.69 164.5 L 285.19 179.5" class="s2 thick"/>
-<path d="M 277.69 164.5 L 292.69 164.5" class="s2 thick"/>
+<path d="M 285.19 164.5 L 292.69 179.5" class="s2 thick"/>
+<path d="M 277.69 179.5 L 285.19 164.5" class="s2 thick"/>
 <path d="M 292.69 179.5 L 277.69 179.5" class="s2 thick"/>
-<path d="M 285.19 202 L 285.19 142" class="s2 thick"/>
+<path d="M 277.69 164.5 L 292.69 164.5" class="s2 thick"/>
+<path d="M 285.19 142 L 285.19 202" class="s2 thick"/>
 <path d="M 195.19 232 L 195.19 239.5" class="ink"/>
 <path d="M 195.19 284.5 L 195.19 292" class="ink"/>
 <path d="M 211.69 239.5 L 178.69 239.5 L 178.69 284.5 L 211.69 284.5 Z" class="ink"/>
@@ -65,11 +65,11 @@
 <path d="M 216.94 250 L 223.48 248.17 L 220.42 244.16 Z" class="inkf" style="stroke:none"/>
 <path d="M 229.69 253.75 L 221.95 259.68" class="ink"/>
 <path d="M 216.94 263.5 L 223.48 261.67 L 220.42 257.66 Z" class="inkf" style="stroke:none"/>
-<path d="M 285.19 269.5 L 277.69 254.5" class="ink"/>
-<path d="M 292.69 254.5 L 285.19 269.5" class="ink"/>
-<path d="M 277.69 254.5 L 292.69 254.5" class="ink"/>
+<path d="M 285.19 254.5 L 292.69 269.5" class="ink"/>
+<path d="M 277.69 269.5 L 285.19 254.5" class="ink"/>
 <path d="M 292.69 269.5 L 277.69 269.5" class="ink"/>
-<path d="M 285.19 292 L 285.19 232" class="ink"/>
+<path d="M 277.69 254.5 L 292.69 254.5" class="ink"/>
+<path d="M 285.19 232 L 285.19 292" class="ink"/>
 <line x1="150.19" y1="262" x2="150.19" y2="212.62" class="s2 thick"/>
 <polygon points="150.19,202 145.73,212.62 154.65,212.62" class="s2f" style="stroke:none"/>
 <circle cx="195.19" cy="37" r="2.55" class="inkf" style="stroke:none"/>

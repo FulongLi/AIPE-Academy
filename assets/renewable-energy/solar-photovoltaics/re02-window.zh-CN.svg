@@ -21,7 +21,7 @@
 <polyline points="40,47.65 87.5,54.65 135,61.69 182.5,68.78 230,75.9 277.5,83.05 325,90.24 372.5,97.47 420,104.73" class="s1 thick"/>
 <polyline points="40,93.75 87.5,101.15 135,108.53 182.5,115.88 230,123.2 277.5,130.48 325,137.73 372.5,144.93 420,152.09" class="s2 thick"/>
 <circle cx="40" cy="47.65" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="48" y="42.65" class="s" text-anchor="start">749 V</text>
+<text x="42" y="71.65" class="s" text-anchor="start">749 V</text>
 <circle cx="325.8" cy="137.85" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 <text x="331.8" y="130.85" class="s" text-anchor="start">478 V</text>
 <text x="40" y="173.17" class="s secf num" text-anchor="middle">−10</text>
@@ -37,5 +37,7 @@
 <text x="83.56" y="17.23" class="s">最大功率点电压</text>
 <line x1="148.89" y1="14.89" x2="162.33" y2="14.89" class="sec dash thick"/>
 <text x="166" y="17.23" class="s">直流母线，800 V</text>
+<circle cx="240.5" cy="14.89" r="2.44" class="s2f" style="stroke:none"/>
+<text x="247.47" y="17.23" class="s">合成日中电池片最热的时刻</text>
 </g>
 </svg>

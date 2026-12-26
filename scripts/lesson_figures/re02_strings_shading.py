@@ -34,9 +34,9 @@ def fig_string() -> Figure:
                    "图中画出一个组串 18 块组件中的 3 块；中间一块被遮挡，组串电流从它的旁路二极管流过"),
                  T("A circuit. Three photovoltaic modules are connected in series, one above the other, between a positive terminal at the "
                    "top and a negative terminal at the bottom. A diode is connected across each module, pointing upwards. The middle module "
-                   "is highlighted as shaded, and the current path runs through the two outer modules and through the diode of the middle one.",
+                   "is highlighted as shaded, and the current path runs through the two outer modules and through the diode of the middle one. Each diode has its cathode at the positive side of its module.",
                    "一个电路。三块光伏组件自上而下串联，上端是正端子，下端是负端子。每块组件两端并联一只方向朝上的二极管。"
-                   "中间的组件被标为受遮挡，电流路径经过上下两块组件，并从中间那块组件的二极管流过。"))
+                   "中间的组件被标为受遮挡，电流路径经过上下两块组件，并从中间那块组件的二极管流过。每只二极管的阴极接在组件的正极一侧。"))
     sch = Schematic(fig, y=22)
     names = (T("lit", "受光"), T("shaded", "被遮挡"), T("lit", "受光"))
     path = "s2 thick"
@@ -46,7 +46,7 @@ def fig_string() -> Figure:
         y = 4 + 6 * k
         shaded = k == 1
         module = sch.part("pv_module", (4, y), mirror=True, label=name, side="left", accent=shaded)
-        diode = sch.part("diode", (10, y), "down", label=sym("D", str(k + 1)), cls=path if shaded else "ink")
+        diode = sch.part("diode", (10, y), "up", label=sym("D", str(k + 1)), cls=path if shaded else "ink")
         sch.wire((4, y - 3), (4, y - 2), cls=path)
         sch.wire((4, y + 2), (4, y + 3), cls=path)
         sch.wire((4, y - 3), (10, y - 3), (10, y - 2), cls=path if shaded else "ink")
@@ -108,13 +108,14 @@ def fig_window() -> Figure:
     plot.curve([(v(r["cell_temperature"]), v(r["v_oc"])) for r in rows], "s1 thick")
     plot.curve([(v(r["cell_temperature"]), v(r["v_mp"])) for r in rows], "s2 thick")
     plot.marker(v(cold["cell_temperature"]), v(cold["v_oc"]), "s1f")
-    plot.label(v(cold["cell_temperature"]), v(cold["v_oc"]), f"{v(cold['v_oc']):.0f} V", "start", dx=8.0, dy=-5.0)
+    plot.label(v(cold["cell_temperature"]), v(cold["v_oc"]), f"{v(cold['v_oc']):.0f} V", "start", dx=2.0, dy=24.0)
     plot.marker(v(hot["cell_temperature"]), v(hot["v_mp"]), "s2f")
     plot.label(v(hot["cell_temperature"]), v(hot["v_mp"]), f"{v(hot['v_mp']):.0f} V", "start", dx=6.0, dy=-7.0)
     plot.xticks([-10.0, 10.0, 30.0, 50.0, 70.0], [f"{MINUS}10", "10", "30", "50", "70 °C"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "s1", T("open circuit", "开路电压")), ("line", "s2", T("maximum power point", "最大功率点电压")),
-                ("dash", "sec", T(f"DC bus, {bus:.0f} V", f"直流母线，{bus:.0f} V"))])
+                ("dash", "sec", T(f"DC bus, {bus:.0f} V", f"直流母线，{bus:.0f} V")),
+                ("dot", "s2f", T("warmest cell of the synthetic day", "合成日中电池片最热的时刻"))])
     return fig
 
 
@@ -127,8 +128,8 @@ def fig_reverse() -> Figure:
     points = [(0.02 * k, lab.module_voltage(0.02 * k, shade)) for k in range(0, 451)]
     fig = Figure(214, T("Forced to carry more than its own current, the shaded module turns from source to load",
                         "被迫流过超出自身电流时，被遮挡的组件从电源变成负载"),
-                 T(f"Voltage of the module at {shade:.0f} W/m² against the current the string pushes through it",
-                   f"{shade:.0f} W/m² 下这块组件的电压随组串强加给它的电流的变化"),
+                 T(f"Voltage of the module at {shade:.0f} W/m² against the current the string pushes through it; a model without breakdown",
+                   f"{shade:.0f} W/m² 下这块组件的电压随组串强加给它的电流的变化；模型不含击穿"),
                  T(f"A curve of voltage against current. It starts near 36 volts, stays positive up to about {own:.1f} amperes, the module's own "
                    f"photocurrent, and then falls steeply below zero and out of the plot. With a bypass diode the voltage stays at zero from there on.",
                    f"一条电压随电流变化的曲线。它从约 36 伏开始，在约 {own:.1f} 安（这块组件自己的光生电流）以内保持为正，然后陡降到零以下并越出图外。"
@@ -138,7 +139,7 @@ def fig_reverse() -> Figure:
     plot.grid([-120.0, -80.0, -40.0, 0.0, 40.0], [f"{MINUS}120", f"{MINUS}80", f"{MINUS}40", "0", unit("40", "V")])
     plot.curve([(x, y) for x, y in points if y >= floor], BARE + " thick")
     plot.curve([(x, max(y, 0.0)) for x, y in points], SHADED + " thick")
-    plot.label(own + 0.5, -60.0, T(f"to {MINUS}{abs(v(short['voltage_of_the_shaded_module'])):.0f} V", f"直到 {MINUS}{abs(v(short['voltage_of_the_shaded_module'])):.0f} V"), "start", dx=6.0)
+    plot.label(own + 0.5, -60.0, T(f"{MINUS}{abs(v(short['voltage_of_the_shaded_module'])):.0f} V at {v(short['current']):.1f} A", f"{v(short['current']):.1f} A 时为 {MINUS}{abs(v(short['voltage_of_the_shaded_module'])):.0f} V"), "start", dx=6.0)
     plot.xticks([0.0, 3.0, 6.0, 9.0], ["0", "3", "6", "9 A"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", SHADED, T("with a bypass diode", "有旁路二极管")), ("line", BARE, T("without", "没有旁路二极管")),
@@ -182,8 +183,8 @@ def fig_power(shade: float = 500.0) -> Figure:
     both_ways = s["with_bypass_diodes"]
     small = size("small")
     fig = Figure(small * 4.9 + 150.0 + small * 2.0,
-                 T("One shaded module gives the power curve of the string two maxima, and only one is the best",
-                   "一块组件被遮挡，组串的功率曲线就有两个极大值，其中只有一个最大"),
+                 T("One shaded module can give the power curve of the string a second maximum, and only one is the best",
+                   "一块组件被遮挡，组串的功率曲线可能出现第二个极大值，其中只有一个最大"),
                  T("Power of the string in kW against its voltage, with bypass diodes; one module of 18 in shade",
                    "有旁路二极管时组串功率随电压的变化，单位 kW；18 块组件中有一块被遮挡"),
                  T("A plot of power against voltage. A dashed curve shows the unshaded string with one maximum. The solid curve of the "

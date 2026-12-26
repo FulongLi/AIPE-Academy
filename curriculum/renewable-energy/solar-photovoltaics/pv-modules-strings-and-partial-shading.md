@@ -46,7 +46,7 @@ $$
 N_s\,V_{oc,module}(T_{cold}) < V_{bus}
 $$
 
-The hot end sets the other limit. At the warmest cell of the synthetic day the maximum power point has fallen to 478 V, and the converter must still reach the bus from there.
+At the hot end the voltage is lowest and the duty cycle of the converter highest. At the warmest cell of the synthetic day the maximum power point has fallen to 478 V, the dot in the figure.
 
 ## A shaded module becomes a load
 
@@ -54,9 +54,11 @@ The hot end sets the other limit. At the warmest cell of the synthetic day the m
 
 *Figure 4. Voltage of the shaded module against the current the string pushes through it.*
 
-Up to its own photocurrent the shaded module delivers. Beyond it the surplus current has no source to come from: the voltage of the module turns negative, and the module takes power from its neighbours and turns it into heat. The model drawn here has no limit to that reverse voltage; a real cell breaks down long before, which is damage, not protection.
+Up to its own photocurrent the shaded module delivers. Beyond it the surplus current can only pass through the leakage path of the cells, the shunt resistance of the model, and that takes a negative voltage: the module takes power from its neighbours and turns it into heat. The model has no reverse breakdown and its shunt resistance is assumed, so the reverse voltages drawn here are those of the model, not of a real cell.
 
-The same happens inside a module. One cell at half light among fully lit cells, at the string current, stands −19.0 V and turns 157 W into heat, where a lit cell delivers 4.1 W. That is a hot spot, and it is why modules in the field carry several bypass diodes, each across a group of cells.
+The same happens inside a module. One cell at half light among fully lit cells, at the string current, stands −19.0 V and turns 157 W into heat in this model, where a lit cell delivers 4.1 W. The exact figure follows from the assumed shunt resistance; the order of magnitude is the point.
+
+That is a hot spot, and it is why modules in use carry several bypass diodes, each across a group of cells.
 
 ## The string with and without diodes
 
@@ -64,7 +66,7 @@ The same happens inside a module. One cell at half light among fully lit cells, 
 
 *Figure 5. Current of the string against its voltage with one module at half light.*
 
-Without diodes the shaded module throttles the whole string to little more than its own current. With diodes the curve has a step. At low voltage the diode conducts and the other modules work at their full current; at high voltage the shaded module takes part and limits the current.
+Without diodes the shaded module throttles the whole string towards its own current. With diodes the curve has a step. At low voltage the diode conducts and the other modules work at their full current; at high voltage the shaded module takes part and limits the current.
 
 ## Two maxima
 
@@ -72,7 +74,9 @@ Without diodes the shaded module throttles the whole string to little more than 
 
 *Figure 6. Power of the string against its voltage with one shaded module. On the AIPE website the irradiance on the shaded module can be changed.*
 
-A step in the current gives the power curve two maxima. At the left one the shaded module is bypassed and contributes nothing; at the right one it contributes and holds the others back. Which is higher depends on how deep the shade is, and a tracker that climbs the nearest hill can settle on the lower one.
+A step in the current can give the power curve two maxima. At the left one the shaded module is bypassed and contributes nothing; at the right one it contributes and holds the others back. Which is higher depends on how deep the shade is, and a tracker that climbs the nearest hill can settle on the lower one.
+
+The mismatch loss is counted against what the modules could give if each worked at its own maximum, which is less than the unshaded string gives.
 
 ## Worked example
 
@@ -80,9 +84,9 @@ The array of the course plant, all cells at standard test conditions unless said
 
 1. One module gives 245.6 W. 18 in series give 4.42 kW at 533 V, and two such strings 8.84 kW.
 2. At a cell temperature of −10 °C the open-circuit voltage of the string is 749 V, below the 800 V bus.
-3. One module at 500 W/m², with bypass diodes: the largest maximum is 4.17 kW, and a second one of 2.71 kW stands at 614 V.
-4. Without diodes only that second maximum is left. The mismatch then costs 1.59 kW instead of 0.12 kW.
-5. One cell at that shade in an otherwise lit module turns 157 W into heat.
+3. One module at 500 W/m², with bypass diodes: the largest maximum is 4.17 kW, and there is a second one of 2.71 kW. Without diodes only that second maximum is left.
+4. Each at its own maximum, the 18 modules could give 4.30 kW. Against that the string loses 0.12 kW to mismatch with diodes and 1.59 kW without.
+5. One cell at that shade in an otherwise lit module turns 157 W into heat in this model.
 
 These are results of a model with assumed parameters, not a measurement.
 
