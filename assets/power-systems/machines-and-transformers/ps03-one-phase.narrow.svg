@@ -1,14 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 794.38" width="290" height="523.57" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">A load on one phase returns through the earthed star point; on the delta side it appears between two lines</title>
-<desc id="figure-desc">The winding diagram of the Dyn11 transformer with one path on each side drawn thick. On the 400 V side a current of 64.2 A flows in line a, through the winding of the first limb and back through the star point and the neutral. On the 11 kV side only the winding of the same limb carries current, 1.35 A, which enters on line A and leaves on line B. Line C and the other two limbs carry nothing.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 868.42" width="290" height="572.37" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The current of a load on one phase returns in the neutral to the star point; on the delta side it flows between two lines</title>
+<desc id="figure-desc">The winding diagram of the Dyn11 transformer with one path on each side drawn in colour. On the 400 V side a current of 64.2 A flows in line a, through the winding of the first limb and back in the neutral conductor from the star point. On the 11 kV side only the winding of the same limb carries current, 1.35 A, which enters on line A and leaves on line B. Line C and the other two limbs carry nothing.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">A load on one phase returns through</text>
-<text x="6" y="51.28" class="t">the earthed star point; on the delta</text>
-<text x="6" y="76.92" class="t">side it appears between two lines</text>
-<text x="6" y="101.12" class="s secf">The same windings with a load on phase a</text>
-<text x="6" y="125.32" class="s secf">alone: the paths that carry current are drawn</text>
-<text x="6" y="149.52" class="s secf">thick. Ideal windings; assumed data</text>
-<g transform="translate(0 129.04)">
+<text x="6" y="25.64" class="t">The current of a load on one phase</text>
+<text x="6" y="51.28" class="t">returns in the neutral to the star</text>
+<text x="6" y="76.92" class="t">point; on the delta side it flows</text>
+<text x="6" y="102.57" class="t">between two lines</text>
+<text x="6" y="126.77" class="s secf">The same windings with a load between line a</text>
+<text x="6" y="150.97" class="s secf">and the neutral alone: the wires that carry</text>
+<text x="6" y="175.17" class="s secf">current are coloured, and the two windings of</text>
+<text x="6" y="199.37" class="s secf">the upper limb close each path. Ideal</text>
+<text x="6" y="223.57" class="s secf">windings; assumed data</text>
+<g transform="translate(0 203.09)">
 <polyline points="88.3,52 205,52" class="s1 thick"/>
 <polyline points="242.5,52 351.7,52" class="s2 thick"/>
 <polyline points="242.5,112 295,112" class="s2 thick"/>
@@ -100,7 +103,7 @@
 <text x="175" y="206.08" class="s" text-anchor="middle">delta</text>
 <text x="258.25" y="253.26" class="s" text-anchor="end">star</text>
 </g>
-<g transform="translate(0 574.15)">
+<g transform="translate(0 648.19)">
 <line x1="6" y1="20.53" x2="39.38" y2="20.53" class="s2 thick"/>
 <text x="48.48" y="25.87" class="s">400 V side: 64.2 A in line a and in the</text>
 <text x="48.48" y="51.74" class="s">neutral</text>

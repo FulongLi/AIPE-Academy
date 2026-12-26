@@ -199,8 +199,8 @@
         "zh-CN": "+2"
       },
       "alt": {
-        "en": "Tap position +2, 105.0 % of the turns on the 11 kV winding: bus 2 at 0.941 pu, bus 3 at 0.901 pu; bus 2 and 3 below band.",
-        "zh-CN": "分接头位置 +2，11 kV 绕组匝数为 105.0 %：母线 2 为 0.941 pu，母线 3 为 0.901 pu；母线 2、3 低于允许范围。"
+        "en": "Tap position +2, 105.0 % of the turns on the 11 kV winding: bus 2 at 0.941 pu, bus 3 at 0.901 pu; bus 2, 3, 4 below band.",
+        "zh-CN": "分接头位置 +2，11 kV 绕组匝数为 105.0 %：母线 2 为 0.941 pu，母线 3 为 0.901 pu；母线 2、3、4 低于允许范围。"
       },
       "readouts": [
         {
@@ -229,8 +229,8 @@
             "zh-CN": "结论"
           },
           "value": {
-            "en": "bus 2 and 3 below band",
-            "zh-CN": "母线 2、3 低于允许范围"
+            "en": "bus 2, 3, 4 below band",
+            "zh-CN": "母线 2、3、4 低于允许范围"
           }
         }
       ]

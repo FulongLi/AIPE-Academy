@@ -28,7 +28,7 @@
 <text x="16.27" y="15.77" class="s">r p：电阻乘以有功功率</text>
 <rect x="108.59" y="10.12" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
 <text x="118.85" y="15.77" class="s">x q：电抗乘以无功功率</text>
-<text x="6" y="29.33" class="s secf">T1 为 0.01 + j0.0387 pu，向母线 2 送出 31.8 kW 和 19.8 kvar；电缆 A 为 0.08 + j0.02 pu。潮流求解给出：变压器</text>
-<text x="6" y="39.97" class="s secf">1.10 %，电缆 3.77 %。</text>
+<text x="6" y="29.33" class="s secf">T1 为 0.01 + j0.0387 pu，向母线 2 送出 31.8 kW 和 19.8 kvar：负载的 40 kW 加上电缆损耗 1.8 kW，再减去变换器在</text>
+<text x="6" y="39.97" class="s secf">母线 4 注入的 10 kW。电缆 A 为 0.08 + j0.02 pu。潮流求解给出：变压器 1.10 %，电缆 3.77 %。</text>
 </g>
 </svg>

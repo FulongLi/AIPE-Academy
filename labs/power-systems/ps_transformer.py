@@ -60,7 +60,20 @@ LIMITATIONS = [
     "A model result, not a measurement.",
 ]
 A = cmath.rect(1.0, 2.0 * math.pi / 3.0)            # the operator that turns a phasor by 120 degrees
-VERDICTS = ("all inside the band", "bus 3 below the band", "bus 2 and 3 below band", "a bus above the band")   # 24 characters at most: read-outs
+ABOVE, INSIDE = "a bus above the band", "all inside the band"   # verdicts are read-outs: 24 characters at most
+
+
+def verdict_of(below: list[int], above: bool) -> str:
+    """The band verdict in words: every bus below the band is named."""
+    if above:
+        return ABOVE
+    if not below:
+        return INSIDE
+    if len(below) == 1:
+        return f"bus {below[0]} below the band"
+    if len(below) == 2:
+        return f"bus {below[0]} and {below[1]} below band"
+    return "bus " + ", ".join(str(bus) for bus in below) + " below band"
 
 
 def connection() -> dict:
@@ -84,7 +97,7 @@ def connection() -> dict:
 
 
 def single_phase(current: float) -> dict:
-    """A load on phase a of the star alone, returning through the earthed star point: what the 11 kV lines carry."""
+    """A load between line a and the neutral alone, returning in the neutral conductor to the star point: what the 11 kV lines carry."""
     turns = connection()["turns_ratio"]["value"]
     lv = [complex(current), 0j, 0j]
     winding = [x / turns for x in lv]                                # ampere-turns balance limb by limb
@@ -122,16 +135,10 @@ def tap_row(tap: int, load_power: float) -> dict:
     v = {bus: abs(x) for bus, x in s["voltage"].items()}
     low, high = 1.0 - nd.VOLTAGE_BAND, 1.0 + nd.VOLTAGE_BAND
     inside = {bus: low <= x <= high for bus, x in v.items()}
-    if any(x > high for x in v.values()):
-        verdict = VERDICTS[3]
-    elif all(inside.values()):
-        verdict = VERDICTS[0]
-    elif v[2] < low:
-        verdict = VERDICTS[2]
-    else:
-        verdict = VERDICTS[1]
+    below = [bus for bus, x in sorted(v.items()) if x < low]
+    verdict = verdict_of(below, any(x > high for x in v.values()))
     return {"tap": tap, "ratio": q(1.0 + tap * nd.T1_TAP_STEP, "pu"), "voltage": {str(bus): q(x, "pu") for bus, x in v.items()},
-            "inside": {str(bus): ok for bus, ok in inside.items()}, "all_inside": all(inside.values()), "verdict": verdict,
+            "inside": {str(bus): ok for bus, ok in inside.items()}, "below": below, "all_inside": all(inside.values()), "verdict": verdict,
             "largest_deviation": q(max(abs(x - 1.0) for bus, x in v.items() if bus != 1), "pu"), "loss": q(s["loss"] * nd.S_BASE, "W")}
 
 
@@ -160,6 +167,7 @@ def analyse(tap: int = 0, load_power: float = nd.LOAD_POWER) -> dict:
                           "p": q(through["received"].real, "pu"), "q": q(through["received"].imag, "pu")},
             "loading": q(abs(through["current"]) / (nd.T1_RATING / nd.S_BASE), "1"),
             "current_lv": q(abs(through["current"]) * nd.i_base(nd.V_BASE_LV), "A"),
+            "cable_losses": q((s["loss"] - through["loss"]) * nd.S_BASE, "W"), "converter_power": q(case.converter_power, "W"),
             "loss": q(through["loss"] * nd.S_BASE, "W"), "reactive_loss": q(through["reactive_loss"] * nd.S_BASE, "var"),
             "cost": cost(zt, through["received"], v[2], v[1] / case.ratio()),
             "cable_a_cost": cost(za, cable["received"], v[3], v[2]),

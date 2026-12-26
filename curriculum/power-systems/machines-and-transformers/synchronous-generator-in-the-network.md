@@ -34,7 +34,7 @@ The machine is the generator set G of the course network: 60 kVA at 400 V, with 
 
 Draw $$V$$ along the reference axis. The voltage across the reactance, $$j x_d I$$, stands on the tip of $$V$$ at right angles to the current, and $$E$$ closes the chain. The angle $$\delta$$ by which $$E$$ leads $$V$$ is the power angle.
 
-At its rated point G delivers 48 kW at a power factor of 0.8 lagging: $$E$$ is 2.53 pu at an angle of 34.7°. Now keep the power and weaken the excitation. The tip of $$E$$ slides along a horizontal line, because its height is $$x_d$$ times the active part of the current, and the angle grows.
+At its rated point G delivers 48 kW at a power factor of 0.8 lagging: $$E$$ is 2.53 pu at an angle of 34.7°. With the same power and less excitation, the tip of $$E$$ slides along a horizontal line, because its height is $$x_d$$ times the active part of the current, and the angle grows.
 
 At 1.50 pu the angle is 73.7°, and the machine absorbs 19.3 kvar where it supplied 36.0 kvar before.
 
@@ -44,27 +44,27 @@ At 1.50 pu the angle is 73.7°, and the machine absorbs 19.3 kvar where it suppl
 
 *Figure 3. Active power against the power angle for two values of the EMF.*
 
-The height of the tip of $$E$$ is $$E\sin\delta$$, and its distance along the axis is $$E\cos\delta$$. Read against the chain, the two give the active power $$P$$ and the reactive power $$Q$$ at the terminals:
+The height of the tip of $$E$$ is $$E\sin\delta$$, and its distance along the axis is $$E\cos\delta$$. They give the active power $$P$$ and the reactive power $$Q$$ at the terminals:
 
 $$
 P = \frac{E V}{x_d}\sin\delta, \qquad Q = \frac{E V\cos\delta - V^2}{x_d}
 $$
 
-In per unit these hold as they stand. The prime mover decides $$P$$: more torque pushes the rotor ahead, and $$\delta$$ grows until the electrical power balances it. The excitation decides $$E$$ and with it $$Q$$.
+The prime mover decides $$P$$: more torque pushes the rotor ahead, and $$\delta$$ grows until the electrical power balances it. The excitation decides $$E$$ and with it $$Q$$.
 
-The largest power at a given EMF is $$E V / x_d$$, at 90°. Beyond it more angle gives less power, and the machine falls out of step. With the rated EMF that is 84.3 kW; with 1.50 pu it is 50.0 kW, barely above what the engine gives.
+The largest power at a given EMF is $$E V / x_d$$, at 90°. Beyond it more angle gives less power, and the machine falls out of step. With the rated EMF that is 84.3 kW; with 1.50 pu it is 50.0 kW, barely above the 48 kW.
 
 ## The limits in the P-Q plane
 
-![A plane of active power against reactive power: the allowed region is bounded by the arc of the stator current, the arc of the field current, the horizontal line of the prime mover and the vertical line of steady-state stability; the rated point lies where the two arcs meet the horizontal line](../../../assets/power-systems/machines-and-transformers/ps04-limits.svg)
+![A plane of active power against reactive power: the allowed region is bounded by the arc of the field current, the horizontal line of the prime mover and the vertical line of steady-state stability; the circle of the stator current touches it only at the rated point, where it meets the field arc and the horizontal line](../../../assets/power-systems/machines-and-transformers/ps04-limits.svg)
 
 *Figure 4. What bounds the operating point of the generator set, and where its rated point lies.*
 
-Four things bound the operating point. The stator winding carries its rated current at most: a circle of 60 kVA about the origin. The field winding carries the current of the rated EMF at most: a circle about the point $$Q = -V^2/x_d$$ with the radius $$E V/x_d$$.
+Four limits apply. The stator winding carries its rated current at most: a circle of 60 kVA about the origin. The field winding carries the current of the rated EMF at most: a circle about the point $$Q = -V^2/x_d$$ with the radius $$E V/x_d$$.
 
 The prime mover gives 48 kW at most: a horizontal line. And the power angle stays below 90°, which in this model is a vertical line at 33.3 kvar absorbed.
 
-The rated point is where the first three meet. To its right the field limits what reactive power the machine can supply; at the left stability limits what it can absorb.
+Here the field arc, the line of the prime mover and the stability line enclose the region. The stator circle only touches it, at the rated point, where three limits meet. A machine with a larger prime mover would reach the stator limit first.
 
 ## Three reactances and an inertia constant
 
@@ -72,7 +72,9 @@ The rated point is where the first three meet. To its right the field limits wha
 
 *Figure 5. The three reactances of the generator set and the study each one serves.*
 
-The synchronous reactance holds in steady state only. In the first cycles after a short circuit the flux in the rotor cannot change, and the machine acts as an EMF behind a much smaller reactance: the subtransient reactance $$x_d''$$, here 0.15 pu. During the swing that follows, the transient reactance $$x_d'$$, here 0.25 pu, stands for it.
+The synchronous reactance holds in steady state only. In the first cycles after a short circuit the flux in the rotor cannot change, and the machine acts as a voltage behind a much smaller reactance: the subtransient reactance $$x_d''$$, here 0.15 pu. During the swing that follows, the transient reactance $$x_d'$$, here 0.25 pu, stands for it.
+
+The voltage behind either one is the voltage that stood behind that reactance just before the event. It is close to the terminal voltage, far from the 2.53 pu behind $$x_d$$.
 
 So a fault study takes $$x_d''$$, a stability study $$x_d'$$ and a steady-state study $$x_d$$. How fast the rotor speeds up or slows down is set by the inertia constant $$H$$, in s: the kinetic energy $$W_k$$ of the rotating masses at rated speed, in J, over the rated apparent power $$S_r$$, in VA:
 
@@ -100,10 +102,10 @@ Model results from assumed data, not a measurement.
 ```sh
 python labs/power-systems/ps_generator.py
 python labs/power-systems/ps_generator.py --power 24e3
-python labs/power-systems/ps_generator.py --power-factor 1.0 --no-sweep
+python labs/power-systems/ps_generator.py --power 24e3 --power-factor 1.0 --no-sweep
 ```
 
-The script needs only Python. It checks that the power-angle relation returns the power it started from, and that the rated point lies on three limits at once.
+The script needs only Python. It checks the power-angle relation against the power it started from, and that the rated point lies on three limits.
 
 Predict first: the second command halves the power at the same power factor. Does the EMF halve as well?
 
@@ -127,7 +129,7 @@ Predict first: the second command halves the power at the same power factor. Doe
 
 ## Where AIPE uses this
 
-No AIPE tool models a synchronous generator yet. The generator set of this lesson belongs to the course network in `labs/power-systems/network_design.py`, which also prints its three reactances on the common base of the network.
+No AIPE tool models a synchronous generator yet. The generator set of this lesson belongs to the course network in `labs/power-systems/network_design.py`.
 
 ## Sources
 

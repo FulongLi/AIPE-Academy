@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 490.61" width="290" height="323.36" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Seen from the load, the grid is a small part of the impedance: the transformer and the cable decide</title>
-<desc id="figure-desc">Two stacked bars on one scale from 0 to 0.1 per unit, for a grid with a fault level of 70 MVA. The upper bar is the resistance from the source to bus 3: 0.01 from the transformer and 0.08 from cable A. The lower bar is the reactance: 0.0014 from the grid, 0.0387 from the transformer and 0.02 from the cable. The impedance from the source to bus 3 has a magnitude of 0.1083 per unit, a fault level of 0.924 MVA at bus 3.</desc>
+<desc id="figure-desc">Two stacked bars on one scale from 0 to 0.1 per unit, for a grid with a fault level of 50 MVA. The upper bar is the resistance from the source to bus 3: 0.01 from the transformer and 0.08 from cable A. The lower bar is the reactance: 0.0020 from the grid, 0.0387 from the transformer and 0.02 from the cable. The impedance from the source to bus 3 has a magnitude of 0.1086 per unit, a fault level of 0.921 MVA at bus 3.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">Seen from the load, the grid is a</text>
 <text x="6" y="51.28" class="t">small part of the impedance: the</text>
@@ -26,13 +26,13 @@
 <text x="58" y="35.05" class="s num" text-anchor="start">resistance: 0.0900 pu</text>
 <rect x="58.00" y="47.39" width="36.20" height="22.00" class="s2f" style="stroke:none"/>
 <rect x="95.20" y="47.39" width="296.60" height="22.00" class="s3f" style="stroke:none"/>
-<text x="58" y="99.05" class="s num" text-anchor="start">reactance: 0.0602 pu</text>
-<rect x="58.00" y="111.39" width="4.31" height="22.00" class="s1f" style="stroke:none"/>
-<rect x="63.31" y="111.39" width="143.07" height="22.00" class="s2f" style="stroke:none"/>
-<rect x="207.39" y="111.39" width="73.40" height="22.00" class="s3f" style="stroke:none"/>
-<text x="6" y="192.47" class="num" text-anchor="start">grid of 70 MVA: 0.0014 pu</text>
-<text x="6" y="217.5" class="num" text-anchor="start">source to bus 3: 0.1083 pu</text>
-<text x="6" y="242.54" class="num" text-anchor="start">fault level at bus 3: 0.924 MVA</text>
+<text x="58" y="99.05" class="s num" text-anchor="start">reactance: 0.0607 pu</text>
+<rect x="58.00" y="111.39" width="6.44" height="22.00" class="s1f" style="stroke:none"/>
+<rect x="65.44" y="111.39" width="143.07" height="22.00" class="s2f" style="stroke:none"/>
+<rect x="209.51" y="111.39" width="73.40" height="22.00" class="s3f" style="stroke:none"/>
+<text x="6" y="192.47" class="num" text-anchor="start">grid of 50 MVA: 0.0020 pu</text>
+<text x="6" y="217.5" class="num" text-anchor="start">source to bus 3: 0.1086 pu</text>
+<text x="6" y="242.54" class="num" text-anchor="start">fault level at bus 3: 0.921 MVA</text>
 </g>
 <g transform="translate(0 443.96)">
 <rect x="6" y="18.02" width="15.02" height="15.02" rx="3.03" class="s1f f"/>

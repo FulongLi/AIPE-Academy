@@ -156,6 +156,8 @@ class PerUnitNetwork(course.LessonChecks, unittest.TestCase):
         # The frames differ visibly: the grid's part of the reactance goes from a quarter to a fiftieth.
         self.assertGreater(v(rows[0]["share_of_x"]["grid"]), 0.25)
         self.assertLess(v(rows[-1]["share_of_x"]["grid"]), 0.02)
+        shares = [v(row["share_of_x"]["grid"]) for row in rows]
+        self.assertTrue(all(a - b > 0.015 for a, b in zip(shares, shares[1:])), "two neighbouring frames differ too little to be seen")
 
     def test_figures_show_what_the_lab_computes(self):
         outputs = self.outputs()
@@ -168,7 +170,7 @@ class PerUnitNetwork(course.LessonChecks, unittest.TestCase):
             for string in ("j0.005", "0.01 + j0.0387", "0.08 + j0.02", "0.04 + j0.01", "0.09 + j0.0637 pu", f(v(r["paths"]["3"]["magnitude"]), 3, "pu")):
                 self.assertIn(string, strip(name), name)
         for name in ("ps01-bases.svg", "ps01-bases.zh-CN.narrow.svg"):
-            for string in ("48.4 " + OMEGA, "0.064 " + OMEGA, "0.005 pu", "0.04 pu", "0.0825 pu", "0.25 pu"):
+            for string in ("48.4 " + OMEGA, "0.064 " + OMEGA, "0.005 pu", "0.04 pu", "0.0825 pu", "0.4167 pu"):
                 self.assertIn(string, strip(name), name)
         for string in ("1 → 0.005 pu", "0.04 → 0.04 pu", "0.15 → 0.25 pu", "0.25 → 0.4167 pu", "1.8 → 3 pu"):
             self.assertIn(string, strip("ps01-common-base.svg"))

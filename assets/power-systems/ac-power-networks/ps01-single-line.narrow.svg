@@ -81,9 +81,9 @@
 <text x="88.26" y="499.8" class="secf" text-anchor="middle">60 kVA</text>
 <text x="223.26" y="362.83" class="" text-anchor="start">cable A</text>
 <text x="223.26" y="383.69" class="secf" text-anchor="start">400 m</text>
-<text x="245.76" y="418.26" class="" text-anchor="start">bus 3</text>
-<text x="223.26" y="452.83" class="" text-anchor="start">load</text>
-<text x="223.26" y="473.69" class="secf" text-anchor="start">40 kW</text>
+<text x="170.76" y="418.26" class="" text-anchor="end">bus 3</text>
+<text x="223.26" y="437.83" class="" text-anchor="start">load</text>
+<text x="223.26" y="458.69" class="secf" text-anchor="start">40 kW</text>
 <text x="343.26" y="362.83" class="" text-anchor="start">cable B</text>
 <text x="343.26" y="383.69" class="secf" text-anchor="start">200 m</text>
 <text x="365.76" y="418.26" class="" text-anchor="start">bus 4</text>
@@ -92,7 +92,7 @@
 </g>
 <g transform="translate(0 756.56)">
 <text x="6" y="24.2" class="s secf">An assumed network that describes no real</text>
-<text x="6" y="48.4" class="s secf">site. The generator set is on standby: its</text>
-<text x="6" y="72.6" class="s secf">breaker is open in the base case.</text>
+<text x="6" y="48.4" class="s secf">site. The generator set is on standby: it is</text>
+<text x="6" y="72.6" class="s secf">off in the base case.</text>
 </g>
 </svg>

@@ -18,13 +18,13 @@ Every kilowatt that reaches a load has passed through a conductor, and the condu
 
 A cable is described per kilometre and per phase: a series resistance, a series reactance and a capacitance to neutral. The cable of the course network has 0.32 + j0.08 Ω/km and 0.30 μF/km. These are assumed values that describe no product; multiplied by the length they give the circuit of Figure 1.
 
-The capacitance draws a charging current even without a load. With the capacitance $$C$$ per phase, in F, the line-to-line voltage $$V$$, in V, and the angular frequency $$\omega$$, in rad/s, its reactive power in var is
+The capacitance draws a charging current even without a load. With the capacitance $$C$$ per phase, in F, the line-to-line voltage $$V$$, in V, and the angular frequency $$\omega$$, in rad/s, its reactive power in var, for the three phases together, is
 
 $$
 Q_c = \omega\,C\,V^2
 $$
 
-For cable A that is 6.0 var, against the 19.4 kvar that the load draws: the capacitance is left out, and the series impedance alone remains. The charging power grows with the length and with the square of the voltage. The same capacitance at 11 kV would give 4.56 kvar.
+For cable A that is 6.0 var, against the 19.4 kvar that the load draws: the capacitance is left out, and the series impedance alone remains. It grows with the length and the square of the voltage: at 11 kV the same capacitance would give 4.56 kvar.
 
 ## The drop as phasors
 
@@ -40,7 +40,7 @@ $$
 
 The difference $$\Delta V = V_1 - V_2$$ is the voltage drop, a phasor. The loss of voltage is the difference of the two magnitudes, which is what matters to a load.
 
-Figure 2 enlarges the place where the two tips lie. The drop across the resistance points along the current, which lags the voltage, and the drop across the reactance stands a quarter turn ahead. Their sum, 3.66 % of nominal voltage, lies only 11.8° below the direction of $$V_2$$, so the magnitude grows by 3.59 % and the two ends differ by 0.41° in angle.
+Figure 2 enlarges the place where the two tips lie. The drop across the resistance points along the current, which lags the voltage, and the drop across the reactance stands a quarter turn ahead. Their sum, 3.66 % of nominal voltage, lies only 11.8° below the direction of $$V_2$$, so the magnitude grows by 3.59 %, and the sending end is 0.41° behind the far end.
 
 ## The rule r p + x q
 
@@ -54,7 +54,7 @@ $$
 \Delta V = (r p + x q) + j\,(x p - r q)
 $$
 
-A small part across a long phasor hardly changes its length. The loss of voltage is therefore the part along it:
+A small part across a long phasor hardly changes its length. In a resistive cable $$x p - r q$$ is negative, which is why the sending end lags. The loss of voltage is the part along the voltage:
 
 $$
 \lvert V_1 \rvert - \lvert V_2 \rvert \approx r p + x q
@@ -86,16 +86,16 @@ In a network of reactances the voltage is held with reactive power. In a low-vol
 
 A feeder has to pass two checks. Its current must stay below the rating of the cable, 200 A here, which heating sets. And the voltage at its far end must stay inside a band, here 5 % either side of nominal; both values are assumed and are no standard's.
 
-Figure 5 holds the sending end at nominal voltage, as a substation busbar does, and lengthens the cable. The load draws constant power, so its current rises a little as its voltage falls. At 400 m the far end stands at 0.963 pu; beyond 529 m it leaves the band, while the current is still a third of the rating.
+Figure 5 holds the sending end at nominal voltage and lengthens the cable. At 400 m the far end stands at 0.963 pu; beyond 529 m it leaves the band, while the current is still a third of the rating.
 
-The band binds long before the rating. The loss grows as well, from 1.71 kW at 400 m to 6.16 kW at 1200 m.
+The band binds long before the rating. The loss grows as well, from 1.71 kW at 400 m to 6.16 kW at 1200 m. The worked example holds the far end at nominal voltage instead: there the loss is 1.58 kW.
 
 ## Worked example
 
 Cable A with the load of the course network, the far end at nominal voltage; every value is assumed.
 
 1. The cable: 400 m give 0.128 + j0.032 Ω, which is 0.08 + j0.02 pu.
-2. The load, 40 kW at a power factor of 0.9 lagging, draws 64.2 A.
+2. The load, 40 kW at a power factor of 0.9 lagging, has the apparent power $$S = P/\cos\varphi$$ and the reactive power $$q = p \tan\varphi$$. It draws $$I = S/(\sqrt{3}\,V)$$ = 64.2 A.
 3. The rule: r p + x q = 3.20 % + 0.39 % = 3.59 %.
 4. Exactly, the drop of the phasors is 3.66 % and the loss of magnitude 3.59 %.
 5. The loss in the cable is 1.58 kW.
@@ -119,7 +119,7 @@ Predict first: the second command doubles the length and holds the sending end a
 
 1. A load of 10 kW at unity power factor stands at the end of cable B, 200 m, at nominal voltage. Find the loss of voltage and the loss of power.
 2. Why is the loss of voltage magnitude smaller than the drop between the phasors?
-3. The load of cable A is compensated to unity power factor. What is the loss in the cable now, and by how much has it fallen?
+3. The load of cable A is compensated to unity power factor, the far end still at nominal voltage. What is the loss in the cable now, and what happens to the loss of voltage?
 4. What charging power would 2 km of this cable have at 11 kV?
 5. With the sending end at nominal voltage, how long may the cable be for a load of 20 kW at a power factor of 0.9 to stay inside the band?
 
@@ -127,7 +127,7 @@ Predict first: the second command doubles the length and holds the sending end a
 
 1. The cable is 0.04 + j0.01 pu and the load 0.1 pu, so r p = 0.40 %; without reactive power that is all. The loss is $$r\,p^2$$ = 0.0004 pu = 40 W.
 2. The drop is a phasor that does not point exactly along the voltage. Only its part along the voltage changes the magnitude; the part across it mostly turns the phasor. Here 3.66 % of drop give 3.59 % of loss.
-3. The current falls with the power factor, the loss with its square: $$1.58\ \mathrm{kW} \times 0.9^2$$ = 1.28 kW, 19 % less. The loss of voltage hardly changes.
+3. The current falls with the power factor, the loss with its square: $$1.58\ \mathrm{kW} \times 0.9^2$$ = 1.28 kW, 19 % less. The loss of voltage falls only from 3.59 % to 3.20 %, because the resistance causes most of it.
 4. $$Q_c = \omega C V^2$$ with 0.60 μF and 11 kV: 22.8 kvar.
 5. Half the power drops half the voltage per metre, so the length doubles: 1058 m instead of 529 m.
 
@@ -135,7 +135,7 @@ Predict first: the second command doubles the length and holds the sending end a
 
 ## Where AIPE uses this
 
-No AIPE tool computes the voltage drop of a feeder yet. Cable A and cable B are the two feeders of the course network in `labs/power-systems/network_design.py`, and every later lab of Power Systems takes their impedance from there.
+No AIPE tool computes the voltage drop of a feeder yet. Cable A and cable B are the two feeders of the course network in `labs/power-systems/network_design.py`; later labs take their impedance from there.
 
 ## Sources
 

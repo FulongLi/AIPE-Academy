@@ -122,7 +122,7 @@ def analyse(power: float = RATED_POWER, power_factor: float = nd.G_POWER_FACTOR,
 
     def reactance(own: float, study: str) -> dict:
         return {"own": q(own, "pu"), "common_base": q(nd.generator_reactance(own), "pu"), "ohm": q(own * base_impedance(), "Ohm"), "stands_for_the_machine_in": study,
-                "current_into_a_short_circuit_at_rated_emf_behind_it": q(1.0 / own, "pu")}
+                "current_into_a_short_circuit_from_1_pu_behind_it": q(1.0 / own, "pu")}
 
     result = {
         **header(MODEL, "analytical-example", ASSUMED, LIMITATIONS),
@@ -131,7 +131,12 @@ def analyse(power: float = RATED_POWER, power_factor: float = nd.G_POWER_FACTOR,
                  "rated_power": q(RATED_POWER, "W"), "rated_power_factor": q(nd.G_POWER_FACTOR, "1")},
         "point": point,
         "limits": {
-            "stator_current": {"apparent": q(1.0, "pu"), "apparent_va": q(nd.G_RATING, "VA")},
+            # The region that the field, the prime mover and stability enclose reaches furthest from the origin at its
+            # corners: the rated point, the corner on the stability line and the field limit at no power.
+            "stator_current": {"apparent": q(1.0, "pu"), "apparent_va": q(nd.G_RATING, "VA"),
+                               "apparent_at_the_stability_corner": q(math.hypot(RATED_POWER / nd.G_RATING, centre), "pu"),
+                               "touches_the_region_only_at_the_rated_point":
+                                   math.hypot(RATED_POWER / nd.G_RATING, centre) < 1.0 and (e_rated * VOLTAGE - VOLTAGE ** 2) / nd.G_XD < 1.0},
             "field_current": {"emf": q(e_rated, "pu"), "centre_q": q(centre, "pu"), "radius": q(e_rated * VOLTAGE / nd.G_XD, "pu"),
                               "largest_reactive_at_no_power": q((e_rated * VOLTAGE - VOLTAGE ** 2) / nd.G_XD, "pu"),
                               "largest_reactive_at_no_power_var": q((e_rated * VOLTAGE - VOLTAGE ** 2) / nd.G_XD * nd.G_RATING, "var")},

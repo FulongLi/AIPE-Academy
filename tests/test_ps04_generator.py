@@ -93,13 +93,29 @@ class GeneratorInTheNetwork(course.LessonChecks, unittest.TestCase):
         self.assertLess(v(low["q"]), 0.0)
         self.assertGreater(v(p["q"]), 0.0)
         self.assertEqual([row["state"] for row in rows].count("absorbs reactive power"), 3)
-        # "barely above what the engine gives"
+        # "barely above the 48 kW"
         self.assertLess(v(low["largest_power_watts"]) / 48e3, 1.05)
         # The four limits; the rated point is where three meet, and stability lies at Q = -V^2 / x_d.
         self.assertAlmostEqual(v(lim["steady_state_stability"]["q"]), -1.0 / 1.8, places=12)
         self.assertAlmostEqual(v(lim["field_current"]["radius"]), v(p["largest_power"]), places=12)
         for name in ("rated_point_on_stator_limit", "rated_point_on_prime_mover_limit", "rated_point_on_field_limit"):
             self.assertTrue(self.r["checks"][name])
+        # "The stator circle only touches it, at the rated point": over the region that the field, the prime mover and
+        # stability enclose, the apparent power is largest at the rated point and below the rating everywhere else.
+        centre, radius, top = v(lim["steady_state_stability"]["q"]), v(lim["field_current"]["radius"]), v(lim["prime_mover"]["p"])
+        inside = [(k / 400.0, centre + m / 400.0) for k in range(0, 321) for m in range(0, 700)
+                  if k / 400.0 <= top and math.hypot(k / 400.0, m / 400.0) <= radius]
+        furthest = max(inside, key=lambda point: math.hypot(*point))
+        self.assertAlmostEqual(furthest[0], 0.8, delta=0.003)
+        self.assertAlmostEqual(furthest[1], 0.6, delta=0.003)
+        self.assertLessEqual(math.hypot(*furthest), 1.0)
+        self.assertLess(v(lim["stator_current"]["apparent_at_the_stability_corner"]), 1.0)
+        self.assertTrue(lim["stator_current"]["touches_the_region_only_at_the_rated_point"])
+        # "A machine with a larger prime mover would reach the stator limit first": at 60 kW the field arc is outside the circle.
+        self.assertGreater(math.hypot(1.0, centre + math.sqrt(radius ** 2 - 1.0)), 1.0)
+        # The voltage behind the smaller reactances is not the EMF behind x_d: the lab's short-circuit currents are from 1 pu.
+        for row in self.r["reactances"].values():
+            self.assertAlmostEqual(v(row["current_into_a_short_circuit_from_1_pu_behind_it"]), 1.0 / v(row["own"]), places=12)
         self.assertTrue(all(self.r["checks"].values()))
         # The reactances: the faster the event, the smaller; on the common base they are those of the design.
         x = self.r["reactances"]
@@ -145,7 +161,7 @@ class GeneratorInTheNetwork(course.LessonChecks, unittest.TestCase):
             # Every file of the frame also says in words whether the machine supplies or absorbs.
             step = self.manifest("ps04-phasor")["steps"][rows.index(row)]
             for name, content in self.frame_texts("ps04-phasor", step).items():
-                words = ("发出无功" if v(row["q"]) > 0.0 else "吸收无功") if ".zh-CN" in name else row["state"]
+                words = figures.machine_state(v(row["emf"]))[1 if ".zh-CN" in name else 0]
                 self.assertIn(words, content, name)
             # What a row says is what the phasor equation gives for that EMF.
             angle = math.asin(0.8 * 1.8 / v(row["emf"]))

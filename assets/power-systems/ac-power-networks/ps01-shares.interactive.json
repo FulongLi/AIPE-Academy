@@ -13,7 +13,7 @@
       "zh-CN": "母线 1 后面电网的短路容量"
     }
   },
-  "default": 2,
+  "default": 4,
   "steps": [
     {
       "frame": "ps01-shares.f01",
@@ -61,6 +61,50 @@
     },
     {
       "frame": "ps01-shares.f02",
+      "number": 7.0,
+      "value": {
+        "en": "7 MVA",
+        "zh-CN": "7 MVA"
+      },
+      "alt": {
+        "en": "Grid with a fault level of 7 MVA: its reactance is 0.0143 pu, 19.6 % of the reactance from the source to bus 3. The impedance to bus 3 is 0.1159 pu, a fault level of 0.863 MVA there.",
+        "zh-CN": "电网短路容量为 7 MVA：它的电抗为 0.0143 pu，占电源到母线 3 的电抗的 19.6 %。到母线 3 的阻抗为 0.1159 pu，该处短路容量为 0.863 MVA。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactance of the grid",
+            "zh-CN": "电网电抗"
+          },
+          "value": {
+            "en": "0.0143 pu",
+            "zh-CN": "0.0143 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Source to bus 3",
+            "zh-CN": "电源到母线 3"
+          },
+          "value": {
+            "en": "0.1159 pu",
+            "zh-CN": "0.1159 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault level at bus 3",
+            "zh-CN": "母线 3 的短路容量"
+          },
+          "value": {
+            "en": "0.863 MVA",
+            "zh-CN": "0.863 MVA"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps01-shares.f03",
       "number": 10.0,
       "value": {
         "en": "10 MVA",
@@ -99,6 +143,50 @@
           "value": {
             "en": "0.883 MVA",
             "zh-CN": "0.883 MVA"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps01-shares.f04",
+      "number": 15.0,
+      "value": {
+        "en": "15 MVA",
+        "zh-CN": "15 MVA"
+      },
+      "alt": {
+        "en": "Grid with a fault level of 15 MVA: its reactance is 0.0067 pu, 10.2 % of the reactance from the source to bus 3. The impedance to bus 3 is 0.1113 pu, a fault level of 0.899 MVA there.",
+        "zh-CN": "电网短路容量为 15 MVA：它的电抗为 0.0067 pu，占电源到母线 3 的电抗的 10.2 %。到母线 3 的阻抗为 0.1113 pu，该处短路容量为 0.899 MVA。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactance of the grid",
+            "zh-CN": "电网电抗"
+          },
+          "value": {
+            "en": "0.0067 pu",
+            "zh-CN": "0.0067 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Source to bus 3",
+            "zh-CN": "电源到母线 3"
+          },
+          "value": {
+            "en": "0.1113 pu",
+            "zh-CN": "0.1113 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault level at bus 3",
+            "zh-CN": "母线 3 的短路容量"
+          },
+          "value": {
+            "en": "0.899 MVA",
+            "zh-CN": "0.899 MVA"
           }
         }
       ]
@@ -148,51 +236,7 @@
       ]
     },
     {
-      "frame": "ps01-shares.f04",
-      "number": 30.0,
-      "value": {
-        "en": "30 MVA",
-        "zh-CN": "30 MVA"
-      },
-      "alt": {
-        "en": "Grid with a fault level of 30 MVA: its reactance is 0.0033 pu, 5.4 % of the reactance from the source to bus 3. The impedance to bus 3 is 0.1093 pu, a fault level of 0.915 MVA there.",
-        "zh-CN": "电网短路容量为 30 MVA：它的电抗为 0.0033 pu，占电源到母线 3 的电抗的 5.4 %。到母线 3 的阻抗为 0.1093 pu，该处短路容量为 0.915 MVA。"
-      },
-      "readouts": [
-        {
-          "label": {
-            "en": "Reactance of the grid",
-            "zh-CN": "电网电抗"
-          },
-          "value": {
-            "en": "0.0033 pu",
-            "zh-CN": "0.0033 pu"
-          }
-        },
-        {
-          "label": {
-            "en": "Source to bus 3",
-            "zh-CN": "电源到母线 3"
-          },
-          "value": {
-            "en": "0.1093 pu",
-            "zh-CN": "0.1093 pu"
-          }
-        },
-        {
-          "label": {
-            "en": "Fault level at bus 3",
-            "zh-CN": "母线 3 的短路容量"
-          },
-          "value": {
-            "en": "0.915 MVA",
-            "zh-CN": "0.915 MVA"
-          }
-        }
-      ]
-    },
-    {
-      "frame": "ps01-shares.f05",
+      "frame": "ps01-shares.f06",
       "number": 50.0,
       "value": {
         "en": "50 MVA",
@@ -231,50 +275,6 @@
           "value": {
             "en": "0.921 MVA",
             "zh-CN": "0.921 MVA"
-          }
-        }
-      ]
-    },
-    {
-      "frame": "ps01-shares.f06",
-      "number": 70.0,
-      "value": {
-        "en": "70 MVA",
-        "zh-CN": "70 MVA"
-      },
-      "alt": {
-        "en": "Grid with a fault level of 70 MVA: its reactance is 0.0014 pu, 2.4 % of the reactance from the source to bus 3. The impedance to bus 3 is 0.1083 pu, a fault level of 0.924 MVA there.",
-        "zh-CN": "电网短路容量为 70 MVA：它的电抗为 0.0014 pu，占电源到母线 3 的电抗的 2.4 %。到母线 3 的阻抗为 0.1083 pu，该处短路容量为 0.924 MVA。"
-      },
-      "readouts": [
-        {
-          "label": {
-            "en": "Reactance of the grid",
-            "zh-CN": "电网电抗"
-          },
-          "value": {
-            "en": "0.0014 pu",
-            "zh-CN": "0.0014 pu"
-          }
-        },
-        {
-          "label": {
-            "en": "Source to bus 3",
-            "zh-CN": "电源到母线 3"
-          },
-          "value": {
-            "en": "0.1083 pu",
-            "zh-CN": "0.1083 pu"
-          }
-        },
-        {
-          "label": {
-            "en": "Fault level at bus 3",
-            "zh-CN": "母线 3 的短路容量"
-          },
-          "value": {
-            "en": "0.924 MVA",
-            "zh-CN": "0.924 MVA"
           }
         }
       ]

@@ -77,7 +77,7 @@
 <text x="95.16" y="421.43" class="secf" text-anchor="middle">60 kVA</text>
 <text x="212.16" y="319.01" class="" text-anchor="start">cable A</text>
 <text x="212.16" y="328.94" class="secf" text-anchor="start">400 m</text>
-<text x="231.66" y="362.98" class="" text-anchor="start">bus 3</text>
+<text x="166.66" y="362.98" class="" text-anchor="end">bus 3</text>
 <text x="212.16" y="384.01" class="" text-anchor="start">load</text>
 <text x="212.16" y="393.94" class="secf" text-anchor="start">40 kW</text>
 <text x="316.16" y="319.01" class="" text-anchor="start">cable B</text>
@@ -87,7 +87,7 @@
 <text x="333.71" y="406.94" class="secf" text-anchor="start">10 kW</text>
 </g>
 <g transform="translate(0 454.31)">
-<text x="6" y="10.63" class="s secf">An assumed network that describes no real site. The generator set is on standby: its breaker is open in</text>
-<text x="6" y="21.27" class="s secf">the base case.</text>
+<text x="6" y="10.63" class="s secf">An assumed network that describes no real site. The generator set is on standby: it is off in the base</text>
+<text x="6" y="21.27" class="s secf">case.</text>
 </g>
 </svg>

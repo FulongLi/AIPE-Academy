@@ -51,7 +51,7 @@ import network_design as nd
 from ps_network import finite, header, q, require, run_cli
 
 MODEL = "aipe-academy-ps-per-unit-1"
-FAULT_LEVELS = (5e6, 10e6, 20e6, 30e6, 50e6, 70e6, 100e6)   # VA: the steps of the interactive figure
+FAULT_LEVELS = (5e6, 7e6, 10e6, 15e6, 20e6, 50e6, 100e6)   # VA: the steps of the interactive figure
 ASSUMED = list(nd.ASSUMED)
 LIMITATIONS = [
     "Positive-sequence impedance diagram in per unit; the magnetising branch of T1 and the capacitance of the cables are left out.",

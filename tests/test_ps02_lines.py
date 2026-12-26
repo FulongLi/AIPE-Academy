@@ -151,6 +151,20 @@ class LinesAndCables(course.LessonChecks, unittest.TestCase):
         self.assertEqual(answers, ["0.04 + j0.01 pu", "0.40 %", "40 W", "1.28 kW", "19 %", "22.8 kvar", "1058 m", "529 m"])
         self.assertAlmostEqual(v(unity), v(self.r["power"]["loss"]) * 0.9 ** 2, places=6)
         self.assertEqual(pc(v(one["ends"]["loss_of_magnitude"])), "0.40 %")
+        # Answer 3: compensating the load brings the loss of voltage from 3.59 % to 3.20 % only.
+        self.assertEqual([pc(v(self.r["ends"]["loss_of_magnitude"])), pc(v(self.r["at_unity_power_factor"]["ends"]["loss_of_magnitude"]))], ["3.59 %", "3.20 %"])
+        for language in ("en", "zh-CN"):
+            answer = self.text(language=language).split("<details>")[1]
+            self.assertIn("3.59 %", answer)
+            self.assertIn("3.20 %", answer)
+        # The sending end lags the far end: x p - r q is negative in this cable; and the rule is less exact for the exchanged line.
+        a = self.r["approximation"]
+        self.assertLess(v(self.r["cable"]["x"]) * 0.4 - v(self.r["cable"]["r"]) * nd.load().imag, 0.0)
+        self.assertLess(self.r["ends"]["sending"]["deg"] - self.r["ends"]["far"]["deg"], 0.0)
+        x = self.r["exchanged"]["as_given"]
+        error = lambda case: abs(v(case["approximation"]["r_p"]) + v(case["approximation"]["x_q"]) - v(case["ends"]["loss_of_magnitude"]))
+        self.assertGreater(error(x), 5.0 * error(self.r))
+        self.assertEqual((pc(v(x["approximation"]["r_p"]) + v(x["approximation"]["x_q"])), pc(v(x["ends"]["loss_of_magnitude"]))), ("2.35 %", "2.39 %"))
         for language in ("en", "zh-CN"):
             for string in answers:
                 self.assertIn(string, self.text(language=language))

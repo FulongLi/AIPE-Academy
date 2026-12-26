@@ -121,6 +121,8 @@ def rows_figure(fig: Figure, rows: list[tuple[str, list[tuple[float, str]], str]
         fig.text(plot.x, y + s * 1.0, name, "s")
         start = 0.0
         for value, cls in parts:
+            if value <= 0.0:   # a part that is not there is not drawn
+                continue
             fig.add(f'<rect x="{plot.px(start):.2f}" y="{y + s * 1.5:.2f}" width="{max(plot.px(start + value) - plot.px(start) - 1.0, 0.6):.2f}" height="{bar:.2f}" class="{cls}" style="stroke:none"/>')
             start += value
         fig.text(plot.px(start) + units(6), y + s * 1.5 + bar / 2 + s * 0.35, tail, "s num")
@@ -178,7 +180,11 @@ def fig_ratio() -> Figure:
     rows_figure(fig, rows, s * 1.4, pitch, 0.06, [0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06])
     fig.cursor = s * 1.6
     fig.legend([("box", "s1f", T("r p: from the active power", "r p：有功功率造成")), ("box", "s2f", T("x q: from the reactive power", "x q：无功功率造成"))])
-    fig.note(T("The bars are the two terms of the approximation; the exact loss of magnitude is written beside each. Compensated: the reactive power of the load is supplied at the load.", "条形是近似式的两项；精确的电压损耗写在每条的旁边。无功已补偿：负载的无功功率就地提供。"))
+    rule = [pc(rp + xq) for rp, xq, _ in values]
+    fig.note(T("The bars are the two terms of the approximation; the exact loss of magnitude is written beside each. Compensated: the reactive power of the load is supplied at the load. "
+               f"For the exchanged line the rule is less exact: {rule[2]} and {rule[3]} against the exact {pc(values[2][2])} and {pc(values[3][2])}.",
+               "条形是近似式的两项；精确的电压损耗写在每条的旁边。无功已补偿：负载的无功功率就地提供。"
+               f"对调后的线路，近似式不那么准：{rule[2]} 和 {rule[3]}，精确值为 {pc(values[2][2])} 和 {pc(values[3][2])}。"))
     return fig
 
 
@@ -239,7 +245,7 @@ def fig_length(length: float | None = None) -> Figure:
     plot.curve([(0.0, 1.0)] + [(v(item["length"]), item["ends"]["far"]["abs"]) for item in r["against_length"]], "s1 thick")
     for item in r["against_length"]:
         fig.disc(plot.px(v(item["length"])), plot.py(item["ends"]["far"]["abs"]), units(2.2), "s1f")
-    plot.marker(length, e["far"]["abs"], "s4f")
+    plot.marker(length, e["far"]["abs"], "s1f")
     plot.xaxis()
     lines = [T(f"{length:.0f} m: far end at {values[0][1][0]}", f"{length:.0f} m：末端电压 {values[0][1][1]}"),
              T(*values[2][1]),

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 293.75" width="720" height="480.69" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 304.39" width="720" height="498.09" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">三角形绕组两端的电压是两个相电压之差：超前 30°，长度是相电压的根号三倍</title>
 <desc id="figure-desc">一幅相量图。11 kV 侧的三个相电压 A、B、C 互差 120 度，A 指向右方。负的 B 接在 A 的端点上，两者之和就是 A 到 B 的线电压，它比 A 超前 30°，长度是 A 的 1.73 倍。400 V 侧的 a 相电压与这个线电压同方向：长度为 1 标幺值，比 A 超前 30°。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
@@ -35,6 +35,7 @@
 <text x="190.62" y="11.37" class="s">A、B 之间三角形绕组的电压</text>
 <line x1="6" y1="20.39" x2="19.44" y2="20.39" class="s4 thick"/>
 <text x="23.11" y="22.73" class="s">400 V 侧 a 相电压：比 A 超前 30°</text>
-<text x="6" y="36.3" class="s secf">把 11 kV 相量放在钟面的十二点，400 V 相量就指向十一点：超前 30°。这就是 Dyn11 中的 11。</text>
+<text x="6" y="36.3" class="s secf">相量逆时针旋转，所以超前就是逆时针方向。把图转到 11 kV 相量指向钟面的十二点：400 V 相量就指向十一点，超前 30°。这</text>
+<text x="6" y="46.93" class="s secf">就是 Dyn11 中的 11。</text>
 </g>
 </svg>

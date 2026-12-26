@@ -36,7 +36,7 @@
 <text x="23.11" y="22.73" class="s">voltage of the delta winding between A and B</text>
 <line x1="217.8" y1="20.39" x2="231.25" y2="20.39" class="s4 thick"/>
 <text x="234.92" y="22.73" class="s">400 V phase voltage a: 30° ahead of A</text>
-<text x="6" y="36.3" class="s secf">On a clock face with the 11 kV phasor at twelve, the 400 V phasor points to eleven: 30° ahead. That is</text>
-<text x="6" y="46.93" class="s secf">the 11 of Dyn11.</text>
+<text x="6" y="36.3" class="s secf">Phasors turn anticlockwise, so ahead is anticlockwise. Turn the picture until the 11 kV phasor points to</text>
+<text x="6" y="46.93" class="s secf">twelve on a clock face: the 400 V phasor then points to eleven, 30° ahead. That is the 11 of Dyn11.</text>
 </g>
 </svg>

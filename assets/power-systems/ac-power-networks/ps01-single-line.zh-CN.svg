@@ -75,7 +75,7 @@
 <text x="98.41" y="421.43" class="secf" text-anchor="middle">60 kVA</text>
 <text x="215.41" y="319.01" class="" text-anchor="start">电缆 A</text>
 <text x="215.41" y="328.94" class="secf" text-anchor="start">400 m</text>
-<text x="234.91" y="362.98" class="" text-anchor="start">母线 3</text>
+<text x="169.91" y="362.98" class="" text-anchor="end">母线 3</text>
 <text x="215.41" y="384.01" class="" text-anchor="start">负载</text>
 <text x="215.41" y="393.94" class="secf" text-anchor="start">40 kW</text>
 <text x="319.41" y="319.01" class="" text-anchor="start">电缆 B</text>
@@ -85,6 +85,6 @@
 <text x="336.96" y="406.94" class="secf" text-anchor="start">10 kW</text>
 </g>
 <g transform="translate(0 431.76)">
-<text x="6" y="10.63" class="s secf">这是一个假设的网络，不代表任何实际场站。发电机组处于备用状态：基本工况下它的断路器是断开的。</text>
+<text x="6" y="10.63" class="s secf">这是一个假设的网络，不代表任何实际场站。发电机组处于备用状态：基本工况下它不运行。</text>
 </g>
 </svg>

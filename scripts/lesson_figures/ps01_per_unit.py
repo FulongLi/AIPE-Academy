@@ -73,7 +73,7 @@ def fig_single_line() -> Figure:
     sch.wire(bus2.point(2), q3.pin("a"))
     sch.wire(q3.pin("b"), set_.pin("t"))
     cable_a = sch.part("impedance", (12, 23), label=T("cable A", "电缆 A"), value=f"{v(e['cable_a']['given']['length']):.0f} m")
-    bus3 = sch.bus((10, 26), 4, label=bus(3))
+    bus3 = sch.bus((10, 26), 4, label=bus(3), side="left")
     sch.part("load", bus3.point(2), label=T("load", "负载"), value=f"{v(e['load']['given']['power']) / 1e3:.0f} kW")
     sch.wire(bus2.point(10), cable_a.pin("a"))
     sch.wire(cable_a.pin("b"), bus3.point(2))
@@ -84,8 +84,8 @@ def fig_single_line() -> Figure:
     sch.wire(cable_b.pin("b"), bus4.point(2))
     sch.wire(bus4.point(2), conv.pin("a"))
     sch.draw()
-    fig.note(T("An assumed network that describes no real site. The generator set is on standby: its breaker is open in the base case.",
-               "这是一个假设的网络，不代表任何实际场站。发电机组处于备用状态：基本工况下它的断路器是断开的。"))
+    fig.note(T("An assumed network that describes no real site. The generator set is on standby: it is off in the base case.",
+               "这是一个假设的网络，不代表任何实际场站。发电机组处于备用状态：基本工况下它不运行。"))
     return fig
 
 
@@ -116,7 +116,7 @@ def fig_bases() -> Figure:
     plot = Plot(fig, x0, top, w, 160.0, (-3.0, 1.0), (0.0, 1.0))
     px = plot.px
     marks = [("s1", v(e["grid"]["x"]), 2), ("s2", v(two["per_unit"]), 1), ("s2", v(two["per_unit"]), 2),
-             ("s3", abs(complex(v(e["cable_a"]["r"]), v(e["cable_a"]["x"]))), 1), ("s4", v(e["generator"]["xd_subtransient"]), 1)]
+             ("s3", abs(complex(v(e["cable_a"]["r"]), v(e["cable_a"]["x"]))), 1), ("s4", v(e["generator"]["xd_transient"]), 1)]
     for cls, value, row in marks:
         fig.line(px(lg(value)), rows[0], px(lg(value)), rows[row], cls + " thin dash")
     names = [T("per unit", "标幺值"), T(f"{OMEGA} at 400 V", f"400 V 侧 {OMEGA}"), T(f"{OMEGA} at 11 kV", f"11 kV 侧 {OMEGA}")]
@@ -126,8 +126,10 @@ def fig_bases() -> Figure:
     for y, name, ticks in zip(rows, names, scales):
         fig.line(x0, y, x0 + w, y, "zero thin")
         fig.text(x0 + w, y - (s * 2.0 if y == rows[0] else 14.0 + s * 0.2), name, "s secf", "end")
-        for position, label in ticks:
+        for position, label in ticks + ([(lg(0.01 / zb_lv), "")] if y == rows[1] else [(lg(10000.0 / zb_hv), "")] if y == rows[2] else []):
             fig.line(px(position), y - 3.0, px(position), y + 3.0, "sec thin")
+            if not label:
+                continue
             fig.text(px(position), y - s * 0.6 if y == rows[0] else y + s * 1.25, label, "s secf num", "middle")
     for cls, value, row in marks:
         for y in (rows[0], rows[row]):
@@ -139,7 +141,7 @@ def fig_bases() -> Figure:
     fig.legend([("dot", "s1f", T(f"grid: {v(e['grid']['x']):.3f} pu", f"电网：{v(e['grid']['x']):.3f} pu")),
                 ("dot", "s2f", T(f"transformer T1: {v(two['per_unit']):.2f} pu", f"变压器 T1：{v(two['per_unit']):.2f} pu")),
                 ("dot", "s3f", T(f"cable A: {abs(complex(v(e['cable_a']['r']), v(e['cable_a']['x']))):.4f} pu", f"电缆 A：{abs(complex(v(e['cable_a']['r']), v(e['cable_a']['x']))):.4f} pu")),
-                ("dot", "s4f", T(f"generator set, subtransient: {v(e['generator']['xd_subtransient']):.2f} pu", f"发电机组，次暂态：{v(e['generator']['xd_subtransient']):.2f} pu"))])
+                ("dot", "s4f", T(f"generator set, transient: {v(e['generator']['xd_transient']):.4f} pu", f"发电机组，暂态：{v(e['generator']['xd_transient']):.4f} pu"))])
     fig.note(T("Magnitudes of the impedances on the common base. A dashed line joins each element to the scale of the level it is connected at; the transformer belongs to both.",
                "公共基准下各阻抗的模。虚线把每个元件连到它所接电压等级的刻度上；变压器同时属于两个等级。"))
     return fig
@@ -222,7 +224,7 @@ def fig_impedance_diagram() -> Figure:
     zt = sch.part("impedance", (10, 10), label=sym("T", "1"), value=z_text(v(e["transformer"]["r"]), v(e["transformer"]["x"])), accent=True)
     bus2 = sch.bus((4, 13), 16, label=bus(2))
     za = sch.part("impedance", (8, 16), label=T("cable A", "电缆 A"), value=z_text(v(e["cable_a"]["r"]), v(e["cable_a"]["x"]), 2))
-    bus3 = sch.bus((6, 19), 4, label=bus(3))
+    bus3 = sch.bus((6, 19), 4, label=bus(3), side="left")
     sch.part("load", bus3.point(2), label=T("load", "负载"))
     zb = sch.part("impedance", (16, 16), label=T("cable B", "电缆 B"), value=z_text(v(e["cable_b"]["r"]), v(e["cable_b"]["x"]), 2))
     bus4 = sch.bus((14, 19), 4, label=bus(4))

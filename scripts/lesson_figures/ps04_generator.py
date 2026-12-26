@@ -111,8 +111,15 @@ def phasor_frame(edition_is_narrow: bool) -> tuple:
     return tuple(sorted(pd.scales.items())), pd.origin
 
 
+NEARLY_NONE = 0.01  # a rule of presentation, not of the design: below this share of the rating the reactive power is called almost none
+
+
 def machine_state(emf: float) -> tuple[str, str]:
-    return ("supplies reactive power", "发出无功") if v(excitation_row(emf)["q"]) > 0.0 else ("absorbs reactive power", "吸收无功")
+    """In words what the machine does with reactive power at an EMF, in English and Chinese."""
+    reactive = v(excitation_row(emf)["q"])
+    if abs(reactive) < NEARLY_NONE:
+        return ("exchanges almost no reactive power", "几乎不交换无功")
+    return ("supplies reactive power", "发出无功") if reactive > 0.0 else ("absorbs reactive power", "吸收无功")
 
 
 def excitation_readouts(emf: float) -> list[tuple[tuple[str, str], tuple[str, str]]]:
@@ -130,8 +137,8 @@ def fig_phasor(emf: float | None = None) -> Figure:
     st, s = size("text"), size("small")
     box = phasor_box()
     height = box[1] + box[3] + s * 1.2 + st * 1.5 * 4 + 4.0
-    fig = Figure(height, T("More excitation lengthens the EMF: at the same power the angle shrinks and the machine supplies reactive power",
-                           "励磁越强，电动势越长：功率不变时功角变小，发电机发出无功"),
+    fig = Figure(height, T("More excitation lengthens the EMF: at the same power the angle shrinks and the reactive power goes from absorbed to supplied",
+                           "励磁越强，电动势越长：功率不变时功角变小，无功从吸收变为发出"),
                  T(f"Phasor diagram of the generator set at {kw(row['power'], 0)} and a terminal voltage of 1 pu, for one value of the EMF; voltages in per unit "
                    "on its rating, the current to its own scale. A calculation, not a measurement",
                    f"发电机组在 {kw(row['power'], 0)}、端电压 1 pu 时的相量图，对应一个电动势值；电压为以其额定容量为基准的标幺值，电流另用比例尺。计算结果，不是测量值"),
@@ -222,22 +229,23 @@ def fig_limits() -> Figure:
     centre, radius = v(lim["field_current"]["centre_q"]), v(lim["field_current"]["radius"])
     p_max = v(lim["prime_mover"]["p"])
     s = size("small")
-    fig = Figure(262, T("Four limits bound what the generator may deliver, and the rated point is where three of them meet",
-                        "四条极限围出发电机可以输出的范围，额定点正是其中三条的交点"),
+    fig = Figure(284, T("Field current, prime mover and stability bound what this generator may deliver; the stator limit touches the region at the rated point",
+                        "励磁电流、原动机和稳定性围出这台发电机可以输出的范围；定子极限只在额定点碰到它"),
                  T("Active power against reactive power of the generator set, in kW and kvar; to the right the machine supplies reactive power. "
                    "Limits derived from the assumed design, not measured",
                    "发电机组的有功功率与无功功率，单位 kW 和 kvar；向右表示发电机发出无功。极限由假设的设计推出，不是测量值"),
                  T(f"A plane with reactive power from {MINUS}40 to 70 kvar to the right and active power from 0 to 60 kW upwards. The allowed region "
-                   f"is bounded on the right by the arc of the field-current limit and by the arc of the stator-current limit of {rating:.0f} kVA, on top "
+                   f"is bounded on the right by the arc of the field-current limit, on top "
                    f"by the horizontal line of the prime mover at {kw(lim['prime_mover']['power'], 0)}, and on the left by the vertical line of "
-                   f"steady-state stability at {kvar(lim['steady_state_stability']['reactive_power'])}. The rated point, {kw(lim['prime_mover']['power'], 0)} "
-                   f"and {num(v(lim['rated_point']['q']) * rating, 0, 'kvar')}, lies where the two arcs and the horizontal line meet. Eight dots on the "
+                   f"steady-state stability at {kvar(lim['steady_state_stability']['reactive_power'])}. The circle of the stator-current limit of "
+                   f"{rating:.0f} kVA lies outside the region and touches it only at the rated point, {kw(lim['prime_mover']['power'], 0)} "
+                   f"and {num(v(lim['rated_point']['q']) * rating, 0, 'kvar')}, where it meets the field arc and the horizontal line. Eight dots on the "
                    f"horizontal line are the eight excitations of the phasor figure.",
-                   f"一个平面：横轴为无功功率，从 {MINUS}40 到 70 kvar；纵轴为有功功率，从 0 到 60 kW。允许运行的区域右边以励磁电流极限的圆弧和 {rating:.0f} kVA 的"
-                   f"定子电流极限圆弧为界，上边以原动机在 {kw(lim['prime_mover']['power'], 0)} 的水平线为界，左边以静态稳定极限在 "
-                   f"{kvar(lim['steady_state_stability']['reactive_power'])} 的竖线为界。额定点（{kw(lim['prime_mover']['power'], 0)}、"
-                   f"{num(v(lim['rated_point']['q']) * rating, 0, 'kvar')}）位于两条圆弧与水平线的交点。水平线上的八个点是相量图中的八个励磁值。"))
-    plot = Plot(fig, 44, s * 1.3, 380, 200, (-40.0, 70.0), (0.0, 62.0))
+                   f"一个平面：横轴为无功功率，从 {MINUS}40 到 70 kvar；纵轴为有功功率，从 0 到 60 kW。允许运行的区域右边以励磁电流极限的圆弧为界，上边以原动机在 {kw(lim['prime_mover']['power'], 0)} 的水平线为界，左边以静态稳定极限在 "
+                   f"{kvar(lim['steady_state_stability']['reactive_power'])} 的竖线为界。{rating:.0f} kVA 的定子电流极限圆在区域之外，只在额定点（{kw(lim['prime_mover']['power'], 0)}、"
+                   f"{num(v(lim['rated_point']['q']) * rating, 0, 'kvar')}）碰到它，并在那里与励磁圆弧和水平线相交。水平线上的八个点是相量图中的八个励磁值。"))
+    width = 380.0 - (14.0 if narrow() else 0.0)        # the plot as the narrow edition places it: one scale for kW and kvar, so that a circle is round
+    plot = Plot(fig, 44, s * 1.3, 380, width * 62.0 / 110.0, (-40.0, 70.0), (0.0, 62.0))
     q_rated = v(lim["rated_point"]["q"])
     region = [(centre * rating, 0.0), (centre * rating, p_max * rating), (q_rated * rating, p_max * rating)]
     angle0 = math.atan2(p_max, q_rated - centre)
@@ -265,8 +273,8 @@ def fig_limits() -> Figure:
                 ("line", "s4", T(f"steady-state stability: {kvar(lim['steady_state_stability']['reactive_power'])}",
                                  f"静态稳定：{kvar(lim['steady_state_stability']['reactive_power'])}")),
                 ("dot", "secf", T("the eight excitations of Figure 2", "图 2 的八个励磁值"))])
-    fig.note(T("Shaded: where the machine may operate. The stability line is the limit of this model at a power angle of 90" + DEGREE + "; a real machine keeps a margin from it.",
-               "阴影：发电机可以运行的区域。稳定线是这个模型在功角 90" + DEGREE + " 处的极限；实际电机要与它保持裕度。"))
+    fig.note(T("Shaded: where the machine may operate; one scale for both axes. The stator circle lies outside it. The stability line is the limit of this model at a power angle of 90" + DEGREE + "; a real machine keeps a margin from it.",
+               "阴影：发电机可以运行的区域；两轴比例相同。定子电流的圆在它之外。稳定线是这个模型在功角 90" + DEGREE + " 处的极限；实际电机要与它保持裕度。"))
     return fig
 
 
@@ -278,7 +286,7 @@ def fig_reactances() -> Figure:
     s = size("small")
     rows = [("subtransient", "s1f", sym("x", "d") + "\u2033", T("fault study: the first cycles", "短路计算：短路后的最初几个周波")),
             ("transient", "s2f", sym("x", "d") + "\u2032", T("stability study: the swing after", "稳定计算：随后的摇摆过程")),
-            ("synchronous", "s3f", sym("x", "d"), T("steady-state study: power and voltage", "稳态计算：功率、电压、励磁"))]
+            ("synchronous", "s3f", sym("x", "d"), T("steady-state study: power and voltage", "稳态计算：功率和电压"))]
     pitch, bar = (66.0 if narrow() else 46.0), 13.0
     fig = Figure(s * 1.4 + pitch * 3 + s * 2.4, T("One machine, three reactances: the faster the event, the smaller the reactance that stands for it",
                                                   "一台电机，三个电抗：过程越快，代表电机的电抗越小"),

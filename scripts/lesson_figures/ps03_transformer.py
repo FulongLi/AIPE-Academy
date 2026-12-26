@@ -69,9 +69,9 @@ def fig_windings() -> Figure:
                    f"另一端汇接在中性点，中性点接地并引出为中性线 n，所以每个绕组承受 {v(c['lv_winding_voltage']):.1f} V。"))
     bank(fig, load=False)
     fig.note(T(f"Each 11 kV winding carries {v(c['hv_winding_voltage']) / 1e3:.0f} kV, each 400 V winding {v(c['lv_winding_voltage']):.1f} V: "
-               f"a turns ratio of {v(c['turns_ratio']):.1f}. The winding between A and B shares its limb with the winding of phase a.",
+               f"a turns ratio of {v(c['turns_ratio']):.1f}. The winding between A and B shares its limb with the winding of phase a. The dots mark the ends of the two windings of a limb that are positive at the same instant.",
                f"每个 11 kV 绕组承受 {v(c['hv_winding_voltage']) / 1e3:.0f} kV，每个 400 V 绕组承受 {v(c['lv_winding_voltage']):.1f} V："
-               f"匝数比为 {v(c['turns_ratio']):.1f}。A、B 之间的绕组与 a 相绕组在同一个铁心柱上。"))
+               f"匝数比为 {v(c['turns_ratio']):.1f}。A、B 之间的绕组与 a 相绕组在同一个铁心柱上。圆点标出同一铁心柱上两个绕组在同一时刻为正的那一端。"))
     return fig
 
 
@@ -105,8 +105,8 @@ def fig_phase_shift() -> Figure:
     fig.legend([("line", "s1", T("11 kV phase voltages A, B, C (blue, orange, green)", "11 kV 侧相电压 A、B、C（蓝、橙、绿）")),
                 ("line", "sec", T("voltage of the delta winding between A and B", "A、B 之间三角形绕组的电压")),
                 ("line", "s4", T(f"400 V phase voltage a: {shift} ahead of A", f"400 V 侧 a 相电压：比 A 超前 {shift}"))])
-    fig.note(T(f"On a clock face with the 11 kV phasor at twelve, the 400 V phasor points to eleven: {shift} ahead. That is the 11 of Dyn11.",
-               f"把 11 kV 相量放在钟面的十二点，400 V 相量就指向十一点：超前 {shift}。这就是 Dyn11 中的 11。"))
+    fig.note(T(f"Phasors turn anticlockwise, so ahead is anticlockwise. Turn the picture until the 11 kV phasor points to twelve on a clock face: the 400 V phasor then points to eleven, {shift} ahead. That is the 11 of Dyn11.",
+               f"相量逆时针旋转，所以超前就是逆时针方向。把图转到 11 kV 相量指向钟面的十二点：400 V 相量就指向十一点，超前 {shift}。这就是 Dyn11 中的 11。"))
     return fig
 
 
@@ -150,9 +150,10 @@ def fig_cost() -> Figure:
     fig.cursor = s * 0.6
     fig.legend([("box", "s1f", T("r p: resistance times active power", "r p：电阻乘以有功功率")),
                 ("box", "s2f", T("x q: reactance times reactive power", "x q：电抗乘以无功功率"))])
-    fig.note(T(f"T1 is {zt_text} and delivers {v(p['delivered']['power']) / 1e3:.1f} kW and {v(p['delivered']['reactive_power']) / 1e3:.1f} kvar to bus 2; cable A is {za_text}. "
+    fig.note(T(f"T1 is {zt_text} and delivers {v(p['delivered']['power']) / 1e3:.1f} kW and {v(p['delivered']['reactive_power']) / 1e3:.1f} kvar to bus 2: the load's {v(result()['inputs']['load_power']) / 1e3:.0f} kW and "
+               f"{v(p['cable_losses']) / 1e3:.1f} kW lost in the cables, less the {v(p['converter_power']) / 1e3:.0f} kW the converter injects at bus 4. Cable A is {za_text}. "
                f"The solver gives {pct(v(p['cost']['solved']), 2)} for the transformer and {pct(v(p['cable_a_cost']['solved']), 2)} for the cable.",
-               f"T1 为 {zt_text}，向母线 2 送出 {v(p['delivered']['power']) / 1e3:.1f} kW 和 {v(p['delivered']['reactive_power']) / 1e3:.1f} kvar；电缆 A 为 {za_text}。"
+               f"T1 为 {zt_text}，向母线 2 送出 {v(p['delivered']['power']) / 1e3:.1f} kW 和 {v(p['delivered']['reactive_power']) / 1e3:.1f} kvar：负载的 {v(result()['inputs']['load_power']) / 1e3:.0f} kW 加上电缆损耗 {v(p['cable_losses']) / 1e3:.1f} kW，再减去变换器在母线 4 注入的 {v(p['converter_power']) / 1e3:.0f} kW。电缆 A 为 {za_text}。"
                f"潮流求解给出：变压器 {pct(v(p['cost']['solved']), 2)}，电缆 {pct(v(p['cable_a_cost']['solved']), 2)}。"))
     return fig
 
@@ -162,16 +163,16 @@ def fig_cost() -> Figure:
 def fig_one_phase() -> Figure:
     one = result()["single_phase"]
     load, line = f"{v(one['load_current']):.1f} A", f"{v(one['hv_line_currents'][0]):.2f} A"
-    fig = Figure(470, T("A load on one phase returns through the earthed star point; on the delta side it appears between two lines",
-                        "单相负载的电流经接地的中性点返回；在三角形侧，它表现为两条线路之间的电流"),
-                 T("The same windings with a load on phase a alone: the paths that carry current are drawn thick. Ideal windings; assumed data",
-                   "同样的绕组，只在 a 相接负载：有电流流过的路径用粗线画出。理想绕组；假设数据"),
-                 T(f"The winding diagram of the Dyn11 transformer with one path on each side drawn thick. On the 400 V side a current of {load} "
-                   f"flows in line a, through the winding of the first limb and back through the star point and the neutral. On the 11 kV side "
+    fig = Figure(470, T("The current of a load on one phase returns in the neutral to the star point; on the delta side it flows between two lines",
+                        "单相负载的电流沿中性线回到星形中性点；在三角形侧，它在两条线路之间流动"),
+                 T("The same windings with a load between line a and the neutral alone: the wires that carry current are coloured, and the two windings of the upper limb close each path. Ideal windings; assumed data",
+                   "同样的绕组，只在线路 a 与中性线之间接负载：有电流的导线用彩色画出，上面铁心柱的两个绕组把各自的路径接通。理想绕组；假设数据"),
+                 T(f"The winding diagram of the Dyn11 transformer with one path on each side drawn in colour. On the 400 V side a current of {load} "
+                   f"flows in line a, through the winding of the first limb and back in the neutral conductor from the star point. On the 11 kV side "
                    f"only the winding of the same limb carries current, {line}, which enters on line A and leaves on line B. Line C and the "
                    f"other two limbs carry nothing.",
-                   f"Dyn11 变压器的绕组图，两侧各有一条路径用粗线画出。400 V 侧有 {load} 的电流流过线路 a 和第一个铁心柱上的绕组，"
-                   f"再经中性点和中性线返回。11 kV 侧只有同一铁心柱上的绕组有电流，为 {line}，它从线路 A 流入、从线路 B 流出。"
+                   f"Dyn11 变压器的绕组图，两侧各有一条路径用彩色画出。400 V 侧有 {load} 的电流流过线路 a 和第一个铁心柱上的绕组，"
+                   f"再从中性点沿中性线返回。11 kV 侧只有同一铁心柱上的绕组有电流，为 {line}，它从线路 A 流入、从线路 B 流出。"
                    f"线路 C 和另外两个铁心柱没有电流。"))
     bank(fig, load=True)
     fig.legend([("line", "s2", T(f"400 V side: {load} in line a and in the neutral", f"400 V 侧：线路 a 和中性线中 {load}")),
@@ -184,12 +185,13 @@ def fig_one_phase() -> Figure:
 
 # ----------------------------------------------------------------------------- the tap positions (interactive)
 
-VERDICTS = {
-    lab.VERDICTS[0]: "各母线都在允许范围内",
-    lab.VERDICTS[1]: "母线 3 低于允许范围",
-    lab.VERDICTS[2]: "母线 2、3 低于允许范围",
-    lab.VERDICTS[3]: "有母线高于允许范围",
-}
+def verdict_zh(row: dict) -> str:
+    """The band verdict of a row in Chinese: every bus below the band is named, as in the lab's English."""
+    if row["verdict"] == lab.ABOVE:
+        return "有母线高于允许范围"
+    if not row["below"]:
+        return "各母线都在允许范围内"
+    return "母线 " + "、".join(str(bus) for bus in row["below"]) + " 低于允许范围"
 
 
 def tap_row(tap: int) -> dict:
@@ -199,7 +201,7 @@ def tap_row(tap: int) -> dict:
 def tap_readouts(tap: int) -> list[tuple[tuple[str, str], tuple[str, str]]]:
     row = tap_row(tap)
     v2, v3 = f"{v(row['voltage']['2']):.3f} pu", f"{v(row['voltage']['3']):.3f} pu"
-    return [(("Bus 2", "母线 2"), (v2, v2)), (("Bus 3", "母线 3"), (v3, v3)), (("Verdict", "结论"), (row["verdict"], VERDICTS[row["verdict"]]))]
+    return [(("Bus 2", "母线 2"), (v2, v2)), (("Bus 3", "母线 3"), (v3, v3)), (("Verdict", "结论"), (row["verdict"], verdict_zh(row)))]
 
 
 def fig_taps(tap: int | None = None) -> Figure:
@@ -222,7 +224,7 @@ def fig_taps(tap: int | None = None) -> Figure:
                    f"{turns} of the turns, bus 2 at {values[0][1][0]}, bus 3 at {values[1][1][0]}: {row['verdict']}.",
                    f"五个分接头位置（{position(-2)} 到 {position(2)}）上的两条下降的线，{1 - band:.2f} 到 {1 + band:.2f} 标幺值的允许范围用底色标出。"
                    f"每个位置上母线 2 都高于母线 3。位置 {position(tap)} 被标出：匝数为 {turns}，母线 2 为 {values[0][1][1]}，"
-                   f"母线 3 为 {values[1][1][1]}：{VERDICTS[row['verdict']]}。"), fixed=True)
+                   f"母线 3 为 {values[1][1][1]}：{verdict_zh(row)}。"), fixed=True)
     plot = Plot(fig, 44.0, top, 380.0, plot_h, (-2.5, 2.5), (0.88, 1.08))
     plot.band(tap - 0.3, tap + 0.3, "accent")
     fig.add(f'<rect x="{plot.x:.2f}" y="{plot.py(1 + band):.2f}" width="{plot.w:.2f}" height="{plot.py(1 - band) - plot.py(1 + band):.2f}" class="t1" style="stroke:none"/>')

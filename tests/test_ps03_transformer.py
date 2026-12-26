@@ -26,8 +26,8 @@ class TransformerConnections(course.LessonChecks, unittest.TestCase):
     MODULE = "ps.transformers"
     FIGURES = figures
     INTERACTIVE = ("ps03-taps",)
-    # The design: 11 kV and 400 V, taps of 2.5 %; and the one variation the lesson makes: a load of 50 kW.
-    GIVEN = ["11", "400", "2.5", "50"]
+    # The design: 11 kV and 400 V, taps of 2.5 %, the load of 40 kW and the converter's 10 kW; and the one variation the lesson makes: a load of 50 kW.
+    GIVEN = ["11", "400", "2.5", "50", "40", "10"]
 
     @classmethod
     def setUpClass(cls):
@@ -45,7 +45,7 @@ class TransformerConnections(course.LessonChecks, unittest.TestCase):
             f(v(one["load_current"]), 1, "A"), f(v(one["hv_line_currents"][0]), 2, "A"),
             f(v(self.tap(0, self.heavy)["voltage"]["3"]), 3, "pu"), f(v(self.tap(-1, self.heavy)["voltage"]["3"]), 3, "pu"),
             f"{v(p['r']):.2f} + j{v(p['x']):.4f} pu",
-            f(v(p["delivered"]["power"]) / 1e3, 1, "kW"), f(v(p["delivered"]["reactive_power"]) / 1e3, 1, "kvar"),
+            f(v(p["delivered"]["power"]) / 1e3, 1, "kW"), f(v(p["delivered"]["reactive_power"]) / 1e3, 1, "kvar"), f(v(p["cable_losses"]) / 1e3, 1, "kW"),
             f(v(p["voltage"]["2"]), 3, "pu"), f(v(p["voltage"]["3"]), 3, "pu"),
             f(v(self.tap(-1)["voltage"]["2"]), 3, "pu"), f(v(self.tap(-1)["voltage"]["3"]), 3, "pu"),
         ]
@@ -143,8 +143,17 @@ class TransformerConnections(course.LessonChecks, unittest.TestCase):
         for row in self.r["taps"]:
             v2, v3 = f(v(row["voltage"]["2"]), 3, "pu"), f(v(row["voltage"]["3"]), 3, "pu")
             turns = pct(v(row["ratio"]))
-            wanted.append({"readouts": {"en": [v2, v3, row["verdict"]], "zh-CN": [v2, v3, figures.VERDICTS[row["verdict"]]]}, "drawn": [v2, v3, turns]})
+            wanted.append({"readouts": {"en": [v2, v3, row["verdict"]], "zh-CN": [v2, v3, figures.verdict_zh(row)]}, "drawn": [v2, v3, turns]})
             verdicts.add(row["verdict"])
+            # The verdict names every bus below the band, bus 4 included, and fits a read-out.
+            solved_now = ps_network.solve(ps_network.Case(tap=row["tap"]))
+            below = [bus for bus in (1, 2, 3, 4) if abs(solved_now["voltage"][bus]) < 1.0 - nd.VOLTAGE_BAND]
+            self.assertEqual(row["below"], below)
+            self.assertEqual(row["verdict"], lab.verdict_of(below, any(abs(x) > 1.0 + nd.VOLTAGE_BAND for x in solved_now["voltage"].values())))
+            for bus in below:
+                self.assertIn(str(bus), row["verdict"])
+                self.assertIn(str(bus), figures.verdict_zh(row))
+            self.assertLessEqual(len(row["verdict"]), 24)
             # What a row says is what the shared solver gives for that position.
             solved = ps_network.solve(ps_network.Case(tap=row["tap"]))
             self.assertAlmostEqual(v(row["voltage"]["3"]), abs(solved["voltage"][3]), places=12)
@@ -155,6 +164,8 @@ class TransformerConnections(course.LessonChecks, unittest.TestCase):
         self.assertEqual(data["steps"][data["default"]]["value"]["en"], "0")
         self.assertEqual([step["number"] for step in data["steps"]], list(nd.T1_TAPS))
         self.assertEqual(len(verdicts), 3)  # the five positions pass through three verdicts
+        self.assertEqual(self.tap(2)["verdict"], "bus 2, 3, 4 below band")
+        self.assertEqual([lab.verdict_of([3, 4], False), lab.verdict_of([], True)], ["bus 3 and 4 below band", "a bus above the band"])
         for step in data["steps"]:
             for language in ("en", "zh-CN"):
                 for readout in step["readouts"]:
@@ -169,8 +180,9 @@ class TransformerConnections(course.LessonChecks, unittest.TestCase):
         for name in ("ps03-phase-shift.svg", "ps03-phase-shift.zh-CN.narrow.svg"):
             self.assertIn("30\u00b0", strip(name), name)
         for name in ("ps03-cost.svg", "ps03-cost.zh-CN.narrow.svg"):
-            for string in ("1.10 %", "3.77 %", "31.8 kW", "19.8 kvar", "0.01 + j0.0387 pu", "0.08 + j0.02 pu"):
-                self.assertIn(string, strip(name), name)
+            joined = " ".join(re.sub(r"<[^>]+>", " ", outputs[f"{figures.OUT}/{name}"]).split())  # a note may break inside a value
+            for string in ("1.10 %", "3.77 %", "31.8 kW", "19.8 kvar", "1.8 kW", "10 kW", "0.01 + j0.0387 pu", "0.08 + j0.02 pu"):
+                self.assertIn(string, joined, name)
         self.assertEqual(f"{nd.cable_impedance(nd.CABLE_A_LENGTH).real:.2f} + j{nd.cable_impedance(nd.CABLE_A_LENGTH).imag:.2f} pu", "0.08 + j0.02 pu")
         for name in ("ps03-one-phase.svg", "ps03-one-phase.zh-CN.narrow.svg"):
             for string in ("64.2 A", "1.35 A", "21.4 A"):

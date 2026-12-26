@@ -54,7 +54,7 @@ $$
 z = z_r\,\frac{S_b}{S_r}
 $$
 
-A smaller machine is a larger impedance on the same base. A grid is given by its fault level $$S_k$$: the power $$\sqrt{3}\,V I$$ of a three-phase short circuit at nominal voltage. On $$S_k$$ as base its impedance is 1 pu, so on the common base its reactance is
+A smaller machine is a larger impedance on the same base. A grid is given by its fault level $$S_k$$: the power $$\sqrt{3}\,V I$$ of a three-phase short circuit at nominal voltage. On $$S_k$$ as base its impedance, taken as a pure reactance, is 1 pu, so on the common base it is
 
 $$
 x_{grid} = \frac{S_b}{S_k}
@@ -66,7 +66,11 @@ $$
 
 *Figure 4. The course network as one circuit in per unit, one phase of the star equivalent.*
 
-Every element is now $$r + jx$$ on one base, and the transformer is a series impedance between bus 1 and bus 2. Its resistance is given, and its reactance follows from $$x = \sqrt{z^2 - r^2}$$. Impedances in series add, so the impedance from the source to a bus is a sum along the path.
+Every element is now $$r + jx$$ on one base, and the transformer is a series impedance between bus 1 and bus 2. Its loss at rated current is 1 % of its rating, which is its resistance: 0.01 pu. Its reactance follows from $$x = \sqrt{z^2 - r^2}$$.
+
+Impedances in series add, so the impedance from the source to a bus is a sum along the path.
+
+The generator set is on standby and stands in no path here; when it runs, its reactance joins bus 2.
 
 The cable is mostly resistance and the transformer mostly reactance. At bus 3 the resistance of the path is larger than its reactance, which is usual at low voltage and the reverse of a transmission network.
 
@@ -88,7 +92,7 @@ Seen from the load, the transformer and the cable decide. A stronger grid change
 
 The transformer symbol vanished because the two base voltages are in the ratio of its turns. A tap changer alters the turns of the 11 kV winding, here in steps of 2.5 %. Away from the nominal position the ratios no longer match, and an ideal transformer with a ratio close to one stays in the diagram.
 
-One step down leaves 0.975 pu of the turns. Without load, bus 2 then stands at 1.0256 pu.
+One step down leaves 0.975 pu of the turns. With bus 1 at 1 pu and without load, bus 2 then stands at 1.0256 pu.
 
 ## Worked example
 

@@ -10,7 +10,7 @@
 <line x1="210.59" y1="50.27" x2="210.59" y2="110.27" class="s2 thin dash"/>
 <line x1="210.59" y1="50.27" x2="210.59" y2="170.27" class="s2 thin dash"/>
 <line x1="239.34" y1="50.27" x2="239.34" y2="110.27" class="s3 thin dash"/>
-<line x1="283.41" y1="50.27" x2="283.41" y2="110.27" class="s4 thin dash"/>
+<line x1="303.71" y1="50.27" x2="303.71" y2="110.27" class="s4 thin dash"/>
 <line x1="64" y1="50.27" x2="430" y2="50.27" class="zero thin"/>
 <text x="430" y="35.6" class="s secf" text-anchor="end">标幺值</text>
 <line x1="64" y1="47.27" x2="64" y2="53.27" class="sec thin"/>
@@ -31,6 +31,7 @@
 <text x="319.82" y="119.43" class="s secf num" text-anchor="middle">1</text>
 <line x1="411.32" y1="107.27" x2="411.32" y2="113.27" class="sec thin"/>
 <text x="411.32" y="119.43" class="s secf num" text-anchor="middle">10</text>
+<line x1="136.82" y1="107.27" x2="136.82" y2="113.27" class="sec thin"/>
 <line x1="64" y1="170.27" x2="430" y2="170.27" class="zero thin"/>
 <text x="430" y="154.8" class="s secf" text-anchor="end">11 kV 侧 Ω</text>
 <line x1="147.93" y1="167.27" x2="147.93" y2="173.27" class="sec thin"/>
@@ -39,6 +40,7 @@
 <text x="239.43" y="179.43" class="s secf num" text-anchor="middle">100</text>
 <line x1="330.93" y1="167.27" x2="330.93" y2="173.27" class="sec thin"/>
 <text x="330.93" y="179.43" class="s secf num" text-anchor="middle">1000</text>
+<line x1="422.43" y1="167.27" x2="422.43" y2="173.27" class="sec thin"/>
 <circle cx="127.96" cy="50.27" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="127.96" cy="170.27" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="210.59" cy="50.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
@@ -47,8 +49,8 @@
 <circle cx="210.59" cy="170.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="239.34" cy="50.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="239.34" cy="110.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
-<circle cx="283.41" cy="50.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
-<circle cx="283.41" cy="110.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="303.71" cy="50.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="303.71" cy="110.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
 <text x="206.31" y="105.38" class="s num" text-anchor="end">0.064 Ω</text>
 <text x="206.31" y="165.38" class="s num" text-anchor="end">48.4 Ω</text>
 </g>
@@ -60,7 +62,7 @@
 <circle cx="183.09" cy="13.42" r="2.44" class="s3f" style="stroke:none"/>
 <text x="190.05" y="15.77" class="s">电缆 A：0.0825 pu</text>
 <circle cx="274.53" cy="13.42" r="2.44" class="s4f" style="stroke:none"/>
-<text x="281.49" y="15.77" class="s">发电机组，次暂态：0.25 pu</text>
+<text x="281.49" y="15.77" class="s">发电机组，暂态：0.4167 pu</text>
 <text x="6" y="29.33" class="s secf">公共基准下各阻抗的模。虚线把每个元件连到它所接电压等级的刻度上；变压器同时属于两个等级。</text>
 </g>
 </svg>
