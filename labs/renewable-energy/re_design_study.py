@@ -20,7 +20,7 @@ Model
     day        the day of re_hybrid_plant.py with its rule; so that every design is judged on a day that can repeat,
                the day is run again from where it ended until it ends where it began
     cost       the bill of that day under the tariff of the design, as in re_dispatch.py
-    knee       the first step of capacity whose gain in self-sufficiency is less than half the gain of the first step
+    knee       the capacity from which one more kilowatt-hour gains less than half of what the first one gained
     checks     cold open-circuit voltage of the string against the DC bus; largest power of the inverter against its
                rating; largest battery current against its limit; state of charge against its window; voltage rise
                at bus 4 against the band of the network (re_hosting_capacity.py)
@@ -106,14 +106,33 @@ def row(strings: int, capacity: float) -> dict:
             "largest_inverter_power": q(e["largest_inverter_power"], "W"), "state_of_charge_at_midnight": q(d["start"], "1")}
 
 
+PROBE = 1.0e3                                              # Wh: the step over which the slope of a curve is taken
+FINE = tuple(2.0e3 * k for k in range(21))                 # Wh: the capacities at which the curves of the figures are drawn
+
+
 def knee(strings: int) -> dict:
-    """Where more battery adds little: the first step whose gain is below half the gain of the first step."""
-    shares = [closed_day(strings, capacity)["energy"]["self_sufficiency"] for capacity in CAPACITIES]
-    gains = [b - a for a, b in zip(shares, shares[1:])]
-    index = next((k for k, gain in enumerate(gains) if gain < 0.5 * gains[0]), len(gains))
-    return {"strings": strings, "gain_of_the_first_step": q(gains[0], "1"), "capacity": q(CAPACITIES[index], "Wh"),
-            "self_sufficiency_there": q(shares[index], "1"), "gain_of_the_next_step": q(gains[index], "1") if index < len(gains) else None,
-            "reached_inside_the_sweep": index < len(gains)}
+    """Where more battery adds little: the capacity from which a further kilowatt-hour gains less than half of what
+    the first one gained. Found by bisection, the curve being straight before its bend and flat after it."""
+    share = lambda capacity: closed_day(strings, capacity)["energy"]["self_sufficiency"]      # noqa: E731
+    slope = lambda capacity: share(capacity + PROBE) - share(capacity)                          # noqa: E731
+    first, top = slope(0.0), CAPACITIES[-1]
+    if slope(top - PROBE) >= 0.5 * first:
+        return {"strings": strings, "gain_of_the_first_kilowatt_hour": q(first, "1"), "capacity": None, "self_sufficiency_there": None,
+                "reached_inside_the_sweep": False}
+    low, high = 0.0, top - PROBE
+    for _ in range(12):
+        mid = 0.5 * (low + high)
+        low, high = (mid, high) if slope(mid) >= 0.5 * first else (low, mid)
+    bend = high + 0.5 * PROBE
+    return {"strings": strings, "gain_of_the_first_kilowatt_hour": q(first, "1"), "capacity": q(bend, "Wh"),
+            "self_sufficiency_there": q(share(bend), "1"), "reached_inside_the_sweep": True}
+
+
+def cheapest(strings: int) -> dict:
+    """The capacity of the fine sweep at which the day costs least, and what the largest battery costs."""
+    costs = [(closed_day(strings, capacity)["energy"]["cost"], capacity) for capacity in FINE]
+    cost, capacity = min(costs)
+    return {"strings": strings, "capacity": q(capacity, "Wh"), "cost": q(cost, "money"), "cost_at_the_largest_capacity": q(costs[-1][0], "money")}
 
 
 def margin(value: float, limit: float) -> float:
@@ -164,6 +183,8 @@ def analyse(capacity: float = 20.0e3) -> dict:
         "at_the_capacity": [row(strings, capacity) for strings in STRINGS],
         "sweep": [{"strings": strings, "rows": [row(strings, value) for value in CAPACITIES]} for strings in STRINGS],
         "knee": [knee(strings) for strings in STRINGS],
+        "cheapest": [cheapest(strings) for strings in STRINGS],
+        "curves": [{"strings": strings, "rows": [row(strings, value) for value in FINE]} for strings in STRINGS],
         "more_than_the_design": {"double_the_battery": row(DESIGN_STRINGS, 2.0 * DESIGN_CAPACITY), "a_third_string": row(3, DESIGN_CAPACITY),
                                  "both": row(3, 2.0 * DESIGN_CAPACITY)},
         "checks": checks(),

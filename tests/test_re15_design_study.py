@@ -35,6 +35,7 @@ class DesignStudy(LessonChecks, unittest.TestCase):
             f(v(need["load_energy"]) / 1e3, 1, "kWh"), f(v(need["load_peak"]) / 1e3, 1, "kW"),
             f(v(need["resource"]["array_per_string"]) / 1e3, 1, "kWh"), f(v(need["resource"]["turbine"]) / 1e3, 1, "kWh"),
             f(lab.CAPACITIES[-1] / 1e3, 0, "kWh"), f(v(knee[1]["capacity"]) / 1e3, 0, "kWh"), f(v(knee[2]["capacity"]) / 1e3, 0, "kWh"),
+            f(v(more["a_third_string"]["curtailed"]) / 1e3, 1, "kWh"),
             f(v(design["capacity"]) / 1e3, 1, "kWh"), f(100 * v(design["self_sufficiency"]), 1, "%"), f(v(design["cost"]), 2),
             f(100 * v(bare["self_sufficiency"]), 1, "%"),
             f(100 * v(more["a_third_string"]["self_sufficiency"]), 1, "%"), f(100 * v(more["double_the_battery"]["self_sufficiency"]), 1, "%"),
@@ -72,15 +73,25 @@ class DesignStudy(LessonChecks, unittest.TestCase):
         for k in range(len(lab.CAPACITIES)):
             column = [v(s["rows"][k]["self_sufficiency"]) for s in d["sweep"]]
             self.assertEqual(column, sorted(column))
-        # Where more adds little: the lesson names 8 kWh for one string and 32 kWh for two; three strings do not bend inside the sweep.
+        # Where more adds little: about 9 kWh for one string and about 34 kWh for two; three strings do not bend inside the sweep.
         knee = {k["strings"]: k for k in d["knee"]}
-        self.assertEqual((v(knee[1]["capacity"]), v(knee[2]["capacity"])), (8.0e3, 32.0e3))
+        self.assertAlmostEqual(v(knee[1]["capacity"]), 8.6e3, delta=0.5e3)
+        self.assertAlmostEqual(v(knee[2]["capacity"]), 33.9e3, delta=0.5e3)
         self.assertFalse(knee[3]["reached_inside_the_sweep"])
+        for strings in (1, 2):                              # before the bend a kilowatt-hour gains as much as the first, after it hardly anything
+            bend, share = v(knee[strings]["capacity"]), lambda c: lab.closed_day(strings, c)["energy"]["self_sufficiency"]   # noqa: E731
+            first = v(knee[strings]["gain_of_the_first_kilowatt_hour"])
+            self.assertGreater(share(bend - 2.0e3) - share(bend - 3.0e3), 0.8 * first)
+            self.assertLess(share(bend + 3.0e3) - share(bend + 2.0e3), 0.2 * first)
+        # "Past the bend the bill turns up again: with two strings the day costs least at 34 kWh."
+        cheapest = {c["strings"]: c for c in d["cheapest"]}
+        self.assertEqual(v(cheapest[2]["capacity"]), 34.0e3)
+        self.assertGreater(v(cheapest[2]["cost_at_the_largest_capacity"]), v(cheapest[2]["cost"]) + 0.2)
         # "Predict first": with one string 40 kWh is hardly better than 8 kWh.
         one = d["sweep"][0]["rows"]
         self.assertLess(v(one[-1]["self_sufficiency"]) - v(one[2]["self_sufficiency"]), 0.01)
         # The design sits on the straight part of its curve.
-        self.assertLess(v(d["design"]["capacity"]), v(knee[2]["capacity"]))
+        self.assertLess(v(d["design"]["capacity"]), v(knee[2]["capacity"]) - 4.0e3)
 
     def test_array_and_battery_together(self):
         d = lab.analyse()
@@ -108,7 +119,7 @@ class DesignStudy(LessonChecks, unittest.TestCase):
 
     def test_statements_of_the_lesson(self):
         text, zh = self.text(), self.text(language="zh-CN")
-        for phrase in ("Every parameter is assumed", "none is assumed here", "not a measurement and not a design for a real site"):
+        for phrase in ("Every parameter is assumed", "none is assumed here", "not a measurement and not a design for a real site", "The tariff is made up, in no currency"):
             self.assertIn(phrase, text)
         for phrase in ("所有参数都是假设的", "一个都没有假设", "不是为真实场址做的设计"):
             self.assertIn(phrase, zh)

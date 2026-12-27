@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 211.56" width="720" height="346.19" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">一天的电费随电池增大而下降，然后不再下降</title>
+<title id="figure-title">一天的电费随电池增大而下降，过了弯折处又回升</title>
 <desc id="figure-desc">一幅有三条下降曲线的图。1 个组串时费用几乎不动，略低于 12。2 个组串时从约 10 降到 36 kWh 处的约 6，之后略有回升。3 个组串时从 9 直线下降到约 3.5。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
-<text x="6" y="11.92" class="t">一天的电费随电池增大而下降，然后不再下降</text>
+<text x="6" y="11.92" class="t">一天的电费随电池增大而下降，过了弯折处又回升</text>
 <text x="6" y="22.55" class="s secf">在虚构电价下课程电站的合成日的费用（货币单位）与电池标称容量（kWh）的关系</text>
 <g transform="translate(0 21.99)">
 <line x1="40" y1="110.92" x2="420" y2="110.92" class="grid thin"/>
@@ -12,9 +12,9 @@
 <line x1="40" y1="24.77" x2="420" y2="24.77" class="grid thin"/>
 <text x="36.33" y="27.34" class="s secf num" text-anchor="end">12</text>
 <line x1="40" y1="154" x2="420" y2="154" class="zero thin"/>
-<polyline points="40,22.16 78,25.34 116,29.54 154,29.2 192,29.26 230,29.29 268,29.31 306,29.32 344,29.34 382,29.34 420,29.35" class="s1"/>
-<polyline points="40,42.01 78,45.86 116,51.19 154,57 192,62.87 230,68.76 268,74.67 306,80.58 344,86.49 382,87.94 420,85.59" class="s2 thick"/>
-<polyline points="40,57.03 78,61.58 116,67.23 154,73.13 192,79.24 230,85.5 268,91.65 306,98.06 344,104.21 382,110.55 420,116.64" class="s3"/>
+<polyline points="40,22.16 59,23.72 78,25.34 97,26.97 116,29.54 135,29.57 154,29.2 173,29.24 192,29.26 211,29.27 230,29.29 249,29.3 268,29.31 287,29.32 306,29.32 325,29.33 344,29.34 363,29.34 382,29.34 401,29.35 420,29.35" class="s1"/>
+<polyline points="40,42.01 59,43.73 78,45.86 97,48.33 116,51.19 135,54.09 154,57 173,59.93 192,62.87 211,65.81 230,68.76 249,71.71 268,74.67 287,77.62 306,80.58 325,83.53 344,86.49 363,89.1 382,87.94 401,86.77 420,85.59" class="s2 thick"/>
+<polyline points="40,57.03 59,59.09 78,61.58 97,64.37 116,67.23 135,70.24 154,73.13 173,76.22 192,79.24 211,82.31 230,85.5 249,88.7 268,91.65 287,94.86 306,98.06 325,101.09 344,104.21 363,107.39 382,110.55 401,113.51 420,116.64" class="s3"/>
 <text x="40" y="163.17" class="s secf num" text-anchor="middle">0</text>
 <text x="116" y="163.17" class="s secf num" text-anchor="middle">8</text>
 <text x="192" y="163.17" class="s secf num" text-anchor="middle">16</text>

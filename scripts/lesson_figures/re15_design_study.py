@@ -81,7 +81,7 @@ def fig_day() -> Figure:
 
 
 def series(key: str, scale: float = 1.0) -> dict[int, list[tuple[float, float]]]:
-    return {s["strings"]: [(v(r["capacity"]) / 1e3, scale * v(r[key])) for r in s["rows"]] for s in data()["sweep"]}
+    return {s["strings"]: [(v(r["capacity"]) / 1e3, scale * v(r[key])) for r in s["rows"]] for s in data()["curves"]}
 
 
 def texts(capacity: float) -> list[str]:
@@ -97,11 +97,11 @@ def fig_sweep(capacity: float = 20.0e3) -> Figure:
                  T("More battery helps only as long as there is a surplus to store", "只有还有富余可存时，加大电池才有用"),
                  T(f"Self-sufficiency of the {synthetic()} in % against the nominal capacity of the battery in kWh, for 1, 2 and 3 strings",
                    f"{synthetic()}的自给率（%）与电池标称容量（kWh）的关系：1、2、3 个组串"),
-                 T("A plot with three rising curves. With 1 string the curve flattens at 8 kilowatt-hours just below 50 per cent. With 2 strings it "
-                   "rises in a straight line to 32 kilowatt-hours and flattens near 74 per cent. With 3 strings it rises in a straight line to the "
-                   "end of the plot, above 80 per cent. Dots mark one capacity.",
-                   "一幅有三条上升曲线的图。1 个组串时，曲线在 8 kWh 处变平，略低于 50 %。2 个组串时，曲线直线上升到 32 kWh，在 74 % 附近变平。"
-                   "3 个组串时，曲线一直直线上升到图的右端，超过 80 %。圆点标出所选的容量。"), fixed=True)
+                 T("A plot with three rising curves. With 1 string the curve flattens near 9 kilowatt-hours just below 50 per cent. With 2 strings it "
+                   "rises in a straight line to about 34 kilowatt-hours and flattens near 74 per cent. With 3 strings it rises in a straight line to the "
+                   "end of the plot, above 80 per cent. Dots mark one capacity, and a black dot the design.",
+                   "一幅有三条上升曲线的图。1 个组串时，曲线在 9 kWh 附近变平，略低于 50 %。2 个组串时，曲线直线上升到约 34 kWh，在 74 % 附近变平。"
+                   "3 个组串时，曲线一直直线上升到图的右端，超过 80 %。圆点标出所选的容量，黑点是原设计。"), fixed=True)
     fig.text(6.0, small * 1.0, T(f"Battery {capacity / 1e3:.0f} kWh", f"电池 {capacity / 1e3:.0f} kWh"), "s")
     fig.text(6.0, small * 2.3, T(f"strings: 1: {shares[0]}; 2: {shares[1]}; 3: {shares[2]}", f"组串数：1：{shares[0]}；2：{shares[1]}；3：{shares[2]}"), "s")
     plot = Plot(fig, 40, head, 380, 150.0, (0.0, 40.0), (40.0, 85.0))
@@ -111,9 +111,11 @@ def fig_sweep(capacity: float = 20.0e3) -> Figure:
     for count in lab.STRINGS:
         plot.curve(curves[count], COLOURS[count] + (" thick" if count == lab.DESIGN_STRINGS else ""))
         plot.marker(capacity / 1e3, dict(curves[count])[capacity / 1e3], COLOURS[count] + "f")
+    design = data()["design"]
+    plot.marker(v(design["capacity"]) / 1e3, 100 * v(design["self_sufficiency"]), "inkf")
     plot.xticks([0.0, 8.0, 16.0, 24.0, 32.0, 40.0], ["0", "8", "16", "24", "32", "40 kWh"])
     fig.cursor = small * 0.4
-    fig.legend([("line", COLOURS[count], strings_name(count)) for count in lab.STRINGS] + [("dash", "sec", T("the capacity", "所选容量"))])
+    fig.legend([("line", COLOURS[count], strings_name(count)) for count in lab.STRINGS] + [("dash", "sec", T("the capacity chosen", "所选容量")), ("dot", "inkf", T("the design", "原设计"))])
     return fig
 
 
@@ -134,7 +136,7 @@ def fig_cost() -> Figure:
     curves = series("cost")
     small = size("small")
     fig = Figure(14.0 + 140.0 + small * 2.0,
-                 T("The bill of the day falls with the battery, and then stops falling", "一天的电费随电池增大而下降，然后不再下降"),
+                 T("The bill of the day falls with the battery, and past the bend it turns up again", "一天的电费随电池增大而下降，过了弯折处又回升"),
                  T(f"Cost of the {synthetic()} under the made-up tariff, in money units, against the nominal capacity of the battery in kWh",
                    f"在虚构电价下{synthetic()}的费用（货币单位）与电池标称容量（kWh）的关系"),
                  T("A plot with three falling curves. With 1 string the cost hardly moves below 12. With 2 strings it falls from about 10 to about 6 "

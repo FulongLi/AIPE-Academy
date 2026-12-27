@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 480.76" width="290" height="316.86" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">More battery helps only as long as there is a surplus to store</title>
-<desc id="figure-desc">A plot with three rising curves. With 1 string the curve flattens at 8 kilowatt-hours just below 50 per cent. With 2 strings it rises in a straight line to 32 kilowatt-hours and flattens near 74 per cent. With 3 strings it rises in a straight line to the end of the plot, above 80 per cent. Dots mark one capacity.</desc>
+<desc id="figure-desc">A plot with three rising curves. With 1 string the curve flattens near 9 kilowatt-hours just below 50 per cent. With 2 strings it rises in a straight line to about 34 kilowatt-hours and flattens near 74 per cent. With 3 strings it rises in a straight line to the end of the plot, above 80 per cent. Dots mark one capacity, and a black dot the design.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">More battery helps only as long as</text>
 <text x="6" y="51.28" class="t">there is a surplus to store</text>
@@ -23,12 +23,13 @@
 <text x="48.9" y="82.59" class="s secf num" text-anchor="end">80 %</text>
 <line x1="58" y1="210.08" x2="420" y2="210.08" class="zero thin"/>
 <line x1="202.8" y1="60.08" x2="202.8" y2="210.08" class="sec dash"/>
-<polyline points="58,202.42 94.2,192.17 130.4,181.84 166.6,180.14 202.8,180.01 239,179.96 275.2,179.91 311.4,179.88 347.6,179.86 383.8,179.84 420,179.82" class="s1"/>
+<polyline points="58,202.42 76.1,197.34 94.2,192.17 112.3,187.01 130.4,181.84 148.5,180.26 166.6,180.14 184.7,180.06 202.8,180.01 220.9,179.98 239,179.96 257.1,179.93 275.2,179.91 293.3,179.89 311.4,179.88 329.5,179.87 347.6,179.86 365.7,179.85 383.8,179.84 401.9,179.83 420,179.82" class="s1"/>
 <circle cx="202.8" cy="180.01" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
-<polyline points="58,186.07 94.2,175.84 130.4,165.52 166.6,155.16 202.8,144.74 239,134.31 275.2,123.87 311.4,113.42 347.6,102.98 383.8,98.08 420,97.89" class="s2 thick"/>
+<polyline points="58,186.07 76.1,181 94.2,175.84 112.3,170.69 130.4,165.52 148.5,160.35 166.6,155.16 184.7,149.96 202.8,144.74 220.9,139.53 239,134.31 257.1,129.09 275.2,123.87 293.3,118.65 311.4,113.42 329.5,108.2 347.6,102.98 365.7,98.19 383.8,98.08 401.9,97.98 420,97.89" class="s2 thick"/>
 <circle cx="202.8" cy="144.74" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
-<polyline points="58,176.33 94.2,166.09 130.4,155.79 166.6,145.44 202.8,135.03 239,124.59 275.2,114.15 311.4,103.71 347.6,93.25 383.8,82.79 420,72.32" class="s3"/>
+<polyline points="58,176.33 76.1,171.26 94.2,166.09 112.3,160.94 130.4,155.79 148.5,150.63 166.6,145.44 184.7,140.25 202.8,135.03 220.9,129.82 239,124.59 257.1,119.37 275.2,114.15 293.3,108.93 311.4,103.71 329.5,98.48 347.6,93.25 365.7,88.03 383.8,82.79 401.9,77.56 420,72.32" class="s3"/>
 <circle cx="202.8" cy="135.03" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="243.34" cy="133.05" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="58" y="230.94" class="s secf num" text-anchor="middle">0</text>
 <text x="130.4" y="230.94" class="s secf num" text-anchor="middle">8</text>
 <text x="202.8" y="230.94" class="s secf num" text-anchor="middle">16</text>
@@ -44,6 +45,8 @@
 <line x1="277.85" y1="27.2" x2="311.23" y2="27.2" class="s3 thick"/>
 <text x="320.33" y="32.54" class="s">3 strings</text>
 <line x1="6" y1="53.07" x2="39.38" y2="53.07" class="sec dash thick"/>
-<text x="48.48" y="58.41" class="s">the capacity</text>
+<text x="48.48" y="58.41" class="s">the capacity chosen</text>
+<circle cx="247.57" cy="53.07" r="6.07" class="inkf" style="stroke:none"/>
+<text x="264.18" y="58.41" class="s">the design</text>
 </g>
 </svg>

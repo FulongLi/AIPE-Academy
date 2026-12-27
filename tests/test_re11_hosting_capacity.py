@@ -106,7 +106,7 @@ class HostingCapacity(LessonChecks, unittest.TestCase):
         text, zh = self.text(), self.text(language="zh-CN")
         for phrase in ("Every parameter of this network is assumed", "no standard's number", "not a connection study"):
             self.assertIn(phrase, text)
-        for phrase in ("所有参数都是假设的", "不是任何标准的数字", "不是接入系统研究"):
+        for phrase in ("所有参数都是假设的", "不是任何标准的数字", "电压允许范围", "不是接入系统研究"):
             self.assertIn(phrase, zh)
 
     def test_refusals_and_command_line(self):

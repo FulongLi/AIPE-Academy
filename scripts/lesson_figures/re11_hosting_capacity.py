@@ -86,16 +86,16 @@ def fig_rise(generation: float = lab.STEPS[1]) -> Figure:
                  T("The voltage rises almost in a straight line with the generation, and the least load is the worst case",
                    "电压几乎随发电功率线性上升，而最小负载是最不利的情况"),
                  T("Voltage at bus 4 in per unit against the generation connected there, in kW; dashed: the top of the band",
-                   "母线 4 的电压（标幺值）与接在该处的发电功率（kW）的关系；虚线：电压带的上限"),
+                   "母线 4 的电压（标幺值）与接在该处的发电功率（kW）的关系；虚线：电压允许范围的上限"),
                  T("A plot of the voltage at bus 4 against the generation from 0 to 120 kilowatts with three rising lines. The steepest, at the "
                    "least load and unity power factor, starts at 1.000 and crosses the dashed top of the band at 1.05 near 108 kilowatts. A parallel "
                    "line with the full load on lies about 0.012 lower. The flattest, with reactive power absorbed, reaches about 1.027. A dot marks one generation.",
                    "母线 4 的电压随发电功率（0 到 120 kW）变化的图，有三条上升的线。最陡的一条对应最小负载、功率因数为 1，从 1.000 出发，"
-                   "在约 108 kW 处穿过 1.05 的电压带上限虚线。一条平行线对应满负载，大约低 0.012。最平的一条对应吸收无功功率，最高约 1.027。一个圆点标出所选的发电功率。"), fixed=True)
+                   "在约 108 kW 处穿过 1.05 的电压允许范围上限虚线。一条平行线对应满负载，大约低 0.012。最平的一条对应吸收无功功率，最高约 1.027。一个圆点标出所选的发电功率。"), fixed=True)
     fig.text(6.0, small * 1.0, T(f"Generation {kw(generation, 0)} at bus 4, least load", f"母线 4 发电 {kw(generation, 0)}，最小负载"), "s")
     fig.text(6.0, small * 2.3, T(f"voltage {voltage}, a rise of {rise}", f"电压 {voltage}，抬升 {rise}"), "s")
-    fig.text(6.0, small * 3.6, T(f"T1 carries {loading} of its rating" + ("" if row["least_load"]["within_the_band"] else "; above the band"),
-                                 f"T1 负载率 {loading}" + ("" if row["least_load"]["within_the_band"] else "；已超出电压带")), "s")
+    fig.text(6.0, small * 3.6, T(f"T1 at {loading} of its rating" + ("" if row["least_load"]["within_the_band"] else "; voltage too high"),
+                                 f"T1 负载率 {loading}" + ("" if row["least_load"]["within_the_band"] else "；电压已超出允许范围")), "s")
     plot = Plot(fig, 46, head, 374, 150.0, (0.0, 120.0), (0.98, 1.065))
     plot.grid([1.0, 1.02, 1.04, 1.06], ["1.00", "1.02", "1.04", unit("1.06", "pu")], zero=False)
     plot.xaxis()
@@ -108,7 +108,7 @@ def fig_rise(generation: float = lab.STEPS[1]) -> Figure:
     fig.cursor = small * 0.4
     fig.legend([("line", LEAST, T("least load", "最小负载")), ("line", FULL, T("full load", "满负载")),
                 ("line", ABSORB, T(f"least load, absorbing at power factor {lab.POWER_FACTOR:g}", f"最小负载，按功率因数 {lab.POWER_FACTOR:g} 吸收无功")),
-                ("dash", "sec", T("top of the band", "电压带上限"))])
+                ("dash", "sec", T("top of the band", "电压允许范围上限"))])
     return fig
 
 
@@ -142,13 +142,13 @@ def bars(fig: Figure, rows: list[tuple[str, float, str, str]], top: float, y0: f
 
 def fig_limits() -> Figure:
     h = data()["hosting_capacity"]
-    rows = [(T("voltage: the top of the band is reached", "电压：到达电压带上限"), v(h["by_voltage"]), kw(v(h["by_voltage"])), LEAST),
+    rows = [(T("voltage: the top of the band is reached", "电压：到达电压允许范围上限"), v(h["by_voltage"]), kw(v(h["by_voltage"])), LEAST),
             (T("transformer: T1 is at its rating", "变压器：T1 达到额定容量"), v(h["by_the_rating_of_t1"]), kw(v(h["by_the_rating_of_t1"])), "s1"),
             (T("cable: cable B is at its ampacity", "电缆：电缆 B 达到载流量"), v(h["by_the_ampacity_of_cable_b"]), kw(v(h["by_the_ampacity_of_cable_b"])), "s1"),
             (T("the plant of the course", "课程电站"), lab.PLANT, kw(lab.PLANT, 0), ABSORB)]
     small = size("small")
     fig = Figure(len(rows) * small * 2.9 + 10.0,
-                 T("Three limits stand close together here, and the transformer comes first", "这里三个限值靠得很近，变压器最先到达"),
+                 T("Voltage and transformer limit this feeder at nearly the same generation, and the transformer comes first", "电压和变压器几乎在同一发电功率处限制这条馈线，变压器最先到达"),
                  T("Generation at bus 4 at which each limit is met, at the least load and unity power factor",
                    "最小负载、功率因数为 1 时，母线 4 的发电功率到达各个限值时的大小"),
                  T("Four horizontal bars: " + "; ".join(f"{name}, {text}" for name, _, text, _ in rows) + ".",

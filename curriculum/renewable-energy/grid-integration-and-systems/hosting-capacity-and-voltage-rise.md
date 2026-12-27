@@ -36,7 +36,7 @@ $$
 P_{max} \approx \frac{\Delta V_{max}}{V}\cdot\frac{V^2}{R}
 $$
 
-The case to check is the least load. A load on the feeder pulls the voltage down and makes room; at full load the same plant sits 1.2 % lower. So the worst hour is a bright one in which nobody is at home.
+The case to check is the least load, taken here as no load at all, with the no-load loss of the transformer left out. A load on the feeder pulls the voltage down and makes room; at full load the same plant sits 1.2 % lower. So the worst hour is a bright one in which nobody is at home.
 
 ## What else limits it
 
@@ -44,7 +44,9 @@ The case to check is the least load. A load on the feeder pulls the voltage down
 
 *Figure 3. The generation at which each limit is met, and the plant of the course beside them.*
 
-Voltage is one limit of three. The current must stay within what the cable may carry, and the power within the rating of the transformer. On this feeder the three stand close together, and the transformer comes first, at 104.9 kW.
+Voltage is one limit of three. The current must stay within what the cable may carry, and the power within the rating of the transformer.
+
+On this feeder voltage and transformer stand close together and the cable is further off. The transformer comes first, so the hosting capacity is 104.9 kW.
 
 The plant of the course is a tenth of that. It raises its bus by 0.5 % and is far from every limit. The question becomes real when many such plants share one feeder.
 
@@ -54,7 +56,9 @@ The plant of the course is a tenth of that. It raises its bus by 0.5 % and is fa
 
 *Figure 4. What absorbing reactive power does to the rise and to the losses.*
 
-The formula has two terms, and an inverter can make the second one negative: it absorbs reactive power. At a power factor of 0.9 the rise at the edge of the band falls from 5.0 % to 2.5 %.
+The formula has two terms, and an inverter can make the second one negative: it absorbs reactive power. At a power factor of 0.9 the rise at the edge of the band falls from 5.0 % to 2.5 % by the exact calculation.
+
+That it helps so much here is the doing of the transformer, which holds most of the reactance of the path. On the cable alone, with its small reactance, the same reactive power would do far less.
 
 The price is current. The same active power now flows with more current, the losses grow from 5.25 kW to 6.81 kW, and the transformer is loaded with apparent power that does no work. Here it would be overloaded before the voltage gained anything.
 
