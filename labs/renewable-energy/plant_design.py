@@ -58,6 +58,7 @@ INVERTER = inverter_core.OperatingPoint()   # 800 V DC link, 400 V, 50 Hz, 10 kW
 DC_BUS = INVERTER.v_dc                       # V
 INVERTER_EFFICIENCY = 0.988                  # at rated power: the requirement of the design review of the course
 DC_LINK_CAPACITANCE = 1.0e-3                 # F, the capacitor of the DC bus that the voltage loop of the inverter holds
+DC_LINK_LOOP_CROSSOVER = INVERTER.f_sw / 200.0   # Hz, crossover of that voltage loop: one decade below the current loop
 
 # ----------------------------------------------------------------------------- the PV array
 PV_MODULE = pv_model.default_parameters()    # 60 cells, 9.0 A, 37.5 V at standard test conditions
@@ -88,6 +89,19 @@ BATTERY_C_RATE = 0.5             # 1/h: largest charge and discharge current ove
 BATTERY_CONVERTER_EFFICIENCY = 0.98   # each way, taken as constant
 COULOMBIC_EFFICIENCY = 0.995     # charge returned over charge stored
 BALANCING_CURRENT = 0.1          # A, passive balancing
+CURRENT_SENSOR_OFFSET = 0.1      # A, error of the measured pack current: what makes counted charge drift
+CELL_VOLTAGE_ERROR = 5.0e-3      # V, error of a measured cell voltage: what limits a correction by the open-circuit voltage
+
+# ----------------------------------------------------------------------------- kinds of storage, by orders of magnitude
+# For a map of power against duration: (kind, shortest and longest duration in s, smallest and largest power in W), each a
+# power of ten. Orders of magnitude for a picture of the kinds; no product, no survey and no source stand behind them.
+STORAGE_KINDS = (
+    ("capacitor", 1e0, 1e2, 1e3, 1e6),
+    ("flywheel", 1e1, 1e3, 1e4, 1e7),
+    ("battery", 1e3, 1e5, 1e3, 1e8),
+    ("pumped hydro", 1e4, 1e5, 1e7, 1e9),
+    ("hydrogen", 1e5, 1e7, 1e6, 1e9),
+)
 
 # ----------------------------------------------------------------------------- the wind turbine
 ROTOR_DIAMETER = 4.6             # m
@@ -124,6 +138,8 @@ ASSUMED = [
     "are shapes typical of their kind with assumed numbers.",
     "Converter efficiencies are constants; the cell temperature is the ambient temperature plus a rise proportional "
     "to irradiance.",
+    "The kinds of storage are placed by orders of magnitude of duration and power, assumed for a picture of the kinds; "
+    "the errors of the current sensor and of the cell-voltage measurement are assumed.",
 ]
 
 
@@ -258,6 +274,15 @@ def day(cloud: bool = False) -> dict:
     return series
 
 
+def decade(value: float, unit: str) -> str:
+    """A power of ten as the table prints it: 1 kW, 100 MW, 1000 s, 10^5 s."""
+    exponent = round(math.log10(value))
+    if unit == "W":
+        prefix = {0: "", 3: "k", 6: "M", 9: "G"}[3 * (exponent // 3)]
+        return f"{10 ** (exponent % 3)} {prefix}W"
+    return f"{10 ** exponent} {unit}" if exponent <= 3 else f"10^{exponent} {unit}"
+
+
 # ----------------------------------------------------------------------------- the design as data and as a table
 def design() -> dict:
     stc, cold, pack, clear, cloudy = array_point(), array_point(cell_temperature=PV_COLD_CELL), battery(), day(), day(cloud=True)
@@ -265,7 +290,7 @@ def design() -> dict:
     return {
         "model": MODEL,
         "validation_status": "assumed design data and a synthetic day; not a measurement",
-        "dc_bus": q(DC_BUS, "V"), "dc_link_capacitance": q(DC_LINK_CAPACITANCE, "F"),
+        "dc_bus": q(DC_BUS, "V"), "dc_link_capacitance": q(DC_LINK_CAPACITANCE, "F"), "dc_link_loop_crossover": q(DC_LINK_LOOP_CROSSOVER, "Hz"),
         "inverter": {"power": q(INVERTER.power, "W"), "efficiency": q(INVERTER_EFFICIENCY, "1"), "network_bus": 4,
                      "cable_r": q(network_design.cable_ohms(network_design.CABLE_B_LENGTH).real, "Ohm"),
                      "cable_x": q(network_design.cable_ohms(network_design.CABLE_B_LENGTH).imag, "Ohm")},
@@ -284,7 +309,10 @@ def design() -> dict:
                     "min_voltage": q(pack["min_voltage"], "V"), "energy": q(pack["energy"], "Wh"), "usable_energy": q(pack["usable_energy"], "Wh"),
                     "current": q(pack["current"], "A"), "power": q(pack["power"], "W"), "r0": q(pack["r0"], "Ohm"), "r1": q(pack["r1"], "Ohm"),
                     "c1": q(pack["c1"], "F"), "converter_efficiency": q(BATTERY_CONVERTER_EFFICIENCY, "1"),
-                    "coulombic_efficiency": q(COULOMBIC_EFFICIENCY, "1"), "balancing_current": q(BALANCING_CURRENT, "A")},
+                    "coulombic_efficiency": q(COULOMBIC_EFFICIENCY, "1"), "balancing_current": q(BALANCING_CURRENT, "A"),
+                    "current_sensor_offset": q(CURRENT_SENSOR_OFFSET, "A"), "cell_voltage_error": q(CELL_VOLTAGE_ERROR, "V")},
+        "storage_kinds": [{"kind": kind, "duration": [q(shortest, "s"), q(longest, "s")], "power": [q(smallest, "W"), q(largest, "W")]}
+                          for kind, shortest, longest, smallest, largest in STORAGE_KINDS],
         "wind": {"rotor_diameter": q(ROTOR_DIAMETER, "m"), "swept_area": q(swept_area(), "m2"), "rated_power": q(WIND_RATED_POWER, "W"),
                  "cp_max": q(CP_MAX, "1"), "tip_speed_ratio": q(TIP_SPEED_RATIO, "1"), "efficiency": q(WIND_EFFICIENCY, "1"),
                  "cut_in": q(CUT_IN, "m/s"), "rated_wind_speed": q(rated_wind_speed(), "m/s"), "cut_out": q(CUT_OUT, "m/s"),
@@ -307,7 +335,7 @@ def table() -> list[str]:
     stc, cold, pack, clear, cloudy = array_point(), array_point(cell_temperature=PV_COLD_CELL), battery(), day(), day(cloud=True)
     module = module_point()
     rows = [
-        ("DC bus and inverter", f"{DC_BUS:.0f} V, {DC_LINK_CAPACITANCE * 1e3:.0f} mF; {INVERTER.power / 1e3:.0f} kW to the 400 V network at bus 4 of the course network, "
+        ("DC bus and inverter", f"{DC_BUS:.0f} V, {DC_LINK_CAPACITANCE * 1e3:.0f} mF, voltage loop at {DC_LINK_LOOP_CROSSOVER:.2f} Hz; {INVERTER.power / 1e3:.0f} kW to the 400 V network at bus 4 of the course network, "
                                 f"efficiency {INVERTER_EFFICIENCY * 100:.1f} %"),
         ("PV module", f"60 cells, {module['p_mp']:.1f} W at {module['v_mp']:.2f} V and {module['i_mp']:.3f} A, open circuit {module['v_oc']:.1f} V (standard test conditions)"),
         ("PV array", f"{PV_STRINGS} strings of {PV_MODULES_PER_STRING} modules: {stc['p_mp'] / 1e3:.2f} kW at {stc['v_mp']:.1f} V and {stc['i_mp']:.2f} A; "
@@ -327,6 +355,9 @@ def table() -> list[str]:
                            f"{SOC_START * 100:.0f} % at midnight, at the start and at the end of the day"),
         ("Battery, full charge", f"at {pack['current']:.0f} A up to {CELL_MAX:.2f} V per cell, then at that voltage until the current has fallen to {CHARGE_CUT_OFF * CELL_CAPACITY:.1f} A"),
         ("Battery efficiencies", f"converter {BATTERY_CONVERTER_EFFICIENCY * 100:.0f} % each way, coulombic {COULOMBIC_EFFICIENCY * 100:.1f} %; balancing current {BALANCING_CURRENT:.1f} A"),
+        ("Battery, measurement errors", f"pack current {CURRENT_SENSOR_OFFSET:.1f} A, cell voltage {CELL_VOLTAGE_ERROR * 1e3:.0f} mV"),
+        ("Kinds of storage (orders of magnitude)", "; ".join(f"{kind} {decade(shortest, 's')} to {decade(longest, 's')}, {decade(smallest, 'W')} to {decade(largest, 'W')}"
+                                                             for kind, shortest, longest, smallest, largest in STORAGE_KINDS)),
         ("Wind turbine", f"{ROTOR_DIAMETER:.1f} m rotor ({swept_area():.2f} m2), {WIND_RATED_POWER / 1e3:.0f} kW at the DC bus; "
                          f"power coefficient {CP_MAX:.2f} at tip-speed ratio {TIP_SPEED_RATIO:.0f}; generator and active rectifier {WIND_EFFICIENCY * 100:.0f} %"),
         ("Wind turbine, speeds", f"cut-in {CUT_IN:.0f} m/s, rated {rated_wind_speed():.2f} m/s "

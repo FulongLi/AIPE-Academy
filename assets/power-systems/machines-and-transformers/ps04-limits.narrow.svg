@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 769.57" width="290" height="507.21" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Field current, prime mover and stability bound what this generator may deliver; the stator limit touches the region at the rated point</title>
+<desc id="figure-desc">A plane with reactive power from −40 to 70 kvar to the right and active power from 0 to 60 kW upwards. The allowed region is bounded on the right by the arc of the field-current limit, on top by the horizontal line of the prime mover at 48 kW, and on the left by the vertical line of steady-state stability at −33.3 kvar. The circle of the stator-current limit of 60 kVA lies outside the region and touches it only at the rated point, 48 kW and 36 kvar, where it meets the field arc and the horizontal line. Eight dots on the horizontal line are the eight excitations of the phasor figure.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Field current, prime mover and</text>
+<text x="6" y="51.28" class="t">stability bound what this generator</text>
+<text x="6" y="76.92" class="t">may deliver; the stator limit touches</text>
+<text x="6" y="102.57" class="t">the region at the rated point</text>
+<text x="6" y="126.77" class="s secf">Active power against reactive power of the</text>
+<text x="6" y="150.97" class="s secf">generator set, in kW and kvar; to the right</text>
+<text x="6" y="175.17" class="s secf">the machine supplies reactive power. Limits</text>
+<text x="6" y="199.37" class="s secf">derived from the assumed design, not measured</text>
+<g transform="translate(0 208.77)">
+<polygon points="80.18,227.99 80.18,227.99 80.18,68.28 310.87,68.28 310.87,68.28 313.26,71.79 315.6,75.34 317.89,78.92 320.12,82.53 322.29,86.18 324.41,89.86 326.47,93.57 328.48,97.32 330.43,101.09 332.32,104.9 334.15,108.73 335.93,112.58 337.65,116.47 339.31,120.38 340.91,124.31 342.45,128.27 343.93,132.25 345.34,136.26 346.7,140.28 348,144.33 349.24,148.39 350.41,152.47 351.52,156.57 352.57,160.69 353.56,164.82 354.48,168.97 355.35,173.12 356.15,177.3 356.88,181.48 357.55,185.67 358.16,189.88 358.71,194.09 359.19,198.31 359.61,202.54 359.96,206.77 360.25,211.01 360.47,215.25 360.63,219.49 360.73,223.74 360.76,227.99 360.76,227.99" class="t1" style="stroke:none"/>
+<line x1="58" y1="227.99" x2="424" y2="227.99" class="grid thin"/>
+<text x="48.9" y="233.83" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="161.44" x2="424" y2="161.44" class="grid thin"/>
+<text x="48.9" y="167.28" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="94.9" x2="424" y2="94.9" class="grid thin"/>
+<text x="48.9" y="100.74" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="28.35" x2="424" y2="28.35" class="grid thin"/>
+<text x="48.9" y="34.19" class="s secf num" text-anchor="end">60</text>
+<line x1="58" y1="227.99" x2="424" y2="227.99" class="zero thin"/>
+<line x1="58" y1="21.7" x2="58" y2="227.99" class="grid thin"/>
+<line x1="124.55" y1="21.7" x2="124.55" y2="227.99" class="grid thin"/>
+<line x1="191.09" y1="21.7" x2="191.09" y2="227.99" class="grid thin"/>
+<line x1="257.64" y1="21.7" x2="257.64" y2="227.99" class="grid thin"/>
+<line x1="324.18" y1="21.7" x2="324.18" y2="227.99" class="grid thin"/>
+<line x1="390.73" y1="21.7" x2="390.73" y2="227.99" class="grid thin"/>
+<text x="124.55" y="248.85" class="s secf num" text-anchor="middle">−20</text>
+<text x="191.09" y="248.85" class="s secf num" text-anchor="middle">0</text>
+<text x="257.64" y="248.85" class="s secf num" text-anchor="middle">20</text>
+<text x="324.18" y="248.85" class="s secf num" text-anchor="middle">40</text>
+<text x="390.73" y="248.85" class="s secf num" text-anchor="middle">60</text>
+<polyline points="390.73,227.99 390.61,221.02 390.24,214.06 389.63,207.12 388.78,200.2 387.69,193.32 386.36,186.48 384.8,179.69 382.99,172.96 380.96,166.3 378.69,159.71 376.19,153.2 373.47,146.79 370.52,140.47 367.36,134.26 363.98,128.17 360.39,122.2 356.6,116.35 352.6,110.64 348.41,105.08 344.02,99.66 339.45,94.4 334.7,89.31 329.77,84.38 324.67,79.63 319.41,75.06 314,70.67 308.43,66.48 302.73,62.48 296.88,58.69 290.91,55.1 284.81,51.72 278.61,48.56 272.29,45.61 265.88,42.89 259.37,40.39 252.78,38.12 246.12,36.08 239.39,34.28 232.6,32.71 225.76,31.38 218.87,30.29 211.96,29.44 205.02,28.84 198.06,28.47 191.09,28.35 184.12,28.47 177.16,28.84 170.22,29.44 163.31,30.29 156.42,31.38 149.58,32.71 142.79,34.28 136.06,36.08 129.4,38.12 122.81,40.39 116.31,42.89 109.89,45.61 103.58,48.56 97.37,51.72 91.27,55.1 85.3,58.69 79.46,62.48 73.75,66.48 68.18,70.67 62.77,75.06" class="s1 thick"/>
+<polyline points="360.76,227.99 360.75,225.54 360.72,223.09 360.67,220.64 360.59,218.2 360.5,215.75 360.38,213.3 360.24,210.86 360.08,208.42 359.9,205.97 359.69,203.53 359.47,201.1 359.23,198.66 358.96,196.22 358.67,193.79 358.36,191.36 358.03,188.94 357.68,186.52 357.31,184.1 356.91,181.68 356.5,179.27 356.06,176.86 355.61,174.45 355.13,172.05 354.63,169.65 354.11,167.26 353.57,164.87 353.01,162.49 352.43,160.11 351.82,157.74 351.2,155.37 350.56,153.01 349.89,150.65 349.21,148.3 348.5,145.95 347.78,143.62 347.03,141.28 346.26,138.96 345.48,136.64 344.67,134.33 343.84,132.02 342.99,129.73 342.13,127.44 341.24,125.15 340.33,122.88 339.4,120.61 338.46,118.36 337.49,116.11 336.5,113.87 335.5,111.63 334.47,109.41 333.43,107.19 332.37,104.99 331.28,102.79 330.18,100.61 329.06,98.43 327.92,96.26 326.76,94.11 325.58,91.96 324.39,89.82 323.17,87.7 321.94,85.58 320.69,83.48 319.42,81.38 318.13,79.3 316.82,77.23 315.5,75.17 314.15,73.12 312.79,71.09 311.42,69.07 310.02,67.05 308.61,65.05 307.18,63.07 305.73,61.09 304.26,59.13 302.78,57.18 301.28,55.24 299.77,53.32 298.23,51.41 296.68,49.52 295.12,47.63 293.54,45.77 291.94,43.91 290.32,42.07 288.69,40.24 287.05,38.43 285.39,36.63 283.71,34.85 282.01,33.08 280.31,31.33 278.58,29.59 276.84,27.86 275.09,26.15 273.32,24.46 271.54,22.78" class="s3 thick"/>
+<polyline points="58,68.28 424,68.28" class="s2 thick"/>
+<polyline points="80.18,227.99 80.18,21.7" class="s4 thick"/>
+<circle cx="126.76" cy="68.28" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="157.53" cy="68.28" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="190.47" cy="68.28" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="217.66" cy="68.28" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="242.01" cy="68.28" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="264.65" cy="68.28" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="286.15" cy="68.28" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="310.87" cy="68.28" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="321.49" y="57.66" class="s" text-anchor="start">rated point</text>
+<line x1="58" y1="227.99" x2="424" y2="227.99" class="zero thin"/>
+</g>
+<g transform="translate(0 472.57)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">stator current: 60 kVA</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s3 thick"/>
+<text x="48.48" y="78.44" class="s">field current: EMF 2.53 pu</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="s2 thick"/>
+<text x="48.48" y="104.31" class="s">prime mover: 48 kW</text>
+<line x1="6" y1="124.84" x2="39.38" y2="124.84" class="s4 thick"/>
+<text x="48.48" y="130.18" class="s">steady-state stability: −33.3 kvar</text>
+<circle cx="13.51" cy="150.71" r="6.07" class="secf" style="stroke:none"/>
+<text x="30.12" y="156.05" class="s">the eight excitations of Figure 2</text>
+<text x="6" y="186.92" class="s secf">Shaded: where the machine may operate; one</text>
+<text x="6" y="211.12" class="s secf">scale for both axes. The stator circle lies</text>
+<text x="6" y="235.32" class="s secf">outside it. The stability line is the limit</text>
+<text x="6" y="259.52" class="s secf">of this model at a power angle of 90°; a real</text>
+<text x="6" y="283.72" class="s secf">machine keeps a margin from it.</text>
+</g>
+</svg>

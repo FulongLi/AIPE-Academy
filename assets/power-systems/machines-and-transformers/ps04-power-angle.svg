@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 317.88" width="720" height="520.16" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Power grows with the sine of the power angle, up to a largest value that the EMF sets</title>
+<desc id="figure-desc">Two half sine waves from 0 to 180 degrees. With the rated EMF of 2.53 per unit the curve peaks at 84.3 kW at 90 degrees; the rated power of 48 kW is reached at 34.7°. With an EMF of 1.50 per unit the curve peaks at 50.0 kW, and the same 48 kW need 73.7°. A dashed line marks the power of the prime mover.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Power grows with the sine of the power angle, up to a largest value that the EMF</text>
+<text x="6" y="23.83" class="t">sets</text>
+<text x="6" y="34.47" class="s secf">Active power of the generator set, in kW, against the power angle, in degrees, at a terminal voltage of</text>
+<text x="6" y="45.1" class="s secf">1 pu, for two values of the EMF. A calculation, not a measurement</text>
+<g transform="translate(0 49.19)">
+<rect x="234" y="9.53" width="190" height="190" class="t2" style="stroke:none"/>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="grid thin"/>
+<text x="40.33" y="202.1" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="161.53" x2="424" y2="161.53" class="grid thin"/>
+<text x="40.33" y="164.1" class="s secf num" text-anchor="end">20</text>
+<line x1="44" y1="123.53" x2="424" y2="123.53" class="grid thin"/>
+<text x="40.33" y="126.1" class="s secf num" text-anchor="end">40</text>
+<line x1="44" y1="85.53" x2="424" y2="85.53" class="grid thin"/>
+<text x="40.33" y="88.1" class="s secf num" text-anchor="end">60</text>
+<line x1="44" y1="47.53" x2="424" y2="47.53" class="grid thin"/>
+<text x="40.33" y="50.1" class="s secf num" text-anchor="end">80</text>
+<line x1="44" y1="9.53" x2="424" y2="9.53" class="grid thin"/>
+<text x="40.33" y="12.1" class="s secf num" text-anchor="end">100 kW</text>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="zero thin"/>
+<text x="44" y="208.7" class="s secf num" text-anchor="middle">0</text>
+<text x="107.33" y="208.7" class="s secf num" text-anchor="middle">30</text>
+<text x="170.67" y="208.7" class="s secf num" text-anchor="middle">60</text>
+<text x="234" y="208.7" class="s secf num" text-anchor="middle">90</text>
+<text x="297.33" y="208.7" class="s secf num" text-anchor="middle">120</text>
+<text x="360.67" y="208.7" class="s secf num" text-anchor="middle">150</text>
+<text x="424" y="208.7" class="s secf num" text-anchor="middle">180°</text>
+<line x1="44" y1="108.33" x2="424" y2="108.33" class="sec dash"/>
+<polyline points="44,199.53 48.22,196.22 52.44,192.91 56.67,189.6 60.89,186.31 65.11,183.04 69.33,179.78 73.56,176.55 77.78,173.35 82,170.18 86.22,167.04 90.44,163.95 94.67,160.89 98.89,157.89 103.11,154.93 107.33,152.03 111.56,149.19 115.78,146.41 120,143.69 124.22,141.05 128.44,138.47 132.67,135.97 136.89,133.54 141.11,131.2 145.33,128.93 149.56,126.76 153.78,124.67 158,122.68 162.22,120.77 166.44,118.97 170.67,117.26 174.89,115.65 179.11,114.15 183.33,112.75 187.56,111.45 191.78,110.26 196,109.18 200.22,108.21 204.44,107.36 208.67,106.61 212.89,105.98 217.11,105.46 221.33,105.05 225.56,104.76 229.78,104.59 234,104.53 238.22,104.59 242.44,104.76 246.67,105.05 250.89,105.46 255.11,105.98 259.33,106.61 263.56,107.36 267.78,108.21 272,109.18 276.22,110.26 280.44,111.45 284.67,112.75 288.89,114.15 293.11,115.65 297.33,117.26 301.56,118.97 305.78,120.77 310,122.68 314.22,124.67 318.44,126.76 322.67,128.93 326.89,131.2 331.11,133.54 335.33,135.97 339.56,138.47 343.78,141.05 348,143.69 352.22,146.41 356.44,149.19 360.67,152.03 364.89,154.93 369.11,157.89 373.33,160.89 377.56,163.95 381.78,167.04 386,170.18 390.22,173.35 394.44,176.55 398.67,179.78 402.89,183.04 407.11,186.31 411.33,189.6 415.56,192.91 419.78,196.22 424,199.53" class="s2 thick"/>
+<polyline points="44,199.53 48.22,193.94 52.44,188.36 56.67,182.79 60.89,177.23 65.11,171.71 69.33,166.22 73.56,160.77 77.78,155.37 82,150.02 86.22,144.73 90.44,139.51 94.67,134.37 98.89,129.3 103.11,124.31 107.33,119.42 111.56,114.63 115.78,109.94 120,105.36 124.22,100.89 128.44,96.54 132.67,92.32 136.89,88.23 141.11,84.28 145.33,80.47 149.56,76.8 153.78,73.28 158,69.91 162.22,66.7 166.44,63.66 170.67,60.78 174.89,58.07 179.11,55.53 183.33,53.16 187.56,50.98 191.78,48.97 196,47.15 200.22,45.52 204.44,44.07 208.67,42.81 212.89,41.75 217.11,40.87 221.33,40.19 225.56,39.7 229.78,39.41 234,39.31 238.22,39.41 242.44,39.7 246.67,40.19 250.89,40.87 255.11,41.75 259.33,42.81 263.56,44.07 267.78,45.52 272,47.15 276.22,48.97 280.44,50.98 284.67,53.16 288.89,55.53 293.11,58.07 297.33,60.78 301.56,63.66 305.78,66.7 310,69.91 314.22,73.28 318.44,76.8 322.67,80.47 326.89,84.28 331.11,88.23 335.33,92.32 339.56,96.54 343.78,100.89 348,105.36 352.22,109.94 356.44,114.63 360.67,119.42 364.89,124.31 369.11,129.3 373.33,134.37 377.56,139.51 381.78,144.73 386,150.02 390.22,155.37 394.44,160.77 398.67,166.22 402.89,171.71 407.11,177.23 411.33,182.79 415.56,188.36 419.78,193.94 424,199.53" class="s1 thick"/>
+<circle cx="199.67" cy="108.33" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="117.25" cy="108.33" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="zero thin"/>
+</g>
+<g transform="translate(0 264.34)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">EMF 2.53 pu: 48 kW at 34.7°, at most 84.3 kW</text>
+<line x1="217.8" y1="20.75" x2="231.25" y2="20.75" class="s2 thick"/>
+<text x="234.92" y="23.1" class="s">EMF 1.50 pu: 48 kW at 73.7°, at most 50.0 kW</text>
+<line x1="6" y1="32.12" x2="19.44" y2="32.12" class="sec dash thick"/>
+<text x="23.11" y="34.47" class="s">power of the prime mover, 48 kW</text>
+<text x="6" y="48.03" class="s secf">Beyond 90° (shaded) more angle gives less power: no steady operation there in this model.</text>
+</g>
+</svg>

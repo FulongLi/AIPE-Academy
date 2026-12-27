@@ -2047,7 +2047,9 @@
       "Convert network quantities to per-unit values and explain why the per-unit system simplifies analysis",
       "Reproduce every result with an open Python lab and recognise the limits of the balanced model"
     ],
-    "next": [],
+    "next": [
+      "per-unit-network-and-single-line-diagram"
+    ],
     "estimated_time": 120,
     "tools": [
       {
@@ -2069,6 +2071,358 @@
     ],
     "source": "curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md",
     "language": "en"
+  },
+  {
+    "title": "The network in per unit: from single-line diagram to impedance diagram",
+    "slug": "per-unit-network-and-single-line-diagram",
+    "domain": "power-systems",
+    "track": "ac-power-networks",
+    "module": "ps.per-unit",
+    "concept": "per-unit-network-and-single-line-diagram",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.md",
+    "language": "en",
+    "prerequisites": [
+      "three-phase-fundamentals"
+    ],
+    "next": [
+      "lines-and-cables"
+    ],
+    "learning_objectives": [
+      "Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers",
+      "Bring every element of a network to one common base and draw its per-unit impedance diagram",
+      "Find the impedance between the source and a bus, and say what a tap away from the nominal ratio leaves in the diagram"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_per_unit.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "标幺制下的电网：从单线图到阻抗图",
+    "slug": "per-unit-network-and-single-line-diagram-zh",
+    "domain": "power-systems",
+    "track": "ac-power-networks",
+    "module": "ps.per-unit",
+    "concept": "per-unit-network-and-single-line-diagram",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "three-phase-fundamentals"
+    ],
+    "next": [
+      "lines-and-cables-zh"
+    ],
+    "learning_objectives": [
+      "读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器",
+      "把电网中每个元件换算到同一个公共基准，并画出标幺值阻抗图",
+      "求出电源与某条母线之间的阻抗，并说出分接头偏离额定变比时图中留下什么"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_per_unit.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Lines and cables: resistance, reactance and voltage drop",
+    "slug": "lines-and-cables",
+    "domain": "power-systems",
+    "track": "ac-power-networks",
+    "module": "ps.components",
+    "concept": "lines-and-cables",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/ac-power-networks/lines-and-cables.md",
+    "language": "en",
+    "prerequisites": [
+      "per-unit-network-and-single-line-diagram"
+    ],
+    "next": [
+      "three-phase-transformer-connections"
+    ],
+    "learning_objectives": [
+      "Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out",
+      "Find the voltage drop and the loss of a feeder from the power it carries, from the phasor diagram and from the approximation r p + x q",
+      "Explain why the ratio of resistance to reactance decides whether active or reactive power moves the voltage, and check a feeder against its current rating and a voltage band"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_lines.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "线路与电缆：电阻、电抗与电压降落",
+    "slug": "lines-and-cables-zh",
+    "domain": "power-systems",
+    "track": "ac-power-networks",
+    "module": "ps.components",
+    "concept": "lines-and-cables",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/ac-power-networks/lines-and-cables.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "per-unit-network-and-single-line-diagram-zh"
+    ],
+    "next": [
+      "three-phase-transformer-connections-zh"
+    ],
+    "learning_objectives": [
+      "由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容",
+      "由馈线输送的功率求出电压降落和损耗：用相量图，也用近似式 r p + x q",
+      "解释电阻与电抗之比为什么决定了移动电压的是有功还是无功，并按载流量和电压允许范围校核馈线"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_lines.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Transformers in the network: connections, vector groups and taps",
+    "slug": "three-phase-transformer-connections",
+    "domain": "power-systems",
+    "track": "machines-and-transformers",
+    "module": "ps.transformers",
+    "concept": "three-phase-transformer-connections",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/machines-and-transformers/three-phase-transformer-connections.md",
+    "language": "en",
+    "prerequisites": [
+      "lines-and-cables",
+      "transformer-design-for-converters"
+    ],
+    "next": [
+      "synchronous-generator-in-the-network"
+    ],
+    "learning_objectives": [
+      "Predict the ratio and the phase shift of star and delta connections and read a vector group such as Dyn11",
+      "Place a transformer in the per-unit network as r + jx, read what voltage it costs at a load, and choose a tap that brings a busbar back into the voltage band",
+      "Say which connections let zero-sequence current pass and what an earthed star point does"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_transformer.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电网中的变压器：联结方式、联结组别与分接头",
+    "slug": "three-phase-transformer-connections-zh",
+    "domain": "power-systems",
+    "track": "machines-and-transformers",
+    "module": "ps.transformers",
+    "concept": "three-phase-transformer-connections",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/machines-and-transformers/three-phase-transformer-connections.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "lines-and-cables-zh",
+      "transformer-design-for-converters-zh"
+    ],
+    "next": [
+      "synchronous-generator-in-the-network-zh"
+    ],
+    "learning_objectives": [
+      "预测星形和三角形联结的变比与相移，读懂 Dyn11 这样的联结组别",
+      "把变压器以 r + jx 放进标幺值网络，读出它在负载处造成的电压损耗，并选择能把母线电压带回允许范围的分接头",
+      "说出哪些联结方式允许零序电流通过，以及星形中性点接地起什么作用"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_transformer.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The synchronous generator in the network: a voltage behind a reactance",
+    "slug": "synchronous-generator-in-the-network",
+    "domain": "power-systems",
+    "track": "machines-and-transformers",
+    "module": "ps.machines",
+    "concept": "synchronous-generator-in-the-network",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.md",
+    "language": "en",
+    "prerequisites": [
+      "per-unit-network-and-single-line-diagram",
+      "phasors-impedance-and-ac-power"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Represent a round-rotor generator as an EMF behind its synchronous reactance and draw its phasor diagram at a given P and Q",
+      "Derive the power-angle relation and say what the prime mover and the excitation each control",
+      "Sketch the operating limits in the P-Q plane, and say which reactance stands for the machine in a fault study, a stability study and a steady-state study"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_generator.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电网中的同步发电机：电抗后的电动势",
+    "slug": "synchronous-generator-in-the-network-zh",
+    "domain": "power-systems",
+    "track": "machines-and-transformers",
+    "module": "ps.machines",
+    "concept": "synchronous-generator-in-the-network",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "per-unit-network-and-single-line-diagram-zh",
+      "phasors-impedance-and-ac-power-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "把隐极发电机表示为同步电抗后的电动势，并画出给定 P 和 Q 下的相量图",
+      "推导功角特性，并说出原动机和励磁各自控制什么",
+      "画出 P-Q 平面上的运行极限，并说出在短路计算、稳定计算和稳态计算中分别用哪个电抗代表这台电机"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/power-systems/ps_generator.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
   },
   {
     "title": "Solar PV fundamentals: from photons to the maximum power point",
@@ -2093,7 +2447,9 @@
       "Predict and simulate the effect of irradiance and temperature with a single-diode model",
       "Explain why a converter and an MPPT algorithm are needed and demonstrate perturb-and-observe"
     ],
-    "next": [],
+    "next": [
+      "pv-modules-strings-and-partial-shading"
+    ],
     "estimated_time": 120,
     "tools": [
       {
@@ -2116,6 +2472,278 @@
     ],
     "source": "curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md",
     "language": "en"
+  },
+  {
+    "title": "Energy, power and efficiency: counting what a source delivers",
+    "slug": "energy-power-and-conversion-efficiency",
+    "domain": "renewable-energy",
+    "track": "energy-conversion",
+    "module": "re.conversion",
+    "concept": "energy-power-and-conversion-efficiency",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.md",
+    "language": "en",
+    "prerequisites": [
+      "quantities-units-and-estimation",
+      "rates-areas-and-first-order-equations"
+    ],
+    "next": [
+      "pv-modules-strings-and-partial-shading"
+    ],
+    "learning_objectives": [
+      "Compute the energy of a day from a power curve, and from it the full-load hours and the capacity factor of a source",
+      "Estimate what sunlight and wind offer per square metre",
+      "Multiply the efficiencies along a conversion chain and find its weakest link"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-22-081j-2010",
+      "mit-8-21-2009"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_energy_and_efficiency.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "能量、功率与效率：衡量一个电源能提供多少",
+    "slug": "energy-power-and-conversion-efficiency-zh",
+    "domain": "renewable-energy",
+    "track": "energy-conversion",
+    "module": "re.conversion",
+    "concept": "energy-power-and-conversion-efficiency",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "quantities-units-and-estimation-zh",
+      "rates-areas-and-first-order-equations-zh"
+    ],
+    "next": [
+      "pv-modules-strings-and-partial-shading-zh"
+    ],
+    "learning_objectives": [
+      "由功率曲线计算一天的能量，并由此得到一个电源的满发小时数和容量系数",
+      "估算阳光和风在每平方米上能提供多少功率",
+      "把一条转换链上各环节的效率相乘，并找出最弱的一环"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-22-081j-2010",
+      "mit-8-21-2009"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_energy_and_efficiency.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Modules, strings and shade",
+    "slug": "pv-modules-strings-and-partial-shading",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv",
+    "concept": "pv-modules-strings-and-partial-shading",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.md",
+    "language": "en",
+    "prerequisites": [
+      "solar-pv-fundamentals",
+      "diodes-and-transistors-as-switches"
+    ],
+    "next": [
+      "maximum-power-point-tracking"
+    ],
+    "learning_objectives": [
+      "Build the curve of a string and of an array from the curve of a module, and check the string against the voltage of its converter, cold and hot",
+      "Predict the curve of a string with one shaded module, with and without bypass diodes, and its two maxima",
+      "Estimate what the mismatch costs and what a shaded cell has to stand"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-2-627-2013",
+      "mit-ec-s07-2004"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_pv_string_shading.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "组件、组串与遮挡",
+    "slug": "pv-modules-strings-and-partial-shading-zh",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv",
+    "concept": "pv-modules-strings-and-partial-shading",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "solar-pv-fundamentals",
+      "diodes-and-transistors-as-switches-zh"
+    ],
+    "next": [
+      "maximum-power-point-tracking-zh"
+    ],
+    "learning_objectives": [
+      "由组件的曲线得到组串和阵列的曲线，并在低温和高温下把组串电压与变换器的电压作比较",
+      "预测有一块组件被遮挡时组串的曲线（有旁路二极管和没有旁路二极管），以及它的两个极大值",
+      "估算失配的代价，以及被遮挡的电池片要承受什么"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-2-627-2013",
+      "mit-ec-s07-2004"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_pv_string_shading.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Maximum power point tracking: how the converter finds the point and stays on it",
+    "slug": "maximum-power-point-tracking",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.mppt",
+    "concept": "maximum-power-point-tracking",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.md",
+    "language": "en",
+    "prerequisites": [
+      "pv-modules-strings-and-partial-shading",
+      "boost-converter-fundamentals"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Explain why a fixed load misses the maximum power point and how the duty cycle of a boost converter sets the array voltage",
+      "Follow perturb and observe step by step, compute what its steady oscillation costs, and compare it with incremental conductance",
+      "Show how tracking fails: on a local maximum under shade, and during a fast change of irradiance"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-ec-s07-2004",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_mppt_tracking.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "最大功率点跟踪：变换器如何找到并守住最大功率点",
+    "slug": "maximum-power-point-tracking-zh",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.mppt",
+    "concept": "maximum-power-point-tracking",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "pv-modules-strings-and-partial-shading-zh",
+      "boost-converter-fundamentals-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "解释为什么固定负载对不准最大功率点，以及 Boost 变换器的占空比怎样决定阵列电压",
+      "一步一步跟随扰动观察法，计算它的稳态振荡损失多少功率，并与电导增量法比较",
+      "说明跟踪怎样失败：遮挡下停在局部极大值上，以及辐照度快速变化时走偏"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-ec-s07-2004",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_mppt_tracking.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
   },
   {
     "title": "From DC to three-phase AC: the two-level bridge",

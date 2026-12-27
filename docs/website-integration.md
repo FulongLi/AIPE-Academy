@@ -234,7 +234,9 @@ The plans themselves (`docs/course-plans/`) and the three running designs (`labs
 
 ## What changes for the website with the lessons of Power Systems
 
-One paragraph per batch of lessons is added here as it is merged. No lesson of the plan is written yet.
+One paragraph per batch of lessons is added here as it is merged.
+
+**Batch 1.** Eight lesson pages are new under `/academy/power-systems/` (four English, four `-zh`), all `draft`, the Chinese editions `machine-translation`: `per-unit-network-and-single-line-diagram` (module `ps.per-unit`) and `lines-and-cables` (`ps.components`), with figures in `assets/academy/power-systems/ac-power-networks/*.svg` (prefixes `ps01-`, `ps02-`), and `three-phase-transformer-connections` (`ps.transformers`) and `synchronous-generator-in-the-network` (`ps.machines`), with figures in `assets/academy/power-systems/machines-and-transformers/*.svg` (prefixes `ps03-`, `ps04-`). Both folders are new, under a domain that had no figures before. One figure of each lesson is interactive: `ps01-shares`, `ps02-length`, `ps03-taps` and `ps04-phasor`. The four were `planned` entries of the map and are now lessons, so the map holds 47 planned entries. `next` of the reference lesson `three-phase-fundamentals` now names `per-unit-network-and-single-line-diagram`; the reference lesson is linked from the Chinese pages with the mark `（英文）`. Every figure is a calculation on the assumed course network and says so; no page should present one as a measurement.
 
 ## What changes for the website with the lessons of Electric Machines and Drives
 
@@ -244,7 +246,9 @@ One paragraph per batch of lessons is added here as it is merged.
 
 ## What changes for the website with the lessons of Renewable Energy
 
-One paragraph per batch of lessons is added here as it is merged. No lesson of the plan is written yet.
+One paragraph per batch of lessons is added here as it is merged.
+
+**Batch 1.** Six lesson pages are new under `/academy/renewable-energy/` (three English, three `-zh`), all `draft`, the Chinese editions `machine-translation`: `energy-power-and-conversion-efficiency` (module `re.conversion`), with figures in `assets/academy/renewable-energy/energy-conversion/*.svg` (prefix `re01-`), and `pv-modules-strings-and-partial-shading` (module `re.pv`) and `maximum-power-point-tracking` (module `re.mppt`), with figures in `assets/academy/renewable-energy/solar-photovoltaics/*.svg` (prefixes `re02-`, `re03-`). One figure of each lesson is interactive, all of kind `range`: `re01-day` (hour of the day, twelve steps of two hours, default 24 h), `re02-power` (irradiance on the one shaded module, eleven steps from 0 to 1000 W/m², default 500 W/m²) and `re03-step` (size of the tracking step, six values from 1 V to 32 V, default 4 V). The three were `planned` entries of the map and are now lessons, so the map holds 12 planned entries of Renewable Energy. `next` of the reference lesson `solar-pv-fundamentals` now names `pv-modules-strings-and-partial-shading`; nothing else of that record or of its lesson changed. Every number of these lessons is a calculation on the assumed course plant and its synthetic day; no page should present one as a measurement, as the data of a product or as the weather of a place.
 
 ## Interactive figures
 
