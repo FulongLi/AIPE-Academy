@@ -228,22 +228,31 @@ def pm_base_speed(i_d: float, i_q: float) -> float:
     return 0.5 * (low + high)
 
 
-def pm_capability(speed_rpm: float, points: int = 2001) -> dict:
-    """The largest torque at a speed within the current limit and the voltage limit, and the currents that give it."""
-    omega, limit, best = pm_omega(speed_rpm), pm_current_limit(), {"torque": 0.0, "i_d": 0.0, "i_q": 0.0}
-    for k in range(points):
-        i_d = -limit * k / (points - 1)
-        low, high = 0.0, math.sqrt(max(limit ** 2 - i_d ** 2, 0.0))
-        if pm_voltage(i_d, high, omega) > phase_voltage_limit():
-            if pm_voltage(i_d, 0.0, omega) > phase_voltage_limit():
-                continue
-            for _ in range(60):
-                middle = 0.5 * (low + high)
-                low, high = (middle, high) if pm_voltage(i_d, middle, omega) < phase_voltage_limit() else (low, middle)
-            high = low
-        if pm_torque(i_d, high) > best["torque"]:
-            best = {"torque": pm_torque(i_d, high), "i_d": i_d, "i_q": high}
-    return best
+def pm_capability(speed_rpm: float) -> dict:
+    """The largest torque at a speed within the current limit and the voltage limit, and the currents that give it.
+
+    The characteristic current of this machine (flux linkage / L_d) is larger than the current limit, so the point of
+    largest torque lies on the current circle: where the torque is largest for that current while the voltage allows it,
+    and above that speed where the circle meets the voltage limit. The meeting point is found by halving the angle
+    between the current and the q axis, not on a grid.
+    """
+    omega, limit = pm_omega(speed_rpm), pm_current_limit()
+    if PM_FLUX / PM_LD <= limit:
+        raise ValueError("the current limit reaches the characteristic current: the largest torque may lie inside the current circle")
+
+    def at(angle: float) -> tuple[float, float]:
+        return -limit * math.sin(angle), limit * math.cos(angle)
+
+    i_d, i_q = pm_mtpa(limit)
+    low, high = math.atan2(-i_d, i_q), 0.5 * math.pi
+    if pm_voltage(i_d, i_q, omega) > phase_voltage_limit():
+        if pm_voltage(*at(high), omega) > phase_voltage_limit():
+            return {"torque": 0.0, "i_d": 0.0, "i_q": 0.0}
+        for _ in range(80):
+            middle = 0.5 * (low + high)
+            low, high = (middle, high) if pm_voltage(*at(middle), omega) > phase_voltage_limit() else (low, middle)
+        i_d, i_q = at(high)
+    return {"torque": pm_torque(i_d, i_q), "i_d": i_d, "i_q": i_q}
 
 
 def pm_rated() -> dict:

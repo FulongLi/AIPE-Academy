@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 775.05" width="290" height="510.83" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A grid-following converter injects a current on axes it takes from the voltage it measures</title>
+<desc id="figure-desc">A block diagram from left to right. The wanted active and reactive power enter a block that turns them into the current references on the d and q axes. The current loop makes the bridge and its filter inject those currents into the grid at bus 4. The grid sets the voltage at bus 4. A phase-locked loop measures that voltage and returns its angle to the current loop, which lays the currents on the axes at that angle.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A grid-following converter injects a</text>
+<text x="6" y="51.28" class="t">current on axes it takes from the</text>
+<text x="6" y="76.92" class="t">voltage it measures</text>
+<text x="6" y="101.12" class="s secf">Block diagram of the control of the converter</text>
+<text x="6" y="125.32" class="s secf">at bus 4 of the course network. An assumed</text>
+<text x="6" y="149.52" class="s secf">design, not a measurement</text>
+<g transform="translate(0 164.54)">
+<line x1="221.78" y1="4.37" x2="221.78" y2="25.46" class="ink"/>
+<polygon points="221.78,36.08 226.24,25.46 217.32,25.46" class="inkf" style="stroke:none"/>
+<text x="232.4" y="23.56" class="s" text-anchor="start"><tspan font-style="italic">P</tspan>*, <tspan font-style="italic">Q</tspan>*</text>
+<rect x="138.28" y="36.08" width="167" height="63.27" rx="7.59" class="neutral f"/>
+<text x="221.78" y="61.79" class="" text-anchor="middle">references</text>
+<text x="221.78" y="84.32" class="s secf" text-anchor="middle"><tspan font-style="italic">P</tspan>, <tspan font-style="italic">Q</tspan> → <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan>, <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="221.78" y1="99.34" x2="221.78" y2="120.43" class="ink"/>
+<polygon points="221.78,131.06 226.24,120.43 217.32,120.43" class="inkf" style="stroke:none"/>
+<text x="232.4" y="118.54" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*</tspan>, <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">*</tspan></text>
+<rect x="138.28" y="131.06" width="167" height="63.27" rx="7.59" class="neutral f"/>
+<text x="221.78" y="156.76" class="" text-anchor="middle">current loop</text>
+<text x="221.78" y="179.3" class="s secf" text-anchor="middle">on the dq axes</text>
+<line x1="221.78" y1="194.32" x2="221.78" y2="214.05" class="ink"/>
+<polygon points="221.78,224.67 226.24,214.05 217.32,214.05" class="inkf" style="stroke:none"/>
+<rect x="138.28" y="224.67" width="167" height="63.27" rx="7.59" class="neutral f"/>
+<text x="221.78" y="250.38" class="" text-anchor="middle">bridge, filter</text>
+<text x="221.78" y="272.91" class="s secf" text-anchor="middle">three phases</text>
+<line x1="221.78" y1="287.94" x2="221.78" y2="309.03" class="ink"/>
+<polygon points="221.78,319.65 226.24,309.03 217.32,309.03" class="inkf" style="stroke:none"/>
+<text x="232.4" y="307.13" class="s" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<rect x="138.28" y="319.65" width="167" height="63.27" rx="7.59" class="neutral f"/>
+<text x="221.78" y="345.36" class="" text-anchor="middle">grid, bus 4</text>
+<text x="221.78" y="367.89" class="s secf" text-anchor="middle">sets the voltage</text>
+<line x1="221.78" y1="382.92" x2="221.78" y2="414.78" class="ink"/>
+<polygon points="221.78,425.4 226.24,414.78 217.32,414.78" class="inkf" style="stroke:none"/>
+<text x="232.4" y="413.5" class="s" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<circle cx="221.78" cy="396.57" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="221.78,396.57 37.27,396.57" class="ink"/>
+<line x1="37.27" y1="396.57" x2="37.27" y2="321.89" class="ink"/>
+<polygon points="37.27,311.27 32.8,321.89 41.73,321.89" class="inkf" style="stroke:none"/>
+<rect x="4" y="248" width="66.53" height="63.27" rx="7.59" class="neutral f"/>
+<text x="37.27" y="273.71" class="" text-anchor="middle">PLL</text>
+<text x="37.27" y="296.24" class="s secf" text-anchor="middle"><tspan font-style="italic">v</tspan> → θ</text>
+<line x1="37.27" y1="248" x2="37.27" y2="162.69" class="ink"/>
+<line x1="37.27" y1="162.69" x2="127.66" y2="162.69" class="ink"/>
+<polygon points="138.28,162.69 127.66,158.23 127.66,167.15" class="inkf" style="stroke:none"/>
+<text x="4" y="450.43" class="s secf" text-anchor="start">its angle θ places the dq axes</text>
+</g>
+<g transform="translate(0 630.76)">
+<text x="6" y="34.21" class="s secf">P*, Q*: the wanted active and reactive power.</text>
+<text x="6" y="58.41" class="s secf">At bus 4 the converter is rated 11.11 kVA and</text>
+<text x="6" y="82.61" class="s secf">is small against the network: its current</text>
+<text x="6" y="106.81" class="s secf">hardly moves the voltage that the grid sets</text>
+<text x="6" y="131.01" class="s secf">there.</text>
+</g>
+</svg>

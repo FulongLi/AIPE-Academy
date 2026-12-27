@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 395.98" width="290" height="260.99" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The battery moves energy from the afternoon into the night and the evening, and the import shrinks by that much</title>
+<desc id="figure-desc">Two stacked horizontal bars of equal length. Without the battery: 47.8 kWh straight from array and turbine and 53.4 kWh imported, a self-sufficiency of 47.2 %. With the battery: 47.8 kWh straight, 16.1 kWh through the battery and 37.3 kWh imported, a self-sufficiency of 63.1 %.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The battery moves energy from the</text>
+<text x="6" y="51.28" class="t">afternoon into the night and the</text>
+<text x="6" y="76.92" class="t">evening, and the import shrinks by</text>
+<text x="6" y="102.57" class="t">that much</text>
+<text x="6" y="126.77" class="s secf">Where the 101.2 kWh of the load of the</text>
+<text x="6" y="150.97" class="s secf">synthetic day of the course plant come from,</text>
+<text x="6" y="175.17" class="s secf">without the battery and with it</text>
+<g transform="translate(0 190.19)">
+<text x="8" y="19.86" class="s secf" text-anchor="start">without the battery: self-sufficiency 47.2 %</text>
+<rect x="8.00" y="25.70" width="151.71" height="15.02" rx="1.5" class="s2f" style="stroke:none"/>
+<rect x="160.71" y="25.70" width="169.81" height="15.02" rx="1.5" class="s3f" style="stroke:none"/>
+<text x="336.53" y="39.05" class="s num" text-anchor="start"></text>
+<text x="8" y="68.26" class="s secf" text-anchor="start">with the battery: self-sufficiency 63.1 %</text>
+<rect x="8.00" y="74.10" width="151.71" height="15.02" rx="1.5" class="s2f" style="stroke:none"/>
+<rect x="160.71" y="74.10" width="50.46" height="15.02" rx="1.5" class="s4f" style="stroke:none"/>
+<rect x="212.17" y="74.10" width="118.36" height="15.02" rx="1.5" class="s3f" style="stroke:none"/>
+<text x="336.53" y="87.45" class="s num" text-anchor="start"></text>
+</g>
+<g transform="translate(0 292.58)">
+<rect x="6" y="23.03" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="35.88" class="s">straight from array and turbine, 47.8 kWh</text>
+<rect x="6" y="48.9" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="30.12" y="61.75" class="s">through the battery, 16.1 kWh</text>
+<rect x="6" y="74.77" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="30.12" y="87.62" class="s">imported, 53.4 kWh and 37.3 kWh</text>
+</g>
+</svg>

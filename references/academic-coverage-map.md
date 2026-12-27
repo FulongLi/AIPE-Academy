@@ -69,9 +69,9 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Power Flow, Faults and Protection | `ps.power-flow` Power flow | draft | `newton-raphson-power-flow` (draft); `newton-raphson-power-flow-zh` (draft); `power-flow-problem-and-bus-admittance` (draft); `power-flow-problem-and-bus-admittance-zh` (draft) | MIT 6.691 (core); MIT 6.061 (partial) | `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra` |
 | Power Flow, Faults and Protection | `ps.faults` Fault analysis and symmetrical components | draft | `symmetrical-components` (draft); `symmetrical-components-zh` (draft); `symmetrical-fault-currents` (draft); `symmetrical-fault-currents-zh` (draft); `unbalanced-faults` (draft); `unbalanced-faults-zh` (draft) | MIT 6.061 (core); MIT 6.691 (core) | `ps.power-flow` |
 | Power Flow, Faults and Protection | `ps.protection` Protection and relaying | draft | `overcurrent-protection-and-coordination` (draft); `overcurrent-protection-and-coordination-zh` (draft) | MIT 6.691 (partial); MIT 6.061 (introductory) | `ps.faults` |
-| Stability, Dynamics and Grid Control | `ps.stability` Power system stability and dynamics | planned | — | MIT 6.691 (core); MIT 6.685 (introductory) | `ps.power-flow`, `pe.modelling` |
-| Stability, Dynamics and Grid Control | `ps.grid-control` Grid operation and control | planned | — | MIT 6.691 (core); MIT 15.031J (introductory); MIT 22.081J (introductory) | `ps.stability` |
-| Modern and Converter-Dominated Grids | `ps.grid-converters` Grid-connected converters | draft | `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft) | MIT 6.302 (introductory) | `pe.control`, `ps.three-phase` |
+| Stability, Dynamics and Grid Control | `ps.stability` Power system stability and dynamics | draft | `swing-equation-and-equal-area-criterion` (draft); `swing-equation-and-equal-area-criterion-zh` (draft); `voltage-stability-and-the-pv-curve` (draft); `voltage-stability-and-the-pv-curve-zh` (draft) | MIT 6.691 (core); MIT 6.685 (introductory) | `ps.power-flow`, `pe.modelling` |
+| Stability, Dynamics and Grid Control | `ps.grid-control` Grid operation and control | draft | `frequency-control-and-droop` (draft); `frequency-control-and-droop-zh` (draft) | MIT 6.691 (core); MIT 15.031J (introductory); MIT 22.081J (introductory) | `ps.stability` |
+| Modern and Converter-Dominated Grids | `ps.grid-converters` Grid-connected converters | draft | `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `grid-codes-and-fault-ride-through` (draft); `grid-codes-and-fault-ride-through-zh` (draft); `grid-following-converter-and-pll` (draft); `grid-following-converter-and-pll-zh` (draft) | MIT 6.302 (introductory) | `pe.control`, `ps.three-phase` |
 | Modern and Converter-Dominated Grids | `ps.converter-dominated` Converter-dominated power systems | planned | — | — | `ps.grid-converters`, `ps.stability` |
 | Modern and Converter-Dominated Grids | `ps.dc-grids` AC and DC power networks | planned | — | MIT 6.061 (introductory) | `ps.grid-converters` |
 | Modern and Converter-Dominated Grids | `ps.microgrids` Microgrids | planned | — | — | `ps.grid-converters`, `ps.power-flow` |
@@ -87,10 +87,10 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Solar Photovoltaics | `re.pv-systems` PV systems, inverters and grid interfaces | draft | `pv-inverter-architectures` (draft); `pv-inverter-architectures-zh` (draft); `solar-resource-and-array-yield` (draft); `solar-resource-and-array-yield-zh` (draft) | MIT EC.S07 (core); MIT 2.627 (introductory) | `re.pv`, `re.mppt`, `pe.inverters`, `pe.control` |
 | Energy Storage | `re.storage` Energy storage | draft | `storage-technologies-and-sizing` (draft); `storage-technologies-and-sizing-zh` (draft) | MIT 10.626 (partial); MIT 2.60J (partial); MIT 22.081J (partial); MIT EC.S07 (partial); MIT 8.21 (introductory) | `pe.topologies` |
 | Energy Storage | `re.batteries` Battery technologies and management | draft | `battery-management-and-charging` (draft); `battery-management-and-charging-zh` (draft); `battery-models-and-state-of-charge` (draft); `battery-models-and-state-of-charge-zh` (draft) | MIT 10.626 (core); MIT 2.60J (partial); MIT 22.081J (introductory); MIT EC.S07 (introductory) | `re.storage` |
-| Wind Energy | `re.wind` Wind energy | planned | — | MIT 8.21 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory); MIT 6.685 (introductory) | `re.conversion`, `md.induction-machines`, `pe.rectifiers` |
-| Grid Integration and Energy Systems | `re.integration` Grid integration and stability | planned | — | MIT EC.S07 (introductory) | `re.pv-systems`, `re.storage`, `ps.components` |
-| Grid Integration and Energy Systems | `re.hybrid-systems` Microgrids and hybrid energy systems | planned | — | — | `re.integration`, `re.batteries`, `re.wind` |
-| Grid Integration and Energy Systems | `re.energy-management` Energy management | planned | — | MIT EC.S07 (introductory) | `re.hybrid-systems`, `f.computation` |
+| Wind Energy | `re.wind` Wind energy | draft | `wind-turbine-power-and-control-regions` (draft); `wind-turbine-power-and-control-regions-zh` (draft) | MIT 8.21 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory); MIT 6.685 (introductory) | `re.conversion`, `md.induction-machines`, `pe.rectifiers` |
+| Grid Integration and Energy Systems | `re.integration` Grid integration and stability | draft | `variability-ramps-and-smoothing` (draft); `variability-ramps-and-smoothing-zh` (draft) | MIT EC.S07 (introductory) | `re.pv-systems`, `re.storage`, `ps.components` |
+| Grid Integration and Energy Systems | `re.hybrid-systems` Microgrids and hybrid energy systems | draft | `pv-storage-hybrid-system` (draft); `pv-storage-hybrid-system-zh` (draft) | — | `re.integration`, `re.batteries`, `re.wind` |
+| Grid Integration and Energy Systems | `re.energy-management` Energy management | draft | `rule-based-and-optimal-dispatch` (draft); `rule-based-and-optimal-dispatch-zh` (draft) | MIT EC.S07 (introductory) | `re.hybrid-systems`, `f.computation` |
 | Grid Integration and Energy Systems | `re.system-design` Renewable energy system design | planned | — | MIT EC.S07 (core); MIT 15.031J (partial); MIT 2.627 (partial); MIT 22.081J (partial); MIT 2.60J (introductory) | `re.pv-systems`, `re.storage`, `re.integration` |
 
 ## 2. MIT course → MIT topic → AIPE module
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 40 |
+| draft | 46 |
 | outline | 1 |
-| planned | 22 |
+| planned | 16 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

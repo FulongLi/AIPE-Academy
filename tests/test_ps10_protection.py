@@ -157,10 +157,9 @@ class OvercurrentProtection(course.LessonChecks, unittest.TestCase):
         for name in ("unbalanced-faults", "symmetrical-fault-currents"):
             self.assertIn(f"]({name}.md)", en)
             self.assertIn(f"]({name}.zh-CN.md)", zh)
-        self.assertTrue(en.rstrip().endswith("Previous: [Unbalanced faults: one phase to earth, two phases, two phases to earth](unbalanced-faults.md)."))
-        self.assertTrue(zh.rstrip().endswith("上一课：[不对称故障：单相接地、两相短路与两相接地](unbalanced-faults.zh-CN.md)。"))
-        self.assertNotIn("Next:", en)
-        self.assertNotIn("下一课", zh)
+        # The neighbours of the last line are held to the map by tests/test_reading_order.py; here: the line before it is linked.
+        self.assertIn("Previous: [Unbalanced faults: one phase to earth, two phases, two phases to earth](unbalanced-faults.md).", en)
+        self.assertIn("上一课：[不对称故障：单相接地、两相短路与两相接地](unbalanced-faults.zh-CN.md)。", zh)
 
     def test_try_it_and_answers(self):
         r = self.r

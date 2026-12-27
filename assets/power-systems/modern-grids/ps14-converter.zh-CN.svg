@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 156.81" width="720" height="256.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">跟网型变换器把电流放在它从测得的电压中取得的坐标轴上</title>
+<desc id="figure-desc">一幅自左向右的框图。所需的有功功率和无功功率进入一个方框，换算成 d 轴和 q 轴的电流给定值。电流环使逆变桥及其滤波器把这些电流注入母线 4 处的电网。母线 4 的电压由电网决定。锁相环测量这个电压，把它的相角送回电流环，电流环按这个相角确定坐标轴并在其上给出电流。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">跟网型变换器把电流放在它从测得的电压中取得的坐标轴上</text>
+<text x="6" y="22.55" class="s secf">课程网络母线 4 处变换器的控制框图。假设的设计，不是测量值</text>
+<g transform="translate(0 12.63)">
+<line x1="42.04" y1="36" x2="70.57" y2="36" class="ink"/>
+<polygon points="74.85,36 70.57,34.2 70.57,37.8" class="inkf" style="stroke:none"/>
+<text x="56.61" y="32.33" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan>*, <tspan font-style="italic">Q</tspan>*</text>
+<line x1="133.52" y1="36" x2="165.12" y2="36" class="ink"/>
+<polygon points="169.4,36 165.12,34.2 165.12,37.8" class="inkf" style="stroke:none"/>
+<text x="149.62" y="32.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*</tspan>, <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="220.73" y1="36" x2="229.9" y2="36" class="ink"/>
+<polygon points="234.18,36 229.9,34.2 229.9,37.8" class="inkf" style="stroke:none"/>
+<line x1="307.51" y1="36" x2="316.68" y2="36" class="ink"/>
+<polygon points="320.96,36 316.68,34.2 316.68,37.8" class="inkf" style="stroke:none"/>
+<text x="312.4" y="32.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+<line x1="379.62" y1="36" x2="393.68" y2="36" class="ink"/>
+<polygon points="397.96,36 393.68,34.2 393.68,37.8" class="inkf" style="stroke:none"/>
+<text x="386.96" y="32.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan></text>
+<rect x="74.85" y="18.97" width="58.67" height="34.07" rx="3.06" class="neutral f"/>
+<text x="104.18" y="33.59" class="" text-anchor="middle">电流给定</text>
+<text x="104.18" y="43.49" class="s secf" text-anchor="middle"><tspan font-style="italic">P</tspan>, <tspan font-style="italic">Q</tspan> → <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan>, <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<rect x="169.4" y="18.97" width="51.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="195.07" y="33.59" class="" text-anchor="middle">电流环</text>
+<text x="195.07" y="43.49" class="s secf" text-anchor="middle">在 dq 轴上</text>
+<rect x="234.18" y="18.97" width="73.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="270.84" y="33.59" class="" text-anchor="middle">逆变桥、滤波器</text>
+<text x="270.84" y="43.49" class="s secf" text-anchor="middle">三相</text>
+<rect x="320.96" y="18.97" width="58.67" height="34.07" rx="3.06" class="neutral f"/>
+<text x="350.29" y="33.59" class="" text-anchor="middle">电网，母线 4</text>
+<text x="350.29" y="43.49" class="s secf" text-anchor="middle">决定电压</text>
+<circle cx="385.12" cy="36" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="385.12,36 385.12,79.85" class="ink"/>
+<line x1="385.12" y1="79.85" x2="308.49" y2="79.85" class="ink"/>
+<polygon points="304.21,79.85 308.49,81.64 308.49,78.05" class="inkf" style="stroke:none"/>
+<rect x="275.98" y="62.81" width="28.23" height="34.07" rx="3.06" class="neutral f"/>
+<text x="290.09" y="77.44" class="" text-anchor="middle">PLL</text>
+<text x="290.09" y="87.34" class="s secf" text-anchor="middle"><tspan font-style="italic">v</tspan> → θ</text>
+<line x1="275.98" y1="79.85" x2="195.07" y2="79.85" class="ink"/>
+<line x1="195.07" y1="79.85" x2="195.07" y2="57.31" class="ink"/>
+<polygon points="195.07,53.03 193.27,57.31 196.86,57.31" class="inkf" style="stroke:none"/>
+<text x="290.09" y="106.42" class="s secf" text-anchor="middle">测得电压的相角 θ 决定坐标轴的位置</text>
+</g>
+<g transform="translate(0 125.64)">
+<text x="6" y="15.03" class="s secf">P*、Q*：所需的有功功率和无功功率。母线 4 处的变换器额定容量为 11.11 kVA，相对电网很小：它的电流几乎不改变电网在该</text>
+<text x="6" y="25.67" class="s secf">处决定的电压。</text>
+</g>
+</svg>

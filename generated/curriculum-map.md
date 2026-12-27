@@ -10,10 +10,10 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
-| Power Systems | 15 | 1 | 20 | 0 | 4 | 10 |
+| Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
 | Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
-| Renewable Energy | 11 | 1 | 16 | 0 | 0 | 7 |
-| **All** | 71 | 5 | 191 | 8 | 34 | 29 |
+| Renewable Energy | 11 | 1 | 24 | 0 | 0 | 3 |
+| **All** | 71 | 5 | 209 | 8 | 34 | 20 |
 
 ## 1. Foundations
 
@@ -618,43 +618,42 @@ Requires: `ps.faults`.
 
 Requires: `ps.power-flow`, `pe.modelling`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The swing equation and the equal-area criterion: Find the critical clearing angle and time of one machine against a stiff grid.
-- Voltage stability: how much power a feeder can deliver: Draw the curve of voltage against delivered power and find its limit.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The swing equation and the equal-area criterion (`/academy/power-systems/swing-equation-and-equal-area-criterion/`, en) | lesson | draft | Write the swing equation of one machine against a stiff grid and say what each term stands for | `synchronous-generator-in-the-network`, `numerical-integration-of-circuit-equations` |
+| 摇摆方程与等面积定则 (`/academy/power-systems/swing-equation-and-equal-area-criterion-zh/`, zh-CN) | lesson | draft | 写出单机对无穷大电网的摇摆方程，并说出每一项代表什么 | `synchronous-generator-in-the-network-zh`, `numerical-integration-of-circuit-equations-zh` |
+| Voltage stability: how much power a feeder can deliver (`/academy/power-systems/voltage-stability-and-the-pv-curve/`, en) | lesson | draft | Derive the voltage at the end of a feeder as a function of the power delivered and draw the curve | `newton-raphson-power-flow`, `symmetrical-fault-currents` |
+| 电压稳定：一条馈线能输送多少功率 (`/academy/power-systems/voltage-stability-and-the-pv-curve-zh/`, zh-CN) | lesson | draft | 推导馈线末端电压与输送功率的关系，并画出这条曲线 | `newton-raphson-power-flow-zh`, `symmetrical-fault-currents-zh` |
 
 ### 3.10 Grid operation and control (`ps.grid-control`)
 
 Requires: `ps.stability`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Frequency control: inertia, droop and bringing the frequency back: Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Frequency control: inertia, droop and bringing the frequency back (`/academy/power-systems/frequency-control-and-droop/`, en) | lesson | draft | Explain why frequency shows the balance of generation and load, and compute the first rate of change of frequency from the inertia | `swing-equation-and-equal-area-criterion`, `feedback-loop-gain-and-stability-margins` |
+| 频率控制：惯量、下垂与频率恢复 (`/academy/power-systems/frequency-control-and-droop-zh/`, zh-CN) | lesson | draft | 解释频率为什么反映发电与负载的平衡，并由惯量算出初始频率变化率 | `swing-equation-and-equal-area-criterion-zh`, `feedback-loop-gain-and-stability-margins-zh` |
 
 ### 3.11 Grid-connected converters (`ps.grid-converters`)
 
 Requires: `pe.control`, `ps.three-phase`.
 
-**0 of 4 lessons written** · 1 website articles · 4 planned
+**2 of 4 lessons written** · 1 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | [The AC–DC Front End of an SST: Circuit, Modelling and Control](https://aipel.co.uk/resources/blog/sst-ac-dc-front-end/) | article | external | Derive the input-current plant of an active front end, regulate DC-link energy and balance cascaded H-bridge cells. | `three-phase-fundamentals` |
+| The grid-following converter and its PLL (`/academy/power-systems/grid-following-converter-and-pll/`, en) | lesson | draft | Explain how a phase-locked loop finds the grid angle by driving the q-axis voltage to zero, and tune it for a bandwidth | `dq-frame-and-current-loop`, `feedback-loop-gain-and-stability-margins` |
+| 跟网型变换器及其锁相环 (`/academy/power-systems/grid-following-converter-and-pll-zh/`, zh-CN) | lesson | draft | 解释锁相环如何通过把 q 轴电压调到零来找到电网相角，并按带宽整定它 | `dq-frame-and-current-loop-zh`, `feedback-loop-gain-and-stability-margins-zh` |
+| Grid codes, reactive support and fault ride-through (`/academy/power-systems/grid-codes-and-fault-ride-through/`, en) | lesson | draft | State the kinds of requirement a grid code makes and why each is made, without the numbers of any one code | `grid-following-converter-and-pll`, `symmetrical-fault-currents` |
+| 并网导则、无功支撑与故障穿越 (`/academy/power-systems/grid-codes-and-fault-ride-through-zh/`, zh-CN) | lesson | draft | 说出并网导则提出的各类要求以及提出每类要求的原因，不引用任何一部导则的数值 | `grid-following-converter-and-pll-zh`, `symmetrical-fault-currents-zh` |
 
-<details><summary>Planned, not written: 4</summary>
+<details><summary>Planned, not written: 2</summary>
 
-- The grid-following converter and its PLL: Explain how a PLL-synchronised current-controlled converter injects active and reactive power.
-- Grid codes, reactive support and fault ride-through: State what a grid code asks of a converter in normal operation and during faults.
 - Weak grids and the short-circuit ratio: Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.
 - Grid-forming converters: droop and virtual inertia: Contrast grid-forming with grid-following control and explain droop and virtual inertia.
 
@@ -937,12 +936,15 @@ Requires: `re.storage`.
 
 Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Wind turbines: the power in the wind and the power curve (`/academy/renewable-energy/wind-turbine-power-and-control-regions/`, en) | lesson | draft | Compute the power of the wind through a rotor and the share a turbine can take, with its limit | `energy-power-and-conversion-efficiency` |
+| 风力机：风中的功率与功率曲线 (`/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/`, zh-CN) | lesson | draft | 计算风通过风轮的功率，以及风力机能取走的份额和它的极限 | `energy-power-and-conversion-efficiency-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Wind turbines: the power in the wind and the power curve: Compute the power a turbine takes from the wind and explain the regions of its power curve.
 - Wind generators and their converters: Compare doubly-fed and full-converter wind turbines.
 
 </details>
@@ -951,13 +953,16 @@ Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
 Requires: `re.pv-systems`, `re.storage`, `ps.components`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Variability: ramps, smoothing and curtailment (`/academy/renewable-energy/variability-ramps-and-smoothing/`, en) | lesson | draft | Measure variability as the ramp of a power curve over a time step, and compute the ramp that a passing cloud causes | `pv-inverter-architectures`, `storage-technologies-and-sizing` |
+| 波动性：功率爬坡、平滑与限电 (`/academy/renewable-energy/variability-ramps-and-smoothing-zh/`, zh-CN) | lesson | draft | 用功率曲线在一个时间步长内的爬坡来衡量波动性，并计算云经过时造成的爬坡 | `pv-inverter-architectures-zh`, `storage-technologies-and-sizing-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
 - Voltage rise and hosting capacity: how much a feeder can take: Estimate the voltage rise a plant causes on a feeder and how reactive power limits it.
-- Variability: ramps, smoothing and curtailment: Quantify the ramp of a plant under a passing cloud and size what smooths it.
 
 </details>
 
@@ -965,27 +970,23 @@ Requires: `re.pv-systems`, `re.storage`, `ps.components`.
 
 Requires: `re.integration`, `re.batteries`, `re.wind`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- A hybrid plant: array, turbine and battery on one DC bus: Simulate the power balance of a plant with PV, wind and a battery over a day.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| A hybrid plant: array, turbine and battery on one DC bus (`/academy/renewable-energy/pv-storage-hybrid-system/`, en) | lesson | draft | Describe coupling on the DC side and on the AC side, and say which converter holds the DC bus | `variability-ramps-and-smoothing`, `battery-management-and-charging`, `wind-turbine-power-and-control-regions` |
+| 混合电站：光伏、风电与电池共用一条直流母线 (`/academy/renewable-energy/pv-storage-hybrid-system-zh/`, zh-CN) | lesson | draft | 说明直流侧耦合与交流侧耦合，并指出由哪台变换器稳住直流母线 | `variability-ramps-and-smoothing-zh`, `battery-management-and-charging-zh`, `wind-turbine-power-and-control-regions-zh` |
 
 ### 5.10 Energy management (`re.energy-management`)
 
 Requires: `re.hybrid-systems`, `f.computation`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Energy management: a rule, and something better than a rule: Schedule storage against a tariff with a rule and with a small optimisation.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Energy management: a rule, and something better than a rule (`/academy/renewable-energy/rule-based-and-optimal-dispatch/`, en) | lesson | draft | State the dispatch problem: what is decided, what constrains it and what it costs | `pv-storage-hybrid-system`, `python-for-engineering-calculations` |
+| 能量管理：规则调度与优化调度 (`/academy/renewable-energy/rule-based-and-optimal-dispatch-zh/`, zh-CN) | lesson | draft | 说清调度问题：决定什么，受什么约束，代价是什么 | `pv-storage-hybrid-system-zh`, `python-for-engineering-calculations-zh` |
 
 ### 5.11 Renewable energy system design (`re.system-design`)
 

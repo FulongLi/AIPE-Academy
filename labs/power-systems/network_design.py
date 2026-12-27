@@ -117,6 +117,8 @@ G_DISPATCH = 30e3                # W that G delivers in the case "generator on",
 ISLAND_LOAD = 30e3               # W that G carries alone on the island before a load step
 ISLAND_STEP = 10e3               # W, the load step on the island
 CONVERTER_DROOP = 0.04           # the same droop for the converter when it forms the grid of the island
+CONVERTER_ISLAND_LOAD = 5e3      # W that the converter carries when it forms an island alone, before a load step
+CONVERTER_ISLAND_STEP = 3e3      # W, the load step on that island
 
 # ----------------------------------------------------------------------------- limits the lessons judge by
 VOLTAGE_BAND = 0.05              # per unit either side of nominal: the planning band of this network
@@ -131,6 +133,10 @@ FEEDER_OPERATING_TIME = 0.3      # s, the time the relay of cable A is set to fo
 # ----------------------------------------------------------------------------- the DC variant of feeder B
 DC_VOLTAGE = INVERTER.v_dc       # V between the two poles: the DC link of the inverter
 DC_DROOP = 0.05                  # per unit of the DC voltage for rated current, for two sources sharing a DC bus
+DC_SOURCE_POWER = CONVERTER_POWER                      # W, rating of each of the two sources: its rated current follows
+DC_SOURCE_LENGTHS = (CABLE_B_LENGTH, CABLE_A_LENGTH)   # m of cable between each of the two sources and the DC bus
+DC_CABLE_R_PER_KM = CABLE_R_PER_KM                     # Ohm/km of one conductor: the same cable carrying DC
+DC_CONDUCTORS = 2                # conductors in the loop, one for each pole
 
 ASSUMED = [
     "Every parameter is representative and assumed; none is a manufacturer's value and none describes a real site.",
@@ -213,6 +219,16 @@ def dip_reactive_current(voltage: float) -> float:
     return min(CONVERTER_CURRENT_LIMIT, DIP_GAIN * (1.0 - voltage))
 
 
+def dc_cable_resistance(length_m: float) -> float:
+    """Resistance in Ohm of the loop of a DC cable of a given length: both conductors."""
+    return DC_CONDUCTORS * DC_CABLE_R_PER_KM * length_m / 1000.0
+
+
+def dc_source_current() -> float:
+    """Rated current in A of one source on the DC bus."""
+    return DC_SOURCE_POWER / DC_VOLTAGE
+
+
 def generator_reactance(own: float) -> float:
     """A reactance of G given on its own rating, on the common base."""
     return own * S_BASE / G_RATING
@@ -285,7 +301,8 @@ def design() -> dict:
                       "dc_link_voltage": q(INVERTER.v_dc, "V"), "droop": q(CONVERTER_DROOP, "pu"),
                       "pll_bandwidth": q(PLL_BANDWIDTH, "Hz"), "pll_damping": q(PLL_DAMPING, "1"), "dip_threshold": q(DIP_THRESHOLD, "pu"), "dip_gain": q(DIP_GAIN, "pu/pu"),
                       "volt_var_deadband": q(VOLT_VAR_DEADBAND, "pu"), "volt_var_full": q(VOLT_VAR_FULL, "pu"),
-                      "virtual_inertia": q(VIRTUAL_INERTIA, "s"), "base_impedance": q(converter_base_impedance(), "Ohm")},
+                      "virtual_inertia": q(VIRTUAL_INERTIA, "s"), "island_load": q(CONVERTER_ISLAND_LOAD, "W"), "island_step": q(CONVERTER_ISLAND_STEP, "W"),
+                      "base_impedance": q(converter_base_impedance(), "Ohm")},
         "weak_connection": [{"short_circuit_ratio": q(ratio, "1"), "reactance": q(weak_grid_reactance(ratio), "Ohm"),
                              "inductance": q(weak_grid_reactance(ratio) / (2.0 * math.pi * FREQUENCY), "H")} for ratio in WEAK_GRID_RATIOS],
         "generator": {"bus": 2, "rating": q(G_RATING, "VA"), "power_factor": q(G_POWER_FACTOR, "1"),
@@ -304,7 +321,10 @@ def design() -> dict:
                    "relay_b": q(RELAY_B, "1"), "grading_margin": q(GRADING_MARGIN, "s"),
                    "feeder_pickup": q(FEEDER_PICKUP, "A"), "incomer_pickup": q(INCOMER_PICKUP, "A"),
                    "feeder_operating_time": q(FEEDER_OPERATING_TIME, "s")},
-        "dc_variant": {"voltage": q(DC_VOLTAGE, "V"), "droop": q(DC_DROOP, "pu")},
+        "dc_variant": {"voltage": q(DC_VOLTAGE, "V"), "droop": q(DC_DROOP, "pu"), "source_power": q(DC_SOURCE_POWER, "W"),
+                       "source_current": q(dc_source_current(), "A"), "conductors": q(DC_CONDUCTORS, "1"),
+                       "r_per_km": q(DC_CABLE_R_PER_KM, "Ohm/km"),
+                       "sources": [{"length": q(length, "m"), "loop_resistance": q(dc_cable_resistance(length), "Ohm")} for length in DC_SOURCE_LENGTHS]},
         "assumed": ASSUMED,
     }
 
@@ -342,6 +362,7 @@ def table() -> list[str]:
                        f"converter droop {CONVERTER_DROOP * 100:.0f} %, virtual inertia {VIRTUAL_INERTIA:.0f} s"),
         ("Case: generator on", f"G delivers {G_DISPATCH / 1e3:.0f} kW and holds bus 2 at {G_VOLTAGE:.1f} pu"),
         ("Case: island", f"G carries {ISLAND_LOAD / 1e3:.0f} kW alone; load step {ISLAND_STEP / 1e3:.0f} kW"),
+        ("Case: converter alone", f"the converter forms an island with {CONVERTER_ISLAND_LOAD / 1e3:.0f} kW of load; load step {CONVERTER_ISLAND_STEP / 1e3:.0f} kW"),
         ("Converter in a dip", f"below {DIP_THRESHOLD:.1f} pu: {DIP_GAIN:.0f} pu of reactive current per pu of missing voltage, within {CONVERTER_CURRENT_LIMIT:.1f} pu in all"),
         ("Converter, voltage support", f"no reactive power within {VOLT_VAR_DEADBAND * 100:.0f} % of nominal, all of it at {VOLT_VAR_FULL * 100:.0f} %"),
         ("Converter, PLL", f"second-order loop, natural frequency {PLL_BANDWIDTH:.0f} Hz (taken as its bandwidth), damping ratio {PLL_DAMPING:.3f}"),
@@ -358,6 +379,10 @@ def table() -> list[str]:
         ("Relay pick-up", f"{FEEDER_PICKUP:.0f} A on cable A, {INCOMER_PICKUP:.0f} A on the incomer of bus 2; "
                           f"the relay of cable A set to {FEEDER_OPERATING_TIME:.1f} s for a three-phase fault at bus 3"),
         ("DC variant of feeder B", f"{DC_VOLTAGE:.0f} V between the poles; droop {DC_DROOP * 100:.0f} % of that at rated current"),
+        ("DC variant, two sources", f"each {DC_SOURCE_POWER / 1e3:.0f} kW ({dc_source_current():.1f} A), behind "
+                                    + " and ".join(f"{length:.0f} m" for length in DC_SOURCE_LENGTHS)
+                                    + f" of the same cable: {DC_CONDUCTORS} conductors of {DC_CABLE_R_PER_KM:.2f} Ohm/km in the loop, "
+                                    + " and ".join(f"{dc_cable_resistance(length):.3f}" for length in DC_SOURCE_LENGTHS) + " Ohm"),
     ]
     width = max(len(name) for name, _ in rows)
     return [f"{name:<{width}}  {value}" for name, value in rows]
