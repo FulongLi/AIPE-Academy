@@ -195,7 +195,7 @@ class Measurement(LessonChecks, unittest.TestCase):
         data = self.manifest("q2-sampling")
         self.assertTrue(6 <= len(data["steps"]) <= 9)
         self.assertEqual((data["parameter"]["kind"], data["parameter"]["id"]), ("range", "sample-rate"))
-        self.assertEqual([step["number"] for step in data["steps"]], [v(row["sample_rate"]) / 1e3 for row in rows])
+        self.assertEqual([step["number"] for step in data["steps"]], [float(f"{v(row['sample_rate']) / 1e3:.6g}") for row in rows])
         self.assertEqual(data["steps"][data["default"]]["value"]["en"], "125 kHz")
         # From below twice the signal frequency to far above it.
         self.assertLess(data["steps"][0]["number"], 200.0)

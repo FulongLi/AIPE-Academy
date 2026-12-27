@@ -474,6 +474,7 @@ class InteractiveFigures(unittest.TestCase):
             ("c1-duty", lambda d: d["steps"][4].__setitem__("frame", "c1-duty.f05"), "the default step uses the plain figure"),
             ("c1-duty", lambda d: d["steps"][3].pop("number"), "does not follow"),
             ("c1-duty", lambda d: d["steps"][3].__setitem__("number", 0.05), "ascending order"),
+            ("c1-duty", lambda d: d["steps"][3].__setitem__("number", d["steps"][3]["number"] + 1e-9), "six significant digits at most"),
             ("c1-duty", lambda d: d["steps"][3].__setitem__("value", d["steps"][2]["value"]), "two steps have the same value"),
             ("c1-duty", lambda d: d["steps"][3]["readouts"].pop(), "every step needs the same read-outs"),
             ("c1-duty", lambda d: d["steps"][3]["readouts"][0]["label"].__setitem__("en", "Another"), "every step needs the same read-outs"),

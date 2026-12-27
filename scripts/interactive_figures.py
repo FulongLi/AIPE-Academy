@@ -48,6 +48,17 @@ def frame_name(figure: str, index: int) -> str:
     return f"{figure}.f{index + 1:02d}"
 
 
+def step_number(value: float) -> float:
+    """The number of a step of a range, as a manifest holds it: six significant digits at most.
+
+    The number only puts the steps in order, and a page shows the step's `value` text. A value that a solver, an
+    iteration or a function such as a tangent produces differs in its last digits from one machine to another; written
+    with all its digits it makes the manifest built elsewhere differ from the committed one. A figure script rounds the
+    number where it makes it, with this function or with `round`, and `check` refuses a longer one.
+    """
+    return float(f"{value:.6g}")
+
+
 def manifest(figure: str, parameter: dict, steps: list[dict], default: int, languages: list[str]) -> dict:
     return {"schema_version": SCHEMA_VERSION, "figure": figure, "languages": languages, "parameter": parameter,
             "default": default, "steps": steps}
@@ -221,6 +232,10 @@ def check(path: Path, schema: dict) -> dict:
         numbers = [step["number"] for step in steps]
         if any(b <= a for a, b in zip(numbers, numbers[1:])):
             raise ValueError(f"{where}: the steps of a range stand in ascending order of 'number', found {numbers}")
+        long = [number for number in numbers if step_number(number) != number]
+        if long:
+            raise ValueError(f"{where}: the 'number' of a step has six significant digits at most, so that it is the same on every "
+                             f"machine; round it where it is made (step_number): found {long}")
     for language in languages:
         values = [step["value"].get(language) for step in steps]
         if len(set(values)) != len(values):

@@ -6,7 +6,7 @@ import figure_style
 
 import inductor_design as inductor_lab  # noqa: E402
 import magnetics_core as mag  # noqa: E402
-from figure_tools import Figure, Plot, size, units, T, both, v, unit, narrow, MU, OMEGA
+from figure_tools import Figure, Plot, size, units, T, both, v, unit, narrow, MU, OMEGA, step_number
 from _magnetics import window_drawing
 
 OUT = "assets/power-electronics/magnetics"
@@ -144,7 +144,7 @@ def inductor_gap_step(gap: float) -> dict:
     row = gap_row(gap)
     value, i_sat, energy = 1e6 * v(row["inductance"]), v(row["saturation_current"]), 1e3 * v(row["energy_at_saturation"])
     return {
-        "number": gap,
+        "number": step_number(gap),
         "value": both(lambda: gap_text(gap)),
         "alt": both(lambda: T(f"Air gap {gap_text(gap)}: the inductance is {value:.0f} microhenries, the core saturates at {i_sat:.2f} A, and it "
                               f"stores {energy:.2f} mJ at that current.",

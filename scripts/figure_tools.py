@@ -28,6 +28,7 @@ from __future__ import annotations
 import figure_style as lib
 from block_kit import BlockDiagram  # noqa: F401  (handed on to the figure modules)
 from figure_style import Figure, Plot, size, sym, units  # noqa: F401
+from interactive_figures import step_number  # noqa: F401
 from phasor_kit import PhasorDiagram  # noqa: F401
 from schematic_kit import Schematic  # noqa: F401
 
