@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 421.46" width="290" height="277.78" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">下垂把机组的功率与频率联系起来：长期多带负载，频率就要低一些</title>
+<desc id="figure-desc">一条下降的直线，从空载时的 51.25 赫兹降到额定 48 千瓦时的 49.25 赫兹。线上标出两个点：阶跃前 30 千瓦、50 赫兹，阶跃后 40 千瓦、49.58 赫兹。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">下垂把机组的功率与频率联系起来：长期多带负</text>
+<text x="6" y="51.28" class="t">载，频率就要低一些</text>
+<text x="6" y="75.48" class="s secf">下垂为 4 % 时，稳态频率（Hz）与发电机组功率（kW）</text>
+<text x="6" y="99.68" class="s secf">的关系：额定的 48 kW 对应 2 Hz。由假设数据计算，</text>
+<text x="6" y="123.88" class="s secf">不是测量值</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="168" x2="428" y2="168" class="grid thin"/>
+<text x="48.9" y="173.84" class="s secf num" text-anchor="end">49.0</text>
+<line x1="58" y1="136" x2="428" y2="136" class="grid thin"/>
+<text x="48.9" y="141.84" class="s secf num" text-anchor="end">49.5</text>
+<line x1="58" y1="104" x2="428" y2="104" class="grid thin"/>
+<text x="48.9" y="109.84" class="s secf num" text-anchor="end">50.0</text>
+<line x1="58" y1="72" x2="428" y2="72" class="grid thin"/>
+<text x="48.9" y="77.84" class="s secf num" text-anchor="end">50.5</text>
+<line x1="58" y1="40" x2="428" y2="40" class="grid thin"/>
+<text x="48.9" y="45.84" class="s secf num" text-anchor="end">51.0</text>
+<line x1="280" y1="104" x2="280" y2="168" class="sec dash thin"/>
+<line x1="354" y1="130.67" x2="354" y2="168" class="sec dash thin"/>
+<polyline points="58,24 413.2,152" class="s1 thick"/>
+<circle cx="280" cy="104" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="354" cy="130.67" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="267.86" y="128.28" class="s" text-anchor="end">阶跃前</text>
+<text x="366.14" y="123.08" class="s" text-anchor="start">阶跃后</text>
+<text x="58" y="188.86" class="s secf num" text-anchor="middle">0</text>
+<text x="132" y="188.86" class="s secf num" text-anchor="middle">10</text>
+<text x="206" y="188.86" class="s secf num" text-anchor="middle">20</text>
+<text x="280" y="188.86" class="s secf num" text-anchor="middle">30</text>
+<text x="354" y="188.86" class="s secf num" text-anchor="middle">40</text>
+<text x="413.2" y="188.86" class="s secf num" text-anchor="middle">48</text>
+<line x1="58" y1="168" x2="428" y2="168" class="zero thin"/>
+</g>
+<g transform="translate(0 328.9)">
+<text x="6" y="30.88" class="s secf">斜率为每 Hz 24 kW。10 kW 的阶跃使机组沿直线移动</text>
+<text x="6" y="55.08" class="s secf">0.42 Hz，从 50 Hz 到 49.58 Hz。给定值决定直线的</text>
+<text x="6" y="79.28" class="s secf">位置：这里它经过 30 kW、50 Hz 这一点。</text>
+</g>
+</svg>

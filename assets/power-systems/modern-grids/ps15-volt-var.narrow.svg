@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 724.3" width="290" height="477.38" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The same characteristic lifts a weak connection by per cents and a strong one hardly at all</title>
+<desc id="figure-desc">A plot of the share of reactive power, from minus one (absorbs all) to plus one (supplies all), against voltage from 0.92 to 1.08 per unit. The characteristic is one below 0.95, falls to zero at 0.98, stays zero up to 1.02 and falls to minus one at 1.05. Two lines start at 0.95 on the zero line. The line of the strong connection is almost upright and meets the characteristic at 0.9524 pu with a share of 0.92. The line of the weak connection, short-circuit ratio 5, leans to the right and meets it at 0.9723 pu with a share of 0.26.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The same characteristic lifts a weak</text>
+<text x="6" y="51.28" class="t">connection by per cents and a strong</text>
+<text x="6" y="76.92" class="t">one hardly at all</text>
+<text x="6" y="101.12" class="s secf">Share of the converter's reactive power</text>
+<text x="6" y="125.32" class="s secf">(4.84 kvar) against the voltage of its bus in</text>
+<text x="6" y="149.52" class="s secf">pu: the characteristic, and the line of each</text>
+<text x="6" y="173.72" class="s secf">connection for a bus that would stand at</text>
+<text x="6" y="197.92" class="s secf">0.95 pu without reactive power.</text>
+<text x="6" y="222.12" class="s secf">Characteristic assumed, not that of a grid</text>
+<text x="6" y="246.32" class="s secf">code; first-order calculation</text>
+<g transform="translate(0 257.4)">
+<rect x="197.5" y="20.03" width="93" height="190" class="accent" style="stroke:none"/>
+<line x1="58" y1="194.19" x2="430" y2="194.19" class="grid thin"/>
+<text x="48.9" y="200.04" class="s secf num" text-anchor="end">−1</text>
+<line x1="58" y1="115.03" x2="430" y2="115.03" class="grid thin"/>
+<text x="48.9" y="120.87" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="35.86" x2="430" y2="35.86" class="grid thin"/>
+<text x="48.9" y="41.7" class="s secf num" text-anchor="end">+1</text>
+<line x1="58" y1="115.03" x2="430" y2="115.03" class="zero thin"/>
+<line x1="127.75" y1="20.03" x2="127.75" y2="210.03" class="grid thin"/>
+<line x1="244" y1="20.03" x2="244" y2="210.03" class="grid thin"/>
+<line x1="360.25" y1="20.03" x2="360.25" y2="210.03" class="grid thin"/>
+<text x="127.75" y="230.89" class="s secf num" text-anchor="middle">0.95</text>
+<text x="197.5" y="230.89" class="s secf num" text-anchor="middle">0.98</text>
+<text x="290.5" y="230.89" class="s secf num" text-anchor="middle">1.02</text>
+<text x="360.25" y="230.89" class="s secf num" text-anchor="middle">1.05</text>
+<polyline points="58,35.86 127.75,35.86 197.5,115.03 290.5,115.03 360.25,194.19 430,194.19" class="s3 thick"/>
+<polyline points="121.7,194.19 133.8,35.86" class="s1 thick"/>
+<circle cx="133.32" cy="42.18" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="58,142.27 330.44,35.86" class="s2 thick"/>
+<circle cx="179.64" cy="94.76" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="244" y="162.53" class="s secf" text-anchor="middle">dead band</text>
+<text x="138.37" y="162.53" class="s" text-anchor="start">strong</text>
+<text x="330.44" y="28.27" class="s" text-anchor="middle">weak, ratio 5</text>
+</g>
+<g transform="translate(0 503.23)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s3 thick"/>
+<text x="48.48" y="52.57" class="s">characteristic of the converter</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s1 thick"/>
+<text x="48.48" y="78.44" class="s">strong: bus 4, ratio 123</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="s2 thick"/>
+<text x="48.48" y="104.31" class="s">weak connection, ratio 5</text>
+<text x="6" y="135.19" class="s secf">All the reactive power moves the strong bus</text>
+<text x="6" y="159.39" class="s secf">by 0.26 % and the weak one by 8.7 %. Settled:</text>
+<text x="6" y="183.59" class="s secf">strong 0.9524 pu with a share of 0.92; weak</text>
+<text x="6" y="207.79" class="s secf">0.9723 pu with 0.26.</text>
+</g>
+</svg>

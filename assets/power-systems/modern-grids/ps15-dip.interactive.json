@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps15-dip",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "remaining-voltage",
+    "kind": "range",
+    "label": {
+      "en": "Voltage that remains at the converter",
+      "zh-CN": "变换器处的残余电压"
+    }
+  },
+  "default": 7,
+  "steps": [
+    {
+      "frame": "ps15-dip.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0.0 pu",
+        "zh-CN": "0.0 pu"
+      },
+      "alt": {
+        "en": "With 0.0 pu of the voltage remaining, the converter gives a reactive current of 1.20 pu, 19.2 A and an active current of 0.00 pu, 0.0 A, and delivers 0.00 kW, 0.00 kvar.",
+        "zh-CN": "残余电压为 0.0 pu 时，变换器提供 1.20 pu, 19.2 A 的无功电流和 0.00 pu, 0.0 A 的有功电流，送出 0.00 kW, 0.00 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "1.20 pu, 19.2 A",
+            "zh-CN": "1.20 pu, 19.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.00 pu, 0.0 A",
+            "zh-CN": "0.00 pu, 0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "0.00 kW, 0.00 kvar",
+            "zh-CN": "0.00 kW, 0.00 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f02",
+      "number": 0.1,
+      "value": {
+        "en": "0.1 pu",
+        "zh-CN": "0.1 pu"
+      },
+      "alt": {
+        "en": "With 0.1 pu of the voltage remaining, the converter gives a reactive current of 1.20 pu, 19.2 A and an active current of 0.00 pu, 0.0 A, and delivers 0.00 kW, 1.33 kvar.",
+        "zh-CN": "残余电压为 0.1 pu 时，变换器提供 1.20 pu, 19.2 A 的无功电流和 0.00 pu, 0.0 A 的有功电流，送出 0.00 kW, 1.33 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "1.20 pu, 19.2 A",
+            "zh-CN": "1.20 pu, 19.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.00 pu, 0.0 A",
+            "zh-CN": "0.00 pu, 0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "0.00 kW, 1.33 kvar",
+            "zh-CN": "0.00 kW, 1.33 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f03",
+      "number": 0.2,
+      "value": {
+        "en": "0.2 pu",
+        "zh-CN": "0.2 pu"
+      },
+      "alt": {
+        "en": "With 0.2 pu of the voltage remaining, the converter gives a reactive current of 1.20 pu, 19.2 A and an active current of 0.00 pu, 0.0 A, and delivers 0.00 kW, 2.67 kvar.",
+        "zh-CN": "残余电压为 0.2 pu 时，变换器提供 1.20 pu, 19.2 A 的无功电流和 0.00 pu, 0.0 A 的有功电流，送出 0.00 kW, 2.67 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "1.20 pu, 19.2 A",
+            "zh-CN": "1.20 pu, 19.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.00 pu, 0.0 A",
+            "zh-CN": "0.00 pu, 0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "0.00 kW, 2.67 kvar",
+            "zh-CN": "0.00 kW, 2.67 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f04",
+      "number": 0.3,
+      "value": {
+        "en": "0.3 pu",
+        "zh-CN": "0.3 pu"
+      },
+      "alt": {
+        "en": "With 0.3 pu of the voltage remaining, the converter gives a reactive current of 1.20 pu, 19.2 A and an active current of 0.00 pu, 0.0 A, and delivers 0.00 kW, 4.00 kvar.",
+        "zh-CN": "残余电压为 0.3 pu 时，变换器提供 1.20 pu, 19.2 A 的无功电流和 0.00 pu, 0.0 A 的有功电流，送出 0.00 kW, 4.00 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "1.20 pu, 19.2 A",
+            "zh-CN": "1.20 pu, 19.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.00 pu, 0.0 A",
+            "zh-CN": "0.00 pu, 0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "0.00 kW, 4.00 kvar",
+            "zh-CN": "0.00 kW, 4.00 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f05",
+      "number": 0.4,
+      "value": {
+        "en": "0.4 pu",
+        "zh-CN": "0.4 pu"
+      },
+      "alt": {
+        "en": "With 0.4 pu of the voltage remaining, the converter gives a reactive current of 1.20 pu, 19.2 A and an active current of 0.00 pu, 0.0 A, and delivers 0.00 kW, 5.33 kvar.",
+        "zh-CN": "残余电压为 0.4 pu 时，变换器提供 1.20 pu, 19.2 A 的无功电流和 0.00 pu, 0.0 A 的有功电流，送出 0.00 kW, 5.33 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "1.20 pu, 19.2 A",
+            "zh-CN": "1.20 pu, 19.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.00 pu, 0.0 A",
+            "zh-CN": "0.00 pu, 0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "0.00 kW, 5.33 kvar",
+            "zh-CN": "0.00 kW, 5.33 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f06",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 pu",
+        "zh-CN": "0.5 pu"
+      },
+      "alt": {
+        "en": "With 0.5 pu of the voltage remaining, the converter gives a reactive current of 1.00 pu, 16.0 A and an active current of 0.66 pu, 10.6 A, and delivers 3.69 kW, 5.56 kvar.",
+        "zh-CN": "残余电压为 0.5 pu 时，变换器提供 1.00 pu, 16.0 A 的无功电流和 0.66 pu, 10.6 A 的有功电流，送出 3.69 kW, 5.56 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "1.00 pu, 16.0 A",
+            "zh-CN": "1.00 pu, 16.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.66 pu, 10.6 A",
+            "zh-CN": "0.66 pu, 10.6 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "3.69 kW, 5.56 kvar",
+            "zh-CN": "3.69 kW, 5.56 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f07",
+      "number": 0.6,
+      "value": {
+        "en": "0.6 pu",
+        "zh-CN": "0.6 pu"
+      },
+      "alt": {
+        "en": "With 0.6 pu of the voltage remaining, the converter gives a reactive current of 0.80 pu, 12.8 A and an active current of 0.89 pu, 14.3 A, and delivers 5.96 kW, 5.33 kvar.",
+        "zh-CN": "残余电压为 0.6 pu 时，变换器提供 0.80 pu, 12.8 A 的无功电流和 0.89 pu, 14.3 A 的有功电流，送出 5.96 kW, 5.33 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "0.80 pu, 12.8 A",
+            "zh-CN": "0.80 pu, 12.8 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.89 pu, 14.3 A",
+            "zh-CN": "0.89 pu, 14.3 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "5.96 kW, 5.33 kvar",
+            "zh-CN": "5.96 kW, 5.33 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip",
+      "number": 0.7,
+      "value": {
+        "en": "0.7 pu",
+        "zh-CN": "0.7 pu"
+      },
+      "alt": {
+        "en": "With 0.7 pu of the voltage remaining, the converter gives a reactive current of 0.60 pu, 9.6 A and an active current of 0.90 pu, 14.4 A, and delivers 7.00 kW, 4.67 kvar.",
+        "zh-CN": "残余电压为 0.7 pu 时，变换器提供 0.60 pu, 9.6 A 的无功电流和 0.90 pu, 14.4 A 的有功电流，送出 7.00 kW, 4.67 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "0.60 pu, 9.6 A",
+            "zh-CN": "0.60 pu, 9.6 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.90 pu, 14.4 A",
+            "zh-CN": "0.90 pu, 14.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "7.00 kW, 4.67 kvar",
+            "zh-CN": "7.00 kW, 4.67 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f09",
+      "number": 0.8,
+      "value": {
+        "en": "0.8 pu",
+        "zh-CN": "0.8 pu"
+      },
+      "alt": {
+        "en": "With 0.8 pu of the voltage remaining, the converter gives a reactive current of 0.40 pu, 6.4 A and an active current of 0.90 pu, 14.4 A, and delivers 8.00 kW, 3.56 kvar.",
+        "zh-CN": "残余电压为 0.8 pu 时，变换器提供 0.40 pu, 6.4 A 的无功电流和 0.90 pu, 14.4 A 的有功电流，送出 8.00 kW, 3.56 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "0.40 pu, 6.4 A",
+            "zh-CN": "0.40 pu, 6.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.90 pu, 14.4 A",
+            "zh-CN": "0.90 pu, 14.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "8.00 kW, 3.56 kvar",
+            "zh-CN": "8.00 kW, 3.56 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f10",
+      "number": 0.9,
+      "value": {
+        "en": "0.9 pu",
+        "zh-CN": "0.9 pu"
+      },
+      "alt": {
+        "en": "With 0.9 pu of the voltage remaining, the converter gives a reactive current of 0.00 pu, 0.0 A and an active current of 0.90 pu, 14.4 A, and delivers 9.00 kW, 0.00 kvar.",
+        "zh-CN": "残余电压为 0.9 pu 时，变换器提供 0.00 pu, 0.0 A 的无功电流和 0.90 pu, 14.4 A 的有功电流，送出 9.00 kW, 0.00 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "0.00 pu, 0.0 A",
+            "zh-CN": "0.00 pu, 0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.90 pu, 14.4 A",
+            "zh-CN": "0.90 pu, 14.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "9.00 kW, 0.00 kvar",
+            "zh-CN": "9.00 kW, 0.00 kvar"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps15-dip.f11",
+      "number": 1.0,
+      "value": {
+        "en": "1.0 pu",
+        "zh-CN": "1.0 pu"
+      },
+      "alt": {
+        "en": "With 1.0 pu of the voltage remaining, the converter gives a reactive current of 0.00 pu, 0.0 A and an active current of 0.90 pu, 14.4 A, and delivers 10.00 kW, 0.00 kvar.",
+        "zh-CN": "残余电压为 1.0 pu 时，变换器提供 0.00 pu, 0.0 A 的无功电流和 0.90 pu, 14.4 A 的有功电流，送出 10.00 kW, 0.00 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactive current",
+            "zh-CN": "无功电流"
+          },
+          "value": {
+            "en": "0.00 pu, 0.0 A",
+            "zh-CN": "0.00 pu, 0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Active current",
+            "zh-CN": "有功电流"
+          },
+          "value": {
+            "en": "0.90 pu, 14.4 A",
+            "zh-CN": "0.90 pu, 14.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Power delivered",
+            "zh-CN": "送出的功率"
+          },
+          "value": {
+            "en": "10.00 kW, 0.00 kvar",
+            "zh-CN": "10.00 kW, 0.00 kvar"
+          }
+        }
+      ]
+    }
+  ]
+}

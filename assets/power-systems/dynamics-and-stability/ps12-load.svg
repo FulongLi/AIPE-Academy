@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 343.58" width="720" height="562.22" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A constant impedance always finds a voltage on the curve; a constant power beyond the nose finds none</title>
+<desc id="figure-desc">The nose-shaped curve with five load lines. Two vertical lines are loads of constant power: the one at 40 kW crosses the curve twice, the one at 220 kW, to the right of the nose at 205.4 kW, does not cross it. Three parabolas through the origin are loads of constant impedance: each crosses the curve exactly once, the lightest on the upper branch at 100 kW, the one equal in magnitude to the source impedance at the nose, the heaviest on the lower branch at 131 kW.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A constant impedance always finds a voltage on the curve; a constant power beyond</text>
+<text x="6" y="23.83" class="t">the nose finds none</text>
+<text x="6" y="34.47" class="s secf">The curve of bus 3 (voltage in per unit against active power in kW, power factor 0.9 lagging) with two</text>
+<text x="6" y="45.1" class="s secf">kinds of load drawn against it. The loads are variations, not part of the design. Calculated from</text>
+<text x="6" y="55.73" class="s secf">assumed data, not measured</text>
+<g transform="translate(0 62.33)">
+<line x1="44" y1="213.2" x2="424" y2="213.2" class="grid thin"/>
+<text x="40.33" y="215.77" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="167.75" x2="424" y2="167.75" class="grid thin"/>
+<text x="40.33" y="170.31" class="s secf num" text-anchor="end">0.25</text>
+<line x1="44" y1="122.29" x2="424" y2="122.29" class="grid thin"/>
+<text x="40.33" y="124.86" class="s secf num" text-anchor="end">0.50</text>
+<line x1="44" y1="76.84" x2="424" y2="76.84" class="grid thin"/>
+<text x="40.33" y="79.4" class="s secf num" text-anchor="end">0.75</text>
+<line x1="44" y1="31.38" x2="424" y2="31.38" class="grid thin"/>
+<text x="40.33" y="33.95" class="s secf num" text-anchor="end">1.00 pu</text>
+<text x="44" y="222.37" class="s secf num" text-anchor="middle">0</text>
+<text x="102.46" y="222.37" class="s secf num" text-anchor="middle">40</text>
+<text x="160.92" y="222.37" class="s secf num" text-anchor="middle">80</text>
+<text x="219.38" y="222.37" class="s secf num" text-anchor="middle">120</text>
+<text x="277.85" y="222.37" class="s secf num" text-anchor="middle">160</text>
+<text x="336.31" y="222.37" class="s secf num" text-anchor="middle">200</text>
+<text x="394.77" y="222.37" class="s secf num" text-anchor="middle">240 kW</text>
+<polyline points="44,213.2 44.14,208.29 44.58,203.38 45.3,198.47 46.32,193.56 47.62,188.65 49.22,183.75 51.1,178.84 53.28,173.93 55.74,169.02 58.49,164.11 61.54,159.2 64.87,154.29 68.49,149.38 72.4,144.47 76.61,139.56 81.1,134.65 85.88,129.75 90.95,124.84 96.32,119.93 101.97,115.02 107.91,110.11 114.14,105.2 120.66,100.29 127.48,95.38 134.58,90.47 141.97,85.56 149.65,80.65 157.62,75.75 165.88,70.84 174.43,65.93 183.27,61.02 192.4,56.11 201.82,51.2 211.53,46.29 221.53,41.38 231.82,36.47 242.4,31.56 253.27,26.65 264.43,21.75 275.88,16.84" class="s3"/>
+<polyline points="44,213.2 44.24,210.64 44.94,208.09 46.12,205.53 47.77,202.98 49.89,200.42 52.48,197.87 55.55,195.31 59.08,192.75 63.09,190.2 67.57,187.64 72.52,185.09 77.94,182.53 83.83,179.98 90.19,177.42 97.03,174.86 104.33,172.31 112.11,169.75 120.36,167.2 129.08,164.64 138.27,162.09 147.93,159.53 158.07,156.97 168.67,154.42 179.75,151.86 191.3,149.31 203.31,146.75 215.81,144.2 228.77,141.64 242.2,139.08 256.11,136.53 270.48,133.97 285.33,131.42 300.65,128.86 316.44,126.31 332.7,123.75 349.43,121.19 366.64,118.64 384.31,116.08 402.46,113.53 421.08,110.97" class="s3"/>
+<polyline points="44,213.2 44.24,211.92 44.94,210.64 46.12,209.37 47.77,208.09 49.89,206.81 52.48,205.53 55.55,204.25 59.08,202.98 63.09,201.7 67.57,200.42 72.52,199.14 77.94,197.87 83.83,196.59 90.19,195.31 97.03,194.03 104.33,192.75 112.11,191.48 120.36,190.2 129.08,188.92 138.27,187.64 147.93,186.36 158.07,185.09 168.67,183.81 179.75,182.53 191.3,181.25 203.31,179.98 215.81,178.7 228.77,177.42 242.2,176.14 256.11,174.86 270.48,173.59 285.33,172.31 300.65,171.03 316.44,169.75 332.7,168.47 349.43,167.2 366.64,165.92 384.31,164.64 402.46,163.36 421.08,162.09" class="s3"/>
+<line x1="102.46" y1="13.2" x2="102.46" y2="213.2" class="s2"/>
+<line x1="365.54" y1="13.2" x2="365.54" y2="213.2" class="s2 dash"/>
+<polyline points="44,31.38 51.86,32.57 59.71,33.78 67.56,35 75.38,36.23 83.19,37.48 90.97,38.75 98.71,40.02 106.42,41.32 114.09,42.62 121.71,43.95 129.27,45.28 136.78,46.63 144.22,47.99 151.6,49.36 158.9,50.75 166.12,52.14 173.25,53.55 180.3,54.97 187.26,56.41 194.12,57.85 200.87,59.31 207.52,60.78 214.06,62.25 220.47,63.74 226.77,65.24 232.94,66.75 238.99,68.26 244.9,69.79 250.67,71.33 256.3,72.87 261.78,74.42 267.12,75.99 272.3,77.56 277.33,79.13 282.19,80.72 286.9,82.31 291.43,83.91 295.8,85.52 299.99,87.13 304.01,88.75 307.85,90.37 311.51,92 314.99,93.64 318.28,95.28 321.38,96.92 324.29,98.57 327.02,100.23 329.54,101.88 331.87,103.54 334.01,105.21 335.94,106.88 337.68,108.55 339.21,110.22 340.54,111.9 341.67,113.57 342.59,115.25 343.31,116.93 343.82,118.62 344.13,120.3 344.24,121.98 344.13,123.66 343.82,125.35 343.31,127.03 342.59,128.71 341.67,130.39 340.54,132.07 339.21,133.75 337.68,135.43 335.94,137.1 334.01,138.77 331.87,140.44 329.54,142.11 327.02,143.77 324.29,145.43 321.38,147.09 318.28,148.74 314.99,150.38 311.51,152.03 307.85,153.66 304.01,155.3 299.99,156.92 295.8,158.54 291.43,160.16 286.9,161.77 282.19,163.37 277.33,164.97 272.3,166.55 267.12,168.13 261.78,169.71 256.3,171.27 250.67,172.83 244.9,174.37 238.99,175.91 232.94,177.44 226.77,178.96 220.47,180.48 214.06,181.98 207.52,183.47 200.87,184.95 194.12,186.42 187.26,187.88 180.3,189.32 173.25,190.76 166.12,192.19 158.9,193.6 151.6,195 144.22,196.39 136.78,197.76 129.27,199.13 121.71,200.48 114.09,201.81 106.42,203.13 98.71,204.44 90.97,205.74 83.19,207.02 75.38,208.29 67.56,209.54 59.71,210.77 51.86,211.99 44,213.2" class="s1 thick"/>
+<line x1="44" y1="213.2" x2="424" y2="213.2" class="zero thin"/>
+<circle cx="102.46" cy="40.65" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="102.46" cy="203.81" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="190.54" cy="57.1" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="344.24" cy="121.98" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="235.68" cy="176.76" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="102.46" y="9.53" class="s num" text-anchor="middle">40 kW</text>
+<text x="365.54" y="9.53" class="s num" text-anchor="middle">220 kW</text>
+</g>
+<g transform="translate(0 291.15)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s1 thick"/>
+<text x="23.11" y="11.37" class="s">what the feeder can deliver</text>
+<line x1="147.99" y1="9.02" x2="161.44" y2="9.02" class="s2 thick"/>
+<text x="165.1" y="11.37" class="s">constant power: 40 kW, two crossings</text>
+<line x1="6" y1="20.39" x2="19.44" y2="20.39" class="s2 dash thick"/>
+<text x="23.11" y="22.73" class="s">constant power: 220 kW, no crossing</text>
+<line x1="180.84" y1="20.39" x2="194.29" y2="20.39" class="s3 thick"/>
+<text x="197.96" y="22.73" class="s">constant impedance: one crossing each</text>
+<text x="6" y="36.3" class="s secf">The impedances are 6, 1, 0.25 times the magnitude of the source impedance, at the same power factor.</text>
+<text x="6" y="46.93" class="s secf">They draw 100 kW, 205 kW, 131 kW at 0.859 pu, 0.502 pu, 0.200 pu.</text>
+</g>
+</svg>

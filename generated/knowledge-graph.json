@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 180,
+  "lesson_count": 190,
   "modules": [
     {
       "academic_references": [],
@@ -2779,7 +2779,12 @@
       "domain": "power-systems",
       "id": "ps.stability",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "swing-equation-and-equal-area-criterion",
+        "swing-equation-and-equal-area-criterion-zh",
+        "voltage-stability-and-the-pv-curve",
+        "voltage-stability-and-the-pv-curve-zh"
+      ],
       "related": [
         "ps.grid-converters",
         "ps.machines"
@@ -2788,7 +2793,7 @@
         "ps.power-flow",
         "pe.modelling"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Rotor-angle, frequency and voltage stability; small-signal stability of grids with many converters.",
         "zh": "功角、频率与电压稳定性；含大量变换器的电网小信号稳定性。"
@@ -2817,14 +2822,17 @@
       "domain": "power-systems",
       "id": "ps.grid-control",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "frequency-control-and-droop",
+        "frequency-control-and-droop-zh"
+      ],
       "related": [
         "re.energy-management"
       ],
       "requires": [
         "ps.stability"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Frequency and voltage control, reserves, dispatch and the operation of interconnected systems.",
         "zh": "频率与电压控制、备用、调度以及互联系统的运行。"
@@ -2847,7 +2855,11 @@
       "legacy": {},
       "lessons": [
         "dq-frame-and-current-loop",
-        "dq-frame-and-current-loop-zh"
+        "dq-frame-and-current-loop-zh",
+        "grid-codes-and-fault-ride-through",
+        "grid-codes-and-fault-ride-through-zh",
+        "grid-following-converter-and-pll",
+        "grid-following-converter-and-pll-zh"
       ],
       "related": [
         "pe.inverters"

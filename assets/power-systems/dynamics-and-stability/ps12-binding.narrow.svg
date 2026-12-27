@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 668.99" width="290" height="440.93" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In this network the voltage band and the current ratings bind long before the nose</title>
+<desc id="figure-desc">The upper branch of the curve from no load to the nose, with four points marked on it. At 39.3 kW the voltage reaches the lower edge of the band, 0.95 per unit, drawn as a dashed line. At 80.2 kW the current reaches the rated current of T1, at 105.9 kW the rating of the cable. The nose lies far to the right, at 205.4 kW.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">In this network the voltage band and</text>
+<text x="6" y="51.28" class="t">the current ratings bind long before</text>
+<text x="6" y="76.92" class="t">the nose</text>
+<text x="6" y="101.12" class="s secf">Upper solutions of the voltage of bus 3 in</text>
+<text x="6" y="125.32" class="s secf">per unit against the active power in kW,</text>
+<text x="6" y="149.52" class="s secf">power factor 0.9 lagging, with the power at</text>
+<text x="6" y="173.72" class="s secf">which each limit of the design is reached.</text>
+<text x="6" y="197.92" class="s secf">The limits are assumed; a calculation, not a</text>
+<text x="6" y="222.12" class="s secf">measurement</text>
+<g transform="translate(0 237.14)">
+<line x1="58" y1="174.12" x2="424" y2="174.12" class="grid thin"/>
+<text x="48.9" y="179.96" class="s secf num" text-anchor="end">0.50</text>
+<line x1="58" y1="144.89" x2="424" y2="144.89" class="grid thin"/>
+<text x="48.9" y="150.73" class="s secf num" text-anchor="end">0.60</text>
+<line x1="58" y1="115.66" x2="424" y2="115.66" class="grid thin"/>
+<text x="48.9" y="121.5" class="s secf num" text-anchor="end">0.70</text>
+<line x1="58" y1="86.43" x2="424" y2="86.43" class="grid thin"/>
+<text x="48.9" y="92.27" class="s secf num" text-anchor="end">0.80</text>
+<line x1="58" y1="57.2" x2="424" y2="57.2" class="grid thin"/>
+<text x="48.9" y="63.04" class="s secf num" text-anchor="end">0.90</text>
+<line x1="58" y1="27.97" x2="424" y2="27.97" class="grid thin"/>
+<text x="48.9" y="33.81" class="s secf num" text-anchor="end">1.00</text>
+<text x="58" y="224.21" class="s secf num" text-anchor="middle">0</text>
+<text x="119" y="224.21" class="s secf num" text-anchor="middle">40</text>
+<text x="180" y="224.21" class="s secf num" text-anchor="middle">80</text>
+<text x="241" y="224.21" class="s secf num" text-anchor="middle">120</text>
+<text x="302" y="224.21" class="s secf num" text-anchor="middle">160</text>
+<text x="363" y="224.21" class="s secf num" text-anchor="middle">200</text>
+<text x="434.01" y="224.21" class="s secf num" text-anchor="end">240</text>
+<line x1="58" y1="42.58" x2="424" y2="42.58" class="sec dash"/>
+<polyline points="58,27.97 66.2,29.88 74.4,31.82 82.58,33.78 90.75,35.76 98.89,37.77 107.01,39.81 115.09,41.86 123.13,43.94 131.13,46.04 139.08,48.16 146.97,50.31 154.81,52.48 162.57,54.66 170.27,56.87 177.88,59.1 185.42,61.34 192.87,63.61 200.22,65.9 207.48,68.2 214.64,70.52 221.68,72.87 228.62,75.22 235.44,77.6 242.14,79.99 248.71,82.4 255.15,84.82 261.45,87.26 267.62,89.72 273.64,92.19 279.52,94.67 285.24,97.17 290.81,99.68 296.21,102.2 301.46,104.74 306.54,107.29 311.44,109.85 316.18,112.42 320.73,115 325.11,117.59 329.3,120.19 333.31,122.8 337.13,125.42 340.76,128.05 344.19,130.69 347.43,133.34 350.47,135.99 353.3,138.65 355.94,141.31 358.37,143.98 360.6,146.66 362.62,149.34 364.43,152.03 366.03,154.72 367.42,157.41 368.59,160.11 369.56,162.81 370.31,165.51 370.84,168.21 371.17,170.92 371.27,173.62" class="s1 thick"/>
+<line x1="58" y1="203.35" x2="424" y2="203.35" class="zero thin"/>
+<circle cx="117.89" cy="42.58" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="128.51" y="30.44" class="s num" text-anchor="start">39.3 kW</text>
+<circle cx="180.3" cy="59.81" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="169.68" y="78.17" class="s num" text-anchor="end">80.2 kW</text>
+<circle cx="219.45" cy="72.12" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="230.07" y="59.98" class="s num" text-anchor="start">105.9 kW</text>
+<circle cx="371.27" cy="173.62" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="356.1" y="179.46" class="s num" text-anchor="end">205.4 kW</text>
+</g>
+<g transform="translate(0 476.3)">
+<line x1="6" y1="20.53" x2="39.38" y2="20.53" class="s1 thick"/>
+<text x="48.48" y="25.87" class="s">voltage of bus 3, upper solutions</text>
+<line x1="6" y1="46.4" x2="39.38" y2="46.4" class="sec dash thick"/>
+<text x="48.48" y="51.74" class="s">lower edge of the assumed band, 0.95 pu</text>
+<text x="6" y="82.61" class="s secf">39.3 kW: the voltage leaves the band.</text>
+<text x="6" y="106.81" class="s secf">80.2 kW: the current reaches the rated</text>
+<text x="6" y="131.01" class="s secf">current of T1, 144.3 A. 105.9 kW: it reaches</text>
+<text x="6" y="155.21" class="s secf">the rating of the cable, 200 A. 205.4 kW: the</text>
+<text x="6" y="179.41" class="s secf">nose, where the current would be 657 A.</text>
+</g>
+</svg>

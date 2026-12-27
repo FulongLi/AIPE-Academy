@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 509.28" width="290" height="335.66" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Seen from the load, the whole network is one source behind one impedance</title>
+<desc id="figure-desc">A circuit from top to bottom. A voltage source of 1 per unit feeds one impedance of 0.0900 + j0.0637 per unit, whose lower end is bus 3. At bus 3 a load draws the power p plus j q at the voltage V; an arrow beside the impedance marks the current. The short-circuit power of the bus is 907 kVA.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Seen from the load, the whole network</text>
+<text x="6" y="51.28" class="t">is one source behind one impedance</text>
+<text x="6" y="75.48" class="s secf">One phase of the path to bus 3 of the course</text>
+<text x="6" y="99.68" class="s secf">network, per unit on 100 kVA: the grid, T1</text>
+<text x="6" y="123.88" class="s secf">and cable A in series, added to one</text>
+<text x="6" y="148.08" class="s secf">impedance; the converter at bus 4 is left</text>
+<text x="6" y="172.28" class="s secf">out. Assumed data</text>
+<g transform="translate(0 154.37)">
+<rect x="238.46" y="76.5" width="21" height="45" rx="6.07" class="accent f"/>
+<polyline points="143.96,54 143.96,39 248.96,39 248.96,69" class="ink"/>
+<polyline points="248.96,129 248.96,159" class="ink"/>
+<rect x="218.96" y="156.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 143.96 99 L 143.96 114" class="ink"/>
+<path d="M 158.96 84 C 158.96 92.28 152.24 99 143.96 99 C 135.68 99 128.96 92.28 128.96 84 C 128.96 75.72 135.68 69 143.96 69 C 152.24 69 158.96 75.72 158.96 84 Z" class="ink"/>
+<path d="M 143.96 54 L 143.96 69" class="ink"/>
+<path d="M 135.71 84 C 138.41 74.7 141.26 74.7 143.96 84 C 146.66 93.3 149.51 93.3 152.21 84" class="ink"/>
+<path d="M 136.46 121.5 L 151.46 121.5" class="ink"/>
+<path d="M 139.46 124.5 L 148.46 124.5" class="ink"/>
+<path d="M 142.46 127.5 L 145.46 127.5" class="ink"/>
+<path d="M 143.96 114 L 143.96 121.5" class="ink"/>
+<path d="M 248.96 69 L 248.96 80.25" class="ink"/>
+<path d="M 248.96 117.75 L 248.96 129" class="ink"/>
+<path d="M 242.96 80.25 L 254.96 80.25 L 254.96 117.75 L 242.96 117.75 Z" class="ink"/>
+<path d="M 248.96 159 L 248.96 177" class="ink"/>
+<path d="M 248.96 189 L 244.16 177 L 253.76 177 Z" class="inkf" style="stroke:none"/>
+<line x1="226.46" y1="76.5" x2="226.46" y2="110.88" class="s2 thick"/>
+<polygon points="226.46,121.5 230.92,110.88 222,110.88" class="s2f" style="stroke:none"/>
+<text x="119.96" y="79.83" class="" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+<text x="119.96" y="100.69" class="secf" text-anchor="end">1 pu</text>
+<text x="263.96" y="105.26" class="" text-anchor="start"><tspan font-style="italic">z</tspan> = <tspan font-style="italic">r</tspan> + j<tspan font-style="italic">x</tspan></text>
+<text x="211.46" y="154.83" class="" text-anchor="end">bus 3</text>
+<text x="211.46" y="175.69" class="secf" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="263.96" y="184.83" class="" text-anchor="start">load</text>
+<text x="263.96" y="205.69" class="secf" text-anchor="start"><tspan font-style="italic">p</tspan> + j<tspan font-style="italic">q</tspan></text>
+<text x="221.21" y="105.26" class="s secf" text-anchor="end"><tspan font-style="italic">I</tspan></text>
+</g>
+<g transform="translate(0 375.01)">
+<text x="6" y="24.2" class="s secf">The impedance, 0.0900 + j0.0637 pu, is the</text>
+<text x="6" y="48.4" class="s secf">one a three-phase fault at bus 3 sees: a</text>
+<text x="6" y="72.6" class="s secf">magnitude of 0.1103 pu at 35.3 degrees, a</text>
+<text x="6" y="96.8" class="s secf">short-circuit power of 907 kVA. The load</text>
+<text x="6" y="121" class="s secf">draws constant power.</text>
+</g>
+</svg>

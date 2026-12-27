@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 217.14" width="720" height="355.32" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一次调频止住下降，二次调频把频率拉回来，三次调频决定由谁来带负载</title>
+<desc id="figure-desc">仿真环路的框图，外面多了第二个环路。频率偏差分两路返回：一路经过下垂回到内侧的求和点；另一路经过积分环节（二次调频）回到它前面的求和点，在那里从功率给定值中减去。给定值本身来自外部：它由三次调频决定。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">一次调频止住下降，二次调频把频率拉回来，三次调频决定由谁来带负载</text>
+<text x="6" y="22.55" class="s secf">框图：在仿真所用的环路外面再加一个对频率偏差缓慢积分的环节。这是原理图，没有假设增益；没有仿真，也不是测量值</text>
+<g transform="translate(0 -3.39)">
+<line x1="4" y1="72" x2="43.77" y2="72" class="ink"/>
+<polygon points="48.05,72 43.77,70.2 43.77,73.8" class="inkf" style="stroke:none"/>
+<text x="24.19" y="68.33" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">set</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="60.27" y1="72" x2="100.05" y2="72" class="ink"/>
+<polygon points="104.33,72 100.05,70.2 100.05,73.8" class="inkf" style="stroke:none"/>
+<line x1="116.55" y1="72" x2="156.32" y2="72" class="ink"/>
+<polygon points="160.6,72 156.32,70.2 156.32,73.8" class="inkf" style="stroke:none"/>
+<line x1="226.11" y1="72" x2="265.89" y2="72" class="ink"/>
+<polygon points="270.16,72 265.89,70.2 265.89,73.8" class="inkf" style="stroke:none"/>
+<text x="246.3" y="68.33" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="282.39" y1="72" x2="322.16" y2="72" class="ink"/>
+<polygon points="326.44,72 322.16,70.2 322.16,73.8" class="inkf" style="stroke:none"/>
+<line x1="391.95" y1="72" x2="431.72" y2="72" class="ink"/>
+<polygon points="436,72 431.72,70.2 431.72,73.8" class="inkf" style="stroke:none"/>
+<text x="412.14" y="68.33" class="s" text-anchor="middle">Δ<tspan font-style="italic">f</tspan></text>
+<circle cx="54.16" cy="72" r="6.11" class="ink white"/>
+<text x="45.61" y="79.7" class="s secf" text-anchor="end">+</text>
+<text x="57.22" y="85.08" class="s secf" text-anchor="start">−</text>
+<circle cx="110.44" cy="72" r="6.11" class="ink white"/>
+<text x="101.88" y="79.7" class="s secf" text-anchor="end">+</text>
+<text x="113.49" y="85.08" class="s secf" text-anchor="start">−</text>
+<rect x="160.6" y="54.97" width="65.51" height="34.07" rx="3.06" class="neutral f"/>
+<text x="193.36" y="69.59" class="" text-anchor="middle">调速器</text>
+<text x="193.36" y="79.49" class="s secf" text-anchor="middle">滞后</text>
+<circle cx="276.27" cy="72" r="6.11" class="ink white"/>
+<text x="267.72" y="79.7" class="s secf" text-anchor="end">+</text>
+<text x="279.33" y="64.06" class="s secf" text-anchor="start">−</text>
+<rect x="326.44" y="54.97" width="65.51" height="34.07" rx="3.06" class="neutral f"/>
+<text x="359.19" y="69.59" class="" text-anchor="middle">转子</text>
+<text x="359.19" y="79.49" class="s secf" text-anchor="middle">惯量</text>
+<line x1="276.27" y1="45.19" x2="276.27" y2="61.61" class="ink"/>
+<polygon points="276.27,65.89 278.07,61.61 274.48,61.61" class="inkf" style="stroke:none"/>
+<text x="276.27" y="42.13" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="397.45" cy="72" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="397.45,72 397.45,115.85" class="ink"/>
+<line x1="397.45" y1="115.85" x2="274.11" y2="115.85" class="ink"/>
+<polygon points="269.83,115.85 274.11,117.64 274.11,114.05" class="inkf" style="stroke:none"/>
+<rect x="238.05" y="98.81" width="31.78" height="34.07" rx="3.06" class="neutral f"/>
+<text x="253.94" y="113.44" class="" text-anchor="middle"><tspan font-style="italic">K</tspan></text>
+<text x="253.94" y="123.34" class="s secf" text-anchor="middle">下垂</text>
+<line x1="238.05" y1="115.85" x2="110.44" y2="115.85" class="ink"/>
+<line x1="110.44" y1="115.85" x2="110.44" y2="82.39" class="ink"/>
+<polygon points="110.44,78.11 108.64,82.39 112.23,82.39" class="inkf" style="stroke:none"/>
+<circle cx="397.45" cy="72" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="397.45,72 397.45,173.06" class="ink"/>
+<line x1="397.45" y1="173.06" x2="253.31" y2="173.06" class="ink"/>
+<polygon points="249.03,173.06 253.31,174.86 253.31,171.27" class="inkf" style="stroke:none"/>
+<rect x="202.58" y="156.03" width="46.44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="225.81" y="170.65" class="" text-anchor="middle">∫</text>
+<text x="225.81" y="180.55" class="s secf" text-anchor="middle">二次调频</text>
+<line x1="202.58" y1="173.06" x2="54.16" y2="173.06" class="ink"/>
+<line x1="54.16" y1="173.06" x2="54.16" y2="82.39" class="ink"/>
+<polygon points="54.16,78.11 52.37,82.39 55.96,82.39" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 190.38)">
+<text x="6" y="10.63" class="s secf">内环是一次调频：每台机组自动而快速地完成，是比例作用，所以留下偏差。外环是二次调频：较慢，对偏差积分并移动给定值，直</text>
+<text x="6" y="21.27" class="s secf">到偏差为零。三次调频最慢：它在环路之外选定各个给定值。</text>
+</g>
+</svg>

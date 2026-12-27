@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 707.42" width="290" height="466.26" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A fault on the neighbouring feeder leaves the converter a dip, not an interruption</title>
+<desc id="figure-desc">A single-line diagram from top to bottom. The grid feeds bus 1 at 11 kV and, through the transformer T1, bus 2 at 400 V. From bus 2 cable A leads to bus 3, where a fault joins the three phases and the voltage is zero. Bus 2 keeps 0.748 pu. Cable B leads from bus 2 to bus 4, where the converter stays connected and holds 0.756 pu with its own current.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A fault on the neighbouring feeder</text>
+<text x="6" y="51.28" class="t">leaves the converter a dip, not an</text>
+<text x="6" y="76.92" class="t">interruption</text>
+<text x="6" y="101.12" class="s secf">Single-line diagram of the course network</text>
+<text x="6" y="125.32" class="s secf">during a three-phase fault at bus 3, with the</text>
+<text x="6" y="149.52" class="s secf">voltage of each 400 V bus in per unit of</text>
+<text x="6" y="173.72" class="s secf">nominal. Load neglected, generator set off.</text>
+<text x="6" y="197.92" class="s secf">Calculated from assumed data, not measured</text>
+<g transform="translate(0 189.51)">
+<rect x="261.68" y="314.5" width="61.5" height="45" rx="6.07" class="accent f"/>
+<polyline points="172.43,67 172.43,97" class="ink"/>
+<polyline points="172.43,157 172.43,187" class="ink"/>
+<polyline points="112.43,187 112.43,217" class="ink"/>
+<polyline points="112.43,277 112.43,292" class="ink"/>
+<polyline points="112.43,292 112.43,322" class="ink"/>
+<polyline points="292.43,187 292.43,217" class="ink"/>
+<polyline points="292.43,277 292.43,292" class="ink"/>
+<polyline points="292.43,292 292.43,307" class="ink"/>
+<rect x="127.43" y="64.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="52.43" y="184.04" width="300" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="82.43" y="289.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="262.43" y="289.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 172.43 67 L 172.43 59.5" class="ink"/>
+<path d="M 187.43 59.5 L 157.43 59.5 L 157.43 29.5 L 187.43 29.5 Z" class="ink"/>
+<path d="M 187.43 44.5 L 172.43 59.5" class="ink"/>
+<path d="M 187.43 29.5 L 157.43 59.5" class="ink"/>
+<path d="M 172.43 29.5 L 157.43 44.5" class="ink"/>
+<path d="M 172.43 59.5 L 157.43 44.5" class="ink"/>
+<path d="M 187.43 59.5 L 157.43 29.5" class="ink"/>
+<path d="M 187.43 44.5 L 172.43 29.5" class="ink"/>
+<path d="M 191.18 115.75 C 191.18 126.1 182.78 134.5 172.43 134.5 C 162.08 134.5 153.68 126.1 153.68 115.75 C 153.68 105.4 162.08 97 172.43 97 C 182.78 97 191.18 105.4 191.18 115.75" class="ink"/>
+<path d="M 191.18 138.25 C 191.18 148.6 182.78 157 172.43 157 C 162.08 157 153.68 148.6 153.68 138.25 C 153.68 127.9 162.08 119.5 172.43 119.5 C 182.78 119.5 191.18 127.9 191.18 138.25" class="ink"/>
+<path d="M 172.43 102.7 L 178.73 113.5 L 166.13 113.5 Z" class="ink"/>
+<path d="M 172.43 142 L 172.43 148.3" class="ink"/>
+<path d="M 172.43 142 L 166.73 137.5" class="ink"/>
+<path d="M 172.43 142 L 178.13 137.5" class="ink"/>
+<path d="M 167.63 148.3 L 177.23 148.3" class="ink"/>
+<path d="M 169.43 150.55 L 175.43 150.55" class="ink"/>
+<path d="M 171.23 152.8 L 173.63 152.8" class="ink"/>
+<path d="M 112.43 217 L 112.43 228.25" class="ink"/>
+<path d="M 112.43 265.75 L 112.43 277" class="ink"/>
+<path d="M 106.43 228.25 L 118.43 228.25 L 118.43 265.75 L 106.43 265.75 Z" class="ink"/>
+<path d="M 104.93 329.5 L 119.93 329.5" class="ink"/>
+<path d="M 107.93 332.5 L 116.93 332.5" class="ink"/>
+<path d="M 110.93 335.5 L 113.93 335.5" class="ink"/>
+<path d="M 112.43 322 L 112.43 329.5" class="ink"/>
+<path d="M 292.43 217 L 292.43 228.25" class="ink"/>
+<path d="M 292.43 265.75 L 292.43 277" class="ink"/>
+<path d="M 286.43 228.25 L 298.43 228.25 L 298.43 265.75 L 286.43 265.75 Z" class="ink"/>
+<path d="M 292.43 307 L 292.43 310.75" class="ink"/>
+<path d="M 292.43 363.25 L 292.43 367" class="ink"/>
+<path d="M 266.18 310.75 L 318.68 310.75 L 318.68 363.25 L 266.18 363.25 Z" class="ink"/>
+<path d="M 266.18 310.75 L 318.68 363.25" class="ink"/>
+<text x="305.62" y="326.07" class="s" text-anchor="middle">3~</text>
+<text x="274.24" y="359.95" class="s" text-anchor="middle">=</text>
+<text x="148.43" y="54.51" class="" text-anchor="end">grid</text>
+<text x="224.93" y="62.83" class="" text-anchor="start">bus 1</text>
+<text x="224.93" y="83.69" class="secf" text-anchor="start">11 kV</text>
+<text x="200.18" y="133.26" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="202.43" y="211.19" class="" text-anchor="middle">bus 2</text>
+<text x="202.43" y="232.05" class="secf" text-anchor="middle">0.748 pu</text>
+<text x="97.43" y="253.26" class="" text-anchor="end">cable A</text>
+<text x="74.93" y="287.83" class="" text-anchor="end">bus 3</text>
+<text x="74.93" y="308.69" class="secf" text-anchor="end">0 pu</text>
+<text x="128.93" y="335.01" class="" text-anchor="start">fault</text>
+<text x="307.43" y="253.26" class="" text-anchor="start">cable B</text>
+<text x="329.93" y="287.83" class="" text-anchor="start">bus 4</text>
+<text x="329.93" y="308.69" class="secf" text-anchor="start">0.756 pu</text>
+<text x="327.68" y="347.83" class="" text-anchor="start">converter</text>
+<text x="327.68" y="368.69" class="secf" text-anchor="start">connected</text>
+</g>
+<g transform="translate(0 573.15)">
+<text x="6" y="24.2" class="s secf">The grid alone leaves 0.748 pu at bus 2 and</text>
+<text x="6" y="48.4" class="s secf">bus 4. The converter then gives 0.504 pu of</text>
+<text x="6" y="72.6" class="s secf">its rated current as reactive current and</text>
+<text x="6" y="96.8" class="s secf">keeps 0.90 pu of active current: bus 4 rises</text>
+<text x="6" y="121" class="s secf">to 0.756 pu. Its characteristic is assumed.</text>
+</g>
+</svg>

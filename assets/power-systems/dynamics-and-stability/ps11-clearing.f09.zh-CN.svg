@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 397.22" width="720" height="649.99" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">切除及时，转子摆回来；切除太晚，它得到的能量超过电网所能收回的</title>
+<desc id="figure-desc">母线 2 短路并在 0.250 s 后切除时的两幅图。上图是表示电磁功率的半个正弦波和表示机械功率的虚线；从稳态功角 11.1 度到切除时功角 236.1 度的橙色矩形是加速面积，1.885 标幺值·弧度；到不可返回的角度 168.9 度为止的蓝色制动面积只有 0.000 标幺值·弧度，不够用。下图中功角不断上升，越过 168.9 度，并在 180 度的上边缘离开图面：电机失步。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">切除及时，转子摆回来；切除太晚，它得到的能量超过电网所能收回的</text>
+<text x="6" y="22.55" class="s secf">上：功率（标幺值）随功角的变化，以及加速面积和制动面积。下：从短路瞬间起功角随时间的变化（逐步仿真），色带表示短路期</text>
+<text x="6" y="33.18" class="s secf">间。由假设数据计算，不是测量值</text>
+<g transform="translate(0 39.78)">
+<line x1="44" y1="121.53" x2="424" y2="121.53" class="grid thin"/>
+<text x="40.33" y="124.1" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="81.53" x2="424" y2="81.53" class="grid thin"/>
+<text x="40.33" y="84.1" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="41.53" x2="424" y2="41.53" class="grid thin"/>
+<text x="40.33" y="44.1" class="s secf num" text-anchor="end">2 pu</text>
+<line x1="44" y1="121.53" x2="424" y2="121.53" class="zero thin"/>
+<text x="44" y="130.7" class="s secf num" text-anchor="middle">0</text>
+<text x="107.33" y="130.7" class="s secf num" text-anchor="middle">30</text>
+<text x="170.67" y="130.7" class="s secf num" text-anchor="middle">60</text>
+<text x="234" y="130.7" class="s secf num" text-anchor="middle">90</text>
+<text x="297.33" y="130.7" class="s secf num" text-anchor="middle">120</text>
+<text x="360.67" y="130.7" class="s secf num" text-anchor="middle">150</text>
+<text x="424" y="130.7" class="s secf num" text-anchor="middle">180°</text>
+<polygon points="67.41,121.53 67.41,102.33 424,102.33 424,121.53" class="t2" style="stroke:none"/>
+<line x1="44" y1="102.33" x2="424" y2="102.33" class="sec dash"/>
+<line x1="400.59" y1="121.53" x2="400.59" y2="9.53" class="sec dash"/>
+<polyline points="44,121.53 47.14,118.94 50.28,116.35 53.42,113.76 56.56,111.18 59.7,108.61 62.84,106.04 65.98,103.49 69.12,100.94 72.26,98.42 75.4,95.9 78.55,93.41 81.69,90.93 84.83,88.47 87.97,86.04 91.11,83.63 94.25,81.24 97.39,78.88 100.53,76.55 103.67,74.26 106.81,71.99 109.95,69.75 113.09,67.56 116.23,65.39 119.37,63.27 122.51,61.18 125.65,59.14 128.79,57.14 131.93,55.18 135.07,53.26 138.21,51.4 141.36,49.57 144.5,47.8 147.64,46.08 150.78,44.41 153.92,42.79 157.06,41.22 160.2,39.71 163.34,38.25 166.48,36.85 169.62,35.5 172.76,34.22 175.9,32.99 179.04,31.82 182.18,30.72 185.32,29.67 188.46,28.69 191.6,27.76 194.74,26.91 197.88,26.11 201.02,25.38 204.17,24.72 207.31,24.12 210.45,23.58 213.59,23.11 216.73,22.71 219.87,22.37 223.01,22.11 226.15,21.9 229.29,21.77 232.43,21.7 235.57,21.7 238.71,21.77 241.85,21.9 244.99,22.11 248.13,22.37 251.27,22.71 254.41,23.11 257.55,23.58 260.69,24.12 263.83,24.72 266.98,25.38 270.12,26.11 273.26,26.91 276.4,27.76 279.54,28.69 282.68,29.67 285.82,30.72 288.96,31.82 292.1,32.99 295.24,34.22 298.38,35.5 301.52,36.85 304.66,38.25 307.8,39.71 310.94,41.22 314.08,42.79 317.22,44.41 320.36,46.08 323.5,47.8 326.64,49.57 329.79,51.4 332.93,53.26 336.07,55.18 339.21,57.14 342.35,59.14 345.49,61.18 348.63,63.27 351.77,65.39 354.91,67.56 358.05,69.75 361.19,71.99 364.33,74.26 367.47,76.55 370.61,78.88 373.75,81.24 376.89,83.63 380.03,86.04 383.17,88.47 386.31,90.93 389.45,93.41 392.6,95.9 395.74,98.42 398.88,100.94 402.02,103.49 405.16,106.04 408.3,108.61 411.44,111.18 414.58,113.76 417.72,116.35 420.86,118.94 424,121.53" class="s1 thick"/>
+<circle cx="67.41" cy="102.33" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="121.53" x2="424" y2="121.53" class="zero thin"/>
+<rect x="44" y="143.53" width="95" height="112" class="accent" style="stroke:none"/>
+<line x1="44" y1="255.53" x2="424" y2="255.53" class="grid thin"/>
+<text x="40.33" y="258.1" class="s secf num" text-anchor="end">−90</text>
+<line x1="44" y1="218.2" x2="424" y2="218.2" class="grid thin"/>
+<text x="40.33" y="220.77" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="180.87" x2="424" y2="180.87" class="grid thin"/>
+<text x="40.33" y="183.43" class="s secf num" text-anchor="end">90</text>
+<line x1="44" y1="143.53" x2="424" y2="143.53" class="grid thin"/>
+<text x="40.33" y="146.1" class="s secf num" text-anchor="end">180°</text>
+<line x1="44" y1="218.2" x2="424" y2="218.2" class="zero thin"/>
+<text x="44" y="264.7" class="s secf num" text-anchor="middle">0</text>
+<text x="120" y="264.7" class="s secf num" text-anchor="middle">0.2</text>
+<text x="196" y="264.7" class="s secf num" text-anchor="middle">0.4</text>
+<text x="272" y="264.7" class="s secf num" text-anchor="middle">0.6</text>
+<text x="348" y="264.7" class="s secf num" text-anchor="middle">0.8</text>
+<text x="424" y="264.7" class="s secf num" text-anchor="middle">1.0 s</text>
+<line x1="44" y1="148.13" x2="424" y2="148.13" class="sec dash"/>
+<polyline points="44,213.6 44.76,213.59 45.52,213.58 46.28,213.55 47.04,213.51 47.8,213.45 48.56,213.39 49.32,213.31 50.08,213.22 50.84,213.12 51.6,213 52.36,212.88 53.12,212.74 53.88,212.59 54.64,212.43 55.4,212.26 56.16,212.07 56.92,211.87 57.68,211.67 58.44,211.44 59.2,211.21 59.96,210.97 60.72,210.71 61.48,210.44 62.24,210.16 63,209.87 63.76,209.56 64.52,209.25 65.28,208.92 66.04,208.58 66.8,208.22 67.56,207.86 68.32,207.48 69.08,207.1 69.84,206.7 70.6,206.28 71.36,205.86 72.12,205.42 72.88,204.98 73.64,204.52 74.4,204.04 75.16,203.56 75.92,203.06 76.68,202.56 77.44,202.04 78.2,201.5 78.96,200.96 79.72,200.41 80.48,199.84 81.24,199.26 82,198.67 82.76,198.06 83.52,197.45 84.28,196.82 85.04,196.18 85.8,195.53 86.56,194.87 87.32,194.19 88.08,193.51 88.84,192.81 89.6,192.1 90.36,191.37 91.12,190.64 91.88,189.89 92.64,189.13 93.4,188.36 94.16,187.58 94.92,186.79 95.68,185.98 96.44,185.16 97.2,184.33 97.96,183.49 98.72,182.63 99.48,181.77 100.24,180.89 101,180 101.76,179.1 102.52,178.18 103.28,177.26 104.04,176.32 104.8,175.37 105.56,174.41 106.32,173.44 107.08,172.45 107.84,171.45 108.6,170.44 109.36,169.42 110.12,168.39 110.88,167.34 111.64,166.29 112.4,165.22 113.16,164.14 113.92,163.04 114.68,161.94 115.44,160.82 116.2,159.69 116.96,158.55 117.72,157.4 118.48,156.23 119.24,155.06 120,153.87 120.76,152.67 121.52,151.45 122.28,150.23 123.04,148.99 123.8,147.74 124.56,146.48 125.32,145.21 126.08,143.93 126.31,143.53" class="s3 thick"/>
+<line x1="44" y1="255.53" x2="424" y2="255.53" class="zero thin"/>
+<text x="6" y="281.87" class="num" text-anchor="start">0.250 s 后切除，此时功角 236.1°</text>
+<text x="6" y="293.79" class="num" text-anchor="start">加速面积：1.885 pu·rad</text>
+<text x="6" y="305.71" class="num" text-anchor="start">到 168.9° 的制动面积：0.000 pu·rad</text>
+<text x="6" y="317.62" class="num" text-anchor="start">第一摆：失步</text>
+</g>
+<g transform="translate(0 364.58)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">电磁功率</text>
+<line x1="66.44" y1="11.22" x2="79.89" y2="11.22" class="sec dash thick"/>
+<text x="83.56" y="13.57" class="s">机械功率；不可返回的角度 168.9°</text>
+<rect x="214.3" y="7.92" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="224.57" y="13.57" class="s">加速面积</text>
+<rect x="267.9" y="7.92" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="278.17" y="13.57" class="s">制动面积</text>
+<line x1="321.5" y1="11.22" x2="334.95" y2="11.22" class="s3 thick"/>
+<text x="338.61" y="13.57" class="s">功角</text>
+<text x="6" y="27.13" class="s secf">图中的面积用同一颜色的浅色画出。超过 180° 的角度在图的边缘处截断。模型里没有阻尼：稳定的摇摆会一直持续。</text>
+</g>
+</svg>
