@@ -50,6 +50,7 @@ Battery, measurement errors             pack current 0.1 A, cell voltage 5 mV
 Kinds of storage (orders of magnitude)  capacitor 1 s to 100 s, 1 kW to 1 MW; flywheel 10 s to 1000 s, 10 kW to 10 MW; battery 1000 s to 10^5 s, 1 kW to 100 MW; pumped hydro 10^4 s to 10^5 s, 10 MW to 1 GW; hydrogen 10^5 s to 10^7 s, 1 MW to 1 GW
 Wind turbine                            4.6 m rotor (16.62 m2), 5 kW at the DC bus; power coefficient 0.42 at tip-speed ratio 7; generator and active rectifier 90 %
 Wind turbine, speeds                    cut-in 3 m/s, rated 10.91 m/s (317 rpm), cut-out 20 m/s; air 1.225 kg/m3
+Wind turbine, doubly-fed variant        the same rating with a slip of 30 % either side of synchronous speed: 1.15 kW through the rotor converter at the top of the range, 23 % of the rating
 Wind at the site                        Weibull distribution, shape 2, scale 6.77 m/s, mean 6 m/s
 Synthetic day                           96 samples of 15 min; sun from 6 h to 18 h, 1000 W/m2 at noon; cloud from 13 h to 14.5 h leaves 35 %, each edge in 30 s
 Ramp limit                              10 % of the inverter rating per minute
@@ -210,7 +211,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   2. explain why the converter of a doubly-fed generator carries the slip power only, and compute its rating for a speed range
   3. follow the power of the course turbine through generator, active rectifier, DC bus and inverter, and say which stage controls the rotor speed and which the DC bus
 - **Prerequisites:** `wind-turbine-power-and-control-regions`, `induction-machine-slip-and-equivalent-circuit`, `force-torque-and-back-emf`, `two-level-inverter-switching-states`
-- **Worked example:** The turbine of the course plant: 5 kW through a permanent-magnet generator and an active rectifier onto the 800 V bus; a doubly-fed generator of the same rating with a speed range of 30 % either side needs a converter of about a third.
+- **Worked example:** The turbine of the course plant: 5 kW through a permanent-magnet generator and an active rectifier onto the 800 V bus; a doubly-fed generator of the same rating with a speed range of 30 % either side passes 1.15 kW through its rotor converter at the top of the range, about a quarter of its rating.
 - **Interactive figure:** Wind speed, nine steps from 4 m/s to 12 m/s: the slip of a doubly-fed generator and how its power divides between stator and rotor, the rotor power changing sign on the way.
 - **Batch:** 3
 
