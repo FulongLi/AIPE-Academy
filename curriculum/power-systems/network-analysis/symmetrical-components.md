@@ -20,7 +20,7 @@ Any three phasors of one frequency are the sum of three sets, each balanced in i
 
 In the positive-sequence set the phasors are equal and follow one another by 120° in the order a, b, c, as in normal operation. In the negative-sequence set the order is a, c, b. In the zero-sequence set the three phasors are equal and point the same way.
 
-The picture takes a thought experiment from [Transformers in the network: connections, vector groups and taps](../machines-and-transformers/three-phase-transformer-connections.md): the 64.2 A of the load of the course network, RMS at nominal voltage, on phase a alone. Each of its three sets is 21.4 A in every phase.
+The picture takes a thought experiment from [Transformers in the network: connections, vector groups and taps](../machines-and-transformers/three-phase-transformer-connections.md): the 64.2 A of the load of the course network (64.15 A before rounding), RMS at nominal voltage, on phase a alone. Each of its three sets is 21.4 A in every phase.
 
 The course network is representative and assumed: it describes no real site, and what is computed from it is a model result, not a measurement.
 
@@ -64,7 +64,7 @@ $$
 Z_0 = Z + 3 Z_n
 $$
 
-In lines, cables and transformers, which do not rotate, $$Z_2 = Z_1$$. A rotating machine differs: a negative-sequence current makes a field that turns against the rotor, and the machine meets it with a reactance of its own.
+In lines, cables and transformers, which do not rotate, $$Z_2 = Z_1$$. A rotating machine differs: a negative-sequence current makes a field that turns against the rotor, and the machine answers with its own reactance.
 
 ## The sequence networks of the course network
 
@@ -103,7 +103,7 @@ The 64.2 A of the load, RMS at nominal voltage, on phase a alone; every value is
 3. With $$I_b = I_c = 0$$ the operator has nothing to turn: positive and negative sequence are 21.4 A too, all in phase with $$I_a$$.
 4. Back together: phase a holds 3 × 21.4 A = 64.2 A. Phase b holds 21.4 A times $$1 + a^2 + a$$, which is zero, and so does phase c.
 5. Unbalance: negative over positive, 100.0 %. The neutral carries $$3 I_0$$ = 64.2 A.
-6. Behind T1 the zero sequence stays in the delta. The other two, scaled by 400 V / 11 kV, are 0.778 A each and add up to 1.35 A in two of the 11 kV lines and nothing in the third.
+6. Behind T1 the zero sequence stays in the delta. From 400 V to 11 kV, Dyn11 turns the positive sequence back by 30° and the negative forward by 30° ([Transformers in the network](../machines-and-transformers/three-phase-transformer-connections.md)). So the two, 0.778 A each after scaling by 400 V / 11 kV, add up to 1.35 A in two of the 11 kV lines and cancel in the third.
 7. Seen from bus 3, the positive- and negative-sequence impedance is 0.09 + j0.0637 pu, a magnitude of 0.110 pu. The zero-sequence network stops at the delta of T1: 0.33 + j0.1187 pu, or 0.351 pu.
 
 Model results from assumed data, not a measurement.
@@ -116,7 +116,7 @@ python labs/power-systems/ps_sequence.py --magnitudes 64.2 64.2 0
 python labs/power-systems/ps_sequence.py --magnitudes 230 230 207 --unit V --no-sweep
 ```
 
-The script needs only Python. It rebuilds every set from its components and compares the positive-sequence impedance with the running design in `labs/power-systems/network_design.py`.
+The script needs only Python and checks itself against the running design in `labs/power-systems/network_design.py`.
 
 Predict first: the second command loads phases a and b and leaves phase c open. Is the unbalance larger or smaller than with the load on phase a alone?
 
@@ -140,7 +140,7 @@ Predict first: the second command loads phases a and b and leaves phase c open. 
 
 ## Where AIPE uses this
 
-No AIPE tool computes symmetrical components yet. The zero-sequence assumptions of the course network stand with all its other numbers in `labs/power-systems/network_design.py`. [Unbalanced faults: one phase to earth, two phases, two phases to earth](unbalanced-faults.md) connects the three networks of this lesson at a fault.
+No AIPE tool computes symmetrical components yet. The zero-sequence assumptions of the course network stand in `labs/power-systems/network_design.py`. [Unbalanced faults: one phase to earth, two phases, two phases to earth](unbalanced-faults.md) connects the three networks of this lesson at a fault.
 
 ## Sources
 

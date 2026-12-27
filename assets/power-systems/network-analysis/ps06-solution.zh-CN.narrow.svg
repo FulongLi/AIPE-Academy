@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 686.29" width="290" height="452.33" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">潮流解出之后：每条母线有电压，每条支路有潮流，剩下的功率由电网补足</title>
+<title id="figure-title">潮流解出之后：每条母线有电压，每条电缆有电流，每条支路有损耗，其余功率由电网补足</title>
 <desc id="figure-desc">一幅自上而下的单线图，结果直接标在图上。电网在母线 1 送入 31.93 kW 和 20.38 kvar，母线 1 保持 1.000 标幺值。变压器 T1 后面的母线 2 为 0.989 标幺值。电缆 A 以 67.4 A 送电到母线 3，40 kW 的负载在那里得到 0.951 标幺值。电缆 B 把变换器的 10 kW 从母线 4 送来，母线 4 为 0.993 标幺值。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">潮流解出之后：每条母线有电压，每条支路有潮</text>
-<text x="6" y="51.28" class="t">流，剩下的功率由电网补足</text>
+<text x="6" y="25.64" class="t">潮流解出之后：每条母线有电压，每条电缆有电</text>
+<text x="6" y="51.28" class="t">流，每条支路有损耗，其余功率由电网补足</text>
 <text x="6" y="75.48" class="s secf">课程网络的单线图，标出基本工况的结果：电压为标幺</text>
 <text x="6" y="99.68" class="s secf">值，母线 1 是平衡节点；发电机组断开，图中未画。由</text>
 <text x="6" y="123.88" class="s secf">假设数据计算，不是测量值</text>

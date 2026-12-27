@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 716.23" width="290" height="472.06" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 803.01" width="290" height="529.26" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">A tap moves every low-voltage bus, a generator pins its own bus, the small converter moves little</title>
 <desc id="figure-desc">Four rows of three dots on a scale from 0.94 to 1.06 per unit, with dashed lines at 0.95 and 1.05. Base case: bus 3 at 0.951, buses 2 and 4 near 0.99. One tap step down: all three dots move right by about 0.027, bus 3 to 0.978. Converter at 0 kW: bus 4 falls onto bus 2 at 0.988 and bus 3 hardly moves. Generator set on: bus 2 at exactly 1.000 and bus 3 at 0.963.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -10,73 +10,73 @@
 <text x="6" y="149.52" class="s secf">solved again; dashed: the assumed band.</text>
 <text x="6" y="173.72" class="s secf">Calculated from assumed data, not measured</text>
 <g transform="translate(0 181.46)">
-<text x="58" y="276.23" class="s secf num" text-anchor="middle">0.94</text>
-<text x="182" y="276.23" class="s secf num" text-anchor="middle">0.98</text>
-<text x="306" y="276.23" class="s secf num" text-anchor="middle">1.02</text>
-<text x="438" y="276.23" class="s secf num" text-anchor="end">1.06</text>
-<line x1="58" y1="255.37" x2="430" y2="255.37" class="zero thin"/>
-<text x="58" y="40.06" class="s num" text-anchor="start">base case: grid 31.93 kW</text>
-<text x="430" y="40.06" class="s num" text-anchor="end">0.951 pu</text>
-<line x1="58" y1="48.4" x2="58" y2="78.37" class="grid thin"/>
-<line x1="120" y1="48.4" x2="120" y2="78.37" class="grid thin"/>
-<line x1="182" y1="48.4" x2="182" y2="78.37" class="grid thin"/>
-<line x1="244" y1="48.4" x2="244" y2="78.37" class="grid thin"/>
-<line x1="306" y1="48.4" x2="306" y2="78.37" class="grid thin"/>
-<line x1="368" y1="48.4" x2="368" y2="78.37" class="grid thin"/>
-<line x1="430" y1="48.4" x2="430" y2="78.37" class="grid thin"/>
-<line x1="89" y1="48.4" x2="89" y2="78.37" class="sec dash"/>
-<line x1="399" y1="48.4" x2="399" y2="78.37" class="sec dash"/>
-<line x1="92.79" y1="63.38" x2="222.29" y2="63.38" class="zero thin"/>
-<circle cx="209.81" cy="63.38" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="222.29" cy="63.38" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="92.79" cy="63.38" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
-<text x="58" y="98.06" class="s num" text-anchor="start">tap −1: grid 31.83 kW</text>
-<text x="430" y="98.06" class="s num" text-anchor="end">0.978 pu</text>
-<line x1="58" y1="106.4" x2="58" y2="136.37" class="grid thin"/>
-<line x1="120" y1="106.4" x2="120" y2="136.37" class="grid thin"/>
-<line x1="182" y1="106.4" x2="182" y2="136.37" class="grid thin"/>
-<line x1="244" y1="106.4" x2="244" y2="136.37" class="grid thin"/>
-<line x1="306" y1="106.4" x2="306" y2="136.37" class="grid thin"/>
-<line x1="368" y1="106.4" x2="368" y2="136.37" class="grid thin"/>
-<line x1="430" y1="106.4" x2="430" y2="136.37" class="grid thin"/>
-<line x1="89" y1="106.4" x2="89" y2="136.37" class="sec dash"/>
-<line x1="399" y1="106.4" x2="399" y2="136.37" class="sec dash"/>
-<line x1="176.46" y1="121.38" x2="302.4" y2="121.38" class="zero thin"/>
-<circle cx="290.23" cy="121.38" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="302.4" cy="121.38" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="176.46" cy="121.38" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
-<text x="58" y="156.06" class="s num" text-anchor="start">converter 0 kW: grid 41.97 kW</text>
-<text x="430" y="156.06" class="s num" text-anchor="end">0.950 pu</text>
-<line x1="58" y1="164.4" x2="58" y2="194.37" class="grid thin"/>
-<line x1="120" y1="164.4" x2="120" y2="194.37" class="grid thin"/>
-<line x1="182" y1="164.4" x2="182" y2="194.37" class="grid thin"/>
-<line x1="244" y1="164.4" x2="244" y2="194.37" class="grid thin"/>
-<line x1="306" y1="164.4" x2="306" y2="194.37" class="grid thin"/>
-<line x1="368" y1="164.4" x2="368" y2="194.37" class="grid thin"/>
-<line x1="430" y1="164.4" x2="430" y2="194.37" class="grid thin"/>
-<line x1="89" y1="164.4" x2="89" y2="194.37" class="sec dash"/>
-<line x1="399" y1="164.4" x2="399" y2="194.37" class="sec dash"/>
-<line x1="89.35" y1="179.38" x2="206.5" y2="179.38" class="zero thin"/>
-<circle cx="206.5" cy="179.38" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="206.5" cy="179.38" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="89.35" cy="179.38" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
-<text x="58" y="214.06" class="s num" text-anchor="start">generator on: grid 1.75 kW</text>
-<text x="430" y="214.06" class="s num" text-anchor="end">0.963 pu</text>
-<line x1="58" y1="222.4" x2="58" y2="252.37" class="grid thin"/>
-<line x1="120" y1="222.4" x2="120" y2="252.37" class="grid thin"/>
-<line x1="182" y1="222.4" x2="182" y2="252.37" class="grid thin"/>
-<line x1="244" y1="222.4" x2="244" y2="252.37" class="grid thin"/>
-<line x1="306" y1="222.4" x2="306" y2="252.37" class="grid thin"/>
-<line x1="368" y1="222.4" x2="368" y2="252.37" class="grid thin"/>
-<line x1="430" y1="222.4" x2="430" y2="252.37" class="grid thin"/>
-<line x1="89" y1="222.4" x2="89" y2="252.37" class="sec dash"/>
-<line x1="399" y1="222.4" x2="399" y2="252.37" class="sec dash"/>
-<line x1="128.39" y1="237.38" x2="256.35" y2="237.38" class="zero thin"/>
-<circle cx="244" cy="237.38" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="256.35" cy="237.38" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="128.39" cy="237.38" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="363.01" class="s secf num" text-anchor="middle">0.94</text>
+<text x="182" y="363.01" class="s secf num" text-anchor="middle">0.98</text>
+<text x="306" y="363.01" class="s secf num" text-anchor="middle">1.02</text>
+<text x="438" y="363.01" class="s secf num" text-anchor="end">1.06</text>
+<line x1="58" y1="342.15" x2="430" y2="342.15" class="zero thin"/>
+<text x="58" y="40.06" class="s num" text-anchor="start">base case: grid 31.93 kW,</text>
+<text x="58" y="61.75" class="s num" text-anchor="start">bus 3 at 0.951 pu</text>
+<line x1="58" y1="70.1" x2="58" y2="100.06" class="grid thin"/>
+<line x1="120" y1="70.1" x2="120" y2="100.06" class="grid thin"/>
+<line x1="182" y1="70.1" x2="182" y2="100.06" class="grid thin"/>
+<line x1="244" y1="70.1" x2="244" y2="100.06" class="grid thin"/>
+<line x1="306" y1="70.1" x2="306" y2="100.06" class="grid thin"/>
+<line x1="368" y1="70.1" x2="368" y2="100.06" class="grid thin"/>
+<line x1="430" y1="70.1" x2="430" y2="100.06" class="grid thin"/>
+<line x1="89" y1="70.1" x2="89" y2="100.06" class="sec dash"/>
+<line x1="399" y1="70.1" x2="399" y2="100.06" class="sec dash"/>
+<line x1="92.79" y1="85.08" x2="222.29" y2="85.08" class="zero thin"/>
+<circle cx="209.81" cy="85.08" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="222.29" cy="85.08" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="92.79" cy="85.08" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="119.75" class="s num" text-anchor="start">tap −1: grid 31.83 kW,</text>
+<text x="58" y="141.45" class="s num" text-anchor="start">bus 3 at 0.978 pu</text>
+<line x1="58" y1="149.79" x2="58" y2="179.76" class="grid thin"/>
+<line x1="120" y1="149.79" x2="120" y2="179.76" class="grid thin"/>
+<line x1="182" y1="149.79" x2="182" y2="179.76" class="grid thin"/>
+<line x1="244" y1="149.79" x2="244" y2="179.76" class="grid thin"/>
+<line x1="306" y1="149.79" x2="306" y2="179.76" class="grid thin"/>
+<line x1="368" y1="149.79" x2="368" y2="179.76" class="grid thin"/>
+<line x1="430" y1="149.79" x2="430" y2="179.76" class="grid thin"/>
+<line x1="89" y1="149.79" x2="89" y2="179.76" class="sec dash"/>
+<line x1="399" y1="149.79" x2="399" y2="179.76" class="sec dash"/>
+<line x1="176.46" y1="164.78" x2="302.4" y2="164.78" class="zero thin"/>
+<circle cx="290.23" cy="164.78" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="302.4" cy="164.78" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="176.46" cy="164.78" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="199.45" class="s num" text-anchor="start">converter 0 kW: grid 41.97 kW,</text>
+<text x="58" y="221.14" class="s num" text-anchor="start">bus 3 at 0.950 pu</text>
+<line x1="58" y1="229.49" x2="58" y2="259.46" class="grid thin"/>
+<line x1="120" y1="229.49" x2="120" y2="259.46" class="grid thin"/>
+<line x1="182" y1="229.49" x2="182" y2="259.46" class="grid thin"/>
+<line x1="244" y1="229.49" x2="244" y2="259.46" class="grid thin"/>
+<line x1="306" y1="229.49" x2="306" y2="259.46" class="grid thin"/>
+<line x1="368" y1="229.49" x2="368" y2="259.46" class="grid thin"/>
+<line x1="430" y1="229.49" x2="430" y2="259.46" class="grid thin"/>
+<line x1="89" y1="229.49" x2="89" y2="259.46" class="sec dash"/>
+<line x1="399" y1="229.49" x2="399" y2="259.46" class="sec dash"/>
+<line x1="89.35" y1="244.47" x2="206.5" y2="244.47" class="zero thin"/>
+<circle cx="206.5" cy="244.47" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="206.5" cy="244.47" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="89.35" cy="244.47" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="279.14" class="s num" text-anchor="start">generator on: grid 1.75 kW,</text>
+<text x="58" y="300.84" class="s num" text-anchor="start">bus 3 at 0.963 pu</text>
+<line x1="58" y1="309.19" x2="58" y2="339.15" class="grid thin"/>
+<line x1="120" y1="309.19" x2="120" y2="339.15" class="grid thin"/>
+<line x1="182" y1="309.19" x2="182" y2="339.15" class="grid thin"/>
+<line x1="244" y1="309.19" x2="244" y2="339.15" class="grid thin"/>
+<line x1="306" y1="309.19" x2="306" y2="339.15" class="grid thin"/>
+<line x1="368" y1="309.19" x2="368" y2="339.15" class="grid thin"/>
+<line x1="430" y1="309.19" x2="430" y2="339.15" class="grid thin"/>
+<line x1="89" y1="309.19" x2="89" y2="339.15" class="sec dash"/>
+<line x1="399" y1="309.19" x2="399" y2="339.15" class="sec dash"/>
+<line x1="128.39" y1="324.17" x2="256.35" y2="324.17" class="zero thin"/>
+<circle cx="244" cy="324.17" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="256.35" cy="324.17" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="128.39" cy="324.17" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
 </g>
-<g transform="translate(0 472.63)">
+<g transform="translate(0 559.42)">
 <circle cx="13.51" cy="47.23" r="6.07" class="s2f" style="stroke:none"/>
 <text x="30.12" y="52.57" class="s">bus 2</text>
 <circle cx="98.37" cy="47.23" r="6.07" class="s3f" style="stroke:none"/>
@@ -86,10 +86,10 @@
 <line x1="6" y1="73.1" x2="39.38" y2="73.1" class="sec dash thick"/>
 <text x="48.48" y="78.44" class="s">edges of the assumed band</text>
 <text x="6" y="109.32" class="s secf">Each row names what the grid supplies at bus</text>
-<text x="6" y="133.52" class="s secf">1 and, at the right, the voltage of bus 3.</text>
-<text x="6" y="157.72" class="s secf">Tap −1: one step down on the 11 kV winding.</text>
-<text x="6" y="181.92" class="s secf">With the converter at 0 kW no current flows</text>
-<text x="6" y="206.12" class="s secf">in cable B, so bus 4 has the voltage of bus</text>
-<text x="6" y="230.32" class="s secf">2 and its dot covers that of bus 2.</text>
+<text x="6" y="133.52" class="s secf">1 and the voltage of bus 3. Tap −1: one step</text>
+<text x="6" y="157.72" class="s secf">down on the 11 kV winding. With the converter</text>
+<text x="6" y="181.92" class="s secf">at 0 kW no current flows in cable B, so bus</text>
+<text x="6" y="206.12" class="s secf">4 has the voltage of bus 2 and its dot covers</text>
+<text x="6" y="230.32" class="s secf">that of bus 2.</text>
 </g>
 </svg>

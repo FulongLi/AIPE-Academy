@@ -64,11 +64,11 @@ $$
 V_b = V_0 + a^2 V_1 + a V_2, \qquad V_c = V_0 + a V_1 + a^2 V_2
 $$
 
-For the earth fault, with $$I_0$$ = 1.59 − j0.77 pu, the healthy phases stand at 1.20 pu and 1.33 pu of the phase voltage before the fault. Whatever is connected between such a phase and earth must bear that until the fault is cleared.
+For the earth fault, with $$I_0$$ = 1.59 − j0.77 pu, phase b stands at 1.20 pu and phase c at 1.33 pu of the phase voltage before the fault. Whatever is connected between such a phase and earth must bear that until the fault is cleared.
 
 ## What the earthing does
 
-![Two plots against the zero-sequence impedance of the cable from 1 to 6 times its positive-sequence impedance: above, the earth-fault current falls below the dashed line of the three-phase fault current; below, the voltages of the two healthy phases rise towards the dashed line of an isolated star point](../../../assets/power-systems/network-analysis/ps09-earthing.svg)
+![Two plots against the zero-sequence impedance of the cable from 1 to 6 times its positive-sequence impedance: above, the earth-fault current starts slightly above the dashed line of the three-phase fault current at 1 times and falls below it from there on; below, the voltages of the two healthy phases rise towards the dashed line of an isolated star point](../../../assets/power-systems/network-analysis/ps09-earthing.svg)
 
 *Figure 4. Earth-fault current and healthy-phase voltages at bus 3. On the AIPE website the zero-sequence impedance of the cable can be changed.*
 
@@ -100,7 +100,7 @@ Faults at bus 3 of the course network, fed by the grid at nominal voltage; load 
 4. One phase to earth: the loop holds 0.51 + j0.2462 pu, a magnitude of 0.566 pu, so each sequence current is 1.77 pu.
 5. The fault current is 3 times that, on a base current of 144.3 A: 0.76 kA, which is 58 % of the three-phase current.
 6. Two phases: 87 % of the three-phase current, 1.13 kA.
-7. Healthy phases during the earth fault: 1.20 pu and 1.33 pu of 231 V.
+7. Healthy phases during the earth fault: phase b at 1.20 pu and phase c at 1.33 pu of 231 V.
 
 Model results from assumed data, not a measurement.
 

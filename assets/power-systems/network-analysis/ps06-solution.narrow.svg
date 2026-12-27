@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 808.74" width="290" height="533.03" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">The power flow solved: a voltage at every bus, a flow in every branch, and the grid supplying what is left over</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 834.38" width="290" height="549.93" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The power flow solved: a voltage at every bus, a current in each cable, a loss in every branch, and the grid supplying the rest</title>
 <desc id="figure-desc">A single-line diagram from top to bottom with the result written on it. The grid supplies 31.93 kW and 20.38 kvar at bus 1, which is held at 1.000 per unit. Behind the transformer T1 bus 2 stands at 0.989 per unit. Cable A carries 67.4 A to bus 3, where the load of 40 kW finds 0.951 per unit. Cable B brings the 10 kW of the converter from bus 4, at 0.993 per unit.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The power flow solved: a voltage at</text>
-<text x="6" y="51.28" class="t">every bus, a flow in every branch, and</text>
-<text x="6" y="76.92" class="t">the grid supplying what is left over</text>
-<text x="6" y="101.12" class="s secf">Single-line diagram of the course network</text>
-<text x="6" y="125.32" class="s secf">with the result of the base case: voltages in</text>
-<text x="6" y="149.52" class="s secf">per unit, bus 1 as the slack bus; generator</text>
-<text x="6" y="173.72" class="s secf">set off and not drawn. Calculated from</text>
-<text x="6" y="197.92" class="s secf">assumed data, not measured</text>
-<g transform="translate(0 206.63)">
+<text x="6" y="51.28" class="t">every bus, a current in each cable, a</text>
+<text x="6" y="76.92" class="t">loss in every branch, and the grid</text>
+<text x="6" y="102.57" class="t">supplying the rest</text>
+<text x="6" y="126.77" class="s secf">Single-line diagram of the course network</text>
+<text x="6" y="150.97" class="s secf">with the result of the base case: voltages in</text>
+<text x="6" y="175.17" class="s secf">per unit, bus 1 as the slack bus; generator</text>
+<text x="6" y="199.37" class="s secf">set off and not drawn. Calculated from</text>
+<text x="6" y="223.57" class="s secf">assumed data, not measured</text>
+<g transform="translate(0 232.27)">
 <rect x="160.95" y="269.5" width="21" height="45" rx="6.07" class="accent f"/>
 <polyline points="216.45,67 216.45,127" class="ink"/>
 <polyline points="216.45,187 216.45,232" class="ink"/>
@@ -75,7 +76,7 @@
 <text x="296.7" y="407.83" class="" text-anchor="start">converter</text>
 <text x="296.7" y="428.69" class="secf" text-anchor="start">10 kW</text>
 </g>
-<g transform="translate(0 650.26)">
+<g transform="translate(0 675.9)">
 <text x="6" y="24.2" class="s secf">Beside the grid: what it supplies at bus 1.</text>
 <text x="6" y="48.4" class="s secf">Beside T1 and the cables (A on the left, B on</text>
 <text x="6" y="72.6" class="s secf">the right): the loss, and for a cable its</text>

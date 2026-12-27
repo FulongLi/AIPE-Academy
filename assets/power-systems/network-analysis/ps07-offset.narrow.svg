@@ -7,11 +7,11 @@
 <text x="6" y="76.92" class="t">and lasts longer where the path is</text>
 <text x="6" y="102.57" class="t">reactive</text>
 <text x="6" y="126.77" class="s secf">Instantaneous fault current of one phase</text>
-<text x="6" y="150.97" class="s secf">against time in ms, in units of the peak √2 I</text>
-<text x="6" y="175.17" class="s secf">of the symmetrical current, for the instant</text>
-<text x="6" y="199.37" class="s secf">of the largest offset; fault at bus 2 above,</text>
-<text x="6" y="223.57" class="s secf">at bus 3 below. Calculated from assumed data,</text>
-<text x="6" y="247.77" class="s secf">not measured</text>
+<text x="6" y="150.97" class="s secf">against time in ms, in units of the peak of</text>
+<text x="6" y="175.17" class="s secf">the symmetrical current, √2 times its RMS</text>
+<text x="6" y="199.37" class="s secf">value, for the instant of the largest offset;</text>
+<text x="6" y="223.57" class="s secf">fault at bus 2 above, at bus 3 below.</text>
+<text x="6" y="247.77" class="s secf">Calculated from assumed data, not measured</text>
 <g transform="translate(0 258.84)">
 <line x1="58" y1="148.98" x2="430" y2="148.98" class="grid thin"/>
 <text x="48.9" y="154.82" class="s secf num" text-anchor="end">−1</text>
@@ -32,7 +32,7 @@
 <text x="244" y="178.92" class="s secf num" text-anchor="middle">30</text>
 <text x="306" y="178.92" class="s secf num" text-anchor="middle">40</text>
 <text x="368" y="178.92" class="s secf num" text-anchor="middle">50</text>
-<text x="438" y="178.92" class="s secf num" text-anchor="end">60</text>
+<text x="438" y="178.92" class="s secf num" text-anchor="end">60 ms</text>
 <line x1="58" y1="340.41" x2="430" y2="340.41" class="grid thin"/>
 <text x="48.9" y="346.25" class="s secf num" text-anchor="end">−1</text>
 <line x1="58" y1="304.11" x2="430" y2="304.11" class="grid thin"/>
@@ -52,7 +52,7 @@
 <text x="244" y="370.35" class="s secf num" text-anchor="middle">30</text>
 <text x="306" y="370.35" class="s secf num" text-anchor="middle">40</text>
 <text x="368" y="370.35" class="s secf num" text-anchor="middle">50</text>
-<text x="438" y="370.35" class="s secf num" text-anchor="end">60</text>
+<text x="438" y="370.35" class="s secf num" text-anchor="end">60 ms</text>
 </g>
 <g transform="translate(0 644.14)">
 <line x1="6" y1="43.89" x2="39.38" y2="43.89" class="s1 thick"/>

@@ -28,19 +28,19 @@ Seen from the fault, the network is one source behind one impedance $$z = r + jx
 
 *Figure 2. Fault current from the grid at the three 400 V buses, and the same stated as a short-circuit power.*
 
-The fault current $$I_k$$, in A, RMS and symmetrical, is the voltage before the fault over the magnitude of that impedance. In per unit it is $$i_k$$:
+The fault current $$I_{sc}$$, in A, RMS and symmetrical, is the voltage before the fault over the magnitude of that impedance. In per unit it is $$i_{sc}$$:
 
 $$
-i_k = \frac{1}{\lvert z \rvert}, \qquad I_k = i_k\,I_b
+i_{sc} = \frac{1}{\lvert z \rvert}, \qquad I_{sc} = i_{sc}\,I_b
 $$
 
-$$I_b$$ is the base current, 144.34 A at 400 V on 100 kVA. The strength of a bus is stated as its short-circuit power $$S_k$$, in VA: the fault current times the nominal line-to-line voltage $$V_n$$ before the fault. With the base power $$S_b$$:
+$$I_b$$ is the base current, 144.34 A at 400 V on 100 kVA. The strength of a bus is stated as its short-circuit power $$S_{sc}$$, in VA: the fault current times the nominal line-to-line voltage $$V_n$$ before the fault. With the base power $$S_b$$:
 
 $$
-S_k = \sqrt{3}\,V_n I_k = \frac{S_b}{\lvert z \rvert}
+S_{sc} = \sqrt{3}\,V_n I_{sc} = \frac{S_b}{\lvert z \rvert}
 $$
 
-No such power flows: the voltage at the fault is zero, and $$S_k$$ is the impedance behind a bus stated as a power. A strong bus has a large $$S_k$$: a load moves its voltage little, and a fault draws a large current.
+No such power flows: the voltage at the fault is zero, and $$S_{sc}$$ is the impedance behind a bus stated as a power. A strong bus has a large $$S_{sc}$$: a load moves its voltage little, and a fault draws a large current.
 
 ## What a generator set and a converter add
 
@@ -50,7 +50,7 @@ No such power flows: the voltage at the fault is zero, and $$S_k$$ is the impeda
 
 A running generator set is a second source at bus 2. [The synchronous generator in the network](../machines-and-transformers/synchronous-generator-in-the-network.md) gave it three reactances. In the first cycles the voltage behind the subtransient reactance $$x_d''$$ stays close to the terminal voltage before the fault, so the set is 1 pu behind $$x_d''$$: 0.15 pu on its 60 kVA, 0.25 pu on the common base.
 
-Its current then decays to the level of the transient reactance $$x_d'$$ and at last of the synchronous reactance $$x_d$$. The design holds no time constants for this, so the lesson gives three levels and no curve between them.
+Its current then decays to the level of the transient reactance $$x_d'$$ and at last of the synchronous reactance $$x_d$$; the design holds no time constants, so no curve is given.
 
 A converter is no voltage behind an impedance: its control limits the current to protect the switches, so it feeds a fault with little more than its rated current. Here the limit is an assumed 1.2 times its rated 16.04 A (11.11 kVA at 400 V, from the inverter lessons).
 
@@ -63,12 +63,12 @@ A converter is no voltage behind an impedance: its control limits the current to
 The path is a resistance and an inductance in series, and the current in an inductance cannot jump: the R-L transient of [Capacitors, inductors and RC/RL transients](../../foundations/circuits/capacitors-inductors-and-rc-rl-transients.md). It starts from its value before the fault, here zero, whatever the sinusoid asks for at that instant. A decaying offset makes up the difference:
 
 $$
-i(t) = \sqrt{2}\,I_k\left[\sin(\omega t + \theta) - \sin\theta\,e^{-t/\tau}\right], \qquad \tau = \frac{x}{\omega r}
+i(t) = \sqrt{2}\,I_{sc}\left[\sin(\omega t + \theta) - \sin\theta\,e^{-t/\tau}\right], \qquad \tau = \frac{x}{\omega r}
 $$
 
-$$\omega$$ is $$2\pi$$ times 50 Hz, and $$\theta$$ is the angle of the symmetrical current at the instant of the fault. The time constant $$\tau$$, in s, is the inductance over the resistance of the path. The offset is largest for $$\theta = -90°$$ and absent for $$\theta = 0$$, and each phase has its own.
+$$\omega$$ is $$2\pi$$ times 50 Hz, and $$\theta$$ is the phase at the instant of the fault of the symmetrical current $$\sqrt{2}\,I_{sc}\sin(\omega t + \theta)$$. The time constant $$\tau$$, in s, is the inductance over the resistance of the path. The offset is largest in magnitude for $$\theta = \pm 90°$$ and absent for $$\theta = 0$$, and each phase has its own.
 
-Behind the transformer the path is reactive and the offset lasts: with the largest offset the first peak at bus 2 is 1.494 times $$\sqrt{2}\,I_k$$. At the end of the cable the path is resistive, and the offset is gone within half a cycle.
+Behind the transformer the path is reactive and the offset lasts: with the largest offset the first peak at bus 2 is 1.494 times $$\sqrt{2}\,I_{sc}$$. At the end of the cable the path is resistive, and the offset, with a time constant of 2.3 ms, is gone within half a cycle.
 
 ## Where on the cable the fault is
 
@@ -82,7 +82,7 @@ $$
 v_2 = \frac{\lvert z_c \rvert}{\lvert z \rvert}
 $$
 
-A fault at bus 2 takes its voltage, and that of every feeder, to zero. A fault at bus 3 leaves 0.748 pu at bus 2: the converter on the other feeder sees a dip, not an interruption. The feeder's relay must still act on the smallest current, that of a fault at the far end: see [overcurrent protection](overcurrent-protection-and-coordination.md).
+A fault at bus 2 takes its voltage, and that of every feeder, to zero. A fault at bus 3 leaves 0.748 pu at bus 2: the converter on the other feeder sees a dip, not an interruption. The feeder's relay must still act on the smallest current: of three-phase faults that at the far end, and smallest of all an [unbalanced fault](unbalanced-faults.md) there (see [overcurrent protection](overcurrent-protection-and-coordination.md)).
 
 ## Worked example
 
@@ -91,9 +91,9 @@ Three-phase faults in the course network, per unit on the common base. Before th
 1. Bus 2, grid and transformer in series: 0.01 + j0.0437 pu, magnitude 0.04486 pu. The base current over it: 3.22 kA.
 2. The base power over it, the short-circuit power: 2.229 MVA.
 3. Bus 3, with cable A: 0.09 + j0.0637 pu, 1.31 kA and 0.907 MVA. Bus 4, with cable B: 0.05 + j0.0537 pu, 1.97 kA and 1.362 MVA.
-4. Generator set running, fault at bus 2: 577 A more.
-5. The converter, at its assumed limit: 19 A more.
-6. Offset at bus 2: time constant 13.9 ms, first peak up to 6.80 kA. At bus 3: 2.3 ms.
+4. Generator set running, fault at bus 2: the set contributes 577 A; the phasor sum rises by 565 A.
+5. The converter, at its assumed limit, contributes 19 A.
+6. Offset at bus 2: time constant 13.9 ms; first peak at the instant of the largest offset 6.80 kA.
 
 Model results from assumed data, not a measurement.
 
@@ -105,14 +105,14 @@ python labs/power-systems/ps_faults.py --generator
 python labs/power-systems/ps_faults.py --place 200 --no-sweep
 ```
 
-The script, plain Python, compares its results with the running design in `labs/power-systems/network_design.py`, computes each short-circuit power twice and checks that the waveform starts at zero.
+The script needs only Python and checks its results against the running design in `labs/power-systems/network_design.py`.
 
-Predict first: with the generator set running (second command), a fault at bus 2 gains 577 A. Does a fault at bus 3 gain more or less?
+Predict first: with the generator set running (second command), a fault at bus 2 gains 565 A. Does a fault at bus 3 gain more or less?
 
 ## Check yourself
 
 1. A 400 V bus has a short-circuit power of 5 MVA. What is the fault current, and what is the impedance behind the bus in per unit on 100 kVA?
-2. By how many per cent of the grid's 3.22 kA do the generator set and the converter each raise the fault current at bus 2, and why is the converter's part so small?
+2. At bus 2 the generator set contributes 577 A and the converter 19 A. What share of the grid's 3.22 kA is each, by how much does the set raise the total, and why is the converter's part so small?
 3. On the common base the three reactances of the generator set are 0.25 pu, 0.4167 pu and 3.0 pu. What current does 1 pu behind each give, and how does the last compare with the rated current of the set?
 4. Find the time constant of the offset for a fault at bus 4. Why is it so much shorter than at bus 2?
 5. A fault lies 200 m along cable A, where the cable up to the fault is 0.04 + j0.01 pu. Find the fault current and the voltage that remains at bus 2.
@@ -120,7 +120,7 @@ Predict first: with the generator set running (second command), a fault at bus 2
 <details><summary>Answers</summary>
 
 1. $$5\,000\,000/(\sqrt{3} \times 400)$$ = 7.22 kA, and $$100/5000$$ = 0.02 pu.
-2. $$577/3218$$ = 17.9 % and $$19/3218$$ = 0.6 %. The set is a voltage behind a small reactance and gives several times its rated current. The converter is a current source, limited to 1.2 times the rated current of a rating nine times smaller than the base.
+2. $$577/3218$$ = 17.9 % and $$19/3218$$ = 0.6 %. Currents add as phasors: grid and set together give 3.78 kA, 565 A or 17.6 % more than the grid alone, because the grid's path has some resistance and the set's has none. The set is a voltage behind a small reactance and gives several times its rated current. The converter is a current source, limited to 1.2 times the rated current of a rating nine times smaller than the base.
 3. $$144.34/0.25$$ = 577 A, $$144.34/0.4167$$ = 346 A and $$144.34/3.0$$ = 48 A. The rated current of the 60 kVA set is 86.6 A: in the end the set gives less than its rated current.
 4. $$0.0537/(2\pi \times 50 \times 0.05)$$ s = 3.4 ms, against 13.9 ms. Cable B adds four times as much resistance as reactance, so the path to bus 4 is far more resistive than the transformer alone.
 5. The impedance up to the fault is that of bus 4, 0.05 + j0.0537 pu, with a magnitude of 0.07340 pu: 1.97 kA. The cable part has a magnitude of 0.04123 pu, so 0.562 pu remains at bus 2.
@@ -129,7 +129,7 @@ Predict first: with the generator set running (second command), a fault at bus 2
 
 ## Where AIPE uses this
 
-No AIPE tool computes fault currents yet. The running design is held in `labs/power-systems/network_design.py`, whose table lists the fault levels this lesson computes again.
+No AIPE tool computes fault currents yet. The running design is held in `labs/power-systems/network_design.py`.
 
 ## Sources
 

@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 316.96" width="720" height="518.66" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">Newton-Raphson squares its error at every step; substitution only shrinks it by a fixed factor</title>
-<desc id="figure-desc">Two falling curves on a logarithmic scale from 1 down to ten to the minus fifteen per unit, against the number of rounds from 0 to 63. The Newton-Raphson curve starts at 0.4 and drops ever more steeply, to 0.019 after the first step, and reaches the rounding error of the computer after 4 iterations. The curve of repeated substitution is a straight line on this scale and needs 63 sweeps.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 327.59" width="720" height="536.06" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Newton-Raphson roughly squares its error at every step; substitution only shrinks it by much the same factor each sweep</title>
+<desc id="figure-desc">Two falling curves on a logarithmic scale from 1 down to ten to the minus fifteen per unit, against the number of rounds from 0 to 63. The Newton-Raphson curve starts at 0.4 and drops ever more steeply, to 0.019 after the first step, and reaches the rounding error of the computer after 4 iterations. The curve of repeated substitution is nearly a straight line with small ripples on this scale and needs 63 sweeps.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
-<text x="6" y="11.92" class="t">Newton-Raphson squares its error at every step; substitution only shrinks it by a</text>
-<text x="6" y="23.83" class="t">fixed factor</text>
-<text x="6" y="34.47" class="s secf">Largest mismatch of the power balance, in per unit on 100 kVA, logarithmic scale, against the number of</text>
-<text x="6" y="45.1" class="s secf">rounds, for the base case. A calculation on assumed data, not a measurement</text>
-<g transform="translate(0 49.74)">
+<text x="6" y="11.92" class="t">Newton-Raphson roughly squares its error at every step; substitution only shrinks</text>
+<text x="6" y="23.83" class="t">it by much the same factor each sweep</text>
+<text x="6" y="34.47" class="s secf">Largest mismatch of the power balance (the larger of the mismatches of P and Q, for both methods), in</text>
+<text x="6" y="45.1" class="s secf">per unit on 100 kVA, logarithmic scale, against the number of rounds, for the base case. A calculation</text>
+<text x="6" y="55.73" class="s secf">on assumed data, not a measurement</text>
+<g transform="translate(0 60.38)">
 <line x1="44" y1="14.74" x2="428" y2="14.74" class="grid thin"/>
 <text x="40.33" y="17.3" class="s secf num" text-anchor="end">1 pu</text>
 <line x1="44" y1="50.36" x2="428" y2="50.36" class="grid thin"/>
@@ -26,17 +27,17 @@
 <text x="276.73" y="207.97" class="s secf num" text-anchor="middle">40</text>
 <text x="334.91" y="207.97" class="s secf num" text-anchor="middle">50</text>
 <text x="393.09" y="207.97" class="s secf num" text-anchor="middle">60</text>
-<polyline points="44,18.92 49.82,20.05 55.64,21.68 61.45,23.59 67.27,25.56 73.09,27.57 78.91,29.6 84.73,31.57 90.55,33.48 96.36,35.34 102.18,37.22 108,39.15 113.82,41.15 119.64,43.17 125.45,45.18 131.27,47.11 137.09,48.99 142.91,50.85 148.73,52.76 154.55,54.74 160.36,56.76 166.18,58.78 172,60.74 177.82,62.64 183.64,64.5 189.45,66.39 195.27,68.34 201.09,70.34 206.91,72.37 212.73,74.36 218.55,76.28 224.36,78.15 230.18,80.02 236,81.94 241.82,83.93 247.64,85.96 253.45,87.97 259.27,89.91 265.09,91.8 270.91,93.66 276.73,95.56 282.55,97.52 288.36,99.54 294.18,101.57 300,103.54 305.82,105.44 311.64,107.3 317.45,109.19 323.27,111.13 329.09,113.13 334.91,115.16 340.73,117.15 346.55,119.08 352.36,120.95 358.18,122.82 364,124.74 369.82,126.72 375.64,128.74 381.45,130.76 387.27,132.71 393.09,134.6 398.91,136.46 404.73,138.36 410.55,140.31" class="s2 thick"/>
+<polyline points="44,19.46 49.82,20.95 55.64,21.74 61.45,23.77 67.27,26.84 73.09,28.18 78.91,29.6 84.73,31.99 90.55,35 96.36,35.58 102.18,37.25 108,39.9 113.82,42.25 119.64,43.29 125.45,45.31 131.27,48.38 137.09,49.56 142.91,50.86 148.73,53.12 154.55,56.5 160.36,57.12 166.18,58.79 172,61.43 177.82,63.72 183.64,64.6 189.45,66.5 195.27,69.41 201.09,71.11 206.91,72.4 212.73,74.66 218.55,78.03 224.36,78.49 230.18,80.03 236,82.53 241.82,85.27 247.64,86.14 253.45,88.04 259.27,90.95 265.09,92.53 270.91,93.68 276.73,95.82 282.55,99.01 288.36,100.03 294.18,101.57 300,104.07 305.82,106.77 311.64,107.48 317.45,109.25 323.27,112.01 329.09,114.08 334.91,115.22 340.73,117.35 346.55,120.55 352.36,121.42 358.18,122.82 364,125.19 369.82,128.31 375.64,129.02 381.45,130.79 387.27,133.54 393.09,135.53 398.91,136.53 404.73,138.53 410.55,141.56" class="s2 thick"/>
 <polyline points="44,19.46 49.82,35.28 55.64,65.85 61.45,126.73 67.27,182.81" class="s1 thick"/>
 <circle cx="44" cy="19.46" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="49.82" cy="35.28" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="55.64" cy="65.85" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="61.45" cy="126.73" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="67.27" cy="182.81" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
-<circle cx="410.55" cy="140.31" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="410.55" cy="141.56" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 <line x1="44" y1="198.8" x2="428" y2="198.8" class="zero thin"/>
 </g>
-<g transform="translate(0 264.16)">
+<g transform="translate(0 274.79)">
 <line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
 <text x="23.11" y="23.1" class="s">Newton-Raphson: 4 iterations</text>
 <line x1="152.1" y1="20.75" x2="165.54" y2="20.75" class="s2 thick"/>

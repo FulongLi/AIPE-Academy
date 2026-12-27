@@ -42,7 +42,7 @@ class OvercurrentProtection(course.LessonChecks, unittest.TestCase):
             f(v(r["settings"]["feeder_tms"]), 3), f(v(r["settings"]["incomer_tms"]), 3),
             f(v(first["largest"]["margin"]), 3, "s"), f(v(first["earth"]["margin"]), 2, "s"),
             f(v(again["incomer_tms"]), 3), f(v(again["checks_at"]["grading"]["incomer_time"]), 2, "s"),
-            f(v(r["island"]["fault_current"]), 1, "A"),
+            f(v(r["island"]["fault_current"]), 1, "A"), f(v(r["island"]["converter_rated_current"]), 1, "A"),
         ]
 
     # ---- the givens are the running design, and the lab restates none of it
@@ -266,9 +266,18 @@ class OvercurrentProtection(course.LessonChecks, unittest.TestCase):
                     self.assertIn(f(v(row[key]["margin"]), 3, "s"), strip(name), name)
             self.assertIn(f(v(r["regraded"]["incomer_tms"]), 3), strip(name), name)
         for name in ("ps10-island.svg", "ps10-island.zh-CN.narrow.svg"):
-            for string in ("19.2 A", "64.2 A", "100 A", "180 A", "0.76 kA", f(v(r["island"]["feeder_multiple"]), 2),
+            for string in ("19.2 A", "16.0 A", "100 A", "180 A", "0.76 kA", f(v(r["island"]["feeder_multiple"]), 2),
                            f(v(r["island"]["grid_fault_over_converter_fault"]), 0)):
                 self.assertIn(string, strip(name), name)
+            # The island is compared with the converter's own rated current, not with a load it could not carry.
+            self.assertNotIn("64.2 A", strip(name), name)
+        # "About 40 times": 764.6 A / 19.2 A = 39.7.
+        ratio = v(r["island"]["grid_fault_over_converter_fault"])
+        self.assertEqual((f(ratio, 1), f(ratio, 0), f(764.6 / 19.2, 0)), ("39.7", "40", "40"))
+        self.assertIn("about 40 times", strip("ps10-island.svg"))
+        self.assertIn("约是它的40倍", re.sub(r"\s", "", strip("ps10-island.zh-CN.narrow.svg")))
+        self.assertEqual(f(v(r["island"]["converter_rated_current"]), 1, "A"), "16.0 A")
+        self.assertAlmostEqual(v(r["island"]["fault_current"]) / v(r["island"]["converter_rated_current"]), nd.CONVERTER_CURRENT_LIMIT, places=12)
         # Every figure says that its data are assumed or that it is a calculation, in both languages.
         for name in figures.FIGURES:
             self.assertRegex(outputs[f"{figures.OUT}/{name}.svg"], r"(?i)assumed|not a measurement|not measured", name)

@@ -32,7 +32,7 @@ The numbers $$Y_{k,m}$$, in per unit, form the bus admittance matrix. Three bran
 
 *Figure 2. What cable A adds to the matrix, and the places the three branches write into.*
 
-A branch with the series impedance $$z$$ has the admittance $$y = 1/z$$, both in per unit. Here the transformer is 0.01 + j0.0387 pu, cable A 0.08 + j0.02 pu and cable B 0.04 + j0.01 pu.
+A branch with the series impedance $$z$$ has the admittance $$y = 1/z$$, both in per unit. Here the transformer is 0.01 + j0.03873 pu, cable A 0.08 + j0.02 pu and cable B 0.04 + j0.01 pu.
 
 Write $$y_{k,m}$$ for the admittance of the branch between bus $$k$$ and bus $$m$$, zero where there is none. The branch carries the current $$y_{k,m}\,(V_k - V_m)$$ out of bus $$k$$ and into bus $$m$$. So it adds its admittance to the two diagonal entries and subtracts it from the two entries beside them:
 
@@ -66,13 +66,13 @@ $$
 S_k = P_k + jQ_k = V_k \left( \sum_m Y_{k,m}\,V_m \right)^{*}
 $$
 
-This is the power balance of the bus. With given currents the lines of the matrix would be linear. But power is given, and the current $$I_k = (S_k / V_k)^{*}$$ depends on the voltage that is sought.
+This is the power balance of the bus. With given currents the lines would be linear. But power is given, and the current $$I_k = (S_k / V_k)^{*}$$ depends on the voltage that is sought.
 
 So unknown voltages multiply each other, and twice the load does not give twice the voltage loss. The load of bus 3 draws 0.444 pu of current at 1 pu and 0.467 pu at 0.951 pu, where it settles.
 
 ## Repeated substitution
 
-![Two plots against the number of rounds from 0 to 10: above, the voltage magnitudes of buses 2, 3 and 4 fall from 1 per unit towards dashed lines at their solution; below, on a logarithmic scale, the distance to the solution falls steadily](../../../assets/power-systems/network-analysis/ps05-rounds.svg)
+![Two plots against the number of rounds from 0 to 10: above, the voltage magnitudes of buses 2, 3 and 4 move from 1 per unit towards dashed lines at their solution, bus 4 after rising first; below, on a logarithmic scale, the distance to the solution falls steadily](../../../assets/power-systems/network-analysis/ps05-rounds.svg)
 
 *Figure 5. Bus voltages and their distance to the solution after each round. On the AIPE website the number of rounds can be changed.*
 
@@ -84,7 +84,7 @@ $$
 
 Start with every voltage at 1 pu. Go through buses 2, 3 and 4 with the newest values: that is one round. Repeat until a round changes nothing.
 
-The figure is drawn after 2 rounds, where the worked example stops. The largest distance of a bus voltage to its solution starts at 0.0488 pu and is 0.0005 pu after ten rounds; the lab stops after 63. The method is simple and slow, which is why [Newton-Raphson power flow: voltages, flows and losses](newton-raphson-power-flow.md) replaces it.
+The figure is drawn after 2 rounds, where the worked example stops. The largest distance of a bus voltage to its solution starts at 0.0488 pu and is 0.0005 pu after ten rounds; the lab stops after 63, when successive rounds agree (tolerance in the figure's note). The method is slow, which is why [Newton-Raphson power flow: voltages, flows and losses](newton-raphson-power-flow.md) replaces it.
 
 ## Worked example
 
@@ -92,7 +92,7 @@ The course network in the base case, bus 1 held at 1 pu; every value is assumed.
 
 1. Admittances, $$y = 1/z$$: the transformer $$y_T$$ = 6.25 − j24.21 pu, cable A $$y_A$$ = 11.76 − j2.94 pu, cable B $$y_B$$ = 23.53 − j5.88 pu.
 2. Row 2 of the matrix: −6.25 + j24.21 pu, the sum 41.54 − j33.03 pu on the diagonal, −11.76 + j2.94 pu and −23.53 + j5.88 pu. Row 3 holds only −11.76 + j2.94 pu and, on the diagonal, 11.76 − j2.94 pu.
-3. Bus 3 hangs on cable A alone, so its line reads $$V_3 = V_2 + z_A (S_3/V_3)^{*}$$, with $$S_3$$ the negative of the load. Bus 2 injects nothing, so its line is a mean: $$V_2 = (y_T V_1 + y_A V_3 + y_B V_4)/(y_T + y_A + y_B)$$.
+3. Bus 3 hangs on cable A alone, so its line reads $$V_3 = V_2 + z_A (S_3/V_3)^{*}$$, with $$S_3$$ the negative of the load. Bus 2 injects nothing, so its line is an admittance-weighted mean: $$V_2 = (y_T V_1 + y_A V_3 + y_B V_4)/(y_T + y_A + y_B)$$.
 4. Round 1. Bus 2 stays at 1 pu. At bus 3 the load of 0.4 + j0.1937 pu draws 0.4 − j0.1937 pu of current; its drop across 0.08 + j0.02 pu is subtracted from $$V_2$$: $$V_3$$ = 0.9641 + j0.0075 pu.
 5. Bus 4 the same way, with 0.1 pu injected: $$V_4$$ = 1.0040 + j0.0010 pu.
 6. Round 2. Bus 2, from the three voltages around it: 0.9933 − j0.0007 pu.

@@ -12,8 +12,7 @@
 <text x="306" y="203.43" class="s secf num" text-anchor="middle">1.02</text>
 <text x="434.4" y="203.43" class="s secf num" text-anchor="end">1.06 pu</text>
 <line x1="58" y1="194.27" x2="430" y2="194.27" class="zero thin"/>
-<text x="58" y="17.6" class="s num" text-anchor="start">base case: grid 31.93 kW</text>
-<text x="430" y="17.6" class="s num" text-anchor="end">0.951 pu</text>
+<text x="58" y="17.6" class="s num" text-anchor="start">base case: grid 31.93 kW, bus 3 at 0.951 pu</text>
 <line x1="58" y1="21.27" x2="58" y2="53.27" class="grid thin"/>
 <line x1="120" y1="21.27" x2="120" y2="53.27" class="grid thin"/>
 <line x1="182" y1="21.27" x2="182" y2="53.27" class="grid thin"/>
@@ -27,8 +26,7 @@
 <circle cx="209.81" cy="37.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="222.29" cy="37.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="92.79" cy="37.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="58" y="63.6" class="s num" text-anchor="start">tap −1: grid 31.83 kW</text>
-<text x="430" y="63.6" class="s num" text-anchor="end">0.978 pu</text>
+<text x="58" y="63.6" class="s num" text-anchor="start">tap −1: grid 31.83 kW, bus 3 at 0.978 pu</text>
 <line x1="58" y1="67.27" x2="58" y2="99.27" class="grid thin"/>
 <line x1="120" y1="67.27" x2="120" y2="99.27" class="grid thin"/>
 <line x1="182" y1="67.27" x2="182" y2="99.27" class="grid thin"/>
@@ -42,8 +40,7 @@
 <circle cx="290.23" cy="83.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="302.4" cy="83.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="176.46" cy="83.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="58" y="109.6" class="s num" text-anchor="start">converter 0 kW: grid 41.97 kW</text>
-<text x="430" y="109.6" class="s num" text-anchor="end">0.950 pu</text>
+<text x="58" y="109.6" class="s num" text-anchor="start">converter 0 kW: grid 41.97 kW, bus 3 at 0.950 pu</text>
 <line x1="58" y1="113.27" x2="58" y2="145.27" class="grid thin"/>
 <line x1="120" y1="113.27" x2="120" y2="145.27" class="grid thin"/>
 <line x1="182" y1="113.27" x2="182" y2="145.27" class="grid thin"/>
@@ -57,8 +54,7 @@
 <circle cx="206.5" cy="129.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="206.5" cy="129.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="89.35" cy="129.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
-<text x="58" y="155.6" class="s num" text-anchor="start">generator on: grid 1.75 kW</text>
-<text x="430" y="155.6" class="s num" text-anchor="end">0.963 pu</text>
+<text x="58" y="155.6" class="s num" text-anchor="start">generator on: grid 1.75 kW, bus 3 at 0.963 pu</text>
 <line x1="58" y1="159.27" x2="58" y2="191.27" class="grid thin"/>
 <line x1="120" y1="159.27" x2="120" y2="191.27" class="grid thin"/>
 <line x1="182" y1="159.27" x2="182" y2="191.27" class="grid thin"/>
@@ -82,8 +78,8 @@
 <text x="105.87" y="23.1" class="s">bus 4</text>
 <line x1="140.4" y1="20.75" x2="153.84" y2="20.75" class="sec dash thick"/>
 <text x="157.51" y="23.1" class="s">edges of the assumed band</text>
-<text x="6" y="36.67" class="s secf">Each row names what the grid supplies at bus 1 and, at the right, the voltage of bus 3. Tap −1: one step</text>
-<text x="6" y="47.3" class="s secf">down on the 11 kV winding. With the converter at 0 kW no current flows in cable B, so bus 4 has the</text>
-<text x="6" y="57.93" class="s secf">voltage of bus 2 and its dot covers that of bus 2.</text>
+<text x="6" y="36.67" class="s secf">Each row names what the grid supplies at bus 1 and the voltage of bus 3. Tap −1: one step down on the</text>
+<text x="6" y="47.3" class="s secf">11 kV winding. With the converter at 0 kW no current flows in cable B, so bus 4 has the voltage of bus</text>
+<text x="6" y="57.93" class="s secf">2 and its dot covers that of bus 2.</text>
 </g>
 </svg>

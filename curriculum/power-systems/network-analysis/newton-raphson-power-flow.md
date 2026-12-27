@@ -43,13 +43,13 @@ A PQ bus has two unknowns and two equations. A PV bus has a given magnitude, so 
 
 ## Few steps where substitution took dozens
 
-![Two falling curves on a logarithmic scale against the number of rounds: the mismatch of the Newton-Raphson method drops ever more steeply and reaches rounding error after four iterations, that of repeated substitution falls along a straight line for more than sixty sweeps](../../../assets/power-systems/network-analysis/ps06-convergence.svg)
+![Two falling curves on a logarithmic scale against the number of rounds: the mismatch of the Newton-Raphson method drops ever more steeply and reaches rounding error after four iterations, that of repeated substitution falls along a nearly straight line with small ripples for more than sixty sweeps](../../../assets/power-systems/network-analysis/ps06-convergence.svg)
 
 *Figure 3. Largest mismatch against the number of rounds, for both methods.*
 
 Start flat: every bus at nominal voltage and angle zero. The largest mismatch is then the load itself, 0.400 pu. After one step it is 0.0186 pu, after two 0.00005 pu, and after 4 iterations only rounding error is left.
 
-Each step roughly squares the error, because the linear model is better the closer the guess. Repeated substitution removes a fixed share per sweep and needs 63 sweeps here.
+Each step roughly squares the error, because the linear model is better the closer the guess. Repeated substitution removes a similar share per sweep and needs 63 sweeps here.
 
 ## The balance that checks a solution
 
@@ -77,7 +77,7 @@ The loss grows faster than the load: 1.93 kW at 40 kW, 4.60 kW at 60 kW. Cable A
 
 *Figure 6. The base case and three changed cases, each solved again.*
 
-A change is tested by solving again. One [tap step](../machines-and-transformers/three-phase-transformer-connections.md) down on the 11 kV winding of T1 raises every low-voltage bus by about the step: bus 3 goes to 0.978 pu. The loss falls a little: the same power needs less current.
+One [tap step](../machines-and-transformers/three-phase-transformer-connections.md) down on the 11 kV winding of T1 (2.5 % of its turns, an ideal ratio in front of T1's impedance) raises every low-voltage bus by about the step: bus 3 goes to 0.978 pu. The loss falls a little: the same power needs less current.
 
 Without the converter's 10 kW the grid supplies 41.97 kW, and bus 3 moves only to 0.950 pu: the converter is small against this network.
 

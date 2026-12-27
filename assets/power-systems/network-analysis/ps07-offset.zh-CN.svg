@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 391.19" width="720" height="640.13" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">电流不能突变：对称电流上叠加一个衰减的直流分量，路径的电抗成分越大，它持续得越久</title>
-<desc id="figure-desc">两幅 60 毫秒（三个周波）的曲线图。每幅图中，幅值为 1 的正弦波是对称电流，从负峰值开始；虚线是直流分量，从正 1 开始衰减；两者之和是短路电流，从零开始。母线 2 短路时，直流分量的时间常数为 13.9 毫秒，第一个峰值达到 1.494。母线 3 短路时，时间常数为 2.3 毫秒，直流分量在前半个周波内就已消失，第一个峰值为 1.012。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 403.11" width="720" height="659.63" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电流不能突变：周期分量上叠加一个衰减的非周期分量（直流分量），路径的电抗成分越大，它持续得越久</title>
+<desc id="figure-desc">两幅 60 毫秒（三个周波）的曲线图。每幅图中，幅值为 1 的正弦波是周期分量，从负峰值开始；虚线是非周期分量，从正 1 开始衰减；两者之和是短路电流，从零开始。母线 2 短路时，非周期分量的时间常数为 13.9 毫秒，第一个峰值达到 1.494。母线 3 短路时，时间常数为 2.3 毫秒，非周期分量在前半个周波内就已消失，第一个峰值为 1.012。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
-<text x="6" y="11.92" class="t">电流不能突变：对称电流上叠加一个衰减的直流分量，路径的电抗成分越大，它持续得越久</text>
-<text x="6" y="22.55" class="s secf">一相短路电流的瞬时值随时间（ms）的变化，以对称电流的峰值 √2 I 为单位，对应直流分量最大的短路时刻；上图为母线 2 短</text>
-<text x="6" y="33.18" class="s secf">路，下图为母线 3 短路。由假设数据计算，不是测量值</text>
-<g transform="translate(0 38.38)">
+<text x="6" y="11.92" class="t">电流不能突变：周期分量上叠加一个衰减的非周期分量（直流分量），路径的电抗成分越大，它持续得越</text>
+<text x="6" y="23.83" class="t">久</text>
+<text x="6" y="34.47" class="s secf">一相短路电流的瞬时值随时间（ms）的变化，以周期分量的峰值、即其有效值的 √2 倍为单位，对应非周期分量最大的短路时刻；上</text>
+<text x="6" y="45.1" class="s secf">图为母线 2 短路，下图为母线 3 短路。由假设数据计算，不是测量值</text>
+<g transform="translate(0 50.29)">
 <line x1="44" y1="126.52" x2="430" y2="126.52" class="grid thin"/>
 <text x="40.33" y="129.09" class="s secf num" text-anchor="end">−1</text>
 <line x1="44" y1="90.22" x2="430" y2="90.22" class="grid thin"/>
@@ -47,13 +48,13 @@
 <text x="365.67" y="295.03" class="s secf num" text-anchor="middle">50</text>
 <text x="434.4" y="295.03" class="s secf num" text-anchor="end">60 ms</text>
 </g>
-<g transform="translate(0 339.86)">
+<g transform="translate(0 351.78)">
 <line x1="6" y1="19.29" x2="19.44" y2="19.29" class="s1 thick"/>
 <text x="23.11" y="21.63" class="s">短路电流</text>
 <line x1="66.44" y1="19.29" x2="79.89" y2="19.29" class="s3 thick"/>
-<text x="83.56" y="21.63" class="s">对称电流</text>
+<text x="83.56" y="21.63" class="s">周期分量</text>
 <line x1="126.89" y1="19.29" x2="140.33" y2="19.29" class="s2 dash thick"/>
-<text x="144" y="21.63" class="s">衰减的直流分量</text>
+<text x="144" y="21.63" class="s">衰减的非周期分量</text>
 <text x="6" y="35.2" class="s secf">一个单位等于该母线短路电流有效值的 √2 倍：母线 2 为 4.55 kA，母线 3 为 1.85 kA。只含电网提供的部分；发电机组断</text>
 <text x="6" y="45.83" class="s secf">开。</text>
 </g>

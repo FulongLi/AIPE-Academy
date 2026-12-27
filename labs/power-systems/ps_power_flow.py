@@ -35,7 +35,8 @@ Outputs (JSON)
     balance         for every bus: the power injected minus the power leaving into its branches; for the network:
                     everything injected minus the losses
     newton          the largest mismatch before every iteration, and the first step: mismatch, Jacobian, correction
-    substitution    the number of sweeps the solver by substitution takes, and its largest mismatch after every sweep
+    substitution    the number of sweeps the solver by substitution takes, and its largest mismatch after every sweep,
+                    measured as for Newton-Raphson: the largest of the mismatches of P and of Q
     cases           the base case and three changed cases, solved again
     against_load    the rows of the interactive figure
 
@@ -123,6 +124,21 @@ def eliminate(matrix: list[list[float]], right: list[float]) -> list[float]:
     for r in reversed(range(size)):
         x[r] = (rows[r][size] - sum(rows[r][c] * x[c] for c in range(r + 1, size))) / rows[r][r]
     return x
+
+
+def substitution_mismatch(case: Case, history: list[list[complex]]) -> list[float]:
+    """The largest of the mismatches of P and of Q after every sweep of the solver by substitution: the measure the
+    Newton-Raphson iteration uses, so that the two can be drawn on one scale. A bus that holds its voltage has no
+    equation for Q."""
+    y, given = admittance_matrix(case), case.injection()
+    on = case.generator is not None
+    wanted = {1: complex(case.generator / nd.S_BASE, 0.0) if on else 0j, 2: given[3], 3: given[4]}   # by index
+    rows = []
+    for voltage in history:
+        s = [voltage[k] * sum(y[k][m] * voltage[m] for m in range(4)).conjugate() for k in range(4)]
+        rows.append(max([abs(wanted[k].real - s[k].real) for k in (1, 2, 3)]
+                        + [abs(wanted[k].imag - s[k].imag) for k in ((2, 3) if on else (1, 2, 3))]))
+    return rows
 
 
 def newton(case: Case = Case(), most: int = 20) -> dict:
@@ -247,7 +263,7 @@ def analyse(tap: int = 0, load_power: float = nd.LOAD_POWER, converter_power: fl
                          "largest_voltage_difference": q(max(abs(other["voltage"][k] - s["voltage"][k]) for k in ps_network.BUSES), "pu")},
     }
     if sweep:
-        result["substitution"]["largest_mismatch"] = [q(ps_network.solve(case, sweeps=k)["mismatch"], "pu") for k in range(other["sweeps"] + 1)]
+        result["substitution"]["largest_mismatch"] = [q(value, "pu") for value in substitution_mismatch(case, other["history"])]
         result["cases"] = {"base": summary(Case()), "tap_down": summary(Case(tap=-1)), "converter_off": summary(Case(converter_power=0.0)),
                            "generator_on": summary(Case(generator=nd.G_DISPATCH))}
         result["against_load"] = [summary(Case(load_power=power)) for power in LOAD_STEPS]

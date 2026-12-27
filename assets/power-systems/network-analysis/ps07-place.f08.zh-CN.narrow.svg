@@ -4,10 +4,10 @@
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">故障点沿电缆越远，短路电流越小，它后面母线</text>
 <text x="6" y="51.28" class="t">上剩下的电压越高</text>
-<text x="6" y="75.48" class="s secf">电缆 A 上的三相短路，横轴为故障点到母线 2 的距离（</text>
-<text x="6" y="99.68" class="s secf">m）：上图是电网提供的短路电流，单位 kA（有效值，对</text>
-<text x="6" y="123.88" class="s secf">称分量）；下图是故障期间母线 2 的残余电压，标幺</text>
-<text x="6" y="148.08" class="s secf">值。忽略负载。由假设数据计算，不是测量值</text>
+<text x="6" y="75.48" class="s secf">电缆 A 上的三相短路，横轴是故障点到母线 2 的距离，</text>
+<text x="6" y="99.68" class="s secf">单位 m。上图是电网提供的短路电流的周期分量有效值，</text>
+<text x="6" y="123.88" class="s secf">单位 kA；下图是故障期间母线 2 的残余电压，标幺值。</text>
+<text x="6" y="148.08" class="s secf">忽略负载。由假设数据计算，不是测量值</text>
 <g transform="translate(0 163.1)">
 <line x1="58" y1="122.7" x2="430" y2="122.7" class="grid thin"/>
 <text x="48.9" y="128.54" class="s secf num" text-anchor="end">0</text>
@@ -57,7 +57,7 @@
 <text x="151" y="289.63" class="s secf num" text-anchor="middle">100</text>
 <text x="244" y="289.63" class="s secf num" text-anchor="middle">200</text>
 <text x="337" y="289.63" class="s secf num" text-anchor="middle">300</text>
-<text x="438" y="289.63" class="s secf num" text-anchor="end">400</text>
+<text x="438" y="289.63" class="s secf num" text-anchor="end">400 m</text>
 <circle cx="383.5" cy="83.41" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <circle cx="383.5" cy="200.01" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="6" y="327.19" class="num" text-anchor="start">故障点距母线 2 350 m：电网提供 1.43 kA</text>

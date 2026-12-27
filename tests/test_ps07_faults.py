@@ -56,6 +56,7 @@ class SymmetricalFaults(course.LessonChecks, unittest.TestCase):
             z(b["3"]), ka(b["3"]["current"]), mva(b["3"]["short_circuit_power"]),
             z(b["4"]), ka(b["4"]["current"]), mva(b["4"]["short_circuit_power"]),
             f(v(a["generator"]["current"]), 0, "A"), f(v(a["converter"]["current"]), 0, "A"),
+            f(v(a["grid_and_generator"]["current"]) - v(a["grid"]["current"]), 0, "A"),
             ms(b["2"]["time_constant"]), ka(b["2"]["first_peak"]), ms(b["3"]["time_constant"]),
             f(v(b["2"]["peak_factor"]), 3), f(v(r["along_cable_a"][-1]["voltage_bus_2"]), 3, "pu"),
         ]
@@ -92,7 +93,7 @@ class SymmetricalFaults(course.LessonChecks, unittest.TestCase):
         b, a = r["buses"], r["at_bus_2"]
         amp = 100e3 / (math.sqrt(3.0) * 400.0)
         for row in b.values():
-            # i_k = 1 / |z|, I_k = i_k I_b, and S_k = sqrt(3) V I_k = S_b / |z|.
+            # i_sc = 1 / |z|, I_sc = i_sc I_b, and S_sc = sqrt(3) V I_sc = S_b / |z|.
             self.assertAlmostEqual(v(row["current"]), amp / abs(complex(v(row["r"]), v(row["x"]))), places=6)
             self.assertAlmostEqual(v(row["short_circuit_power"]), math.sqrt(3.0) * 400.0 * v(row["current"]), places=3)
             self.assertAlmostEqual(v(row["short_circuit_power"]), 100e3 / v(row["magnitude"]), places=3)
@@ -169,6 +170,17 @@ class SymmetricalFaults(course.LessonChecks, unittest.TestCase):
         # The answers as a reader computes them from the printed numbers.
         self.assertEqual((f(100.0 * 577 / 3218, 1), f(100.0 * 19 / 3218, 1), f(144.34 / 0.4167, 0), f(144.34 / 3.0, 0)), ("17.9", "0.6", "346", "48"))
         self.assertEqual(f(v(b["2"]["current"]), 0), "3218")
+        # The set contributes 577 A, but the phasor sum with the grid's current rises by less: 565 A, 17.6 %, to 3.78 kA.
+        total = v(a["grid_and_generator"]["current"])
+        self.assertEqual((ka(a["grid_and_generator"]["current"]), f(total - v(a["grid"]["current"]), 0, "A"), f(100.0 * (total - v(a["grid"]["current"])) / v(a["grid"]["current"]), 1, "%")),
+                         ("3.78 kA", "565 A", "17.6 %"))
+        self.assertLess(total - v(a["grid"]["current"]), v(a["generator"]["current"]))
+        for language in ("en", "zh-CN"):
+            for string in ("3.78 kA", "565 A", "17.6 %"):
+                self.assertIn(string, self.text(language=language))
+            self.assertNotRegex(self.text(language=language), r"577 A more|增加 577 A|up to 6\.80|最高可达|有效值[，、]对称分量|对称电流")
+        # The first peak the lesson names is that of the instant of the largest offset; the largest over all instants is a little higher.
+        self.assertGreater(v(b["2"]["peak_factor_any_instant"]), v(b["2"]["peak_factor"]))
         self.assertEqual(f(1e3 * 0.0537 / (2.0 * math.pi * 50.0 * 0.05), 1), "3.4")
         self.assertEqual(f(0.04123 / 0.07340, 3), "0.562")
         # "A rating nine times smaller than the base"; "four times as much resistance as reactance".
@@ -236,8 +248,8 @@ class SymmetricalFaults(course.LessonChecks, unittest.TestCase):
             self.assertIn(f"]({target}.md)", en)
             self.assertIn(f"]({target}.zh-CN.md)", zh)
         # The generator's decay is told in words, and no curve of it is drawn.
-        self.assertIn("no curve between them", en)
-        self.assertIn("不画它们之间的曲线", zh)
+        self.assertIn("so no curve is given", en)
+        self.assertIn("所以不画曲线", zh)
 
 
 class LabContract(unittest.TestCase):

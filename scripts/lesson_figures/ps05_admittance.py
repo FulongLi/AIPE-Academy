@@ -8,13 +8,15 @@ import functools
 import math
 
 import ps_admittance as lab
+import ps_network
 from figure_tools import MINUS, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
 
 OUT = "assets/power-systems/network-analysis"
 PREFIX = "ps05-"
 DEFAULT_ROUND = 2            # the round the worked example reaches by hand
 BRANCH_CLASS = {"1-2": "s1", "2-3": "s2", "2-4": "s3"}
-BUS_CLASS = {2: "s1", 3: "s2", 4: "s3"}
+# The colours of the buses are those of the next lesson: bus 1 blue, bus 2 orange, bus 3 green, bus 4 violet.
+BUS_CLASS = {2: "s2", 3: "s3", 4: "s4"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -346,6 +348,12 @@ def round_row(k: int) -> dict:
     return next(row for row in result()["rounds"] if row["round"] == k)
 
 
+def tolerance() -> str:
+    """The stopping rule of the shared solver, as a power of ten."""
+    exponent = round(math.log10(ps_network.TOLERANCE))
+    return "10" + f"{exponent}".replace("-", "⁻").translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹"))
+
+
 def rounds_name(k: int) -> str:
     return T(f"{k} round" + ("" if k == 1 else "s"), f"{k} 轮")
 
@@ -376,12 +384,12 @@ def fig_rounds(k: int | None = None) -> Figure:
                    "上：每一轮代入之后母线 2、3、4 的电压幅值（标幺值），到所示的那一轮为止画粗线；虚线是解。下：各母线电压到解的最大距离（标幺值），对数刻度。"
                    "由假设数据计算，不是测量值"),
                  T(f"Two plots against the number of rounds from 0 to 10, drawn for {rounds_name(k)}. Above, three curves start at 1 per unit and "
-                   f"approach dashed lines at {final[2]:.3f} for bus 2, {final[3]:.3f} for bus 3 and {final[4]:.3f} for bus 4; bus 3 falls furthest. "
+                   f"approach dashed lines at {final[2]:.3f} for bus 2, {final[3]:.3f} for bus 3 and {final[4]:.3f} for bus 4; bus 3 moves furthest and bus 4 rises in the first round before it falls. "
                    f"Below, on a logarithmic scale, the largest distance to the solution falls from {v(rows[0]['largest_distance']):.4f} per unit at "
                    f"the start to {v(last['largest_distance']):.4f} after ten rounds. After {rounds_name(k)} bus 3 stands at {values[0][1]}, the "
                    f"distance is {values[1][1]} and the largest power mismatch is {values[2][1]}.",
                    f"两幅以轮数（0 到 10）为横轴的图，所示为 {rounds_name(k)} 之后。上图三条曲线从 1 标幺值出发，分别趋近虚线：母线 2 为 {final[2]:.3f}，"
-                   f"母线 3 为 {final[3]:.3f}，母线 4 为 {final[4]:.3f}；母线 3 下降最多。下图为对数刻度，到解的最大距离从开始时的 "
+                   f"母线 3 为 {final[3]:.3f}，母线 4 为 {final[4]:.3f}；母线 3 变化最大，母线 4 在第一轮先升后降。下图为对数刻度，到解的最大距离从开始时的 "
                    f"{v(rows[0]['largest_distance']):.4f} 标幺值降到十轮后的 {v(last['largest_distance']):.4f}。{rounds_name(k)} 之后母线 3 的电压为 {values[0][1]}，"
                    f"距离为 {values[1][1]}，最大功率不平衡量为 {values[2][1]}。"), fixed=True)
     span = (0.0, 10.4)
@@ -402,12 +410,12 @@ def fig_rounds(k: int | None = None) -> Figure:
     lower.grid([-3.0, -2.0, -1.0], ["0.001", "0.01", unit("0.1", "pu")], zero=False)
     lower.xticks([0, 2, 4, 6, 8, 10], ["0", "2", "4", "6", "8", "10"])
     distance = [(item["round"], math.log10(v(item["largest_distance"]))) for item in rows]
-    lower.curve(distance, "s4 thin")
+    lower.curve(distance, "ink thin")
     if k:
-        lower.curve(distance[:k + 1], "s4 thick")
+        lower.curve(distance[:k + 1], "ink thick")
     for x, y in distance[:k + 1]:
-        fig.disc(lower.px(x), lower.py(y), units(2.2), "s4f")
-    lower.marker(k, distance[k][1], "s4f")
+        fig.disc(lower.px(x), lower.py(y), units(2.2), "inkf")
+    lower.marker(k, distance[k][1], "inkf")
     lower.xaxis()
     lines = [T(f"after {rounds_name(k)}: bus 3 at {values[0][1]}", f"{rounds_name(k)}之后：母线 3 为 {values[0][1]}"),
              T(f"largest distance to the solution: {values[1][1]}", f"到解的最大距离：{values[1][1]}"),
@@ -418,11 +426,11 @@ def fig_rounds(k: int | None = None) -> Figure:
         fig.text(6.0, y - st * 0.4, line, "num")
     fig.see(height - units(6))
     fig.cursor = s * 0.3
-    fig.legend([("line", "s1", bus(2)), ("line", "s2", bus(3)), ("line", "s3", bus(4)), ("dash", "sec", T("solution", "解")),
-                ("line", "s4", T("largest distance to the solution", "到解的最大距离"))])
+    fig.legend([("line", BUS_CLASS[2], bus(2)), ("line", BUS_CLASS[3], bus(3)), ("line", BUS_CLASS[4], bus(4)), ("dash", "sec", T("solution", "解")),
+                ("line", "ink", T("largest distance to the solution", "到解的最大距离"))])
     fig.note(T(f"Horizontal: rounds of substitution, the buses taken in the order 2, 3, 4; round 0 is the start, every voltage at 1 pu. The lab needs "
-               f"{r['solution']['rounds_needed']} rounds until two rounds agree.",
-               f"横轴：代入的轮数，各母线按 2、3、4 的顺序计算；第 0 轮是起点，各电压均为 1 pu。实验脚本需要 {r['solution']['rounds_needed']} 轮，前后两轮才完全一致。"))
+               f"{r['solution']['rounds_needed']} rounds until two successive rounds agree to within {tolerance()} pu.",
+               f"横轴：代入的轮数，各母线按 2、3、4 的顺序计算；第 0 轮是起点，各电压均为 1 pu。实验脚本需要 {r['solution']['rounds_needed']} 轮，前后两轮才相差不到 {tolerance()} pu。"))
     return fig
 
 

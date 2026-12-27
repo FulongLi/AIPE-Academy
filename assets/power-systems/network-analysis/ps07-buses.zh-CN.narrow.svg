@@ -3,10 +3,10 @@
 <desc id="figure-desc">三条水平条形，带两条刻度：下方是千安，上方是兆伏安。母线 2：0.0449 标幺值的阻抗给出 3.22 kA 和 2.229 MVA。母线 4：0.0734 标幺值的阻抗给出 1.97 kA 和 1.362 MVA。母线 3：0.1103 标幺值的阻抗给出 1.31 kA 和 0.907 MVA。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">离变压器越远，短路电流越小，母线越弱</text>
-<text x="6" y="49.84" class="s secf">各 400 V 母线上由电网提供的三相短路电流，单位 kA（</text>
-<text x="6" y="74.04" class="s secf">有效值，对称分量；下方刻度），以及同一个量表示成的</text>
-<text x="6" y="98.24" class="s secf">短路容量，单位 MVA（上方刻度）。故障前为额定电压，</text>
-<text x="6" y="122.44" class="s secf">忽略负载。基于假设数据的计算结果，不是测量值</text>
+<text x="6" y="49.84" class="s secf">各 400 V 母线上由电网提供的三相短路电流的周期分量</text>
+<text x="6" y="74.04" class="s secf">有效值，下方刻度，单位 kA；上方刻度是同一个量表示</text>
+<text x="6" y="98.24" class="s secf">成的短路容量，单位 MVA。故障前为额定电压，忽略负</text>
+<text x="6" y="122.44" class="s secf">载。基于假设数据的计算结果，不是测量值</text>
 <g transform="translate(0 115.16)">
 <line x1="58" y1="53.41" x2="58" y2="218.51" class="grid thin"/>
 <line x1="111.14" y1="53.41" x2="111.14" y2="218.51" class="grid thin"/>
@@ -17,13 +17,9 @@
 <line x1="376.86" y1="53.41" x2="376.86" y2="218.51" class="grid thin"/>
 <line x1="430" y1="53.41" x2="430" y2="218.51" class="grid thin"/>
 <text x="58" y="239.37" class="s secf num" text-anchor="middle">0</text>
-<text x="111.14" y="239.37" class="s secf num" text-anchor="middle">0.5</text>
 <text x="164.29" y="239.37" class="s secf num" text-anchor="middle">1</text>
-<text x="217.43" y="239.37" class="s secf num" text-anchor="middle">1.5</text>
 <text x="270.57" y="239.37" class="s secf num" text-anchor="middle">2</text>
-<text x="323.71" y="239.37" class="s secf num" text-anchor="middle">2.5</text>
-<text x="376.86" y="239.37" class="s secf num" text-anchor="middle">3</text>
-<text x="438" y="239.37" class="s secf num" text-anchor="end">3.5</text>
+<text x="376.86" y="239.37" class="s secf num" text-anchor="middle">3 kA</text>
 <line x1="58" y1="218.51" x2="430" y2="218.51" class="zero thin"/>
 <line x1="58" y1="53.41" x2="430" y2="53.41" class="zero thin"/>
 <line x1="58" y1="50.41" x2="58" y2="53.41" class="sec thin"/>

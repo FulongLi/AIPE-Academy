@@ -51,8 +51,8 @@ def fig_solution() -> Figure:
     r = result()
     b, br = r["buses"], r["branches"]
     grid = r["from_grid"]
-    fig = Figure(470, T("The power flow solved: a voltage at every bus, a flow in every branch, and the grid supplying what is left over",
-                        "潮流解出之后：每条母线有电压，每条支路有潮流，剩下的功率由电网补足"),
+    fig = Figure(470, T("The power flow solved: a voltage at every bus, a current in each cable, a loss in every branch, and the grid supplying the rest",
+                        "潮流解出之后：每条母线有电压，每条电缆有电流，每条支路有损耗，其余功率由电网补足"),
                  T("Single-line diagram of the course network with the result of the base case: voltages in per unit, bus 1 as the slack bus; "
                    "generator set off and not drawn. Calculated from assumed data, not measured",
                    "课程网络的单线图，标出基本工况的结果：电压为标幺值，母线 1 是平衡节点；发电机组断开，图中未画。由假设数据计算，不是测量值"),
@@ -128,17 +128,17 @@ def fig_convergence() -> Figure:
     other = [v(x) for x in r["substitution"]["largest_mismatch"]]
     s = size("small")
     top = s * 1.2
-    fig = Figure(top + 190 + s * 2.2, T("Newton-Raphson squares its error at every step; substitution only shrinks it by a fixed factor",
-                                        "牛顿-拉夫逊法每一步都使误差平方式缩小；反复代入每一轮只缩小固定的比例"),
-                 T("Largest mismatch of the power balance, in per unit on 100 kVA, logarithmic scale, against the number of rounds, for the base case. "
+    fig = Figure(top + 190 + s * 2.2, T("Newton-Raphson roughly squares its error at every step; substitution only shrinks it by much the same factor each sweep",
+                                        "牛顿-拉夫逊法每一步大致把误差平方；反复代入每一轮只缩小大致相同的比例"),
+                 T("Largest mismatch of the power balance (the larger of the mismatches of P and Q, for both methods), in per unit on 100 kVA, logarithmic scale, against the number of rounds, for the base case. "
                    "A calculation on assumed data, not a measurement",
-                   "基本工况下功率平衡的最大不平衡量（以 100 kVA 为基准的标幺值，对数刻度）随迭代轮数的变化。基于假设数据的计算结果，不是测量值"),
+                   "基本工况下功率平衡的最大不平衡量（两种方法都取 P 和 Q 的不平衡量中较大的一个；以 100 kVA 为基准的标幺值，对数刻度）随迭代轮数的变化。基于假设数据的计算结果，不是测量值"),
                  T(f"Two falling curves on a logarithmic scale from 1 down to ten to the minus fifteen per unit, against the number of rounds from 0 to "
                    f"{len(other) - 1}. The Newton-Raphson curve starts at {newton[0]:.1f} and drops ever more steeply, to {newton[1]:.3f} after the first step, "
                    f"and reaches the rounding error of the computer after {len(newton) - 1} iterations. The curve "
-                   f"of repeated substitution is a straight line on this scale and needs {len(other) - 1} sweeps.",
+                   f"of repeated substitution is nearly a straight line with small ripples on this scale and needs {len(other) - 1} sweeps.",
                    f"对数刻度上两条下降的曲线，纵轴从 1 到 10 的负 15 次方标幺值，横轴是迭代轮数，从 0 到 {len(other) - 1}。牛顿-拉夫逊法的曲线从 {newton[0]:.1f} 开始，"
-                   f"下降得越来越陡，第一步后为 {newton[1]:.3f}，{len(newton) - 1} 次迭代后就到达计算机的舍入误差。反复代入的曲线在这个刻度上是一条直线，需要 {len(other) - 1} 轮。"))
+                   f"下降得越来越陡，第一步后为 {newton[1]:.3f}，{len(newton) - 1} 次迭代后就到达计算机的舍入误差。反复代入的曲线在这个刻度上近似一条略有起伏的直线，需要 {len(other) - 1} 轮。"))
     plot = Plot(fig, 44, top, 384, 190, (0.0, 66.0), (-15.5, 0.5))
     plot.grid(list(POWERS), [unit(POWERS[k], "pu") if k == 0 else POWERS[k] for k in POWERS], zero=False)
     plot.xticks([0, 10, 20, 30, 40, 50, 60], ["0", "10", "20", "30", "40", "50", "60"])
@@ -308,7 +308,7 @@ def load_step(power: float) -> dict:
 def fig_cases() -> Figure:
     cases = result()["cases"]
     s = size("small")
-    pitch = 58.0 if narrow() else 46.0
+    pitch = 58.0 + s * 1.3 if narrow() else 46.0      # the narrow edition names bus 3 on a second line
     low, high = 1.0 - nd.VOLTAGE_BAND, 1.0 + nd.VOLTAGE_BAND
     order = [("base", T("base case", "基本工况")), ("tap_down", T(f"tap {MINUS}1", "分接头降一档")),
              ("converter_off", T("converter 0 kW", "变换器注入 0 kW")), ("generator_on", T("generator on", "发电机组运行"))]
@@ -333,9 +333,13 @@ def fig_cases() -> Figure:
     for k, (key, name) in enumerate(order):
         y = top + k * pitch
         grid = kw(v(cases[key]["from_grid"]["power"]))
-        fig.text(plot.x, y + s * 1.0, T(f"{name}: grid {grid}", f"{name}：电网 {grid}"), "s num")
-        fig.text(plot.x + plot.w, y + s * 1.0, pu(volts[key][3]), "s num", "end")
-        strip_top, strip_bottom = y + s * 1.5, y + pitch - 3.0
+        third = T(f"bus 3 at {pu(volts[key][3])}", f"母线 3 为 {pu(volts[key][3])}")
+        if narrow():
+            fig.text(plot.x, y + s * 1.0, T(f"{name}: grid {grid},", f"{name}：电网 {grid}，"), "s num")
+            fig.text(plot.x, y + s * 2.3, third, "s num")
+        else:
+            fig.text(plot.x, y + s * 1.0, T(f"{name}: grid {grid}, {third}", f"{name}：电网 {grid}，{third}"), "s num")
+        strip_top, strip_bottom = y + s * (2.8 if narrow() else 1.5), y + pitch - 3.0
         mid = (strip_top + strip_bottom) / 2
         for value in ticks:
             fig.line(plot.px(value), strip_top, plot.px(value), strip_bottom, "grid thin")
@@ -346,9 +350,9 @@ def fig_cases() -> Figure:
             fig.dot(plot.px(volts[key][b]), mid, f"{BUS_CLASS[b]}f")
     fig.cursor = s * 1.6
     fig.legend([("dot", f"{BUS_CLASS[b]}f", bus(b)) for b in (2, 3, 4)] + [("dash", "sec", T("edges of the assumed band", "假设的允许范围上下限"))])
-    fig.note(T(f"Each row names what the grid supplies at bus 1 and, at the right, the voltage of bus 3. Tap {MINUS}1: one step down on the 11 kV winding. With the converter at 0 kW no current flows in "
+    fig.note(T(f"Each row names what the grid supplies at bus 1 and the voltage of bus 3. Tap {MINUS}1: one step down on the 11 kV winding. With the converter at 0 kW no current flows in "
                "cable B, so bus 4 has the voltage of bus 2 and its dot covers that of bus 2.",
-               "每行标出电网在母线 1 送入的功率，右端是母线 3 的电压。分接头降一档：11 kV 绕组少一档匝数。变换器注入 0 kW 时电缆 B 中没有电流，所以母线 4 的电压等于母线 2 的电压，它的点盖住了母线 2 的点。"))
+               "每行标出电网在母线 1 送入的功率和母线 3 的电压。分接头降一档：11 kV 绕组少一档匝数。变换器注入 0 kW 时电缆 B 中没有电流，所以母线 4 的电压等于母线 2 的电压，它的点盖住了母线 2 的点。"))
     return fig
 
 

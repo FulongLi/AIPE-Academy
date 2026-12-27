@@ -16,9 +16,9 @@ A fault must be switched off quickly, and only the faulted part should lose its 
 
 *Figure 1. The protection of the course network: two relays in series, each with its current transformer and its breaker, and a fuse at the load.*
 
-Protection must notice every fault, switch off the faulted part and nothing else, and do so before the current does damage.
+Protection must notice every fault, switch off the faulted part and nothing else, before the current does damage.
 
-An instrument transformer, here a current transformer, gives a small copy of the current in the line. A relay compares that copy with its settings, and a circuit breaker interrupts the current when the relay trips it. A fuse is all three in one part: cheap and fast, but it cannot be set and is replaced after it has melted.
+An instrument transformer, here a current transformer, gives a small copy of the current in the line. A relay compares that copy with its settings, and a circuit breaker interrupts the current when the relay trips it. A fuse is all three in one part: cheap and fast, but it cannot be set and melts only once.
 
 The network and every setting are representative and assumed: they describe no real site and follow no standard. Every result is a model result, not a measurement.
 
@@ -36,7 +36,7 @@ $$
 
 Cable A carries at most 64.2 A, its load at nominal voltage, and the incomer of bus 2 at most the rated current of T1, 144.3 A. The pick-up currents are 100 A and 180 A.
 
-The smallest fault current is not the three-phase one. At bus 3, [Unbalanced faults](unbalanced-faults.md) found 0.76 kA for one phase to earth, against the 1.31 kA of [Three-phase faults and the short-circuit level](symmetrical-fault-currents.md); at bus 2 the three-phase fault gives 3.22 kA.
+The smallest fault current is not the three-phase one. At bus 3, [Unbalanced faults](unbalanced-faults.md) found 0.76 kA for one phase to earth, against the 1.31 kA of [three-phase faults](symmetrical-fault-currents.md); at bus 2 the three-phase fault gives 3.22 kA.
 
 ## A relay that waits less for a larger current
 
@@ -58,9 +58,9 @@ Here $$t$$ is the operating time in s, $$M$$ the current as a multiple of the pi
 
 *Figure 4. Operating times of the two relays against the fault current that both carry. On the AIPE website the fault current can be changed.*
 
-A fault on cable A sends the same current through both relays. The relay of cable A must trip first; the incomer relay is its backup and waits longer by a grading margin, here an assumed 0.3 s. The margin covers the time the breaker needs and the errors of both relays.
+With the grid alone, a fault on cable A sends the same current through both relays; the generator set at bus 2 or the converter's 19.2 A would add to the relay of cable A only. The relay of cable A must trip first; the incomer relay is its backup and waits longer by a grading margin, here an assumed 0.3 s. It covers the breaker's time and the errors of both relays.
 
-The design holds no time setting for cable A. This lesson asks its relay to clear a three-phase fault at bus 3 after one margin, which leaves room for the fuse below it.
+The design holds no time setting for cable A. This lesson asks its relay to clear a three-phase fault at bus 3 after one margin, leaving room for the fuse below.
 
 ## Where the margin is smallest
 
@@ -68,19 +68,19 @@ The design holds no time setting for cable A. This lesson asks its relay to clea
 
 *Figure 5. The margin between the two relays over the fault currents of cable A, for two settings of the incomer relay.*
 
-Both curves fall as the current grows, and so does the distance between them. Settings that keep the margin for the fault at bus 3 leave only 0.107 s for a fault just behind the relay of cable A, at 3.22 kA.
+With this law and these settings both curves fall as the current grows, and so does their distance: the margin is a difference of terms in $$1/(M - 1)$$. Settings that keep the margin for the fault at bus 3 leave only 0.107 s for a fault just behind the relay of cable A, at 3.22 kA.
 
-Two relays are therefore graded at the largest fault current that both can carry. The price is time at the far end: the incomer relay then waits 1.12 s for the fault at bus 3.
+The rule: check the margin at the largest fault current both relays carry, and grade there. The price is time at the far end: the incomer relay then waits 1.12 s for the fault at bus 3.
 
 ## When a converter feeds the fault
 
-![Five dots on a logarithmic scale of current: the fault fed by the converter alone lies left of the largest load current, and both lie in a shaded band below the two pick-up currents; the smallest fault fed by the grid lies far to the right](../../../assets/power-systems/network-analysis/ps10-island.svg)
+![Five dots on a logarithmic scale of current: the fault fed by the converter alone lies just right of the converter's rated current, and both lie in a shaded band below the two pick-up currents; the smallest fault fed by the grid lies far to the right](../../../assets/power-systems/network-analysis/ps10-island.svg)
 
-*Figure 6. A fault fed by the converter alone, beside the load current, the pick-up currents and the smallest fault fed by the grid.*
+*Figure 6. A fault fed by the converter alone, beside the converter's rated current, the pick-up currents and the smallest fault fed by the grid.*
 
-All of this rests on a fault current many times the load current. A converter does not give that: its switches cannot carry much more than rated current, so its control limits the current, here to an assumed 1.2 times the rated current, 19.2 A.
+All of this rests on a fault current many times the load current. A converter does not give that: its control limits the current to protect the switches, here to an assumed 1.2 times the rated current: 19.2 A against 16.0 A at full load.
 
-Open the breaker at bus 1 and let the converter feed the island alone. A fault on cable A then draws 19.2 A, less than the load current, and neither relay operates.
+Open the breaker at bus 1 and let the converter feed the island alone. A fault on cable A then draws those 19.2 A, far below both pick-up currents, and neither relay operates.
 
 Such a network is protected by other signs of a fault. Voltage-based protection acts on the collapse of the voltage, directional protection on the direction of the fault power. Differential protection compares the currents at the two ends of an element, which needs communication.
 
@@ -123,13 +123,13 @@ Predict first: the third command makes cable A twice as long, a variation of the
 2. $$100/64.2$$ = 1.56 and $$764.6/100$$ = 7.6, with the earth-fault current of 764.6 A.
 3. $$M$$ is 32.18 and 17.88. The relay of cable A operates after 0.116 s and the incomer relay after 0.223 s: a margin of 0.107 s.
 4. At 1.309 kA, $$M$$ is 13.09 and 7.27. The settings are $$0.2 \times 12.09/10$$ = 0.242 and $$0.5 \times 6.27/10$$ = 0.314.
-5. The converter limits its current to 19.2 A, which is 0.19 of the lower pick-up current and less than the load current. Protection that acts on the voltage, on the direction of the fault power or on the difference of the currents at two ends does not need a large current.
+5. The converter limits its current to 19.2 A, which is 1.2 times its rated 16.0 A and 0.19 of the lower pick-up current. Protection that acts on the voltage, on the direction of the fault power or on the difference of the currents at two ends does not need a large current.
 
 </details>
 
 ## Where AIPE uses this
 
-No AIPE tool sets or grades relays yet. The relay law, the pick-up currents and the grading margin are part of the running design in `labs/power-systems/network_design.py`.
+No AIPE tool sets or grades relays yet. The settings are part of the running design in `labs/power-systems/network_design.py`.
 
 ## Sources
 

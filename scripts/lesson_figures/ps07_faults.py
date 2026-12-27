@@ -8,11 +8,11 @@ import math
 
 import network_design as nd
 import ps_faults as lab
-from figure_tools import Figure, Plot, Schematic, T, both, size, sym, unit, units, v
+from figure_tools import Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
 
 OUT = "assets/power-systems/network-analysis"
 PREFIX = "ps07-"
-IK = sym("I", "k")
+IK = sym("I", "sc")
 SQRT2 = "\u221a2"
 
 
@@ -91,7 +91,7 @@ def fig_equivalent() -> Figure:
     fig.note(T(f"Impedances in series add: {total} pu, a magnitude of {v(at3['magnitude']):.4f} pu. The fault current is 1 pu divided by it: "
                f"{v(at3['current_pu']):.2f} pu, {ka(at3['current'])} at 400 V (RMS, symmetrical).",
                f"串联阻抗相加：{total} pu，模为 {v(at3['magnitude']):.4f} pu。短路电流等于 1 pu 除以它：{v(at3['current_pu']):.2f} pu，"
-               f"在 400 V 下为 {ka(at3['current'])}（有效值，对称分量）。"))
+               f"在 400 V 下为 {ka(at3['current'])}（有效值，周期分量）。"))
     return fig
 
 
@@ -108,7 +108,7 @@ def fig_buses() -> Figure:
                                                        "离变压器越远，短路电流越小，母线越弱"),
                  T("Three-phase fault current from the grid at each 400 V bus in kA (RMS, symmetrical; lower scale) and the same as a short-circuit power in MVA "
                    "(upper scale). Nominal voltage before the fault, load neglected. A calculation on assumed data, not a measurement",
-                   "各 400 V 母线上由电网提供的三相短路电流，单位 kA（有效值，对称分量；下方刻度），以及同一个量表示成的短路容量，单位 MVA（上方刻度）。"
+                   "各 400 V 母线上由电网提供的三相短路电流的周期分量有效值，下方刻度，单位 kA；上方刻度是同一个量表示成的短路容量，单位 MVA。"
                    "故障前为额定电压，忽略负载。基于假设数据的计算结果，不是测量值"),
                  T("Three horizontal bars with two scales, kiloamperes below and megavolt-amperes above. " + " ".join(
                      f"Bus {k}: an impedance of {v(row['magnitude']):.4f} per unit gives {ka(row['current'])} and {mva(row['short_circuit_power'])}." for k, row in rows),
@@ -118,7 +118,10 @@ def fig_buses() -> Figure:
     per_mva = 1e6 / (math.sqrt(3.0) * nd.V_BASE_LV) / 1e3   # kA for one MVA at 400 V
     for value in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5):
         fig.line(plot.px(value), plot.y, plot.px(value), plot.y + plot.h, "grid thin")
-    plot.xticks([0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5], ["0", "0.5", "1", "1.5", "2", "2.5", "3", unit("3.5", "kA")])
+    if narrow():      # whole kiloamperes only, so that the last tick keeps its unit and stands clear of the edge
+        plot.xticks([0.0, 1.0, 2.0, 3.0], ["0", "1", "2", "3 kA"])
+    else:
+        plot.xticks([0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5], ["0", "0.5", "1", "1.5", "2", "2.5", "3", unit("3.5", "kA")])
     plot.xaxis()
     fig.line(plot.x, plot.y, plot.x + plot.w, plot.y, "zero thin")
     for level in (0.0, 0.5, 1.0, 1.5, 2.0):
@@ -149,7 +152,7 @@ def fig_sources() -> Figure:
                  T("A fault at bus 2 and the three sources that feed it, one phase, per unit on 100 kVA: two voltage sources behind impedances and one current source at "
                    "its limit. Currents RMS, symmetrical, first cycles. Calculated from assumed data; the converter's limit is assumed",
                    "母线 2 的短路和向它供电的三个电源，取一相，以 100 kVA 为基准的标幺值：两个阻抗后面的电压源和一个处于限值的电流源。"
-                   "电流为有效值、对称分量、最初几个周波。由假设数据计算；变换器的电流限值是假设值"),
+                   "电流为有效值、周期分量、最初几个周波。由假设数据计算；变换器的电流限值是假设值"),
                  T(f"A circuit with an upright busbar, bus 2, and a fault from it to the reference at the right. Three branches reach the busbar from the left. "
                    f"The first is the grid with the transformer: a source of 1 per unit behind {z_text(r['buses']['2']['impedance'])} per unit, giving "
                    f"{ka(a['grid']['current'])}. The second is the generator set: a source of 1 per unit behind its subtransient reactance of "
@@ -188,19 +191,19 @@ def fig_offset() -> Figure:
     top = s * 2.4
     rows = [(2, r["buses"]["2"]), (3, r["buses"]["3"])]
     fig = Figure(top + 2 * panel + gap + s * 2.2, T("The current cannot jump: a decaying offset joins the symmetrical current, and lasts longer where the path is reactive",
-                                                    "电流不能突变：对称电流上叠加一个衰减的直流分量，路径的电抗成分越大，它持续得越久"),
-                 T(f"Instantaneous fault current of one phase against time in ms, in units of the peak {SQRT2}{{I}} of the symmetrical current, for the instant of the "
+                                                    "电流不能突变：周期分量上叠加一个衰减的非周期分量（直流分量），路径的电抗成分越大，它持续得越久"),
+                 T(f"Instantaneous fault current of one phase against time in ms, in units of the peak of the symmetrical current, {SQRT2} times its RMS value, for the instant of the "
                    "largest offset; fault at bus 2 above, at bus 3 below. Calculated from assumed data, not measured".replace("{I}", " I"),
-                   f"一相短路电流的瞬时值随时间（ms）的变化，以对称电流的峰值 {SQRT2} I 为单位，对应直流分量最大的短路时刻；上图为母线 2 短路，下图为母线 3 短路。"
+                   f"一相短路电流的瞬时值随时间（ms）的变化，以周期分量的峰值、即其有效值的 {SQRT2} 倍为单位，对应非周期分量最大的短路时刻；上图为母线 2 短路，下图为母线 3 短路。"
                    "由假设数据计算，不是测量值"),
                  T(f"Two plots over 60 milliseconds, three cycles. In each a sine wave of amplitude 1, the symmetrical current, starts at its negative peak; a "
                    f"dashed curve, the offset, starts at plus 1 and decays; their sum, the fault current, starts at zero. For the fault at bus 2 the offset "
                    f"decays with a time constant of {1e3 * v(rows[0][1]['time_constant']):.1f} milliseconds and the first peak reaches "
                    f"{v(rows[0][1]['peak_factor']):.3f}. For the fault at bus 3 the time constant is {1e3 * v(rows[1][1]['time_constant']):.1f} milliseconds, "
                    f"the offset is gone within the first half cycle and the first peak is {v(rows[1][1]['peak_factor']):.3f}.",
-                   f"两幅 60 毫秒（三个周波）的曲线图。每幅图中，幅值为 1 的正弦波是对称电流，从负峰值开始；虚线是直流分量，从正 1 开始衰减；两者之和是短路电流，"
-                   f"从零开始。母线 2 短路时，直流分量的时间常数为 {1e3 * v(rows[0][1]['time_constant']):.1f} 毫秒，第一个峰值达到 "
-                   f"{v(rows[0][1]['peak_factor']):.3f}。母线 3 短路时，时间常数为 {1e3 * v(rows[1][1]['time_constant']):.1f} 毫秒，直流分量在前半个周波内就已消失，"
+                   f"两幅 60 毫秒（三个周波）的曲线图。每幅图中，幅值为 1 的正弦波是周期分量，从负峰值开始；虚线是非周期分量，从正 1 开始衰减；两者之和是短路电流，"
+                   f"从零开始。母线 2 短路时，非周期分量的时间常数为 {1e3 * v(rows[0][1]['time_constant']):.1f} 毫秒，第一个峰值达到 "
+                   f"{v(rows[0][1]['peak_factor']):.3f}。母线 3 短路时，时间常数为 {1e3 * v(rows[1][1]['time_constant']):.1f} 毫秒，非周期分量在前半个周波内就已消失，"
                    f"第一个峰值为 {v(rows[1][1]['peak_factor']):.3f}。"))
     for k, (number, row) in enumerate(rows):
         y = top + k * (panel + gap)
@@ -218,9 +221,9 @@ def fig_offset() -> Figure:
                  T(f"{v(row['peak_factor']):.3f}: {ka(row['first_peak'])} peak", f"{v(row['peak_factor']):.3f}：峰值 {ka(row['first_peak'])}"), "s num")
         fig.text(plot.x, y - s * 0.9, T(f"fault at bus {number}: time constant {1e3 * v(row['time_constant']):.1f} ms",
                                                  f"母线 {number} 短路：时间常数 {1e3 * v(row['time_constant']):.1f} ms"), "s num")
-        plot.xticks([0, 10, 20, 30, 40, 50, 60], ["0", "10", "20", "30", "40", "50", unit("60", "ms")])
+        plot.xticks([0, 10, 20, 30, 40, 50, 60], ["0", "10", "20", "30", "40", "50", "60 ms"])
     fig.cursor = s * 1.4
-    fig.legend([("line", "s1", T("fault current", "短路电流")), ("line", "s3", T("symmetrical current", "对称电流")), ("dash", "s2", T("decaying offset", "衰减的直流分量"))])
+    fig.legend([("line", "s1", T("fault current", "短路电流")), ("line", "s3", T("symmetrical current", "周期分量")), ("dash", "s2", T("decaying offset", "衰减的非周期分量"))])
     fig.note(T(f"One unit is {SQRT2} times the RMS fault current of the bus: {ka(rows[0][1]['symmetrical_peak'])} at bus 2, {ka(rows[1][1]['symmetrical_peak'])} at bus 3. "
                "The grid's part only; the generator set is off.",
                f"一个单位等于该母线短路电流有效值的 {SQRT2} 倍：母线 2 为 {ka(rows[0][1]['symmetrical_peak'])}，母线 3 为 {ka(rows[1][1]['symmetrical_peak'])}。"
@@ -259,7 +262,7 @@ def fig_place(distance: float | None = None) -> Figure:
                            "故障点沿电缆越远，短路电流越小，它后面母线上剩下的电压越高"),
                  T("Three-phase fault on cable A against its distance from bus 2 in m: above, the fault current from the grid in kA (RMS, symmetrical); below, the "
                    "voltage that remains at bus 2 during the fault, per unit. Load neglected. Calculated from assumed data, not measured",
-                   "电缆 A 上的三相短路，横轴为故障点到母线 2 的距离（m）：上图是电网提供的短路电流，单位 kA（有效值，对称分量）；"
+                   "电缆 A 上的三相短路，横轴是故障点到母线 2 的距离，单位 m。上图是电网提供的短路电流的周期分量有效值，单位 kA；"
                    "下图是故障期间母线 2 的残余电压，标幺值。忽略负载。由假设数据计算，不是测量值"),
                  T(f"Two curves over the 400 metres of cable A, from bus 2 on the left to bus 3 on the right. The upper one, the fault current, falls from "
                    f"{ka(place_row(0.0)['current'])} to {ka(place_row(nd.CABLE_A_LENGTH)['current'])}. The lower one, the voltage that remains at bus 2, rises from zero to "
@@ -282,7 +285,7 @@ def fig_place(distance: float | None = None) -> Figure:
         fig.line(plot.px(distance), plot.y, plot.px(distance), plot.y + plot.h, "sec thin dash")
         plot.xaxis()
     upper.xticks([0, 400], [bus(2), bus(3)])
-    lower.xticks([0, 100, 200, 300, 400], ["0", "100", "200", "300", unit("400", "m")])
+    lower.xticks([0, 100, 200, 300, 400], ["0", "100", "200", "300", "400 m"])
     upper.marker(distance, v(row["current"]) / 1e3, "s1f")
     lower.marker(distance, v(row["voltage_bus_2"]), "s2f")
     lines = [T(f"fault {distance:.0f} m from bus 2: {values[0][1]} from the grid", f"故障点距母线 2 {distance:.0f} m：电网提供 {values[0][1]}"),

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 750.32" width="290" height="494.53" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">A larger zero-sequence impedance means less current in an earth fault and more voltage on the healthy phases</title>
-<desc id="figure-desc">Two plots against the zero-sequence impedance of the cable, from 1 to 6 times its positive-sequence impedance. Above, the earth-fault current falls along a curve, with a dashed line at the three-phase fault current of 1.31 kA. Below, the voltages of the two healthy phases rise along two curves towards a dashed line at 1.73 per unit, the value with an isolated star point. At 3 times the current is 0.89 kA, 68 % of the three-phase current, and the healthy phases stand at 1.13 pu and 1.26 pu.</desc>
+<desc id="figure-desc">Two plots against the zero-sequence impedance of the cable, from 1 to 6 times its positive-sequence impedance. Above, the earth-fault current falls along a curve; at 1 times it is slightly above the dashed line at the three-phase fault current of 1.31 kA, and it lies below from there on. Below, the voltages of the two healthy phases rise along two curves towards a dashed line at 1.73 per unit, the value with an isolated star point. At 3 times the current is 0.89 kA, 68 % of the three-phase current, and the healthy phases stand at 1.13 pu and 1.26 pu.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">A larger zero-sequence impedance means</text>
 <text x="6" y="51.28" class="t">less current in an earth fault and</text>
@@ -18,9 +18,7 @@
 <line x1="58" y1="89.36" x2="424" y2="89.36" class="grid thin"/>
 <text x="48.9" y="95.2" class="s secf num" text-anchor="end">0.5</text>
 <line x1="58" y1="62.69" x2="424" y2="62.69" class="grid thin"/>
-<text x="48.9" y="68.54" class="s secf num" text-anchor="end">1.0</text>
-<line x1="58" y1="36.03" x2="424" y2="36.03" class="grid thin"/>
-<text x="48.9" y="41.87" class="s secf num" text-anchor="end">1.5</text>
+<text x="48.9" y="68.54" class="s secf num" text-anchor="end">1 kA</text>
 <line x1="58" y1="116.03" x2="424" y2="116.03" class="zero thin"/>
 <line x1="58" y1="46.22" x2="424" y2="46.22" class="sec dash"/>
 <text x="417.93" y="38.71" class="s secf" text-anchor="end">three-phase fault: 1.31 kA</text>
@@ -29,13 +27,11 @@
 <circle cx="207.11" cy="68.5" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <line x1="58" y1="116.03" x2="424" y2="116.03" class="zero thin"/>
 <line x1="58" y1="244.08" x2="424" y2="244.08" class="grid thin"/>
-<text x="48.9" y="249.92" class="s secf num" text-anchor="end">1.0</text>
+<text x="48.9" y="249.92" class="s secf num" text-anchor="end">1 pu</text>
 <line x1="58" y1="222.08" x2="424" y2="222.08" class="grid thin"/>
 <text x="48.9" y="227.92" class="s secf num" text-anchor="end">1.2</text>
 <line x1="58" y1="200.08" x2="424" y2="200.08" class="grid thin"/>
 <text x="48.9" y="205.92" class="s secf num" text-anchor="end">1.4</text>
-<line x1="58" y1="178.08" x2="424" y2="178.08" class="grid thin"/>
-<text x="48.9" y="183.92" class="s secf num" text-anchor="end">1.6</text>
 <line x1="58" y1="163.56" x2="424" y2="163.56" class="sec dash"/>
 <text x="64.07" y="181.92" class="s secf" text-anchor="start">star point isolated: 1.73 pu</text>
 <line x1="207.11" y1="215.22" x2="207.11" y2="266.08" class="sec thin"/>

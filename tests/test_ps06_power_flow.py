@@ -37,7 +37,7 @@ class NewtonRaphsonPowerFlow(course.LessonChecks, unittest.TestCase):
     INTERACTIVE = ("ps06-load",)
     # The design: a load of 40 kW at power factor 0.9, the converter's 10 kW, the base of 100 kVA, the 11 kV winding,
     # the generator set's 30 kW, the cable rating of 200 A; the variation of the load up to 60 kW, with its step at 45 kW.
-    GIVEN = ["40", "0.9", "10", "100", "11", "30", "200", "60", "45"]
+    GIVEN = ["40", "0.9", "10", "100", "11", "30", "200", "60", "45", "2.5"]
 
     @classmethod
     def setUpClass(cls):
@@ -116,9 +116,22 @@ class NewtonRaphsonPowerFlow(course.LessonChecks, unittest.TestCase):
             self.assertLess(after, before ** 1.5)
         # Substitution removes a fixed share per sweep: the ratio of neighbouring mismatches stays the same.
         sweeps = [v(x) for x in self.r["substitution"]["largest_mismatch"]]
-        ratios = [b / a for a, b in zip(sweeps[10:40], sweeps[11:41])]
-        self.assertLess(max(ratios) - min(ratios), 0.03)
-        self.assertGreater(min(ratios), 0.5)
+        # Both curves of the figure use one measure: the largest of the mismatches of P and of Q at buses 2, 3 and 4.
+        self.assertEqual(len(sweeps), self.r["substitution"]["sweeps"] + 1)
+        self.assertAlmostEqual(sweeps[0], history[0], places=12)
+        wanted = {2: 0j, 3: -nd.load(), 4: complex(nd.CONVERTER_POWER / nd.S_BASE, 0.0)}
+        y = ps_network.admittance_matrix(ps_network.Case())
+        for k in (0, 1, 2, 10, 40):
+            voltage = ps_network.solve(sweeps=k)["history"][-1]
+            delta = [wanted[b] - voltage[b - 1] * sum(y[b - 1][m] * voltage[m] for m in range(4)).conjugate() for b in (2, 3, 4)]
+            self.assertAlmostEqual(sweeps[k], max(max(abs(d.real), abs(d.imag)) for d in delta), places=12)
+            self.assertLessEqual(sweeps[k], ps_network.solve(sweeps=k)["mismatch"] + 1e-15)
+        # (The largest of P and Q changes from bus to bus, so single sweeps differ; twenty sweeps together do not.)
+        ratios = [b / a for a, b in zip(sweeps, sweeps[1:])]
+        self.assertTrue(all(0.5 < ratio < 0.95 for ratio in ratios), ratios)
+        average = [(sweeps[k + 20] / sweeps[k]) ** (1 / 20) for k in range(0, 43)]
+        self.assertLess(max(average) - min(average), 0.03)
+        self.assertTrue(0.6 < min(average) < max(average) < 0.75, average)
         # Six unknowns with three PQ buses, five when bus 2 holds its voltage; as many equations.
         self.assertEqual((len(n["unknowns"]), len(n["equations"])), (6, 6))
         self.assertEqual((len(self.on["newton"]["unknowns"]), len(self.on["newton"]["equations"])), (5, 5))

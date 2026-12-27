@@ -176,9 +176,9 @@ def fig_law() -> Figure:
                    f"动作时间（s）随动作电流倍数 M 的变化，两轴均为对数刻度，采用课程设计假设的规律，A = {a:.0f} s、B = 1：时间整定系数为 1 和 {tms:.3f}。不是测量值"),
                  T(f"Two falling curves of the same shape on logarithmic scales, from just above M = 1 to M = 40. With the time setting 1 the relay "
                    f"takes {a:.0f} s at twice the pick-up current and 1 s at eleven times. With the time setting {tms:.3f} every time is {tms:.3f} of that: "
-                   f"{sec(tms * a, 2)} at twice the pick-up current. Both curves rise without limit as M comes down to 1.",
+                   f"{sec(tms * a, 2)} at twice the pick-up current and {sec(tms, 2)} at eleven times. Both curves rise without limit as M comes down to 1.",
                    f"对数刻度上两条形状相同的下降曲线，从略大于 M = 1 到 M = 40。时间整定系数为 1 时，继电器在两倍动作电流下需要 {a:.0f} s，在十一倍时需要 1 s。"
-                   f"时间整定系数为 {tms:.3f} 时，每个时间都是它的 {tms:.3f} 倍：两倍动作电流下为 {sec(tms * a, 2)}。M 降到 1 时两条曲线都无限上升。"))
+                   f"时间整定系数为 {tms:.3f} 时，每个时间都是它的 {tms:.3f} 倍：两倍动作电流下为 {sec(tms * a, 2)}，十一倍时为 {sec(tms, 2)}。M 降到 1 时两条曲线都无限上升。"))
     plot = Plot(fig, 44.0, s * 1.2, 380.0, 200.0, (0.0, lg(40.0)), (-1.0, 2.0))
     plot.grid([-1.0, 0.0, 1.0, 2.0], ["0.1", "1", "10", "100 s"], zero=False)
     marks = [1.0, 2.0, 5.0, 11.0, 20.0, 40.0]
@@ -191,6 +191,7 @@ def fig_law() -> Figure:
     plot.label(lg(2.0), lg(a), sec(a, 0), dx=units(8), dy=-units(6), cls="s num")
     plot.label(lg(11.0), 0.0, sec(1.0, 0), dx=units(8), dy=-units(6), cls="s num")
     plot.label(lg(2.0), lg(tms * a), sec(tms * a, 2), anchor="end", dx=-units(8), dy=units(12), cls="s num")
+    plot.label(lg(11.0), lg(tms), sec(tms, 2), anchor="end", dx=-units(8), dy=units(12), cls="s num")
     fig.cursor = s * 0.4
     fig.legend([("line", "s1", T("time setting 1", "时间整定系数 1")), ("line", "s2", T(f"time setting {tms:.3f}, the relay of cable A", f"时间整定系数 {tms:.3f}，电缆 A 的继电器"))])
     fig.note(T("At or below the pick-up current (M = 1) the relay does not operate. The law and its constants are the design's own and are taken from no standard.",
@@ -343,41 +344,46 @@ def fig_margin() -> Figure:
 def fig_island() -> Figure:
     r = result()
     island, w, faults = r["island"], r["pickup_window"], r["faults"]
-    rows = [(T("fault fed by the converter alone", "仅由变换器供电的故障"), v(island["fault_current"]), "s4", 1),
-            (T("largest load current of cable A", "电缆 A 的最大负载电流"), v(w["feeder"]["largest_load"]), "s3", 1),
-            (T("pick-up current, relay of cable A", "电缆 A 继电器的动作电流"), v(w["feeder"]["pickup"]), "s1", 0),
-            (T("pick-up current, incomer relay", "进线继电器的动作电流"), v(w["incomer"]["pickup"]), "s1", 0),
-            (T("smallest fault fed by the grid", "电网供电的最小短路电流"), v(faults["bus_3_earth"]), "s2", 1)]
+    rated = v(island["converter_rated_current"])
+    # Each row: its name and its value at the left, on the line of its own dot.
+    rows = [(T("fault, converter alone", "变换器单独供电的故障"), v(island["fault_current"]), "s4", 1),
+            (T("converter, rated", "变换器的额定电流"), rated, "s3", 1),
+            (T("pick-up, cable A", "电缆 A 继电器动作电流"), v(w["feeder"]["pickup"]), "s1", 0),
+            (T("pick-up, incomer", "进线继电器动作电流"), v(w["incomer"]["pickup"]), "s1", 0),
+            (T("smallest grid fault", "电网供电最小短路电流"), v(faults["bus_3_earth"]), "s2", 1)]
     s = size("small")
-    pitch = 38.0
+    pitch = 56.0 if narrow() else 40.0     # two lines of text beside every row
     top = s * 1.2
-    fig = Figure(top + pitch * len(rows) + s * 2.2, T("A fault fed by the converter alone carries less current than the load, far below both pick-up currents",
-                                                       "仅由变换器供电的故障，电流比负载电流还小，远低于两个动作电流"),
+    fig = Figure(top + pitch * len(rows) + s * 2.2, T("A fault fed by the converter alone draws little more than its rated current, far below both pick-up currents",
+                                                       "仅由变换器供电的故障，电流只比它的额定电流略大，远低于两个动作电流"),
                  T(f"RMS phase currents at 400 V on a logarithmic scale; the converter limits its current to {v(island['current_limit']):.1f} times its rated "
                    f"current, an assumed limit. A calculation, not a measurement",
                    f"400 V 侧的相电流有效值，对数刻度；变换器把电流限制在额定电流的 {v(island['current_limit']):.1f} 倍，这是假设的限值。计算结果，不是测量值"),
-                 T(f"Five rows on a logarithmic scale of current from 10 A to 10 kA, each with one dot. The fault fed by the converter alone stands at "
-                   f"{amp(v(island['fault_current']))}, the largest load current of cable A at {amp(v(w['feeder']['largest_load']))}, the two pick-up currents "
-                   f"at {amp(v(w['feeder']['pickup']), 0)} and {amp(v(w['incomer']['pickup']), 0)}, and the smallest fault fed by the grid at "
+                 T(f"Five rows on a logarithmic scale of current from 10 A to 10 kA, each named at the left and with one dot. The fault fed by the converter "
+                   f"alone stands at {amp(v(island['fault_current']))}, just right of the converter's rated current of {amp(rated)}; the two pick-up currents "
+                   f"stand at {amp(v(w['feeder']['pickup']), 0)} and {amp(v(w['incomer']['pickup']), 0)}, and the smallest fault fed by the grid at "
                    f"{amp(v(faults['bus_3_earth']))}. A shaded band covers the currents below the lower pick-up current; the converter's fault lies inside it.",
-                   f"电流对数刻度（10 A 到 10 kA）上的五行，每行一个点。仅由变换器供电的故障位于 {amp(v(island['fault_current']))}，电缆 A 的最大负载电流位于 "
-                   f"{amp(v(w['feeder']['largest_load']))}，两个动作电流位于 {amp(v(w['feeder']['pickup']), 0)} 和 {amp(v(w['incomer']['pickup']), 0)}，"
+                   f"电流对数刻度（10 A 到 10 kA）上的五行，每行左边写着名称，行上有一个点。仅由变换器供电的故障位于 {amp(v(island['fault_current']))}，"
+                   f"紧挨在变换器额定电流 {amp(rated)} 的右边；两个动作电流位于 {amp(v(w['feeder']['pickup']), 0)} 和 {amp(v(w['incomer']['pickup']), 0)}，"
                    f"电网供电的最小短路电流位于 {amp(v(faults['bus_3_earth']))}。阴影带覆盖低于较低动作电流的范围，变换器供电的故障电流落在其中。"))
-    plot = Plot(fig, 20.0, top, 400.0, pitch * len(rows), (1.0, 4.0), (0.0, 1.0))
+    left = 196.0 if narrow() else 176.0
+    plot = Plot(fig, left, top, 420.0 - left, pitch * len(rows), (1.0, 4.0), (0.0, 1.0))
     log_ticks(plot, [1.0, 2.0, 3.0, 4.0], ["10 A", "100 A", "1 kA", "10 kA"])
     plot.xaxis()
     plot.band(1.0, lg(v(w["feeder"]["pickup"])))
     for k, (name, value, cls, digits) in enumerate(rows):
-        y = top + k * pitch + pitch * 0.72
+        y = top + k * pitch + pitch * 0.5
         fig.line(plot.x, y, plot.x + plot.w, y, "grid thin")
-        fig.text(plot.x + plot.w, y - pitch * 0.34, T(f"{name}: {amp(value, digits)}", f"{name}：{amp(value, digits)}"), "s num", "end")
+        fig.text(6.0, y - s * 0.15, name, "s")
+        fig.text(6.0, y + s * 1.05, amp(value, digits), "s num")
         fig.dot(plot.px(lg(value)), y, cls + "f")
     fig.cursor = s * 0.4
     fig.legend([("box", "accent", T("below both pick-up currents: no overcurrent relay operates", "低于两个动作电流：过电流继电器都不动作"))])
-    fig.note(T(f"The converter's {amp(v(island['fault_current']))} is {v(island['feeder_multiple']):.2f} of the lower pick-up current: no overcurrent relay of this network operates. "
-               f"The grid feeds at least {v(island['grid_fault_over_converter_fault']):.0f} times as much into the same cable.",
-               f"变换器的 {amp(v(island['fault_current']))} 是较低动作电流的 {v(island['feeder_multiple']):.2f} 倍：本网络的过电流继电器都不动作。"
-               f"电网向同一条电缆提供的短路电流至少是它的 {v(island['grid_fault_over_converter_fault']):.0f} 倍。"))
+    fig.note(T(f"The converter's {amp(v(island['fault_current']))} is {v(island['current_limit']):.1f} times its rated {amp(rated)} and {v(island['feeder_multiple']):.2f} of the lower "
+               f"pick-up current: no overcurrent relay of this network operates. "
+               f"The grid feeds about {v(island['grid_fault_over_converter_fault']):.0f} times as much into the same cable.",
+               f"变换器的 {amp(v(island['fault_current']))} 是它额定电流 {amp(rated)} 的 {v(island['current_limit']):.1f} 倍，是较低动作电流的 {v(island['feeder_multiple']):.2f} 倍："
+               f"本网络的过电流继电器都不动作。电网向同一条电缆提供的短路电流约是它的 {v(island['grid_fault_over_converter_fault']):.0f} 倍。"))
     return fig
 
 

@@ -38,7 +38,8 @@ class SymmetricalComponents(course.LessonChecks, unittest.TestCase):
     INTERACTIVE = ("ps08-unbalance",)
     # The operator turns by 120 degrees, its square by 240; the two voltage levels of the design, 400 V and 11 kV; the
     # step of the interactive figure that the lesson shows, phase a at 0.5 times the current of the other two.
-    GIVEN = ["120", "240", "400", "11", "0.5"]
+    # Dyn11 turns the two sequences by 30 degrees, one back and one forward.
+    GIVEN = ["120", "240", "400", "11", "0.5", "30"]
 
     @classmethod
     def setUpClass(cls):
@@ -49,7 +50,7 @@ class SymmetricalComponents(course.LessonChecks, unittest.TestCase):
     def quoted(self) -> list[str]:
         one, nets, shown, open_ = self.one, self.r["networks"], self.rows[0.5], self.rows[0.0]
         return [
-            f(v(one["load_current"]), 1, "A"), f(one["lv_sequence"]["positive"]["abs"], 1, "A"), percent(v(one["lv_unbalance"])),
+            f(v(one["load_current"]), 1, "A"), f(v(one["load_current"]), 2, "A"), f(one["lv_sequence"]["positive"]["abs"], 1, "A"), percent(v(one["lv_unbalance"])),
             f(one["hv_sequence"]["positive"]["abs"], 3, "A"), f(one["hv_line_currents"][0]["abs"], 2, "A"),
             zq(nets["positive"]), f(v(nets["positive"]["magnitude"]), 3, "pu"), zq(nets["zero"]), f(v(nets["zero"]["magnitude"]), 3, "pu"),
             f(shown["sequence"]["positive"]["abs"], 1, "A"), f(shown["sequence"]["negative"]["abs"], 1, "A"), percent(v(shown["unbalance"])),

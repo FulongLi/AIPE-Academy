@@ -1,40 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 285.61" width="720" height="467.36" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">仅由变换器供电的故障，电流比负载电流还小，远低于两个动作电流</title>
-<desc id="figure-desc">电流对数刻度（10 A 到 10 kA）上的五行，每行一个点。仅由变换器供电的故障位于 19.2 A，电缆 A 的最大负载电流位于 64.2 A，两个动作电流位于 100 A 和 180 A，电网供电的最小短路电流位于 0.76 kA。阴影带覆盖低于较低动作电流的范围，变换器供电的故障电流落在其中。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 295.61" width="720" height="483.72" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">仅由变换器供电的故障，电流只比它的额定电流略大，远低于两个动作电流</title>
+<desc id="figure-desc">电流对数刻度（10 A 到 10 kA）上的五行，每行左边写着名称，行上有一个点。仅由变换器供电的故障位于 19.2 A，紧挨在变换器额定电流 16.0 A 的右边；两个动作电流位于 100 A 和 180 A，电网供电的最小短路电流位于 0.76 kA。阴影带覆盖低于较低动作电流的范围，变换器供电的故障电流落在其中。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
-<text x="6" y="11.92" class="t">仅由变换器供电的故障，电流比负载电流还小，远低于两个动作电流</text>
+<text x="6" y="11.92" class="t">仅由变换器供电的故障，电流只比它的额定电流略大，远低于两个动作电流</text>
 <text x="6" y="22.55" class="s secf">400 V 侧的相电流有效值，对数刻度；变换器把电流限制在额定电流的 1.2 倍，这是假设的限值。计算结果，不是测量值</text>
 <g transform="translate(0 27.19)">
-<line x1="20" y1="8.8" x2="20" y2="198.8" class="grid thin"/>
-<line x1="153.33" y1="8.8" x2="153.33" y2="198.8" class="grid thin"/>
-<line x1="286.67" y1="8.8" x2="286.67" y2="198.8" class="grid thin"/>
-<line x1="420" y1="8.8" x2="420" y2="198.8" class="grid thin"/>
-<text x="20" y="207.97" class="s secf num" text-anchor="middle">10 A</text>
-<text x="153.33" y="207.97" class="s secf num" text-anchor="middle">100 A</text>
-<text x="286.67" y="207.97" class="s secf num" text-anchor="middle">1 kA</text>
-<text x="420" y="207.97" class="s secf num" text-anchor="middle">10 kA</text>
-<line x1="20" y1="198.8" x2="420" y2="198.8" class="zero thin"/>
-<rect x="20" y="8.8" width="133.33" height="190" class="accent" style="stroke:none"/>
-<line x1="20" y1="36.16" x2="420" y2="36.16" class="grid thin"/>
-<text x="420" y="23.24" class="s num" text-anchor="end">仅由变换器供电的故障：19.2 A</text>
-<circle cx="57.91" cy="36.16" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
-<line x1="20" y1="74.16" x2="420" y2="74.16" class="grid thin"/>
-<text x="420" y="61.24" class="s num" text-anchor="end">电缆 A 的最大负载电流：64.2 A</text>
-<circle cx="127.63" cy="74.16" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
-<line x1="20" y1="112.16" x2="420" y2="112.16" class="grid thin"/>
-<text x="420" y="99.24" class="s num" text-anchor="end">电缆 A 继电器的动作电流：100 A</text>
-<circle cx="153.33" cy="112.16" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
-<line x1="20" y1="150.16" x2="420" y2="150.16" class="grid thin"/>
-<text x="420" y="137.24" class="s num" text-anchor="end">进线继电器的动作电流：180 A</text>
-<circle cx="187.37" cy="150.16" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
-<line x1="20" y1="188.16" x2="420" y2="188.16" class="grid thin"/>
-<text x="420" y="175.24" class="s num" text-anchor="end">电网供电的最小短路电流：0.76 kA</text>
-<circle cx="271.13" cy="188.16" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="8.8" x2="176" y2="208.8" class="grid thin"/>
+<line x1="257.33" y1="8.8" x2="257.33" y2="208.8" class="grid thin"/>
+<line x1="338.67" y1="8.8" x2="338.67" y2="208.8" class="grid thin"/>
+<line x1="420" y1="8.8" x2="420" y2="208.8" class="grid thin"/>
+<text x="176" y="217.97" class="s secf num" text-anchor="middle">10 A</text>
+<text x="257.33" y="217.97" class="s secf num" text-anchor="middle">100 A</text>
+<text x="338.67" y="217.97" class="s secf num" text-anchor="middle">1 kA</text>
+<text x="420" y="217.97" class="s secf num" text-anchor="middle">10 kA</text>
+<line x1="176" y1="208.8" x2="420" y2="208.8" class="zero thin"/>
+<rect x="176" y="8.8" width="81.33" height="200" class="accent" style="stroke:none"/>
+<line x1="176" y1="28.8" x2="420" y2="28.8" class="grid thin"/>
+<text x="6" y="27.7" class="s" text-anchor="start">变换器单独供电的故障</text>
+<text x="6" y="36.5" class="s num" text-anchor="start">19.2 A</text>
+<circle cx="199.12" cy="28.8" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="68.8" x2="420" y2="68.8" class="grid thin"/>
+<text x="6" y="67.7" class="s" text-anchor="start">变换器的额定电流</text>
+<text x="6" y="76.5" class="s num" text-anchor="start">16.0 A</text>
+<circle cx="192.68" cy="68.8" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="108.8" x2="420" y2="108.8" class="grid thin"/>
+<text x="6" y="107.7" class="s" text-anchor="start">电缆 A 继电器动作电流</text>
+<text x="6" y="116.5" class="s num" text-anchor="start">100 A</text>
+<circle cx="257.33" cy="108.8" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="148.8" x2="420" y2="148.8" class="grid thin"/>
+<text x="6" y="147.7" class="s" text-anchor="start">进线继电器动作电流</text>
+<text x="6" y="156.5" class="s num" text-anchor="start">180 A</text>
+<circle cx="278.1" cy="148.8" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="188.8" x2="420" y2="188.8" class="grid thin"/>
+<text x="6" y="187.7" class="s" text-anchor="start">电网供电最小短路电流</text>
+<text x="6" y="196.5" class="s num" text-anchor="start">0.76 kA</text>
+<circle cx="329.19" cy="188.8" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 </g>
-<g transform="translate(0 241.61)">
+<g transform="translate(0 251.61)">
 <rect x="6" y="8.65" width="6.6" height="6.6" rx="1.22" class="accent f"/>
 <text x="16.27" y="14.3" class="s">低于两个动作电流：过电流继电器都不动作</text>
-<text x="6" y="27.87" class="s secf">变换器的 19.2 A 是较低动作电流的 0.19 倍：本网络的过电流继电器都不动作。电网向同一条电缆提供的短路电流至少是它的</text>
-<text x="6" y="38.5" class="s secf">40 倍。</text>
+<text x="6" y="27.87" class="s secf">变换器的 19.2 A 是它额定电流 16.0 A 的 1.2 倍，是较低动作电流的 0.19 倍：本网络的过电流继电器都不动作。电网向同一</text>
+<text x="6" y="38.5" class="s secf">条电缆提供的短路电流约是它的 40 倍。</text>
 </g>
 </svg>

@@ -91,7 +91,7 @@ def fig_two_phases() -> Figure:
                    "母线 3 的 b、c 两相短路（不接地与接地）时序网络的连接；以 100 kVA 为基准的标幺值。由假设数据计算，不是测量值"),
                  T(f"Two circuits, one above the other. Above, for a fault between two phases: a voltage source and the positive-sequence impedance "
                    f"feed the negative-sequence impedance in one loop, and the zero-sequence impedance stands apart, unconnected. Below, for two "
-                   f"phases to earth: the same loop with the zero-sequence impedance connected across the negative-sequence impedance. The fault "
+                   f"phases to earth: the same loop with the zero-sequence impedance connected across the negative-sequence impedance. The largest fault "
                    f"currents are {ka(two['current'])} and {ka(earth['current'])}, against {ka(three['current'])} for the three-phase fault.",
                    f"上下两个电路。上面是两相短路：电压源和正序阻抗在一个回路中向负序阻抗供电，零序阻抗单独放在一旁，没有接入。下面是两相接地短路："
                    f"同一个回路，零序阻抗并联在负序阻抗两端。短路电流分别为 {ka(two['current'])} 和 {ka(earth['current'])}，三相短路为 {ka(three['current'])}。"))
@@ -110,9 +110,9 @@ def fig_two_phases() -> Figure:
         sch.label((11, top - 2), T("two phases to earth", "两相接地短路") if with_earth else T("two phases", "两相短路"), side="above")
     sch.draw()
     fig.note(T(f"Two phases: {ka(two['current'])} in each faulted phase, {pc(two['against_three_phase'])} of the three-phase {ka(three['current'])}, and none "
-               f"to earth. Two phases to earth: {ka(earth['current'])}, and {ka(earth['earth_current'])} to earth. RMS values.",
+               f"to earth. Two phases to earth: {num(earth['phase_currents']['b']['abs'] / 1e3, 2, 'kA')} in phase b and {num(earth['phase_currents']['c']['abs'] / 1e3, 2, 'kA')} in phase c, {ka(earth['earth_current'])} to earth. RMS values.",
                f"两相短路：每个故障相 {ka(two['current'])}，为三相短路 {ka(three['current'])} 的 {pc(two['against_three_phase'])}，没有入地电流。"
-               f"两相接地短路：{ka(earth['current'])}，入地电流 {ka(earth['earth_current'])}。均为有效值。"))
+               f"两相接地短路：b 相 {num(earth['phase_currents']['b']['abs'] / 1e3, 2, 'kA')}，c 相 {num(earth['phase_currents']['c']['abs'] / 1e3, 2, 'kA')}，入地电流 {ka(earth['earth_current'])}。均为有效值。"))
     return fig
 
 
@@ -191,11 +191,11 @@ def fig_earthing(ratio: float | None = None) -> Figure:
                    "母线 3 的 a 相接地短路随电缆零序阻抗（以其正序阻抗的倍数表示）的变化：上图为电流（kA，有效值），下图为 b、c 相电压（以故障前相电压为基准的标幺值）。"
                    "由假设数据计算，不是测量值"),
                  T(f"Two plots against the zero-sequence impedance of the cable, from 1 to 6 times its positive-sequence impedance. Above, the "
-                   f"earth-fault current falls along a curve, with a dashed line at the three-phase fault current of {three:.2f} kA. Below, the "
+                   f"earth-fault current falls along a curve; at 1 times it is slightly above the dashed line at the three-phase fault current of {three:.2f} kA, and it lies below from there on. Below, the "
                    f"voltages of the two healthy phases rise along two curves towards a dashed line at {isolated:.2f} per unit, the value with an "
                    f"isolated star point. At {ratio:g} times the current is {values[0][1]}, {values[1][1]} of the three-phase current, and the "
                    f"healthy phases stand at {pu(row['voltage_b']['per_unit'])} and {pu(row['voltage_c']['per_unit'])}.",
-                   f"两幅图，横轴是电缆的零序阻抗，从其正序阻抗的 1 倍到 6 倍。上图中接地短路电流沿曲线下降，虚线是三相短路电流 {three:.2f} kA。"
+                   f"两幅图，横轴是电缆的零序阻抗，从其正序阻抗的 1 倍到 6 倍。上图中接地短路电流沿曲线下降：在 1 倍处略高于三相短路电流 {three:.2f} kA 的虚线，此后在虚线以下。"
                    f"下图中两个非故障相的电压沿两条曲线上升，趋向 {isolated:.2f} 标幺值处的虚线，即中性点不接地时的值。"
                    f"在 {ratio:g} 倍处，电流为 {values[0][1]}，是三相短路电流的 {values[1][1]}，非故障相电压为 {pu(row['voltage_b']['per_unit'])} 和 "
                    f"{pu(row['voltage_c']['per_unit'])}。"), fixed=True)
@@ -203,7 +203,8 @@ def fig_earthing(ratio: float | None = None) -> Figure:
     xs = [v(item["cable_ratio"]) for item in curves]
     ticks = [1, 2, 3, 4, 5, 6]
     upper = Plot(fig, 44, top1, 380, h1, (0.8, 6.2), (0.0, 1.8))
-    upper.grid([0.0, 0.5, 1.0, 1.5], ["0", "0.5", "1.0", unit("1.5", "kA")])
+    # No gridline where the name of a dashed line stands; the top tick carries the unit in both editions.
+    upper.grid([0.0, 0.5, 1.0], ["0", "0.5", "1 kA" if narrow() else "1.0 kA"])
     upper.reference(three)
     fig.text(upper.x + upper.w - units(4), upper.py(three) - s * 0.45, T(f"three-phase fault: {three:.2f} kA", f"三相短路：{three:.2f} kA"), "s secf", "end")
     # A thin line from each axis up to the marker of the step: it stops there, clear of the names of the dashed lines.
@@ -212,7 +213,8 @@ def fig_earthing(ratio: float | None = None) -> Figure:
     upper.marker(ratio, v(row["current"]) / 1e3, "s1f")
     upper.xaxis()
     lower = Plot(fig, 44, top2, 380, h2, (0.8, 6.2), (0.8, 1.8))
-    lower.grid([1.0, 1.2, 1.4, 1.6], ["1.0", "1.2", "1.4", unit("1.6", "pu")], zero=False)
+    # The narrow margin holds four characters, so there the unit stands with the lowest tick.
+    lower.grid([1.0, 1.2, 1.4], ["1 pu", "1.2", "1.4"] if narrow() else ["1.0", "1.2", "1.4 pu"], zero=False)
     lower.reference(isolated, T(f"star point isolated: {isolated:.2f} pu", f"中性点不接地：{isolated:.2f} pu"), above=False)
     fig.line(lower.px(ratio), lower.py(v(row["voltage_c"]["per_unit"])), lower.px(ratio), lower.y + lower.h, "sec thin")
     for key, cls in (("voltage_b", "s2"), ("voltage_c", "s3")):

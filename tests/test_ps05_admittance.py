@@ -47,7 +47,7 @@ class PowerFlowProblem(course.LessonChecks, unittest.TestCase):
         r = self.r
         branch, matrix, hand, rows = r["branches"], r["matrix"], r["by_hand"], r["rounds"]
         return [
-            c(z(branch["1-2"]["impedance"]), 4, real_digits=2), c(z(branch["2-3"]["impedance"]), 2), c(z(branch["2-4"]["impedance"]), 2),
+            c(z(branch["1-2"]["impedance"]), 5, real_digits=2), c(z(branch["2-3"]["impedance"]), 2), c(z(branch["2-4"]["impedance"]), 2),
             c(self.y("1-2"), 2), c(self.y("2-3"), 2), c(self.y("2-4"), 2),
             c(z(matrix[1][0]), 2), c(z(matrix[1][1]), 2), c(z(matrix[1][2]), 2), c(z(matrix[1][3]), 2), c(z(matrix[2][2]), 2),
             c(z(r["inputs"]["load"]), 4, real_digits=1), c(-z(hand["first_current_of_load"]), 4, real_digits=1),
