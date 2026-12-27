@@ -1,71 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 984.46" width="290" height="648.85" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 960.26" width="290" height="632.9" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">有了转子角度，这套系统就是直流调速系统的级联：转速、电流、电压</title>
-<desc id="figure-desc">一幅框图。从左到右排成一行：转速给定进入求和点，误差经过转速 PI 控制器和限幅器，限幅器的输出就是 q 轴电流给定。第二个求和点把给定与测得的两个电流比较；一个方框里是两个电流 PI 控制器和解耦，它给出两个电压指令；下一个方框用转子角度把它们从 dq 变换成三相量；逆变器及其调制器把电压加到电机上，电机的输出是转子角度和转速。电流从逆变器的输出返回第二个求和点；转速在更低一层返回第一个求和点。图下的说明指出：这幅图只画出级联，下一幅图画出位置传感器和带变换的控制器，第三幅图画出两个电流环及其解耦；d 轴电流的给定为零。</desc>
+<desc id="figure-desc">一幅框图。从左到右排成一行：转速给定进入求和点，误差经过转速 PI 控制器和限幅器，限幅器的输出就是 q 轴电流给定。第二个求和点把给定与测得的两个电流比较；一个方框里是两个电流 PI 控制器和解耦，它给出两个电压指令；下一个方框用转子角度把它们从 dq 变换成三相量；逆变器及其调制器把电压加到电机上，电机的输出是转子角度和转速。电流从逆变器的输出经过一个用转子角度把三相量变换到 dq 的方框，返回第二个求和点；转子角度和转速在更低一层经过位置传感器返回第一个求和点。图下的说明指出：下一幅图把同一结构画成硬件，第三幅图画出两个电流环及其解耦；d 轴电流的给定为零。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">有了转子角度，这套系统就是直流调速系统的级</text>
 <text x="6" y="51.28" class="t">联：转速、电流、电压</text>
 <text x="6" y="75.48" class="s secf">磁场定向控制的框图；q 轴电流给定被限制在 ±22.7 A（</text>
 <text x="6" y="99.68" class="s secf">峰值）以内</text>
 <g transform="translate(0 82.41)">
-<line x1="212.31" y1="38.37" x2="212.31" y2="59.46" class="ink"/>
-<polygon points="212.31,70.08 216.77,59.46 207.85,59.46" class="inkf" style="stroke:none"/>
-<text x="222.93" y="57.56" class="s" text-anchor="start"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m,ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<circle cx="212.31" cy="82.21" r="12.14" class="ink white"/>
-<text x="204.72" y="65.52" class="s secf" text-anchor="end">+</text>
-<text x="194.1" y="98.9" class="s secf" text-anchor="end">−</text>
-<line x1="212.31" y1="94.35" x2="212.31" y2="114.08" class="ink"/>
-<polygon points="212.31,124.7 216.77,114.08 207.85,114.08" class="inkf" style="stroke:none"/>
-<rect x="164.77" y="124.7" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
-<text x="212.31" y="150.41" class="" text-anchor="middle">PI</text>
-<text x="212.31" y="172.94" class="s secf" text-anchor="middle">转速</text>
-<line x1="212.31" y1="187.97" x2="212.31" y2="207.69" class="ink"/>
-<polygon points="212.31,218.31 216.77,207.69 207.85,207.69" class="inkf" style="stroke:none"/>
-<rect x="164.77" y="218.31" width="95.07" height="63.27" rx="7.59" class="accent f"/>
-<polyline points="192.58,245.28 203.2,245.28 221.41,227.07 232.03,227.07" class="ink"/>
-<text x="212.31" y="266.55" class="s secf" text-anchor="middle">限幅</text>
-<line x1="212.31" y1="281.58" x2="212.31" y2="302.67" class="ink"/>
-<polygon points="212.31,313.29 216.77,302.67 207.85,302.67" class="inkf" style="stroke:none"/>
-<text x="222.93" y="300.77" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q,ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<circle cx="212.31" cy="325.43" r="12.14" class="ink white"/>
-<text x="204.72" y="308.74" class="s secf" text-anchor="end">+</text>
-<text x="194.1" y="342.12" class="s secf" text-anchor="end">−</text>
-<line x1="212.31" y1="337.57" x2="212.31" y2="357.29" class="ink"/>
-<polygon points="212.31,367.91 216.77,357.29 207.85,357.29" class="inkf" style="stroke:none"/>
-<rect x="164.77" y="367.91" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
-<text x="212.31" y="393.62" class="" text-anchor="middle">2 × PI</text>
-<text x="212.31" y="416.15" class="s secf" text-anchor="middle">d、q</text>
-<line x1="212.31" y1="431.18" x2="212.31" y2="450.9" class="ink"/>
-<polygon points="212.31,461.52 216.77,450.9 207.85,450.9" class="inkf" style="stroke:none"/>
-<rect x="164.77" y="461.52" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
-<text x="212.31" y="487.23" class="" text-anchor="middle">dq → abc</text>
-<text x="212.31" y="509.76" class="s secf" text-anchor="middle">用 <tspan font-style="italic">θ</tspan></text>
-<line x1="212.31" y1="524.79" x2="212.31" y2="544.52" class="ink"/>
-<polygon points="212.31,555.14 216.77,544.52 207.85,544.52" class="inkf" style="stroke:none"/>
-<rect x="164.77" y="555.14" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
-<polyline points="192.58,582.1 206.24,563.9 206.24,582.1 219.89,563.9 219.89,582.1 232.03,565.87" class="ink"/>
-<text x="212.31" y="603.38" class="s secf" text-anchor="middle">逆变器</text>
-<line x1="212.31" y1="618.41" x2="212.31" y2="638.13" class="ink"/>
-<polygon points="212.31,648.75 216.77,638.13 207.85,638.13" class="inkf" style="stroke:none"/>
-<rect x="164.77" y="648.75" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
-<text x="212.31" y="674.46" class="" text-anchor="middle">PM</text>
-<text x="212.31" y="696.99" class="s secf" text-anchor="middle">电机</text>
-<line x1="212.31" y1="712.02" x2="212.31" y2="743.88" class="ink"/>
-<polygon points="212.31,754.5 216.77,743.88 207.85,743.88" class="inkf" style="stroke:none"/>
-<text x="222.93" y="742.61" class="s" text-anchor="start"><tspan font-style="italic">θ</tspan>, <tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<circle cx="212.31" cy="633.58" r="3.94" class="inkf" style="stroke:none"/>
-<polyline points="212.31,633.58 41.93,633.58 41.93,325.43" class="ink"/>
-<line x1="41.93" y1="325.43" x2="189.55" y2="325.43" class="ink"/>
-<polygon points="200.17,325.43 189.55,320.97 189.55,329.89" class="inkf" style="stroke:none"/>
-<circle cx="212.31" cy="725.68" r="3.94" class="inkf" style="stroke:none"/>
-<polyline points="212.31,725.68 17.66,725.68 17.66,82.21" class="ink"/>
-<line x1="17.66" y1="82.21" x2="189.55" y2="82.21" class="ink"/>
-<polygon points="200.17,82.21 189.55,77.75 189.55,86.67" class="inkf" style="stroke:none"/>
+<line x1="269.5" y1="38.37" x2="269.5" y2="59.46" class="ink"/>
+<polygon points="269.5,70.08 273.96,59.46 265.04,59.46" class="inkf" style="stroke:none"/>
+<text x="280.12" y="57.56" class="s" text-anchor="start"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m,ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="269.5" cy="82.21" r="12.14" class="ink white"/>
+<text x="261.92" y="65.52" class="s secf" text-anchor="end">+</text>
+<text x="251.3" y="98.9" class="s secf" text-anchor="end">−</text>
+<line x1="269.5" y1="94.35" x2="269.5" y2="114.08" class="ink"/>
+<polygon points="269.5,124.7 273.96,114.08 265.04,114.08" class="inkf" style="stroke:none"/>
+<rect x="221.97" y="124.7" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
+<text x="269.5" y="150.41" class="" text-anchor="middle">PI</text>
+<text x="269.5" y="172.94" class="s secf" text-anchor="middle">转速</text>
+<line x1="269.5" y1="187.97" x2="269.5" y2="207.69" class="ink"/>
+<polygon points="269.5,218.31 273.96,207.69 265.04,207.69" class="inkf" style="stroke:none"/>
+<rect x="221.97" y="218.31" width="95.07" height="63.27" rx="7.59" class="accent f"/>
+<polyline points="249.78,245.28 260.4,245.28 278.61,227.07 289.23,227.07" class="ink"/>
+<text x="269.5" y="266.55" class="s secf" text-anchor="middle">限幅</text>
+<line x1="269.5" y1="281.58" x2="269.5" y2="302.67" class="ink"/>
+<polygon points="269.5,313.29 273.96,302.67 265.04,302.67" class="inkf" style="stroke:none"/>
+<text x="280.12" y="300.77" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q,ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="269.5" cy="325.43" r="12.14" class="ink white"/>
+<text x="261.92" y="308.74" class="s secf" text-anchor="end">+</text>
+<text x="251.3" y="342.12" class="s secf" text-anchor="end">−</text>
+<line x1="269.5" y1="337.57" x2="269.5" y2="357.29" class="ink"/>
+<polygon points="269.5,367.91 273.96,357.29 265.04,357.29" class="inkf" style="stroke:none"/>
+<rect x="221.97" y="367.91" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
+<text x="269.5" y="393.62" class="" text-anchor="middle">2 × PI</text>
+<text x="269.5" y="416.15" class="s secf" text-anchor="middle">d、q</text>
+<line x1="269.5" y1="431.18" x2="269.5" y2="450.9" class="ink"/>
+<polygon points="269.5,461.52 273.96,450.9 265.04,450.9" class="inkf" style="stroke:none"/>
+<rect x="221.97" y="461.52" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
+<text x="269.5" y="487.23" class="" text-anchor="middle">dq → abc</text>
+<text x="269.5" y="509.76" class="s secf" text-anchor="middle">用 <tspan font-style="italic">θ</tspan></text>
+<line x1="269.5" y1="524.79" x2="269.5" y2="544.52" class="ink"/>
+<polygon points="269.5,555.14 273.96,544.52 265.04,544.52" class="inkf" style="stroke:none"/>
+<rect x="221.97" y="555.14" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
+<polyline points="249.78,582.1 263.43,563.9 263.43,582.1 277.09,563.9 277.09,582.1 289.23,565.87" class="ink"/>
+<text x="269.5" y="603.38" class="s secf" text-anchor="middle">逆变器</text>
+<line x1="269.5" y1="618.41" x2="269.5" y2="638.13" class="ink"/>
+<polygon points="269.5,648.75 273.96,638.13 265.04,638.13" class="inkf" style="stroke:none"/>
+<rect x="221.97" y="648.75" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
+<text x="269.5" y="674.46" class="" text-anchor="middle">PM</text>
+<text x="269.5" y="696.99" class="s secf" text-anchor="middle">电机</text>
+<line x1="269.5" y1="712.02" x2="269.5" y2="743.88" class="ink"/>
+<polygon points="269.5,754.5 273.96,743.88 265.04,743.88" class="inkf" style="stroke:none"/>
+<text x="280.12" y="742.61" class="s" text-anchor="start"><tspan font-style="italic">θ</tspan>, <tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="269.5" cy="633.58" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="269.5,633.58 147.12,633.58" class="ink"/>
+<line x1="147.12" y1="633.58" x2="147.12" y2="521.76" class="ink"/>
+<polygon points="147.12,511.14 142.66,521.76 151.58,521.76" class="inkf" style="stroke:none"/>
+<rect x="99.59" y="447.87" width="95.07" height="63.27" rx="7.59" class="neutral f"/>
+<text x="147.12" y="473.58" class="" text-anchor="middle">abc → dq</text>
+<text x="147.12" y="496.11" class="s secf" text-anchor="middle">用 <tspan font-style="italic">θ</tspan></text>
+<line x1="147.12" y1="447.87" x2="147.12" y2="325.43" class="ink"/>
+<line x1="147.12" y1="325.43" x2="246.74" y2="325.43" class="ink"/>
+<polygon points="257.36,325.43 246.74,320.97 246.74,329.89" class="inkf" style="stroke:none"/>
+<circle cx="269.5" cy="725.68" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="269.5,725.68 42.69,725.68" class="ink"/>
+<line x1="42.69" y1="725.68" x2="42.69" y2="446.2" class="ink"/>
+<polygon points="42.69,435.58 38.23,446.2 47.15,446.2" class="inkf" style="stroke:none"/>
+<rect x="4" y="372.31" width="77.38" height="63.27" rx="7.59" class="neutral f"/>
+<text x="42.69" y="398.02" class="" text-anchor="middle">位置</text>
+<text x="42.69" y="420.55" class="s secf" text-anchor="middle">传感器</text>
+<line x1="42.69" y1="372.31" x2="42.69" y2="82.21" class="ink"/>
+<line x1="42.69" y1="82.21" x2="246.74" y2="82.21" class="ink"/>
+<polygon points="257.36,82.21 246.74,77.75 246.74,86.67" class="inkf" style="stroke:none"/>
 </g>
 <g transform="translate(0 846.01)">
-<text x="6" y="24.2" class="s secf">这幅图只画出级联。下一幅图画出给出 θ 的位置传感</text>
-<text x="6" y="48.4" class="s secf">器，以及用这个角度把测得的相电流变换到 dq 的控制</text>
-<text x="6" y="72.6" class="s secf">器；第三幅图画出两个电流环及其解耦。三幅图合起来才</text>
-<text x="6" y="96.8" class="s secf">是完整的结构。</text>
-<text x="6" y="125.17" class="s secf">本课中 d 轴电流的给定为零。</text>
+<text x="6" y="24.2" class="s secf">位置传感器给出转子角度 θ 和转速；两个变换都用这个</text>
+<text x="6" y="48.4" class="s secf">角度。下一幅图把同一结构画成硬件，第三幅图画出两个</text>
+<text x="6" y="72.6" class="s secf">电流环及其解耦。</text>
+<text x="6" y="100.97" class="s secf">本课中 d 轴电流的给定为零。</text>
 </g>
 </svg>

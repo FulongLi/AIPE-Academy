@@ -220,7 +220,7 @@ class FieldOrientedControlOfPmsm(LessonChecks, unittest.TestCase):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.", "Clamping",
                                           "a position sensor measures it", "peak values of a phase", "still fed forward", "its direction kept",
                                           "no friction torque", "a question of its own", "after its first peak", "exactly known", "only halves",
-                                          "Decoupling shortens the disturbance", "the three together are the structure",
+                                          "Decoupling shortens the disturbance", "The position sensor gives the angle that both transforms use",
                                           "dc-drive-with-cascaded-control.md", "dq-frame-and-current-loop.md", "cascaded-loops-limits-and-anti-windup.md")),
                                   ("zh-CN", ("假设值", "不对应任何产品", "停止积分", "位置传感器", "每相的峰值", "方向不变", "没有摩擦转矩", "第一个峰值之后", "准确已知", "十倍频程", "解耦缩短扰动的时间",
                                              "dc-drive-with-cascaded-control.zh-CN.md", "cascaded-loops-limits-and-anti-windup.zh-CN.md"))):

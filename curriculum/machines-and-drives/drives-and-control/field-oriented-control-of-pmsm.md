@@ -12,9 +12,9 @@ Seen from its rotor, a permanent-magnet machine is two DC circuits, and one of t
 
 ## The key picture
 
-![Block diagram: the speed reference enters a summing junction, then a speed PI controller and a limiter give the reference of the q-axis current; a second junction, two current PI controllers, a transform from dq to the three phases, the inverter and the machine follow; the currents return to the second junction and the speed to the first](../../../assets/machines-and-drives/drives-and-control/md14-structure.svg)
+![Block diagram: the speed reference enters a summing junction, then a speed PI controller and a limiter give the reference of the q-axis current; a second junction, two current PI controllers, a transform from dq to the three phases, the inverter and the machine follow; the currents return to the second junction through a transform from the three phases to dq, and rotor angle and speed return to the first through the position sensor](../../../assets/machines-and-drives/drives-and-control/md14-structure.svg)
 
-*Figure 1. Field-oriented control: the speed controller asks for the q-axis current, limited to ±22.7 A peak. Figure 2 shows the position sensor and the controller that holds the transforms, Figure 3 the two current loops with decoupling; the three together are the structure.*
+*Figure 1. Field-oriented control: the speed controller asks for the q-axis current, limited to ±22.7 A peak. The position sensor gives the angle that both transforms use. Figure 2 shows the same structure as hardware, Figure 3 the two current loops with decoupling.*
 
 The machine is the permanent-magnet machine of the course drive (`labs/machines-and-drives/drive_design.py`). All its parameters are representative and assumed; they describe no product.
 

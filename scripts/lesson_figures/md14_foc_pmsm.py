@@ -53,14 +53,16 @@ def fig_structure() -> Figure:
                    "the references with the two measured currents; a block with the two current PI controllers and the decoupling gives the two "
                    "voltage commands; a block turns them from dq into the three phase quantities with the rotor angle; the inverter with its "
                    "modulator applies them to the machine, whose output is the rotor angle and the speed. The currents return from the output of "
-                   "the inverter to the second junction; the speed, one level lower, returns to the first. Notes say that this picture is the cascade only, "
-                   "that the next figure shows the position sensor and the controller with its transforms and the third the two current loops with "
-                   "their decoupling, and that the reference of the d-axis current is zero.",
+                   "the inverter through a block that turns them from the three phases into dq with the rotor angle, to the second junction; "
+                   "rotor angle and speed return, one level lower, through the position sensor to the first. Notes say that the next figure "
+                   "shows the same structure as hardware and the third the two current loops with their decoupling, and that the reference of "
+                   "the d-axis current is zero.",
                    "一幅框图。从左到右排成一行：转速给定进入求和点，误差经过转速 PI 控制器和限幅器，限幅器的输出就是 q 轴电流给定。"
                    "第二个求和点把给定与测得的两个电流比较；一个方框里是两个电流 PI 控制器和解耦，它给出两个电压指令；"
                    "下一个方框用转子角度把它们从 dq 变换成三相量；逆变器及其调制器把电压加到电机上，电机的输出是转子角度和转速。"
-                   "电流从逆变器的输出返回第二个求和点；转速在更低一层返回第一个求和点。"
-                   "图下的说明指出：这幅图只画出级联，下一幅图画出位置传感器和带变换的控制器，第三幅图画出两个电流环及其解耦；d 轴电流的给定为零。"))
+                   "电流从逆变器的输出经过一个用转子角度把三相量变换到 dq 的方框，返回第二个求和点；"
+                   "转子角度和转速在更低一层经过位置传感器返回第一个求和点。"
+                   "图下的说明指出：下一幅图把同一结构画成硬件，第三幅图画出两个电流环及其解耦；d 轴电流的给定为零。"))
     bd = BlockDiagram(fig, y=70)
     bd.signal(sym("ω", "m,ref"))
     outer = bd.sum(below=MINUS)
@@ -73,13 +75,12 @@ def fig_structure() -> Figure:
     inverter = bd.block(glyph="pwm", sub=T("inverter", "逆变器"))
     bd.block("PM", T("machine", "电机"))
     bd.signal(sym(THETA) + ", " + sym("ω", "m"))
-    bd.feedback(to=inner, take=inverter)
-    bd.feedback(to=outer, level=2)
+    bd.feedback(to=inner, take=inverter, via=[("abc " + ARROW + " dq", T("with ", "用 ") + sym(THETA))])
+    bd.feedback(to=outer, level=2, via=[(T("position", "位置"), T("sensor", "传感器"))])
     bd.draw()
-    fig.note(T(f"This picture is the cascade only. The next figure shows the position sensor that gives {THETA} and the controller that turns the "
-               "measured phase currents into dq with it; the third shows the two current loops with their decoupling. The three together are the structure.",
-               f"这幅图只画出级联。下一幅图画出给出 {THETA} 的位置传感器，以及用这个角度把测得的相电流变换到 dq 的控制器；"
-               "第三幅图画出两个电流环及其解耦。三幅图合起来才是完整的结构。"))
+    fig.note(T(f"The position sensor gives the rotor angle {THETA} and the speed; both transforms use that angle. The next figure shows the same "
+               "structure as hardware, the third the two current loops with their decoupling.",
+               f"位置传感器给出转子角度 {THETA} 和转速；两个变换都用这个角度。下一幅图把同一结构画成硬件，第三幅图画出两个电流环及其解耦。"))
     fig.note(T("The reference of the d-axis current is zero in this lesson.", "本课中 d 轴电流的给定为零。"))
     return fig
 
