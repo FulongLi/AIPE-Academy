@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 536.12" width="290" height="353.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在这条电缆中移动电压的是有功功率；比值反过来，移动电压的就是无功功率</title>
+<desc id="figure-desc">0 到 6 % 刻度上的四条分段条形，每条由有功功率造成的部分和无功功率造成的部分组成。本电缆、负载照原样：3.20 % 和 0.39 %。本电缆、无功已补偿：只剩 3.20 %，几乎没有减少。对调后的线路、负载照原样：0.80 % 和 1.55 %。对调后的线路、无功已补偿：只剩 0.80 %，约为原来的三分之一。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">在这条电缆中移动电压的是有功功率；比值反过</text>
+<text x="6" y="51.28" class="t">来，移动电压的就是无功功率</text>
+<text x="6" y="75.48" class="s secf">同一负载经过 400 m 的电压损耗：本电缆（0.32 +</text>
+<text x="6" y="99.68" class="s secf">j0.08 Ω/km）和把这两个值对调的线路（这是一种变化，</text>
+<text x="6" y="123.88" class="s secf">不属于课程设计）。由假设数据计算，不是测量值</text>
+<g transform="translate(0 131.62)">
+<line x1="58" y1="19.37" x2="58" y2="199.37" class="grid thin"/>
+<line x1="120" y1="19.37" x2="120" y2="199.37" class="grid thin"/>
+<line x1="182" y1="19.37" x2="182" y2="199.37" class="grid thin"/>
+<line x1="244" y1="19.37" x2="244" y2="199.37" class="grid thin"/>
+<line x1="306" y1="19.37" x2="306" y2="199.37" class="grid thin"/>
+<line x1="368" y1="19.37" x2="368" y2="199.37" class="grid thin"/>
+<line x1="430" y1="19.37" x2="430" y2="199.37" class="grid thin"/>
+<text x="58" y="220.23" class="s secf num" text-anchor="middle">0</text>
+<text x="120" y="220.23" class="s secf num" text-anchor="middle">1</text>
+<text x="182" y="220.23" class="s secf num" text-anchor="middle">2</text>
+<text x="244" y="220.23" class="s secf num" text-anchor="middle">3</text>
+<text x="306" y="220.23" class="s secf num" text-anchor="middle">4</text>
+<text x="368" y="220.23" class="s secf num" text-anchor="middle">5</text>
+<text x="438" y="220.23" class="s secf num" text-anchor="end">6 %</text>
+<line x1="58" y1="199.37" x2="430" y2="199.37" class="zero thin"/>
+<text x="58" y="40.06" class="s" text-anchor="start">本电缆，负载照原样</text>
+<rect x="58.00" y="48.40" width="197.40" height="10.97" class="s1f" style="stroke:none"/>
+<rect x="256.40" y="48.40" width="23.02" height="10.97" class="s2f" style="stroke:none"/>
+<text x="289.53" y="59.72" class="s num" text-anchor="start">精确值 3.59 %</text>
+<text x="58" y="84.06" class="s" text-anchor="start">本电缆，无功已补偿</text>
+<rect x="58.00" y="92.40" width="197.40" height="10.97" class="s1f" style="stroke:none"/>
+<text x="265.5" y="103.72" class="s num" text-anchor="start">精确值 3.20 %</text>
+<text x="58" y="128.06" class="s" text-anchor="start">对调后的线路，负载照原样</text>
+<rect x="58.00" y="136.40" width="48.60" height="10.97" class="s1f" style="stroke:none"/>
+<rect x="107.60" y="136.40" width="95.09" height="10.97" class="s2f" style="stroke:none"/>
+<text x="212.79" y="147.72" class="s num" text-anchor="start">精确值 2.39 %</text>
+<text x="58" y="172.06" class="s" text-anchor="start">对调后的线路，无功已补偿</text>
+<rect x="58.00" y="180.40" width="48.60" height="10.97" class="s1f" style="stroke:none"/>
+<text x="116.7" y="191.72" class="s num" text-anchor="start">精确值 0.85 %</text>
+</g>
+<g transform="translate(0 366.79)">
+<rect x="6" y="39.72" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="52.57" class="s">r p：有功功率造成</text>
+<rect x="188.99" y="39.72" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="213.11" y="52.57" class="s">x q：无功功率造成</text>
+<text x="6" y="83.45" class="s secf">条形是近似式的两项；精确的电压损耗写在每条的旁边。</text>
+<text x="6" y="107.65" class="s secf">无功已补偿：负载的无功功率就地提供。对调后的线路，</text>
+<text x="6" y="131.85" class="s secf">近似式不那么准：2.35 % 和 0.80 %，精确值为 2.39</text>
+<text x="6" y="156.05" class="s secf"> % 和 0.85 %。</text>
+</g>
+</svg>

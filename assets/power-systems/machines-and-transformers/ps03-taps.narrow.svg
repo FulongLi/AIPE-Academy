@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 644.7" width="290" height="424.91" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One tap step moves every busbar behind the transformer by about one step of voltage</title>
+<desc id="figure-desc">Two falling lines over the five tap positions from −2 to +2, with the band from 0.95 to 1.05 per unit shaded. Bus 2 lies above bus 3 at every position. Position 0 is marked: 100.0 % of the turns, bus 2 at 0.989 pu, bus 3 at 0.951 pu: all inside the band.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">One tap step moves every busbar behind</text>
+<text x="6" y="51.28" class="t">the transformer by about one step of</text>
+<text x="6" y="76.92" class="t">voltage</text>
+<text x="6" y="101.12" class="s secf">Voltage of bus 2 and bus 3, per unit, against</text>
+<text x="6" y="125.32" class="s secf">the tap position of T1 on the 11 kV winding;</text>
+<text x="6" y="149.52" class="s secf">base case of the course network. The band of</text>
+<text x="6" y="173.72" class="s secf">5 % is assumed. Calculated, not measured</text>
+<g transform="translate(0 188.74)">
+<rect x="219.04" y="23.37" width="43.92" height="190" class="accent" style="stroke:none"/>
+<rect x="58.00" y="51.87" width="366.00" height="95.00" class="t1" style="stroke:none"/>
+<line x1="58" y1="194.37" x2="424" y2="194.37" class="grid thin"/>
+<text x="48.9" y="200.21" class="s secf num" text-anchor="end">0.90</text>
+<line x1="58" y1="146.87" x2="424" y2="146.87" class="grid thin"/>
+<text x="48.9" y="152.71" class="s secf num" text-anchor="end">0.95</text>
+<line x1="58" y1="99.37" x2="424" y2="99.37" class="grid thin"/>
+<text x="48.9" y="105.21" class="s secf num" text-anchor="end">1.00</text>
+<line x1="58" y1="51.87" x2="424" y2="51.87" class="grid thin"/>
+<text x="48.9" y="57.71" class="s secf num" text-anchor="end">1.05</text>
+<line x1="58" y1="146.87" x2="424" y2="146.87" class="sec dash"/>
+<line x1="58" y1="51.87" x2="424" y2="51.87" class="sec dash"/>
+<polyline points="94.6,59.27 167.8,85.2 241,109.84 314.2,133.31 387.4,155.67" class="s1 thick"/>
+<circle cx="94.6" cy="59.27" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="167.8" cy="85.2" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="241" cy="109.84" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="314.2" cy="133.31" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="387.4" cy="155.67" r="3.94" class="s1f" style="stroke:none"/>
+<circle cx="241" cy="109.84" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="94.6,93.15 167.8,120.06 241,145.7 314.2,170.16 387.4,193.53" class="s2 thick"/>
+<circle cx="94.6" cy="93.15" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="167.8" cy="120.06" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="241" cy="145.7" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="314.2" cy="170.16" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="387.4" cy="193.53" r="3.94" class="s2f" style="stroke:none"/>
+<circle cx="241" cy="145.7" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="94.6" y="234.23" class="s secf num" text-anchor="middle">−2</text>
+<text x="167.8" y="234.23" class="s secf num" text-anchor="middle">−1</text>
+<text x="241" y="234.23" class="s secf num" text-anchor="middle">0</text>
+<text x="314.2" y="234.23" class="s secf num" text-anchor="middle">+1</text>
+<text x="387.4" y="234.23" class="s secf num" text-anchor="middle">+2</text>
+<line x1="58" y1="213.37" x2="424" y2="213.37" class="zero thin"/>
+<text x="6" y="271.78" class="num" text-anchor="start">position 0: 100.0 % of the turns</text>
+<text x="6" y="296.81" class="num" text-anchor="start">bus 2: 0.989 pu</text>
+<text x="6" y="321.85" class="num" text-anchor="start">bus 3: 0.951 pu</text>
+<text x="6" y="346.88" class="num" text-anchor="start">all inside the band</text>
+</g>
+<g transform="translate(0 546.3)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">bus 2, the 400 V busbar</text>
+<line x1="6" y1="51.4" x2="39.38" y2="51.4" class="s2 thick"/>
+<text x="48.48" y="56.74" class="s">bus 3, the load</text>
+<line x1="6" y1="77.27" x2="39.38" y2="77.27" class="sec dash thick"/>
+<text x="48.48" y="82.61" class="s">assumed band, 5 % either side</text>
+</g>
+</svg>

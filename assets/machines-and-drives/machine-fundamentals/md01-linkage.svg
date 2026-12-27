@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 329.19" width="720" height="538.68" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The voltage per unit of speed is the slope of the flux linkage, and it is the torque per ampere</title>
+<desc id="figure-desc">Two curves over one turn of the coil. Above, the flux linkage: a sine of 3.77 Wb, zero where the plane of the coil lies along the field and largest a quarter turn later. Below, its slope against the angle: a cosine of 3.77 Wb per radian, largest where the flux linkage is zero. A dot marks 30 degrees, where the slope is 3.26.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The voltage per unit of speed is the slope of the flux linkage, and it is the</text>
+<text x="6" y="23.83" class="t">torque per ampere</text>
+<text x="6" y="34.47" class="s secf">Above: flux linkage of the coil in Wb against its angle. Below: its slope in Wb/rad, which is V s/rad</text>
+<text x="6" y="45.1" class="s secf">and N m/A</text>
+<g transform="translate(0 48.54)">
+<line x1="46" y1="97.34" x2="418" y2="97.34" class="grid thin"/>
+<text x="42.33" y="99.9" class="s secf num" text-anchor="end">−3.77</text>
+<line x1="46" y1="58" x2="418" y2="58" class="grid thin"/>
+<text x="42.33" y="60.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="18.66" x2="418" y2="18.66" class="grid thin"/>
+<text x="42.33" y="21.23" class="s secf num" text-anchor="end">3.77 Wb</text>
+<line x1="46" y1="58" x2="418" y2="58" class="zero thin"/>
+<line x1="46" y1="10" x2="46" y2="106" class="grid thin"/>
+<line x1="139" y1="10" x2="139" y2="106" class="grid thin"/>
+<line x1="232" y1="10" x2="232" y2="106" class="grid thin"/>
+<line x1="325" y1="10" x2="325" y2="106" class="grid thin"/>
+<line x1="418" y1="10" x2="418" y2="106" class="grid thin"/>
+<polyline points="46,58 51.17,54.57 56.33,51.17 61.5,47.82 66.67,44.55 71.83,41.37 77,38.33 82.17,35.44 87.33,32.71 92.5,30.18 97.67,27.87 102.83,25.78 108,23.93 113.17,22.35 118.33,21.03 123.5,20 128.67,19.26 133.83,18.81 139,18.66 144.17,18.81 149.33,19.26 154.5,20 159.67,21.03 164.83,22.35 170,23.93 175.17,25.78 180.33,27.87 185.5,30.18 190.67,32.71 195.83,35.44 201,38.33 206.17,41.37 211.33,44.55 216.5,47.82 221.67,51.17 226.83,54.57 232,58 237.17,61.43 242.33,64.83 247.5,68.18 252.67,71.45 257.83,74.63 263,77.67 268.17,80.56 273.33,83.29 278.5,85.82 283.67,88.13 288.83,90.22 294,92.07 299.17,93.65 304.33,94.97 309.5,96 314.67,96.74 319.83,97.19 325,97.34 330.17,97.19 335.33,96.74 340.5,96 345.67,94.97 350.83,93.65 356,92.07 361.17,90.22 366.33,88.13 371.5,85.82 376.67,83.29 381.83,80.56 387,77.67 392.17,74.63 397.33,71.45 402.5,68.18 407.67,64.83 412.83,61.43 418,58" class="s2 thick"/>
+<circle cx="77" cy="38.33" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="46" y1="219.34" x2="418" y2="219.34" class="grid thin"/>
+<text x="42.33" y="221.9" class="s secf num" text-anchor="end">−3.77</text>
+<line x1="46" y1="180" x2="418" y2="180" class="grid thin"/>
+<text x="42.33" y="182.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="140.66" x2="418" y2="140.66" class="grid thin"/>
+<text x="42.33" y="143.23" class="s secf num" text-anchor="end">3.77</text>
+<line x1="46" y1="180" x2="418" y2="180" class="zero thin"/>
+<line x1="46" y1="132" x2="46" y2="228" class="grid thin"/>
+<line x1="139" y1="132" x2="139" y2="228" class="grid thin"/>
+<line x1="232" y1="132" x2="232" y2="228" class="grid thin"/>
+<line x1="325" y1="132" x2="325" y2="228" class="grid thin"/>
+<line x1="418" y1="132" x2="418" y2="228" class="grid thin"/>
+<text x="46" y="237.17" class="s secf num" text-anchor="middle">0°</text>
+<text x="139" y="237.17" class="s secf num" text-anchor="middle">90°</text>
+<text x="232" y="237.17" class="s secf num" text-anchor="middle">180°</text>
+<text x="325" y="237.17" class="s secf num" text-anchor="middle">270°</text>
+<text x="418" y="237.17" class="s secf num" text-anchor="middle">360°</text>
+<polyline points="46,140.66 51.17,140.81 56.33,141.26 61.5,142 66.67,143.03 71.83,144.35 77,145.93 82.17,147.78 87.33,149.87 92.5,152.18 97.67,154.71 102.83,157.44 108,160.33 113.17,163.37 118.33,166.55 123.5,169.82 128.67,173.17 133.83,176.57 139,180 144.17,183.43 149.33,186.83 154.5,190.18 159.67,193.45 164.83,196.63 170,199.67 175.17,202.56 180.33,205.29 185.5,207.82 190.67,210.13 195.83,212.22 201,214.07 206.17,215.65 211.33,216.97 216.5,218 221.67,218.74 226.83,219.19 232,219.34 237.17,219.19 242.33,218.74 247.5,218 252.67,216.97 257.83,215.65 263,214.07 268.17,212.22 273.33,210.13 278.5,207.82 283.67,205.29 288.83,202.56 294,199.67 299.17,196.63 304.33,193.45 309.5,190.18 314.67,186.83 319.83,183.43 325,180 330.17,176.57 335.33,173.17 340.5,169.82 345.67,166.55 350.83,163.37 356,160.33 361.17,157.44 366.33,154.71 371.5,152.18 376.67,149.87 381.83,147.78 387,145.93 392.17,144.35 397.33,143.03 402.5,142 407.67,141.26 412.83,140.81 418,140.66" class="s1 thick"/>
+<circle cx="77" cy="145.93" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="81.89" y="142.27" class="s" text-anchor="start">30°: 3.26</text>
+</g>
+<g transform="translate(0 292.16)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s2 thick"/>
+<text x="23.11" y="17.97" class="s">flux linkage <tspan font-style="italic">λ</tspan> = <tspan font-style="italic">K</tspan> sin <tspan font-style="italic">θ</tspan></text>
+<line x1="135.67" y1="15.62" x2="149.12" y2="15.62" class="s1 thick"/>
+<text x="152.78" y="17.97" class="s">its slope <tspan font-style="italic">K</tspan> cos <tspan font-style="italic">θ</tspan></text>
+<text x="6" y="31.53" class="s secf">The slope is the voltage of the coil per rad/s and its torque per ampere.</text>
+</g>
+</svg>

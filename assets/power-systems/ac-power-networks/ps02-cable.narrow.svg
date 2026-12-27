@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 514.57" width="290" height="339.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A short cable is a resistance and a reactance in series; its capacitance is there, and at 400 V it may be left out</title>
+<desc id="figure-desc">A circuit. Between the sending end on the left and the far end on the right, the upper conductor holds a resistance of 0.128 ohms and a reactance of 0.032 ohms in series; the lower conductor is the neutral. A dashed capacitor stands across each end: together they are the capacitance of the cable, whose charging power is 6.0 var at 400 V. Arrows show the voltage of each end and the current.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A short cable is a resistance and a</text>
+<text x="6" y="51.28" class="t">reactance in series; its capacitance</text>
+<text x="6" y="76.92" class="t">is there, and at 400 V it may be left</text>
+<text x="6" y="102.57" class="t">out</text>
+<text x="6" y="126.77" class="s secf">One phase of cable A, star equivalent: series</text>
+<text x="6" y="150.97" class="s secf">resistance and reactance, and the capacitance</text>
+<text x="6" y="175.17" class="s secf">to neutral, half at each end, dashed. Assumed</text>
+<text x="6" y="199.37" class="s secf">data</text>
+<g transform="translate(0 214.39)">
+<polyline points="43.3,61 145,61" class="ink"/>
+<polyline points="205,61 235,61" class="ink"/>
+<polyline points="295,61 396.7,61" class="ink"/>
+<polyline points="43.3,181 396.7,181" class="ink"/>
+<polyline points="100,61 100,91" class="sec dash"/>
+<polyline points="100,151 100,181" class="sec dash"/>
+<polyline points="340,61 340,91" class="sec dash"/>
+<polyline points="340,151 340,181" class="sec dash"/>
+<path d="M 205 61 L 190 61" class="ink"/>
+<path d="M 160 61 L 145 61" class="ink"/>
+<path d="M 175 68.5 L 160 68.5 L 160 53.5 L 190 53.5 L 190 68.5 L 175 68.5" class="ink"/>
+<path d="M 277 61 C 277 59.41 277.63 57.88 278.75 56.75 C 279.88 55.63 281.41 55 283 55 C 284.59 55 286.12 55.63 287.25 56.75 C 288.37 57.88 289 59.41 289 61" class="ink"/>
+<path d="M 265 61 C 265 57.69 267.69 55 271 55 C 274.31 55 277 57.69 277 61" class="ink"/>
+<path d="M 253 61 C 253 57.69 255.69 55 259 55 C 262.31 55 265 57.69 265 61" class="ink"/>
+<path d="M 241 61 C 241 57.69 243.69 55 247 55 C 248.59 55 250.12 55.63 251.25 56.75 C 252.37 57.88 253 59.41 253 61" class="ink"/>
+<path d="M 295 61 L 289 61" class="ink"/>
+<path d="M 235 61 L 241 61" class="ink"/>
+<path d="M 100 91 L 100 116.5" class="sec dash"/>
+<path d="M 100 125.5 L 100 151" class="sec dash"/>
+<path d="M 85 116.5 L 115 116.5" class="sec dash"/>
+<path d="M 85 125.5 L 115 125.5" class="sec dash"/>
+<path d="M 340 91 L 340 116.5" class="sec dash"/>
+<path d="M 340 125.5 L 340 151" class="sec dash"/>
+<path d="M 325 116.5 L 355 116.5" class="sec dash"/>
+<path d="M 325 125.5 L 355 125.5" class="sec dash"/>
+<line x1="197.5" y1="83.5" x2="231.88" y2="83.5" class="s2 thick"/>
+<polygon points="242.5,83.5 231.88,79.04 231.88,87.96" class="s2f" style="stroke:none"/>
+<line x1="17.5" y1="181" x2="17.5" y2="71.62" class="sec"/>
+<polygon points="17.5,61 13.04,71.62 21.96,71.62" class="secf" style="stroke:none"/>
+<line x1="40" y1="181" x2="17.5" y2="181" class="sec dot"/>
+<line x1="40" y1="61" x2="17.5" y2="61" class="sec dot"/>
+<line x1="422.5" y1="181" x2="422.5" y2="71.62" class="sec"/>
+<polygon points="422.5,61 418.04,71.62 426.96,71.62" class="secf" style="stroke:none"/>
+<line x1="400" y1="181" x2="422.5" y2="181" class="sec dot"/>
+<line x1="400" y1="61" x2="422.5" y2="61" class="sec dot"/>
+<circle cx="100" cy="61" r="2.55" class="secf" style="stroke:none"/>
+<circle cx="100" cy="181" r="2.55" class="secf" style="stroke:none"/>
+<circle cx="340" cy="61" r="2.55" class="secf" style="stroke:none"/>
+<circle cx="340" cy="181" r="2.55" class="secf" style="stroke:none"/>
+<circle cx="40" cy="61" r="3.3" class="ink white"/>
+<circle cx="40" cy="181" r="3.3" class="ink white"/>
+<circle cx="400" cy="61" r="3.3" class="ink white"/>
+<circle cx="400" cy="181" r="3.3" class="ink white"/>
+<text x="175" y="19.47" class="" text-anchor="middle"><tspan font-style="italic">r</tspan></text>
+<text x="175" y="40.33" class="secf" text-anchor="middle">0.128 Ω</text>
+<text x="265" y="20.97" class="" text-anchor="middle">j<tspan font-style="italic">x</tspan></text>
+<text x="265" y="41.83" class="secf" text-anchor="middle">j0.032 Ω</text>
+<text x="124" y="127.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan>/2</text>
+<text x="316" y="127.26" class="" text-anchor="end"><tspan font-style="italic">C</tspan>/2</text>
+<text x="23.5" y="127.26" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="416.5" y="127.26" class="" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="220" y="105.44" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+</g>
+<g transform="translate(0 404.49)">
+<text x="6" y="24.2" class="s secf">400 m of the assumed cable. Its capacitance</text>
+<text x="6" y="48.4" class="s secf">gives 6.0 var at 400 V, against 19.4 kvar of</text>
+<text x="6" y="72.6" class="s secf">the load: left out. At 11 kV the same</text>
+<text x="6" y="96.8" class="s secf">capacitance would give 4.56 kvar.</text>
+</g>
+</svg>

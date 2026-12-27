@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 329.48" width="720" height="539.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">分接头每动一档，变压器后面每条母线的电压大约移动一档</title>
+<desc id="figure-desc">五个分接头位置（−2 到 +2）上的两条下降的线，0.95 到 1.05 标幺值的允许范围用底色标出。每个位置上母线 2 都高于母线 3。位置 −2 被标出：匝数为 95.0 %，母线 2 为 1.042 pu，母线 3 为 1.007 pu：各母线都在允许范围内。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">分接头每动一档，变压器后面每条母线的电压大约移动一档</text>
+<text x="6" y="22.55" class="s secf">母线 2 和母线 3 的电压（标幺值）随 T1 的 11 kV 绕组分接头位置的变化；课程网络的基本工况。5 % 的电压允许范围是假设</text>
+<text x="6" y="33.18" class="s secf">值。计算结果，不是测量值</text>
+<g transform="translate(0 39.78)">
+<rect x="59.2" y="10.27" width="45.6" height="190" class="accent" style="stroke:none"/>
+<rect x="44.00" y="38.77" width="380.00" height="95.00" class="t1" style="stroke:none"/>
+<line x1="44" y1="181.27" x2="424" y2="181.27" class="grid thin"/>
+<text x="40.33" y="183.83" class="s secf num" text-anchor="end">0.90</text>
+<line x1="44" y1="133.77" x2="424" y2="133.77" class="grid thin"/>
+<text x="40.33" y="136.33" class="s secf num" text-anchor="end">0.95</text>
+<line x1="44" y1="86.27" x2="424" y2="86.27" class="grid thin"/>
+<text x="40.33" y="88.83" class="s secf num" text-anchor="end">1.00</text>
+<line x1="44" y1="38.77" x2="424" y2="38.77" class="grid thin"/>
+<text x="40.33" y="41.33" class="s secf num" text-anchor="end">1.05 pu</text>
+<line x1="44" y1="133.77" x2="424" y2="133.77" class="sec dash"/>
+<line x1="44" y1="38.77" x2="424" y2="38.77" class="sec dash"/>
+<polyline points="82,46.17 158,72.1 234,96.75 310,120.21 386,142.57" class="s1 thick"/>
+<circle cx="82" cy="46.17" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="158" cy="72.1" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="234" cy="96.75" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="310" cy="120.21" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="386" cy="142.57" r="1.59" class="s1f" style="stroke:none"/>
+<circle cx="82" cy="46.17" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="82,80.06 158,106.97 234,132.6 310,157.06 386,180.43" class="s2 thick"/>
+<circle cx="82" cy="80.06" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="158" cy="106.97" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="234" cy="132.6" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="310" cy="157.06" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="386" cy="180.43" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="82" cy="80.06" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="82" y="209.43" class="s secf num" text-anchor="middle">−2</text>
+<text x="158" y="209.43" class="s secf num" text-anchor="middle">−1</text>
+<text x="234" y="209.43" class="s secf num" text-anchor="middle">0</text>
+<text x="310" y="209.43" class="s secf num" text-anchor="middle">+1</text>
+<text x="386" y="209.43" class="s secf num" text-anchor="middle">+2</text>
+<line x1="44" y1="200.27" x2="424" y2="200.27" class="zero thin"/>
+<text x="6" y="226.61" class="num" text-anchor="start">位置 −2：匝数为 95.0 %</text>
+<text x="6" y="238.52" class="num" text-anchor="start">母线 2：1.042 pu</text>
+<text x="6" y="250.44" class="num" text-anchor="start">母线 3：1.007 pu</text>
+<text x="6" y="262.36" class="num" text-anchor="start">各母线都在允许范围内</text>
+</g>
+<g transform="translate(0 309.32)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">母线 2，400 V 母线</text>
+<line x1="106.63" y1="11.22" x2="120.08" y2="11.22" class="s2 thick"/>
+<text x="123.74" y="13.57" class="s">母线 3，负载</text>
+<line x1="182.62" y1="11.22" x2="196.07" y2="11.22" class="sec dash thick"/>
+<text x="199.73" y="13.57" class="s">假设的电压允许范围，上下各 5 %</text>
+</g>
+</svg>

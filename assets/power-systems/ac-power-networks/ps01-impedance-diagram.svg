@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 383.58" width="720" height="627.67" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In per unit the transformer is one more series impedance, and the whole network is one circuit</title>
+<desc id="figure-desc">A circuit from top to bottom: a voltage source of 1 per unit, the reactance of the grid j0.005, bus 1, the transformer impedance 0.01 + j0.0387, bus 2. From bus 2 cable A, 0.08 + j0.02, leads to bus 3 and the load, and cable B, 0.04 + j0.01, leads to bus 4 and the converter. No transformer symbol is left. From the source to bus 3 the impedances add up to 0.09 + j0.0637 per unit.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">In per unit the transformer is one more series impedance, and the whole network is</text>
+<text x="6" y="23.83" class="t">one circuit</text>
+<text x="6" y="34.47" class="s secf">Impedance diagram of the course network, per unit on 100 kVA, one phase of the star equivalent;</text>
+<text x="6" y="45.1" class="s secf">generator set off. Calculated from assumed data</text>
+<g transform="translate(0 17.14)">
+<rect x="194.27" y="134.5" width="18.2" height="39" rx="2.44" class="accent f"/>
+<polyline points="125.37,37 203.37,37 203.37,50" class="ink"/>
+<polyline points="203.37,102 203.37,115" class="ink"/>
+<polyline points="203.37,115 203.37,128" class="ink"/>
+<polyline points="203.37,180 203.37,193" class="ink"/>
+<polyline points="177.37,193 177.37,206" class="ink"/>
+<polyline points="177.37,258 177.37,271" class="ink"/>
+<polyline points="281.37,193 281.37,206" class="ink"/>
+<polyline points="281.37,258 281.37,271" class="ink"/>
+<polyline points="281.37,271 281.37,284" class="ink"/>
+<rect x="164.37" y="113.62" width="78" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="125.37" y="191.62" width="208" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="151.37" y="269.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="255.37" y="269.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 125.37 76 L 125.37 89" class="ink"/>
+<path d="M 138.37 63 C 138.37 70.18 132.55 76 125.37 76 C 118.2 76 112.37 70.18 112.37 63 C 112.37 55.82 118.2 50 125.37 50 C 132.55 50 138.37 55.82 138.37 63 Z" class="ink"/>
+<path d="M 125.37 37 L 125.37 50" class="ink"/>
+<path d="M 118.22 63 C 120.56 54.94 123.03 54.94 125.37 63 C 127.71 71.06 130.18 71.06 132.52 63" class="ink"/>
+<path d="M 118.87 95.5 L 131.87 95.5" class="ink"/>
+<path d="M 121.47 98.1 L 129.27 98.1" class="ink"/>
+<path d="M 124.07 100.7 L 126.67 100.7" class="ink"/>
+<path d="M 125.37 89 L 125.37 95.5" class="ink"/>
+<path d="M 203.37 50 L 203.37 59.75" class="ink"/>
+<path d="M 203.37 92.25 L 203.37 102" class="ink"/>
+<path d="M 198.17 59.75 L 208.57 59.75 L 208.57 92.25 L 198.17 92.25 Z" class="ink"/>
+<path d="M 203.37 128 L 203.37 137.75" class="ink"/>
+<path d="M 203.37 170.25 L 203.37 180" class="ink"/>
+<path d="M 198.17 137.75 L 208.57 137.75 L 208.57 170.25 L 198.17 170.25 Z" class="ink"/>
+<path d="M 177.37 206 L 177.37 215.75" class="ink"/>
+<path d="M 177.37 248.25 L 177.37 258" class="ink"/>
+<path d="M 172.17 215.75 L 182.57 215.75 L 182.57 248.25 L 172.17 248.25 Z" class="ink"/>
+<path d="M 177.37 271 L 177.37 286.6" class="ink"/>
+<path d="M 177.37 297 L 173.21 286.6 L 181.53 286.6 Z" class="inkf" style="stroke:none"/>
+<path d="M 281.37 206 L 281.37 215.75" class="ink"/>
+<path d="M 281.37 248.25 L 281.37 258" class="ink"/>
+<path d="M 276.17 215.75 L 286.57 215.75 L 286.57 248.25 L 276.17 248.25 Z" class="ink"/>
+<path d="M 281.37 284 L 281.37 287.25" class="ink"/>
+<path d="M 281.37 332.75 L 281.37 336" class="ink"/>
+<path d="M 258.62 287.25 L 304.12 287.25 L 304.12 332.75 L 258.62 332.75 Z" class="ink"/>
+<path d="M 258.62 287.25 L 304.12 332.75" class="ink"/>
+<text x="299.17" y="295.39" class="s" text-anchor="middle">~</text>
+<text x="263.57" y="329.89" class="s" text-anchor="middle">=</text>
+<text x="104.57" y="65.98" class="" text-anchor="end">1.0 pu</text>
+<text x="216.37" y="74.01" class="" text-anchor="start">grid</text>
+<text x="216.37" y="83.94" class="secf" text-anchor="start">j0.005</text>
+<text x="248.87" y="117.98" class="" text-anchor="start">bus 1</text>
+<text x="216.37" y="152.01" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="216.37" y="161.94" class="secf" text-anchor="start">0.01 + j0.0387</text>
+<text x="339.87" y="195.98" class="" text-anchor="start">bus 2</text>
+<text x="190.37" y="230.01" class="" text-anchor="start">cable A</text>
+<text x="190.37" y="239.94" class="secf" text-anchor="start">0.08 + j0.02</text>
+<text x="144.87" y="273.98" class="" text-anchor="end">bus 3</text>
+<text x="190.37" y="286.98" class="" text-anchor="start">load</text>
+<text x="294.37" y="230.01" class="" text-anchor="start">cable B</text>
+<text x="294.37" y="239.94" class="secf" text-anchor="start">0.04 + j0.01</text>
+<text x="313.87" y="273.98" class="" text-anchor="start">bus 4</text>
+<text x="311.92" y="312.98" class="" text-anchor="start">converter</text>
+</g>
+<g transform="translate(0 356.81)">
+<text x="6" y="10.63" class="s secf">From the source to bus 3: 0.09 + j0.0637 pu, a magnitude of 0.110 pu. The cable gives most of the</text>
+<text x="6" y="21.27" class="s secf">resistance, the transformer most of the reactance.</text>
+</g>
+</svg>
