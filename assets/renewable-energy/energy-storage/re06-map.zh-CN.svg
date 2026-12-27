@@ -28,12 +28,12 @@
 <rect x="124.44" y="95.43" width="84.44" height="81.43" rx="2" class="o s1 thick"/>
 <text x="128.11" y="173.19" class="s num" text-anchor="start">1</text>
 <rect x="166.67" y="68.29" width="84.44" height="81.43" rx="2" class="o s2 thick"/>
-<text x="247.44" y="77.09" class="s num" text-anchor="end">2</text>
+<text x="170.33" y="77.09" class="s num" text-anchor="start">2</text>
 <rect x="251.11" y="41.14" width="84.44" height="135.71" rx="2" class="o s3 thick"/>
-<text x="254.78" y="173.19" class="s num" text-anchor="start">3</text>
+<text x="254.78" y="49.94" class="s num" text-anchor="start">3</text>
 <rect x="293.33" y="14.00" width="42.22" height="54.29" rx="2" class="o s4 thick"/>
 <text x="331.89" y="22.8" class="s num" text-anchor="end">4</text>
-<rect x="335.56" y="14.00" width="84.44" height="81.43" rx="2" class="o s1 thick"/>
+<rect x="335.56" y="14.00" width="84.44" height="81.43" rx="2" class="o sec thick"/>
 <text x="416.33" y="91.76" class="s num" text-anchor="end">5</text>
 <circle cx="61.33" cy="149.71" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
 <circle cx="283.22" cy="149.43" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
@@ -44,15 +44,15 @@
 <text x="377.78" y="213.17" class="s secf num" text-anchor="middle">10⁶ s</text>
 </g>
 <g transform="translate(0 241.79)">
-<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="s1 f"/>
+<rect x="6" y="11.59" width="6.6" height="6.6" rx="1.22" class="o s1 f"/>
 <text x="16.27" y="17.23" class="s">1 电容器</text>
-<rect x="60.48" y="11.59" width="6.6" height="6.6" rx="1.22" class="s2 f"/>
+<rect x="60.48" y="11.59" width="6.6" height="6.6" rx="1.22" class="o s2 f"/>
 <text x="70.75" y="17.23" class="s">2 飞轮</text>
-<rect x="107.63" y="11.59" width="6.6" height="6.6" rx="1.22" class="s3 f"/>
+<rect x="107.63" y="11.59" width="6.6" height="6.6" rx="1.22" class="o s3 f"/>
 <text x="117.89" y="17.23" class="s">3 电池</text>
-<rect x="154.77" y="11.59" width="6.6" height="6.6" rx="1.22" class="s4 f"/>
+<rect x="154.77" y="11.59" width="6.6" height="6.6" rx="1.22" class="o s4 f"/>
 <text x="165.04" y="17.23" class="s">4 抽水蓄能</text>
-<rect x="216.59" y="11.59" width="6.6" height="6.6" rx="1.22" class="s1 f"/>
+<rect x="216.59" y="11.59" width="6.6" height="6.6" rx="1.22" class="o sec f"/>
 <text x="226.85" y="17.23" class="s">5 氢</text>
 <circle cx="259.7" cy="14.89" r="2.44" class="inkf" style="stroke:none"/>
 <text x="266.67" y="17.23" class="s">电站的直流母线</text>

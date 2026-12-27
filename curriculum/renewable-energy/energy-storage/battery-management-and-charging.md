@@ -36,13 +36,15 @@ At a limit the system has two means. It can lower the current it allows the conv
 
 *Figure 3. Current and cell voltage against the state of charge. On the AIPE website the charging current can be changed.*
 
-While a current $$i$$ flows into the cell, its voltage $$v$$ stands above the open-circuit voltage $$v_{oc}$$ at that state of charge $$s$$ by the drop across its resistances $$R_0$$ and $$R_1$$:
+While a current $$i$$ flows into the cell, its voltage $$v$$ stands above the open-circuit voltage $$v_{oc}$$ at that state of charge $$s$$ by the drop across its resistances $$R_0$$ and $$R_1$$, once the RC pair has settled:
 
 $$
 v = v_{oc}(s) + i\,(R_0 + R_1)
 $$
 
-So the cell reaches its limit before it is full, and the earlier the larger the current. Up to there the time follows from the charge to be stored. With the capacity $$Q$$, the coulombic efficiency $$\eta_c$$ and the states of charge $$s_0$$ and $$s_1$$ at the start and at the end of the phase:
+So the cell reaches its limit before it is full, and the earlier the larger the current. At that moment the pack takes 11.7 kW, the most of the whole charge.
+
+Up to there the time follows from the charge to be stored. With the capacity $$Q$$, the coulombic efficiency $$\eta_c$$ and the states of charge $$s_0$$ and $$s_1$$ at the start and at the end of the phase:
 
 $$
 t_{CC} = \frac{(s_1 - s_0)\,Q}{\eta_c\,I}

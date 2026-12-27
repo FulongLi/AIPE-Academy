@@ -30,7 +30,7 @@ class BatteryCharging(LessonChecks, unittest.TestCase):
             f(limits["cells"], 0), f(v(limits["cell_voltage_min"]), 2, "V"), f(v(limits["cell_voltage_max"]), 2, "V"), f(v(limits["current"]), 0, "A"),
             f(100 * v(d["inputs"]["start"]), 0, "%"), f(v(charge["voltage_above_open_circuit"]), 3, "V"),
             f(100 * v(charge["constant_current"]["state_of_charge_at_its_end"]), 1, "%"), f(v(charge["constant_current"]["time"]), 2, "h"),
-            f(v(limits["cut_off_current"]), 1, "A"), f(v(charge["constant_voltage"]["time"]), 2, "h"),
+            f(v(limits["cut_off_current"]), 1, "A"), f(v(d["converter"]["pack_power_at_the_switch"]) / 1e3, 1, "kW"), f(v(charge["constant_voltage"]["time"]), 2, "h"),
             f(100 * v(charge["state_of_charge_at_the_end"]), 1, "%"), f(v(charge["time_to_full"]), 2, "h"),
             f(v(balance["balancing_current"]), 1, "A"), f(v(balance["time"]), 0, "h"), f(v(balance["energy_unused_without_balancing"]) / 1e3, 2, "kWh"),
         ]

@@ -24,8 +24,8 @@ def volts(value: float) -> str:
 def fig_circuit() -> Figure:
     p = data()["pack"]
     fig = Figure(330 if narrow() else 220,
-                 T("A cell as a circuit: a voltage that depends on the charge, a resistance, and a resistance with a capacitor beside it",
-                   "把单体看成电路：一个随电荷量变化的电压、一个电阻，以及一个并联了电容的电阻"),
+                 T("The battery as a circuit: a voltage that depends on the charge, a resistance, and a resistance with a capacitor beside it",
+                   "把电池看成电路：一个随电荷量变化的电压、一个电阻，以及一个并联了电容的电阻"),
                  T(f"Equivalent circuit of the pack of {p['cells']} cells: {1e3 * v(p['r0']):.0f} mΩ in series, {1e3 * v(p['r1']):.0f} mΩ with {v(p['c1']):.0f} F",
                    f"{p['cells']} 个单体的电池组的等效电路：串联 {1e3 * v(p['r0']):.0f} mΩ，{1e3 * v(p['r1']):.0f} mΩ 与 {v(p['c1']):.0f} F 并联"),
                  T("A circuit. A voltage source, the open-circuit voltage, is followed in the upper line by a resistor and then by a second "
@@ -175,7 +175,10 @@ def fig_soc() -> Figure:
         a, b, value = 100 * v(r["from"]), 100 * v(r["to"]), 100 * v(r["error_for_the_voltage_error_of_the_design"])
         fig.add(f'<rect x="{low.px(a) + 1.5:.2f}" y="{low.py(value):.2f}" width="{low.px(b) - low.px(a) - 3.0:.2f}" height="{max(low.py(0.0) - low.py(value), 0.6):.2f}" class="{BATTERY}f" style="stroke:none"/>')
         where, anchor = (low.px(a) + 1.5, "start") if a == 0.0 else (low.px(b) - 1.5, "end") if b == 100.0 else (low.px(0.5 * (a + b)), "middle")
-        fig.text(where, low.py(value) - 4.0, f"{value:.2g}", "s num", anchor)
+        # The two end bars are low and narrow: their numbers stand above the neighbour's number, clear of its bar.
+        lift = {0.0: 1.0, 100.0: 2.5}.get(a if a == 0.0 else b)
+        y = low.py(value) - 4.0 if lift is None else low.py(lift) - 4.0 - small * 1.2
+        fig.text(where, y, f"{value:.3g}", "s num", anchor)
     low.xticks([0.0, 20.0, 50.0, 80.0, 100.0], ["0", "20", "50", "80", "100 %"])
     return fig
 

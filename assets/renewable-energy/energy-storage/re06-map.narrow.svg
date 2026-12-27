@@ -31,12 +31,12 @@
 <rect x="138.44" y="95.43" width="80.44" height="81.43" rx="2" class="o s1 thick"/>
 <text x="146.79" y="168.51" class="s num" text-anchor="start">1</text>
 <rect x="178.67" y="68.29" width="80.44" height="81.43" rx="2" class="o s2 thick"/>
-<text x="250.77" y="88.31" class="s num" text-anchor="end">2</text>
+<text x="187.01" y="88.31" class="s num" text-anchor="start">2</text>
 <rect x="259.11" y="41.14" width="80.44" height="135.71" rx="2" class="o s3 thick"/>
-<text x="267.46" y="168.51" class="s num" text-anchor="start">3</text>
+<text x="267.46" y="61.17" class="s num" text-anchor="start">3</text>
 <rect x="299.33" y="14.00" width="40.22" height="54.29" rx="2" class="o s4 thick"/>
 <text x="331.21" y="34.03" class="s num" text-anchor="end">4</text>
-<rect x="339.56" y="14.00" width="80.44" height="81.43" rx="2" class="o s1 thick"/>
+<rect x="339.56" y="14.00" width="80.44" height="81.43" rx="2" class="o sec thick"/>
 <text x="411.66" y="87.08" class="s num" text-anchor="end">5</text>
 <circle cx="78.32" cy="149.71" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
 <circle cx="289.7" cy="149.43" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
@@ -47,15 +47,15 @@
 <text x="379.78" y="224.86" class="s secf num" text-anchor="middle">10⁶ s</text>
 </g>
 <g transform="translate(0 378.71)">
-<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="s1 f"/>
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="o s1 f"/>
 <text x="30.12" y="39.22" class="s">1 capacitor</text>
-<rect x="146.93" y="26.37" width="15.02" height="15.02" rx="3.03" class="s2 f"/>
+<rect x="146.93" y="26.37" width="15.02" height="15.02" rx="3.03" class="o s2 f"/>
 <text x="171.06" y="39.22" class="s">2 flywheel</text>
-<rect x="278.52" y="26.37" width="15.02" height="15.02" rx="3.03" class="s3 f"/>
+<rect x="278.52" y="26.37" width="15.02" height="15.02" rx="3.03" class="o s3 f"/>
 <text x="302.64" y="39.22" class="s">3 battery</text>
-<rect x="6" y="52.24" width="15.02" height="15.02" rx="3.03" class="s4 f"/>
+<rect x="6" y="52.24" width="15.02" height="15.02" rx="3.03" class="o s4 f"/>
 <text x="30.12" y="65.09" class="s">4 pumped hydro</text>
-<rect x="174.97" y="52.24" width="15.02" height="15.02" rx="3.03" class="s1 f"/>
+<rect x="174.97" y="52.24" width="15.02" height="15.02" rx="3.03" class="o sec f"/>
 <text x="199.1" y="65.09" class="s">5 hydrogen</text>
 <circle cx="13.51" cy="85.62" r="6.07" class="inkf" style="stroke:none"/>
 <text x="30.12" y="90.96" class="s">DC link of the plant</text>

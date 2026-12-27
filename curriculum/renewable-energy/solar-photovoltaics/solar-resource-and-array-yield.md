@@ -70,7 +70,7 @@ with $$c$$ such that 1000 W/m² warm the cell by 30 K. The voltage of a warm cel
 
 *Figure 5. Power at the DC bus against what the rating would give. On the AIPE website the share of the irradiance that the cloud lets through can be changed.*
 
-The performance ratio $$PR$$ compares what was delivered with the reference:
+The performance ratio $$PR$$ compares what was delivered with the reference. Here both are taken at the DC bus:
 
 $$
 PR = \frac{E}{E_{ref}}
@@ -83,7 +83,7 @@ It leaves the sun out and keeps what the system does with it, so it hardly moves
 The array of the course plant on its synthetic day. Every value is assumed.
 
 1. The irradiance of the day adds up to 6.68 kWh/m²: 6.68 h of standard sun. At its rating of 8.84 kW the array would give 59.0 kWh.
-2. The warmest cell reaches 50.2 °C in air of 20.6 °C, and the array then gives 88.4 % of its rating.
+2. The warmest cell reaches 50.2 °C in air of 20.6 °C, and the array then gives 88.4 % of its rating, the slightly weaker light of that hour included.
 3. Over the day the warm cells take 4.2 kWh and the weak light of morning and evening 0.7 kWh: 54.2 kWh at the array terminals.
 4. The converter passes 98 % of it, 53.1 kWh at the DC bus. The performance ratio is 0.90.
 5. With the cloud of the design, which lets 35 % through, the day gives 46.8 kWh.

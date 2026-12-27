@@ -16,9 +16,9 @@ The sun delivers at midday and the load asks in the evening. A store moves energ
 
 *Figure 1. The duty: the net power of the course plant over its synthetic day.*
 
-Net power is generation less load, both counted at the DC bus. Where it is positive there is a surplus to store, and where it is negative there is a deficit to cover. The two areas are energies, and the two peaks are powers.
+Net power is the array plus the turbine less the load, all counted at the DC bus. Where it is positive there is a surplus to store, and where it is negative there is a deficit to cover. The two areas are energies, and the two peaks are powers.
 
-On this day the surplus is 28.8 kWh and its peak is 5.75 kW. The deficit of the evening is 34.2 kWh and its peak is 8.06 kW. The day is synthetic and every parameter is assumed.
+On this day the surplus is 28.8 kWh and its peak is 5.75 kW. The deficit from the afternoon to midnight is 34.2 kWh and its peak is 8.06 kW. The day is synthetic and every parameter is assumed.
 
 ## Energy, power and duration
 
@@ -34,7 +34,9 @@ $$
 
 The energy that counts is the usable one. A battery is worked between two limits of the state of charge, here 10 % and 90 %, to spare the cells.
 
-Power is not free either. At 10 kW the battery lasts 1.60 h and its resistance takes 3.8 % of the energy; at 1 kW it lasts 16.5 h and the resistance takes 0.4 %. The loss in a resistance grows with the square of the current, as in [The steady-state equivalent circuit: conversion ratio with losses](../../power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md).
+Power is not free either. Asked for 10 kW at the bus, the battery runs at its current limit: it lasts 1.60 h and its resistance takes 3.8 % of the energy.
+
+At 1 kW it lasts 16.5 h and the resistance takes 0.4 %. The loss in a resistance grows with the square of the current, as in [The steady-state equivalent circuit: conversion ratio with losses](../../power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md).
 
 ## A map of power against duration
 
@@ -44,7 +46,9 @@ Power is not free either. At 10 kW the battery lasts 1.60 h and its resistance t
 
 Kinds of storage differ most in duration. Capacitors and flywheels work for seconds to minutes, batteries for hours, pumped hydro for a night, and hydrogen for weeks to months. The boxes are orders of magnitude assumed for this picture; no product and no survey stands behind them.
 
-The plant has two stores on this map. Its DC-link capacitor holds 320 J, which is 32 ms at 10 kW: enough to smooth a switching period and nothing more. Its battery lasts 1.6 h, five orders of magnitude further to the right.
+The plant has two stores on this map. Its DC-link capacitor holds 320 J, which is 32 ms at 10 kW.
+
+That dot lies left of every box: a link capacitor is sized to smooth the ripple of switching, not to store. The battery lasts 1.6 h, five orders of magnitude further to the right.
 
 How often a store is cycled decides between the kinds as well. A store that moves the surplus of every day makes about one cycle a day, and its cells must bear that for years. Cycle life is not modelled here.
 
@@ -54,7 +58,7 @@ How often a store is cycled decides between the kinds as well. A store that move
 
 *Figure 4. What the duty asks for and what the battery of the plant has.*
 
-A duty sizes a store twice. Its energy follows from the area: to take all the surplus of this day and stay inside the limits, a battery would need 35.3 kWh nominal. Its power follows from the peaks: the largest surplus when charging and the largest deficit when discharging.
+A duty sizes a store twice. Its energy follows from the area: to take all the surplus of this day and stay inside the limits, a battery would need 35.3 kWh nominal, counting its converter but not the resistance of its cells. Its power follows from the peaks: the largest surplus when charging and the largest deficit when discharging.
 
 The battery of the plant has the power but not the energy. It can hold 58 % of the surplus. The rest must go to the grid or be given up, which is the subject of the later lessons on the plant as a whole.
 
@@ -70,7 +74,7 @@ $$
 \eta_{rt} = \frac{E_{out}}{E_{in}}
 $$
 
-It is a product of links, as in [Energy, power and efficiency: counting what a source delivers](../energy-conversion/energy-power-and-conversion-efficiency.md). At 10 kW the converter passes 98.0 % each way, the resistance of the cells 96.7 % in and 96.2 % out, and 99.5 % of the charge comes back.
+It is a product of links, as in [Energy, power and efficiency: counting what a source delivers](../energy-conversion/energy-power-and-conversion-efficiency.md). Asked for 10 kW each way, the converter passes 98.0 % each way, the resistance of the cells 96.7 % in and 96.2 % out, and 99.5 % of the charge comes back.
 
 ## Worked example
 
@@ -78,7 +82,7 @@ The battery of the course plant. Every value is assumed.
 
 1. 128 cells in series give 409.6 V nominal. With 50 Ah that is 20.5 kWh.
 2. Used between 10 % and 90 %, it gives 16.4 kWh.
-3. Its current limit of 25 A makes 10.2 kW. At full power the usable energy lasts 1.6 h.
+3. Its current limit of 25 A makes 10.2 kW at the nominal voltage. At full power the usable energy lasts 1.6 h.
 4. A round trip at full power returns 88.9 % to the DC bus; at a tenth of that power, 94.9 %.
 5. The surplus of the day is 28.8 kWh. A battery for all of it would need 35.3 kWh nominal.
 

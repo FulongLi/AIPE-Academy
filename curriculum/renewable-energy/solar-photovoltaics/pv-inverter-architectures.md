@@ -76,7 +76,7 @@ In the plant the crossover of this loop is set at 50 Hz, a decade below that of 
 
 *Figure 5. The grid side of the plant and its controller.*
 
-Delivering power is one duty of three. The inverter must synchronise: its current has to follow the frequency and the phase of the network voltage, which it measures. It must limit its current, since the switches carry no more than they are built for; at the limit the voltage loop can pass on no more, and the tracker has to give way.
+Delivering power is one duty of four. The inverter must synchronise: its current has to follow the frequency and the phase of the network voltage, which it measures. It must limit its current, since the switches carry no more than they are built for; at the limit the voltage loop can pass on no more, and the tracker has to give way.
 
 And it must disconnect when the voltage or the frequency of the network leaves the range it may work in, or when the network is gone. Grid codes say when and how fast. They differ from place to place and are not reproduced here.
 

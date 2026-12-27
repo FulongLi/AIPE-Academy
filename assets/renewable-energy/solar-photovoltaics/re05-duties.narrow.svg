@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440.04" width="290" height="290.02" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 452.49" width="290" height="298.23" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Besides passing power on, the inverter follows the network, limits its current and lets go</title>
-<desc id="figure-desc">A single-line diagram from left to right: the DC bus, the inverter, a filter, a breaker and the network. A block named controller below takes the voltage of the network and the current of the inverter, and gives the switching signals to the inverter and the command to the breaker.</desc>
+<desc id="figure-desc">A single-line diagram from left to right: the DC bus, the inverter, a filter, a breaker and the network. A block named controller below takes the voltage on the network side of the breaker and the current of the inverter, and gives the switching signals to the inverter and the command to the breaker.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">Besides passing power on, the inverter</text>
 <text x="6" y="51.28" class="t">follows the network, limits its</text>
@@ -8,10 +8,10 @@
 <text x="6" y="101.12" class="s secf">The grid side of the plant on one line, with</text>
 <text x="6" y="125.32" class="s secf">what its controller takes and gives</text>
 <g transform="translate(0 135.53)">
-<rect x="103.29" y="157" width="210" height="60" rx="6.07" class="accent f"/>
-<text x="208.29" y="171.98" class="s" text-anchor="middle">controller</text>
-<text x="208.29" y="192.84" class="s secf" text-anchor="middle">synchronise, limit</text>
-<text x="208.29" y="213.7" class="s secf" text-anchor="middle">disconnect</text>
+<rect x="103.29" y="157" width="255" height="75" rx="6.07" class="accent f"/>
+<text x="230.79" y="179.48" class="s" text-anchor="middle">controller</text>
+<text x="230.79" y="200.34" class="s secf" text-anchor="middle">synchronise, limit</text>
+<text x="230.79" y="221.2" class="s secf" text-anchor="middle">disconnect</text>
 <polyline points="43.29,67 88.29,67" class="ink"/>
 <polyline points="148.29,67 178.29,67" class="ink"/>
 <polyline points="238.29,67 268.29,67" class="ink"/>
@@ -39,8 +39,8 @@
 <path d="M 395.79 82 L 410.79 67" class="ink"/>
 <line x1="163.29" y1="67" x2="163.29" y2="146.38" class="s2"/>
 <polygon points="163.29,157 167.75,146.38 158.83,146.38" class="s2f" style="stroke:none"/>
-<line x1="253.29" y1="67" x2="253.29" y2="146.38" class="s2"/>
-<polygon points="253.29,157 257.75,146.38 248.83,146.38" class="s2f" style="stroke:none"/>
+<line x1="343.29" y1="67" x2="343.29" y2="146.38" class="s2"/>
+<polygon points="343.29,157 347.75,146.38 338.83,146.38" class="s2f" style="stroke:none"/>
 <line x1="118.29" y1="157" x2="118.29" y2="107.62" class="s1"/>
 <polygon points="118.29,97 113.83,107.62 122.75,107.62" class="s1f" style="stroke:none"/>
 <line x1="298.29" y1="157" x2="298.29" y2="92.62" class="s1"/>
@@ -51,9 +51,9 @@
 <text x="298.29" y="44.83" class="" text-anchor="middle">breaker</text>
 <text x="392.04" y="38.83" class="" text-anchor="middle">network</text>
 <text x="158.04" y="118.26" class="s secf" text-anchor="end"><tspan font-style="italic">i</tspan></text>
-<text x="258.54" y="118.26" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="348.54" y="118.26" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
 </g>
-<g transform="translate(0 364.17)">
+<g transform="translate(0 376.63)">
 <line x1="6" y1="28.87" x2="39.38" y2="28.87" class="s2 thick"/>
 <text x="48.48" y="34.21" class="s">measured</text>
 <line x1="6" y1="54.74" x2="39.38" y2="54.74" class="s1 thick"/>

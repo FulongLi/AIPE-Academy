@@ -47,8 +47,8 @@ def fig_duty() -> Figure:
     plot.area([(t, max(x, 0.0)) for t, x in series], "t2")
     plot.area([(t, min(x, 0.0)) for t, x in series], "t1")
     plot.curve(series, "ink")
-    plot.label(12.0, 2.0, kwh(v(d["surplus"]["energy"])), "middle")
-    plot.label(19.0, -3.0, kwh(v(d["deficit"]["of_which_in_the_evening"])), "middle")
+    plot.label(12.0, 6.2, kwh(v(d["surplus"]["energy"])), "middle")
+    plot.label(20.5, 0.6, kwh(v(d["deficit"]["of_which_in_the_evening"])), "middle")
     plot.xticks([0.0, 6.0, 12.0, 18.0, 24.0], ["0", "6", "12", "18", "24 h"])
     fig.cursor = size("small") * 0.8
     fig.legend([("box", "t2", T("surplus", "富余")), ("box", "t1", T("deficit", "缺额")), ("line", "ink", T("net power", "净功率"))])
@@ -96,9 +96,9 @@ def duration_step(power: float) -> dict:
     return {
         "number": power / 1e3,
         "value": both(lambda: f"{power / 1e3:.0f} kW"),
-        "alt": both(lambda: T(f"Discharged at {power / 1e3:.0f} kW at the DC bus, the usable energy of the battery lasts {lasts} and delivers {delivered}; "
+        "alt": both(lambda: T(f"Asked for {power / 1e3:.0f} kW at the DC bus, the usable energy of the battery lasts {lasts} and delivers {delivered}; "
                               f"the resistance of the cells takes {share} of what leaves them.",
-                              f"以直流母线处 {power / 1e3:.0f} kW 的功率放电时，电池的可用能量可持续 {lasts}，送出 {delivered}；单体电阻损失了流出能量的 {share}。")),
+                              f"要求直流母线处输出 {power / 1e3:.0f} kW 时，电池的可用能量可持续 {lasts}，送出 {delivered}；单体电阻损失了流出能量的 {share}。")),
         "readouts": [
             {"label": both(lambda: T("Lasts", "持续时间")), "value": both(lambda: lasts)},
             {"label": both(lambda: T("Delivered to the DC bus", "送到直流母线的能量")), "value": both(lambda: delivered)},
@@ -116,13 +116,14 @@ def fig_sizing() -> Figure:
             (T("power: largest deficit", "功率：最大缺额"), v(need["discharging_power"]) / 10.0e3, kw(v(need["discharging_power"])), "s1"),
             (T("power: the battery of the plant", "功率：电站的电池"), v(have["power"]) / 10.0e3, kw(v(have["power"])), BATTERY)]
     small = size("small")
-    fig = Figure(len(rows) * small * 2.9 + 10.0,
+    fig = Figure(len(rows) * small * 2.9 + small * 1.2 + 10.0,
                  T("A duty sizes a store twice: its energy by the area, its power by the peaks", "一项任务从两方面决定储能的大小：能量看面积，功率看峰值"),
-                 T(f"What moving the whole surplus of the {synthetic()} would need, against the battery of the plant",
-                   f"搬移{synthetic()}的全部富余所需的储能，与电站电池的对比"),
+                 T(f"What moving the whole surplus of the {synthetic()} would need, against the battery of the plant; energies and powers each to their own scale",
+                   f"搬移{synthetic()}的全部富余所需的储能，与电站电池的对比；能量和功率各用自己的比例"),
                  T("Five horizontal bars: " + "; ".join(f"{name}, {text}" for name, _, text, _ in rows) + ".",
                    "五根水平条：" + "；".join(f"{name}，{text}" for name, _, text, _ in rows) + "。"))
-    bars(fig, rows, 1.05)
+    y = bars(fig, rows[:2], 1.05)
+    bars(fig, rows[2:], 1.05, y0=y + small * 1.2)
     return fig
 
 
@@ -148,7 +149,8 @@ def fig_round_trip() -> Figure:
 
 KINDS = {"capacitor": ("capacitor", "电容器"), "flywheel": ("flywheel", "飞轮"), "battery": ("battery", "电池"),
          "pumped hydro": ("pumped hydro", "抽水蓄能"), "hydrogen": ("hydrogen", "氢")}
-CORNER = {"capacitor": (0, 0), "flywheel": (1, 1), "battery": (0, 0), "pumped hydro": (1, 1), "hydrogen": (1, 0)}   # where each number stands in its box
+COLOURS = ("s1", "s2", "s3", "s4", "sec")
+CORNER = {"capacitor": (0, 0), "flywheel": (0, 1), "battery": (0, 1), "pumped hydro": (1, 1), "hydrogen": (1, 0)}   # where each number stands in its box
 
 
 def fig_map() -> Figure:
@@ -179,7 +181,7 @@ def fig_map() -> Figure:
     for k, r in enumerate(m["kinds"]):
         x0, x1 = (math.log10(v(x)) for x in r["duration"])
         y0, y1 = (math.log10(v(x)) for x in r["power"])
-        fig.add(f'<rect x="{plot.px(x0):.2f}" y="{plot.py(y1):.2f}" width="{plot.px(x1) - plot.px(x0):.2f}" height="{plot.py(y0) - plot.py(y1):.2f}" rx="2" class="o s{k % 4 + 1} thick"/>')
+        fig.add(f'<rect x="{plot.px(x0):.2f}" y="{plot.py(y1):.2f}" width="{plot.px(x1) - plot.px(x0):.2f}" height="{plot.py(y0) - plot.py(y1):.2f}" rx="2" class="o {COLOURS[k]} thick"/>')
         right, up = CORNER[r["kind"]]
         fig.text(plot.px(x1) - small * 0.5 if right else plot.px(x0) + small * 0.5, plot.py(y1) + small * 1.2 if up else plot.py(y0) - small * 0.5,
                  str(k + 1), "s num", "end" if right else "start")
@@ -187,7 +189,7 @@ def fig_map() -> Figure:
         plot.marker(math.log10(v(own[name]["duration"])), math.log10(v(own[name]["power"])), cls)
     plot.xticks([-2.0, 0.0, 2.0, 4.0, 6.0], ["0.01 s", "1 s", "100 s", "10⁴ s", "10⁶ s"])
     fig.cursor = small * 0.8
-    fig.legend([("box", f"s{k % 4 + 1}", f"{k + 1} " + T(*KINDS[r["kind"]])) for k, r in enumerate(m["kinds"])]
+    fig.legend([("box", "o " + COLOURS[k], f"{k + 1} " + T(*KINDS[r["kind"]])) for k, r in enumerate(m["kinds"])]
                + [("dot", "inkf", T("DC link of the plant", "电站的直流母线")), ("dot", BATTERY + "f", T("battery of the plant", "电站的电池")),
                   ("dash", "sec", T("1 kWh, 1 MWh, 1 GWh", "1 kWh、1 MWh、1 GWh"))])
     return fig
