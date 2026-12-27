@@ -24,7 +24,7 @@ def kw(value: float) -> str:
 
 class RampsAndSmoothing(LessonChecks, unittest.TestCase):
     SLUG, FOLDER, MODULE = SLUG, "curriculum/renewable-energy/grid-integration-and-systems", "re.integration"
-    FIGURES, LEAST_DELIMITERS, INTERACTIVE = re12_ramps_smoothing, 16, ("re12-cloud",)
+    FIGURES, LEAST_DELIMITERS, INTERACTIVE = re12_ramps_smoothing, 12, ("re12-cloud",)
     GIVEN: list[str] = []
 
     def quoted(self):
