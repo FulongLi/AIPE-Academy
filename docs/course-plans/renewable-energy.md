@@ -32,28 +32,30 @@ One plant around the inverter of the power-electronics course: a photovoltaic ar
 `python labs/renewable-energy/plant_design.py` prints the design; this is its output, and a test keeps it so:
 
 ```text
-DC bus and inverter         800 V, 1 mF; 10 kW to the 400 V network at bus 4 of the course network, efficiency 98.8 %
-PV module                   60 cells, 245.6 W at 29.63 V and 8.288 A, open circuit 37.5 V (standard test conditions)
-PV array                    2 strings of 18 modules: 8.84 kW at 533.4 V and 16.58 A; open circuit 675 V, short circuit 18 A
-PV array, cold              open circuit 749 V at a cell temperature of -10 degC: below the 800 V bus
-PV cell temperature         ambient + 30 K per 1000 W/m2
-PV converter                boost, 20 kHz, 2 mH, efficiency 98 %; duty cycle 0.333 at the maximum power point
-Tracking                    perturb the array voltage by 4 V every 50 ms
-Battery                     128 cells in series, 50 Ah: 409.6 V nominal, 20.48 kWh
-Battery cell                2.50 V to 3.65 V, 3.2 V nominal; 3 mOhm in series, 2 mOhm with 30 s in the RC pair
-Battery cell, open circuit  2.80 V at 0 %, 3.20 V at 10 %, 3.25 V at 20 %, 3.30 V at 50 %, 3.33 V at 80 %, 3.35 V at 90 %, 3.65 V at 100 %
-Battery pack                320 V to 467.2 V; 384 mOhm in series, 256 mOhm with 117 F
-Battery limits              25 A (0.5 C), 10.24 kW at nominal voltage; state of charge 10 % to 90 %: 16.38 kWh; 50 % at midnight, at the start and at the end of the day
-Battery, full charge        at 25 A up to 3.65 V per cell, then at that voltage until the current has fallen to 2.5 A
-Battery efficiencies        converter 98 % each way, coulombic 99.5 %; balancing current 0.1 A
-Wind turbine                4.6 m rotor (16.62 m2), 5 kW at the DC bus; power coefficient 0.42 at tip-speed ratio 7; generator and active rectifier 90 %
-Wind turbine, speeds        cut-in 3 m/s, rated 10.91 m/s (317 rpm), cut-out 20 m/s; air 1.225 kg/m3
-Wind at the site            Weibull distribution, shape 2, scale 6.77 m/s, mean 6 m/s
-Synthetic day               96 samples of 15 min; sun from 6 h to 18 h, 1000 W/m2 at noon; cloud from 13 h to 14.5 h leaves 35 %, each edge in 30 s
-Ramp limit                  10 % of the inverter rating per minute
-Synthetic day, energies     sun 6.68 kWh/m2, PV 53.1 kWh (46.8 kWh with the cloud), wind 24.1 kWh, load 101.2 kWh
-Synthetic day, extremes     PV peak 7.77 kW, load peak 9.40 kW, wind 3.0 to 9.0 m/s, ambient 8 to 22 degC
-Tariff (made up)            0.30 per kWh from 17 h to 21 h, 0.15 otherwise; 0.05 for export
+DC bus and inverter                     800 V, 1 mF, voltage loop at 50.25 Hz; 10 kW to the 400 V network at bus 4 of the course network, efficiency 98.8 %
+PV module                               60 cells, 245.6 W at 29.63 V and 8.288 A, open circuit 37.5 V (standard test conditions)
+PV array                                2 strings of 18 modules: 8.84 kW at 533.4 V and 16.58 A; open circuit 675 V, short circuit 18 A
+PV array, cold                          open circuit 749 V at a cell temperature of -10 degC: below the 800 V bus
+PV cell temperature                     ambient + 30 K per 1000 W/m2
+PV converter                            boost, 20 kHz, 2 mH, efficiency 98 %; duty cycle 0.333 at the maximum power point
+Tracking                                perturb the array voltage by 4 V every 50 ms
+Battery                                 128 cells in series, 50 Ah: 409.6 V nominal, 20.48 kWh
+Battery cell                            2.50 V to 3.65 V, 3.2 V nominal; 3 mOhm in series, 2 mOhm with 30 s in the RC pair
+Battery cell, open circuit              2.80 V at 0 %, 3.20 V at 10 %, 3.25 V at 20 %, 3.30 V at 50 %, 3.33 V at 80 %, 3.35 V at 90 %, 3.65 V at 100 %
+Battery pack                            320 V to 467.2 V; 384 mOhm in series, 256 mOhm with 117 F
+Battery limits                          25 A (0.5 C), 10.24 kW at nominal voltage; state of charge 10 % to 90 %: 16.38 kWh; 50 % at midnight, at the start and at the end of the day
+Battery, full charge                    at 25 A up to 3.65 V per cell, then at that voltage until the current has fallen to 2.5 A
+Battery efficiencies                    converter 98 % each way, coulombic 99.5 %; balancing current 0.1 A
+Battery, measurement errors             pack current 0.1 A, cell voltage 5 mV
+Kinds of storage (orders of magnitude)  capacitor 1 s to 100 s, 1 kW to 1 MW; flywheel 10 s to 1000 s, 10 kW to 10 MW; battery 1000 s to 10^5 s, 1 kW to 100 MW; pumped hydro 10^4 s to 10^5 s, 10 MW to 1 GW; hydrogen 10^5 s to 10^7 s, 1 MW to 1 GW
+Wind turbine                            4.6 m rotor (16.62 m2), 5 kW at the DC bus; power coefficient 0.42 at tip-speed ratio 7; generator and active rectifier 90 %
+Wind turbine, speeds                    cut-in 3 m/s, rated 10.91 m/s (317 rpm), cut-out 20 m/s; air 1.225 kg/m3
+Wind at the site                        Weibull distribution, shape 2, scale 6.77 m/s, mean 6 m/s
+Synthetic day                           96 samples of 15 min; sun from 6 h to 18 h, 1000 W/m2 at noon; cloud from 13 h to 14.5 h leaves 35 %, each edge in 30 s
+Ramp limit                              10 % of the inverter rating per minute
+Synthetic day, energies                 sun 6.68 kWh/m2, PV 53.1 kWh (46.8 kWh with the cloud), wind 24.1 kWh, load 101.2 kWh
+Synthetic day, extremes                 PV peak 7.77 kW, load peak 9.40 kW, wind 3.0 to 9.0 m/s, ambient 8 to 22 degC
+Tariff (made up)                        0.30 per kWh from 17 h to 21 h, 0.15 otherwise; 0.05 for export
 ```
 
 **Rules for the labs.** A lab of this subject imports `plant_design` and takes every parameter of the plant and every series of the day from it; it restates none. The day is synthetic and every lesson that uses it says so in its text and under its figures: no measured series and no data set stand behind it. A parameter that a lesson needs and the design does not hold is asked for and added to the design, not to a lab. If a lesson is ever given a real series, the series is openly licensed, its licence and source are named, and the plan is changed first. The cell voltages, the power-coefficient curve and the tariff are assumed and are said to be assumed wherever they are used; no manufacturer's data and no standard's table is reproduced. Nothing is a measurement.
