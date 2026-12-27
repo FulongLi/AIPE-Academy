@@ -11,9 +11,9 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
-| Electric Machines and Drives | 11 | 0 | 18 | 0 | 0 | 7 |
-| Renewable Energy | 11 | 1 | 28 | 0 | 0 | 1 |
-| **All** | 71 | 5 | 223 | 8 | 34 | 13 |
+| Electric Machines and Drives | 11 | 0 | 24 | 0 | 0 | 4 |
+| Renewable Energy | 11 | 1 | 30 | 0 | 0 | 0 |
+| **All** | 71 | 5 | 231 | 8 | 34 | 9 |
 
 ## 1. Foundations
 
@@ -790,40 +790,34 @@ Requires: `md.rotating-fields`, `md.transformers`.
 
 Requires: `md.induction-machines`, `pe.inverters`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Volts-per-hertz control: changing the speed and keeping the flux: Explain why voltage is scaled with frequency and what limits open-loop scalar control.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Volts-per-hertz control: changing the speed and keeping the flux (`/academy/machines-and-drives/volts-per-hertz-control/`, en) | lesson | draft | Explain why a constant ratio of voltage to frequency keeps the flux, and draw the family of torque-speed curves it gives | `induction-machine-torque-speed-and-starting`, `mechanical-load-and-four-quadrant-operation`, `third-harmonic-injection-and-svm` |
+| 恒压频比控制：变速而保持磁通 (`/academy/machines-and-drives/volts-per-hertz-control-zh/`, zh-CN) | lesson | draft | 解释电压与频率之比恒定为什么能保持磁通，并画出由此得到的一族机械特性 | `induction-machine-torque-speed-and-starting-zh`, `mechanical-load-and-four-quadrant-operation-zh`, `third-harmonic-injection-and-svm-zh` |
 
 ### 4.8 Synchronous machines (`md.synchronous-machines`)
 
 Requires: `md.rotating-fields`, `ps.machines`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The synchronous machine: a rotor locked to the field: Explain where the EMF, the synchronous reactance and the two torques of a synchronous machine come from.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The synchronous machine: a rotor locked to the field (`/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/`, en) | lesson | draft | Explain how the fields of rotor and stator make a torque that depends on the angle between them, and why the rotor must turn at synchronous speed | `windings-mmf-and-the-rotating-field`, `synchronous-generator-in-the-network` |
+| 同步电机：与旋转磁场同步的转子 (`/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/`, zh-CN) | lesson | draft | 说明转子磁场和定子磁场怎样产生随两者夹角变化的转矩，以及转子为什么必须以同步转速旋转 | `windings-mmf-and-the-rotating-field-zh`, `synchronous-generator-in-the-network-zh` |
 
 ### 4.9 Permanent-magnet synchronous machines (`md.pmsm`)
 
 Requires: `md.synchronous-machines`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The permanent-magnet machine: magnets, flux linkage and back-EMF: Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The permanent-magnet machine: magnets, flux linkage and back-EMF (`/academy/machines-and-drives/pmsm-construction-flux-and-back-emf/`, en) | lesson | draft | Tell a rotor with surface magnets from one with buried magnets, and say what each means for the two inductances | `synchronous-machine-field-and-reluctance-torque`, `third-harmonic-injection-and-svm`, `dq-frame-and-current-loop` |
+| 永磁同步电机：磁体、磁链与反电动势 (`/academy/machines-and-drives/pmsm-construction-flux-and-back-emf-zh/`, zh-CN) | lesson | draft | 区分表贴式永磁体转子和内置式永磁体转子，并说明两者对 d 轴、q 轴电感各意味着什么 | `synchronous-machine-field-and-reluctance-torque-zh`, `third-harmonic-injection-and-svm-zh`, `dq-frame-and-current-loop-zh` |
 
 ### 4.10 dq models of AC machines (`md.machine-dq-models`)
 
@@ -932,18 +926,14 @@ Requires: `re.storage`.
 
 Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Wind turbines: the power in the wind and the power curve (`/academy/renewable-energy/wind-turbine-power-and-control-regions/`, en) | lesson | draft | Compute the power of the wind through a rotor and the share a turbine can take, with its limit | `energy-power-and-conversion-efficiency` |
 | 风力机：风中的功率与功率曲线 (`/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/`, zh-CN) | lesson | draft | 计算风通过风轮的功率，以及风力机能取走的份额和它的极限 | `energy-power-and-conversion-efficiency-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Wind generators and their converters: Compare doubly-fed and full-converter wind turbines.
-
-</details>
+| Wind generators and their converters (`/academy/renewable-energy/wind-generator-and-converter-concepts/`, en) | lesson | draft | Compare a fixed-speed induction generator, a doubly-fed generator and a generator behind a full converter by speed range and converter rating | `wind-turbine-power-and-control-regions`, `induction-machine-slip-and-equivalent-circuit`, `force-torque-and-back-emf`, `two-level-inverter-switching-states` |
+| 风力发电机及其变换器 (`/academy/renewable-energy/wind-generator-and-converter-concepts-zh/`, zh-CN) | lesson | draft | 从转速范围和变换器容量比较定速感应发电机、双馈发电机和全功率变换器后面的发电机 | `wind-turbine-power-and-control-regions-zh`, `induction-machine-slip-and-equivalent-circuit-zh`, `force-torque-and-back-emf-zh`, `two-level-inverter-switching-states-zh` |
 
 ### 5.8 Grid integration and stability (`re.integration`)
 

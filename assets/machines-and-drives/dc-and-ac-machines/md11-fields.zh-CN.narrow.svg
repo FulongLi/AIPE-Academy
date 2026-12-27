@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 718.42" width="290" height="473.5" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">转子有自己的磁场，并与定子电流的磁场同步旋转</title>
+<desc id="figure-desc">沿转轴方向看的示意图：圆环是定子，里面是埋有两块永磁体的圆形转子。三个箭头从圆心出发。一个沿永磁体的轴线，是转子的磁场，0.25 Wb。一个超前它 90°，是定子电流的磁场，0.20 Wb。第三个是两者之和，0.32 Wb，位于两者之间。定子外侧的弯箭头表示三者一起逆时针旋转。旁边的文字说明：电源频率为 200 Hz 时定子磁场以 3000 rpm 旋转，转子与它保持固定的夹角，转矩因而恒定，这里是 30 N m。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">转子有自己的磁场，并与定子电流的磁场同步旋</text>
+<text x="6" y="51.28" class="t">转</text>
+<text x="6" y="75.48" class="s secf">课程传动系统的永磁同步电机在额定点，沿转轴方向看，</text>
+<text x="6" y="99.68" class="s secf">按一对极画出；箭头是各磁场与定子绕组交链的磁链，比</text>
+<text x="6" y="123.88" class="s secf">例相同</text>
+<g transform="translate(0 130.95)">
+<circle cx="220" cy="182" r="150" class="ink thin"/>
+<circle cx="220" cy="182" r="120" class="ink thin"/>
+<circle cx="220" cy="182" r="111" class="neutral f"/>
+<circle cx="220" cy="182" r="111" class="ink thin"/>
+<polygon points="173.63,256.34 190.54,250.19 153.61,148.7 136.69,154.86" class="t2"/>
+<polyline points="173.63,256.34 190.54,250.19 153.61,148.7 136.69,154.86 173.63,256.34" class="s2 thin"/>
+<polygon points="286.39,215.3 303.31,209.14 266.37,107.66 249.46,113.81" class="t2"/>
+<polyline points="286.39,215.3 303.31,209.14 266.37,107.66 249.46,113.81 286.39,215.3" class="s2 thin"/>
+<line x1="292.64" y1="155.56" x2="271.49" y2="97.44" class="sec thin dash"/>
+<line x1="198.85" y1="123.88" x2="271.49" y2="97.44" class="sec thin dash"/>
+<line x1="220" y1="182" x2="265.97" y2="106.52" class="s4 thick"/>
+<polygon points="271.49,97.44 262.16,104.2 269.78,108.84" class="s4f" style="stroke:none"/>
+<line x1="220" y1="182" x2="202.48" y2="133.87" class="s1 thick"/>
+<polygon points="198.85,123.88 198.29,135.39 206.67,132.34" class="s1f" style="stroke:none"/>
+<line x1="220" y1="182" x2="282.66" y2="159.19" class="s2 thick"/>
+<polygon points="292.64,155.56 281.14,155 284.19,163.38" class="s2f" style="stroke:none"/>
+<polyline points="348.7,74.01 340.65,65.1 332,56.78 322.77,49.1 313.02,42.1 302.79,35.81 292.14,30.28 281.12,25.51 269.79,21.55 258.2,18.4 246.42,16.09 234.5,14.63 222.51,14.02 210.51,14.27 198.56,15.37 186.71,17.33 175.04,20.13 163.59,23.75 152.43,28.19 141.62,33.4 131.21,39.38 121.25,46.09" class="s4 thin"/>
+<line x1="123.64" y1="44.38" x2="119.23" y2="47.76" class="s4 thin"/>
+<polygon points="112.01,53.3 121.56,50.8 116.91,44.73" class="s4f" style="stroke:none"/>
+<text x="8" y="384" class="" text-anchor="start">定子：三相电流产生一个磁场，</text>
+<text x="8" y="405.7" class="s secf" text-anchor="start">它以 3000 rpm 旋转（200 Hz）</text>
+<text x="8" y="439.08" class="" text-anchor="start">转子：永磁体产生的磁场</text>
+<text x="8" y="460.77" class="s secf" text-anchor="start">固定在转子上</text>
+<text x="8" y="494.15" class="" text-anchor="start">同步运行：两者的夹角不变，</text>
+<text x="8" y="515.85" class="s secf" text-anchor="start">转矩也不变：30 N m</text>
+</g>
+<g transform="translate(0 661.75)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s2 thick"/>
+<text x="48.48" y="40.89" class="s">转子磁场</text>
+<line x1="129.24" y1="35.55" x2="162.62" y2="35.55" class="s1 thick"/>
+<text x="171.72" y="40.89" class="s">定子电流的磁场</text>
+<line x1="302.55" y1="35.55" x2="335.93" y2="35.55" class="s4 thick"/>
+<text x="345.03" y="40.89" class="s">两者之和</text>
+</g>
+</svg>

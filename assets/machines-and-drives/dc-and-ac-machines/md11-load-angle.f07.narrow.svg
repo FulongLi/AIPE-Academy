@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1096.28" width="290" height="722.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The reluctance torque of buried magnets takes away below 90° and adds beyond: the sum peaks past 90°</title>
+<desc id="figure-desc">Drawn for a load angle of 90°. Above, a sketch of the rotor with its buried magnets: one arrow along the axis of the magnets is the field of the rotor, a second arrow 90° ahead of it is the sum of the fields of rotor and stator. Lines of text give the torque of the excitation, 81.6 N m, the reluctance torque, 0.0 N m, their sum, 81.6 N m, and the current this point takes, 52.9 A peak, beside the 22.7 A the drive allows, and whether a machine on a supply of fixed voltage and frequency could stay at this point: yes, it lies before the peak of the sum. Below, three curves from 0 to 180 degrees: the torque of the excitation, a half sine wave with its peak of 81.6 N m at 90 degrees; the reluctance torque, a full sine wave of twice the angle that is negative below 90 degrees and positive beyond; and their sum, which peaks at 90.5 N m at 112.0°. A dashed line and three dots mark the load angle. A shaded band from 0 to 43.7° marks where the current stays within the limit of the drive.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The reluctance torque of buried</text>
+<text x="6" y="51.28" class="t">magnets takes away below 90° and adds</text>
+<text x="6" y="76.92" class="t">beyond: the sum peaks past 90°</text>
+<text x="6" y="101.12" class="s secf">Air-gap torque in N m against the load angle</text>
+<text x="6" y="125.32" class="s secf">in electrical degrees, at 410.2 V peak per</text>
+<text x="6" y="149.52" class="s secf">phase and 200 Hz, without the resistance of</text>
+<text x="6" y="173.72" class="s secf">the winding</text>
+<g transform="translate(0 188.74)">
+<circle cx="220" cy="124" r="104" class="ink thin"/>
+<circle cx="220" cy="124" r="83.2" class="ink thin"/>
+<circle cx="220" cy="124" r="76.96" class="neutral f"/>
+<circle cx="220" cy="124" r="76.96" class="ink thin"/>
+<polygon points="172.16,161.44 184.64,161.44 184.64,86.56 172.16,86.56" class="t2"/>
+<polyline points="172.16,161.44 184.64,161.44 184.64,86.56 172.16,86.56 172.16,161.44" class="s2 thin"/>
+<polygon points="255.36,161.44 267.84,161.44 267.84,86.56 255.36,86.56" class="t2"/>
+<polyline points="255.36,161.44 267.84,161.44 267.84,86.56 255.36,86.56 255.36,161.44" class="s2 thin"/>
+<line x1="220" y1="124" x2="334.4" y2="124" class="sec thin dash"/>
+<polyline points="282.4,124 282.24,119.55 281.76,115.12 280.97,110.74 279.87,106.42 278.47,102.19 276.76,98.08 274.77,94.09 272.49,90.26 269.95,86.61 267.16,83.14 264.12,79.88 260.86,76.84 257.39,74.05 253.74,71.51 249.91,69.23 245.92,67.24 241.81,65.53 237.58,64.13 233.26,63.03 228.88,62.24 224.45,61.76 220,61.6" class="sec thin"/>
+<text x="201.08" y="63.86" class="s" text-anchor="middle"><tspan font-style="italic">δ</tspan></text>
+<line x1="220" y1="124" x2="220" y2="57.66" class="s4 thick"/>
+<polygon points="220,47.04 215.54,57.66 224.46,57.66" class="s4f" style="stroke:none"/>
+<line x1="220" y1="124" x2="261.38" y2="124" class="s2 thick"/>
+<polygon points="272,124 261.38,119.54 261.38,128.46" class="s2f" style="stroke:none"/>
+<text x="8" y="262" class="" text-anchor="start">Load angle: <tspan font-style="italic">δ</tspan> = 90°</text>
+<text x="8" y="287.03" class="" text-anchor="start">Torque of the excitation: 81.6 N m</text>
+<text x="8" y="312.07" class="" text-anchor="start">Reluctance torque: 0.0 N m</text>
+<text x="8" y="337.1" class="" text-anchor="start">Sum: 81.6 N m</text>
+<text x="8" y="362.14" class="s secf" text-anchor="start">Current: 52.9 A peak (limit 22.7 A)</text>
+<text x="8" y="387.17" class="s secf" text-anchor="start">A stable point on a fixed supply</text>
+<rect x="58" y="438.91" width="87.44" height="200" class="t1" style="stroke:none"/>
+<line x1="58" y1="631.22" x2="418" y2="631.22" class="grid thin"/>
+<text x="48.9" y="637.06" class="s secf num" text-anchor="end">−25</text>
+<line x1="58" y1="592.76" x2="418" y2="592.76" class="grid thin"/>
+<text x="48.9" y="598.6" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="554.29" x2="418" y2="554.29" class="grid thin"/>
+<text x="48.9" y="560.14" class="s secf num" text-anchor="end">25</text>
+<line x1="58" y1="515.83" x2="418" y2="515.83" class="grid thin"/>
+<text x="48.9" y="521.67" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="477.37" x2="418" y2="477.37" class="grid thin"/>
+<text x="48.9" y="483.21" class="s secf num" text-anchor="end">75</text>
+<line x1="58" y1="438.91" x2="418" y2="438.91" class="grid thin"/>
+<text x="48.9" y="444.75" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="592.76" x2="418" y2="592.76" class="zero thin"/>
+<line x1="58" y1="438.91" x2="58" y2="638.91" class="grid thin"/>
+<line x1="148" y1="438.91" x2="148" y2="638.91" class="grid thin"/>
+<line x1="238" y1="438.91" x2="238" y2="638.91" class="grid thin"/>
+<line x1="328" y1="438.91" x2="328" y2="638.91" class="grid thin"/>
+<line x1="418" y1="438.91" x2="418" y2="638.91" class="grid thin"/>
+<text x="58" y="659.77" class="s secf num" text-anchor="middle">0°</text>
+<text x="148" y="659.77" class="s secf num" text-anchor="middle">45°</text>
+<text x="238" y="659.77" class="s secf num" text-anchor="middle">90°</text>
+<text x="328" y="659.77" class="s secf num" text-anchor="middle">135°</text>
+<text x="418" y="659.77" class="s secf num" text-anchor="middle">180°</text>
+<polyline points="58,592.76 61,589.47 64,586.19 67,582.91 70,579.63 73,576.37 76,573.12 79,569.88 82,566.65 85,563.45 88,560.26 91,557.1 94,553.96 97,550.85 100,547.77 103,544.71 106,541.69 109,538.71 112,535.76 115,532.85 118,529.99 121,527.16 124,524.38 127,521.65 130,518.97 133,516.33 136,513.75 139,511.22 142,508.75 145,506.34 148,503.99 151,501.69 154,499.46 157,497.29 160,495.19 163,493.16 166,491.19 169,489.29 172,487.47 175,485.71 178,484.03 181,482.43 184,480.9 187,479.44 190,478.07 193,476.77 196,475.55 199,474.42 202,473.36 205,472.38 208,471.49 211,470.68 214,469.96 217,469.32 220,468.76 223,468.29 226,467.9 229,467.6 232,467.39 235,467.26 238,467.21 241,467.26 244,467.39 247,467.6 250,467.9 253,468.29 256,468.76 259,469.32 262,469.96 265,470.68 268,471.49 271,472.38 274,473.36 277,474.42 280,475.55 283,476.77 286,478.07 289,479.44 292,480.9 295,482.43 298,484.03 301,485.71 304,487.47 307,489.29 310,491.19 313,493.16 316,495.19 319,497.29 322,499.46 325,501.69 328,503.99 331,506.34 334,508.75 337,511.22 340,513.75 343,516.33 346,518.97 349,521.65 352,524.38 355,527.16 358,529.99 361,532.85 364,535.76 367,538.71 370,541.69 373,544.71 376,547.77 379,550.85 382,553.96 385,557.1 388,560.26 391,563.45 394,566.65 397,569.88 400,573.12 403,576.37 406,579.63 409,582.91 412,586.19 415,589.47 418,592.76" class="s2"/>
+<polyline points="58,592.76 61,594.47 64,596.18 67,597.88 70,599.57 73,601.24 76,602.89 79,604.5 82,606.09 85,607.64 88,609.15 91,610.61 94,612.03 97,613.39 100,614.69 103,615.94 106,617.12 109,618.23 112,619.28 115,620.25 118,621.15 121,621.97 124,622.7 127,623.36 130,623.93 133,624.42 136,624.82 139,625.14 142,625.36 145,625.49 148,625.54 151,625.49 154,625.36 157,625.14 160,624.82 163,624.42 166,623.93 169,623.36 172,622.7 175,621.97 178,621.15 181,620.25 184,619.28 187,618.23 190,617.12 193,615.94 196,614.69 199,613.39 202,612.03 205,610.61 208,609.15 211,607.64 214,606.09 217,604.5 220,602.89 223,601.24 226,599.57 229,597.88 232,596.18 235,594.47 238,592.76 241,591.04 244,589.33 247,587.63 250,585.94 253,584.27 256,582.63 259,581.01 262,579.42 265,577.87 268,576.37 271,574.9 274,573.49 277,572.13 280,570.82 283,569.58 286,568.39 289,567.28 292,566.24 295,565.26 298,564.37 301,563.55 304,562.81 307,562.15 310,561.58 313,561.09 316,560.69 319,560.38 322,560.15 325,560.02 328,559.97 331,560.02 334,560.15 337,560.38 340,560.69 343,561.09 346,561.58 349,562.15 352,562.81 355,563.55 358,564.37 361,565.26 364,566.24 367,567.28 370,568.39 373,569.58 376,570.82 379,572.13 382,573.49 385,574.9 388,576.37 391,577.87 394,579.42 397,581.01 400,582.63 403,584.27 406,585.94 409,587.63 412,589.33 415,591.04 418,592.76" class="s3"/>
+<polyline points="58,592.76 61,591.19 64,589.61 67,588.03 70,586.45 73,584.85 76,583.25 79,581.63 82,579.99 85,578.33 88,576.66 91,574.96 94,573.23 97,571.48 100,569.7 103,567.89 106,566.06 109,564.19 112,562.28 115,560.35 118,558.38 121,556.37 124,554.33 127,552.25 130,550.14 133,548 136,545.82 139,543.6 142,541.36 145,539.08 148,536.77 151,534.43 154,532.06 157,529.67 160,527.26 163,524.82 166,522.37 169,519.9 172,517.42 175,514.92 178,512.42 181,509.92 184,507.42 187,504.92 190,502.43 193,499.95 196,497.49 199,495.05 202,492.63 205,490.24 208,487.88 211,485.57 214,483.29 217,481.07 220,478.89 223,476.77 226,474.72 229,472.73 232,470.81 235,468.97 238,467.21 241,465.54 244,463.96 247,462.47 250,461.09 253,459.8 256,458.63 259,457.57 262,456.62 265,455.8 268,455.1 271,454.53 274,454.09 277,453.79 280,453.62 283,453.59 286,453.71 289,453.97 292,454.38 295,454.93 298,455.64 301,456.51 304,457.52 307,458.69 310,460.01 313,461.49 316,463.13 319,464.92 322,466.86 325,468.95 328,471.2 331,473.6 334,476.15 337,478.85 340,481.68 343,484.67 346,487.79 349,491.04 352,494.43 355,497.95 358,501.6 361,505.36 364,509.24 367,513.23 370,517.33 373,521.53 376,525.83 379,530.22 382,534.69 385,539.25 388,543.87 391,548.57 394,553.32 397,558.13 400,562.99 403,567.89 406,572.82 409,577.78 412,582.76 415,587.75 418,592.76" class="s4 thick"/>
+<line x1="238" y1="438.91" x2="238" y2="638.91" class="sec thin dash"/>
+<circle cx="238" cy="467.21" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="238" cy="592.76" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="238" cy="467.21" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 864.37)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s2 thick"/>
+<text x="48.48" y="40.89" class="s">excitation</text>
+<line x1="155.94" y1="35.55" x2="189.32" y2="35.55" class="s3 thick"/>
+<text x="198.43" y="40.89" class="s">reluctance</text>
+<line x1="305.89" y1="35.55" x2="339.27" y2="35.55" class="s4 thick"/>
+<text x="348.37" y="40.89" class="s">sum</text>
+<rect x="6" y="53.91" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="30.12" y="66.76" class="s">current within the limit</text>
+<text x="6" y="97.63" class="s secf">The sum is largest at 112.0°: 90.5 N m.</text>
+<text x="6" y="121.83" class="s secf">Beyond that angle a machine on a supply of</text>
+<text x="6" y="146.03" class="s secf">fixed voltage and frequency falls out of</text>
+<text x="6" y="170.23" class="s secf">step. In the sketch the short arrow is the</text>
+<text x="6" y="194.43" class="s secf">field of the rotor, the long one the sum of</text>
+<text x="6" y="218.63" class="s secf">the fields of rotor and stator.</text>
+</g>
+</svg>

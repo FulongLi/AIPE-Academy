@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 576.81" width="290" height="380.17" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在额定点，电压超前电动势一个功角，电流滞后电压同样的角度</title>
+<desc id="figure-desc">相量图。沿 q 轴向上的箭头是电动势加上很小的电阻压降，分别为 314 V 和 10 V。它的末端接着 q 轴电抗上的压降 251 V，指向左方，与 d 轴反向，与电流垂直。从原点指向这条折线终点的箭头是端电压 410.2 V。电动势与端电压之间的夹角就是功角 37.8°。图旁的文字给出这些数值、沿 q 轴的电流峰值 20.0 A，以及功率因数 0.790（滞后）。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">在额定点，电压超前电动势一个功角，电流滞后</text>
+<text x="6" y="51.28" class="t">电压同样的角度</text>
+<text x="6" y="75.48" class="s secf">一相的各电压画在两轴平面上，均为峰值：d 轴向右，q</text>
+<text x="6" y="99.68" class="s secf">轴向上；电流沿 q 轴</text>
+<g transform="translate(0 105.03)">
+<line x1="148.02" y1="225.83" x2="424" y2="225.83" class="zero thin"/>
+<polyline points="291.98,162.71 288.51,162.8 285.05,163.09 281.62,163.56 278.21,164.23 274.85,165.08 271.54,166.11 268.29,167.32 265.11,168.71 262.01,170.27 259,172 256.1,173.9 253.3,175.95" class="sec thin"/>
+<line x1="291.98" y1="225.83" x2="291.98" y2="50.79" class="s2 thick"/>
+<polygon points="291.98,40.17 287.52,50.79 296.44,50.79" class="s2f" style="stroke:none"/>
+<line x1="291.98" y1="40.17" x2="158.64" y2="40.17" class="s1 thick"/>
+<polygon points="148.02,40.17 158.64,44.63 158.64,35.7" class="s1f" style="stroke:none"/>
+<line x1="291.98" y1="225.83" x2="154.53" y2="48.56" class="s4 thick"/>
+<polygon points="148.02,40.17 151.01,51.29 158.06,45.83" class="s4f" style="stroke:none"/>
+<text x="291.98" y="30.76" class="" text-anchor="middle"><tspan font-style="italic">E</tspan> + <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">I</tspan></text>
+<text x="220" y="30.76" class="" text-anchor="middle">j<tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">I</tspan></text>
+<text x="137.19" y="32.03" class="" text-anchor="middle"><tspan font-style="italic">V</tspan></text>
+<text x="266.92" y="158.46" class="s" text-anchor="middle"><tspan font-style="italic">δ</tspan></text>
+<text x="424" y="245.41" class="s secf" text-anchor="end">d 轴</text>
+<text x="8" y="280" class="" text-anchor="start"><tspan font-style="italic">I</tspan> = 20.0 A，沿 q 轴</text>
+<text x="8" y="305.03" class="" text-anchor="start"><tspan font-style="italic">E</tspan> = 314 V, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">I</tspan> = 10 V</text>
+<text x="8" y="330.07" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">I</tspan> = 251 V</text>
+<text x="8" y="355.1" class="" text-anchor="start"><tspan font-style="italic">V</tspan> = 410.2 V, <tspan font-style="italic">δ</tspan> = 37.8°</text>
+<text x="8" y="380.14" class="" text-anchor="start">功率因数：0.790（滞后）</text>
+</g>
+<g transform="translate(0 500.12)">
+<text x="6" y="39.22" class="s secf">电阻上 10 V 的压降与电动势同方向，太短，无法单独画</text>
+<text x="6" y="63.42" class="s secf">出。</text>
+</g>
+</svg>

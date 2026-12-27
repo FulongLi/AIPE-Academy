@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1339.28" width="290" height="882.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">定子磁场沿转子的一条轴线遇到的铁，比沿另一条轴线多</title>
+<desc id="figure-desc">三幅示意图，每幅都是定子圆环里的一个转子，向右的虚线是 d 轴，向上的虚线是 q 轴。第一幅是隐极转子，励磁绕组嵌在槽里：气隙处处相同，两个电抗相等。第二幅是有两个凸极的转子，每个极上绕着一个线圈：极下气隙小，两极之间气隙大，所以 d 轴电抗较大。第三幅是圆形转子，两块永磁体横着埋在 d 轴上：永磁体对磁场来说相当于气隙，所以 d 轴电抗较小，课程传动系统的电机是 7.5 Ω 对 12.6 Ω。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">定子磁场沿转子的一条轴线遇到的铁，比沿另一</text>
+<text x="6" y="51.28" class="t">条轴线多</text>
+<text x="6" y="75.48" class="s secf">沿转轴方向看的三种转子，按一对极画出；d 轴沿转子磁</text>
+<text x="6" y="99.68" class="s secf">场，q 轴超前四分之一周；圆点和叉号是励磁绕组</text>
+<g transform="translate(0 114.66)">
+<circle cx="212" cy="168" r="128" class="ink thin"/>
+<circle cx="212" cy="168" r="102.4" class="ink thin"/>
+<circle cx="212" cy="168" r="94.72" class="neutral f"/>
+<circle cx="212" cy="168" r="94.72" class="ink thin"/>
+<circle cx="246.85" cy="102.45" r="9.86" class="s2 white"/>
+<circle cx="246.85" cy="102.45" r="3.55" class="s2f" style="stroke:none"/>
+<circle cx="246.85" cy="233.55" r="9.86" class="s2 white"/>
+<line x1="240.94" y1="227.63" x2="252.77" y2="239.47" class="s2"/>
+<line x1="240.94" y1="239.47" x2="252.77" y2="227.63" class="s2"/>
+<circle cx="212" cy="93.76" r="9.86" class="s2 white"/>
+<circle cx="212" cy="93.76" r="3.55" class="s2f" style="stroke:none"/>
+<circle cx="212" cy="242.24" r="9.86" class="s2 white"/>
+<line x1="206.08" y1="236.32" x2="217.92" y2="248.16" class="s2"/>
+<line x1="206.08" y1="248.16" x2="217.92" y2="236.32" class="s2"/>
+<circle cx="177.15" cy="102.45" r="9.86" class="s2 white"/>
+<circle cx="177.15" cy="102.45" r="3.55" class="s2f" style="stroke:none"/>
+<circle cx="177.15" cy="233.55" r="9.86" class="s2 white"/>
+<line x1="171.23" y1="227.63" x2="183.06" y2="239.47" class="s2"/>
+<line x1="171.23" y1="239.47" x2="183.06" y2="227.63" class="s2"/>
+<line x1="71.2" y1="168" x2="352.8" y2="168" class="sec thin dash"/>
+<line x1="212" y1="27.2" x2="212" y2="308.8" class="sec thin dash"/>
+<text x="358.87" y="173.84" class="s" text-anchor="start">d</text>
+<text x="212" y="21.13" class="s" text-anchor="middle">q</text>
+<text x="8" y="335.5" class="" text-anchor="start">隐极转子，励磁绕组</text>
+<text x="8" y="358.03" class="s secf" text-anchor="start">气隙处处相同</text>
+<text x="8" y="380.57" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="212" cy="578" r="128" class="ink thin"/>
+<circle cx="212" cy="578" r="102.4" class="ink thin"/>
+<polygon points="286.64,636.32 290.53,630.97 294.03,625.36 297.13,619.52 299.82,613.48 302.08,607.27 303.91,600.91 305.28,594.45 306.2,587.9 306.66,581.31 306.66,574.69 306.2,568.1 305.28,561.55 303.91,555.09 302.08,548.73 299.82,542.52 297.13,536.48 294.03,530.64 290.53,525.03 286.64,519.68 269.6,519.68 269.6,547.28 154.4,547.28 154.4,519.68 137.36,519.68 133.47,525.03 129.97,530.64 126.87,536.48 124.18,542.52 121.92,548.73 120.09,555.09 118.72,561.55 117.8,568.1 117.34,574.69 117.34,581.31 117.8,587.9 118.72,594.45 120.09,600.91 121.92,607.27 124.18,613.48 126.87,619.52 129.97,625.36 133.47,630.97 137.36,636.32 154.4,636.32 154.4,608.72 269.6,608.72 269.6,636.32" class="neutral f"/>
+<polyline points="286.64,636.32 290.53,630.97 294.03,625.36 297.13,619.52 299.82,613.48 302.08,607.27 303.91,600.91 305.28,594.45 306.2,587.9 306.66,581.31 306.66,574.69 306.2,568.1 305.28,561.55 303.91,555.09 302.08,548.73 299.82,542.52 297.13,536.48 294.03,530.64 290.53,525.03 286.64,519.68 269.6,519.68 269.6,547.28 154.4,547.28 154.4,519.68 137.36,519.68 133.47,525.03 129.97,530.64 126.87,536.48 124.18,542.52 121.92,548.73 120.09,555.09 118.72,561.55 117.8,568.1 117.34,574.69 117.34,581.31 117.8,587.9 118.72,594.45 120.09,600.91 121.92,607.27 124.18,613.48 126.87,619.52 129.97,625.36 133.47,630.97 137.36,636.32 154.4,636.32 154.4,608.72 269.6,608.72 269.6,636.32 286.64,636.32" class="ink thin"/>
+<circle cx="186.4" cy="533.58" r="9.86" class="s2 white"/>
+<circle cx="186.4" cy="533.58" r="3.55" class="s2f" style="stroke:none"/>
+<circle cx="186.4" cy="622.42" r="9.86" class="s2 white"/>
+<line x1="180.48" y1="616.5" x2="192.32" y2="628.34" class="s2"/>
+<line x1="180.48" y1="628.34" x2="192.32" y2="616.5" class="s2"/>
+<circle cx="237.6" cy="533.58" r="9.86" class="s2 white"/>
+<circle cx="237.6" cy="533.58" r="3.55" class="s2f" style="stroke:none"/>
+<circle cx="237.6" cy="622.42" r="9.86" class="s2 white"/>
+<line x1="231.68" y1="616.5" x2="243.52" y2="628.34" class="s2"/>
+<line x1="231.68" y1="628.34" x2="243.52" y2="616.5" class="s2"/>
+<line x1="71.2" y1="578" x2="352.8" y2="578" class="sec thin dash"/>
+<line x1="212" y1="437.2" x2="212" y2="718.8" class="sec thin dash"/>
+<text x="358.87" y="583.84" class="s" text-anchor="start">d</text>
+<text x="212" y="431.13" class="s" text-anchor="middle">q</text>
+<text x="8" y="745.5" class="" text-anchor="start">凸极转子，励磁绕组</text>
+<text x="8" y="768.03" class="s secf" text-anchor="start">两极之间气隙很大</text>
+<text x="8" y="790.57" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> &gt; <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="212" cy="988" r="128" class="ink thin"/>
+<circle cx="212" cy="988" r="102.4" class="ink thin"/>
+<circle cx="212" cy="988" r="94.72" class="neutral f"/>
+<circle cx="212" cy="988" r="94.72" class="ink thin"/>
+<polygon points="153.12,1034.08 168.48,1034.08 168.48,941.92 153.12,941.92" class="t2"/>
+<polyline points="153.12,1034.08 168.48,1034.08 168.48,941.92 153.12,941.92 153.12,1034.08" class="s2 thin"/>
+<polygon points="255.52,1034.08 270.88,1034.08 270.88,941.92 255.52,941.92" class="t2"/>
+<polyline points="255.52,1034.08 270.88,1034.08 270.88,941.92 255.52,941.92 255.52,1034.08" class="s2 thin"/>
+<line x1="71.2" y1="988" x2="352.8" y2="988" class="sec thin dash"/>
+<line x1="212" y1="847.2" x2="212" y2="1128.8" class="sec thin dash"/>
+<text x="358.87" y="993.84" class="s" text-anchor="start">d</text>
+<text x="212" y="841.13" class="s" text-anchor="middle">q</text>
+<text x="8" y="1155.5" class="" text-anchor="start">内置式永磁体</text>
+<text x="8" y="1178.03" class="s secf" text-anchor="start">永磁体挡在 d 轴磁路上</text>
+<text x="8" y="1200.57" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> &lt; <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan>: 7.5 Ω, 12.6 Ω</text>
+</g>
+<g transform="translate(0 1330.17)">
+
+</g>
+</svg>

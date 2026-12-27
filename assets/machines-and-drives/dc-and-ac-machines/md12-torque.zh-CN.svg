@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 272.99" width="720" height="446.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">q 轴电流产生永磁体的转矩；负的 d 轴电流再加上磁阻转矩</title>
+<desc id="figure-desc">三组柱，每组三根：永磁体的转矩、磁阻转矩以及两者之和。20 A 全在 q 轴时：30.0 + 0.0 = 30.0 N m。向 d 轴负方向偏转 15° 时，d 轴电流为 −5.2 A，q 轴电流为 19.3 A：29.0 + 2.4 = 31.4 N m。向另一侧偏转时，d 轴电流为 +5.2 A：29.0 − 2.4 = 26.6 N m。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">q 轴电流产生永磁体的转矩；负的 d 轴电流再加上磁阻转矩</text>
+<text x="6" y="22.55" class="s secf">同样是峰值 20 A 的电流，方向不同时的转矩（N m）：全在 q 轴，以及从 q 轴向 d 轴负方向、正方向各偏转 15°</text>
+<g transform="translate(0 23.99)">
+<line x1="46" y1="143.25" x2="418" y2="143.25" class="grid thin"/>
+<text x="42.33" y="145.82" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="105.75" x2="418" y2="105.75" class="grid thin"/>
+<text x="42.33" y="108.32" class="s secf num" text-anchor="end">10</text>
+<line x1="46" y1="68.25" x2="418" y2="68.25" class="grid thin"/>
+<text x="42.33" y="70.82" class="s secf num" text-anchor="end">20</text>
+<line x1="46" y1="30.75" x2="418" y2="30.75" class="grid thin"/>
+<text x="42.33" y="33.32" class="s secf num" text-anchor="end">30 N m</text>
+<line x1="46" y1="143.25" x2="418" y2="143.25" class="zero thin"/>
+<rect x="68" y="30.75" width="24" height="112.5" rx="0" class="s1f" style="stroke:none"/>
+<rect x="124" y="30.75" width="24" height="112.5" rx="0" class="s3f" style="stroke:none"/>
+<rect x="192" y="34.58" width="24" height="108.67" rx="0" class="s1f" style="stroke:none"/>
+<rect x="220" y="134.25" width="24" height="9" rx="0" class="s2f" style="stroke:none"/>
+<rect x="248" y="25.58" width="24" height="117.67" rx="0" class="s3f" style="stroke:none"/>
+<rect x="316" y="34.58" width="24" height="108.67" rx="0" class="s1f" style="stroke:none"/>
+<rect x="344" y="143.25" width="24" height="9" rx="0" class="s2f" style="stroke:none"/>
+<rect x="372" y="43.58" width="24" height="99.67" rx="0" class="s3f" style="stroke:none"/>
+<text x="108" y="171.17" class="s secf num" text-anchor="middle">全在 q 轴</text>
+<text x="232" y="171.17" class="s secf num" text-anchor="middle">偏向 −d 15°</text>
+<text x="356" y="171.17" class="s secf num" text-anchor="middle">偏向 +d 15°</text>
+<text x="6" y="183.88" class="" text-anchor="start">全在 q 轴：<tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> = 0.0 A, <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = 20.0 A：  30.0 + 0.0 = 30.0 N m</text>
+<text x="6" y="195.79" class="" text-anchor="start">偏向 −d 15°：<tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> = −5.2 A, <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = 19.3 A：  29.0 + 2.4 = 31.4 N m</text>
+<text x="6" y="207.71" class="" text-anchor="start">偏向 +d 15°：<tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> = 5.2 A, <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = 19.3 A：  29.0 − 2.4 = 26.6 N m</text>
+</g>
+<g transform="translate(0 238.15)">
+<rect x="6" y="10.12" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="15.77" class="s">永磁体的转矩</text>
+<rect x="74.27" y="10.12" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="84.53" y="15.77" class="s">磁阻转矩</text>
+<rect x="127.87" y="10.12" width="6.6" height="6.6" rx="1.22" class="s3f f"/>
+<text x="138.13" y="15.77" class="s">两者之和</text>
+<text x="6" y="29.33" class="s secf">各式依次为：永磁体的转矩，加上或减去磁阻转矩。电流为峰值；课程电机采用内置式永磁体。</text>
+</g>
+</svg>

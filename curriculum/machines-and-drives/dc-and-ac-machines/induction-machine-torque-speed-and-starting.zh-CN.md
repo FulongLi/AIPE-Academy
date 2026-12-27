@@ -146,4 +146,4 @@ python labs/machines-and-drives/md_induction_torque.py --voltage 200
 - A. E. Fitzgerald, C. Kingsley, S. D. Umans, *Electric Machinery*, 第 6 版, McGraw-Hill, 2003：多相感应电机一章。
 - S. J. Chapman, *Electric Machinery Fundamentals*, 第 5 版, McGraw-Hill, 2012：感应电动机一章。
 
-本课以[感应电机：转差率与等效电路](induction-machine-slip-and-equivalent-circuit.zh-CN.md)和[节点法、网孔法与等效电路](../../foundations/circuits/circuit-analysis-methods.zh-CN.md)为基础。上一课：[感应电机：转差率与等效电路](induction-machine-slip-and-equivalent-circuit.zh-CN.md)。
+本课以[感应电机：转差率与等效电路](induction-machine-slip-and-equivalent-circuit.zh-CN.md)和[节点法、网孔法与等效电路](../../foundations/circuits/circuit-analysis-methods.zh-CN.md)为基础。上一课：[感应电机：转差率与等效电路](induction-machine-slip-and-equivalent-circuit.zh-CN.md)。下一课：[恒压频比控制：变速而保持磁通](../drives-and-control/volts-per-hertz-control.zh-CN.md)。

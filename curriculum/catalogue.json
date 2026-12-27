@@ -4211,7 +4211,7 @@
       "energy-power-and-conversion-efficiency"
     ],
     "next": [
-      "hosting-capacity-and-voltage-rise"
+      "wind-generator-and-converter-concepts"
     ],
     "learning_objectives": [
       "Compute the power of the wind through a rotor and the share a turbine can take, with its limit",
@@ -4256,7 +4256,7 @@
       "energy-power-and-conversion-efficiency-zh"
     ],
     "next": [
-      "hosting-capacity-and-voltage-rise-zh"
+      "wind-generator-and-converter-concepts-zh"
     ],
     "learning_objectives": [
       "计算风通过风轮的功率，以及风力机能取走的份额和它的极限",
@@ -4734,6 +4734,102 @@
       "labs/renewable-energy/re_design_study.py"
     ],
     "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Wind generators and their converters",
+    "slug": "wind-generator-and-converter-concepts",
+    "domain": "renewable-energy",
+    "track": "wind-energy",
+    "module": "re.wind",
+    "concept": "wind-generator-and-converter-concepts",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.md",
+    "language": "en",
+    "prerequisites": [
+      "wind-turbine-power-and-control-regions",
+      "induction-machine-slip-and-equivalent-circuit",
+      "force-torque-and-back-emf",
+      "two-level-inverter-switching-states"
+    ],
+    "next": [
+      "hosting-capacity-and-voltage-rise"
+    ],
+    "learning_objectives": [
+      "Compare a fixed-speed induction generator, a doubly-fed generator and a generator behind a full converter by speed range and converter rating",
+      "Explain why the converter of a doubly-fed generator carries the slip power only, and compute its rating for a speed range",
+      "Follow the power of the course turbine through generator, active rectifier, DC bus and inverter, and say which stage controls the rotor speed and which the DC bus"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_wind_generators.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "风力发电机及其变换器",
+    "slug": "wind-generator-and-converter-concepts-zh",
+    "domain": "renewable-energy",
+    "track": "wind-energy",
+    "module": "re.wind",
+    "concept": "wind-generator-and-converter-concepts",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "wind-turbine-power-and-control-regions-zh",
+      "induction-machine-slip-and-equivalent-circuit-zh",
+      "force-torque-and-back-emf-zh",
+      "two-level-inverter-switching-states-zh"
+    ],
+    "next": [
+      "hosting-capacity-and-voltage-rise-zh"
+    ],
+    "learning_objectives": [
+      "从转速范围和变换器容量比较定速感应发电机、双馈发电机和全功率变换器后面的发电机",
+      "解释为什么双馈发电机的变换器只通过转差功率，并按转速范围计算它的容量",
+      "跟踪课程风力机的功率经过发电机、有源整流器、直流母线和逆变器的过程，并说出哪一级控制风轮转速、哪一级控制直流母线"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_wind_generators.py"
+    ],
+    "estimated_time": 50,
     "tools": [
       {
         "id": "python",
@@ -10418,7 +10514,9 @@
       "induction-machine-slip-and-equivalent-circuit",
       "circuit-analysis-methods"
     ],
-    "next": [],
+    "next": [
+      "volts-per-hertz-control"
+    ],
     "learning_objectives": [
       "Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve: motor, generator, brake",
       "Compute the starting current and torque and compare the ways of starting",
@@ -10459,7 +10557,9 @@
       "induction-machine-slip-and-equivalent-circuit-zh",
       "circuit-analysis-methods-zh"
     ],
-    "next": [],
+    "next": [
+      "volts-per-hertz-control-zh"
+    ],
     "learning_objectives": [
       "用戴维南等效电路推导机械特性，求出最大转矩和临界转差率，并说出曲线的三个区域：电动机、发电机、制动",
       "计算起动电流和起动转矩，比较各种起动方法",
@@ -10473,6 +10573,268 @@
       "labs/machines-and-drives/md_induction_torque.py"
     ],
     "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Volts-per-hertz control: changing the speed and keeping the flux",
+    "slug": "volts-per-hertz-control",
+    "domain": "machines-and-drives",
+    "track": "drives-and-control",
+    "module": "md.scalar-control",
+    "concept": "volts-per-hertz-control",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/drives-and-control/volts-per-hertz-control.md",
+    "language": "en",
+    "prerequisites": [
+      "induction-machine-torque-speed-and-starting",
+      "mechanical-load-and-four-quadrant-operation",
+      "third-harmonic-injection-and-svm"
+    ],
+    "next": [
+      "synchronous-machine-field-and-reluctance-torque"
+    ],
+    "learning_objectives": [
+      "Explain why a constant ratio of voltage to frequency keeps the flux, and draw the family of torque-speed curves it gives",
+      "Compute the voltage boost that the stator resistance asks for at low frequency",
+      "Describe the region of constant torque and the region above rated frequency, where the voltage stays and the flux falls, and state what open-loop control cannot do: hold the speed under load, answer fast"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/machines-and-drives/md_volts_per_hertz.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "恒压频比控制：变速而保持磁通",
+    "slug": "volts-per-hertz-control-zh",
+    "domain": "machines-and-drives",
+    "track": "drives-and-control",
+    "module": "md.scalar-control",
+    "concept": "volts-per-hertz-control",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/drives-and-control/volts-per-hertz-control.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "induction-machine-torque-speed-and-starting-zh",
+      "mechanical-load-and-four-quadrant-operation-zh",
+      "third-harmonic-injection-and-svm-zh"
+    ],
+    "next": [
+      "synchronous-machine-field-and-reluctance-torque-zh"
+    ],
+    "learning_objectives": [
+      "解释电压与频率之比恒定为什么能保持磁通，并画出由此得到的一族机械特性",
+      "计算低频时定子电阻所要求的电压补偿",
+      "说明恒转矩区和额定频率以上电压不再升高、磁通下降的区域，并说出开环控制做不到的事：带负载时保持转速、快速响应"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/machines-and-drives/md_volts_per_hertz.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The synchronous machine: a rotor locked to the field",
+    "slug": "synchronous-machine-field-and-reluctance-torque",
+    "domain": "machines-and-drives",
+    "track": "dc-and-ac-machines",
+    "module": "md.synchronous-machines",
+    "concept": "synchronous-machine-field-and-reluctance-torque",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/dc-and-ac-machines/synchronous-machine-field-and-reluctance-torque.md",
+    "language": "en",
+    "prerequisites": [
+      "windings-mmf-and-the-rotating-field",
+      "synchronous-generator-in-the-network"
+    ],
+    "next": [
+      "pmsm-construction-flux-and-back-emf"
+    ],
+    "learning_objectives": [
+      "Explain how the fields of rotor and stator make a torque that depends on the angle between them, and why the rotor must turn at synchronous speed",
+      "Say where the EMF and the synchronous reactance of the network model come from, and add the two reactances and the reluctance torque of a rotor whose two axes differ",
+      "Describe the machine as a motor: excitation and power factor, starting and synchronising"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/machines-and-drives/md_synchronous_machine.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "同步电机：与旋转磁场同步的转子",
+    "slug": "synchronous-machine-field-and-reluctance-torque-zh",
+    "domain": "machines-and-drives",
+    "track": "dc-and-ac-machines",
+    "module": "md.synchronous-machines",
+    "concept": "synchronous-machine-field-and-reluctance-torque",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/dc-and-ac-machines/synchronous-machine-field-and-reluctance-torque.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "windings-mmf-and-the-rotating-field-zh",
+      "synchronous-generator-in-the-network-zh"
+    ],
+    "next": [
+      "pmsm-construction-flux-and-back-emf-zh"
+    ],
+    "learning_objectives": [
+      "说明转子磁场和定子磁场怎样产生随两者夹角变化的转矩，以及转子为什么必须以同步转速旋转",
+      "说出电网模型中的电动势和同步电抗从哪里来，并加上两条轴线不同的转子的两个电抗和磁阻转矩",
+      "描述作电动机运行的同步电机：励磁与功率因数，起动与牵入同步"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/machines-and-drives/md_synchronous_machine.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The permanent-magnet machine: magnets, flux linkage and back-EMF",
+    "slug": "pmsm-construction-flux-and-back-emf",
+    "domain": "machines-and-drives",
+    "track": "dc-and-ac-machines",
+    "module": "md.pmsm",
+    "concept": "pmsm-construction-flux-and-back-emf",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.md",
+    "language": "en",
+    "prerequisites": [
+      "synchronous-machine-field-and-reluctance-torque",
+      "third-harmonic-injection-and-svm",
+      "dq-frame-and-current-loop"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Tell a rotor with surface magnets from one with buried magnets, and say what each means for the two inductances",
+      "Relate flux linkage, pole pairs and speed to the back-EMF and to the torque constant, and compute the torque of a current on the q axis and what a current on the d axis adds",
+      "Read the ratings of a machine against the DC-link voltage of its inverter"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_pm_machine.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "永磁同步电机：磁体、磁链与反电动势",
+    "slug": "pmsm-construction-flux-and-back-emf-zh",
+    "domain": "machines-and-drives",
+    "track": "dc-and-ac-machines",
+    "module": "md.pmsm",
+    "concept": "pmsm-construction-flux-and-back-emf",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "synchronous-machine-field-and-reluctance-torque-zh",
+      "third-harmonic-injection-and-svm-zh",
+      "dq-frame-and-current-loop-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "区分表贴式永磁体转子和内置式永磁体转子，并说明两者对 d 轴、q 轴电感各意味着什么",
+      "把磁链、极对数和转速与反电动势、转矩常数联系起来，计算 q 轴电流产生的转矩，并说明 d 轴电流又添上什么",
+      "对照逆变器的直流母线电压读懂电机的额定值"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_pm_machine.py"
+    ],
+    "estimated_time": 45,
     "tools": [
       {
         "id": "python",

@@ -146,4 +146,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 - A. E. Fitzgerald, C. Kingsley and S. D. Umans, *Electric Machinery*, 6th edition, McGraw-Hill, 2003: the chapter on polyphase induction machines.
 - S. J. Chapman, *Electric Machinery Fundamentals*, 5th edition, McGraw-Hill, 2012: the chapter on induction motors.
 
-This lesson builds on [The induction machine: slip and the equivalent circuit](induction-machine-slip-and-equivalent-circuit.md) and [Node, mesh and equivalent-circuit methods](../../foundations/circuits/circuit-analysis-methods.md). Previous: [The induction machine: slip and the equivalent circuit](induction-machine-slip-and-equivalent-circuit.md).
+This lesson builds on [The induction machine: slip and the equivalent circuit](induction-machine-slip-and-equivalent-circuit.md) and [Node, mesh and equivalent-circuit methods](../../foundations/circuits/circuit-analysis-methods.md). Previous: [The induction machine: slip and the equivalent circuit](induction-machine-slip-and-equivalent-circuit.md). Next: [Volts-per-hertz control: changing the speed and keeping the flux](../drives-and-control/volts-per-hertz-control.md).
