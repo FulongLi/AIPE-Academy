@@ -115,9 +115,9 @@ class DiodesAndTransistors(LessonChecks, unittest.TestCase):
         steps = data["steps"]
         self.assertEqual((data["parameter"]["kind"], data["parameter"]["id"]), ("range", "gate-voltage"))
         self.assertTrue(7 <= len(steps) <= 10)
-        self.assertEqual([step["number"] for step in steps], [v(row["gate_voltage"]) for row in rows])
+        self.assertEqual([step["number"] for step in steps], [float(f"{v(row['gate_voltage']):.6g}") for row in rows])
         # The default step is the worst point, and the steps run from below the threshold to fully on.
-        self.assertEqual(steps[data["default"]]["number"], v(d["worst_point"]["gate_voltage"]))
+        self.assertEqual(steps[data["default"]]["number"], float(f"{v(d['worst_point']['gate_voltage']):.6g}"))
         self.assertLess(steps[0]["number"], v(d["inputs"]["threshold"]))
         self.assertEqual(steps[-1]["number"], v(d["inputs"]["gate_on"]))
         wanted = [[f(v(row["current"]), 2, "A"), f(v(row["voltage"]), 2, "V"), f(v(row["power"]), 1, "W")] for row in rows]

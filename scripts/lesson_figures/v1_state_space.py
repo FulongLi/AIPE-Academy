@@ -10,7 +10,7 @@ import functools
 import math
 
 import state_space as lab_module
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, narrow, num, size, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, T, both, narrow, num, size, unit, units, v, step_number
 
 OUT = "assets/foundations/state-space"
 PREFIX = "v1-"
@@ -297,7 +297,7 @@ def eigen_step(resistance: float) -> dict:
                  f"负载 {name} {OMEGA}：两个特征值都是实数，{texts['pair']}。状态不绕圈，直接走进 {rest}，对应两个时间常数 {texts['constants']}。")
 
     return {
-        "number": resistance,
+        "number": step_number(resistance),
         "value": both(lambda: f"{name} {OMEGA}"),
         "alt": both(alt),
         "readouts": [

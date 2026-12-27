@@ -8,7 +8,7 @@ from __future__ import annotations
 import functools
 
 import rlc_resonance as lab_module
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v, step_number
 
 OUT = "assets/foundations/rlc-and-resonance"
 PREFIX = "r1-"
@@ -272,7 +272,7 @@ def load_step(resistance: float) -> dict:
                  f"电压上升到 {volts:.0f} V，不越过它，也不振荡。")
 
     return {
-        "number": resistance,
+        "number": step_number(resistance),
         "value": both(lambda: f"{name} {OMEGA}"),
         "alt": both(alt),
         "readouts": [

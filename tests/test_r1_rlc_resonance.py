@@ -139,7 +139,7 @@ class RlcResonance(LessonChecks, unittest.TestCase):
         data = self.manifest("r1-load")
         self.assertTrue(7 <= len(data["steps"]) <= 9)
         self.assertEqual((data["parameter"]["kind"], data["parameter"]["id"]), ("range", "load"))
-        self.assertEqual([step["number"] for step in data["steps"]], [v(row["resistance"]) for row in rows])
+        self.assertEqual([step["number"] for step in data["steps"]], [float(f"{v(row['resistance']):.6g}") for row in rows])
         self.assertEqual(data["steps"][data["default"]]["number"], 4.8)
         # From heavily to lightly damped: the overdamped load of Figure 5, the critically damped load, then ringing.
         self.assertEqual([row["case"] for row in rows], ["overdamped", "critically damped"] + ["underdamped"] * (len(rows) - 2))
