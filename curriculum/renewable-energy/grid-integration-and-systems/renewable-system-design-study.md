@@ -18,6 +18,12 @@ The plant of this course was given: two strings, one battery, one inverter. A de
 
 A design is finished when every requirement has a value, a limit and a margin, and when each value points to the calculation it came from. That is the table of [From specification to design review](../../power-electronics/systems-integration/converter-specification-to-design-review.md), now for a plant instead of a converter.
 
+With the value $$x$$ and its limit $$x_{max}$$, the margin is
+
+$$
+m = 1 - \frac{x}{x_{max}}
+$$
+
 The smallest margin shows where the design is tight. Here it is the voltage of the cold string against the DC bus. Every parameter is assumed.
 
 ## From a site to requirements
@@ -72,7 +78,7 @@ The course plant on its synthetic day. Every value is assumed.
 4. The cold string reaches 749 V against the 800 V of the bus: a margin of 6.4 %.
 5. The inverter carries at most 7.90 kW of its 10 kW, and the battery 18.6 A of its 25 A.
 
-These are results of a model with assumed parameters on one synthetic day, not a design for a real site.
+These are results of a model with assumed parameters on one synthetic day, not a measurement and not a design for a real site.
 
 ## Try it
 

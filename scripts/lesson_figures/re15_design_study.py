@@ -166,7 +166,7 @@ def fig_options() -> Figure:
                    f"{synthetic()}的自给率和费用（货币单位）：原设计和三种更大的设计"),
                  T("Four horizontal bars: " + "; ".join(f"{name}, {text}" for name, _, text, _ in rows) + ".",
                    "四根水平条：" + "；".join(f"{name}，{text}" for name, _, text, _ in rows) + "。"))
-    bars(fig, rows, 1.0, full=330.0)
+    bars(fig, rows, 1.0, full=200.0 if narrow() else 330.0)
     return fig
 
 
