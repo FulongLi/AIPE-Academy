@@ -25,10 +25,10 @@ def percent(value: float, digits: int = 1) -> str:
 
 def fig_concepts() -> Figure:
     fig = Figure(600 if narrow() else 390,
-                 T("Three ways from the rotor to the network: no converter, a converter for part of the power, a converter for all of it",
+                 T("Three ways from the turbine to the network: no converter, a converter for part of the power, a converter for all of it",
                    "从风轮到电网的三种方式：不用变换器、变换器只通过一部分功率、变换器通过全部功率"),
-                 T("Single-line diagrams; G is the generator. In the middle the converter stands in the rotor circuit of the generator",
-                   "单线图；G 为发电机。中间一种的变换器接在发电机的转子回路中"),
+                 T("Single-line diagrams; G is the generator; gearbox and transformer are not drawn. In the middle the converter feeds the rotor winding",
+                   "单线图；G 为发电机；齿轮箱和变压器没有画出。中间一种的变换器给转子绕组供电"),
                  T("Three single-line diagrams side by side on one network bus. Left, fixed speed: turbine, generator, network. Middle, doubly fed: "
                    "the stator of the generator goes straight to the network, and a terminal marked rotor leads through two converters back to "
                    "back to the network. Right, full converter: turbine, generator, two converters back to back, network.",
@@ -50,7 +50,7 @@ def fig_concepts() -> Figure:
         else:
             sch.wire(machine.pin("b"), bus.point(x - 1))
         if name == "doubly fed":
-            port = sch.terminal((x + 3, 12), T("rotor", "转子"), side="above")
+            port = sch.terminal((x + 2, 12), T("rotor winding", "转子绕组"), side="above")
             first = sch.part("converter", (x + 6, 16), inside=("3~", "="))
             second = sch.part("converter", (x + 6, 22), inside=("=", "3~"))
             sch.wire(port, (x + 6, 12), first.pin("a"))
@@ -90,7 +90,7 @@ def fig_split(speed: float = 8.0) -> Figure:
                    f"{v(d['wind_at_synchronous_speed']):.1f} metres per second, crosses zero there and rises to {kw(v(d['at_the_top']['rotor_power']))}. Dots mark one wind speed.",
                    f"随风速（4 到 12 m/s）变化的图，有三条曲线。总功率在约 11 m/s 处升到额定值。定子功率在低风速时高于总功率，高风速时低于总功率。"
                    f"转子功率在 {v(d['wind_at_synchronous_speed']):.1f} m/s 以下为负，在该处过零，然后升到 {kw(v(d['at_the_top']['rotor_power']))}。圆点标出所选风速。"), fixed=True)
-    fig.text(6.0, small * 1.0, T(f"Wind {speed:g} m/s: rotor at {t['speed']}, slip {t['slip']}", f"风速 {speed:g} m/s：风轮 {t['speed']}，转差率 {t['slip']}"), "s")
+    fig.text(6.0, small * 1.0, T(f"Wind {speed:g} m/s: turbine at {t['speed']}, slip {t['slip']}", f"风速 {speed:g} m/s：风轮 {t['speed']}，转差率 {t['slip']}"), "s")
     fig.text(6.0, small * 2.3, T(f"turbine {t['total']}, stator {t['stator']}", f"风力机 {t['total']}，定子 {t['stator']}"), "s")
     fig.text(6.0, small * 3.6, T(f"the rotor circuit {t['rotor']}", f"转子回路{t['rotor']}"), "s")
     plot = Plot(fig, 40, head, 380, 150.0, (4.0, 12.0), (-1.0, 5.5))
@@ -110,7 +110,7 @@ def split_step(speed: float) -> dict:
     return {
         "number": speed,
         "value": both(lambda: f"{speed:g} m/s"),
-        "alt": both(lambda: T(f"At {speed:g} m/s the rotor turns at {t['speed']}, a slip of {t['slip']}. The turbine gives {t['total']}: the stator carries {t['stator']} "
+        "alt": both(lambda: T(f"At {speed:g} m/s the turbine turns at {t['speed']}, a slip of {t['slip']}. The turbine gives {t['total']}: the stator carries {t['stator']} "
                               f"and the rotor circuit {texts(speed)['rotor']}.",
                               f"风速 {speed:g} m/s 时风轮转速为 {t['speed']}，转差率 {t['slip']}。风力机输出 {t['total']}：定子通过 {t['stator']}，转子回路{texts(speed)['rotor']}。")),
         "readouts": [
@@ -128,18 +128,18 @@ def fig_range() -> Figure:
                  T("What the converter buys is a range of speed", "变换器换来的是转速范围"),
                  T("Rotor speed in rpm against wind speed for the three concepts on the rotor of the course plant",
                    "课程电站风轮上三种方案的风轮转速（rpm）与风速的关系"),
-                 T(f"A plot of rotor speed against wind speed from 3 to 14 metres per second. Fixed speed: a level line at {v(d['highest_rotor_speed']):.0f} rpm. "
+                 T(f"A plot of rotor speed against wind speed from 3 to 14 metres per second. Fixed speed, held at the rated speed: a level line at {v(d['highest_rotor_speed']):.0f} rpm. "
                    f"Full converter: a straight line from the origin that reaches that speed at the rated wind and stays there. Doubly fed: level at "
                    f"{v(d['lowest_rotor_speed']):.0f} rpm at low wind, then on the same straight line, then level with the others.",
                    f"风轮转速随风速（3 到 14 m/s）变化的图。定速：一条位于 {v(d['highest_rotor_speed']):.0f} rpm 的水平线。全功率变换器：一条过原点的直线，"
                    f"在额定风速处到达这一转速后保持不变。双馈：低风速时停在 {v(d['lowest_rotor_speed']):.0f} rpm，随后与那条直线重合，最后与其他两种一样保持水平。"))
     plot = Plot(fig, 40, 14.0, 380, 140.0, (3.0, 14.0), (0.0, 360.0))
     plot.grid([100.0, 200.0, 300.0], ["100", "200", unit("300", "rpm")])
-    for name in ("fixed speed", "full converter", "doubly fed"):
-        plot.curve([(3.0 + 0.1 * k, lab.omega_of(name, 3.0 + 0.1 * k) * lab.RPM) for k in range(111)], COLOURS[name] + (" thick" if name == "doubly fed" else ""))
+    for name, style in (("fixed speed", ""), ("doubly fed", " thick"), ("full converter", " dash")):    # the dashed line stays visible where two coincide
+        plot.curve([(3.0 + 0.1 * k, lab.omega_of(name, 3.0 + 0.1 * k) * lab.RPM) for k in range(111)], COLOURS[name] + style)
     plot.xticks([4.0, 6.0, 8.0, 10.0, 12.0, 14.0], ["4", "6", "8", "10", "12", "14 m/s"])
     fig.cursor = small * 0.4
-    fig.legend([("line", COLOURS[name], T(*NAMES[name])) for name in ("fixed speed", "doubly fed", "full converter")])
+    fig.legend([("dash" if name == "full converter" else "line", COLOURS[name], T(*NAMES[name])) for name in ("fixed speed", "doubly fed", "full converter")])
     return fig
 
 
@@ -163,7 +163,7 @@ def fig_rating() -> Figure:
     energy = [(T(f"energy of a year, {NAMES[c['concept']][0]}", f"全年能量，{NAMES[c['concept']][1]}"), v(c["energy_against_the_full_converter"]),
                percent(v(c["energy_against_the_full_converter"])), COLOURS[c["concept"]]) for c in concepts]
     fig = Figure(6 * small * 2.9 + small * 1.2 + 10.0,
-                 T("A quarter of the converter brings nearly all of the energy", "四分之一的变换器带来了几乎全部的能量"),
+                 T("A quarter of the power through the converter brings nearly all of the energy", "只让四分之一的功率经过变换器，就得到几乎全部的能量"),
                  T("Above: active power through the converter, as a share of the rating of the turbine. Below: energy of a year against the full converter",
                    "上：通过变换器的有功功率占风力机额定功率的份额。下：全年能量与全功率变换器方案之比"),
                  T("Six horizontal bars in two groups: " + "; ".join(f"{name}, {text}" for name, _, text, _ in rating + energy) + ".",

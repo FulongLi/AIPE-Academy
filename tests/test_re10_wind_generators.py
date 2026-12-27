@@ -100,9 +100,9 @@ class WindGenerators(LessonChecks, unittest.TestCase):
 
     def test_statements_of_the_lesson(self):
         text, zh = self.text(), self.text(language="zh-CN")
-        for phrase in ("Every value is assumed", "Losses are left out here", "not a measurement"):
+        for phrase in ("Every value is assumed", "Losses in the machine are left out here", "Every parameter is assumed", "not a measurement"):
             self.assertIn(phrase, text)
-        for phrase in ("所有数值均为假设", "这里不计损耗", "不是测量值"):
+        for phrase in ("所有数值均为假设", "这里不计损耗", "所有参数都是假设的", "不是测量值"):
             self.assertIn(phrase, zh)
 
     def test_refusals_and_command_line(self):
