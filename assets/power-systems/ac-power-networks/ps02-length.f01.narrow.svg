@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 730.43" width="290" height="481.42" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A longer cable drops more voltage: the far end leaves the band long before the current reaches the rating</title>
+<desc id="figure-desc">Above, two arrows from one origin for a cable of 100 m: the voltage drop of 0.92 %, 11.8 degrees below the axis of the far-end voltage, and the current of 64.7 A, further below. Below, a curve of the far-end voltage against the length, falling from 1 per unit, with a dashed line at the lower edge of the band, 0.95 per unit, which the curve crosses at 529 m. At 100 m the far end stands at 0.991 pu, inside the band, and the cable loses 0.40 kW.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A longer cable drops more voltage: the</text>
+<text x="6" y="51.28" class="t">far end leaves the band long before</text>
+<text x="6" y="76.92" class="t">the current reaches the rating</text>
+<text x="6" y="101.12" class="s secf">Above: voltage drop and current as phasors,</text>
+<text x="6" y="125.32" class="s secf">far-end voltage along the axis, one scale for</text>
+<text x="6" y="149.52" class="s secf">all lengths. Below: voltage of the far end,</text>
+<text x="6" y="173.72" class="s secf">in per unit, against the length, sending end</text>
+<text x="6" y="197.92" class="s secf">at nominal voltage. Calculated from assumed</text>
+<text x="6" y="222.12" class="s secf">data, not measured</text>
+<g transform="translate(0 237.14)">
+<line x1="20.83" y1="30" x2="420" y2="30" class="zero thin"/>
+<line x1="36" y1="30" x2="50.04" y2="32.93" class="s4 thick"/>
+<polygon points="60.44,35.11 50.95,28.57 49.13,37.3" class="s4f" style="stroke:none"/>
+<line x1="36" y1="30" x2="86.99" y2="54.7" class="s2 thick"/>
+<polygon points="96.55,59.32 88.93,50.68 85.05,58.71" class="s2f" style="stroke:none"/>
+<text x="59.93" y="25.06" class="" text-anchor="middle">Δ<tspan font-style="italic">V</tspan></text>
+<text x="107.71" y="70.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<line x1="58" y1="218.7" x2="424" y2="218.7" class="grid thin"/>
+<text x="48.9" y="224.54" class="s secf num" text-anchor="end">0.90</text>
+<line x1="58" y1="178.7" x2="424" y2="178.7" class="grid thin"/>
+<text x="48.9" y="184.54" class="s secf num" text-anchor="end">0.95</text>
+<line x1="58" y1="138.7" x2="424" y2="138.7" class="grid thin"/>
+<text x="48.9" y="144.54" class="s secf num" text-anchor="end">1.00</text>
+<text x="58" y="271.57" class="s secf num" text-anchor="middle">0</text>
+<text x="116.56" y="271.57" class="s secf num" text-anchor="middle">200</text>
+<text x="175.12" y="271.57" class="s secf num" text-anchor="middle">400</text>
+<text x="233.68" y="271.57" class="s secf num" text-anchor="middle">600</text>
+<text x="292.24" y="271.57" class="s secf num" text-anchor="middle">800</text>
+<text x="350.8" y="271.57" class="s secf num" text-anchor="middle">1000</text>
+<text x="409.36" y="271.57" class="s secf num" text-anchor="middle">1200</text>
+<line x1="58" y1="178.7" x2="424" y2="178.7" class="sec dash"/>
+<polyline points="58,138.7 87.28,145.95 116.56,153.33 145.84,160.85 175.12,168.54 204.4,176.39 233.68,184.42 262.96,192.64 292.24,201.06 321.52,209.7 350.8,218.59 380.08,227.72 409.36,237.15" class="s1 thick"/>
+<circle cx="87.28" cy="145.95" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="116.56" cy="153.33" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="145.84" cy="160.85" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="175.12" cy="168.54" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="204.4" cy="176.39" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="233.68" cy="184.42" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="262.96" cy="192.64" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="292.24" cy="201.06" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="321.52" cy="209.7" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="350.8" cy="218.59" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="380.08" cy="227.72" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="409.36" cy="237.15" r="3.34" class="s1f" style="stroke:none"/>
+<circle cx="87.28" cy="145.95" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="250.7" x2="424" y2="250.7" class="zero thin"/>
+<text x="6" y="309.12" class="num" text-anchor="start">100 m: far end at 0.991 pu</text>
+<text x="6" y="334.15" class="num" text-anchor="start">inside the band</text>
+<text x="6" y="359.19" class="num" text-anchor="start">loss in the cable: 0.40 kW</text>
+<text x="6" y="384.22" class="num" text-anchor="start">current: 64.7 A of 200 A</text>
+</g>
+<g transform="translate(0 632.04)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s4 thick"/>
+<text x="48.48" y="30.88" class="s">voltage drop</text>
+<line x1="174.64" y1="25.54" x2="208.02" y2="25.54" class="s2 thick"/>
+<text x="217.12" y="30.88" class="s">current</text>
+<line x1="6" y1="51.4" x2="39.38" y2="51.4" class="s1 thick"/>
+<text x="48.48" y="56.74" class="s">far-end voltage</text>
+<line x1="6" y1="77.27" x2="39.38" y2="77.27" class="sec dash thick"/>
+<text x="48.48" y="82.61" class="s">lower edge of the assumed band, 0.95 pu</text>
+</g>
+</svg>

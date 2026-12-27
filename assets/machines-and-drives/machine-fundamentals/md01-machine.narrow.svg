@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 518.67" width="290" height="341.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One constant does both jobs: it turns current into torque and speed into voltage</title>
+<desc id="figure-desc">A circuit: a DC source at the left feeds the armature of a DC machine, drawn as a circle with two brushes; an arrow shows the current that flows into the upper brush and an arrow beside the machine the back-EMF across it. A shaft, drawn as a double line, joins the machine to a block for the load. Two lines of text below give the power on each side: 376 V times 16 A on the electrical side and 38.4 N m times 156.7 rad/s on the mechanical side, both 6.0 kW.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">One constant does both jobs: it turns</text>
+<text x="6" y="51.28" class="t">current into torque and speed into</text>
+<text x="6" y="76.92" class="t">voltage</text>
+<text x="6" y="101.12" class="s secf">The DC machine of the course drive between</text>
+<text x="6" y="125.32" class="s secf">its two sides, at 16 A and 156.7 rad/s; all</text>
+<text x="6" y="149.52" class="s secf">values assumed</text>
+<g transform="translate(0 161.04)">
+<rect x="313.92" y="80" width="75" height="30" rx="6.07" class="neutral f"/>
+<text x="351.42" y="100.84" class="s" text-anchor="middle">load</text>
+<polyline points="88.92,65 88.92,35 223.92,35 223.92,65" class="ink"/>
+<polyline points="88.92,125 88.92,155 223.92,155 223.92,125" class="ink"/>
+<line x1="250.17" y1="92.75" x2="313.92" y2="92.75" class="ink"/>
+<line x1="250.17" y1="97.25" x2="313.92" y2="97.25" class="ink"/>
+<path d="M 88.92 110 L 88.92 125" class="ink"/>
+<path d="M 103.92 95 C 103.92 103.28 97.2 110 88.92 110 C 80.64 110 73.92 103.28 73.92 95 C 73.92 86.72 80.64 80 88.92 80 C 97.2 80 103.92 86.72 103.92 95 Z" class="ink"/>
+<path d="M 88.92 65 L 88.92 80" class="ink"/>
+<path d="M 84.42 88.25 L 93.42 88.25" class="ink"/>
+<path d="M 88.92 83.75 L 88.92 92.75" class="ink"/>
+<path d="M 84.42 101.75 L 93.42 101.75" class="ink"/>
+<path d="M 250.17 95 C 250.17 109.49 238.41 121.25 223.92 121.25 C 209.43 121.25 197.67 109.49 197.67 95 C 197.67 80.51 209.43 68.75 223.92 68.75 C 238.41 68.75 250.17 80.51 250.17 95" class="ink"/>
+<path d="M 217.17 65 L 230.67 65 L 230.67 69.2 L 217.17 69.2 Z" class="ink inkf"/>
+<path d="M 217.17 120.8 L 230.67 120.8 L 230.67 125 L 217.17 125 Z" class="ink inkf"/>
+<text x="223.92" y="101.01" class="s" text-anchor="middle">M</text>
+<line x1="133.92" y1="20" x2="168.3" y2="20" class="s2 thick"/>
+<polygon points="178.92,20 168.3,15.54 168.3,24.46" class="s2f" style="stroke:none"/>
+<line x1="178.92" y1="125" x2="178.92" y2="75.62" class="sec"/>
+<polygon points="178.92,65 174.46,75.62 183.38,75.62" class="secf" style="stroke:none"/>
+<line x1="223.92" y1="125" x2="178.92" y2="125" class="sec dot"/>
+<line x1="223.92" y1="65" x2="178.92" y2="65" class="sec dot"/>
+<text x="64.92" y="101.26" class="" text-anchor="end"><tspan font-style="italic">v</tspan></text>
+<text x="184.17" y="26.26" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<text x="172.92" y="101.26" class="" text-anchor="end"><tspan font-style="italic">e</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">ω</tspan></text>
+<text x="320.67" y="71.26" class="s secf" text-anchor="start"><tspan font-style="italic">T</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">i</tspan></text>
+<text x="6" y="183.37" class="" text-anchor="start">Electrical side: <tspan font-style="italic">e</tspan><tspan font-style="italic">i</tspan></text>
+<text x="14" y="206.74" class="" text-anchor="start">= 376 V × 16 A = 6.0 kW</text>
+<text x="6" y="233.44" class="" text-anchor="start">Mechanical side: <tspan font-style="italic">T</tspan><tspan font-style="italic">ω</tspan></text>
+<text x="14" y="256.81" class="" text-anchor="start">= 38.4 N m × 156.7 rad/s = 6.0 kW</text>
+</g>
+<g transform="translate(0 432.8)">
+<text x="6" y="24.2" class="s secf">The constant k = 2.4 V s/rad = 2.4 N m/A. No</text>
+<text x="6" y="48.4" class="s secf">loss is drawn: these are the powers on the</text>
+<text x="6" y="72.6" class="s secf">two sides of the air gap.</text>
+</g>
+</svg>

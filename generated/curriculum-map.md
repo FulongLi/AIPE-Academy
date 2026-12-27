@@ -10,10 +10,10 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
-| Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
-| Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
+| Power Systems | 15 | 1 | 8 | 0 | 4 | 16 |
+| Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
 | Renewable Energy | 11 | 1 | 16 | 0 | 0 | 7 |
-| **All** | 71 | 5 | 163 | 8 | 34 | 43 |
+| **All** | 71 | 5 | 179 | 8 | 34 | 35 |
 
 ## 1. Foundations
 
@@ -535,53 +535,45 @@ Requires: `f.ac`.
 
 Requires: `ps.three-phase`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The network in per unit: from single-line diagram to impedance diagram: Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The network in per unit: from single-line diagram to impedance diagram (`/academy/power-systems/per-unit-network-and-single-line-diagram/`, en) | lesson | draft | Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers | `three-phase-fundamentals` |
+| 标幺制下的电网：从单线图到阻抗图 (`/academy/power-systems/per-unit-network-and-single-line-diagram-zh/`, zh-CN) | lesson | draft | 读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器 | `three-phase-fundamentals` |
 
 ### 3.3 Power system components, transmission and distribution (`ps.components`)
 
 Requires: `ps.three-phase`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Lines and cables: resistance, reactance and voltage drop: Find the voltage drop and the loss of a feeder from the power it carries.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Lines and cables: resistance, reactance and voltage drop (`/academy/power-systems/lines-and-cables/`, en) | lesson | draft | Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out | `per-unit-network-and-single-line-diagram` |
+| 线路与电缆：电阻、电抗与电压降落 (`/academy/power-systems/lines-and-cables-zh/`, zh-CN) | lesson | draft | 由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容 | `per-unit-network-and-single-line-diagram-zh` |
 
 ### 3.4 Transformers in power networks (`ps.transformers`)
 
 Requires: `ps.three-phase`, `ps.per-unit`, `f.magnetism`, `pe.isolated`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Transformers in the network: connections, vector groups and taps: Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Transformers in the network: connections, vector groups and taps (`/academy/power-systems/three-phase-transformer-connections/`, en) | lesson | draft | Predict the ratio and the phase shift of star and delta connections and read a vector group such as Dyn11 | `lines-and-cables`, `transformer-design-for-converters` |
+| 电网中的变压器：联结方式、联结组别与分接头 (`/academy/power-systems/three-phase-transformer-connections-zh/`, zh-CN) | lesson | draft | 预测星形和三角形联结的变比与相移，读懂 Dyn11 这样的联结组别 | `lines-and-cables-zh`, `transformer-design-for-converters-zh` |
 
 ### 3.5 Machines in power systems (`ps.machines`)
 
 Requires: `ps.transformers`, `f.magnetism`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The synchronous generator in the network: a voltage behind a reactance: Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The synchronous generator in the network: a voltage behind a reactance (`/academy/power-systems/synchronous-generator-in-the-network/`, en) | lesson | draft | Represent a round-rotor generator as an EMF behind its synchronous reactance and draw its phasor diagram at a given P and Q | `per-unit-network-and-single-line-diagram`, `phasors-impedance-and-ac-power` |
+| 电网中的同步发电机：电抗后的电动势 (`/academy/power-systems/synchronous-generator-in-the-network-zh/`, zh-CN) | lesson | draft | 把隐极发电机表示为同步电抗后的电动势，并画出给定 P 和 Q 下的相量图 | `per-unit-network-and-single-line-diagram-zh`, `phasors-impedance-and-ac-power-zh` |
 
 ### 3.6 Power flow (`ps.power-flow`)
 
@@ -730,41 +722,36 @@ Why this order: Torque and back-EMF from one coil first, with the losses and rat
 
 Requires: `f.magnetism`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Force, torque and back-EMF: one coil in a field: Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance.
-- Losses, efficiency and ratings: what a nameplate promises: Separate the losses of a machine and say what its ratings limit.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Force, torque and back-EMF: one coil in a field (`/academy/machines-and-drives/force-torque-and-back-emf/`, en) | lesson | draft | Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number | `fields-flux-and-induction`, `magnetic-circuits-and-inductance` |
+| 力、转矩与反电动势：磁场中的一个线圈 (`/academy/machines-and-drives/force-torque-and-back-emf-zh/`, zh-CN) | lesson | draft | 计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数 | `fields-flux-and-induction-zh`, `magnetic-circuits-and-inductance-zh` |
+| Losses, efficiency and ratings: what a nameplate promises (`/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/`, en) | lesson | draft | Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load | `force-torque-and-back-emf`, `thermal-networks-and-heatsink-selection` |
+| 损耗、效率与额定值：铭牌承诺了什么 (`/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/`, zh-CN) | lesson | draft | 区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率 | `force-torque-and-back-emf-zh`, `thermal-networks-and-heatsink-selection-zh` |
 
 ### 4.2 Transformer principles (`md.transformers`)
 
 Requires: `f.magnetism`, `f.ac`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The power transformer: tests, losses and regulation: Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The power transformer: tests, losses and regulation (`/academy/machines-and-drives/transformer-tests-losses-and-regulation/`, en) | lesson | draft | Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test | `transformer-design-for-converters`, `phasors-impedance-and-ac-power` |
+| 电力变压器：试验、损耗与电压调整率 (`/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/`, zh-CN) | lesson | draft | 把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数 | `transformer-design-for-converters-zh`, `phasors-impedance-and-ac-power-zh` |
 
 ### 4.3 Windings and rotating fields (`md.rotating-fields`)
 
 Requires: `md.electromechanics`, `ps.three-phase`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Windings and the rotating field: Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Windings and the rotating field (`/academy/machines-and-drives/windings-mmf-and-the-rotating-field/`, en) | lesson | draft | Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental | `three-phase-fundamentals`, `magnetic-circuits-and-inductance`, `force-torque-and-back-emf`, `two-level-inverter-switching-states` |
+| 绕组与旋转磁场 (`/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/`, zh-CN) | lesson | draft | 画出一相绕组沿气隙圆周的磁动势，并指出它的基波 | `three-phase-fundamentals`, `magnetic-circuits-and-inductance-zh`, `force-torque-and-back-emf-zh`, `two-level-inverter-switching-states-zh` |
 
 ### 4.4 DC machines (`md.dc-machines`)
 

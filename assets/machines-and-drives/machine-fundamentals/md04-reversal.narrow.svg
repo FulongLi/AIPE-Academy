@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 919.39" width="290" height="605.96" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Swap any two of the three supply leads and the field turns the other way</title>
+<desc id="figure-desc">Two sketches of the same stator at the same instant. At the left the windings a, b and c carry the currents +0.50, +0.50 and −1.00: the field points at 60° and has come there anticlockwise from 0 degrees. At the right the currents of b and c are exchanged, −1.00 and +0.50: the field points at 300° and has come there clockwise. Text below gives the speed of the field of the induction machine of the course drive: +1500 rpm and −1500 rpm.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Swap any two of the three supply leads</text>
+<text x="6" y="51.28" class="t">and the field turns the other way</text>
+<text x="6" y="75.48" class="s secf">The stator at the instant ωt = 60° with the</text>
+<text x="6" y="99.68" class="s secf">supply as it was and with the currents of b</text>
+<text x="6" y="123.88" class="s secf">and c exchanged; dashed arrows show where the</text>
+<text x="6" y="148.08" class="s secf">field was at 0° and at 30°</text>
+<g transform="translate(0 157.91)">
+<circle cx="220" cy="136" r="104" class="ink thin"/>
+<circle cx="220" cy="136" r="74.88" class="ink thin"/>
+<circle cx="220" cy="136" r="66.56" class="neutral f"/>
+<line x1="220" y1="136" x2="334.4" y2="136" class="s1 thin dash"/>
+<text x="346.92" y="141.84" class="s" text-anchor="middle">a</text>
+<circle cx="220" cy="46.56" r="8.84" class="s1 white"/>
+<circle cx="220" cy="46.56" r="3.18" class="s1f" style="stroke:none"/>
+<circle cx="220" cy="225.44" r="8.84" class="s1 white"/>
+<line x1="214.7" y1="220.14" x2="225.3" y2="230.74" class="s1"/>
+<line x1="214.7" y1="230.74" x2="225.3" y2="220.14" class="s1"/>
+<line x1="220" y1="136" x2="162.8" y2="36.93" class="s2 thin dash"/>
+<text x="156.54" y="31.93" class="s" text-anchor="middle">b</text>
+<circle cx="142.54" cy="180.72" r="8.84" class="s2 white"/>
+<circle cx="142.54" cy="180.72" r="3.18" class="s2f" style="stroke:none"/>
+<circle cx="297.46" cy="91.28" r="8.84" class="s2 white"/>
+<line x1="292.15" y1="85.98" x2="302.76" y2="96.58" class="s2"/>
+<line x1="292.15" y1="96.58" x2="302.76" y2="85.98" class="s2"/>
+<line x1="220" y1="136" x2="162.8" y2="235.07" class="s3 thin dash"/>
+<text x="156.54" y="251.75" class="s" text-anchor="middle">c</text>
+<circle cx="297.46" cy="180.72" r="8.84" class="s3 white"/>
+<line x1="292.15" y1="175.42" x2="302.76" y2="186.02" class="s3"/>
+<line x1="292.15" y1="186.02" x2="302.76" y2="175.42" class="s3"/>
+<circle cx="142.54" cy="91.28" r="8.84" class="s3 white"/>
+<circle cx="142.54" cy="91.28" r="3.18" class="s3f" style="stroke:none"/>
+<line x1="220" y1="136" x2="264.98" y2="136" class="sec thin dash"/>
+<polygon points="274.08,136 264.98,132.18 264.98,139.82" class="secf" style="stroke:none"/>
+<line x1="220" y1="136" x2="258.95" y2="113.51" class="sec thin dash"/>
+<polygon points="266.83,108.96 257.04,110.2 260.86,116.82" class="secf" style="stroke:none"/>
+<line x1="204.4" y1="163.02" x2="243.81" y2="94.76" class="s4 thick"/>
+<polygon points="249.12,85.56 239.95,92.53 247.67,96.99" class="s4f" style="stroke:none"/>
+<polyline points="341.09,105.81 338.63,97.24 335.56,88.86 331.9,80.73 327.66,72.88 322.88,65.36 317.57,58.19 311.77,51.42 305.49,45.08 298.78,39.21 291.67,33.83 284.19,28.97 276.38,24.66 268.29,20.92 259.94,17.76 251.4,15.21 242.69,13.28 233.87,11.97 224.98,11.3 216.06,11.26 207.16,11.86 198.33,13.1" class="s4 thin"/>
+<line x1="200.48" y1="12.74" x2="198.73" y2="13.09" class="s4 thin"/>
+<polygon points="189.81,14.91 199.49,16.84 197.97,9.35" class="s4f" style="stroke:none"/>
+<text x="8" y="285.83" class="" text-anchor="start">Supply a, b, c</text>
+<text x="8" y="308.37" class="s secf" text-anchor="start">a +0.50,  b +0.50,  c −1.00</text>
+<text x="8" y="330.9" class="s secf" text-anchor="start">Field at 60°, turning anticlockwise</text>
+<text x="8" y="353.43" class="" text-anchor="start">Induction machine: +1500 rpm</text>
+<circle cx="220" cy="520" r="104" class="ink thin"/>
+<circle cx="220" cy="520" r="74.88" class="ink thin"/>
+<circle cx="220" cy="520" r="66.56" class="neutral f"/>
+<line x1="220" y1="520" x2="334.4" y2="520" class="s1 thin dash"/>
+<text x="346.92" y="525.84" class="s" text-anchor="middle">a</text>
+<circle cx="220" cy="430.56" r="8.84" class="s1 white"/>
+<circle cx="220" cy="430.56" r="3.18" class="s1f" style="stroke:none"/>
+<circle cx="220" cy="609.44" r="8.84" class="s1 white"/>
+<line x1="214.7" y1="604.14" x2="225.3" y2="614.74" class="s1"/>
+<line x1="214.7" y1="614.74" x2="225.3" y2="604.14" class="s1"/>
+<line x1="220" y1="520" x2="162.8" y2="420.93" class="s2 thin dash"/>
+<text x="156.54" y="415.93" class="s" text-anchor="middle">b</text>
+<circle cx="142.54" cy="564.72" r="8.84" class="s2 white"/>
+<line x1="137.24" y1="559.42" x2="147.85" y2="570.02" class="s2"/>
+<line x1="137.24" y1="570.02" x2="147.85" y2="559.42" class="s2"/>
+<circle cx="297.46" cy="475.28" r="8.84" class="s2 white"/>
+<circle cx="297.46" cy="475.28" r="3.18" class="s2f" style="stroke:none"/>
+<line x1="220" y1="520" x2="162.8" y2="619.07" class="s3 thin dash"/>
+<text x="156.54" y="635.75" class="s" text-anchor="middle">c</text>
+<circle cx="297.46" cy="564.72" r="8.84" class="s3 white"/>
+<circle cx="297.46" cy="564.72" r="3.18" class="s3f" style="stroke:none"/>
+<circle cx="142.54" cy="475.28" r="8.84" class="s3 white"/>
+<line x1="137.24" y1="469.98" x2="147.85" y2="480.58" class="s3"/>
+<line x1="137.24" y1="480.58" x2="147.85" y2="469.98" class="s3"/>
+<line x1="220" y1="520" x2="264.98" y2="520" class="sec thin dash"/>
+<polygon points="274.08,520 264.98,516.18 264.98,523.82" class="secf" style="stroke:none"/>
+<line x1="220" y1="520" x2="258.95" y2="542.49" class="sec thin dash"/>
+<polygon points="266.83,547.04 260.86,539.18 257.04,545.8" class="secf" style="stroke:none"/>
+<line x1="204.4" y1="492.98" x2="243.81" y2="561.24" class="s4 thick"/>
+<polygon points="249.12,570.44 247.67,559.01 239.95,563.47" class="s4f" style="stroke:none"/>
+<polyline points="341.09,550.19 338.63,558.76 335.56,567.14 331.9,575.27 327.66,583.12 322.88,590.64 317.57,597.81 311.77,604.58 305.49,610.92 298.78,616.79 291.67,622.17 284.19,627.03 276.38,631.34 268.29,635.08 259.94,638.24 251.4,640.79 242.69,642.72 233.87,644.03 224.98,644.7 216.06,644.74 207.16,644.14 198.33,642.9" class="s4 thin"/>
+<line x1="200.48" y1="643.26" x2="198.73" y2="642.91" class="s4 thin"/>
+<polygon points="189.81,641.09 197.97,646.65 199.49,639.16" class="s4f" style="stroke:none"/>
+<text x="8" y="669.83" class="" text-anchor="start">b and c swapped</text>
+<text x="8" y="692.37" class="s secf" text-anchor="start">a +0.50,  b −1.00,  c +0.50</text>
+<text x="8" y="714.9" class="s secf" text-anchor="start">Field at 300°, turning clockwise</text>
+<text x="8" y="737.43" class="" text-anchor="start">Induction machine: −1500 rpm</text>
+</g>
+<g transform="translate(0 910.28)">
+
+</g>
+</svg>

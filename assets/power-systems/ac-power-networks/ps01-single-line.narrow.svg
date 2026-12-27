@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 842.44" width="290" height="555.24" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The course network on one line: a grid, a transformer, a busbar with two cables, a load, a converter and a standby generator set</title>
+<desc id="figure-desc">A single-line diagram from top to bottom. The grid, with a fault level of 20 MVA, feeds bus 1 at 11 kV. Through a breaker and the transformer T1 of 100 kVA, connected delta to earthed star, it feeds bus 2 at 400 V. From bus 2 hang a generator set of 60 kVA behind a breaker, cable A of 400 m leading to bus 3 with a load of 40 kW, and cable B of 200 m leading to bus 4 with a converter of 10 kW.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The course network on one line: a</text>
+<text x="6" y="51.28" class="t">grid, a transformer, a busbar with two</text>
+<text x="6" y="76.92" class="t">cables, a load, a converter and a</text>
+<text x="6" y="102.57" class="t">standby generator set</text>
+<text x="6" y="126.77" class="s secf">Single-line diagram: one line stands for</text>
+<text x="6" y="150.97" class="s secf">three phases; a thick bar is a busbar, a</text>
+<text x="6" y="175.17" class="s secf">small square a circuit breaker. All values</text>
+<text x="6" y="199.37" class="s secf">assumed</text>
+<g transform="translate(0 208.07)">
+<polyline points="178.26,67 178.26,82" class="ink"/>
+<polyline points="178.26,142 178.26,157" class="ink"/>
+<polyline points="178.26,217 178.26,232" class="ink"/>
+<polyline points="178.26,292 178.26,307" class="ink"/>
+<polyline points="88.26,307 88.26,322" class="ink"/>
+<polyline points="88.26,382 88.26,397" class="ink"/>
+<polyline points="208.26,307 208.26,337" class="ink"/>
+<polyline points="208.26,397 208.26,412" class="ink"/>
+<polyline points="328.26,307 328.26,337" class="ink"/>
+<polyline points="328.26,397 328.26,412" class="ink"/>
+<polyline points="328.26,412 328.26,427" class="ink"/>
+<rect x="133.26" y="64.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="58.26" y="304.04" width="300" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="178.26" y="409.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="298.26" y="409.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 178.26 67 L 178.26 59.5" class="ink"/>
+<path d="M 193.26 59.5 L 163.26 59.5 L 163.26 29.5 L 193.26 29.5 Z" class="ink"/>
+<path d="M 193.26 44.5 L 178.26 59.5" class="ink"/>
+<path d="M 193.26 29.5 L 163.26 59.5" class="ink"/>
+<path d="M 178.26 29.5 L 163.26 44.5" class="ink"/>
+<path d="M 178.26 59.5 L 163.26 44.5" class="ink"/>
+<path d="M 193.26 59.5 L 163.26 29.5" class="ink"/>
+<path d="M 193.26 44.5 L 178.26 29.5" class="ink"/>
+<path d="M 178.26 82 L 178.26 103" class="ink"/>
+<path d="M 178.26 121 L 178.26 142" class="ink"/>
+<path d="M 169.26 103 L 187.26 103 L 187.26 121 L 169.26 121 Z" class="ink"/>
+<path d="M 197.01 175.75 C 197.01 186.1 188.61 194.5 178.26 194.5 C 167.91 194.5 159.51 186.1 159.51 175.75 C 159.51 165.4 167.91 157 178.26 157 C 188.61 157 197.01 165.4 197.01 175.75" class="ink"/>
+<path d="M 197.01 198.25 C 197.01 208.6 188.61 217 178.26 217 C 167.91 217 159.51 208.6 159.51 198.25 C 159.51 187.9 167.91 179.5 178.26 179.5 C 188.61 179.5 197.01 187.9 197.01 198.25" class="ink"/>
+<path d="M 178.26 162.7 L 184.56 173.5 L 171.96 173.5 Z" class="ink"/>
+<path d="M 178.26 202 L 178.26 208.3" class="ink"/>
+<path d="M 178.26 202 L 172.56 197.5" class="ink"/>
+<path d="M 178.26 202 L 183.96 197.5" class="ink"/>
+<path d="M 173.46 208.3 L 183.06 208.3" class="ink"/>
+<path d="M 175.26 210.55 L 181.26 210.55" class="ink"/>
+<path d="M 177.06 212.8 L 179.46 212.8" class="ink"/>
+<path d="M 178.26 232 L 178.26 253" class="ink"/>
+<path d="M 178.26 271 L 178.26 292" class="ink"/>
+<path d="M 169.26 253 L 187.26 253 L 187.26 271 L 169.26 271 Z" class="ink"/>
+<path d="M 88.26 322 L 88.26 343" class="ink"/>
+<path d="M 88.26 361 L 88.26 382" class="ink"/>
+<path d="M 79.26 343 L 97.26 343 L 97.26 361 L 79.26 361 Z" class="ink"/>
+<path d="M 88.26 397 L 88.26 400.75" class="ink"/>
+<path d="M 114.51 427 C 114.51 441.49 102.75 453.25 88.26 453.25 C 73.77 453.25 62.01 441.49 62.01 427 C 62.01 412.51 73.77 400.75 88.26 400.75 C 102.75 400.75 114.51 412.51 114.51 427" class="ink"/>
+<text x="88.26" y="433.01" class="s" text-anchor="middle">G</text>
+<path d="M 208.26 337 L 208.26 348.25" class="ink"/>
+<path d="M 208.26 385.75 L 208.26 397" class="ink"/>
+<path d="M 202.26 348.25 L 214.26 348.25 L 214.26 385.75 L 202.26 385.75 Z" class="ink"/>
+<path d="M 208.26 412 L 208.26 430" class="ink"/>
+<path d="M 208.26 442 L 203.46 430 L 213.06 430 Z" class="inkf" style="stroke:none"/>
+<path d="M 328.26 337 L 328.26 348.25" class="ink"/>
+<path d="M 328.26 385.75 L 328.26 397" class="ink"/>
+<path d="M 322.26 348.25 L 334.26 348.25 L 334.26 385.75 L 322.26 385.75 Z" class="ink"/>
+<path d="M 328.26 427 L 328.26 430.75" class="ink"/>
+<path d="M 328.26 483.25 L 328.26 487" class="ink"/>
+<path d="M 302.01 430.75 L 354.51 430.75 L 354.51 483.25 L 302.01 483.25 Z" class="ink"/>
+<path d="M 302.01 430.75 L 354.51 483.25" class="ink"/>
+<text x="341.45" y="446.07" class="s" text-anchor="middle">3~</text>
+<text x="310.07" y="479.95" class="s" text-anchor="middle">=</text>
+<text x="154.26" y="29.08" class="" text-anchor="end">grid</text>
+<text x="154.26" y="49.94" class="secf" text-anchor="end">20 MVA</text>
+<text x="230.76" y="62.83" class="" text-anchor="start">bus 1</text>
+<text x="230.76" y="83.69" class="secf" text-anchor="start">11 kV</text>
+<text x="206.01" y="182.83" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="206.01" y="203.69" class="secf" text-anchor="start">100 kVA, 4 %</text>
+<text x="365.76" y="302.83" class="" text-anchor="start">bus 2</text>
+<text x="365.76" y="323.69" class="secf" text-anchor="start">400 V</text>
+<text x="88.26" y="478.94" class="" text-anchor="middle">generator set</text>
+<text x="88.26" y="499.8" class="secf" text-anchor="middle">60 kVA</text>
+<text x="223.26" y="362.83" class="" text-anchor="start">cable A</text>
+<text x="223.26" y="383.69" class="secf" text-anchor="start">400 m</text>
+<text x="170.76" y="418.26" class="" text-anchor="end">bus 3</text>
+<text x="223.26" y="437.83" class="" text-anchor="start">load</text>
+<text x="223.26" y="458.69" class="secf" text-anchor="start">40 kW</text>
+<text x="343.26" y="362.83" class="" text-anchor="start">cable B</text>
+<text x="343.26" y="383.69" class="secf" text-anchor="start">200 m</text>
+<text x="365.76" y="418.26" class="" text-anchor="start">bus 4</text>
+<text x="328.26" y="512.69" class="" text-anchor="middle">converter</text>
+<text x="328.26" y="533.55" class="secf" text-anchor="middle">10 kW</text>
+</g>
+<g transform="translate(0 756.56)">
+<text x="6" y="24.2" class="s secf">An assumed network that describes no real</text>
+<text x="6" y="48.4" class="s secf">site. The generator set is on standby: it is</text>
+<text x="6" y="72.6" class="s secf">off in the base case.</text>
+</g>
+</svg>

@@ -398,25 +398,29 @@
         {
           "id": "ps.per-unit",
           "lessons": [
-            "per-unit-network-and-single-line-diagram"
+            "per-unit-network-and-single-line-diagram",
+            "per-unit-network-and-single-line-diagram-zh"
           ]
         },
         {
           "id": "ps.components",
           "lessons": [
-            "lines-and-cables"
+            "lines-and-cables",
+            "lines-and-cables-zh"
           ]
         },
         {
           "id": "ps.transformers",
           "lessons": [
-            "three-phase-transformer-connections"
+            "three-phase-transformer-connections",
+            "three-phase-transformer-connections-zh"
           ]
         },
         {
           "id": "ps.machines",
           "lessons": [
-            "synchronous-generator-in-the-network"
+            "synchronous-generator-in-the-network",
+            "synchronous-generator-in-the-network-zh"
           ]
         },
         {
@@ -501,19 +505,23 @@
           "id": "md.electromechanics",
           "lessons": [
             "force-torque-and-back-emf",
-            "losses-efficiency-and-ratings-of-machines"
+            "force-torque-and-back-emf-zh",
+            "losses-efficiency-and-ratings-of-machines",
+            "losses-efficiency-and-ratings-of-machines-zh"
           ]
         },
         {
           "id": "md.transformers",
           "lessons": [
-            "transformer-tests-losses-and-regulation"
+            "transformer-tests-losses-and-regulation",
+            "transformer-tests-losses-and-regulation-zh"
           ]
         },
         {
           "id": "md.rotating-fields",
           "lessons": [
-            "windings-mmf-and-the-rotating-field"
+            "windings-mmf-and-the-rotating-field",
+            "windings-mmf-and-the-rotating-field-zh"
           ]
         },
         {
@@ -681,56 +689,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "force-torque-and-back-emf",
-      "kind": "planned",
-      "title": "Force, torque and back-EMF: one coil in a field",
-      "module": "md.electromechanics",
-      "language": "en",
-      "learning_objective": "Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance.",
-      "prerequisites": [
-        "fields-flux-and-induction",
-        "magnetic-circuits-and-inductance"
-      ]
-    },
-    {
-      "slug": "losses-efficiency-and-ratings-of-machines",
-      "kind": "planned",
-      "title": "Losses, efficiency and ratings: what a nameplate promises",
-      "module": "md.electromechanics",
-      "language": "en",
-      "learning_objective": "Separate the losses of a machine and say what its ratings limit.",
-      "prerequisites": [
-        "force-torque-and-back-emf",
-        "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
-      "slug": "transformer-tests-losses-and-regulation",
-      "kind": "planned",
-      "title": "The power transformer: tests, losses and regulation",
-      "module": "md.transformers",
-      "language": "en",
-      "learning_objective": "Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation.",
-      "prerequisites": [
-        "transformer-design-for-converters",
-        "phasors-impedance-and-ac-power"
-      ]
-    },
-    {
-      "slug": "windings-mmf-and-the-rotating-field",
-      "kind": "planned",
-      "title": "Windings and the rotating field",
-      "module": "md.rotating-fields",
-      "language": "en",
-      "learning_objective": "Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed.",
-      "prerequisites": [
-        "three-phase-fundamentals",
-        "magnetic-circuits-and-inductance",
-        "force-torque-and-back-emf",
-        "two-level-inverter-switching-states"
-      ]
     },
     {
       "slug": "dc-machine-model-and-torque-speed-curve",
@@ -1690,52 +1648,6 @@
       "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
       "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "per-unit-network-and-single-line-diagram",
-      "kind": "planned",
-      "title": "The network in per unit: from single-line diagram to impedance diagram",
-      "module": "ps.per-unit",
-      "language": "en",
-      "learning_objective": "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.",
-      "prerequisites": [
-        "three-phase-fundamentals"
-      ]
-    },
-    {
-      "slug": "lines-and-cables",
-      "kind": "planned",
-      "title": "Lines and cables: resistance, reactance and voltage drop",
-      "module": "ps.components",
-      "language": "en",
-      "learning_objective": "Find the voltage drop and the loss of a feeder from the power it carries.",
-      "prerequisites": [
-        "per-unit-network-and-single-line-diagram"
-      ]
-    },
-    {
-      "slug": "three-phase-transformer-connections",
-      "kind": "planned",
-      "title": "Transformers in the network: connections, vector groups and taps",
-      "module": "ps.transformers",
-      "language": "en",
-      "learning_objective": "Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.",
-      "prerequisites": [
-        "lines-and-cables",
-        "transformer-design-for-converters"
-      ]
-    },
-    {
-      "slug": "synchronous-generator-in-the-network",
-      "kind": "planned",
-      "title": "The synchronous generator in the network: a voltage behind a reactance",
-      "module": "ps.machines",
-      "language": "en",
-      "learning_objective": "Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance.",
-      "prerequisites": [
-        "per-unit-network-and-single-line-diagram",
-        "phasors-impedance-and-ac-power"
-      ]
     },
     {
       "slug": "power-flow-problem-and-bus-admittance",

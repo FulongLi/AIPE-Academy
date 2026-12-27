@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps03-taps",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "tap-position",
+    "kind": "range",
+    "label": {
+      "en": "Tap position of T1",
+      "zh-CN": "T1 的分接头位置"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "ps03-taps.f01",
+      "number": -2,
+      "value": {
+        "en": "−2",
+        "zh-CN": "−2"
+      },
+      "alt": {
+        "en": "Tap position −2, 95.0 % of the turns on the 11 kV winding: bus 2 at 1.042 pu, bus 3 at 1.007 pu; all inside the band.",
+        "zh-CN": "分接头位置 −2，11 kV 绕组匝数为 95.0 %：母线 2 为 1.042 pu，母线 3 为 1.007 pu；各母线都在允许范围内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Bus 2",
+            "zh-CN": "母线 2"
+          },
+          "value": {
+            "en": "1.042 pu",
+            "zh-CN": "1.042 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus 3",
+            "zh-CN": "母线 3"
+          },
+          "value": {
+            "en": "1.007 pu",
+            "zh-CN": "1.007 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Verdict",
+            "zh-CN": "结论"
+          },
+          "value": {
+            "en": "all inside the band",
+            "zh-CN": "各母线都在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps03-taps.f02",
+      "number": -1,
+      "value": {
+        "en": "−1",
+        "zh-CN": "−1"
+      },
+      "alt": {
+        "en": "Tap position −1, 97.5 % of the turns on the 11 kV winding: bus 2 at 1.015 pu, bus 3 at 0.978 pu; all inside the band.",
+        "zh-CN": "分接头位置 −1，11 kV 绕组匝数为 97.5 %：母线 2 为 1.015 pu，母线 3 为 0.978 pu；各母线都在允许范围内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Bus 2",
+            "zh-CN": "母线 2"
+          },
+          "value": {
+            "en": "1.015 pu",
+            "zh-CN": "1.015 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus 3",
+            "zh-CN": "母线 3"
+          },
+          "value": {
+            "en": "0.978 pu",
+            "zh-CN": "0.978 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Verdict",
+            "zh-CN": "结论"
+          },
+          "value": {
+            "en": "all inside the band",
+            "zh-CN": "各母线都在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps03-taps",
+      "number": 0,
+      "value": {
+        "en": "0",
+        "zh-CN": "0"
+      },
+      "alt": {
+        "en": "Tap position 0, 100.0 % of the turns on the 11 kV winding: bus 2 at 0.989 pu, bus 3 at 0.951 pu; all inside the band.",
+        "zh-CN": "分接头位置 0，11 kV 绕组匝数为 100.0 %：母线 2 为 0.989 pu，母线 3 为 0.951 pu；各母线都在允许范围内。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Bus 2",
+            "zh-CN": "母线 2"
+          },
+          "value": {
+            "en": "0.989 pu",
+            "zh-CN": "0.989 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus 3",
+            "zh-CN": "母线 3"
+          },
+          "value": {
+            "en": "0.951 pu",
+            "zh-CN": "0.951 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Verdict",
+            "zh-CN": "结论"
+          },
+          "value": {
+            "en": "all inside the band",
+            "zh-CN": "各母线都在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps03-taps.f04",
+      "number": 1,
+      "value": {
+        "en": "+1",
+        "zh-CN": "+1"
+      },
+      "alt": {
+        "en": "Tap position +1, 102.5 % of the turns on the 11 kV winding: bus 2 at 0.964 pu, bus 3 at 0.925 pu; bus 3 below the band.",
+        "zh-CN": "分接头位置 +1，11 kV 绕组匝数为 102.5 %：母线 2 为 0.964 pu，母线 3 为 0.925 pu；母线 3 低于允许范围。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Bus 2",
+            "zh-CN": "母线 2"
+          },
+          "value": {
+            "en": "0.964 pu",
+            "zh-CN": "0.964 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus 3",
+            "zh-CN": "母线 3"
+          },
+          "value": {
+            "en": "0.925 pu",
+            "zh-CN": "0.925 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Verdict",
+            "zh-CN": "结论"
+          },
+          "value": {
+            "en": "bus 3 below the band",
+            "zh-CN": "母线 3 低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps03-taps.f05",
+      "number": 2,
+      "value": {
+        "en": "+2",
+        "zh-CN": "+2"
+      },
+      "alt": {
+        "en": "Tap position +2, 105.0 % of the turns on the 11 kV winding: bus 2 at 0.941 pu, bus 3 at 0.901 pu; bus 2, 3, 4 below band.",
+        "zh-CN": "分接头位置 +2，11 kV 绕组匝数为 105.0 %：母线 2 为 0.941 pu，母线 3 为 0.901 pu；母线 2、3、4 低于允许范围。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Bus 2",
+            "zh-CN": "母线 2"
+          },
+          "value": {
+            "en": "0.941 pu",
+            "zh-CN": "0.941 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus 3",
+            "zh-CN": "母线 3"
+          },
+          "value": {
+            "en": "0.901 pu",
+            "zh-CN": "0.901 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Verdict",
+            "zh-CN": "结论"
+          },
+          "value": {
+            "en": "bus 2, 3, 4 below band",
+            "zh-CN": "母线 2、3、4 低于允许范围"
+          }
+        }
+      ]
+    }
+  ]
+}
