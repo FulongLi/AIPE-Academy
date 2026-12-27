@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 272.31" width="720" height="445.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压与频率成正比，磁通就保持不变；电压不再升高，磁通就下降</title>
+<desc id="figure-desc">上下两幅图，共用 0 到 60 Hz 的频率轴。上图中，电压从零沿直线升到 50 Hz 时的 400 V，斜率为 8 V/Hz，此后保持 400 V。下图中，电机带风机负载时的磁通在 50 Hz 以下保持在额定磁通的 100.9 % 到 102.8 % 之间，此后下降，到 60 Hz 时为 81.3 %。两幅图中 50 Hz 以上的区域都加了底色。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电压与频率成正比，磁通就保持不变；电压不再升高，磁通就下降</text>
+<text x="6" y="22.55" class="s secf">上图：线电压（V）随频率（Hz）的变化，不加补偿。下图：带风机负载时的磁通，以额定磁通的百分数表示</text>
+<g transform="translate(0 19.99)">
+<rect x="356" y="16" width="62" height="90" class="t2" style="stroke:none"/>
+<line x1="46" y1="106" x2="418" y2="106" class="grid thin"/>
+<text x="42.33" y="108.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="70" x2="418" y2="70" class="grid thin"/>
+<text x="42.33" y="72.57" class="s secf num" text-anchor="end">200</text>
+<line x1="46" y1="34" x2="418" y2="34" class="grid thin"/>
+<text x="42.33" y="36.57" class="s secf num" text-anchor="end">400 V</text>
+<line x1="46" y1="106" x2="418" y2="106" class="zero thin"/>
+<line x1="46" y1="16" x2="46" y2="106" class="grid thin"/>
+<line x1="108" y1="16" x2="108" y2="106" class="grid thin"/>
+<line x1="170" y1="16" x2="170" y2="106" class="grid thin"/>
+<line x1="232" y1="16" x2="232" y2="106" class="grid thin"/>
+<line x1="294" y1="16" x2="294" y2="106" class="grid thin"/>
+<line x1="356" y1="16" x2="356" y2="106" class="grid thin"/>
+<line x1="418" y1="16" x2="418" y2="106" class="grid thin"/>
+<polyline points="46,106 356,34 418,34" class="s1 thick"/>
+<circle cx="356" cy="34" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="351.11" y="29.6" class="s" text-anchor="end">400 V, 50 Hz</text>
+<text x="207.11" y="77.33" class="s" text-anchor="start">8 V/Hz</text>
+<rect x="356" y="122.13" width="62" height="90" class="t2" style="stroke:none"/>
+<line x1="46" y1="212.13" x2="418" y2="212.13" class="grid thin"/>
+<text x="42.33" y="214.7" class="s secf num" text-anchor="end">60</text>
+<line x1="46" y1="182.13" x2="418" y2="182.13" class="grid thin"/>
+<text x="42.33" y="184.7" class="s secf num" text-anchor="end">80</text>
+<line x1="46" y1="152.13" x2="418" y2="152.13" class="grid thin"/>
+<text x="42.33" y="154.7" class="s secf num" text-anchor="end">100</text>
+<line x1="46" y1="122.13" x2="418" y2="122.13" class="grid thin"/>
+<text x="42.33" y="124.7" class="s secf num" text-anchor="end">120 %</text>
+<line x1="46" y1="122.13" x2="46" y2="212.13" class="grid thin"/>
+<line x1="108" y1="122.13" x2="108" y2="212.13" class="grid thin"/>
+<line x1="170" y1="122.13" x2="170" y2="212.13" class="grid thin"/>
+<line x1="232" y1="122.13" x2="232" y2="212.13" class="grid thin"/>
+<line x1="294" y1="122.13" x2="294" y2="212.13" class="grid thin"/>
+<line x1="356" y1="122.13" x2="356" y2="212.13" class="grid thin"/>
+<line x1="418" y1="122.13" x2="418" y2="212.13" class="grid thin"/>
+<text x="46" y="221.3" class="s secf num" text-anchor="middle">0</text>
+<text x="108" y="221.3" class="s secf num" text-anchor="middle">10</text>
+<text x="170" y="221.3" class="s secf num" text-anchor="middle">20</text>
+<text x="232" y="221.3" class="s secf num" text-anchor="middle">30</text>
+<text x="294" y="221.3" class="s secf num" text-anchor="middle">40</text>
+<text x="356" y="221.3" class="s secf num" text-anchor="middle">50</text>
+<text x="418" y="221.3" class="s secf num" text-anchor="middle">60 Hz</text>
+<line x1="46" y1="152.13" x2="418" y2="152.13" class="sec dash"/>
+<polyline points="77,149.36 83.2,148.69 89.4,148.31 95.6,148.08 101.8,147.95 108,147.87 114.2,147.83 120.4,147.81 126.6,147.82 132.8,147.84 139,147.86 145.2,147.9 151.4,147.95 157.6,148 163.8,148.05 170,148.11 176.2,148.17 182.4,148.23 188.6,148.3 194.8,148.37 201,148.44 207.2,148.51 213.4,148.58 219.6,148.66 225.8,148.74 232,148.82 238.2,148.9 244.4,148.98 250.6,149.07 256.8,149.15 263,149.24 269.2,149.33 275.4,149.42 281.6,149.52 287.8,149.61 294,149.71 300.2,149.81 306.4,149.91 312.6,150.02 318.8,150.13 325,150.24 331.2,150.35 337.4,150.46 343.6,150.58 349.8,150.71 356,150.83 359.1,152.5 362.2,154.14 365.3,155.75 368.4,157.34 371.5,158.9 374.6,160.45 377.7,161.97 380.8,163.47 383.9,164.95 387,166.41 390.1,167.86 393.2,169.28 396.3,170.7 399.4,172.09 402.5,173.48 405.6,174.84 408.7,176.2 411.8,177.55 414.9,178.88 418,180.2" class="s3 thick"/>
+<circle cx="418" cy="180.2" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="413.11" y="189.74" class="s" text-anchor="end">81.3 %</text>
+</g>
+<g transform="translate(0 247.74)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">电压</text>
+<line x1="51.78" y1="15.62" x2="65.22" y2="15.62" class="s3 thick"/>
+<text x="68.89" y="17.97" class="s">带风机负载时的磁通</text>
+<rect x="148.89" y="12.32" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="159.16" y="17.97" class="s">电压保持 400 V</text>
+</g>
+</svg>

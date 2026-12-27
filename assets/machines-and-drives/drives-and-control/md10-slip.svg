@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 231.99" width="720" height="379.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The speed lies below the command by the slip, and the slip is set by the load</title>
+<desc id="figure-desc">Two curves against the frequency from 5 Hz to 60 Hz; the region above 50 Hz is shaded. At rated torque the speed is 42.6 rpm below the command at every frequency up to 50 Hz, a level line, and more beyond: 63.7 rpm at 60 Hz. On the fan load the curve starts near zero, 0.4 rpm at 5 Hz, passes 8.2 rpm at 25 Hz, where a dot marks it, rises to 33.9 rpm at 50 Hz and steeply beyond, to 73.1 rpm at 60 Hz, where it has crossed the other curve.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The speed lies below the command by the slip, and the slip is set by the load</text>
+<text x="6" y="22.55" class="s secf">Speed below the synchronous speed of the commanded frequency, in rpm, against the frequency in Hz, with</text>
+<text x="6" y="33.18" class="s secf">the boost: at rated torque and on the fan load</text>
+<g transform="translate(0 30.81)">
+<rect x="356" y="16" width="62" height="145" class="t2" style="stroke:none"/>
+<line x1="46" y1="161" x2="418" y2="161" class="grid thin"/>
+<text x="42.33" y="163.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="124.75" x2="418" y2="124.75" class="grid thin"/>
+<text x="42.33" y="127.32" class="s secf num" text-anchor="end">20</text>
+<line x1="46" y1="88.5" x2="418" y2="88.5" class="grid thin"/>
+<text x="42.33" y="91.07" class="s secf num" text-anchor="end">40</text>
+<line x1="46" y1="52.25" x2="418" y2="52.25" class="grid thin"/>
+<text x="42.33" y="54.82" class="s secf num" text-anchor="end">60</text>
+<line x1="46" y1="16" x2="418" y2="16" class="grid thin"/>
+<text x="42.33" y="18.57" class="s secf num" text-anchor="end">80 rpm</text>
+<line x1="46" y1="161" x2="418" y2="161" class="zero thin"/>
+<line x1="46" y1="16" x2="46" y2="161" class="grid thin"/>
+<line x1="108" y1="16" x2="108" y2="161" class="grid thin"/>
+<line x1="170" y1="16" x2="170" y2="161" class="grid thin"/>
+<line x1="232" y1="16" x2="232" y2="161" class="grid thin"/>
+<line x1="294" y1="16" x2="294" y2="161" class="grid thin"/>
+<line x1="356" y1="16" x2="356" y2="161" class="grid thin"/>
+<line x1="418" y1="16" x2="418" y2="161" class="grid thin"/>
+<text x="46" y="170.17" class="s secf num" text-anchor="middle">0</text>
+<text x="108" y="170.17" class="s secf num" text-anchor="middle">10</text>
+<text x="170" y="170.17" class="s secf num" text-anchor="middle">20</text>
+<text x="232" y="170.17" class="s secf num" text-anchor="middle">30</text>
+<text x="294" y="170.17" class="s secf num" text-anchor="middle">40</text>
+<text x="356" y="170.17" class="s secf num" text-anchor="middle">50</text>
+<text x="418" y="170.17" class="s secf num" text-anchor="middle">60 Hz</text>
+<polyline points="77,83.74 80.1,83.74 83.2,83.74 86.3,83.74 89.4,83.74 92.5,83.74 95.6,83.74 98.7,83.74 101.8,83.74 104.9,83.74 108,83.74 111.1,83.74 114.2,83.74 117.3,83.74 120.4,83.74 123.5,83.74 126.6,83.74 129.7,83.74 132.8,83.74 135.9,83.74 139,83.74 142.1,83.74 145.2,83.74 148.3,83.74 151.4,83.74 154.5,83.74 157.6,83.74 160.7,83.74 163.8,83.74 166.9,83.74 170,83.74 173.1,83.74 176.2,83.74 179.3,83.74 182.4,83.74 185.5,83.74 188.6,83.74 191.7,83.74 194.8,83.74 197.9,83.74 201,83.74 204.1,83.74 207.2,83.74 210.3,83.74 213.4,83.74 216.5,83.74 219.6,83.74 222.7,83.74 225.8,83.74 228.9,83.74 232,83.74 235.1,83.74 238.2,83.74 241.3,83.74 244.4,83.74 247.5,83.74 250.6,83.74 253.7,83.74 256.8,83.74 259.9,83.74 263,83.74 266.1,83.74 269.2,83.74 272.3,83.74 275.4,83.74 278.5,83.74 281.6,83.74 284.7,83.74 287.8,83.74 290.9,83.74 294,83.74 297.1,83.74 300.2,83.74 303.3,83.74 306.4,83.74 309.5,83.74 312.6,83.74 315.7,83.74 318.8,83.74 321.9,83.74 325,83.74 328.1,83.74 331.2,83.74 334.3,83.74 337.4,83.74 340.5,83.74 343.6,83.74 346.7,83.74 349.8,83.74 352.9,83.74 356,83.74 359.1,82.07 362.2,80.38 365.3,78.66 368.4,76.92 371.5,75.16 374.6,73.37 377.7,71.56 380.8,69.73 383.9,67.86 387,65.98 390.1,64.07 393.2,62.13 396.3,60.16 399.4,58.17 402.5,56.15 405.6,54.1 408.7,52.02 411.8,49.92 414.9,47.78 418,45.61" class="s1 thick"/>
+<polyline points="77,160.19 80.1,160.07 83.2,159.95 86.3,159.81 89.4,159.66 92.5,159.5 95.6,159.33 98.7,159.15 101.8,158.95 104.9,158.75 108,158.53 111.1,158.3 114.2,158.06 117.3,157.8 120.4,157.54 123.5,157.26 126.6,156.97 129.7,156.66 132.8,156.35 135.9,156.02 139,155.68 142.1,155.32 145.2,154.96 148.3,154.58 151.4,154.19 154.5,153.78 157.6,153.36 160.7,152.94 163.8,152.49 166.9,152.04 170,151.57 173.1,151.09 176.2,150.6 179.3,150.09 182.4,149.57 185.5,149.04 188.6,148.5 191.7,147.94 194.8,147.37 197.9,146.79 201,146.2 204.1,145.59 207.2,144.97 210.3,144.33 213.4,143.69 216.5,143.03 219.6,142.35 222.7,141.67 225.8,140.97 228.9,140.26 232,139.53 235.1,138.8 238.2,138.05 241.3,137.28 244.4,136.51 247.5,135.72 250.6,134.91 253.7,134.1 256.8,133.27 259.9,132.42 263,131.57 266.1,130.7 269.2,129.82 272.3,128.92 275.4,128.01 278.5,127.09 281.6,126.15 284.7,125.2 287.8,124.24 290.9,123.26 294,122.27 297.1,121.26 300.2,120.25 303.3,119.21 306.4,118.17 309.5,117.11 312.6,116.03 315.7,114.95 318.8,113.84 321.9,112.73 325,111.6 328.1,110.45 331.2,109.29 334.3,108.12 337.4,106.93 340.5,105.73 343.6,104.51 346.7,103.28 349.8,102.03 352.9,100.77 356,99.49 359.1,96.94 362.2,94.31 365.3,91.58 368.4,88.77 371.5,85.86 374.6,82.86 377.7,79.76 380.8,76.55 383.9,73.24 387,69.82 390.1,66.28 393.2,62.63 396.3,58.85 399.4,54.95 402.5,50.91 405.6,46.73 408.7,42.41 411.8,37.94 414.9,33.31 418,28.51" class="s2 thick"/>
+<circle cx="77" cy="83.74" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="201" cy="146.2" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="79.44" y="78.61" class="s" text-anchor="start">42.6 rpm</text>
+<text x="203.44" y="139.6" class="s" text-anchor="end">8.2 rpm</text>
+</g>
+<g transform="translate(0 207.42)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">at rated torque</text>
+<line x1="98.71" y1="15.62" x2="112.16" y2="15.62" class="s2 thick"/>
+<text x="115.82" y="17.97" class="s">on the fan load</text>
+<rect x="191.42" y="12.32" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="201.69" y="17.97" class="s">voltage held at 400 V</text>
+</g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1035.02" width="290" height="682.17" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Where the magnets sit decides whether the two axes of the rotor have the same inductance</title>
+<desc id="figure-desc">Two sketches of a round rotor with 8 magnets, alternately north and south. On the first the magnets are curved pieces on the surface of the iron; on the second they are flat pieces buried inside the iron. On each, a solid arrow from the centre through the middle of a north magnet is the d axis and a dashed arrow 22.5 degrees further anticlockwise, between two magnets, is the q axis. Text under the first says that the two inductances are about equal; text under the second, the rotor of the course machine, says that the d-axis inductance of 6 mH is smaller than the q-axis inductance of 10 mH.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Where the magnets sit decides whether</text>
+<text x="6" y="51.28" class="t">the two axes of the rotor have the</text>
+<text x="6" y="76.92" class="t">same inductance</text>
+<text x="6" y="101.12" class="s secf">Two rotors with 8 poles seen along the shaft.</text>
+<text x="6" y="125.32" class="s secf">The d axis runs through the middle of a north</text>
+<text x="6" y="149.52" class="s secf">pole, the q axis halfway to the next pole</text>
+<g transform="translate(0 153.95)">
+<circle cx="220" cy="150" r="84" class="neutral f"/>
+<polygon points="249.4,54.42 242.2,52.49 234.87,51.11 227.45,50.28 220,50 212.55,50.28 205.13,51.11 197.8,52.49 190.6,54.42 195.3,69.71 201.35,68.1 207.51,66.93 213.74,66.23 220,66 226.26,66.23 232.49,66.93 238.65,68.1 244.7,69.71" class="s1f ink thin"/>
+<polygon points="173.21,61.62 166.75,65.36 160.59,69.56 154.76,74.22 149.29,79.29 144.22,84.76 139.56,90.59 135.36,96.75 131.62,103.21 145.76,110.69 148.9,105.27 152.43,100.09 156.34,95.2 160.6,90.6 165.2,86.34 170.09,82.43 175.27,78.9 180.69,75.76" class="s2f ink thin"/>
+<polygon points="124.42,120.6 122.49,127.8 121.11,135.13 120.28,142.55 120,150 120.28,157.45 121.11,164.87 122.49,172.2 124.42,179.4 139.71,174.7 138.1,168.65 136.93,162.49 136.23,156.26 136,150 136.23,143.74 136.93,137.51 138.1,131.35 139.71,125.3" class="s1f ink thin"/>
+<polygon points="131.62,196.79 135.36,203.25 139.56,209.41 144.22,215.24 149.29,220.71 154.76,225.78 160.59,230.44 166.75,234.64 173.21,238.38 180.69,224.24 175.27,221.1 170.09,217.57 165.2,213.66 160.6,209.4 156.34,204.8 152.43,199.91 148.9,194.73 145.76,189.31" class="s2f ink thin"/>
+<polygon points="190.6,245.58 197.8,247.51 205.13,248.89 212.55,249.72 220,250 227.45,249.72 234.87,248.89 242.2,247.51 249.4,245.58 244.7,230.29 238.65,231.9 232.49,233.07 226.26,233.77 220,234 213.74,233.77 207.51,233.07 201.35,231.9 195.3,230.29" class="s1f ink thin"/>
+<polygon points="266.79,238.38 273.25,234.64 279.41,230.44 285.24,225.78 290.71,220.71 295.78,215.24 300.44,209.41 304.64,203.25 308.38,196.79 294.24,189.31 291.1,194.73 287.57,199.91 283.66,204.8 279.4,209.4 274.8,213.66 269.91,217.57 264.73,221.1 259.31,224.24" class="s2f ink thin"/>
+<polygon points="315.58,179.4 317.51,172.2 318.89,164.87 319.72,157.45 320,150 319.72,142.55 318.89,135.13 317.51,127.8 315.58,120.6 300.29,125.3 301.9,131.35 303.07,137.51 303.77,143.74 304,150 303.77,156.26 303.07,162.49 301.9,168.65 300.29,174.7" class="s1f ink thin"/>
+<polygon points="308.38,103.21 304.64,96.75 300.44,90.59 295.78,84.76 290.71,79.29 285.24,74.22 279.41,69.56 273.25,65.36 266.79,61.62 259.31,75.76 264.73,78.9 269.91,82.43 274.8,86.34 279.4,90.6 283.66,95.2 287.57,100.09 291.1,105.27 294.24,110.69" class="s2f ink thin"/>
+<circle cx="220" cy="150" r="20" class="white ink thin"/>
+<line x1="220" y1="150" x2="220" y2="30.62" class="ink"/>
+<polygon points="220,20 215.54,30.62 224.46,30.62" class="inkf" style="stroke:none"/>
+<text x="229.1" y="31.68" class="s" text-anchor="start">d</text>
+<line x1="220" y1="150" x2="174.32" y2="39.71" class="sec dash"/>
+<polygon points="170.25,29.9 170.19,41.41 178.44,38" class="secf" style="stroke:none"/>
+<text x="161.15" y="41.58" class="s secf" text-anchor="end">q</text>
+<text x="220" y="276.7" class="" text-anchor="middle">Surface magnets</text>
+<text x="220" y="297.57" class="s secf" text-anchor="middle">Both axes cross the same gap:</text>
+<text x="220" y="318.43" class="s secf" text-anchor="middle">a magnet, or the air between two</text>
+<text x="220" y="339.29" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> ≈ <tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="220" cy="500" r="100" class="neutral f"/>
+<polygon points="196.62,429.5 243.38,429.5 243.38,418.5 196.62,418.5" class="s1f ink thin"/>
+<polygon points="153.62,466.68 186.68,433.62 178.9,425.84 145.84,458.9" class="s2f ink thin"/>
+<polygon points="149.5,523.38 149.5,476.62 138.5,476.62 138.5,523.38" class="s1f ink thin"/>
+<polygon points="186.68,566.38 153.62,533.32 145.84,541.1 178.9,574.16" class="s2f ink thin"/>
+<polygon points="243.38,570.5 196.62,570.5 196.62,581.5 243.38,581.5" class="s1f ink thin"/>
+<polygon points="286.38,533.32 253.32,566.38 261.1,574.16 294.16,541.1" class="s2f ink thin"/>
+<polygon points="290.5,476.62 290.5,523.38 301.5,523.38 301.5,476.62" class="s1f ink thin"/>
+<polygon points="253.32,433.62 286.38,466.68 294.16,458.9 261.1,425.84" class="s2f ink thin"/>
+<circle cx="220" cy="500" r="20" class="white ink thin"/>
+<line x1="220" y1="500" x2="220" y2="380.62" class="ink"/>
+<polygon points="220,370 215.54,380.62 224.46,380.62" class="inkf" style="stroke:none"/>
+<text x="229.1" y="381.68" class="s" text-anchor="start">d</text>
+<line x1="220" y1="500" x2="174.32" y2="389.71" class="sec dash"/>
+<polygon points="170.25,379.9 170.19,391.41 178.44,388" class="secf" style="stroke:none"/>
+<text x="161.15" y="391.58" class="s secf" text-anchor="end">q</text>
+<text x="220" y="626.7" class="" text-anchor="middle">Buried magnets: the course machine</text>
+<text x="220" y="647.57" class="s secf" text-anchor="middle">A magnet lies across the d axis,</text>
+<text x="220" y="668.43" class="s secf" text-anchor="middle">iron along the q axis</text>
+<text x="220" y="689.29" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> = 6 mH &lt; <tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = 10 mH</text>
+</g>
+<g transform="translate(0 858.19)">
+<rect x="6" y="23.03" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="35.88" class="s">north pole outwards</text>
+<rect x="221.7" y="23.03" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="245.83" y="35.88" class="s">south pole outwards</text>
+<text x="6" y="66.76" class="s secf">The q axis lies 22.5° round the rotor from</text>
+<text x="6" y="90.96" class="s secf">the d axis. With 4 pole pairs that is 90°</text>
+<text x="6" y="115.16" class="s secf">electrical, a quarter of an electrical</text>
+<text x="6" y="139.36" class="s secf">period. To the stator's field a magnet is</text>
+<text x="6" y="163.56" class="s secf">like air.</text>
+</g>
+</svg>

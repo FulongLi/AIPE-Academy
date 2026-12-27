@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 33 |
+| draft | 36 |
 | outline | 1 |
-| planned | 29 |
+| planned | 26 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

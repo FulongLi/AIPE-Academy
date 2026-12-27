@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 821.75" width="290" height="541.61" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The back-EMF grows in step with the speed and meets the voltage the inverter can give</title>
+<desc id="figure-desc">Drawn at 3500 rpm, which is 233 Hz. Lines of text give the back-EMF as 367 V peak per phase, 79.4 % of the limit of the inverter, and 449 V RMS line to line. A first plot shows the back-EMF of phase a over 10 milliseconds as a sine between two dashed lines at plus and minus 461.9 V. A second plot shows the peak of the back-EMF as a straight line from zero against the speed up to 6000 rpm, a dashed level line at 461.9 V, which the straight line crosses at 4411 rpm, and a shaded region beyond that speed. A dot on the straight line marks this speed; another dot at 3000 rpm marks the 410.2 V the machine needs at its rated torque. The back-EMF is below the limit.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The back-EMF grows in step with the</text>
+<text x="6" y="51.28" class="t">speed and meets the voltage the</text>
+<text x="6" y="76.92" class="t">inverter can give</text>
+<text x="6" y="101.12" class="s secf">Back-EMF of the course machine, peak per</text>
+<text x="6" y="125.32" class="s secf">phase in V. First plot: phase a over 10 ms.</text>
+<text x="6" y="149.52" class="s secf">Second plot: against the speed in rpm.</text>
+<text x="6" y="173.72" class="s secf">Dashed: the largest phase voltage of the</text>
+<text x="6" y="197.92" class="s secf">inverter</text>
+<g transform="translate(0 212.94)">
+<text x="6" y="29.02" class="" text-anchor="start">Speed: 3500 rpm, 233 Hz</text>
+<text x="6" y="54.06" class="" text-anchor="start">Back-EMF: 367 V peak per phase</text>
+<text x="6" y="79.09" class="" text-anchor="start">Of the inverter's limit: 79.4 %</text>
+<text x="6" y="104.12" class="" text-anchor="start">Line to line: 449 V RMS</text>
+<text x="6" y="129.16" class="s secf" text-anchor="start">Below the limit: the inverter can</text>
+<text x="6" y="154.19" class="s secf" text-anchor="start">push current into the machine.</text>
+<line x1="58" y1="226.23" x2="418" y2="226.23" class="grid thin"/>
+<text x="48.9" y="232.08" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="226.23" x2="418" y2="226.23" class="zero thin"/>
+<line x1="58" y1="253.8" x2="418" y2="253.8" class="sec dash"/>
+<line x1="58" y1="198.67" x2="418" y2="198.67" class="sec dash"/>
+<text x="58" y="289.1" class="s secf num" text-anchor="middle">0</text>
+<text x="238" y="289.1" class="s secf num" text-anchor="middle">5</text>
+<text x="428.01" y="289.1" class="s secf num" text-anchor="end">10 ms</text>
+<polyline points="58,226.23 58.9,225.43 59.8,224.63 60.7,223.83 61.6,223.04 62.5,222.25 63.4,221.46 64.3,220.68 65.2,219.91 66.1,219.15 67,218.4 67.9,217.65 68.8,216.92 69.7,216.2 70.6,215.5 71.5,214.8 72.4,214.13 73.3,213.47 74.2,212.83 75.1,212.2 76,211.6 76.9,211.01 77.8,210.45 78.7,209.9 79.6,209.38 80.5,208.88 81.4,208.4 82.3,207.95 83.2,207.52 84.1,207.12 85,206.74 85.9,206.39 86.8,206.07 87.7,205.77 88.6,205.5 89.5,205.26 90.4,205.05 91.3,204.86 92.2,204.71 93.1,204.58 94,204.48 94.9,204.41 95.8,204.37 96.7,204.36 97.6,204.38 98.5,204.43 99.4,204.5 100.3,204.61 101.2,204.75 102.1,204.91 103,205.1 103.9,205.33 104.8,205.58 105.7,205.85 106.6,206.16 107.5,206.49 108.4,206.85 109.3,207.23 110.2,207.64 111.1,208.08 112,208.54 112.9,209.02 113.8,209.53 114.7,210.06 115.6,210.61 116.5,211.18 117.4,211.77 118.3,212.38 119.2,213.01 120.1,213.66 121,214.32 121.9,215 122.8,215.7 123.7,216.41 124.6,217.13 125.5,217.86 126.4,218.61 127.3,219.37 128.2,220.13 129.1,220.91 130,221.69 130.9,222.47 131.8,223.27 132.7,224.06 133.6,224.86 134.5,225.66 135.4,226.46 136.3,227.26 137.2,228.06 138.1,228.86 139,229.66 139.9,230.45 140.8,231.23 141.7,232.01 142.6,232.78 143.5,233.54 144.4,234.29 145.3,235.03 146.2,235.76 147.1,236.47 148,237.17 148.9,237.86 149.8,238.53 150.7,239.18 151.6,239.82 152.5,240.44 153.4,241.04 154.3,241.62 155.2,242.18 156.1,242.72 157,243.23 157.9,243.73 158.8,244.2 159.7,244.64 160.6,245.06 161.5,245.46 162.4,245.83 163.3,246.17 164.2,246.49 165.1,246.78 166,247.04 166.9,247.27 167.8,247.48 168.7,247.65 169.6,247.8 170.5,247.92 171.4,248.01 172.3,248.07 173.2,248.1 174.1,248.11 175,248.08 175.9,248.02 176.8,247.94 177.7,247.82 178.6,247.68 179.5,247.51 180.4,247.3 181.3,247.07 182.2,246.82 183.1,246.53 184,246.22 184.9,245.88 185.8,245.51 186.7,245.12 187.6,244.7 188.5,244.26 189.4,243.8 190.3,243.31 191.2,242.79 192.1,242.26 193,241.7 193.9,241.13 194.8,240.53 195.7,239.91 196.6,239.28 197.5,238.62 198.4,237.96 199.3,237.27 200.2,236.57 201.1,235.86 202,235.13 202.9,234.39 203.8,233.64 204.7,232.89 205.6,232.12 206.5,231.34 207.4,230.56 208.3,229.77 209.2,228.98 210.1,228.18 211,227.38 211.9,226.58 212.8,225.78 213.7,224.98 214.6,224.18 215.5,223.38 216.4,222.59 217.3,221.8 218.2,221.02 219.1,220.24 220,219.47 220.9,218.72 221.8,217.97 222.7,217.23 223.6,216.51 224.5,215.8 225.4,215.1 226.3,214.42 227.2,213.75 228.1,213.1 229,212.47 229.9,211.85 230.8,211.26 231.7,210.69 232.6,210.13 233.5,209.6 234.4,209.09 235.3,208.6 236.2,208.14 237.1,207.7 238,207.29 238.9,206.9 239.8,206.54 240.7,206.2 241.6,205.9 242.5,205.61 243.4,205.36 244.3,205.13 245.2,204.94 246.1,204.77 247,204.63 247.9,204.52 248.8,204.44 249.7,204.38 250.6,204.36 251.5,204.37 252.4,204.4 253.3,204.47 254.2,204.56 255.1,204.69 256,204.84 256.9,205.02 257.8,205.23 258.7,205.47 259.6,205.73 260.5,206.02 261.4,206.34 262.3,206.69 263.2,207.07 264.1,207.46 265,207.89 265.9,208.34 266.8,208.81 267.7,209.31 268.6,209.83 269.5,210.37 270.4,210.93 271.3,211.51 272.2,212.12 273.1,212.74 274,213.38 274.9,214.03 275.8,214.71 276.7,215.4 277.6,216.1 278.5,216.82 279.4,217.55 280.3,218.29 281.2,219.04 282.1,219.8 283,220.57 283.9,221.35 284.8,222.14 285.7,222.93 286.6,223.72 287.5,224.52 288.4,225.32 289.3,226.12 290.2,226.92 291.1,227.72 292,228.52 292.9,229.32 293.8,230.11 294.7,230.89 295.6,231.67 296.5,232.45 297.4,233.21 298.3,233.97 299.2,234.71 300.1,235.44 301,236.17 301.9,236.87 302.8,237.57 303.7,238.24 304.6,238.91 305.5,239.55 306.4,240.18 307.3,240.79 308.2,241.38 309.1,241.94 310,242.49 310.9,243.02 311.8,243.52 312.7,244 313.6,244.45 314.5,244.89 315.4,245.29 316.3,245.67 317.2,246.03 318.1,246.36 319,246.66 319.9,246.93 320.8,247.18 321.7,247.39 322.6,247.58 323.5,247.74 324.4,247.87 325.3,247.98 326.2,248.05 327.1,248.09 328,248.11 328.9,248.09 329.8,248.05 330.7,247.98 331.6,247.87 332.5,247.74 333.4,247.58 334.3,247.39 335.2,247.18 336.1,246.93 337,246.66 337.9,246.36 338.8,246.03 339.7,245.67 340.6,245.29 341.5,244.89 342.4,244.45 343.3,244 344.2,243.52 345.1,243.02 346,242.49 346.9,241.94 347.8,241.38 348.7,240.79 349.6,240.18 350.5,239.55 351.4,238.91 352.3,238.24 353.2,237.57 354.1,236.87 355,236.17 355.9,235.44 356.8,234.71 357.7,233.97 358.6,233.21 359.5,232.45 360.4,231.67 361.3,230.89 362.2,230.11 363.1,229.32 364,228.52 364.9,227.72 365.8,226.92 366.7,226.12 367.6,225.32 368.5,224.52 369.4,223.72 370.3,222.93 371.2,222.14 372.1,221.35 373,220.57 373.9,219.8 374.8,219.04 375.7,218.29 376.6,217.55 377.5,216.82 378.4,216.1 379.3,215.4 380.2,214.71 381.1,214.03 382,213.38 382.9,212.74 383.8,212.12 384.7,211.51 385.6,210.93 386.5,210.37 387.4,209.83 388.3,209.31 389.2,208.81 390.1,208.34 391,207.89 391.9,207.46 392.8,207.07 393.7,206.69 394.6,206.34 395.5,206.02 396.4,205.73 397.3,205.47 398.2,205.23 399.1,205.02 400,204.84 400.9,204.69 401.8,204.56 402.7,204.47 403.6,204.4 404.5,204.37 405.4,204.36 406.3,204.38 407.2,204.44 408.1,204.52 409,204.63 409.9,204.77 410.8,204.94 411.7,205.13 412.6,205.36 413.5,205.61 414.4,205.9 415.3,206.2 416.2,206.54 417.1,206.9 418,207.29" class="s1 thick"/>
+<rect x="322.64" y="324.98" width="95.36" height="112" class="t2" style="stroke:none"/>
+<line x1="58" y1="436.98" x2="418" y2="436.98" class="grid thin"/>
+<text x="48.9" y="442.82" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="405.15" x2="418" y2="405.15" class="grid thin"/>
+<text x="48.9" y="410.99" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="373.32" x2="418" y2="373.32" class="grid thin"/>
+<text x="48.9" y="379.16" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="341.49" x2="418" y2="341.49" class="grid thin"/>
+<text x="48.9" y="347.33" class="s secf num" text-anchor="end">600</text>
+<line x1="58" y1="436.98" x2="418" y2="436.98" class="zero thin"/>
+<line x1="58" y1="324.98" x2="58" y2="436.98" class="grid thin"/>
+<line x1="148" y1="324.98" x2="148" y2="436.98" class="grid thin"/>
+<line x1="238" y1="324.98" x2="238" y2="436.98" class="grid thin"/>
+<line x1="328" y1="324.98" x2="328" y2="436.98" class="grid thin"/>
+<line x1="418" y1="324.98" x2="418" y2="436.98" class="grid thin"/>
+<text x="58" y="457.84" class="s secf num" text-anchor="middle">0</text>
+<text x="148" y="457.84" class="s secf num" text-anchor="middle">1500</text>
+<text x="238" y="457.84" class="s secf num" text-anchor="middle">3000</text>
+<text x="328" y="457.84" class="s secf num" text-anchor="middle">4500</text>
+<text x="418" y="457.84" class="s secf num" text-anchor="middle">6000</text>
+<line x1="58" y1="363.47" x2="418" y2="363.47" class="sec dash"/>
+<text x="64.07" y="355.96" class="s secf" text-anchor="start">limit 461.9 V</text>
+<polyline points="58,436.98 418,336.98" class="s1 thick"/>
+<line x1="322.64" y1="324.98" x2="322.64" y2="436.98" class="sec thin"/>
+<text x="322.64" y="316.63" class="s secf" text-anchor="middle">4411 rpm</text>
+<circle cx="238" cy="371.7" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="268" y1="378.65" x2="268" y2="436.98" class="s1"/>
+<circle cx="268" cy="378.65" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 686.64)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">back-EMF, peak per phase</text>
+<circle cx="13.51" cy="61.42" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="66.76" class="s">needed at 30 N m: 410.2 V</text>
+<text x="6" y="97.63" class="s secf">Shaded: above 4411 rpm the back-EMF alone</text>
+<text x="6" y="121.83" class="s secf">exceeds what the inverter can give.</text>
+</g>
+</svg>

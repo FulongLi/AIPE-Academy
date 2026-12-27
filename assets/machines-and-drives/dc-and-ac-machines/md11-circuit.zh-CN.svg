@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 215.54" width="720" height="352.7" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电动势是定子绕组感受到的转子磁场；电抗是定子自己的磁场</title>
+<desc id="figure-desc">一个单回路电路。左边是两个端子，端子之间是电压 V，箭头表示流入电机的电流 I。接着依次串联绕组电阻、代表定子漏磁场的电抗、代表定子穿过气隙的磁场的电抗，右边是电源，即电动势 E。下方的文字说明：E 等于角频率乘以转子的磁链，200 Hz 时为 314 V；两个电抗之和，这台电机在 d 轴上是 7.5 Ω，在 q 轴上是 12.6 Ω。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电动势是定子绕组感受到的转子磁场；电抗是定子自己的磁场</text>
+<text x="6" y="22.55" class="s secf">星形等效的一相，按电动机惯例：各量为峰值，电流以流入电机为正</text>
+<g transform="translate(0 2.31)">
+<polyline points="75.31,56 111.45,56" class="ink"/>
+<polyline points="163.45,56 189.45,56" class="ink"/>
+<polyline points="241.45,56 267.45,56" class="ink"/>
+<polyline points="319.45,56 371.45,56 371.45,69" class="ink"/>
+<polyline points="371.45,121 371.45,134 75.31,134" class="ink"/>
+<path d="M 163.45 56 L 150.45 56" class="ink"/>
+<path d="M 124.45 56 L 111.45 56" class="ink"/>
+<path d="M 137.45 62.5 L 124.45 62.5 L 124.45 49.5 L 150.45 49.5 L 150.45 62.5 L 137.45 62.5" class="ink"/>
+<path d="M 225.85 56 C 225.85 54.62 226.4 53.3 227.37 52.32 C 228.35 51.35 229.67 50.8 231.05 50.8 C 232.43 50.8 233.75 51.35 234.73 52.32 C 235.7 53.3 236.25 54.62 236.25 56" class="ink"/>
+<path d="M 215.45 56 C 215.45 53.13 217.78 50.8 220.65 50.8 C 223.52 50.8 225.85 53.13 225.85 56" class="ink"/>
+<path d="M 205.05 56 C 205.05 53.13 207.38 50.8 210.25 50.8 C 213.12 50.8 215.45 53.13 215.45 56" class="ink"/>
+<path d="M 194.65 56 C 194.65 53.13 196.98 50.8 199.85 50.8 C 201.23 50.8 202.55 51.35 203.53 52.32 C 204.5 53.3 205.05 54.62 205.05 56" class="ink"/>
+<path d="M 241.45 56 L 236.25 56" class="ink"/>
+<path d="M 189.45 56 L 194.65 56" class="ink"/>
+<path d="M 303.85 56 C 303.85 54.62 304.4 53.3 305.37 52.32 C 306.35 51.35 307.67 50.8 309.05 50.8 C 310.43 50.8 311.75 51.35 312.73 52.32 C 313.7 53.3 314.25 54.62 314.25 56" class="ink"/>
+<path d="M 293.45 56 C 293.45 53.13 295.78 50.8 298.65 50.8 C 301.52 50.8 303.85 53.13 303.85 56" class="ink"/>
+<path d="M 283.05 56 C 283.05 53.13 285.38 50.8 288.25 50.8 C 291.12 50.8 293.45 53.13 293.45 56" class="ink"/>
+<path d="M 272.65 56 C 272.65 53.13 274.98 50.8 277.85 50.8 C 279.23 50.8 280.55 51.35 281.53 52.32 C 282.5 53.3 283.05 54.62 283.05 56" class="ink"/>
+<path d="M 319.45 56 L 314.25 56" class="ink"/>
+<path d="M 267.45 56 L 272.65 56" class="ink"/>
+<path d="M 371.45 108 L 371.45 121" class="ink"/>
+<path d="M 384.45 95 C 384.45 102.18 378.63 108 371.45 108 C 364.27 108 358.45 102.18 358.45 95 C 358.45 87.82 364.27 82 371.45 82 C 378.63 82 384.45 87.82 384.45 95 Z" class="ink"/>
+<path d="M 371.45 69 L 371.45 82" class="ink"/>
+<path d="M 364.3 95 C 366.64 86.94 369.11 86.94 371.45 95 C 373.79 103.06 376.26 103.06 378.6 95" class="ink"/>
+<line x1="78.95" y1="43" x2="100.67" y2="43" class="s2 thick"/>
+<polygon points="104.95,43 100.67,41.2 100.67,44.8" class="s2f" style="stroke:none"/>
+<line x1="52.95" y1="134" x2="52.95" y2="60.28" class="sec"/>
+<polygon points="52.95,56 51.15,60.28 54.75,60.28" class="secf" style="stroke:none"/>
+<line x1="72.45" y1="134" x2="52.95" y2="134" class="sec dot"/>
+<line x1="72.45" y1="56" x2="52.95" y2="56" class="sec dot"/>
+<circle cx="72.45" cy="56" r="2.86" class="ink white"/>
+<circle cx="72.45" cy="134" r="2.86" class="ink white"/>
+<text x="137.45" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="215.45" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">l</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="293.45" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="392.25" y="97.98" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
+<text x="91.95" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<text x="47.75" y="97.98" class="" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="6" y="147.51" class="" text-anchor="start"><tspan font-style="italic">E</tspan> = <tspan font-style="italic">ω</tspan><tspan font-style="italic">ψ</tspan> = 314 V（200 Hz）：</text>
+<text x="6" y="158.63" class="" text-anchor="start">转子磁场转过绕组时感应的电压</text>
+<text x="6" y="169.75" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan>：定子穿过气隙的磁场</text>
+<text x="6" y="180.87" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">l</tspan><tspan dy="-0.21em">&#8203;</tspan>：定子的漏磁场，不经过转子</text>
+<text x="6" y="191.99" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">l</tspan><tspan dy="-0.21em">&#8203;</tspan>：7.5 Ω（d 轴），</text>
+<text x="6" y="203.12" class="" text-anchor="start">12.6 Ω（q 轴）</text>
+</g>
+<g transform="translate(0 211.88)">
+
+</g>
+</svg>

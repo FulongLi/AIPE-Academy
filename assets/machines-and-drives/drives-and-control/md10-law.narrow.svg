@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 569.81" width="290" height="375.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Voltage in proportion to the frequency keeps the flux; where the voltage stops, the flux falls</title>
+<desc id="figure-desc">Two plots above each other with the frequency from 0 to 60 Hz on a common axis. Above, the voltage rises in a straight line from zero to 400 V at 50 Hz, a slope of 8 V/Hz, and stays at 400 V beyond. Below, the flux of the machine on its fan load stays between 100.9 % and 102.8 % of the rated flux up to 50 Hz and falls beyond, to 81.3 % at 60 Hz. The region above 50 Hz is shaded in both plots.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Voltage in proportion to the frequency</text>
+<text x="6" y="51.28" class="t">keeps the flux; where the voltage</text>
+<text x="6" y="76.92" class="t">stops, the flux falls</text>
+<text x="6" y="101.12" class="s secf">Above: line-to-line voltage in V against the</text>
+<text x="6" y="125.32" class="s secf">frequency in Hz, without boost. Below: the</text>
+<text x="6" y="149.52" class="s secf">flux on the fan load in per cent of the rated</text>
+<text x="6" y="173.72" class="s secf">flux</text>
+<g transform="translate(0 188.74)">
+<rect x="358" y="16" width="60" height="105" class="t2" style="stroke:none"/>
+<line x1="58" y1="121" x2="418" y2="121" class="grid thin"/>
+<text x="48.9" y="126.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="79" x2="418" y2="79" class="grid thin"/>
+<text x="48.9" y="84.84" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="37" x2="418" y2="37" class="grid thin"/>
+<text x="48.9" y="42.84" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="121" x2="418" y2="121" class="zero thin"/>
+<line x1="58" y1="16" x2="58" y2="121" class="grid thin"/>
+<line x1="118" y1="16" x2="118" y2="121" class="grid thin"/>
+<line x1="178" y1="16" x2="178" y2="121" class="grid thin"/>
+<line x1="238" y1="16" x2="238" y2="121" class="grid thin"/>
+<line x1="298" y1="16" x2="298" y2="121" class="grid thin"/>
+<line x1="358" y1="16" x2="358" y2="121" class="grid thin"/>
+<line x1="418" y1="16" x2="418" y2="121" class="grid thin"/>
+<polyline points="58,121 358,37 418,37" class="s1 thick"/>
+<circle cx="358" cy="37" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="345.86" y="26.99" class="s" text-anchor="end">400 V, 50 Hz</text>
+<text x="223.17" y="95.69" class="s" text-anchor="start">8 V/Hz</text>
+<rect x="358" y="157.72" width="60" height="105" class="t2" style="stroke:none"/>
+<line x1="58" y1="262.72" x2="418" y2="262.72" class="grid thin"/>
+<text x="48.9" y="268.56" class="s secf num" text-anchor="end">60</text>
+<line x1="58" y1="227.72" x2="418" y2="227.72" class="grid thin"/>
+<text x="48.9" y="233.56" class="s secf num" text-anchor="end">80</text>
+<line x1="58" y1="192.72" x2="418" y2="192.72" class="grid thin"/>
+<text x="48.9" y="198.56" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="157.72" x2="418" y2="157.72" class="grid thin"/>
+<text x="48.9" y="163.56" class="s secf num" text-anchor="end">120</text>
+<line x1="58" y1="157.72" x2="58" y2="262.72" class="grid thin"/>
+<line x1="118" y1="157.72" x2="118" y2="262.72" class="grid thin"/>
+<line x1="178" y1="157.72" x2="178" y2="262.72" class="grid thin"/>
+<line x1="238" y1="157.72" x2="238" y2="262.72" class="grid thin"/>
+<line x1="298" y1="157.72" x2="298" y2="262.72" class="grid thin"/>
+<line x1="358" y1="157.72" x2="358" y2="262.72" class="grid thin"/>
+<line x1="418" y1="157.72" x2="418" y2="262.72" class="grid thin"/>
+<text x="58" y="283.58" class="s secf num" text-anchor="middle">0</text>
+<text x="118" y="283.58" class="s secf num" text-anchor="middle">10</text>
+<text x="178" y="283.58" class="s secf num" text-anchor="middle">20</text>
+<text x="238" y="283.58" class="s secf num" text-anchor="middle">30</text>
+<text x="298" y="283.58" class="s secf num" text-anchor="middle">40</text>
+<text x="358" y="283.58" class="s secf num" text-anchor="middle">50</text>
+<text x="428.01" y="283.58" class="s secf num" text-anchor="end">60 Hz</text>
+<line x1="58" y1="192.72" x2="418" y2="192.72" class="sec dash"/>
+<polyline points="88,189.48 94,188.7 100,188.26 106,187.99 112,187.83 118,187.74 124,187.69 130,187.68 136,187.68 142,187.7 148,187.74 154,187.78 160,187.83 166,187.89 172,187.95 178,188.02 184,188.09 190,188.17 196,188.24 202,188.32 208,188.41 214,188.49 220,188.58 226,188.67 232,188.76 238,188.85 244,188.94 250,189.04 256,189.14 262,189.24 268,189.34 274,189.45 280,189.55 286,189.66 292,189.77 298,189.89 304,190.01 310,190.13 316,190.25 322,190.37 328,190.5 334,190.64 340,190.77 346,190.91 352,191.05 358,191.2 361,193.14 364,195.05 367,196.94 370,198.79 373,200.62 376,202.42 379,204.19 382,205.94 385,207.67 388,209.38 391,211.06 394,212.73 397,214.37 400,216 403,217.62 406,219.21 409,220.8 412,222.36 415,223.92 418,225.47" class="s3 thick"/>
+<circle cx="418" cy="225.47" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="405.86" y="247.16" class="s" text-anchor="end">81.3 %</text>
+</g>
+<g transform="translate(0 487.27)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">voltage</text>
+<line x1="127.91" y1="35.55" x2="161.29" y2="35.55" class="s3 thick"/>
+<text x="170.39" y="40.89" class="s">flux on the fan load</text>
+<rect x="6" y="53.91" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="30.12" y="66.76" class="s">voltage held at 400 V</text>
+</g>
+</svg>

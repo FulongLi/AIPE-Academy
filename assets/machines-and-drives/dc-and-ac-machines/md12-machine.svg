@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 194.64" width="720" height="318.51" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One flux linkage sets both the torque of a current and the voltage of a speed</title>
+<desc id="figure-desc">A diagram from left to right: a block for the inverter with its DC link of 800 V, one line for the three phases to a machine drawn as a circle marked PM, and a shaft, drawn as a double line, to a block for the load. Three lines of text below: the torque is 1.5 N m/A times 20 A, which is 30 N m; the back-EMF is 314 V peak per phase; and the power is 9.42 kW on both sides of the air gap.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One flux linkage sets both the torque of a current and the voltage of a speed</text>
+<text x="6" y="22.55" class="s secf">The permanent-magnet machine of the course drive on its inverter, at 20 A peak on the q axis and</text>
+<text x="6" y="33.18" class="s secf">3000 rpm; all values assumed</text>
+<g transform="translate(0 7.23)">
+<rect x="44.5" y="35" width="104" height="78" rx="2.44" class="neutral f"/>
+<text x="96.5" y="71.98" class="s" text-anchor="middle">inverter</text>
+<text x="96.5" y="81.15" class="s secf" text-anchor="middle">800 V</text>
+<rect x="317.5" y="54.5" width="78" height="39" rx="2.44" class="neutral f"/>
+<text x="356.5" y="76.57" class="s" text-anchor="middle">load</text>
+<polyline points="148.5,74 200.5,74" class="ink"/>
+<line x1="249.25" y1="72.05" x2="317.5" y2="72.05" class="ink"/>
+<line x1="249.25" y1="75.95" x2="317.5" y2="75.95" class="ink"/>
+<path d="M 200.5 74 L 203.75 74" class="ink"/>
+<path d="M 226.5 51.25 C 239.06 51.25 249.25 61.44 249.25 74 C 249.25 86.56 239.06 96.75 226.5 96.75 C 213.94 96.75 203.75 86.56 203.75 74 C 203.75 61.44 213.94 51.25 226.5 51.25" class="ink"/>
+<text x="226.5" y="72.61" class="s" text-anchor="middle">PM</text>
+<text x="226.5" y="80.67" class="s" text-anchor="middle">3~</text>
+<line x1="155" y1="61" x2="189.72" y2="61" class="s2 thick"/>
+<polygon points="194,61 189.72,59.2 189.72,62.8" class="s2f" style="stroke:none"/>
+<text x="224.88" y="112.49" class="" text-anchor="middle"><tspan font-style="italic">ψ</tspan>, <tspan font-style="italic">p</tspan></text>
+<text x="174.5" y="54.62" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="283.38" y="66.32" class="s secf" text-anchor="middle"><tspan font-style="italic">T</tspan>, <tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="128.78" class="" text-anchor="start">Torque: <tspan font-style="italic">T</tspan> = 1.5<tspan font-style="italic">p</tspan><tspan font-style="italic">ψ</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1.5 N m/A × 20 A = 30 N m</text>
+<text x="6" y="141.49" class="" text-anchor="start">Back-EMF: <tspan font-style="italic">e</tspan> = <tspan font-style="italic">p</tspan><tspan font-style="italic">ψ</tspan><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1.0 V s/rad × 314.2 rad/s = 314 V</text>
+<text x="6" y="154.2" class="" text-anchor="start">Air-gap power: 1.5<tspan font-style="italic">e</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">T</tspan><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 9.42 kW</text>
+</g>
+<g transform="translate(0 167.88)">
+<text x="6" y="10.63" class="s secf">ψ = 0.25 Wb: peak flux linkage of the magnets with one phase. p = 4 pole pairs. Currents and voltages</text>
+<text x="6" y="21.27" class="s secf">are peak values per phase; the angular speed is that of the shaft.</text>
+</g>
+</svg>

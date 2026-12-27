@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "md11-load-angle",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load-angle",
+    "kind": "range",
+    "label": {
+      "en": "Load angle",
+      "zh-CN": "功角"
+    }
+  },
+  "default": 7,
+  "steps": [
+    {
+      "frame": "md11-load-angle.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0°",
+        "zh-CN": "0°"
+      },
+      "alt": {
+        "en": "At a load angle of 0° the torque of the excitation is 0.0 N m and the reluctance torque 0.0 N m: 0.0 N m in all. The point takes 12.7 A peak.",
+        "zh-CN": "功角为 0° 时，励磁转矩为 0.0 N m，磁阻转矩为 0.0 N m，合计 0.0 N m。这一点所需的电流峰值为 12.7 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f02",
+      "number": 15.0,
+      "value": {
+        "en": "15°",
+        "zh-CN": "15°"
+      },
+      "alt": {
+        "en": "At a load angle of 15° the torque of the excitation is 21.1 N m and the reluctance torque −10.7 N m: 10.5 N m in all. The point takes 13.8 A peak.",
+        "zh-CN": "功角为 15° 时，励磁转矩为 21.1 N m，磁阻转矩为 −10.7 N m，合计 10.5 N m。这一点所需的电流峰值为 13.8 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "21.1 N m",
+            "zh-CN": "21.1 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "−10.7 N m",
+            "zh-CN": "−10.7 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "10.5 N m",
+            "zh-CN": "10.5 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f03",
+      "number": 30.0,
+      "value": {
+        "en": "30°",
+        "zh-CN": "30°"
+      },
+      "alt": {
+        "en": "At a load angle of 30° the torque of the excitation is 40.8 N m and the reluctance torque −18.5 N m: 22.3 N m in all. The point takes 17.2 A peak.",
+        "zh-CN": "功角为 30° 时，励磁转矩为 40.8 N m，磁阻转矩为 −18.5 N m，合计 22.3 N m。这一点所需的电流峰值为 17.2 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "40.8 N m",
+            "zh-CN": "40.8 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "−18.5 N m",
+            "zh-CN": "−18.5 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "22.3 N m",
+            "zh-CN": "22.3 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f04",
+      "number": 45.0,
+      "value": {
+        "en": "45°",
+        "zh-CN": "45°"
+      },
+      "alt": {
+        "en": "At a load angle of 45° the torque of the excitation is 57.7 N m and the reluctance torque −21.3 N m: 36.4 N m in all. The point takes 23.3 A peak.",
+        "zh-CN": "功角为 45° 时，励磁转矩为 57.7 N m，磁阻转矩为 −21.3 N m，合计 36.4 N m。这一点所需的电流峰值为 23.3 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "57.7 N m",
+            "zh-CN": "57.7 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "−21.3 N m",
+            "zh-CN": "−21.3 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "36.4 N m",
+            "zh-CN": "36.4 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f05",
+      "number": 60.0,
+      "value": {
+        "en": "60°",
+        "zh-CN": "60°"
+      },
+      "alt": {
+        "en": "At a load angle of 60° the torque of the excitation is 70.7 N m and the reluctance torque −18.5 N m: 52.2 N m in all. The point takes 31.8 A peak.",
+        "zh-CN": "功角为 60° 时，励磁转矩为 70.7 N m，磁阻转矩为 −18.5 N m，合计 52.2 N m。这一点所需的电流峰值为 31.8 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "70.7 N m",
+            "zh-CN": "70.7 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "−18.5 N m",
+            "zh-CN": "−18.5 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "52.2 N m",
+            "zh-CN": "52.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f06",
+      "number": 75.0,
+      "value": {
+        "en": "75°",
+        "zh-CN": "75°"
+      },
+      "alt": {
+        "en": "At a load angle of 75° the torque of the excitation is 78.8 N m and the reluctance torque −10.7 N m: 68.2 N m in all. The point takes 41.9 A peak.",
+        "zh-CN": "功角为 75° 时，励磁转矩为 78.8 N m，磁阻转矩为 −10.7 N m，合计 68.2 N m。这一点所需的电流峰值为 41.9 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "78.8 N m",
+            "zh-CN": "78.8 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "−10.7 N m",
+            "zh-CN": "−10.7 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "68.2 N m",
+            "zh-CN": "68.2 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f07",
+      "number": 90.0,
+      "value": {
+        "en": "90°",
+        "zh-CN": "90°"
+      },
+      "alt": {
+        "en": "At a load angle of 90° the torque of the excitation is 81.6 N m and the reluctance torque 0.0 N m: 81.6 N m in all. The point takes 52.9 A peak.",
+        "zh-CN": "功角为 90° 时，励磁转矩为 81.6 N m，磁阻转矩为 0.0 N m，合计 81.6 N m。这一点所需的电流峰值为 52.9 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "81.6 N m",
+            "zh-CN": "81.6 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "81.6 N m",
+            "zh-CN": "81.6 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle",
+      "number": 105.0,
+      "value": {
+        "en": "105°",
+        "zh-CN": "105°"
+      },
+      "alt": {
+        "en": "At a load angle of 105° the torque of the excitation is 78.8 N m and the reluctance torque 10.7 N m: 89.5 N m in all. The point takes 64.0 A peak.",
+        "zh-CN": "功角为 105° 时，励磁转矩为 78.8 N m，磁阻转矩为 10.7 N m，合计 89.5 N m。这一点所需的电流峰值为 64.0 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "78.8 N m",
+            "zh-CN": "78.8 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "10.7 N m",
+            "zh-CN": "10.7 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "89.5 N m",
+            "zh-CN": "89.5 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f09",
+      "number": 120.0,
+      "value": {
+        "en": "120°",
+        "zh-CN": "120°"
+      },
+      "alt": {
+        "en": "At a load angle of 120° the torque of the excitation is 70.7 N m and the reluctance torque 18.5 N m: 89.1 N m in all. The point takes 74.4 A peak.",
+        "zh-CN": "功角为 120° 时，励磁转矩为 70.7 N m，磁阻转矩为 18.5 N m，合计 89.1 N m。这一点所需的电流峰值为 74.4 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "70.7 N m",
+            "zh-CN": "70.7 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "18.5 N m",
+            "zh-CN": "18.5 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "89.1 N m",
+            "zh-CN": "89.1 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f10",
+      "number": 135.0,
+      "value": {
+        "en": "135°",
+        "zh-CN": "135°"
+      },
+      "alt": {
+        "en": "At a load angle of 135° the torque of the excitation is 57.7 N m and the reluctance torque 21.3 N m: 79.0 N m in all. The point takes 83.4 A peak.",
+        "zh-CN": "功角为 135° 时，励磁转矩为 57.7 N m，磁阻转矩为 21.3 N m，合计 79.0 N m。这一点所需的电流峰值为 83.4 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "57.7 N m",
+            "zh-CN": "57.7 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "21.3 N m",
+            "zh-CN": "21.3 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "79.0 N m",
+            "zh-CN": "79.0 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f11",
+      "number": 150.0,
+      "value": {
+        "en": "150°",
+        "zh-CN": "150°"
+      },
+      "alt": {
+        "en": "At a load angle of 150° the torque of the excitation is 40.8 N m and the reluctance torque 18.5 N m: 59.3 N m in all. The point takes 90.3 A peak.",
+        "zh-CN": "功角为 150° 时，励磁转矩为 40.8 N m，磁阻转矩为 18.5 N m，合计 59.3 N m。这一点所需的电流峰值为 90.3 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "40.8 N m",
+            "zh-CN": "40.8 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "18.5 N m",
+            "zh-CN": "18.5 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "59.3 N m",
+            "zh-CN": "59.3 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md11-load-angle.f12",
+      "number": 165.0,
+      "value": {
+        "en": "165°",
+        "zh-CN": "165°"
+      },
+      "alt": {
+        "en": "At a load angle of 165° the torque of the excitation is 21.1 N m and the reluctance torque 10.7 N m: 31.8 N m in all. The point takes 94.6 A peak.",
+        "zh-CN": "功角为 165° 时，励磁转矩为 21.1 N m，磁阻转矩为 10.7 N m，合计 31.8 N m。这一点所需的电流峰值为 94.6 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque of the excitation",
+            "zh-CN": "励磁转矩"
+          },
+          "value": {
+            "en": "21.1 N m",
+            "zh-CN": "21.1 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Reluctance torque",
+            "zh-CN": "磁阻转矩"
+          },
+          "value": {
+            "en": "10.7 N m",
+            "zh-CN": "10.7 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Sum",
+            "zh-CN": "合成转矩"
+          },
+          "value": {
+            "en": "31.8 N m",
+            "zh-CN": "31.8 N m"
+          }
+        }
+      ]
+    }
+  ]
+}
