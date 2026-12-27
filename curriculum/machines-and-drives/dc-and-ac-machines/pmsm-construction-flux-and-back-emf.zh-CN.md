@@ -127,4 +127,4 @@ python labs/machines-and-drives/md_pm_machine.py --angle 30
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-本课以[同步电机：与旋转磁场同步的转子](synchronous-machine-field-and-reluctance-torque.zh-CN.md)、[向同一条直流母线多要一点：三次谐波注入与空间矢量调制](../../power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md)和 [dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)为基础。上一课：[同步电机：与旋转磁场同步的转子](synchronous-machine-field-and-reluctance-torque.zh-CN.md)。
+本课以[同步电机：与旋转磁场同步的转子](synchronous-machine-field-and-reluctance-torque.zh-CN.md)、[向同一条直流母线多要一点：三次谐波注入与空间矢量调制](../../power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md)和 [dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)为基础。上一课：[同步电机：与旋转磁场同步的转子](synchronous-machine-field-and-reluctance-torque.zh-CN.md)。下一课：[交流电机的 dq 模型：把电机看成两个直流回路](../drives-and-control/space-vectors-and-machine-dq-equations.zh-CN.md)。

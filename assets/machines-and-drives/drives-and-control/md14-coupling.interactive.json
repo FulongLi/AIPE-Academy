@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "md14-coupling",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "speed",
+    "kind": "range",
+    "label": {
+      "en": "Speed at which the torque step arrives",
+      "zh-CN": "转矩阶跃到来时的转速"
+    }
+  },
+  "default": 6,
+  "steps": [
+    {
+      "frame": "md14-coupling.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 rpm",
+        "zh-CN": "0 rpm"
+      },
+      "alt": {
+        "en": "A step of the torque reference at 0 rpm without decoupling: it couples 0.0 V into the d axis, the d-axis current deviates by +0.00 A at most, and after its first peak the q-axis current dips below its reference by 0.00 A at most.",
+        "zh-CN": "在 0 rpm 下、没有解耦时的转矩给定阶跃：耦合到 d 轴的电压为 0.0 V，d 轴电流最多偏离 +0.00 A，q 轴电流在第一个峰值之后最多跌到给定以下 0.00 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage coupled into the d axis",
+            "zh-CN": "耦合到 d 轴的电压"
+          },
+          "value": {
+            "en": "0.0 V",
+            "zh-CN": "0.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the d-axis current",
+            "zh-CN": "d 轴电流的最大偏差"
+          },
+          "value": {
+            "en": "+0.00 A",
+            "zh-CN": "+0.00 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest dip of the q-axis current",
+            "zh-CN": "q 轴电流的最大跌落"
+          },
+          "value": {
+            "en": "0.00 A",
+            "zh-CN": "0.00 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md14-coupling.f02",
+      "number": 500.0,
+      "value": {
+        "en": "500 rpm",
+        "zh-CN": "500 rpm"
+      },
+      "alt": {
+        "en": "A step of the torque reference at 500 rpm without decoupling: it couples 8.4 V into the d axis, the d-axis current deviates by +0.43 A at most, and after its first peak the q-axis current dips below its reference by 0.02 A at most.",
+        "zh-CN": "在 500 rpm 下、没有解耦时的转矩给定阶跃：耦合到 d 轴的电压为 8.4 V，d 轴电流最多偏离 +0.43 A，q 轴电流在第一个峰值之后最多跌到给定以下 0.02 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage coupled into the d axis",
+            "zh-CN": "耦合到 d 轴的电压"
+          },
+          "value": {
+            "en": "8.4 V",
+            "zh-CN": "8.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the d-axis current",
+            "zh-CN": "d 轴电流的最大偏差"
+          },
+          "value": {
+            "en": "+0.43 A",
+            "zh-CN": "+0.43 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest dip of the q-axis current",
+            "zh-CN": "q 轴电流的最大跌落"
+          },
+          "value": {
+            "en": "0.02 A",
+            "zh-CN": "0.02 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md14-coupling.f03",
+      "number": 1000.0,
+      "value": {
+        "en": "1000 rpm",
+        "zh-CN": "1000 rpm"
+      },
+      "alt": {
+        "en": "A step of the torque reference at 1000 rpm without decoupling: it couples 16.8 V into the d axis, the d-axis current deviates by +0.86 A at most, and after its first peak the q-axis current dips below its reference by 0.07 A at most.",
+        "zh-CN": "在 1000 rpm 下、没有解耦时的转矩给定阶跃：耦合到 d 轴的电压为 16.8 V，d 轴电流最多偏离 +0.86 A，q 轴电流在第一个峰值之后最多跌到给定以下 0.07 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage coupled into the d axis",
+            "zh-CN": "耦合到 d 轴的电压"
+          },
+          "value": {
+            "en": "16.8 V",
+            "zh-CN": "16.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the d-axis current",
+            "zh-CN": "d 轴电流的最大偏差"
+          },
+          "value": {
+            "en": "+0.86 A",
+            "zh-CN": "+0.86 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest dip of the q-axis current",
+            "zh-CN": "q 轴电流的最大跌落"
+          },
+          "value": {
+            "en": "0.07 A",
+            "zh-CN": "0.07 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md14-coupling.f04",
+      "number": 1500.0,
+      "value": {
+        "en": "1500 rpm",
+        "zh-CN": "1500 rpm"
+      },
+      "alt": {
+        "en": "A step of the torque reference at 1500 rpm without decoupling: it couples 25.1 V into the d axis, the d-axis current deviates by +1.27 A at most, and after its first peak the q-axis current dips below its reference by 0.14 A at most.",
+        "zh-CN": "在 1500 rpm 下、没有解耦时的转矩给定阶跃：耦合到 d 轴的电压为 25.1 V，d 轴电流最多偏离 +1.27 A，q 轴电流在第一个峰值之后最多跌到给定以下 0.14 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage coupled into the d axis",
+            "zh-CN": "耦合到 d 轴的电压"
+          },
+          "value": {
+            "en": "25.1 V",
+            "zh-CN": "25.1 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the d-axis current",
+            "zh-CN": "d 轴电流的最大偏差"
+          },
+          "value": {
+            "en": "+1.27 A",
+            "zh-CN": "+1.27 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest dip of the q-axis current",
+            "zh-CN": "q 轴电流的最大跌落"
+          },
+          "value": {
+            "en": "0.14 A",
+            "zh-CN": "0.14 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md14-coupling.f05",
+      "number": 2000.0,
+      "value": {
+        "en": "2000 rpm",
+        "zh-CN": "2000 rpm"
+      },
+      "alt": {
+        "en": "A step of the torque reference at 2000 rpm without decoupling: it couples 33.5 V into the d axis, the d-axis current deviates by +1.66 A at most, and after its first peak the q-axis current dips below its reference by 0.25 A at most.",
+        "zh-CN": "在 2000 rpm 下、没有解耦时的转矩给定阶跃：耦合到 d 轴的电压为 33.5 V，d 轴电流最多偏离 +1.66 A，q 轴电流在第一个峰值之后最多跌到给定以下 0.25 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage coupled into the d axis",
+            "zh-CN": "耦合到 d 轴的电压"
+          },
+          "value": {
+            "en": "33.5 V",
+            "zh-CN": "33.5 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the d-axis current",
+            "zh-CN": "d 轴电流的最大偏差"
+          },
+          "value": {
+            "en": "+1.66 A",
+            "zh-CN": "+1.66 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest dip of the q-axis current",
+            "zh-CN": "q 轴电流的最大跌落"
+          },
+          "value": {
+            "en": "0.25 A",
+            "zh-CN": "0.25 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md14-coupling.f06",
+      "number": 2500.0,
+      "value": {
+        "en": "2500 rpm",
+        "zh-CN": "2500 rpm"
+      },
+      "alt": {
+        "en": "A step of the torque reference at 2500 rpm without decoupling: it couples 41.9 V into the d axis, the d-axis current deviates by +2.03 A at most, and after its first peak the q-axis current dips below its reference by 0.38 A at most.",
+        "zh-CN": "在 2500 rpm 下、没有解耦时的转矩给定阶跃：耦合到 d 轴的电压为 41.9 V，d 轴电流最多偏离 +2.03 A，q 轴电流在第一个峰值之后最多跌到给定以下 0.38 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage coupled into the d axis",
+            "zh-CN": "耦合到 d 轴的电压"
+          },
+          "value": {
+            "en": "41.9 V",
+            "zh-CN": "41.9 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the d-axis current",
+            "zh-CN": "d 轴电流的最大偏差"
+          },
+          "value": {
+            "en": "+2.03 A",
+            "zh-CN": "+2.03 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest dip of the q-axis current",
+            "zh-CN": "q 轴电流的最大跌落"
+          },
+          "value": {
+            "en": "0.38 A",
+            "zh-CN": "0.38 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md14-coupling",
+      "number": 3000.0,
+      "value": {
+        "en": "3000 rpm",
+        "zh-CN": "3000 rpm"
+      },
+      "alt": {
+        "en": "A step of the torque reference at 3000 rpm without decoupling: it couples 50.3 V into the d axis, the d-axis current deviates by +2.27 A at most, and after its first peak the q-axis current dips below its reference by 0.56 A at most.",
+        "zh-CN": "在 3000 rpm 下、没有解耦时的转矩给定阶跃：耦合到 d 轴的电压为 50.3 V，d 轴电流最多偏离 +2.27 A，q 轴电流在第一个峰值之后最多跌到给定以下 0.56 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage coupled into the d axis",
+            "zh-CN": "耦合到 d 轴的电压"
+          },
+          "value": {
+            "en": "50.3 V",
+            "zh-CN": "50.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest deviation of the d-axis current",
+            "zh-CN": "d 轴电流的最大偏差"
+          },
+          "value": {
+            "en": "+2.27 A",
+            "zh-CN": "+2.27 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest dip of the q-axis current",
+            "zh-CN": "q 轴电流的最大跌落"
+          },
+          "value": {
+            "en": "0.56 A",
+            "zh-CN": "0.56 A"
+          }
+        }
+      ]
+    }
+  ]
+}

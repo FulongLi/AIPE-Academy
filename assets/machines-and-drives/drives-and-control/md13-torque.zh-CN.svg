@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 244.82" width="720" height="400.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">永磁转矩只取决于 q 轴电流；与永磁体方向相反的 d 轴电流再添上一份磁阻转矩</title>
+<desc id="figure-desc">随 d 轴电流（从 −10 A 到 10 A）变化的三条线。永磁转矩是 30.0 N m 的水平线。磁阻转矩是过零点的直线：−10 A 处为 4.8 N m，另一端大小相同、符号相反。两者之和从 −10 A 处的 34.8 N m 下降，经过零电流处的 30.0 N m。圆点标出这两个点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">永磁转矩只取决于 q 轴电流；与永磁体方向相反的 d 轴电流再添上一份磁阻转矩</text>
+<text x="6" y="22.55" class="s secf">课程传动系统的永磁同步电机，q 轴电流 20 A（峰值）：转矩（N m）随 d 轴电流（A，峰值）的变化；全部为假设值</text>
+<g transform="translate(0 22.18)">
+<line x1="46" y1="170" x2="418" y2="170" class="grid thin"/>
+<text x="42.33" y="172.57" class="s secf num" text-anchor="end">−10</text>
+<line x1="46" y1="138.8" x2="418" y2="138.8" class="grid thin"/>
+<text x="42.33" y="141.37" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="107.6" x2="418" y2="107.6" class="grid thin"/>
+<text x="42.33" y="110.17" class="s secf num" text-anchor="end">10</text>
+<line x1="46" y1="76.4" x2="418" y2="76.4" class="grid thin"/>
+<text x="42.33" y="78.97" class="s secf num" text-anchor="end">20</text>
+<line x1="46" y1="45.2" x2="418" y2="45.2" class="grid thin"/>
+<text x="42.33" y="47.77" class="s secf num" text-anchor="end">30</text>
+<line x1="46" y1="14" x2="418" y2="14" class="grid thin"/>
+<text x="42.33" y="16.57" class="s secf num" text-anchor="end">40 N m</text>
+<line x1="46" y1="138.8" x2="418" y2="138.8" class="zero thin"/>
+<line x1="46" y1="14" x2="46" y2="170" class="grid thin"/>
+<line x1="139" y1="14" x2="139" y2="170" class="grid thin"/>
+<line x1="232" y1="14" x2="232" y2="170" class="zero thin"/>
+<line x1="325" y1="14" x2="325" y2="170" class="grid thin"/>
+<line x1="418" y1="14" x2="418" y2="170" class="grid thin"/>
+<text x="46" y="179.17" class="s secf num" text-anchor="middle">−10</text>
+<text x="139" y="179.17" class="s secf num" text-anchor="middle">−5</text>
+<text x="232" y="179.17" class="s secf num" text-anchor="middle">0</text>
+<text x="325" y="179.17" class="s secf num" text-anchor="middle">5</text>
+<text x="418" y="179.17" class="s secf num" text-anchor="middle">10 A</text>
+<polyline points="46,45.2 55.3,45.2 64.6,45.2 73.9,45.2 83.2,45.2 92.5,45.2 101.8,45.2 111.1,45.2 120.4,45.2 129.7,45.2 139,45.2 148.3,45.2 157.6,45.2 166.9,45.2 176.2,45.2 185.5,45.2 194.8,45.2 204.1,45.2 213.4,45.2 222.7,45.2 232,45.2 241.3,45.2 250.6,45.2 259.9,45.2 269.2,45.2 278.5,45.2 287.8,45.2 297.1,45.2 306.4,45.2 315.7,45.2 325,45.2 334.3,45.2 343.6,45.2 352.9,45.2 362.2,45.2 371.5,45.2 380.8,45.2 390.1,45.2 399.4,45.2 408.7,45.2 418,45.2" class="s1 thick"/>
+<polyline points="46,123.82 55.3,124.57 64.6,125.32 73.9,126.07 83.2,126.82 92.5,127.57 101.8,128.32 111.1,129.07 120.4,129.81 129.7,130.56 139,131.31 148.3,132.06 157.6,132.81 166.9,133.56 176.2,134.31 185.5,135.06 194.8,135.8 204.1,136.55 213.4,137.3 222.7,138.05 232,138.8 241.3,139.55 250.6,140.3 259.9,141.05 269.2,141.8 278.5,142.54 287.8,143.29 297.1,144.04 306.4,144.79 315.7,145.54 325,146.29 334.3,147.04 343.6,147.79 352.9,148.53 362.2,149.28 371.5,150.03 380.8,150.78 390.1,151.53 399.4,152.28 408.7,153.03 418,153.78" class="s2 thick"/>
+<polyline points="46,30.22 55.3,30.97 64.6,31.72 73.9,32.47 83.2,33.22 92.5,33.97 101.8,34.72 111.1,35.47 120.4,36.21 129.7,36.96 139,37.71 148.3,38.46 157.6,39.21 166.9,39.96 176.2,40.71 185.5,41.46 194.8,42.2 204.1,42.95 213.4,43.7 222.7,44.45 232,45.2 241.3,45.95 250.6,46.7 259.9,47.45 269.2,48.2 278.5,48.94 287.8,49.69 297.1,50.44 306.4,51.19 315.7,51.94 325,52.69 334.3,53.44 343.6,54.19 352.9,54.93 362.2,55.68 371.5,56.43 380.8,57.18 390.1,57.93 399.4,58.68 408.7,59.43 418,60.18" class="ink thick"/>
+<circle cx="232" cy="45.2" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="46" cy="30.22" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="46" cy="123.82" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="236.89" y="40.31" class="s" text-anchor="start">30.0 N m</text>
+<text x="51.5" y="27.17" class="s" text-anchor="start">34.8 N m</text>
+<text x="51.5" y="119.55" class="s" text-anchor="start">4.8 N m</text>
+</g>
+<g transform="translate(0 207.79)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">永磁转矩</text>
+<line x1="66.44" y1="15.62" x2="79.89" y2="15.62" class="s2 thick"/>
+<text x="83.56" y="17.97" class="s">磁阻转矩</text>
+<line x1="126.89" y1="15.62" x2="140.33" y2="15.62" class="ink thick"/>
+<text x="144" y="17.97" class="s">两者之和</text>
+<text x="6" y="31.53" class="s secf">d 轴 −10 A、q 轴 20 A 时，电机的电流峰值为 22.4 A。</text>
+</g>
+</svg>

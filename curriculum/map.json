@@ -589,15 +589,19 @@
         {
           "id": "md.machine-dq-models",
           "lessons": [
-            "space-vectors-and-machine-dq-equations"
+            "space-vectors-and-machine-dq-equations",
+            "space-vectors-and-machine-dq-equations-zh"
           ]
         },
         {
           "id": "md.foc",
           "lessons": [
             "field-oriented-control-of-pmsm",
+            "field-oriented-control-of-pmsm-zh",
             "mtpa-and-field-weakening",
-            "field-oriented-control-of-induction-machines"
+            "mtpa-and-field-weakening-zh",
+            "field-oriented-control-of-induction-machines",
+            "field-oriented-control-of-induction-machines-zh"
           ]
         }
       ]
@@ -720,53 +724,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "space-vectors-and-machine-dq-equations",
-      "kind": "planned",
-      "title": "dq models of AC machines: the machine as two DC circuits",
-      "module": "md.machine-dq-models",
-      "language": "en",
-      "learning_objective": "Write the dq voltage and torque equations of a permanent-magnet machine with a stated convention, and say what changes for the induction machine.",
-      "prerequisites": [
-        "pmsm-construction-flux-and-back-emf",
-        "induction-machine-slip-and-equivalent-circuit"
-      ]
-    },
-    {
-      "slug": "field-oriented-control-of-pmsm",
-      "kind": "planned",
-      "title": "Field-oriented control of the permanent-magnet machine",
-      "module": "md.foc",
-      "language": "en",
-      "learning_objective": "Design decoupled dq current loops and a speed loop for a permanent-magnet machine and simulate a start.",
-      "prerequisites": [
-        "space-vectors-and-machine-dq-equations",
-        "dc-drive-with-cascaded-control"
-      ]
-    },
-    {
-      "slug": "mtpa-and-field-weakening",
-      "kind": "planned",
-      "title": "More torque per ampere, more speed per volt: MTPA and field weakening",
-      "module": "md.foc",
-      "language": "en",
-      "learning_objective": "Choose the dq current references for the most torque per ampere and for speeds above base speed.",
-      "prerequisites": [
-        "field-oriented-control-of-pmsm"
-      ]
-    },
-    {
-      "slug": "field-oriented-control-of-induction-machines",
-      "kind": "planned",
-      "title": "Field-oriented control of the induction machine",
-      "module": "md.foc",
-      "language": "en",
-      "learning_objective": "Explain rotor-flux orientation and the slip relation of indirect field-oriented control.",
-      "prerequisites": [
-        "field-oriented-control-of-pmsm",
-        "volts-per-hertz-control"
-      ]
     },
     {
       "slug": "buck-converter-from-zero-to-everything",

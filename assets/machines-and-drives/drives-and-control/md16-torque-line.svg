@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228.91" width="720" height="374.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With the flux held, the torque follows the torque current in a straight line, as in a DC machine</title>
+<desc id="figure-desc">A plot of torque against the torque current from zero to 22 A. A thick straight line through the origin, for the rated flux current of 8.91 A, passes a marked point at 17.82 A and 49.6 N m: the rated point. Its slope is 2.78 N m/A. A dashed straight line with half that slope is the torque with half the flux current.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">With the flux held, the torque follows the torque current in a straight line, as in</text>
+<text x="6" y="23.83" class="t">a DC machine</text>
+<text x="6" y="34.47" class="s secf">The induction machine of the course drive, 7.5 kW, 400 V, 50 Hz: air-gap torque in N m against the</text>
+<text x="6" y="45.1" class="s secf">torque current in A (peak), at the rated flux current and at half of it; assumed</text>
+<g transform="translate(0 44.73)">
+<line x1="46" y1="144" x2="418" y2="144" class="grid thin"/>
+<text x="42.33" y="146.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="100.67" x2="418" y2="100.67" class="grid thin"/>
+<text x="42.33" y="103.23" class="s secf num" text-anchor="end">20</text>
+<line x1="46" y1="57.33" x2="418" y2="57.33" class="grid thin"/>
+<text x="42.33" y="59.9" class="s secf num" text-anchor="end">40</text>
+<line x1="46" y1="14" x2="418" y2="14" class="grid thin"/>
+<text x="42.33" y="16.57" class="s secf num" text-anchor="end">60 N m</text>
+<line x1="46" y1="144" x2="418" y2="144" class="zero thin"/>
+<line x1="46" y1="14" x2="46" y2="144" class="grid thin"/>
+<line x1="130.55" y1="14" x2="130.55" y2="144" class="grid thin"/>
+<line x1="215.09" y1="14" x2="215.09" y2="144" class="grid thin"/>
+<line x1="299.64" y1="14" x2="299.64" y2="144" class="grid thin"/>
+<line x1="384.18" y1="14" x2="384.18" y2="144" class="grid thin"/>
+<text x="46" y="153.17" class="s secf num" text-anchor="middle">0</text>
+<text x="130.55" y="153.17" class="s secf num" text-anchor="middle">5</text>
+<text x="215.09" y="153.17" class="s secf num" text-anchor="middle">10</text>
+<text x="299.64" y="153.17" class="s secf num" text-anchor="middle">15</text>
+<text x="384.18" y="153.17" class="s secf num" text-anchor="middle">20 A</text>
+<polyline points="46,144 410.33,79" class="s2 dash"/>
+<polyline points="46,144 410.33,14" class="s2 thick"/>
+<line x1="347.39" y1="144" x2="347.39" y2="36.46" class="sec dash"/>
+<circle cx="347.39" cy="36.46" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="341.89" y="34.01" class="s" text-anchor="end">49.6 N m</text>
+<text x="344.34" y="140.33" class="s secf" text-anchor="end">17.82 A</text>
+</g>
+<g transform="translate(0 204.34)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s2 thick"/>
+<text x="23.11" y="17.97" class="s">flux current 8.91 A: 2.78 N m/A</text>
+<line x1="164.42" y1="15.62" x2="177.86" y2="15.62" class="s2 dash thick"/>
+<text x="181.53" y="17.97" class="s">half the flux current</text>
+</g>
+</svg>

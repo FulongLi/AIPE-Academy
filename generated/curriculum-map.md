@@ -11,9 +11,9 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 40 | 0 | 4 | 0 |
-| Electric Machines and Drives | 11 | 0 | 24 | 0 | 0 | 4 |
+| Electric Machines and Drives | 11 | 0 | 32 | 0 | 0 | 0 |
 | Renewable Energy | 11 | 1 | 30 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 241 | 8 | 34 | 4 |
+| **All** | 71 | 5 | 249 | 8 | 34 | 0 |
 
 ## 1. Foundations
 
@@ -814,29 +814,27 @@ Requires: `md.synchronous-machines`.
 
 Requires: `md.pmsm`, `md.induction-machines`, `pe.inverters`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- dq models of AC machines: the machine as two DC circuits: Write the dq voltage and torque equations of a permanent-magnet machine with a stated convention, and say what changes for the induction machine.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| dq models of AC machines: the machine as two DC circuits (`/academy/machines-and-drives/space-vectors-and-machine-dq-equations/`, en) | lesson | draft | Apply the transform of the inverter lessons to a machine, with the rotor angle and a stated convention | `pmsm-construction-flux-and-back-emf`, `induction-machine-slip-and-equivalent-circuit` |
+| 交流电机的 dq 模型：把电机看成两个直流回路 (`/academy/machines-and-drives/space-vectors-and-machine-dq-equations-zh/`, zh-CN) | lesson | draft | 把逆变器各课的变换用到电机上，采用转子角，并说明所用的惯例 | `pmsm-construction-flux-and-back-emf-zh`, `induction-machine-slip-and-equivalent-circuit-zh` |
 
 ### 4.11 Field-oriented control (`md.foc`)
 
 Requires: `md.machine-dq-models`, `pe.control`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 3</summary>
-
-- Field-oriented control of the permanent-magnet machine: Design decoupled dq current loops and a speed loop for a permanent-magnet machine and simulate a start.
-- More torque per ampere, more speed per volt: MTPA and field weakening: Choose the dq current references for the most torque per ampere and for speeds above base speed.
-- Field-oriented control of the induction machine: Explain rotor-flux orientation and the slip relation of indirect field-oriented control.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Field-oriented control of the permanent-magnet machine (`/academy/machines-and-drives/field-oriented-control-of-pmsm/`, en) | lesson | draft | Draw the structure: rotor angle, transforms, two current loops with decoupling, modulator and speed loop | `space-vectors-and-machine-dq-equations`, `dc-drive-with-cascaded-control` |
+| 永磁同步电机的磁场定向控制 (`/academy/machines-and-drives/field-oriented-control-of-pmsm-zh/`, zh-CN) | lesson | draft | 画出结构：转子角度、变换、带解耦的两个电流环、调制器和转速环 | `space-vectors-and-machine-dq-equations-zh`, `dc-drive-with-cascaded-control-zh` |
+| More torque per ampere, more speed per volt: MTPA and field weakening (`/academy/machines-and-drives/mtpa-and-field-weakening/`, en) | lesson | draft | Draw the current limit and the voltage limit in the plane of the two currents, and say how the voltage limit shrinks with speed | `field-oriented-control-of-pmsm` |
+| 最大转矩电流比与弱磁控制 (`/academy/machines-and-drives/mtpa-and-field-weakening-zh/`, zh-CN) | lesson | draft | 在电流平面上画出电流极限和电压极限，并说明电压极限怎样随转速收缩 | `field-oriented-control-of-pmsm-zh` |
+| Field-oriented control of the induction machine (`/academy/machines-and-drives/field-oriented-control-of-induction-machines/`, en) | lesson | draft | Explain why the controller must compute where the rotor flux is, and how it does so from the two current references and the rotor angle | `field-oriented-control-of-pmsm`, `volts-per-hertz-control` |
+| 感应电机的磁场定向控制 (`/academy/machines-and-drives/field-oriented-control-of-induction-machines-zh/`, zh-CN) | lesson | draft | 解释控制器为什么必须计算转子磁链的位置，以及它怎样用两个电流给定和转子角度算出这个位置 | `field-oriented-control-of-pmsm-zh`, `volts-per-hertz-control-zh` |
 
 ## 5. Renewable Energy
 

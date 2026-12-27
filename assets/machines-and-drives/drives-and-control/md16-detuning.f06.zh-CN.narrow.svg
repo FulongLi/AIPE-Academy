@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 816.56" width="290" height="538.18" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">转子时间常数不准，电流就偏离控制器认为的位置：磁链和转矩不再是给定的数值</title>
+<desc id="figure-desc">图中控制器认定的转子时间常数是真实值的 150 %，因此给出 0.95 Hz 的转差频率。电流平面向右的轴落在真实的转子磁链上，虚线箭头是控制器认为的电流位置：沿磁链 8.91 A，垂直于磁链 17.82 A。同样长度的蓝色箭头是电流的真实位置：沿磁链 11.96 A，垂直于磁链 15.94 A。两条横条给出实际产生的转矩（给定值的 120.0 %）和转子磁链（给定值的 134.2 %）；整条为 160 %，100 % 处有一个标记。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">转子时间常数不准，电流就偏离控制器认为的位</text>
+<text x="6" y="51.28" class="t">置：磁链和转矩不再是给定的数值</text>
+<text x="6" y="75.48" class="s secf">课程传动系统的感应电机，7.5 kW、400 V、50 Hz，给</text>
+<text x="6" y="99.68" class="s secf">定值取额定点：真实电流在真实转子磁链平面内的位置（</text>
+<text x="6" y="123.88" class="s secf">峰值，A），以及磁链和转矩与给定值之比；不计饱和</text>
+<g transform="translate(0 138.9)">
+<line x1="64" y1="260" x2="314" y2="260" class="grid thin"/>
+<text x="54.9" y="265.84" class="s secf num" text-anchor="end">0</text>
+<line x1="64" y1="203.18" x2="314" y2="203.18" class="grid thin"/>
+<text x="54.9" y="209.02" class="s secf num" text-anchor="end">5</text>
+<line x1="64" y1="146.36" x2="314" y2="146.36" class="grid thin"/>
+<text x="54.9" y="152.21" class="s secf num" text-anchor="end">10</text>
+<line x1="64" y1="89.55" x2="314" y2="89.55" class="grid thin"/>
+<text x="54.9" y="95.39" class="s secf num" text-anchor="end">15</text>
+<line x1="64" y1="32.73" x2="314" y2="32.73" class="grid thin"/>
+<text x="54.9" y="38.57" class="s secf num" text-anchor="end">20 A</text>
+<line x1="64" y1="10" x2="64" y2="260" class="grid thin"/>
+<line x1="120.82" y1="10" x2="120.82" y2="260" class="grid thin"/>
+<line x1="177.64" y1="10" x2="177.64" y2="260" class="grid thin"/>
+<line x1="234.45" y1="10" x2="234.45" y2="260" class="grid thin"/>
+<line x1="291.27" y1="10" x2="291.27" y2="260" class="grid thin"/>
+<text x="64" y="280.86" class="s secf num" text-anchor="middle">0</text>
+<text x="120.82" y="280.86" class="s secf num" text-anchor="middle">5</text>
+<text x="177.64" y="280.86" class="s secf num" text-anchor="middle">10</text>
+<text x="234.45" y="280.86" class="s secf num" text-anchor="middle">15</text>
+<text x="291.27" y="280.86" class="s secf num" text-anchor="middle">20 A</text>
+<line x1="64" y1="10" x2="64" y2="260" class="zero thin"/>
+<line x1="64" y1="260" x2="303.38" y2="260" class="s4 thick"/>
+<polygon points="314,260 303.38,255.54 303.38,264.46" class="s4f" style="stroke:none"/>
+<line x1="64" y1="260" x2="160.53" y2="66.95" class="sec dash"/>
+<polygon points="165.28,57.45 156.54,64.96 164.52,68.95" class="secf" style="stroke:none"/>
+<line x1="64" y1="252.41" x2="199.88" y2="252.41" class="s3 thick"/>
+<line x1="199.88" y1="252.41" x2="199.88" y2="78.84" class="s2 thick"/>
+<line x1="64" y1="260" x2="193.51" y2="87.33" class="s1 thick"/>
+<polygon points="199.88,78.84 189.94,84.66 197.08,90.01" class="s1f" style="stroke:none"/>
+<text x="8" y="320.92" class="" text-anchor="start">认定值：150 %（真实 <tspan font-style="italic">τ</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan> 的百分比）</text>
+<text x="8" y="345.12" class="" text-anchor="start">给定转差频率：0.95 Hz</text>
+<text x="8" y="369.32" class="" text-anchor="start">励磁电流：11.96 A</text>
+<text x="8" y="393.52" class="" text-anchor="start">转矩电流：15.94 A</text>
+<text x="8" y="417.72" class="s secf" text-anchor="start">电流与磁链的夹角小了 10.3°</text>
+<text x="8" y="449.18" class="" text-anchor="start">转矩：120.0 %</text>
+<rect x="8" y="456.44" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="456.44" width="317.99" height="11" rx="2" class="s2f" style="stroke:none"/>
+<line x1="273" y1="451.89" x2="273" y2="471.99" class="ink"/>
+<text x="8" y="497.43" class="" text-anchor="start">转子磁链：134.2 %</text>
+<rect x="8" y="504.69" width="424" height="11" rx="2" class="neutral f"/>
+<rect x="8" y="504.69" width="355.53" height="11" rx="2" class="s4f" style="stroke:none"/>
+<line x1="273" y1="500.14" x2="273" y2="520.24" class="ink"/>
+</g>
+<g transform="translate(0 665.59)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">绕组电流</text>
+<line x1="129.24" y1="27.2" x2="162.62" y2="27.2" class="s3 thick"/>
+<text x="171.72" y="32.54" class="s">励磁电流</text>
+<line x1="252.48" y1="27.2" x2="285.86" y2="27.2" class="s2 thick"/>
+<text x="294.97" y="32.54" class="s">转矩电流</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s4 thick"/>
+<text x="48.48" y="58.41" class="s">转子磁链轴</text>
+<line x1="145.93" y1="53.07" x2="179.31" y2="53.07" class="sec dash thick"/>
+<text x="188.41" y="58.41" class="s">控制器认为的位置</text>
+<text x="6" y="89.29" class="s secf">横条为占给定值的份额：整条 160 %，标记处 100 %。</text>
+<text x="6" y="113.49" class="s secf">模型不计饱和：真实电机的铁心无法跟随远高于 100 %</text>
+<text x="6" y="137.69" class="s secf">的磁链。</text>
+</g>
+</svg>

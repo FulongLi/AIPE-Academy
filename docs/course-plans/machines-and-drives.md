@@ -405,3 +405,16 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | d axis; q axis | d 轴；q 轴 |
 | back-EMF constant | 反电动势常数 |
 | peak per phase; RMS per phase; line-to-line RMS | 每相峰值；每相有效值；线电压有效值 |
+| cross-coupling; decoupling | 交叉耦合；解耦 |
+| feed-forward | 前馈 |
+| resistive drop | 电阻压降 |
+| amplitude-invariant (transform) | 等幅值（变换） |
+| motor convention | 电动机惯例 |
+| position sensor | 位置传感器 |
+| current reference | 电流给定 |
+| torque of the magnets | 永磁转矩 |
+| current limit, voltage limit (in the plane of the two currents) | 电流极限、电压极限 |
+| characteristic current | 特征电流 |
+| flux current; torque current | 励磁电流；转矩电流 |
+| slip frequency | 转差频率 |
+| indirect, direct orientation | 间接定向、直接定向 |

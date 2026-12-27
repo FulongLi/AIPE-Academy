@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 620.43" width="290" height="408.92" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In the induction machine no magnet holds the flux: a current builds it, and the flux follows slowly</title>
+<desc id="figure-desc">A plot over 1.12 s. A dashed line steps from zero to 1 at time zero: the d-axis current of the stator. A curve, the rotor flux linkage, rises from zero and bends towards 1: it has reached 63.2 % after 0.224 s, one rotor time constant, and 95.0 % after 0.672 s. Dots mark those two instants. Notes give the rated point in this frame, a d-axis current of 8.9 A and a q-axis current of 17.8 A peak for a flux linkage of 0.963 Wb and a torque of 49.6 N m, and the frequencies: 50 Hz for the frame, of which 48.58 Hz are the rotor and 1.42 Hz the slip.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">In the induction machine no magnet</text>
+<text x="6" y="51.28" class="t">holds the flux: a current builds it,</text>
+<text x="6" y="76.92" class="t">and the flux follows slowly</text>
+<text x="6" y="101.12" class="s secf">The induction machine of the course drive:</text>
+<text x="6" y="125.32" class="s secf">its rotor flux linkage after a step of the</text>
+<text x="6" y="149.52" class="s secf">d-axis current, as a share of the final</text>
+<text x="6" y="173.72" class="s secf">value, against time in s; all values assumed</text>
+<g transform="translate(0 188.74)">
+<line x1="58" y1="184" x2="418" y2="184" class="grid thin"/>
+<text x="48.9" y="189.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="113.17" x2="418" y2="113.17" class="grid thin"/>
+<text x="48.9" y="119.01" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="42.33" x2="418" y2="42.33" class="grid thin"/>
+<text x="48.9" y="48.17" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="184" x2="418" y2="184" class="zero thin"/>
+<line x1="65.06" y1="14" x2="65.06" y2="184" class="grid thin"/>
+<line x1="135.65" y1="14" x2="135.65" y2="184" class="grid thin"/>
+<line x1="206.24" y1="14" x2="206.24" y2="184" class="grid thin"/>
+<line x1="276.82" y1="14" x2="276.82" y2="184" class="grid thin"/>
+<line x1="347.41" y1="14" x2="347.41" y2="184" class="grid thin"/>
+<line x1="418" y1="14" x2="418" y2="184" class="grid thin"/>
+<text x="65.06" y="204.86" class="s secf num" text-anchor="middle">0</text>
+<text x="135.65" y="204.86" class="s secf num" text-anchor="middle">0.224</text>
+<text x="276.82" y="204.86" class="s secf num" text-anchor="middle">0.672</text>
+<text x="428.01" y="204.86" class="s secf num" text-anchor="end">1.12 s</text>
+<polyline points="58,184 65.06,184 65.06,42.33 418,42.33" class="sec dash"/>
+<polyline points="65.06,184 68.59,177.09 72.12,170.52 75.65,164.27 79.18,158.32 82.71,152.66 86.24,147.28 89.76,142.16 93.29,137.3 96.82,132.66 100.35,128.26 103.88,124.07 107.41,120.08 110.94,116.29 114.47,112.68 118,109.25 121.53,105.99 125.06,102.88 128.59,99.93 132.12,97.12 135.65,94.45 139.18,91.91 142.71,89.49 146.24,87.19 149.76,85 153.29,82.92 156.82,80.94 160.35,79.06 163.88,77.27 167.41,75.56 170.94,73.94 174.47,72.4 178,70.94 181.53,69.54 185.06,68.21 188.59,66.95 192.12,65.75 195.65,64.61 199.18,63.52 202.71,62.49 206.24,61.51 209.76,60.57 213.29,59.68 216.82,58.84 220.35,58.03 223.88,57.26 227.41,56.54 230.94,55.84 234.47,55.19 238,54.56 241.53,53.96 245.06,53.39 248.59,52.86 252.12,52.34 255.65,51.85 259.18,51.39 262.71,50.95 266.24,50.53 269.76,50.13 273.29,49.75 276.82,49.39 280.35,49.04 283.88,48.72 287.41,48.4 290.94,48.11 294.47,47.83 298,47.56 301.53,47.3 305.06,47.06 308.59,46.83 312.12,46.61 315.65,46.4 319.18,46.2 322.71,46.02 326.24,45.84 329.76,45.67 333.29,45.5 336.82,45.35 340.35,45.2 343.88,45.06 347.41,44.93 350.94,44.8 354.47,44.68 358,44.57 361.53,44.46 365.06,44.35 368.59,44.26 372.12,44.16 375.65,44.07 379.18,43.99 382.71,43.91 386.24,43.83 389.76,43.76 393.29,43.69 396.82,43.62 400.35,43.56 403.88,43.5 407.41,43.44 410.94,43.39 414.47,43.34 418,43.29" class="s4 thick"/>
+<circle cx="135.65" cy="94.45" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="147.78" y="116.15" class="s" text-anchor="start">63.2 %</text>
+<circle cx="276.82" cy="49.39" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="288.96" y="71.08" class="s" text-anchor="start">95.0 %</text>
+</g>
+<g transform="translate(0 408.55)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="sec dash thick"/>
+<text x="48.48" y="40.89" class="s">d-axis current of the stator</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s4 thick"/>
+<text x="48.48" y="66.76" class="s">rotor flux linkage</text>
+<text x="6" y="97.63" class="s secf">Rotor time constant: 0.224 s. Rated point in</text>
+<text x="6" y="121.83" class="s secf">this frame, peak values: 8.9 A on d, 17.8 A</text>
+<text x="6" y="146.03" class="s secf">on q, 0.963 Wb, 49.6 N m.</text>
+<text x="6" y="174.41" class="s secf">The frame turns at 50 Hz: 48.58 Hz of the</text>
+<text x="6" y="198.61" class="s secf">rotor plus 1.42 Hz of slip.</text>
+</g>
+</svg>
