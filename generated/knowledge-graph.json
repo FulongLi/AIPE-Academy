@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 204,
+  "lesson_count": 212,
   "modules": [
     {
       "academic_references": [],
@@ -3111,7 +3111,10 @@
       "domain": "renewable-energy",
       "id": "re.wind",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "wind-turbine-power-and-control-regions",
+        "wind-turbine-power-and-control-regions-zh"
+      ],
       "related": [
         "ps.machines",
         "ps.grid-converters"
@@ -3121,7 +3124,7 @@
         "md.induction-machines",
         "pe.rectifiers"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Wind resource and power in the wind, turbine aerodynamics, generators and the back-to-back converters that connect them to the grid.",
         "zh": "风资源与风能、风机空气动力学、发电机及其连接电网的背靠背变换器。"
@@ -3289,7 +3292,10 @@
       "domain": "renewable-energy",
       "id": "re.integration",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "variability-ramps-and-smoothing",
+        "variability-ramps-and-smoothing-zh"
+      ],
       "related": [
         "re.pv-systems",
         "re.wind",
@@ -3303,7 +3309,7 @@
         "re.storage",
         "ps.components"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Connecting variable renewable generation and storage to the grid: grid codes, hosting capacity and stability.",
         "zh": "把波动性可再生能源与储能接入电网：并网导则、承载力与稳定性。"
@@ -3319,7 +3325,10 @@
       "domain": "renewable-energy",
       "id": "re.hybrid-systems",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "pv-storage-hybrid-system",
+        "pv-storage-hybrid-system-zh"
+      ],
       "related": [
         "ps.microgrids"
       ],
@@ -3328,7 +3337,7 @@
         "re.batteries",
         "re.wind"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Combining solar, wind, storage and conventional sources in microgrids and hybrid systems.",
         "zh": "在微电网与混合系统中组合光伏、风电、储能与常规电源。"
@@ -3349,7 +3358,10 @@
       "domain": "renewable-energy",
       "id": "re.energy-management",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "rule-based-and-optimal-dispatch",
+        "rule-based-and-optimal-dispatch-zh"
+      ],
       "related": [
         "ps.grid-control"
       ],
@@ -3357,7 +3369,7 @@
         "re.hybrid-systems",
         "f.computation"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Forecasting, scheduling and control of energy flows in renewable and storage systems.",
         "zh": "可再生能源与储能系统中能量流的预测、调度与控制。"

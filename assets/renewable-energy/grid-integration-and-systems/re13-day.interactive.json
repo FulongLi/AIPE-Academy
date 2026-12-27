@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "re13-day",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "hour-of-the-day",
+    "kind": "range",
+    "label": {
+      "en": "Hour of the day",
+      "zh-CN": "一天中的时刻"
+    }
+  },
+  "default": 6,
+  "steps": [
+    {
+      "frame": "re13-day.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 h",
+        "zh-CN": "0 时"
+      },
+      "alt": {
+        "en": "At 0 h the array delivers 0.00 kW, the turbine 1.57 kW and the load takes 2.55 kW. Battery: discharging 1.01 kW. Network: no exchange. State of charge 50 %.",
+        "zh-CN": "0 时，阵列输出 0.00 kW，风力机输出 1.57 kW，负载消耗 2.55 kW。电池：放电 1.01 kW。电网：无交换。荷电状态 50 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "discharging 1.01 kW",
+            "zh-CN": "放电 1.01 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "no exchange",
+            "zh-CN": "无交换"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "50 %",
+            "zh-CN": "50 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f02",
+      "number": 2.0,
+      "value": {
+        "en": "2 h",
+        "zh-CN": "2 时"
+      },
+      "alt": {
+        "en": "At 2 h the array delivers 0.00 kW, the turbine 1.33 kW and the load takes 2.40 kW. Battery: discharging 1.10 kW. Network: no exchange. State of charge 43 %.",
+        "zh-CN": "2 时，阵列输出 0.00 kW，风力机输出 1.33 kW，负载消耗 2.40 kW。电池：放电 1.10 kW。电网：无交换。荷电状态 43 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "discharging 1.10 kW",
+            "zh-CN": "放电 1.10 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "no exchange",
+            "zh-CN": "无交换"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "43 %",
+            "zh-CN": "43 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f03",
+      "number": 4.0,
+      "value": {
+        "en": "4 h",
+        "zh-CN": "4 时"
+      },
+      "alt": {
+        "en": "At 4 h the array delivers 0.00 kW, the turbine 0.38 kW and the load takes 2.46 kW. Battery: discharging 2.11 kW. Network: no exchange. State of charge 26 %.",
+        "zh-CN": "4 时，阵列输出 0.00 kW，风力机输出 0.38 kW，负载消耗 2.46 kW。电池：放电 2.11 kW。电网：无交换。荷电状态 26 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "discharging 2.11 kW",
+            "zh-CN": "放电 2.11 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "no exchange",
+            "zh-CN": "无交换"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "26 %",
+            "zh-CN": "26 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f04",
+      "number": 6.0,
+      "value": {
+        "en": "6 h",
+        "zh-CN": "6 时"
+      },
+      "alt": {
+        "en": "At 6 h the array delivers 0.00 kW, the turbine 0.67 kW and the load takes 4.23 kW. Battery: at rest. Network: import 3.57 kW. State of charge 10 %.",
+        "zh-CN": "6 时，阵列输出 0.00 kW，风力机输出 0.67 kW，负载消耗 4.23 kW。电池：静置。电网：购电 3.57 kW。荷电状态 10 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "at rest",
+            "zh-CN": "静置"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "import 3.57 kW",
+            "zh-CN": "购电 3.57 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "10 %",
+            "zh-CN": "10 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f05",
+      "number": 8.0,
+      "value": {
+        "en": "8 h",
+        "zh-CN": "8 时"
+      },
+      "alt": {
+        "en": "At 8 h the array delivers 2.97 kW, the turbine 0.13 kW and the load takes 6.07 kW. Battery: at rest. Network: import 3.01 kW. State of charge 10 %.",
+        "zh-CN": "8 时，阵列输出 2.97 kW，风力机输出 0.13 kW，负载消耗 6.07 kW。电池：静置。电网：购电 3.01 kW。荷电状态 10 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "at rest",
+            "zh-CN": "静置"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "import 3.01 kW",
+            "zh-CN": "购电 3.01 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "10 %",
+            "zh-CN": "10 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f06",
+      "number": 10.0,
+      "value": {
+        "en": "10 h",
+        "zh-CN": "10 时"
+      },
+      "alt": {
+        "en": "At 10 h the array delivers 6.51 kW, the turbine 0.37 kW and the load takes 2.86 kW. Battery: charging 3.99 kW. Network: no exchange. State of charge 20 %.",
+        "zh-CN": "10 时，阵列输出 6.51 kW，风力机输出 0.37 kW，负载消耗 2.86 kW。电池：充电 3.99 kW。电网：无交换。荷电状态 20 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "charging 3.99 kW",
+            "zh-CN": "充电 3.99 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "no exchange",
+            "zh-CN": "无交换"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "20 %",
+            "zh-CN": "20 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day",
+      "number": 12.0,
+      "value": {
+        "en": "12 h",
+        "zh-CN": "12 时"
+      },
+      "alt": {
+        "en": "At 12 h the array delivers 7.77 kW, the turbine 0.37 kW and the load takes 2.41 kW. Battery: charging 5.70 kW. Network: no exchange. State of charge 67 %.",
+        "zh-CN": "12 时，阵列输出 7.77 kW，风力机输出 0.37 kW，负载消耗 2.41 kW。电池：充电 5.70 kW。电网：无交换。荷电状态 67 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "charging 5.70 kW",
+            "zh-CN": "充电 5.70 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "no exchange",
+            "zh-CN": "无交换"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "67 %",
+            "zh-CN": "67 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f08",
+      "number": 14.0,
+      "value": {
+        "en": "14 h",
+        "zh-CN": "14 时"
+      },
+      "alt": {
+        "en": "At 14 h the array delivers 6.37 kW, the turbine 0.48 kW and the load takes 2.55 kW. Battery: at rest. Network: export 4.21 kW. State of charge 90 %.",
+        "zh-CN": "14 时，阵列输出 6.37 kW，风力机输出 0.48 kW，负载消耗 2.55 kW。电池：静置。电网：上网 4.21 kW。荷电状态 90 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "at rest",
+            "zh-CN": "静置"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "export 4.21 kW",
+            "zh-CN": "上网 4.21 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "90 %",
+            "zh-CN": "90 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f09",
+      "number": 16.0,
+      "value": {
+        "en": "16 h",
+        "zh-CN": "16 时"
+      },
+      "alt": {
+        "en": "At 16 h the array delivers 2.86 kW, the turbine 1.55 kW and the load takes 4.15 kW. Battery: at rest. Network: export 0.21 kW. State of charge 90 %.",
+        "zh-CN": "16 时，阵列输出 2.86 kW，风力机输出 1.55 kW，负载消耗 4.15 kW。电池：静置。电网：上网 0.21 kW。荷电状态 90 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "at rest",
+            "zh-CN": "静置"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "export 0.21 kW",
+            "zh-CN": "上网 0.21 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "90 %",
+            "zh-CN": "90 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f10",
+      "number": 18.0,
+      "value": {
+        "en": "18 h",
+        "zh-CN": "18 时"
+      },
+      "alt": {
+        "en": "At 18 h the array delivers 0.00 kW, the turbine 1.02 kW and the load takes 8.40 kW. Battery: discharging 4.78 kW. Network: import 2.67 kW. State of charge 56 %.",
+        "zh-CN": "18 时，阵列输出 0.00 kW，风力机输出 1.02 kW，负载消耗 8.40 kW。电池：放电 4.78 kW。电网：购电 2.67 kW。荷电状态 56 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "discharging 4.78 kW",
+            "zh-CN": "放电 4.78 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "import 2.67 kW",
+            "zh-CN": "购电 2.67 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "56 %",
+            "zh-CN": "56 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f11",
+      "number": 20.0,
+      "value": {
+        "en": "20 h",
+        "zh-CN": "20 时"
+      },
+      "alt": {
+        "en": "At 20 h the array delivers 0.00 kW, the turbine 2.62 kW and the load takes 8.40 kW. Battery: at rest. Network: import 5.81 kW. State of charge 50 %.",
+        "zh-CN": "20 时，阵列输出 0.00 kW，风力机输出 2.62 kW，负载消耗 8.40 kW。电池：静置。电网：购电 5.81 kW。荷电状态 50 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "at rest",
+            "zh-CN": "静置"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "import 5.81 kW",
+            "zh-CN": "购电 5.81 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "50 %",
+            "zh-CN": "50 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re13-day.f12",
+      "number": 22.0,
+      "value": {
+        "en": "22 h",
+        "zh-CN": "22 时"
+      },
+      "alt": {
+        "en": "At 22 h the array delivers 0.00 kW, the turbine 1.58 kW and the load takes 4.15 kW. Battery: at rest. Network: import 2.59 kW. State of charge 50 %.",
+        "zh-CN": "22 时，阵列输出 0.00 kW，风力机输出 1.58 kW，负载消耗 4.15 kW。电池：静置。电网：购电 2.59 kW。荷电状态 50 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery",
+            "zh-CN": "电池"
+          },
+          "value": {
+            "en": "at rest",
+            "zh-CN": "静置"
+          }
+        },
+        {
+          "label": {
+            "en": "Network",
+            "zh-CN": "电网"
+          },
+          "value": {
+            "en": "import 2.59 kW",
+            "zh-CN": "购电 2.59 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "State of charge",
+            "zh-CN": "荷电状态"
+          },
+          "value": {
+            "en": "50 %",
+            "zh-CN": "50 %"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -641,6 +641,7 @@
           "id": "re.wind",
           "lessons": [
             "wind-turbine-power-and-control-regions",
+            "wind-turbine-power-and-control-regions-zh",
             "wind-generator-and-converter-concepts"
           ]
         },
@@ -648,19 +649,22 @@
           "id": "re.integration",
           "lessons": [
             "hosting-capacity-and-voltage-rise",
-            "variability-ramps-and-smoothing"
+            "variability-ramps-and-smoothing",
+            "variability-ramps-and-smoothing-zh"
           ]
         },
         {
           "id": "re.hybrid-systems",
           "lessons": [
-            "pv-storage-hybrid-system"
+            "pv-storage-hybrid-system",
+            "pv-storage-hybrid-system-zh"
           ]
         },
         {
           "id": "re.energy-management",
           "lessons": [
-            "rule-based-and-optimal-dispatch"
+            "rule-based-and-optimal-dispatch",
+            "rule-based-and-optimal-dispatch-zh"
           ]
         },
         {
@@ -1501,17 +1505,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "wind-turbine-power-and-control-regions",
-      "kind": "planned",
-      "title": "Wind turbines: the power in the wind and the power curve",
-      "module": "re.wind",
-      "language": "en",
-      "learning_objective": "Compute the power a turbine takes from the wind and explain the regions of its power curve.",
-      "prerequisites": [
-        "energy-power-and-conversion-efficiency"
-      ]
-    },
-    {
       "slug": "wind-generator-and-converter-concepts",
       "kind": "planned",
       "title": "Wind generators and their converters",
@@ -1535,43 +1528,6 @@
       "prerequisites": [
         "pv-inverter-architectures",
         "lines-and-cables"
-      ]
-    },
-    {
-      "slug": "variability-ramps-and-smoothing",
-      "kind": "planned",
-      "title": "Variability: ramps, smoothing and curtailment",
-      "module": "re.integration",
-      "language": "en",
-      "learning_objective": "Quantify the ramp of a plant under a passing cloud and size what smooths it.",
-      "prerequisites": [
-        "pv-inverter-architectures",
-        "storage-technologies-and-sizing"
-      ]
-    },
-    {
-      "slug": "pv-storage-hybrid-system",
-      "kind": "planned",
-      "title": "A hybrid plant: array, turbine and battery on one DC bus",
-      "module": "re.hybrid-systems",
-      "language": "en",
-      "learning_objective": "Simulate the power balance of a plant with PV, wind and a battery over a day.",
-      "prerequisites": [
-        "variability-ramps-and-smoothing",
-        "battery-management-and-charging",
-        "wind-turbine-power-and-control-regions"
-      ]
-    },
-    {
-      "slug": "rule-based-and-optimal-dispatch",
-      "kind": "planned",
-      "title": "Energy management: a rule, and something better than a rule",
-      "module": "re.energy-management",
-      "language": "en",
-      "learning_objective": "Schedule storage against a tariff with a rule and with a small optimisation.",
-      "prerequisites": [
-        "pv-storage-hybrid-system",
-        "python-for-engineering-calculations"
       ]
     },
     {
