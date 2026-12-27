@@ -98,6 +98,212 @@
     },
     {
       "academic_references": [
+        "mit-10-626-2014",
+        "mit-6-622-2023"
+      ],
+      "concept": "battery-management-and-charging",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_battery_charging.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "State what a battery management system watches and what it does at a limit",
+        "Follow a full charge at constant current and then constant voltage, and compute how long each phase lasts",
+        "Explain why cells in series drift apart, compute how long passive balancing takes, and describe how the converter carries out the charge"
+      ],
+      "level": "undergraduate",
+      "module": "re.batteries",
+      "next": [],
+      "prerequisites": [
+        "battery-models-and-state-of-charge",
+        "cascaded-loops-limits-and-anti-windup"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ae18f53a8debba205d91a6760fb2fb4d6d1eba4f4f44add73b8491f4ca64a884",
+      "slug": "battery-management-and-charging",
+      "source": "curriculum/renewable-energy/energy-storage/battery-management-and-charging.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Battery management: limits, balancing and charging",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "energy-storage",
+      "translation_status": "original",
+      "translations": {
+        "en": "battery-management-and-charging",
+        "zh-CN": "battery-management-and-charging-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/battery-management-and-charging/"
+    },
+    {
+      "academic_references": [
+        "mit-10-626-2014",
+        "mit-6-622-2023"
+      ],
+      "concept": "battery-management-and-charging",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_battery_charging.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出电池管理系统监视什么，以及到了限值时它做什么",
+        "跟随一次先恒流、后恒压的完整充电，并计算每个阶段持续多久",
+        "解释串联的单体为什么会逐渐分化，计算被动均衡需要多长时间，并说明变换器怎样执行充电"
+      ],
+      "level": "undergraduate",
+      "module": "re.batteries",
+      "next": [],
+      "prerequisites": [
+        "battery-models-and-state-of-charge-zh",
+        "cascaded-loops-limits-and-anti-windup-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "5d88f520eace680a21d2abf16d43f336e84862d0a95414001b8109b2a3b4e472",
+      "slug": "battery-management-and-charging-zh",
+      "source": "curriculum/renewable-energy/energy-storage/battery-management-and-charging.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电池管理：限值、均衡与充电",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "energy-storage",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "battery-management-and-charging",
+        "zh-CN": "battery-management-and-charging-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/battery-management-and-charging-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-10-626-2014"
+      ],
+      "concept": "battery-models-and-state-of-charge",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_battery_model.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Describe a cell by its open-circuit voltage against state of charge, a series resistance and one RC pair, and say what each stands for",
+        "Compute the terminal voltage through a current pulse, read the three parameters back from it, and compute heat and efficiency at a current",
+        "Estimate the state of charge by counting charge, explain why that drifts, and correct it at rest with the open-circuit voltage"
+      ],
+      "level": "undergraduate",
+      "module": "re.batteries",
+      "next": [
+        "battery-management-and-charging"
+      ],
+      "prerequisites": [
+        "storage-technologies-and-sizing",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "3bda5ebfddc423fc6c59ad48c7f38b9a42867c7f4d05d2f24c086d7611f1ed4f",
+      "slug": "battery-models-and-state-of-charge",
+      "source": "curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The battery as a circuit: open-circuit voltage, resistance and state of charge",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "energy-storage",
+      "translation_status": "original",
+      "translations": {
+        "en": "battery-models-and-state-of-charge",
+        "zh-CN": "battery-models-and-state-of-charge-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/battery-models-and-state-of-charge/"
+    },
+    {
+      "academic_references": [
+        "mit-10-626-2014"
+      ],
+      "concept": "battery-models-and-state-of-charge",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_battery_model.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用随荷电状态变化的开路电压、一个串联电阻和一个 RC 环节描述单体，并说出各自代表什么",
+        "计算电流脉冲过程中的端电压，从中读回三个参数，并计算给定电流下的发热和效率",
+        "用计数电荷的办法估计荷电状态，解释它为什么会漂移，并在静置时用开路电压修正"
+      ],
+      "level": "undergraduate",
+      "module": "re.batteries",
+      "next": [
+        "battery-management-and-charging-zh"
+      ],
+      "prerequisites": [
+        "storage-technologies-and-sizing-zh",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "52de6b3aeab7c3b03f747d52686f99730d83f694a16df942d76206491e017db3",
+      "slug": "battery-models-and-state-of-charge-zh",
+      "source": "curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "把电池看成电路：开路电压、内阻与荷电状态",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "energy-storage",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "battery-models-and-state-of-charge",
+        "zh-CN": "battery-models-and-state-of-charge-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/battery-models-and-state-of-charge-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-622-2023"
       ],
       "concept": "boost-converter-fundamentals",
@@ -3017,6 +3223,112 @@
     },
     {
       "academic_references": [
+        "mit-22-081j-2010",
+        "mit-8-21-2009"
+      ],
+      "concept": "energy-power-and-conversion-efficiency",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_energy_and_efficiency.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the energy of a day from a power curve, and from it the full-load hours and the capacity factor of a source",
+        "Estimate what sunlight and wind offer per square metre",
+        "Multiply the efficiencies along a conversion chain and find its weakest link"
+      ],
+      "level": "beginner",
+      "module": "re.conversion",
+      "next": [
+        "pv-modules-strings-and-partial-shading"
+      ],
+      "prerequisites": [
+        "quantities-units-and-estimation",
+        "rates-areas-and-first-order-equations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9e88eee9b2059cf20d180b30b1c07b749b03e422854679bf89b29de4c1c8edfd",
+      "slug": "energy-power-and-conversion-efficiency",
+      "source": "curriculum/renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Energy, power and efficiency: counting what a source delivers",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "energy-conversion",
+      "translation_status": "original",
+      "translations": {
+        "en": "energy-power-and-conversion-efficiency",
+        "zh-CN": "energy-power-and-conversion-efficiency-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/energy-power-and-conversion-efficiency/"
+    },
+    {
+      "academic_references": [
+        "mit-22-081j-2010",
+        "mit-8-21-2009"
+      ],
+      "concept": "energy-power-and-conversion-efficiency",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 40,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_energy_and_efficiency.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由功率曲线计算一天的能量，并由此得到一个电源的满发小时数和容量系数",
+        "估算阳光和风在每平方米上能提供多少功率",
+        "把一条转换链上各环节的效率相乘，并找出最弱的一环"
+      ],
+      "level": "beginner",
+      "module": "re.conversion",
+      "next": [
+        "pv-modules-strings-and-partial-shading-zh"
+      ],
+      "prerequisites": [
+        "quantities-units-and-estimation-zh",
+        "rates-areas-and-first-order-equations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1f17400cef437a6f6ef37c7ece40804bfbb91b1ead967696b2a774c3720c72c7",
+      "slug": "energy-power-and-conversion-efficiency-zh",
+      "source": "curriculum/renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "能量、功率与效率：衡量一个电源能提供多少",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "energy-conversion",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "energy-power-and-conversion-efficiency",
+        "zh-CN": "energy-power-and-conversion-efficiency-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/energy-power-and-conversion-efficiency-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-302-2007"
       ],
       "concept": "feedback-loop-gain-and-stability-margins",
@@ -4536,6 +4848,108 @@
     },
     {
       "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "lines-and-cables",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_lines.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out",
+        "Find the voltage drop and the loss of a feeder from the power it carries, from the phasor diagram and from the approximation r p + x q",
+        "Explain why the ratio of resistance to reactance decides whether active or reactive power moves the voltage, and check a feeder against its current rating and a voltage band"
+      ],
+      "level": "undergraduate",
+      "module": "ps.components",
+      "next": [
+        "three-phase-transformer-connections"
+      ],
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "de3ab1d817927553ed60e4ea3ca751426246773e268f57ef3e24a9968160894b",
+      "slug": "lines-and-cables",
+      "source": "curriculum/power-systems/ac-power-networks/lines-and-cables.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Lines and cables: resistance, reactance and voltage drop",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "original",
+      "translations": {
+        "en": "lines-and-cables",
+        "zh-CN": "lines-and-cables-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/lines-and-cables/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "lines-and-cables",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_lines.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容",
+        "由馈线输送的功率求出电压降落和损耗：用相量图，也用近似式 r p + x q",
+        "解释电阻与电抗之比为什么决定了移动电压的是有功还是无功，并按载流量和电压允许范围校核馈线"
+      ],
+      "level": "undergraduate",
+      "module": "ps.components",
+      "next": [
+        "three-phase-transformer-connections-zh"
+      ],
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f06fd43e1d0f6eb484427198a4b31ae7276c7b6b8d23f917422be9f1d3b3f3c7",
+      "slug": "lines-and-cables-zh",
+      "source": "curriculum/power-systems/ac-power-networks/lines-and-cables.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "线路与电缆：电阻、电抗与电压降落",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "lines-and-cables",
+        "zh-CN": "lines-and-cables-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/lines-and-cables-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-622-2023"
       ],
       "concept": "llc-gain-curve-fundamentals",
@@ -4949,6 +5363,112 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/magnetic-circuits-and-inductance-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-ec-s07-2004",
+        "mit-6-622-2023"
+      ],
+      "concept": "maximum-power-point-tracking",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_mppt_tracking.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain why a fixed load misses the maximum power point and how the duty cycle of a boost converter sets the array voltage",
+        "Follow perturb and observe step by step, compute what its steady oscillation costs, and compare it with incremental conductance",
+        "Show how tracking fails: on a local maximum under shade, and during a fast change of irradiance"
+      ],
+      "level": "undergraduate",
+      "module": "re.mppt",
+      "next": [
+        "solar-resource-and-array-yield"
+      ],
+      "prerequisites": [
+        "pv-modules-strings-and-partial-shading",
+        "boost-converter-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "8ab01073e8f8c75c7fde3746020894c01688776bb21fd2a306ee7348710da39c",
+      "slug": "maximum-power-point-tracking",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Maximum power point tracking: how the converter finds the point and stays on it",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "original",
+      "translations": {
+        "en": "maximum-power-point-tracking",
+        "zh-CN": "maximum-power-point-tracking-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/maximum-power-point-tracking/"
+    },
+    {
+      "academic_references": [
+        "mit-ec-s07-2004",
+        "mit-6-622-2023"
+      ],
+      "concept": "maximum-power-point-tracking",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_mppt_tracking.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释为什么固定负载对不准最大功率点，以及 Boost 变换器的占空比怎样决定阵列电压",
+        "一步一步跟随扰动观察法，计算它的稳态振荡损失多少功率，并与电导增量法比较",
+        "说明跟踪怎样失败：遮挡下停在局部极大值上，以及辐照度快速变化时走偏"
+      ],
+      "level": "undergraduate",
+      "module": "re.mppt",
+      "next": [
+        "solar-resource-and-array-yield-zh"
+      ],
+      "prerequisites": [
+        "pv-modules-strings-and-partial-shading-zh",
+        "boost-converter-fundamentals-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "eff5bee7549811e57625c8b8e34fe70f929163966d110244f2ad9053d979927e",
+      "slug": "maximum-power-point-tracking-zh",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "最大功率点跟踪：变换器如何找到并守住最大功率点",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "maximum-power-point-tracking",
+        "zh-CN": "maximum-power-point-tracking-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/maximum-power-point-tracking-zh/"
     },
     {
       "academic_references": [],
@@ -5460,6 +5980,112 @@
     },
     {
       "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "newton-raphson-power-flow",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_power_flow.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain one Newton step: mismatch, Jacobian matrix, correction",
+        "Solve the four-bus network with the lab, read bus voltages, branch flows and losses, and check the solution by the power balance of every bus",
+        "Predict how a tap, the converter's injection or a generator holding its voltage moves the result, and confirm it by solving again"
+      ],
+      "level": "undergraduate",
+      "module": "ps.power-flow",
+      "next": [
+        "symmetrical-fault-currents"
+      ],
+      "prerequisites": [
+        "power-flow-problem-and-bus-admittance",
+        "synchronous-generator-in-the-network",
+        "python-for-engineering-calculations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1ac05a3fe3c41fe3542d5ba88af0302e476542f83563ed7f5b4d81e664b0c809",
+      "slug": "newton-raphson-power-flow",
+      "source": "curriculum/power-systems/network-analysis/newton-raphson-power-flow.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Newton-Raphson power flow: voltages, flows and losses",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "original",
+      "translations": {
+        "en": "newton-raphson-power-flow",
+        "zh-CN": "newton-raphson-power-flow-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/newton-raphson-power-flow/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "newton-raphson-power-flow",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_power_flow.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释牛顿法的一步：不平衡量、雅可比矩阵、修正量",
+        "用实验脚本求解四母线电网，读出母线电压、支路潮流和损耗，并用每条母线的功率平衡检验结果",
+        "预测分接头、变换器的注入功率或保持电压的发电机如何改变结果，并重新求解加以验证"
+      ],
+      "level": "undergraduate",
+      "module": "ps.power-flow",
+      "next": [
+        "symmetrical-fault-currents-zh"
+      ],
+      "prerequisites": [
+        "power-flow-problem-and-bus-admittance-zh",
+        "synchronous-generator-in-the-network-zh",
+        "python-for-engineering-calculations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "e10a62b4211665bab7c3ebf1af030a9a969dac55c7d6e068339c4b454eb07d64",
+      "slug": "newton-raphson-power-flow-zh",
+      "source": "curriculum/power-systems/network-analysis/newton-raphson-power-flow.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "牛顿-拉夫逊潮流：电压、潮流与损耗",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "newton-raphson-power-flow",
+        "zh-CN": "newton-raphson-power-flow-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/newton-raphson-power-flow-zh/"
+    },
+    {
+      "academic_references": [
         "mit-18-03sc-2011"
       ],
       "concept": "numerical-integration-of-circuit-equations",
@@ -5703,6 +6329,106 @@
       "url": "/academy/power-electronics/output-filters-l-lc-lcl-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "overcurrent-protection-and-coordination",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_protection.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "State what protection has to do and name its parts: instrument transformer, relay, breaker, fuse",
+        "Choose a pick-up current between the largest load current and the smallest fault current, and grade two inverse-time relays in series with a time margin",
+        "Explain why a fault fed by converters can stay below the pick-up current, and name what is used instead"
+      ],
+      "level": "undergraduate",
+      "module": "ps.protection",
+      "next": [],
+      "prerequisites": [
+        "symmetrical-fault-currents",
+        "unbalanced-faults"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f530bcc74e7b8a1de9b85218619150c848228ad2c54e5d62c7bcbef7c8e7e8fc",
+      "slug": "overcurrent-protection-and-coordination",
+      "source": "curriculum/power-systems/network-analysis/overcurrent-protection-and-coordination.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Overcurrent protection: seeing a fault and clearing it in order",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "original",
+      "translations": {
+        "en": "overcurrent-protection-and-coordination",
+        "zh-CN": "overcurrent-protection-and-coordination-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/overcurrent-protection-and-coordination/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "overcurrent-protection-and-coordination",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_protection.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出保护要完成什么任务，并说出它的组成部分：互感器、继电器、断路器、熔断器",
+        "在最大负载电流与最小短路电流之间选定动作电流，并按时间级差整定两台串联的反时限继电器",
+        "解释由变换器供电的故障为什么可能低于动作电流，并说出改用什么方法"
+      ],
+      "level": "undergraduate",
+      "module": "ps.protection",
+      "next": [],
+      "prerequisites": [
+        "symmetrical-fault-currents-zh",
+        "unbalanced-faults-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "25798c8ee7c001064e9d252d16c1686ecfa47342a65b4c67df77a55b992c834b",
+      "slug": "overcurrent-protection-and-coordination-zh",
+      "source": "curriculum/power-systems/network-analysis/overcurrent-protection-and-coordination.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "过电流保护：发现故障并按顺序切除",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "overcurrent-protection-and-coordination",
+        "zh-CN": "overcurrent-protection-and-coordination-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/overcurrent-protection-and-coordination-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "pcb-cooling-of-surface-mount-devices",
       "covers": [],
@@ -5795,6 +6521,108 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "per-unit-network-and-single-line-diagram",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_per_unit.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers",
+        "Bring every element of a network to one common base and draw its per-unit impedance diagram",
+        "Find the impedance between the source and a bus, and say what a tap away from the nominal ratio leaves in the diagram"
+      ],
+      "level": "undergraduate",
+      "module": "ps.per-unit",
+      "next": [
+        "lines-and-cables"
+      ],
+      "prerequisites": [
+        "three-phase-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "4bec1d265fee57b22785526a32161e5d8606a01d1c76bb87e3d49e4230974e29",
+      "slug": "per-unit-network-and-single-line-diagram",
+      "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The network in per unit: from single-line diagram to impedance diagram",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "original",
+      "translations": {
+        "en": "per-unit-network-and-single-line-diagram",
+        "zh-CN": "per-unit-network-and-single-line-diagram-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/per-unit-network-and-single-line-diagram/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "per-unit-network-and-single-line-diagram",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_per_unit.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器",
+        "把电网中每个元件换算到同一个公共基准，并画出标幺值阻抗图",
+        "求出电源与某条母线之间的阻抗，并说出分接头偏离额定变比时图中留下什么"
+      ],
+      "level": "undergraduate",
+      "module": "ps.per-unit",
+      "next": [
+        "lines-and-cables-zh"
+      ],
+      "prerequisites": [
+        "three-phase-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "7c96568974cc334b0a4a643048f1dae7b53d7bff8fb2d2ac68ac361edb49f08c",
+      "slug": "per-unit-network-and-single-line-diagram-zh",
+      "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "标幺制下的电网：从单线图到阻抗图",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "per-unit-network-and-single-line-diagram",
+        "zh-CN": "per-unit-network-and-single-line-diagram-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/per-unit-network-and-single-line-diagram-zh/"
     },
     {
       "academic_references": [
@@ -6213,6 +7041,112 @@
       "url": "/academy/power-electronics/power-factor-correction-boost-rectifier-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "power-flow-problem-and-bus-admittance",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_admittance.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Build the bus admittance matrix of a small network from its branches",
+        "Classify the buses as slack, PV and PQ, count unknowns against equations, and write the power balance of a bus",
+        "Explain why the equations are not linear, solve a small case by repeated substitution and watch it converge"
+      ],
+      "level": "undergraduate",
+      "module": "ps.power-flow",
+      "next": [
+        "newton-raphson-power-flow"
+      ],
+      "prerequisites": [
+        "lines-and-cables",
+        "three-phase-transformer-connections",
+        "vectors-matrices-and-state-space"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "122e6be0b48edb8a1fdeccbb1a03163c9ea50b8776fa8e5565a3796ea62bfba4",
+      "slug": "power-flow-problem-and-bus-admittance",
+      "source": "curriculum/power-systems/network-analysis/power-flow-problem-and-bus-admittance.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The power-flow problem and the bus admittance matrix",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "original",
+      "translations": {
+        "en": "power-flow-problem-and-bus-admittance",
+        "zh-CN": "power-flow-problem-and-bus-admittance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/power-flow-problem-and-bus-admittance/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "power-flow-problem-and-bus-admittance",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_admittance.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由支路建立小型电网的节点导纳矩阵",
+        "把母线分为平衡节点、PV 节点和 PQ 节点，对照未知量与方程的个数，并写出一条母线的功率平衡式",
+        "解释这些方程为什么不是线性的，用反复代入法求解一个小算例并观察它收敛"
+      ],
+      "level": "undergraduate",
+      "module": "ps.power-flow",
+      "next": [
+        "newton-raphson-power-flow-zh"
+      ],
+      "prerequisites": [
+        "lines-and-cables-zh",
+        "three-phase-transformer-connections-zh",
+        "vectors-matrices-and-state-space-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "210935adcea443685cb691e77d800014cea8aac5c4388cbdcc609291e422edf3",
+      "slug": "power-flow-problem-and-bus-admittance-zh",
+      "source": "curriculum/power-systems/network-analysis/power-flow-problem-and-bus-admittance.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "潮流问题与节点导纳矩阵",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "power-flow-problem-and-bus-admittance",
+        "zh-CN": "power-flow-problem-and-bus-admittance-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/power-flow-problem-and-bus-admittance-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "practical-design-stage",
       "covers": [
@@ -6481,6 +7415,222 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/probing-switching-waveforms-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-ec-s07-2004",
+        "mit-6-622-2023"
+      ],
+      "concept": "pv-inverter-architectures",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_pv_inverter_sizing.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compare central, string and module-level conversion by what each tracks and what shade costs in each",
+        "Size an array against an inverter: voltage window, current, the ratio of the two ratings and clipping",
+        "Explain the voltage loop of the DC link and list what the grid-side inverter does besides delivering power"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv-systems",
+      "next": [
+        "storage-technologies-and-sizing"
+      ],
+      "prerequisites": [
+        "solar-resource-and-array-yield",
+        "maximum-power-point-tracking",
+        "dq-frame-and-current-loop",
+        "cascaded-loops-limits-and-anti-windup"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "0a1131011365782af98affc528b32e2c66a526841c8274f3c9c6731dcfd9c6a0",
+      "slug": "pv-inverter-architectures",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/pv-inverter-architectures.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "From array to grid: system architectures and the DC link",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "original",
+      "translations": {
+        "en": "pv-inverter-architectures",
+        "zh-CN": "pv-inverter-architectures-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/pv-inverter-architectures/"
+    },
+    {
+      "academic_references": [
+        "mit-ec-s07-2004",
+        "mit-6-622-2023"
+      ],
+      "concept": "pv-inverter-architectures",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_pv_inverter_sizing.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少",
+        "按逆变器配置阵列：电压窗口、电流、两个额定功率之比和限功率",
+        "解释直流母线的电压环，并列出并网侧逆变器除了送出功率之外还要做什么"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv-systems",
+      "next": [
+        "storage-technologies-and-sizing-zh"
+      ],
+      "prerequisites": [
+        "solar-resource-and-array-yield-zh",
+        "maximum-power-point-tracking-zh",
+        "dq-frame-and-current-loop-zh",
+        "cascaded-loops-limits-and-anti-windup-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "68191c58b9990895dae6579717431d95a2967e38f8459f7ace8ea1403f4d9812",
+      "slug": "pv-inverter-architectures-zh",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/pv-inverter-architectures.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "从阵列到电网：系统结构与直流母线",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "pv-inverter-architectures",
+        "zh-CN": "pv-inverter-architectures-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/pv-inverter-architectures-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-2-627-2013",
+        "mit-ec-s07-2004"
+      ],
+      "concept": "pv-modules-strings-and-partial-shading",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_pv_string_shading.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Build the curve of a string and of an array from the curve of a module, and check the string against the voltage of its converter, cold and hot",
+        "Predict the curve of a string with one shaded module, with and without bypass diodes, and its two maxima",
+        "Estimate what the mismatch costs and what a shaded cell has to stand"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv",
+      "next": [
+        "maximum-power-point-tracking"
+      ],
+      "prerequisites": [
+        "solar-pv-fundamentals",
+        "diodes-and-transistors-as-switches"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "db3bcba1294bad14a48e477d80c512d7adf8e2592c7a3b74df7f5a03cba455fd",
+      "slug": "pv-modules-strings-and-partial-shading",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Modules, strings and shade",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "original",
+      "translations": {
+        "en": "pv-modules-strings-and-partial-shading",
+        "zh-CN": "pv-modules-strings-and-partial-shading-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/pv-modules-strings-and-partial-shading/"
+    },
+    {
+      "academic_references": [
+        "mit-2-627-2013",
+        "mit-ec-s07-2004"
+      ],
+      "concept": "pv-modules-strings-and-partial-shading",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_pv_string_shading.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由组件的曲线得到组串和阵列的曲线，并在低温和高温下把组串电压与变换器的电压作比较",
+        "预测有一块组件被遮挡时组串的曲线（有旁路二极管和没有旁路二极管），以及它的两个极大值",
+        "估算失配的代价，以及被遮挡的电池片要承受什么"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv",
+      "next": [
+        "maximum-power-point-tracking-zh"
+      ],
+      "prerequisites": [
+        "solar-pv-fundamentals",
+        "diodes-and-transistors-as-switches-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "62dbe8da4836736b39729563291b3564e756f62d03c6adde18f2f7d318b99240",
+      "slug": "pv-modules-strings-and-partial-shading-zh",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "组件、组串与遮挡",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "pv-modules-strings-and-partial-shading",
+        "zh-CN": "pv-modules-strings-and-partial-shading-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/"
     },
     {
       "academic_references": [],
@@ -7433,7 +8583,9 @@
       ],
       "level": "undergraduate",
       "module": "re.pv",
-      "next": [],
+      "next": [
+        "pv-modules-strings-and-partial-shading"
+      ],
       "prerequisites": [
         "dc-circuit-fundamentals",
         "buck-converter-fundamentals"
@@ -7461,6 +8613,112 @@
       },
       "type": "lesson",
       "url": "/academy/renewable-energy/solar-pv-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-2-627-2013",
+        "mit-ec-s07-2004"
+      ],
+      "concept": "solar-resource-and-array-yield",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_array_yield.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Say what tilt, orientation and season change in the irradiance an array receives",
+        "Compute the energy of a day from an irradiance curve and the rating of an array, in peak-sun hours",
+        "Correct for cell temperature and the losses on the way with the performance ratio, and say what a real yield estimate needs that a synthetic day does not have"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv-systems",
+      "next": [
+        "pv-inverter-architectures"
+      ],
+      "prerequisites": [
+        "pv-modules-strings-and-partial-shading",
+        "energy-power-and-conversion-efficiency"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "3a10c90608c756393ac1a4c8c4f6fd9857bb0e9655b2a8ed1cfb312d6a185d9a",
+      "slug": "solar-resource-and-array-yield",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Sun on the array: resource, temperature and yield",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "original",
+      "translations": {
+        "en": "solar-resource-and-array-yield",
+        "zh-CN": "solar-resource-and-array-yield-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/solar-resource-and-array-yield/"
+    },
+    {
+      "academic_references": [
+        "mit-2-627-2013",
+        "mit-ec-s07-2004"
+      ],
+      "concept": "solar-resource-and-array-yield",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_array_yield.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出倾角、朝向和季节怎样改变阵列接收到的辐照度",
+        "由辐照度曲线和阵列的额定功率计算一天的能量，用峰值日照小时数表示",
+        "用性能比修正电池片温度和沿途的损耗，并说出实际的发电量估算还需要哪些合成日所没有的东西"
+      ],
+      "level": "undergraduate",
+      "module": "re.pv-systems",
+      "next": [
+        "pv-inverter-architectures-zh"
+      ],
+      "prerequisites": [
+        "pv-modules-strings-and-partial-shading-zh",
+        "energy-power-and-conversion-efficiency-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "dda03ecbe5091daf215f84d06c1f8f28b10dd36c20db505a60d391dd72f0c1d5",
+      "slug": "solar-resource-and-array-yield-zh",
+      "source": "curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "阵列上的阳光：资源、温度与发电量",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "solar-photovoltaics",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "solar-resource-and-array-yield",
+        "zh-CN": "solar-resource-and-array-yield-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/solar-resource-and-array-yield-zh/"
     },
     {
       "academic_references": [
@@ -7565,6 +8823,112 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-10-626-2014",
+        "mit-22-081j-2010"
+      ],
+      "concept": "storage-technologies-and-sizing",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_storage_sizing.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Describe a store by its energy, its power, its duration and its round-trip efficiency, and place the kinds of storage on a map of power against duration",
+        "Size a store for a duty: moving the surplus of a day into the evening",
+        "Compute the round-trip efficiency of the battery path of a plant, link by link"
+      ],
+      "level": "undergraduate",
+      "module": "re.storage",
+      "next": [
+        "battery-models-and-state-of-charge"
+      ],
+      "prerequisites": [
+        "energy-power-and-conversion-efficiency",
+        "steady-state-equivalent-circuit-and-efficiency"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "98e8d6d97dbdcb84647e8bb0b4d848477f753d3d6747d0694d2358424e9f89c1",
+      "slug": "storage-technologies-and-sizing",
+      "source": "curriculum/renewable-energy/energy-storage/storage-technologies-and-sizing.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Storage: energy, power and how often",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "energy-storage",
+      "translation_status": "original",
+      "translations": {
+        "en": "storage-technologies-and-sizing",
+        "zh-CN": "storage-technologies-and-sizing-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/storage-technologies-and-sizing/"
+    },
+    {
+      "academic_references": [
+        "mit-10-626-2014",
+        "mit-22-081j-2010"
+      ],
+      "concept": "storage-technologies-and-sizing",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_storage_sizing.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用能量、功率、持续时间和往返效率描述一个储能，并把各类储能放到功率与持续时间的图上",
+        "为一项任务确定储能的大小：把一天的富余电能搬到晚上",
+        "逐个环节计算电站电池通路的往返效率"
+      ],
+      "level": "undergraduate",
+      "module": "re.storage",
+      "next": [
+        "battery-models-and-state-of-charge-zh"
+      ],
+      "prerequisites": [
+        "energy-power-and-conversion-efficiency-zh",
+        "steady-state-equivalent-circuit-and-efficiency-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "26457ff475626caeba3f34659e41eec56f82691a6e4686f2a4d56cf7c9d1ffbf",
+      "slug": "storage-technologies-and-sizing-zh",
+      "source": "curriculum/renewable-energy/energy-storage/storage-technologies-and-sizing.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "储能：能量、功率与循环次数",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "energy-storage",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "storage-technologies-and-sizing",
+        "zh-CN": "storage-technologies-and-sizing-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/storage-technologies-and-sizing-zh/"
     },
     {
       "academic_references": [
@@ -7881,6 +9245,322 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/switching-simulation-with-ngspice-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "symmetrical-components",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_sequence.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Decompose three unbalanced phasors into positive-, negative- and zero-sequence sets and put them together again",
+        "Explain why a symmetrical network splits into three independent sequence networks, and draw those of the course network",
+        "Say how the transformer connection and the earthing shape the zero-sequence network, and compute the unbalance of a set of voltages or currents"
+      ],
+      "level": "undergraduate",
+      "module": "ps.faults",
+      "next": [
+        "unbalanced-faults"
+      ],
+      "prerequisites": [
+        "three-phase-transformer-connections",
+        "complex-numbers-for-ac-circuits"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "453b75acb35cd7b4c6295f42a632b291d3849d6308e065d7ff55c4ae83e91502",
+      "slug": "symmetrical-components",
+      "source": "curriculum/power-systems/network-analysis/symmetrical-components.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Symmetrical components: three balanced sets for one unbalanced one",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "original",
+      "translations": {
+        "en": "symmetrical-components",
+        "zh-CN": "symmetrical-components-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/symmetrical-components/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "symmetrical-components",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_sequence.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把三个不对称相量分解为正序、负序和零序三组，再把它们合成回去",
+        "解释对称电网为什么可以分成三个互相独立的序网络，并画出课程网络的序网络",
+        "说出变压器的联结方式和接地如何决定零序网络，并计算一组电压或电流的不平衡度"
+      ],
+      "level": "undergraduate",
+      "module": "ps.faults",
+      "next": [
+        "unbalanced-faults-zh"
+      ],
+      "prerequisites": [
+        "three-phase-transformer-connections-zh",
+        "complex-numbers-for-ac-circuits-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1f1a0a0da0a84dd45dcd4cd6e683d521c1c05ea8bcbb840fbddd37ed54c9ab9b",
+      "slug": "symmetrical-components-zh",
+      "source": "curriculum/power-systems/network-analysis/symmetrical-components.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "对称分量法：把一组不对称量分解为三组对称量",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "symmetrical-components",
+        "zh-CN": "symmetrical-components-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/symmetrical-components-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "symmetrical-fault-currents",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_faults.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Reduce the network seen from a fault to one source behind one impedance and compute the fault current",
+        "State the strength of a bus as a short-circuit power, and add what a generator contributes through its subtransient reactance and a converter through its current limit",
+        "Sketch the fault current over time: the decaying offset and what sets its time constant"
+      ],
+      "level": "undergraduate",
+      "module": "ps.faults",
+      "next": [
+        "symmetrical-components"
+      ],
+      "prerequisites": [
+        "lines-and-cables",
+        "three-phase-transformer-connections",
+        "synchronous-generator-in-the-network",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f91b8dff6db3994cbe4051043da03639d3a97d3fcf441f24903515ca625fa1d6",
+      "slug": "symmetrical-fault-currents",
+      "source": "curriculum/power-systems/network-analysis/symmetrical-fault-currents.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Three-phase faults and the short-circuit level",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "original",
+      "translations": {
+        "en": "symmetrical-fault-currents",
+        "zh-CN": "symmetrical-fault-currents-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/symmetrical-fault-currents/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "symmetrical-fault-currents",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_faults.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把从故障点看进去的电网化简为一个阻抗后面的一个电源，并计算短路电流",
+        "用短路容量表示母线的强弱，并加上发电机经次暂态电抗、变换器按其电流限值提供的部分",
+        "画出短路电流随时间的变化：衰减的直流分量，以及决定其时间常数的因素"
+      ],
+      "level": "undergraduate",
+      "module": "ps.faults",
+      "next": [
+        "symmetrical-components-zh"
+      ],
+      "prerequisites": [
+        "lines-and-cables-zh",
+        "three-phase-transformer-connections-zh",
+        "synchronous-generator-in-the-network-zh",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "c3d56293f17a5781381ef1f816211db36762bb95d4d5358811505c45c0204fcc",
+      "slug": "symmetrical-fault-currents-zh",
+      "source": "curriculum/power-systems/network-analysis/symmetrical-fault-currents.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "三相短路与短路容量",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "symmetrical-fault-currents",
+        "zh-CN": "symmetrical-fault-currents-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/symmetrical-fault-currents-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "synchronous-generator-in-the-network",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_generator.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Represent a round-rotor generator as an EMF behind its synchronous reactance and draw its phasor diagram at a given P and Q",
+        "Derive the power-angle relation and say what the prime mover and the excitation each control",
+        "Sketch the operating limits in the P-Q plane, and say which reactance stands for the machine in a fault study, a stability study and a steady-state study"
+      ],
+      "level": "undergraduate",
+      "module": "ps.machines",
+      "next": [
+        "power-flow-problem-and-bus-admittance"
+      ],
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram",
+        "phasors-impedance-and-ac-power"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f1a4c81f18d7f663024a5dd9dbad31f7ad0b180f8a77fdc34b68115847652713",
+      "slug": "synchronous-generator-in-the-network",
+      "source": "curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The synchronous generator in the network: a voltage behind a reactance",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machines-and-transformers",
+      "translation_status": "original",
+      "translations": {
+        "en": "synchronous-generator-in-the-network",
+        "zh-CN": "synchronous-generator-in-the-network-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/synchronous-generator-in-the-network/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "synchronous-generator-in-the-network",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_generator.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把隐极发电机表示为同步电抗后的电动势，并画出给定 P 和 Q 下的相量图",
+        "推导功角特性，并说出原动机和励磁各自控制什么",
+        "画出 P-Q 平面上的运行极限，并说出在短路计算、稳定计算和稳态计算中分别用哪个电抗代表这台电机"
+      ],
+      "level": "undergraduate",
+      "module": "ps.machines",
+      "next": [
+        "power-flow-problem-and-bus-admittance-zh"
+      ],
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram-zh",
+        "phasors-impedance-and-ac-power-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "3ad17038a2081098ff6360d0bfcc5d19911386c9a7c3d637d18c2627586d3cf8",
+      "slug": "synchronous-generator-in-the-network-zh",
+      "source": "curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电网中的同步发电机：电抗后的电动势",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machines-and-transformers",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "synchronous-generator-in-the-network",
+        "zh-CN": "synchronous-generator-in-the-network-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/synchronous-generator-in-the-network-zh/"
     },
     {
       "academic_references": [],
@@ -8260,7 +9940,9 @@
       ],
       "level": "undergraduate",
       "module": "ps.three-phase",
-      "next": [],
+      "next": [
+        "per-unit-network-and-single-line-diagram"
+      ],
       "prerequisites": [
         "dc-circuit-fundamentals"
       ],
@@ -8287,6 +9969,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-systems/three-phase-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "three-phase-transformer-connections",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_transformer.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Predict the ratio and the phase shift of star and delta connections and read a vector group such as Dyn11",
+        "Place a transformer in the per-unit network as r + jx, read what voltage it costs at a load, and choose a tap that brings a busbar back into the voltage band",
+        "Say which connections let zero-sequence current pass and what an earthed star point does"
+      ],
+      "level": "undergraduate",
+      "module": "ps.transformers",
+      "next": [
+        "synchronous-generator-in-the-network"
+      ],
+      "prerequisites": [
+        "lines-and-cables",
+        "transformer-design-for-converters"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "edb7aff14ef1041a63ccf59cd58429395687e8d094b8b806ea90a362c9773d32",
+      "slug": "three-phase-transformer-connections",
+      "source": "curriculum/power-systems/machines-and-transformers/three-phase-transformer-connections.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Transformers in the network: connections, vector groups and taps",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machines-and-transformers",
+      "translation_status": "original",
+      "translations": {
+        "en": "three-phase-transformer-connections",
+        "zh-CN": "three-phase-transformer-connections-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/three-phase-transformer-connections/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "three-phase-transformer-connections",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_transformer.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "预测星形和三角形联结的变比与相移，读懂 Dyn11 这样的联结组别",
+        "把变压器以 r + jx 放进标幺值网络，读出它在负载处造成的电压损耗，并选择能把母线电压带回允许范围的分接头",
+        "说出哪些联结方式允许零序电流通过，以及星形中性点接地起什么作用"
+      ],
+      "level": "undergraduate",
+      "module": "ps.transformers",
+      "next": [
+        "synchronous-generator-in-the-network-zh"
+      ],
+      "prerequisites": [
+        "lines-and-cables-zh",
+        "transformer-design-for-converters-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b29417680cbf73da09a0ae4a02a9274681549607d641b9f3cc89f0d73f63e8e3",
+      "slug": "three-phase-transformer-connections-zh",
+      "source": "curriculum/power-systems/machines-and-transformers/three-phase-transformer-connections.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电网中的变压器：联结方式、联结组别与分接头",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machines-and-transformers",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "three-phase-transformer-connections",
+        "zh-CN": "three-phase-transformer-connections-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/three-phase-transformer-connections-zh/"
     },
     {
       "academic_references": [
@@ -8810,6 +10596,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/two-level-inverter-switching-states-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "unbalanced-faults",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_unbalanced_faults.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Connect the sequence networks for each kind of fault and compute the fault currents",
+        "Compare the earth-fault current with the three-phase fault current, say what the earthing does to it, and find the voltages of the healthy phases",
+        "Say what a converter feeds into an unbalanced fault and why its negative-sequence behaviour matters"
+      ],
+      "level": "undergraduate",
+      "module": "ps.faults",
+      "next": [
+        "overcurrent-protection-and-coordination"
+      ],
+      "prerequisites": [
+        "symmetrical-components",
+        "symmetrical-fault-currents"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "a339b3b3c9fead9a023383141d3421730f76c68466a5f95a9441b31f73c36d20",
+      "slug": "unbalanced-faults",
+      "source": "curriculum/power-systems/network-analysis/unbalanced-faults.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Unbalanced faults: one phase to earth, two phases, two phases to earth",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "original",
+      "translations": {
+        "en": "unbalanced-faults",
+        "zh-CN": "unbalanced-faults-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/unbalanced-faults/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "unbalanced-faults",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_unbalanced_faults.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "按每种故障类型连接序网络并计算短路电流",
+        "把接地短路电流与三相短路电流作比较，说出接地方式对它的影响，并求出非故障相的电压",
+        "说出变换器向不对称故障提供什么电流，以及它的负序特性为什么重要"
+      ],
+      "level": "undergraduate",
+      "module": "ps.faults",
+      "next": [
+        "overcurrent-protection-and-coordination-zh"
+      ],
+      "prerequisites": [
+        "symmetrical-components-zh",
+        "symmetrical-fault-currents-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9389c556f86b5241f33fe75e750e9ff6412f3311b1ce2d01b2bd37c5605ced5c",
+      "slug": "unbalanced-faults-zh",
+      "source": "curriculum/power-systems/network-analysis/unbalanced-faults.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "不对称故障：单相接地、两相短路与两相接地",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "network-analysis",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "unbalanced-faults",
+        "zh-CN": "unbalanced-faults-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/unbalanced-faults-zh/"
     },
     {
       "academic_references": [

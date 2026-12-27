@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 684.81" width="290" height="451.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">课程网络的单线图：电网、变压器、带两条电缆的母线、负载、变换器和备用发电机组</title>
+<desc id="figure-desc">一幅自上而下的单线图。短路容量为 20 MVA 的电网接到 11 kV 的母线 1，经断路器和三角形—接地星形联结的 100 kVA 变压器 T1 接到 400 V 的母线 2。母线 2 下面挂着经断路器接入的 60 kVA 发电机组、通向母线 3 和 40 kW 负载的 400 m 电缆 A，以及通向母线 4 和 10 kW 变换器的 200 m 电缆 B。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">课程网络的单线图：电网、变压器、带两条电缆</text>
+<text x="6" y="51.28" class="t">的母线、负载、变换器和备用发电机组</text>
+<text x="6" y="75.48" class="s secf">单线图：一条线代表三相；粗线是母线，小方框是断路</text>
+<text x="6" y="99.68" class="s secf">器。全部数值为假设值</text>
+<g transform="translate(0 108.38)">
+<polyline points="161.9,67 161.9,82" class="ink"/>
+<polyline points="161.9,142 161.9,157" class="ink"/>
+<polyline points="161.9,217 161.9,232" class="ink"/>
+<polyline points="161.9,292 161.9,307" class="ink"/>
+<polyline points="71.9,307 71.9,322" class="ink"/>
+<polyline points="71.9,382 71.9,397" class="ink"/>
+<polyline points="191.9,307 191.9,337" class="ink"/>
+<polyline points="191.9,397 191.9,412" class="ink"/>
+<polyline points="311.9,307 311.9,337" class="ink"/>
+<polyline points="311.9,397 311.9,412" class="ink"/>
+<polyline points="311.9,412 311.9,427" class="ink"/>
+<rect x="116.9" y="64.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="41.9" y="304.04" width="300" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="161.9" y="409.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="281.9" y="409.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 161.9 67 L 161.9 59.5" class="ink"/>
+<path d="M 176.9 59.5 L 146.9 59.5 L 146.9 29.5 L 176.9 29.5 Z" class="ink"/>
+<path d="M 176.9 44.5 L 161.9 59.5" class="ink"/>
+<path d="M 176.9 29.5 L 146.9 59.5" class="ink"/>
+<path d="M 161.9 29.5 L 146.9 44.5" class="ink"/>
+<path d="M 161.9 59.5 L 146.9 44.5" class="ink"/>
+<path d="M 176.9 59.5 L 146.9 29.5" class="ink"/>
+<path d="M 176.9 44.5 L 161.9 29.5" class="ink"/>
+<path d="M 161.9 82 L 161.9 103" class="ink"/>
+<path d="M 161.9 121 L 161.9 142" class="ink"/>
+<path d="M 152.9 103 L 170.9 103 L 170.9 121 L 152.9 121 Z" class="ink"/>
+<path d="M 180.65 175.75 C 180.65 186.1 172.25 194.5 161.9 194.5 C 151.55 194.5 143.15 186.1 143.15 175.75 C 143.15 165.4 151.55 157 161.9 157 C 172.25 157 180.65 165.4 180.65 175.75" class="ink"/>
+<path d="M 180.65 198.25 C 180.65 208.6 172.25 217 161.9 217 C 151.55 217 143.15 208.6 143.15 198.25 C 143.15 187.9 151.55 179.5 161.9 179.5 C 172.25 179.5 180.65 187.9 180.65 198.25" class="ink"/>
+<path d="M 161.9 162.7 L 168.2 173.5 L 155.6 173.5 Z" class="ink"/>
+<path d="M 161.9 202 L 161.9 208.3" class="ink"/>
+<path d="M 161.9 202 L 156.2 197.5" class="ink"/>
+<path d="M 161.9 202 L 167.6 197.5" class="ink"/>
+<path d="M 157.1 208.3 L 166.7 208.3" class="ink"/>
+<path d="M 158.9 210.55 L 164.9 210.55" class="ink"/>
+<path d="M 160.7 212.8 L 163.1 212.8" class="ink"/>
+<path d="M 161.9 232 L 161.9 253" class="ink"/>
+<path d="M 161.9 271 L 161.9 292" class="ink"/>
+<path d="M 152.9 253 L 170.9 253 L 170.9 271 L 152.9 271 Z" class="ink"/>
+<path d="M 71.9 322 L 71.9 343" class="ink"/>
+<path d="M 71.9 361 L 71.9 382" class="ink"/>
+<path d="M 62.9 343 L 80.9 343 L 80.9 361 L 62.9 361 Z" class="ink"/>
+<path d="M 71.9 397 L 71.9 400.75" class="ink"/>
+<path d="M 98.15 427 C 98.15 441.49 86.39 453.25 71.9 453.25 C 57.41 453.25 45.65 441.49 45.65 427 C 45.65 412.51 57.41 400.75 71.9 400.75 C 86.39 400.75 98.15 412.51 98.15 427" class="ink"/>
+<text x="71.9" y="433.01" class="s" text-anchor="middle">G</text>
+<path d="M 191.9 337 L 191.9 348.25" class="ink"/>
+<path d="M 191.9 385.75 L 191.9 397" class="ink"/>
+<path d="M 185.9 348.25 L 197.9 348.25 L 197.9 385.75 L 185.9 385.75 Z" class="ink"/>
+<path d="M 191.9 412 L 191.9 430" class="ink"/>
+<path d="M 191.9 442 L 187.1 430 L 196.7 430 Z" class="inkf" style="stroke:none"/>
+<path d="M 311.9 337 L 311.9 348.25" class="ink"/>
+<path d="M 311.9 385.75 L 311.9 397" class="ink"/>
+<path d="M 305.9 348.25 L 317.9 348.25 L 317.9 385.75 L 305.9 385.75 Z" class="ink"/>
+<path d="M 311.9 427 L 311.9 430.75" class="ink"/>
+<path d="M 311.9 483.25 L 311.9 487" class="ink"/>
+<path d="M 285.65 430.75 L 338.15 430.75 L 338.15 483.25 L 285.65 483.25 Z" class="ink"/>
+<path d="M 285.65 430.75 L 338.15 483.25" class="ink"/>
+<text x="325.09" y="446.07" class="s" text-anchor="middle">3~</text>
+<text x="293.71" y="479.95" class="s" text-anchor="middle">=</text>
+<text x="137.9" y="29.08" class="" text-anchor="end">电网</text>
+<text x="137.9" y="49.94" class="secf" text-anchor="end">20 MVA</text>
+<text x="214.4" y="62.83" class="" text-anchor="start">母线 1</text>
+<text x="214.4" y="83.69" class="secf" text-anchor="start">11 kV</text>
+<text x="189.65" y="182.83" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="189.65" y="203.69" class="secf" text-anchor="start">100 kVA, 4 %</text>
+<text x="349.4" y="302.83" class="" text-anchor="start">母线 2</text>
+<text x="349.4" y="323.69" class="secf" text-anchor="start">400 V</text>
+<text x="71.9" y="478.94" class="" text-anchor="middle">发电机组</text>
+<text x="71.9" y="499.8" class="secf" text-anchor="middle">60 kVA</text>
+<text x="206.9" y="362.83" class="" text-anchor="start">电缆 A</text>
+<text x="206.9" y="383.69" class="secf" text-anchor="start">400 m</text>
+<text x="154.4" y="388.26" class="" text-anchor="end">母线 3</text>
+<text x="206.9" y="437.83" class="" text-anchor="start">负载</text>
+<text x="206.9" y="458.69" class="secf" text-anchor="start">40 kW</text>
+<text x="326.9" y="362.83" class="" text-anchor="start">电缆 B</text>
+<text x="326.9" y="383.69" class="secf" text-anchor="start">200 m</text>
+<text x="349.4" y="418.26" class="" text-anchor="start">母线 4</text>
+<text x="347.15" y="452.83" class="" text-anchor="start">变换器</text>
+<text x="347.15" y="473.69" class="secf" text-anchor="start">10 kW</text>
+</g>
+<g transform="translate(0 623.13)">
+<text x="6" y="24.2" class="s secf">这是一个假设的网络，不代表任何实际场站。发电机组处</text>
+<text x="6" y="48.4" class="s secf">于备用状态：基本工况下它不运行。</text>
+</g>
+</svg>

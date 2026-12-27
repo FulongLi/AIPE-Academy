@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340.15" width="720" height="556.61" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One current on one phase is three balanced sets of a third each, laid over one another</title>
+<desc id="figure-desc">Four phasor pictures. Top left: one arrow of 64.2 A along the reference for phase a; phases b and c carry nothing. Top right: the positive-sequence set, three arrows of 21.4 A that follow one another by 120 degrees in the order a, b, c. Bottom left: the negative-sequence set, three arrows of 21.4 A in the order a, c, b. Bottom right: the zero-sequence set, three equal arrows of 21.4 A that point the same way. In all three sets the arrow of phase a points along the reference.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One current on one phase is three balanced sets of a third each, laid over one</text>
+<text x="6" y="23.83" class="t">another</text>
+<text x="6" y="34.47" class="s secf">Phasors of the line currents at 400 V with 64.2 A RMS on phase a alone, and of their positive-,</text>
+<text x="6" y="45.1" class="s secf">negative- and zero-sequence sets; all four to one scale. A calculation on assumed data, not a</text>
+<text x="6" y="55.73" class="s secf">measurement</text>
+<g transform="translate(0 62.33)">
+<text x="7" y="9.12" class="s secf" text-anchor="start">line currents a, b, c</text>
+<text x="7" y="19.84" class="num" text-anchor="start">64.2 / 0.0 / 0.0 A</text>
+<line x1="40" y1="63.45" x2="138.36" y2="63.45" class="s1 thick"/>
+<polygon points="142.64,63.45 138.36,61.65 138.36,65.25" class="s1f" style="stroke:none"/>
+<text x="149.84" y="66.23" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="227" y="9.12" class="s secf" text-anchor="start">positive sequence</text>
+<text x="227" y="19.84" class="num" text-anchor="start">21.4 A</text>
+<line x1="320" y1="63.45" x2="349.94" y2="63.45" class="s1 thick"/>
+<polygon points="354.21,63.45 349.94,61.65 349.94,65.25" class="s1f" style="stroke:none"/>
+<line x1="320" y1="63.45" x2="305.03" y2="89.37" class="s2 thick"/>
+<polygon points="302.89,93.08 306.59,90.27 303.48,88.48" class="s2f" style="stroke:none"/>
+<line x1="320" y1="63.45" x2="305.03" y2="37.53" class="s3 thick"/>
+<polygon points="302.89,33.82 303.48,38.42 306.59,36.63" class="s3f" style="stroke:none"/>
+<text x="337.11" y="59.42" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="302.19" y="75.7" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="320.7" y="46.07" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="7" y="119.46" class="s secf" text-anchor="start">negative sequence</text>
+<text x="7" y="130.18" class="num" text-anchor="start">21.4 A</text>
+<line x1="100" y1="173.79" x2="129.94" y2="173.79" class="s1 thick"/>
+<polygon points="134.21,173.79 129.94,171.99 129.94,175.59" class="s1f" style="stroke:none"/>
+<line x1="100" y1="173.79" x2="85.03" y2="147.86" class="s2 thick"/>
+<polygon points="82.89,144.16 83.48,148.76 86.59,146.97" class="s2f" style="stroke:none"/>
+<line x1="100" y1="173.79" x2="85.03" y2="199.71" class="s3 thick"/>
+<polygon points="82.89,203.42 86.59,200.61 83.48,198.82" class="s3f" style="stroke:none"/>
+<text x="117.11" y="183.38" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="82.19" y="167.1" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="82.19" y="186.04" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="227" y="119.46" class="s secf" text-anchor="start">zero sequence</text>
+<text x="227" y="130.18" class="num" text-anchor="start">21.4 A</text>
+<line x1="290" y1="159.79" x2="319.94" y2="159.79" class="s1 thick"/>
+<polygon points="324.21,159.79 319.94,157.99 319.94,161.59" class="s1f" style="stroke:none"/>
+<text x="333.8" y="162.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="290" y1="173.79" x2="319.94" y2="173.79" class="s2 thick"/>
+<polygon points="324.21,173.79 319.94,171.99 319.94,175.59" class="s2f" style="stroke:none"/>
+<text x="333.8" y="176.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="290" y1="187.79" x2="319.94" y2="187.79" class="s3 thick"/>
+<polygon points="324.21,187.79 319.94,185.99 319.94,189.59" class="s3f" style="stroke:none"/>
+<text x="333.8" y="190.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="227.71" class="num" text-anchor="start">unbalance, negative over positive: 100.0 %</text>
+</g>
+<g transform="translate(0 296.88)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">phase a</text>
+<line x1="65.86" y1="11.22" x2="79.3" y2="11.22" class="s2 thick"/>
+<text x="82.97" y="13.57" class="s">phase b</text>
+<line x1="125.72" y1="11.22" x2="139.16" y2="11.22" class="s3 thick"/>
+<text x="142.83" y="13.57" class="s">phase c</text>
+<text x="6" y="27.13" class="s secf">The load current of the course network, put on phase a alone as a thought experiment. Index 1 is the</text>
+<text x="6" y="37.77" class="s secf">positive, 2 the negative and 0 the zero sequence.</text>
+</g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 299.04" width="720" height="489.34" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">分接头移动所有低压母线，发电机钉住自己的母线，小容量的变换器影响很小</title>
+<desc id="figure-desc">四行，每行三个点，刻度从 0.94 到 1.06 标幺值，在 0.95 和 1.05 处有虚线。基本工况：母线 3 为 0.951，母线 2 和母线 4 在 0.99 附近。分接头降一档：三个点都向右移动约 0.027，母线 3 到 0.978。变换器注入 0 kW：母线 4 落到母线 2 上，为 0.988，母线 3 几乎不动。发电机组运行：母线 2 正好是 1.000，母线 3 为 0.963。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">分接头移动所有低压母线，发电机钉住自己的母线，小容量的变换器影响很小</text>
+<text x="6" y="22.55" class="s secf">基本工况和三种改变后的工况（各自重新求解）下母线 2、3、4 的电压（标幺值）；虚线是假设的允许范围。由假设数据计算，不</text>
+<text x="6" y="33.18" class="s secf">是测量值</text>
+<g transform="translate(0 36.36)">
+<text x="58" y="203.43" class="s secf num" text-anchor="middle">0.94</text>
+<text x="182" y="203.43" class="s secf num" text-anchor="middle">0.98</text>
+<text x="306" y="203.43" class="s secf num" text-anchor="middle">1.02</text>
+<text x="434.4" y="203.43" class="s secf num" text-anchor="end">1.06 pu</text>
+<line x1="58" y1="194.27" x2="430" y2="194.27" class="zero thin"/>
+<text x="58" y="17.6" class="s num" text-anchor="start">基本工况：电网 31.93 kW，母线 3 为 0.951 pu</text>
+<line x1="58" y1="21.27" x2="58" y2="53.27" class="grid thin"/>
+<line x1="120" y1="21.27" x2="120" y2="53.27" class="grid thin"/>
+<line x1="182" y1="21.27" x2="182" y2="53.27" class="grid thin"/>
+<line x1="244" y1="21.27" x2="244" y2="53.27" class="grid thin"/>
+<line x1="306" y1="21.27" x2="306" y2="53.27" class="grid thin"/>
+<line x1="368" y1="21.27" x2="368" y2="53.27" class="grid thin"/>
+<line x1="430" y1="21.27" x2="430" y2="53.27" class="grid thin"/>
+<line x1="89" y1="21.27" x2="89" y2="53.27" class="sec dash"/>
+<line x1="399" y1="21.27" x2="399" y2="53.27" class="sec dash"/>
+<line x1="92.79" y1="37.27" x2="222.29" y2="37.27" class="zero thin"/>
+<circle cx="209.81" cy="37.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="222.29" cy="37.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="92.79" cy="37.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="58" y="63.6" class="s num" text-anchor="start">分接头降一档：电网 31.83 kW，母线 3 为 0.978 pu</text>
+<line x1="58" y1="67.27" x2="58" y2="99.27" class="grid thin"/>
+<line x1="120" y1="67.27" x2="120" y2="99.27" class="grid thin"/>
+<line x1="182" y1="67.27" x2="182" y2="99.27" class="grid thin"/>
+<line x1="244" y1="67.27" x2="244" y2="99.27" class="grid thin"/>
+<line x1="306" y1="67.27" x2="306" y2="99.27" class="grid thin"/>
+<line x1="368" y1="67.27" x2="368" y2="99.27" class="grid thin"/>
+<line x1="430" y1="67.27" x2="430" y2="99.27" class="grid thin"/>
+<line x1="89" y1="67.27" x2="89" y2="99.27" class="sec dash"/>
+<line x1="399" y1="67.27" x2="399" y2="99.27" class="sec dash"/>
+<line x1="176.46" y1="83.27" x2="302.4" y2="83.27" class="zero thin"/>
+<circle cx="290.23" cy="83.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="302.4" cy="83.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="176.46" cy="83.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="58" y="109.6" class="s num" text-anchor="start">变换器注入 0 kW：电网 41.97 kW，母线 3 为 0.950 pu</text>
+<line x1="58" y1="113.27" x2="58" y2="145.27" class="grid thin"/>
+<line x1="120" y1="113.27" x2="120" y2="145.27" class="grid thin"/>
+<line x1="182" y1="113.27" x2="182" y2="145.27" class="grid thin"/>
+<line x1="244" y1="113.27" x2="244" y2="145.27" class="grid thin"/>
+<line x1="306" y1="113.27" x2="306" y2="145.27" class="grid thin"/>
+<line x1="368" y1="113.27" x2="368" y2="145.27" class="grid thin"/>
+<line x1="430" y1="113.27" x2="430" y2="145.27" class="grid thin"/>
+<line x1="89" y1="113.27" x2="89" y2="145.27" class="sec dash"/>
+<line x1="399" y1="113.27" x2="399" y2="145.27" class="sec dash"/>
+<line x1="89.35" y1="129.27" x2="206.5" y2="129.27" class="zero thin"/>
+<circle cx="206.5" cy="129.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="206.5" cy="129.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="89.35" cy="129.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="58" y="155.6" class="s num" text-anchor="start">发电机组运行：电网 1.75 kW，母线 3 为 0.963 pu</text>
+<line x1="58" y1="159.27" x2="58" y2="191.27" class="grid thin"/>
+<line x1="120" y1="159.27" x2="120" y2="191.27" class="grid thin"/>
+<line x1="182" y1="159.27" x2="182" y2="191.27" class="grid thin"/>
+<line x1="244" y1="159.27" x2="244" y2="191.27" class="grid thin"/>
+<line x1="306" y1="159.27" x2="306" y2="191.27" class="grid thin"/>
+<line x1="368" y1="159.27" x2="368" y2="191.27" class="grid thin"/>
+<line x1="430" y1="159.27" x2="430" y2="191.27" class="grid thin"/>
+<line x1="89" y1="159.27" x2="89" y2="191.27" class="sec dash"/>
+<line x1="399" y1="159.27" x2="399" y2="191.27" class="sec dash"/>
+<line x1="128.39" y1="175.27" x2="256.35" y2="175.27" class="zero thin"/>
+<circle cx="244" cy="175.27" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="256.35" cy="175.27" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="128.39" cy="175.27" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 246.24)">
+<circle cx="9.3" cy="20.75" r="2.44" class="s2f" style="stroke:none"/>
+<text x="16.27" y="23.1" class="s">母线 2</text>
+<circle cx="56.45" cy="20.75" r="2.44" class="s3f" style="stroke:none"/>
+<text x="63.41" y="23.1" class="s">母线 3</text>
+<circle cx="103.59" cy="20.75" r="2.44" class="s4f" style="stroke:none"/>
+<text x="110.56" y="23.1" class="s">母线 4</text>
+<line x1="147.44" y1="20.75" x2="160.88" y2="20.75" class="sec dash thick"/>
+<text x="164.55" y="23.1" class="s">假设的允许范围上下限</text>
+<text x="6" y="36.67" class="s secf">每行标出电网在母线 1 送入的功率和母线 3 的电压。分接头降一档：11 kV 绕组少一档匝数。变换器注入 0 kW 时电缆 B 中没</text>
+<text x="6" y="47.3" class="s secf">有电流，所以母线 4 的电压等于母线 2 的电压，它的点盖住了母线 2 的点。</text>
+</g>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 448.01" width="720" height="733.11" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The current of a load on one phase returns in the neutral to the star point; on the delta side it flows between two lines</title>
+<desc id="figure-desc">The winding diagram of the Dyn11 transformer with one path on each side drawn in colour. On the 400 V side a current of 64.2 A flows in line a, through the winding of the first limb and back in the neutral conductor from the star point. On the 11 kV side only the winding of the same limb carries current, 1.35 A, which enters on line A and leaves on line B. Line C and the other two limbs carry nothing.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The current of a load on one phase returns in the neutral to the star point; on the</text>
+<text x="6" y="23.83" class="t">delta side it flows between two lines</text>
+<text x="6" y="34.47" class="s secf">The same windings with a load between line a and the neutral alone: the wires that carry current are</text>
+<text x="6" y="45.1" class="s secf">coloured, and the two windings of the upper limb close each path. Ideal windings; assumed data</text>
+<g transform="translate(0 11.11)">
+<polyline points="105.86,48 207,48" class="s1 thick"/>
+<polyline points="239.5,48 334.14,48" class="s2 thick"/>
+<polyline points="239.5,100 285,100" class="s2 thick"/>
+<polyline points="105.86,152 207,152" class="s1 thick"/>
+<polyline points="239.5,152 334.14,152" class="ink"/>
+<polyline points="239.5,204 285,204" class="ink"/>
+<polyline points="105.86,256 207,256" class="ink"/>
+<polyline points="239.5,256 334.14,256" class="ink"/>
+<polyline points="239.5,308 285,308" class="ink"/>
+<polyline points="207,100 207,152" class="s1 thick"/>
+<polyline points="207,204 207,256" class="ink"/>
+<polyline points="207,308 207,334 155,334 155,48" class="ink"/>
+<polyline points="285,100 285,334" class="s2 thick"/>
+<polyline points="285,334 334.14,334" class="s2 thick"/>
+<polyline points="285,334 285,360" class="ink"/>
+<path d="M 219.99 100 L 219.99 48" class="ink"/>
+<path d="M 226.5 48 L 226.5 100" class="ink"/>
+<path d="M 235.18 51.9 C 235.18 53.1 234.21 54.07 233 54.07 C 231.79 54.07 230.82 53.1 230.82 51.9 C 230.82 50.7 231.79 49.73 233 49.73 C 234.21 49.73 235.18 50.7 235.18 51.9 Z" class="ink inkf"/>
+<path d="M 215.68 51.9 C 215.68 53.1 214.71 54.07 213.5 54.07 C 212.29 54.07 211.32 53.1 211.32 51.9 C 211.32 50.7 212.29 49.73 213.5 49.73 C 214.71 49.73 215.68 50.7 215.68 51.9 Z" class="ink inkf"/>
+<path d="M 207 84.4 C 208.38 84.4 209.7 84.95 210.68 85.92 C 211.65 86.9 212.2 88.22 212.2 89.6 C 212.2 90.98 211.65 92.3 210.68 93.28 C 209.7 94.25 208.38 94.8 207 94.8" class="ink"/>
+<path d="M 207 74 C 209.87 74 212.2 76.33 212.2 79.2 C 212.2 82.07 209.87 84.4 207 84.4" class="ink"/>
+<path d="M 207 63.6 C 209.87 63.6 212.2 65.93 212.2 68.8 C 212.2 71.67 209.87 74 207 74" class="ink"/>
+<path d="M 207 53.2 C 209.87 53.2 212.2 55.53 212.2 58.4 C 212.2 59.78 211.65 61.1 210.68 62.08 C 209.7 63.05 208.38 63.6 207 63.6" class="ink"/>
+<path d="M 207 100 L 207 94.8" class="ink"/>
+<path d="M 207 48 L 207 53.2" class="ink"/>
+<path d="M 239.5 63.6 C 238.12 63.6 236.8 63.05 235.82 62.08 C 234.85 61.1 234.3 59.78 234.3 58.4 C 234.3 57.02 234.85 55.7 235.82 54.72 C 236.8 53.75 238.12 53.2 239.5 53.2" class="ink"/>
+<path d="M 239.5 74 C 236.63 74 234.3 71.67 234.3 68.8 C 234.3 65.93 236.63 63.6 239.5 63.6" class="ink"/>
+<path d="M 239.5 84.4 C 236.63 84.4 234.3 82.07 234.3 79.2 C 234.3 76.33 236.63 74 239.5 74" class="ink"/>
+<path d="M 239.5 94.8 C 236.63 94.8 234.3 92.47 234.3 89.6 C 234.3 88.22 234.85 86.9 235.82 85.92 C 236.8 84.95 238.12 84.4 239.5 84.4" class="ink"/>
+<path d="M 239.5 48 L 239.5 53.2" class="ink"/>
+<path d="M 239.5 100 L 239.5 94.8" class="ink"/>
+<path d="M 219.99 204 L 219.99 152" class="ink"/>
+<path d="M 226.5 152 L 226.5 204" class="ink"/>
+<path d="M 235.18 155.9 C 235.18 157.1 234.21 158.07 233 158.07 C 231.79 158.07 230.82 157.1 230.82 155.9 C 230.82 154.7 231.79 153.73 233 153.73 C 234.21 153.73 235.18 154.7 235.18 155.9 Z" class="ink inkf"/>
+<path d="M 215.68 155.9 C 215.68 157.1 214.71 158.07 213.5 158.07 C 212.29 158.07 211.32 157.1 211.32 155.9 C 211.32 154.7 212.29 153.73 213.5 153.73 C 214.71 153.73 215.68 154.7 215.68 155.9 Z" class="ink inkf"/>
+<path d="M 207 188.4 C 208.38 188.4 209.7 188.95 210.68 189.92 C 211.65 190.9 212.2 192.22 212.2 193.6 C 212.2 194.98 211.65 196.3 210.68 197.28 C 209.7 198.25 208.38 198.8 207 198.8" class="ink"/>
+<path d="M 207 178 C 209.87 178 212.2 180.33 212.2 183.2 C 212.2 186.07 209.87 188.4 207 188.4" class="ink"/>
+<path d="M 207 167.6 C 209.87 167.6 212.2 169.93 212.2 172.8 C 212.2 175.67 209.87 178 207 178" class="ink"/>
+<path d="M 207 157.2 C 209.87 157.2 212.2 159.53 212.2 162.4 C 212.2 163.78 211.65 165.1 210.68 166.08 C 209.7 167.05 208.38 167.6 207 167.6" class="ink"/>
+<path d="M 207 204 L 207 198.8" class="ink"/>
+<path d="M 207 152 L 207 157.2" class="ink"/>
+<path d="M 239.5 167.6 C 238.12 167.6 236.8 167.05 235.82 166.08 C 234.85 165.1 234.3 163.78 234.3 162.4 C 234.3 161.02 234.85 159.7 235.82 158.72 C 236.8 157.75 238.12 157.2 239.5 157.2" class="ink"/>
+<path d="M 239.5 178 C 236.63 178 234.3 175.67 234.3 172.8 C 234.3 169.93 236.63 167.6 239.5 167.6" class="ink"/>
+<path d="M 239.5 188.4 C 236.63 188.4 234.3 186.07 234.3 183.2 C 234.3 180.33 236.63 178 239.5 178" class="ink"/>
+<path d="M 239.5 198.8 C 236.63 198.8 234.3 196.47 234.3 193.6 C 234.3 192.22 234.85 190.9 235.82 189.92 C 236.8 188.95 238.12 188.4 239.5 188.4" class="ink"/>
+<path d="M 239.5 152 L 239.5 157.2" class="ink"/>
+<path d="M 239.5 204 L 239.5 198.8" class="ink"/>
+<path d="M 219.99 308 L 219.99 256" class="ink"/>
+<path d="M 226.5 256 L 226.5 308" class="ink"/>
+<path d="M 235.18 259.9 C 235.18 261.1 234.21 262.07 233 262.07 C 231.79 262.07 230.82 261.1 230.82 259.9 C 230.82 258.7 231.79 257.73 233 257.73 C 234.21 257.73 235.18 258.7 235.18 259.9 Z" class="ink inkf"/>
+<path d="M 215.68 259.9 C 215.68 261.1 214.71 262.07 213.5 262.07 C 212.29 262.07 211.32 261.1 211.32 259.9 C 211.32 258.7 212.29 257.73 213.5 257.73 C 214.71 257.73 215.68 258.7 215.68 259.9 Z" class="ink inkf"/>
+<path d="M 207 292.4 C 208.38 292.4 209.7 292.95 210.68 293.92 C 211.65 294.9 212.2 296.22 212.2 297.6 C 212.2 298.98 211.65 300.3 210.68 301.28 C 209.7 302.25 208.38 302.8 207 302.8" class="ink"/>
+<path d="M 207 282 C 209.87 282 212.2 284.33 212.2 287.2 C 212.2 290.07 209.87 292.4 207 292.4" class="ink"/>
+<path d="M 207 271.6 C 209.87 271.6 212.2 273.93 212.2 276.8 C 212.2 279.67 209.87 282 207 282" class="ink"/>
+<path d="M 207 261.2 C 209.87 261.2 212.2 263.53 212.2 266.4 C 212.2 267.78 211.65 269.1 210.68 270.08 C 209.7 271.05 208.38 271.6 207 271.6" class="ink"/>
+<path d="M 207 308 L 207 302.8" class="ink"/>
+<path d="M 207 256 L 207 261.2" class="ink"/>
+<path d="M 239.5 271.6 C 238.12 271.6 236.8 271.05 235.82 270.08 C 234.85 269.1 234.3 267.78 234.3 266.4 C 234.3 265.02 234.85 263.7 235.82 262.72 C 236.8 261.75 238.12 261.2 239.5 261.2" class="ink"/>
+<path d="M 239.5 282 C 236.63 282 234.3 279.67 234.3 276.8 C 234.3 273.93 236.63 271.6 239.5 271.6" class="ink"/>
+<path d="M 239.5 292.4 C 236.63 292.4 234.3 290.07 234.3 287.2 C 234.3 284.33 236.63 282 239.5 282" class="ink"/>
+<path d="M 239.5 302.8 C 236.63 302.8 234.3 300.47 234.3 297.6 C 234.3 296.22 234.85 294.9 235.82 293.92 C 236.8 292.95 238.12 292.4 239.5 292.4" class="ink"/>
+<path d="M 239.5 256 L 239.5 261.2" class="ink"/>
+<path d="M 239.5 308 L 239.5 302.8" class="ink"/>
+<path d="M 278.5 373 L 291.5 373" class="ink"/>
+<path d="M 281.1 375.6 L 288.9 375.6" class="ink"/>
+<path d="M 283.7 378.2 L 286.3 378.2" class="ink"/>
+<path d="M 285 360 L 285 373" class="ink"/>
+<path d="M 292.8 373 C 292.8 377.3 289.3 380.8 285 380.8 C 280.68 380.8 277.2 377.3 277.2 373 C 277.2 368.7 280.68 365.2 285 365.2 C 289.3 365.2 292.8 368.7 292.8 373 Z" class="ink"/>
+<circle cx="207" cy="152" r="2.21" class="s1f" style="stroke:none"/>
+<circle cx="285" cy="204" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="207" cy="256" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="285" cy="308" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="155" cy="48" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="285" cy="334" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="103" cy="48" r="2.86" class="ink white"/>
+<circle cx="337" cy="48" r="2.86" class="ink white"/>
+<circle cx="103" cy="152" r="2.86" class="ink white"/>
+<circle cx="337" cy="152" r="2.86" class="ink white"/>
+<circle cx="103" cy="256" r="2.86" class="ink white"/>
+<circle cx="337" cy="256" r="2.86" class="ink white"/>
+<circle cx="337" cy="334" r="2.86" class="ink white"/>
+<text x="91.3" y="50.98" class="" text-anchor="end">A</text>
+<text x="348.7" y="50.98" class="" text-anchor="start">a</text>
+<text x="91.3" y="154.98" class="" text-anchor="end">B</text>
+<text x="348.7" y="154.98" class="" text-anchor="start">b</text>
+<text x="91.3" y="258.98" class="" text-anchor="end">C</text>
+<text x="348.7" y="258.98" class="" text-anchor="start">c</text>
+<text x="348.7" y="336.98" class="" text-anchor="start">n</text>
+<text x="181" y="183.32" class="s" text-anchor="middle">delta</text>
+<text x="253.15" y="219.75" class="s" text-anchor="end">star</text>
+</g>
+<g transform="translate(0 395.58)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s2 thick"/>
+<text x="23.11" y="11.37" class="s">400 V side: 64.2 A in line a and in the neutral</text>
+<line x1="6" y1="20.39" x2="19.44" y2="20.39" class="s1 thick"/>
+<text x="23.11" y="22.73" class="s">11 kV side: 1.35 A in lines A and B, none in C</text>
+<text x="6" y="36.3" class="s secf">The three 400 V currents add up to 64.2 A: a zero-sequence part of 21.4 A in each phase. The three 11 kV</text>
+<text x="6" y="46.93" class="s secf">currents add up to zero: the delta lets no zero-sequence current out.</text>
+</g>
+</svg>

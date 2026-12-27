@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 227.05" width="720" height="371.53" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压降落几乎与电压同方向，所以它几乎全部成为电压损耗</title>
+<desc id="figure-desc">由三个箭头组成的相量图。原点是末端电压相量的尖端；电阻上的压降从原点指向右下方，与滞后于电压的电流同方向。电抗上的压降接在它的尖端，超前四分之一周，长度是它的四分之一。两者之和就是电压降落，为 3.66 %，只比轴线低 11.8 度，所以首端电压的幅值比末端电压大 3.59 %，相位落后 0.41 度。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电压降落几乎与电压同方向，所以它几乎全部成为电压损耗</text>
+<text x="6" y="22.55" class="s secf">两个电压相量末端处的放大相量图：原点是末端电压相量的尖端，末端电压沿轴线方向。电缆 A 带其负载，末端为额定电压。基于</text>
+<text x="6" y="33.18" class="s secf">假设数据的计算结果，不是测量值</text>
+<g transform="translate(0 19.81)">
+<line x1="62.09" y1="22.42" x2="420" y2="22.42" class="zero thin"/>
+<line x1="68.2" y1="22.42" x2="335.16" y2="151.71" class="s1 thick"/>
+<polygon points="339.01,153.58 335.94,150.1 334.37,153.33" class="s1f" style="stroke:none"/>
+<line x1="339.01" y1="153.58" x2="369.93" y2="89.73" class="s2 thick"/>
+<polygon points="371.8,85.88 368.31,88.94 371.55,90.51" class="s2f" style="stroke:none"/>
+<line x1="68.2" y1="22.42" x2="367.61" y2="85" class="s4 thick"/>
+<polygon points="371.8,85.88 367.98,83.24 367.24,86.76" class="s4f" style="stroke:none"/>
+<text x="345.96" y="159.73" class="" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan font-style="italic">I</tspan></text>
+<text x="363.63" y="126.49" class="" text-anchor="middle">j<tspan font-style="italic">x</tspan><tspan font-style="italic">I</tspan></text>
+<text x="221.41" y="50.17" class="" text-anchor="middle">Δ<tspan font-style="italic">V</tspan></text>
+</g>
+<g transform="translate(0 185.98)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s1 thick"/>
+<text x="23.11" y="11.37" class="s">电阻上的压降，与电流同方向：3.56 %</text>
+<line x1="164.42" y1="9.02" x2="177.86" y2="9.02" class="s2 thick"/>
+<text x="181.53" y="11.37" class="s">电抗上的压降，超前四分之一周：0.89 %</text>
+<line x1="330.17" y1="9.02" x2="343.61" y2="9.02" class="s4 thick"/>
+<text x="347.28" y="11.37" class="s">电压降落：3.66 %</text>
+<text x="6" y="24.93" class="s secf">电压降落沿轴线方向的分量为 3.59 %，垂直于轴线的分量为 0.75 %。两个电压相量本身约为电压降落的 27 倍长，图中没有画</text>
+<text x="6" y="35.57" class="s secf">出。</text>
+</g>
+</svg>

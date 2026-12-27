@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 213.86" width="720" height="349.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A chain multiplies: what is left after each link, as a share of what entered</title>
+<desc id="figure-desc">Two groups of horizontal bars. Wind to the network: 100 % in the wind, 42.0 % after the rotor, 37.8 % after the generator and active rectifier, 37.3 % after the inverter. Array terminals to the network: 100 % at the terminals, 98.0 % after the boost converter, 96.8 % after the inverter.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A chain multiplies: what is left after each link, as a share of what entered</text>
+<text x="6" y="22.55" class="s secf">Share of the power that entered the chain, in %</text>
+<g transform="translate(0 24.48)">
+<text x="6" y="14.27" class="s" text-anchor="start">Wind to the network</text>
+<text x="8" y="27.1" class="s secf" text-anchor="start">in the wind</text>
+<rect x="8" y="29.67" width="340.00" height="6.60" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="354" y="35.53" class="s num" text-anchor="start">100.0 %</text>
+<text x="8" y="48.37" class="s secf" text-anchor="start">after the rotor</text>
+<rect x="8" y="50.93" width="142.80" height="6.60" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="156.8" y="56.8" class="s num" text-anchor="start">42.0 %</text>
+<text x="8" y="69.63" class="s secf" text-anchor="start">after generator and rectifier</text>
+<rect x="8" y="72.20" width="128.52" height="6.60" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="142.52" y="78.07" class="s num" text-anchor="start">37.8 %</text>
+<text x="8" y="90.9" class="s secf" text-anchor="start">after the inverter</text>
+<rect x="8" y="93.47" width="126.98" height="6.60" rx="1.5" class="s1f" style="stroke:none"/>
+<text x="140.98" y="99.33" class="s num" text-anchor="start">37.3 %</text>
+<text x="6" y="115.47" class="s" text-anchor="start">Array terminals to the network</text>
+<text x="8" y="128.3" class="s secf" text-anchor="start">at the array terminals</text>
+<rect x="8" y="130.87" width="340.00" height="6.60" rx="1.5" class="s2f" style="stroke:none"/>
+<text x="354" y="136.73" class="s num" text-anchor="start">100.0 %</text>
+<text x="8" y="149.57" class="s secf" text-anchor="start">after the boost converter</text>
+<rect x="8" y="152.13" width="333.20" height="6.60" rx="1.5" class="s2f" style="stroke:none"/>
+<text x="347.2" y="158" class="s num" text-anchor="start">98.0 %</text>
+<text x="8" y="170.83" class="s secf" text-anchor="start">after the inverter</text>
+<rect x="8" y="173.40" width="329.20" height="6.60" rx="1.5" class="s2f" style="stroke:none"/>
+<text x="343.2" y="179.27" class="s num" text-anchor="start">96.8 %</text>
+</g>
+<g transform="translate(0 210.19)">
+
+</g>
+</svg>

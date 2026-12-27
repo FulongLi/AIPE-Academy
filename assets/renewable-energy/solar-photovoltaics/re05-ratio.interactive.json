@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "figure": "re05-ratio",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "strings",
+    "kind": "range",
+    "label": {
+      "en": "Number of strings",
+      "zh-CN": "组串数"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "re05-ratio.f01",
+      "number": 1,
+      "value": {
+        "en": "1 string",
+        "zh-CN": "1 个组串"
+      },
+      "alt": {
+        "en": "With 1 string the array is rated 4.42 kW, 0.44 of the inverter rating. On the synthetic day 26.2 kWh reach the network and 0.0 kWh are clipped.",
+        "zh-CN": "1 个组串时，阵列额定 4.42 kW，是逆变器额定功率的 0.44。合成日中有 26.2 kWh 送入电网，0.0 kWh 被限功率舍弃。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array rating over inverter rating",
+            "zh-CN": "阵列与逆变器额定功率之比"
+          },
+          "value": {
+            "en": "0.44",
+            "zh-CN": "0.44"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy to the network",
+            "zh-CN": "送入电网的能量"
+          },
+          "value": {
+            "en": "26.2 kWh",
+            "zh-CN": "26.2 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy clipped",
+            "zh-CN": "限功率舍弃的能量"
+          },
+          "value": {
+            "en": "0.0 kWh",
+            "zh-CN": "0.0 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re05-ratio",
+      "number": 2,
+      "value": {
+        "en": "2 strings",
+        "zh-CN": "2 个组串"
+      },
+      "alt": {
+        "en": "With 2 strings the array is rated 8.84 kW, 0.88 of the inverter rating. On the synthetic day 52.4 kWh reach the network and 0.0 kWh are clipped.",
+        "zh-CN": "2 个组串时，阵列额定 8.84 kW，是逆变器额定功率的 0.88。合成日中有 52.4 kWh 送入电网，0.0 kWh 被限功率舍弃。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array rating over inverter rating",
+            "zh-CN": "阵列与逆变器额定功率之比"
+          },
+          "value": {
+            "en": "0.88",
+            "zh-CN": "0.88"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy to the network",
+            "zh-CN": "送入电网的能量"
+          },
+          "value": {
+            "en": "52.4 kWh",
+            "zh-CN": "52.4 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy clipped",
+            "zh-CN": "限功率舍弃的能量"
+          },
+          "value": {
+            "en": "0.0 kWh",
+            "zh-CN": "0.0 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re05-ratio.f03",
+      "number": 3,
+      "value": {
+        "en": "3 strings",
+        "zh-CN": "3 个组串"
+      },
+      "alt": {
+        "en": "With 3 strings the array is rated 13.26 kW, 1.33 of the inverter rating. On the synthetic day 75.1 kWh reach the network and 3.6 kWh are clipped.",
+        "zh-CN": "3 个组串时，阵列额定 13.26 kW，是逆变器额定功率的 1.33。合成日中有 75.1 kWh 送入电网，3.6 kWh 被限功率舍弃。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array rating over inverter rating",
+            "zh-CN": "阵列与逆变器额定功率之比"
+          },
+          "value": {
+            "en": "1.33",
+            "zh-CN": "1.33"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy to the network",
+            "zh-CN": "送入电网的能量"
+          },
+          "value": {
+            "en": "75.1 kWh",
+            "zh-CN": "75.1 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy clipped",
+            "zh-CN": "限功率舍弃的能量"
+          },
+          "value": {
+            "en": "3.6 kWh",
+            "zh-CN": "3.6 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re05-ratio.f04",
+      "number": 4,
+      "value": {
+        "en": "4 strings",
+        "zh-CN": "4 个组串"
+      },
+      "alt": {
+        "en": "With 4 strings the array is rated 17.68 kW, 1.77 of the inverter rating. On the synthetic day 84.4 kWh reach the network and 20.7 kWh are clipped.",
+        "zh-CN": "4 个组串时，阵列额定 17.68 kW，是逆变器额定功率的 1.77。合成日中有 84.4 kWh 送入电网，20.7 kWh 被限功率舍弃。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array rating over inverter rating",
+            "zh-CN": "阵列与逆变器额定功率之比"
+          },
+          "value": {
+            "en": "1.77",
+            "zh-CN": "1.77"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy to the network",
+            "zh-CN": "送入电网的能量"
+          },
+          "value": {
+            "en": "84.4 kWh",
+            "zh-CN": "84.4 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy clipped",
+            "zh-CN": "限功率舍弃的能量"
+          },
+          "value": {
+            "en": "20.7 kWh",
+            "zh-CN": "20.7 kWh"
+          }
+        }
+      ]
+    }
+  ]
+}

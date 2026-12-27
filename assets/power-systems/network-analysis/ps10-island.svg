@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 318.16" width="720" height="520.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A fault fed by the converter alone draws little more than its rated current, far below both pick-up currents</title>
+<desc id="figure-desc">Five rows on a logarithmic scale of current from 10 A to 10 kA, each named at the left and with one dot. The fault fed by the converter alone stands at 19.2 A, just right of the converter's rated current of 16.0 A; the two pick-up currents stand at 100 A and 180 A, and the smallest fault fed by the grid at 0.76 kA. A shaded band covers the currents below the lower pick-up current; the converter's fault lies inside it.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A fault fed by the converter alone draws little more than its rated current, far</text>
+<text x="6" y="23.83" class="t">below both pick-up currents</text>
+<text x="6" y="34.47" class="s secf">RMS phase currents at 400 V on a logarithmic scale; the converter limits its current to 1.2 times its</text>
+<text x="6" y="45.1" class="s secf">rated current, an assumed limit. A calculation, not a measurement</text>
+<g transform="translate(0 49.74)">
+<line x1="176" y1="8.8" x2="176" y2="208.8" class="grid thin"/>
+<line x1="257.33" y1="8.8" x2="257.33" y2="208.8" class="grid thin"/>
+<line x1="338.67" y1="8.8" x2="338.67" y2="208.8" class="grid thin"/>
+<line x1="420" y1="8.8" x2="420" y2="208.8" class="grid thin"/>
+<text x="176" y="217.97" class="s secf num" text-anchor="middle">10 A</text>
+<text x="257.33" y="217.97" class="s secf num" text-anchor="middle">100 A</text>
+<text x="338.67" y="217.97" class="s secf num" text-anchor="middle">1 kA</text>
+<text x="420" y="217.97" class="s secf num" text-anchor="middle">10 kA</text>
+<line x1="176" y1="208.8" x2="420" y2="208.8" class="zero thin"/>
+<rect x="176" y="8.8" width="81.33" height="200" class="accent" style="stroke:none"/>
+<line x1="176" y1="28.8" x2="420" y2="28.8" class="grid thin"/>
+<text x="6" y="27.7" class="s" text-anchor="start">fault, converter alone</text>
+<text x="6" y="36.5" class="s num" text-anchor="start">19.2 A</text>
+<circle cx="199.12" cy="28.8" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="68.8" x2="420" y2="68.8" class="grid thin"/>
+<text x="6" y="67.7" class="s" text-anchor="start">converter, rated</text>
+<text x="6" y="76.5" class="s num" text-anchor="start">16.0 A</text>
+<circle cx="192.68" cy="68.8" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="108.8" x2="420" y2="108.8" class="grid thin"/>
+<text x="6" y="107.7" class="s" text-anchor="start">pick-up, cable A</text>
+<text x="6" y="116.5" class="s num" text-anchor="start">100 A</text>
+<circle cx="257.33" cy="108.8" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="148.8" x2="420" y2="148.8" class="grid thin"/>
+<text x="6" y="147.7" class="s" text-anchor="start">pick-up, incomer</text>
+<text x="6" y="156.5" class="s num" text-anchor="start">180 A</text>
+<circle cx="278.1" cy="148.8" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="176" y1="188.8" x2="420" y2="188.8" class="grid thin"/>
+<text x="6" y="187.7" class="s" text-anchor="start">smallest grid fault</text>
+<text x="6" y="196.5" class="s num" text-anchor="start">0.76 kA</text>
+<circle cx="329.19" cy="188.8" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 274.16)">
+<rect x="6" y="8.65" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="16.27" y="14.3" class="s">below both pick-up currents: no overcurrent relay operates</text>
+<text x="6" y="27.87" class="s secf">The converter's 19.2 A is 1.2 times its rated 16.0 A and 0.19 of the lower pick-up current: no</text>
+<text x="6" y="38.5" class="s secf">overcurrent relay of this network operates. The grid feeds about 40 times as much into the same cable.</text>
+</g>
+</svg>

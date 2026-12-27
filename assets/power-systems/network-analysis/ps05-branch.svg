@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 369.97" width="720" height="605.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One branch writes into four places: plus its admittance twice on the diagonal, minus its admittance twice beside it</title>
+<desc id="figure-desc">Above, a branch with the admittance 11.76 − j2.94 per unit between the bar of bus 2 above and the bar of bus 3 below, with an arrow for the current that flows from bus 2 to bus 3. Beside its two buses stands a grid of two rows and two columns: 11.76 − j2.94 on the diagonal and −11.76 + j2.94 off it. Below, four small grids of four by four squares. The first three show in colour the four places that the transformer, cable A and cable B each write into; the fourth shows all of them together: 10 filled squares, six empty.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One branch writes into four places: plus its admittance twice on the diagonal,</text>
+<text x="6" y="23.83" class="t">minus its admittance twice beside it</text>
+<text x="6" y="34.47" class="s secf">Above: cable A between bus 2 and bus 3 and what it adds to the rows and columns 2 and 3, per unit on</text>
+<text x="6" y="45.1" class="s secf">100 kVA. Below: the places each branch writes into, and all three together. Calculated from assumed</text>
+<text x="6" y="55.73" class="s secf">data, not a measurement</text>
+<g transform="translate(0 45.74)">
+<polyline points="202.13,24 202.13,37" class="ink"/>
+<polyline points="202.13,89 202.13,102" class="ink"/>
+<rect x="163.13" y="22.62" width="78" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="163.13" y="100.62" width="78" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 202.13 37 L 202.13 46.75" class="s2"/>
+<path d="M 202.13 79.25 L 202.13 89" class="s2"/>
+<path d="M 196.93 46.75 L 207.33 46.75 L 207.33 79.25 L 196.93 79.25 Z" class="s2"/>
+<line x1="182.63" y1="43.5" x2="182.63" y2="78.22" class="s2 thick"/>
+<polygon points="182.63,82.5 184.43,78.22 180.84,78.22" class="s2f" style="stroke:none"/>
+<text x="247.63" y="26.98" class="" text-anchor="start">bus 2</text>
+<text x="215.13" y="61.01" class="" text-anchor="start"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="76%">A</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="215.13" y="70.94" class="secf" text-anchor="start">11.76 − j2.94</text>
+<text x="247.63" y="104.98" class="" text-anchor="start">bus 3</text>
+<text x="178.08" y="65.75" class="s secf" text-anchor="end"><tspan font-style="italic">I</tspan></text>
+<text x="168" y="123.16" class="s secf num" text-anchor="middle">2</text>
+<text x="288" y="123.16" class="s secf num" text-anchor="middle">3</text>
+<text x="104.33" y="146.33" class="s secf num" text-anchor="end">2</text>
+<rect x="110" y="129.56" width="116" height="28.4" rx="1.83" class="accent"/>
+<rect x="113" y="132.56" width="3.67" height="3.67" rx="0.61" class="s2f" style="stroke:none"/>
+<text x="168" y="142.39" class="s num" text-anchor="middle">11.76</text>
+<text x="168" y="151.93" class="s num" text-anchor="middle">− j2.94</text>
+<rect x="230" y="129.56" width="116" height="28.4" rx="1.83" class="neutral f"/>
+<rect x="233" y="132.56" width="3.67" height="3.67" rx="0.61" class="s2f" style="stroke:none"/>
+<text x="288" y="142.39" class="s num" text-anchor="middle">−11.76</text>
+<text x="288" y="151.93" class="s num" text-anchor="middle">+ j2.94</text>
+<text x="104.33" y="178.73" class="s secf num" text-anchor="end">3</text>
+<rect x="110" y="161.96" width="116" height="28.4" rx="1.83" class="neutral f"/>
+<rect x="113" y="164.96" width="3.67" height="3.67" rx="0.61" class="s2f" style="stroke:none"/>
+<text x="168" y="174.79" class="s num" text-anchor="middle">−11.76</text>
+<text x="168" y="184.33" class="s num" text-anchor="middle">+ j2.94</text>
+<rect x="230" y="161.96" width="116" height="28.4" rx="1.83" class="accent"/>
+<rect x="233" y="164.96" width="3.67" height="3.67" rx="0.61" class="s2f" style="stroke:none"/>
+<text x="288" y="174.79" class="s num" text-anchor="middle">11.76</text>
+<text x="288" y="184.33" class="s num" text-anchor="middle">− j2.94</text>
+<rect x="7" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="7" y="208.03" width="13" height="13" rx="0.92" class="s1f" style="stroke:none"/>
+<rect x="22" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="22" y="208.03" width="13" height="13" rx="0.92" class="s1f" style="stroke:none"/>
+<rect x="37" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="52" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="7" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="7" y="223.03" width="13" height="13" rx="0.92" class="s1f" style="stroke:none"/>
+<rect x="22" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="22" y="223.03" width="13" height="13" rx="0.92" class="s1f" style="stroke:none"/>
+<rect x="37" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="52" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="7" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="22" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="37" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="52" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="7" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="22" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="37" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="52" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<text x="97.33" y="239.81" class="" text-anchor="middle">+</text>
+<text x="36" y="276.56" class="s" text-anchor="middle">transformer T1</text>
+<rect x="129.67" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="144.67" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="159.67" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="174.67" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="129.67" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="144.67" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="144.67" y="223.03" width="13" height="13" rx="0.92" class="s2f" style="stroke:none"/>
+<rect x="159.67" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="159.67" y="223.03" width="13" height="13" rx="0.92" class="s2f" style="stroke:none"/>
+<rect x="174.67" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="129.67" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="144.67" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="144.67" y="238.03" width="13" height="13" rx="0.92" class="s2f" style="stroke:none"/>
+<rect x="159.67" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="159.67" y="238.03" width="13" height="13" rx="0.92" class="s2f" style="stroke:none"/>
+<rect x="174.67" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="129.67" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="144.67" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="159.67" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="174.67" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<text x="220" y="239.81" class="" text-anchor="middle">+</text>
+<text x="158.67" y="276.56" class="s" text-anchor="middle">cable A</text>
+<rect x="252.33" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="267.33" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="282.33" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="297.33" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="252.33" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="267.33" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="267.33" y="223.03" width="13" height="13" rx="0.92" class="s3f" style="stroke:none"/>
+<rect x="282.33" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="297.33" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="297.33" y="223.03" width="13" height="13" rx="0.92" class="s3f" style="stroke:none"/>
+<rect x="252.33" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="267.33" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="282.33" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="297.33" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="252.33" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="267.33" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="267.33" y="253.03" width="13" height="13" rx="0.92" class="s3f" style="stroke:none"/>
+<rect x="282.33" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="297.33" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="297.33" y="253.03" width="13" height="13" rx="0.92" class="s3f" style="stroke:none"/>
+<text x="342.67" y="239.81" class="" text-anchor="middle">=</text>
+<text x="281.33" y="276.56" class="s" text-anchor="middle">cable B</text>
+<rect x="375" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="375" y="208.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="390" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="390" y="208.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="405" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="420" y="208.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="375" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="375" y="223.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="390" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="390" y="223.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="405" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="405" y="223.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="420" y="223.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="420" y="223.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="375" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="390" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="390" y="238.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="405" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="405" y="238.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="420" y="238.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="375" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="390" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="390" y="253.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<rect x="405" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="420" y="253.03" width="13" height="13" rx="0.92" class="neutral f"/>
+<rect x="420" y="253.03" width="13" height="13" rx="0.92" class="inkf" style="stroke:none"/>
+<text x="434" y="276.56" class="s num" text-anchor="end">10 of 16</text>
+</g>
+<g transform="translate(0 328.9)">
+<text x="6" y="14.3" class="s secf">The current from bus 2 to bus 3 is the admittance times the difference of the two voltages. It leaves</text>
+<text x="6" y="24.93" class="s secf">bus 2 and enters bus 3, which gives the four signs. In the small grids rows and columns are buses 1 to</text>
+<text x="6" y="35.57" class="s secf">4; under the first three stands the branch.</text>
+</g>
+</svg>

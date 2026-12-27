@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 803.34" width="290" height="529.48" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A load of constant power draws more current as its voltage falls: the current is not proportional to the voltage</title>
+<desc id="figure-desc">A plot of current against voltage from 0.85 to 1.05 per unit. The curve of the constant-power load falls from left to right: 0.523 per unit of current at 0.85, 0.444 at 1. A dashed straight line for a constant impedance rises through the same point at 1. A dot on the curve marks the solution of the power flow: 0.951 per unit of voltage and 0.467 per unit of current.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A load of constant power draws more</text>
+<text x="6" y="51.28" class="t">current as its voltage falls: the</text>
+<text x="6" y="76.92" class="t">current is not proportional to the</text>
+<text x="6" y="102.57" class="t">voltage</text>
+<text x="6" y="126.77" class="s secf">Current of the load at bus 3 against the</text>
+<text x="6" y="150.97" class="s secf">magnitude of its voltage, both per unit on</text>
+<text x="6" y="175.17" class="s secf">100 kVA: the load of constant power of the</text>
+<text x="6" y="199.37" class="s secf">design, and for comparison an impedance that</text>
+<text x="6" y="223.57" class="s secf">draws the same current at 1 pu. A calculation</text>
+<text x="6" y="247.77" class="s secf">on assumed data, not a measurement</text>
+<g transform="translate(0 258.84)">
+<line x1="58" y1="167.81" x2="424" y2="167.81" class="grid thin"/>
+<text x="48.9" y="173.65" class="s secf num" text-anchor="end">0.40</text>
+<line x1="58" y1="115.03" x2="424" y2="115.03" class="grid thin"/>
+<text x="48.9" y="120.87" class="s secf num" text-anchor="end">0.45</text>
+<line x1="58" y1="62.25" x2="424" y2="62.25" class="grid thin"/>
+<text x="48.9" y="68.09" class="s secf num" text-anchor="end">0.50</text>
+<text x="58" y="230.89" class="s secf num" text-anchor="middle">0.85</text>
+<text x="149.5" y="230.89" class="s secf num" text-anchor="middle">0.90</text>
+<text x="241" y="230.89" class="s secf num" text-anchor="middle">0.95</text>
+<text x="332.5" y="230.89" class="s secf num" text-anchor="middle">1.00</text>
+<text x="434.01" y="230.89" class="s secf num" text-anchor="end">1.05</text>
+<polyline points="58,191.26 67.15,188.92 76.3,186.57 85.45,184.23 94.6,181.88 103.75,179.53 112.9,177.19 122.05,174.84 131.2,172.5 140.35,170.15 149.5,167.81 158.65,165.46 167.8,163.11 176.95,160.77 186.1,158.42 195.25,156.08 204.4,153.73 213.55,151.39 222.7,149.04 231.85,146.69 241,144.35 250.15,142 259.3,139.66 268.45,137.31 277.6,134.97 286.75,132.62 295.9,130.27 305.05,127.93 314.2,125.58 323.35,123.24 332.5,120.89 341.65,118.55 350.8,116.2 359.95,113.85 369.1,111.51 378.25,109.16 387.4,106.82 396.55,104.47 405.7,102.13 414.85,99.78 424,97.43" class="sec dash"/>
+<polyline points="58,38.1 67.15,41.33 76.3,44.52 85.45,47.67 94.6,50.79 103.75,53.87 112.9,56.92 122.05,59.93 131.2,62.91 140.35,65.85 149.5,68.77 158.65,71.65 167.8,74.49 176.95,77.31 186.1,80.1 195.25,82.85 204.4,85.58 213.55,88.28 222.7,90.95 231.85,93.59 241,96.2 250.15,98.79 259.3,101.34 268.45,103.88 277.6,106.38 286.75,108.86 295.9,111.32 305.05,113.75 314.2,116.15 323.35,118.53 332.5,120.89 341.65,123.23 350.8,125.54 359.95,127.82 369.1,130.09 378.25,132.33 387.4,134.56 396.55,136.76 405.7,138.94 414.85,141.09 424,143.23" class="s1 thick"/>
+<circle cx="332.5" cy="120.89" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="243.24" cy="96.84" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="210.03" x2="424" y2="210.03" class="zero thin"/>
+</g>
+<g transform="translate(0 504.68)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s1 thick"/>
+<text x="48.48" y="52.57" class="s">constant power: current = power / voltage</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="sec dash thick"/>
+<text x="48.48" y="78.44" class="s">constant impedance: current proportional</text>
+<text x="48.48" y="104.31" class="s">to voltage</text>
+<circle cx="13.51" cy="124.84" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="130.18" class="s">solution of the power flow: 0.951 pu,</text>
+<text x="30.12" y="156.05" class="s">0.467 pu</text>
+<circle cx="13.51" cy="176.58" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="181.92" class="s">at 1 pu: 0.444 pu</text>
+<text x="6" y="212.79" class="s secf">Horizontal: voltage magnitude at bus 3.</text>
+<text x="6" y="236.99" class="s secf">Vertical: magnitude of the load current. The</text>
+<text x="6" y="261.19" class="s secf">load is 0.444 pu of apparent power (0.4 pu at</text>
+<text x="6" y="285.39" class="s secf">power factor 0.9).</text>
+</g>
+</svg>

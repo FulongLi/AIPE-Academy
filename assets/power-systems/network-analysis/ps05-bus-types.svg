@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 311.85" width="720" height="510.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Every bus has four quantities and two of them are given; the kind of bus says which two</title>
+<desc id="figure-desc">Two tables of four rows, one for each bus, and four columns: active power, reactive power, voltage magnitude and angle. In the base case bus 1 is the slack bus with voltage 1 and angle 0 given; buses 2, 3 and 4 are PQ buses with both powers given, which leaves 6 rings for 6 equations. With the generator set on, bus 2 becomes a PV bus with its active power and its voltage magnitude given: 5 rings for 5 equations.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Every bus has four quantities and two of them are given; the kind of bus says which</text>
+<text x="6" y="23.83" class="t">two</text>
+<text x="6" y="34.47" class="s secf">Active power P and reactive power Q injected (per unit on 100 kVA), voltage magnitude (per unit) and</text>
+<text x="6" y="45.1" class="s secf">angle at each bus of the course network: a number where the quantity is given, a ring where the</text>
+<text x="6" y="55.73" class="s secf">equations must find it, a dash where it follows afterwards. Assumed data, not a measurement</text>
+<g transform="translate(0 60.19)">
+<text x="6" y="11.73" class="s" text-anchor="start">Base case: generator set off</text>
+<text x="203" y="24.93" class="s secf" text-anchor="middle"><tspan font-style="italic">P</tspan></text>
+<text x="269" y="24.93" class="s secf" text-anchor="middle"><tspan font-style="italic">Q</tspan></text>
+<text x="335" y="24.93" class="s secf" text-anchor="middle">|<tspan font-style="italic">V</tspan>|</text>
+<text x="401" y="24.93" class="s secf" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<line x1="6" y1="28.6" x2="434" y2="28.6" class="zero thin"/>
+<text x="6" y="39.6" class="s" text-anchor="start">bus 1 · slack</text>
+<line x1="199.33" y1="37.03" x2="206.67" y2="37.03" class="sec"/>
+<line x1="265.33" y1="37.03" x2="272.67" y2="37.03" class="sec"/>
+<text x="335" y="39.6" class="s num" text-anchor="middle">1</text>
+<text x="401" y="39.6" class="s num" text-anchor="middle">0°</text>
+<text x="6" y="54.27" class="s" text-anchor="start">bus 2 · PQ</text>
+<text x="203" y="54.27" class="s num" text-anchor="middle">0</text>
+<text x="269" y="54.27" class="s num" text-anchor="middle">0</text>
+<circle cx="335" cy="51.7" r="2.75" class="s2"/>
+<circle cx="401" cy="51.7" r="2.75" class="s2"/>
+<text x="6" y="68.93" class="s" text-anchor="start">bus 3 · PQ</text>
+<text x="203" y="68.93" class="s num" text-anchor="middle">−0.4</text>
+<text x="269" y="68.93" class="s num" text-anchor="middle">−0.194</text>
+<circle cx="335" cy="66.37" r="2.75" class="s2"/>
+<circle cx="401" cy="66.37" r="2.75" class="s2"/>
+<text x="6" y="83.6" class="s" text-anchor="start">bus 4 · PQ</text>
+<text x="203" y="83.6" class="s num" text-anchor="middle">0.1</text>
+<text x="269" y="83.6" class="s num" text-anchor="middle">0</text>
+<circle cx="335" cy="81.03" r="2.75" class="s2"/>
+<circle cx="401" cy="81.03" r="2.75" class="s2"/>
+<text x="6" y="96.31" class="num" text-anchor="start">rings: 6 · powers given at buses 2 to 4: 6</text>
+<text x="6" y="115.38" class="s" text-anchor="start">Generator set on, holding bus 2</text>
+<text x="203" y="128.58" class="s secf" text-anchor="middle"><tspan font-style="italic">P</tspan></text>
+<text x="269" y="128.58" class="s secf" text-anchor="middle"><tspan font-style="italic">Q</tspan></text>
+<text x="335" y="128.58" class="s secf" text-anchor="middle">|<tspan font-style="italic">V</tspan>|</text>
+<text x="401" y="128.58" class="s secf" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<line x1="6" y1="132.24" x2="434" y2="132.24" class="zero thin"/>
+<text x="6" y="143.24" class="s" text-anchor="start">bus 1 · slack</text>
+<line x1="199.33" y1="140.68" x2="206.67" y2="140.68" class="sec"/>
+<line x1="265.33" y1="140.68" x2="272.67" y2="140.68" class="sec"/>
+<text x="335" y="143.24" class="s num" text-anchor="middle">1</text>
+<text x="401" y="143.24" class="s num" text-anchor="middle">0°</text>
+<rect x="3" y="147.35" width="434" height="14.37" rx="1.83" class="accent"/>
+<text x="6" y="157.91" class="s" text-anchor="start">bus 2 · PV</text>
+<text x="203" y="157.91" class="s num" text-anchor="middle">0.3</text>
+<line x1="265.33" y1="155.34" x2="272.67" y2="155.34" class="sec"/>
+<text x="335" y="157.91" class="s num" text-anchor="middle">1</text>
+<circle cx="401" cy="155.34" r="2.75" class="s2"/>
+<text x="6" y="172.58" class="s" text-anchor="start">bus 3 · PQ</text>
+<text x="203" y="172.58" class="s num" text-anchor="middle">−0.4</text>
+<text x="269" y="172.58" class="s num" text-anchor="middle">−0.194</text>
+<circle cx="335" cy="170.01" r="2.75" class="s2"/>
+<circle cx="401" cy="170.01" r="2.75" class="s2"/>
+<text x="6" y="187.24" class="s" text-anchor="start">bus 4 · PQ</text>
+<text x="203" y="187.24" class="s num" text-anchor="middle">0.1</text>
+<text x="269" y="187.24" class="s num" text-anchor="middle">0</text>
+<circle cx="335" cy="184.68" r="2.75" class="s2"/>
+<circle cx="401" cy="184.68" r="2.75" class="s2"/>
+<text x="6" y="199.96" class="num" text-anchor="start">rings: 5 · powers given at buses 2 to 4: 5</text>
+<circle cx="9.06" cy="214.99" r="2.75" class="s2"/>
+<text x="14.56" y="217.56" class="s" text-anchor="start">unknown of the equations</text>
+<line x1="230" y1="214.99" x2="237.33" y2="214.99" class="sec"/>
+<text x="241" y="217.56" class="s" text-anchor="start">follows once the voltages are known</text>
+</g>
+<g transform="translate(0 284.35)">
+<text x="6" y="11.37" class="s secf">Powers are injected powers: a load is negative. The load at bus 3 and the converter at bus 4 are those</text>
+<text x="6" y="22" class="s secf">of the assumed design.</text>
+</g>
+</svg>

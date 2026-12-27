@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 601.28" width="290" height="396.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The DC link is a small store: its voltage rises when more comes in than goes out</title>
+<desc id="figure-desc">A block diagram in one line. The measured DC voltage and its reference meet at a summing junction. The error passes a PI controller, which gives the reference of the active current. The current loop turns it into the power sent to the network. At a second junction that power is taken from the power of the array, which enters from above, and the difference charges the capacitor, whose voltage returns to the first junction.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The DC link is a small store: its</text>
+<text x="6" y="51.28" class="t">voltage rises when more comes in than</text>
+<text x="6" y="76.92" class="t">goes out</text>
+<text x="6" y="101.12" class="s secf">The voltage loop of the inverter; the</text>
+<text x="6" y="125.32" class="s secf">capacitor of 1 mF at 800 V holds 320 J</text>
+<g transform="translate(0 108.05)">
+<line x1="210.87" y1="38.37" x2="210.87" y2="59.46" class="ink"/>
+<polygon points="210.87,70.08 215.33,59.46 206.41,59.46" class="inkf" style="stroke:none"/>
+<text x="221.49" y="57.56" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">*</tspan></text>
+<circle cx="210.87" cy="82.21" r="12.14" class="ink white"/>
+<text x="203.29" y="65.52" class="s secf" text-anchor="end">−</text>
+<text x="192.67" y="98.9" class="s secf" text-anchor="end">+</text>
+<line x1="210.87" y1="94.35" x2="210.87" y2="114.08" class="ink"/>
+<polygon points="210.87,124.7 215.33,114.08 206.41,114.08" class="inkf" style="stroke:none"/>
+<rect x="144.31" y="124.7" width="133.12" height="63.27" rx="7.59" class="accent f"/>
+<text x="210.87" y="150.41" class="" text-anchor="middle">PI</text>
+<text x="210.87" y="172.94" class="s secf" text-anchor="middle">voltage</text>
+<line x1="210.87" y1="187.97" x2="210.87" y2="209.06" class="ink"/>
+<polygon points="210.87,219.68 215.33,209.06 206.41,209.06" class="inkf" style="stroke:none"/>
+<text x="221.49" y="207.16" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*</tspan></text>
+<rect x="144.31" y="219.68" width="133.12" height="63.27" rx="7.59" class="neutral f"/>
+<text x="210.87" y="245.39" class="" text-anchor="middle">current loop</text>
+<text x="210.87" y="267.92" class="s secf" text-anchor="middle">inverter</text>
+<line x1="210.87" y1="282.94" x2="210.87" y2="304.03" class="ink"/>
+<polygon points="210.87,314.66 215.33,304.03 206.41,304.03" class="inkf" style="stroke:none"/>
+<text x="221.49" y="302.14" class="s" text-anchor="start"><tspan font-style="italic">p</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="210.87" cy="326.79" r="12.14" class="ink white"/>
+<text x="203.29" y="310.1" class="s secf" text-anchor="end">−</text>
+<text x="229.08" y="343.48" class="s secf" text-anchor="start">+</text>
+<line x1="210.87" y1="338.93" x2="210.87" y2="358.66" class="ink"/>
+<polygon points="210.87,369.28 215.33,358.66 206.41,358.66" class="inkf" style="stroke:none"/>
+<rect x="144.31" y="369.28" width="133.12" height="63.27" rx="7.59" class="neutral f"/>
+<text x="210.87" y="394.99" class="" text-anchor="middle">1/(<tspan font-style="italic">C</tspan><tspan font-style="italic">v</tspan><tspan font-style="italic">s</tspan>)</text>
+<text x="210.87" y="417.52" class="s secf" text-anchor="middle">capacitor</text>
+<line x1="210.87" y1="432.54" x2="210.87" y2="464.41" class="ink"/>
+<polygon points="210.87,475.03 215.33,464.41 206.41,464.41" class="inkf" style="stroke:none"/>
+<text x="221.49" y="463.13" class="s" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="256.39" y1="326.79" x2="233.63" y2="326.79" class="ink"/>
+<polygon points="223.01,326.79 233.63,331.25 233.63,322.33" class="inkf" style="stroke:none"/>
+<text x="262.46" y="332.63" class="s" text-anchor="start"><tspan font-style="italic">p</tspan><tspan dy="0.28em" font-size="76%">in</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="210.87" cy="446.2" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="210.87,446.2 17.66,446.2 17.66,82.21" class="ink"/>
+<line x1="17.66" y1="82.21" x2="188.12" y2="82.21" class="ink"/>
+<polygon points="198.74,82.21 188.12,77.75 188.12,86.67" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 592.18)">
+
+</g>
+</svg>

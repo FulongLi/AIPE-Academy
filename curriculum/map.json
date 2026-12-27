@@ -398,46 +398,56 @@
         {
           "id": "ps.per-unit",
           "lessons": [
-            "per-unit-network-and-single-line-diagram"
+            "per-unit-network-and-single-line-diagram",
+            "per-unit-network-and-single-line-diagram-zh"
           ]
         },
         {
           "id": "ps.components",
           "lessons": [
-            "lines-and-cables"
+            "lines-and-cables",
+            "lines-and-cables-zh"
           ]
         },
         {
           "id": "ps.transformers",
           "lessons": [
-            "three-phase-transformer-connections"
+            "three-phase-transformer-connections",
+            "three-phase-transformer-connections-zh"
           ]
         },
         {
           "id": "ps.machines",
           "lessons": [
-            "synchronous-generator-in-the-network"
+            "synchronous-generator-in-the-network",
+            "synchronous-generator-in-the-network-zh"
           ]
         },
         {
           "id": "ps.power-flow",
           "lessons": [
             "power-flow-problem-and-bus-admittance",
-            "newton-raphson-power-flow"
+            "power-flow-problem-and-bus-admittance-zh",
+            "newton-raphson-power-flow",
+            "newton-raphson-power-flow-zh"
           ]
         },
         {
           "id": "ps.faults",
           "lessons": [
             "symmetrical-fault-currents",
+            "symmetrical-fault-currents-zh",
             "symmetrical-components",
-            "unbalanced-faults"
+            "symmetrical-components-zh",
+            "unbalanced-faults",
+            "unbalanced-faults-zh"
           ]
         },
         {
           "id": "ps.protection",
           "lessons": [
-            "overcurrent-protection-and-coordination"
+            "overcurrent-protection-and-coordination",
+            "overcurrent-protection-and-coordination-zh"
           ]
         },
         {
@@ -588,40 +598,48 @@
         {
           "id": "re.conversion",
           "lessons": [
-            "energy-power-and-conversion-efficiency"
+            "energy-power-and-conversion-efficiency",
+            "energy-power-and-conversion-efficiency-zh"
           ]
         },
         {
           "id": "re.pv",
           "lessons": [
             "solar-pv-fundamentals",
-            "pv-modules-strings-and-partial-shading"
+            "pv-modules-strings-and-partial-shading",
+            "pv-modules-strings-and-partial-shading-zh"
           ]
         },
         {
           "id": "re.mppt",
           "lessons": [
-            "maximum-power-point-tracking"
+            "maximum-power-point-tracking",
+            "maximum-power-point-tracking-zh"
           ]
         },
         {
           "id": "re.pv-systems",
           "lessons": [
             "solar-resource-and-array-yield",
-            "pv-inverter-architectures"
+            "solar-resource-and-array-yield-zh",
+            "pv-inverter-architectures",
+            "pv-inverter-architectures-zh"
           ]
         },
         {
           "id": "re.storage",
           "lessons": [
-            "storage-technologies-and-sizing"
+            "storage-technologies-and-sizing",
+            "storage-technologies-and-sizing-zh"
           ]
         },
         {
           "id": "re.batteries",
           "lessons": [
             "battery-models-and-state-of-charge",
-            "battery-management-and-charging"
+            "battery-models-and-state-of-charge-zh",
+            "battery-management-and-charging",
+            "battery-management-and-charging-zh"
           ]
         },
         {
@@ -1427,104 +1445,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "energy-power-and-conversion-efficiency",
-      "kind": "planned",
-      "title": "Energy, power and efficiency: counting what a source delivers",
-      "module": "re.conversion",
-      "language": "en",
-      "learning_objective": "Compare sources by energy, capacity factor and conversion efficiency.",
-      "prerequisites": [
-        "quantities-units-and-estimation",
-        "rates-areas-and-first-order-equations"
-      ]
-    },
-    {
-      "slug": "pv-modules-strings-and-partial-shading",
-      "kind": "planned",
-      "title": "Modules, strings and shade",
-      "module": "re.pv",
-      "language": "en",
-      "learning_objective": "Predict the I-V curve of a string, also with a shaded module and bypass diodes.",
-      "prerequisites": [
-        "solar-pv-fundamentals",
-        "diodes-and-transistors-as-switches"
-      ]
-    },
-    {
-      "slug": "maximum-power-point-tracking",
-      "kind": "planned",
-      "title": "Maximum power point tracking: how the converter finds the point and stays on it",
-      "module": "re.mppt",
-      "language": "en",
-      "learning_objective": "Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.",
-      "prerequisites": [
-        "pv-modules-strings-and-partial-shading",
-        "boost-converter-fundamentals"
-      ]
-    },
-    {
-      "slug": "solar-resource-and-array-yield",
-      "kind": "planned",
-      "title": "Sun on the array: resource, temperature and yield",
-      "module": "re.pv-systems",
-      "language": "en",
-      "learning_objective": "Estimate the energy an array yields in a day from irradiance and temperature.",
-      "prerequisites": [
-        "pv-modules-strings-and-partial-shading",
-        "energy-power-and-conversion-efficiency"
-      ]
-    },
-    {
-      "slug": "pv-inverter-architectures",
-      "kind": "planned",
-      "title": "From array to grid: system architectures and the DC link",
-      "module": "re.pv-systems",
-      "language": "en",
-      "learning_objective": "Compare string, central and module-level conversion and state what the grid-side inverter controls.",
-      "prerequisites": [
-        "solar-resource-and-array-yield",
-        "maximum-power-point-tracking",
-        "dq-frame-and-current-loop",
-        "cascaded-loops-limits-and-anti-windup"
-      ]
-    },
-    {
-      "slug": "storage-technologies-and-sizing",
-      "kind": "planned",
-      "title": "Storage: energy, power and how often",
-      "module": "re.storage",
-      "language": "en",
-      "learning_objective": "Describe a store by energy, power and duration and size one for a duty.",
-      "prerequisites": [
-        "energy-power-and-conversion-efficiency",
-        "steady-state-equivalent-circuit-and-efficiency"
-      ]
-    },
-    {
-      "slug": "battery-models-and-state-of-charge",
-      "kind": "planned",
-      "title": "The battery as a circuit: open-circuit voltage, resistance and state of charge",
-      "module": "re.batteries",
-      "language": "en",
-      "learning_objective": "Describe a battery by an equivalent circuit and estimate its state of charge.",
-      "prerequisites": [
-        "storage-technologies-and-sizing",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "battery-management-and-charging",
-      "kind": "planned",
-      "title": "Battery management: limits, balancing and charging",
-      "module": "re.batteries",
-      "language": "en",
-      "learning_objective": "Explain what a battery management system watches and follow a charge at constant current and constant voltage.",
-      "prerequisites": [
-        "battery-models-and-state-of-charge",
-        "cascaded-loops-limits-and-anti-windup"
-      ]
-    },
-    {
       "slug": "wind-turbine-power-and-control-regions",
       "kind": "planned",
       "title": "Wind turbines: the power in the wind and the power curve",
@@ -1678,128 +1598,6 @@
       "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
       "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "per-unit-network-and-single-line-diagram",
-      "kind": "planned",
-      "title": "The network in per unit: from single-line diagram to impedance diagram",
-      "module": "ps.per-unit",
-      "language": "en",
-      "learning_objective": "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.",
-      "prerequisites": [
-        "three-phase-fundamentals"
-      ]
-    },
-    {
-      "slug": "lines-and-cables",
-      "kind": "planned",
-      "title": "Lines and cables: resistance, reactance and voltage drop",
-      "module": "ps.components",
-      "language": "en",
-      "learning_objective": "Find the voltage drop and the loss of a feeder from the power it carries.",
-      "prerequisites": [
-        "per-unit-network-and-single-line-diagram"
-      ]
-    },
-    {
-      "slug": "three-phase-transformer-connections",
-      "kind": "planned",
-      "title": "Transformers in the network: connections, vector groups and taps",
-      "module": "ps.transformers",
-      "language": "en",
-      "learning_objective": "Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.",
-      "prerequisites": [
-        "lines-and-cables",
-        "transformer-design-for-converters"
-      ]
-    },
-    {
-      "slug": "synchronous-generator-in-the-network",
-      "kind": "planned",
-      "title": "The synchronous generator in the network: a voltage behind a reactance",
-      "module": "ps.machines",
-      "language": "en",
-      "learning_objective": "Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance.",
-      "prerequisites": [
-        "per-unit-network-and-single-line-diagram",
-        "phasors-impedance-and-ac-power"
-      ]
-    },
-    {
-      "slug": "power-flow-problem-and-bus-admittance",
-      "kind": "planned",
-      "title": "The power-flow problem and the bus admittance matrix",
-      "module": "ps.power-flow",
-      "language": "en",
-      "learning_objective": "Build the bus admittance matrix of a small network and write the power-flow equations.",
-      "prerequisites": [
-        "lines-and-cables",
-        "three-phase-transformer-connections",
-        "vectors-matrices-and-state-space"
-      ]
-    },
-    {
-      "slug": "newton-raphson-power-flow",
-      "kind": "planned",
-      "title": "Newton-Raphson power flow: voltages, flows and losses",
-      "module": "ps.power-flow",
-      "language": "en",
-      "learning_objective": "Solve the course network in Python and interpret voltages, flows and losses.",
-      "prerequisites": [
-        "power-flow-problem-and-bus-admittance",
-        "synchronous-generator-in-the-network",
-        "python-for-engineering-calculations"
-      ]
-    },
-    {
-      "slug": "symmetrical-fault-currents",
-      "kind": "planned",
-      "title": "Three-phase faults and the short-circuit level",
-      "module": "ps.faults",
-      "language": "en",
-      "learning_objective": "Compute the three-phase fault current and the short-circuit level at a bus from a Thévenin equivalent.",
-      "prerequisites": [
-        "lines-and-cables",
-        "three-phase-transformer-connections",
-        "synchronous-generator-in-the-network",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "symmetrical-components",
-      "kind": "planned",
-      "title": "Symmetrical components: three balanced sets for one unbalanced one",
-      "module": "ps.faults",
-      "language": "en",
-      "learning_objective": "Decompose an unbalanced set into positive, negative and zero sequence and draw the sequence networks.",
-      "prerequisites": [
-        "three-phase-transformer-connections",
-        "complex-numbers-for-ac-circuits"
-      ]
-    },
-    {
-      "slug": "unbalanced-faults",
-      "kind": "planned",
-      "title": "Unbalanced faults: one phase to earth, two phases, two phases to earth",
-      "module": "ps.faults",
-      "language": "en",
-      "learning_objective": "Compute the currents of the unbalanced faults from the connected sequence networks.",
-      "prerequisites": [
-        "symmetrical-components",
-        "symmetrical-fault-currents"
-      ]
-    },
-    {
-      "slug": "overcurrent-protection-and-coordination",
-      "kind": "planned",
-      "title": "Overcurrent protection: seeing a fault and clearing it in order",
-      "module": "ps.protection",
-      "language": "en",
-      "learning_objective": "Set and grade two overcurrent relays on a radial feeder.",
-      "prerequisites": [
-        "symmetrical-fault-currents",
-        "unbalanced-faults"
-      ]
     },
     {
       "slug": "swing-equation-and-equal-area-criterion",
