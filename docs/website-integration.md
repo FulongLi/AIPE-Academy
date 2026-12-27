@@ -264,6 +264,8 @@ One paragraph per batch of lessons is added here as it is merged.
 
 **Batches 3 and 4, second part.** Four lesson pages are new (two English, two `-zh`), both lessons `draft`, the Chinese editions `machine-translation`: `hosting-capacity-and-voltage-rise` (module `re.integration`) and `renewable-system-design-study` (module `re.system-design`), with figures in `assets/academy/renewable-energy/grid-integration-and-systems/*.svg` (prefixes `re11-`, `re15-`). One figure of each is interactive, of kind `range`: `re11-rise` and `re15-sweep`. The generation beyond the 10 kW of the plant in `hosting-capacity-and-voltage-rise` is hypothetical, and the voltage band is the planning band of the course network; no page should present either as a connection study or as a standard's limit.
 
+**The last lesson.** Two lesson pages are new (one English, one `-zh`), `draft`, the Chinese edition `machine-translation`: `wind-generator-and-converter-concepts` (module `re.wind`), with figures in `assets/academy/renewable-energy/wind-energy/*.svg` (prefix `re10-`) and one interactive figure of kind `range`, `re10-split` (wind speed, nine steps from 4 m/s to 12 m/s, default 8 m/s). With it the fifteen lessons of the course are written and the map holds no planned entry of Renewable Energy.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.

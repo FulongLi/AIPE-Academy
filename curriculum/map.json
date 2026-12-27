@@ -655,7 +655,8 @@
           "lessons": [
             "wind-turbine-power-and-control-regions",
             "wind-turbine-power-and-control-regions-zh",
-            "wind-generator-and-converter-concepts"
+            "wind-generator-and-converter-concepts",
+            "wind-generator-and-converter-concepts-zh"
           ]
         },
         {
@@ -1419,20 +1420,6 @@
       "estimated_time": 10,
       "source_path": "_posts/2026-09-10-mission-profile-lifetime-estimation.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "wind-generator-and-converter-concepts",
-      "kind": "planned",
-      "title": "Wind generators and their converters",
-      "module": "re.wind",
-      "language": "en",
-      "learning_objective": "Compare doubly-fed and full-converter wind turbines.",
-      "prerequisites": [
-        "wind-turbine-power-and-control-regions",
-        "induction-machine-slip-and-equivalent-circuit",
-        "force-torque-and-back-emf",
-        "two-level-inverter-switching-states"
-      ]
     },
     {
       "slug": "introducing-the-basics-of-solid-state-transformer",

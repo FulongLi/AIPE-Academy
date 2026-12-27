@@ -126,4 +126,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Wind turbines: the power in the wind and the power curve](../wind-energy/wind-turbine-power-and-control-regions.md). Next: [Variability: ramps, smoothing and curtailment](variability-ramps-and-smoothing.md).
+Previous: [Wind generators and their converters](../wind-energy/wind-generator-and-converter-concepts.md). Next: [Variability: ramps, smoothing and curtailment](variability-ramps-and-smoothing.md).

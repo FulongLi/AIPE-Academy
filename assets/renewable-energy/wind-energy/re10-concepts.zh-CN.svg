@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 396.17" width="720" height="648.28" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">从风轮到电网的三种方式：不用变换器、变换器只通过一部分功率、变换器通过全部功率</title>
+<desc id="figure-desc">同一条电网母线上并排的三幅单线图。左：定速，风力机、发电机、电网。中：双馈，发电机定子直接接电网，标为转子的端子经两台背靠背的变换器接到电网。右：全功率变换器，风力机、发电机、两台背靠背的变换器、电网。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">从风轮到电网的三种方式：不用变换器、变换器只通过一部分功率、变换器通过全部功率</text>
+<text x="6" y="22.55" class="s secf">单线图；G 为发电机；齿轮箱和变压器没有画出。中间一种的变换器给转子绕组供电</text>
+<g transform="translate(0 11.61)">
+<polyline points="51,126 51,152" class="ink"/>
+<polyline points="51,204 51,360" class="ink"/>
+<polyline points="168,126 168,152" class="ink"/>
+<polyline points="168,204 168,360" class="ink"/>
+<polyline points="196.86,178 246,178 246,204" class="ink"/>
+<polyline points="246,256 246,282" class="ink"/>
+<polyline points="246,334 246,360" class="ink"/>
+<polyline points="363,126 363,152" class="ink"/>
+<polyline points="363,204 363,217" class="ink"/>
+<polyline points="363,269 363,282" class="ink"/>
+<polyline points="363,334 363,360" class="ink"/>
+<rect x="25" y="358.62" width="390" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 51 126 L 51 79.2" class="ink"/>
+<path d="M 48.4 76.6 C 48.4 75.17 49.57 74 51 74 C 52.43 74 53.6 75.17 53.6 76.6 C 53.6 78.03 52.43 79.2 51 79.2 C 49.57 79.2 48.4 78.03 48.4 76.6" class="ink"/>
+<path d="M 52.69 74 L 51 54.5 L 49.31 74 Z" class="ink"/>
+<path d="M 52.4 79.37 L 70.14 87.65 L 54.09 76.43 Z" class="ink"/>
+<path d="M 47.91 76.43 L 31.86 87.65 L 49.6 79.37 Z" class="ink"/>
+<path d="M 51 152 L 51 155.25" class="ink"/>
+<path d="M 51 200.75 L 51 204" class="ink"/>
+<path d="M 73.75 178 C 73.75 190.56 63.56 200.75 51 200.75 C 38.44 200.75 28.25 190.56 28.25 178 C 28.25 165.44 38.44 155.25 51 155.25 C 63.56 155.25 73.75 165.44 73.75 178" class="ink"/>
+<text x="51" y="180.64" class="s" text-anchor="middle">G</text>
+<path d="M 168 126 L 168 79.2" class="ink"/>
+<path d="M 165.4 76.6 C 165.4 75.17 166.57 74 168 74 C 169.43 74 170.6 75.17 170.6 76.6 C 170.6 78.03 169.43 79.2 168 79.2 C 166.57 79.2 165.4 78.03 165.4 76.6" class="ink"/>
+<path d="M 169.69 74 L 168 54.5 L 166.31 74 Z" class="ink"/>
+<path d="M 169.4 79.37 L 187.14 87.65 L 171.09 76.43 Z" class="ink"/>
+<path d="M 164.91 76.43 L 148.86 87.65 L 166.6 79.37 Z" class="ink"/>
+<path d="M 168 152 L 168 155.25" class="ink"/>
+<path d="M 168 200.75 L 168 204" class="ink"/>
+<path d="M 190.75 178 C 190.75 190.56 180.56 200.75 168 200.75 C 155.44 200.75 145.25 190.56 145.25 178 C 145.25 165.44 155.44 155.25 168 155.25 C 180.56 155.25 190.75 165.44 190.75 178" class="ink"/>
+<text x="168" y="180.64" class="s" text-anchor="middle">G</text>
+<path d="M 246 204 L 246 207.25" class="ink"/>
+<path d="M 246 252.75 L 246 256" class="ink"/>
+<path d="M 223.25 207.25 L 268.75 207.25 L 268.75 252.75 L 223.25 252.75 Z" class="ink"/>
+<path d="M 223.25 207.25 L 268.75 252.75" class="ink"/>
+<text x="261.6" y="215.39" class="s" text-anchor="middle">3~</text>
+<text x="228.2" y="249.89" class="s" text-anchor="middle">=</text>
+<path d="M 246 282 L 246 285.25" class="ink"/>
+<path d="M 246 330.75 L 246 334" class="ink"/>
+<path d="M 223.25 285.25 L 268.75 285.25 L 268.75 330.75 L 223.25 330.75 Z" class="ink"/>
+<path d="M 223.25 285.25 L 268.75 330.75" class="ink"/>
+<text x="263.8" y="293.39" class="s" text-anchor="middle">=</text>
+<text x="230.4" y="327.89" class="s" text-anchor="middle">3~</text>
+<path d="M 363 126 L 363 79.2" class="ink"/>
+<path d="M 360.4 76.6 C 360.4 75.17 361.57 74 363 74 C 364.43 74 365.6 75.17 365.6 76.6 C 365.6 78.03 364.43 79.2 363 79.2 C 361.57 79.2 360.4 78.03 360.4 76.6" class="ink"/>
+<path d="M 364.69 74 L 363 54.5 L 361.31 74 Z" class="ink"/>
+<path d="M 364.4 79.37 L 382.14 87.65 L 366.09 76.43 Z" class="ink"/>
+<path d="M 359.91 76.43 L 343.86 87.65 L 361.6 79.37 Z" class="ink"/>
+<path d="M 363 152 L 363 155.25" class="ink"/>
+<path d="M 363 200.75 L 363 204" class="ink"/>
+<path d="M 385.75 178 C 385.75 190.56 375.56 200.75 363 200.75 C 350.44 200.75 340.25 190.56 340.25 178 C 340.25 165.44 350.44 155.25 363 155.25 C 375.56 155.25 385.75 165.44 385.75 178" class="ink"/>
+<text x="363" y="180.64" class="s" text-anchor="middle">G</text>
+<path d="M 363 217 L 363 220.25" class="ink"/>
+<path d="M 363 265.75 L 363 269" class="ink"/>
+<path d="M 340.25 220.25 L 385.75 220.25 L 385.75 265.75 L 340.25 265.75 Z" class="ink"/>
+<path d="M 340.25 220.25 L 385.75 265.75" class="ink"/>
+<text x="378.6" y="228.39" class="s" text-anchor="middle">3~</text>
+<text x="345.2" y="262.89" class="s" text-anchor="middle">=</text>
+<path d="M 363 282 L 363 285.25" class="ink"/>
+<path d="M 363 330.75 L 363 334" class="ink"/>
+<path d="M 340.25 285.25 L 385.75 285.25 L 385.75 330.75 L 340.25 330.75 Z" class="ink"/>
+<path d="M 340.25 285.25 L 385.75 330.75" class="ink"/>
+<text x="380.8" y="293.39" class="s" text-anchor="middle">=</text>
+<text x="347.4" y="327.89" class="s" text-anchor="middle">3~</text>
+<circle cx="194" cy="178" r="2.86" class="ink white"/>
+<text x="220" y="374.44" class="" text-anchor="middle">电网</text>
+<text x="51" y="27.32" class="s" text-anchor="middle">定速</text>
+<text x="168" y="27.32" class="s" text-anchor="middle">双馈</text>
+<text x="220" y="164.31" class="" text-anchor="middle">转子绕组</text>
+<text x="162.15" y="271.75" class="s" text-anchor="end">定子</text>
+<text x="363" y="27.32" class="s" text-anchor="middle">全功率变换器</text>
+</g>
+<g transform="translate(0 392.5)">
+
+</g>
+</svg>
