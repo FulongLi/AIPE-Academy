@@ -52,7 +52,8 @@ G dynamics                    inertia constant 1.0 s on its rating; droop 4 %, g
 Case: generator on            G delivers 30 kW and holds bus 2 at 1.0 pu
 Case: island                  G carries 30 kW alone; load step 10 kW
 Converter in a dip            below 0.9 pu: 2 pu of reactive current per pu of missing voltage, within 1.2 pu in all
-Converter, voltage support    no reactive power within 2 % of nominal, all of it at 5 %; PLL bandwidth 20 Hz
+Converter, voltage support    no reactive power within 2 % of nominal, all of it at 5 %
+Converter, PLL                second-order loop, natural frequency 20 Hz (taken as its bandwidth), damping ratio 0.707
 Three-phase fault at bus 2    0.0100 + j0.0437 pu; 2.229 MVA, 3.22 kA from the grid
 Three-phase fault at bus 3    0.0900 + j0.0637 pu; 0.907 MVA, 1.31 kA from the grid
 Three-phase fault at bus 4    0.0500 + j0.0537 pu; 1.362 MVA, 1.97 kA from the grid
@@ -60,7 +61,7 @@ Short-circuit ratio at bus 4  123 for the one converter
 Weak connection               pure reactance for a ratio of 20, 10, 5, 3, 2, 1.5: 0.72 to 9.6 Ohm on the converter's base of 14.4 Ohm
 Voltage band                  5 % either side of nominal
 Relay law                     t = TMS * A / (M ** B - 1), M = current / pick-up current; A = 10 s, B = 1; grading margin 0.3 s
-Relay pick-up                 100 A on cable A, 180 A on the incomer of bus 2
+Relay pick-up                 100 A on cable A, 180 A on the incomer of bus 2; the relay of cable A set to 0.3 s for a three-phase fault at bus 3
 DC variant of feeder B        800 V between the poles; droop 5 % of that at rated current
 ```
 

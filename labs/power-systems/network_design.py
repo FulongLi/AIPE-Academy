@@ -94,7 +94,8 @@ LOAD_POWER_FACTOR = 0.9          # lagging; a constant-power load
 INVERTER = inverter_core.OperatingPoint()       # 800 V DC link, 400 V, 50 Hz, 10 kW at power factor 0.9
 CONVERTER_POWER = INVERTER.power                # W, injected at unity power factor in the base case
 CONVERTER_CURRENT_LIMIT = 1.2    # per unit of its rated current: what it can feed into a fault
-PLL_BANDWIDTH = 20.0             # Hz, of the phase-locked loop of the converter
+PLL_BANDWIDTH = 20.0             # Hz, of the phase-locked loop of the converter: the natural frequency of its second-order loop
+PLL_DAMPING = 0.707              # damping ratio of that loop
 DIP_THRESHOLD = 0.9              # per unit: below this voltage the converter gives reactive current
 DIP_GAIN = 2.0                   # per unit of reactive current for each per unit of voltage below nominal
 VOLT_VAR_DEADBAND = 0.02         # per unit either side of nominal without reactive power
@@ -111,7 +112,8 @@ G_XD_SUBTRANSIENT = 0.15         # per unit on its rating
 G_INERTIA_CONSTANT = 1.0         # s on its rating: kinetic energy at rated speed / rated apparent power
 G_DROOP = 0.04                   # per unit of frequency for rated power
 G_GOVERNOR_LAG = 0.5             # s, first-order lag between the frequency and the power of the prime mover
-G_DISPATCH = 30e3                # W that G delivers in the case "generator on", holding bus 2 at 1.0 pu
+G_VOLTAGE = 1.0                  # per unit: the voltage G holds at its terminals, bus 2
+G_DISPATCH = 30e3                # W that G delivers in the case "generator on", holding bus 2 at G_VOLTAGE
 ISLAND_LOAD = 30e3               # W that G carries alone on the island before a load step
 ISLAND_STEP = 10e3               # W, the load step on the island
 CONVERTER_DROOP = 0.04           # the same droop for the converter when it forms the grid of the island
@@ -124,6 +126,7 @@ RELAY_B = 1.0
 GRADING_MARGIN = 0.3             # s between two relays in series
 FEEDER_PICKUP = 100.0            # A, pick-up current of the relay of cable A at bus 2
 INCOMER_PICKUP = 180.0           # A, pick-up current of the relay of the incomer of bus 2
+FEEDER_OPERATING_TIME = 0.3      # s, the time the relay of cable A is set to for a three-phase fault at bus 3
 
 # ----------------------------------------------------------------------------- the DC variant of feeder B
 DC_VOLTAGE = INVERTER.v_dc       # V between the two poles: the DC link of the inverter
@@ -131,9 +134,9 @@ DC_DROOP = 0.05                  # per unit of the DC voltage for rated current,
 
 ASSUMED = [
     "Every parameter is representative and assumed; none is a manufacturer's value and none describes a real site.",
-    "The voltage band of 5 %, the relay law with its constants and pick-up currents, the converter's fault current of "
-    "1.2 times rated current and its reactive current in a voltage dip are assumed; they are no standard's and no grid "
-    "code's numbers.",
+    "The voltage band of 5 %, the relay law with its constants, pick-up currents and the time setting of the feeder "
+    "relay, the converter's fault current of 1.2 times rated current, its reactive current in a voltage dip and the "
+    "bandwidth and damping of its PLL are assumed; they are no standard's and no grid code's numbers.",
     "The grid behind bus 1 is a source behind a pure reactance; zero-sequence impedance equals positive-sequence "
     "impedance in T1 and is four times it in the cable.",
 ]
@@ -280,7 +283,7 @@ def design() -> dict:
                       "current_limit": q(CONVERTER_CURRENT_LIMIT, "pu"),
                       "fault_current": q(CONVERTER_CURRENT_LIMIT * converter_rated_current(), "A"),
                       "dc_link_voltage": q(INVERTER.v_dc, "V"), "droop": q(CONVERTER_DROOP, "pu"),
-                      "pll_bandwidth": q(PLL_BANDWIDTH, "Hz"), "dip_threshold": q(DIP_THRESHOLD, "pu"), "dip_gain": q(DIP_GAIN, "pu/pu"),
+                      "pll_bandwidth": q(PLL_BANDWIDTH, "Hz"), "pll_damping": q(PLL_DAMPING, "1"), "dip_threshold": q(DIP_THRESHOLD, "pu"), "dip_gain": q(DIP_GAIN, "pu/pu"),
                       "volt_var_deadband": q(VOLT_VAR_DEADBAND, "pu"), "volt_var_full": q(VOLT_VAR_FULL, "pu"),
                       "virtual_inertia": q(VIRTUAL_INERTIA, "s"), "base_impedance": q(converter_base_impedance(), "Ohm")},
         "weak_connection": [{"short_circuit_ratio": q(ratio, "1"), "reactance": q(weak_grid_reactance(ratio), "Ohm"),
@@ -292,14 +295,15 @@ def design() -> dict:
                       "xd_transient_common_base": q(generator_reactance(G_XD_TRANSIENT), "pu"),
                       "xd_subtransient_common_base": q(generator_reactance(G_XD_SUBTRANSIENT), "pu"),
                       "inertia_constant": q(G_INERTIA_CONSTANT, "s"), "droop": q(G_DROOP, "pu"), "governor_lag": q(G_GOVERNOR_LAG, "s"),
-                      "dispatch": q(G_DISPATCH, "W"), "island_load": q(ISLAND_LOAD, "W"), "island_step": q(ISLAND_STEP, "W")},
+                      "voltage": q(G_VOLTAGE, "pu"), "dispatch": q(G_DISPATCH, "W"), "island_load": q(ISLAND_LOAD, "W"), "island_step": q(ISLAND_STEP, "W")},
         "faults": {str(bus): {"thevenin_r": q(thevenin(bus).real, "pu"), "thevenin_x": q(thevenin(bus).imag, "pu"),
                               "fault_level": q(fault_level(bus), "VA"), "fault_current": q(fault_current(bus), "A")}
                    for bus in BUSES},
         "short_circuit_ratio_at_converter": q(short_circuit_ratio(), "1"),
         "limits": {"voltage_band": q(VOLTAGE_BAND, "pu"), "relay_law": RELAY_LAW, "relay_a": q(RELAY_A, "s"),
                    "relay_b": q(RELAY_B, "1"), "grading_margin": q(GRADING_MARGIN, "s"),
-                   "feeder_pickup": q(FEEDER_PICKUP, "A"), "incomer_pickup": q(INCOMER_PICKUP, "A")},
+                   "feeder_pickup": q(FEEDER_PICKUP, "A"), "incomer_pickup": q(INCOMER_PICKUP, "A"),
+                   "feeder_operating_time": q(FEEDER_OPERATING_TIME, "s")},
         "dc_variant": {"voltage": q(DC_VOLTAGE, "V"), "droop": q(DC_DROOP, "pu")},
         "assumed": ASSUMED,
     }
@@ -336,10 +340,11 @@ def table() -> list[str]:
                                  f"x_d'' {generator_reactance(G_XD_SUBTRANSIENT):.3f} pu"),
         ("G dynamics", f"inertia constant {G_INERTIA_CONSTANT:.1f} s on its rating; droop {G_DROOP * 100:.0f} %, governor lag {G_GOVERNOR_LAG:.1f} s; "
                        f"converter droop {CONVERTER_DROOP * 100:.0f} %, virtual inertia {VIRTUAL_INERTIA:.0f} s"),
-        ("Case: generator on", f"G delivers {G_DISPATCH / 1e3:.0f} kW and holds bus 2 at 1.0 pu"),
+        ("Case: generator on", f"G delivers {G_DISPATCH / 1e3:.0f} kW and holds bus 2 at {G_VOLTAGE:.1f} pu"),
         ("Case: island", f"G carries {ISLAND_LOAD / 1e3:.0f} kW alone; load step {ISLAND_STEP / 1e3:.0f} kW"),
         ("Converter in a dip", f"below {DIP_THRESHOLD:.1f} pu: {DIP_GAIN:.0f} pu of reactive current per pu of missing voltage, within {CONVERTER_CURRENT_LIMIT:.1f} pu in all"),
-        ("Converter, voltage support", f"no reactive power within {VOLT_VAR_DEADBAND * 100:.0f} % of nominal, all of it at {VOLT_VAR_FULL * 100:.0f} %; PLL bandwidth {PLL_BANDWIDTH:.0f} Hz"),
+        ("Converter, voltage support", f"no reactive power within {VOLT_VAR_DEADBAND * 100:.0f} % of nominal, all of it at {VOLT_VAR_FULL * 100:.0f} %"),
+        ("Converter, PLL", f"second-order loop, natural frequency {PLL_BANDWIDTH:.0f} Hz (taken as its bandwidth), damping ratio {PLL_DAMPING:.3f}"),
     ]
     for bus in (2, 3, 4):
         rows.append((f"Three-phase fault at bus {bus}", f"{pu(thevenin(bus))}; {fault_level(bus) / 1e6:.3f} MVA, {fault_current(bus) / 1e3:.2f} kA from the grid"))
@@ -350,7 +355,8 @@ def table() -> list[str]:
                               f"on the converter's base of {converter_base_impedance():.1f} Ohm"),
         ("Voltage band", f"{VOLTAGE_BAND * 100:.0f} % either side of nominal"),
         ("Relay law", f"{RELAY_LAW}; A = {RELAY_A:.0f} s, B = {RELAY_B:.0f}; grading margin {GRADING_MARGIN:.1f} s"),
-        ("Relay pick-up", f"{FEEDER_PICKUP:.0f} A on cable A, {INCOMER_PICKUP:.0f} A on the incomer of bus 2"),
+        ("Relay pick-up", f"{FEEDER_PICKUP:.0f} A on cable A, {INCOMER_PICKUP:.0f} A on the incomer of bus 2; "
+                          f"the relay of cable A set to {FEEDER_OPERATING_TIME:.1f} s for a three-phase fault at bus 3"),
         ("DC variant of feeder B", f"{DC_VOLTAGE:.0f} V between the poles; droop {DC_DROOP * 100:.0f} % of that at rated current"),
     ]
     width = max(len(name) for name, _ in rows)
