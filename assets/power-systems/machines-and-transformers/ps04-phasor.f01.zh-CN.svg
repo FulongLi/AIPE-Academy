@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 281.92" width="720" height="461.32" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">励磁越强，电动势越长：功率不变时功角变小，无功从吸收变为发出</title>
+<desc id="figure-desc">电动势为 1.50 pu 时的相量图。端电压 V 沿参考轴。电抗上的电压接在它的末端，与电流 I 垂直；电动势 E 使相量链闭合，超前 V 的功角为 73.7°。由于功率不变，E 的末端在各种励磁下都处在同一高度。电流为 74.7 A，超前 V 21.9°，发电机吸收无功：−19.3 kvar。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">励磁越强，电动势越长：功率不变时功角变小，无功从吸收变为发出</text>
+<text x="6" y="22.55" class="s secf">发电机组在 48 kW、端电压 1 pu 时的相量图，对应一个电动势值；电压为以其额定容量为基准的标幺值，电流另用比例尺。计算</text>
+<text x="6" y="33.18" class="s secf">结果，不是测量值</text>
+<g transform="translate(0 39.78)">
+<line x1="151.44" y1="108.89" x2="420" y2="108.89" class="zero thin"/>
+<polyline points="177.97,108.89 177.94,107.8 177.85,106.71 177.7,105.62 177.5,104.54 177.24,103.48 176.92,102.43 176.55,101.41 176.12,100.4 175.63,99.42 175.1,98.46 174.52,97.53 173.88,96.64 173.2,95.78 172.48,94.96 171.71,94.18 170.9,93.44 170.05,92.75 169.17,92.1 168.26,91.51 167.31,90.96 166.33,90.46 165.33,90.02 164.31,89.63 163.27,89.29" class="sec thin"/>
+<line x1="157.55" y1="108.89" x2="213.32" y2="108.89" class="s1 thick"/>
+<polygon points="217.6,108.89 213.32,107.09 213.32,110.69" class="s1f" style="stroke:none"/>
+<line x1="157.55" y1="108.89" x2="226.5" y2="81.12" class="s2 thick"/>
+<polygon points="230.47,79.52 225.83,79.45 227.17,82.79" class="s2f" style="stroke:none"/>
+<line x1="217.6" y1="108.89" x2="184.37" y2="26.39" class="s4 thick"/>
+<polygon points="182.77,22.42 182.7,27.06 186.04,25.72" class="s4f" style="stroke:none"/>
+<line x1="157.55" y1="108.89" x2="181.57" y2="26.53" class="s3 thick"/>
+<polygon points="182.77,22.42 179.85,26.03 183.3,27.03" class="s3f" style="stroke:none"/>
+<text x="187.57" y="118.48" class="" text-anchor="middle"><tspan font-style="italic">V</tspan></text>
+<text x="235.23" y="80.38" class="" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<text x="210.74" y="64.18" class="" text-anchor="middle">j<tspan font-style="italic">x</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">I</tspan></text>
+<text x="184.73" y="18.49" class="" text-anchor="middle"><tspan font-style="italic">E</tspan></text>
+<text x="178.66" y="95.62" class="s" text-anchor="middle">δ</text>
+<text x="6" y="195.54" class="num" text-anchor="start">电动势 1.50 pu：功角 73.7°</text>
+<text x="6" y="207.46" class="num" text-anchor="start">无功功率：−19.3 kvar</text>
+<text x="6" y="219.37" class="num" text-anchor="start">定子电流：74.7 A</text>
+<text x="6" y="231.29" class="num" text-anchor="start">发电机吸收无功</text>
+</g>
+<g transform="translate(0 278.25)">
+
+</g>
+</svg>

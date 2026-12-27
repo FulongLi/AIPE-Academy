@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps02-length",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "cable-length",
+    "kind": "range",
+    "label": {
+      "en": "Length of the cable",
+      "zh-CN": "电缆长度"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "ps02-length.f01",
+      "number": 100.0,
+      "value": {
+        "en": "100 m",
+        "zh-CN": "100 m"
+      },
+      "alt": {
+        "en": "Cable of 100 m, sending end at nominal voltage: voltage drop 0.92 %, far end at 0.991 pu, inside the band; loss 0.40 kW, current 64.7 A of a rating of 200 A.",
+        "zh-CN": "100 m 的电缆，首端为额定电压：电压降落 0.92 %，末端电压 0.991 pu，在允许范围内；损耗 0.40 kW，电流 64.7 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.991 pu",
+            "zh-CN": "0.991 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "0.40 kW",
+            "zh-CN": "0.40 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "inside the band",
+            "zh-CN": "在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f02",
+      "number": 200.0,
+      "value": {
+        "en": "200 m",
+        "zh-CN": "200 m"
+      },
+      "alt": {
+        "en": "Cable of 200 m, sending end at nominal voltage: voltage drop 1.87 %, far end at 0.982 pu, inside the band; loss 0.82 kW, current 65.3 A of a rating of 200 A.",
+        "zh-CN": "200 m 的电缆，首端为额定电压：电压降落 1.87 %，末端电压 0.982 pu，在允许范围内；损耗 0.82 kW，电流 65.3 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.982 pu",
+            "zh-CN": "0.982 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "0.82 kW",
+            "zh-CN": "0.82 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "inside the band",
+            "zh-CN": "在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f03",
+      "number": 300.0,
+      "value": {
+        "en": "300 m",
+        "zh-CN": "300 m"
+      },
+      "alt": {
+        "en": "Cable of 300 m, sending end at nominal voltage: voltage drop 2.83 %, far end at 0.972 pu, inside the band; loss 1.25 kW, current 66.0 A of a rating of 200 A.",
+        "zh-CN": "300 m 的电缆，首端为额定电压：电压降落 2.83 %，末端电压 0.972 pu，在允许范围内；损耗 1.25 kW，电流 66.0 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.972 pu",
+            "zh-CN": "0.972 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "1.25 kW",
+            "zh-CN": "1.25 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "inside the band",
+            "zh-CN": "在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length",
+      "number": 400.0,
+      "value": {
+        "en": "400 m",
+        "zh-CN": "400 m"
+      },
+      "alt": {
+        "en": "Cable of 400 m, sending end at nominal voltage: voltage drop 3.81 %, far end at 0.963 pu, inside the band; loss 1.71 kW, current 66.6 A of a rating of 200 A.",
+        "zh-CN": "400 m 的电缆，首端为额定电压：电压降落 3.81 %，末端电压 0.963 pu，在允许范围内；损耗 1.71 kW，电流 66.6 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.963 pu",
+            "zh-CN": "0.963 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "1.71 kW",
+            "zh-CN": "1.71 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "inside the band",
+            "zh-CN": "在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f05",
+      "number": 500.0,
+      "value": {
+        "en": "500 m",
+        "zh-CN": "500 m"
+      },
+      "alt": {
+        "en": "Cable of 500 m, sending end at nominal voltage: voltage drop 4.81 %, far end at 0.953 pu, inside the band; loss 2.18 kW, current 67.3 A of a rating of 200 A.",
+        "zh-CN": "500 m 的电缆，首端为额定电压：电压降落 4.81 %，末端电压 0.953 pu，在允许范围内；损耗 2.18 kW，电流 67.3 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.953 pu",
+            "zh-CN": "0.953 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "2.18 kW",
+            "zh-CN": "2.18 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "inside the band",
+            "zh-CN": "在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f06",
+      "number": 600.0,
+      "value": {
+        "en": "600 m",
+        "zh-CN": "600 m"
+      },
+      "alt": {
+        "en": "Cable of 600 m, sending end at nominal voltage: voltage drop 5.83 %, far end at 0.943 pu, below the band; loss 2.67 kW, current 68.0 A of a rating of 200 A.",
+        "zh-CN": "600 m 的电缆，首端为额定电压：电压降落 5.83 %，末端电压 0.943 pu，低于允许范围；损耗 2.67 kW，电流 68.0 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.943 pu",
+            "zh-CN": "0.943 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "2.67 kW",
+            "zh-CN": "2.67 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "below the band",
+            "zh-CN": "低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f07",
+      "number": 700.0,
+      "value": {
+        "en": "700 m",
+        "zh-CN": "700 m"
+      },
+      "alt": {
+        "en": "Cable of 700 m, sending end at nominal voltage: voltage drop 6.88 %, far end at 0.933 pu, below the band; loss 3.18 kW, current 68.8 A of a rating of 200 A.",
+        "zh-CN": "700 m 的电缆，首端为额定电压：电压降落 6.88 %，末端电压 0.933 pu，低于允许范围；损耗 3.18 kW，电流 68.8 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.933 pu",
+            "zh-CN": "0.933 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "3.18 kW",
+            "zh-CN": "3.18 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "below the band",
+            "zh-CN": "低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f08",
+      "number": 800.0,
+      "value": {
+        "en": "800 m",
+        "zh-CN": "800 m"
+      },
+      "alt": {
+        "en": "Cable of 800 m, sending end at nominal voltage: voltage drop 7.95 %, far end at 0.922 pu, below the band; loss 3.72 kW, current 69.6 A of a rating of 200 A.",
+        "zh-CN": "800 m 的电缆，首端为额定电压：电压降落 7.95 %，末端电压 0.922 pu，低于允许范围；损耗 3.72 kW，电流 69.6 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.922 pu",
+            "zh-CN": "0.922 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "3.72 kW",
+            "zh-CN": "3.72 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "below the band",
+            "zh-CN": "低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f09",
+      "number": 900.0,
+      "value": {
+        "en": "900 m",
+        "zh-CN": "900 m"
+      },
+      "alt": {
+        "en": "Cable of 900 m, sending end at nominal voltage: voltage drop 9.05 %, far end at 0.911 pu, below the band; loss 4.28 kW, current 70.4 A of a rating of 200 A.",
+        "zh-CN": "900 m 的电缆，首端为额定电压：电压降落 9.05 %，末端电压 0.911 pu，低于允许范围；损耗 4.28 kW，电流 70.4 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.911 pu",
+            "zh-CN": "0.911 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "4.28 kW",
+            "zh-CN": "4.28 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "below the band",
+            "zh-CN": "低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f10",
+      "number": 1000.0,
+      "value": {
+        "en": "1000 m",
+        "zh-CN": "1000 m"
+      },
+      "alt": {
+        "en": "Cable of 1000 m, sending end at nominal voltage: voltage drop 10.18 %, far end at 0.900 pu, below the band; loss 4.88 kW, current 71.3 A of a rating of 200 A.",
+        "zh-CN": "1000 m 的电缆，首端为额定电压：电压降落 10.18 %，末端电压 0.900 pu，低于允许范围；损耗 4.88 kW，电流 71.3 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.900 pu",
+            "zh-CN": "0.900 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "4.88 kW",
+            "zh-CN": "4.88 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "below the band",
+            "zh-CN": "低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f11",
+      "number": 1100.0,
+      "value": {
+        "en": "1100 m",
+        "zh-CN": "1100 m"
+      },
+      "alt": {
+        "en": "Cable of 1100 m, sending end at nominal voltage: voltage drop 11.34 %, far end at 0.889 pu, below the band; loss 5.50 kW, current 72.2 A of a rating of 200 A.",
+        "zh-CN": "1100 m 的电缆，首端为额定电压：电压降落 11.34 %，末端电压 0.889 pu，低于允许范围；损耗 5.50 kW，电流 72.2 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.889 pu",
+            "zh-CN": "0.889 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "5.50 kW",
+            "zh-CN": "5.50 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "below the band",
+            "zh-CN": "低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps02-length.f12",
+      "number": 1200.0,
+      "value": {
+        "en": "1200 m",
+        "zh-CN": "1200 m"
+      },
+      "alt": {
+        "en": "Cable of 1200 m, sending end at nominal voltage: voltage drop 12.54 %, far end at 0.877 pu, below the band; loss 6.16 kW, current 73.2 A of a rating of 200 A.",
+        "zh-CN": "1200 m 的电缆，首端为额定电压：电压降落 12.54 %，末端电压 0.877 pu，低于允许范围；损耗 6.16 kW，电流 73.2 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at the far end",
+            "zh-CN": "末端电压"
+          },
+          "value": {
+            "en": "0.877 pu",
+            "zh-CN": "0.877 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in the cable",
+            "zh-CN": "电缆损耗"
+          },
+          "value": {
+            "en": "6.16 kW",
+            "zh-CN": "6.16 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "below the band",
+            "zh-CN": "低于允许范围"
+          }
+        }
+      ]
+    }
+  ]
+}

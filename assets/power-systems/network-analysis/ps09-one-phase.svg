@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 370.58" width="720" height="606.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One phase to earth: the three sequence networks in series, so one current flows through all three</title>
+<desc id="figure-desc">One loop drawn from top to bottom: a voltage source of 1 per unit, the positive-sequence impedance 0.09 + j0.0637 pu, the negative-sequence impedance of the same value and the zero-sequence impedance 0.33 + j0.1187 pu, all in series, with a wire closing the loop at the left. The same current of 1.77 pu flows through all three; the current in the fault is three times that, 0.76 kA.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One phase to earth: the three sequence networks in series, so one current flows</text>
+<text x="6" y="23.83" class="t">through all three</text>
+<text x="6" y="34.47" class="s secf">Connection of the sequence networks for a fault of phase a to earth at bus 3, per unit on 100 kVA; the</text>
+<text x="6" y="45.1" class="s secf">source is the phase voltage before the fault. Calculated from assumed data, not measured</text>
+<g transform="translate(0 30.14)">
+<rect x="211.97" y="264.5" width="18.2" height="39" rx="2.44" class="accent f"/>
+<polyline points="221.07,76 221.07,102" class="ink"/>
+<polyline points="221.07,154 221.07,180" class="ink"/>
+<polyline points="221.07,232 221.07,258" class="ink"/>
+<polyline points="221.07,310 156.07,310 156.07,24 221.07,24" class="ink"/>
+<path d="M 221.07 63 L 221.07 76" class="ink"/>
+<path d="M 234.07 50 C 234.07 57.18 228.24 63 221.07 63 C 213.89 63 208.07 57.18 208.07 50 C 208.07 42.82 213.89 37 221.07 37 C 228.24 37 234.07 42.82 234.07 50 Z" class="ink"/>
+<path d="M 221.07 24 L 221.07 37" class="ink"/>
+<path d="M 213.92 50 C 216.26 41.94 218.73 41.94 221.07 50 C 223.41 58.06 225.88 58.06 228.22 50" class="ink"/>
+<path d="M 221.07 102 L 221.07 111.75" class="ink"/>
+<path d="M 221.07 144.25 L 221.07 154" class="ink"/>
+<path d="M 215.87 111.75 L 226.27 111.75 L 226.27 144.25 L 215.87 144.25 Z" class="ink"/>
+<path d="M 221.07 180 L 221.07 189.75" class="ink"/>
+<path d="M 221.07 222.25 L 221.07 232" class="ink"/>
+<path d="M 215.87 189.75 L 226.27 189.75 L 226.27 222.25 L 215.87 222.25 Z" class="ink"/>
+<path d="M 221.07 258 L 221.07 267.75" class="ink"/>
+<path d="M 221.07 300.25 L 221.07 310" class="ink"/>
+<path d="M 215.87 267.75 L 226.27 267.75 L 226.27 300.25 L 215.87 300.25 Z" class="ink"/>
+<line x1="143.07" y1="193" x2="143.07" y2="145.28" class="s1 thick"/>
+<polygon points="143.07,141 141.27,145.28 144.86,145.28" class="s1f" style="stroke:none"/>
+<text x="241.87" y="48.01" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
+<text x="241.87" y="57.94" class="secf" text-anchor="start">1 pu</text>
+<text x="234.07" y="126.01" class="" text-anchor="start">positive <tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="234.07" y="135.94" class="secf" text-anchor="start">0.09 + j0.0637 pu</text>
+<text x="234.07" y="204.01" class="" text-anchor="start">negative <tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="234.07" y="213.94" class="secf" text-anchor="start">0.09 + j0.0637 pu</text>
+<text x="234.07" y="282.01" class="" text-anchor="start">zero <tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="234.07" y="291.94" class="secf" text-anchor="start">0.33 + j0.1187 pu</text>
+<text x="138.52" y="169.75" class="s secf" text-anchor="end"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 343.81)">
+<text x="6" y="10.63" class="s secf">The loop holds 0.51 + j0.2462 pu, a magnitude of 0.566 pu: each sequence current is 1.77 pu, and the</text>
+<text x="6" y="21.27" class="s secf">current in the fault is three times that, 0.76 kA RMS.</text>
+</g>
+</svg>

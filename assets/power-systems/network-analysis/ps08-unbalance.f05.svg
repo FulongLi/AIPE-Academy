@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 408.15" width="720" height="667.88" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The further phase a departs from the other two, the larger the negative- and zero-sequence sets and the unbalance</title>
+<desc id="figure-desc">Four phasor pictures for phase a at 1 × the current of the other two. Top left: the three line currents, 64.2 / 64.2 / 64.2 A. Top right: the positive-sequence set, 64.2 A in each phase. Bottom left: the negative-sequence set, 0.0 A. Bottom right: the zero-sequence set, as large as the negative-sequence set. With phase a below the others these two sets point against phase a, with phase a above them they point along it, and when the three currents are equal both sets vanish. The unbalance, negative over positive, is 0.0 %.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The further phase a departs from the other two, the larger the negative- and</text>
+<text x="6" y="23.83" class="t">zero-sequence sets and the unbalance</text>
+<text x="6" y="34.47" class="s secf">Phasors of three line currents, phases b and c at 64.2 A RMS and phase a at a multiple of that, and of</text>
+<text x="6" y="45.1" class="s secf">their three sequence sets. The negative and the zero set are drawn 3 times larger. A calculation on</text>
+<text x="6" y="55.73" class="s secf">assumed data, not a measurement</text>
+<g transform="translate(0 62.33)">
+<text x="7" y="9.12" class="s secf" text-anchor="start">line currents a, b, c</text>
+<text x="7" y="19.84" class="num" text-anchor="start">64.2 / 64.2 / 64.2 A</text>
+<line x1="62" y1="87.45" x2="109.04" y2="87.45" class="s1 thick"/>
+<polygon points="113.32,87.45 109.04,85.65 109.04,89.25" class="s1f" style="stroke:none"/>
+<line x1="62" y1="87.45" x2="38.48" y2="128.19" class="s2 thick"/>
+<polygon points="36.34,131.89 40.03,129.09 36.92,127.29" class="s2f" style="stroke:none"/>
+<line x1="62" y1="87.45" x2="38.48" y2="46.71" class="s3 thick"/>
+<polygon points="36.34,43.01 36.92,47.61 40.03,45.81" class="s3f" style="stroke:none"/>
+<text x="120.52" y="90.23" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="32.6" y="141.16" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="32.6" y="39.3" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="227" y="9.12" class="s secf" text-anchor="start">positive sequence</text>
+<text x="227" y="19.84" class="num" text-anchor="start">64.2 A</text>
+<line x1="314" y1="87.45" x2="361.04" y2="87.45" class="s1 thick"/>
+<polygon points="365.32,87.45 361.04,85.65 361.04,89.25" class="s1f" style="stroke:none"/>
+<line x1="314" y1="87.45" x2="290.48" y2="128.19" class="s2 thick"/>
+<polygon points="288.34,131.89 292.03,129.09 288.92,127.29" class="s2f" style="stroke:none"/>
+<line x1="314" y1="87.45" x2="290.48" y2="46.71" class="s3 thick"/>
+<polygon points="288.34,43.01 288.92,47.61 292.03,45.81" class="s3f" style="stroke:none"/>
+<text x="339.66" y="97.04" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="310.43" y="117.8" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="310.43" y="62.66" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="7" y="167.46" class="s secf" text-anchor="start">negative sequence</text>
+<text x="7" y="178.18" class="num" text-anchor="start">0.0 A</text>
+<text x="110" y="231.79" class="s secf" text-anchor="middle">zero: no arrow</text>
+<text x="227" y="167.46" class="s secf" text-anchor="start">zero sequence</text>
+<text x="227" y="178.18" class="num" text-anchor="start">0.0 A</text>
+<text x="330" y="231.79" class="s secf" text-anchor="middle">zero: no arrow</text>
+<text x="6" y="295.71" class="num" text-anchor="start">unbalance, negative over positive: 0.0 %</text>
+</g>
+<g transform="translate(0 364.88)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">phase a</text>
+<line x1="65.86" y1="11.22" x2="79.3" y2="11.22" class="s2 thick"/>
+<text x="82.97" y="13.57" class="s">phase b</text>
+<line x1="125.72" y1="11.22" x2="139.16" y2="11.22" class="s3 thick"/>
+<text x="142.83" y="13.57" class="s">phase c</text>
+<text x="6" y="27.13" class="s secf">Phases b and c keep 64.2 A at their balanced angles; only the size of phase a changes. The negative and</text>
+<text x="6" y="37.77" class="s secf">the zero set are drawn 3 times larger than the line currents and the positive set.</text>
+</g>
+</svg>

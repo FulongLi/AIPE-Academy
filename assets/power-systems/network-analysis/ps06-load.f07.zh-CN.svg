@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 345.75" width="720" height="565.77" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">负载越重，母线 3 的电压越低，直至跌出允许范围；损耗比负载增长得更快</title>
+<desc id="figure-desc">两幅以母线 3 的负载为横轴的曲线图，负载从 5 kW 到 60 kW。上图是四条母线的电压：母线 1 保持 1 标幺值，母线 2 和母线 4 略有下降，母线 3 下降很快，在 40 kW 与 45 kW 之间穿过用虚线画出的允许范围下限 0.95 标幺值。下图是电网损耗，曲线向上弯曲。负载为 35 kW 时，母线 3 为 0.958 pu，损耗为 1.46 kW，电缆 A 的电流为 58.6 A。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">负载越重，母线 3 的电压越低，直至跌出允许范围；损耗比负载增长得更快</text>
+<text x="6" y="22.55" class="s secf">上：四条母线的电压（标幺值）。下：电网损耗（kW）。横轴都是母线 3 的负载，功率因数 0.9 滞后；40 kW 以外的负载是对设</text>
+<text x="6" y="33.18" class="s secf">计的变化。由假设数据计算，不是测量值</text>
+<g transform="translate(0 39.78)">
+<line x1="44" y1="131.96" x2="428" y2="131.96" class="grid thin"/>
+<text x="40.33" y="134.52" class="s secf num" text-anchor="end">0.92</text>
+<line x1="44" y1="77.22" x2="428" y2="77.22" class="grid thin"/>
+<text x="40.33" y="79.79" class="s secf num" text-anchor="end">0.96</text>
+<line x1="44" y1="22.48" x2="428" y2="22.48" class="grid thin"/>
+<text x="40.33" y="25.05" class="s secf num" text-anchor="end">1.00 pu</text>
+<line x1="44" y1="90.91" x2="428" y2="90.91" class="sec dash"/>
+<line x1="44" y1="216.53" x2="428" y2="216.53" class="grid thin"/>
+<text x="40.33" y="219.1" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="190.13" x2="428" y2="190.13" class="grid thin"/>
+<text x="40.33" y="192.7" class="s secf num" text-anchor="end">2</text>
+<line x1="44" y1="163.73" x2="428" y2="163.73" class="grid thin"/>
+<text x="40.33" y="166.3" class="s secf num" text-anchor="end">4 kW</text>
+<text x="44" y="225.7" class="s secf num" text-anchor="middle">0</text>
+<text x="104.95" y="225.7" class="s secf num" text-anchor="middle">10</text>
+<text x="165.9" y="225.7" class="s secf num" text-anchor="middle">20</text>
+<text x="226.86" y="225.7" class="s secf num" text-anchor="middle">30</text>
+<text x="287.81" y="225.7" class="s secf num" text-anchor="middle">40</text>
+<text x="348.76" y="225.7" class="s secf num" text-anchor="middle">50</text>
+<text x="409.71" y="225.7" class="s secf num" text-anchor="middle">60 kW</text>
+<line x1="257.33" y1="8.8" x2="257.33" y2="216.53" class="zero thin"/>
+<polyline points="74.48,22.48 104.95,22.48 135.43,22.48 165.9,22.48 196.38,22.48 226.86,22.48 257.33,22.48 287.81,22.48 318.29,22.48 348.76,22.48 379.24,22.48 409.71,22.48" class="s1 thick"/>
+<polyline points="74.48,23.1 104.95,25.09 135.43,27.11 165.9,29.15 196.38,31.21 226.86,33.31 257.33,35.43 287.81,37.58 318.29,39.76 348.76,41.97 379.24,44.22 409.71,46.51" class="s2 thick"/>
+<polyline points="74.48,17.65 104.95,19.63 135.43,21.64 165.9,23.67 196.38,25.73 226.86,27.81 257.33,29.92 287.81,32.07 318.29,34.24 348.76,36.45 379.24,38.68 409.71,40.96" class="s4 thick"/>
+<polyline points="74.48,29.27 104.95,37.51 135.43,45.84 165.9,54.29 196.38,62.84 226.86,71.52 257.33,80.31 287.81,89.23 318.29,98.28 348.76,107.47 379.24,116.81 409.71,126.29" class="s3 thick"/>
+<polyline points="74.48,215.64 104.95,214.64 135.43,212.86 165.9,210.26 196.38,206.82 226.86,202.5 257.33,197.25 287.81,191.05 318.29,183.85 348.76,175.6 379.24,166.26 409.71,155.78" class="ink thick"/>
+<circle cx="257.33" cy="22.48" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="257.33" cy="35.43" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="257.33" cy="29.92" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="257.33" cy="80.31" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="257.33" cy="197.25" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="216.53" x2="428" y2="216.53" class="zero thin"/>
+<text x="6" y="242.87" class="num" text-anchor="start">负载 35 kW：母线 3 电压 0.958 pu</text>
+<text x="6" y="254.79" class="num" text-anchor="start">母线 3 在允许范围内</text>
+<text x="6" y="266.71" class="num" text-anchor="start">电网损耗：1.46 kW</text>
+<text x="6" y="278.62" class="num" text-anchor="start">电缆 A：58.6 A，载流量 200 A</text>
+</g>
+<g transform="translate(0 325.58)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">母线 1</text>
+<line x1="59.99" y1="11.22" x2="73.44" y2="11.22" class="s2 thick"/>
+<text x="77.1" y="13.57" class="s">母线 2</text>
+<line x1="113.98" y1="11.22" x2="127.43" y2="11.22" class="s3 thick"/>
+<text x="131.09" y="13.57" class="s">母线 3</text>
+<line x1="167.97" y1="11.22" x2="181.42" y2="11.22" class="s4 thick"/>
+<text x="185.08" y="13.57" class="s">母线 4</text>
+<line x1="221.96" y1="11.22" x2="235.41" y2="11.22" class="ink thick"/>
+<text x="239.08" y="13.57" class="s">损耗</text>
+<line x1="267.74" y1="11.22" x2="281.19" y2="11.22" class="sec dash thick"/>
+<text x="284.85" y="13.57" class="s">假设的允许范围下限 0.95 pu</text>
+</g>
+</svg>

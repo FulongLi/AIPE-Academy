@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 174.96" width="720" height="286.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One Newton step: from the mismatch, through the Jacobian matrix, to a correction of the voltages</title>
+<desc id="figure-desc">A loop of blocks. The given powers P and Q enter a summing point, where the powers computed from the present voltages are subtracted: the result is the mismatch. A block solves the linear equations of the Jacobian matrix for the correction, the next block adds the correction to the voltage magnitudes and angles, and a return path computes the powers again. For the course network the loop is passed 4 times.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One Newton step: from the mismatch, through the Jacobian matrix, to a correction of</text>
+<text x="6" y="23.83" class="t">the voltages</text>
+<text x="6" y="34.47" class="s secf">Block diagram of the iteration. The powers of the buses are computed from the present voltages and</text>
+<text x="6" y="45.1" class="s secf">compared with the given ones. A method, drawn for the assumed network; not a measurement</text>
+<g transform="translate(0 13.18)">
+<line x1="4" y1="58" x2="57.3" y2="58" class="ink"/>
+<polygon points="61.58,58 57.3,56.2 57.3,59.8" class="inkf" style="stroke:none"/>
+<text x="30.96" y="54.33" class="s" text-anchor="middle">given <tspan font-style="italic">P</tspan>, <tspan font-style="italic">Q</tspan></text>
+<line x1="73.8" y1="58" x2="127.1" y2="58" class="ink"/>
+<polygon points="131.38,58 127.1,56.2 127.1,59.8" class="inkf" style="stroke:none"/>
+<text x="100.76" y="54.33" class="s" text-anchor="middle">Δ<tspan font-style="italic">P</tspan>, Δ<tspan font-style="italic">Q</tspan></text>
+<line x1="226.11" y1="58" x2="279.41" y2="58" class="ink"/>
+<polygon points="283.69,58 279.41,56.2 279.41,59.8" class="inkf" style="stroke:none"/>
+<text x="253.07" y="54.33" class="s" text-anchor="middle">Δ<tspan font-style="italic">x</tspan></text>
+<line x1="378.42" y1="58" x2="431.72" y2="58" class="ink"/>
+<polygon points="436,58 431.72,56.2 431.72,59.8" class="inkf" style="stroke:none"/>
+<text x="405.38" y="54.33" class="s" text-anchor="middle"><tspan font-style="italic">V</tspan>, θ</text>
+<circle cx="67.69" cy="58" r="6.11" class="ink white"/>
+<text x="59.13" y="65.7" class="s secf" text-anchor="end">+</text>
+<text x="70.74" y="71.08" class="s secf" text-anchor="start">−</text>
+<rect x="131.38" y="40.97" width="94.73" height="34.07" rx="3.06" class="accent f"/>
+<text x="178.74" y="55.59" class="" text-anchor="middle"><tspan font-style="italic">J</tspan>·Δ<tspan font-style="italic">x</tspan> = Δ<tspan font-style="italic">P</tspan>, Δ<tspan font-style="italic">Q</tspan></text>
+<text x="178.74" y="65.49" class="s secf" text-anchor="middle">solve</text>
+<rect x="283.69" y="40.97" width="94.73" height="34.07" rx="3.06" class="neutral f"/>
+<text x="331.06" y="55.59" class="" text-anchor="middle"><tspan font-style="italic">x</tspan> + Δ<tspan font-style="italic">x</tspan></text>
+<text x="331.06" y="65.49" class="s secf" text-anchor="middle">correct</text>
+<circle cx="383.92" cy="58" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="383.92,58 383.92,101.85" class="ink"/>
+<line x1="383.92" y1="101.85" x2="262.91" y2="101.85" class="ink"/>
+<polygon points="258.63,101.85 262.91,103.64 262.91,100.05" class="inkf" style="stroke:none"/>
+<rect x="192.98" y="84.81" width="65.66" height="34.07" rx="3.06" class="neutral f"/>
+<text x="225.81" y="99.44" class="" text-anchor="middle"><tspan font-style="italic">P</tspan>, <tspan font-style="italic">Q</tspan></text>
+<text x="225.81" y="109.34" class="s secf" text-anchor="middle">from Y and V</text>
+<line x1="192.98" y1="101.85" x2="67.69" y2="101.85" class="ink"/>
+<line x1="67.69" y1="101.85" x2="67.69" y2="68.39" class="ink"/>
+<polygon points="67.69,64.11 65.89,68.39 69.49,68.39" class="inkf" style="stroke:none"/>
+<text x="225.81" y="128.42" class="s secf" text-anchor="middle">repeat until the mismatch is small</text>
+</g>
+<g transform="translate(0 148.19)">
+<text x="6" y="10.63" class="s secf">x: the unknown angles θ and voltage magnitudes V. J: the Jacobian matrix. ΔP, ΔQ: the mismatch, given</text>
+<text x="6" y="21.27" class="s secf">minus computed.</text>
+</g>
+</svg>

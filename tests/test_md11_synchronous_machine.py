@@ -198,18 +198,14 @@ class SynchronousMachineFieldAndReluctanceTorque(LessonChecks, unittest.TestCase
                                              "windings-mmf-and-the-rotating-field.zh-CN.md", "force-torque-and-back-emf.zh-CN.md"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
-        # The lesson of the network model is not on main yet: it is neither linked nor named.
-        for language in ("en", "zh-CN"):
-            self.assertNotIn("synchronous-generator-in-the-network", self.text(language=language))
+        # The lesson of the network model (Power Systems) is linked in the foot, each edition to its own language.
+        self.assertIn("](../../power-systems/machines-and-transformers/synchronous-generator-in-the-network.md)", self.text())
+        self.assertIn("](../../power-systems/machines-and-transformers/synchronous-generator-in-the-network.zh-CN.md)", self.text(language="zh-CN"))
         self.assertTrue(any("assumed" in line for line in lab.analyse()["assumptions"]))
-        self.assertTrue(self.text().rstrip().endswith(
-            "This lesson builds on [Windings and the rotating field](../machine-fundamentals/windings-mmf-and-the-rotating-field.md). "
-            "Previous: [Volts-per-hertz control: changing the speed and keeping the flux](../drives-and-control/volts-per-hertz-control.md). "
-            "Next: [The permanent-magnet machine: magnets, flux linkage and back-EMF](pmsm-construction-flux-and-back-emf.md)."))
-        self.assertTrue(self.text(language="zh-CN").rstrip().endswith(
-            "本课以[绕组与旋转磁场](../machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md)为基础。"
-            "上一课：[恒压频比控制：变速而保持磁通](../drives-and-control/volts-per-hertz-control.zh-CN.md)。"
-            "下一课：[永磁同步电机：磁体、磁链与反电动势](pmsm-construction-flux-and-back-emf.zh-CN.md)。"))
+        self.assertIn("Previous: [Volts-per-hertz control: changing the speed and keeping the flux](../drives-and-control/volts-per-hertz-control.md). "
+                      "Next: [The permanent-magnet machine: magnets, flux linkage and back-EMF](pmsm-construction-flux-and-back-emf.md).", self.text())
+        self.assertIn("上一课：[恒压频比控制：变速而保持磁通](../drives-and-control/volts-per-hertz-control.zh-CN.md)。"
+                      "下一课：[永磁同步电机：磁体、磁链与反电动势](pmsm-construction-flux-and-back-emf.zh-CN.md)。", self.text(language="zh-CN"))
 
     def test_every_frame_of_the_load_angle_shows_what_the_lab_computes(self):
         d = lab.analyse()

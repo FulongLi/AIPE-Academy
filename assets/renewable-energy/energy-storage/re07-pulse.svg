@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 237.36" width="720" height="388.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A current pulse shows all three parameters: a step at once, a slow sag, and the voltage that is left</title>
+<desc id="figure-desc">A plot of voltage against time. The voltage rests at 422.4 V, drops at once by 9.6 V when the current begins, sags by a further 6.4 V along a curve that flattens, jumps back by the first amount when the current stops, and creeps up to a level a little below where it started.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A current pulse shows all three parameters: a step at once, a slow sag, and the</text>
+<text x="6" y="23.83" class="t">voltage that is left</text>
+<text x="6" y="34.47" class="s secf">Pack voltage in V against time; 25 A are drawn for 120 s from a state of charge of 50 %</text>
+<g transform="translate(0 33.91)">
+<rect x="55.2" y="14" width="182.4" height="150" class="accent" style="stroke:none"/>
+<line x1="40" y1="164" x2="420" y2="164" class="grid thin"/>
+<text x="36.33" y="166.57" class="s secf num" text-anchor="end">400</text>
+<line x1="40" y1="135.15" x2="420" y2="135.15" class="grid thin"/>
+<text x="36.33" y="137.72" class="s secf num" text-anchor="end">405</text>
+<line x1="40" y1="106.31" x2="420" y2="106.31" class="grid thin"/>
+<text x="36.33" y="108.87" class="s secf num" text-anchor="end">410</text>
+<line x1="40" y1="77.46" x2="420" y2="77.46" class="grid thin"/>
+<text x="36.33" y="80.03" class="s secf num" text-anchor="end">415</text>
+<line x1="40" y1="48.62" x2="420" y2="48.62" class="grid thin"/>
+<text x="36.33" y="51.18" class="s secf num" text-anchor="end">420</text>
+<line x1="40" y1="19.77" x2="420" y2="19.77" class="grid thin"/>
+<text x="36.33" y="22.34" class="s secf num" text-anchor="end">425 V</text>
+<line x1="40" y1="164" x2="420" y2="164" class="zero thin"/>
+<polyline points="40,34.77 55.2,34.77 55.2,90.15 58.24,92.57 61.28,94.83 64.32,96.95 67.36,98.93 70.4,100.79 73.44,102.53 76.48,104.16 79.52,105.69 82.56,107.12 85.6,108.46 88.64,109.72 91.68,110.9 94.72,112 97.76,113.04 100.8,114.01 103.84,114.92 106.88,115.77 109.92,116.57 112.96,117.32 116,118.03 119.04,118.69 122.08,119.31 125.12,119.89 128.16,120.44 131.2,120.96 134.24,121.44 137.28,121.9 140.32,122.32 143.36,122.73 146.4,123.11 149.44,123.46 152.48,123.8 155.52,124.11 158.56,124.41 161.6,124.69 164.64,124.96 167.68,125.21 170.72,125.44 173.76,125.67 176.8,125.88 179.84,126.08 182.88,126.27 185.92,126.45 188.96,126.62 192,126.78 195.04,126.93 198.08,127.07 201.12,127.21 204.16,127.34 207.2,127.47 210.24,127.59 213.28,127.7 216.32,127.81 219.36,127.91 222.4,128.01 225.44,128.11 228.48,128.2 231.52,128.29 234.56,128.37 237.6,73.07 240.64,70.73 243.68,68.54 246.72,66.5 249.76,64.58 252.8,62.79 255.84,61.12 258.88,59.55 261.92,58.08 264.96,56.71 268,55.43 271.04,54.23 274.08,53.11 277.12,52.06 280.16,51.07 283.2,50.15 286.24,49.29 289.28,48.49 292.32,47.74 295.36,47.03 298.4,46.38 301.44,45.76 304.48,45.18 307.52,44.64 310.56,44.14 313.6,43.67 316.64,43.23 319.68,42.81 322.72,42.43 325.76,42.06 328.8,41.73 331.84,41.41 334.88,41.11 337.92,40.84 340.96,40.58 344,40.34 347.04,40.11 350.08,39.9 353.12,39.7 356.16,39.51 359.2,39.34 362.24,39.18 365.28,39.02 368.32,38.88 371.36,38.75 374.4,38.63 377.44,38.51 380.48,38.4 383.52,38.3 386.56,38.2 389.6,38.11 392.64,38.03 395.68,37.95 398.72,37.88 401.76,37.81 404.8,37.75 407.84,37.69 410.88,37.63 413.92,37.58 416.96,37.53 420,37.48 420,37.48" class="s4 thick"/>
+<text x="61.2" y="62.46" class="s" text-anchor="start">9.6 V</text>
+<text x="168.64" y="98.77" class="s" text-anchor="start">6.4 V</text>
+<text x="55.2" y="173.17" class="s secf num" text-anchor="middle">0</text>
+<text x="146.4" y="173.17" class="s secf num" text-anchor="middle">60</text>
+<text x="237.6" y="173.17" class="s secf num" text-anchor="middle">120</text>
+<text x="328.8" y="173.17" class="s secf num" text-anchor="middle">180</text>
+<text x="420" y="173.17" class="s secf num" text-anchor="middle">240 s</text>
+</g>
+<g transform="translate(0 213.52)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s4 thick"/>
+<text x="23.11" y="17.23" class="s">pack voltage</text>
+<rect x="86.39" y="11.59" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="96.66" y="17.23" class="s">25 A drawn</text>
+</g>
+</svg>

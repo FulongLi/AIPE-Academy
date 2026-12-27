@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps04-phasor",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "emf",
+    "kind": "range",
+    "label": {
+      "en": "EMF of the generator set (its excitation)",
+      "zh-CN": "发电机组的电动势（励磁）"
+    }
+  },
+  "default": 7,
+  "steps": [
+    {
+      "frame": "ps04-phasor.f01",
+      "number": 1.5,
+      "value": {
+        "en": "1.50 pu",
+        "zh-CN": "1.50 pu"
+      },
+      "alt": {
+        "en": "EMF of 1.50 pu at 48 kW: power angle 73.7°, stator current 74.7 A; the machine absorbs reactive power, −19.3 kvar.",
+        "zh-CN": "电动势 1.50 pu，功率 48 kW：功角 73.7°，定子电流 74.7 A；发电机吸收无功，−19.3 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power angle",
+            "zh-CN": "功角"
+          },
+          "value": {
+            "en": "73.7°",
+            "zh-CN": "73.7°"
+          }
+        },
+        {
+          "label": {
+            "en": "Reactive power",
+            "zh-CN": "无功功率"
+          },
+          "value": {
+            "en": "−19.3 kvar",
+            "zh-CN": "−19.3 kvar"
+          }
+        },
+        {
+          "label": {
+            "en": "Stator current",
+            "zh-CN": "定子电流"
+          },
+          "value": {
+            "en": "74.7 A",
+            "zh-CN": "74.7 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps04-phasor.f02",
+      "number": 1.6,
+      "value": {
+        "en": "1.60 pu",
+        "zh-CN": "1.60 pu"
+      },
+      "alt": {
+        "en": "EMF of 1.60 pu at 48 kW: power angle 64.2°, stator current 70.8 A; the machine absorbs reactive power, −10.1 kvar.",
+        "zh-CN": "电动势 1.60 pu，功率 48 kW：功角 64.2°，定子电流 70.8 A；发电机吸收无功，−10.1 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power angle",
+            "zh-CN": "功角"
+          },
+          "value": {
+            "en": "64.2°",
+            "zh-CN": "64.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Reactive power",
+            "zh-CN": "无功功率"
+          },
+          "value": {
+            "en": "−10.1 kvar",
+            "zh-CN": "−10.1 kvar"
+          }
+        },
+        {
+          "label": {
+            "en": "Stator current",
+            "zh-CN": "定子电流"
+          },
+          "value": {
+            "en": "70.8 A",
+            "zh-CN": "70.8 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps04-phasor.f03",
+      "number": 1.75,
+      "value": {
+        "en": "1.75 pu",
+        "zh-CN": "1.75 pu"
+      },
+      "alt": {
+        "en": "EMF of 1.75 pu at 48 kW: power angle 55.4°, stator current 69.3 A; the machine exchanges almost no reactive power, −0.2 kvar.",
+        "zh-CN": "电动势 1.75 pu，功率 48 kW：功角 55.4°，定子电流 69.3 A；发电机几乎不交换无功，−0.2 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power angle",
+            "zh-CN": "功角"
+          },
+          "value": {
+            "en": "55.4°",
+            "zh-CN": "55.4°"
+          }
+        },
+        {
+          "label": {
+            "en": "Reactive power",
+            "zh-CN": "无功功率"
+          },
+          "value": {
+            "en": "−0.2 kvar",
+            "zh-CN": "−0.2 kvar"
+          }
+        },
+        {
+          "label": {
+            "en": "Stator current",
+            "zh-CN": "定子电流"
+          },
+          "value": {
+            "en": "69.3 A",
+            "zh-CN": "69.3 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps04-phasor.f04",
+      "number": 1.9,
+      "value": {
+        "en": "1.90 pu",
+        "zh-CN": "1.90 pu"
+      },
+      "alt": {
+        "en": "EMF of 1.90 pu at 48 kW: power angle 49.3°, stator current 70.2 A; the machine supplies reactive power, 8.0 kvar.",
+        "zh-CN": "电动势 1.90 pu，功率 48 kW：功角 49.3°，定子电流 70.2 A；发电机发出无功，8.0 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power angle",
+            "zh-CN": "功角"
+          },
+          "value": {
+            "en": "49.3°",
+            "zh-CN": "49.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Reactive power",
+            "zh-CN": "无功功率"
+          },
+          "value": {
+            "en": "8.0 kvar",
+            "zh-CN": "8.0 kvar"
+          }
+        },
+        {
+          "label": {
+            "en": "Stator current",
+            "zh-CN": "定子电流"
+          },
+          "value": {
+            "en": "70.2 A",
+            "zh-CN": "70.2 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps04-phasor.f05",
+      "number": 2.05,
+      "value": {
+        "en": "2.05 pu",
+        "zh-CN": "2.05 pu"
+      },
+      "alt": {
+        "en": "EMF of 2.05 pu at 48 kW: power angle 44.6°, stator current 72.7 A; the machine supplies reactive power, 15.3 kvar.",
+        "zh-CN": "电动势 2.05 pu，功率 48 kW：功角 44.6°，定子电流 72.7 A；发电机发出无功，15.3 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power angle",
+            "zh-CN": "功角"
+          },
+          "value": {
+            "en": "44.6°",
+            "zh-CN": "44.6°"
+          }
+        },
+        {
+          "label": {
+            "en": "Reactive power",
+            "zh-CN": "无功功率"
+          },
+          "value": {
+            "en": "15.3 kvar",
+            "zh-CN": "15.3 kvar"
+          }
+        },
+        {
+          "label": {
+            "en": "Stator current",
+            "zh-CN": "定子电流"
+          },
+          "value": {
+            "en": "72.7 A",
+            "zh-CN": "72.7 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps04-phasor.f06",
+      "number": 2.2,
+      "value": {
+        "en": "2.20 pu",
+        "zh-CN": "2.20 pu"
+      },
+      "alt": {
+        "en": "EMF of 2.20 pu at 48 kW: power angle 40.9°, stator current 76.3 A; the machine supplies reactive power, 22.1 kvar.",
+        "zh-CN": "电动势 2.20 pu，功率 48 kW：功角 40.9°，定子电流 76.3 A；发电机发出无功，22.1 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power angle",
+            "zh-CN": "功角"
+          },
+          "value": {
+            "en": "40.9°",
+            "zh-CN": "40.9°"
+          }
+        },
+        {
+          "label": {
+            "en": "Reactive power",
+            "zh-CN": "无功功率"
+          },
+          "value": {
+            "en": "22.1 kvar",
+            "zh-CN": "22.1 kvar"
+          }
+        },
+        {
+          "label": {
+            "en": "Stator current",
+            "zh-CN": "定子电流"
+          },
+          "value": {
+            "en": "76.3 A",
+            "zh-CN": "76.3 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps04-phasor.f07",
+      "number": 2.35,
+      "value": {
+        "en": "2.35 pu",
+        "zh-CN": "2.35 pu"
+      },
+      "alt": {
+        "en": "EMF of 2.35 pu at 48 kW: power angle 37.8°, stator current 80.6 A; the machine supplies reactive power, 28.6 kvar.",
+        "zh-CN": "电动势 2.35 pu，功率 48 kW：功角 37.8°，定子电流 80.6 A；发电机发出无功，28.6 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power angle",
+            "zh-CN": "功角"
+          },
+          "value": {
+            "en": "37.8°",
+            "zh-CN": "37.8°"
+          }
+        },
+        {
+          "label": {
+            "en": "Reactive power",
+            "zh-CN": "无功功率"
+          },
+          "value": {
+            "en": "28.6 kvar",
+            "zh-CN": "28.6 kvar"
+          }
+        },
+        {
+          "label": {
+            "en": "Stator current",
+            "zh-CN": "定子电流"
+          },
+          "value": {
+            "en": "80.6 A",
+            "zh-CN": "80.6 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps04-phasor",
+      "number": 2.5298,
+      "value": {
+        "en": "2.53 pu",
+        "zh-CN": "2.53 pu"
+      },
+      "alt": {
+        "en": "EMF of 2.53 pu at 48 kW: power angle 34.7°, stator current 86.6 A; the machine supplies reactive power, 36.0 kvar.",
+        "zh-CN": "电动势 2.53 pu，功率 48 kW：功角 34.7°，定子电流 86.6 A；发电机发出无功，36.0 kvar。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power angle",
+            "zh-CN": "功角"
+          },
+          "value": {
+            "en": "34.7°",
+            "zh-CN": "34.7°"
+          }
+        },
+        {
+          "label": {
+            "en": "Reactive power",
+            "zh-CN": "无功功率"
+          },
+          "value": {
+            "en": "36.0 kvar",
+            "zh-CN": "36.0 kvar"
+          }
+        },
+        {
+          "label": {
+            "en": "Stator current",
+            "zh-CN": "定子电流"
+          },
+          "value": {
+            "en": "86.6 A",
+            "zh-CN": "86.6 A"
+          }
+        }
+      ]
+    }
+  ]
+}

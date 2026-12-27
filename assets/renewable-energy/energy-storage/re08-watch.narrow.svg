@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 478.36" width="290" height="315.28" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The management system measures every cell and may do two things: lower the current, or open the contactor</title>
+<desc id="figure-desc">A single-line diagram from left to right: the battery, a contactor, the bidirectional converter and the DC bus. A block named battery management system below takes cell voltages, temperatures and the current from the battery, and gives a current limit to the converter and the command to open to the contactor.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The management system measures every</text>
+<text x="6" y="51.28" class="t">cell and may do two things: lower the</text>
+<text x="6" y="76.92" class="t">current, or open the contactor</text>
+<text x="6" y="101.12" class="s secf">The battery on one line, with what its</text>
+<text x="6" y="125.32" class="s secf">management system takes and gives</text>
+<g transform="translate(0 135.53)">
+<rect x="66.05" y="157" width="240" height="75" rx="6.07" class="accent f"/>
+<text x="186.05" y="179.48" class="s" text-anchor="middle">battery</text>
+<text x="186.05" y="200.34" class="s secf" text-anchor="middle">management</text>
+<text x="186.05" y="221.2" class="s secf" text-anchor="middle">system</text>
+<polyline points="126.05,67 156.05,67" class="ink"/>
+<polyline points="216.05,67 246.05,67" class="ink"/>
+<polyline points="306.05,67 351.05,67" class="ink"/>
+<rect x="348.09" y="22" width="5.92" height="90" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 126.05 67 L 111.05 67" class="ink"/>
+<path d="M 81.05 67 L 66.05 67" class="ink"/>
+<path d="M 111.05 55 L 111.05 79" class="ink"/>
+<path d="M 105.05 61 L 105.05 73" class="ink"/>
+<path d="M 87.05 55 L 87.05 79" class="ink"/>
+<path d="M 81.05 61 L 81.05 73" class="ink"/>
+<path d="M 102.05 67 L 99.05 67" class="ink"/>
+<path d="M 96.8 67 L 93.8 67" class="ink"/>
+<path d="M 91.55 67 L 88.55 67" class="ink"/>
+<path d="M 156.05 67 L 171.05 67" class="ink"/>
+<path d="M 216.05 67 L 201.05 67" class="ink"/>
+<path d="M 201.05 67 L 174.8 52.75" class="ink"/>
+<circle cx="171.05" cy="67" r="2.1" class="inkf" style="stroke:none"/>
+<circle cx="201.05" cy="67" r="2.1" class="inkf" style="stroke:none"/>
+<path d="M 246.05 67 L 249.8 67" class="ink"/>
+<path d="M 302.3 67 L 306.05 67" class="ink"/>
+<path d="M 249.8 93.25 L 249.8 40.75 L 302.3 40.75 L 302.3 93.25 Z" class="ink"/>
+<path d="M 249.8 93.25 L 302.3 40.75" class="ink"/>
+<text x="257.85" y="56.07" class="s" text-anchor="middle">=</text>
+<text x="294.24" y="89.95" class="s" text-anchor="middle">=</text>
+<line x1="96.05" y1="97" x2="96.05" y2="146.38" class="s2"/>
+<polygon points="96.05,157 100.51,146.38 91.59,146.38" class="s2f" style="stroke:none"/>
+<line x1="186.05" y1="157" x2="186.05" y2="92.62" class="s1"/>
+<polygon points="186.05,82 181.59,92.62 190.51,92.62" class="s1f" style="stroke:none"/>
+<line x1="276.05" y1="157" x2="276.05" y2="107.62" class="s1"/>
+<polygon points="276.05,97 271.59,107.62 280.51,107.62" class="s1f" style="stroke:none"/>
+<text x="96.05" y="41.83" class="" text-anchor="middle">battery</text>
+<text x="186.05" y="38.83" class="" text-anchor="middle">contactor</text>
+<text x="291.05" y="27.58" class="" text-anchor="middle">converter</text>
+<text x="358.55" y="43.26" class="" text-anchor="start">DC bus</text>
+<text x="90.8" y="133.26" class="s secf" text-anchor="end"><tspan font-style="italic">v</tspan>, <tspan font-style="italic">T</tspan>, <tspan font-style="italic">i</tspan></text>
+</g>
+<g transform="translate(0 376.63)">
+<line x1="6" y1="28.87" x2="39.38" y2="28.87" class="s2 thick"/>
+<text x="48.48" y="34.21" class="s">measured: cell voltages, temperatures,</text>
+<text x="48.48" y="60.08" class="s">current</text>
+<line x1="6" y1="80.61" x2="39.38" y2="80.61" class="s1 thick"/>
+<text x="48.48" y="85.95" class="s">current limit, command to open</text>
+</g>
+</svg>

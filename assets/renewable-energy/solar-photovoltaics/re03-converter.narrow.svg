@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 361.62" width="290" height="238.34" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The boost converter holds the array at the voltage the tracker asks for</title>
+<desc id="figure-desc">A circuit. A photovoltaic array at the left, with a capacitor across it, feeds an inductor in the upper line. After the inductor a transistor leads down to the lower line and a diode leads on to a capacitor, which is the DC bus. A block named tracker below the circuit takes the voltage and the current of the array and sets the duty cycle of the transistor.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The boost converter holds the array at</text>
+<text x="6" y="51.28" class="t">the voltage the tracker asks for</text>
+<text x="6" y="75.48" class="s secf">The array on the 800 V bus; the duty cycle of</text>
+<text x="6" y="99.68" class="s secf">the switch sets the array voltage</text>
+<g transform="translate(0 106.13)">
+<rect x="176.93" y="187" width="90" height="45" rx="6.07" class="accent f"/>
+<text x="221.93" y="215.34" class="s" text-anchor="middle">tracker</text>
+<polyline points="34.43,67 34.43,52 154.43,52" class="ink"/>
+<polyline points="109.43,52 109.43,67" class="ink"/>
+<polyline points="214.43,52 259.43,52 304.43,52" class="ink"/>
+<polyline points="259.43,52 259.43,67" class="ink"/>
+<polyline points="364.43,52 409.43,52 409.43,67" class="ink"/>
+<polyline points="34.43,127 34.43,142 409.43,142 409.43,127" class="ink"/>
+<polyline points="109.43,127 109.43,142" class="ink"/>
+<polyline points="259.43,127 259.43,142" class="ink"/>
+<path d="M 34.43 67 L 34.43 74.5" class="ink"/>
+<path d="M 34.43 119.5 L 34.43 127" class="ink"/>
+<path d="M 50.93 74.5 L 17.93 74.5 L 17.93 119.5 L 50.93 119.5 Z" class="ink"/>
+<path d="M 50.93 74.5 L 34.43 91 L 17.93 74.5" class="ink"/>
+<path d="M 50.93 100 L 17.93 100" class="ink"/>
+<path d="M 50.93 109.75 L 17.93 109.75" class="ink"/>
+<path d="M 34.43 100 L 34.43 119.5" class="ink"/>
+<path d="M 68.93 75.25 L 61.19 81.17" class="ink"/>
+<path d="M 56.18 85 L 62.72 83.17 L 59.66 79.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 68.93 88.75 L 61.19 94.67" class="ink"/>
+<path d="M 56.18 98.5 L 62.72 96.67 L 59.66 92.67 Z" class="inkf" style="stroke:none"/>
+<path d="M 109.43 67 L 109.43 92.5" class="ink"/>
+<path d="M 109.43 101.5 L 109.43 127" class="ink"/>
+<path d="M 94.43 92.5 L 124.43 92.5" class="ink"/>
+<path d="M 94.43 101.5 L 124.43 101.5" class="ink"/>
+<path d="M 196.43 52 C 196.43 50.41 197.06 48.88 198.19 47.76 C 199.31 46.63 200.84 46 202.43 46 C 204.02 46 205.55 46.63 206.68 47.76 C 207.8 48.88 208.43 50.41 208.43 52" class="ink"/>
+<path d="M 184.43 52 C 184.43 48.69 187.12 46 190.43 46 C 193.75 46 196.43 48.69 196.43 52" class="ink"/>
+<path d="M 172.43 52 C 172.43 48.69 175.12 46 178.43 46 C 181.75 46 184.43 48.69 184.43 52" class="ink"/>
+<path d="M 160.43 52 C 160.43 48.69 163.12 46 166.43 46 C 168.02 46 169.55 46.63 170.68 47.76 C 171.8 48.88 172.43 50.41 172.43 52" class="ink"/>
+<path d="M 214.43 52 L 208.43 52" class="ink"/>
+<path d="M 154.43 52 L 160.43 52" class="ink"/>
+<path d="M 274.43 89.5 L 281.93 104.5" class="ink"/>
+<path d="M 266.93 104.5 L 274.43 89.5" class="ink"/>
+<path d="M 281.93 104.5 L 266.93 104.5" class="ink"/>
+<path d="M 266.93 89.5 L 281.93 89.5" class="ink"/>
+<path d="M 259.43 119.5 L 274.43 119.5" class="ink"/>
+<path d="M 274.43 74.5 L 259.43 74.5" class="ink"/>
+<path d="M 259.43 67 L 259.43 86.5" class="ink"/>
+<path d="M 259.43 127 L 259.43 97" class="ink"/>
+<path d="M 274.43 119.5 L 274.43 74.5" class="ink"/>
+<path d="M 244.43 104.5 L 244.43 112" class="ink"/>
+<path d="M 239.93 112 L 239.93 82" class="ink"/>
+<path d="M 221.93 112 L 239.93 112" class="ink"/>
+<path d="M 244.43 107.5 L 259.43 107.5" class="ink"/>
+<path d="M 244.43 86.5 L 259.43 86.5" class="ink"/>
+<path d="M 248.93 97 L 259.43 97" class="ink"/>
+<path d="M 248.93 97 L 255.46 99.84 L 255.46 94.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 244.43 93.25 L 244.43 100.75" class="ink"/>
+<path d="M 244.43 82 L 244.43 89.5" class="ink"/>
+<path d="M 261.71 119.5 C 261.71 120.75 260.69 121.77 259.43 121.77 C 258.17 121.77 257.15 120.75 257.15 119.5 C 257.15 118.25 258.17 117.23 259.43 117.23 C 260.69 117.23 261.71 118.25 261.71 119.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 261.71 74.5 C 261.71 75.75 260.69 76.77 259.43 76.77 C 258.17 76.77 257.15 75.75 257.15 74.5 C 257.15 73.25 258.17 72.23 259.43 72.23 C 260.69 72.23 261.71 73.25 261.71 74.5 Z" class="inkf" style="stroke:none"/>
+<path d="M 341.93 52 L 326.93 59.5" class="ink"/>
+<path d="M 326.93 44.5 L 341.93 52" class="ink"/>
+<path d="M 326.93 59.5 L 326.93 44.5" class="ink"/>
+<path d="M 341.93 44.5 L 341.93 59.5" class="ink"/>
+<path d="M 364.43 52 L 304.43 52" class="ink"/>
+<path d="M 409.43 67 L 409.43 92.5" class="ink"/>
+<path d="M 409.43 101.5 L 409.43 127" class="ink"/>
+<path d="M 394.43 92.5 L 424.43 92.5" class="ink"/>
+<path d="M 394.43 101.5 L 424.43 101.5" class="ink"/>
+<line x1="64.43" y1="142" x2="64.43" y2="198.88" class="s2"/>
+<polygon points="64.43,209.5 68.89,198.88 59.97,198.88" class="s2f" style="stroke:none"/>
+<line x1="64.43" y1="209.5" x2="166.31" y2="209.5" class="s2"/>
+<polygon points="176.93,209.5 166.31,205.04 166.31,213.96" class="s2f" style="stroke:none"/>
+<line x1="221.93" y1="187" x2="221.93" y2="122.62" class="s2"/>
+<polygon points="221.93,112 217.47,122.62 226.39,122.62" class="s2f" style="stroke:none"/>
+<circle cx="109.43" cy="52" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="259.43" cy="52" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="109.43" cy="142" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="259.43" cy="142" r="2.55" class="inkf" style="stroke:none"/>
+<text x="43.43" y="40.33" class="" text-anchor="middle">array</text>
+<text x="133.43" y="103.26" class="" text-anchor="start"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">in</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="184.43" y="32.83" class="" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="290.93" y="103.26" class="" text-anchor="start"><tspan font-style="italic">Q</tspan></text>
+<text x="334.43" y="31.33" class="" text-anchor="middle"><tspan font-style="italic">D</tspan></text>
+<text x="385.43" y="92.83" class="" text-anchor="end">DC bus</text>
+<text x="385.43" y="113.69" class="secf" text-anchor="end">800 V</text>
+<text x="120.68" y="231.44" class="s secf" text-anchor="middle"><tspan font-style="italic">v</tspan>, <tspan font-style="italic">i</tspan></text>
+<text x="227.18" y="170.76" class="s secf" text-anchor="start"><tspan font-style="italic">d</tspan></text>
+</g>
+<g transform="translate(0 352.52)">
+
+</g>
+</svg>

@@ -140,4 +140,4 @@ python labs/machines-and-drives/md_synchronous_machine.py --voltage 205
 - A. E. Fitzgerald, C. Kingsley, S. D. Umans, *Electric Machinery*, 第 6 版, McGraw-Hill, 2003：同步电机一章。
 - S. J. Chapman, *Electric Machinery Fundamentals*, 第 5 版, McGraw-Hill, 2012：同步发电机和同步电动机两章。
 
-本课以[绕组与旋转磁场](../machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md)为基础。上一课：[恒压频比控制：变速而保持磁通](../drives-and-control/volts-per-hertz-control.zh-CN.md)。下一课：[永磁同步电机：磁体、磁链与反电动势](pmsm-construction-flux-and-back-emf.zh-CN.md)。
+本课以[绕组与旋转磁场](../machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md)和[电网中的同步发电机：电抗后的电动势](../../power-systems/machines-and-transformers/synchronous-generator-in-the-network.zh-CN.md)为基础，后者讲授电网模型的相量图和功角。上一课：[恒压频比控制：变速而保持磁通](../drives-and-control/volts-per-hertz-control.zh-CN.md)。下一课：[永磁同步电机：磁体、磁链与反电动势](pmsm-construction-flux-and-back-emf.zh-CN.md)。

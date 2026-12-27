@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 537.19" width="290" height="354.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Kinds of storage differ most in how long they last: from seconds to months</title>
+<desc id="figure-desc">A map with duration on the horizontal axis, from a hundredth of a second to ten million seconds, and power on the vertical axis, from a hundred watts to a gigawatt. Five numbered boxes stand from left to right: 1 capacitor, 1 s to 100 s; 2 flywheel, 10 s to 1000 s; 3 battery, 1000 s to 10^5 s; 4 pumped hydro, 10^4 s to 10^5 s; 5 hydrogen, 10^5 s to 10^7 s. Two dots mark the stores of the plant: its DC link at the far left, its battery inside box 3.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Kinds of storage differ most in how</text>
+<text x="6" y="51.28" class="t">long they last: from seconds to months</text>
+<text x="6" y="75.48" class="s secf">Power against duration at that power, both on</text>
+<text x="6" y="99.68" class="s secf">logarithmic axes; orders of magnitude,</text>
+<text x="6" y="123.88" class="s secf">assumed. Slanted lines: equal energy</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="176.86" x2="420" y2="176.86" class="grid thin"/>
+<text x="54" y="182.7" class="s secf num" text-anchor="end">1 kW</text>
+<line x1="58" y1="95.43" x2="420" y2="95.43" class="grid thin"/>
+<text x="54" y="101.27" class="s secf num" text-anchor="end">1 MW</text>
+<line x1="58" y1="14" x2="420" y2="14" class="grid thin"/>
+<text x="54" y="19.84" class="s secf num" text-anchor="end">1 GW</text>
+<line x1="58" y1="14" x2="58" y2="204" class="grid thin"/>
+<line x1="98.22" y1="14" x2="98.22" y2="204" class="grid thin"/>
+<line x1="138.44" y1="14" x2="138.44" y2="204" class="grid thin"/>
+<line x1="178.67" y1="14" x2="178.67" y2="204" class="grid thin"/>
+<line x1="218.89" y1="14" x2="218.89" y2="204" class="grid thin"/>
+<line x1="259.11" y1="14" x2="259.11" y2="204" class="grid thin"/>
+<line x1="299.33" y1="14" x2="299.33" y2="204" class="grid thin"/>
+<line x1="339.56" y1="14" x2="339.56" y2="204" class="grid thin"/>
+<line x1="379.78" y1="14" x2="379.78" y2="204" class="grid thin"/>
+<line x1="420" y1="14" x2="420" y2="204" class="grid thin"/>
+<line x1="58" y1="204" x2="420" y2="204" class="zero thin"/>
+<polyline points="58,26.04 321.71,204" class="sec dash"/>
+<polyline points="160.82,14 420,188.9" class="sec dash"/>
+<polyline points="281.49,14 420,107.47" class="sec dash"/>
+<rect x="138.44" y="95.43" width="80.44" height="81.43" rx="2" class="o s1 thick"/>
+<text x="146.79" y="168.51" class="s num" text-anchor="start">1</text>
+<rect x="178.67" y="68.29" width="80.44" height="81.43" rx="2" class="o s2 thick"/>
+<text x="187.01" y="88.31" class="s num" text-anchor="start">2</text>
+<rect x="259.11" y="41.14" width="80.44" height="135.71" rx="2" class="o s3 thick"/>
+<text x="267.46" y="61.17" class="s num" text-anchor="start">3</text>
+<rect x="299.33" y="14.00" width="40.22" height="54.29" rx="2" class="o s4 thick"/>
+<text x="331.21" y="34.03" class="s num" text-anchor="end">4</text>
+<rect x="339.56" y="14.00" width="80.44" height="81.43" rx="2" class="o sec thick"/>
+<text x="411.66" y="87.08" class="s num" text-anchor="end">5</text>
+<circle cx="78.32" cy="149.71" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="289.7" cy="149.43" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="224.86" class="s secf num" text-anchor="middle">0.01 s</text>
+<text x="138.44" y="224.86" class="s secf num" text-anchor="middle">1 s</text>
+<text x="218.89" y="224.86" class="s secf num" text-anchor="middle">100 s</text>
+<text x="299.33" y="224.86" class="s secf num" text-anchor="middle">10⁴ s</text>
+<text x="379.78" y="224.86" class="s secf num" text-anchor="middle">10⁶ s</text>
+</g>
+<g transform="translate(0 378.71)">
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="o s1 f"/>
+<text x="30.12" y="39.22" class="s">1 capacitor</text>
+<rect x="146.93" y="26.37" width="15.02" height="15.02" rx="3.03" class="o s2 f"/>
+<text x="171.06" y="39.22" class="s">2 flywheel</text>
+<rect x="278.52" y="26.37" width="15.02" height="15.02" rx="3.03" class="o s3 f"/>
+<text x="302.64" y="39.22" class="s">3 battery</text>
+<rect x="6" y="52.24" width="15.02" height="15.02" rx="3.03" class="o s4 f"/>
+<text x="30.12" y="65.09" class="s">4 pumped hydro</text>
+<rect x="174.97" y="52.24" width="15.02" height="15.02" rx="3.03" class="o sec f"/>
+<text x="199.1" y="65.09" class="s">5 hydrogen</text>
+<circle cx="13.51" cy="85.62" r="6.07" class="inkf" style="stroke:none"/>
+<text x="30.12" y="90.96" class="s">DC link of the plant</text>
+<circle cx="13.51" cy="111.49" r="6.07" class="s4f" style="stroke:none"/>
+<text x="30.12" y="116.83" class="s">battery of the plant</text>
+<line x1="6" y1="137.36" x2="39.38" y2="137.36" class="sec dash thick"/>
+<text x="48.48" y="142.7" class="s">1 kWh, 1 MWh, 1 GWh</text>
+</g>
+</svg>
