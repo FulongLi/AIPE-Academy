@@ -53,7 +53,7 @@ class GridFollowingConverter(course.LessonChecks, unittest.TestCase):
     # ---- the givens are the running design, and the lab restates none of it
     def test_the_givens_are_the_running_design(self):
         self.assertEqual([nd.INVERTER.v_ll_rms, nd.INVERTER.power, nd.INVERTER.power_factor, nd.CONVERTER_POWER, nd.PLL_BANDWIDTH], [400.0, 10e3, 0.9, 10e3, 20.0])
-        self.assertEqual(lab.DAMPING, getattr(nd, "PLL_DAMPING", 0.707))
+        self.assertEqual(lab.DAMPING, nd.PLL_DAMPING)
         self.assertEqual(lab.DAMPING, 0.707)
         self.assertEqual((lab.BANDWIDTHS[0], lab.BANDWIDTHS[-1], len(lab.BANDWIDTHS)), (5.0, 100.0, 8))
         self.assertIn(nd.PLL_BANDWIDTH, lab.BANDWIDTHS)
@@ -62,7 +62,7 @@ class GridFollowingConverter(course.LessonChecks, unittest.TestCase):
         self.assertTrue(inputs["bandwidth_is_design"])
         source = (course.ROOT / "labs/power-systems/ps_pll.py").read_text(encoding="utf-8")
         # The lab's constants: its name, its texts, the steps of the figure, and the damping ratio read from the design.
-        self.assertIsNone(re.search(r"^[A-Z_]+ = (?!\"|\(5\.0, |list|\[|getattr\(nd, \"PLL_DAMPING\")", source, flags=re.M), "a lab restates no parameter of the network")
+        self.assertIsNone(re.search(r"^[A-Z_]+ = (?!\"|\(5\.0, |list|\[|nd\.PLL_DAMPING)", source, flags=re.M), "a lab restates no parameter of the network")
 
     def test_the_plan_s_numbers_come_out_of_the_lab(self):
         quoted = self.quoted()
