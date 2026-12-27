@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320.06" width="720" height="523.73" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A voltage source answers a larger load with more current; a current source answers it with less voltage</title>
+<desc id="figure-desc">A plot of voltage against current. The voltage source is a nearly level line at 1 per unit that turns straight down at the current limit of 19.2 amperes. The current source is an upright line at 7.2 amperes. Two rays from the origin are the load before and after the step. The voltage source moves along its level line from 7.2 to 11.5 amperes; the current source moves down its upright line to 0.625 per unit.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A voltage source answers a larger load with more current; a current source answers</text>
+<text x="6" y="23.83" class="t">it with less voltage</text>
+<text x="6" y="34.47" class="s secf">Terminal voltage in pu of nominal against phase current in A (RMS) for the converter as a voltage source</text>
+<text x="6" y="45.1" class="s secf">and as a current source, with the load as a resistance before and after the step from 5 kW to 8 kW.</text>
+<text x="6" y="55.73" class="s secf">Calculated from assumed data, not measured</text>
+<g transform="translate(0 59.18)">
+<line x1="44" y1="180" x2="428" y2="180" class="grid thin"/>
+<text x="40.33" y="182.57" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="143.04" x2="428" y2="143.04" class="grid thin"/>
+<text x="40.33" y="145.61" class="s secf num" text-anchor="end">0.25</text>
+<line x1="44" y1="106.09" x2="428" y2="106.09" class="grid thin"/>
+<text x="40.33" y="108.65" class="s secf num" text-anchor="end">0.5</text>
+<line x1="44" y1="69.13" x2="428" y2="69.13" class="grid thin"/>
+<text x="40.33" y="71.7" class="s secf num" text-anchor="end">0.75</text>
+<line x1="44" y1="32.17" x2="428" y2="32.17" class="grid thin"/>
+<text x="40.33" y="34.74" class="s secf num" text-anchor="end">1.0 pu</text>
+<polyline points="44,180 171.02,17.39" class="sec thin"/>
+<polyline points="44,180 247.23,17.39" class="sec thin"/>
+<polyline points="44,32.17 47.84,32.17 51.68,32.17 55.52,32.17 59.36,32.17 63.2,32.18 67.04,32.18 70.88,32.18 74.72,32.18 78.56,32.18 82.4,32.18 86.24,32.18 90.08,32.18 93.92,32.18 97.76,32.18 101.6,32.18 105.44,32.19 109.28,32.19 113.12,32.19 116.96,32.19 120.8,32.19 124.64,32.2 128.48,32.2 132.32,32.2 136.16,32.2 140,32.2 143.84,32.21 147.68,32.21 151.52,32.21 155.36,32.22 159.2,32.22 163.04,32.22 166.88,32.22 170.72,32.23 174.56,32.23 178.4,32.23 182.24,32.24 186.08,32.24 189.92,32.25 193.76,32.25 197.6,32.25 201.44,32.26 205.28,32.26 209.12,32.26 212.96,32.27 216.8,32.27 220.64,32.28 224.48,32.28 228.32,32.29 232.16,32.29 236,32.3 239.84,32.3 243.68,32.31 247.52,32.31 251.36,32.32 255.2,32.32 259.04,32.33 262.88,32.33 266.72,32.34 270.56,32.35 274.4,32.35 278.24,32.36 282.08,32.36 285.92,32.37 289.76,32.38 293.6,32.38 297.44,32.39 301.28,32.4 305.12,32.4 308.96,32.41 312.8,32.42 316.64,32.42 320.48,32.43 324.32,32.44 328.16,32.44 332,32.45 335.84,32.46 339.68,32.47 343.52,32.47 347.36,32.48 351.2,32.49 351.92,32.49 351.92,180" class="s1 thick"/>
+<polyline points="159.47,180 159.47,17.39" class="s2 thick"/>
+<circle cx="159.47" cy="32.22" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="228.75" cy="32.29" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="159.47" cy="87.61" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="351.92" cy="180" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="171.02" y="14.34" class="s secf" text-anchor="middle">5 kW</text>
+<text x="247.23" y="14.34" class="s secf" text-anchor="middle">8 kW</text>
+<text x="232.42" y="42.07" class="s" text-anchor="start">11.5 A</text>
+<text x="164.36" y="90.05" class="s" text-anchor="start">0.625 pu</text>
+<text x="355.59" y="106.09" class="s" text-anchor="start">19.2 A</text>
+<text x="44" y="189.17" class="s secf num" text-anchor="middle">0</text>
+<text x="124" y="189.17" class="s secf num" text-anchor="middle">5</text>
+<text x="204" y="189.17" class="s secf num" text-anchor="middle">10</text>
+<text x="284" y="189.17" class="s secf num" text-anchor="middle">15</text>
+<text x="364" y="189.17" class="s secf num" text-anchor="middle">20 A</text>
+<line x1="44" y1="180" x2="428" y2="180" class="zero thin"/>
+</g>
+<g transform="translate(0 254.79)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">voltage source, to its current limit</text>
+<line x1="184.95" y1="11.95" x2="198.4" y2="11.95" class="s2 thick"/>
+<text x="202.06" y="14.3" class="s">current source at 7.2 A</text>
+<line x1="310.52" y1="11.95" x2="323.96" y2="11.95" class="sec thick"/>
+<text x="327.63" y="14.3" class="s">load: a resistance</text>
+<text x="6" y="27.87" class="s secf">Before the step both stand at 7.2 A and 1 pu. The voltage source holds E at nominal; its terminal</text>
+<text x="6" y="38.5" class="s secf">voltage follows, 0.999 pu after the step. Into a short circuit at its terminals the voltage source would</text>
+<text x="6" y="49.13" class="s secf">give 294 A, 18.3 times its rated current, far off this plot; the assumed limit of 1.2 pu holds it at</text>
+<text x="6" y="59.77" class="s secf">19.2 A, and there it is a current source too.</text>
+</g>
+</svg>

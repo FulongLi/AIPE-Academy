@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 540.89" width="290" height="356.5" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">On a weak connection the converter's own current moves the voltage it measures</title>
+<desc id="figure-desc">A circuit from top to bottom. A stiff source of 1 per unit feeds, through a reactance of 0.667 pu, 9.6 ohm, the connection point. There the converter stands as a current source that injects 0.9 pu of active current. The voltage at the connection point is 0.800 pu, less than that of the source.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">On a weak connection the converter's</text>
+<text x="6" y="51.28" class="t">own current moves the voltage it</text>
+<text x="6" y="76.92" class="t">measures</text>
+<text x="6" y="101.12" class="s secf">The weak connection of the course network,</text>
+<text x="6" y="125.32" class="s secf">one phase, per unit on the converter's rating</text>
+<text x="6" y="149.52" class="s secf">of 11.11 kVA: shown for a short-circuit ratio</text>
+<text x="6" y="173.72" class="s secf">of 1.5. Calculated from assumed data, not</text>
+<text x="6" y="197.92" class="s secf">measured</text>
+<g transform="translate(0 180.01)">
+<rect x="235.98" y="151.5" width="39" height="45" rx="6.07" class="accent f"/>
+<polyline points="165.48,39 255.48,39 255.48,54" class="ink"/>
+<polyline points="255.48,114 255.48,129" class="ink"/>
+<polyline points="255.48,129 255.48,144" class="ink"/>
+<rect x="210.48" y="126.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 165.48 84 L 165.48 99" class="ink"/>
+<path d="M 180.48 69 C 180.48 77.28 173.76 84 165.48 84 C 157.2 84 150.48 77.28 150.48 69 C 150.48 60.72 157.2 54 165.48 54 C 173.76 54 180.48 60.72 180.48 69 Z" class="ink"/>
+<path d="M 165.48 39 L 165.48 54" class="ink"/>
+<path d="M 157.23 69 C 159.93 59.7 162.78 59.7 165.48 69 C 168.18 78.3 171.03 78.3 173.73 69" class="ink"/>
+<path d="M 157.98 106.5 L 172.98 106.5" class="ink"/>
+<path d="M 160.98 109.5 L 169.98 109.5" class="ink"/>
+<path d="M 163.98 112.5 L 166.98 112.5" class="ink"/>
+<path d="M 165.48 99 L 165.48 106.5" class="ink"/>
+<path d="M 255.48 96 C 257.07 96 258.6 96.63 259.73 97.75 C 260.85 98.88 261.48 100.41 261.48 102 C 261.48 103.59 260.85 105.12 259.73 106.24 C 258.6 107.37 257.07 108 255.48 108" class="ink"/>
+<path d="M 255.48 84 C 258.8 84 261.48 86.69 261.48 90 C 261.48 93.32 258.8 96 255.48 96" class="ink"/>
+<path d="M 255.48 72 C 258.8 72 261.48 74.69 261.48 78 C 261.48 81.31 258.8 84 255.48 84" class="ink"/>
+<path d="M 255.48 60 C 258.8 60 261.48 62.69 261.48 66 C 261.48 67.59 260.85 69.12 259.73 70.25 C 258.6 71.37 257.07 72 255.48 72" class="ink"/>
+<path d="M 255.48 114 L 255.48 108" class="ink"/>
+<path d="M 255.48 54 L 255.48 60" class="ink"/>
+<path d="M 255.48 189 L 255.48 204" class="ink"/>
+<path d="M 270.48 174 C 270.48 182.28 263.76 189 255.48 189 C 247.2 189 240.48 182.28 240.48 174 C 240.48 165.72 247.2 159 255.48 159 C 263.76 159 270.48 165.72 270.48 174 Z" class="ink"/>
+<path d="M 255.48 144 L 255.48 159" class="ink"/>
+<path d="M 255.48 183 L 255.48 169.5" class="ink"/>
+<path d="M 255.48 164.25 L 251.88 171 L 259.08 171 Z" class="inkf" style="stroke:none"/>
+<path d="M 247.98 211.5 L 262.98 211.5" class="ink"/>
+<path d="M 250.98 214.5 L 259.98 214.5" class="ink"/>
+<path d="M 253.98 217.5 L 256.98 217.5" class="ink"/>
+<path d="M 255.48 204 L 255.48 211.5" class="ink"/>
+<text x="141.48" y="64.83" class="" text-anchor="end">stiff source</text>
+<text x="141.48" y="85.69" class="secf" text-anchor="end">1 pu</text>
+<text x="270.48" y="79.83" class="" text-anchor="start">grid reactance</text>
+<text x="270.48" y="100.69" class="secf" text-anchor="start">0.667 pu, 9.6 Ω</text>
+<text x="202.98" y="139.83" class="" text-anchor="end">connection point</text>
+<text x="202.98" y="160.69" class="secf" text-anchor="end">0.800 pu</text>
+<text x="279.48" y="169.83" class="" text-anchor="start">converter</text>
+<text x="279.48" y="190.69" class="secf" text-anchor="start">0.9 pu</text>
+</g>
+<g transform="translate(0 406.62)">
+<text x="6" y="24.2" class="s secf">Reactance in per unit on the converter's</text>
+<text x="6" y="48.4" class="s secf">rating: one over the short-circuit ratio. The</text>
+<text x="6" y="72.6" class="s secf">converter's 0.9 pu of active current, 14.4 A</text>
+<text x="6" y="96.8" class="s secf">RMS, is the current that gives 10 kW at</text>
+<text x="6" y="121" class="s secf">nominal voltage; here it gives 8.00 kW.</text>
+</g>
+</svg>

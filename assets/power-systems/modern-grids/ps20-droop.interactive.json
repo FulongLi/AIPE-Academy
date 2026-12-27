@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps20-droop",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "converter-droop",
+    "kind": "range",
+    "label": {
+      "en": "Droop of the converter",
+      "zh-CN": "变换器的下垂"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "ps20-droop.f01",
+      "number": 1.0,
+      "value": {
+        "en": "1 %",
+        "zh-CN": "1 %"
+      },
+      "alt": {
+        "en": "Converter droop 1 %: the converter gives 19.02 kW and the generator set 22.83 kW; the island runs at 49.05 Hz. The droop law asks more of the converter than its rating.",
+        "zh-CN": "变换器下垂 1 %：变换器输出 19.02 kW，发电机组输出 22.83 kW；孤岛运行在 49.05 Hz。下垂特性要求变换器输出的功率超过了它的额定值。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Converter",
+            "zh-CN": "变换器"
+          },
+          "value": {
+            "en": "19.02 kW",
+            "zh-CN": "19.02 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Generator set",
+            "zh-CN": "发电机组"
+          },
+          "value": {
+            "en": "22.83 kW",
+            "zh-CN": "22.83 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the island",
+            "zh-CN": "孤岛频率"
+          },
+          "value": {
+            "en": "49.05 Hz",
+            "zh-CN": "49.05 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps20-droop.f02",
+      "number": 2.0,
+      "value": {
+        "en": "2 %",
+        "zh-CN": "2 %"
+      },
+      "alt": {
+        "en": "Converter droop 2 %: the converter gives 12.28 kW and the generator set 29.48 kW; the island runs at 48.77 Hz. The droop law asks more of the converter than its rating.",
+        "zh-CN": "变换器下垂 2 %：变换器输出 12.28 kW，发电机组输出 29.48 kW；孤岛运行在 48.77 Hz。下垂特性要求变换器输出的功率超过了它的额定值。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Converter",
+            "zh-CN": "变换器"
+          },
+          "value": {
+            "en": "12.28 kW",
+            "zh-CN": "12.28 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Generator set",
+            "zh-CN": "发电机组"
+          },
+          "value": {
+            "en": "29.48 kW",
+            "zh-CN": "29.48 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the island",
+            "zh-CN": "孤岛频率"
+          },
+          "value": {
+            "en": "48.77 Hz",
+            "zh-CN": "48.77 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps20-droop.f03",
+      "number": 3.0,
+      "value": {
+        "en": "3 %",
+        "zh-CN": "3 %"
+      },
+      "alt": {
+        "en": "Converter droop 3 %: the converter gives 9.07 kW and the generator set 32.66 kW; the island runs at 48.64 Hz.",
+        "zh-CN": "变换器下垂 3 %：变换器输出 9.07 kW，发电机组输出 32.66 kW；孤岛运行在 48.64 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Converter",
+            "zh-CN": "变换器"
+          },
+          "value": {
+            "en": "9.07 kW",
+            "zh-CN": "9.07 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Generator set",
+            "zh-CN": "发电机组"
+          },
+          "value": {
+            "en": "32.66 kW",
+            "zh-CN": "32.66 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the island",
+            "zh-CN": "孤岛频率"
+          },
+          "value": {
+            "en": "48.64 Hz",
+            "zh-CN": "48.64 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps20-droop",
+      "number": 4.0,
+      "value": {
+        "en": "4 %",
+        "zh-CN": "4 %"
+      },
+      "alt": {
+        "en": "Converter droop 4 %: the converter gives 7.19 kW and the generator set 34.53 kW; the island runs at 48.56 Hz.",
+        "zh-CN": "变换器下垂 4 %：变换器输出 7.19 kW，发电机组输出 34.53 kW；孤岛运行在 48.56 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Converter",
+            "zh-CN": "变换器"
+          },
+          "value": {
+            "en": "7.19 kW",
+            "zh-CN": "7.19 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Generator set",
+            "zh-CN": "发电机组"
+          },
+          "value": {
+            "en": "34.53 kW",
+            "zh-CN": "34.53 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the island",
+            "zh-CN": "孤岛频率"
+          },
+          "value": {
+            "en": "48.56 Hz",
+            "zh-CN": "48.56 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps20-droop.f05",
+      "number": 5.0,
+      "value": {
+        "en": "5 %",
+        "zh-CN": "5 %"
+      },
+      "alt": {
+        "en": "Converter droop 5 %: the converter gives 5.96 kW and the generator set 35.76 kW; the island runs at 48.51 Hz.",
+        "zh-CN": "变换器下垂 5 %：变换器输出 5.96 kW，发电机组输出 35.76 kW；孤岛运行在 48.51 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Converter",
+            "zh-CN": "变换器"
+          },
+          "value": {
+            "en": "5.96 kW",
+            "zh-CN": "5.96 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Generator set",
+            "zh-CN": "发电机组"
+          },
+          "value": {
+            "en": "35.76 kW",
+            "zh-CN": "35.76 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the island",
+            "zh-CN": "孤岛频率"
+          },
+          "value": {
+            "en": "48.51 Hz",
+            "zh-CN": "48.51 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps20-droop.f06",
+      "number": 6.0,
+      "value": {
+        "en": "6 %",
+        "zh-CN": "6 %"
+      },
+      "alt": {
+        "en": "Converter droop 6 %: the converter gives 5.09 kW and the generator set 36.63 kW; the island runs at 48.47 Hz.",
+        "zh-CN": "变换器下垂 6 %：变换器输出 5.09 kW，发电机组输出 36.63 kW；孤岛运行在 48.47 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Converter",
+            "zh-CN": "变换器"
+          },
+          "value": {
+            "en": "5.09 kW",
+            "zh-CN": "5.09 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Generator set",
+            "zh-CN": "发电机组"
+          },
+          "value": {
+            "en": "36.63 kW",
+            "zh-CN": "36.63 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the island",
+            "zh-CN": "孤岛频率"
+          },
+          "value": {
+            "en": "48.47 Hz",
+            "zh-CN": "48.47 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps20-droop.f07",
+      "number": 7.0,
+      "value": {
+        "en": "7 %",
+        "zh-CN": "7 %"
+      },
+      "alt": {
+        "en": "Converter droop 7 %: the converter gives 4.44 kW and the generator set 37.28 kW; the island runs at 48.45 Hz.",
+        "zh-CN": "变换器下垂 7 %：变换器输出 4.44 kW，发电机组输出 37.28 kW；孤岛运行在 48.45 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Converter",
+            "zh-CN": "变换器"
+          },
+          "value": {
+            "en": "4.44 kW",
+            "zh-CN": "4.44 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Generator set",
+            "zh-CN": "发电机组"
+          },
+          "value": {
+            "en": "37.28 kW",
+            "zh-CN": "37.28 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the island",
+            "zh-CN": "孤岛频率"
+          },
+          "value": {
+            "en": "48.45 Hz",
+            "zh-CN": "48.45 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps20-droop.f08",
+      "number": 8.0,
+      "value": {
+        "en": "8 %",
+        "zh-CN": "8 %"
+      },
+      "alt": {
+        "en": "Converter droop 8 %: the converter gives 3.94 kW and the generator set 37.78 kW; the island runs at 48.43 Hz.",
+        "zh-CN": "变换器下垂 8 %：变换器输出 3.94 kW，发电机组输出 37.78 kW；孤岛运行在 48.43 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Converter",
+            "zh-CN": "变换器"
+          },
+          "value": {
+            "en": "3.94 kW",
+            "zh-CN": "3.94 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Generator set",
+            "zh-CN": "发电机组"
+          },
+          "value": {
+            "en": "37.78 kW",
+            "zh-CN": "37.78 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Frequency of the island",
+            "zh-CN": "孤岛频率"
+          },
+          "value": {
+            "en": "48.43 Hz",
+            "zh-CN": "48.43 Hz"
+          }
+        }
+      ]
+    }
+  ]
+}

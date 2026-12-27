@@ -432,3 +432,4 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | grading margin | 时间级差 |
 | circuit breaker | 断路器 |
 | generator set | 发电机组 |
+| converter station (of a DC link) | 换流站 |

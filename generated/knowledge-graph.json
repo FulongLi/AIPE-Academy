@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 252,
+  "lesson_count": 262,
   "modules": [
     {
       "academic_references": [],
@@ -2859,7 +2859,11 @@
         "grid-codes-and-fault-ride-through",
         "grid-codes-and-fault-ride-through-zh",
         "grid-following-converter-and-pll",
-        "grid-following-converter-and-pll-zh"
+        "grid-following-converter-and-pll-zh",
+        "grid-forming-converters",
+        "grid-forming-converters-zh",
+        "weak-grids-and-short-circuit-ratio",
+        "weak-grids-and-short-circuit-ratio-zh"
       ],
       "related": [
         "pe.inverters"
@@ -2884,7 +2888,10 @@
       "domain": "power-systems",
       "id": "ps.converter-dominated",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "low-inertia-systems",
+        "low-inertia-systems-zh"
+      ],
       "related": [
         "re.integration"
       ],
@@ -2892,7 +2899,7 @@
         "ps.grid-converters",
         "ps.stability"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Inverter-dominated grids, grid-forming converters, converter interaction and stability.",
         "zh": "逆变器主导电网、构网型变换器、变换器交互与稳定性。"
@@ -2913,14 +2920,17 @@
       "domain": "power-systems",
       "id": "ps.dc-grids",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "hvdc-and-dc-distribution",
+        "hvdc-and-dc-distribution-zh"
+      ],
       "related": [
         "ps.microgrids"
       ],
       "requires": [
         "ps.grid-converters"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "DC distribution, DC grids and the comparison of AC and DC networks.",
         "zh": "直流配电、直流电网，以及交直流网络的比较。"
@@ -2936,7 +2946,10 @@
       "domain": "power-systems",
       "id": "ps.microgrids",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "microgrid-structure-and-droop-control",
+        "microgrid-structure-and-droop-control-zh"
+      ],
       "related": [
         "re.hybrid-systems"
       ],
@@ -2944,7 +2957,7 @@
         "ps.grid-converters",
         "ps.power-flow"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "DC, AC and hybrid microgrids: droop control, power sharing and energy management.",
         "zh": "直流、交流与交直流混合微电网：下垂控制、功率分配与能量管理。"

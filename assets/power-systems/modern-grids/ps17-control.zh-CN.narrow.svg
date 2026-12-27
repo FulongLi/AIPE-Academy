@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 491.74" width="290" height="324.1" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">控制把测得的功率变成频率，再把频率变成电压源的相角</title>
+<desc id="figure-desc">一幅从左到右的框图。功率给定值进入一个求和点，在那里减去测得的功率。表示下垂的方框和表示虚拟惯量的方框给出频率偏差。积分器把它变成相角。在返回的通道上，一个方框是具有这个相角、向负载供电的电压源，另一个方框测量功率，功率返回到第一个求和点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">控制把测得的功率变成频率，再把频率变成电压</text>
+<text x="6" y="51.28" class="t">源的相角</text>
+<text x="6" y="75.48" class="s secf">构网型控制的框图：下垂、作为一阶环节的虚拟惯量、得</text>
+<text x="6" y="99.68" class="s secf">到相角的积分器、电压源，以及反馈通道上测得的功率。</text>
+<text x="6" y="123.88" class="s secf">功率单位为 W，频率单位为 Hz。参数为假设值的模型，</text>
+<text x="6" y="148.08" class="s secf">不是实测的系统</text>
+<g transform="translate(0 116.81)">
+<line x1="25" y1="84" x2="63.38" y2="84" class="ink"/>
+<polygon points="74,84 63.38,79.54 63.38,88.46" class="inkf" style="stroke:none"/>
+<text x="44.95" y="74.9" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">set</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="98.27" y1="84" x2="102.82" y2="84" class="ink"/>
+<polygon points="113.44,84 102.82,79.54 102.82,88.46" class="inkf" style="stroke:none"/>
+<line x1="162" y1="84" x2="166.55" y2="84" class="ink"/>
+<polygon points="177.17,84 166.55,79.54 166.55,88.46" class="inkf" style="stroke:none"/>
+<line x1="259.1" y1="84" x2="278.44" y2="84" class="ink"/>
+<polygon points="289.06,84 278.44,79.54 278.44,88.46" class="inkf" style="stroke:none"/>
+<text x="269.53" y="74.9" class="s" text-anchor="middle">Δ<tspan font-style="italic">f</tspan></text>
+<line x1="387.69" y1="84" x2="404.38" y2="84" class="ink"/>
+<polygon points="415,84 404.38,79.54 404.38,88.46" class="inkf" style="stroke:none"/>
+<text x="396.79" y="74.9" class="s" text-anchor="middle">θ</text>
+<circle cx="86.13" cy="84" r="12.14" class="ink white"/>
+<text x="67.93" y="101.52" class="s secf" text-anchor="end">+</text>
+<text x="93.72" y="111.99" class="s secf" text-anchor="start">−</text>
+<rect x="113.44" y="52.37" width="48.55" height="63.27" rx="7.59" class="neutral f"/>
+<text x="137.72" y="78.08" class="" text-anchor="middle">1/<tspan font-style="italic">K</tspan></text>
+<text x="137.72" y="100.61" class="s secf" text-anchor="middle">下垂</text>
+<rect x="177.17" y="52.37" width="81.93" height="63.27" rx="7.59" class="accent f"/>
+<text x="218.13" y="78.08" class="" text-anchor="middle">1/(1+sτ)</text>
+<text x="218.13" y="100.61" class="s secf" text-anchor="middle">虚拟惯量</text>
+<rect x="289.06" y="52.37" width="98.62" height="63.27" rx="7.59" class="neutral f"/>
+<path d="M330.79 79.94 C331.4 83.28 335.8 83.58 336.71 77.81 L340.04 62.64 C340.95 56.88 345.35 57.18 345.96 60.52" class="ink"/>
+<text x="338.38" y="100.61" class="s secf" text-anchor="middle">积分成相角</text>
+<circle cx="401.34" cy="84" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="401.34,84 401.34,171.54" class="ink"/>
+<line x1="401.34" y1="171.54" x2="350.39" y2="171.54" class="ink"/>
+<polygon points="339.77,171.54 350.39,176.01 350.39,167.08" class="inkf" style="stroke:none"/>
+<rect x="274.52" y="139.91" width="65.24" height="63.27" rx="7.59" class="neutral f"/>
+<text x="307.15" y="165.62" class="" text-anchor="middle"><tspan font-style="italic">E</tspan>∠θ</text>
+<text x="307.15" y="188.15" class="s secf" text-anchor="middle">电压源</text>
+<line x1="274.52" y1="171.54" x2="223.57" y2="171.54" class="ink"/>
+<polygon points="212.95,171.54 223.57,176.01 223.57,167.08" class="inkf" style="stroke:none"/>
+<rect x="147.71" y="139.91" width="65.24" height="63.27" rx="7.59" class="neutral f"/>
+<text x="180.33" y="165.62" class="" text-anchor="middle"><tspan font-style="italic">P</tspan></text>
+<text x="180.33" y="188.15" class="s secf" text-anchor="middle">测得</text>
+<line x1="147.71" y1="171.54" x2="86.13" y2="171.54" class="ink"/>
+<line x1="86.13" y1="171.54" x2="86.13" y2="106.76" class="ink"/>
+<polygon points="86.13,96.14 81.67,106.76 90.59,106.76" class="inkf" style="stroke:none"/>
+<text x="243.74" y="224.88" class="s secf" text-anchor="middle">功率由负载决定</text>
+</g>
+<g transform="translate(0 357.46)">
+<text x="6" y="24.2" class="s secf">K = 5 kW/Hz，来自 4 % 的下垂；H = 2 s（以</text>
+<text x="6" y="48.4" class="s secf">11.11 kVA 为基准）时，τ = 2HS/(f0 K) = 178 ms。</text>
+<text x="6" y="72.6" class="s secf">没有虚拟惯量时 τ 为零，这个方框把输入原样送出。θ</text>
+<text x="6" y="96.8" class="s secf">是相对于以 50 Hz 旋转的坐标轴的相角。这个模型中没</text>
+<text x="6" y="121" class="s secf">有电流限制。</text>
+</g>
+</svg>

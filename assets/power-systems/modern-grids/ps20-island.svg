@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 549.61" width="720" height="899.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With the breaker at bus 1 open, the generator set and the converter carry the load between them, and the frequency says how hard they work</title>
+<desc id="figure-desc">A single-line diagram from top to bottom. The grid and bus 1 stand above a breaker that is marked open, so the transformer T1 below it carries nothing. Bus 2 at 1.000 per unit carries the generator set, which gives 34.5 kilowatts, cable A to bus 3 at 0.963 per unit with the load of 40 kilowatts, and cable B to bus 4 at 1.003 per unit with the converter, which gives 7.2 kilowatts.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">With the breaker at bus 1 open, the generator set and the converter carry the load</text>
+<text x="6" y="23.83" class="t">between them, and the frequency says how hard they work</text>
+<text x="6" y="34.47" class="s secf">Single-line diagram of the course network as an island, with the active power of each source from the</text>
+<text x="6" y="45.1" class="s secf">power flow of the island; the voltages below are per unit of 400 V. Calculated on assumed data, not a</text>
+<text x="6" y="55.73" class="s secf">measurement</text>
+<g transform="translate(0 36.28)">
+<rect x="141.96" y="80.5" width="23.4" height="39" rx="2.44" class="accent f"/>
+<polyline points="153.66,61 153.66,74" class="ink"/>
+<polyline points="153.66,126 153.66,139" class="ink"/>
+<polyline points="153.66,191 153.66,204" class="ink"/>
+<polyline points="153.66,256 153.66,269" class="ink"/>
+<polyline points="75.66,269 75.66,282" class="ink"/>
+<polyline points="75.66,334 75.66,347" class="ink"/>
+<polyline points="205.66,269 205.66,295" class="ink"/>
+<polyline points="205.66,347 205.66,386" class="ink"/>
+<polyline points="322.66,269 322.66,295" class="ink"/>
+<polyline points="322.66,347 322.66,386" class="ink"/>
+<polyline points="322.66,386 322.66,399" class="ink"/>
+<rect x="114.66" y="59.62" width="78" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="49.66" y="267.62" width="299" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="179.66" y="384.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="296.66" y="384.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 153.66 61 L 153.66 54.5" class="ink"/>
+<path d="M 166.66 54.5 L 140.66 54.5 L 140.66 28.5 L 166.66 28.5 Z" class="ink"/>
+<path d="M 166.66 41.5 L 153.66 54.5" class="ink"/>
+<path d="M 166.66 28.5 L 140.66 54.5" class="ink"/>
+<path d="M 153.66 28.5 L 140.66 41.5" class="ink"/>
+<path d="M 153.66 54.5 L 140.66 41.5" class="ink"/>
+<path d="M 166.66 54.5 L 140.66 28.5" class="ink"/>
+<path d="M 166.66 41.5 L 153.66 28.5" class="ink"/>
+<path d="M 153.66 74 L 153.66 92.2" class="ink"/>
+<path d="M 153.66 107.8 L 153.66 126" class="ink"/>
+<path d="M 145.86 92.2 L 161.46 92.2 L 161.46 107.8 L 145.86 107.8 Z" class="ink"/>
+<path d="M 169.91 155.25 C 169.91 164.22 162.63 171.5 153.66 171.5 C 144.69 171.5 137.41 164.22 137.41 155.25 C 137.41 146.28 144.69 139 153.66 139 C 162.63 139 169.91 146.28 169.91 155.25" class="ink"/>
+<path d="M 169.91 174.75 C 169.91 183.72 162.63 191 153.66 191 C 144.69 191 137.41 183.72 137.41 174.75 C 137.41 165.78 144.69 158.5 153.66 158.5 C 162.63 158.5 169.91 165.78 169.91 174.75" class="ink"/>
+<path d="M 153.66 143.94 L 159.12 153.3 L 148.2 153.3 Z" class="ink"/>
+<path d="M 153.66 178 L 153.66 183.46" class="ink"/>
+<path d="M 153.66 178 L 148.72 174.1" class="ink"/>
+<path d="M 153.66 178 L 158.6 174.1" class="ink"/>
+<path d="M 149.5 183.46 L 157.82 183.46" class="ink"/>
+<path d="M 151.06 185.41 L 156.26 185.41" class="ink"/>
+<path d="M 152.62 187.36 L 154.7 187.36" class="ink"/>
+<path d="M 153.66 204 L 153.66 222.2" class="ink"/>
+<path d="M 153.66 237.8 L 153.66 256" class="ink"/>
+<path d="M 145.86 222.2 L 161.46 222.2 L 161.46 237.8 L 145.86 237.8 Z" class="ink"/>
+<path d="M 75.66 282 L 75.66 300.2" class="ink"/>
+<path d="M 75.66 315.8 L 75.66 334" class="ink"/>
+<path d="M 67.86 300.2 L 83.46 300.2 L 83.46 315.8 L 67.86 315.8 Z" class="ink"/>
+<path d="M 75.66 347 L 75.66 350.25" class="ink"/>
+<path d="M 98.41 373 C 98.41 385.56 88.22 395.75 75.66 395.75 C 63.11 395.75 52.91 385.56 52.91 373 C 52.91 360.44 63.11 350.25 75.66 350.25 C 88.22 350.25 98.41 360.44 98.41 373" class="ink"/>
+<text x="75.66" y="375.64" class="s" text-anchor="middle">G</text>
+<path d="M 205.66 295 L 205.66 304.75" class="ink"/>
+<path d="M 205.66 337.25 L 205.66 347" class="ink"/>
+<path d="M 200.46 304.75 L 210.86 304.75 L 210.86 337.25 L 200.46 337.25 Z" class="ink"/>
+<path d="M 205.66 386 L 205.66 401.6" class="ink"/>
+<path d="M 205.66 412 L 201.5 401.6 L 209.82 401.6 Z" class="inkf" style="stroke:none"/>
+<path d="M 322.66 295 L 322.66 304.75" class="ink"/>
+<path d="M 322.66 337.25 L 322.66 347" class="ink"/>
+<path d="M 317.46 304.75 L 327.86 304.75 L 327.86 337.25 L 317.46 337.25 Z" class="ink"/>
+<path d="M 322.66 399 L 322.66 402.25" class="ink"/>
+<path d="M 322.66 447.75 L 322.66 451" class="ink"/>
+<path d="M 299.91 402.25 L 345.41 402.25 L 345.41 447.75 L 299.91 447.75 Z" class="ink"/>
+<path d="M 299.91 402.25 L 345.41 447.75" class="ink"/>
+<text x="338.26" y="410.39" class="s" text-anchor="middle">3~</text>
+<text x="304.86" y="444.89" class="s" text-anchor="middle">=</text>
+<text x="132.86" y="47.73" class="" text-anchor="end">grid</text>
+<text x="199.16" y="63.98" class="" text-anchor="start">bus 1</text>
+<text x="169.26" y="102.98" class="" text-anchor="start">open</text>
+<text x="177.71" y="167.98" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="355.16" y="271.98" class="" text-anchor="start">bus 2</text>
+<text x="75.66" y="411.49" class="" text-anchor="middle">generator set</text>
+<text x="75.66" y="421.43" class="secf" text-anchor="middle">34.53 kW</text>
+<text x="218.66" y="323.98" class="" text-anchor="start">cable A</text>
+<text x="173.16" y="388.98" class="" text-anchor="end">bus 3</text>
+<text x="218.66" y="410.01" class="" text-anchor="start">load</text>
+<text x="218.66" y="419.94" class="secf" text-anchor="start">40 kW</text>
+<text x="335.66" y="323.98" class="" text-anchor="start">cable B</text>
+<text x="355.16" y="388.98" class="" text-anchor="start">bus 4</text>
+<text x="353.21" y="423.01" class="" text-anchor="start">converter</text>
+<text x="353.21" y="432.94" class="secf" text-anchor="start">7.19 kW</text>
+</g>
+<g transform="translate(0 490.94)">
+<text x="6" y="10.63" class="s secf">The island runs at 48.56 Hz. The generator set holds bus 2 at 1.000 pu; bus 3 is at 0.963 pu and bus</text>
+<text x="6" y="21.27" class="s secf">4 at 1.003 pu. Cable A loses 1.71 kW and cable B 0.02 kW. Both sources have a droop of 4 %. In this</text>
+<text x="6" y="31.9" class="s secf">model the generator set forms the island: it alone holds the voltage of bus 2 and gives all the reactive</text>
+<text x="6" y="42.53" class="s secf">power. The converter follows its frequency droop and feeds at unity power factor. The power flow is per</text>
+<text x="6" y="53.17" class="s secf">unit on 100 kVA, with a load of constant active and reactive power.</text>
+</g>
+</svg>

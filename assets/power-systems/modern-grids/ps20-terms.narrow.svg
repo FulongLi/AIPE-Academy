@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 662.15" width="290" height="436.42" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In this cable a kilowatt moves the voltage four times as far as a kilovar: the voltage tells of active power, not of reactive power</title>
+<desc id="figure-desc">Two straight lines from the origin. The steeper one is the voltage rise for active power and passes through 0.29 % at the 7.19 kilowatts the converter injects. The flatter one is the rise for the same number of kilovars and reaches only 0.07 % there: a quarter, because the resistance of the cable is 4 times its reactance.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">In this cable a kilowatt moves the</text>
+<text x="6" y="51.28" class="t">voltage four times as far as a</text>
+<text x="6" y="76.92" class="t">kilovar: the voltage tells of active</text>
+<text x="6" y="102.57" class="t">power, not of reactive power</text>
+<text x="6" y="126.77" class="s secf">Voltage rise at bus 4 over bus 2 in % of</text>
+<text x="6" y="150.97" class="s secf">400 V against what the converter injects</text>
+<text x="6" y="175.17" class="s secf">through cable B: active power in kW (the term</text>
+<text x="6" y="199.37" class="s secf">r p) and, as a what-if, reactive power in</text>
+<text x="6" y="223.57" class="s secf">kvar (the term x q). Calculated on assumed</text>
+<text x="6" y="247.77" class="s secf">data, not measured</text>
+<g transform="translate(0 262.79)">
+<line x1="58" y1="168" x2="428" y2="168" class="grid thin"/>
+<text x="48.9" y="173.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="132.44" x2="428" y2="132.44" class="grid thin"/>
+<text x="48.9" y="138.29" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="96.89" x2="428" y2="96.89" class="grid thin"/>
+<text x="48.9" y="102.73" class="s secf num" text-anchor="end">0.2</text>
+<line x1="58" y1="61.33" x2="428" y2="61.33" class="grid thin"/>
+<text x="48.9" y="67.17" class="s secf num" text-anchor="end">0.3</text>
+<line x1="58" y1="25.78" x2="428" y2="25.78" class="grid thin"/>
+<text x="48.9" y="31.62" class="s secf num" text-anchor="end">0.4</text>
+<line x1="58" y1="168" x2="428" y2="168" class="zero thin"/>
+<line x1="324.18" y1="8" x2="324.18" y2="168" class="sec dash thin"/>
+<polyline points="58,168 428,25.78" class="s1 thick"/>
+<polyline points="58,168 428,132.44" class="s2 thick"/>
+<circle cx="324.18" cy="65.68" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="324.18" cy="142.42" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="312.04" y="56.58" class="s" text-anchor="end">0.29 %</text>
+<text x="312.04" y="131.8" class="s" text-anchor="end">0.07 %</text>
+<text x="58" y="188.86" class="s secf num" text-anchor="middle">0</text>
+<text x="132" y="188.86" class="s secf num" text-anchor="middle">2</text>
+<text x="206" y="188.86" class="s secf num" text-anchor="middle">4</text>
+<text x="280" y="188.86" class="s secf num" text-anchor="middle">6</text>
+<text x="354" y="188.86" class="s secf num" text-anchor="middle">8</text>
+<text x="428" y="188.86" class="s secf num" text-anchor="middle">10</text>
+<line x1="58" y1="168" x2="428" y2="168" class="zero thin"/>
+</g>
+<g transform="translate(0 462.79)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">active power: r p, r = 0.04 pu</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s2 thick"/>
+<text x="48.48" y="58.41" class="s">reactive power: x q, x = 0.01 pu</text>
+<text x="6" y="89.29" class="s secf">Marked: the 7.19 kW the converter injects at</text>
+<text x="6" y="113.49" class="s secf">unity power factor, and the same number of</text>
+<text x="6" y="137.69" class="s secf">kvar for comparison. The power flow of the</text>
+<text x="6" y="161.89" class="s secf">island gives a rise of 0.29 %. On cable A the</text>
+<text x="6" y="186.09" class="s secf">load's terms are 3.20 % and 0.39 %.</text>
+</g>
+</svg>

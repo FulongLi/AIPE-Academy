@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 334.62" width="720" height="547.56" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">同一种电缆输送同样的功率：交流用三根导体，直流用两根导体</title>
+<desc id="figure-desc">上下两个电路。上面，400 伏的三相电源经三根导体向 10 kW 的负载供电，每根导体是电阻 0.064 欧、电抗 0.016 欧的阻抗，各流过 14.43 安。下面，800 伏的直流电源经两根导体向同样的负载供电，每根导体是 0.064 欧的电阻，流过 12.5 安。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">同一种电缆输送同样的功率：交流用三根导体，直流用两根导体</text>
+<text x="6" y="22.55" class="s secf">两个电路：经 200 m 的电缆 B 输送 10 kW，上面是线电压 400 V（有效值）的三相交流，下面是两极之间 800 V 的直流。假设</text>
+<text x="6" y="33.18" class="s secf">数据，不是测量值</text>
+<g transform="translate(0 12.23)">
+<rect x="25" y="30" width="104" height="104" rx="2.44" class="neutral f"/>
+<text x="77" y="79.98" class="s" text-anchor="middle">交流电源</text>
+<text x="77" y="89.15" class="s secf" text-anchor="middle">400 V</text>
+<rect x="311" y="30" width="104" height="104" rx="2.44" class="neutral f"/>
+<text x="363" y="79.98" class="s" text-anchor="middle">负载</text>
+<text x="363" y="89.15" class="s secf" text-anchor="middle">10 kW</text>
+<rect x="25" y="199" width="104" height="78" rx="2.44" class="neutral f"/>
+<text x="77" y="235.98" class="s" text-anchor="middle">直流电源</text>
+<text x="77" y="245.15" class="s secf" text-anchor="middle">800 V</text>
+<rect x="311" y="199" width="104" height="78" rx="2.44" class="neutral f"/>
+<text x="363" y="235.98" class="s" text-anchor="middle">负载</text>
+<text x="363" y="245.15" class="s secf" text-anchor="middle">10 kW</text>
+<polyline points="129,56 194,56" class="ink"/>
+<polyline points="246,56 311,56" class="ink"/>
+<polyline points="129,82 194,82" class="ink"/>
+<polyline points="246,82 311,82" class="ink"/>
+<polyline points="129,108 194,108" class="ink"/>
+<polyline points="246,108 311,108" class="ink"/>
+<polyline points="129,212 194,212" class="ink"/>
+<polyline points="246,212 311,212" class="ink"/>
+<polyline points="129,264 194,264" class="ink"/>
+<polyline points="246,264 311,264" class="ink"/>
+<path d="M 194 56 L 203.75 56" class="ink"/>
+<path d="M 236.25 56 L 246 56" class="ink"/>
+<path d="M 203.75 61.2 L 203.75 50.8 L 236.25 50.8 L 236.25 61.2 Z" class="ink"/>
+<path d="M 194 82 L 203.75 82" class="ink"/>
+<path d="M 236.25 82 L 246 82" class="ink"/>
+<path d="M 203.75 87.2 L 203.75 76.8 L 236.25 76.8 L 236.25 87.2 Z" class="ink"/>
+<path d="M 194 108 L 203.75 108" class="ink"/>
+<path d="M 236.25 108 L 246 108" class="ink"/>
+<path d="M 203.75 113.2 L 203.75 102.8 L 236.25 102.8 L 236.25 113.2 Z" class="ink"/>
+<path d="M 246 212 L 233 212" class="ink"/>
+<path d="M 207 212 L 194 212" class="ink"/>
+<path d="M 220 218.5 L 207 218.5 L 207 205.5 L 233 205.5 L 233 218.5 L 220 218.5" class="ink"/>
+<path d="M 246 264 L 233 264" class="ink"/>
+<path d="M 207 264 L 194 264" class="ink"/>
+<path d="M 220 270.5 L 207 270.5 L 207 257.5 L 233 257.5 L 233 270.5 L 220 270.5" class="ink"/>
+<line x1="142" y1="45.6" x2="176.72" y2="45.6" class="sec thick"/>
+<polygon points="181,45.6 176.72,43.8 176.72,47.4" class="secf" style="stroke:none"/>
+<line x1="142" y1="201.6" x2="176.72" y2="201.6" class="sec thick"/>
+<polygon points="181,201.6 176.72,199.8 176.72,203.4" class="secf" style="stroke:none"/>
+<text x="220" y="128.94" class="" text-anchor="middle">0.064 + j0.016 Ω</text>
+<text x="161.5" y="39.22" class="s secf" text-anchor="middle">14.43 A</text>
+<text x="220" y="234.24" class="" text-anchor="middle">0.064 Ω</text>
+<text x="220" y="286.24" class="" text-anchor="middle">0.064 Ω</text>
+<text x="161.5" y="195.22" class="s secf" text-anchor="middle">12.5 A</text>
+</g>
+<g transform="translate(0 304.92)">
+<text x="6" y="13.57" class="s secf">交流：功率因数为 1，图中为每根线的电流有效值。电缆损耗：交流 40 W，直流 20 W。直流馈线两端需要的变换器没有画出，也</text>
+<text x="6" y="24.2" class="s secf">没有计入。</text>
+</g>
+</svg>

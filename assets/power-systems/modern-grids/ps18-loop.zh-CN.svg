@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 163.04" width="720" height="266.8" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">变换器与电网构成一个环路：电网阻抗把电流变成电压，变换器的控制又用电流回应这个电压</title>
+<desc id="figure-desc">一幅从左到右的框图。变换器按给定值输出的电流进入一个求和点。表示电网阻抗的方框把电流变成端口电压。电压经过表示变换器阻抗倒数的方框返回，在求和点被减去。环路的增益等于电网阻抗除以变换器阻抗。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">变换器与电网构成一个环路：电网阻抗把电流变成电压，变换器的控制又用电流回应这个电压</text>
+<text x="6" y="22.55" class="s secf">变换器端口小信号变化的框图：变换器的电流、电网阻抗、端口电压，以及反馈通道上变换器自身的阻抗。这是原理图；图注中的电</text>
+<text x="6" y="33.18" class="s secf">抗由假设数据计算，不是测量值</text>
+<g transform="translate(0 -10.74)">
+<line x1="95.34" y1="70" x2="145.32" y2="70" class="ink"/>
+<polygon points="149.6,70 145.32,68.2 145.32,71.8" class="inkf" style="stroke:none"/>
+<text x="120.64" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">set</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="161.82" y1="70" x2="211.81" y2="70" class="ink"/>
+<polygon points="216.09,70 211.81,68.2 211.81,71.8" class="inkf" style="stroke:none"/>
+<line x1="290.4" y1="70" x2="340.38" y2="70" class="ink"/>
+<polygon points="344.66,70 340.38,68.2 340.38,71.8" class="inkf" style="stroke:none"/>
+<text x="315.7" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan></text>
+<circle cx="155.71" cy="70" r="6.11" class="ink white"/>
+<text x="147.16" y="77.7" class="s secf" text-anchor="end">+</text>
+<text x="158.77" y="83.08" class="s secf" text-anchor="start">−</text>
+<rect x="216.09" y="52.97" width="74.31" height="34.07" rx="3.06" class="accent f"/>
+<text x="253.24" y="67.59" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="253.24" y="77.49" class="s secf" text-anchor="middle">电网阻抗</text>
+<circle cx="295.9" cy="70" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="295.9,70 295.9,113.85" class="ink"/>
+<line x1="295.9" y1="113.85" x2="249.64" y2="113.85" class="ink"/>
+<polygon points="245.36,113.85 249.64,115.64 249.64,112.05" class="inkf" style="stroke:none"/>
+<rect x="206.25" y="96.81" width="39.11" height="34.07" rx="3.06" class="neutral f"/>
+<text x="225.81" y="111.44" class="" text-anchor="middle">1/<tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="225.81" y="121.34" class="s secf" text-anchor="middle">变换器</text>
+<line x1="206.25" y1="113.85" x2="155.71" y2="113.85" class="ink"/>
+<line x1="155.71" y1="113.85" x2="155.71" y2="80.39" class="ink"/>
+<polygon points="155.71,76.11 153.92,80.39 157.51,80.39" class="inkf" style="stroke:none"/>
+<text x="225.81" y="140.42" class="s secf" text-anchor="middle">环路增益：<tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 136.28)">
+<text x="6" y="10.63" class="s secf">同步电机在母线 2 后面留下的是它们在 50 Hz 下的次暂态电抗：没有变换器时 0.40 Ω，占比 50 % 时 0.80 Ω，占比 90 % 时</text>
+<text x="6" y="21.27" class="s secf">4.00 Ω。变换器的阻抗没有计算：课程设计中没有它的滤波器和控制器参数。</text>
+</g>
+</svg>

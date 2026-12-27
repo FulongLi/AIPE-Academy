@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196.23" width="720" height="321.1" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Converter and grid form a loop: the grid impedance turns current into voltage, and the converter's control answers that voltage with current</title>
+<desc id="figure-desc">A block diagram from left to right. The current the converter is set to give enters a summing junction. A block for the grid impedance turns the current into the voltage at the terminals. The voltage returns through a block for one over the impedance of the converter and is subtracted at the junction. The gain round the loop is the grid impedance over the converter impedance.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Converter and grid form a loop: the grid impedance turns current into voltage, and</text>
+<text x="6" y="23.83" class="t">the converter's control answers that voltage with current</text>
+<text x="6" y="34.47" class="s secf">Block diagram for small changes at the terminals of a converter: its current, the grid impedance, the</text>
+<text x="6" y="45.1" class="s secf">voltage, and the converter's own impedance on the way back. A diagram of the principle; the reactances</text>
+<text x="6" y="55.73" class="s secf">in the note are calculated from assumed data, not measured</text>
+<g transform="translate(0 11.81)">
+<line x1="74.57" y1="70" x2="124.56" y2="70" class="ink"/>
+<polygon points="128.83,70 124.56,68.2 124.56,71.8" class="inkf" style="stroke:none"/>
+<text x="99.87" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">set</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="141.06" y1="70" x2="191.04" y2="70" class="ink"/>
+<polygon points="195.32,70 191.04,68.2 191.04,71.8" class="inkf" style="stroke:none"/>
+<line x1="311.17" y1="70" x2="361.15" y2="70" class="ink"/>
+<polygon points="365.43,70 361.15,68.2 361.15,71.8" class="inkf" style="stroke:none"/>
+<text x="336.46" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan></text>
+<circle cx="134.95" cy="70" r="6.11" class="ink white"/>
+<text x="126.39" y="77.7" class="s secf" text-anchor="end">+</text>
+<text x="138" y="83.08" class="s secf" text-anchor="start">−</text>
+<rect x="195.32" y="52.97" width="115.85" height="34.07" rx="3.06" class="accent f"/>
+<text x="253.24" y="67.59" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="253.24" y="77.49" class="s secf" text-anchor="middle">grid impedance</text>
+<circle cx="316.67" cy="70" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="316.67,70 316.67,113.85" class="ink"/>
+<line x1="316.67" y1="113.85" x2="257.45" y2="113.85" class="ink"/>
+<polygon points="253.17,113.85 257.45,115.64 257.45,112.05" class="inkf" style="stroke:none"/>
+<rect x="198.44" y="96.81" width="54.73" height="34.07" rx="3.06" class="neutral f"/>
+<text x="225.81" y="111.44" class="" text-anchor="middle">1/<tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="225.81" y="121.34" class="s secf" text-anchor="middle">converter</text>
+<line x1="198.44" y1="113.85" x2="134.95" y2="113.85" class="ink"/>
+<line x1="134.95" y1="113.85" x2="134.95" y2="80.39" class="ink"/>
+<polygon points="134.95,76.11 133.15,80.39 136.74,80.39" class="inkf" style="stroke:none"/>
+<text x="225.81" y="140.42" class="s secf" text-anchor="middle">loop gain: <tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 158.83)">
+<text x="6" y="10.63" class="s secf">What the machines leave behind bus 2 at 50 Hz is their subtransient reactance: 0.40 Ω without</text>
+<text x="6" y="21.27" class="s secf">converters, 0.80 Ω at 50 % and 4.00 Ω at 90 %. The impedance of the converter is not computed: the</text>
+<text x="6" y="31.9" class="s secf">design holds no filter and no controller for it.</text>
+</g>
+</svg>

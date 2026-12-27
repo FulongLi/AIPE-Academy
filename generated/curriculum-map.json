@@ -14,10 +14,9 @@
   },
   "counts": {
     "available": 5,
-    "draft": 239,
+    "draft": 249,
     "external": 34,
-    "outline": 8,
-    "planned": 5
+    "outline": 8
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -5243,9 +5242,8 @@
     {
       "counts": {
         "available": 1,
-        "draft": 30,
-        "external": 4,
-        "planned": 5
+        "draft": 40,
+        "external": 4
       },
       "domain": "power-systems",
       "modules": [
@@ -6245,34 +6243,104 @@
               "url": "/academy/power-systems/grid-codes-and-fault-ride-through-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_weak_grid.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Relate grid impedance and short-circuit ratio to the stability of a grid-following converter."
+                "Compute the short-circuit ratio of a connection and turn it into a grid impedance on the converter's own base",
+                "Show how the voltage at the connection point answers the converter's own P and Q as the ratio falls, and find the power limit",
+                "Explain how the grid impedance enters the loop of the PLL and why a fast PLL on a weak grid loses stability, and name the remedies"
               ],
               "prerequisites": [
                 "grid-codes-and-fault-ride-through",
                 "voltage-stability-and-the-pv-curve"
               ],
               "slug": "weak-grids-and-short-circuit-ratio",
-              "title": "Weak grids and the short-circuit ratio"
+              "title": "Weak grids and the short-circuit ratio",
+              "translations": {
+                "zh-CN": "weak-grids-and-short-circuit-ratio-zh"
+              },
+              "url": "/academy/power-systems/weak-grids-and-short-circuit-ratio/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_weak_grid.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "计算一个接入点的短路比，并把它换算成以变换器自身容量为基准的电网阻抗",
+                "说明随着短路比下降，并网点电压如何响应变换器自身的 P 和 Q，并求出功率极限",
+                "解释电网阻抗如何进入锁相环的环路、快速锁相环在弱电网中为什么失稳，并说出补救办法"
+              ],
+              "prerequisites": [
+                "grid-codes-and-fault-ride-through-zh",
+                "voltage-stability-and-the-pv-curve-zh"
+              ],
+              "slug": "weak-grids-and-short-circuit-ratio-zh",
+              "title": "弱电网与短路比",
+              "translations": {
+                "en": "weak-grids-and-short-circuit-ratio"
+              },
+              "url": "/academy/power-systems/weak-grids-and-short-circuit-ratio-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_grid_forming.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Contrast grid-forming with grid-following control and explain droop and virtual inertia."
+                "Contrast a converter that behaves as a voltage source with one that behaves as a current source, at a load step and at a fault",
+                "Derive the droop of frequency against power from the power-angle relation",
+                "Add virtual inertia, compute the first rate of change of frequency and the lowest point after a step, and state what the converter does when its current limit is reached"
               ],
               "prerequisites": [
                 "weak-grids-and-short-circuit-ratio",
                 "frequency-control-and-droop"
               ],
               "slug": "grid-forming-converters",
-              "title": "Grid-forming converters: droop and virtual inertia"
+              "title": "Grid-forming converters: droop and virtual inertia",
+              "translations": {
+                "zh-CN": "grid-forming-converters-zh"
+              },
+              "url": "/academy/power-systems/grid-forming-converters/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_grid_forming.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "在负载阶跃和故障两种情况下，对比表现为电压源的变换器与表现为电流源的变换器",
+                "由功角特性推导频率对功率的下垂",
+                "加入虚拟惯量，算出阶跃后的初始频率变化率和最低点，并说出变换器达到电流限值时怎么办"
+              ],
+              "prerequisites": [
+                "weak-grids-and-short-circuit-ratio-zh",
+                "frequency-control-and-droop-zh"
+              ],
+              "slug": "grid-forming-converters-zh",
+              "title": "构网型变换器：下垂与虚拟惯量",
+              "translations": {
+                "en": "grid-forming-converters"
+              },
+              "url": "/academy/power-systems/grid-forming-converters-zh/"
             }
           ],
           "requires": [
@@ -6294,19 +6362,54 @@
           "id": "ps.converter-dominated",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_low_inertia.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Explain how replacing synchronous machines with converters changes frequency dynamics and fault currents."
+                "Compute how the inertia and the fault level of a system fall as converters take the place of machines",
+                "Predict the first rate of change of frequency and the lowest point at a given share of converters, and say when a fast response is needed",
+                "Explain how a converter and the grid impedance can oscillate against each other, and list what grid-forming converters, synchronous condensers and fast reserves each give back"
               ],
               "prerequisites": [
                 "grid-forming-converters",
                 "input-filter-design-and-loop-interaction"
               ],
               "slug": "low-inertia-systems",
-              "title": "Converter-dominated grids: less inertia, less fault current"
+              "title": "Converter-dominated grids: less inertia, less fault current",
+              "translations": {
+                "zh-CN": "low-inertia-systems-zh"
+              },
+              "url": "/academy/power-systems/low-inertia-systems/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_low_inertia.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "计算随着变换器取代同步电机，系统的惯量和短路容量如何下降",
+                "预测给定变换器占比下的初始频率变化率和最低点，并说出何时需要快速响应",
+                "解释变换器与电网阻抗为什么会相互振荡，并列出构网型变换器、同步调相机和快速备用各自能补回什么"
+              ],
+              "prerequisites": [
+                "grid-forming-converters-zh",
+                "input-filter-design-and-loop-interaction-zh"
+              ],
+              "slug": "low-inertia-systems-zh",
+              "title": "变换器主导的电网：惯量更小，短路电流更小",
+              "translations": {
+                "en": "low-inertia-systems"
+              },
+              "url": "/academy/power-systems/low-inertia-systems-zh/"
             }
           ],
           "requires": [
@@ -6328,12 +6431,18 @@
           "id": "ps.dc-grids",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_dc_network.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compare AC and DC transfer of the same power and explain voltage control in a DC network."
+                "Compare the transfer of the same power over the same conductors with AC and with DC, and say which limits of AC have no counterpart",
+                "Describe a DC link between two AC networks by what each of its two converter stations controls",
+                "Share a load between two sources on a DC bus by voltage droop, find what the cable resistance does to the sharing, and name what is harder with DC: breaking a fault current"
               ],
               "prerequisites": [
                 "lines-and-cables",
@@ -6341,7 +6450,37 @@
                 "multilevel-inverters"
               ],
               "slug": "hvdc-and-dc-distribution",
-              "title": "DC networks: from the DC link to HVDC"
+              "title": "DC networks: from the DC link to HVDC",
+              "translations": {
+                "zh-CN": "hvdc-and-dc-distribution-zh"
+              },
+              "url": "/academy/power-systems/hvdc-and-dc-distribution/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_dc_network.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "比较用交流和直流在同样的导体上输送同样功率的情况，并说出交流的哪些限制在直流中没有对应物",
+                "按两端换流站各自控制的量来描述连接两个交流电网的直流联络",
+                "用电压下垂在直流母线上的两个电源之间分担负载，求出电缆电阻对分担的影响，并说出直流更难办的事：开断短路电流"
+              ],
+              "prerequisites": [
+                "lines-and-cables-zh",
+                "grid-following-converter-and-pll-zh",
+                "multilevel-inverters-zh"
+              ],
+              "slug": "hvdc-and-dc-distribution-zh",
+              "title": "直流网络：从直流母线到高压直流输电",
+              "translations": {
+                "en": "hvdc-and-dc-distribution"
+              },
+              "url": "/academy/power-systems/hvdc-and-dc-distribution-zh/"
             }
           ],
           "requires": [
@@ -6362,19 +6501,54 @@
           "id": "ps.microgrids",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_microgrid.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Describe a microgrid and share its load between a generator set and a converter by droop."
+                "Describe AC, DC and hybrid microgrids and the roles in them: forming the grid, feeding it, storing, consuming",
+                "Compute how a generator set and a converter share active power by frequency droop, and say why sharing reactive power is poor in a resistive low-voltage network",
+                "Walk through islanding and through coming back, and say what secondary control restores"
               ],
               "prerequisites": [
                 "grid-forming-converters",
                 "newton-raphson-power-flow"
               ],
               "slug": "microgrid-structure-and-droop-control",
-              "title": "Microgrids: islanding, sharing and coming back"
+              "title": "Microgrids: islanding, sharing and coming back",
+              "translations": {
+                "zh-CN": "microgrid-structure-and-droop-control-zh"
+              },
+              "url": "/academy/power-systems/microgrid-structure-and-droop-control/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_microgrid.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "描述交流、直流和混合微电网，以及其中的角色：构网、馈电、储能、用电",
+                "计算发电机组与变换器如何按频率下垂分担有功功率，并说出在电阻性的低压电网中无功分担为什么不好",
+                "讲清转入孤岛和重新并网的过程，并说出二次控制恢复什么"
+              ],
+              "prerequisites": [
+                "grid-forming-converters-zh",
+                "newton-raphson-power-flow-zh"
+              ],
+              "slug": "microgrid-structure-and-droop-control-zh",
+              "title": "微电网：孤岛运行、功率分担与重新并网",
+              "translations": {
+                "en": "microgrid-structure-and-droop-control"
+              },
+              "url": "/academy/power-systems/microgrid-structure-and-droop-control-zh/"
             }
           ],
           "requires": [

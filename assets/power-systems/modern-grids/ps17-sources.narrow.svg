@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 530.5" width="290" height="349.65" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A grid-forming converter is a voltage source behind a reactance; a grid-following converter is a current source</title>
+<desc id="figure-desc">Two small circuits side by side. On the left an alternating voltage source feeds a load resistance through an inductor. On the right a current source feeds two open terminals; an arrow between them names the voltage there, which other sources hold.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A grid-forming converter is a voltage</text>
+<text x="6" y="51.28" class="t">source behind a reactance; a</text>
+<text x="6" y="76.92" class="t">grid-following converter is a current</text>
+<text x="6" y="102.57" class="t">source</text>
+<text x="6" y="126.77" class="s secf">Circuits of one phase of the same converter</text>
+<text x="6" y="150.97" class="s secf">under the two kinds of control: left, it sets</text>
+<text x="6" y="175.17" class="s secf">voltage and frequency and the load decides</text>
+<text x="6" y="199.37" class="s secf">the current; right, it sets the current and</text>
+<text x="6" y="223.57" class="s secf">others must hold the voltage. The assumed</text>
+<text x="6" y="247.77" class="s secf">inverter of the course, not a measured device</text>
+<g transform="translate(0 262.79)">
+<rect x="27.28" y="67.5" width="39" height="45" rx="6.07" class="accent f"/>
+<polyline points="46.78,60 76.78,60" class="ink"/>
+<polyline points="136.78,60 166.78,60" class="ink"/>
+<polyline points="46.78,120 166.78,120" class="ink"/>
+<polyline points="271.78,60 328.48,60" class="ink"/>
+<polyline points="271.78,120 328.48,120" class="ink"/>
+<path d="M 46.78 105 L 46.78 120" class="ink"/>
+<path d="M 61.78 90 C 61.78 98.28 55.06 105 46.78 105 C 38.5 105 31.78 98.28 31.78 90 C 31.78 81.72 38.5 75 46.78 75 C 55.06 75 61.78 81.72 61.78 90 Z" class="ink"/>
+<path d="M 46.78 60 L 46.78 75" class="ink"/>
+<path d="M 38.53 90 C 41.23 80.7 44.08 80.7 46.78 90 C 49.48 99.3 52.33 99.3 55.03 90" class="ink"/>
+<path d="M 118.78 60 C 118.78 58.41 119.41 56.88 120.53 55.76 C 121.66 54.63 123.19 54 124.78 54 C 126.37 54 127.9 54.63 129.02 55.76 C 130.15 56.88 130.78 58.41 130.78 60" class="ink"/>
+<path d="M 106.78 60 C 106.78 56.69 109.46 54 112.78 54 C 116.09 54 118.78 56.69 118.78 60" class="ink"/>
+<path d="M 94.78 60 C 94.78 56.69 97.46 54 100.78 54 C 104.09 54 106.78 56.69 106.78 60" class="ink"/>
+<path d="M 82.78 60 C 82.78 56.69 85.46 54 88.78 54 C 90.37 54 91.9 54.63 93.02 55.76 C 94.15 56.88 94.78 58.41 94.78 60" class="ink"/>
+<path d="M 136.78 60 L 130.78 60" class="ink"/>
+<path d="M 76.78 60 L 82.78 60" class="ink"/>
+<path d="M 166.78 120 L 166.78 105" class="ink"/>
+<path d="M 166.78 75 L 166.78 60" class="ink"/>
+<path d="M 159.28 90 L 159.28 75 L 174.28 75 L 174.28 105 L 159.28 105 L 159.28 90" class="ink"/>
+<path d="M 271.78 105 L 271.78 120" class="ink"/>
+<path d="M 286.78 90 C 286.78 98.28 280.06 105 271.78 105 C 263.5 105 256.78 98.28 256.78 90 C 256.78 81.72 263.5 75 271.78 75 C 280.06 75 286.78 81.72 286.78 90 Z" class="ink"/>
+<path d="M 271.78 60 L 271.78 75" class="ink"/>
+<path d="M 271.78 99 L 271.78 85.5" class="ink"/>
+<path d="M 271.78 80.25 L 268.18 87 L 275.38 87 Z" class="inkf" style="stroke:none"/>
+<line x1="354.28" y1="120" x2="354.28" y2="70.62" class="sec"/>
+<polygon points="354.28,60 349.82,70.62 358.74,70.62" class="secf" style="stroke:none"/>
+<line x1="331.78" y1="120" x2="354.28" y2="120" class="sec dot"/>
+<line x1="331.78" y1="60" x2="354.28" y2="60" class="sec dot"/>
+<circle cx="331.78" cy="60" r="3.3" class="ink white"/>
+<circle cx="331.78" cy="120" r="3.3" class="ink white"/>
+<text x="70.78" y="85.83" class="" text-anchor="start"><tspan font-style="italic">E</tspan>∠θ</text>
+<text x="70.78" y="106.69" class="secf" text-anchor="start">forming</text>
+<text x="106.78" y="19.97" class="" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<text x="106.78" y="40.83" class="secf" text-anchor="middle">0.785 Ω</text>
+<text x="183.28" y="96.26" class="" text-anchor="start">load</text>
+<text x="271.78" y="25.97" class="" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<text x="271.78" y="46.83" class="secf" text-anchor="middle">following</text>
+<text x="324.28" y="142.69" class="" text-anchor="middle"><tspan font-style="italic">v</tspan>: others hold it</text>
+</g>
+<g transform="translate(0 420.42)">
+<text x="6" y="24.2" class="s secf">x is the reactance of the inverter's own</text>
+<text x="6" y="48.4" class="s secf">inductor of 2.5 mH at 50 Hz. The same bridge</text>
+<text x="6" y="72.6" class="s secf">and the same inductor serve both: only the</text>
+<text x="6" y="96.8" class="s secf">control differs.</text>
+</g>
+</svg>

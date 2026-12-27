@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 275.12" width="720" height="450.2" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Out and back in five stages: the grid is lost, droop catches the load, secondary control restores the frequency, and only then the breaker closes</title>
+<desc id="figure-desc">A line of frequency through five numbered stages. In stage 1 it is level at 50 hertz. Where the breaker opens it falls, and in stage 2 it is level at 48.56 hertz. In stage 3 it rises back, in stage 4 it is level at 50 hertz again, and where the breaker closes stage 5 begins, still at 50 hertz.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Out and back in five stages: the grid is lost, droop catches the load, secondary</text>
+<text x="6" y="23.83" class="t">control restores the frequency, and only then the breaker closes</text>
+<text x="6" y="34.47" class="s secf">Frequency of bus 2 in Hz through the five stages. The levels are calculated on assumed data; the time</text>
+<text x="6" y="45.1" class="s secf">axis has no scale and the changes between the levels are drawn, not simulated. It is not a measurement</text>
+<g transform="translate(0 50.54)">
+<line x1="44" y1="124.67" x2="428" y2="124.67" class="grid thin"/>
+<text x="40.33" y="127.23" class="s secf num" text-anchor="end">48.5</text>
+<line x1="44" y1="96.89" x2="428" y2="96.89" class="grid thin"/>
+<text x="40.33" y="99.46" class="s secf num" text-anchor="end">49.0</text>
+<line x1="44" y1="69.11" x2="428" y2="69.11" class="grid thin"/>
+<text x="40.33" y="71.68" class="s secf num" text-anchor="end">49.5</text>
+<line x1="44" y1="41.33" x2="428" y2="41.33" class="grid thin"/>
+<text x="40.33" y="43.9" class="s secf num" text-anchor="end">50.0 Hz</text>
+<line x1="120.8" y1="8" x2="120.8" y2="158" class="sec dash thin"/>
+<line x1="358.88" y1="8" x2="358.88" y2="158" class="sec dash thin"/>
+<line x1="220.64" y1="8" x2="220.64" y2="158" class="grid thin"/>
+<line x1="274.4" y1="8" x2="274.4" y2="158" class="grid thin"/>
+<polyline points="44,41.33 120.8,41.33" class="s1 thick"/>
+<polyline points="136.16,121.27 220.64,121.27" class="s1 thick"/>
+<polyline points="274.4,41.33 428,41.33" class="s1 thick"/>
+<polyline points="120.8,41.33 136.16,121.27" class="s1 dash"/>
+<polyline points="220.64,121.27 274.4,41.33" class="s1 dash"/>
+<text x="82.4" y="153.72" class="" text-anchor="middle">1</text>
+<text x="170.72" y="153.72" class="" text-anchor="middle">2</text>
+<text x="247.52" y="153.72" class="" text-anchor="middle">3</text>
+<text x="316.64" y="153.72" class="" text-anchor="middle">4</text>
+<text x="393.44" y="153.72" class="" text-anchor="middle">5</text>
+<text x="178.4" y="116.38" class="s" text-anchor="middle">48.56 Hz</text>
+<text x="123.86" y="16.56" class="s" text-anchor="start">opens</text>
+<text x="361.94" y="16.56" class="s" text-anchor="start">closes</text>
+<text x="236" y="167.17" class="s secf num" text-anchor="middle">time, no scale</text>
+<line x1="44" y1="158" x2="428" y2="158" class="zero thin"/>
+</g>
+<g transform="translate(0 224.16)">
+<text x="6" y="13.57" class="s secf">1 Connected: the grid holds 50 Hz and, with these droop lines, carries the load. 2 The loss of the grid</text>
+<text x="6" y="24.2" class="s secf">is detected and the breaker at bus 1 opens: the two sources take the load at 48.56 Hz. 3 Secondary</text>
+<text x="6" y="34.83" class="s secf">control raises both droop lines by 1.44 Hz. 4 At 50 Hz the island is matched to the grid in voltage,</text>
+<text x="6" y="45.47" class="s secf">frequency and phase angle. 5 The breaker closes.</text>
+</g>
+</svg>
