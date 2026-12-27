@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210.98" width="720" height="345.24" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Of 6.60 kW at the terminals, 5.71 kW arrive at the shaft: an efficiency of 86.5 %</title>
+<desc id="figure-desc">A band that narrows from the terminals to the shaft. It starts with 6.60 kW: the armature and the field supply together. Four thin strips leave it in turn: 200 W for the field, 384 W in the copper of the armature, then, after the air gap where 6.02 kW remain, 150 W in the iron and 157 W of friction. 5.71 kW are left at the shaft.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Of 6.60 kW at the terminals, 5.71 kW arrive at the shaft: an efficiency of 86.5 %</text>
+<text x="6" y="22.55" class="s secf">The DC machine of the course drive at its rated point: the flow of power, with each loss drawn to scale;</text>
+<text x="6" y="33.18" class="s secf">all values assumed</text>
+<g transform="translate(0 22.51)">
+<polygon points="30,32 30,124 88.56,124 88.56,121.21 154.44,121.21 154.44,115.86 278.88,115.86 278.88,113.77 341.1,113.77 341.1,111.58 382,111.58 396,71.79 382,32" class="neutral f"/>
+<rect x="85.77" y="121.21" width="2.79" height="28.79" rx="0" class="s1f" style="stroke:none"/>
+<text x="87.17" y="157.94" class="s" text-anchor="middle">field</text>
+<text x="87.17" y="165.89" class="s num" text-anchor="middle">200 W</text>
+<rect x="149.09" y="115.86" width="5.35" height="34.14" rx="0" class="s2f" style="stroke:none"/>
+<text x="151.76" y="157.94" class="s" text-anchor="middle">armature copper</text>
+<text x="151.76" y="165.89" class="s num" text-anchor="middle">384 W</text>
+<line x1="220.32" y1="32" x2="220.32" y2="115.86" class="sec dash thin"/>
+<rect x="276.79" y="113.77" width="2.09" height="36.23" rx="0" class="s4f" style="stroke:none"/>
+<text x="277.83" y="157.94" class="s" text-anchor="middle">iron</text>
+<text x="277.83" y="165.89" class="s num" text-anchor="middle">150 W</text>
+<rect x="338.92" y="111.58" width="2.18" height="38.42" rx="0" class="s3f" style="stroke:none"/>
+<text x="340.01" y="157.94" class="s" text-anchor="middle">friction</text>
+<text x="340.01" y="165.89" class="s num" text-anchor="middle">157 W</text>
+<text x="14.64" y="26.87" class="s num" text-anchor="start">in 6.60 kW</text>
+<text x="220.32" y="26.87" class="s num" text-anchor="middle">air gap 6.02 kW</text>
+<text x="396" y="26.87" class="s num" text-anchor="end">shaft 5.71 kW</text>
+</g>
+<g transform="translate(0 194.85)">
+<text x="6" y="10.63" class="s secf">The losses together: 891 W. The power across the air gap is the product of back-EMF and current.</text>
+</g>
+</svg>

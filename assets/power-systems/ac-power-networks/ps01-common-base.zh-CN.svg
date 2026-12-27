@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320.74" width="720" height="524.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">按额定容量给出的值，乘以两个容量之比就换到公共基准</title>
+<desc id="figure-desc">五行，对数刻度从 0.001 到 10 标幺值，每行有一个箭头，从按元件自身额定容量的值指向按 100 kVA 的值。电网按其 20 MVA 短路容量为 1 标幺值，向左移动很远，到 0.005。额定容量为 100 kVA 的变压器停在 0.04 不动。60 kVA 发电机组的三个电抗略向右移：0.15 到 0.25，0.25 到 0.417，1.8 到 3.0。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">按额定容量给出的值，乘以两个容量之比就换到公共基准</text>
+<text x="6" y="22.55" class="s secf">各元件的标幺阻抗：按自身额定容量（空心点）和按 100 kVA 公共基准（实心点），对数刻度。基于假设数据的计算结果，不是测</text>
+<text x="6" y="33.18" class="s secf">量值</text>
+<g transform="translate(0 36.36)">
+<line x1="58" y1="10.27" x2="58" y2="230.27" class="grid thin"/>
+<line x1="151" y1="10.27" x2="151" y2="230.27" class="grid thin"/>
+<line x1="244" y1="10.27" x2="244" y2="230.27" class="grid thin"/>
+<line x1="337" y1="10.27" x2="337" y2="230.27" class="grid thin"/>
+<line x1="430" y1="10.27" x2="430" y2="230.27" class="grid thin"/>
+<text x="58" y="239.43" class="s secf num" text-anchor="middle">0.001</text>
+<text x="151" y="239.43" class="s secf num" text-anchor="middle">0.01</text>
+<text x="244" y="239.43" class="s secf num" text-anchor="middle">0.1</text>
+<text x="337" y="239.43" class="s secf num" text-anchor="middle">1</text>
+<text x="434.4" y="239.43" class="s secf num" text-anchor="end">10 pu</text>
+<line x1="58" y1="230.27" x2="430" y2="230.27" class="zero thin"/>
+<text x="60.44" y="25.23" class="s" text-anchor="start">电网，20 MVA：1 → 0.005 pu</text>
+<line x1="337" y1="41.07" x2="130.34" y2="41.07" class="s1"/>
+<polygon points="126.06,41.07 130.34,42.86 130.34,39.27" class="s1f" style="stroke:none"/>
+<circle cx="337" cy="41.07" r="2.44" class="s1 white"/>
+<circle cx="123" cy="41.07" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="60.44" y="69.23" class="s" text-anchor="start">变压器 T1，100 kVA：0.04 → 0.04 pu</text>
+<circle cx="206.99" cy="85.07" r="2.44" class="s2 white"/>
+<circle cx="206.99" cy="85.07" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="60.44" y="113.23" class="s" text-anchor="start">发电机组，次暂态，60 kVA：0.15 → 0.25 pu</text>
+<line x1="260.38" y1="129.07" x2="273.68" y2="129.07" class="s4"/>
+<polygon points="277.95,129.07 273.68,127.27 273.68,130.86" class="s4f" style="stroke:none"/>
+<circle cx="260.38" cy="129.07" r="2.44" class="s4 white"/>
+<circle cx="281.01" cy="129.07" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="60.44" y="157.23" class="s" text-anchor="start">发电机组，暂态，60 kVA：0.25 → 0.4167 pu</text>
+<line x1="281.01" y1="173.07" x2="294.31" y2="173.07" class="s4"/>
+<polygon points="298.58,173.07 294.31,171.27 294.31,174.86" class="s4f" style="stroke:none"/>
+<circle cx="281.01" cy="173.07" r="2.44" class="s4 white"/>
+<circle cx="301.64" cy="173.07" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="60.44" y="201.23" class="s" text-anchor="start">发电机组，同步，60 kVA：1.8 → 3 pu</text>
+<line x1="360.74" y1="217.07" x2="374.04" y2="217.07" class="s4"/>
+<polygon points="378.32,217.07 374.04,215.27 374.04,218.86" class="s4f" style="stroke:none"/>
+<circle cx="360.74" cy="217.07" r="2.44" class="s4 white"/>
+<circle cx="381.37" cy="217.07" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 282.24)">
+<text x="6" y="22.37" class="s secf">每行标出元件自身的基准容量。变压器不动：它的额定容量就是公共基准。电网自身的基准是它的短路容量，在这个基准下它的阻抗</text>
+<text x="6" y="33" class="s secf">为 1 pu。</text>
+</g>
+</svg>

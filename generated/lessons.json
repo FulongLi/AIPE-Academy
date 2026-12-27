@@ -3480,6 +3480,110 @@
       "url": "/academy/power-electronics/flyback-converter-fundamentals-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "force-torque-and-back-emf",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_force_torque.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number",
+        "Tell a motor from a generator by the direction of the power",
+        "Compute the torque of an inductance that changes with angle"
+      ],
+      "level": "undergraduate",
+      "module": "md.electromechanics",
+      "next": [
+        "losses-efficiency-and-ratings-of-machines"
+      ],
+      "prerequisites": [
+        "fields-flux-and-induction",
+        "magnetic-circuits-and-inductance"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "fd9c4b09723411a6112ab55a442512a55be85a3475666fc66250e6145518d456",
+      "slug": "force-torque-and-back-emf",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/force-torque-and-back-emf.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Force, torque and back-EMF: one coil in a field",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "original",
+      "translations": {
+        "en": "force-torque-and-back-emf",
+        "zh-CN": "force-torque-and-back-emf-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/force-torque-and-back-emf/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "force-torque-and-back-emf",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_force_torque.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数",
+        "根据功率的方向区分电动机和发电机",
+        "计算电感随角度变化时产生的转矩"
+      ],
+      "level": "undergraduate",
+      "module": "md.electromechanics",
+      "next": [
+        "losses-efficiency-and-ratings-of-machines-zh"
+      ],
+      "prerequisites": [
+        "fields-flux-and-induction-zh",
+        "magnetic-circuits-and-inductance-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "83f2e1faaa6a01e5144925e121527c296599be3c23164a092290bad6ed92c059",
+      "slug": "force-torque-and-back-emf-zh",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/force-torque-and-back-emf.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "力、转矩与反电动势：磁场中的一个线圈",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "force-torque-and-back-emf",
+        "zh-CN": "force-torque-and-back-emf-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/force-torque-and-back-emf-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "foundations-readiness",
       "covers": [],
@@ -4346,6 +4450,108 @@
     },
     {
       "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "lines-and-cables",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_lines.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out",
+        "Find the voltage drop and the loss of a feeder from the power it carries, from the phasor diagram and from the approximation r p + x q",
+        "Explain why the ratio of resistance to reactance decides whether active or reactive power moves the voltage, and check a feeder against its current rating and a voltage band"
+      ],
+      "level": "undergraduate",
+      "module": "ps.components",
+      "next": [
+        "three-phase-transformer-connections"
+      ],
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "de3ab1d817927553ed60e4ea3ca751426246773e268f57ef3e24a9968160894b",
+      "slug": "lines-and-cables",
+      "source": "curriculum/power-systems/ac-power-networks/lines-and-cables.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Lines and cables: resistance, reactance and voltage drop",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "original",
+      "translations": {
+        "en": "lines-and-cables",
+        "zh-CN": "lines-and-cables-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/lines-and-cables/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "lines-and-cables",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_lines.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容",
+        "由馈线输送的功率求出电压降落和损耗：用相量图，也用近似式 r p + x q",
+        "解释电阻与电抗之比为什么决定了移动电压的是有功还是无功，并按载流量和电压允许范围校核馈线"
+      ],
+      "level": "undergraduate",
+      "module": "ps.components",
+      "next": [
+        "three-phase-transformer-connections-zh"
+      ],
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "f06fd43e1d0f6eb484427198a4b31ae7276c7b6b8d23f917422be9f1d3b3f3c7",
+      "slug": "lines-and-cables-zh",
+      "source": "curriculum/power-systems/ac-power-networks/lines-and-cables.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "线路与电缆：电阻、电抗与电压降落",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "lines-and-cables",
+        "zh-CN": "lines-and-cables-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/lines-and-cables-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-622-2023"
       ],
       "concept": "llc-gain-curve-fundamentals",
@@ -4549,6 +4755,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "losses-efficiency-and-ratings-of-machines",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_losses_ratings.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load",
+        "Say what each rating limits: temperature, insulation, saturation or mechanical strength",
+        "Compute from a thermal time constant how long an overload may last"
+      ],
+      "level": "undergraduate",
+      "module": "md.electromechanics",
+      "next": [
+        "transformer-tests-losses-and-regulation"
+      ],
+      "prerequisites": [
+        "force-torque-and-back-emf",
+        "thermal-networks-and-heatsink-selection"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "69daf30e82ee0499368449ff901c25d9d80cf81c98e587255166062ce2e3e74f",
+      "slug": "losses-efficiency-and-ratings-of-machines",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Losses, efficiency and ratings: what a nameplate promises",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "original",
+      "translations": {
+        "en": "losses-efficiency-and-ratings-of-machines",
+        "zh-CN": "losses-efficiency-and-ratings-of-machines-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "losses-efficiency-and-ratings-of-machines",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_losses_ratings.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率",
+        "说出每个额定值限制的是什么：温度、绝缘、饱和还是机械强度",
+        "根据热时间常数计算过载可以持续多久"
+      ],
+      "level": "undergraduate",
+      "module": "md.electromechanics",
+      "next": [
+        "transformer-tests-losses-and-regulation-zh"
+      ],
+      "prerequisites": [
+        "force-torque-and-back-emf-zh",
+        "thermal-networks-and-heatsink-selection-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "8ba08a7c974b6368fbd43f24c875565f80216fd72a1f94f5f59f63578e51a7f8",
+      "slug": "losses-efficiency-and-ratings-of-machines-zh",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "损耗、效率与额定值：铭牌承诺了什么",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "losses-efficiency-and-ratings-of-machines",
+        "zh-CN": "losses-efficiency-and-ratings-of-machines-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/"
     },
     {
       "academic_references": [
@@ -5507,6 +5817,108 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "per-unit-network-and-single-line-diagram",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_per_unit.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers",
+        "Bring every element of a network to one common base and draw its per-unit impedance diagram",
+        "Find the impedance between the source and a bus, and say what a tap away from the nominal ratio leaves in the diagram"
+      ],
+      "level": "undergraduate",
+      "module": "ps.per-unit",
+      "next": [
+        "lines-and-cables"
+      ],
+      "prerequisites": [
+        "three-phase-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "4bec1d265fee57b22785526a32161e5d8606a01d1c76bb87e3d49e4230974e29",
+      "slug": "per-unit-network-and-single-line-diagram",
+      "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The network in per unit: from single-line diagram to impedance diagram",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "original",
+      "translations": {
+        "en": "per-unit-network-and-single-line-diagram",
+        "zh-CN": "per-unit-network-and-single-line-diagram-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/per-unit-network-and-single-line-diagram/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "per-unit-network-and-single-line-diagram",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_per_unit.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器",
+        "把电网中每个元件换算到同一个公共基准，并画出标幺值阻抗图",
+        "求出电源与某条母线之间的阻抗，并说出分接头偏离额定变比时图中留下什么"
+      ],
+      "level": "undergraduate",
+      "module": "ps.per-unit",
+      "next": [
+        "lines-and-cables-zh"
+      ],
+      "prerequisites": [
+        "three-phase-fundamentals"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "7c96568974cc334b0a4a643048f1dae7b53d7bff8fb2d2ac68ac361edb49f08c",
+      "slug": "per-unit-network-and-single-line-diagram-zh",
+      "source": "curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "标幺制下的电网：从单线图到阻抗图",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "ac-power-networks",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "per-unit-network-and-single-line-diagram",
+        "zh-CN": "per-unit-network-and-single-line-diagram-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/per-unit-network-and-single-line-diagram-zh/"
     },
     {
       "academic_references": [
@@ -8235,6 +8647,106 @@
       "url": "/academy/power-electronics/switching-simulation-with-ngspice-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "synchronous-generator-in-the-network",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_generator.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Represent a round-rotor generator as an EMF behind its synchronous reactance and draw its phasor diagram at a given P and Q",
+        "Derive the power-angle relation and say what the prime mover and the excitation each control",
+        "Sketch the operating limits in the P-Q plane, and say which reactance stands for the machine in a fault study, a stability study and a steady-state study"
+      ],
+      "level": "undergraduate",
+      "module": "ps.machines",
+      "next": [],
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram",
+        "phasors-impedance-and-ac-power"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "0365dbda9c857529a0c080f08a456f5f6a4dcfc63115eb0d5bd0665dacd23f56",
+      "slug": "synchronous-generator-in-the-network",
+      "source": "curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The synchronous generator in the network: a voltage behind a reactance",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machines-and-transformers",
+      "translation_status": "original",
+      "translations": {
+        "en": "synchronous-generator-in-the-network",
+        "zh-CN": "synchronous-generator-in-the-network-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/synchronous-generator-in-the-network/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "synchronous-generator-in-the-network",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_generator.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把隐极发电机表示为同步电抗后的电动势，并画出给定 P 和 Q 下的相量图",
+        "推导功角特性，并说出原动机和励磁各自控制什么",
+        "画出 P-Q 平面上的运行极限，并说出在短路计算、稳定计算和稳态计算中分别用哪个电抗代表这台电机"
+      ],
+      "level": "undergraduate",
+      "module": "ps.machines",
+      "next": [],
+      "prerequisites": [
+        "per-unit-network-and-single-line-diagram-zh",
+        "phasors-impedance-and-ac-power-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "5cb05975c4a602fe76fbf806e645b794f142bedb9ec57fb20501f3794945df75",
+      "slug": "synchronous-generator-in-the-network-zh",
+      "source": "curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电网中的同步发电机：电抗后的电动势",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machines-and-transformers",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "synchronous-generator-in-the-network",
+        "zh-CN": "synchronous-generator-in-the-network-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/synchronous-generator-in-the-network-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "systems-applications-stage",
       "covers": [],
@@ -8612,7 +9124,9 @@
       ],
       "level": "undergraduate",
       "module": "ps.three-phase",
-      "next": [],
+      "next": [
+        "per-unit-network-and-single-line-diagram"
+      ],
       "prerequisites": [
         "dc-circuit-fundamentals"
       ],
@@ -8639,6 +9153,110 @@
       },
       "type": "lesson",
       "url": "/academy/power-systems/three-phase-fundamentals/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "three-phase-transformer-connections",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_transformer.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Predict the ratio and the phase shift of star and delta connections and read a vector group such as Dyn11",
+        "Place a transformer in the per-unit network as r + jx, read what voltage it costs at a load, and choose a tap that brings a busbar back into the voltage band",
+        "Say which connections let zero-sequence current pass and what an earthed star point does"
+      ],
+      "level": "undergraduate",
+      "module": "ps.transformers",
+      "next": [
+        "synchronous-generator-in-the-network"
+      ],
+      "prerequisites": [
+        "lines-and-cables",
+        "transformer-design-for-converters"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "edb7aff14ef1041a63ccf59cd58429395687e8d094b8b806ea90a362c9773d32",
+      "slug": "three-phase-transformer-connections",
+      "source": "curriculum/power-systems/machines-and-transformers/three-phase-transformer-connections.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Transformers in the network: connections, vector groups and taps",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machines-and-transformers",
+      "translation_status": "original",
+      "translations": {
+        "en": "three-phase-transformer-connections",
+        "zh-CN": "three-phase-transformer-connections-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/three-phase-transformer-connections/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011"
+      ],
+      "concept": "three-phase-transformer-connections",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_transformer.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "预测星形和三角形联结的变比与相移，读懂 Dyn11 这样的联结组别",
+        "把变压器以 r + jx 放进标幺值网络，读出它在负载处造成的电压损耗，并选择能把母线电压带回允许范围的分接头",
+        "说出哪些联结方式允许零序电流通过，以及星形中性点接地起什么作用"
+      ],
+      "level": "undergraduate",
+      "module": "ps.transformers",
+      "next": [
+        "synchronous-generator-in-the-network-zh"
+      ],
+      "prerequisites": [
+        "lines-and-cables-zh",
+        "transformer-design-for-converters-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b29417680cbf73da09a0ae4a02a9274681549607d641b9f3cc89f0d73f63e8e3",
+      "slug": "three-phase-transformer-connections-zh",
+      "source": "curriculum/power-systems/machines-and-transformers/three-phase-transformer-connections.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电网中的变压器：联结方式、联结组别与分接头",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machines-and-transformers",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "three-phase-transformer-connections",
+        "zh-CN": "three-phase-transformer-connections-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/three-phase-transformer-connections-zh/"
     },
     {
       "academic_references": [
@@ -8847,6 +9465,106 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/transformer-design-for-converters-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "transformer-tests-losses-and-regulation",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_transformer_tests.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test",
+        "Compute the efficiency against the load and find the load of best efficiency",
+        "Compute the voltage regulation at a power factor"
+      ],
+      "level": "undergraduate",
+      "module": "md.transformers",
+      "next": [
+        "windings-mmf-and-the-rotating-field"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters",
+        "phasors-impedance-and-ac-power"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9ed52d45a57699235ca8ea79323dc81fdf1ea060b690fab405f57704dc869641",
+      "slug": "transformer-tests-losses-and-regulation",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The power transformer: tests, losses and regulation",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "original",
+      "translations": {
+        "en": "transformer-tests-losses-and-regulation",
+        "zh-CN": "transformer-tests-losses-and-regulation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation/"
+    },
+    {
+      "academic_references": [],
+      "concept": "transformer-tests-losses-and-regulation",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_transformer_tests.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数",
+        "计算效率随负载的变化，找出效率最高的负载",
+        "计算给定功率因数下的电压调整率"
+      ],
+      "level": "undergraduate",
+      "module": "md.transformers",
+      "next": [
+        "windings-mmf-and-the-rotating-field-zh"
+      ],
+      "prerequisites": [
+        "transformer-design-for-converters-zh",
+        "phasors-impedance-and-ac-power-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "0fe19d92bf7f510ca1848cddf820f233ecb233a79af8ff72852f7abb44d9af99",
+      "slug": "transformer-tests-losses-and-regulation-zh",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电力变压器：试验、损耗与电压调整率",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "transformer-tests-losses-and-regulation",
+        "zh-CN": "transformer-tests-losses-and-regulation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/"
     },
     {
       "academic_references": [
@@ -9480,6 +10198,110 @@
       },
       "type": "lesson",
       "url": "/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "windings-mmf-and-the-rotating-field",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_rotating_field.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental",
+        "Show that three windings 120° apart with balanced currents make a field of constant size that turns, and relate it to the space vector of the inverter lessons",
+        "Compute the synchronous speed from frequency and pole pairs, and reverse the field by swapping two phases"
+      ],
+      "level": "undergraduate",
+      "module": "md.rotating-fields",
+      "next": [],
+      "prerequisites": [
+        "three-phase-fundamentals",
+        "magnetic-circuits-and-inductance",
+        "force-torque-and-back-emf",
+        "two-level-inverter-switching-states"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "808fcaa631aec8d3214fa9a385fcd4320fa4acde099ae902046a1b2e5a4d66d5",
+      "slug": "windings-mmf-and-the-rotating-field",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Windings and the rotating field",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "original",
+      "translations": {
+        "en": "windings-mmf-and-the-rotating-field",
+        "zh-CN": "windings-mmf-and-the-rotating-field-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "windings-mmf-and-the-rotating-field",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_rotating_field.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "画出一相绕组沿气隙圆周的磁动势，并指出它的基波",
+        "说明相隔 120° 的三个绕组通入对称电流后，合成一个大小不变的旋转磁场，并把它与逆变器各课的空间矢量联系起来",
+        "由频率和极对数计算同步转速，并通过对调两相使磁场反转"
+      ],
+      "level": "undergraduate",
+      "module": "md.rotating-fields",
+      "next": [],
+      "prerequisites": [
+        "three-phase-fundamentals",
+        "magnetic-circuits-and-inductance-zh",
+        "force-torque-and-back-emf-zh",
+        "two-level-inverter-switching-states-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "8dbcbbab6b51a5254ba5b93ad4b19599d641088d3e0da8e0dd972a02aa1ea674",
+      "slug": "windings-mmf-and-the-rotating-field-zh",
+      "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "绕组与旋转磁场",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "machine-fundamentals",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "windings-mmf-and-the-rotating-field",
+        "zh-CN": "windings-mmf-and-the-rotating-field-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/"
     }
   ],
   "schema_version": "0.2.0"
