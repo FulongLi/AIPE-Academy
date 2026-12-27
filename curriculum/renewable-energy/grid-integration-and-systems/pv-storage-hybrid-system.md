@@ -54,7 +54,7 @@ At noon the array delivers 7.77 kW and the turbine 0.37 kW, and the load takes 2
 
 *Figure 4. The state of charge through the day, and the hours in which the battery is held: full, empty, or at the reserve of the rule.*
 
-The day must be able to repeat, so it ends where it began: at 50 %. After noon the rule therefore stops the discharge at that level.
+The day must be able to repeat, so it ends where it began: at 50 %. After noon the rule therefore stops the discharge at that level. It is one rule among several: the plain rule, without that stop, would empty the battery in the evening and begin the next day at the lower limit.
 
 A limit binds where the curve is flat. The battery is full for 3.5 h of the afternoon, and the surplus of those hours is exported. From 18 h it rests at the level of midnight, the reserve that the rule keeps, and the evening peak is imported.
 

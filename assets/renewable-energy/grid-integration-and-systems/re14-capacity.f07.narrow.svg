@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 446.59" width="290" height="294.34" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The larger the battery, the more a schedule can do that a rule cannot</title>
+<desc id="figure-desc">A plot of state of charge over 24 hours with a band from seventeen to twenty-one hours and two curves, one for the rule and one for the best schedule, for one size of the battery. With no battery there is no curve.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The larger the battery, the more a</text>
+<text x="6" y="51.28" class="t">schedule can do that a rule cannot</text>
+<text x="6" y="75.48" class="s secf">State of charge in % over the synthetic day</text>
+<text x="6" y="99.68" class="s secf">of the course plant, under the rule and under</text>
+<text x="6" y="123.88" class="s secf">the best schedule, for one usable capacity of</text>
+<text x="6" y="148.08" class="s secf">the battery</text>
+<g transform="translate(0 163.1)">
+<text x="6" y="16.69" class="s" text-anchor="start">Usable capacity 32.8 kWh</text>
+<text x="6" y="38.39" class="s" text-anchor="start">cost: rule 6.41, best schedule 4.39</text>
+<text x="6" y="60.08" class="s" text-anchor="start">the search saves 2.02</text>
+<rect x="314.42" y="81.78" width="60.33" height="120" class="accent" style="stroke:none"/>
+<line x1="58" y1="189.78" x2="420" y2="189.78" class="grid thin"/>
+<text x="48.9" y="195.62" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="141.78" x2="420" y2="141.78" class="grid thin"/>
+<text x="48.9" y="147.62" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="93.78" x2="420" y2="93.78" class="grid thin"/>
+<text x="48.9" y="99.62" class="s secf num" text-anchor="end">90 %</text>
+<line x1="58" y1="201.78" x2="420" y2="201.78" class="zero thin"/>
+<line x1="58" y1="201.78" x2="420" y2="201.78" class="zero thin"/>
+<polyline points="58,141.78 61.77,142.51 65.54,143.1 69.31,143.58 73.08,143.97 76.85,144.34 80.62,144.75 84.4,145.25 88.17,145.89 91.94,146.7 95.71,147.67 99.48,148.79 103.25,150.05 107.02,151.41 110.79,152.84 114.56,154.33 118.33,155.85 122.1,157.39 125.88,158.96 129.65,160.55 133.42,162.18 137.19,163.89 140.96,165.73 144.73,167.78 148.5,170.09 152.27,172.76 156.04,175.8 159.81,179.1 163.58,182.59 167.35,186.14 171.12,189.63 174.9,189.78 178.67,189.78 182.44,189.78 186.21,189.78 189.98,189.78 193.75,189.78 197.52,189.21 201.29,187.99 205.06,186.16 208.83,183.81 212.6,181.01 216.38,177.84 220.15,174.37 223.92,170.68 227.69,166.84 231.46,162.9 235.23,158.93 239,154.96 242.77,151.03 246.54,147.16 250.31,143.38 254.08,139.71 257.85,136.15 261.62,132.73 265.4,129.47 269.17,126.37 272.94,123.45 276.71,120.72 280.48,118.21 284.25,115.93 288.02,113.93 291.79,112.27 295.56,111.03 299.33,110.29 303.1,110.14 306.88,110.7 310.65,112.03 314.42,114.17 318.19,117.13 321.96,120.88 325.73,125.35 329.5,130.43 333.27,135.92 337.04,141.68 340.81,141.78 344.58,141.78 348.35,141.78 352.12,141.78 355.9,141.78 359.67,141.78 363.44,141.78 367.21,141.78 370.98,141.78 374.75,141.78 378.52,141.78 382.29,141.78 386.06,141.78 389.83,141.78 393.6,141.78 397.38,141.78 401.15,141.78 404.92,141.78 408.69,141.78 412.46,141.78 416.23,141.78 420,141.78" class="s1"/>
+<polyline points="58,141.78 61.77,141.78 65.54,141.78 69.31,141.78 73.08,141.78 76.85,141.78 80.62,141.78 84.4,141.78 88.17,141.78 91.94,141.78 95.71,141.78 99.48,142.98 103.25,144.18 107.02,145.38 110.79,146.58 114.56,147.78 118.33,148.98 122.1,150.18 125.88,151.38 129.65,152.58 133.42,153.78 137.19,154.98 140.96,156.18 144.73,157.38 148.5,159.78 152.27,162.18 156.04,164.58 159.81,166.98 163.58,169.38 167.35,172.98 171.12,175.38 174.9,177.78 178.67,180.18 182.44,181.38 186.21,182.58 189.98,182.58 193.75,182.58 197.52,181.38 201.29,180.18 205.06,177.78 208.83,175.38 212.6,171.78 216.38,168.18 220.15,164.58 223.92,160.98 227.69,157.38 231.46,152.58 235.23,147.78 239,142.98 242.77,138.18 246.54,134.58 250.31,130.98 254.08,127.38 257.85,123.78 261.62,120.18 265.4,116.58 269.17,112.98 272.94,109.38 276.71,105.78 280.48,103.38 284.25,100.98 288.02,98.58 291.79,96.18 295.56,94.98 299.33,93.78 303.1,93.78 306.88,93.78 310.65,93.78 314.42,93.78 318.19,96.18 321.96,99.78 325.73,104.58 329.5,109.38 333.27,115.38 337.04,121.38 340.81,127.38 344.58,133.38 348.35,139.38 352.12,145.38 355.9,150.18 359.67,154.98 363.44,159.78 367.21,163.38 370.98,166.98 374.75,170.58 378.52,168.18 382.29,165.78 386.06,163.38 389.83,160.98 393.6,158.58 397.38,156.18 401.15,153.78 404.92,151.38 408.69,148.98 412.46,146.58 416.23,144.18 420,141.78" class="s4 thick"/>
+<text x="58" y="222.64" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="222.64" class="s secf num" text-anchor="middle">6</text>
+<text x="239" y="222.64" class="s secf num" text-anchor="middle">12</text>
+<text x="329.5" y="222.64" class="s secf num" text-anchor="middle">18</text>
+<text x="430.01" y="222.64" class="s secf num" text-anchor="end">24 h</text>
+</g>
+<g transform="translate(0 398.26)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s4 thick"/>
+<text x="48.48" y="32.54" class="s">best schedule</text>
+<line x1="183.98" y1="27.2" x2="217.36" y2="27.2" class="s1 thick"/>
+<text x="226.47" y="32.54" class="s">rule</text>
+<rect x="277.85" y="19.69" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="301.98" y="32.54" class="s">peak hours</text>
+</g>
+</svg>

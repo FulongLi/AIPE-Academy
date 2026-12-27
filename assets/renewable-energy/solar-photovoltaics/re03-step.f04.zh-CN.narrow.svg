@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 532.11" width="290" height="350.71" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 556.31" width="290" height="366.66" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">步长小，找得慢，光照变化时还会走偏；步长大，则一直在浪费功率</title>
-<desc id="figure-desc">两幅图。上图是辐照度在三十秒内上升时阵列电压随时间的变化：跟踪器的电压偏离虚线表示的真实最大功率点电压，然后回来。下图用对数坐标表示随步长的变化：从开路到达最大功率点的时间下降，稳态损失的功率上升。</desc>
+<desc id="figure-desc">两幅图。上图是辐照度在三十秒内上升时阵列电压随时间的变化：跟踪器的电压偏离虚线表示的真实最大功率点电压，然后回来。下面是两幅对数坐标的小图，表示随步长的变化：左图是从开路到达最大功率点的时间，它下降；右图是稳态损失的功率，它上升。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">步长小，找得慢，光照变化时还会走偏；步长</text>
 <text x="6" y="51.28" class="t">大，则一直在浪费功率</text>
 <text x="6" y="75.48" class="s secf">上：合成日中云离开时的阵列电压，单位 V。下：从开路</text>
-<text x="6" y="99.68" class="s secf">出发所需的时间和稳态损失随步长的变化</text>
-<g transform="translate(0 114.7)">
+<text x="6" y="99.68" class="s secf">出发所需的时间（左）和稳态损失（右）随步长（V）的变</text>
+<text x="6" y="123.88" class="s secf">化</text>
+<g transform="translate(0 138.9)">
 <text x="6" y="16.69" class="s" text-anchor="start">步长 8 V：从开路出发需 0.95 s</text>
 <text x="6" y="38.39" class="s" text-anchor="start">稳态损失：8.0 W</text>
 <text x="6" y="60.08" class="s" text-anchor="start">云的边缘经过时离最大功率点最远 17.6 V</text>
@@ -26,27 +27,42 @@
 <text x="202.8" y="206.64" class="s secf num" text-anchor="middle">15</text>
 <text x="311.4" y="206.64" class="s secf num" text-anchor="middle">30</text>
 <text x="430.01" y="206.64" class="s secf num" text-anchor="end">45 s</text>
-<line x1="58" y1="305.41" x2="420" y2="305.41" class="grid thin"/>
-<text x="54" y="311.25" class="s secf num" text-anchor="end">0.1</text>
-<line x1="58" y1="283.31" x2="420" y2="283.31" class="grid thin"/>
-<text x="54" y="289.15" class="s secf num" text-anchor="end">1</text>
-<line x1="58" y1="261.2" x2="420" y2="261.2" class="grid thin"/>
-<text x="54" y="267.04" class="s secf num" text-anchor="end">10</text>
-<line x1="58" y1="239.1" x2="420" y2="239.1" class="grid thin"/>
-<text x="54" y="244.94" class="s secf num" text-anchor="end">100</text>
-<line x1="58" y1="309.83" x2="420" y2="309.83" class="zero thin"/>
-<polyline points="77.39,264.42 142.04,271.01 206.68,277.67 271.32,283.8 335.96,289.96 400.61,296.62" class="s1 thick"/>
-<polyline points="77.39,302.12 142.04,290.54 206.68,274.78 271.32,263.36 335.96,251.19 400.61,232.64" class="s4 thick"/>
-<circle cx="271.32" cy="283.8" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="271.32" cy="263.36" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
-<text x="77.39" y="330.7" class="s secf num" text-anchor="middle">1</text>
-<text x="142.04" y="330.7" class="s secf num" text-anchor="middle">2</text>
-<text x="206.68" y="330.7" class="s secf num" text-anchor="middle">4</text>
-<text x="271.32" y="330.7" class="s secf num" text-anchor="middle">8</text>
-<text x="335.96" y="330.7" class="s secf num" text-anchor="middle">16</text>
-<text x="400.61" y="330.7" class="s secf num" text-anchor="middle">32 V</text>
+<line x1="58" y1="304.36" x2="210" y2="304.36" class="grid thin"/>
+<text x="54" y="310.2" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="267.83" x2="210" y2="267.83" class="grid thin"/>
+<text x="54" y="273.68" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="231.31" x2="210" y2="231.31" class="grid thin"/>
+<text x="54" y="237.15" class="s secf num" text-anchor="end">10 s</text>
+<line x1="58" y1="309.83" x2="210" y2="309.83" class="zero thin"/>
+<polyline points="68.48,236.63 94.69,247.52 120.9,258.51 147.1,268.65 173.31,278.83 199.52,289.82" class="s1 thick"/>
+<circle cx="147.1" cy="268.65" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="68.48" y="330.7" class="s secf num" text-anchor="middle">1</text>
+<text x="94.69" y="330.7" class="s secf num" text-anchor="middle">2</text>
+<text x="120.9" y="330.7" class="s secf num" text-anchor="middle">4</text>
+<text x="147.1" y="330.7" class="s secf num" text-anchor="middle">8</text>
+<text x="173.31" y="330.7" class="s secf num" text-anchor="middle">16</text>
+<text x="199.52" y="330.7" class="s secf num" text-anchor="middle">32</text>
+<line x1="250" y1="306.9" x2="420" y2="306.9" class="grid thin"/>
+<text x="246" y="312.75" class="s secf num" text-anchor="end">0.1</text>
+<line x1="250" y1="287.37" x2="420" y2="287.37" class="grid thin"/>
+<text x="246" y="293.21" class="s secf num" text-anchor="end">1</text>
+<line x1="250" y1="267.83" x2="420" y2="267.83" class="grid thin"/>
+<text x="246" y="273.68" class="s secf num" text-anchor="end">10</text>
+<line x1="250" y1="248.3" x2="420" y2="248.3" class="grid thin"/>
+<text x="246" y="254.14" class="s secf num" text-anchor="end">100</text>
+<line x1="250" y1="228.76" x2="420" y2="228.76" class="grid thin"/>
+<text x="246" y="234.61" class="s secf num" text-anchor="end">1000</text>
+<line x1="250" y1="309.83" x2="420" y2="309.83" class="zero thin"/>
+<polyline points="261.72,303.99 291.03,293.76 320.34,279.84 349.66,269.74 378.97,258.99 408.28,242.59" class="s4 thick"/>
+<circle cx="349.66" cy="269.74" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="261.72" y="330.7" class="s secf num" text-anchor="middle">1</text>
+<text x="291.03" y="330.7" class="s secf num" text-anchor="middle">2</text>
+<text x="320.34" y="330.7" class="s secf num" text-anchor="middle">4</text>
+<text x="349.66" y="330.7" class="s secf num" text-anchor="middle">8</text>
+<text x="378.97" y="330.7" class="s secf num" text-anchor="middle">16</text>
+<text x="408.28" y="330.7" class="s secf num" text-anchor="middle">32</text>
 </g>
-<g transform="translate(0 457.92)">
+<g transform="translate(0 482.12)">
 <line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s2 thick"/>
 <text x="48.48" y="32.54" class="s">阵列电压</text>
 <line x1="129.24" y1="27.2" x2="162.62" y2="27.2" class="ink dash thick"/>
@@ -54,8 +70,8 @@
 <rect x="302.55" y="19.69" width="15.02" height="15.02" rx="3.03" class="accent f"/>
 <text x="326.68" y="32.54" class="s">云的边缘</text>
 <line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s1 thick"/>
-<text x="48.48" y="58.41" class="s">从开路出发的时间，s</text>
-<line x1="222.04" y1="53.07" x2="255.42" y2="53.07" class="s4 thick"/>
-<text x="264.52" y="58.41" class="s">稳态损失，W</text>
+<text x="48.48" y="58.41" class="s">从开路出发的时间</text>
+<line x1="196" y1="53.07" x2="229.38" y2="53.07" class="s4 thick"/>
+<text x="238.48" y="58.41" class="s">稳态损失</text>
 </g>
 </svg>
