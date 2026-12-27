@@ -51,6 +51,7 @@ G on the common base          x_d 3.000, x_d' 0.4167, x_d'' 0.250 pu
 G dynamics                    inertia constant 1.0 s on its rating; droop 4 %, governor lag 0.5 s; converter droop 4 %, virtual inertia 2 s
 Case: generator on            G delivers 30 kW and holds bus 2 at 1.0 pu
 Case: island                  G carries 30 kW alone; load step 10 kW
+Case: converter alone         the converter forms an island with 5 kW of load; load step 3 kW
 Converter in a dip            below 0.9 pu: 2 pu of reactive current per pu of missing voltage, within 1.2 pu in all
 Converter, voltage support    no reactive power within 2 % of nominal, all of it at 5 %
 Converter, PLL                second-order loop, natural frequency 20 Hz (taken as its bandwidth), damping ratio 0.707
@@ -63,6 +64,7 @@ Voltage band                  5 % either side of nominal
 Relay law                     t = TMS * A / (M ** B - 1), M = current / pick-up current; A = 10 s, B = 1; grading margin 0.3 s
 Relay pick-up                 100 A on cable A, 180 A on the incomer of bus 2; the relay of cable A set to 0.3 s for a three-phase fault at bus 3
 DC variant of feeder B        800 V between the poles; droop 5 % of that at rated current
+DC variant, two sources       each 10 kW (12.5 A), behind 200 m and 400 m of the same cable: 2 conductors of 0.32 Ohm/km in the loop, 0.128 and 0.256 Ohm
 ```
 
 **Rules for the labs.** A lab of this subject imports `network_design` and takes every parameter of the network from it; it restates none. A lesson that needs a variation (a longer cable, a weaker grid, the island) makes it an argument of its lab with the course network as the default, and says in its text what was varied. A parameter that a lesson needs and the design does not hold is asked for and added to the design, not to a lab. The voltage band, the relay law and its pick-up currents, the converter's fault current and its reactive current in a dip are assumed and are said to be assumed wherever they are used; a grid code or a relay standard is described in words and none of its numbers is reproduced. Nothing is a measurement.
