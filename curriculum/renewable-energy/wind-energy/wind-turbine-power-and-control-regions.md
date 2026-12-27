@@ -16,7 +16,9 @@ The power of the wind goes with the cube of its speed, so a turbine lives betwee
 
 *Figure 1. The power curve of the turbine and the curve of its power coefficient, with the operating point. On the AIPE website the wind speed can be changed.*
 
-The power curve has three parts. Below the cut-in speed the wind is not worth the trouble and the turbine stands. From there to the rated wind speed the turbine takes all it can. Above it the generator and its converter are at their rating, and the turbine holds that power up to the cut-out speed, where it stops for its own safety.
+The power curve has three parts. Below the cut-in speed the wind is not worth the trouble and the turbine stands. From there to the rated wind speed the turbine takes all it can.
+
+Above it the generator and its converter are at their rating, and the turbine holds that power up to the cut-out speed, where it stops for its own safety.
 
 The turbine is that of the course plant, and every parameter is assumed. The curve of the power coefficient is a typical shape with assumed numbers.
 
@@ -50,7 +52,9 @@ $$
 \lambda = \frac{\omega\,R}{v}
 $$
 
-The power coefficient has its maximum at one value of $$\lambda$$, as the lower plot of Figure 1 shows. A rotor that holds one speed has that value at one wind only. A rotor that speeds up with the wind keeps it at every wind, and that is what the converter behind the generator is for: its torque sets the speed. Over the year of the site, the rotor held at its rated speed would deliver 84.7 % of the energy.
+The power coefficient has its maximum at one value of $$\lambda$$, as the lower plot of Figure 1 shows. A rotor that holds one speed has that value at one wind only.
+
+A rotor that speeds up with the wind keeps it at every wind, and that is what the converter behind the generator is for: its torque sets the speed. Over the year of the site, the rotor held at its rated speed would deliver 84.7 % of the energy.
 
 ## Three regions
 
@@ -74,7 +78,9 @@ $$
 \bar P = \int_0^\infty P(v)\,f(v)\,dv
 $$
 
-and the capacity factor is $$\bar P$$ over the rated power. The cube makes the windy hours count far more than their number. At the site of the plant the turbine is at rated power for 7.4 % of the time and takes 27.9 % of its energy there. The mean power is 1.6 times the power at the mean wind speed. The distribution used here is assumed, not measured.
+and the capacity factor is $$\bar P$$ over the rated power. The cube makes the windy hours count far more than their number.
+
+At the site of the plant the turbine is at rated power for 7.4 % of the time and takes 28.0 % of its energy there. The mean power is 1.6 times the power at the mean wind speed. The distribution used here is assumed, not measured.
 
 ## Worked example
 

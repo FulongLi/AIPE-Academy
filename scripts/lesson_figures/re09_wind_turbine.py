@@ -71,7 +71,7 @@ def fig_curve(speed: float = 8.0) -> Figure:
     p = next(row for row in d["against_wind_speed"] if v(row["wind_speed"]) == speed)
     power, coefficient, turns = texts(speed)
     small = size("small")
-    head = small * 4.9
+    head = small * 6.2
     fig = Figure(head + 100.0 + small * 2.4 + 84.0 + small * 2.0,
                  T("One power curve, three regions: below rated the rotor follows the wind, above it the blades let the surplus go",
                    "一条功率曲线，三个区段：额定风速以下风轮跟着风走，以上叶片放掉多余的功率"),
@@ -84,9 +84,10 @@ def fig_curve(speed: float = 8.0) -> Figure:
                    f"两幅图。上图是功率曲线：风速低于 {v(r['cut_in']):.0f} 米每秒时为零，随风速的三次方上升，在 {v(r['rated_wind_speed']):.1f} 米每秒达到 "
                    f"{kw(v(r['rated_power']), 0)}，保持到 {v(r['cut_out']):.0f} 米每秒，再往上为零。下图是风能利用系数随叶尖速比变化的曲线，"
                    "在叶尖速比为 7 处有一个极大值。两幅图中各有一个圆点表示工作点。"), fixed=True)
-    fig.text(6.0, small * 1.0, T(f"Wind of {speed:.0f} m/s: {REGION[p['region']][0]}", f"风速 {speed:.0f} m/s：{REGION[p['region']][1]}"), "s")
-    fig.text(6.0, small * 2.3, T(f"power at the DC bus {power}, rotor at {turns}", f"直流母线处功率 {power}，风轮转速 {turns}"), "s")
-    fig.text(6.0, small * 3.6, T(f"power coefficient {coefficient}", f"风能利用系数 {coefficient}"), "s")
+    fig.text(6.0, small * 1.0, T(f"Wind of {speed:.0f} m/s", f"风速 {speed:.0f} m/s"), "s")
+    fig.text(6.0, small * 2.3, T(REGION[p["region"]][0], REGION[p["region"]][1]), "s")
+    fig.text(6.0, small * 3.6, T(f"power at the DC bus {power}, rotor at {turns}", f"直流母线处功率 {power}，风轮转速 {turns}"), "s")
+    fig.text(6.0, small * 4.9, T(f"power coefficient {coefficient}", f"风能利用系数 {coefficient}"), "s")
     top = Plot(fig, 40, head, 380, 100.0, (0.0, 24.0), (0.0, 6.0))
     top.band(v(r["rated_wind_speed"]), v(r["cut_out"]), "t1")
     top.grid([2.0, 4.0, 6.0], ["2", "4", unit("6", "kW")])
