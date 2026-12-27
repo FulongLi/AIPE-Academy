@@ -131,6 +131,11 @@ CUSTOM.update({
                 "inside": {"takes": "letters", "at": [[0.0, 2.0]], "r": 1.75}, "hub": [0.0, 2.0, 1.75]},
     "machine_circuit": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-1.75, -2.0, 1.75, 2.0], "outline": LEADS + [{"d": circle(0, 0, 1.75)}],
                         "inside": {"takes": "letters", "at": [[0.0, 0.0]], "r": 1.75}, "hub": [0.0, 0.0, 1.75]},
+    # A machine with a wound rotor that is brought out, such as a doubly-fed generator: the stator between `a` and `b`,
+    # the rotor winding an inner circle with its own terminal `r` at the side.
+    "machine_wound": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0], "r": [2.0, 0.0]}, "box": [-1.75, -2.0, 2.0, 2.0],
+                      "outline": LEADS + [{"d": circle(0, 0, 1.75)}, {"d": circle(0, 0, 1.15)}, {"d": "M1.15 0 L2 0"}],
+                      "inside": {"takes": "letters", "at": [[0.0, 0.0]], "r": 1.15}, "hub": [0.0, 0.0, 1.75]},
     "machine_dc": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-1.75, -2.0, 1.75, 2.0], "outline": [
         {"d": circle(0, 0, 1.75)}, {"d": "M-0.45 -2 L0.45 -2 L0.45 -1.72 L-0.45 -1.72 Z", "fill": True},
         {"d": "M-0.45 1.72 L0.45 1.72 L0.45 2 L-0.45 2 Z", "fill": True}],
@@ -145,6 +150,9 @@ CUSTOM.update({
     # Switchgear and what hangs from a line.
     "breaker": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-0.6, -2.0, 0.6, 2.0], "outline": [
         {"d": "M0 -2 L0 -0.6"}, {"d": "M0 0.6 L0 2"}, {"d": "M-0.6 -0.6 L0.6 -0.6 L0.6 0.6 L-0.6 0.6 Z"}]},
+    # The same breaker open: the line stops short of the square on the side of `b`, and its contact stands swung aside.
+    "breaker_open": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-0.6, -2.0, 1.0, 2.0], "outline": [
+        {"d": "M0 -2 L0 -0.6"}, {"d": "M-0.6 -0.6 L0.6 -0.6 L0.6 0.6 L-0.6 0.6 Z"}, {"d": "M0 2 L0 1.4"}, {"d": "M0 1.4 L0.95 0.95"}]},
     "disconnector": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-0.45, -2.0, 0.9, 2.0], "outline": [
         {"d": "M0 -2 L0 -0.8"}, {"d": "M-0.45 -0.8 L0.45 -0.8"}, {"d": "M0 2 L0 0.8"}, {"d": "M0 0.8 L0.85 -0.65"}]},
     "impedance": {"pins": {"a": [0.0, -2.0], "b": [0.0, 2.0]}, "box": [-0.4, -2.0, 0.4, 2.0], "outline": [

@@ -12,7 +12,7 @@
 <text x="6" y="199.37" class="s secf">voltages below are per unit of 400 V.</text>
 <text x="6" y="223.57" class="s secf">Calculated on assumed data, not a measurement</text>
 <g transform="translate(0 224.09)">
-<rect x="129.2" y="76" width="21.6" height="36" rx="6.07" class="accent f"/>
+<rect x="129.2" y="76" width="26.4" height="36" rx="6.07" class="accent f"/>
 <polyline points="140,58 140,70" class="ink"/>
 <polyline points="140,118 140,130" class="ink"/>
 <polyline points="140,178 140,190" class="ink"/>
@@ -37,8 +37,9 @@
 <path d="M 152 52 L 128 28" class="ink"/>
 <path d="M 152 40 L 140 28" class="ink"/>
 <path d="M 140 70 L 140 86.8" class="ink"/>
-<path d="M 140 101.2 L 140 118" class="ink"/>
 <path d="M 132.8 86.8 L 147.2 86.8 L 147.2 101.2 L 132.8 101.2 Z" class="ink"/>
+<path d="M 140 118 L 140 110.8" class="ink"/>
+<path d="M 140 110.8 L 151.4 105.4" class="ink"/>
 <path d="M 155 145 C 155 153.28 148.28 160 140 160 C 131.72 160 125 153.28 125 145 C 125 136.72 131.72 130 140 130 C 148.28 130 155 136.72 155 145" class="ink"/>
 <path d="M 155 163 C 155 171.28 148.28 178 140 178 C 131.72 178 125 171.28 125 163 C 125 154.72 131.72 148 140 148 C 148.28 148 155 154.72 155 163" class="ink"/>
 <path d="M 140 134.56 L 145.04 143.2 L 134.96 143.2 Z" class="ink"/>
@@ -73,7 +74,7 @@
 <text x="282.4" y="412.36" class="s" text-anchor="middle">=</text>
 <text x="120.8" y="37.26" class="" text-anchor="end">grid</text>
 <text x="182" y="64.26" class="" text-anchor="start">bus 1</text>
-<text x="154.4" y="100.26" class="" text-anchor="start">open</text>
+<text x="159.2" y="100.26" class="" text-anchor="start">open</text>
 <text x="162.2" y="160.26" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="326" y="256.26" class="" text-anchor="start">bus 2</text>
 <text x="68" y="390.89" class="" text-anchor="middle">generator set</text>

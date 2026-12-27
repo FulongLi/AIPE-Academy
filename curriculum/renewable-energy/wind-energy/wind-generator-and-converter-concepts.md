@@ -12,7 +12,7 @@ A rotor wants to turn with the wind, slowly in a breeze and fast in a gale. The 
 
 ## The key picture
 
-![Three single-line diagrams on one network bus: a turbine and generator straight on the network; a generator whose stator goes to the network and whose rotor terminal leads through two converters to the network; a generator behind two converters](../../../assets/renewable-energy/wind-energy/re10-concepts.svg)
+![Three single-line diagrams on one network bus: a turbine and generator straight on the network; a generator whose stator goes to the network and whose rotor winding, a circle inside the generator, leads through two converters to the network; a generator behind two converters](../../../assets/renewable-energy/wind-energy/re10-concepts.svg)
 
 *Figure 1. Three generator concepts: fixed speed, doubly fed, full converter.*
 

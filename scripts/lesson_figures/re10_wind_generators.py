@@ -30,15 +30,15 @@ def fig_concepts() -> Figure:
                  T("Single-line diagrams; G is the generator; gearbox and transformer are not drawn. In the middle the converter feeds the rotor winding",
                    "单线图；G 为发电机；齿轮箱和变压器没有画出。中间一种的变换器给转子绕组供电"),
                  T("Three single-line diagrams side by side on one network bus. Left, fixed speed: turbine, generator, network. Middle, doubly fed: "
-                   "the stator of the generator goes straight to the network, and a terminal marked rotor leads through two converters back to "
+                   "the stator of the generator goes straight to the network, and its rotor winding, the circle inside the generator, leads through two converters back to "
                    "back to the network. Right, full converter: turbine, generator, two converters back to back, network.",
-                   "同一条电网母线上并排的三幅单线图。左：定速，风力机、发电机、电网。中：双馈，发电机定子直接接电网，标为转子的端子经两台背靠背的变换器接到电网。"
+                   "同一条电网母线上并排的三幅单线图。左：定速，风力机、发电机、电网。中：双馈，发电机定子直接接电网，转子绕组（发电机里面的那个圆）经两台背靠背的变换器接到电网。"
                    "右：全功率变换器，风力机、发电机、两台背靠背的变换器、电网。"))
     sch = Schematic(fig, y=22)
     bus = sch.bus((1, 26), 30, label=T("network", "电网"), side="below")
     for x, name in ((3, "fixed speed"), (12, "doubly fed"), (27, "full converter")):
         rotor = sch.part("wind_turbine", (x, 8), "down")
-        machine = sch.part("machine_circuit", (x, 12), inside="G")
+        machine = sch.part("machine_wound" if name == "doubly fed" else "machine_circuit", (x, 12), inside="G")
         sch.wire(rotor.pin("t"), machine.pin("a"))
         sch.label((x, 1), T(*NAMES[name]), side="above")
         if name == "full converter":
@@ -50,10 +50,10 @@ def fig_concepts() -> Figure:
         else:
             sch.wire(machine.pin("b"), bus.point(x - 1))
         if name == "doubly fed":
-            port = sch.terminal((x + 2, 12), T("rotor winding", "转子绕组"), side="above")
             first = sch.part("converter", (x + 6, 16), inside=("3~", "="))
             second = sch.part("converter", (x + 6, 22), inside=("=", "3~"))
-            sch.wire(port, (x + 6, 12), first.pin("a"))
+            sch.wire(machine.pin("r"), (x + 6, 12), first.pin("a"))
+            sch.label((x + 6, 12), T("rotor winding", "转子绕组"), side="above")
             sch.wire(first.pin("b"), second.pin("a"))
             sch.wire(second.pin("b"), bus.point(x + 5))
             sch.label((x, 19), T("stator", "定子"), side="left")

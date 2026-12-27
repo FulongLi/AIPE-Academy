@@ -266,9 +266,11 @@ where the terminal points, so a grid above its busbar is `"down"`).
 | --- | --- | --- |
 | `machine` | a rotating machine on one line: a circle with its letters | `t` |
 | `machine_circuit`, `machine_dc` | the same circle in a circuit; `machine_dc` with the two brushes | `a`, `b` |
+| `machine_wound` | a machine whose rotor winding is brought out, such as a doubly-fed generator: a circle inside the circle | `a`, `b` the stator, `r` the rotor winding, at the side |
 | `transformer_2w` | a two-winding transformer: two circles | `p`, `s` |
 | `transformer_3w` | a three-winding transformer: three circles | `p`, and `s`, `t` two steps apart |
 | `breaker` | a circuit breaker: a small square on the line | `a`, `b` |
+| `breaker_open` | the same breaker open: the line stops short of the square on the side of `b`, the contact swung aside | `a`, `b` |
 | `disconnector` | an isolator: a blade and a bar | `a`, `b` |
 | `impedance` | a series impedance, such as a cable: a slim rectangle | `a`, `b` |
 | `ct` | a current transformer: a ring round the line, with a tap | `a`, `b` on the line, `s` the tap |

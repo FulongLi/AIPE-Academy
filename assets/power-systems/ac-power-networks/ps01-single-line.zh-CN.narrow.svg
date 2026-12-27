@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 684.81" width="290" height="451.35" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">课程网络的单线图：电网、变压器、带两条电缆的母线、负载、变换器和备用发电机组</title>
-<desc id="figure-desc">一幅自上而下的单线图。短路容量为 20 MVA 的电网接到 11 kV 的母线 1，经断路器和三角形—接地星形联结的 100 kVA 变压器 T1 接到 400 V 的母线 2。母线 2 下面挂着经断路器接入的 60 kVA 发电机组、通向母线 3 和 40 kW 负载的 400 m 电缆 A，以及通向母线 4 和 10 kW 变换器的 200 m 电缆 B。</desc>
+<desc id="figure-desc">一幅自上而下的单线图。短路容量为 20 MVA 的电网接到 11 kV 的母线 1，经断路器和三角形—接地星形联结的 100 kVA 变压器 T1 接到 400 V 的母线 2。母线 2 下面挂着经一台断开的断路器接入的 60 kVA 发电机组、通向母线 3 和 40 kW 负载的 400 m 电缆 A，以及通向母线 4 和 10 kW 变换器的 200 m 电缆 B。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">课程网络的单线图：电网、变压器、带两条电缆</text>
 <text x="6" y="51.28" class="t">的母线、负载、变换器和备用发电机组</text>
 <text x="6" y="75.48" class="s secf">单线图：一条线代表三相；粗线是母线，小方框是断路</text>
-<text x="6" y="99.68" class="s secf">器。全部数值为假设值</text>
+<text x="6" y="99.68" class="s secf">器，触头甩向一侧表示断开。全部数值为假设值</text>
 <g transform="translate(0 108.38)">
 <polyline points="161.9,67 161.9,82" class="ink"/>
 <polyline points="161.9,142 161.9,157" class="ink"/>
@@ -46,8 +46,9 @@
 <path d="M 161.9 271 L 161.9 292" class="ink"/>
 <path d="M 152.9 253 L 170.9 253 L 170.9 271 L 152.9 271 Z" class="ink"/>
 <path d="M 71.9 322 L 71.9 343" class="ink"/>
-<path d="M 71.9 361 L 71.9 382" class="ink"/>
 <path d="M 62.9 343 L 80.9 343 L 80.9 361 L 62.9 361 Z" class="ink"/>
+<path d="M 71.9 382 L 71.9 373" class="ink"/>
+<path d="M 71.9 373 L 86.15 366.25" class="ink"/>
 <path d="M 71.9 397 L 71.9 400.75" class="ink"/>
 <path d="M 98.15 427 C 98.15 441.49 86.39 453.25 71.9 453.25 C 57.41 453.25 45.65 441.49 45.65 427 C 45.65 412.51 57.41 400.75 71.9 400.75 C 86.39 400.75 98.15 412.51 98.15 427" class="ink"/>
 <text x="71.9" y="433.01" class="s" text-anchor="middle">G</text>

@@ -456,9 +456,10 @@ class Output(unittest.TestCase):
 
 # ---- single-line diagrams, machines and sources of energy
 ONE_PIN = ("machine", "load", "grid", "wind_turbine")
-TWO_PIN = ("machine_circuit", "machine_dc", "transformer_2w", "breaker", "disconnector", "impedance", "converter", "pv_cell", "pv_module",
+TWO_PIN = ("machine_circuit", "machine_dc", "transformer_2w", "breaker", "breaker_open", "disconnector", "impedance", "converter", "pv_cell", "pv_module",
            "battery_cell", "battery")
-INSIDE = {"machine": ("IM", "3~"), "machine_circuit": "M", "machine_dc": ("G", "="), "converter": ("=", "3~"),
+THREE_PIN = ("ct", "transformer_3w", "machine_wound")
+INSIDE = {"machine": ("IM", "3~"), "machine_circuit": "M", "machine_wound": "G", "machine_dc": ("G", "="), "converter": ("=", "3~"),
           "transformer_2w": ("delta", "star_earthed"), "transformer_3w": ("star", "delta", None)}
 MARKS = {"transformer_2w": 1 + 6, "transformer_3w": 3 + 1}  # strokes of the connections given in INSIDE
 
@@ -552,7 +553,8 @@ class SingleLineSymbols(unittest.TestCase):
             self.assertEqual(sorted(KINDS[kind]["pins"].values()), [[0.0, -2.0], [0.0, 2.0]], kind)  # four steps long, like every two-terminal symbol
         self.assertEqual(KINDS["ct"]["pins"], {"a": [0.0, -2.0], "b": [0.0, 2.0], "s": [1.0, 0.0]})
         self.assertEqual(KINDS["transformer_3w"]["pins"], {"p": [0.0, -2.0], "s": [-1.0, 2.0], "t": [1.0, 2.0]})
-        for kind in ONE_PIN + TWO_PIN + ("ct", "transformer_3w"):
+        self.assertEqual(KINDS["machine_wound"]["pins"], {"a": [0.0, -2.0], "b": [0.0, 2.0], "r": [2.0, 0.0]})
+        for kind in ONE_PIN + TWO_PIN + THREE_PIN:
             spec = KINDS[kind]
             x0, y0, x1, y1 = spec["box"]
             for x, y in spec["pins"].values():
@@ -566,7 +568,7 @@ class SingleLineSymbols(unittest.TestCase):
     def test_every_new_symbol_is_drawn_whichever_way_it_points_in_both_editions(self):
         for edition in ("wide", "narrow"):
             lib.set_edition(edition)
-            for kind in ONE_PIN + TWO_PIN + ("ct", "transformer_3w"):
+            for kind in ONE_PIN + TWO_PIN + THREE_PIN:
                 for orient in (("down",) if kind == "wind_turbine" else ("up", "right", "down", "left")):
                     fig = figure()
                     sch = Schematic(fig, 220, 100, 14)
@@ -576,6 +578,46 @@ class SingleLineSymbols(unittest.TestCase):
                     self.assertEqual(svg.count("<path"), len(KINDS[kind]["outline"]) + MARKS.get(kind, 0), (kind, orient))
                     for x, y in part.pins.values():
                         self.assertEqual((x * 2, y * 2), (round(x * 2), round(y * 2)), (kind, orient))
+
+    def test_an_open_breaker_leaves_a_gap_in_the_line_and_a_closed_one_does_not(self):
+        def on_the_line(kind):
+            """The stretches of the line between the two terminals that the outline covers, as (from, to)."""
+            covered = []
+            for item in KINDS[kind]["outline"]:
+                numbers = [float(t) for t in re.findall(r"-?\d+(?:\.\d+)?", item["d"])]
+                points = list(zip(numbers[::2], numbers[1::2]))
+                if all(x == 0.0 for x, _ in points):
+                    covered.append((min(y for _, y in points), max(y for _, y in points)))
+                elif item["d"].endswith("Z"):  # the square stands on the line
+                    covered.append((min(y for _, y in points), max(y for _, y in points)))
+            return sorted(covered)
+
+        self.assertEqual(on_the_line("breaker"), [(-2.0, -0.6), (-0.6, 0.6), (0.6, 2.0)])
+        open_ = on_the_line("breaker_open")
+        self.assertEqual(open_, [(-2.0, -0.6), (-0.6, 0.6), (1.4, 2.0)])          # nothing between the square and the lead of `b`
+        aside = [item["d"] for item in KINDS["breaker_open"]["outline"] if item["d"].startswith("M0 1.4 L") and not item["d"].endswith("L0 1.4")]
+        self.assertEqual(aside, ["M0 1.4 L0.95 0.95"])                             # the contact, swung aside and clear of the square
+        self.assertEqual(KINDS["breaker_open"]["pins"], KINDS["breaker"]["pins"])  # it takes the place of the closed one
+
+    def test_a_wound_rotor_has_a_terminal_of_its_own(self):
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            fig = figure()
+            sch = Schematic(fig, 220, 100, 14)
+            machine = sch.part("machine_wound", (0, 0), inside="G", open_pins=("a", "b"))
+            sch.wire(machine.pin("r"), (4, 0))
+            sch.terminal((4, 0), "rotor")
+            sch.draw()
+            svg = frame(self, fig, edition)
+            self.assertEqual(svg.count("<path"), len(KINDS["machine_wound"]["outline"]))
+            circles = [item["d"] for item in KINDS["machine_wound"]["outline"] if " C" in item["d"]]
+            self.assertEqual([d.split(" ", 1)[0] for d in circles], ["M1.75", "M1.15"])        # the stator and, inside it, the rotor winding
+        lib.set_edition("wide")
+        fig = figure()
+        sch = Schematic(fig, 220, 100, 14)
+        sch.part("machine_wound", (0, 0), inside="G", open_pins=("a", "b"))
+        with self.assertRaisesRegex(ValueError, "ends in the air"):               # the rotor terminal is joined or named open, like any other
+            sch.draw()
 
     def test_what_stands_inside_a_symbol_is_upright_text_or_an_upright_mark(self):
         for orient in ("up", "left"):

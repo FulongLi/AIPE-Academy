@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 447.89" width="720" height="732.92" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">课程网络的单线图：电网、变压器、带两条电缆的母线、负载、变换器和备用发电机组</title>
-<desc id="figure-desc">一幅自上而下的单线图。短路容量为 20 MVA 的电网接到 11 kV 的母线 1，经断路器和三角形—接地星形联结的 100 kVA 变压器 T1 接到 400 V 的母线 2。母线 2 下面挂着经断路器接入的 60 kVA 发电机组、通向母线 3 和 40 kW 负载的 400 m 电缆 A，以及通向母线 4 和 10 kW 变换器的 200 m 电缆 B。</desc>
+<desc id="figure-desc">一幅自上而下的单线图。短路容量为 20 MVA 的电网接到 11 kV 的母线 1，经断路器和三角形—接地星形联结的 100 kVA 变压器 T1 接到 400 V 的母线 2。母线 2 下面挂着经一台断开的断路器接入的 60 kVA 发电机组、通向母线 3 和 40 kW 负载的 400 m 电缆 A，以及通向母线 4 和 10 kW 变换器的 200 m 电缆 B。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">课程网络的单线图：电网、变压器、带两条电缆的母线、负载、变换器和备用发电机组</text>
-<text x="6" y="22.55" class="s secf">单线图：一条线代表三相；粗线是母线，小方框是断路器。全部数值为假设值</text>
+<text x="6" y="22.55" class="s secf">单线图：一条线代表三相；粗线是母线，小方框是断路器，触头甩向一侧表示断开。全部数值为假设值</text>
 <g transform="translate(0 3.09)">
 <polyline points="176.41,61 176.41,74" class="ink"/>
 <polyline points="176.41,126 176.41,139" class="ink"/>
@@ -44,8 +44,9 @@
 <path d="M 176.41 237.8 L 176.41 256" class="ink"/>
 <path d="M 168.61 222.2 L 184.21 222.2 L 184.21 237.8 L 168.61 237.8 Z" class="ink"/>
 <path d="M 98.41 282 L 98.41 300.2" class="ink"/>
-<path d="M 98.41 315.8 L 98.41 334" class="ink"/>
 <path d="M 90.61 300.2 L 106.21 300.2 L 106.21 315.8 L 90.61 315.8 Z" class="ink"/>
+<path d="M 98.41 334 L 98.41 326.2" class="ink"/>
+<path d="M 98.41 326.2 L 110.76 320.35" class="ink"/>
 <path d="M 98.41 347 L 98.41 350.25" class="ink"/>
 <path d="M 121.16 373 C 121.16 385.56 110.96 395.75 98.41 395.75 C 85.85 395.75 75.66 385.56 75.66 373 C 75.66 360.44 85.85 350.25 98.41 350.25 C 110.96 350.25 121.16 360.44 121.16 373" class="ink"/>
 <text x="98.41" y="375.64" class="s" text-anchor="middle">G</text>
