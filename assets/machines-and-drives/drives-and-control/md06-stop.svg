@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 282.64" width="720" height="462.5" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Braking at the current limit stops the drive in 0.33 s; of its 1.23 kJ, 0.89 kJ enter the machine and 0.77 kJ reach its terminals</title>
+<desc id="figure-desc">Two areas stacked over the time of the stop, 0.33 s. The lower area is the power the machine takes: it starts at 6.02 kW and falls in proportion to the speed, and its area is 0.89 kJ. The upper area is the power that the fan and the friction take: it starts at 4.81 kW, falls faster, and its area is 0.34 kJ. Together the areas are the kinetic energy of 1.23 kJ. A note says that of the energy that enters the machine through the air gap 0.77 kJ reach its terminals, the armature resistance turning the rest into heat at 16 A, and that without a braking torque the stop takes 4.0 s at most.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Braking at the current limit stops the drive in 0.33 s; of its 1.23 kJ, 0.89 kJ</text>
+<text x="6" y="23.83" class="t">enter the machine and 0.77 kJ reach its terminals</text>
+<text x="6" y="34.47" class="s secf">Power in kW taken out of the rotating masses against time in s, in a stop from the rated speed; braking</text>
+<text x="6" y="45.1" class="s secf">torque 38.4 N m; the areas are energies</text>
+<g transform="translate(0 46.73)">
+<polygon points="46,162 46,26.64 55.3,37.22 64.6,46.83 73.9,55.58 83.2,63.57 92.5,70.89 101.8,77.61 111.1,83.8 120.4,89.51 129.7,94.79 139,99.69 148.3,104.25 157.6,108.5 166.9,112.48 176.2,116.2 185.5,119.7 194.8,123 204.1,126.11 213.4,129.07 222.7,131.87 232,134.55 241.3,137.1 250.6,139.55 259.9,141.91 269.2,144.19 278.5,146.39 287.8,148.53 297.1,150.62 306.4,152.67 315.7,154.67 325,156.65 334.3,158.61 343.6,160.56 350.5,162 350.5,162" class="s2f" style="stroke:none"/>
+<polygon points="46,162 46,86.8 55.3,90.06 64.6,93.2 73.9,96.23 83.2,99.16 92.5,102.01 101.8,104.76 111.1,107.44 120.4,110.05 129.7,112.59 139,115.07 148.3,117.48 157.6,119.85 166.9,122.17 176.2,124.43 185.5,126.66 194.8,128.85 204.1,131 213.4,133.12 222.7,135.2 232,137.26 241.3,139.29 250.6,141.3 259.9,143.29 269.2,145.26 278.5,147.22 287.8,149.16 297.1,151.08 306.4,153 315.7,154.91 325,156.81 334.3,158.71 343.6,160.6 350.5,162 350.5,162" class="s1f" style="stroke:none"/>
+<polyline points="46,26.64 55.3,37.22 64.6,46.83 73.9,55.58 83.2,63.57 92.5,70.89 101.8,77.61 111.1,83.8 120.4,89.51 129.7,94.79 139,99.69 148.3,104.25 157.6,108.5 166.9,112.48 176.2,116.2 185.5,119.7 194.8,123 204.1,126.11 213.4,129.07 222.7,131.87 232,134.55 241.3,137.1 250.6,139.55 259.9,141.91 269.2,144.19 278.5,146.39 287.8,148.53 297.1,150.62 306.4,152.67 315.7,154.67 325,156.65 334.3,158.61 343.6,160.56 350.5,162" class="ink"/>
+<line x1="46" y1="162" x2="418" y2="162" class="grid thin"/>
+<text x="42.33" y="164.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="112" x2="418" y2="112" class="grid thin"/>
+<text x="42.33" y="114.57" class="s secf num" text-anchor="end">4</text>
+<line x1="46" y1="62" x2="418" y2="62" class="grid thin"/>
+<text x="42.33" y="64.57" class="s secf num" text-anchor="end">8</text>
+<line x1="46" y1="12" x2="418" y2="12" class="grid thin"/>
+<text x="42.33" y="14.57" class="s secf num" text-anchor="end">12 kW</text>
+<line x1="46" y1="162" x2="418" y2="162" class="zero thin"/>
+<text x="46" y="171.17" class="s secf num" text-anchor="middle">0</text>
+<text x="139" y="171.17" class="s secf num" text-anchor="middle">0.1</text>
+<text x="232" y="171.17" class="s secf num" text-anchor="middle">0.2</text>
+<text x="350.5" y="171.17" class="s secf num" text-anchor="middle">0.33 s</text>
+<circle cx="350.5" cy="162" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 224.34)">
+<rect x="6" y="12.32" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="17.97" class="s">into the machine, through the air gap: 0.89 kJ</text>
+<rect x="219.17" y="12.32" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="229.44" y="17.97" class="s">fan and friction: 0.34 kJ</text>
+<text x="6" y="31.53" class="s secf">Of the 0.89 kJ that enter the machine, 0.77 kJ reach its terminals; at 16 A the armature resistance</text>
+<text x="6" y="42.17" class="s secf">turns the rest into heat. Without a braking torque the fan and the friction alone stop the drive in</text>
+<text x="6" y="52.8" class="s secf">4.0 s at most: the iron loss, left out here, brakes as well.</text>
+</g>
+</svg>

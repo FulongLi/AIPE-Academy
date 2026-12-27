@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "figure": "md05-voltage",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "armature-voltage",
+    "kind": "range",
+    "label": {
+      "en": "Armature voltage",
+      "zh-CN": "电枢电压"
+    }
+  },
+  "default": 8,
+  "steps": [
+    {
+      "frame": "md05-voltage.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 V",
+        "zh-CN": "0 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 0 V the line of the machine reaches zero torque at 0 rpm. The machine has no torque and stays at standstill: 0 rpm, 0.0 A and 0.0 N m.",
+        "zh-CN": "电枢电压为 0 V 时，电机的直线在 0 rpm 处降到零转矩。电机没有转矩，保持静止：0 rpm、0.0 A、0.0 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "0 rpm",
+            "zh-CN": "0 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "0.0 A",
+            "zh-CN": "0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "0.0 N m",
+            "zh-CN": "0.0 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md05-voltage.f02",
+      "number": 50.0,
+      "value": {
+        "en": "50 V",
+        "zh-CN": "50 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 50 V the line of the machine reaches zero torque at 199 rpm. It meets the fan load at 195 rpm, where the machine draws 0.6 A and gives 1.5 N m.",
+        "zh-CN": "电枢电压为 50 V 时，电机的直线在 199 rpm 处降到零转矩。它与风机负载曲线相交于 195 rpm，此时电机电流为 0.6 A，转矩为 1.5 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "195 rpm",
+            "zh-CN": "195 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "0.6 A",
+            "zh-CN": "0.6 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "1.5 N m",
+            "zh-CN": "1.5 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md05-voltage.f03",
+      "number": 100.0,
+      "value": {
+        "en": "100 V",
+        "zh-CN": "100 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 100 V the line of the machine reaches zero torque at 398 rpm. It meets the fan load at 390 rpm, where the machine draws 1.3 A and gives 3.0 N m.",
+        "zh-CN": "电枢电压为 100 V 时，电机的直线在 398 rpm 处降到零转矩。它与风机负载曲线相交于 390 rpm，此时电机电流为 1.3 A，转矩为 3.0 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "390 rpm",
+            "zh-CN": "390 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "1.3 A",
+            "zh-CN": "1.3 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "3.0 N m",
+            "zh-CN": "3.0 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md05-voltage.f04",
+      "number": 150.0,
+      "value": {
+        "en": "150 V",
+        "zh-CN": "150 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 150 V the line of the machine reaches zero torque at 597 rpm. It meets the fan load at 583 rpm, where the machine draws 2.3 A and gives 5.5 N m.",
+        "zh-CN": "电枢电压为 150 V 时，电机的直线在 597 rpm 处降到零转矩。它与风机负载曲线相交于 583 rpm，此时电机电流为 2.3 A，转矩为 5.5 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "583 rpm",
+            "zh-CN": "583 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "2.3 A",
+            "zh-CN": "2.3 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "5.5 N m",
+            "zh-CN": "5.5 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md05-voltage.f05",
+      "number": 200.0,
+      "value": {
+        "en": "200 V",
+        "zh-CN": "200 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 200 V the line of the machine reaches zero torque at 796 rpm. It meets the fan load at 774 rpm, where the machine draws 3.7 A and gives 8.9 N m.",
+        "zh-CN": "电枢电压为 200 V 时，电机的直线在 796 rpm 处降到零转矩。它与风机负载曲线相交于 774 rpm，此时电机电流为 3.7 A，转矩为 8.9 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "774 rpm",
+            "zh-CN": "774 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "3.7 A",
+            "zh-CN": "3.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "8.9 N m",
+            "zh-CN": "8.9 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md05-voltage.f06",
+      "number": 250.0,
+      "value": {
+        "en": "250 V",
+        "zh-CN": "250 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 250 V the line of the machine reaches zero torque at 995 rpm. It meets the fan load at 962 rpm, where the machine draws 5.5 A and gives 13.3 N m.",
+        "zh-CN": "电枢电压为 250 V 时，电机的直线在 995 rpm 处降到零转矩。它与风机负载曲线相交于 962 rpm，此时电机电流为 5.5 A，转矩为 13.3 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "962 rpm",
+            "zh-CN": "962 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "5.5 A",
+            "zh-CN": "5.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "13.3 N m",
+            "zh-CN": "13.3 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md05-voltage.f07",
+      "number": 300.0,
+      "value": {
+        "en": "300 V",
+        "zh-CN": "300 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 300 V the line of the machine reaches zero torque at 1194 rpm. It meets the fan load at 1148 rpm, where the machine draws 7.7 A and gives 18.5 N m.",
+        "zh-CN": "电枢电压为 300 V 时，电机的直线在 1194 rpm 处降到零转矩。它与风机负载曲线相交于 1148 rpm，此时电机电流为 7.7 A，转矩为 18.5 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "1148 rpm",
+            "zh-CN": "1148 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "7.7 A",
+            "zh-CN": "7.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "18.5 N m",
+            "zh-CN": "18.5 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md05-voltage.f08",
+      "number": 350.0,
+      "value": {
+        "en": "350 V",
+        "zh-CN": "350 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 350 V the line of the machine reaches zero torque at 1393 rpm. It meets the fan load at 1332 rpm, where the machine draws 10.2 A and gives 24.5 N m.",
+        "zh-CN": "电枢电压为 350 V 时，电机的直线在 1393 rpm 处降到零转矩。它与风机负载曲线相交于 1332 rpm，此时电机电流为 10.2 A，转矩为 24.5 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "1332 rpm",
+            "zh-CN": "1332 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "10.2 A",
+            "zh-CN": "10.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "24.5 N m",
+            "zh-CN": "24.5 N m"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md05-voltage",
+      "number": 400.0,
+      "value": {
+        "en": "400 V",
+        "zh-CN": "400 V"
+      },
+      "alt": {
+        "en": "At an armature voltage of 400 V the line of the machine reaches zero torque at 1592 rpm. It meets the fan load at 1513 rpm, where the machine draws 13.1 A and gives 31.4 N m.",
+        "zh-CN": "电枢电压为 400 V 时，电机的直线在 1592 rpm 处降到零转矩。它与风机负载曲线相交于 1513 rpm，此时电机电流为 13.1 A，转矩为 31.4 N m。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Speed",
+            "zh-CN": "转速"
+          },
+          "value": {
+            "en": "1513 rpm",
+            "zh-CN": "1513 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Armature current",
+            "zh-CN": "电枢电流"
+          },
+          "value": {
+            "en": "13.1 A",
+            "zh-CN": "13.1 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Air-gap torque",
+            "zh-CN": "气隙转矩"
+          },
+          "value": {
+            "en": "31.4 N m",
+            "zh-CN": "31.4 N m"
+          }
+        }
+      ]
+    }
+  ]
+}

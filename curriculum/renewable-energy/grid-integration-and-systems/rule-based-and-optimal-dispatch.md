@@ -62,7 +62,7 @@ The best schedule discharges 16.3 kWh in the peak hours. After them it takes 8.7
 
 That last charge is forced by the condition on the end of the day, not earned. Energy bought at the low price to be used in hours of the same price only loses the round trip.
 
-The price of the peak hours matters less than one might think. With a peak price of 0.15, the price of the other hours, the search saves 0.03 over the rule; at 0.60 the schedule is the same as at 0.30 and saves 4.13.
+The price of the peak hours matters less than one might think. With a peak price of 0.15, the price of the other hours, the search saves 0.03 over the rule; at 0.60 the schedule is the same as at 0.30 and saves 4.13. The schedule changes only between 0.15 and 0.20.
 
 ## What a forecast is worth
 

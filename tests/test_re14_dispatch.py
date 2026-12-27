@@ -35,7 +35,7 @@ class Dispatch(LessonChecks, unittest.TestCase):
             f(v(d["best"]["charged_from_the_network"]) / 1e3, 1, "kWh"),
             f(v(forecast["plan_for_the_clear_day"]), 2), f(v(forecast["plan_for_the_day_with_the_cloud"]), 2), f(v(forecast["rule"]), 2),
             f(v(forecast["cost_of_the_wrong_forecast"]), 2),
-            f(lab.PRICES[-1], 2), f(v(d["against_peak_price"][0]["best_saves_over_the_rule"]), 2), f(v(d["against_peak_price"][-1]["best_saves_over_the_rule"]), 2),
+            f(lab.PRICES[-1], 2), f(lab.PRICES[1], 2), f(v(d["against_peak_price"][0]["best_saves_over_the_rule"]), 2), f(v(d["against_peak_price"][-1]["best_saves_over_the_rule"]), 2),
         ]
 
     def test_the_tariff_and_the_rule_are_those_of_the_design(self):

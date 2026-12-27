@@ -10,10 +10,10 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
-| Power Systems | 15 | 1 | 20 | 0 | 4 | 10 |
-| Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
+| Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
+| Electric Machines and Drives | 11 | 0 | 18 | 0 | 0 | 7 |
 | Renewable Energy | 11 | 1 | 28 | 0 | 0 | 1 |
-| **All** | 71 | 5 | 203 | 8 | 34 | 23 |
+| **All** | 71 | 5 | 223 | 8 | 34 | 13 |
 
 ## 1. Foundations
 
@@ -618,43 +618,42 @@ Requires: `ps.faults`.
 
 Requires: `ps.power-flow`, `pe.modelling`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The swing equation and the equal-area criterion: Find the critical clearing angle and time of one machine against a stiff grid.
-- Voltage stability: how much power a feeder can deliver: Draw the curve of voltage against delivered power and find its limit.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The swing equation and the equal-area criterion (`/academy/power-systems/swing-equation-and-equal-area-criterion/`, en) | lesson | draft | Write the swing equation of one machine against a stiff grid and say what each term stands for | `synchronous-generator-in-the-network`, `numerical-integration-of-circuit-equations` |
+| 摇摆方程与等面积定则 (`/academy/power-systems/swing-equation-and-equal-area-criterion-zh/`, zh-CN) | lesson | draft | 写出单机对无穷大电网的摇摆方程，并说出每一项代表什么 | `synchronous-generator-in-the-network-zh`, `numerical-integration-of-circuit-equations-zh` |
+| Voltage stability: how much power a feeder can deliver (`/academy/power-systems/voltage-stability-and-the-pv-curve/`, en) | lesson | draft | Derive the voltage at the end of a feeder as a function of the power delivered and draw the curve | `newton-raphson-power-flow`, `symmetrical-fault-currents` |
+| 电压稳定：一条馈线能输送多少功率 (`/academy/power-systems/voltage-stability-and-the-pv-curve-zh/`, zh-CN) | lesson | draft | 推导馈线末端电压与输送功率的关系，并画出这条曲线 | `newton-raphson-power-flow-zh`, `symmetrical-fault-currents-zh` |
 
 ### 3.10 Grid operation and control (`ps.grid-control`)
 
 Requires: `ps.stability`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Frequency control: inertia, droop and bringing the frequency back: Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Frequency control: inertia, droop and bringing the frequency back (`/academy/power-systems/frequency-control-and-droop/`, en) | lesson | draft | Explain why frequency shows the balance of generation and load, and compute the first rate of change of frequency from the inertia | `swing-equation-and-equal-area-criterion`, `feedback-loop-gain-and-stability-margins` |
+| 频率控制：惯量、下垂与频率恢复 (`/academy/power-systems/frequency-control-and-droop-zh/`, zh-CN) | lesson | draft | 解释频率为什么反映发电与负载的平衡，并由惯量算出初始频率变化率 | `swing-equation-and-equal-area-criterion-zh`, `feedback-loop-gain-and-stability-margins-zh` |
 
 ### 3.11 Grid-connected converters (`ps.grid-converters`)
 
 Requires: `pe.control`, `ps.three-phase`.
 
-**0 of 4 lessons written** · 1 website articles · 4 planned
+**2 of 4 lessons written** · 1 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | [The AC–DC Front End of an SST: Circuit, Modelling and Control](https://aipel.co.uk/resources/blog/sst-ac-dc-front-end/) | article | external | Derive the input-current plant of an active front end, regulate DC-link energy and balance cascaded H-bridge cells. | `three-phase-fundamentals` |
+| The grid-following converter and its PLL (`/academy/power-systems/grid-following-converter-and-pll/`, en) | lesson | draft | Explain how a phase-locked loop finds the grid angle by driving the q-axis voltage to zero, and tune it for a bandwidth | `dq-frame-and-current-loop`, `feedback-loop-gain-and-stability-margins` |
+| 跟网型变换器及其锁相环 (`/academy/power-systems/grid-following-converter-and-pll-zh/`, zh-CN) | lesson | draft | 解释锁相环如何通过把 q 轴电压调到零来找到电网相角，并按带宽整定它 | `dq-frame-and-current-loop-zh`, `feedback-loop-gain-and-stability-margins-zh` |
+| Grid codes, reactive support and fault ride-through (`/academy/power-systems/grid-codes-and-fault-ride-through/`, en) | lesson | draft | State the kinds of requirement a grid code makes and why each is made, without the numbers of any one code | `grid-following-converter-and-pll`, `symmetrical-fault-currents` |
+| 并网导则、无功支撑与故障穿越 (`/academy/power-systems/grid-codes-and-fault-ride-through-zh/`, zh-CN) | lesson | draft | 说出并网导则提出的各类要求以及提出每类要求的原因，不引用任何一部导则的数值 | `grid-following-converter-and-pll-zh`, `symmetrical-fault-currents-zh` |
 
-<details><summary>Planned, not written: 4</summary>
+<details><summary>Planned, not written: 2</summary>
 
-- The grid-following converter and its PLL: Explain how a PLL-synchronised current-controlled converter injects active and reactive power.
-- Grid codes, reactive support and fault ride-through: State what a grid code asks of a converter in normal operation and during faults.
 - Weak grids and the short-circuit ratio: Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.
 - Grid-forming converters: droop and virtual inertia: Contrast grid-forming with grid-following control and explain droop and virtual inertia.
 
@@ -754,42 +753,38 @@ Requires: `md.electromechanics`, `ps.three-phase`.
 
 Requires: `md.electromechanics`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The DC machine: armature circuit and torque-speed line: Use the armature circuit and the machine constant to predict speed, torque and current at a load.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The DC machine: armature circuit and torque-speed line (`/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/`, en) | lesson | draft | Write the equation of the armature circuit and predict speed, current and torque at a load from the voltage, the resistance and the machine constant | `force-torque-and-back-emf`, `capacitors-inductors-and-rc-rl-transients` |
+| 直流电机：电枢回路与机械特性 (`/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/`, zh-CN) | lesson | draft | 写出电枢回路的方程，并由电压、电阻和电机常数预测带负载时的转速、电流和转矩 | `force-torque-and-back-emf-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 4.5 Drive systems (`md.drive-systems`)
 
 Requires: `md.dc-machines`, `pe.buck`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The mechanical side: load, inertia and four quadrants: Write the equation of motion of a drive and identify motoring and braking quadrants.
-- The DC drive: a current loop inside a speed loop: Design the inner current loop and the outer speed loop of a chopper-fed DC drive.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The mechanical side: load, inertia and four quadrants (`/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/`, en) | lesson | draft | Write the equation of motion of a drive and find the time it takes to change its speed | `dc-machine-model-and-torque-speed-curve`, `rates-areas-and-first-order-equations` |
+| 机械侧：负载、转动惯量与四象限运行 (`/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/`, zh-CN) | lesson | draft | 写出传动系统的运动方程，求出转速变化所需的时间 | `dc-machine-model-and-torque-speed-curve-zh`, `rates-areas-and-first-order-equations-zh` |
+| The DC drive: a current loop inside a speed loop (`/academy/machines-and-drives/dc-drive-with-cascaded-control/`, en) | lesson | draft | Draw the drive (chopper, machine, load and the two loops) and say why the current loop is the inner one | `mechanical-load-and-four-quadrant-operation`, `cascaded-loops-limits-and-anti-windup`, `single-phase-inverter-and-pwm` |
+| 直流调速系统：电流内环与转速外环 (`/academy/machines-and-drives/dc-drive-with-cascaded-control-zh/`, zh-CN) | lesson | draft | 画出整套系统（斩波器、电机、负载和两个环路），并说明电流环为什么是内环 | `mechanical-load-and-four-quadrant-operation-zh`, `cascaded-loops-limits-and-anti-windup-zh`, `single-phase-inverter-and-pwm-zh` |
 
 ### 4.6 Induction machines (`md.induction-machines`)
 
 Requires: `md.rotating-fields`, `md.transformers`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The induction machine: slip and the equivalent circuit: Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.
-- The torque-speed curve, starting and the two tests: Draw the torque-speed curve from the machine parameters and say how two tests give them.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The induction machine: slip and the equivalent circuit (`/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/`, en) | lesson | draft | Explain how the turning field induces the rotor currents and why torque needs slip | `windings-mmf-and-the-rotating-field`, `transformer-tests-losses-and-regulation` |
+| 感应电机：转差率与等效电路 (`/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/`, zh-CN) | lesson | draft | 解释旋转磁场怎样在转子中感应出电流，以及为什么有转差才有转矩 | `windings-mmf-and-the-rotating-field-zh`, `transformer-tests-losses-and-regulation-zh` |
+| The torque-speed curve, starting and the two tests (`/academy/machines-and-drives/induction-machine-torque-speed-and-starting/`, en) | lesson | draft | Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve: motor, generator, brake | `induction-machine-slip-and-equivalent-circuit`, `circuit-analysis-methods` |
+| 机械特性、起动与两项试验 (`/academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/`, zh-CN) | lesson | draft | 用戴维南等效电路推导机械特性，求出最大转矩和临界转差率，并说出曲线的三个区域：电动机、发电机、制动 | `induction-machine-slip-and-equivalent-circuit-zh`, `circuit-analysis-methods-zh` |
 
 ### 4.7 Scalar control of induction machines (`md.scalar-control`)
 

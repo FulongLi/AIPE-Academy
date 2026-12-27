@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "md08-flow",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "slip",
+    "kind": "range",
+    "label": {
+      "en": "Slip",
+      "zh-CN": "转差率"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "md08-flow.f01",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 %",
+        "zh-CN": "0.5 %"
+      },
+      "alt": {
+        "en": "At a slip of 0.5 % the machine takes 1.72 kW at 7.0 A; 1.47 kW cross the air gap and 1.39 kW reach the shaft, an efficiency of 80.9 %. The losses: core 160 W, stator copper 86 W, rotor copper 7 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 0.5 % 时，电机在 7.0 A 下吸收 1.72 kW；1.47 kW 穿过气隙，1.39 kW 到达转轴，效率 80.9 %。各项损耗：铁耗 160 W，定子铜耗 86 W，转子铜耗 7 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "1.39 kW",
+            "zh-CN": "1.39 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "80.9 %",
+            "zh-CN": "80.9 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "7.0 A",
+            "zh-CN": "7.0 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow.f02",
+      "number": 1.0,
+      "value": {
+        "en": "1 %",
+        "zh-CN": "1 %"
+      },
+      "alt": {
+        "en": "At a slip of 1 % the machine takes 3.18 kW at 8.1 A; 2.90 kW cross the air gap and 2.80 kW reach the shaft, an efficiency of 88.1 %. The losses: core 160 W, stator copper 113 W, rotor copper 29 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 1 % 时，电机在 8.1 A 下吸收 3.18 kW；2.90 kW 穿过气隙，2.80 kW 到达转轴，效率 88.1 %。各项损耗：铁耗 160 W，定子铜耗 113 W，转子铜耗 29 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "2.80 kW",
+            "zh-CN": "2.80 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "88.1 %",
+            "zh-CN": "88.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "8.1 A",
+            "zh-CN": "8.1 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow.f03",
+      "number": 1.5,
+      "value": {
+        "en": "1.5 %",
+        "zh-CN": "1.5 %"
+      },
+      "alt": {
+        "en": "At a slip of 1.5 % the machine takes 4.61 kW at 9.5 A; 4.29 kW cross the air gap and 4.15 kW reach the shaft, an efficiency of 90.1 %. The losses: core 160 W, stator copper 158 W, rotor copper 64 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 1.5 % 时，电机在 9.5 A 下吸收 4.61 kW；4.29 kW 穿过气隙，4.15 kW 到达转轴，效率 90.1 %。各项损耗：铁耗 160 W，定子铜耗 158 W，转子铜耗 64 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "4.15 kW",
+            "zh-CN": "4.15 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "90.1 %",
+            "zh-CN": "90.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "9.5 A",
+            "zh-CN": "9.5 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow.f04",
+      "number": 2.0,
+      "value": {
+        "en": "2 %",
+        "zh-CN": "2 %"
+      },
+      "alt": {
+        "en": "At a slip of 2 % the machine takes 6.02 kW at 11.2 A; 5.64 kW cross the air gap and 5.45 kW reach the shaft, an efficiency of 90.6 %. The losses: core 160 W, stator copper 219 W, rotor copper 113 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 2 % 时，电机在 11.2 A 下吸收 6.02 kW；5.64 kW 穿过气隙，5.45 kW 到达转轴，效率 90.6 %。各项损耗：铁耗 160 W，定子铜耗 219 W，转子铜耗 113 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "5.45 kW",
+            "zh-CN": "5.45 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "90.6 %",
+            "zh-CN": "90.6 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "11.2 A",
+            "zh-CN": "11.2 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow",
+      "number": 2.8418,
+      "value": {
+        "en": "2.84 %",
+        "zh-CN": "2.84 %"
+      },
+      "alt": {
+        "en": "At a slip of 2.84 % the machine takes 8.31 kW at 14.3 A; 7.80 kW cross the air gap and 7.50 kW reach the shaft, an efficiency of 90.2 %. The losses: core 160 W, stator copper 357 W, rotor copper 222 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 2.84 % 时，电机在 14.3 A 下吸收 8.31 kW；7.80 kW 穿过气隙，7.50 kW 到达转轴，效率 90.2 %。各项损耗：铁耗 160 W，定子铜耗 357 W，转子铜耗 222 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "7.50 kW",
+            "zh-CN": "7.50 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "90.2 %",
+            "zh-CN": "90.2 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "14.3 A",
+            "zh-CN": "14.3 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow.f06",
+      "number": 4.0,
+      "value": {
+        "en": "4 %",
+        "zh-CN": "4 %"
+      },
+      "alt": {
+        "en": "At a slip of 4 % the machine takes 11.30 kW at 18.6 A; 10.52 kW cross the air gap and 10.03 kW reach the shaft, an efficiency of 88.8 %. The losses: core 160 W, stator copper 612 W, rotor copper 421 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 4 % 时，电机在 18.6 A 下吸收 11.30 kW；10.52 kW 穿过气隙，10.03 kW 到达转轴，效率 88.8 %。各项损耗：铁耗 160 W，定子铜耗 612 W，转子铜耗 421 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "10.03 kW",
+            "zh-CN": "10.03 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "88.8 %",
+            "zh-CN": "88.8 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "18.6 A",
+            "zh-CN": "18.6 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow.f07",
+      "number": 5.0,
+      "value": {
+        "en": "5 %",
+        "zh-CN": "5 %"
+      },
+      "alt": {
+        "en": "At a slip of 5 % the machine takes 13.69 kW at 22.3 A; 12.65 kW cross the air gap and 11.94 kW reach the shaft, an efficiency of 87.2 %. The losses: core 160 W, stator copper 882 W, rotor copper 632 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 5 % 时，电机在 22.3 A 下吸收 13.69 kW；12.65 kW 穿过气隙，11.94 kW 到达转轴，效率 87.2 %。各项损耗：铁耗 160 W，定子铜耗 882 W，转子铜耗 632 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "11.94 kW",
+            "zh-CN": "11.94 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "87.2 %",
+            "zh-CN": "87.2 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "22.3 A",
+            "zh-CN": "22.3 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow.f08",
+      "number": 6.0,
+      "value": {
+        "en": "6 %",
+        "zh-CN": "6 %"
+      },
+      "alt": {
+        "en": "At a slip of 6 % the machine takes 15.90 kW at 25.9 A; 14.55 kW cross the air gap and 13.60 kW reach the shaft, an efficiency of 85.5 %. The losses: core 160 W, stator copper 1190 W, rotor copper 873 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 6 % 时，电机在 25.9 A 下吸收 15.90 kW；14.55 kW 穿过气隙，13.60 kW 到达转轴，效率 85.5 %。各项损耗：铁耗 160 W，定子铜耗 1190 W，转子铜耗 873 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "13.60 kW",
+            "zh-CN": "13.60 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "85.5 %",
+            "zh-CN": "85.5 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "25.9 A",
+            "zh-CN": "25.9 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow.f09",
+      "number": 8.0,
+      "value": {
+        "en": "8 %",
+        "zh-CN": "8 %"
+      },
+      "alt": {
+        "en": "At a slip of 8 % the machine takes 19.76 kW at 32.6 A; 17.71 kW cross the air gap and 16.22 kW reach the shaft, an efficiency of 82.1 %. The losses: core 160 W, stator copper 1886 W, rotor copper 1417 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 8 % 时，电机在 32.6 A 下吸收 19.76 kW；17.71 kW 穿过气隙，16.22 kW 到达转轴，效率 82.1 %。各项损耗：铁耗 160 W，定子铜耗 1886 W，转子铜耗 1417 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "16.22 kW",
+            "zh-CN": "16.22 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "82.1 %",
+            "zh-CN": "82.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "32.6 A",
+            "zh-CN": "32.6 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md08-flow.f10",
+      "number": 10.0,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10 %"
+      },
+      "alt": {
+        "en": "At a slip of 10 % the machine takes 22.89 kW at 38.5 A; 20.08 kW cross the air gap and 18.00 kW reach the shaft, an efficiency of 78.6 %. The losses: core 160 W, stator copper 2644 W, rotor copper 2008 W, friction and windage 75 W.",
+        "zh-CN": "转差率为 10 % 时，电机在 38.5 A 下吸收 22.89 kW；20.08 kW 穿过气隙，18.00 kW 到达转轴，效率 78.6 %。各项损耗：铁耗 160 W，定子铜耗 2644 W，转子铜耗 2008 W，摩擦与通风损耗 75 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Shaft power",
+            "zh-CN": "转轴功率"
+          },
+          "value": {
+            "en": "18.00 kW",
+            "zh-CN": "18.00 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "78.6 %",
+            "zh-CN": "78.6 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Current",
+            "zh-CN": "电流"
+          },
+          "value": {
+            "en": "38.5 A",
+            "zh-CN": "38.5 A"
+          }
+        }
+      ]
+    }
+  ]
+}

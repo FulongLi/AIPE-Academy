@@ -4022,6 +4022,8 @@
         "Exam Solutions"
       ],
       "lessons": [
+        "dc-machine-model-and-torque-speed-curve",
+        "dc-machine-model-and-torque-speed-curve-zh",
         "dq-frame-and-current-loop",
         "dq-frame-and-current-loop-zh",
         "force-torque-and-back-emf",
@@ -4239,7 +4241,14 @@
         "Problem Sets",
         "Problem Set Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "frequency-control-and-droop",
+        "frequency-control-and-droop-zh",
+        "swing-equation-and-equal-area-criterion",
+        "swing-equation-and-equal-area-criterion-zh",
+        "voltage-stability-and-the-pv-curve",
+        "voltage-stability-and-the-pv-curve-zh"
+      ],
       "level": [
         "Graduate"
       ],

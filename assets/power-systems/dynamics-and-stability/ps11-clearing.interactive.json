@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps11-clearing",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "clearing-time",
+    "kind": "range",
+    "label": {
+      "en": "Clearing time of the fault",
+      "zh-CN": "短路切除时间"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "ps11-clearing.f01",
+      "number": 0.05,
+      "value": {
+        "en": "0.050 s",
+        "zh-CN": "0.050 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.050 s, at 20.1°: accelerating area 0.075 pu·rad, braking area up to 168.9° 3.547 pu·rad. First swing: stable, up to 28.1°.",
+        "zh-CN": "短路在 0.050 s 后切除，此时功角 20.1°：加速面积 0.075 pu·rad，到 168.9° 为止的制动面积 3.547 pu·rad。第一摆：稳定，最大 28.1°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "20.1°",
+            "zh-CN": "20.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "0.075 pu·rad",
+            "zh-CN": "0.075 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "stable, up to 28.1°",
+            "zh-CN": "稳定，最大 28.1°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f02",
+      "number": 0.075,
+      "value": {
+        "en": "0.075 s",
+        "zh-CN": "0.075 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.075 s, at 31.3°: accelerating area 0.170 pu·rad, braking area up to 168.9° 3.429 pu·rad. First swing: stable, up to 41.1°.",
+        "zh-CN": "短路在 0.075 s 后切除，此时功角 31.3°：加速面积 0.170 pu·rad，到 168.9° 为止的制动面积 3.429 pu·rad。第一摆：稳定，最大 41.1°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "31.3°",
+            "zh-CN": "31.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "0.170 pu·rad",
+            "zh-CN": "0.170 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "stable, up to 41.1°",
+            "zh-CN": "稳定，最大 41.1°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f03",
+      "number": 0.1,
+      "value": {
+        "en": "0.100 s",
+        "zh-CN": "0.100 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.100 s, at 47.1°: accelerating area 0.302 pu·rad, braking area up to 168.9° 3.128 pu·rad. First swing: stable, up to 58.6°.",
+        "zh-CN": "短路在 0.100 s 后切除，此时功角 47.1°：加速面积 0.302 pu·rad，到 168.9° 为止的制动面积 3.128 pu·rad。第一摆：稳定，最大 58.6°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "47.1°",
+            "zh-CN": "47.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "0.302 pu·rad",
+            "zh-CN": "0.302 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "stable, up to 58.6°",
+            "zh-CN": "稳定，最大 58.6°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f04",
+      "number": 0.125,
+      "value": {
+        "en": "0.125 s",
+        "zh-CN": "0.125 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.125 s, at 67.3°: accelerating area 0.471 pu·rad, braking area up to 168.9° 2.560 pu·rad. First swing: stable, up to 81.4°.",
+        "zh-CN": "短路在 0.125 s 后切除，此时功角 67.3°：加速面积 0.471 pu·rad，到 168.9° 为止的制动面积 2.560 pu·rad。第一摆：稳定，最大 81.4°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "67.3°",
+            "zh-CN": "67.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "0.471 pu·rad",
+            "zh-CN": "0.471 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "stable, up to 81.4°",
+            "zh-CN": "稳定，最大 81.4°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing",
+      "number": 0.15,
+      "value": {
+        "en": "0.150 s",
+        "zh-CN": "0.150 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.150 s, at 92.1°: accelerating area 0.679 pu·rad, braking area up to 168.9° 1.715 pu·rad. First swing: stable, up to 112.0°.",
+        "zh-CN": "短路在 0.150 s 后切除，此时功角 92.1°：加速面积 0.679 pu·rad，到 168.9° 为止的制动面积 1.715 pu·rad。第一摆：稳定，最大 112.0°。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "92.1°",
+            "zh-CN": "92.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "0.679 pu·rad",
+            "zh-CN": "0.679 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "stable, up to 112.0°",
+            "zh-CN": "稳定，最大 112.0°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f06",
+      "number": 0.175,
+      "value": {
+        "en": "0.175 s",
+        "zh-CN": "0.175 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.175 s, at 121.3°: accelerating area 0.924 pu·rad, braking area up to 168.9° 0.753 pu·rad. First swing: out of step; the curve leaves the plot at its upper edge.",
+        "zh-CN": "短路在 0.175 s 后切除，此时功角 121.3°：加速面积 0.924 pu·rad，到 168.9° 为止的制动面积 0.753 pu·rad。第一摆：失步；功角曲线从图的上边缘离开图面。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "121.3°",
+            "zh-CN": "121.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "0.924 pu·rad",
+            "zh-CN": "0.924 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "out of step",
+            "zh-CN": "失步"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f07",
+      "number": 0.2,
+      "value": {
+        "en": "0.200 s",
+        "zh-CN": "0.200 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.200 s, at 155.1°: accelerating area 1.206 pu·rad, braking area up to 168.9° 0.070 pu·rad. First swing: out of step; the curve leaves the plot at its upper edge.",
+        "zh-CN": "短路在 0.200 s 后切除，此时功角 155.1°：加速面积 1.206 pu·rad，到 168.9° 为止的制动面积 0.070 pu·rad。第一摆：失步；功角曲线从图的上边缘离开图面。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "155.1°",
+            "zh-CN": "155.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "1.206 pu·rad",
+            "zh-CN": "1.206 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "out of step",
+            "zh-CN": "失步"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f08",
+      "number": 0.225,
+      "value": {
+        "en": "0.225 s",
+        "zh-CN": "0.225 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.225 s, at 193.3°: accelerating area 1.527 pu·rad, braking area up to 168.9° 0.000 pu·rad. First swing: out of step; the curve leaves the plot at its upper edge.",
+        "zh-CN": "短路在 0.225 s 后切除，此时功角 193.3°：加速面积 1.527 pu·rad，到 168.9° 为止的制动面积 0.000 pu·rad。第一摆：失步；功角曲线从图的上边缘离开图面。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "193.3°",
+            "zh-CN": "193.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "1.527 pu·rad",
+            "zh-CN": "1.527 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "out of step",
+            "zh-CN": "失步"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f09",
+      "number": 0.25,
+      "value": {
+        "en": "0.250 s",
+        "zh-CN": "0.250 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.250 s, at 236.1°: accelerating area 1.885 pu·rad, braking area up to 168.9° 0.000 pu·rad. First swing: out of step; the curve leaves the plot at its upper edge.",
+        "zh-CN": "短路在 0.250 s 后切除，此时功角 236.1°：加速面积 1.885 pu·rad，到 168.9° 为止的制动面积 0.000 pu·rad。第一摆：失步；功角曲线从图的上边缘离开图面。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "236.1°",
+            "zh-CN": "236.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "1.885 pu·rad",
+            "zh-CN": "1.885 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "out of step",
+            "zh-CN": "失步"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f10",
+      "number": 0.275,
+      "value": {
+        "en": "0.275 s",
+        "zh-CN": "0.275 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.275 s, at 283.3°: accelerating area 2.281 pu·rad, braking area up to 168.9° 0.000 pu·rad. First swing: out of step; the curve leaves the plot at its upper edge.",
+        "zh-CN": "短路在 0.275 s 后切除，此时功角 283.3°：加速面积 2.281 pu·rad，到 168.9° 为止的制动面积 0.000 pu·rad。第一摆：失步；功角曲线从图的上边缘离开图面。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "283.3°",
+            "zh-CN": "283.3°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "2.281 pu·rad",
+            "zh-CN": "2.281 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "out of step",
+            "zh-CN": "失步"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps11-clearing.f11",
+      "number": 0.3,
+      "value": {
+        "en": "0.300 s",
+        "zh-CN": "0.300 s"
+      },
+      "alt": {
+        "en": "Fault cleared after 0.300 s, at 335.1°: accelerating area 2.714 pu·rad, braking area up to 168.9° 0.000 pu·rad. First swing: out of step; the curve leaves the plot at its upper edge.",
+        "zh-CN": "短路在 0.300 s 后切除，此时功角 335.1°：加速面积 2.714 pu·rad，到 168.9° 为止的制动面积 0.000 pu·rad。第一摆：失步；功角曲线从图的上边缘离开图面。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Angle at clearing",
+            "zh-CN": "切除时的功角"
+          },
+          "value": {
+            "en": "335.1°",
+            "zh-CN": "335.1°"
+          }
+        },
+        {
+          "label": {
+            "en": "Accelerating area",
+            "zh-CN": "加速面积"
+          },
+          "value": {
+            "en": "2.714 pu·rad",
+            "zh-CN": "2.714 pu·rad"
+          }
+        },
+        {
+          "label": {
+            "en": "First swing",
+            "zh-CN": "第一摆"
+          },
+          "value": {
+            "en": "out of step",
+            "zh-CN": "失步"
+          }
+        }
+      ]
+    }
+  ]
+}

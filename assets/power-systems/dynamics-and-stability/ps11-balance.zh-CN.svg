@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 305.04" width="720" height="499.16" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在两个平衡角之间，电网对转子起制动作用；在它们之外，转子被推着加速</title>
+<desc id="figure-desc">从 0 到 180 度的半个正弦波，表示电磁功率，在 90 度处达到峰值 2.496 标幺值；一条水平虚线表示 0.48 标幺值的机械功率。两者相交于稳态功角 11.1 度和不可返回的角度 168.9 度。两点之间的区域涂成蓝色：电磁功率较大，转子被制动。两点之外涂成橙色：转子加速。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">在两个平衡角之间，电网对转子起制动作用；在它们之外，转子被推着加速</text>
+<text x="6" y="22.55" class="s secf">发电机组的电磁功率随功角的变化（以 100 kVA 为基准的标幺值），以及它恒定的机械功率。基于假设数据的计算结果，不是测量</text>
+<text x="6" y="33.18" class="s secf">值</text>
+<g transform="translate(0 37.09)">
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="grid thin"/>
+<text x="40.33" y="202.1" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="131.68" x2="424" y2="131.68" class="grid thin"/>
+<text x="40.33" y="134.24" class="s secf num" text-anchor="end">1</text>
+<line x1="44" y1="63.82" x2="424" y2="63.82" class="grid thin"/>
+<text x="40.33" y="66.39" class="s secf num" text-anchor="end">2 pu</text>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="zero thin"/>
+<text x="44" y="208.7" class="s secf num" text-anchor="middle">0</text>
+<text x="107.33" y="208.7" class="s secf num" text-anchor="middle">30</text>
+<text x="170.67" y="208.7" class="s secf num" text-anchor="middle">60</text>
+<text x="234" y="208.7" class="s secf num" text-anchor="middle">90</text>
+<text x="297.33" y="208.7" class="s secf num" text-anchor="middle">120</text>
+<text x="360.67" y="208.7" class="s secf num" text-anchor="middle">150</text>
+<text x="424" y="208.7" class="s secf num" text-anchor="middle">180°</text>
+<rect x="44" y="9.53" width="23.41" height="190" class="t2" style="stroke:none"/>
+<rect x="67.41" y="9.53" width="333.19" height="190" class="t1" style="stroke:none"/>
+<rect x="400.59" y="9.53" width="23.41" height="190" class="t2" style="stroke:none"/>
+<line x1="44" y1="166.96" x2="424" y2="166.96" class="sec dash"/>
+<polyline points="44,199.53 47.14,195.14 50.28,190.74 53.42,186.35 56.56,181.98 59.7,177.61 62.84,173.26 65.98,168.92 69.12,164.61 72.26,160.32 75.4,156.05 78.55,151.82 81.69,147.61 84.83,143.45 87.97,139.32 91.11,135.23 94.25,131.18 97.39,127.18 100.53,123.23 103.67,119.33 106.81,115.48 109.95,111.69 113.09,107.96 116.23,104.3 119.37,100.69 122.51,97.16 125.65,93.69 128.79,90.29 131.93,86.97 135.07,83.72 138.21,80.55 141.36,77.46 144.5,74.45 147.64,71.53 150.78,68.69 153.92,65.95 157.06,63.29 160.2,60.72 163.34,58.25 166.48,55.87 169.62,53.59 172.76,51.41 175.9,49.33 179.04,47.35 182.18,45.47 185.32,43.69 188.46,42.02 191.6,40.46 194.74,39 197.88,37.66 201.02,36.42 204.17,35.29 207.31,34.27 210.45,33.36 213.59,32.57 216.73,31.89 219.87,31.32 223.01,30.86 226.15,30.52 229.29,30.29 232.43,30.18 235.57,30.18 238.71,30.29 241.85,30.52 244.99,30.86 248.13,31.32 251.27,31.89 254.41,32.57 257.55,33.36 260.69,34.27 263.83,35.29 266.98,36.42 270.12,37.66 273.26,39 276.4,40.46 279.54,42.02 282.68,43.69 285.82,45.47 288.96,47.35 292.1,49.33 295.24,51.41 298.38,53.59 301.52,55.87 304.66,58.25 307.8,60.72 310.94,63.29 314.08,65.95 317.22,68.69 320.36,71.53 323.5,74.45 326.64,77.46 329.79,80.55 332.93,83.72 336.07,86.97 339.21,90.29 342.35,93.69 345.49,97.16 348.63,100.69 351.77,104.3 354.91,107.96 358.05,111.69 361.19,115.48 364.33,119.33 367.47,123.23 370.61,127.18 373.75,131.18 376.89,135.23 380.03,139.32 383.17,143.45 386.31,147.61 389.45,151.82 392.6,156.05 395.74,160.32 398.88,164.61 402.02,168.92 405.16,173.26 408.3,177.61 411.44,181.98 414.58,186.35 417.72,190.74 420.86,195.14 424,199.53" class="s1 thick"/>
+<circle cx="67.41" cy="166.96" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="400.59" cy="166.96" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="199.53" x2="424" y2="199.53" class="zero thin"/>
+</g>
+<g transform="translate(0 252.24)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">电磁功率，最大 2.496 pu</text>
+<line x1="125.4" y1="20.75" x2="138.85" y2="20.75" class="sec dash thick"/>
+<text x="142.52" y="23.1" class="s">机械功率 0.48 pu</text>
+<text x="6" y="36.67" class="s secf">圆点：稳态功角 11.1°，转子从两侧都会被拉回这里；不可返回的角度 168.9°，越过它转子就被越推越远。蓝色：制动。橙色：加</text>
+<text x="6" y="47.3" class="s secf">速。</text>
+</g>
+</svg>

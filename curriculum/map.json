@@ -454,13 +454,16 @@
           "id": "ps.stability",
           "lessons": [
             "swing-equation-and-equal-area-criterion",
-            "voltage-stability-and-the-pv-curve"
+            "swing-equation-and-equal-area-criterion-zh",
+            "voltage-stability-and-the-pv-curve",
+            "voltage-stability-and-the-pv-curve-zh"
           ]
         },
         {
           "id": "ps.grid-control",
           "lessons": [
-            "frequency-control-and-droop"
+            "frequency-control-and-droop",
+            "frequency-control-and-droop-zh"
           ]
         },
         {
@@ -468,7 +471,9 @@
           "lessons": [
             "sst-ac-dc-front-end",
             "grid-following-converter-and-pll",
+            "grid-following-converter-and-pll-zh",
             "grid-codes-and-fault-ride-through",
+            "grid-codes-and-fault-ride-through-zh",
             "weak-grids-and-short-circuit-ratio",
             "grid-forming-converters"
           ]
@@ -533,21 +538,26 @@
         {
           "id": "md.dc-machines",
           "lessons": [
-            "dc-machine-model-and-torque-speed-curve"
+            "dc-machine-model-and-torque-speed-curve",
+            "dc-machine-model-and-torque-speed-curve-zh"
           ]
         },
         {
           "id": "md.drive-systems",
           "lessons": [
             "mechanical-load-and-four-quadrant-operation",
-            "dc-drive-with-cascaded-control"
+            "mechanical-load-and-four-quadrant-operation-zh",
+            "dc-drive-with-cascaded-control",
+            "dc-drive-with-cascaded-control-zh"
           ]
         },
         {
           "id": "md.induction-machines",
           "lessons": [
             "induction-machine-slip-and-equivalent-circuit",
-            "induction-machine-torque-speed-and-starting"
+            "induction-machine-slip-and-equivalent-circuit-zh",
+            "induction-machine-torque-speed-and-starting",
+            "induction-machine-torque-speed-and-starting-zh"
           ]
         },
         {
@@ -701,67 +711,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "dc-machine-model-and-torque-speed-curve",
-      "kind": "planned",
-      "title": "The DC machine: armature circuit and torque-speed line",
-      "module": "md.dc-machines",
-      "language": "en",
-      "learning_objective": "Use the armature circuit and the machine constant to predict speed, torque and current at a load.",
-      "prerequisites": [
-        "force-torque-and-back-emf",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "mechanical-load-and-four-quadrant-operation",
-      "kind": "planned",
-      "title": "The mechanical side: load, inertia and four quadrants",
-      "module": "md.drive-systems",
-      "language": "en",
-      "learning_objective": "Write the equation of motion of a drive and identify motoring and braking quadrants.",
-      "prerequisites": [
-        "dc-machine-model-and-torque-speed-curve",
-        "rates-areas-and-first-order-equations"
-      ]
-    },
-    {
-      "slug": "dc-drive-with-cascaded-control",
-      "kind": "planned",
-      "title": "The DC drive: a current loop inside a speed loop",
-      "module": "md.drive-systems",
-      "language": "en",
-      "learning_objective": "Design the inner current loop and the outer speed loop of a chopper-fed DC drive.",
-      "prerequisites": [
-        "mechanical-load-and-four-quadrant-operation",
-        "cascaded-loops-limits-and-anti-windup",
-        "single-phase-inverter-and-pwm"
-      ]
-    },
-    {
-      "slug": "induction-machine-slip-and-equivalent-circuit",
-      "kind": "planned",
-      "title": "The induction machine: slip and the equivalent circuit",
-      "module": "md.induction-machines",
-      "language": "en",
-      "learning_objective": "Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.",
-      "prerequisites": [
-        "windings-mmf-and-the-rotating-field",
-        "transformer-tests-losses-and-regulation"
-      ]
-    },
-    {
-      "slug": "induction-machine-torque-speed-and-starting",
-      "kind": "planned",
-      "title": "The torque-speed curve, starting and the two tests",
-      "module": "md.induction-machines",
-      "language": "en",
-      "learning_objective": "Draw the torque-speed curve from the machine parameters and say how two tests give them.",
-      "prerequisites": [
-        "induction-machine-slip-and-equivalent-circuit",
-        "circuit-analysis-methods"
-      ]
     },
     {
       "slug": "volts-per-hertz-control",
@@ -1589,42 +1538,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "swing-equation-and-equal-area-criterion",
-      "kind": "planned",
-      "title": "The swing equation and the equal-area criterion",
-      "module": "ps.stability",
-      "language": "en",
-      "learning_objective": "Find the critical clearing angle and time of one machine against a stiff grid.",
-      "prerequisites": [
-        "synchronous-generator-in-the-network",
-        "numerical-integration-of-circuit-equations"
-      ]
-    },
-    {
-      "slug": "voltage-stability-and-the-pv-curve",
-      "kind": "planned",
-      "title": "Voltage stability: how much power a feeder can deliver",
-      "module": "ps.stability",
-      "language": "en",
-      "learning_objective": "Draw the curve of voltage against delivered power and find its limit.",
-      "prerequisites": [
-        "newton-raphson-power-flow",
-        "symmetrical-fault-currents"
-      ]
-    },
-    {
-      "slug": "frequency-control-and-droop",
-      "kind": "planned",
-      "title": "Frequency control: inertia, droop and bringing the frequency back",
-      "module": "ps.grid-control",
-      "language": "en",
-      "learning_objective": "Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.",
-      "prerequisites": [
-        "swing-equation-and-equal-area-criterion",
-        "feedback-loop-gain-and-stability-margins"
-      ]
-    },
-    {
       "slug": "sst-ac-dc-front-end",
       "kind": "article",
       "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
@@ -1646,30 +1559,6 @@
       "note": "Assumes the dq transform taught in the power-electronics lesson 'dq-frame-and-current-loop'.",
       "source_path": "_posts/2026-09-10-sst-ac-dc-front-end.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "grid-following-converter-and-pll",
-      "kind": "planned",
-      "title": "The grid-following converter and its PLL",
-      "module": "ps.grid-converters",
-      "language": "en",
-      "learning_objective": "Explain how a PLL-synchronised current-controlled converter injects active and reactive power.",
-      "prerequisites": [
-        "dq-frame-and-current-loop",
-        "feedback-loop-gain-and-stability-margins"
-      ]
-    },
-    {
-      "slug": "grid-codes-and-fault-ride-through",
-      "kind": "planned",
-      "title": "Grid codes, reactive support and fault ride-through",
-      "module": "ps.grid-converters",
-      "language": "en",
-      "learning_objective": "State what a grid code asks of a converter in normal operation and during faults.",
-      "prerequisites": [
-        "grid-following-converter-and-pll",
-        "symmetrical-fault-currents"
-      ]
     },
     {
       "slug": "weak-grids-and-short-circuit-ratio",

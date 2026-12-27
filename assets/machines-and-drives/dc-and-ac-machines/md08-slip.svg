@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 266.03" width="720" height="435.33" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The rotor turns a little slower than the field, so the field keeps passing its bars and induces their currents</title>
+<desc id="figure-desc">A sketch seen along the shaft: a ring for the stator with its three windings, and inside it the rotor with eight bars near its surface. A thick arrow through the centre is the field of the stator; a curved arrow outside the stator shows that it turns anticlockwise, at 1500 rpm. A shorter curved arrow inside the rotor shows that the rotor turns the same way, at 1457 rpm. The bars in front of the field arrow carry current towards the viewer, the bars behind it carry current away, and the two bars at right angles to it carry none. The conductors of the stator are drawn for the field only, the magnetising part of the stator current; the part that balances the rotor currents at load is not drawn. Lines of text say that the field passes the rotor at 43 rpm, which is a slip of 2.84 % and a frequency of 1.42 Hz in the bars.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The rotor turns a little slower than the field, so the field keeps passing its bars</text>
+<text x="6" y="23.83" class="t">and induces their currents</text>
+<text x="6" y="34.47" class="s secf">Stator and rotor seen along the shaft at the rated point; a dot is current towards the viewer, a cross</text>
+<text x="6" y="45.1" class="s secf">current away</text>
+<g transform="translate(0 34.9)">
+<circle cx="112" cy="108" r="74" class="ink thin"/>
+<circle cx="112" cy="108" r="53.28" class="ink thin"/>
+<circle cx="112" cy="108" r="47.36" class="neutral f"/>
+<line x1="112" y1="108" x2="193.4" y2="108" class="s1 thin dash"/>
+<circle cx="112" cy="44.36" r="6.29" class="s1 white"/>
+<circle cx="112" cy="44.36" r="2.26" class="s1f" style="stroke:none"/>
+<circle cx="112" cy="171.64" r="6.29" class="s1 white"/>
+<line x1="108.23" y1="167.87" x2="115.77" y2="175.41" class="s1"/>
+<line x1="108.23" y1="175.41" x2="115.77" y2="167.87" class="s1"/>
+<line x1="112" y1="108" x2="71.3" y2="37.51" class="s2 thin dash"/>
+<circle cx="56.89" cy="139.82" r="6.29" class="s2 white"/>
+<circle cx="56.89" cy="139.82" r="2.26" class="s2f" style="stroke:none"/>
+<circle cx="167.11" cy="76.18" r="6.29" class="s2 white"/>
+<line x1="163.34" y1="72.41" x2="170.89" y2="79.95" class="s2"/>
+<line x1="163.34" y1="79.95" x2="170.89" y2="72.41" class="s2"/>
+<line x1="112" y1="108" x2="71.3" y2="178.49" class="s3 thin dash"/>
+<circle cx="167.11" cy="139.82" r="6.29" class="s3 white"/>
+<line x1="163.34" y1="136.05" x2="170.89" y2="143.59" class="s3"/>
+<line x1="163.34" y1="143.59" x2="170.89" y2="136.05" class="s3"/>
+<circle cx="56.89" cy="76.18" r="6.29" class="s3 white"/>
+<circle cx="56.89" cy="76.18" r="2.26" class="s3f" style="stroke:none"/>
+<polyline points="198.16,86.52 196.41,80.42 194.22,74.46 191.62,68.68 188.61,63.09 185.2,57.73 181.43,52.63 177.3,47.82 172.83,43.31 168.06,39.13 162.99,35.3 157.67,31.85 152.12,28.78 146.36,26.12 140.42,23.87 134.34,22.06 128.15,20.68 121.87,19.75 115.54,19.27 109.2,19.24 102.86,19.67 96.58,20.55" class="s4 thin"/>
+<line x1="98.11" y1="20.29" x2="94.11" y2="21.11" class="s4 thin"/>
+<polygon points="90.52,21.84 94.42,22.62 93.8,19.6" class="s4f" style="stroke:none"/>
+<circle cx="131.61" cy="74.03" r="4.81" class="ink white"/>
+<circle cx="131.61" cy="74.03" r="1.73" class="inkf" style="stroke:none"/>
+<circle cx="101.85" cy="70.12" r="4.81" class="ink white"/>
+<circle cx="101.85" cy="70.12" r="1.73" class="inkf" style="stroke:none"/>
+<circle cx="78.03" cy="88.39" r="4.81" class="ink white"/>
+<circle cx="74.12" cy="118.15" r="4.81" class="ink white"/>
+<line x1="71.23" y1="115.26" x2="77" y2="121.04" class="ink"/>
+<line x1="71.23" y1="121.04" x2="77" y2="115.26" class="ink"/>
+<circle cx="92.39" cy="141.97" r="4.81" class="ink white"/>
+<line x1="89.5" y1="139.08" x2="95.28" y2="144.85" class="ink"/>
+<line x1="89.5" y1="144.85" x2="95.28" y2="139.08" class="ink"/>
+<circle cx="122.15" cy="145.88" r="4.81" class="ink white"/>
+<line x1="119.26" y1="143" x2="125.04" y2="148.77" class="ink"/>
+<line x1="119.26" y1="148.77" x2="125.04" y2="143" class="ink"/>
+<circle cx="145.97" cy="127.61" r="4.81" class="ink white"/>
+<circle cx="149.88" cy="97.85" r="4.81" class="ink white"/>
+<circle cx="149.88" cy="97.85" r="1.73" class="inkf" style="stroke:none"/>
+<line x1="103.12" y1="123.38" x2="123.18" y2="88.63" class="s4 thick"/>
+<polygon points="125.32,84.93 121.63,87.74 124.74,89.53" class="s4f" style="stroke:none"/>
+<polyline points="83.55,116.16 84.21,118.19 85.02,120.17 85.96,122.08 87.04,123.92 88.26,125.68 89.59,127.34 91.05,128.91 92.61,130.36 94.27,131.7 96.02,132.92 97.86,134 99.77,134.96 101.75,135.77 103.77,136.43 105.85,136.95" class="ink thin"/>
+<line x1="105.34" y1="136.84" x2="104.28" y2="136.64" class="ink thin"/>
+<polygon points="107.88,137.31 104.56,135.13 103.99,138.16" class="inkf" style="stroke:none"/>
+<text x="236" y="50" class="" text-anchor="start">Field: 1500 rpm</text>
+<text x="236" y="60.33" class="s secf" text-anchor="start">set by 50 Hz and 4 poles</text>
+<text x="236" y="76.22" class="" text-anchor="start">Rotor: 1457 rpm</text>
+<text x="236" y="86.54" class="s secf" text-anchor="start">slower by the slip, 2.84 %</text>
+<text x="236" y="102.43" class="" text-anchor="start">The field passes the rotor at 43 rpm:</text>
+<text x="236" y="112.76" class="s secf" text-anchor="start">1.42 Hz in the rotor bars</text>
+</g>
+<g transform="translate(0 220.57)">
+<line x1="6" y1="13.42" x2="19.44" y2="13.42" class="s4 thick"/>
+<text x="23.11" y="15.77" class="s">the field and the way it turns</text>
+<line x1="160.31" y1="13.42" x2="173.76" y2="13.42" class="ink thick"/>
+<text x="177.42" y="15.77" class="s">the way the rotor turns</text>
+<text x="6" y="29.33" class="s secf">Stator conductors: drawn for the field only, the magnetising part of the stator current. Rotor bars: the</text>
+<text x="6" y="39.97" class="s secf">induced currents. Drawn with one pair of poles; the course machine has 2.</text>
+</g>
+</svg>

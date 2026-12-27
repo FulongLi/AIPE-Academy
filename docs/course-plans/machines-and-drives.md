@@ -372,3 +372,23 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | pulsating field | 脉振磁场 |
 | space vector | 空间矢量 |
 | electrical angle | 电角度 |
+| the drive (converter and controller) | 驱动器 |
+| operating point | 工作点 |
+| no-load speed; stall current, stall torque | 空载转速；堵转电流、堵转转矩 |
+| electrical, mechanical time constant | 电气时间常数、机械时间常数 |
+| equation of motion | 运动方程 |
+| load torque | 负载转矩 |
+| current limit (of a reference) | 电流限幅 |
+| kinetic energy | 动能 |
+| gear ratio | 传动比 |
+| chopper; full bridge; DC link | 斩波器；全桥；直流母线 |
+| current loop, speed loop | 电流环、转速环 |
+| crossover frequency; phase margin | 穿越频率；相位裕度 |
+| anti-windup; clamping | 抗饱和；停止积分 |
+| equivalent circuit | 等效电路 |
+| leakage reactance | 漏电抗 |
+| air-gap power | 气隙功率 |
+| starting current, starting torque | 起动电流、起动转矩 |
+| wound rotor; cage | 绕线转子；笼型转子 |
+| plugging (brake region) | 反接制动 |
+| Thévenin equivalent | 戴维南等效电路 |
