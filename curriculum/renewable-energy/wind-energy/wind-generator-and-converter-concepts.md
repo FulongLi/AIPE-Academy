@@ -2,7 +2,7 @@
 
 > Module: `re.wind` · Wind energy, lesson 2 · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/renewable-energy/re_wind_generators.py`
 
-A rotor wants to turn with the wind, slowly in a breeze and fast in a gale. The network wants one frequency. What stands between the two decides how much of the wind a turbine can use, and how much power electronics it has to pay for.
+A rotor wants to turn with the wind, slowly in a breeze and fast in a gale. The network wants one frequency. What stands between the two decides how much of the wind is used and how much power electronics is paid for.
 
 ## What you will be able to do
 
@@ -22,7 +22,7 @@ The doubly-fed generator in the middle is the compromise. Its stator is on the n
 
 Its rotor winding is brought out through slip rings and fed by a converter. Of the two bridges of that converter, the one on the machine sets the rotor currents and with them the torque, and so the speed; the one on the network holds their DC link.
 
-The picture leaves out the gearbox that the first two concepts need between the turbine and the machine, and the transformer. Speeds in this lesson are those of the turbine rotor. Every parameter is assumed.
+The picture leaves out the gearbox of the first two concepts and the transformer; speeds are those of the turbine rotor. Every parameter is assumed.
 
 ## What the converter buys
 
@@ -32,9 +32,9 @@ The picture leaves out the gearbox that the first two concepts need between the 
 
 A rotor takes the most from the wind at one tip-speed ratio, so its speed should rise with the wind, as [Wind turbines: the power in the wind and the power curve](wind-turbine-power-and-control-regions.md) showed. The full converter lets it.
 
-The fixed-speed machine holds one speed, within a slip of 2.8 %, the rated slip of the induction machine of the drives lessons. That speed is taken here as the rated speed of the turbine.
+The fixed-speed machine holds one speed, within a slip of 2.8 %, the rated slip of the induction machine of the drives lessons. It is taken here as the rated speed of the turbine.
 
-The doubly-fed generator follows the wind inside a band, here 30 % either side of its synchronous speed. The top of the band is the rated speed of the turbine. Below the band the turbine turns at the lowest speed, a little too fast for the wind.
+The doubly-fed generator follows the wind inside a band, here 30 % either side of its synchronous speed. The top of the band is the rated speed of the turbine.
 
 ## Slip power
 
@@ -42,7 +42,7 @@ The doubly-fed generator follows the wind inside a band, here 30 % either side o
 
 *Figure 3. How the power of a doubly-fed generator divides between stator and rotor. On the AIPE website the wind speed can be changed.*
 
-The slip $$s$$ is the distance of the speed $$n$$ below the synchronous speed $$n_s$$, as a share of it: $$s = 1 - n/n_s$$, positive below and negative above. In an induction machine the power crossing the air gap divides by the slip: with the stator power $$P_s$$, the rotor circuit carries
+The slip $$s$$ is the distance of the speed $$n$$ below the synchronous speed $$n_s$$, as a share of it: $$s = 1 - n/n_s$$, positive below and negative above. In an induction machine the power crossing the air gap divides by the slip, as in [The induction machine: slip and the equivalent circuit](../../machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.md): with the stator power $$P_s$$, the rotor circuit carries
 
 $$
 P_r = -s\,P_s, \qquad P = P_s + P_r = (1 - s)\,P_s
@@ -50,7 +50,7 @@ $$
 
 Losses in the machine are left out here, and $$P$$ is the electrical power of the course turbine at that wind. Above synchronous speed the slip is negative and the rotor circuit delivers power to the network beside the stator. Below it the rotor circuit takes power from the network, and the stator carries more than the turbine gives.
 
-The converter sees only $$P_r$$. At 8 m/s the slip is 4.7 %: the stator carries 2.07 kW and the rotor circuit takes 0.10 kW. At the top of the band the slip is −30 %, and of the 5 kW the stator gives 3.85 kW and the rotor circuit 1.15 kW.
+At 8 m/s the slip is 4.7 %: the stator carries 2.07 kW and the rotor circuit takes 0.10 kW. At the top of the band the slip is −30 %, and of the 5 kW the stator gives 3.85 kW and the rotor circuit 1.15 kW.
 
 ## A quarter of the converter
 
@@ -60,9 +60,9 @@ The converter sees only $$P_r$$. At 8 m/s the slip is 4.7 %: the stator carries 
 
 So the rotor converter passes at most 23 % of the rating as active power, where the full converter passes all of it. A common rule sizes it at the slip range times the rating, about 30 % here, which leaves room for the reactive current it also carries.
 
-The band costs little: over the wind of the site the doubly-fed generator takes 99.0 % of the energy of the full converter. The fixed-speed machine, held at the rated speed, takes 84.7 %; a lower fixed speed would suit this site better. The comparison is of what the rotor captures, with the same losses for all three.
+The band costs little: over the wind of the site the doubly-fed generator takes 99.0 % of the energy of the full converter. The fixed-speed machine, held at the rated speed, takes 84.7 %; a lower fixed speed would suit this site better. All three are given the same losses.
 
-The price is elsewhere. The stator sits on the network without a converter between, so a fault on the network reaches the machine directly, and the rotor winding needs its slip rings. The full converter separates machine and network completely.
+The price is elsewhere: a fault on the network reaches the stator directly, and the rotor winding needs its slip rings. The full converter separates machine and network completely.
 
 ## The course turbine, stage by stage
 
@@ -72,7 +72,7 @@ The price is elsewhere. The stator sits on the network without a converter betwe
 
 The turbine of the course plant is of the third kind: a permanent-magnet generator behind an active rectifier on the 800 V bus. The rectifier is a three-phase bridge like that of [From DC to three-phase AC: the two-level bridge](../../power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md), run the other way.
 
-Each converter has one duty. The rectifier sets the torque of the generator and through it the speed of the turbine. The inverter holds the voltage of the DC bus by passing on what arrives.
+The rectifier sets the current and with it the torque of the generator, as in [Force, torque and back-EMF: one coil in a field](../../machines-and-drives/machine-fundamentals/force-torque-and-back-emf.md), and through the torque the speed of the turbine. The inverter holds the voltage of the DC bus by passing on what arrives.
 
 ## Worked example
 
