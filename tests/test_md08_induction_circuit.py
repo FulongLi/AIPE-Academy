@@ -261,7 +261,7 @@ class InductionMachineSlipAndEquivalentCircuit(LessonChecks, unittest.TestCase):
         self.assertIn(drive.im_rated()["slip"], lab.slips())
         self.assertEqual([step["number"] for step in data["steps"]], [round(100.0 * v(row["slip"]), 4) for row in rows])
         # The default step is the rated point of the course drive, the case the lesson teaches.
-        self.assertEqual(data["steps"][data["default"]]["number"], 100.0 * drive.im_rated()["slip"])
+        self.assertEqual(data["steps"][data["default"]]["number"], round(100.0 * drive.im_rated()["slip"], 4))
         self.assertEqual(rows[data["default"]], d["rated"])
         # The scales hold every step: no bar is clipped.
         top_power, top_loss = md08_induction_circuit.scales()
