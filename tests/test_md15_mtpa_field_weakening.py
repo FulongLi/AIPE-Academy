@@ -82,8 +82,8 @@ class MtpaAndFieldWeakening(LessonChecks, unittest.TestCase):
         for entry, mine in zip(table["capability"], d["design_table"]):
             self.assertEqual((v(mine["speed"]), v(mine["torque"]), v(mine["power"])), (v(entry["speed"]), v(entry["torque"]), v(entry["power"])))
         # The torque (and so the power) printed is the course drive's; the two currents printed are the exact point
-        # where the current circle meets the voltage limit, which the grid of the course drive's search misses by
-        # less than 0.03 A. The exact pair gives never less torque than the one printed, and at most 0.03 N m more.
+        # where the current circle meets the voltage limit, found by the lab's own bisection; the course drive finds
+        # the same point, so torque and currents agree within the rounding printed.
         limit, voltage = drive.pm_current_limit(), drive.phase_voltage_limit()
         for row in d["against_speed"] + [d["at_speed"], lab.speed_row(9000.0)]:
             found, exact = drive.pm_capability(v(row["speed"])), lab.largest_torque(v(row["speed"]))
@@ -93,12 +93,11 @@ class MtpaAndFieldWeakening(LessonChecks, unittest.TestCase):
             self.assertLessEqual(drive.pm_voltage(v(row["i_d"]), v(row["i_q"]), drive.pm_omega(v(row["speed"]))), voltage * (1.0 + 1e-9))
             if row["field_weakening"]:
                 self.assertAlmostEqual(drive.pm_voltage(v(row["i_d"]), v(row["i_q"]), drive.pm_omega(v(row["speed"]))), voltage, places=6)
-            self.assertLess(abs(v(row["i_d"]) - found["i_d"]), 0.03)
-            self.assertLess(abs(v(row["i_q"]) - found["i_q"]), 0.03)
+            self.assertLess(abs(v(row["i_d"]) - found["i_d"]), 0.005)
+            self.assertLess(abs(v(row["i_q"]) - found["i_q"]), 0.005)
             pair = drive.pm_torque(v(row["i_d"]), v(row["i_q"]))
             self.assertEqual(v(row["torque_of_the_pair"]), pair)
-            self.assertLessEqual(v(row["torque"]), pair + 1e-9)
-            self.assertLess(pair - v(row["torque"]), 0.03)
+            self.assertLess(abs(pair - v(row["torque"])), 0.005)
         # The exact currents at the speeds a reader checked by hand.
         for speed, pair in ((4000.0, ("\u221211.16", "19.74")), (4500.0, ("\u221214.47", "17.47")), (7500.0, ("\u221221.34", "7.68"))):
             self.assertEqual((f(v(row_at(d, speed)["i_d"]), 2), f(v(row_at(d, speed)["i_q"]), 2)), pair)
@@ -191,10 +190,9 @@ class MtpaAndFieldWeakening(LessonChecks, unittest.TestCase):
             else:
                 self.assertAlmostEqual(v(row["voltage"]), voltage, places=6)
                 self.assertGreater(drive.pm_voltage(v(top["i_d"]), v(top["i_q"]), drive.pm_omega(v(row["speed"]))), voltage)
-            # The course drive's search and the point where the limits meet: never more, at most 0.03 N m less.
+            # The course drive's point and the lab's own: equal within rounding.
             mine = lab.largest_torque(v(row["speed"]))
-            self.assertLessEqual(v(row["torque"]), mine["torque"] + 1e-9)
-            self.assertLess(mine["torque"] - v(row["torque"]), 0.03)
+            self.assertLess(abs(mine["torque"] - v(row["torque"])), 0.005)
         weak = [row for row in rows if row["field_weakening"]]
         for a, b in zip(weak, weak[1:]):
             self.assertLess(v(b["i_d"]), v(a["i_d"]))

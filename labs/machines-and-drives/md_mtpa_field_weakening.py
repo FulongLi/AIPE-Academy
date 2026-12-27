@@ -36,13 +36,10 @@ Outputs (JSON)
 Validation performed by the script
     The MTPA angle found by a search equals the closed form of the lesson and that of the course drive
     (drive_design.pm_mtpa), and no other angle tried gives more torque. The point where the current circle meets the
-    voltage limit, found here, is the largest torque that the course drive finds by searching the whole area inside
-    both limits (drive_design.pm_capability): the search walks a grid, finds never more and, at every speed the
-    lesson uses, at most 0.03 N m less. The torque and the power printed are those of the course drive. The two
-    currents printed are the exact point where the circle meets the voltage limit (a bisection along the circle),
-    not the grid point of that search, which can differ from it in the last digit printed. The torque of the exact
-    pair is therefore up to 0.03 N m more than the torque printed beside it, which can show in the last digit
-    (at 7500 rpm: 15.5 N m by the pair, 15.4 N m printed). Every point returned keeps both limits. The two ways of
+    voltage limit, found here by a bisection along the circle, is the largest torque of the course drive
+    (drive_design.pm_capability, which finds the same meeting point): torque and currents are equal within the
+    rounding printed. The torque and the power printed are those of the course drive; the two currents are the
+    lab's own point. Every point returned keeps both limits. The two ways of
     writing the back-EMF against the DC link give one ratio.
 
 Limits
@@ -186,20 +183,17 @@ def power(torque: float, speed_rpm: float) -> float:
 def speed_row(speed_rpm: float, close: bool = True) -> dict:
     """The operating point of largest torque at a speed: the course drive's torque, the exact pair of currents.
 
-    The search of the course drive walks a grid of i_d, so it finds a little less than the point where the two
-    limits meet, never more, and its currents are off in the last digit printed. The row therefore gives the torque
-    and the power of the course drive and the currents of the exact point (`largest_torque`). `close` asks that the
-    search comes within 0.03 N m and 0.03 A of that point, which holds at the speeds the lesson uses; close to the
-    largest speed the curve is steep and the grid loses more."""
+    The course drive finds the point where the two limits meet; the lab finds it again by its own bisection along
+    the current circle (`largest_torque`). The row gives the torque and the power of the course drive and the
+    currents of the lab's point. `close` asks that the two agree within 0.005 N m and 0.005 A."""
     omega = drive.pm_omega(speed_rpm)
     torque, i_d, i_q = design_capability(speed_rpm)
     mine = largest_torque(speed_rpm)
     reachable = mine is not None
     if reachable:
-        core.check(torque <= mine["torque"] + 1e-9, "the course drive finds no more torque than the point where the limits meet")
         if close:
-            core.check(mine["torque"] - torque < 0.03, "the point on the current circle is the largest torque of the course drive")
-            core.check(abs(i_d - mine["i_d"]) < 0.03 and abs(i_q - mine["i_q"]) < 0.03, "and so are its currents")
+            core.check(abs(mine["torque"] - torque) < 0.005, "the point on the current circle is the largest torque of the course drive")
+            core.check(abs(i_d - mine["i_d"]) < 0.005 and abs(i_q - mine["i_q"]) < 0.005, "and so are its currents")
         core.check(math.hypot(i_d, i_q) <= limit_current() * (1.0 + 1e-9), "the point of the course drive keeps the current limit")
         core.check(drive.pm_voltage(i_d, i_q, omega) <= limit_voltage() * (1.0 + 1e-6), "the point of the course drive keeps the voltage limit")
         i_d, i_q = mine["i_d"], mine["i_q"]                              # printed: the exact point
@@ -324,7 +318,7 @@ def analyse(speed: float = DEFAULT_SPEED, torque: float = drive.PM_TORQUE) -> di
                         "The current limit is the current of the inverter; the voltage limit is the end of its linear range with a zero-sequence signal, V_dc / sqrt(3) peak per phase.",
                         "Torque and power are those of the air gap: the model holds no iron loss and no friction.",
                         "The largest torque and its power at a speed are the course drive's search of the area inside both limits; this lab checks them against the point where the two limits meet.",
-                        "The currents i_d and i_q of that point are the exact intersection of the current circle and the voltage limit, not the grid point of the search; the torque of the exact pair (torque_of_the_pair) is at most 0.03 N m more than the torque given, which can differ in the last digit printed."],
+                        "The currents i_d and i_q of that point are found by the lab's own bisection along the current circle; the course drive finds the same point, and its torque is printed."],
         "limitations": core.LIMITATIONS + ["Constant inductances and flux linkage: no saturation, which in a real machine changes L_q and the MTPA angle; the fundamental only.",
                                            "The back-EMF is what the machine offers the diodes of an inverter that has stopped switching; what the DC link then reaches depends on its capacitor and on what is connected to it."],
     }
