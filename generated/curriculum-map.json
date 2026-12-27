@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 187,
+    "draft": 191,
     "external": 34,
     "outline": 8,
-    "planned": 31
+    "planned": 29
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6723,8 +6723,8 @@
     {
       "counts": {
         "available": 1,
-        "draft": 24,
-        "planned": 3
+        "draft": 28,
+        "planned": 1
       },
       "domain": "renewable-energy",
       "modules": [
@@ -7360,19 +7360,54 @@
           "id": "re.integration",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_hosting_capacity.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Estimate the voltage rise a plant causes on a feeder and how reactive power limits it."
+                "Compute the voltage rise at a connection point from the injected active and reactive power and the impedance of the feeder",
+                "Find the hosting capacity of a feeder for a voltage band, and say what else limits it",
+                "Show how absorbing reactive power or curtailing active power lowers the rise and what each costs, and explain why the case to check is the least load with the most generation"
               ],
               "prerequisites": [
                 "pv-inverter-architectures",
                 "lines-and-cables"
               ],
               "slug": "hosting-capacity-and-voltage-rise",
-              "title": "Voltage rise and hosting capacity: how much a feeder can take"
+              "title": "Voltage rise and hosting capacity: how much a feeder can take",
+              "translations": {
+                "zh-CN": "hosting-capacity-and-voltage-rise-zh"
+              },
+              "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_hosting_capacity.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "根据注入的有功功率、无功功率和馈线阻抗，计算并网点的电压抬升",
+                "针对给定的电压带求馈线的承载力，并说出还有什么在限制它",
+                "说明吸收无功功率或限制有功功率怎样降低电压抬升、各自的代价是什么，并解释为什么要校核的是负载最小、发电最大的情况"
+              ],
+              "prerequisites": [
+                "pv-inverter-architectures-zh",
+                "lines-and-cables-zh"
+              ],
+              "slug": "hosting-capacity-and-voltage-rise-zh",
+              "title": "电压抬升与承载力：一条馈线能接纳多少",
+              "translations": {
+                "en": "hosting-capacity-and-voltage-rise"
+              },
+              "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/"
             },
             {
               "availability": "draft",
@@ -7586,12 +7621,18 @@
           "id": "re.system-design",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_design_study.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Size PV, storage and converter ratings for a site from load and resource data."
+                "Turn a load profile and a resource into requirements: energy, peak power and a share to be covered",
+                "Size array, battery and inverter by sweeping them and reading where more adds little, by self-sufficiency and by the cost of the day",
+                "Check the design against the limits met in the course, and write it as a table of requirement, value, margin and evidence"
               ],
               "prerequisites": [
                 "rule-based-and-optimal-dispatch",
@@ -7599,7 +7640,37 @@
                 "converter-specification-to-design-review"
               ],
               "slug": "renewable-system-design-study",
-              "title": "A design study: sizing array, battery and inverter for a site"
+              "title": "A design study: sizing array, battery and inverter for a site",
+              "translations": {
+                "zh-CN": "renewable-system-design-study-zh"
+              },
+              "url": "/academy/renewable-energy/renewable-system-design-study/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_design_study.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把负荷曲线和资源转化为需求：能量、峰值功率和要覆盖的份额",
+                "通过扫描参数确定阵列、电池和逆变器的大小，按自给率和全天费用读出再加大也收益不多的地方",
+                "对照课程中遇到的各个限值校核设计，并把它写成一张需求、数值、裕量和依据的表"
+              ],
+              "prerequisites": [
+                "rule-based-and-optimal-dispatch-zh",
+                "hosting-capacity-and-voltage-rise-zh",
+                "converter-specification-to-design-review-zh"
+              ],
+              "slug": "renewable-system-design-study-zh",
+              "title": "设计研究：为一个场址确定光伏、电池与逆变器容量",
+              "translations": {
+                "en": "renewable-system-design-study"
+              },
+              "url": "/academy/renewable-energy/renewable-system-design-study-zh/"
             }
           ],
           "requires": [

@@ -16,7 +16,7 @@ A feeder was built to carry power down to loads, and its voltage falls along the
 
 *Figure 1. The course network with the plant at bus 4.*
 
-The grid holds the voltage at bus 1. Between it and the plant lie the transformer and cable B, with a resistance $$R$$ and a reactance $$X$$ in all. When the plant injects the active power $$P$$ and the reactive power $$Q$$, the voltage $$V$$ at its bus rises by about
+The grid holds the voltage at bus 1. Between it and the plant lie the transformer and cable B, with a resistance $$R$$ and a reactance $$X$$ in all, the quantities of [Lines and cables: resistance, reactance and voltage drop](../../power-systems/ac-power-networks/lines-and-cables.md). When the plant injects the active power $$P$$ and the reactive power $$Q$$, the voltage $$V$$ at its bus rises by about
 
 $$
 \frac{\Delta V}{V} \approx \frac{R\,P + X\,Q}{V^2}

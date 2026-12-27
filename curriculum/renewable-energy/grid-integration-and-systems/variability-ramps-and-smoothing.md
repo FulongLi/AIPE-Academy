@@ -124,4 +124,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Wind turbines: the power in the wind and the power curve](../wind-energy/wind-turbine-power-and-control-regions.md). Next: [A hybrid plant: array, turbine and battery on one DC bus](pv-storage-hybrid-system.md).
+Previous: [Voltage rise and hosting capacity: how much a feeder can take](hosting-capacity-and-voltage-rise.md). Next: [A hybrid plant: array, turbine and battery on one DC bus](pv-storage-hybrid-system.md).

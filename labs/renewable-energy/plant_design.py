@@ -109,8 +109,6 @@ WIND_RATED_POWER = 5.0e3         # W, electrical, at the DC bus
 CP_MAX = 0.42                    # largest power coefficient
 TIP_SPEED_RATIO = 7.0            # at which the power coefficient is largest
 WIND_EFFICIENCY = 0.90           # generator and active rectifier, taken as constant
-DFIG_SPEED_RANGE = 0.30          # largest slip either side of synchronous speed of a doubly-fed generator of the same
-#                                  rating, which the lesson on generator concepts sets beside the turbine of the plant
 CUT_IN = 3.0                     # m/s
 CUT_OUT = 20.0                   # m/s
 AIR_DENSITY = 1.225              # kg/m^3
@@ -141,8 +139,7 @@ ASSUMED = [
     "Converter efficiencies are constants; the cell temperature is the ambient temperature plus a rise proportional "
     "to irradiance.",
     "The kinds of storage are placed by orders of magnitude of duration and power, assumed for a picture of the kinds; "
-    "the errors of the current sensor and of the cell-voltage measurement are assumed, and so is the speed range of "
-    "the doubly-fed generator that one lesson compares the turbine with.",
+    "the errors of the current sensor and of the cell-voltage measurement are assumed.",
 ]
 
 
@@ -199,14 +196,6 @@ def power_coefficient(tip_speed_ratio: float) -> float:
         return 0.0
     x = tip_speed_ratio / TIP_SPEED_RATIO
     return CP_MAX * (x * math.exp(1.0 - x)) ** 3
-
-
-def dfig_converter_power() -> float:
-    """Active power in W through the rotor converter of the doubly-fed variant at the top of its speed range.
-
-    At slip -s the stator gives the rated power / (1 + s) and the rotor s times that; losses are left out.
-    """
-    return WIND_RATED_POWER * DFIG_SPEED_RANGE / (1.0 + DFIG_SPEED_RANGE)
 
 
 def rated_wind_speed() -> float:
@@ -329,8 +318,7 @@ def design() -> dict:
                  "cut_in": q(CUT_IN, "m/s"), "rated_wind_speed": q(rated_wind_speed(), "m/s"), "cut_out": q(CUT_OUT, "m/s"),
                  "rated_rotor_speed": q(TIP_SPEED_RATIO * rated_wind_speed() / (ROTOR_DIAMETER / 2.0) * 30.0 / math.pi, "rpm"),
                  "air_density": q(AIR_DENSITY, "kg/m3"), "weibull_shape": q(WEIBULL_SHAPE, "1"), "weibull_scale": q(weibull_scale(), "m/s"),
-                 "mean_wind_speed": q(WIND_MEAN, "m/s"), "dfig_speed_range": q(DFIG_SPEED_RANGE, "1"),
-                 "dfig_converter_power": q(dfig_converter_power(), "W")},
+                 "mean_wind_speed": q(WIND_MEAN, "m/s")},
         "day": {"step": q(DAY_STEP, "h"), "samples": len(hours()),
                 "clear": {name: q(value, "Wh/m2" if name == "irradiance" else "Wh") for name, value in clear["energy"].items()},
                 "with_cloud": {name: q(value, "Wh/m2" if name == "irradiance" else "Wh") for name, value in cloudy["energy"].items()},
@@ -374,9 +362,6 @@ def table() -> list[str]:
                          f"power coefficient {CP_MAX:.2f} at tip-speed ratio {TIP_SPEED_RATIO:.0f}; generator and active rectifier {WIND_EFFICIENCY * 100:.0f} %"),
         ("Wind turbine, speeds", f"cut-in {CUT_IN:.0f} m/s, rated {rated_wind_speed():.2f} m/s "
                                  f"({TIP_SPEED_RATIO * rated_wind_speed() / (ROTOR_DIAMETER / 2.0) * 30.0 / math.pi:.0f} rpm), cut-out {CUT_OUT:.0f} m/s; air {AIR_DENSITY:.3f} kg/m3"),
-        ("Wind turbine, doubly-fed variant", f"the same rating with a slip of {DFIG_SPEED_RANGE * 100:.0f} % either side of synchronous speed: "
-                                             f"{dfig_converter_power() / 1e3:.2f} kW through the rotor converter at the top of the range, "
-                                             f"{dfig_converter_power() / WIND_RATED_POWER * 100:.0f} % of the rating"),
         ("Wind at the site", f"Weibull distribution, shape {WEIBULL_SHAPE:.0f}, scale {weibull_scale():.2f} m/s, mean {WIND_MEAN:.0f} m/s"),
         ("Synthetic day", f"{len(hours())} samples of {DAY_STEP * 60:.0f} min; sun from {SUNRISE:.0f} h to {SUNSET:.0f} h, {IRRADIANCE_PEAK:.0f} W/m2 at noon; "
                           f"cloud from {CLOUD[0]:.0f} h to {CLOUD[1]:.1f} h leaves {CLOUD[2] * 100:.0f} %, each edge in {CLOUD_EDGE:.0f} s"),

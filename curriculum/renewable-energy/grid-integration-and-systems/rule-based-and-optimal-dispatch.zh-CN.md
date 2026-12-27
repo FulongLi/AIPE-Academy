@@ -130,4 +130,4 @@ AIPE 还没有为电池排计划的工具；这些数字以实验脚本为准。
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[混合电站：光伏、风电与电池共用一条直流母线](pv-storage-hybrid-system.zh-CN.md)。
+上一课：[混合电站：光伏、风电与电池共用一条直流母线](pv-storage-hybrid-system.zh-CN.md)。下一课：[设计研究：为一个场址确定光伏、电池与逆变器容量](renewable-system-design-study.zh-CN.md)。

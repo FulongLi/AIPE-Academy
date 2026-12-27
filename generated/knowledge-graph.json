@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 200,
+  "lesson_count": 204,
   "modules": [
     {
       "academic_references": [],
@@ -3278,6 +3278,8 @@
       "id": "re.integration",
       "legacy": {},
       "lessons": [
+        "hosting-capacity-and-voltage-rise",
+        "hosting-capacity-and-voltage-rise-zh",
         "variability-ramps-and-smoothing",
         "variability-ramps-and-smoothing-zh"
       ],
@@ -3391,14 +3393,17 @@
       "domain": "renewable-energy",
       "id": "re.system-design",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "renewable-system-design-study",
+        "renewable-system-design-study-zh"
+      ],
       "related": [],
       "requires": [
         "re.pv-systems",
         "re.storage",
         "re.integration"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Sizing, component selection, economics and verification of a renewable energy system.",
         "zh": "可再生能源系统的容量配置、元件选型、经济性与验证。"
