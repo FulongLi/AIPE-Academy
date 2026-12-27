@@ -25,6 +25,7 @@ Model
 
     counting   an offset di of the current sensor shifts the counted state of charge by di t / Q
     at rest    v = OCV(s), so s = OCV^-1(v); an error dv of the voltage is an error dv / (dOCV/ds) of s
+               (the offset and the voltage error are the assumed ones of the design)
 
 Assumptions
 -----------
@@ -119,7 +120,8 @@ def pieces() -> list[dict]:
     rows = []
     for (s0, v0), (s1, v1) in zip(plant.OCV_CURVE, plant.OCV_CURVE[1:]):
         slope = (v1 - v0) / (s1 - s0)                         # V per unit of state of charge, per cell
-        rows.append({"from": q(s0, "1"), "to": q(s1, "1"), "slope": q(slope / 100.0, "V/%"), "state_of_charge_per_millivolt": q(1e-3 / slope, "1/mV")})
+        rows.append({"from": q(s0, "1"), "to": q(s1, "1"), "slope": q(slope / 100.0, "V/%"), "state_of_charge_per_millivolt": q(1e-3 / slope, "1/mV"),
+                     "error_for_the_voltage_error_of_the_design": q(plant.CELL_VOLTAGE_ERROR / slope, "1")})
     return rows
 
 
@@ -155,6 +157,9 @@ def analyse(soc: float = plant.SOC_START, current: float = PACK["current"]) -> d
         "against_state_of_charge": [{"state_of_charge": q(s, "1"), **{name: value for name, value in at_current(s, current).items() if name != "current"}} for s in SOCS],
         "state_of_charge": {"drift_per_ampere_of_offset": q(1.0 / plant.CELL_CAPACITY, "1/h"),
                             "drift_per_ampere_of_offset_in_a_day": q(24.0 / plant.CELL_CAPACITY, "1"),
+                            "current_sensor_offset": q(plant.CURRENT_SENSOR_OFFSET, "A"), "cell_voltage_error": q(plant.CELL_VOLTAGE_ERROR, "V"),
+                            "drift_in_an_hour": q(plant.CURRENT_SENSOR_OFFSET / plant.CELL_CAPACITY, "1"),
+                            "drift_in_a_day": q(24.0 * plant.CURRENT_SENSOR_OFFSET / plant.CELL_CAPACITY, "1"),
                             "pieces_of_the_open_circuit_voltage": pieces()},
         "assumptions": ["Every parameter is representative and assumed; the open-circuit voltage is a typical shape in straight pieces.",
                         "The parameters do not depend on current, temperature, state of charge or age; no hysteresis.",

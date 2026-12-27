@@ -35,7 +35,8 @@ Outputs
 -------
 JSON: the store in numbers; the discharge at the power asked for and at every step; the round trip at that power,
 link by link; the surplus and the deficit of the day and what a store would need for them, against what the
-battery of the plant has.
+battery of the plant has; the kinds of storage of the design by decades of duration and power, with the two stores
+of the plant among them.
 
 Validation
 ----------
@@ -151,6 +152,20 @@ def duty() -> dict:
             "series": {"hour": day["hour"], "net_power": net}}
 
 
+def storage_map() -> dict:
+    """The kinds of storage of the design by decades of duration and power, and the two stores the plant itself has."""
+    link_energy = 0.5 * plant.DC_LINK_CAPACITANCE * plant.DC_BUS ** 2
+    kinds = [{"kind": kind, "duration": [q(shortest, "s"), q(longest, "s")], "power": [q(smallest, "W"), q(largest, "W")],
+              "energy": [q(shortest * smallest / 3600.0, "Wh"), q(longest * largest / 3600.0, "Wh")]}
+             for kind, shortest, longest, smallest, largest in plant.STORAGE_KINDS]
+    return {"kinds": kinds,
+            "of_the_plant": {"dc_link": {"energy": q(link_energy, "J"), "power": q(plant.INVERTER.power, "W"),
+                                         "duration": q(link_energy / plant.INVERTER.power, "s")},
+                             "battery": {"energy": q(PACK["usable_energy"], "Wh"), "power": q(PACK["power"], "W"),
+                                         "duration": q(PACK["usable_energy"] / PACK["power"] * 3600.0, "s")}},
+            "note": "Orders of magnitude, assumed for a picture of the kinds; no product, no survey and no source stand behind them."}
+
+
 def analyse(power: float = POWERS[-1]) -> dict:
     positive("power", power)
     if not POWERS[0] <= power <= POWERS[-1]:
@@ -172,6 +187,7 @@ def analyse(power: float = POWERS[-1]) -> dict:
         "round_trip": round_trip(power),
         "round_trip_against_power": [{name: value for name, value in round_trip(value).items() if name != "links"} for value in POWERS],
         "duty": {name: value for name, value in duty().items() if name != "series"},
+        "map_of_power_against_duration": storage_map(),
         "assumptions": ["Every parameter is representative and assumed; the day is synthetic.",
                         "The resistance of the cells in steady state; constant converter efficiencies; constant temperature.",
                         "Of the charge that enters the cells, the coulombic efficiency is stored."],

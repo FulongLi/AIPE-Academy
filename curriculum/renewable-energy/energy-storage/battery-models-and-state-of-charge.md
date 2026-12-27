@@ -46,7 +46,7 @@ Near the top, the voltage on charge leaves the range the pack may see. That is w
 
 ## Knowing the state of charge
 
-![Two plots: a straight line of the error of counted state of charge against time for one ampere of sensor offset, and six bars of the error for one millivolt of voltage error, small at both ends of the curve and large in the middle](../../../assets/renewable-energy/energy-storage/re07-soc.svg)
+![Two plots: a straight line of the error of counted state of charge against time for the sensor offset of the design, and six bars of the error for the voltage error of the design, small at both ends of the curve and large in the middle](../../../assets/renewable-energy/energy-storage/re07-soc.svg)
 
 *Figure 4. Above: the drift of counted charge. Below: what an error of the voltage costs, piece by piece of the curve.*
 
@@ -56,11 +56,11 @@ $$
 s(t) = s_0 - \frac{1}{Q}\int_0^t i\,dt
 $$
 
-An integral keeps every error it is given. A sensor that reads 1 A too much moves the count of a 50 Ah cell by 2 % every hour, 48 % in a day.
+An integral keeps every error it is given. The current sensor of the plant is assumed to read 0.1 A off. On a 50 Ah cell that moves the count by 0.2 % every hour and by 4.8 % in a day.
 
-The correction is the open-circuit voltage: at rest the voltage says where on the curve the cell is. But the curve is flat. Between 20 % and 50 % an error of 1 mV is 0.6 % of state of charge, and between 50 % and 80 % it is 1.0 %; only below 10 % it is 0.025 %.
+The correction is the open-circuit voltage: at rest the voltage says where on the curve the cell is. But the curve is flat.
 
-And the cell must have rested until the pair is empty.
+With the 5 mV of error assumed for a cell voltage, the reading is off by 3.0 % of state of charge between 20 % and 50 %, and by 5.0 % between 50 % and 80 %. Only above 90 % is it as good as 0.17 %. And the cell must have rested until the pair is empty.
 
 ## Heat and efficiency
 

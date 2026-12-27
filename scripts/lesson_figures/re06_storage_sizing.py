@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import functools
+import math
 
 import plant_design as plant  # noqa: E402
 import re_storage_sizing as lab  # noqa: E402
@@ -75,7 +76,7 @@ def fig_duration(power: float = lab.POWERS[-1]) -> Figure:
                    "线越陡，功率越大。其中一条线加粗。"), fixed=True)
     fig.text(6.0, small * 1.0, T(f"Discharge at {power / 1e3:.0f} kW", f"以 {power / 1e3:.0f} kW 放电"), "s")
     fig.text(6.0, small * 2.3, T(f"lasts {lasts} and delivers {delivered}", f"持续 {lasts}，送出 {delivered}"), "s")
-    fig.text(6.0, small * 3.6, T(f"the resistance of the cells takes {share}" + (", current at its limit" if row["current_held_at_its_limit"] else ""),
+    fig.text(6.0, small * 3.6, T(f"cell resistance takes {share}" + ("; current limited" if row["current_held_at_its_limit"] else ""),
                                  f"单体电阻损失 {share}" + ("，电流已到限值" if row["current_held_at_its_limit"] else "")), "s")
     plot = Plot(fig, 40, head, 380, 130, (0.0, 17.0), (0.0, 100.0))
     plot.grid([10.0, 50.0, 90.0], ["10", "50", unit("90", "%")])
@@ -131,7 +132,7 @@ def fig_round_trip() -> Figure:
              "resistance, charging": T("after the resistance of the cells, charging", "充电时经过单体电阻之后"),
              "charge not returned": T("after the charge that does not come back", "扣除不能返回的电荷之后"),
              "resistance, discharging": T("after the resistance of the cells, discharging", "放电时经过单体电阻之后"),
-             "converter, discharging": T("after the converter, discharging: returned to the DC bus", "放电时经过变换器之后：回到直流母线")}
+             "converter, discharging": T("after the converter, discharging (DC bus)", "放电时经过变换器之后：回到直流母线")}
     rows = [(T("taken from the DC bus", "从直流母线取用"), 1.0, "100.0 %", "s4")]
     rows += [(names[link["link"]], v(link["after_this_link"]), f"{100 * v(link['after_this_link']):.1f} %", "s4") for link in trip["links"]]
     small = size("small")
@@ -145,7 +146,54 @@ def fig_round_trip() -> Figure:
     return fig
 
 
-FIGURES = {"re06-duty": fig_duty, "re06-duration": fig_duration, "re06-sizing": fig_sizing, "re06-round-trip": fig_round_trip}
+KINDS = {"capacitor": ("capacitor", "电容器"), "flywheel": ("flywheel", "飞轮"), "battery": ("battery", "电池"),
+         "pumped hydro": ("pumped hydro", "抽水蓄能"), "hydrogen": ("hydrogen", "氢")}
+CORNER = {"capacitor": (0, 0), "flywheel": (1, 1), "battery": (0, 0), "pumped hydro": (1, 1), "hydrogen": (1, 0)}   # where each number stands in its box
+
+
+def fig_map() -> Figure:
+    m = data()["map_of_power_against_duration"]
+    own = m["of_the_plant"]
+    small = size("small")
+    fig = Figure(246, T("Kinds of storage differ most in how long they last: from seconds to months", "各类储能最大的差别在于能用多久：从几秒到几个月"),
+                 T("Power against duration at that power, both on logarithmic axes; orders of magnitude, assumed. Slanted lines: equal energy",
+                   "功率与该功率下持续时间的关系，两轴均为对数坐标；数量级，为假设值。斜线：能量相等"),
+                 T("A map with duration on the horizontal axis, from a hundredth of a second to ten million seconds, and power on the vertical "
+                   "axis, from a hundred watts to a gigawatt. Five numbered boxes stand from left to right: " + "; ".join(
+                       f"{k + 1} {KINDS[r['kind']][0]}, {plant.decade(v(r['duration'][0]), 's')} to {plant.decade(v(r['duration'][1]), 's')}" for k, r in enumerate(m["kinds"]))
+                   + ". Two dots mark the stores of the plant: its DC link at the far left, its battery inside box 3.",
+                   "一幅图：横轴是持续时间，从百分之一秒到一千万秒；纵轴是功率，从一百瓦到一吉瓦。五个带编号的方框自左向右排列：" + "；".join(
+                       f"{k + 1} {KINDS[r['kind']][1]}，{plant.decade(v(r['duration'][0]), 's')} 到 {plant.decade(v(r['duration'][1]), 's')}" for k, r in enumerate(m["kinds"]))
+                   + "。两个圆点表示电站自己的两个储能：最左边是直流母线，方框 3 里面是电池。"))
+    plot = Plot(fig, 40, 14, 380, 190, (-2.0, 7.0), (2.0, 9.0))
+    for exponent, label in ((3.0, "1 kW"), (6.0, "1 MW"), (9.0, "1 GW")):
+        fig.line(plot.x, plot.py(exponent), plot.x + plot.w, plot.py(exponent), "grid thin")
+        fig.text(plot.x - 4.0, plot.py(exponent) + small * 0.35, label, "s secf num", "end")
+    for exponent in range(-2, 8):
+        fig.line(plot.px(exponent), plot.y, plot.px(exponent), plot.y + plot.h, "grid thin")
+    plot.xaxis()
+    for energy in (3.6e6, 3.6e9, 3.6e12):                         # 1 kWh, 1 MWh, 1 GWh in J: power = energy / duration
+        points = [(x, math.log10(energy) - x) for x in (-2.0, 7.0)]
+        clipped = [(max(min(x, math.log10(energy) - 2.0), math.log10(energy) - 9.0), 0.0) for x, _ in points]
+        plot.curve([(x, math.log10(energy) - x) for x, _ in clipped], "sec dash")
+    for k, r in enumerate(m["kinds"]):
+        x0, x1 = (math.log10(v(x)) for x in r["duration"])
+        y0, y1 = (math.log10(v(x)) for x in r["power"])
+        fig.add(f'<rect x="{plot.px(x0):.2f}" y="{plot.py(y1):.2f}" width="{plot.px(x1) - plot.px(x0):.2f}" height="{plot.py(y0) - plot.py(y1):.2f}" rx="2" class="o s{k % 4 + 1} thick"/>')
+        right, up = CORNER[r["kind"]]
+        fig.text(plot.px(x1) - small * 0.5 if right else plot.px(x0) + small * 0.5, plot.py(y1) + small * 1.2 if up else plot.py(y0) - small * 0.5,
+                 str(k + 1), "s num", "end" if right else "start")
+    for name, cls in (("dc_link", "inkf"), ("battery", BATTERY + "f")):
+        plot.marker(math.log10(v(own[name]["duration"])), math.log10(v(own[name]["power"])), cls)
+    plot.xticks([-2.0, 0.0, 2.0, 4.0, 6.0], ["0.01 s", "1 s", "100 s", "10⁴ s", "10⁶ s"])
+    fig.cursor = small * 0.8
+    fig.legend([("box", f"s{k % 4 + 1}", f"{k + 1} " + T(*KINDS[r["kind"]])) for k, r in enumerate(m["kinds"])]
+               + [("dot", "inkf", T("DC link of the plant", "电站的直流母线")), ("dot", BATTERY + "f", T("battery of the plant", "电站的电池")),
+                  ("dash", "sec", T("1 kWh, 1 MWh, 1 GWh", "1 kWh、1 MWh、1 GWh"))])
+    return fig
+
+
+FIGURES = {"re06-duty": fig_duty, "re06-duration": fig_duration, "re06-map": fig_map, "re06-sizing": fig_sizing, "re06-round-trip": fig_round_trip}
 
 INTERACTIVE = {
     "re06-duration": {"parameter": {"id": "discharge-power", "kind": "range", "label": lambda: T("Power of the discharge", "放电功率")},

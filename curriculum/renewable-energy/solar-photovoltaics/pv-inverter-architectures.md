@@ -68,6 +68,8 @@ $$
 
 This is an outer loop round an inner one, as in [Cascaded loops, limits and anti-windup](../../power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md). The link of the plant holds 320 J, the rated power for 32 ms, so the loop has no time to waste.
 
+In the plant the crossover of this loop is set at 50 Hz, a decade below that of the current loop inside it. Every value is assumed.
+
 ## What else the inverter must do
 
 ![A single-line diagram from the DC bus through the inverter, a filter and a breaker to the network, with a controller that takes the current and the voltage and gives the switching signals and the command to the breaker](../../../assets/renewable-energy/solar-photovoltaics/re05-duties.svg)

@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
-| Renewable Energy | 11 | 1 | 10 | 0 | 0 | 10 |
-| **All** | 71 | 5 | 157 | 8 | 34 | 46 |
+| Renewable Energy | 11 | 1 | 16 | 0 | 0 | 7 |
+| **All** | 71 | 5 | 163 | 8 | 34 | 43 |
 
 ## 1. Foundations
 
@@ -929,28 +929,25 @@ Requires: `re.pv`, `re.mppt`, `pe.inverters`, `pe.control`.
 
 Requires: `pe.topologies`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Storage: energy, power and how often: Describe a store by energy, power and duration and size one for a duty.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Storage: energy, power and how often (`/academy/renewable-energy/storage-technologies-and-sizing/`, en) | lesson | draft | Describe a store by its energy, its power, its duration and its round-trip efficiency, and place the kinds of storage on a map of power against duration | `energy-power-and-conversion-efficiency`, `steady-state-equivalent-circuit-and-efficiency` |
+| 储能：能量、功率与循环次数 (`/academy/renewable-energy/storage-technologies-and-sizing-zh/`, zh-CN) | lesson | draft | 用能量、功率、持续时间和往返效率描述一个储能，并把各类储能放到功率与持续时间的图上 | `energy-power-and-conversion-efficiency-zh`, `steady-state-equivalent-circuit-and-efficiency-zh` |
 
 ### 5.6 Battery technologies and management (`re.batteries`)
 
 Requires: `re.storage`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The battery as a circuit: open-circuit voltage, resistance and state of charge: Describe a battery by an equivalent circuit and estimate its state of charge.
-- Battery management: limits, balancing and charging: Explain what a battery management system watches and follow a charge at constant current and constant voltage.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The battery as a circuit: open-circuit voltage, resistance and state of charge (`/academy/renewable-energy/battery-models-and-state-of-charge/`, en) | lesson | draft | Describe a cell by its open-circuit voltage against state of charge, a series resistance and one RC pair, and say what each stands for | `storage-technologies-and-sizing`, `capacitors-inductors-and-rc-rl-transients` |
+| 把电池看成电路：开路电压、内阻与荷电状态 (`/academy/renewable-energy/battery-models-and-state-of-charge-zh/`, zh-CN) | lesson | draft | 用随荷电状态变化的开路电压、一个串联电阻和一个 RC 环节描述单体，并说出各自代表什么 | `storage-technologies-and-sizing-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Battery management: limits, balancing and charging (`/academy/renewable-energy/battery-management-and-charging/`, en) | lesson | draft | State what a battery management system watches and what it does at a limit | `battery-models-and-state-of-charge`, `cascaded-loops-limits-and-anti-windup` |
+| 电池管理：限值、均衡与充电 (`/academy/renewable-energy/battery-management-and-charging-zh/`, zh-CN) | lesson | draft | 说出电池管理系统监视什么，以及到了限值时它做什么 | `battery-models-and-state-of-charge-zh`, `cascaded-loops-limits-and-anti-windup-zh` |
 
 ### 5.7 Wind energy (`re.wind`)
 

@@ -34,9 +34,11 @@ class BatteryModel(LessonChecks, unittest.TestCase):
             f(1e3 * v(pack["r1"]), 0, "mΩ"), f(v(pack["tau"]), 0, "s"), f(v(pulse["slow_step_after_two_time_constants"]), 1, "V"),
             f(v(steady["voltage_on_discharge"]), 1, "V"), f(v(steady["heat"]), 0, "W"), f(100 * v(steady["efficiency_on_discharge"]), 1, "%"),
             f(100 * v(pulse["share_after_two_time_constants"]), 0, "%"), f(v(pack["capacity"]), 0, "Ah"),
-            f(100 * v(soc["drift_per_ampere_of_offset_in_a_day"]), 0, "%"),
-            f(100 * v(piece[(0.2, 0.5)]["state_of_charge_per_millivolt"]), 1, "%"), f(100 * v(piece[(0.5, 0.8)]["state_of_charge_per_millivolt"]), 1, "%"),
-            f(100 * v(piece[(0.0, 0.1)]["state_of_charge_per_millivolt"]), 3, "%"),
+            f(v(soc["current_sensor_offset"]), 1, "A"), f(100 * v(soc["drift_in_an_hour"]), 1, "%"), f(100 * v(soc["drift_in_a_day"]), 1, "%"),
+            f(1e3 * v(soc["cell_voltage_error"]), 0, "mV"),
+            f(100 * v(piece[(0.2, 0.5)]["error_for_the_voltage_error_of_the_design"]), 1, "%"),
+            f(100 * v(piece[(0.5, 0.8)]["error_for_the_voltage_error_of_the_design"]), 1, "%"),
+            f(100 * v(piece[(0.9, 1.0)]["error_for_the_voltage_error_of_the_design"]), 2, "%"),
         ]
 
     def test_the_pack_is_that_of_the_design(self):
@@ -100,6 +102,11 @@ class BatteryModel(LessonChecks, unittest.TestCase):
             s0 = 0.5 * (v(piece["from"]) + v(piece["to"]))
             s1 = s0 + v(piece["state_of_charge_per_millivolt"])
             self.assertAlmostEqual(plant.open_circuit_voltage(s1) - plant.open_circuit_voltage(s0), 1e-3, places=9)
+            self.assertAlmostEqual(v(piece["error_for_the_voltage_error_of_the_design"]), 1e3 * plant.CELL_VOLTAGE_ERROR * v(piece["state_of_charge_per_millivolt"]))
+        # The sensor errors are those of the design, and the drift is their integral.
+        self.assertEqual((v(soc["current_sensor_offset"]), v(soc["cell_voltage_error"])), (plant.CURRENT_SENSOR_OFFSET, plant.CELL_VOLTAGE_ERROR))
+        self.assertAlmostEqual(v(soc["drift_in_a_day"]), 24.0 * v(soc["drift_in_an_hour"]))
+        self.assertAlmostEqual(v(soc["drift_in_an_hour"]), plant.CURRENT_SENSOR_OFFSET * v(soc["drift_per_ampere_of_offset"]))
         flat = max(v(p["state_of_charge_per_millivolt"]) for p in pieces)
         steep = min(v(p["state_of_charge_per_millivolt"]) for p in pieces)
         self.assertGreater(flat / steep, 30.0)
