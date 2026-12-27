@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 276.24" width="720" height="452.03" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">负载增大时，电压源多给电流；电流源则让电压降下去</title>
+<desc id="figure-desc">一幅电压随电流变化的图。电压源是一条几乎水平、位于 1 标幺值的线，在 19.2 安的电流限值处垂直向下。电流源是 7.2 安处的一条竖线。从原点出发的两条射线是阶跃前后的负载。电压源沿水平线从 7.2 安移到 11.5 安；电流源沿竖线下降到 0.625 标幺值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">负载增大时，电压源多给电流；电流源则让电压降下去</text>
+<text x="6" y="22.55" class="s secf">变换器分别作为电压源和电流源时，端电压（以额定电压为基准的标幺值）与相电流（A，有效值）的关系；负载取为电阻，画出从</text>
+<text x="6" y="33.18" class="s secf">5 kW 阶跃到 8 kW 前后的两条负载线。由假设数据计算，不是测量值</text>
+<g transform="translate(0 36.63)">
+<line x1="44" y1="180" x2="428" y2="180" class="grid thin"/>
+<text x="40.33" y="182.57" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="143.04" x2="428" y2="143.04" class="grid thin"/>
+<text x="40.33" y="145.61" class="s secf num" text-anchor="end">0.25</text>
+<line x1="44" y1="106.09" x2="428" y2="106.09" class="grid thin"/>
+<text x="40.33" y="108.65" class="s secf num" text-anchor="end">0.5</text>
+<line x1="44" y1="69.13" x2="428" y2="69.13" class="grid thin"/>
+<text x="40.33" y="71.7" class="s secf num" text-anchor="end">0.75</text>
+<line x1="44" y1="32.17" x2="428" y2="32.17" class="grid thin"/>
+<text x="40.33" y="34.74" class="s secf num" text-anchor="end">1.0 pu</text>
+<polyline points="44,180 171.02,17.39" class="sec thin"/>
+<polyline points="44,180 247.23,17.39" class="sec thin"/>
+<polyline points="44,32.17 47.84,32.17 51.68,32.17 55.52,32.17 59.36,32.17 63.2,32.18 67.04,32.18 70.88,32.18 74.72,32.18 78.56,32.18 82.4,32.18 86.24,32.18 90.08,32.18 93.92,32.18 97.76,32.18 101.6,32.18 105.44,32.19 109.28,32.19 113.12,32.19 116.96,32.19 120.8,32.19 124.64,32.2 128.48,32.2 132.32,32.2 136.16,32.2 140,32.2 143.84,32.21 147.68,32.21 151.52,32.21 155.36,32.22 159.2,32.22 163.04,32.22 166.88,32.22 170.72,32.23 174.56,32.23 178.4,32.23 182.24,32.24 186.08,32.24 189.92,32.25 193.76,32.25 197.6,32.25 201.44,32.26 205.28,32.26 209.12,32.26 212.96,32.27 216.8,32.27 220.64,32.28 224.48,32.28 228.32,32.29 232.16,32.29 236,32.3 239.84,32.3 243.68,32.31 247.52,32.31 251.36,32.32 255.2,32.32 259.04,32.33 262.88,32.33 266.72,32.34 270.56,32.35 274.4,32.35 278.24,32.36 282.08,32.36 285.92,32.37 289.76,32.38 293.6,32.38 297.44,32.39 301.28,32.4 305.12,32.4 308.96,32.41 312.8,32.42 316.64,32.42 320.48,32.43 324.32,32.44 328.16,32.44 332,32.45 335.84,32.46 339.68,32.47 343.52,32.47 347.36,32.48 351.2,32.49 351.92,32.49 351.92,180" class="s1 thick"/>
+<polyline points="159.47,180 159.47,17.39" class="s2 thick"/>
+<circle cx="159.47" cy="32.22" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="228.75" cy="32.29" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="159.47" cy="87.61" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="351.92" cy="180" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="171.02" y="14.34" class="s secf" text-anchor="middle">5 kW</text>
+<text x="247.23" y="14.34" class="s secf" text-anchor="middle">8 kW</text>
+<text x="232.42" y="42.07" class="s" text-anchor="start">11.5 A</text>
+<text x="164.36" y="90.05" class="s" text-anchor="start">0.625 pu</text>
+<text x="355.59" y="106.09" class="s" text-anchor="start">19.2 A</text>
+<text x="44" y="189.17" class="s secf num" text-anchor="middle">0</text>
+<text x="124" y="189.17" class="s secf num" text-anchor="middle">5</text>
+<text x="204" y="189.17" class="s secf num" text-anchor="middle">10</text>
+<text x="284" y="189.17" class="s secf num" text-anchor="middle">15</text>
+<text x="364" y="189.17" class="s secf num" text-anchor="middle">20 A</text>
+<line x1="44" y1="180" x2="428" y2="180" class="zero thin"/>
+</g>
+<g transform="translate(0 232.24)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">电压源，直到电流限值</text>
+<line x1="110.44" y1="11.95" x2="123.89" y2="11.95" class="s2 thick"/>
+<text x="127.56" y="14.3" class="s">电流源，7.2 A</text>
+<line x1="191.42" y1="11.95" x2="204.87" y2="11.95" class="sec thick"/>
+<text x="208.53" y="14.3" class="s">负载：电阻</text>
+<text x="6" y="27.87" class="s secf">阶跃之前，两者都在 7.2 A、1 pu。电压源把 E 维持在额定值，端电压随之而定，阶跃后为 0.999 pu。端口短路时，电压源本来</text>
+<text x="6" y="38.5" class="s secf">会给出 294 A，是额定电流的 18.3 倍，远在图外；假设的 1.2 pu 限值把它限制在 19.2 A，这时它也成了电流源。</text>
+</g>
+</svg>

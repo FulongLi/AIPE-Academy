@@ -10,10 +10,10 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
-| Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
+| Power Systems | 15 | 1 | 40 | 0 | 4 | 0 |
 | Electric Machines and Drives | 11 | 0 | 24 | 0 | 0 | 4 |
 | Renewable Energy | 11 | 1 | 30 | 0 | 0 | 0 |
-| **All** | 71 | 5 | 231 | 8 | 34 | 9 |
+| **All** | 71 | 5 | 241 | 8 | 34 | 4 |
 
 ## 1. Foundations
 
@@ -642,7 +642,7 @@ Requires: `ps.stability`.
 
 Requires: `pe.control`, `ps.three-phase`.
 
-**2 of 4 lessons written** · 1 website articles · 2 planned
+**4 of 4 lessons written** · 1 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
@@ -651,52 +651,43 @@ Requires: `pe.control`, `ps.three-phase`.
 | 跟网型变换器及其锁相环 (`/academy/power-systems/grid-following-converter-and-pll-zh/`, zh-CN) | lesson | draft | 解释锁相环如何通过把 q 轴电压调到零来找到电网相角，并按带宽整定它 | `dq-frame-and-current-loop-zh`, `feedback-loop-gain-and-stability-margins-zh` |
 | Grid codes, reactive support and fault ride-through (`/academy/power-systems/grid-codes-and-fault-ride-through/`, en) | lesson | draft | State the kinds of requirement a grid code makes and why each is made, without the numbers of any one code | `grid-following-converter-and-pll`, `symmetrical-fault-currents` |
 | 并网导则、无功支撑与故障穿越 (`/academy/power-systems/grid-codes-and-fault-ride-through-zh/`, zh-CN) | lesson | draft | 说出并网导则提出的各类要求以及提出每类要求的原因，不引用任何一部导则的数值 | `grid-following-converter-and-pll-zh`, `symmetrical-fault-currents-zh` |
-
-<details><summary>Planned, not written: 2</summary>
-
-- Weak grids and the short-circuit ratio: Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.
-- Grid-forming converters: droop and virtual inertia: Contrast grid-forming with grid-following control and explain droop and virtual inertia.
-
-</details>
+| Weak grids and the short-circuit ratio (`/academy/power-systems/weak-grids-and-short-circuit-ratio/`, en) | lesson | draft | Compute the short-circuit ratio of a connection and turn it into a grid impedance on the converter's own base | `grid-codes-and-fault-ride-through`, `voltage-stability-and-the-pv-curve` |
+| 弱电网与短路比 (`/academy/power-systems/weak-grids-and-short-circuit-ratio-zh/`, zh-CN) | lesson | draft | 计算一个接入点的短路比，并把它换算成以变换器自身容量为基准的电网阻抗 | `grid-codes-and-fault-ride-through-zh`, `voltage-stability-and-the-pv-curve-zh` |
+| Grid-forming converters: droop and virtual inertia (`/academy/power-systems/grid-forming-converters/`, en) | lesson | draft | Contrast a converter that behaves as a voltage source with one that behaves as a current source, at a load step and at a fault | `weak-grids-and-short-circuit-ratio`, `frequency-control-and-droop` |
+| 构网型变换器：下垂与虚拟惯量 (`/academy/power-systems/grid-forming-converters-zh/`, zh-CN) | lesson | draft | 在负载阶跃和故障两种情况下，对比表现为电压源的变换器与表现为电流源的变换器 | `weak-grids-and-short-circuit-ratio-zh`, `frequency-control-and-droop-zh` |
 
 ### 3.12 Converter-dominated power systems (`ps.converter-dominated`)
 
 Requires: `ps.grid-converters`, `ps.stability`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Converter-dominated grids: less inertia, less fault current: Explain how replacing synchronous machines with converters changes frequency dynamics and fault currents.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Converter-dominated grids: less inertia, less fault current (`/academy/power-systems/low-inertia-systems/`, en) | lesson | draft | Compute how the inertia and the fault level of a system fall as converters take the place of machines | `grid-forming-converters`, `input-filter-design-and-loop-interaction` |
+| 变换器主导的电网：惯量更小，短路电流更小 (`/academy/power-systems/low-inertia-systems-zh/`, zh-CN) | lesson | draft | 计算随着变换器取代同步电机，系统的惯量和短路容量如何下降 | `grid-forming-converters-zh`, `input-filter-design-and-loop-interaction-zh` |
 
 ### 3.13 AC and DC power networks (`ps.dc-grids`)
 
 Requires: `ps.grid-converters`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- DC networks: from the DC link to HVDC: Compare AC and DC transfer of the same power and explain voltage control in a DC network.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| DC networks: from the DC link to HVDC (`/academy/power-systems/hvdc-and-dc-distribution/`, en) | lesson | draft | Compare the transfer of the same power over the same conductors with AC and with DC, and say which limits of AC have no counterpart | `lines-and-cables`, `grid-following-converter-and-pll`, `multilevel-inverters` |
+| 直流网络：从直流母线到高压直流输电 (`/academy/power-systems/hvdc-and-dc-distribution-zh/`, zh-CN) | lesson | draft | 比较用交流和直流在同样的导体上输送同样功率的情况，并说出交流的哪些限制在直流中没有对应物 | `lines-and-cables-zh`, `grid-following-converter-and-pll-zh`, `multilevel-inverters-zh` |
 
 ### 3.14 Microgrids (`ps.microgrids`)
 
 Requires: `ps.grid-converters`, `ps.power-flow`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Microgrids: islanding, sharing and coming back: Describe a microgrid and share its load between a generator set and a converter by droop.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Microgrids: islanding, sharing and coming back (`/academy/power-systems/microgrid-structure-and-droop-control/`, en) | lesson | draft | Describe AC, DC and hybrid microgrids and the roles in them: forming the grid, feeding it, storing, consuming | `grid-forming-converters`, `newton-raphson-power-flow` |
+| 微电网：孤岛运行、功率分担与重新并网 (`/academy/power-systems/microgrid-structure-and-droop-control-zh/`, zh-CN) | lesson | draft | 描述交流、直流和混合微电网，以及其中的角色：构网、馈电、储能、用电 | `grid-forming-converters-zh`, `newton-raphson-power-flow-zh` |
 
 ### 3.15 Solid-state transformers (`ps.sst`)
 

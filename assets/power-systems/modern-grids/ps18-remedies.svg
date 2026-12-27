@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 248.7" width="720" height="406.97" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Three ways to give back what left with the machines, and none gives back all of it</title>
+<desc id="figure-desc">A chart with four rows and three columns. Inertia: a grid-forming converter gives it within its limits, a synchronous condenser gives it, a fast reserve does not. Fault current: the same. A voltage source behind an impedance: the converter within its current limit, the condenser gives it, the reserve does not. Lasting power: the converter within its limits, the condenser not, the reserve within its energy.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Three ways to give back what left with the machines, and none gives back all of it</text>
+<text x="6" y="22.55" class="s secf">What a grid-forming converter, a synchronous condenser and a fast reserve each give to the system. A</text>
+<text x="6" y="33.18" class="s secf">chart of the principle with no assumed values; it is not computed and not a measurement</text>
+<g transform="translate(0 39.78)">
+<text x="106.71" y="9.53" class="s" text-anchor="middle">grid-forming</text>
+<text x="106.71" y="19.07" class="s" text-anchor="middle">converter</text>
+<text x="238.43" y="9.53" class="s" text-anchor="middle">synchronous</text>
+<text x="238.43" y="19.07" class="s" text-anchor="middle">condenser</text>
+<text x="370.14" y="9.53" class="s" text-anchor="middle">fast</text>
+<text x="370.14" y="19.07" class="s" text-anchor="middle">reserve</text>
+<line x1="6" y1="22.88" x2="436" y2="22.88" class="grid thin"/>
+<text x="6" y="37.36" class="s" text-anchor="start">inertia</text>
+<circle cx="106.71" cy="34.8" r="3.97" class="sec"/>
+<circle cx="106.71" cy="34.8" r="1.99" class="s1f" style="stroke:none"/>
+<circle cx="238.43" cy="34.8" r="3.97" class="s1f" style="stroke:none"/>
+<circle cx="370.14" cy="34.8" r="3.97" class="sec"/>
+<line x1="6" y1="46.71" x2="436" y2="46.71" class="grid thin"/>
+<text x="6" y="56.43" class="s" text-anchor="start">fault</text>
+<text x="6" y="65.96" class="s" text-anchor="start">current</text>
+<circle cx="106.71" cy="58.63" r="3.97" class="sec"/>
+<circle cx="106.71" cy="58.63" r="1.99" class="s1f" style="stroke:none"/>
+<circle cx="238.43" cy="58.63" r="3.97" class="s1f" style="stroke:none"/>
+<circle cx="370.14" cy="58.63" r="3.97" class="sec"/>
+<line x1="6" y1="70.55" x2="436" y2="70.55" class="grid thin"/>
+<text x="6" y="80.26" class="s" text-anchor="start">voltage</text>
+<text x="6" y="89.8" class="s" text-anchor="start">source</text>
+<circle cx="106.71" cy="82.46" r="3.97" class="sec"/>
+<circle cx="106.71" cy="82.46" r="1.99" class="s1f" style="stroke:none"/>
+<circle cx="238.43" cy="82.46" r="3.97" class="s1f" style="stroke:none"/>
+<circle cx="370.14" cy="82.46" r="3.97" class="sec"/>
+<line x1="6" y1="94.38" x2="436" y2="94.38" class="grid thin"/>
+<text x="6" y="104.1" class="s" text-anchor="start">lasting</text>
+<text x="6" y="113.63" class="s" text-anchor="start">power</text>
+<circle cx="106.71" cy="106.3" r="3.97" class="sec"/>
+<circle cx="106.71" cy="106.3" r="1.99" class="s1f" style="stroke:none"/>
+<circle cx="238.43" cy="106.3" r="3.97" class="sec"/>
+<circle cx="370.14" cy="106.3" r="3.97" class="sec"/>
+<circle cx="370.14" cy="106.3" r="1.99" class="s1f" style="stroke:none"/>
+<line x1="6" y1="118.21" x2="436" y2="118.21" class="grid thin"/>
+<circle cx="9.97" cy="128.26" r="3.97" class="s1f" style="stroke:none"/>
+<text x="17.61" y="130.61" class="s secf" text-anchor="start">gives it</text>
+<circle cx="9.97" cy="140.18" r="3.97" class="sec"/>
+<circle cx="9.97" cy="140.18" r="1.99" class="s1f" style="stroke:none"/>
+<text x="17.61" y="142.52" class="s secf" text-anchor="start">within a limit of current or energy</text>
+<circle cx="9.97" cy="152.09" r="3.97" class="sec"/>
+<text x="17.61" y="154.44" class="s secf" text-anchor="start">does not give it</text>
+</g>
+<g transform="translate(0 200.67)">
+<text x="6" y="10.63" class="s secf">A grid-forming converter is a voltage source only up to its current limit, and gives energy only if a</text>
+<text x="6" y="21.27" class="s secf">store or spare power stands behind it. A synchronous condenser is a machine without a prime mover: its</text>
+<text x="6" y="31.9" class="s secf">rotor gives energy for a moment, never lasting power. A fast reserve is power that follows a measured</text>
+<text x="6" y="42.53" class="s secf">frequency: it comes after the first instant, and it lasts as long as its energy.</text>
+</g>
+</svg>

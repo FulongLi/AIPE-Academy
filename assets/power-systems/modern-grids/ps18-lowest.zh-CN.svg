@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 305.34" width="720" height="499.65" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">只靠调速器时，同步电机越少，最低点下沉得越快；变换器的快速响应能把它托住</title>
+<desc id="figure-desc">两条最低频率随变换器占比变化的曲线。只靠调速器时，曲线从没有变换器时的 48.97 赫兹，经过占比 50% 时的 47.93 赫兹，降到占比 90% 时的 39.66 赫兹。变换器快速响应时，曲线略有上升，从 48.97 赫兹到 49.54 赫兹。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">只靠调速器时，同步电机越少，最低点下沉得越快；变换器的快速响应能把它托住</text>
+<text x="6" y="22.55" class="s secf">10 kW 负载阶跃后的最低频率（Hz）与变换器占容量比例（%）的关系：只有同步电机的调速器响应，以及变换器再加上 4 % 的无</text>
+<text x="6" y="33.18" class="s secf">滞后下垂。线性模型，没有限幅。由假设数据仿真，不是测量值</text>
+<g transform="translate(0 38.63)">
+<line x1="44" y1="162.18" x2="428" y2="162.18" class="grid thin"/>
+<text x="40.33" y="164.75" class="s secf num" text-anchor="end">40</text>
+<line x1="44" y1="133.09" x2="428" y2="133.09" class="grid thin"/>
+<text x="40.33" y="135.66" class="s secf num" text-anchor="end">42</text>
+<line x1="44" y1="104" x2="428" y2="104" class="grid thin"/>
+<text x="40.33" y="106.57" class="s secf num" text-anchor="end">44</text>
+<line x1="44" y1="74.91" x2="428" y2="74.91" class="grid thin"/>
+<text x="40.33" y="77.48" class="s secf num" text-anchor="end">46</text>
+<line x1="44" y1="45.82" x2="428" y2="45.82" class="grid thin"/>
+<text x="40.33" y="48.38" class="s secf num" text-anchor="end">48</text>
+<line x1="44" y1="16.73" x2="428" y2="16.73" class="grid thin"/>
+<text x="40.33" y="19.29" class="s secf num" text-anchor="end">50 Hz</text>
+<polyline points="63.2,31.76 101.6,33.43 140,35.52 178.4,38.21 216.8,41.79 255.2,46.8 293.6,54.32 332,66.85 370.4,91.9 408.8,167.08" class="s1 thick"/>
+<circle cx="63.2" cy="31.76" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="101.6" cy="33.43" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="140" cy="35.52" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="178.4" cy="38.21" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="216.8" cy="41.79" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="255.2" cy="46.8" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="293.6" cy="54.32" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="332" cy="66.85" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="370.4" cy="91.9" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="408.8" cy="167.08" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="63.2,31.76 101.6,30.35 140,29.1 178.4,28.01 216.8,27.03 255.2,26.16 293.6,25.37 332,24.66 370.4,24 408.8,23.38" class="s2 thick"/>
+<circle cx="63.2" cy="31.76" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="101.6" cy="30.35" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="140" cy="29.1" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="178.4" cy="28.01" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="216.8" cy="27.03" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="255.2" cy="26.16" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="293.6" cy="25.37" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="332" cy="24.66" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="370.4" cy="24" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="408.8" cy="23.38" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="63.2" y="193.17" class="s secf num" text-anchor="middle">0</text>
+<text x="178.4" y="193.17" class="s secf num" text-anchor="middle">30</text>
+<text x="293.6" y="193.17" class="s secf num" text-anchor="middle">60</text>
+<text x="408.8" y="193.17" class="s secf num" text-anchor="middle">90 %</text>
+<line x1="44" y1="184" x2="428" y2="184" class="zero thin"/>
+</g>
+<g transform="translate(0 238.24)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">只靠调速器：48.97 Hz 到 39.66 Hz</text>
+<line x1="162.36" y1="11.95" x2="175.81" y2="11.95" class="s2 thick"/>
+<text x="179.48" y="14.3" class="s">变换器也参与响应：48.97 Hz 到 49.54 Hz</text>
+<text x="6" y="27.87" class="s secf">按初始变化率，频率下降 1 Hz 需要：没有变换器时 0.24 s，占比 50 % 时 0.12 s，占比 90 % 时 0.024 s；调速器滞后为</text>
+<text x="6" y="38.5" class="s secf">0.5 s。</text>
+<text x="6" y="50.97" class="s secf">只靠调速器时，占比 50 % 及以上的最低点是线性模型给出的数值，不是这个孤岛能够到达的状态：它的同步电机会先到达出力极</text>
+<text x="6" y="61.6" class="s secf">限。占比 50 % 时它们的额定功率为 24 kW，稳态却要出 25 kW，峰值要出 29.9 kW。</text>
+</g>
+</svg>

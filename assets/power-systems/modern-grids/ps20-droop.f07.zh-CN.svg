@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 302.27" width="720" height="494.62" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">同一孤岛上的两个电源在同一个频率上相遇；变换器的下垂线越平，它分担的负载越多</title>
+<desc id="figure-desc">两条直线从空载时的 50 赫兹向下倾斜：发电机组的直线在额定 48 千瓦处到达 48 赫兹；变换器的下垂为 7 %，它的直线或陡或平。一条位于 48.45 Hz 的水平虚线与两条直线相交；在交点处，发电机组输出 37.28 kW，变换器输出 4.44 kW，为其额定值的 44 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">同一孤岛上的两个电源在同一个频率上相遇；变换器的下垂线越平，它分担的负载越多</text>
+<text x="6" y="22.55" class="s secf">频率（Hz）与有功功率（kW）的关系：发电机组的下垂线，下垂 4 %；变换器的下垂线，下垂从 1 % 到 8 %，这是一种变化，课</text>
+<text x="6" y="33.18" class="s secf">程设计取 4 %。已计入电缆损耗。实验不对变换器限幅：超过其额定的 10 kW 后，它的下垂线画成虚线。由假设数据计算，不是测</text>
+<text x="6" y="43.82" class="s secf">量值</text>
+<g transform="translate(0 50.42)">
+<line x1="44" y1="170.61" x2="428" y2="170.61" class="grid thin"/>
+<text x="40.33" y="173.18" class="s secf num" text-anchor="end">48.0</text>
+<line x1="44" y1="133.65" x2="428" y2="133.65" class="grid thin"/>
+<text x="40.33" y="136.22" class="s secf num" text-anchor="end">48.5</text>
+<line x1="44" y1="96.7" x2="428" y2="96.7" class="grid thin"/>
+<text x="40.33" y="99.26" class="s secf num" text-anchor="end">49.0</text>
+<line x1="44" y1="59.74" x2="428" y2="59.74" class="grid thin"/>
+<text x="40.33" y="62.31" class="s secf num" text-anchor="end">49.5</text>
+<line x1="44" y1="22.78" x2="428" y2="22.78" class="grid thin"/>
+<text x="40.33" y="25.35" class="s secf num" text-anchor="end">50.0 Hz</text>
+<line x1="120.8" y1="8" x2="120.8" y2="178" class="sec dash thin"/>
+<line x1="44" y1="137.58" x2="428" y2="137.58" class="s3 dash"/>
+<polyline points="44,22.78 412.64,170.61" class="s1 thick"/>
+<polyline points="44,22.78 90.08,178" class="s2 thick"/>
+<circle cx="330.27" cy="137.58" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="78.08" cy="137.58" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="44" y="187.17" class="s secf num" text-anchor="middle">0</text>
+<text x="120.8" y="187.17" class="s secf num" text-anchor="middle">10</text>
+<text x="197.6" y="187.17" class="s secf num" text-anchor="middle">20</text>
+<text x="274.4" y="187.17" class="s secf num" text-anchor="middle">30</text>
+<text x="351.2" y="187.17" class="s secf num" text-anchor="middle">40</text>
+<text x="412.64" y="187.17" class="s secf num" text-anchor="middle">48 kW</text>
+<line x1="44" y1="178" x2="428" y2="178" class="zero thin"/>
+<text x="6" y="200.67" class="num" text-anchor="start">下垂 7 %：变换器 4.44 kW，机组 37.28 kW</text>
+<text x="6" y="212.59" class="num" text-anchor="start">孤岛频率 48.45 Hz；变换器为额定值的 44 %</text>
+<text x="6" y="224.51" class="num" text-anchor="start">变换器在其 10 kW 的额定值以内</text>
+</g>
+<g transform="translate(0 282.1)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">发电机组</text>
+<line x1="66.44" y1="11.22" x2="79.89" y2="11.22" class="s2 thick"/>
+<text x="83.56" y="13.57" class="s">变换器</text>
+<line x1="119.56" y1="11.22" x2="133" y2="11.22" class="s3 dash thick"/>
+<text x="136.67" y="13.57" class="s">孤岛频率</text>
+<line x1="180" y1="11.22" x2="193.44" y2="11.22" class="sec dash thick"/>
+<text x="197.11" y="13.57" class="s">变换器的额定功率 10 kW</text>
+</g>
+</svg>

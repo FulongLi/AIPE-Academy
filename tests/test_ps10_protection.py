@@ -157,6 +157,18 @@ class OvercurrentProtection(course.LessonChecks, unittest.TestCase):
         for name in ("unbalanced-faults", "symmetrical-fault-currents"):
             self.assertIn(f"]({name}.md)", en)
             self.assertIn(f"]({name}.zh-CN.md)", zh)
+        # Whether the generator set stays in step for as long as the relays take is answered in the lesson on the swing
+        # equation: both editions carry the link, at the end of the worked example, and repeat no number there.
+        for text, target, name, heading, closing in (
+                (en, "swing-equation-and-equal-area-criterion.md", "The swing equation and the equal-area criterion", "## Worked example", "## Try it"),
+                (zh, "swing-equation-and-equal-area-criterion.zh-CN.md", "摇摆方程与等面积定则", "## 算例", "## 动手试试")):
+            link = f"[{name}](../dynamics-and-stability/{target})"
+            example = text.split(heading)[1].split(closing)[0]
+            self.assertEqual(example.count(link), 1)
+            sentence = next(line for line in example.splitlines() if link in line)
+            self.assertNotRegex(sentence.replace(link, ""), r"\d")
+            self.assertTrue((course.ROOT / self.FOLDER / "../dynamics-and-stability" / target).resolve().is_file(), target)
+        self.assertIn("Whether the generator set stays in step that long is answered in [The swing equation", en)
         # The neighbours of the last line are held to the map by tests/test_reading_order.py; here: the line before it is linked.
         self.assertIn("Previous: [Unbalanced faults: one phase to earth, two phases, two phases to earth](unbalanced-faults.md).", en)
         self.assertIn("上一课：[不对称故障：单相接地、两相短路与两相接地](unbalanced-faults.zh-CN.md)。", zh)

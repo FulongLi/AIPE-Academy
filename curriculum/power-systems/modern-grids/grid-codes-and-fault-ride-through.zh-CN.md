@@ -137,4 +137,4 @@ python labs/power-systems/ps_ride_through.py --active-power 0
 
 本课由它所依据的各课推导而来；没有转载任何外部资料，学习本课也不需要外部资料。并网导则是电网运营者发布的文件；本课不引用其中任何一部，适用于某个电站的导则必须查阅其现行版本。
 
-上一课：[跟网型变换器及其锁相环](grid-following-converter-and-pll.zh-CN.md)。
+上一课：[跟网型变换器及其锁相环](grid-following-converter-and-pll.zh-CN.md)。下一课：[弱电网与短路比](weak-grids-and-short-circuit-ratio.zh-CN.md)。

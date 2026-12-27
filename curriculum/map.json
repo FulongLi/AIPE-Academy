@@ -475,25 +475,30 @@
             "grid-codes-and-fault-ride-through",
             "grid-codes-and-fault-ride-through-zh",
             "weak-grids-and-short-circuit-ratio",
-            "grid-forming-converters"
+            "weak-grids-and-short-circuit-ratio-zh",
+            "grid-forming-converters",
+            "grid-forming-converters-zh"
           ]
         },
         {
           "id": "ps.converter-dominated",
           "lessons": [
-            "low-inertia-systems"
+            "low-inertia-systems",
+            "low-inertia-systems-zh"
           ]
         },
         {
           "id": "ps.dc-grids",
           "lessons": [
-            "hvdc-and-dc-distribution"
+            "hvdc-and-dc-distribution",
+            "hvdc-and-dc-distribution-zh"
           ]
         },
         {
           "id": "ps.microgrids",
           "lessons": [
-            "microgrid-structure-and-droop-control"
+            "microgrid-structure-and-droop-control",
+            "microgrid-structure-and-droop-control-zh"
           ]
         },
         {
@@ -1511,67 +1516,6 @@
       "note": "Assumes the dq transform taught in the power-electronics lesson 'dq-frame-and-current-loop'.",
       "source_path": "_posts/2026-09-10-sst-ac-dc-front-end.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "weak-grids-and-short-circuit-ratio",
-      "kind": "planned",
-      "title": "Weak grids and the short-circuit ratio",
-      "module": "ps.grid-converters",
-      "language": "en",
-      "learning_objective": "Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.",
-      "prerequisites": [
-        "grid-codes-and-fault-ride-through",
-        "voltage-stability-and-the-pv-curve"
-      ]
-    },
-    {
-      "slug": "grid-forming-converters",
-      "kind": "planned",
-      "title": "Grid-forming converters: droop and virtual inertia",
-      "module": "ps.grid-converters",
-      "language": "en",
-      "learning_objective": "Contrast grid-forming with grid-following control and explain droop and virtual inertia.",
-      "prerequisites": [
-        "weak-grids-and-short-circuit-ratio",
-        "frequency-control-and-droop"
-      ]
-    },
-    {
-      "slug": "low-inertia-systems",
-      "kind": "planned",
-      "title": "Converter-dominated grids: less inertia, less fault current",
-      "module": "ps.converter-dominated",
-      "language": "en",
-      "learning_objective": "Explain how replacing synchronous machines with converters changes frequency dynamics and fault currents.",
-      "prerequisites": [
-        "grid-forming-converters",
-        "input-filter-design-and-loop-interaction"
-      ]
-    },
-    {
-      "slug": "hvdc-and-dc-distribution",
-      "kind": "planned",
-      "title": "DC networks: from the DC link to HVDC",
-      "module": "ps.dc-grids",
-      "language": "en",
-      "learning_objective": "Compare AC and DC transfer of the same power and explain voltage control in a DC network.",
-      "prerequisites": [
-        "lines-and-cables",
-        "grid-following-converter-and-pll",
-        "multilevel-inverters"
-      ]
-    },
-    {
-      "slug": "microgrid-structure-and-droop-control",
-      "kind": "planned",
-      "title": "Microgrids: islanding, sharing and coming back",
-      "module": "ps.microgrids",
-      "language": "en",
-      "learning_objective": "Describe a microgrid and share its load between a generator set and a converter by droop.",
-      "prerequisites": [
-        "grid-forming-converters",
-        "newton-raphson-power-flow"
-      ]
     }
   ]
 }

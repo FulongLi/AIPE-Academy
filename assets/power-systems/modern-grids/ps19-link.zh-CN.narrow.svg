@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 695.67" width="290" height="458.51" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">直流联络中，一端换流站控制直流电压，另一端控制功率；电压源型换流站还设定本侧交流电网的无功功率</title>
+<desc id="figure-desc">一幅自上而下的单线图：交流电网 1、母线、换流站 1、直流线路、换流站 2、母线、交流电网 2。换流站 1 控制直流电压，换流站 2 控制功率。直流线路旁的箭头表示有功功率从换流站 1 送往换流站 2；每个换流站旁各有一个指向本侧母线的箭头，表示无功功率，由各站自行设定。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">直流联络中，一端换流站控制直流电压，另一端</text>
+<text x="6" y="51.28" class="t">控制功率；电压源型换流站还设定本侧交流电网</text>
+<text x="6" y="76.92" class="t">的无功功率</text>
+<text x="6" y="101.12" class="s secf">连接两个交流电网的直流联络的单线图。原理示意图：不</text>
+<text x="6" y="125.32" class="s secf">含数值，也不代表任何实际工程；不是测量值</text>
+<g transform="translate(0 114.91)">
+<rect x="156.03" y="106.5" width="61.5" height="45" rx="6.07" class="accent f"/>
+<rect x="156.03" y="286.5" width="61.5" height="45" rx="6.07" class="accent f"/>
+<polyline points="186.78,69 186.78,99" class="ink"/>
+<polyline points="186.78,159 186.78,189" class="ink"/>
+<polyline points="186.78,249 186.78,279" class="ink"/>
+<polyline points="186.78,339 186.78,369" class="ink"/>
+<rect x="141.78" y="66.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="141.78" y="366.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 186.78 69 L 186.78 61.5" class="ink"/>
+<path d="M 201.78 61.5 L 171.78 61.5 L 171.78 31.5 L 201.78 31.5 Z" class="ink"/>
+<path d="M 201.78 46.5 L 186.78 61.5" class="ink"/>
+<path d="M 201.78 31.5 L 171.78 61.5" class="ink"/>
+<path d="M 186.78 31.5 L 171.78 46.5" class="ink"/>
+<path d="M 186.78 61.5 L 171.78 46.5" class="ink"/>
+<path d="M 201.78 61.5 L 171.78 31.5" class="ink"/>
+<path d="M 201.78 46.5 L 186.78 31.5" class="ink"/>
+<path d="M 186.78 99 L 186.78 102.75" class="ink"/>
+<path d="M 186.78 155.25 L 186.78 159" class="ink"/>
+<path d="M 160.53 102.75 L 213.03 102.75 L 213.03 155.25 L 160.53 155.25 Z" class="ink"/>
+<path d="M 160.53 102.75 L 213.03 155.25" class="ink"/>
+<text x="199.96" y="118.07" class="s" text-anchor="middle">3~</text>
+<text x="168.58" y="151.95" class="s" text-anchor="middle">=</text>
+<path d="M 186.78 189 L 186.78 200.25" class="ink"/>
+<path d="M 186.78 237.75 L 186.78 249" class="ink"/>
+<path d="M 180.78 200.25 L 192.78 200.25 L 192.78 237.75 L 180.78 237.75 Z" class="ink"/>
+<path d="M 186.78 279 L 186.78 282.75" class="ink"/>
+<path d="M 186.78 335.25 L 186.78 339" class="ink"/>
+<path d="M 160.53 282.75 L 213.03 282.75 L 213.03 335.25 L 160.53 335.25 Z" class="ink"/>
+<path d="M 160.53 282.75 L 213.03 335.25" class="ink"/>
+<text x="204.97" y="298.07" class="s" text-anchor="middle">=</text>
+<text x="173.59" y="331.95" class="s" text-anchor="middle">3~</text>
+<path d="M 186.78 369 L 186.78 376.5" class="ink"/>
+<path d="M 171.78 376.5 L 201.78 376.5 L 201.78 406.5 L 171.78 406.5 Z" class="ink"/>
+<path d="M 171.78 391.5 L 186.78 376.5" class="ink"/>
+<path d="M 171.78 406.5 L 201.78 376.5" class="ink"/>
+<path d="M 186.78 406.5 L 201.78 391.5" class="ink"/>
+<path d="M 186.78 376.5 L 201.78 391.5" class="ink"/>
+<path d="M 171.78 376.5 L 201.78 406.5" class="ink"/>
+<path d="M 171.78 391.5 L 186.78 406.5" class="ink"/>
+<line x1="164.28" y1="196.5" x2="164.28" y2="230.88" class="s2 thick"/>
+<polygon points="164.28,241.5 168.74,230.88 159.82,230.88" class="s2f" style="stroke:none"/>
+<line x1="141.78" y1="136.5" x2="141.78" y2="102.12" class="s1 thick"/>
+<polygon points="141.78,91.5 137.32,102.12 146.24,102.12" class="s1f" style="stroke:none"/>
+<line x1="141.78" y1="301.5" x2="141.78" y2="335.88" class="s1 thick"/>
+<polygon points="141.78,346.5 146.24,335.88 137.32,335.88" class="s1f" style="stroke:none"/>
+<text x="210.78" y="56.51" class="" text-anchor="start">交流电网 1</text>
+<text x="222.03" y="124.83" class="" text-anchor="start">换流站 1</text>
+<text x="222.03" y="145.69" class="secf" text-anchor="start">控制直流电压</text>
+<text x="201.78" y="225.26" class="" text-anchor="start">直流线路</text>
+<text x="222.03" y="304.83" class="" text-anchor="start">换流站 2</text>
+<text x="222.03" y="325.69" class="secf" text-anchor="start">控制功率</text>
+<text x="210.78" y="394.01" class="" text-anchor="start">交流电网 2</text>
+<text x="159.03" y="225.26" class="s secf" text-anchor="end"><tspan font-style="italic">P</tspan></text>
+<text x="136.53" y="120.26" class="s secf" text-anchor="end"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="136.53" y="330.26" class="s secf" text-anchor="end"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 530.52)">
+<text x="6" y="30.88" class="s secf">P：经直流联络输送的有功功率，这里从电网 1 送往电网</text>
+<text x="6" y="55.08" class="s secf">2。Q1、Q2：各换流站与本侧电网交换的无功功率；无功</text>
+<text x="6" y="79.28" class="s secf">功率不经过直流线路。两个电网不必同步。由电压源型变</text>
+<text x="6" y="103.48" class="s secf">换器（如多电平逆变器一课中的变换器）构成的换流站才</text>
+<text x="6" y="127.68" class="s secf">能设定自己的无功功率；由晶闸管构成的换流站要吸收无</text>
+<text x="6" y="151.88" class="s secf">功功率，不能自由设定。</text>
+</g>
+</svg>

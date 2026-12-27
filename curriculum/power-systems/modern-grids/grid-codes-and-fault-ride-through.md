@@ -137,4 +137,4 @@ No AIPE tool checks a converter against a grid code or computes its ride-through
 
 This lesson was developed from the lessons it builds on; no external source is reproduced or needed to follow it. A grid code is a published document of a network operator; none is quoted here, and the one that applies to a plant must be read in its current edition.
 
-Previous: [The grid-following converter and its PLL](grid-following-converter-and-pll.md).
+Previous: [The grid-following converter and its PLL](grid-following-converter-and-pll.md). Next: [Weak grids and the short-circuit ratio](weak-grids-and-short-circuit-ratio.md).

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 465.71" width="720" height="762.07" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A microgrid has one point of connection and four roles inside: something forms the grid, others feed it, store or consume</title>
+<desc id="figure-desc">A single-line diagram from top to bottom. The grid feeds an AC busbar through one breaker, the point of connection. On the AC busbar hang a generator set, marked as forming the grid, and a load, marked as consuming. A converter joins the AC busbar to a DC busbar below it. On the DC busbar hang a solar generator, marked as feeding, a battery, marked as storing, and a second load.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A microgrid has one point of connection and four roles inside: something forms the</text>
+<text x="6" y="23.83" class="t">grid, others feed it, store or consume</text>
+<text x="6" y="34.47" class="s secf">Single-line diagram of a hybrid microgrid: an AC busbar and a DC busbar joined by a converter. A drawing</text>
+<text x="6" y="45.1" class="s secf">of the principle with no values; the converters of the solar generator, the battery and the DC load are</text>
+<text x="6" y="55.73" class="s secf">not drawn. It is not a measurement</text>
+<g transform="translate(0 36.28)">
+<polyline points="129.78,61 129.78,74" class="ink"/>
+<polyline points="129.78,126 129.78,139" class="ink"/>
+<polyline points="90.78,139 90.78,165" class="ink"/>
+<polyline points="155.78,139 155.78,165" class="ink"/>
+<polyline points="298.78,139 298.78,165" class="ink"/>
+<polyline points="298.78,217 298.78,321" class="ink"/>
+<polyline points="90.78,321 90.78,347" class="ink"/>
+<polyline points="194.78,321 194.78,347" class="ink"/>
+<polyline points="298.78,321 298.78,347" class="ink"/>
+<rect x="51.78" y="137.62" width="286" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="51.78" y="319.62" width="286" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 129.78 61 L 129.78 54.5" class="ink"/>
+<path d="M 142.78 54.5 L 116.78 54.5 L 116.78 28.5 L 142.78 28.5 Z" class="ink"/>
+<path d="M 142.78 41.5 L 129.78 54.5" class="ink"/>
+<path d="M 142.78 28.5 L 116.78 54.5" class="ink"/>
+<path d="M 129.78 28.5 L 116.78 41.5" class="ink"/>
+<path d="M 129.78 54.5 L 116.78 41.5" class="ink"/>
+<path d="M 142.78 54.5 L 116.78 28.5" class="ink"/>
+<path d="M 142.78 41.5 L 129.78 28.5" class="ink"/>
+<path d="M 129.78 74 L 129.78 92.2" class="ink"/>
+<path d="M 129.78 107.8 L 129.78 126" class="ink"/>
+<path d="M 121.98 92.2 L 137.58 92.2 L 137.58 107.8 L 121.98 107.8 Z" class="ink"/>
+<path d="M 90.78 165 L 90.78 168.25" class="ink"/>
+<path d="M 113.53 191 C 113.53 203.56 103.34 213.75 90.78 213.75 C 78.22 213.75 68.03 203.56 68.03 191 C 68.03 178.44 78.22 168.25 90.78 168.25 C 103.34 168.25 113.53 178.44 113.53 191" class="ink"/>
+<text x="90.78" y="193.64" class="s" text-anchor="middle">G</text>
+<path d="M 155.78 165 L 155.78 180.6" class="ink"/>
+<path d="M 155.78 191 L 151.62 180.6 L 159.94 180.6 Z" class="inkf" style="stroke:none"/>
+<path d="M 298.78 165 L 298.78 168.25" class="ink"/>
+<path d="M 298.78 213.75 L 298.78 217" class="ink"/>
+<path d="M 276.03 168.25 L 321.53 168.25 L 321.53 213.75 L 276.03 213.75 Z" class="ink"/>
+<path d="M 276.03 168.25 L 321.53 213.75" class="ink"/>
+<text x="314.38" y="176.39" class="s" text-anchor="middle">3~</text>
+<text x="280.98" y="210.89" class="s" text-anchor="middle">=</text>
+<path d="M 90.78 347 L 90.78 353.5" class="ink"/>
+<path d="M 90.78 392.5 L 90.78 399" class="ink"/>
+<path d="M 76.48 353.5 L 105.08 353.5 L 105.08 392.5 L 76.48 392.5 Z" class="ink"/>
+<path d="M 76.48 353.5 L 90.78 367.8 L 105.08 353.5" class="ink"/>
+<path d="M 76.48 375.6 L 105.08 375.6" class="ink"/>
+<path d="M 76.48 384.05 L 105.08 384.05" class="ink"/>
+<path d="M 90.78 375.6 L 90.78 392.5" class="ink"/>
+<path d="M 60.88 354.15 L 67.59 359.29" class="ink"/>
+<path d="M 71.93 362.6 L 66.26 361.01 L 68.91 357.54 Z" class="inkf" style="stroke:none"/>
+<path d="M 60.88 365.85 L 67.59 370.99" class="ink"/>
+<path d="M 71.93 374.3 L 66.26 372.71 L 68.91 369.24 Z" class="inkf" style="stroke:none"/>
+<path d="M 194.78 347 L 194.78 360" class="ink"/>
+<path d="M 194.78 386 L 194.78 399" class="ink"/>
+<path d="M 184.38 360 L 205.18 360" class="ink"/>
+<path d="M 189.58 365.2 L 199.98 365.2" class="ink"/>
+<path d="M 184.38 380.8 L 205.18 380.8" class="ink"/>
+<path d="M 189.58 386 L 199.98 386" class="ink"/>
+<path d="M 194.78 367.8 L 194.78 370.4" class="ink"/>
+<path d="M 194.78 372.35 L 194.78 374.95" class="ink"/>
+<path d="M 194.78 376.9 L 194.78 379.5" class="ink"/>
+<path d="M 298.78 347 L 298.78 362.6" class="ink"/>
+<path d="M 298.78 373 L 294.62 362.6 L 302.94 362.6 Z" class="inkf" style="stroke:none"/>
+<text x="108.98" y="47.73" class="" text-anchor="end">grid</text>
+<text x="145.38" y="102.98" class="" text-anchor="start">point of connection</text>
+<text x="344.28" y="141.98" class="" text-anchor="start">AC busbar</text>
+<text x="90.78" y="229.49" class="" text-anchor="middle">generator set</text>
+<text x="90.78" y="239.42" class="secf" text-anchor="middle">forms</text>
+<text x="168.78" y="176.01" class="" text-anchor="start">load</text>
+<text x="168.78" y="185.94" class="secf" text-anchor="start">consumes</text>
+<text x="329.33" y="193.98" class="" text-anchor="start">converter</text>
+<text x="344.28" y="323.98" class="" text-anchor="start">DC busbar</text>
+<text x="112.88" y="371.01" class="" text-anchor="start">solar</text>
+<text x="112.88" y="380.94" class="secf" text-anchor="start">feeds</text>
+<text x="212.98" y="371.01" class="" text-anchor="start">battery</text>
+<text x="212.98" y="380.94" class="secf" text-anchor="start">stores</text>
+<text x="311.78" y="358.01" class="" text-anchor="start">load</text>
+<text x="311.78" y="367.94" class="secf" text-anchor="start">consumes</text>
+</g>
+<g transform="translate(0 438.94)">
+<text x="6" y="10.63" class="s secf">With the AC busbar alone this is an AC microgrid, with the DC busbar alone a DC microgrid, with both a</text>
+<text x="6" y="21.27" class="s secf">hybrid one. The course network with the breaker at bus 1 open is an AC microgrid.</text>
+</g>
+</svg>

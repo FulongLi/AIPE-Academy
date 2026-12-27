@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 771.59" width="290" height="508.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In a DC link one station holds the DC voltage and the other sets the power; a voltage-source station also sets the reactive power of its own AC side</title>
+<desc id="figure-desc">A single-line diagram from top to bottom: AC network 1, a busbar, converter station 1, the DC line, converter station 2, a busbar, AC network 2. Station 1 holds the DC voltage and station 2 sets the power. An arrow beside the DC line shows the active power going from station 1 to station 2; an arrow at each station points to its own busbar and shows reactive power, which each station sets by itself.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">In a DC link one station holds the DC</text>
+<text x="6" y="51.28" class="t">voltage and the other sets the power;</text>
+<text x="6" y="76.92" class="t">a voltage-source station also sets the</text>
+<text x="6" y="102.57" class="t">reactive power of its own AC side</text>
+<text x="6" y="126.77" class="s secf">Single-line diagram of a DC link between two</text>
+<text x="6" y="150.97" class="s secf">AC networks. A drawing of the principle: no</text>
+<text x="6" y="175.17" class="s secf">number and no real link; not a measurement</text>
+<g transform="translate(0 174.06)">
+<rect x="118.06" y="87.25" width="47.15" height="34.5" rx="6.07" class="accent f"/>
+<rect x="118.06" y="225.25" width="47.15" height="34.5" rx="6.07" class="accent f"/>
+<polyline points="141.63,58.5 141.63,81.5" class="ink"/>
+<polyline points="141.63,127.5 141.63,150.5" class="ink"/>
+<polyline points="141.63,196.5 141.63,219.5" class="ink"/>
+<polyline points="141.63,265.5 141.63,288.5" class="ink"/>
+<rect x="107.13" y="55.54" width="69" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="107.13" y="285.54" width="69" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 141.63 58.5 L 141.63 52.75" class="ink"/>
+<path d="M 153.13 52.75 L 130.13 52.75 L 130.13 29.75 L 153.13 29.75 Z" class="ink"/>
+<path d="M 153.13 41.25 L 141.63 52.75" class="ink"/>
+<path d="M 153.13 29.75 L 130.13 52.75" class="ink"/>
+<path d="M 141.63 29.75 L 130.13 41.25" class="ink"/>
+<path d="M 141.63 52.75 L 130.13 41.25" class="ink"/>
+<path d="M 153.13 52.75 L 130.13 29.75" class="ink"/>
+<path d="M 153.13 41.25 L 141.63 29.75" class="ink"/>
+<path d="M 141.63 81.5 L 141.63 84.38" class="ink"/>
+<path d="M 141.63 124.62 L 141.63 127.5" class="ink"/>
+<path d="M 121.51 84.38 L 161.76 84.38 L 161.76 124.62 L 121.51 124.62 Z" class="ink"/>
+<path d="M 121.51 84.38 L 161.76 124.62" class="ink"/>
+<text x="149.47" y="98.92" class="s" text-anchor="middle">3~</text>
+<text x="128.8" y="122.09" class="s" text-anchor="middle">=</text>
+<path d="M 141.63 150.5 L 141.63 159.12" class="ink"/>
+<path d="M 141.63 187.88 L 141.63 196.5" class="ink"/>
+<path d="M 137.03 159.12 L 146.23 159.12 L 146.23 187.88 L 137.03 187.88 Z" class="ink"/>
+<path d="M 141.63 219.5 L 141.63 222.38" class="ink"/>
+<path d="M 141.63 262.62 L 141.63 265.5" class="ink"/>
+<path d="M 121.51 222.38 L 161.76 222.38 L 161.76 262.62 L 121.51 262.62 Z" class="ink"/>
+<path d="M 121.51 222.38 L 161.76 262.62" class="ink"/>
+<text x="154.47" y="236.92" class="s" text-anchor="middle">=</text>
+<text x="133.8" y="260.1" class="s" text-anchor="middle">3~</text>
+<path d="M 141.63 288.5 L 141.63 294.25" class="ink"/>
+<path d="M 130.13 294.25 L 153.13 294.25 L 153.13 317.25 L 130.13 317.25 Z" class="ink"/>
+<path d="M 130.13 305.75 L 141.63 294.25" class="ink"/>
+<path d="M 130.13 317.25 L 153.13 294.25" class="ink"/>
+<path d="M 141.63 317.25 L 153.13 305.75" class="ink"/>
+<path d="M 141.63 294.25 L 153.13 305.75" class="ink"/>
+<path d="M 130.13 294.25 L 153.13 317.25" class="ink"/>
+<path d="M 130.13 305.75 L 141.63 317.25" class="ink"/>
+<line x1="124.38" y1="156.25" x2="124.38" y2="180.13" class="s2 thick"/>
+<polygon points="124.38,190.75 128.84,180.13 119.92,180.13" class="s2f" style="stroke:none"/>
+<line x1="107.13" y1="110.25" x2="107.13" y2="86.37" class="s1 thick"/>
+<polygon points="107.13,75.75 102.67,86.37 111.59,86.37" class="s1f" style="stroke:none"/>
+<line x1="107.13" y1="236.75" x2="107.13" y2="260.63" class="s1 thick"/>
+<polygon points="107.13,271.25 111.59,260.63 102.67,260.63" class="s1f" style="stroke:none"/>
+<text x="160.03" y="38.88" class="" text-anchor="start">AC network 1</text>
+<text x="168.66" y="100.33" class="" text-anchor="start">station 1</text>
+<text x="168.66" y="121.19" class="secf" text-anchor="start">holds the DC voltage</text>
+<text x="153.13" y="179.76" class="" text-anchor="start">DC line</text>
+<text x="168.66" y="238.33" class="" text-anchor="start">station 2</text>
+<text x="168.66" y="259.19" class="secf" text-anchor="start">sets the power</text>
+<text x="160.03" y="320.63" class="" text-anchor="start">AC network 2</text>
+<text x="120.36" y="179.76" class="s secf" text-anchor="end"><tspan font-style="italic">P</tspan></text>
+<text x="103.11" y="99.26" class="s secf" text-anchor="end"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="103.11" y="260.26" class="s secf" text-anchor="end"><tspan font-style="italic">Q</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 509.64)">
+<text x="6" y="30.88" class="s secf">P: active power through the link, here from</text>
+<text x="6" y="55.08" class="s secf">network 1 to network 2. Q1, Q2: the reactive</text>
+<text x="6" y="79.28" class="s secf">power each station exchanges with its own</text>
+<text x="6" y="103.48" class="s secf">network; none passes through the DC line. The</text>
+<text x="6" y="127.68" class="s secf">two networks need not be in step. A station</text>
+<text x="6" y="151.88" class="s secf">sets its reactive power when it is built from</text>
+<text x="6" y="176.08" class="s secf">voltage-source converters, such as those of</text>
+<text x="6" y="200.28" class="s secf">the multilevel lesson; a station with</text>
+<text x="6" y="224.48" class="s secf">thyristors absorbs reactive power and cannot</text>
+<text x="6" y="248.68" class="s secf">set it freely.</text>
+</g>
+</svg>

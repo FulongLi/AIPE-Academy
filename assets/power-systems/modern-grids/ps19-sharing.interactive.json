@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps19-sharing",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "droop",
+    "kind": "range",
+    "label": {
+      "en": "Droop of each source",
+      "zh-CN": "每个电源的下垂"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "ps19-sharing.f01",
+      "number": 1.0,
+      "value": {
+        "en": "1 %",
+        "zh-CN": "1 %"
+      },
+      "alt": {
+        "en": "Droop 1 %: the bus stands at 794.8 V, 0.65 % below its no-load voltage. The two sources carry 6.77 A / 5.81 A, a sharing error of 7.69 %.",
+        "zh-CN": "下垂 1 %：母线电压为 794.8 V，比空载电压低 0.65 %。两个电源的电流为 6.77 A / 5.81 A，分担误差为 7.69 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sharing error",
+            "zh-CN": "分担误差"
+          },
+          "value": {
+            "en": "7.69 %",
+            "zh-CN": "7.69 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus voltage",
+            "zh-CN": "母线电压"
+          },
+          "value": {
+            "en": "794.8 V",
+            "zh-CN": "794.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Currents of the two sources",
+            "zh-CN": "两个电源的电流"
+          },
+          "value": {
+            "en": "6.77 A / 5.81 A",
+            "zh-CN": "6.77 A / 5.81 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps19-sharing.f02",
+      "number": 2.0,
+      "value": {
+        "en": "2 %",
+        "zh-CN": "2 %"
+      },
+      "alt": {
+        "en": "Droop 2 %: the bus stands at 790.7 V, 1.16 % below its no-load voltage. The two sources carry 6.60 A / 6.05 A, a sharing error of 4.35 %.",
+        "zh-CN": "下垂 2 %：母线电压为 790.7 V，比空载电压低 1.16 %。两个电源的电流为 6.60 A / 6.05 A，分担误差为 4.35 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sharing error",
+            "zh-CN": "分担误差"
+          },
+          "value": {
+            "en": "4.35 %",
+            "zh-CN": "4.35 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus voltage",
+            "zh-CN": "母线电压"
+          },
+          "value": {
+            "en": "790.7 V",
+            "zh-CN": "790.7 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Currents of the two sources",
+            "zh-CN": "两个电源的电流"
+          },
+          "value": {
+            "en": "6.60 A / 6.05 A",
+            "zh-CN": "6.60 A / 6.05 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps19-sharing.f03",
+      "number": 3.0,
+      "value": {
+        "en": "3 %",
+        "zh-CN": "3 %"
+      },
+      "alt": {
+        "en": "Droop 3 %: the bus stands at 786.6 V, 1.68 % below its no-load voltage. The two sources carry 6.55 A / 6.16 A, a sharing error of 3.03 %.",
+        "zh-CN": "下垂 3 %：母线电压为 786.6 V，比空载电压低 1.68 %。两个电源的电流为 6.55 A / 6.16 A，分担误差为 3.03 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sharing error",
+            "zh-CN": "分担误差"
+          },
+          "value": {
+            "en": "3.03 %",
+            "zh-CN": "3.03 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus voltage",
+            "zh-CN": "母线电压"
+          },
+          "value": {
+            "en": "786.6 V",
+            "zh-CN": "786.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Currents of the two sources",
+            "zh-CN": "两个电源的电流"
+          },
+          "value": {
+            "en": "6.55 A / 6.16 A",
+            "zh-CN": "6.55 A / 6.16 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps19-sharing.f04",
+      "number": 4.0,
+      "value": {
+        "en": "4 %",
+        "zh-CN": "4 %"
+      },
+      "alt": {
+        "en": "Droop 4 %: the bus stands at 782.4 V, 2.20 % below its no-load voltage. The two sources carry 6.54 A / 6.24 A, a sharing error of 2.33 %.",
+        "zh-CN": "下垂 4 %：母线电压为 782.4 V，比空载电压低 2.20 %。两个电源的电流为 6.54 A / 6.24 A，分担误差为 2.33 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sharing error",
+            "zh-CN": "分担误差"
+          },
+          "value": {
+            "en": "2.33 %",
+            "zh-CN": "2.33 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus voltage",
+            "zh-CN": "母线电压"
+          },
+          "value": {
+            "en": "782.4 V",
+            "zh-CN": "782.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Currents of the two sources",
+            "zh-CN": "两个电源的电流"
+          },
+          "value": {
+            "en": "6.54 A / 6.24 A",
+            "zh-CN": "6.54 A / 6.24 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps19-sharing",
+      "number": 5.0,
+      "value": {
+        "en": "5 %",
+        "zh-CN": "5 %"
+      },
+      "alt": {
+        "en": "Droop 5 %: the bus stands at 778.2 V, 2.72 % below its no-load voltage. The two sources carry 6.55 A / 6.30 A, a sharing error of 1.89 %.",
+        "zh-CN": "下垂 5 %：母线电压为 778.2 V，比空载电压低 2.72 %。两个电源的电流为 6.55 A / 6.30 A，分担误差为 1.89 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sharing error",
+            "zh-CN": "分担误差"
+          },
+          "value": {
+            "en": "1.89 %",
+            "zh-CN": "1.89 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus voltage",
+            "zh-CN": "母线电压"
+          },
+          "value": {
+            "en": "778.2 V",
+            "zh-CN": "778.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Currents of the two sources",
+            "zh-CN": "两个电源的电流"
+          },
+          "value": {
+            "en": "6.55 A / 6.30 A",
+            "zh-CN": "6.55 A / 6.30 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps19-sharing.f06",
+      "number": 6.0,
+      "value": {
+        "en": "6 %",
+        "zh-CN": "6 %"
+      },
+      "alt": {
+        "en": "Droop 6 %: the bus stands at 774.0 V, 3.26 % below its no-load voltage. The two sources carry 6.56 A / 6.36 A, a sharing error of 1.59 %.",
+        "zh-CN": "下垂 6 %：母线电压为 774.0 V，比空载电压低 3.26 %。两个电源的电流为 6.56 A / 6.36 A，分担误差为 1.59 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sharing error",
+            "zh-CN": "分担误差"
+          },
+          "value": {
+            "en": "1.59 %",
+            "zh-CN": "1.59 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus voltage",
+            "zh-CN": "母线电压"
+          },
+          "value": {
+            "en": "774.0 V",
+            "zh-CN": "774.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Currents of the two sources",
+            "zh-CN": "两个电源的电流"
+          },
+          "value": {
+            "en": "6.56 A / 6.36 A",
+            "zh-CN": "6.56 A / 6.36 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps19-sharing.f07",
+      "number": 8.0,
+      "value": {
+        "en": "8 %",
+        "zh-CN": "8 %"
+      },
+      "alt": {
+        "en": "Droop 8 %: the bus stands at 765.3 V, 4.34 % below its no-load voltage. The two sources carry 6.61 A / 6.45 A, a sharing error of 1.20 %.",
+        "zh-CN": "下垂 8 %：母线电压为 765.3 V，比空载电压低 4.34 %。两个电源的电流为 6.61 A / 6.45 A，分担误差为 1.20 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sharing error",
+            "zh-CN": "分担误差"
+          },
+          "value": {
+            "en": "1.20 %",
+            "zh-CN": "1.20 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus voltage",
+            "zh-CN": "母线电压"
+          },
+          "value": {
+            "en": "765.3 V",
+            "zh-CN": "765.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Currents of the two sources",
+            "zh-CN": "两个电源的电流"
+          },
+          "value": {
+            "en": "6.61 A / 6.45 A",
+            "zh-CN": "6.61 A / 6.45 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps19-sharing.f08",
+      "number": 10.0,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10 %"
+      },
+      "alt": {
+        "en": "Droop 10 %: the bus stands at 756.4 V, 5.45 % below its no-load voltage. The two sources carry 6.67 A / 6.55 A, a sharing error of 0.97 %.",
+        "zh-CN": "下垂 10 %：母线电压为 756.4 V，比空载电压低 5.45 %。两个电源的电流为 6.67 A / 6.55 A，分担误差为 0.97 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sharing error",
+            "zh-CN": "分担误差"
+          },
+          "value": {
+            "en": "0.97 %",
+            "zh-CN": "0.97 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Bus voltage",
+            "zh-CN": "母线电压"
+          },
+          "value": {
+            "en": "756.4 V",
+            "zh-CN": "756.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Currents of the two sources",
+            "zh-CN": "两个电源的电流"
+          },
+          "value": {
+            "en": "6.67 A / 6.55 A",
+            "zh-CN": "6.67 A / 6.55 A"
+          }
+        }
+      ]
+    }
+  ]
+}

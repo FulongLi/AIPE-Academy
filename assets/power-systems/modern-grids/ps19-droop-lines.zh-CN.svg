@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 377.29" width="720" height="617.39" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">两个电源在同一条下垂线上；电缆较长的那个必须位于线上更高的位置，电流也就更小</title>
+<desc id="figure-desc">两幅图。上图是一条直线，从零电流时的 800 伏降到 12.5 安时的 760 伏，中部附近有一个小的阴影窗口。下图把窗口放大：线上有两个点，电源 1 在 6.55 安、779.05 伏，电源 2 在 6.30 安、779.83 伏。从每个点向下各有一条竖线，到达 778.2 伏的虚线，即母线电压：电源 1 为 0.84 伏，电源 2 为 1.61 伏。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">两个电源在同一条下垂线上；电缆较长的那个必须位于线上更高的位置，电流也就更小</text>
+<text x="6" y="22.55" class="s secf">电源端电压（V）与其电流（A）的关系，下垂 5 %：上图是到额定 12.5 A 为止的整条下垂线；下图是阴影窗口的放大，并画出每</text>
+<text x="6" y="33.18" class="s secf">条电缆上直到母线的电压降落。由假设数据计算，不是测量值</text>
+<g transform="translate(0 38.63)">
+<line x1="44" y1="73.45" x2="428" y2="73.45" class="grid thin"/>
+<text x="40.33" y="76.02" class="s secf num" text-anchor="end">760</text>
+<line x1="44" y1="44.36" x2="428" y2="44.36" class="grid thin"/>
+<text x="40.33" y="46.93" class="s secf num" text-anchor="end">780</text>
+<line x1="44" y1="15.27" x2="428" y2="15.27" class="grid thin"/>
+<text x="40.33" y="17.84" class="s secf num" text-anchor="end">800 V</text>
+<rect x="232.63" y="41.95" width="19.03" height="7.74" rx="0" class="accent f"/>
+<polyline points="44,15.27 428,73.45" class="ink thick"/>
+<text x="44" y="97.17" class="s secf num" text-anchor="middle">0</text>
+<text x="120.8" y="97.17" class="s secf num" text-anchor="middle">2.5</text>
+<text x="197.6" y="97.17" class="s secf num" text-anchor="middle">5</text>
+<text x="274.4" y="97.17" class="s secf num" text-anchor="middle">7.5</text>
+<text x="351.2" y="97.17" class="s secf num" text-anchor="middle">10</text>
+<text x="432.4" y="97.17" class="s secf num" text-anchor="end">12.5 A</text>
+<line x1="44" y1="88" x2="428" y2="88" class="zero thin"/>
+<line x1="44" y1="258.65" x2="428" y2="258.65" class="grid thin"/>
+<text x="40.33" y="261.21" class="s secf num" text-anchor="end">778</text>
+<line x1="44" y1="197.93" x2="428" y2="197.93" class="grid thin"/>
+<text x="40.33" y="200.5" class="s secf num" text-anchor="end">779</text>
+<line x1="44" y1="137.22" x2="428" y2="137.22" class="grid thin"/>
+<text x="40.33" y="139.79" class="s secf num" text-anchor="end">780 V</text>
+<line x1="44" y1="245.64" x2="428" y2="245.64" class="sec dash"/>
+<text x="46.44" y="254.44" class="s secf" text-anchor="start">母线：778.2 V</text>
+<polyline points="44,127.5 428,224.65" class="ink thick"/>
+<line x1="309.88" y1="194.76" x2="309.88" y2="245.64" class="s1 thick"/>
+<circle cx="309.88" cy="194.76" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="123.67" y1="147.66" x2="123.67" y2="245.64" class="s2 thick"/>
+<circle cx="123.67" cy="147.66" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="44" y="292.1" class="s secf num" text-anchor="middle">6.2</text>
+<text x="120.8" y="292.1" class="s secf num" text-anchor="middle">6.3</text>
+<text x="197.6" y="292.1" class="s secf num" text-anchor="middle">6.4</text>
+<text x="274.4" y="292.1" class="s secf num" text-anchor="middle">6.5</text>
+<text x="351.2" y="292.1" class="s secf num" text-anchor="middle">6.6</text>
+<text x="432.4" y="292.1" class="s secf num" text-anchor="end">6.7 A</text>
+<line x1="44" y1="282.93" x2="428" y2="282.93" class="zero thin"/>
+</g>
+<g transform="translate(0 336.23)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="ink thick"/>
+<text x="23.11" y="23.1" class="s">下垂线：800 V 减去 3.2 Ω 乘以电流</text>
+<line x1="163.83" y1="20.75" x2="177.28" y2="20.75" class="s1 thick"/>
+<text x="180.94" y="23.1" class="s">电源 1，200 m：6.55 A，电缆电压降落 0.84 V</text>
+<line x1="6" y1="32.12" x2="19.44" y2="32.12" class="s2 thick"/>
+<text x="23.11" y="34.47" class="s">电源 2，400 m：6.30 A，电缆电压降落 1.61 V</text>
+</g>
+</svg>
