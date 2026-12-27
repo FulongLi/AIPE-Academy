@@ -1,54 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 415.21" width="290" height="273.66" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 439.41" width="290" height="289.61" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">锁相环是一个反馈环路：它转动坐标轴，直到 q 轴电压为零</title>
-<desc id="figure-desc">一幅自左向右的框图。电网电压的相角进入求和点，在那里减去估计相角。这个差值表现为 q 轴电压除以 d 轴电压。比例增益为 177.7 弧度每秒、积分增益为 15791 弧度每二次方秒的 PI 控制器把它变成频率修正量，再加上额定频率，积分器把频率变成估计相角并反馈回去。</desc>
+<desc id="figure-desc">一幅自左向右的框图。电网电压的相角进入求和点，在那里减去估计相角。这个差值表现为 q 轴电压除以额定电压，即差值的正弦。比例增益为 177.7 弧度每秒、积分增益为 15791 弧度每二次方秒的 PI 控制器把它变成频率修正量，再加上额定频率，积分器把频率变成估计相角并反馈回去。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">锁相环是一个反馈环路：它转动坐标轴，直到 q</text>
 <text x="6" y="51.28" class="t">轴电压为零</text>
 <text x="6" y="75.48" class="s secf">锁相环的框图，增益按假设的设计取值，自然频率为</text>
 <text x="6" y="99.68" class="s secf">20 Hz；角度单位为 rad。不是测量值</text>
 <g transform="translate(0 114.7)">
-<line x1="15.18" y1="84" x2="32.69" y2="84" class="ink"/>
-<polygon points="43.31,84 32.69,79.54 32.69,88.46" class="inkf" style="stroke:none"/>
-<text x="24.69" y="74.9" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<line x1="67.59" y1="84" x2="72.14" y2="84" class="ink"/>
-<polygon points="82.76,84 72.14,79.54 72.14,88.46" class="inkf" style="stroke:none"/>
-<line x1="141.32" y1="84" x2="145.88" y2="84" class="ink"/>
-<polygon points="156.5,84 145.88,79.54 145.88,88.46" class="inkf" style="stroke:none"/>
-<line x1="244.27" y1="84" x2="248.82" y2="84" class="ink"/>
-<polygon points="259.44,84 248.82,79.54 248.82,88.46" class="inkf" style="stroke:none"/>
-<line x1="283.72" y1="84" x2="288.27" y2="84" class="ink"/>
-<polygon points="298.89,84 288.27,79.54 288.27,88.46" class="inkf" style="stroke:none"/>
-<line x1="397.51" y1="84" x2="414.2" y2="84" class="ink"/>
-<polygon points="424.82,84 414.2,79.54 414.2,88.46" class="inkf" style="stroke:none"/>
-<text x="406.61" y="74.9" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
-<circle cx="55.45" cy="84" r="12.14" class="ink white"/>
-<text x="37.24" y="101.52" class="s secf" text-anchor="end">+</text>
-<text x="63.03" y="111.99" class="s secf" text-anchor="start">−</text>
-<rect x="82.76" y="52.37" width="58.57" height="63.27" rx="7.59" class="neutral f"/>
-<text x="112.04" y="78.08" class="" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="19.02" y1="84" x2="36.53" y2="84" class="ink"/>
+<polygon points="47.15,84 36.53,79.54 36.53,88.46" class="inkf" style="stroke:none"/>
+<text x="28.53" y="74.9" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="71.42" y1="84" x2="75.98" y2="84" class="ink"/>
+<polygon points="86.6,84 75.98,79.54 75.98,88.46" class="inkf" style="stroke:none"/>
+<line x1="137.48" y1="84" x2="142.04" y2="84" class="ink"/>
+<polygon points="152.66,84 142.04,79.54 142.04,88.46" class="inkf" style="stroke:none"/>
+<line x1="240.43" y1="84" x2="244.98" y2="84" class="ink"/>
+<polygon points="255.6,84 244.98,79.54 244.98,88.46" class="inkf" style="stroke:none"/>
+<line x1="279.88" y1="84" x2="284.43" y2="84" class="ink"/>
+<polygon points="295.05,84 284.43,79.54 284.43,88.46" class="inkf" style="stroke:none"/>
+<line x1="393.67" y1="84" x2="410.36" y2="84" class="ink"/>
+<polygon points="420.98,84 410.36,79.54 410.36,88.46" class="inkf" style="stroke:none"/>
+<text x="402.77" y="74.9" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<circle cx="59.29" cy="84" r="12.14" class="ink white"/>
+<text x="41.08" y="101.52" class="s secf" text-anchor="end">+</text>
+<text x="66.87" y="111.99" class="s secf" text-anchor="start">−</text>
+<rect x="86.6" y="52.37" width="50.89" height="63.27" rx="7.59" class="neutral f"/>
+<text x="112.04" y="78.08" class="" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">V</tspan></text>
 <text x="112.04" y="100.61" class="s secf" text-anchor="middle">测得</text>
-<rect x="156.5" y="52.37" width="87.77" height="63.27" rx="7.59" class="accent f"/>
-<text x="200.38" y="78.08" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
-<text x="200.38" y="100.61" class="s secf" text-anchor="middle">PI → Δ<tspan font-style="italic">ω</tspan></text>
-<circle cx="271.58" cy="84" r="12.14" class="ink white"/>
-<text x="253.37" y="101.52" class="s secf" text-anchor="end">+</text>
-<text x="279.16" y="67.31" class="s secf" text-anchor="start">+</text>
-<rect x="298.89" y="52.37" width="98.62" height="63.27" rx="7.59" class="neutral f"/>
-<path d="M340.61 79.94 C341.22 83.28 345.62 83.58 346.53 77.81 L349.87 62.64 C350.78 56.88 355.18 57.18 355.79 60.52" class="ink"/>
-<text x="348.2" y="100.61" class="s secf" text-anchor="middle">积分成相角</text>
-<line x1="271.58" y1="28.09" x2="271.58" y2="61.24" class="ink"/>
-<polygon points="271.58,71.86 276.04,61.24 267.12,61.24" class="inkf" style="stroke:none"/>
-<text x="271.58" y="20.5" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<circle cx="411.16" cy="84" r="3.94" class="inkf" style="stroke:none"/>
-<polyline points="411.16,84 411.16,142.94 55.45,142.94" class="ink"/>
-<line x1="55.45" y1="142.94" x2="55.45" y2="106.76" class="ink"/>
-<polygon points="55.45,96.14 50.99,106.76 59.91,106.76" class="inkf" style="stroke:none"/>
+<rect x="152.66" y="52.37" width="87.77" height="63.27" rx="7.59" class="accent f"/>
+<text x="196.54" y="78.08" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
+<text x="196.54" y="100.61" class="s secf" text-anchor="middle">PI → Δ<tspan font-style="italic">ω</tspan></text>
+<circle cx="267.74" cy="84" r="12.14" class="ink white"/>
+<text x="249.53" y="101.52" class="s secf" text-anchor="end">+</text>
+<text x="275.33" y="67.31" class="s secf" text-anchor="start">+</text>
+<rect x="295.05" y="52.37" width="98.62" height="63.27" rx="7.59" class="neutral f"/>
+<path d="M336.77 79.94 C337.38 83.28 341.78 83.58 342.69 77.81 L346.03 62.64 C346.94 56.88 351.34 57.18 351.95 60.52" class="ink"/>
+<text x="344.36" y="100.61" class="s secf" text-anchor="middle">积分成相角</text>
+<line x1="267.74" y1="28.09" x2="267.74" y2="61.24" class="ink"/>
+<polygon points="267.74,71.86 272.2,61.24 263.28,61.24" class="inkf" style="stroke:none"/>
+<text x="267.74" y="20.5" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="407.33" cy="84" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="407.33,84 407.33,142.94 59.29,142.94" class="ink"/>
+<line x1="59.29" y1="142.94" x2="59.29" y2="106.76" class="ink"/>
+<polygon points="59.29,96.14 54.83,106.76 63.75,106.76" class="inkf" style="stroke:none"/>
 <text x="233.31" y="164.64" class="s secf" text-anchor="middle">估计相角转动测量所用的 dq 轴</text>
 </g>
 <g transform="translate(0 295.12)">
 <text x="6" y="34.21" class="s secf">θg：电网电压的相角，它不是变换器产生的。θ：估计相</text>
-<text x="6" y="58.41" class="s secf">角。误差很小时，vq/vd = sin(θg − θ) 就等于误差本</text>
-<text x="6" y="82.61" class="s secf">身。Δω：频率修正量。ω0：额定频率。阻尼比为 0.707</text>
-<text x="6" y="106.81" class="s secf">时，Kp = 177.7 rad/s，Ki = 15791 rad/s²。</text>
+<text x="6" y="58.41" class="s secf">角。误差很小时，vq/V = sin(θg − θ) 就等于误差本</text>
+<text x="6" y="82.61" class="s secf">身，V 是额定相电压峰值。Δω：频率修正量。ω0：额定频</text>
+<text x="6" y="106.81" class="s secf">率。阻尼比为 0.707 时，Kp = 177.7 rad/s，Ki =</text>
+<text x="6" y="131.01" class="s secf">15791 rad/s²。</text>
 </g>
 </svg>

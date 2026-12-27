@@ -37,7 +37,7 @@ class FrequencyControl(course.LessonChecks, unittest.TestCase):
             f(v(sim["time_of_lowest"]), 2, "s"), f(v(sim["lowest_frequency"]), 2, "Hz"),
             f(v(sim["energy_from_rotor"]) / 1e3, 2, "kJ"),
             f(v(rows[0]["first_rate"]), 2, "Hz/s"), f(v(rows[0]["lowest_frequency"]), 2, "Hz"),
-            f(v(rows[-1]["first_rate"]), 2, "Hz/s"), f(v(rows[-1]["lowest_frequency"]), 2, "Hz"),
+            f(v(rows[-1]["first_rate"]), 2, "Hz/s"), f(v(rows[-1]["lowest_frequency"]), 2, "Hz"), f(v(rows[-1]["time_of_lowest"]), 2, "s"),
         ]
 
     # ---- the givens are the running design, and the lab restates none of it
@@ -57,7 +57,7 @@ class FrequencyControl(course.LessonChecks, unittest.TestCase):
         self.assertEqual(f(-v(r["first_rate"]), 1, "Hz/s"), "4.2 Hz/s")
         self.assertEqual(f(-v(r["steady"]["deviation"]), 2, "Hz"), "0.42 Hz")
         self.assertEqual(self.quoted(), ["\u22124.17 Hz/s", "24 kW/Hz", "\u22120.42 Hz", "49.58 Hz", "0.41 s", "48.97 Hz", "2.48 kJ",
-                                         "\u22128.33 Hz/s", "48.58 Hz", "\u22120.69 Hz/s", "49.49 Hz"])
+                                         "\u22128.33 Hz/s", "48.58 Hz", "\u22120.69 Hz/s", "49.49 Hz", "1.41 s"])
 
     # ---- the statements the lesson makes
     def test_statements_of_the_lesson(self):
@@ -83,6 +83,21 @@ class FrequencyControl(course.LessonChecks, unittest.TestCase):
         k = round(v(sim["time_of_lowest"]) / 1e-3)
         area = sum((40e3 - 0.5 * (a + b)) * 1e-3 for a, b in zip(run["mechanical_power"][:k], run["mechanical_power"][1:k + 1]))
         self.assertAlmostEqual(area, v(sim["energy_from_rotor"]), delta=1.0)
+        # The 2.48 kJ is the energy by the linearised equation; the kinetic energy itself, which goes with the square of the
+        # speed, has fallen by a little less: 2.46 kJ.
+        exact = 60e3 * (1.0 - (v(sim["lowest_frequency"]) / 50.0) ** 2)
+        self.assertAlmostEqual(v(sim["energy_from_rotor_exact"]), exact, places=6)
+        self.assertEqual((f(v(sim["energy_from_rotor"]) / 1e3, 2), f(v(sim["energy_from_rotor_exact"]) / 1e3, 2)), ("2.48", "2.46"))
+        for language, phrase in (("en", "linearised about 50 Hz"), ("zh-CN", "在 50 Hz 附近线性化")):
+            self.assertIn(phrase, self.text(language=language))
+        self.assertIn("by the linearised equation", self.text())
+        self.assertIn("按线性化的方程", self.text(language="zh-CN"))
+        # With 6 s the 49.49 Hz is the lowest point, reached after 1.41 s; the frequency then settles at 49.58 Hz like every case.
+        last = r["against_inertia"][-1]
+        self.assertEqual((f(v(last["lowest_frequency"]), 2), f(v(last["time_of_lowest"]), 2), f(v(last["steady_frequency"]), 2), f(v(last["final_frequency"]), 2)),
+                         ("49.49", "1.41", "49.58", "49.58"))
+        self.assertIn("is lowest after 1.41 s at 49.49 Hz and then settles at 49.58 Hz", self.text())
+        self.assertIn("1.41 s 后到达最低点 49.49 Hz，随后稳定在 49.58 Hz", self.text(language="zh-CN"))
         # An independent integration (explicit Euler with a step a hundred times smaller) gives the same lowest point.
         deviation, power, lowest, dt = 0.0, 30e3, 0.0, 1e-5
         for _ in range(round(1.0 / dt)):

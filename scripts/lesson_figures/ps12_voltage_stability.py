@@ -145,16 +145,17 @@ def fig_limit() -> Figure:
             (T("this path at 0.9 lagging", "本路径、功率因数 0.9（滞后）时的极限"), v(top["power"]), "s1f",
              f"{kw(v(top['power']))} ({kva(v(top['apparent']))}: {pc(v(top['share_of_short_circuit_power']))})"),
             (T("the load of the design", "课程设计的负载"), v(r["load"]["power"]), "s4f", kw(v(r["load"]["power"]), 0))]
-    fig = Figure(s * 1.4 + pitch * len(rows) + s * 2.2, T("The limit is a share of the short-circuit power: half of it at best, about a quarter on this path",
-                                                          "极限是短路容量的一个份额：最多一半，在这条路径上约四分之一"),
+    fig = Figure(s * 1.4 + pitch * len(rows) + s * 2.2, T("The limit is a share of the short-circuit power: half of it at unity power factor behind a pure reactance, "
+                                                            "about a quarter on this path",
+                                                          "极限是短路容量的一个份额：纯电抗、功率因数为 1 时是一半，在这条路径上约四分之一"),
                  T("Short-circuit power of bus 3 in kVA and the largest active power in kW that the bus can draw, with the apparent power at the limit as a share of "
                    "the short-circuit power. The pure reactance has the magnitude of this path's impedance: a variation, not part of the design. Calculated from assumed data, not measured",
                    "母线 3 的短路容量（kVA）和这条母线最多能吸收的有功功率（kW），括号内是极限处的视在功率占短路容量的份额。纯电抗的大小取本路径阻抗的模：这是一种变化，不属于课程设计。由假设数据计算，不是测量值"),
                  T(f"Five horizontal bars on one scale from 0 to 1000. The short-circuit power of bus 3, {kva(short, 0)}. The limit behind a pure reactance of the same "
-                   f"magnitude at unity power factor, {kw(v(half['limit']), 0)}, half of it. The limit of this path at unity power factor, {kw(v(unity['limit']))}. "
+                   f"magnitude at unity power factor, {kw(v(half['limit']), 0)}, half of it; a leading load could draw more. The limit of this path at unity power factor, {kw(v(unity['limit']))}. "
                    f"The limit of this path at power factor 0.9 lagging, {kw(v(top['power']))}, an apparent power of {kva(v(top['apparent']))} or "
                    f"{pc(v(top['share_of_short_circuit_power']))} of the short-circuit power. The load of the design, {kw(v(r['load']['power']), 0)}.",
-                   f"同一刻度（0 到 1000）上的五条水平条形。母线 3 的短路容量 {kva(short, 0)}。同样大小的纯电抗、功率因数为 1 时的极限 {kw(v(half['limit']), 0)}，是它的一半。"
+                   f"同一刻度（0 到 1000）上的五条水平条形。母线 3 的短路容量 {kva(short, 0)}。同样大小的纯电抗、功率因数为 1 时的极限 {kw(v(half['limit']), 0)}，是它的一半；超前的负载还能更多。"
                    f"本路径、功率因数为 1 时的极限 {kw(v(unity['limit']))}。本路径、功率因数 0.9（滞后）时的极限 {kw(v(top['power']))}，视在功率 {kva(v(top['apparent']))}，"
                    f"占短路容量的 {pc(v(top['share_of_short_circuit_power']))}。课程设计的负载 {kw(v(r['load']['power']), 0)}。"))
     plot = Plot(fig, 58.0, s * 1.4, 372.0, pitch * len(rows), (0.0, 1300.0), (0.0, 1.0))

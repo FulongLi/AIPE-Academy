@@ -100,15 +100,15 @@ def fig_loop() -> Figure:
                  T(f"Block diagram of the phase-locked loop with the gains of the assumed design, a natural frequency of {hz(v(p['bandwidth']))}; angles in rad. Not a measurement",
                    f"锁相环的框图，增益按假设的设计取值，自然频率为 {hz(v(p['bandwidth']))}；角度单位为 rad。不是测量值"),
                  T(f"A block diagram from left to right. The angle of the grid voltage enters a summing junction, from which the estimated angle is "
-                   f"subtracted. The difference appears as the q-axis voltage divided by the d-axis voltage. A PI controller with a proportional gain of "
+                   f"subtracted. The difference appears as the q-axis voltage divided by the nominal voltage, which is the sine of the difference. A PI controller with a proportional gain of "
                    f"{v(p['kp']):.1f} radians per second and an integral gain of {v(p['ki']):.0f} radians per second squared turns it into a frequency "
                    f"correction, the nominal frequency is added, and an integrator turns the frequency into the estimated angle, which is fed back.",
-                   f"一幅自左向右的框图。电网电压的相角进入求和点，在那里减去估计相角。这个差值表现为 q 轴电压除以 d 轴电压。比例增益为 {v(p['kp']):.1f} 弧度每秒、"
+                   f"一幅自左向右的框图。电网电压的相角进入求和点，在那里减去估计相角。这个差值表现为 q 轴电压除以额定电压，即差值的正弦。比例增益为 {v(p['kp']):.1f} 弧度每秒、"
                    f"积分增益为 {v(p['ki']):.0f} 弧度每二次方秒的 PI 控制器把它变成频率修正量，再加上额定频率，积分器把频率变成估计相角并反馈回去。"))
     bd = BlockDiagram(fig, y=84)
     bd.signal(sym(THETA, "g"))
     error = bd.sum(below=MINUS)
-    bd.block(sym("v", "q") + "/" + sym("v", "d"), T("measured", "测得"))
+    bd.block(sym("v", "q") + "/" + sym("V"), T("measured", "测得"))
     bd.block(sym("K", "p") + " + " + sym("K", "i") + "/" + sym("s"), "PI \u2192 " + DELTA + sym(OMEGA_SMALL), accent=True)
     add = bd.sum(above="+")
     bd.block(glyph="integrator", sub=T("to angle", "积分成相角"))
@@ -118,9 +118,9 @@ def fig_loop() -> Figure:
     bd.draw()
     fig.cursor = size("small") * 0.6
     fig.note(T(f"{THETA}g: angle of the grid voltage, which the converter does not make. {THETA}: estimated angle. For a small error "
-               f"vq/vd = sin({THETA}g {MINUS} {THETA}) is the error itself. {DELTA}{OMEGA_SMALL}: frequency correction. {OMEGA_SMALL}0: nominal frequency. "
+               f"vq/V = sin({THETA}g {MINUS} {THETA}), with the nominal peak phase voltage V, is the error itself. {DELTA}{OMEGA_SMALL}: frequency correction. {OMEGA_SMALL}0: nominal frequency. "
                f"Kp = {v(p['kp']):.1f} rad/s, Ki = {v(p['ki']):.0f} rad/s\u00b2 for a damping ratio of {v(p['damping']):g}.",
-               f"{THETA}g：电网电压的相角，它不是变换器产生的。{THETA}：估计相角。误差很小时，vq/vd = sin({THETA}g {MINUS} {THETA}) 就等于误差本身。"
+               f"{THETA}g：电网电压的相角，它不是变换器产生的。{THETA}：估计相角。误差很小时，vq/V = sin({THETA}g {MINUS} {THETA}) 就等于误差本身，V 是额定相电压峰值。"
                f"{DELTA}{OMEGA_SMALL}：频率修正量。{OMEGA_SMALL}0：额定频率。阻尼比为 {v(p['damping']):g} 时，Kp = {v(p['kp']):.1f} rad/s，Ki = {v(p['ki']):.0f} rad/s\u00b2。"))
     return fig
 

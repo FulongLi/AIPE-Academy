@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 537.66" width="290" height="354.36" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 561.86" width="290" height="370.31" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The PLL is a feedback loop that turns its axes until the q-axis voltage is zero</title>
-<desc id="figure-desc">A block diagram from left to right. The angle of the grid voltage enters a summing junction, from which the estimated angle is subtracted. The difference appears as the q-axis voltage divided by the d-axis voltage. A PI controller with a proportional gain of 177.7 radians per second and an integral gain of 15791 radians per second squared turns it into a frequency correction, the nominal frequency is added, and an integrator turns the frequency into the estimated angle, which is fed back.</desc>
+<desc id="figure-desc">A block diagram from left to right. The angle of the grid voltage enters a summing junction, from which the estimated angle is subtracted. The difference appears as the q-axis voltage divided by the nominal voltage, which is the sine of the difference. A PI controller with a proportional gain of 177.7 radians per second and an integral gain of 15791 radians per second squared turns it into a frequency correction, the nominal frequency is added, and an integrator turns the frequency into the estimated angle, which is fed back.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The PLL is a feedback loop that turns</text>
 <text x="6" y="51.28" class="t">its axes until the q-axis voltage is</text>
@@ -28,7 +28,7 @@
 <text x="26.14" y="101.52" class="s secf" text-anchor="end">+</text>
 <text x="51.94" y="111.99" class="s secf" text-anchor="start">−</text>
 <rect x="71.66" y="52.37" width="96.45" height="63.27" rx="7.59" class="neutral f"/>
-<text x="119.88" y="78.08" class="" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="119.88" y="78.08" class="" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">V</tspan></text>
 <text x="119.88" y="100.61" class="s secf" text-anchor="middle">measured</text>
 <rect x="183.28" y="52.37" width="87.77" height="63.27" rx="7.59" class="accent f"/>
 <text x="227.17" y="78.08" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
@@ -51,9 +51,10 @@
 <g transform="translate(0 369.17)">
 <text x="6" y="34.21" class="s secf">θg: angle of the grid voltage, which the</text>
 <text x="6" y="58.41" class="s secf">converter does not make. θ: estimated angle.</text>
-<text x="6" y="82.61" class="s secf">For a small error vq/vd = sin(θg − θ) is the</text>
-<text x="6" y="106.81" class="s secf">error itself. Δω: frequency correction. ω0:</text>
-<text x="6" y="131.01" class="s secf">nominal frequency. Kp = 177.7 rad/s, Ki =</text>
-<text x="6" y="155.21" class="s secf">15791 rad/s² for a damping ratio of 0.707.</text>
+<text x="6" y="82.61" class="s secf">For a small error vq/V = sin(θg − θ), with</text>
+<text x="6" y="106.81" class="s secf">the nominal peak phase voltage V, is the</text>
+<text x="6" y="131.01" class="s secf">error itself. Δω: frequency correction. ω0:</text>
+<text x="6" y="155.21" class="s secf">nominal frequency. Kp = 177.7 rad/s, Ki =</text>
+<text x="6" y="179.41" class="s secf">15791 rad/s² for a damping ratio of 0.707.</text>
 </g>
 </svg>

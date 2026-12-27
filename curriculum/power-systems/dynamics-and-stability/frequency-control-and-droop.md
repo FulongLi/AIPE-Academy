@@ -26,7 +26,7 @@ Three numbers describe the curve. The inertia sets the first slope, the droop se
 
 *Figure 2. Load and mechanical power after the step; the shaded energy comes out of the rotor.*
 
-The frequency of a synchronous generator is the speed of its rotor. [The swing equation and the equal-area criterion](swing-equation-and-equal-area-criterion.md) derived how a power imbalance accelerates the rotor. For one unit alone, written for the frequency $$f$$, in Hz:
+The frequency of a synchronous generator is the speed of its rotor. [The swing equation and the equal-area criterion](swing-equation-and-equal-area-criterion.md) derived how a power imbalance accelerates the rotor. For one unit alone, written for the frequency $$f$$, in Hz, and linearised about 50 Hz:
 
 $$
 \frac{2 H S_r}{f_0}\,\frac{df}{dt} = P_m - P_L
@@ -68,7 +68,7 @@ Units share a step in proportion to rating over droop; with equal droops, in pro
 
 *Figure 4. The model of the lab: inertia in the forward path, droop in the feedback, and a governor that answers late.*
 
-Governor and prime mover do not answer at once. The lab takes them as one first-order lag with time constant $$T$$, in s, behind the set-point $$P_{set}$$, in W:
+The lab takes governor and prime mover, which answer late, as one first-order lag with time constant $$T$$, in s, behind the set-point $$P_{set}$$, in W:
 
 $$
 T\,\frac{dP_m}{dt} = P_{set} - K\,(f - f_0) - P_m
@@ -76,7 +76,7 @@ $$
 
 This equation and the first one are integrated by the fourth-order Runge-Kutta method with a fixed step of 1 ms. The load is taken not to change with the frequency: the model has no load damping.
 
-The lab checks the simulation against the two closed forms and against the exact solution of this linear model. The frequency is lowest at the moment the mechanical power meets the load, as Figure 2 shows.
+The lab checks the simulation against the two closed forms and the exact solution of this linear model. The frequency is lowest at the moment the mechanical power meets the load, as Figure 2 shows.
 
 ## What the inertia changes
 
@@ -84,7 +84,7 @@ The lab checks the simulation against the two closed forms and against the exact
 
 *Figure 5. The same load step with another inertia constant. On the AIPE website the inertia constant can be changed.*
 
-The inertia constant is varied here from 0.5 s to 6 s; the design has 1.0 s. With 0.5 s the frequency starts at −8.33 Hz/s and reaches 48.58 Hz. With 6 s it starts at −0.69 Hz/s and stops at 49.49 Hz.
+The inertia constant is varied here from 0.5 s to 6 s; the design has 1.0 s. With 0.5 s the frequency starts at −8.33 Hz/s and reaches 48.58 Hz. With 6 s it starts at −0.69 Hz/s, is lowest after 1.41 s at 49.49 Hz and then settles at 49.58 Hz.
 
 The steady value is the same in every case: inertia gives the governor time, and it does none of the governor's work. The model has no protection and no limits; a real set would trip long before some of these deviations.
 
@@ -109,7 +109,7 @@ The generator set G alone on the island; every value is assumed.
 3. Droop gain: 4 % of 50 Hz is 2 Hz, and 48 kW over 2 Hz is 24 kW/Hz.
 4. Steady deviation, 10 kW over 24 kW/Hz: −0.42 Hz. The frequency settles at 49.58 Hz.
 5. Simulation: the frequency is lowest 0.41 s after the step, at 48.97 Hz.
-6. Until then the rotor has given up 2.48 kJ of its 60 kJ.
+6. Until then the rotor has given up 2.48 kJ of its 60 kJ, by the linearised equation.
 
 Model results from assumed data, not a measurement.
 
@@ -121,7 +121,7 @@ python labs/power-systems/ps_frequency.py --inertia-constant 4 --no-sweep
 python labs/power-systems/ps_frequency.py --governor-lag 1.0 --no-sweep
 ```
 
-The script needs only Python. It takes the generator set from `labs/power-systems/network_design.py` and refuses a step that would take the set beyond its rated power.
+The script needs only Python. It refuses a step that would take the set beyond its rated power.
 
 Predict first: the third command doubles the governor lag. Which of the three numbers of Figure 1 change?
 

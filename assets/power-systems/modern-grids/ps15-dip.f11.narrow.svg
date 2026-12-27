@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 639.74" width="290" height="421.65" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">In a dip the reactive current comes first, and the active current takes what the limit leaves</title>
+<title id="figure-title">Below the threshold the reactive current comes first and the active current takes what the limit leaves</title>
 <desc id="figure-desc">Two plots side by side. On the left a quarter circle of radius 1.2 per unit, the current limit, in the plane of active current (horizontal) and reactive current (vertical); an arrow from the origin shows the current at a remaining voltage of 1.0 per unit: 0.90 active and 0.00 reactive. On the right both currents against the remaining voltage from 0 to 1 per unit: the reactive current is zero above 0.9, rises as the voltage falls and stays at 1.2 below 0.4; the active current keeps 0.9 down to about 0.6 and then falls to zero at 0.4. Markers stand at 1.0 per unit.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">In a dip the reactive current comes</text>
-<text x="6" y="51.28" class="t">first, and the active current takes</text>
-<text x="6" y="76.92" class="t">what the limit leaves</text>
+<text x="6" y="25.64" class="t">Below the threshold the reactive</text>
+<text x="6" y="51.28" class="t">current comes first and the active</text>
+<text x="6" y="76.92" class="t">current takes what the limit leaves</text>
 <text x="6" y="101.12" class="s secf">The converter's currents, RMS, per unit of</text>
 <text x="6" y="125.32" class="s secf">its rated 16.04 A. Left: reactive against</text>
 <text x="6" y="149.52" class="s secf">active current, equal scales, inside the</text>

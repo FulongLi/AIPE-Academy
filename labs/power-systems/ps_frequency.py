@@ -182,7 +182,8 @@ def response(inertia_constant: float, load: float, step: float, droop: float, go
         "final_frequency": q(frequency[-1], "Hz"),
         "power_at_lowest": q(power[k], "W"),
         "highest_power": q(max(power), "W"),
-        "energy_from_rotor": q(-run["inertia"] * lowest, "J"),
+        "energy_from_rotor": q(-run["inertia"] * lowest, "J"),                       # by the linearised equation: 2 H S / f0 times the fall
+        "energy_from_rotor_exact": q(inertia_constant * nd.G_RATING * (1.0 - (frequency[k] / nd.FREQUENCY) ** 2), "J"),   # H S (1 - (f / f0)^2)
         "time_at_first_rate_to_steady": q(steady / rate, "s"),
         "natural_frequency": q(wn / (2.0 * math.pi), "Hz"),
         "damping_ratio": q(damping, "1"),
@@ -219,7 +220,7 @@ def analyse(inertia_constant: float = nd.G_INERTIA_CONSTANT, load: float = nd.IS
         "steady": {"deviation": main_row["steady_deviation"], "frequency": main_row["steady_frequency"]},
         "simulation": {"method": "classical fourth-order Runge-Kutta, fixed step", "time_step": q(time_step, "s"), "duration": q(duration, "s"),
                        **{key: main_row[key] for key in ("lowest_frequency", "lowest_deviation", "time_of_lowest", "lowest_over_steady", "simulated_first_rate",
-                                                         "final_frequency", "power_at_lowest", "highest_power", "energy_from_rotor",
+                                                         "final_frequency", "power_at_lowest", "highest_power", "energy_from_rotor", "energy_from_rotor_exact",
                                                          "time_at_first_rate_to_steady", "natural_frequency", "damping_ratio")}},
         "trace": {"time": q(run["time"][::every], "s"), "frequency": q(run["frequency"][::every], "Hz"),
                   "mechanical_power": q(run["mechanical_power"][::every], "W")},

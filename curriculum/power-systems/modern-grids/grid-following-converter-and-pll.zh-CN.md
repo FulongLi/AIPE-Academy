@@ -24,7 +24,7 @@
 
 ## 锁相环怎样找到相角
 
-![一个反馈环路的框图：电网电压的相角减去估计相角，表现为 q 轴电压与 d 轴电压之比；PI 控制器把它变成频率修正量，加上额定频率，再由积分器得到估计相角并反馈回去](../../../assets/power-systems/modern-grids/ps14-loop.zh-CN.svg)
+![一个反馈环路的框图：电网电压的相角减去估计相角，表现为 q 轴电压与额定电压之比；PI 控制器把它变成频率修正量，加上额定频率，再由积分器得到估计相角并反馈回去](../../../assets/power-systems/modern-grids/ps14-loop.zh-CN.svg)
 
 *图 2　锁相环：q 轴电压就是它的误差信号。*
 
@@ -44,7 +44,7 @@ $$
 K_p = 2\zeta\omega_n, \qquad K_i = \omega_n^2
 $$
 
-设计把 $$\omega_n$$ 取为 $$2\pi$$ 乘以 20 Hz，并把它称为锁相环的带宽；$$\zeta$$ = 0.707 是假设值。按[反馈、环路增益与稳定裕度](../../foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md)一课的读法，这个环路的相位裕度为 65.5°。
+设计把 $$\omega_n$$ 取为 $$2\pi$$ 乘以 20 Hz，并把它称为锁相环的带宽；闭环的 −3 dB 频率更高，为 41.2 Hz。$$\zeta$$ = 0.707 是假设值。按[反馈、环路增益与稳定裕度](../../foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md)一课的读法，这个环路的相位裕度为 65.5°。
 
 ## 电流给定值与电流限制
 
@@ -82,7 +82,7 @@ d 轴用于有功功率的部分，q 轴就不再拥有。电压较低时，同�
 
 锁相环越快，稳定得越早：100 Hz 时为 7.8 ms，5 Hz 时为 155.8 ms。超调量相同，因为它只取决于 $$\zeta$$。
 
-快是有代价的：100 Hz 的锁相环会短暂报告一个偏离 49.4 Hz 的频率，而电网的频率其实没有变。
+快是有代价的：100 Hz 的锁相环报告的频率会短暂出现偏差，频率偏差达 49.4 Hz，而电网的频率其实没有变。这些都是线性化环路的数值：改用误差的正弦时，相角最多相差 0.09°，49.4 Hz 变为 48.4 Hz。
 
 ## 变换器在此期间注入什么
 
@@ -90,7 +90,7 @@ d 轴用于有功功率的部分，q 轴就不再拥有。电压较低时，同�
 
 *图 5　跳变之后的有功功率和无功功率，锁相环为 20 Hz。*
 
-电流环比锁相环快得多，所以电流始终落在估计的坐标轴上。估计值落后一个误差 $$\varepsilon = \theta_g - \theta$$ 时，电网看到的是转过这个角度的给定值：
+电流环比锁相环快得多，所以电流始终落在估计的坐标轴上。估计值落后一个误差 $$\varepsilon = \theta_g - \theta$$ 时，电网看到的是转过这个角度的给定值，给定值按额定的 $$v_d$$ 计算，与实验脚本一致：
 
 $$
 P + jQ = (P^* + jQ^*)\,e^{j\varepsilon}
@@ -121,9 +121,9 @@ python labs/power-systems/ps_pll.py --bandwidth 5
 python labs/power-systems/ps_pll.py --reactive 4000 --no-sweep
 ```
 
-脚本只需要 Python。它用四阶龙格-库塔法以 50 µs 的固定步长对环路积分，并用解析解核对结果。环路中改用误差的正弦时，相角最多相差 0.09°。
+脚本只需要 Python。它用解析解核对步长为 50 µs 的龙格-库塔积分。
 
-先预测：第三条命令在 10 kW 之外还要求 4 kvar。跳变之后的瞬间，无功功率比 4 kvar 多还是少？
+先预测：第三条命令在 10 kW 之外还要求 4 kvar。跳变之后的瞬间，它是多了还是少了？
 
 ## 自测
 
@@ -145,7 +145,7 @@ python labs/power-systems/ps_pll.py --reactive 4000 --no-sweep
 
 ## AIPE 中的应用
 
-目前还没有 AIPE 工具设计锁相环或跟网型变换器的控制。`labs/power-systems/network_design.py` 记录这台变换器在课程网络中的位置和它的锁相环带宽。
+目前还没有 AIPE 工具设计锁相环或跟网型变换器的控制。`labs/power-systems/network_design.py` 记录这台变换器和它的锁相环带宽。
 
 ## 参考资料
 

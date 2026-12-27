@@ -54,9 +54,12 @@ class RideThrough(course.LessonChecks, unittest.TestCase):
         return [
             f(v(d["grid_alone"]["voltage_bus_2"]), 3, "pu"), f(v(d["converter"]["reactive_current"]), 3, "pu"), f(v(d["converter"]["reactive_current_a"]), 1, "A"),
             f(v(d["converter"]["active_current_a"]), 1, "A"), f(v(d["with_converter"]["voltage_bus_4"]), 3, "pu"),
+            f(v(d["settled"]["voltage_bus_4"]), 3, "pu"), f(v(d["settled"]["reactive_current"]), 3, "pu"),
             f(v(r["reactive_power"]["available"]) / 1e3, 2, "kvar"), f(v(r["reactive_power"]["own_base"]), 3, "pu"), f(v(r["reactive_power"]["common_base"]), 4, "pu"),
             f(v(s["reactance"]), 4, "pu"), percent(s["change_first_order"], 2), f(v(w["reactance"]), 1, "pu"), percent(w["change_first_order"], 1),
+            percent(s["change_by_power_flow"], 2),
             f(v(s["short_circuit_ratio"]), 0), f(v(s["settled"]["voltage"]), 4, "pu"), f(v(s["settled"]["share"]), 2),
+            f(v(s["settled"]["reactive_power"]) / 1e3, 2, "kvar"),
             f(v(w["settled"]["voltage"]), 4, "pu"), f(v(w["settled"]["share"]), 2),
         ]
 
@@ -154,17 +157,48 @@ class RideThrough(course.LessonChecks, unittest.TestCase):
         self.assertEqual([lab.volt_var(x) for x in (1.0, 0.985, 1.015, 0.95, 0.90, 1.05, 1.10)], [0.0, 0.0, 0.0, 1.0, 1.0, -1.0, -1.0])
         self.assertAlmostEqual(lab.volt_var(0.965), 0.5, places=9)
         self.assertAlmostEqual(lab.volt_var(1.035), -0.5, places=9)
-        # Where characteristic and network settle: the reader's two lines.
+        # Where converter and network settle: on the line of the network, and on the characteristic or, where the
+        # characteristic asks for more, on the limit of the rated current at the settled voltage: sqrt((v S)^2 - P^2).
+        rating, full = nd.converter_rating(), v(r["reactive_power"]["available"])
         for item in (s, w):
             settled, change = item["settled"], v(item["change_first_order"])
-            share = (0.98 - v(settled["voltage"])) / 0.03
-            self.assertAlmostEqual(v(settled["share"]), share, places=6)
-            self.assertAlmostEqual(v(settled["voltage"]), 0.95 + change * share, places=6)
-        # The strong bus needs nearly all the reactive power and stays nearly where it was; the weak one needs a quarter.
-        self.assertGreater(v(s["settled"]["share"]), 0.9)
+            asked = (0.98 - v(settled["voltage"])) / 0.03
+            room = math.sqrt((v(settled["voltage"]) * rating) ** 2 - 10e3 ** 2)
+            self.assertAlmostEqual(v(settled["share_asked"]), asked, places=6)
+            self.assertAlmostEqual(v(settled["reactive_power_available"]), room, places=6)
+            self.assertAlmostEqual(v(settled["share"]), min(asked, room / full), places=6)
+            self.assertAlmostEqual(v(settled["reactive_power"]), v(settled["share"]) * full, places=6)
+            self.assertAlmostEqual(v(settled["voltage"]), 0.95 + change * v(settled["share"]), places=6)
+            # In normal operation the converter keeps within its rated current, 1 pu, at the voltage it has.
+            self.assertAlmostEqual(v(settled["current"]), math.hypot(10e3, v(settled["reactive_power"])) / (v(settled["voltage"]) * rating), places=9)
+            self.assertLessEqual(v(settled["current"]), 1.0 + 1e-9)
+        # The strong bus is asked for nearly all the reactive power, gets what the rated current leaves and stays nearly
+        # where it was; the weak one needs a quarter, which the rated current allows.
+        self.assertGreater(v(s["settled"]["share_asked"]), 0.9)
+        self.assertTrue(s["settled"]["at_rated_current"])
+        self.assertAlmostEqual(v(s["settled"]["current"]), 1.0, places=9)
         self.assertLess(v(s["settled"]["raised_by"]), 0.003)
+        self.assertFalse(w["settled"]["at_rated_current"])
         self.assertLess(v(w["settled"]["share"]), 0.3)
         self.assertGreater(v(w["settled"]["raised_by"]), 0.02)
+        # What the characteristic asks for at that bus would need more than the rated current: 4.5 kvar beside 10 kW at 0.952 pu.
+        self.assertGreater(math.hypot(10e3, v(s["settled"]["share_asked"]) * full) / (v(s["settled"]["voltage"]) * rating), 1.03)
+        # The reader's numbers: the rated current at 0.9518 pu leaves 3.44 kvar, a share of 0.71, and x q returns the voltage.
+        self.assertEqual((f(math.sqrt((0.9518 * 11.11) ** 2 - 10.0 ** 2), 2), f(3.44 / 4.84, 2), f(0.95 + 0.0537 * 0.0344, 4)), ("3.44", "0.71", "0.9518"))
+        self.assertEqual((f(v(s["settled"]["voltage"]), 4), f(v(s["settled"]["share"]), 2), f(v(s["settled"]["reactive_power"]) / 1e3, 2)), ("0.9518", "0.71", "3.44"))
+        self.assertEqual((f(v(w["settled"]["voltage"]), 4), f(v(w["settled"]["share"]), 2), f(v(w["settled"]["reactive_power"]) / 1e3, 2)), ("0.9723", "0.26", "1.24"))
+        # The limit of normal operation is the rated current; at nominal voltage it leaves the 4.84 kvar, at the dip threshold nothing beside 10 kW.
+        self.assertAlmostEqual(lab.reactive_available(10e3, 1.0), full, places=9)
+        self.assertAlmostEqual(lab.reactive_available(10e3, nd.DIP_THRESHOLD), 0.0, delta=1e-3)
+        self.assertEqual(f(v(r["reactive_power"]["available_at_undisturbed_voltage"]) / 1e3, 2), "3.38")
+        # Steps 2 to 4 of the worked example: read at the voltage the grid alone leaves, the characteristic asks for 0.504 pu;
+        # reading the voltage its own current helps to hold, the converter settles at the same 0.756 pu with a little less.
+        self.assertEqual((f(v(d["settled"]["voltage_bus_4"]), 3), f(v(d["settled"]["reactive_current"]), 3)), ("0.756", "0.489"))
+        self.assertAlmostEqual(v(d["settled"]["reactive_current"]), 2.0 * (1.0 - v(d["settled"]["voltage_bus_4"])), places=9)
+        self.assertLess(v(d["settled"]["reactive_current"]), v(c["reactive_current"]))
+        # "In this resistive low-voltage network the active current lifts more: the first term of the rise is the larger."
+        self.assertGreater(z4.real * v(c["active_current"]), 2.0 * z4.imag * v(c["reactive_current"]))
+        self.assertGreater(z4.real, z4.imag)
 
     def test_try_it_and_answers(self):
         r, idle, near = self.r, self.idle, self.near
@@ -234,16 +268,24 @@ class RideThrough(course.LessonChecks, unittest.TestCase):
         outputs = self.outputs()
         strip = lambda name: re.sub(r"<[^>]+>", "", outputs[f"{figures.OUT}/{name}"]).replace("&#8203;", "")
         for name in ("ps15-network.svg", "ps15-network.zh-CN.narrow.svg"):
-            for string in ("0.748 pu", "0.756 pu", "0 pu", "0.504 pu", "0.90 pu"):
+            for string in ("0.748 pu", "0.751 pu", "0.756 pu", "0 pu", "0.504 pu", "0.90 pu"):
                 self.assertIn(string, strip(name), name)
         for name in ("ps15-ranges.svg", "ps15-ranges.zh-CN.narrow.svg"):
             for string in ("0.9 pu", "5 %", "2 %"):
                 self.assertIn(string, strip(name), name)
+        # Between the dip threshold and the low edge of the band the figure says what applies.
+        self.assertIn("Between 0.9 and 0.95 pu", " ".join(strip("ps15-ranges.svg").split()))
+        # The single-line diagram shows one state, with the converter's current: bus 2 at 0.751 pu, as the circuit has it.
+        d = self.r["dip"]
+        self.assertEqual((f(v(d["with_converter"]["voltage_bus_2"]), 3), f(v(d["with_converter"]["voltage_bus_4"]), 3)), ("0.751", "0.756"))
+        # The title of the interactive figure holds in every frame: no reactive current at or above the threshold.
+        self.assertTrue(all((v(row["reactive_current"]) > 0.0) == (v(row["voltage"]) < nd.DIP_THRESHOLD) for row in self.r["currents"]))
+        self.assertIn("Below the threshold", outputs[f"{figures.OUT}/ps15-dip.svg"])
         for name in ("ps15-divider.svg", "ps15-divider.zh-CN.narrow.svg"):
             for string in ("0.01 + j0.0437", "0.08 + j0.02", "0.04 + j0.01", "0.751 pu", "0.756 pu", "0.748 pu", "1.03 pu", "16.5 A", "0.0588 + j0.0378"):
                 self.assertIn(string, strip(name), name)
         for name in ("ps15-volt-var.svg", "ps15-volt-var.zh-CN.narrow.svg"):
-            for string in ("4.84 kvar", "0.95 pu", "0.26 %", "8.7 %", "0.9524 pu", "0.92", "0.9723 pu", "0.26", "123"):
+            for string in ("4.84 kvar", "10 kW", "0.95 pu", "0.26 %", "8.7 %", "0.9518 pu", "3.44 kvar", "0.71", "0.9723 pu", "1.24 kvar", "0.26", "123"):
                 self.assertIn(string, strip(name), name)
         # Every figure says that its data are assumed or that it is a calculation, in both languages.
         for name in figures.FIGURES:
@@ -256,8 +298,15 @@ class RideThrough(course.LessonChecks, unittest.TestCase):
             self.assertIn(f"]({target}.md)", en)
             self.assertIn(f"]({target}.zh-CN.md)", zh)
         # The last lesson written so far: it names a previous lesson and no next one.
-        self.assertTrue(en.rstrip().endswith("Previous: [The grid-following converter and its PLL](grid-following-converter-and-pll.md)."))
-        self.assertTrue(zh.rstrip().endswith("上一课：[跟网型变换器及其锁相环](grid-following-converter-and-pll.zh-CN.md)。"))
+        self.assertIn("Previous: [The grid-following converter and its PLL](grid-following-converter-and-pll.md).", en)
+        self.assertIn("上一课：[跟网型变换器及其锁相环](grid-following-converter-and-pll.zh-CN.md)。", zh)
+        # The currents are an active and a reactive one; the q-axis current of the previous lesson has the other sign.
+        for text in (en, zh):
+            self.assertEqual(text.count("$$-i_q$$"), 1)
+            self.assertNotRegex(text.replace("$$-i_q$$", ""), r"i_\{?[dq]")
+            self.assertIn("i_r = \\min", text)
+        self.assertIn("电流给定值", zh)
+        self.assertNotIn("参考值", zh)
         # Riding through, in its four parts.
         self.assertIn("stay connected, limit the current, support the voltage, and return to the power from before", en)
         self.assertIn("保持并网，限制电流，支撑电压，故障切除后恢复到原来的功率", zh)

@@ -326,9 +326,10 @@ def fig_clearing(clearing_time: float | None = None) -> Figure:
     fig.cursor = s * 0.3
     fig.legend([("line", "s1", T("electrical power", "电磁功率")), ("dash", "sec", T(f"mechanical power; angle of no return {deg(limit)}", f"机械功率；不可返回的角度 {deg(limit)}")),
                 ("box", "s2f", T("accelerating area", "加速面积")), ("box", "s1f", T("braking area", "制动面积")), ("line", "s3", T("power angle", "功角"))])
-    fig.note(T(f"The areas are drawn in a lighter shade of their colour. An angle beyond 180{DEGREE} is cut off at the edge of the plot. "
-               f"No damping in the model: a stable swing goes on.",
-               f"图中的面积用同一颜色的浅色画出。超过 180{DEGREE} 的角度在图的边缘处截断。模型里没有阻尼：稳定的摇摆会一直持续。"))
+    fig.note(T(f"The areas are drawn in a lighter shade of their colour. An angle beyond 180{DEGREE} is cut off at the edge of the plot: the area drawn "
+               f"stops there, while the read-out gives the whole area. No damping in the model: a stable swing goes on.",
+               f"图中的面积用同一颜色的浅色画出。超过 180{DEGREE} 的角度在图的边缘处截断：画出的面积到此为止，读数给出的则是全部面积。"
+               f"模型里没有阻尼：稳定的摇摆会一直持续。"))
     return fig
 
 

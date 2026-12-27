@@ -42,10 +42,11 @@ class GridFollowingConverter(course.LessonChecks, unittest.TestCase):
             f(v(ref["i_q_room"]), 1, "A"), f(v(ref["reactive_room"]) / 1e3, 2, "kvar"),
             f(v(pll["natural_frequency"]), 1, PER_S), f(v(pll["kp"]), 1, PER_S), f(v(pll["ki"]), 0, PER_S2),
             f(v(pll["kp_per_volt"]), 3, PER_SV), f(v(pll["ki_per_volt"]), 1, PER_S2V),
-            f(v(pll["phase_margin"]), 1) + DEGREE,
+            f(v(pll["phase_margin"]), 1) + DEGREE, f(v(pll["closed_loop_3db_frequency"]), 1, "Hz"),
             f(v(jump["peak_angle"]), 1) + DEGREE, f(1e3 * v(jump["settling_time"]), 1, "ms"),
             f(1e3 * v(self.row(100.0)["settling_time"]), 1, "ms"), f(1e3 * v(self.row(5.0)["settling_time"]), 1, "ms"),
-            f(v(self.row(100.0)["frequency_peak"]), 1, "Hz"),
+            f(v(self.row(100.0)["frequency_peak"]), 1, "Hz"), f(v(self.row(100.0)["with_sine"]["frequency_peak"]), 1, "Hz"),
+            f(v(jump["with_sine"]["largest_difference"]), 2) + DEGREE,
             f(v(inj["just_after"]["power"]) / 1e3, 2, "kW"), f(v(inj["just_after"]["reactive_power"]) / 1e3, 2, "kvar"),
         ]
 
@@ -66,8 +67,8 @@ class GridFollowingConverter(course.LessonChecks, unittest.TestCase):
     def test_the_plan_s_numbers_come_out_of_the_lab(self):
         quoted = self.quoted()
         self.assertEqual(quoted[:6], ["326.6 V", "20.4 A", "11.11 kVA", "22.7 A", "9.9 A", "4.84 kvar"])
-        self.assertEqual(quoted[6:12], ["125.7 rad/s", "177.7 rad/s", "15791 rad/s\u00b2", "0.544 rad/(s\u00b7V)", "48.4 rad/(s\u00b2\u00b7V)", "65.5" + DEGREE])
-        self.assertEqual(quoted[12:], ["24.2" + DEGREE, "38.9 ms", "7.8 ms", "155.8 ms", "49.4 Hz", "9.40 kW", "3.42 kvar"])
+        self.assertEqual(quoted[6:13], ["125.7 rad/s", "177.7 rad/s", "15791 rad/s\u00b2", "0.544 rad/(s\u00b7V)", "48.4 rad/(s\u00b2\u00b7V)", "65.5" + DEGREE, "41.2 Hz"])
+        self.assertEqual(quoted[13:], ["24.2" + DEGREE, "38.9 ms", "7.8 ms", "155.8 ms", "49.4 Hz", "48.4 Hz", "0.09" + DEGREE, "9.40 kW", "3.42 kvar"])
 
     # ---- the statements the lesson makes
     def test_statements_of_the_lesson(self):
@@ -102,6 +103,24 @@ class GridFollowingConverter(course.LessonChecks, unittest.TestCase):
         w3 = 2.0 * math.pi * v(pll["closed_loop_3db_frequency"])
         closed = (v(pll["kp"]) * 1j * w3 + v(pll["ki"])) / ((1j * w3) ** 2 + v(pll["kp"]) * 1j * w3 + v(pll["ki"]))
         self.assertAlmostEqual(abs(closed) ** 2, 0.5, places=9)
+        # "The natural frequency of 20 Hz, which the design calls the bandwidth, is not the -3 dB frequency: that is 41.2 Hz."
+        self.assertGreater(v(pll["closed_loop_3db_frequency"]), 2.0 * 20.0)
+        for language in ("en", "zh-CN"):
+            self.assertIn("41.2 Hz", self.text(language=language))
+            self.assertIn(MINUS + "3 dB", self.text(language=language))
+        # The numbers of the phase jump are those of the linearised loop; the detector divides the q-axis voltage by the
+        # nominal voltage, which is the sine of the error, and with it the largest reported frequency error is a little smaller.
+        fast = self.row(100.0)
+        self.assertLess(v(fast["with_sine"]["frequency_peak"]), v(fast["frequency_peak"]))
+        self.assertAlmostEqual(v(fast["with_sine"]["frequency_peak"]), v(fast["kp"]) * math.sin(math.radians(20.0)) / (2.0 * math.pi), places=9)
+        self.assertIn("linearised loop", self.text())
+        self.assertIn("线性化环路", self.text(language="zh-CN"))
+        self.assertIn("频率偏差达 49.4 Hz", self.text(language="zh-CN"))
+        self.assertIn("nominal d-axis voltage", pll["loop"])
+        # The references are computed with the nominal d-axis voltage: that makes P + jQ the references turned by the error.
+        self.assertEqual(lab.current_references(10e3, 0.0)[0], 10e3 / (1.5 * lab.d_axis_voltage()))
+        self.assertIn("computed with the nominal $$v_d$$ as in the lab", self.text())
+        self.assertIn("给定值按额定的 $$v_d$$ 计算", self.text(language="zh-CN"))
         # The jump: the estimate overshoots and settles; the loop with the sine agrees within a tenth of a degree.
         self.assertGreater(v(jump["peak_angle"]), 20.0)
         self.assertLess(v(jump["with_sine"]["largest_difference"]), 0.1)
@@ -204,8 +223,9 @@ class GridFollowingConverter(course.LessonChecks, unittest.TestCase):
             for string in ("PLL", "11.11 kVA"):
                 self.assertIn(string, strip(name), name)
         for name in ("ps14-loop.svg", "ps14-loop.zh-CN.narrow.svg"):
-            for string in ("177.7 rad/s", "15791 rad/s\u00b2", "20 Hz", "0.707"):
+            for string in ("177.7 rad/s", "15791 rad/s\u00b2", "20 Hz", "0.707", "vq/V"):
                 self.assertIn(string, strip(name), name)
+            self.assertNotIn("vq/vd", strip(name), name)
         for name in ("ps14-circle.svg", "ps14-circle.zh-CN.narrow.svg"):
             for string in ("22.7 A", "20.4 A", "\u00b19.9 A", "\u00b14.84 kvar", "0.49 kW", "10 kW"):
                 self.assertIn(string, strip(name), name)

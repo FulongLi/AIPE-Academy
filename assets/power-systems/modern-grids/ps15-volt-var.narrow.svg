@@ -1,18 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 724.3" width="290" height="477.38" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 846.97" width="290" height="558.23" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The same characteristic lifts a weak connection by per cents and a strong one hardly at all</title>
-<desc id="figure-desc">A plot of the share of reactive power, from minus one (absorbs all) to plus one (supplies all), against voltage from 0.92 to 1.08 per unit. The characteristic is one below 0.95, falls to zero at 0.98, stays zero up to 1.02 and falls to minus one at 1.05. Two lines start at 0.95 on the zero line. The line of the strong connection is almost upright and meets the characteristic at 0.9524 pu with a share of 0.92. The line of the weak connection, short-circuit ratio 5, leans to the right and meets it at 0.9723 pu with a share of 0.26.</desc>
+<desc id="figure-desc">A plot of the share of reactive power, from minus one (absorbs all) to plus one (supplies all), against voltage from 0.92 to 1.08 per unit. The characteristic is one below 0.95, falls to zero at 0.98, stays zero up to 1.02 and falls to minus one at 1.05. A dashed curve that rises with the voltage and reaches one at nominal voltage is the share the rated current leaves beside 10 kW. Two lines start at 0.95 on the zero line. The line of the strong connection is almost upright and stops at the dashed curve, at 0.9518 pu with a share of 0.71, below the characteristic. The line of the weak connection, short-circuit ratio 5, leans to the right and meets the characteristic at 0.9723 pu with a share of 0.26.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The same characteristic lifts a weak</text>
 <text x="6" y="51.28" class="t">connection by per cents and a strong</text>
 <text x="6" y="76.92" class="t">one hardly at all</text>
-<text x="6" y="101.12" class="s secf">Share of the converter's reactive power</text>
-<text x="6" y="125.32" class="s secf">(4.84 kvar) against the voltage of its bus in</text>
-<text x="6" y="149.52" class="s secf">pu: the characteristic, and the line of each</text>
-<text x="6" y="173.72" class="s secf">connection for a bus that would stand at</text>
-<text x="6" y="197.92" class="s secf">0.95 pu without reactive power.</text>
-<text x="6" y="222.12" class="s secf">Characteristic assumed, not that of a grid</text>
-<text x="6" y="246.32" class="s secf">code; first-order calculation</text>
-<g transform="translate(0 257.4)">
+<text x="6" y="101.12" class="s secf">Share of the reactive power the rating leaves</text>
+<text x="6" y="125.32" class="s secf">at nominal voltage (4.84 kvar beside 10 kW)</text>
+<text x="6" y="149.52" class="s secf">against the voltage of the bus in pu: the</text>
+<text x="6" y="173.72" class="s secf">characteristic, the limit of the rated</text>
+<text x="6" y="197.92" class="s secf">current, and the line of each connection for</text>
+<text x="6" y="222.12" class="s secf">a bus that would stand at 0.95 pu without</text>
+<text x="6" y="246.32" class="s secf">reactive power. Characteristic assumed, not</text>
+<text x="6" y="270.52" class="s secf">that of a grid code; first-order calculation</text>
+<g transform="translate(0 281.6)">
 <rect x="197.5" y="20.03" width="93" height="190" class="accent" style="stroke:none"/>
 <line x1="58" y1="194.19" x2="430" y2="194.19" class="grid thin"/>
 <text x="48.9" y="200.04" class="s secf num" text-anchor="end">−1</text>
@@ -28,25 +29,31 @@
 <text x="197.5" y="230.89" class="s secf num" text-anchor="middle">0.98</text>
 <text x="290.5" y="230.89" class="s secf num" text-anchor="middle">1.02</text>
 <text x="360.25" y="230.89" class="s secf num" text-anchor="middle">1.05</text>
+<polyline points="58,80.38 62.65,78.67 67.3,77.03 71.95,75.45 76.6,73.94 81.25,72.47 85.9,71.05 90.55,69.67 95.2,68.33 99.85,67.03 104.5,65.76 109.15,64.51 113.8,63.29 118.45,62.1 123.1,60.94 127.75,59.79 132.4,58.67 137.05,57.56 141.7,56.47 146.35,55.41 151,54.35 155.65,53.32 160.3,52.3 164.95,51.29 169.6,50.3 174.25,49.32 178.9,48.35 183.55,47.39 188.2,46.45 192.85,45.52 197.5,44.59 202.15,43.68 206.8,42.78 211.45,41.88 216.1,41 220.75,40.12 225.4,39.25 230.05,38.39 234.7,37.54 239.35,36.7 244,35.86" class="sec dash"/>
 <polyline points="58,35.86 127.75,35.86 197.5,115.03 290.5,115.03 360.25,194.19 430,194.19" class="s3 thick"/>
 <polyline points="121.7,194.19 133.8,35.86" class="s1 thick"/>
-<circle cx="133.32" cy="42.18" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="132.05" cy="58.75" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <polyline points="58,142.27 330.44,35.86" class="s2 thick"/>
 <circle cx="179.64" cy="94.76" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="244" y="162.53" class="s secf" text-anchor="middle">dead band</text>
 <text x="138.37" y="162.53" class="s" text-anchor="start">strong</text>
 <text x="330.44" y="28.27" class="s" text-anchor="middle">weak, ratio 5</text>
 </g>
-<g transform="translate(0 503.23)">
+<g transform="translate(0 527.43)">
 <line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s3 thick"/>
 <text x="48.48" y="52.57" class="s">characteristic of the converter</text>
-<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="s1 thick"/>
-<text x="48.48" y="78.44" class="s">strong: bus 4, ratio 123</text>
-<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="s2 thick"/>
-<text x="48.48" y="104.31" class="s">weak connection, ratio 5</text>
-<text x="6" y="135.19" class="s secf">All the reactive power moves the strong bus</text>
-<text x="6" y="159.39" class="s secf">by 0.26 % and the weak one by 8.7 %. Settled:</text>
-<text x="6" y="183.59" class="s secf">strong 0.9524 pu with a share of 0.92; weak</text>
-<text x="6" y="207.79" class="s secf">0.9723 pu with 0.26.</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="sec dash thick"/>
+<text x="48.48" y="78.44" class="s">rated current beside 10 kW</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="s1 thick"/>
+<text x="48.48" y="104.31" class="s">strong: bus 4, ratio 123</text>
+<line x1="6" y1="124.84" x2="39.38" y2="124.84" class="s2 thick"/>
+<text x="48.48" y="130.18" class="s">weak connection, ratio 5</text>
+<text x="6" y="161.06" class="s secf">By the first-order rule at nominal voltage</text>
+<text x="6" y="185.26" class="s secf">all 4.84 kvar would move the strong bus by</text>
+<text x="6" y="209.46" class="s secf">0.26 % and the weak one by 8.7 %. Settled:</text>
+<text x="6" y="233.66" class="s secf">strong 0.9518 pu with 3.44 kvar, a share of</text>
+<text x="6" y="257.86" class="s secf">0.71, all the rated current leaves there;</text>
+<text x="6" y="282.06" class="s secf">weak 0.9723 pu with 1.24 kvar, a share of</text>
+<text x="6" y="306.26" class="s secf">0.26.</text>
 </g>
 </svg>

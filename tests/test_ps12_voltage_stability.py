@@ -47,6 +47,11 @@ class VoltageStability(course.LessonChecks, unittest.TestCase):
     def setUpClass(cls):
         cls.r = lab.analyse()
 
+    @staticmethod
+    def cable_alone() -> str:
+        """The far-end voltage of the cable lesson: cable A alone behind a sending end at nominal voltage."""
+        return f(ps_lines.far_end(nd.cable_impedance(nd.CABLE_A_LENGTH), nd.load()), 3, "pu")
+
     def rows(self) -> dict:
         return {v(row["signed_power_factor"]): row for row in self.r["against_power_factor"]}
 
@@ -56,7 +61,7 @@ class VoltageStability(course.LessonChecks, unittest.TestCase):
         rows = self.rows()
         return [
             f"{v(s['r']):.4f} + j{v(s['x']):.4f} pu", kva(s["short_circuit_power"], 0),
-            f(v(op["upper"]), 3, "pu"), f(v(op["lower"]), 3, "pu"),
+            f(v(op["upper"]), 3, "pu"), f(v(op["lower"]), 3, "pu"), self.cable_alone(),
             kw(top["power"]), f(v(top["voltage"]), 3, "pu"), kva(top["apparent"]), pc(v(top["share_of_short_circuit_power"])), f(v(top["times_the_load"]), 1),
             f(v(s["angle"]), 1) + DEGREE, f(v(r["load"]["angle"]), 1) + DEGREE,
             kw(rows[1.0]["limit"]), f(v(rows[1.0]["voltage"]), 3, "pu"), kw(rows[-0.95]["limit"]), f(v(rows[-0.95]["voltage"]), 3, "pu"),
@@ -111,8 +116,19 @@ class VoltageStability(course.LessonChecks, unittest.TestCase):
             self.assertAlmostEqual(abs(voltage + z * (s / voltage).conjugate()), 1.0, places=12)
             across = z.imag * s.real - z.real * s.imag
             self.assertAlmostEqual((voltage + along / voltage) ** 2 + (across / voltage) ** 2, 1.0, places=12)
-        # The upper solution is the far-end voltage of the cable lesson.
+        # The upper solution is the far-end voltage by the formula of the cable lesson, for the whole path. That lesson
+        # had cable A alone and found 0.963 pu; with the grid and T1 in the path as well it is lower.
         self.assertAlmostEqual(v(op["upper"]), ps_lines.far_end(z, s), places=12)
+        self.assertEqual(self.cable_alone(), "0.963 pu")
+        self.assertLess(v(op["upper"]), ps_lines.far_end(nd.cable_impedance(nd.CABLE_A_LENGTH), nd.load()))
+        self.assertGreater(abs(z), abs(nd.cable_impedance(nd.CABLE_A_LENGTH)))
+        self.assertIn("0.963 pu", (course.ROOT / "curriculum/power-systems/ac-power-networks/lines-and-cables.md").read_text(encoding="utf-8"))
+        # "A leading load can take more" than half the short-circuit power behind a pure reactance: at 0.95 leading, 68 %.
+        phi = -math.acos(0.95)
+        self.assertGreater(1.0 / (2.0 * (1.0 + math.cos(math.pi / 2.0 - phi))), 0.6)
+        for language, phrase in (("en", "a leading load can take more"), ("zh-CN", "超前的负载还能更多")):
+            self.assertIn(phrase, self.text(language=language))
+        self.assertNotRegex(self.text(language="zh-CN"), "压降(?!落)")
         # The nose: S_max = S_sc / (2 (1 + cos(theta - phi))) and V = E / (2 cos((theta - phi) / 2)).
         theta, phi = cmath.phase(z), math.acos(0.9)
         self.assertAlmostEqual(v(top["apparent"]), nd.fault_level(3) / (2.0 * (1.0 + math.cos(theta - phi))), places=6)

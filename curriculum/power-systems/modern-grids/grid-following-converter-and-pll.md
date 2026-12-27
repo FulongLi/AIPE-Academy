@@ -24,7 +24,7 @@ All parameters are representative and assumed; every result is a model result, n
 
 ## How the PLL finds the angle
 
-![A block diagram of a feedback loop: the angle of the grid voltage minus the estimated angle appears as the q-axis voltage over the d-axis voltage; a PI controller turns it into a frequency correction, the nominal frequency is added, and an integrator gives the estimated angle, which is fed back](../../../assets/power-systems/modern-grids/ps14-loop.svg)
+![A block diagram of a feedback loop: the angle of the grid voltage minus the estimated angle appears as the q-axis voltage over the nominal voltage; a PI controller turns it into a frequency correction, the nominal frequency is added, and an integrator gives the estimated angle, which is fed back](../../../assets/power-systems/modern-grids/ps14-loop.svg)
 
 *Figure 2. The phase-locked loop: the q-axis voltage is its error signal.*
 
@@ -44,7 +44,7 @@ $$
 K_p = 2\zeta\omega_n, \qquad K_i = \omega_n^2
 $$
 
-The design sets $$\omega_n$$ to $$2\pi$$ times 20 Hz and calls that the bandwidth of its PLL; $$\zeta$$ = 0.707 is assumed. Read as in [Feedback, loop gain and stability margins](../../foundations/signals/feedback-loop-gain-and-stability-margins.md), the loop has a phase margin of 65.5°.
+The design sets $$\omega_n$$ to $$2\pi$$ times 20 Hz and calls that the bandwidth of its PLL; the −3 dB frequency of the closed loop is higher, 41.2 Hz. $$\zeta$$ = 0.707 is assumed. Read as in [Feedback, loop gain and stability margins](../../foundations/signals/feedback-loop-gain-and-stability-margins.md), the loop has a phase margin of 65.5°.
 
 ## Current references and the current limit
 
@@ -82,7 +82,7 @@ When a line trips, the angle of the voltage at a bus jumps. The PLL sees a q-axi
 
 A faster PLL settles sooner: after 7.8 ms at 100 Hz, against 155.8 ms at 5 Hz. The overshoot is the same, because it depends on $$\zeta$$ alone.
 
-Speed has a price: the PLL of 100 Hz reports a frequency 49.4 Hz off for a moment, although the grid's frequency never changed.
+Speed has a price: the PLL of 100 Hz reports a frequency 49.4 Hz off for a moment, although the grid's frequency never changed. These are numbers of the linearised loop: with the sine of the error the angle differs by 0.09° at most and the 49.4 Hz becomes 48.4 Hz.
 
 ## What the converter injects meanwhile
 
@@ -90,7 +90,7 @@ Speed has a price: the PLL of 100 Hz reports a frequency 49.4 Hz off for a momen
 
 *Figure 5. Active and reactive power after the jump, with the PLL of 20 Hz.*
 
-The current loop is much faster than the PLL, so the currents sit on the estimated axes all the time. While the estimate is behind by the error $$\varepsilon = \theta_g - \theta$$, the grid sees the references turned by that angle:
+The current loop is much faster than the PLL, so the currents sit on the estimated axes all the time. While the estimate is behind by the error $$\varepsilon = \theta_g - \theta$$, the grid sees the references, computed with the nominal $$v_d$$ as in the lab, turned by that angle:
 
 $$
 P + jQ = (P^* + jQ^*)\,e^{j\varepsilon}
@@ -121,9 +121,9 @@ python labs/power-systems/ps_pll.py --bandwidth 5
 python labs/power-systems/ps_pll.py --reactive 4000 --no-sweep
 ```
 
-The script needs only Python. It integrates the loop by a fourth-order Runge-Kutta method with a fixed step of 50 µs and checks the result against the closed-form solution. With the sine of the error in the loop the angle differs by 0.09° at most.
+The script needs only Python. It checks its Runge-Kutta integration (steps of 50 µs) against the closed-form solution.
 
-Predict first: the third command asks for 4 kvar beside the 10 kW. Just after the jump, is the reactive power more or less than 4 kvar?
+Predict first: the third command asks for 4 kvar beside the 10 kW. Just after the jump, is it more or less?
 
 ## Check yourself
 
@@ -145,7 +145,7 @@ Predict first: the third command asks for 4 kvar beside the 10 kW. Just after th
 
 ## Where AIPE uses this
 
-No AIPE tool designs a PLL or the control of a grid-following converter yet. `labs/power-systems/network_design.py` holds the converter's place in the course network and the bandwidth of its PLL.
+No AIPE tool designs a PLL or the control of a grid-following converter yet. `labs/power-systems/network_design.py` holds the converter and the bandwidth of its PLL.
 
 ## Sources
 

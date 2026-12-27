@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 386.43" width="720" height="632.34" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">A fault on the neighbouring feeder leaves the converter a dip, not an interruption</title>
-<desc id="figure-desc">A single-line diagram from top to bottom. The grid feeds bus 1 at 11 kV and, through the transformer T1, bus 2 at 400 V. From bus 2 cable A leads to bus 3, where a fault joins the three phases and the voltage is zero. Bus 2 keeps 0.748 pu. Cable B leads from bus 2 to bus 4, where the converter stays connected and holds 0.756 pu with its own current.</desc>
+<desc id="figure-desc">A single-line diagram from top to bottom. The grid feeds bus 1 at 11 kV and, through the transformer T1, bus 2 at 400 V. From bus 2 cable A leads to bus 3, where a fault joins the three phases and the voltage is zero. Bus 2 keeps 0.751 pu. Cable B leads from bus 2 to bus 4, where the converter stays connected and holds 0.756 pu with its own current. Without the converter both buses would keep 0.748 pu.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">A fault on the neighbouring feeder leaves the converter a dip, not an interruption</text>
 <text x="6" y="22.55" class="s secf">Single-line diagram of the course network during a three-phase fault at bus 3, with the voltage of each</text>
-<text x="6" y="33.18" class="s secf">400 V bus in per unit of nominal. Load neglected, generator set off. Calculated from assumed data, not</text>
-<text x="6" y="43.82" class="s secf">measured</text>
+<text x="6" y="33.18" class="s secf">400 V bus in per unit of nominal while the converter feeds in its current. Load neglected, generator set</text>
+<text x="6" y="43.82" class="s secf">off. Calculated from assumed data, not measured</text>
 <g transform="translate(0 24.36)">
 <rect x="251.68" y="275.5" width="53.3" height="39" rx="2.44" class="accent f"/>
 <polyline points="174.33,61 174.33,87" class="ink"/>
@@ -58,7 +58,7 @@
 <text x="219.83" y="68.94" class="secf" text-anchor="start">11 kV</text>
 <text x="198.38" y="115.98" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="336.83" y="163.01" class="" text-anchor="start">bus 2</text>
-<text x="336.83" y="172.94" class="secf" text-anchor="start">0.748 pu</text>
+<text x="336.83" y="172.94" class="secf" text-anchor="start">0.751 pu</text>
 <text x="109.33" y="219.98" class="" text-anchor="end">cable A</text>
 <text x="89.83" y="254.01" class="" text-anchor="end">bus 3</text>
 <text x="89.83" y="263.94" class="secf" text-anchor="end">0 pu</text>
@@ -71,7 +71,7 @@
 </g>
 <g transform="translate(0 349.03)">
 <text x="6" y="10.63" class="s secf">The grid alone leaves 0.748 pu at bus 2 and bus 4. The converter then gives 0.504 pu of its rated</text>
-<text x="6" y="21.27" class="s secf">current as reactive current and keeps 0.90 pu of active current: bus 4 rises to 0.756 pu. Its</text>
-<text x="6" y="31.9" class="s secf">characteristic is assumed.</text>
+<text x="6" y="21.27" class="s secf">current as reactive current and keeps 0.90 pu of active current: bus 2 rises to 0.751 pu and bus 4 to</text>
+<text x="6" y="31.9" class="s secf">0.756 pu, the values drawn. Its characteristic is assumed.</text>
 </g>
 </svg>

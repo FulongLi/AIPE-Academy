@@ -38,7 +38,7 @@ $$
 V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2 + \lvert z \rvert^2\,(p^2 + q^2) = 0
 $$
 
-It has two solutions. For the load of the design, 40 kW at a power factor of 0.9 lagging, they are 0.949 pu and 0.052 pu: a high voltage with a small current, or the reverse. The upper one is the far-end voltage of [the cable lesson](../ac-power-networks/lines-and-cables.md).
+It has two solutions. For the load of the design, 40 kW at a power factor of 0.9 lagging, they are 0.949 pu and 0.052 pu: a high voltage with a small current, or the reverse. The upper one is below the 0.963 pu of [the cable lesson](../ac-power-networks/lines-and-cables.md), cable A alone: here the grid and T1 are in the path too.
 
 As the power grows the two approach, and at 205.4 kW they meet at 0.502 pu, the nose of the curve. Beyond it there is no real solution.
 
@@ -54,7 +54,7 @@ $$
 S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}, \qquad V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
 $$
 
-The limit is a share of the short-circuit power, set by the angle between the two impedances. Behind a pure reactance, at unity power factor, that angle is 90° and the limit is half the short-circuit power. Here $$\theta$$ = 35.3° and $$\varphi$$ = 25.8° lie close together: 228.2 kVA, 25.2 % of it.
+The limit is a share of the short-circuit power, set by the angle between the two impedances. Behind a pure reactance, at unity power factor, that angle is 90° and the limit is half the short-circuit power; a leading load can take more. Here $$\theta$$ = 35.3° and $$\varphi$$ = 25.8° lie close together: 228.2 kVA, 25.2 % of it.
 
 At the nose the impedance of the load has the magnitude of $$z$$.
 
@@ -112,7 +112,7 @@ python labs/power-systems/ps_voltage_stability.py --compensation 1
 python labs/power-systems/ps_voltage_stability.py --power 220e3
 ```
 
-The script needs only Python. It puts both voltages back into the circuit and compares its limit with the point at which the power flow stops.
+The script needs only Python. It compares its limit with the point at which the power flow stops.
 
 Predict first: the third command asks for 220 kW. What does the lab answer, and what when `--compensation 1` is added?
 

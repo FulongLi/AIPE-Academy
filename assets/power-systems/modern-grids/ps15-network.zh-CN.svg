@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 365.16" width="720" height="597.54" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">相邻馈线上的故障留给变换器的是电压跌落，不是断电</title>
-<desc id="figure-desc">一幅自上而下的单线图。电网接到 11 kV 的母线 1，经变压器 T1 接到 400 V 的母线 2。电缆 A 从母线 2 通向母线 3，那里三相短路，电压为零。母线 2 保持 0.748 pu。电缆 B 从母线 2 通向母线 4，变换器保持并网，靠自身的电流把母线 4 维持在 0.756 pu。</desc>
+<desc id="figure-desc">一幅自上而下的单线图。电网接到 11 kV 的母线 1，经变压器 T1 接到 400 V 的母线 2。电缆 A 从母线 2 通向母线 3，那里三相短路，电压为零。母线 2 保持 0.751 pu。电缆 B 从母线 2 通向母线 4，变换器保持并网，靠自身的电流把母线 4 维持在 0.756 pu。没有变换器时两条母线都只剩 0.748 pu。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">相邻馈线上的故障留给变换器的是电压跌落，不是断电</text>
-<text x="6" y="22.55" class="s secf">母线 3 三相短路期间课程网络的单线图，标出各 400 V 母线的电压（以额定电压为基准的标幺值）。忽略负载，发电机组断开。</text>
-<text x="6" y="33.18" class="s secf">由假设数据计算，不是测量值</text>
+<text x="6" y="22.55" class="s secf">母线 3 三相短路期间课程网络的单线图，标出变换器注入电流时各 400 V 母线的电压（以额定电压为基准的标幺值）。忽略负</text>
+<text x="6" y="33.18" class="s secf">载，发电机组断开。由假设数据计算，不是测量值</text>
 <g transform="translate(0 13.73)">
 <rect x="252.95" y="275.5" width="53.3" height="39" rx="2.44" class="accent f"/>
 <polyline points="175.6,61 175.6,87" class="ink"/>
@@ -57,7 +57,7 @@
 <text x="221.1" y="68.94" class="secf" text-anchor="start">11 kV</text>
 <text x="199.65" y="115.98" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="338.1" y="163.01" class="" text-anchor="start">母线 2</text>
-<text x="338.1" y="172.94" class="secf" text-anchor="start">0.748 pu</text>
+<text x="338.1" y="172.94" class="secf" text-anchor="start">0.751 pu</text>
 <text x="110.6" y="219.98" class="" text-anchor="end">电缆 A</text>
 <text x="91.1" y="254.01" class="" text-anchor="end">母线 3</text>
 <text x="91.1" y="263.94" class="secf" text-anchor="end">0 pu</text>
@@ -70,6 +70,6 @@
 </g>
 <g transform="translate(0 338.39)">
 <text x="6" y="10.63" class="s secf">仅由电网供电时，母线 2 和母线 4 剩下 0.748 pu。变换器随即提供额定电流 0.504 pu 的无功电流，并保持 0.90 pu 的有功</text>
-<text x="6" y="21.27" class="s secf">电流：母线 4 升到 0.756 pu。它的特性是假设的。</text>
+<text x="6" y="21.27" class="s secf">电流：母线 2 升到 0.751 pu，母线 4 升到 0.756 pu，即图中标出的值。它的特性是假设的。</text>
 </g>
 </svg>

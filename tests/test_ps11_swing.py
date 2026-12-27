@@ -11,6 +11,7 @@ import lesson_checks as course
 from lesson_checks import MINUS, f, v
 
 import network_design as nd  # noqa: E402
+import ps_protection  # noqa: E402
 import ps_swing as lab  # noqa: E402
 import ps11_swing as figures  # noqa: E402
 
@@ -40,6 +41,8 @@ class SwingEquation(course.LessonChecks, unittest.TestCase):
         cls.r = lab.analyse()
         cls.half = lab.analyse(power=24e3, sweep=False)
         cls.heavy = lab.analyse(inertia_constant=2.0, sweep=False)
+        # The incomer relay of the overcurrent lesson at a three-phase fault at bus 2, with the settings of that lesson.
+        cls.incomer = ps_protection.analyse(sweep=False)["checks_at"]["largest"]
 
     def row(self, clearing_time: float) -> dict:
         return next(row for row in self.r["against_clearing_time"] if v(row["clearing_time"]) == clearing_time)
@@ -57,6 +60,7 @@ class SwingEquation(course.LessonChecks, unittest.TestCase):
             deg(v(c["critical_angle"])), f(v(c["accelerating_area"]), 3, AREA), f(v(c["critical_time"]), 3, "s"),
             f(v(s["just_below"]["clearing_time"]), 3, "s"), f(v(s["just_above"]["clearing_time"]), 3, "s"),
             f(v(shown["clearing_time"]), 3, "s"), deg(v(shown["clearing_angle"])), deg(v(shown["largest_angle"])),
+            f(v(self.incomer["incomer_time"]), 3, "s"),
         ]
 
     # ---- the givens are the running design, and the lab restates none of it
@@ -130,6 +134,23 @@ class SwingEquation(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(m["acceleration_during_fault"]), math.degrees(omega * pm / (2.0 * h)), places=6)
         self.assertEqual(f(v(m["acceleration_during_fault"]), 0), "7200")
 
+    def test_time_graded_protection_is_too_slow(self):
+        c, incomer = self.r["criterion"], self.incomer
+        # "The incomer relay needs 0.223 s for a fault at bus 2": longer than the critical 0.171 s of G at 48 kW.
+        self.assertIn("bus 2", incomer["fault"])
+        self.assertTrue(incomer["incomer_operates"])
+        self.assertEqual((f(v(incomer["incomer_time"]), 3, "s"), f(v(c["critical_time"]), 3, "s")), ("0.223 s", "0.171 s"))
+        self.assertGreater(v(incomer["incomer_time"]), v(c["critical_time"]))
+        # "With those settings the set would fall out of step": stepped in time, a fault of that length loses the machine.
+        case = lab.analyse(clearing_time=v(incomer["incomer_time"]), sweep=False)["case"]
+        self.assertFalse(case["stable"] or case["simulation"]["stable"])
+        for language, phrase in (("en", "too slow"), ("zh-CN", "太慢")):
+            self.assertIn("0.223 s", self.text(language=language))
+            self.assertIn(phrase, self.text(language=language))
+        # The stiff source follows from holding bus 2 at 1 pu and is not 1 pu itself.
+        self.assertLess(self.r["before_fault"]["source"]["abs"], 0.99)
+        self.assertEqual(v(self.r["inputs"]["terminal_voltage"]), 1.0)
+
     def test_the_simulation_agrees_with_the_criterion(self):
         s, c = self.r["simulation"], self.r["criterion"]
         self.assertIn("midpoint", s["method"])
@@ -173,6 +194,12 @@ class SwingEquation(course.LessonChecks, unittest.TestCase):
         row = self.row(0.1)
         growth = 0.5 * v(r["model"]["acceleration_during_fault"]) * 0.1 ** 2
         self.assertAlmostEqual(v(r["before_fault"]["power_angle"]) + growth, v(row["clearing_angle"]), places=9)
+        # Answer 2 gives the equation its turning point solves: P_m (d_m - d_0) = P_max (cos d_c - cos d_m).
+        machine = lab.machine()
+        turn, cleared = math.radians(v(row["largest_angle"])), math.radians(v(row["clearing_angle"]))
+        self.assertAlmostEqual(machine.pm * (turn - machine.delta0), machine.pmax * (math.cos(cleared) - math.cos(turn)), places=9)
+        for language in ("en", "zh-CN"):
+            self.assertIn("P_m(\\delta_m - \\delta_0) = P_{max}(\\cos\\delta_c - \\cos\\delta_m)", self.text(language=language))
         answers = [
             # 1: 24 kW at the same power factor.
             current(b["current"]), f(b["emf"]["abs"], 3, "pu"), f(b["source"]["abs"], 3, "pu"), f(v(b["largest_power"]), 3, "pu"),
@@ -224,6 +251,7 @@ class SwingEquation(course.LessonChecks, unittest.TestCase):
             for file, content in self.frame_texts("ps11-clearing", step).items():
                 said = "".join(content.split()) if ".zh-CN" in file else " ".join(content.split())   # the note is wrapped
                 self.assertIn("在图的边缘处截断" if ".zh-CN" in file else "cut off at the edge of the plot", said, file)
+                self.assertIn("读数给出的则是全部面积" if ".zh-CN" in file else "the read-out gives the whole area", said, file)
 
     def test_figures_show_what_the_lab_computes(self):
         outputs = self.outputs()

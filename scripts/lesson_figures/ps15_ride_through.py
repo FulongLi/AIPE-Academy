@@ -53,21 +53,22 @@ def fig_network() -> Figure:
     d = result()["dip"]
     c = d["converter"]
     alone, with_current = pu(d["grid_alone"]["voltage_bus_2"]), pu(d["with_converter"]["voltage_bus_4"])
+    two = pu(d["with_converter"]["voltage_bus_2"])
     fig = Figure(430, T("A fault on the neighbouring feeder leaves the converter a dip, not an interruption",
                         "相邻馈线上的故障留给变换器的是电压跌落，不是断电"),
-                 T("Single-line diagram of the course network during a three-phase fault at bus 3, with the voltage of each 400 V bus in per unit of nominal. "
-                   "Load neglected, generator set off. Calculated from assumed data, not measured",
-                   "母线 3 三相短路期间课程网络的单线图，标出各 400 V 母线的电压（以额定电压为基准的标幺值）。忽略负载，发电机组断开。由假设数据计算，不是测量值"),
+                 T("Single-line diagram of the course network during a three-phase fault at bus 3, with the voltage of each 400 V bus in per unit of nominal "
+                   "while the converter feeds in its current. Load neglected, generator set off. Calculated from assumed data, not measured",
+                   "母线 3 三相短路期间课程网络的单线图，标出变换器注入电流时各 400 V 母线的电压（以额定电压为基准的标幺值）。忽略负载，发电机组断开。由假设数据计算，不是测量值"),
                  T(f"A single-line diagram from top to bottom. The grid feeds bus 1 at 11 kV and, through the transformer T1, bus 2 at 400 V. From bus 2 cable A "
-                   f"leads to bus 3, where a fault joins the three phases and the voltage is zero. Bus 2 keeps {alone}. Cable B leads from bus 2 to bus 4, "
-                   f"where the converter stays connected and holds {with_current} with its own current.",
+                   f"leads to bus 3, where a fault joins the three phases and the voltage is zero. Bus 2 keeps {two}. Cable B leads from bus 2 to bus 4, "
+                   f"where the converter stays connected and holds {with_current} with its own current. Without the converter both buses would keep {alone}.",
                    f"一幅自上而下的单线图。电网接到 11 kV 的母线 1，经变压器 T1 接到 400 V 的母线 2。电缆 A 从母线 2 通向母线 3，那里三相短路，电压为零。"
-                   f"母线 2 保持 {alone}。电缆 B 从母线 2 通向母线 4，变换器保持并网，靠自身的电流把母线 4 维持在 {with_current}。"))
+                   f"母线 2 保持 {two}。电缆 B 从母线 2 通向母线 4，变换器保持并网，靠自身的电流把母线 4 维持在 {with_current}。没有变换器时两条母线都只剩 {alone}。"))
     sch = Schematic(fig, y=22)
     sch.part("grid", (10, 3), "down", label=T("grid", "电网"), side="left")
     sch.bus((7, 3), 6, label=bus(1), value="11 kV")
     t1 = sch.part("transformer_2w", (10, 7), inside=("delta", "star_earthed"), label=sym("T", "1"))
-    bus2 = sch.bus((2, 11), 20, label=bus(2), value=alone)
+    bus2 = sch.bus((2, 11), 20, label=bus(2), value=two)
     sch.wire((10, 3), t1.pin("p"))
     sch.wire(t1.pin("s"), bus2.point(8))
     cable_a = sch.part("impedance", (6, 15), label=T("cable A", "电缆 A"), side="left")
@@ -84,9 +85,10 @@ def fig_network() -> Figure:
     sch.wire(bus4.point(2), conv.pin("a"))
     sch.draw()
     fig.note(T(f"The grid alone leaves {alone} at bus 2 and bus 4. The converter then gives {pu(c['reactive_current'])} of its rated current as reactive "
-               f"current and keeps {pu(c['active_current'], 2)} of active current: bus 4 rises to {with_current}. Its characteristic is assumed.",
+               f"current and keeps {pu(c['active_current'], 2)} of active current: bus 2 rises to {two} and bus 4 to {with_current}, the values drawn. "
+               f"Its characteristic is assumed.",
                f"仅由电网供电时，母线 2 和母线 4 剩下 {alone}。变换器随即提供额定电流 {pu(c['reactive_current'])} 的无功电流，并保持 {pu(c['active_current'], 2)} 的有功电流："
-               f"母线 4 升到 {with_current}。它的特性是假设的。"))
+               f"母线 2 升到 {two}，母线 4 升到 {with_current}，即图中标出的值。它的特性是假设的。"))
     return fig
 
 
@@ -130,8 +132,11 @@ def fig_ranges() -> Figure:
             fig.text(plot.x, y + s * (1.0 + 1.4 * line), text, "s num")
         fig.add(f'<rect x="{plot.px(low):.2f}" y="{y + s * (1.4 * deep + 0.1):.2f}" width="{plot.px(high) - plot.px(low):.2f}" height="{bar:.2f}" class="{cls}" style="stroke:none"/>')
     fig.cursor = s * 1.6
-    fig.note(T("A grid code also gives ranges of frequency, times, and limits of power quality; the design holds none of these, and none is drawn.",
-               "并网导则还规定频率范围、时间和电能质量限值；本设计不含这些量，图中也不画。"))
+    fig.note(T(f"Between {threshold:.1f} and {1.0 - band:.2f} pu the voltage is outside the assumed band and above the assumed dip threshold: normal operation "
+               f"continues and the reactive-power characteristic acts. A grid code also gives ranges of frequency, times, and limits of power quality; the design "
+               f"holds none of these, and none is drawn.",
+               f"在 {threshold:.1f} 到 {1.0 - band:.2f} pu 之间，电压已超出假设的电压允许范围，但仍高于假设的跌落阈值：继续按正常运行处理，无功功率随电压变化的特性起作用。"
+               f"并网导则还规定频率范围、时间和电能质量限值；本设计不含这些量，图中也不画。"))
     return fig
 
 
@@ -216,8 +221,8 @@ def fig_dip(voltage: float | None = None) -> Figure:
     height = top + side + s * 3.0 + st * 1.5 * 3 + 4.0
     values = dip_readouts(voltage)
     active, reactive = v(row["active_current"]), v(row["reactive_current"])
-    fig = Figure(height, T("In a dip the reactive current comes first, and the active current takes what the limit leaves",
-                           "电压跌落时无功电流优先，有功电流只用限值剩下的余量"),
+    fig = Figure(height, T("Below the threshold the reactive current comes first and the active current takes what the limit leaves",
+                           "低于阈值时无功电流优先，有功电流只用限值剩下的余量"),
                  T(f"The converter's currents, RMS, per unit of its rated {nd.converter_rated_current():.2f} A. Left: reactive against active current, equal scales, "
                    f"inside the limit of {limit:.1f} pu. Right: both against the voltage that remains. The characteristic and the limit are assumed, not those of a grid code",
                    f"变换器的电流，有效值，以额定电流 {nd.converter_rated_current():.2f} A 为基准的标幺值。左：无功电流对有功电流，两轴比例相同，位于 {limit:.1f} pu 的限值之内。"
@@ -294,30 +299,39 @@ def dip_step(voltage: float) -> dict:
 
 # ----------------------------------------------------------------------------- reactive power against voltage, strong and weak
 
+def kvar(quantity: dict) -> str:
+    return f"{v(quantity) / 1e3:.2f} kvar"
+
+
 def fig_volt_var() -> Figure:
     r = result()
     s = size("small")
     strong, row = r["strong"], weak()
     dead, full = nd.VOLT_VAR_DEADBAND, nd.VOLT_VAR_FULL
     undisturbed = v(r["inputs"]["undisturbed_voltage"])
-    kvar = f"{v(r['reactive_power']['available']) / 1e3:.2f} kvar"
+    power = v(r["inputs"]["active_power"])
+    all_of_it = kvar(r["reactive_power"]["available"])
+    kw = f"{power / 1e3:.0f} kW"
     ratio = v(row["short_circuit_ratio"])
+    st, wk = strong["settled"], row["settled"]
     top = s * 1.2
     fig = Figure(top + 190.0 + s * 2.2, T("The same characteristic lifts a weak connection by per cents and a strong one hardly at all",
                                           "同一条特性能把弱连接的电压抬高几个百分点，对强连接几乎不起作用"),
-                 T(f"Share of the converter's reactive power ({kvar}) against the voltage of its bus in pu: the characteristic, and the line of each connection "
-                   f"for a bus that would stand at {undisturbed:.2f} pu without reactive power. Characteristic assumed, not that of a grid code; first-order calculation",
-                   f"变换器无功功率（{kvar}）的投入比例随其母线电压（pu）的变化：特性曲线，以及不发无功时母线电压为 {undisturbed:.2f} pu 的两种连接各自的直线。"
-                   f"特性是假设的，不是并网导则的数值；一阶近似计算"),
+                 T(f"Share of the reactive power the rating leaves at nominal voltage ({all_of_it} beside {kw}) against the voltage of the bus in pu: the "
+                   f"characteristic, the limit of the rated current, and the line of each connection for a bus that would stand at {undisturbed:.2f} pu without "
+                   f"reactive power. Characteristic assumed, not that of a grid code; first-order calculation",
+                   f"投入比例随母线电压（pu）的变化，以额定电压下额定容量剩下的无功功率（{kw} 之外的 {all_of_it}）为 1：特性曲线、额定电流的限制，以及不发无功时"
+                   f"母线电压为 {undisturbed:.2f} pu 的两种连接各自的直线。特性是假设的，不是并网导则的数值；一阶近似计算"),
                  T(f"A plot of the share of reactive power, from minus one (absorbs all) to plus one (supplies all), against voltage from 0.92 to 1.08 per unit. "
                    f"The characteristic is one below {1 - full:.2f}, falls to zero at {1 - dead:.2f}, stays zero up to {1 + dead:.2f} and falls to minus one at "
-                   f"{1 + full:.2f}. Two lines start at {undisturbed:.2f} on the zero line. The line of the strong connection is almost upright and meets the "
-                   f"characteristic at {pu(strong['settled']['voltage'], 4)} with a share of {v(strong['settled']['share']):.2f}. The line of the weak connection, "
-                   f"short-circuit ratio {ratio:g}, leans to the right and meets it at {pu(row['settled']['voltage'], 4)} with a share of {v(row['settled']['share']):.2f}.",
+                   f"{1 + full:.2f}. A dashed curve that rises with the voltage and reaches one at nominal voltage is the share the rated current leaves beside "
+                   f"{kw}. Two lines start at {undisturbed:.2f} on the zero line. The line of the strong connection is almost upright and stops at the dashed "
+                   f"curve, at {pu(st['voltage'], 4)} with a share of {v(st['share']):.2f}, below the characteristic. The line of the weak connection, "
+                   f"short-circuit ratio {ratio:g}, leans to the right and meets the characteristic at {pu(wk['voltage'], 4)} with a share of {v(wk['share']):.2f}.",
                    f"一幅图：纵轴是无功功率的投入比例，从负一（全部吸收）到正一（全部发出），横轴是电压，从 0.92 到 1.08 标幺值。特性曲线在 {1 - full:.2f} 以下为一，"
-                   f"到 {1 - dead:.2f} 降为零，直到 {1 + dead:.2f} 保持为零，到 {1 + full:.2f} 降为负一。两条直线从零线上的 {undisturbed:.2f} 出发。强连接的直线几乎竖直，"
-                   f"与特性曲线交于 {pu(strong['settled']['voltage'], 4)}，比例为 {v(strong['settled']['share']):.2f}。短路比为 {ratio:g} 的弱连接的直线向右倾斜，"
-                   f"与特性曲线交于 {pu(row['settled']['voltage'], 4)}，比例为 {v(row['settled']['share']):.2f}。"))
+                   f"到 {1 - dead:.2f} 降为零，直到 {1 + dead:.2f} 保持为零，到 {1 + full:.2f} 降为负一。一条随电压上升、在额定电压处到达一的虚线，是输出 {kw} "
+                   f"之外额定电流还容得下的比例。两条直线从零线上的 {undisturbed:.2f} 出发。强连接的直线几乎竖直，止于虚线，在 {pu(st['voltage'], 4)} 处，比例为 "
+                   f"{v(st['share']):.2f}，低于特性曲线。短路比为 {ratio:g} 的弱连接的直线向右倾斜，与特性曲线交于 {pu(wk['voltage'], 4)}，比例为 {v(wk['share']):.2f}。"))
     low, high = 0.92, 1.08
     plot = Plot(fig, 44.0, top, 386.0, 190.0, (low, high), (-1.2, 1.2))
     plot.band(1.0 - dead, 1.0 + dead)
@@ -325,6 +339,10 @@ def fig_volt_var() -> Figure:
     for value in (0.95, 1.0, 1.05):
         fig.line(plot.px(value), plot.y, plot.px(value), plot.y + plot.h, "grid thin")
     plot.xticks([0.95, 0.98, 1.02, 1.05], ["0.95", "0.98", "1.02", "1.05 pu"] if not narrow() else ["0.95", "0.98", "1.02", "1.05"])
+    # What the rated current leaves beside the active power, as a share of what it leaves at nominal voltage.
+    whole = lab.reactive_available(power)
+    if whole > 0.0:
+        plot.curve([(x, lab.reactive_available(power, x) / whole) for x in (low + (1.0 - low) * k / 40.0 for k in range(41))], "sec dash")
     plot.curve([(low, 1.0), (1.0 - full, 1.0), (1.0 - dead, 0.0), (1.0 + dead, 0.0), (1.0 + full, -1.0), (high, -1.0)], "s3 thick")
     for cls, item in (("s1", strong), ("s2", row)):
         change = v(item["change_first_order"])
@@ -336,14 +354,15 @@ def fig_volt_var() -> Figure:
     plot.label(undisturbed + v(row["change_first_order"]), 1.0, T(f"weak, ratio {ratio:g}", f"弱，短路比 {ratio:g}"), "middle", dy=-units(5))
     fig.cursor = s * 1.6
     fig.legend([("line", "s3", T("characteristic of the converter", "变换器的特性")),
+                ("dash", "sec", T(f"rated current beside {kw}", f"输出 {kw} 时额定电流的限制")),
                 ("line", "s1", T(f"strong: bus 4, ratio {v(strong['short_circuit_ratio']):.0f}", f"强连接：母线 4，短路比 {v(strong['short_circuit_ratio']):.0f}")),
                 ("line", "s2", T(f"weak connection, ratio {ratio:g}", f"弱连接，短路比 {ratio:g}"))])
-    fig.note(T(f"All the reactive power moves the strong bus by {percent(strong['change_first_order'])} and the weak one by {percent(row['change_first_order'], 1)}. "
-               f"Settled: strong {pu(strong['settled']['voltage'], 4)} with a share of {v(strong['settled']['share']):.2f}; weak {pu(row['settled']['voltage'], 4)} "
-               f"with {v(row['settled']['share']):.2f}.",
-               f"全部无功功率使强连接的母线电压变化 {percent(strong['change_first_order'])}，使弱连接变化 {percent(row['change_first_order'], 1)}。"
-               f"稳定点：强连接 {pu(strong['settled']['voltage'], 4)}，比例 {v(strong['settled']['share']):.2f}；弱连接 {pu(row['settled']['voltage'], 4)}，"
-               f"比例 {v(row['settled']['share']):.2f}。"))
+    fig.note(T(f"By the first-order rule at nominal voltage all {all_of_it} would move the strong bus by {percent(strong['change_first_order'])} and the weak one "
+               f"by {percent(row['change_first_order'], 1)}. Settled: strong {pu(st['voltage'], 4)} with {kvar(st['reactive_power'])}, a share of "
+               f"{v(st['share']):.2f}, all the rated current leaves there; weak {pu(wk['voltage'], 4)} with {kvar(wk['reactive_power'])}, a share of {v(wk['share']):.2f}.",
+               f"按额定电压下的一阶规则，全部 {all_of_it} 会使强连接的母线电压变化 {percent(strong['change_first_order'])}，使弱连接变化 {percent(row['change_first_order'], 1)}。"
+               f"稳定点：强连接 {pu(st['voltage'], 4)}，{kvar(st['reactive_power'])}，比例 {v(st['share']):.2f}，这是额定电流在那里容得下的全部；"
+               f"弱连接 {pu(wk['voltage'], 4)}，{kvar(wk['reactive_power'])}，比例 {v(wk['share']):.2f}。"))
     return fig
 
 

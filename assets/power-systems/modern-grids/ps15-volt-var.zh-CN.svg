@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 305.04" width="720" height="499.16" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">同一条特性能把弱连接的电压抬高几个百分点，对强连接几乎不起作用</title>
-<desc id="figure-desc">一幅图：纵轴是无功功率的投入比例，从负一（全部吸收）到正一（全部发出），横轴是电压，从 0.92 到 1.08 标幺值。特性曲线在 0.95 以下为一，到 0.98 降为零，直到 1.02 保持为零，到 1.05 降为负一。两条直线从零线上的 0.95 出发。强连接的直线几乎竖直，与特性曲线交于 0.9524 pu，比例为 0.92。短路比为 5 的弱连接的直线向右倾斜，与特性曲线交于 0.9723 pu，比例为 0.26。</desc>
+<desc id="figure-desc">一幅图：纵轴是无功功率的投入比例，从负一（全部吸收）到正一（全部发出），横轴是电压，从 0.92 到 1.08 标幺值。特性曲线在 0.95 以下为一，到 0.98 降为零，直到 1.02 保持为零，到 1.05 降为负一。一条随电压上升、在额定电压处到达一的虚线，是输出 10 kW 之外额定电流还容得下的比例。两条直线从零线上的 0.95 出发。强连接的直线几乎竖直，止于虚线，在 0.9518 pu 处，比例为 0.71，低于特性曲线。短路比为 5 的弱连接的直线向右倾斜，与特性曲线交于 0.9723 pu，比例为 0.26。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">同一条特性能把弱连接的电压抬高几个百分点，对强连接几乎不起作用</text>
-<text x="6" y="22.55" class="s secf">变换器无功功率（4.84 kvar）的投入比例随其母线电压（pu）的变化：特性曲线，以及不发无功时母线电压为 0.95 pu 的两种连</text>
-<text x="6" y="33.18" class="s secf">接各自的直线。特性是假设的，不是并网导则的数值；一阶近似计算</text>
+<text x="6" y="22.55" class="s secf">投入比例随母线电压（pu）的变化，以额定电压下额定容量剩下的无功功率（10 kW 之外的 4.84 kvar）为 1：特性曲线、额定电</text>
+<text x="6" y="33.18" class="s secf">流的限制，以及不发无功时母线电压为 0.95 pu 的两种连接各自的直线。特性是假设的，不是并网导则的数值；一阶近似计算</text>
 <g transform="translate(0 37.83)">
 <rect x="188.75" y="8.8" width="96.5" height="190" class="accent" style="stroke:none"/>
 <line x1="44" y1="182.97" x2="430" y2="182.97" class="grid thin"/>
@@ -21,9 +21,10 @@
 <text x="188.75" y="207.97" class="s secf num" text-anchor="middle">0.98</text>
 <text x="285.25" y="207.97" class="s secf num" text-anchor="middle">1.02</text>
 <text x="357.62" y="207.97" class="s secf num" text-anchor="middle">1.05 pu</text>
+<polyline points="44,69.15 48.83,67.44 53.65,65.8 58.48,64.23 63.3,62.71 68.13,61.24 72.95,59.83 77.78,58.45 82.6,57.11 87.43,55.8 92.25,54.53 97.08,53.28 101.9,52.07 106.73,50.88 111.55,49.71 116.38,48.56 121.2,47.44 126.03,46.33 130.85,45.25 135.67,44.18 140.5,43.13 145.32,42.09 150.15,41.07 154.97,40.06 159.8,39.07 164.62,38.09 169.45,37.12 174.27,36.17 179.1,35.22 183.92,34.29 188.75,33.36 193.57,32.45 198.4,31.55 203.22,30.65 208.05,29.77 212.87,28.89 217.7,28.03 222.52,27.17 227.35,26.31 232.17,25.47 237,24.63" class="sec dash"/>
 <polyline points="44,24.63 116.37,24.63 188.75,103.8 285.25,103.8 357.62,182.97 430,182.97" class="s3 thick"/>
 <polyline points="110.1,182.97 122.65,24.63" class="s1 thick"/>
-<circle cx="122.15" cy="30.95" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="120.84" cy="47.52" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
 <polyline points="44,131.04 326.69,24.63" class="s2 thick"/>
 <circle cx="170.22" cy="83.53" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
 <text x="237" y="151.3" class="s secf" text-anchor="middle">死区</text>
@@ -33,11 +34,13 @@
 <g transform="translate(0 252.24)">
 <line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s3 thick"/>
 <text x="23.11" y="23.1" class="s">变换器的特性</text>
-<line x1="81.11" y1="20.75" x2="94.56" y2="20.75" class="s1 thick"/>
-<text x="98.22" y="23.1" class="s">强连接：母线 4，短路比 123</text>
-<line x1="210.2" y1="20.75" x2="223.64" y2="20.75" class="s2 thick"/>
-<text x="227.31" y="23.1" class="s">弱连接，短路比 5</text>
-<text x="6" y="36.67" class="s secf">全部无功功率使强连接的母线电压变化 0.26 %，使弱连接变化 8.7 %。稳定点：强连接 0.9524 pu，比例 0.92；弱连接</text>
-<text x="6" y="47.3" class="s secf">0.9723 pu，比例 0.26。</text>
+<line x1="81.11" y1="20.75" x2="94.56" y2="20.75" class="sec dash thick"/>
+<text x="98.22" y="23.1" class="s">输出 10 kW 时额定电流的限制</text>
+<line x1="214.3" y1="20.75" x2="227.75" y2="20.75" class="s1 thick"/>
+<text x="231.41" y="23.1" class="s">强连接：母线 4，短路比 123</text>
+<line x1="343.39" y1="20.75" x2="356.83" y2="20.75" class="s2 thick"/>
+<text x="360.5" y="23.1" class="s">弱连接，短路比 5</text>
+<text x="6" y="36.67" class="s secf">按额定电压下的一阶规则，全部 4.84 kvar 会使强连接的母线电压变化 0.26 %，使弱连接变化 8.7 %。稳定点：强连接</text>
+<text x="6" y="47.3" class="s secf">0.9518 pu，3.44 kvar，比例 0.71，这是额定电流在那里容得下的全部；弱连接 0.9723 pu，1.24 kvar，比例 0.26。</text>
 </g>
 </svg>

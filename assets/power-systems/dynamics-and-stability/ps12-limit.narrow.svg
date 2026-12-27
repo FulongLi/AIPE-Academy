@@ -1,19 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 556.54" width="290" height="366.81" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">The limit is a share of the short-circuit power: half of it at best, about a quarter on this path</title>
-<desc id="figure-desc">Five horizontal bars on one scale from 0 to 1000. The short-circuit power of bus 3, 907 kVA. The limit behind a pure reactance of the same magnitude at unity power factor, 453 kW, half of it. The limit of this path at unity power factor, 249.7 kW. The limit of this path at power factor 0.9 lagging, 205.4 kW, an apparent power of 228.2 kVA or 25.2 % of the short-circuit power. The load of the design, 40 kW.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 607.82" width="290" height="400.61" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The limit is a share of the short-circuit power: half of it at unity power factor behind a pure reactance, about a quarter on this path</title>
+<desc id="figure-desc">Five horizontal bars on one scale from 0 to 1000. The short-circuit power of bus 3, 907 kVA. The limit behind a pure reactance of the same magnitude at unity power factor, 453 kW, half of it; a leading load could draw more. The limit of this path at unity power factor, 249.7 kW. The limit of this path at power factor 0.9 lagging, 205.4 kW, an apparent power of 228.2 kVA or 25.2 % of the short-circuit power. The load of the design, 40 kW.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The limit is a share of the</text>
 <text x="6" y="51.28" class="t">short-circuit power: half of it at</text>
-<text x="6" y="76.92" class="t">best, about a quarter on this path</text>
-<text x="6" y="101.12" class="s secf">Short-circuit power of bus 3 in kVA and the</text>
-<text x="6" y="125.32" class="s secf">largest active power in kW that the bus can</text>
-<text x="6" y="149.52" class="s secf">draw, with the apparent power at the limit as</text>
-<text x="6" y="173.72" class="s secf">a share of the short-circuit power. The pure</text>
-<text x="6" y="197.92" class="s secf">reactance has the magnitude of this path's</text>
-<text x="6" y="222.12" class="s secf">impedance: a variation, not part of the</text>
-<text x="6" y="246.32" class="s secf">design. Calculated from assumed data, not</text>
-<text x="6" y="270.52" class="s secf">measured</text>
-<g transform="translate(0 278.26)">
+<text x="6" y="76.92" class="t">unity power factor behind a pure</text>
+<text x="6" y="102.57" class="t">reactance, about a quarter on this</text>
+<text x="6" y="128.21" class="t">path</text>
+<text x="6" y="152.41" class="s secf">Short-circuit power of bus 3 in kVA and the</text>
+<text x="6" y="176.61" class="s secf">largest active power in kW that the bus can</text>
+<text x="6" y="200.81" class="s secf">draw, with the apparent power at the limit as</text>
+<text x="6" y="225.01" class="s secf">a share of the short-circuit power. The pure</text>
+<text x="6" y="249.21" class="s secf">reactance has the magnitude of this path's</text>
+<text x="6" y="273.41" class="s secf">impedance: a variation, not part of the</text>
+<text x="6" y="297.61" class="s secf">design. Calculated from assumed data, not</text>
+<text x="6" y="321.81" class="s secf">measured</text>
+<g transform="translate(0 329.54)">
 <line x1="58" y1="19.37" x2="58" y2="233.37" class="grid thin"/>
 <line x1="129.54" y1="19.37" x2="129.54" y2="233.37" class="grid thin"/>
 <line x1="201.08" y1="19.37" x2="201.08" y2="233.37" class="grid thin"/>
@@ -41,7 +43,7 @@
 <rect x="58" y="216.4" width="11.45" height="8.97" rx="0" class="s4f" style="stroke:none"/>
 <text x="78.55" y="226.72" class="s num" text-anchor="start">40 kW</text>
 </g>
-<g transform="translate(0 547.43)">
+<g transform="translate(0 598.72)">
 
 </g>
 </svg>
