@@ -4211,7 +4211,7 @@
       "energy-power-and-conversion-efficiency"
     ],
     "next": [
-      "hosting-capacity-and-voltage-rise"
+      "wind-generator-and-converter-concepts"
     ],
     "learning_objectives": [
       "Compute the power of the wind through a rotor and the share a turbine can take, with its limit",
@@ -4256,7 +4256,7 @@
       "energy-power-and-conversion-efficiency-zh"
     ],
     "next": [
-      "hosting-capacity-and-voltage-rise-zh"
+      "wind-generator-and-converter-concepts-zh"
     ],
     "learning_objectives": [
       "计算风通过风轮的功率，以及风力机能取走的份额和它的极限",
@@ -4734,6 +4734,102 @@
       "labs/renewable-energy/re_design_study.py"
     ],
     "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Wind generators and their converters",
+    "slug": "wind-generator-and-converter-concepts",
+    "domain": "renewable-energy",
+    "track": "wind-energy",
+    "module": "re.wind",
+    "concept": "wind-generator-and-converter-concepts",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.md",
+    "language": "en",
+    "prerequisites": [
+      "wind-turbine-power-and-control-regions",
+      "induction-machine-slip-and-equivalent-circuit",
+      "force-torque-and-back-emf",
+      "two-level-inverter-switching-states"
+    ],
+    "next": [
+      "hosting-capacity-and-voltage-rise"
+    ],
+    "learning_objectives": [
+      "Compare a fixed-speed induction generator, a doubly-fed generator and a generator behind a full converter by speed range and converter rating",
+      "Explain why the converter of a doubly-fed generator carries the slip power only, and compute its rating for a speed range",
+      "Follow the power of the course turbine through generator, active rectifier, DC bus and inverter, and say which stage controls the rotor speed and which the DC bus"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_wind_generators.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "风力发电机及其变换器",
+    "slug": "wind-generator-and-converter-concepts-zh",
+    "domain": "renewable-energy",
+    "track": "wind-energy",
+    "module": "re.wind",
+    "concept": "wind-generator-and-converter-concepts",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "wind-turbine-power-and-control-regions-zh",
+      "induction-machine-slip-and-equivalent-circuit-zh",
+      "force-torque-and-back-emf-zh",
+      "two-level-inverter-switching-states-zh"
+    ],
+    "next": [
+      "hosting-capacity-and-voltage-rise-zh"
+    ],
+    "learning_objectives": [
+      "从转速范围和变换器容量比较定速感应发电机、双馈发电机和全功率变换器后面的发电机",
+      "解释为什么双馈发电机的变换器只通过转差功率，并按转速范围计算它的容量",
+      "跟踪课程风力机的功率经过发电机、有源整流器、直流母线和逆变器的过程，并说出哪一级控制风轮转速、哪一级控制直流母线"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_wind_generators.py"
+    ],
+    "estimated_time": 50,
     "tools": [
       {
         "id": "python",

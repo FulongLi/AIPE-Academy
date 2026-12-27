@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
 | Electric Machines and Drives | 11 | 0 | 32 | 0 | 0 | 0 |
-| Renewable Energy | 11 | 1 | 28 | 0 | 0 | 1 |
-| **All** | 71 | 5 | 237 | 8 | 34 | 6 |
+| Renewable Energy | 11 | 1 | 30 | 0 | 0 | 0 |
+| **All** | 71 | 5 | 239 | 8 | 34 | 5 |
 
 ## 1. Foundations
 
@@ -924,18 +924,14 @@ Requires: `re.storage`.
 
 Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Wind turbines: the power in the wind and the power curve (`/academy/renewable-energy/wind-turbine-power-and-control-regions/`, en) | lesson | draft | Compute the power of the wind through a rotor and the share a turbine can take, with its limit | `energy-power-and-conversion-efficiency` |
 | 风力机：风中的功率与功率曲线 (`/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/`, zh-CN) | lesson | draft | 计算风通过风轮的功率，以及风力机能取走的份额和它的极限 | `energy-power-and-conversion-efficiency-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Wind generators and their converters: Compare doubly-fed and full-converter wind turbines.
-
-</details>
+| Wind generators and their converters (`/academy/renewable-energy/wind-generator-and-converter-concepts/`, en) | lesson | draft | Compare a fixed-speed induction generator, a doubly-fed generator and a generator behind a full converter by speed range and converter rating | `wind-turbine-power-and-control-regions`, `induction-machine-slip-and-equivalent-circuit`, `force-torque-and-back-emf`, `two-level-inverter-switching-states` |
+| 风力发电机及其变换器 (`/academy/renewable-energy/wind-generator-and-converter-concepts-zh/`, zh-CN) | lesson | draft | 从转速范围和变换器容量比较定速感应发电机、双馈发电机和全功率变换器后面的发电机 | `wind-turbine-power-and-control-regions-zh`, `induction-machine-slip-and-equivalent-circuit-zh`, `force-torque-and-back-emf-zh`, `two-level-inverter-switching-states-zh` |
 
 ### 5.8 Grid integration and stability (`re.integration`)
 

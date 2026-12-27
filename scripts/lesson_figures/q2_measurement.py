@@ -10,7 +10,7 @@ import functools
 
 import measurement_basics as lab_module
 from figure_style import text_width
-from figure_tools import MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, narrow, num, size, sym, unit, units, v
+from figure_tools import MINUS, MU, OMEGA, Figure, Plot, Schematic, T, both, narrow, num, size, sym, unit, units, v, step_number
 
 OUT = "assets/foundations/quantities-and-measurement"
 PREFIX = "q2-"
@@ -289,7 +289,7 @@ def sampling_step(per_period: float) -> dict:
                  f"采样率 {khz(row['sample_rate'])}，每个周期 {count} 个采样点：连接采样点的曲线是 {apparent} 的慢波，信号里并没有这个频率。")
 
     return {
-        "number": v(row["sample_rate"]) / 1e3,
+        "number": step_number(v(row["sample_rate"]) / 1e3),
         "value": both(lambda: khz(row["sample_rate"])),
         "alt": both(alt),
         "readouts": [

@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 237,
+    "draft": 239,
     "external": 34,
     "outline": 8,
-    "planned": 6
+    "planned": 5
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -7533,8 +7533,7 @@
     {
       "counts": {
         "available": 1,
-        "draft": 28,
-        "planned": 1
+        "draft": 30
       },
       "domain": "renewable-energy",
       "modules": [
@@ -8133,12 +8132,18 @@
               "url": "/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_wind_generators.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compare doubly-fed and full-converter wind turbines."
+                "Compare a fixed-speed induction generator, a doubly-fed generator and a generator behind a full converter by speed range and converter rating",
+                "Explain why the converter of a doubly-fed generator carries the slip power only, and compute its rating for a speed range",
+                "Follow the power of the course turbine through generator, active rectifier, DC bus and inverter, and say which stage controls the rotor speed and which the DC bus"
               ],
               "prerequisites": [
                 "wind-turbine-power-and-control-regions",
@@ -8147,7 +8152,38 @@
                 "two-level-inverter-switching-states"
               ],
               "slug": "wind-generator-and-converter-concepts",
-              "title": "Wind generators and their converters"
+              "title": "Wind generators and their converters",
+              "translations": {
+                "zh-CN": "wind-generator-and-converter-concepts-zh"
+              },
+              "url": "/academy/renewable-energy/wind-generator-and-converter-concepts/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_wind_generators.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "从转速范围和变换器容量比较定速感应发电机、双馈发电机和全功率变换器后面的发电机",
+                "解释为什么双馈发电机的变换器只通过转差功率，并按转速范围计算它的容量",
+                "跟踪课程风力机的功率经过发电机、有源整流器、直流母线和逆变器的过程，并说出哪一级控制风轮转速、哪一级控制直流母线"
+              ],
+              "prerequisites": [
+                "wind-turbine-power-and-control-regions-zh",
+                "induction-machine-slip-and-equivalent-circuit-zh",
+                "force-torque-and-back-emf-zh",
+                "two-level-inverter-switching-states-zh"
+              ],
+              "slug": "wind-generator-and-converter-concepts-zh",
+              "title": "风力发电机及其变换器",
+              "translations": {
+                "en": "wind-generator-and-converter-concepts"
+              },
+              "url": "/academy/renewable-energy/wind-generator-and-converter-concepts-zh/"
             }
           ],
           "requires": [
