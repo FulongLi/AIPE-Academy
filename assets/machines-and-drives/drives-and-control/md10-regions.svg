@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 261.19" width="720" height="427.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Up to 50 Hz the torque at rated current stays; above, it falls and the power stays about the same</title>
+<desc id="figure-desc">Two curves against the frequency from 5 Hz to 100 Hz; the region above 50 Hz is shaded. The torque at the rated current is level near 49.6 N m up to 50 Hz and falls beyond, about in inverse proportion to the frequency, to 26.0 N m at 100 Hz. The breakdown torque rises with the frequency to 153 N m at 50 Hz and falls faster beyond, to 42.8 N m at 100 Hz. The two curves come close at the right edge.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Up to 50 Hz the torque at rated current stays; above, it falls and the power stays</text>
+<text x="6" y="23.83" class="t">about the same</text>
+<text x="6" y="34.47" class="s secf">Air-gap torque in N m against the frequency in Hz, with the boost up to 50 Hz and 400 V above: at the</text>
+<text x="6" y="45.1" class="s secf">rated current, and at breakdown</text>
+<g transform="translate(0 42.54)">
+<rect x="232" y="16" width="186" height="150" class="t2" style="stroke:none"/>
+<line x1="46" y1="166" x2="418" y2="166" class="grid thin"/>
+<text x="42.33" y="168.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="124.33" x2="418" y2="124.33" class="grid thin"/>
+<text x="42.33" y="126.9" class="s secf num" text-anchor="end">50</text>
+<line x1="46" y1="82.67" x2="418" y2="82.67" class="grid thin"/>
+<text x="42.33" y="85.23" class="s secf num" text-anchor="end">100</text>
+<line x1="46" y1="41" x2="418" y2="41" class="grid thin"/>
+<text x="42.33" y="43.57" class="s secf num" text-anchor="end">150 N m</text>
+<line x1="46" y1="166" x2="418" y2="166" class="zero thin"/>
+<line x1="46" y1="16" x2="46" y2="166" class="grid thin"/>
+<line x1="139" y1="16" x2="139" y2="166" class="grid thin"/>
+<line x1="232" y1="16" x2="232" y2="166" class="grid thin"/>
+<line x1="325" y1="16" x2="325" y2="166" class="grid thin"/>
+<line x1="418" y1="16" x2="418" y2="166" class="grid thin"/>
+<text x="46" y="175.17" class="s secf num" text-anchor="middle">0</text>
+<text x="139" y="175.17" class="s secf num" text-anchor="middle">25</text>
+<text x="232" y="175.17" class="s secf num" text-anchor="middle">50</text>
+<text x="325" y="175.17" class="s secf num" text-anchor="middle">75</text>
+<text x="418" y="175.17" class="s secf num" text-anchor="middle">100 Hz</text>
+<polyline points="64.6,112.16 68.32,107.64 72.04,103.23 75.76,99.02 79.48,95.04 83.2,91.3 86.92,87.8 90.64,84.52 94.36,81.47 98.08,78.63 101.8,75.99 105.52,73.52 109.24,71.22 112.96,69.07 116.68,67.07 120.4,65.2 124.12,63.44 127.84,61.79 131.56,60.25 135.28,58.8 139,57.43 142.72,56.14 146.44,54.93 150.16,53.78 153.88,52.69 157.6,51.66 161.32,50.68 165.04,49.75 168.76,48.87 172.48,48.03 176.2,47.24 179.92,46.47 183.64,45.75 187.36,45.05 191.08,44.39 194.8,43.75 198.52,43.14 202.24,42.56 205.96,42 209.68,41.46 213.4,40.94 217.12,40.45 220.84,39.97 224.56,39.51 228.28,39.06 232,38.64 235.72,43.04 239.44,47.22 243.16,51.19 246.88,54.96 250.6,58.55 254.32,61.97 258.04,65.23 261.76,68.34 265.48,71.31 269.2,74.15 272.92,76.86 276.64,79.45 280.36,81.93 284.08,84.31 287.8,86.59 291.52,88.77 295.24,90.87 298.96,92.88 302.68,94.81 306.4,96.67 310.12,98.45 313.84,100.17 317.56,101.82 321.28,103.41 325,104.94 328.72,106.42 332.44,107.85 336.16,109.22 339.88,110.55 343.6,111.83 347.32,113.06 351.04,114.26 354.76,115.41 358.48,116.53 362.2,117.61 365.92,118.65 369.64,119.66 373.36,120.64 377.08,121.59 380.8,122.51 384.52,123.4 388.24,124.27 391.96,125.11 395.68,125.92 399.4,126.71 403.12,127.47 406.84,128.22 410.56,128.94 414.28,129.64 418,130.33" class="s2 thick"/>
+<polyline points="64.6,124.2 68.32,124.18 72.04,124.17 75.76,124.17 79.48,124.17 83.2,124.17 86.92,124.18 90.64,124.18 94.36,124.19 98.08,124.2 101.8,124.21 105.52,124.22 109.24,124.23 112.96,124.24 116.68,124.25 120.4,124.26 124.12,124.27 127.84,124.29 131.56,124.3 135.28,124.31 139,124.32 142.72,124.33 146.44,124.34 150.16,124.36 153.88,124.37 157.6,124.38 161.32,124.39 165.04,124.41 168.76,124.42 172.48,124.43 176.2,124.44 179.92,124.46 183.64,124.47 187.36,124.48 191.08,124.5 194.8,124.51 198.52,124.52 202.24,124.53 205.96,124.55 209.68,124.56 213.4,124.57 217.12,124.59 220.84,124.6 224.56,124.61 228.28,124.62 232,124.64 235.72,125.28 239.44,125.9 243.16,126.51 246.88,127.11 250.6,127.7 254.32,128.28 258.04,128.84 261.76,129.39 265.48,129.92 269.2,130.45 272.92,130.96 276.64,131.47 280.36,131.96 284.08,132.43 287.8,132.9 291.52,133.36 295.24,133.81 298.96,134.25 302.68,134.67 306.4,135.09 310.12,135.5 313.84,135.9 317.56,136.29 321.28,136.68 325,137.05 328.72,137.42 332.44,137.78 336.16,138.13 339.88,138.47 343.6,138.81 347.32,139.14 351.04,139.46 354.76,139.78 358.48,140.09 362.2,140.39 365.92,140.69 369.64,140.98 373.36,141.27 377.08,141.55 380.8,141.83 384.52,142.1 388.24,142.36 391.96,142.62 395.68,142.88 399.4,143.13 403.12,143.38 406.84,143.62 410.56,143.86 414.28,144.09 418,144.32" class="s1 thick"/>
+<circle cx="232" cy="38.64" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="232" cy="124.64" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="418" cy="144.32" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="228.33" y="54.04" class="s" text-anchor="end">153 N m</text>
+<text x="227.11" y="134.9" class="s" text-anchor="end">49.6 N m</text>
+<text x="139" y="28.5" class="s secf" text-anchor="middle">constant torque</text>
+<text x="325" y="28.5" class="s secf" text-anchor="middle">constant power</text>
+</g>
+<g transform="translate(0 224.16)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">at the rated current</text>
+<line x1="119.24" y1="15.62" x2="132.69" y2="15.62" class="s2 thick"/>
+<text x="136.36" y="17.97" class="s">breakdown torque</text>
+<rect x="216.06" y="12.32" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="226.33" y="17.97" class="s">voltage held at 400 V</text>
+<text x="6" y="31.53" class="s secf">At the rated current: 49.6 N m and 7.50 kW at the shaft at 50 Hz, 26.0 N m and 7.76 kW at 100 Hz.</text>
+</g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 686.65" width="290" height="452.56" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The boost holds the flux at rated torque, and gives too much flux at a light load</title>
+<desc id="figure-desc">Two plots above each other with the frequency from 0 to 50 Hz on a common axis. Above, the voltage that the boost adds falls almost in a straight line from 14.6 V at standstill to zero at 50 Hz; a dot marks 6.2 V at 25 Hz. Below, three curves of the flux. At rated torque with the boost: level at 100 %. At rated torque without the boost: below it at every frequency, falling faster towards low frequency, and ending at 6.5 Hz, below which the machine cannot give its rated torque. On the fan load with the boost: above 100 %, rising towards low frequency to 131.5 % at 5 Hz.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The boost holds the flux at rated</text>
+<text x="6" y="51.28" class="t">torque, and gives too much flux at a</text>
+<text x="6" y="76.92" class="t">light load</text>
+<text x="6" y="101.12" class="s secf">Above: the voltage the boost adds, in V,</text>
+<text x="6" y="125.32" class="s secf">against the frequency in Hz. Below: the flux</text>
+<text x="6" y="149.52" class="s secf">in per cent of the rated flux, at rated</text>
+<text x="6" y="173.72" class="s secf">torque and on the fan load</text>
+<g transform="translate(0 188.74)">
+<line x1="58" y1="86" x2="418" y2="86" class="grid thin"/>
+<text x="48.9" y="91.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="51" x2="418" y2="51" class="grid thin"/>
+<text x="48.9" y="56.84" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="16" x2="418" y2="16" class="grid thin"/>
+<text x="48.9" y="21.84" class="s secf num" text-anchor="end">20 V</text>
+<line x1="58" y1="86" x2="418" y2="86" class="zero thin"/>
+<line x1="58" y1="16" x2="58" y2="86" class="grid thin"/>
+<line x1="130" y1="16" x2="130" y2="86" class="grid thin"/>
+<line x1="202" y1="16" x2="202" y2="86" class="grid thin"/>
+<line x1="274" y1="16" x2="274" y2="86" class="grid thin"/>
+<line x1="346" y1="16" x2="346" y2="86" class="grid thin"/>
+<line x1="418" y1="16" x2="418" y2="86" class="grid thin"/>
+<polyline points="58,34.74 65.2,38.79 72.4,41.2 79.6,42.97 86.8,44.41 94,45.68 101.2,46.84 108.4,47.93 115.6,48.96 122.8,49.97 130,50.95 137.2,51.9 144.4,52.84 151.6,53.77 158.8,54.69 166,55.6 173.2,56.51 180.4,57.4 187.6,58.3 194.8,59.19 202,60.07 209.2,60.95 216.4,61.83 223.6,62.71 230.8,63.58 238,64.46 245.2,65.33 252.4,66.2 259.6,67.07 266.8,67.94 274,68.8 281.2,69.67 288.4,70.53 295.6,71.4 302.8,72.26 310,73.12 317.2,73.98 324.4,74.84 331.6,75.7 338.8,76.56 346,77.42 353.2,78.28 360.4,79.14 367.6,80 374.8,80.86 382,81.72 389.2,82.57 396.4,83.43 403.6,84.29 410.8,85.14 418,86" class="s4 thick"/>
+<circle cx="238" cy="64.46" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="250.14" y="56.11" class="s" text-anchor="start">6.2 V</text>
+<line x1="58" y1="252.72" x2="418" y2="252.72" class="grid thin"/>
+<text x="48.9" y="258.56" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="226.72" x2="418" y2="226.72" class="grid thin"/>
+<text x="48.9" y="232.56" class="s secf num" text-anchor="end">60</text>
+<line x1="58" y1="200.72" x2="418" y2="200.72" class="grid thin"/>
+<text x="48.9" y="206.56" class="s secf num" text-anchor="end">80</text>
+<line x1="58" y1="174.72" x2="418" y2="174.72" class="grid thin"/>
+<text x="48.9" y="180.56" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="148.72" x2="418" y2="148.72" class="grid thin"/>
+<text x="48.9" y="154.56" class="s secf num" text-anchor="end">120</text>
+<line x1="58" y1="122.72" x2="418" y2="122.72" class="grid thin"/>
+<text x="48.9" y="128.56" class="s secf num" text-anchor="end">140</text>
+<line x1="58" y1="122.72" x2="58" y2="252.72" class="grid thin"/>
+<line x1="130" y1="122.72" x2="130" y2="252.72" class="grid thin"/>
+<line x1="202" y1="122.72" x2="202" y2="252.72" class="grid thin"/>
+<line x1="274" y1="122.72" x2="274" y2="252.72" class="grid thin"/>
+<line x1="346" y1="122.72" x2="346" y2="252.72" class="grid thin"/>
+<line x1="418" y1="122.72" x2="418" y2="252.72" class="grid thin"/>
+<text x="58" y="273.58" class="s secf num" text-anchor="middle">0</text>
+<text x="130" y="273.58" class="s secf num" text-anchor="middle">10</text>
+<text x="202" y="273.58" class="s secf num" text-anchor="middle">20</text>
+<text x="274" y="273.58" class="s secf num" text-anchor="middle">30</text>
+<text x="346" y="273.58" class="s secf num" text-anchor="middle">40</text>
+<text x="428.01" y="273.58" class="s secf num" text-anchor="end">50 Hz</text>
+<polyline points="104.97,231.77 105.05,229.78 105.31,227.3 105.75,224.79 106.36,222.3 107.14,219.84 108.1,217.42 109.23,215.07 110.53,212.78 112.01,210.58 113.66,208.46 115.49,206.43 117.49,204.49 119.66,202.65 122.01,200.91 124.53,199.26 127.23,197.7 130.1,196.23 133.14,194.85 136.36,193.55 139.75,192.33 143.31,191.19 147.05,190.11 150.97,189.11 155.05,188.16 159.31,187.28 163.75,186.45 168.36,185.67 173.14,184.94 178.1,184.26 183.23,183.61 188.53,183.01 194.01,182.44 199.66,181.91 205.49,181.41 211.49,180.94 217.66,180.5 224.01,180.08 230.53,179.68 237.22,179.31 244.09,178.96 251.14,178.62 258.35,178.31 265.74,178.01 273.31,177.73 281.05,177.46 288.96,177.21 297.05,176.97 305.31,176.74 313.74,176.52 322.35,176.32 331.13,176.12 340.09,175.93 349.22,175.76 358.52,175.59 368,175.42 377.65,175.27 387.48,175.12 397.48,174.98 407.65,174.85 418,174.72" class="s2 thick"/>
+<polyline points="94,133.81 101.2,140.43 108.4,145.24 115.6,148.9 122.8,151.76 130,154.08 137.2,155.99 144.4,157.59 151.6,158.96 158.8,160.15 166,161.18 173.2,162.1 180.4,162.91 187.6,163.65 194.8,164.31 202,164.91 209.2,165.47 216.4,165.98 223.6,166.45 230.8,166.89 238,167.3 245.2,167.69 252.4,168.05 259.6,168.39 266.8,168.72 274,169.03 281.2,169.33 288.4,169.61 295.6,169.88 302.8,170.14 310,170.39 317.2,170.64 324.4,170.87 331.6,171.11 338.8,171.33 346,171.55 353.2,171.76 360.4,171.98 367.6,172.18 374.8,172.39 382,172.59 389.2,172.79 396.4,172.99 403.6,173.19 410.8,173.38 418,173.58" class="s3 thick"/>
+<polyline points="94,174.72 418,174.72" class="s1 thick"/>
+<circle cx="104.97" cy="231.77" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="94" cy="133.81" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="106.14" y="139.65" class="s" text-anchor="start">131.5 %</text>
+</g>
+<g transform="translate(0 477.27)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s4 thick"/>
+<text x="48.48" y="40.89" class="s">voltage added</text>
+<line x1="183.98" y1="35.55" x2="217.36" y2="35.55" class="s1 thick"/>
+<text x="226.47" y="40.89" class="s">rated torque, boost</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s2 thick"/>
+<text x="48.48" y="66.76" class="s">rated torque, no boost</text>
+<line x1="6" y1="87.29" x2="39.38" y2="87.29" class="s3 thick"/>
+<text x="48.48" y="92.63" class="s">fan load, boost</text>
+<text x="6" y="123.5" class="s secf">Without the boost the machine cannot give its</text>
+<text x="6" y="147.7" class="s secf">rated torque below 6.5 Hz. A flux above 100 %</text>
+<text x="6" y="171.9" class="s secf">is what the linear model gives; a real</text>
+<text x="6" y="196.1" class="s secf">machine saturates.</text>
+</g>
+</svg>

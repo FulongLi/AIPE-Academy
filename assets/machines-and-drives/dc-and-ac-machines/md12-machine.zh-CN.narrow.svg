@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 476.25" width="290" height="313.89" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">同一个磁链既决定电流产生的转矩，也决定转速产生的电压</title>
+<desc id="figure-desc">一幅自左向右的示意图：逆变器方框（直流母线 800 V），一条代表三相的线接到标有 PM 的圆形电机，画成双线的转轴再接到负载方框。下方三行文字：转矩等于 1.5 N m/A 乘以 20 A，即 30 N m；反电动势为每相峰值 314 V；气隙两侧的功率都是 9.42 kW。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">同一个磁链既决定电流产生的转矩，也决定转速</text>
+<text x="6" y="51.28" class="t">产生的电压</text>
+<text x="6" y="75.48" class="s secf">课程传动系统的永磁同步电机及其逆变器，q 轴电流峰值</text>
+<text x="6" y="99.68" class="s secf">20 A，转速 3000 rpm；全部为假设值</text>
+<g transform="translate(0 83.77)">
+<rect x="17.5" y="37" width="120" height="90" rx="6.07" class="neutral f"/>
+<text x="77.5" y="77.41" class="s" text-anchor="middle">逆变器</text>
+<text x="77.5" y="98.27" class="s secf" text-anchor="middle">800 V</text>
+<rect x="332.5" y="59.5" width="90" height="45" rx="6.07" class="neutral f"/>
+<text x="377.5" y="87.84" class="s" text-anchor="middle">负载</text>
+<polyline points="137.5,82 197.5,82" class="ink"/>
+<line x1="253.75" y1="79.75" x2="332.5" y2="79.75" class="ink"/>
+<line x1="253.75" y1="84.25" x2="332.5" y2="84.25" class="ink"/>
+<path d="M 197.5 82 L 201.25 82" class="ink"/>
+<path d="M 227.5 55.75 C 241.99 55.75 253.75 67.51 253.75 82 C 253.75 96.49 241.99 108.25 227.5 108.25 C 213.01 108.25 201.25 96.49 201.25 82 C 201.25 67.51 213.01 55.75 227.5 55.75" class="ink"/>
+<text x="227.5" y="78.83" class="s" text-anchor="middle">PM</text>
+<text x="227.5" y="97.19" class="s" text-anchor="middle">3~</text>
+<line x1="145" y1="67" x2="179.38" y2="67" class="s2 thick"/>
+<polygon points="190,67 179.38,62.54 179.38,71.46" class="s2f" style="stroke:none"/>
+<text x="225.62" y="133.94" class="" text-anchor="middle"><tspan font-style="italic">ψ</tspan>, <tspan font-style="italic">p</tspan></text>
+<text x="167.5" y="57.58" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="293.12" y="71.08" class="s secf" text-anchor="middle"><tspan font-style="italic">T</tspan>, <tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="168.15" class="" text-anchor="start">转矩：<tspan font-style="italic">T</tspan> = 1.5<tspan font-style="italic">p</tspan><tspan font-style="italic">ψ</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="14" y="191.52" class="" text-anchor="start">= 1.5 N m/A × 20 A = 30 N m</text>
+<text x="6" y="218.22" class="" text-anchor="start">反电动势：<tspan font-style="italic">E</tspan> = <tspan font-style="italic">p</tspan><tspan font-style="italic">ψ</tspan><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="14" y="241.59" class="" text-anchor="start">= 1.0 V s/rad × 314.2 rad/s = 314 V</text>
+<text x="6" y="268.29" class="" text-anchor="start">气隙功率：1.5<tspan font-style="italic">E</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">T</tspan><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="14" y="291.66" class="" text-anchor="start">= 9.42 kW</text>
+</g>
+<g transform="translate(0 390.37)">
+<text x="6" y="24.2" class="s secf">ψ = 0.25 Wb：永磁体与一相绕组交链的磁链峰值。p =</text>
+<text x="6" y="48.4" class="s secf">4 对极。电流和电压都是每相的峰值；角速度是转轴的角</text>
+<text x="6" y="72.6" class="s secf">速度。</text>
+</g>
+</svg>

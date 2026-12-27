@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 460.75" width="290" height="303.68" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">50 Hz 以下，额定电流下的转矩不变；以上，转矩下降而功率大致不变</title>
+<desc id="figure-desc">两条随频率变化的曲线，从 5 Hz 到 100 Hz；50 Hz 以上的区域加了底色。额定电流下的转矩在 50 Hz 以下保持在 49.6 N m 附近，此后大致与频率成反比下降，100 Hz 时为 26.0 N m。最大转矩随频率上升，50 Hz 时为 153 N m，此后下降得更快，100 Hz 时为 42.8 N m。两条曲线在右端相互靠近。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">50 Hz 以下，额定电流下的转矩不变；以上，转</text>
+<text x="6" y="51.28" class="t">矩下降而功率大致不变</text>
+<text x="6" y="75.48" class="s secf">气隙转矩（N m）随频率（Hz）的变化，50 Hz 以下有补</text>
+<text x="6" y="99.68" class="s secf">偿，以上为 400 V：额定电流下的转矩和最大转矩</text>
+<g transform="translate(0 114.7)">
+<rect x="238" y="16" width="180" height="185" class="t2" style="stroke:none"/>
+<line x1="58" y1="201" x2="418" y2="201" class="grid thin"/>
+<text x="48.9" y="206.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="149.61" x2="418" y2="149.61" class="grid thin"/>
+<text x="48.9" y="155.45" class="s secf num" text-anchor="end">50</text>
+<line x1="58" y1="98.22" x2="418" y2="98.22" class="grid thin"/>
+<text x="48.9" y="104.06" class="s secf num" text-anchor="end">100</text>
+<line x1="58" y1="46.83" x2="418" y2="46.83" class="grid thin"/>
+<text x="48.9" y="52.67" class="s secf num" text-anchor="end">150</text>
+<line x1="58" y1="201" x2="418" y2="201" class="zero thin"/>
+<line x1="58" y1="16" x2="58" y2="201" class="grid thin"/>
+<line x1="148" y1="16" x2="148" y2="201" class="grid thin"/>
+<line x1="238" y1="16" x2="238" y2="201" class="grid thin"/>
+<line x1="328" y1="16" x2="328" y2="201" class="grid thin"/>
+<line x1="418" y1="16" x2="418" y2="201" class="grid thin"/>
+<text x="58" y="221.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148" y="221.86" class="s secf num" text-anchor="middle">25</text>
+<text x="238" y="221.86" class="s secf num" text-anchor="middle">50</text>
+<text x="328" y="221.86" class="s secf num" text-anchor="middle">75</text>
+<text x="428.01" y="221.86" class="s secf num" text-anchor="end">100 Hz</text>
+<polyline points="76,134.6 79.6,129.02 83.2,123.59 86.8,118.4 90.4,113.49 94,108.87 97.6,104.55 101.2,100.51 104.8,96.75 108.4,93.25 112,89.98 115.6,86.94 119.2,84.1 122.8,81.46 126.4,78.99 130,76.67 133.6,74.51 137.2,72.48 140.8,70.57 144.4,68.78 148,67.1 151.6,65.51 155.2,64.01 158.8,62.59 162.4,61.25 166,59.98 169.6,58.77 173.2,57.63 176.8,56.54 180.4,55.51 184,54.52 187.6,53.58 191.2,52.69 194.8,51.83 198.4,51.01 202,50.23 205.6,49.48 209.2,48.76 212.8,48.06 216.4,47.4 220,46.76 223.6,46.15 227.2,45.56 230.8,44.99 234.4,44.45 238,43.92 241.6,49.35 245.2,54.5 248.8,59.4 252.4,64.05 256,68.48 259.6,72.7 263.2,76.72 266.8,80.56 270.4,84.22 274,87.72 277.6,91.06 281.2,94.26 284.8,97.32 288.4,100.25 292,103.06 295.6,105.75 299.2,108.34 302.8,110.82 306.4,113.2 310,115.49 313.6,117.69 317.2,119.81 320.8,121.84 324.4,123.81 328,125.7 331.6,127.52 335.2,129.28 338.8,130.97 342.4,132.61 346,134.18 349.6,135.71 353.2,137.18 356.8,138.61 360.4,139.98 364,141.32 367.6,142.61 371.2,143.85 374.8,145.06 378.4,146.23 382,147.37 385.6,148.46 389.2,149.53 392.8,150.56 396.4,151.57 400,152.54 403.6,153.49 407.2,154.4 410.8,155.29 414.4,156.16 418,157" class="s2 thick"/>
+<polyline points="76,149.45 79.6,149.42 83.2,149.41 86.8,149.41 90.4,149.41 94,149.41 97.6,149.42 101.2,149.43 104.8,149.44 108.4,149.45 112,149.46 115.6,149.47 119.2,149.48 122.8,149.5 126.4,149.51 130,149.52 133.6,149.54 137.2,149.55 140.8,149.57 144.4,149.58 148,149.6 151.6,149.61 155.2,149.63 158.8,149.64 162.4,149.66 166,149.67 169.6,149.69 173.2,149.7 176.8,149.72 180.4,149.73 184,149.75 187.6,149.76 191.2,149.78 194.8,149.8 198.4,149.81 202,149.83 205.6,149.84 209.2,149.86 212.8,149.87 216.4,149.89 220,149.91 223.6,149.92 227.2,149.94 230.8,149.95 234.4,149.97 238,149.99 241.6,150.77 245.2,151.54 248.8,152.3 252.4,153.04 256,153.76 259.6,154.47 263.2,155.17 266.8,155.84 270.4,156.51 274,157.15 277.6,157.79 281.2,158.41 284.8,159.01 288.4,159.6 292,160.18 295.6,160.75 299.2,161.3 302.8,161.84 306.4,162.36 310,162.88 313.6,163.38 317.2,163.88 320.8,164.36 324.4,164.83 328,165.29 331.6,165.75 335.2,166.19 338.8,166.62 342.4,167.05 346,167.46 349.6,167.87 353.2,168.27 356.8,168.66 360.4,169.04 364,169.42 367.6,169.78 371.2,170.14 374.8,170.5 378.4,170.84 382,171.18 385.6,171.52 389.2,171.85 392.8,172.17 396.4,172.48 400,172.79 403.6,173.1 407.2,173.4 410.8,173.69 414.4,173.98 418,174.26" class="s1 thick"/>
+<circle cx="238" cy="43.92" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="238" cy="149.99" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="418" cy="174.26" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="228.9" y="78.97" class="s" text-anchor="end">153 N m</text>
+<text x="225.86" y="173.35" class="s" text-anchor="end">49.6 N m</text>
+<text x="148" y="31.42" class="s secf" text-anchor="middle">恒转矩</text>
+<text x="328" y="31.42" class="s secf" text-anchor="middle">恒功率</text>
+</g>
+<g transform="translate(0 351.51)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">额定电流下</text>
+<line x1="145.93" y1="35.55" x2="179.31" y2="35.55" class="s2 thick"/>
+<text x="188.41" y="40.89" class="s">最大转矩</text>
+<rect x="269.17" y="28.04" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="293.3" y="40.89" class="s">电压保持 400 V</text>
+<text x="6" y="71.77" class="s secf">额定电流下：50 Hz 时 49.6 N m、轴功率 7.50 kW；</text>
+<text x="6" y="95.97" class="s secf">100 Hz 时 26.0 N m、轴功率 7.76 kW。</text>
+</g>
+</svg>

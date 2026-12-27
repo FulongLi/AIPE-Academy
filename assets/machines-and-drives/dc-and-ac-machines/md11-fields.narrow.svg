@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 844.19" width="290" height="556.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The rotor has a field of its own and turns in step with the field of the stator currents</title>
+<desc id="figure-desc">A sketch seen along the shaft: a ring for the stator and inside it a round rotor with two magnets buried in it. Three arrows start at the centre. One lies along the axis of the magnets: the field of the rotor, 0.25 Wb. One stands 90 degrees ahead of it: the field of the stator currents, 0.20 Wb. The third is their sum, 0.32 Wb, between the two. A curved arrow outside the stator shows that all three turn anticlockwise together. Text beside the sketch says that the stator field turns at 3000 rpm for a supply of 200 Hz, that the rotor keeps its angle to it, and that the torque is then steady, 30 N m here.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The rotor has a field of its own and</text>
+<text x="6" y="51.28" class="t">turns in step with the field of the</text>
+<text x="6" y="76.92" class="t">stator currents</text>
+<text x="6" y="101.12" class="s secf">The permanent-magnet machine of the course</text>
+<text x="6" y="125.32" class="s secf">drive at its rated point, seen along the</text>
+<text x="6" y="149.52" class="s secf">shaft and drawn with one pair of poles; the</text>
+<text x="6" y="173.72" class="s secf">arrows are the flux linkages with a stator</text>
+<text x="6" y="197.92" class="s secf">winding, to one scale</text>
+<g transform="translate(0 204.99)">
+<circle cx="220" cy="182" r="150" class="ink thin"/>
+<circle cx="220" cy="182" r="120" class="ink thin"/>
+<circle cx="220" cy="182" r="111" class="neutral f"/>
+<circle cx="220" cy="182" r="111" class="ink thin"/>
+<polygon points="173.63,256.34 190.54,250.19 153.61,148.7 136.69,154.86" class="t2"/>
+<polyline points="173.63,256.34 190.54,250.19 153.61,148.7 136.69,154.86 173.63,256.34" class="s2 thin"/>
+<polygon points="286.39,215.3 303.31,209.14 266.37,107.66 249.46,113.81" class="t2"/>
+<polyline points="286.39,215.3 303.31,209.14 266.37,107.66 249.46,113.81 286.39,215.3" class="s2 thin"/>
+<line x1="292.64" y1="155.56" x2="271.49" y2="97.44" class="sec thin dash"/>
+<line x1="198.85" y1="123.88" x2="271.49" y2="97.44" class="sec thin dash"/>
+<line x1="220" y1="182" x2="265.97" y2="106.52" class="s4 thick"/>
+<polygon points="271.49,97.44 262.16,104.2 269.78,108.84" class="s4f" style="stroke:none"/>
+<line x1="220" y1="182" x2="202.48" y2="133.87" class="s1 thick"/>
+<polygon points="198.85,123.88 198.29,135.39 206.67,132.34" class="s1f" style="stroke:none"/>
+<line x1="220" y1="182" x2="282.66" y2="159.19" class="s2 thick"/>
+<polygon points="292.64,155.56 281.14,155 284.19,163.38" class="s2f" style="stroke:none"/>
+<polyline points="348.7,74.01 340.65,65.1 332,56.78 322.77,49.1 313.02,42.1 302.79,35.81 292.14,30.28 281.12,25.51 269.79,21.55 258.2,18.4 246.42,16.09 234.5,14.63 222.51,14.02 210.51,14.27 198.56,15.37 186.71,17.33 175.04,20.13 163.59,23.75 152.43,28.19 141.62,33.4 131.21,39.38 121.25,46.09" class="s4 thin"/>
+<line x1="123.64" y1="44.38" x2="119.23" y2="47.76" class="s4 thin"/>
+<polygon points="112.01,53.3 121.56,50.8 116.91,44.73" class="s4f" style="stroke:none"/>
+<text x="8" y="384" class="" text-anchor="start">Stator: three currents make a field</text>
+<text x="8" y="405.7" class="s secf" text-anchor="start">that turns at 3000 rpm (200 Hz)</text>
+<text x="8" y="439.08" class="" text-anchor="start">Rotor: its magnets make a field</text>
+<text x="8" y="460.77" class="s secf" text-anchor="start">that is fixed to it</text>
+<text x="8" y="494.15" class="" text-anchor="start">In step: the angle between them</text>
+<text x="8" y="515.85" class="s secf" text-anchor="start">stays, and so does the torque: 30 N m</text>
+</g>
+<g transform="translate(0 735.79)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s2 thick"/>
+<text x="48.48" y="40.89" class="s">field of the rotor</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s1 thick"/>
+<text x="48.48" y="66.76" class="s">field of the stator currents</text>
+<line x1="6" y1="87.29" x2="39.38" y2="87.29" class="s4 thick"/>
+<text x="48.48" y="92.63" class="s">their sum</text>
+</g>
+</svg>

@@ -11,9 +11,9 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 40 | 0 | 4 | 0 |
-| Electric Machines and Drives | 11 | 0 | 18 | 0 | 0 | 7 |
-| Renewable Energy | 11 | 1 | 24 | 0 | 0 | 3 |
-| **All** | 71 | 5 | 229 | 8 | 34 | 10 |
+| Electric Machines and Drives | 11 | 0 | 24 | 0 | 0 | 4 |
+| Renewable Energy | 11 | 1 | 30 | 0 | 0 | 0 |
+| **All** | 71 | 5 | 241 | 8 | 34 | 4 |
 
 ## 1. Foundations
 
@@ -781,40 +781,34 @@ Requires: `md.rotating-fields`, `md.transformers`.
 
 Requires: `md.induction-machines`, `pe.inverters`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Volts-per-hertz control: changing the speed and keeping the flux: Explain why voltage is scaled with frequency and what limits open-loop scalar control.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Volts-per-hertz control: changing the speed and keeping the flux (`/academy/machines-and-drives/volts-per-hertz-control/`, en) | lesson | draft | Explain why a constant ratio of voltage to frequency keeps the flux, and draw the family of torque-speed curves it gives | `induction-machine-torque-speed-and-starting`, `mechanical-load-and-four-quadrant-operation`, `third-harmonic-injection-and-svm` |
+| 恒压频比控制：变速而保持磁通 (`/academy/machines-and-drives/volts-per-hertz-control-zh/`, zh-CN) | lesson | draft | 解释电压与频率之比恒定为什么能保持磁通，并画出由此得到的一族机械特性 | `induction-machine-torque-speed-and-starting-zh`, `mechanical-load-and-four-quadrant-operation-zh`, `third-harmonic-injection-and-svm-zh` |
 
 ### 4.8 Synchronous machines (`md.synchronous-machines`)
 
 Requires: `md.rotating-fields`, `ps.machines`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The synchronous machine: a rotor locked to the field: Explain where the EMF, the synchronous reactance and the two torques of a synchronous machine come from.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The synchronous machine: a rotor locked to the field (`/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/`, en) | lesson | draft | Explain how the fields of rotor and stator make a torque that depends on the angle between them, and why the rotor must turn at synchronous speed | `windings-mmf-and-the-rotating-field`, `synchronous-generator-in-the-network` |
+| 同步电机：与旋转磁场同步的转子 (`/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/`, zh-CN) | lesson | draft | 说明转子磁场和定子磁场怎样产生随两者夹角变化的转矩，以及转子为什么必须以同步转速旋转 | `windings-mmf-and-the-rotating-field-zh`, `synchronous-generator-in-the-network-zh` |
 
 ### 4.9 Permanent-magnet synchronous machines (`md.pmsm`)
 
 Requires: `md.synchronous-machines`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The permanent-magnet machine: magnets, flux linkage and back-EMF: Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The permanent-magnet machine: magnets, flux linkage and back-EMF (`/academy/machines-and-drives/pmsm-construction-flux-and-back-emf/`, en) | lesson | draft | Tell a rotor with surface magnets from one with buried magnets, and say what each means for the two inductances | `synchronous-machine-field-and-reluctance-torque`, `third-harmonic-injection-and-svm`, `dq-frame-and-current-loop` |
+| 永磁同步电机：磁体、磁链与反电动势 (`/academy/machines-and-drives/pmsm-construction-flux-and-back-emf-zh/`, zh-CN) | lesson | draft | 区分表贴式永磁体转子和内置式永磁体转子，并说明两者对 d 轴、q 轴电感各意味着什么 | `synchronous-machine-field-and-reluctance-torque-zh`, `third-harmonic-injection-and-svm-zh`, `dq-frame-and-current-loop-zh` |
 
 ### 4.10 dq models of AC machines (`md.machine-dq-models`)
 
@@ -923,35 +917,27 @@ Requires: `re.storage`.
 
 Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Wind turbines: the power in the wind and the power curve (`/academy/renewable-energy/wind-turbine-power-and-control-regions/`, en) | lesson | draft | Compute the power of the wind through a rotor and the share a turbine can take, with its limit | `energy-power-and-conversion-efficiency` |
 | 风力机：风中的功率与功率曲线 (`/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/`, zh-CN) | lesson | draft | 计算风通过风轮的功率，以及风力机能取走的份额和它的极限 | `energy-power-and-conversion-efficiency-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Wind generators and their converters: Compare doubly-fed and full-converter wind turbines.
-
-</details>
+| Wind generators and their converters (`/academy/renewable-energy/wind-generator-and-converter-concepts/`, en) | lesson | draft | Compare a fixed-speed induction generator, a doubly-fed generator and a generator behind a full converter by speed range and converter rating | `wind-turbine-power-and-control-regions`, `induction-machine-slip-and-equivalent-circuit`, `force-torque-and-back-emf`, `two-level-inverter-switching-states` |
+| 风力发电机及其变换器 (`/academy/renewable-energy/wind-generator-and-converter-concepts-zh/`, zh-CN) | lesson | draft | 从转速范围和变换器容量比较定速感应发电机、双馈发电机和全功率变换器后面的发电机 | `wind-turbine-power-and-control-regions-zh`, `induction-machine-slip-and-equivalent-circuit-zh`, `force-torque-and-back-emf-zh`, `two-level-inverter-switching-states-zh` |
 
 ### 5.8 Grid integration and stability (`re.integration`)
 
 Requires: `re.pv-systems`, `re.storage`, `ps.components`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| Voltage rise and hosting capacity: how much a feeder can take (`/academy/renewable-energy/hosting-capacity-and-voltage-rise/`, en) | lesson | draft | Compute the voltage rise at a connection point from the injected active and reactive power and the impedance of the feeder | `pv-inverter-architectures`, `lines-and-cables` |
+| 电压抬升与承载力：一条馈线能接纳多少 (`/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/`, zh-CN) | lesson | draft | 根据注入的有功功率、无功功率和馈线阻抗，计算并网点的电压抬升 | `pv-inverter-architectures-zh`, `lines-and-cables-zh` |
 | Variability: ramps, smoothing and curtailment (`/academy/renewable-energy/variability-ramps-and-smoothing/`, en) | lesson | draft | Measure variability as the ramp of a power curve over a time step, and compute the ramp that a passing cloud causes | `pv-inverter-architectures`, `storage-technologies-and-sizing` |
 | 波动性：功率爬坡、平滑与限电 (`/academy/renewable-energy/variability-ramps-and-smoothing-zh/`, zh-CN) | lesson | draft | 用功率曲线在一个时间步长内的爬坡来衡量波动性，并计算云经过时造成的爬坡 | `pv-inverter-architectures-zh`, `storage-technologies-and-sizing-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Voltage rise and hosting capacity: how much a feeder can take: Estimate the voltage rise a plant causes on a feeder and how reactive power limits it.
-
-</details>
 
 ### 5.9 Microgrids and hybrid energy systems (`re.hybrid-systems`)
 
@@ -979,11 +965,9 @@ Requires: `re.hybrid-systems`, `f.computation`.
 
 Requires: `re.pv-systems`, `re.storage`, `re.integration`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- A design study: sizing array, battery and inverter for a site: Size PV, storage and converter ratings for a site from load and resource data.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| A design study: sizing array, battery and inverter for a site (`/academy/renewable-energy/renewable-system-design-study/`, en) | lesson | draft | Turn a load profile and a resource into requirements: energy, peak power and a share to be covered | `rule-based-and-optimal-dispatch`, `hosting-capacity-and-voltage-rise`, `converter-specification-to-design-review` |
+| 设计研究：为一个场址确定光伏、电池与逆变器容量 (`/academy/renewable-energy/renewable-system-design-study-zh/`, zh-CN) | lesson | draft | 把负荷曲线和资源转化为需求：能量、峰值功率和要覆盖的份额 | `rule-based-and-optimal-dispatch-zh`, `hosting-capacity-and-voltage-rise-zh`, `converter-specification-to-design-review-zh` |

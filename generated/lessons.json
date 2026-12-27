@@ -4616,6 +4616,112 @@
     },
     {
       "academic_references": [
+        "mit-6-061-2011",
+        "mit-22-081j-2010"
+      ],
+      "concept": "hosting-capacity-and-voltage-rise",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_hosting_capacity.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the voltage rise at a connection point from the injected active and reactive power and the impedance of the feeder",
+        "Find the hosting capacity of a feeder for a voltage band, and say what else limits it",
+        "Show how absorbing reactive power or curtailing active power lowers the rise and what each costs, and explain why the case to check is the least load with the most generation"
+      ],
+      "level": "undergraduate",
+      "module": "re.integration",
+      "next": [
+        "variability-ramps-and-smoothing"
+      ],
+      "prerequisites": [
+        "pv-inverter-architectures",
+        "lines-and-cables"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "6bd028fa5b9f330f1ee4c2219efc13a30d82a1b92fed70316416f6a2791c7258",
+      "slug": "hosting-capacity-and-voltage-rise",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/hosting-capacity-and-voltage-rise.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Voltage rise and hosting capacity: how much a feeder can take",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "original",
+      "translations": {
+        "en": "hosting-capacity-and-voltage-rise",
+        "zh-CN": "hosting-capacity-and-voltage-rise-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011",
+        "mit-22-081j-2010"
+      ],
+      "concept": "hosting-capacity-and-voltage-rise",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_hosting_capacity.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "根据注入的有功功率、无功功率和馈线阻抗，计算并网点的电压抬升",
+        "针对给定的电压带求馈线的承载力，并说出还有什么在限制它",
+        "说明吸收无功功率或限制有功功率怎样降低电压抬升、各自的代价是什么，并解释为什么要校核的是负载最小、发电最大的情况"
+      ],
+      "level": "undergraduate",
+      "module": "re.integration",
+      "next": [
+        "variability-ramps-and-smoothing-zh"
+      ],
+      "prerequisites": [
+        "pv-inverter-architectures-zh",
+        "lines-and-cables-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "089ec929b2e1551ff5907462e1f6672bd36b42e45b2d109923ea9f7ee410a106",
+      "slug": "hosting-capacity-and-voltage-rise-zh",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/hosting-capacity-and-voltage-rise.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电压抬升与承载力：一条馈线能接纳多少",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "hosting-capacity-and-voltage-rise",
+        "zh-CN": "hosting-capacity-and-voltage-rise-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-061-2011"
       ],
       "concept": "hvdc-and-dc-distribution",
@@ -4838,7 +4944,9 @@
       ],
       "level": "undergraduate",
       "module": "md.induction-machines",
-      "next": [],
+      "next": [
+        "volts-per-hertz-control"
+      ],
       "prerequisites": [
         "induction-machine-slip-and-equivalent-circuit",
         "circuit-analysis-methods"
@@ -4846,7 +4954,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "b358219c544ca7d4c3331a6c9ba3af5cd39195d8cb0e11b11ed040b3bd5879ad",
+      "sha256": "7c34e8f151499b0238cdce81e7922e2daf5f029ff8ad254c9234d577b9087af9",
       "slug": "induction-machine-torque-speed-and-starting",
       "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.md",
       "sources_verification": "not-verified-online",
@@ -4886,7 +4994,9 @@
       ],
       "level": "undergraduate",
       "module": "md.induction-machines",
-      "next": [],
+      "next": [
+        "volts-per-hertz-control-zh"
+      ],
       "prerequisites": [
         "induction-machine-slip-and-equivalent-circuit-zh",
         "circuit-analysis-methods-zh"
@@ -4894,7 +5004,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "08c4e70ee1632565141e19657283d57420b16c5f9ef45541d10cce9bafb8284a",
+      "sha256": "3431112204f485e693cb2d74745ab0530b118c8bca6a282132ab3892a821df3a",
       "slug": "induction-machine-torque-speed-and-starting-zh",
       "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -7530,6 +7640,108 @@
     },
     {
       "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "pmsm-construction-flux-and-back-emf",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_pm_machine.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Tell a rotor with surface magnets from one with buried magnets, and say what each means for the two inductances",
+        "Relate flux linkage, pole pairs and speed to the back-EMF and to the torque constant, and compute the torque of a current on the q axis and what a current on the d axis adds",
+        "Read the ratings of a machine against the DC-link voltage of its inverter"
+      ],
+      "level": "undergraduate",
+      "module": "md.pmsm",
+      "next": [],
+      "prerequisites": [
+        "synchronous-machine-field-and-reluctance-torque",
+        "third-harmonic-injection-and-svm",
+        "dq-frame-and-current-loop"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "153a965a8e2bd25ebf1d3b2bf31d1565539337a737d6a7ec49cdb5d0e9ab71b1",
+      "slug": "pmsm-construction-flux-and-back-emf",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The permanent-magnet machine: magnets, flux linkage and back-EMF",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "original",
+      "translations": {
+        "en": "pmsm-construction-flux-and-back-emf",
+        "zh-CN": "pmsm-construction-flux-and-back-emf-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/pmsm-construction-flux-and-back-emf/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "pmsm-construction-flux-and-back-emf",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_pm_machine.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "区分表贴式永磁体转子和内置式永磁体转子，并说明两者对 d 轴、q 轴电感各意味着什么",
+        "把磁链、极对数和转速与反电动势、转矩常数联系起来，计算 q 轴电流产生的转矩，并说明 d 轴电流又添上什么",
+        "对照逆变器的直流母线电压读懂电机的额定值"
+      ],
+      "level": "undergraduate",
+      "module": "md.pmsm",
+      "next": [],
+      "prerequisites": [
+        "synchronous-machine-field-and-reluctance-torque-zh",
+        "third-harmonic-injection-and-svm-zh",
+        "dq-frame-and-current-loop-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "3d8c68ab92e8e550b60fea1125a46cb2eea5d95ec225a9d9f8c6af6ac37c1a69",
+      "slug": "pmsm-construction-flux-and-back-emf-zh",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "永磁同步电机：磁体、磁链与反电动势",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "pmsm-construction-flux-and-back-emf",
+        "zh-CN": "pmsm-construction-flux-and-back-emf-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/pmsm-construction-flux-and-back-emf-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-622-2023"
       ],
       "concept": "power-diodes-and-reverse-recovery",
@@ -8358,7 +8570,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "93523cbb81cd399c936722579b238834d467090d55437b44e5cad8074acab581",
+      "sha256": "ae2fdd549277f7fc00adbf44035a9cee1f4a5665b7a440e0662e5b2680b20188",
       "slug": "pv-storage-hybrid-system",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.md",
       "sources_verification": "not-verified-online",
@@ -8412,7 +8624,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "7d509d83b562ff2a27b92131b31fce411b7ef175cc7197c364034f6842a4d977",
+      "sha256": "64238aa88f050e89b20f5d2fad2f678d5850d96ba1a1d719c1cf65ad8248c37d",
       "slug": "pv-storage-hybrid-system-zh",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -8836,6 +9048,110 @@
     },
     {
       "academic_references": [
+        "mit-22-081j-2010",
+        "mit-15-031j-2012"
+      ],
+      "concept": "renewable-system-design-study",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_design_study.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Turn a load profile and a resource into requirements: energy, peak power and a share to be covered",
+        "Size array, battery and inverter by sweeping them and reading where more adds little, by self-sufficiency and by the cost of the day",
+        "Check the design against the limits met in the course, and write it as a table of requirement, value, margin and evidence"
+      ],
+      "level": "undergraduate",
+      "module": "re.system-design",
+      "next": [],
+      "prerequisites": [
+        "rule-based-and-optimal-dispatch",
+        "hosting-capacity-and-voltage-rise",
+        "converter-specification-to-design-review"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "d43a2edb53ff56288241b9bfbebed1171a1724ca6b2c7f489a087de2547145bd",
+      "slug": "renewable-system-design-study",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/renewable-system-design-study.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "A design study: sizing array, battery and inverter for a site",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "original",
+      "translations": {
+        "en": "renewable-system-design-study",
+        "zh-CN": "renewable-system-design-study-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/renewable-system-design-study/"
+    },
+    {
+      "academic_references": [
+        "mit-22-081j-2010",
+        "mit-15-031j-2012"
+      ],
+      "concept": "renewable-system-design-study",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_design_study.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把负荷曲线和资源转化为需求：能量、峰值功率和要覆盖的份额",
+        "通过扫描参数确定阵列、电池和逆变器的大小，按自给率和全天费用读出再加大也收益不多的地方",
+        "对照课程中遇到的各个限值校核设计，并把它写成一张需求、数值、裕量和依据的表"
+      ],
+      "level": "undergraduate",
+      "module": "re.system-design",
+      "next": [],
+      "prerequisites": [
+        "rule-based-and-optimal-dispatch-zh",
+        "hosting-capacity-and-voltage-rise-zh",
+        "converter-specification-to-design-review-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b28236df66379c7662ee42a8f6ae9151b635a08dc18281010b7062baced4e02b",
+      "slug": "renewable-system-design-study-zh",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/renewable-system-design-study.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "设计研究：为一个场址确定光伏、电池与逆变器容量",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "renewable-system-design-study",
+        "zh-CN": "renewable-system-design-study-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/renewable-system-design-study-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-002-2007"
       ],
       "concept": "rlc-circuits-and-resonance",
@@ -8957,7 +9273,9 @@
       ],
       "level": "undergraduate",
       "module": "re.energy-management",
-      "next": [],
+      "next": [
+        "renewable-system-design-study"
+      ],
       "prerequisites": [
         "pv-storage-hybrid-system",
         "python-for-engineering-calculations"
@@ -8965,7 +9283,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "2218a72977e35168b73e5408712840b524e95d2f045edb8b7599ca137970a204",
+      "sha256": "b3cb484e11b481119ede391a1573ce59211ea9cd00e2532a365cd6ce619cc475",
       "slug": "rule-based-and-optimal-dispatch",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.md",
       "sources_verification": "not-verified-online",
@@ -9008,7 +9326,9 @@
       ],
       "level": "undergraduate",
       "module": "re.energy-management",
-      "next": [],
+      "next": [
+        "renewable-system-design-study-zh"
+      ],
       "prerequisites": [
         "pv-storage-hybrid-system-zh",
         "python-for-engineering-calculations-zh"
@@ -9016,7 +9336,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "942769b626134178abc96f8c4e3e4fb44e28f19f4a88a5da4e10a854d7fd83e2",
+      "sha256": "de354f5ecd4121a68b3900201301cb83de44580d94839c1b043bd139f2614601",
       "slug": "rule-based-and-optimal-dispatch-zh",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -10572,6 +10892,106 @@
     },
     {
       "academic_references": [],
+      "concept": "synchronous-machine-field-and-reluctance-torque",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_synchronous_machine.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the fields of rotor and stator make a torque that depends on the angle between them, and why the rotor must turn at synchronous speed",
+        "Say where the EMF and the synchronous reactance of the network model come from, and add the two reactances and the reluctance torque of a rotor whose two axes differ",
+        "Describe the machine as a motor: excitation and power factor, starting and synchronising"
+      ],
+      "level": "undergraduate",
+      "module": "md.synchronous-machines",
+      "next": [
+        "pmsm-construction-flux-and-back-emf"
+      ],
+      "prerequisites": [
+        "windings-mmf-and-the-rotating-field",
+        "synchronous-generator-in-the-network"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "233861572233379dbf1db77ce0240300e927f63bf4a90827096fa4fcf593c399",
+      "slug": "synchronous-machine-field-and-reluctance-torque",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/synchronous-machine-field-and-reluctance-torque.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The synchronous machine: a rotor locked to the field",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "original",
+      "translations": {
+        "en": "synchronous-machine-field-and-reluctance-torque",
+        "zh-CN": "synchronous-machine-field-and-reluctance-torque-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/"
+    },
+    {
+      "academic_references": [],
+      "concept": "synchronous-machine-field-and-reluctance-torque",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_synchronous_machine.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说明转子磁场和定子磁场怎样产生随两者夹角变化的转矩，以及转子为什么必须以同步转速旋转",
+        "说出电网模型中的电动势和同步电抗从哪里来，并加上两条轴线不同的转子的两个电抗和磁阻转矩",
+        "描述作电动机运行的同步电机：励磁与功率因数，起动与牵入同步"
+      ],
+      "level": "undergraduate",
+      "module": "md.synchronous-machines",
+      "next": [
+        "pmsm-construction-flux-and-back-emf-zh"
+      ],
+      "prerequisites": [
+        "windings-mmf-and-the-rotating-field-zh",
+        "synchronous-generator-in-the-network-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b3929a4530132cffe49a7032b48984f80850cce44d8fd4bab3af25486df2fb15",
+      "slug": "synchronous-machine-field-and-reluctance-torque-zh",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/synchronous-machine-field-and-reluctance-torque.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "同步电机：与旋转磁场同步的转子",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "synchronous-machine-field-and-reluctance-torque",
+        "zh-CN": "synchronous-machine-field-and-reluctance-torque-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/"
+    },
+    {
+      "academic_references": [],
       "concept": "systems-applications-stage",
       "covers": [],
       "domain": "power-electronics",
@@ -11740,7 +12160,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "1a4560f395ce9914bfc3f9d0f50b8f7ee72ac48adcbacdf1f83de73377ed3f99",
+      "sha256": "d23dc183aa362542652188bbeea5843569193e4c0d46de010f3dcdea6aadebf0",
       "slug": "variability-ramps-and-smoothing",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/variability-ramps-and-smoothing.md",
       "sources_verification": "not-verified-online",
@@ -11793,7 +12213,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "b985f59efa4065b226c87eb614041d1f416ffac4de5cabc0cf2a7c80ccdd51e0",
+      "sha256": "899aa3bff312ddf8dfe2299249e1fd2219064008c55bff3cdcad33ab869181d3",
       "slug": "variability-ramps-and-smoothing-zh",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/variability-ramps-and-smoothing.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -12129,6 +12549,108 @@
     },
     {
       "academic_references": [],
+      "concept": "volts-per-hertz-control",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_volts_per_hertz.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain why a constant ratio of voltage to frequency keeps the flux, and draw the family of torque-speed curves it gives",
+        "Compute the voltage boost that the stator resistance asks for at low frequency",
+        "Describe the region of constant torque and the region above rated frequency, where the voltage stays and the flux falls, and state what open-loop control cannot do: hold the speed under load, answer fast"
+      ],
+      "level": "undergraduate",
+      "module": "md.scalar-control",
+      "next": [
+        "synchronous-machine-field-and-reluctance-torque"
+      ],
+      "prerequisites": [
+        "induction-machine-torque-speed-and-starting",
+        "mechanical-load-and-four-quadrant-operation",
+        "third-harmonic-injection-and-svm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ac467cad1ee1cb84eee9c6fa5db523ae6929a8aa20bc3098a53adf52087f86f5",
+      "slug": "volts-per-hertz-control",
+      "source": "curriculum/machines-and-drives/drives-and-control/volts-per-hertz-control.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Volts-per-hertz control: changing the speed and keeping the flux",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "volts-per-hertz-control",
+        "zh-CN": "volts-per-hertz-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/volts-per-hertz-control/"
+    },
+    {
+      "academic_references": [],
+      "concept": "volts-per-hertz-control",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_volts_per_hertz.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释电压与频率之比恒定为什么能保持磁通，并画出由此得到的一族机械特性",
+        "计算低频时定子电阻所要求的电压补偿",
+        "说明恒转矩区和额定频率以上电压不再升高、磁通下降的区域，并说出开环控制做不到的事：带负载时保持转速、快速响应"
+      ],
+      "level": "undergraduate",
+      "module": "md.scalar-control",
+      "next": [
+        "synchronous-machine-field-and-reluctance-torque-zh"
+      ],
+      "prerequisites": [
+        "induction-machine-torque-speed-and-starting-zh",
+        "mechanical-load-and-four-quadrant-operation-zh",
+        "third-harmonic-injection-and-svm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "07b44135eff21ad4f434f0dd6cba22288b5beb9ae1f8a73690207ff24e0c2b97",
+      "slug": "volts-per-hertz-control-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/volts-per-hertz-control.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "恒压频比控制：变速而保持磁通",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "volts-per-hertz-control",
+        "zh-CN": "volts-per-hertz-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/volts-per-hertz-control-zh/"
+    },
+    {
+      "academic_references": [],
       "concept": "weak-grids-and-short-circuit-ratio",
       "covers": [],
       "domain": "power-systems",
@@ -12225,6 +12747,116 @@
     },
     {
       "academic_references": [
+        "mit-6-685-2013",
+        "mit-22-081j-2010"
+      ],
+      "concept": "wind-generator-and-converter-concepts",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_wind_generators.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compare a fixed-speed induction generator, a doubly-fed generator and a generator behind a full converter by speed range and converter rating",
+        "Explain why the converter of a doubly-fed generator carries the slip power only, and compute its rating for a speed range",
+        "Follow the power of the course turbine through generator, active rectifier, DC bus and inverter, and say which stage controls the rotor speed and which the DC bus"
+      ],
+      "level": "undergraduate",
+      "module": "re.wind",
+      "next": [
+        "hosting-capacity-and-voltage-rise"
+      ],
+      "prerequisites": [
+        "wind-turbine-power-and-control-regions",
+        "induction-machine-slip-and-equivalent-circuit",
+        "force-torque-and-back-emf",
+        "two-level-inverter-switching-states"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9c0b89ec7c695bf313c76337d0a83c46f559beb0907332d69fc0cda9fbef4336",
+      "slug": "wind-generator-and-converter-concepts",
+      "source": "curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Wind generators and their converters",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "wind-energy",
+      "translation_status": "original",
+      "translations": {
+        "en": "wind-generator-and-converter-concepts",
+        "zh-CN": "wind-generator-and-converter-concepts-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/wind-generator-and-converter-concepts/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013",
+        "mit-22-081j-2010"
+      ],
+      "concept": "wind-generator-and-converter-concepts",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_wind_generators.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "从转速范围和变换器容量比较定速感应发电机、双馈发电机和全功率变换器后面的发电机",
+        "解释为什么双馈发电机的变换器只通过转差功率，并按转速范围计算它的容量",
+        "跟踪课程风力机的功率经过发电机、有源整流器、直流母线和逆变器的过程，并说出哪一级控制风轮转速、哪一级控制直流母线"
+      ],
+      "level": "undergraduate",
+      "module": "re.wind",
+      "next": [
+        "hosting-capacity-and-voltage-rise-zh"
+      ],
+      "prerequisites": [
+        "wind-turbine-power-and-control-regions-zh",
+        "induction-machine-slip-and-equivalent-circuit-zh",
+        "force-torque-and-back-emf-zh",
+        "two-level-inverter-switching-states-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b6958837fca832ed84e7a7f091e348e120bc64e6ac487717a52bb05cab526d5f",
+      "slug": "wind-generator-and-converter-concepts-zh",
+      "source": "curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "风力发电机及其变换器",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "wind-energy",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "wind-generator-and-converter-concepts",
+        "zh-CN": "wind-generator-and-converter-concepts-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/wind-generator-and-converter-concepts-zh/"
+    },
+    {
+      "academic_references": [
         "mit-22-081j-2010",
         "mit-8-21-2009"
       ],
@@ -12245,7 +12877,7 @@
       "level": "undergraduate",
       "module": "re.wind",
       "next": [
-        "variability-ramps-and-smoothing"
+        "wind-generator-and-converter-concepts"
       ],
       "prerequisites": [
         "energy-power-and-conversion-efficiency"
@@ -12253,7 +12885,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "ea4fca65422e60e1d2fdf99fc90f01057d8151040a23bda017049ad74095fe1c",
+      "sha256": "64df50536a13a7fdae8a6989b5aa66c5fadb57b4ec807bdad8ac9ed9095f3ea4",
       "slug": "wind-turbine-power-and-control-regions",
       "source": "curriculum/renewable-energy/wind-energy/wind-turbine-power-and-control-regions.md",
       "sources_verification": "not-verified-online",
@@ -12297,7 +12929,7 @@
       "level": "undergraduate",
       "module": "re.wind",
       "next": [
-        "variability-ramps-and-smoothing-zh"
+        "wind-generator-and-converter-concepts-zh"
       ],
       "prerequisites": [
         "energy-power-and-conversion-efficiency-zh"
@@ -12305,7 +12937,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "3016681b75178ebace5c258707b6a97fc8266c85259821f8579a74798f13ff2d",
+      "sha256": "602ef3d6a3e9c64ac1fe0a4c4ebf00c3861b7efa84dfc981075a9364ab4dc917",
       "slug": "wind-turbine-power-and-control-regions-zh",
       "source": "curriculum/renewable-energy/wind-energy/wind-turbine-power-and-control-regions.zh-CN.md",
       "sources_verification": "not-verified-online",

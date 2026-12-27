@@ -79,46 +79,51 @@ HOURS = tuple(2.0 * k for k in range(12))                  # h: the steps of the
 CAPACITY = plant.CELL_CAPACITY * 3600.0                    # A s
 
 
-def battery_quarter(soc: float, wanted: float, floor: float, ceiling: float = HIGH) -> dict:
+def battery_quarter(soc: float, wanted: float, floor: float, ceiling: float = HIGH, size: float = 1.0) -> dict:
     """A quarter of an hour of the battery asked for `wanted` W at the DC bus (positive: discharge).
 
+    `size` scales the capacity of the cells: the same number of cells in series, `size` times the ampere-hours, the
+    current limit with them and the resistance against them. The battery of the plant has size 1.
+
     Returns the new state of charge, the mean power at the DC bus (same sign), the losses in Wh and what held it back."""
-    bus = heat = converter = 0.0
+    bus = heat = converter = peak = 0.0
     held = set()
+    capacity, resistance, limit = CAPACITY * size, R / size, PACK["current"] * size
     for _ in range(round(STEP * 3600.0 / DT)):
         ocv = N * plant.open_circuit_voltage(soc)
         if wanted > 0.0:
-            root = ocv * ocv - 4.0 * R * wanted / ETA_B                    # (ocv - i R) i = wanted / eta
-            amps = (ocv - math.sqrt(root)) / (2.0 * R) if root > 0.0 else PACK["current"] + 1.0
-            if amps > PACK["current"]:
-                amps = PACK["current"]
+            root = ocv * ocv - 4.0 * resistance * wanted / ETA_B           # (ocv - i R) i = wanted / eta
+            amps = (ocv - math.sqrt(root)) / (2.0 * resistance) if root > 0.0 else limit + 1.0
+            if amps > limit:
+                amps = limit
                 held.add("current")
-            room = (soc - floor) * CAPACITY / DT
+            room = (soc - floor) * capacity / DT
             if amps >= room:
                 amps = max(room, 0.0)
                 held.add("floor")
-            terminal = (ocv - amps * R) * amps
-            soc -= amps * DT / CAPACITY
+            terminal = (ocv - amps * resistance) * amps
+            soc -= amps * DT / capacity
             bus += terminal * ETA_B * DT
             converter += terminal * (1.0 - ETA_B) * DT
         elif wanted < 0.0:
-            amps = (-ocv + math.sqrt(ocv * ocv - 4.0 * R * wanted * ETA_B)) / (2.0 * R)   # (ocv + i R) i = -wanted eta
-            if amps > PACK["current"]:
-                amps = PACK["current"]
+            amps = (-ocv + math.sqrt(ocv * ocv - 4.0 * resistance * wanted * ETA_B)) / (2.0 * resistance)   # (ocv + i R) i = -wanted eta
+            if amps > limit:
+                amps = limit
                 held.add("current")
-            room = (ceiling - soc) * CAPACITY / (DT * plant.COULOMBIC_EFFICIENCY)
+            room = (ceiling - soc) * capacity / (DT * plant.COULOMBIC_EFFICIENCY)
             if amps >= room:
                 amps = max(room, 0.0)
                 held.add("ceiling")
-            terminal = (ocv + amps * R) * amps
-            soc += plant.COULOMBIC_EFFICIENCY * amps * DT / CAPACITY
+            terminal = (ocv + amps * resistance) * amps
+            soc += plant.COULOMBIC_EFFICIENCY * amps * DT / capacity
             bus -= terminal / ETA_B * DT
             converter += terminal * (1.0 / ETA_B - 1.0) * DT
         else:
             amps = 0.0
-        heat += amps * amps * R * DT
+        heat += amps * amps * resistance * DT
+        peak = max(peak, amps)
     seconds = STEP * 3600.0
-    return {"soc": soc, "power": bus / seconds, "heat": heat / 3600.0, "converter": converter / 3600.0, "held": held}
+    return {"soc": soc, "power": bus / seconds, "heat": heat / 3600.0, "converter": converter / 3600.0, "held": held, "current": peak}
 
 
 def rule(hour: float, soc: float, surplus: float) -> tuple[float, float]:
@@ -126,18 +131,20 @@ def rule(hour: float, soc: float, surplus: float) -> tuple[float, float]:
     return -surplus, (LOW if hour < NOON else START)
 
 
-def simulate(policy=rule, start: float = START, battery: bool = True, day: dict | None = None) -> dict:
+def simulate(policy=rule, start: float = START, battery: bool = True, day: dict | None = None, size: float = 1.0, array: float = 1.0) -> dict:
     """The day, quarter by quarter. `policy(hour, soc, surplus)` gives the power asked of the battery at the DC bus
-    (positive: discharge) and the floor of the state of charge for that quarter."""
+    (positive: discharge) and the floor of the state of charge for that quarter. `size` scales the battery and
+    `array` the power of the array, for a design study; the plant itself has 1 and 1."""
     day = day or plant.day()
     rows, soc = [], start
     for hour, pv, wind, load in zip(day["hour"], day["pv_power"], day["wind_power"], day["load"]):
+        pv *= array
         surplus = pv + wind - load / ETA_I                                # at the DC bus, before the battery
         if battery:
             wanted, floor = policy(hour, soc, surplus)
-            step = battery_quarter(soc, wanted, floor)
+            step = battery_quarter(soc, wanted, floor, size=size)
         else:
-            step = {"soc": soc, "power": 0.0, "heat": 0.0, "converter": 0.0, "held": set()}
+            step = {"soc": soc, "power": 0.0, "heat": 0.0, "converter": 0.0, "held": set(), "current": 0.0}
         into_inverter = pv + wind + step["power"]
         curtailed = 0.0
         if into_inverter >= 0.0:
@@ -151,7 +158,7 @@ def simulate(policy=rule, start: float = START, battery: bool = True, day: dict 
         exchange = load - ac                                              # positive: import
         rows.append({"hour": hour, "pv": pv, "wind": wind, "load": load, "battery": step["power"], "soc_before": soc, "soc": step["soc"],
                      "inverter_dc": into_inverter - curtailed, "inverter_ac": ac, "import": max(exchange, 0.0), "export": max(-exchange, 0.0),
-                     "curtailed": curtailed, "battery_heat": step["heat"], "battery_converter": step["converter"], "held": sorted(step["held"]),
+                     "curtailed": curtailed, "battery_current": step["current"], "battery_heat": step["heat"], "battery_converter": step["converter"], "held": sorted(step["held"]),
                      "tariff": plant.tariff(hour)})
         soc = step["soc"]
     return {"rows": rows, "start": start, "end": soc}
