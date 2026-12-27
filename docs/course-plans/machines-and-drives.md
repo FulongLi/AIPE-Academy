@@ -285,7 +285,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. find the base speed and the current references above it, and the largest torque at a speed
   4. state the risk at high speed: the back-EMF against the DC link if the inverter stops switching
 - **Prerequisites:** `field-oriented-control-of-pmsm`
-- **Worked example:** The permanent-magnet machine of the course drive at the current limit of 22.7 A peak: 34.0 N m on the q axis alone, 36.0 N m at −6.8 A and 21.7 A; base speed 3386 rpm at rated torque; 29.3 N m at 5000 rpm and 23.4 N m at 6000 rpm, nearly constant power; at 9000 rpm the back-EMF alone is twice what the DC link can take.
+- **Worked example:** The permanent-magnet machine of the course drive at the current limit of 22.7 A peak: 34.0 N m on the q axis alone, 36.0 N m at −6.8 A and 21.6 A; base speed 3386 rpm at rated torque; 29.3 N m at 5000 rpm and 23.4 N m at 6000 rpm, nearly constant power; at 9000 rpm the back-EMF alone is twice what the DC link can take.
 - **Interactive figure:** Speed, twelve steps from 2500 rpm to 8000 rpm: the voltage limit closing over the current limit and the point of largest torque moving along it.
 - **Batch:** 4
 

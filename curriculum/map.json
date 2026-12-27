@@ -454,13 +454,16 @@
           "id": "ps.stability",
           "lessons": [
             "swing-equation-and-equal-area-criterion",
-            "voltage-stability-and-the-pv-curve"
+            "swing-equation-and-equal-area-criterion-zh",
+            "voltage-stability-and-the-pv-curve",
+            "voltage-stability-and-the-pv-curve-zh"
           ]
         },
         {
           "id": "ps.grid-control",
           "lessons": [
-            "frequency-control-and-droop"
+            "frequency-control-and-droop",
+            "frequency-control-and-droop-zh"
           ]
         },
         {
@@ -468,7 +471,9 @@
           "lessons": [
             "sst-ac-dc-front-end",
             "grid-following-converter-and-pll",
+            "grid-following-converter-and-pll-zh",
             "grid-codes-and-fault-ride-through",
+            "grid-codes-and-fault-ride-through-zh",
             "weak-grids-and-short-circuit-ratio",
             "grid-forming-converters"
           ]
@@ -649,6 +654,7 @@
           "id": "re.wind",
           "lessons": [
             "wind-turbine-power-and-control-regions",
+            "wind-turbine-power-and-control-regions-zh",
             "wind-generator-and-converter-concepts"
           ]
         },
@@ -656,19 +662,22 @@
           "id": "re.integration",
           "lessons": [
             "hosting-capacity-and-voltage-rise",
-            "variability-ramps-and-smoothing"
+            "variability-ramps-and-smoothing",
+            "variability-ramps-and-smoothing-zh"
           ]
         },
         {
           "id": "re.hybrid-systems",
           "lessons": [
-            "pv-storage-hybrid-system"
+            "pv-storage-hybrid-system",
+            "pv-storage-hybrid-system-zh"
           ]
         },
         {
           "id": "re.energy-management",
           "lessons": [
-            "rule-based-and-optimal-dispatch"
+            "rule-based-and-optimal-dispatch",
+            "rule-based-and-optimal-dispatch-zh"
           ]
         },
         {
@@ -1410,17 +1419,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "wind-turbine-power-and-control-regions",
-      "kind": "planned",
-      "title": "Wind turbines: the power in the wind and the power curve",
-      "module": "re.wind",
-      "language": "en",
-      "learning_objective": "Compute the power a turbine takes from the wind and explain the regions of its power curve.",
-      "prerequisites": [
-        "energy-power-and-conversion-efficiency"
-      ]
-    },
-    {
       "slug": "wind-generator-and-converter-concepts",
       "kind": "planned",
       "title": "Wind generators and their converters",
@@ -1444,43 +1442,6 @@
       "prerequisites": [
         "pv-inverter-architectures",
         "lines-and-cables"
-      ]
-    },
-    {
-      "slug": "variability-ramps-and-smoothing",
-      "kind": "planned",
-      "title": "Variability: ramps, smoothing and curtailment",
-      "module": "re.integration",
-      "language": "en",
-      "learning_objective": "Quantify the ramp of a plant under a passing cloud and size what smooths it.",
-      "prerequisites": [
-        "pv-inverter-architectures",
-        "storage-technologies-and-sizing"
-      ]
-    },
-    {
-      "slug": "pv-storage-hybrid-system",
-      "kind": "planned",
-      "title": "A hybrid plant: array, turbine and battery on one DC bus",
-      "module": "re.hybrid-systems",
-      "language": "en",
-      "learning_objective": "Simulate the power balance of a plant with PV, wind and a battery over a day.",
-      "prerequisites": [
-        "variability-ramps-and-smoothing",
-        "battery-management-and-charging",
-        "wind-turbine-power-and-control-regions"
-      ]
-    },
-    {
-      "slug": "rule-based-and-optimal-dispatch",
-      "kind": "planned",
-      "title": "Energy management: a rule, and something better than a rule",
-      "module": "re.energy-management",
-      "language": "en",
-      "learning_objective": "Schedule storage against a tariff with a rule and with a small optimisation.",
-      "prerequisites": [
-        "pv-storage-hybrid-system",
-        "python-for-engineering-calculations"
       ]
     },
     {
@@ -1565,42 +1526,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "swing-equation-and-equal-area-criterion",
-      "kind": "planned",
-      "title": "The swing equation and the equal-area criterion",
-      "module": "ps.stability",
-      "language": "en",
-      "learning_objective": "Find the critical clearing angle and time of one machine against a stiff grid.",
-      "prerequisites": [
-        "synchronous-generator-in-the-network",
-        "numerical-integration-of-circuit-equations"
-      ]
-    },
-    {
-      "slug": "voltage-stability-and-the-pv-curve",
-      "kind": "planned",
-      "title": "Voltage stability: how much power a feeder can deliver",
-      "module": "ps.stability",
-      "language": "en",
-      "learning_objective": "Draw the curve of voltage against delivered power and find its limit.",
-      "prerequisites": [
-        "newton-raphson-power-flow",
-        "symmetrical-fault-currents"
-      ]
-    },
-    {
-      "slug": "frequency-control-and-droop",
-      "kind": "planned",
-      "title": "Frequency control: inertia, droop and bringing the frequency back",
-      "module": "ps.grid-control",
-      "language": "en",
-      "learning_objective": "Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.",
-      "prerequisites": [
-        "swing-equation-and-equal-area-criterion",
-        "feedback-loop-gain-and-stability-margins"
-      ]
-    },
-    {
       "slug": "sst-ac-dc-front-end",
       "kind": "article",
       "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
@@ -1622,30 +1547,6 @@
       "note": "Assumes the dq transform taught in the power-electronics lesson 'dq-frame-and-current-loop'.",
       "source_path": "_posts/2026-09-10-sst-ac-dc-front-end.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "grid-following-converter-and-pll",
-      "kind": "planned",
-      "title": "The grid-following converter and its PLL",
-      "module": "ps.grid-converters",
-      "language": "en",
-      "learning_objective": "Explain how a PLL-synchronised current-controlled converter injects active and reactive power.",
-      "prerequisites": [
-        "dq-frame-and-current-loop",
-        "feedback-loop-gain-and-stability-margins"
-      ]
-    },
-    {
-      "slug": "grid-codes-and-fault-ride-through",
-      "kind": "planned",
-      "title": "Grid codes, reactive support and fault ride-through",
-      "module": "ps.grid-converters",
-      "language": "en",
-      "learning_objective": "State what a grid code asks of a converter in normal operation and during faults.",
-      "prerequisites": [
-        "grid-following-converter-and-pll",
-        "symmetrical-fault-currents"
-      ]
     },
     {
       "slug": "weak-grids-and-short-circuit-ratio",

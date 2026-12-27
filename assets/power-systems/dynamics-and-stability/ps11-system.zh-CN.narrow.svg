@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 583.45" width="290" height="384.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">单机对无穷大电网：两个大小不变的电压，中间一个电抗，还有一个会变化的角度</title>
+<desc id="figure-desc">一个自上而下的电路：1.167 标幺值的交流电压源，即暂态电抗后的电压；0.4167 标幺值的暂态电抗；母线 2，从它引出一个断开的开关（即短路）接地；T1 的电抗 0.0387 标幺值；母线 1；电网的电抗 0.005 标幺值；以及第二个交流电压源，0.984 标幺值，即无穷大电网。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">单机对无穷大电网：两个大小不变的电压，中间</text>
+<text x="6" y="51.28" class="t">一个电抗，还有一个会变化的角度</text>
+<text x="6" y="75.48" class="s secf">发电机组 G、变压器 T1 和电网的经典模型：一相，忽略</text>
+<text x="6" y="99.68" class="s secf">电阻，以 100 kVA 为基准的标幺值。开关代表母线 2</text>
+<text x="6" y="123.88" class="s secf">的三相短路。假设数据</text>
+<g transform="translate(0 105.97)">
+<rect x="138.7" y="46.5" width="39" height="45" rx="6.07" class="accent f"/>
+<polyline points="158.2,39 248.2,39 248.2,54" class="ink"/>
+<polyline points="248.2,114 248.2,129" class="ink"/>
+<polyline points="248.2,129 248.2,144" class="ink"/>
+<polyline points="248.2,204 248.2,219" class="ink"/>
+<polyline points="248.2,219 248.2,234" class="ink"/>
+<polyline points="248.2,294 248.2,309" class="ink"/>
+<rect x="218.2" y="126.04" width="120" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="218.2" y="216.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 158.2 84 L 158.2 99" class="ink"/>
+<path d="M 173.2 69 C 173.2 77.28 166.48 84 158.2 84 C 149.92 84 143.2 77.28 143.2 69 C 143.2 60.72 149.92 54 158.2 54 C 166.48 54 173.2 60.72 173.2 69 Z" class="ink"/>
+<path d="M 158.2 39 L 158.2 54" class="ink"/>
+<path d="M 149.95 69 C 152.65 59.7 155.5 59.7 158.2 69 C 160.9 78.3 163.75 78.3 166.45 69" class="ink"/>
+<path d="M 150.7 106.5 L 165.7 106.5" class="ink"/>
+<path d="M 153.7 109.5 L 162.7 109.5" class="ink"/>
+<path d="M 156.7 112.5 L 159.7 112.5" class="ink"/>
+<path d="M 158.2 99 L 158.2 106.5" class="ink"/>
+<path d="M 248.2 96 C 249.79 96 251.32 96.63 252.44 97.75 C 253.57 98.88 254.2 100.41 254.2 102 C 254.2 103.59 253.57 105.12 252.44 106.24 C 251.32 107.37 249.79 108 248.2 108" class="ink"/>
+<path d="M 248.2 84 C 251.51 84 254.2 86.69 254.2 90 C 254.2 93.32 251.51 96 248.2 96" class="ink"/>
+<path d="M 248.2 72 C 251.51 72 254.2 74.69 254.2 78 C 254.2 81.31 251.51 84 248.2 84" class="ink"/>
+<path d="M 248.2 60 C 251.51 60 254.2 62.69 254.2 66 C 254.2 67.59 253.57 69.12 252.44 70.25 C 251.32 71.37 249.79 72 248.2 72" class="ink"/>
+<path d="M 248.2 114 L 248.2 108" class="ink"/>
+<path d="M 248.2 54 L 248.2 60" class="ink"/>
+<path d="M 323.2 129 L 323.2 144" class="ink"/>
+<path d="M 323.2 189 L 323.2 174" class="ink"/>
+<path d="M 323.2 174 L 337.45 147.75" class="ink"/>
+<circle cx="323.2" cy="144" r="2.1" class="inkf" style="stroke:none"/>
+<circle cx="323.2" cy="174" r="2.1" class="inkf" style="stroke:none"/>
+<path d="M 315.7 196.5 L 330.7 196.5" class="ink"/>
+<path d="M 318.7 199.5 L 327.7 199.5" class="ink"/>
+<path d="M 321.7 202.5 L 324.7 202.5" class="ink"/>
+<path d="M 323.2 189 L 323.2 196.5" class="ink"/>
+<path d="M 248.2 186 C 249.79 186 251.32 186.63 252.44 187.75 C 253.57 188.88 254.2 190.41 254.2 192 C 254.2 193.59 253.57 195.12 252.44 196.25 C 251.32 197.37 249.79 198 248.2 198" class="ink"/>
+<path d="M 248.2 174 C 251.51 174 254.2 176.69 254.2 180 C 254.2 183.31 251.51 186 248.2 186" class="ink"/>
+<path d="M 248.2 162 C 251.51 162 254.2 164.69 254.2 168 C 254.2 171.31 251.51 174 248.2 174" class="ink"/>
+<path d="M 248.2 150 C 251.51 150 254.2 152.69 254.2 156 C 254.2 157.59 253.57 159.12 252.44 160.25 C 251.32 161.37 249.79 162 248.2 162" class="ink"/>
+<path d="M 248.2 204 L 248.2 198" class="ink"/>
+<path d="M 248.2 144 L 248.2 150" class="ink"/>
+<path d="M 248.2 276 C 249.79 276 251.32 276.63 252.44 277.75 C 253.57 278.88 254.2 280.41 254.2 282 C 254.2 283.59 253.57 285.12 252.44 286.25 C 251.32 287.37 249.79 288 248.2 288" class="ink"/>
+<path d="M 248.2 264 C 251.51 264 254.2 266.68 254.2 270 C 254.2 273.31 251.51 276 248.2 276" class="ink"/>
+<path d="M 248.2 252 C 251.51 252 254.2 254.69 254.2 258 C 254.2 261.31 251.51 264 248.2 264" class="ink"/>
+<path d="M 248.2 240 C 251.51 240 254.2 242.69 254.2 246 C 254.2 247.59 253.57 249.12 252.44 250.25 C 251.32 251.37 249.79 252 248.2 252" class="ink"/>
+<path d="M 248.2 294 L 248.2 288" class="ink"/>
+<path d="M 248.2 234 L 248.2 240" class="ink"/>
+<path d="M 248.2 354 L 248.2 369" class="ink"/>
+<path d="M 263.2 339 C 263.2 347.28 256.48 354 248.2 354 C 239.92 354 233.2 347.28 233.2 339 C 233.2 330.72 239.92 324 248.2 324 C 256.48 324 263.2 330.72 263.2 339 Z" class="ink"/>
+<path d="M 248.2 309 L 248.2 324" class="ink"/>
+<path d="M 239.95 339 C 242.65 329.7 245.5 329.7 248.2 339 C 250.9 348.3 253.75 348.3 256.45 339" class="ink"/>
+<path d="M 240.7 376.5 L 255.7 376.5" class="ink"/>
+<path d="M 243.7 379.5 L 252.7 379.5" class="ink"/>
+<path d="M 246.7 382.5 L 249.7 382.5" class="ink"/>
+<path d="M 248.2 369 L 248.2 376.5" class="ink"/>
+<text x="134.2" y="64.83" class="" text-anchor="end"><tspan font-style="italic">E</tspan>′</text>
+<text x="134.2" y="85.69" class="secf" text-anchor="end">1.167 pu</text>
+<text x="263.2" y="79.83" class="" text-anchor="start">j<tspan font-style="italic">x</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan>′</text>
+<text x="263.2" y="100.69" class="secf" text-anchor="start">j0.4167 pu</text>
+<text x="210.7" y="135.26" class="" text-anchor="end">母线 2</text>
+<text x="347.2" y="165.26" class="" text-anchor="start">短路</text>
+<text x="239.2" y="169.83" class="" text-anchor="end"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="239.2" y="190.69" class="secf" text-anchor="end">j0.0387 pu</text>
+<text x="210.7" y="225.26" class="" text-anchor="end">母线 1</text>
+<text x="263.2" y="259.83" class="" text-anchor="start">电网</text>
+<text x="263.2" y="280.69" class="secf" text-anchor="start">j0.005 pu</text>
+<text x="272.2" y="334.83" class="" text-anchor="start"><tspan font-style="italic">V</tspan></text>
+<text x="272.2" y="355.69" class="secf" text-anchor="start">0.984 pu</text>
+</g>
+<g transform="translate(0 497.58)">
+<text x="6" y="24.2" class="s secf">电抗合计 0.4604 pu。功角 δ 是 E′ 超前 V 的角度：</text>
+<text x="6" y="48.4" class="s secf">G 输出 48 kW 时为 11.1°。电缆、负载和变换器都略</text>
+<text x="6" y="72.6" class="s secf">去。</text>
+</g>
+</svg>

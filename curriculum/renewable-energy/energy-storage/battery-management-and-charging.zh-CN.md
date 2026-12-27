@@ -134,4 +134,4 @@ python labs/renewable-energy/re_battery_charging.py --imbalance 2
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[把电池看成电路：开路电压、内阻与荷电状态](battery-models-and-state-of-charge.zh-CN.md)。
+上一课：[把电池看成电路：开路电压、内阻与荷电状态](battery-models-and-state-of-charge.zh-CN.md)。下一课：[风力机：风中的功率与功率曲线](../wind-energy/wind-turbine-power-and-control-regions.zh-CN.md)。

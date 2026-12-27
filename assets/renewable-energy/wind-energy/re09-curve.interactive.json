@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "figure": "re09-curve",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "wind-speed",
+    "kind": "range",
+    "label": {
+      "en": "Wind speed",
+      "zh-CN": "风速"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "re09-curve.f01",
+      "number": 2.0,
+      "value": {
+        "en": "2 m/s",
+        "zh-CN": "2 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 2 m/s the turbine is in the region below cut-in: the turbine stands. It delivers 0.00 kW to the DC bus, its rotor turns at 0 rpm and its power coefficient is 0.000.",
+        "zh-CN": "风速为 2 m/s 时，风力机处于区段“低于切入风速：风力机静止”。它向直流母线送出 0.00 kW，风轮转速 0 rpm，风能利用系数 0.000。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "0.00 kW",
+            "zh-CN": "0.00 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "0 rpm",
+            "zh-CN": "0 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.000",
+            "zh-CN": "0.000"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f02",
+      "number": 4.0,
+      "value": {
+        "en": "4 m/s",
+        "zh-CN": "4 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 4 m/s the turbine is in the region best tip-speed ratio: generator torque. It delivers 0.25 kW to the DC bus, its rotor turns at 116 rpm and its power coefficient is 0.420.",
+        "zh-CN": "风速为 4 m/s 时，风力机处于区段“最佳叶尖速比：发电机转矩控制”。它向直流母线送出 0.25 kW，风轮转速 116 rpm，风能利用系数 0.420。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "0.25 kW",
+            "zh-CN": "0.25 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "116 rpm",
+            "zh-CN": "116 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.420",
+            "zh-CN": "0.420"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f03",
+      "number": 6.0,
+      "value": {
+        "en": "6 m/s",
+        "zh-CN": "6 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 6 m/s the turbine is in the region best tip-speed ratio: generator torque. It delivers 0.83 kW to the DC bus, its rotor turns at 174 rpm and its power coefficient is 0.420.",
+        "zh-CN": "风速为 6 m/s 时，风力机处于区段“最佳叶尖速比：发电机转矩控制”。它向直流母线送出 0.83 kW，风轮转速 174 rpm，风能利用系数 0.420。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "0.83 kW",
+            "zh-CN": "0.83 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "174 rpm",
+            "zh-CN": "174 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.420",
+            "zh-CN": "0.420"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve",
+      "number": 8.0,
+      "value": {
+        "en": "8 m/s",
+        "zh-CN": "8 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 8 m/s the turbine is in the region best tip-speed ratio: generator torque. It delivers 1.97 kW to the DC bus, its rotor turns at 233 rpm and its power coefficient is 0.420.",
+        "zh-CN": "风速为 8 m/s 时，风力机处于区段“最佳叶尖速比：发电机转矩控制”。它向直流母线送出 1.97 kW，风轮转速 233 rpm，风能利用系数 0.420。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "1.97 kW",
+            "zh-CN": "1.97 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "233 rpm",
+            "zh-CN": "233 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.420",
+            "zh-CN": "0.420"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f05",
+      "number": 10.0,
+      "value": {
+        "en": "10 m/s",
+        "zh-CN": "10 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 10 m/s the turbine is in the region best tip-speed ratio: generator torque. It delivers 3.85 kW to the DC bus, its rotor turns at 291 rpm and its power coefficient is 0.420.",
+        "zh-CN": "风速为 10 m/s 时，风力机处于区段“最佳叶尖速比：发电机转矩控制”。它向直流母线送出 3.85 kW，风轮转速 291 rpm，风能利用系数 0.420。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "3.85 kW",
+            "zh-CN": "3.85 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "291 rpm",
+            "zh-CN": "291 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.420",
+            "zh-CN": "0.420"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f06",
+      "number": 12.0,
+      "value": {
+        "en": "12 m/s",
+        "zh-CN": "12 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 12 m/s the turbine is in the region rated power: blades pitched. It delivers 5.00 kW to the DC bus, its rotor turns at 317 rpm and its power coefficient is 0.316.",
+        "zh-CN": "风速为 12 m/s 时，风力机处于区段“额定功率：叶片变桨”。它向直流母线送出 5.00 kW，风轮转速 317 rpm，风能利用系数 0.316。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "5.00 kW",
+            "zh-CN": "5.00 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "317 rpm",
+            "zh-CN": "317 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.316",
+            "zh-CN": "0.316"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f07",
+      "number": 14.0,
+      "value": {
+        "en": "14 m/s",
+        "zh-CN": "14 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 14 m/s the turbine is in the region rated power: blades pitched. It delivers 5.00 kW to the DC bus, its rotor turns at 317 rpm and its power coefficient is 0.199.",
+        "zh-CN": "风速为 14 m/s 时，风力机处于区段“额定功率：叶片变桨”。它向直流母线送出 5.00 kW，风轮转速 317 rpm，风能利用系数 0.199。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "5.00 kW",
+            "zh-CN": "5.00 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "317 rpm",
+            "zh-CN": "317 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.199",
+            "zh-CN": "0.199"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f08",
+      "number": 16.0,
+      "value": {
+        "en": "16 m/s",
+        "zh-CN": "16 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 16 m/s the turbine is in the region rated power: blades pitched. It delivers 5.00 kW to the DC bus, its rotor turns at 317 rpm and its power coefficient is 0.133.",
+        "zh-CN": "风速为 16 m/s 时，风力机处于区段“额定功率：叶片变桨”。它向直流母线送出 5.00 kW，风轮转速 317 rpm，风能利用系数 0.133。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "5.00 kW",
+            "zh-CN": "5.00 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "317 rpm",
+            "zh-CN": "317 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.133",
+            "zh-CN": "0.133"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f09",
+      "number": 18.0,
+      "value": {
+        "en": "18 m/s",
+        "zh-CN": "18 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 18 m/s the turbine is in the region rated power: blades pitched. It delivers 5.00 kW to the DC bus, its rotor turns at 317 rpm and its power coefficient is 0.094.",
+        "zh-CN": "风速为 18 m/s 时，风力机处于区段“额定功率：叶片变桨”。它向直流母线送出 5.00 kW，风轮转速 317 rpm，风能利用系数 0.094。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "5.00 kW",
+            "zh-CN": "5.00 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "317 rpm",
+            "zh-CN": "317 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.094",
+            "zh-CN": "0.094"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f10",
+      "number": 20.0,
+      "value": {
+        "en": "20 m/s",
+        "zh-CN": "20 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 20 m/s the turbine is in the region rated power: blades pitched. It delivers 5.00 kW to the DC bus, its rotor turns at 317 rpm and its power coefficient is 0.068.",
+        "zh-CN": "风速为 20 m/s 时，风力机处于区段“额定功率：叶片变桨”。它向直流母线送出 5.00 kW，风轮转速 317 rpm，风能利用系数 0.068。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "5.00 kW",
+            "zh-CN": "5.00 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "317 rpm",
+            "zh-CN": "317 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.068",
+            "zh-CN": "0.068"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re09-curve.f11",
+      "number": 22.0,
+      "value": {
+        "en": "22 m/s",
+        "zh-CN": "22 m/s"
+      },
+      "alt": {
+        "en": "In a wind of 22 m/s the turbine is in the region above cut-out: the turbine is stopped. It delivers 0.00 kW to the DC bus, its rotor turns at 0 rpm and its power coefficient is 0.000.",
+        "zh-CN": "风速为 22 m/s 时，风力机处于区段“高于切出风速：风力机停机”。它向直流母线送出 0.00 kW，风轮转速 0 rpm，风能利用系数 0.000。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Power at the DC bus",
+            "zh-CN": "直流母线处的功率"
+          },
+          "value": {
+            "en": "0.00 kW",
+            "zh-CN": "0.00 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor speed",
+            "zh-CN": "风轮转速"
+          },
+          "value": {
+            "en": "0 rpm",
+            "zh-CN": "0 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Power coefficient",
+            "zh-CN": "风能利用系数"
+          },
+          "value": {
+            "en": "0.000",
+            "zh-CN": "0.000"
+          }
+        }
+      ]
+    }
+  ]
+}

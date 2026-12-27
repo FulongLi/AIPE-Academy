@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 220,
+  "lesson_count": 238,
   "modules": [
     {
       "academic_references": [],
@@ -2779,7 +2779,12 @@
       "domain": "power-systems",
       "id": "ps.stability",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "swing-equation-and-equal-area-criterion",
+        "swing-equation-and-equal-area-criterion-zh",
+        "voltage-stability-and-the-pv-curve",
+        "voltage-stability-and-the-pv-curve-zh"
+      ],
       "related": [
         "ps.grid-converters",
         "ps.machines"
@@ -2788,7 +2793,7 @@
         "ps.power-flow",
         "pe.modelling"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Rotor-angle, frequency and voltage stability; small-signal stability of grids with many converters.",
         "zh": "功角、频率与电压稳定性；含大量变换器的电网小信号稳定性。"
@@ -2817,14 +2822,17 @@
       "domain": "power-systems",
       "id": "ps.grid-control",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "frequency-control-and-droop",
+        "frequency-control-and-droop-zh"
+      ],
       "related": [
         "re.energy-management"
       ],
       "requires": [
         "ps.stability"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Frequency and voltage control, reserves, dispatch and the operation of interconnected systems.",
         "zh": "频率与电压控制、备用、调度以及互联系统的运行。"
@@ -2847,7 +2855,11 @@
       "legacy": {},
       "lessons": [
         "dq-frame-and-current-loop",
-        "dq-frame-and-current-loop-zh"
+        "dq-frame-and-current-loop-zh",
+        "grid-codes-and-fault-ride-through",
+        "grid-codes-and-fault-ride-through-zh",
+        "grid-following-converter-and-pll",
+        "grid-following-converter-and-pll-zh"
       ],
       "related": [
         "pe.inverters"
@@ -3111,7 +3123,10 @@
       "domain": "renewable-energy",
       "id": "re.wind",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "wind-turbine-power-and-control-regions",
+        "wind-turbine-power-and-control-regions-zh"
+      ],
       "related": [
         "ps.machines",
         "ps.grid-converters"
@@ -3121,7 +3136,7 @@
         "md.induction-machines",
         "pe.rectifiers"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Wind resource and power in the wind, turbine aerodynamics, generators and the back-to-back converters that connect them to the grid.",
         "zh": "风资源与风能、风机空气动力学、发电机及其连接电网的背靠背变换器。"
@@ -3289,7 +3304,10 @@
       "domain": "renewable-energy",
       "id": "re.integration",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "variability-ramps-and-smoothing",
+        "variability-ramps-and-smoothing-zh"
+      ],
       "related": [
         "re.pv-systems",
         "re.wind",
@@ -3303,7 +3321,7 @@
         "re.storage",
         "ps.components"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Connecting variable renewable generation and storage to the grid: grid codes, hosting capacity and stability.",
         "zh": "把波动性可再生能源与储能接入电网：并网导则、承载力与稳定性。"
@@ -3319,7 +3337,10 @@
       "domain": "renewable-energy",
       "id": "re.hybrid-systems",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "pv-storage-hybrid-system",
+        "pv-storage-hybrid-system-zh"
+      ],
       "related": [
         "ps.microgrids"
       ],
@@ -3328,7 +3349,7 @@
         "re.batteries",
         "re.wind"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Combining solar, wind, storage and conventional sources in microgrids and hybrid systems.",
         "zh": "在微电网与混合系统中组合光伏、风电、储能与常规电源。"
@@ -3349,7 +3370,10 @@
       "domain": "renewable-energy",
       "id": "re.energy-management",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "rule-based-and-optimal-dispatch",
+        "rule-based-and-optimal-dispatch-zh"
+      ],
       "related": [
         "ps.grid-control"
       ],
@@ -3357,7 +3381,7 @@
         "re.hybrid-systems",
         "f.computation"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Forecasting, scheduling and control of energy flows in renewable and storage systems.",
         "zh": "可再生能源与储能系统中能量流的预测、调度与控制。"
