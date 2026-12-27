@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps14-jump",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "pll-bandwidth",
+    "kind": "range",
+    "label": {
+      "en": "Natural frequency (bandwidth) of the PLL",
+      "zh-CN": "锁相环的自然频率（带宽）"
+    }
+  },
+  "default": 4,
+  "steps": [
+    {
+      "frame": "ps14-jump.f01",
+      "number": 5.0,
+      "value": {
+        "en": "5 Hz",
+        "zh-CN": "5 Hz"
+      },
+      "alt": {
+        "en": "PLL of 5 Hz, gains 44.4 rad/s and 987 rad/s²: after a phase jump of 20 degrees the estimated angle peaks at 24.2° after 70.7 ms and stays within 2 % of the jump after 155.8 ms. Largest frequency error reported: 2.5 Hz.",
+        "zh-CN": "5 Hz 的锁相环，增益为 44.4 rad/s 和 987 rad/s²：相位跳变 20 度之后，估计相角在 70.7 ms 时达到峰值 24.2°，155.8 ms 后保持在跳变量的 2 % 以内。报告的最大频率偏差为 2.5 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Settled within 2 % after",
+            "zh-CN": "进入 2 % 以内所需时间"
+          },
+          "value": {
+            "en": "155.8 ms",
+            "zh-CN": "155.8 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the estimated angle",
+            "zh-CN": "估计相角的峰值"
+          },
+          "value": {
+            "en": "24.2°",
+            "zh-CN": "24.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest frequency error reported",
+            "zh-CN": "报告的最大频率偏差"
+          },
+          "value": {
+            "en": "2.5 Hz",
+            "zh-CN": "2.5 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps14-jump.f02",
+      "number": 7.0,
+      "value": {
+        "en": "7 Hz",
+        "zh-CN": "7 Hz"
+      },
+      "alt": {
+        "en": "PLL of 7 Hz, gains 62.2 rad/s and 1934 rad/s²: after a phase jump of 20 degrees the estimated angle peaks at 24.2° after 50.5 ms and stays within 2 % of the jump after 111.3 ms. Largest frequency error reported: 3.5 Hz.",
+        "zh-CN": "7 Hz 的锁相环，增益为 62.2 rad/s 和 1934 rad/s²：相位跳变 20 度之后，估计相角在 50.5 ms 时达到峰值 24.2°，111.3 ms 后保持在跳变量的 2 % 以内。报告的最大频率偏差为 3.5 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Settled within 2 % after",
+            "zh-CN": "进入 2 % 以内所需时间"
+          },
+          "value": {
+            "en": "111.3 ms",
+            "zh-CN": "111.3 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the estimated angle",
+            "zh-CN": "估计相角的峰值"
+          },
+          "value": {
+            "en": "24.2°",
+            "zh-CN": "24.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest frequency error reported",
+            "zh-CN": "报告的最大频率偏差"
+          },
+          "value": {
+            "en": "3.5 Hz",
+            "zh-CN": "3.5 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps14-jump.f03",
+      "number": 10.0,
+      "value": {
+        "en": "10 Hz",
+        "zh-CN": "10 Hz"
+      },
+      "alt": {
+        "en": "PLL of 10 Hz, gains 88.8 rad/s and 3948 rad/s²: after a phase jump of 20 degrees the estimated angle peaks at 24.2° after 35.4 ms and stays within 2 % of the jump after 77.9 ms. Largest frequency error reported: 4.9 Hz.",
+        "zh-CN": "10 Hz 的锁相环，增益为 88.8 rad/s 和 3948 rad/s²：相位跳变 20 度之后，估计相角在 35.4 ms 时达到峰值 24.2°，77.9 ms 后保持在跳变量的 2 % 以内。报告的最大频率偏差为 4.9 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Settled within 2 % after",
+            "zh-CN": "进入 2 % 以内所需时间"
+          },
+          "value": {
+            "en": "77.9 ms",
+            "zh-CN": "77.9 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the estimated angle",
+            "zh-CN": "估计相角的峰值"
+          },
+          "value": {
+            "en": "24.2°",
+            "zh-CN": "24.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest frequency error reported",
+            "zh-CN": "报告的最大频率偏差"
+          },
+          "value": {
+            "en": "4.9 Hz",
+            "zh-CN": "4.9 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps14-jump.f04",
+      "number": 15.0,
+      "value": {
+        "en": "15 Hz",
+        "zh-CN": "15 Hz"
+      },
+      "alt": {
+        "en": "PLL of 15 Hz, gains 133.3 rad/s and 8883 rad/s²: after a phase jump of 20 degrees the estimated angle peaks at 24.2° after 23.6 ms and stays within 2 % of the jump after 51.9 ms. Largest frequency error reported: 7.4 Hz.",
+        "zh-CN": "15 Hz 的锁相环，增益为 133.3 rad/s 和 8883 rad/s²：相位跳变 20 度之后，估计相角在 23.6 ms 时达到峰值 24.2°，51.9 ms 后保持在跳变量的 2 % 以内。报告的最大频率偏差为 7.4 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Settled within 2 % after",
+            "zh-CN": "进入 2 % 以内所需时间"
+          },
+          "value": {
+            "en": "51.9 ms",
+            "zh-CN": "51.9 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the estimated angle",
+            "zh-CN": "估计相角的峰值"
+          },
+          "value": {
+            "en": "24.2°",
+            "zh-CN": "24.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest frequency error reported",
+            "zh-CN": "报告的最大频率偏差"
+          },
+          "value": {
+            "en": "7.4 Hz",
+            "zh-CN": "7.4 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps14-jump",
+      "number": 20.0,
+      "value": {
+        "en": "20 Hz",
+        "zh-CN": "20 Hz"
+      },
+      "alt": {
+        "en": "PLL of 20 Hz, gains 177.7 rad/s and 15791 rad/s²: after a phase jump of 20 degrees the estimated angle peaks at 24.2° after 17.7 ms and stays within 2 % of the jump after 38.9 ms. Largest frequency error reported: 9.9 Hz.",
+        "zh-CN": "20 Hz 的锁相环，增益为 177.7 rad/s 和 15791 rad/s²：相位跳变 20 度之后，估计相角在 17.7 ms 时达到峰值 24.2°，38.9 ms 后保持在跳变量的 2 % 以内。报告的最大频率偏差为 9.9 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Settled within 2 % after",
+            "zh-CN": "进入 2 % 以内所需时间"
+          },
+          "value": {
+            "en": "38.9 ms",
+            "zh-CN": "38.9 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the estimated angle",
+            "zh-CN": "估计相角的峰值"
+          },
+          "value": {
+            "en": "24.2°",
+            "zh-CN": "24.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest frequency error reported",
+            "zh-CN": "报告的最大频率偏差"
+          },
+          "value": {
+            "en": "9.9 Hz",
+            "zh-CN": "9.9 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps14-jump.f06",
+      "number": 30.0,
+      "value": {
+        "en": "30 Hz",
+        "zh-CN": "30 Hz"
+      },
+      "alt": {
+        "en": "PLL of 30 Hz, gains 266.5 rad/s and 35531 rad/s²: after a phase jump of 20 degrees the estimated angle peaks at 24.2° after 11.8 ms and stays within 2 % of the jump after 26.0 ms. Largest frequency error reported: 14.8 Hz.",
+        "zh-CN": "30 Hz 的锁相环，增益为 266.5 rad/s 和 35531 rad/s²：相位跳变 20 度之后，估计相角在 11.8 ms 时达到峰值 24.2°，26.0 ms 后保持在跳变量的 2 % 以内。报告的最大频率偏差为 14.8 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Settled within 2 % after",
+            "zh-CN": "进入 2 % 以内所需时间"
+          },
+          "value": {
+            "en": "26.0 ms",
+            "zh-CN": "26.0 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the estimated angle",
+            "zh-CN": "估计相角的峰值"
+          },
+          "value": {
+            "en": "24.2°",
+            "zh-CN": "24.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest frequency error reported",
+            "zh-CN": "报告的最大频率偏差"
+          },
+          "value": {
+            "en": "14.8 Hz",
+            "zh-CN": "14.8 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps14-jump.f07",
+      "number": 50.0,
+      "value": {
+        "en": "50 Hz",
+        "zh-CN": "50 Hz"
+      },
+      "alt": {
+        "en": "PLL of 50 Hz, gains 444.2 rad/s and 98696 rad/s²: after a phase jump of 20 degrees the estimated angle peaks at 24.2° after 7.1 ms and stays within 2 % of the jump after 15.6 ms. Largest frequency error reported: 24.7 Hz.",
+        "zh-CN": "50 Hz 的锁相环，增益为 444.2 rad/s 和 98696 rad/s²：相位跳变 20 度之后，估计相角在 7.1 ms 时达到峰值 24.2°，15.6 ms 后保持在跳变量的 2 % 以内。报告的最大频率偏差为 24.7 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Settled within 2 % after",
+            "zh-CN": "进入 2 % 以内所需时间"
+          },
+          "value": {
+            "en": "15.6 ms",
+            "zh-CN": "15.6 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the estimated angle",
+            "zh-CN": "估计相角的峰值"
+          },
+          "value": {
+            "en": "24.2°",
+            "zh-CN": "24.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest frequency error reported",
+            "zh-CN": "报告的最大频率偏差"
+          },
+          "value": {
+            "en": "24.7 Hz",
+            "zh-CN": "24.7 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps14-jump.f08",
+      "number": 100.0,
+      "value": {
+        "en": "100 Hz",
+        "zh-CN": "100 Hz"
+      },
+      "alt": {
+        "en": "PLL of 100 Hz, gains 888.4 rad/s and 394784 rad/s²: after a phase jump of 20 degrees the estimated angle peaks at 24.2° after 3.6 ms and stays within 2 % of the jump after 7.8 ms. Largest frequency error reported: 49.4 Hz.",
+        "zh-CN": "100 Hz 的锁相环，增益为 888.4 rad/s 和 394784 rad/s²：相位跳变 20 度之后，估计相角在 3.6 ms 时达到峰值 24.2°，7.8 ms 后保持在跳变量的 2 % 以内。报告的最大频率偏差为 49.4 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Settled within 2 % after",
+            "zh-CN": "进入 2 % 以内所需时间"
+          },
+          "value": {
+            "en": "7.8 ms",
+            "zh-CN": "7.8 ms"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the estimated angle",
+            "zh-CN": "估计相角的峰值"
+          },
+          "value": {
+            "en": "24.2°",
+            "zh-CN": "24.2°"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest frequency error reported",
+            "zh-CN": "报告的最大频率偏差"
+          },
+          "value": {
+            "en": "49.4 Hz",
+            "zh-CN": "49.4 Hz"
+          }
+        }
+      ]
+    }
+  ]
+}

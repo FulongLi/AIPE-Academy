@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 707.33" width="290" height="466.2" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One machine against a stiff grid: two voltages of fixed size, a reactance between them, and an angle that can move</title>
+<desc id="figure-desc">A circuit from top to bottom: an AC voltage source of 1.167 per unit, the voltage behind the transient reactance; the transient reactance of 0.4167 per unit; bus 2, from which an open switch, the fault, leads to earth; the reactance of T1, 0.0387 per unit; bus 1; the reactance of the grid, 0.005 per unit; and a second AC voltage source of 0.984 per unit, the stiff grid.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">One machine against a stiff grid: two</text>
+<text x="6" y="51.28" class="t">voltages of fixed size, a reactance</text>
+<text x="6" y="76.92" class="t">between them, and an angle that can</text>
+<text x="6" y="102.57" class="t">move</text>
+<text x="6" y="126.77" class="s secf">Classical model of the generator set G, the</text>
+<text x="6" y="150.97" class="s secf">transformer T1 and the grid: one phase,</text>
+<text x="6" y="175.17" class="s secf">resistance neglected, per unit on 100 kVA.</text>
+<text x="6" y="199.37" class="s secf">The switch stands for the three-phase fault</text>
+<text x="6" y="223.57" class="s secf">at bus 2. Assumed data</text>
+<g transform="translate(0 205.66)">
+<rect x="132.02" y="46.5" width="39" height="45" rx="6.07" class="accent f"/>
+<polyline points="151.52,39 241.52,39 241.52,54" class="ink"/>
+<polyline points="241.52,114 241.52,129" class="ink"/>
+<polyline points="241.52,129 241.52,144" class="ink"/>
+<polyline points="241.52,204 241.52,219" class="ink"/>
+<polyline points="241.52,219 241.52,234" class="ink"/>
+<polyline points="241.52,294 241.52,309" class="ink"/>
+<rect x="211.52" y="126.04" width="120" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="211.52" y="216.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 151.52 84 L 151.52 99" class="ink"/>
+<path d="M 166.52 69 C 166.52 77.28 159.8 84 151.52 84 C 143.24 84 136.52 77.28 136.52 69 C 136.52 60.72 143.24 54 151.52 54 C 159.8 54 166.52 60.72 166.52 69 Z" class="ink"/>
+<path d="M 151.52 39 L 151.52 54" class="ink"/>
+<path d="M 143.27 69 C 145.97 59.7 148.82 59.7 151.52 69 C 154.22 78.3 157.07 78.3 159.77 69" class="ink"/>
+<path d="M 144.02 106.5 L 159.02 106.5" class="ink"/>
+<path d="M 147.02 109.5 L 156.02 109.5" class="ink"/>
+<path d="M 150.02 112.5 L 153.02 112.5" class="ink"/>
+<path d="M 151.52 99 L 151.52 106.5" class="ink"/>
+<path d="M 241.52 96 C 243.11 96 244.64 96.63 245.76 97.75 C 246.89 98.88 247.52 100.41 247.52 102 C 247.52 103.59 246.89 105.12 245.76 106.24 C 244.64 107.37 243.11 108 241.52 108" class="ink"/>
+<path d="M 241.52 84 C 244.83 84 247.52 86.69 247.52 90 C 247.52 93.32 244.83 96 241.52 96" class="ink"/>
+<path d="M 241.52 72 C 244.83 72 247.52 74.69 247.52 78 C 247.52 81.31 244.83 84 241.52 84" class="ink"/>
+<path d="M 241.52 60 C 244.83 60 247.52 62.69 247.52 66 C 247.52 67.59 246.89 69.12 245.76 70.25 C 244.64 71.37 243.11 72 241.52 72" class="ink"/>
+<path d="M 241.52 114 L 241.52 108" class="ink"/>
+<path d="M 241.52 54 L 241.52 60" class="ink"/>
+<path d="M 316.52 129 L 316.52 144" class="ink"/>
+<path d="M 316.52 189 L 316.52 174" class="ink"/>
+<path d="M 316.52 174 L 330.77 147.75" class="ink"/>
+<circle cx="316.52" cy="144" r="2.1" class="inkf" style="stroke:none"/>
+<circle cx="316.52" cy="174" r="2.1" class="inkf" style="stroke:none"/>
+<path d="M 309.02 196.5 L 324.02 196.5" class="ink"/>
+<path d="M 312.02 199.5 L 321.02 199.5" class="ink"/>
+<path d="M 315.02 202.5 L 318.02 202.5" class="ink"/>
+<path d="M 316.52 189 L 316.52 196.5" class="ink"/>
+<path d="M 241.52 186 C 243.11 186 244.64 186.63 245.76 187.75 C 246.89 188.88 247.52 190.41 247.52 192 C 247.52 193.59 246.89 195.12 245.76 196.25 C 244.64 197.37 243.11 198 241.52 198" class="ink"/>
+<path d="M 241.52 174 C 244.83 174 247.52 176.69 247.52 180 C 247.52 183.31 244.83 186 241.52 186" class="ink"/>
+<path d="M 241.52 162 C 244.83 162 247.52 164.69 247.52 168 C 247.52 171.31 244.83 174 241.52 174" class="ink"/>
+<path d="M 241.52 150 C 244.83 150 247.52 152.69 247.52 156 C 247.52 157.59 246.89 159.12 245.76 160.25 C 244.64 161.37 243.11 162 241.52 162" class="ink"/>
+<path d="M 241.52 204 L 241.52 198" class="ink"/>
+<path d="M 241.52 144 L 241.52 150" class="ink"/>
+<path d="M 241.52 276 C 243.11 276 244.64 276.63 245.76 277.75 C 246.89 278.88 247.52 280.41 247.52 282 C 247.52 283.59 246.89 285.12 245.76 286.25 C 244.64 287.37 243.11 288 241.52 288" class="ink"/>
+<path d="M 241.52 264 C 244.83 264 247.52 266.68 247.52 270 C 247.52 273.31 244.83 276 241.52 276" class="ink"/>
+<path d="M 241.52 252 C 244.83 252 247.52 254.69 247.52 258 C 247.52 261.31 244.83 264 241.52 264" class="ink"/>
+<path d="M 241.52 240 C 244.83 240 247.52 242.69 247.52 246 C 247.52 247.59 246.89 249.12 245.76 250.25 C 244.64 251.37 243.11 252 241.52 252" class="ink"/>
+<path d="M 241.52 294 L 241.52 288" class="ink"/>
+<path d="M 241.52 234 L 241.52 240" class="ink"/>
+<path d="M 241.52 354 L 241.52 369" class="ink"/>
+<path d="M 256.52 339 C 256.52 347.28 249.8 354 241.52 354 C 233.24 354 226.52 347.28 226.52 339 C 226.52 330.72 233.24 324 241.52 324 C 249.8 324 256.52 330.72 256.52 339 Z" class="ink"/>
+<path d="M 241.52 309 L 241.52 324" class="ink"/>
+<path d="M 233.27 339 C 235.97 329.7 238.82 329.7 241.52 339 C 244.22 348.3 247.07 348.3 249.77 339" class="ink"/>
+<path d="M 234.02 376.5 L 249.02 376.5" class="ink"/>
+<path d="M 237.02 379.5 L 246.02 379.5" class="ink"/>
+<path d="M 240.02 382.5 L 243.02 382.5" class="ink"/>
+<path d="M 241.52 369 L 241.52 376.5" class="ink"/>
+<text x="127.52" y="64.83" class="" text-anchor="end"><tspan font-style="italic">E</tspan>′</text>
+<text x="127.52" y="85.69" class="secf" text-anchor="end">1.167 pu</text>
+<text x="256.52" y="79.83" class="" text-anchor="start">j<tspan font-style="italic">x</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan>′</text>
+<text x="256.52" y="100.69" class="secf" text-anchor="start">j0.4167 pu</text>
+<text x="204.02" y="135.26" class="" text-anchor="end">bus 2</text>
+<text x="340.52" y="165.26" class="" text-anchor="start">fault</text>
+<text x="232.52" y="169.83" class="" text-anchor="end"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="232.52" y="190.69" class="secf" text-anchor="end">j0.0387 pu</text>
+<text x="204.02" y="225.26" class="" text-anchor="end">bus 1</text>
+<text x="256.52" y="259.83" class="" text-anchor="start">grid</text>
+<text x="256.52" y="280.69" class="secf" text-anchor="start">j0.005 pu</text>
+<text x="265.52" y="334.83" class="" text-anchor="start"><tspan font-style="italic">V</tspan></text>
+<text x="265.52" y="355.69" class="secf" text-anchor="start">0.984 pu</text>
+</g>
+<g transform="translate(0 597.26)">
+<text x="6" y="24.2" class="s secf">The reactances add up to 0.4604 pu. The power</text>
+<text x="6" y="48.4" class="s secf">angle δ is the angle by which E′ leads V:</text>
+<text x="6" y="72.6" class="s secf">11.1° while G delivers 48 kW. The cables, the</text>
+<text x="6" y="96.8" class="s secf">load and the converter are left out.</text>
+</g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 577.66" width="290" height="380.73" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">短路最多持续到：加速面积等于电网所能收回的最大面积</title>
+<desc id="figure-desc">半个正弦波表示电磁功率，虚线表示机械功率。虚线下方的橙色矩形从稳态功角 11.1 度伸到极限切除角 116.8 度：这是加速面积，0.886 标幺值·弧度。正弦波与虚线之间的蓝色区域从那里伸到不可返回的角度 168.9 度：这是制动面积，大小相同。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">短路最多持续到：加速面积等于电网所能收回的</text>
+<text x="6" y="51.28" class="t">最大面积</text>
+<text x="6" y="75.48" class="s secf">极限切除角下的功率—功角图（以 100 kVA 为基准的标幺</text>
+<text x="6" y="99.68" class="s secf">值）：短路期间的加速面积和切除后的制动面积。由假设</text>
+<text x="6" y="123.88" class="s secf">数据计算，不是测量值</text>
+<g transform="translate(0 133.29)">
+<line x1="58" y1="211.7" x2="424" y2="211.7" class="grid thin"/>
+<text x="48.9" y="217.54" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="143.84" x2="424" y2="143.84" class="grid thin"/>
+<text x="48.9" y="149.68" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="75.98" x2="424" y2="75.98" class="grid thin"/>
+<text x="48.9" y="81.82" class="s secf num" text-anchor="end">2 pu</text>
+<line x1="58" y1="211.7" x2="424" y2="211.7" class="zero thin"/>
+<text x="58" y="232.56" class="s secf num" text-anchor="middle">0</text>
+<text x="119" y="232.56" class="s secf num" text-anchor="middle">30</text>
+<text x="180" y="232.56" class="s secf num" text-anchor="middle">60</text>
+<text x="241" y="232.56" class="s secf num" text-anchor="middle">90</text>
+<text x="302" y="232.56" class="s secf num" text-anchor="middle">120</text>
+<text x="363" y="232.56" class="s secf num" text-anchor="middle">150</text>
+<text x="434.01" y="232.56" class="s secf num" text-anchor="end">180°</text>
+<polygon points="80.54,211.7 80.54,179.13 295.59,179.13 295.59,211.7" class="t2" style="stroke:none"/>
+<polygon points="295.59,179.13 295.59,60.58 298.61,62.62 301.64,64.75 304.66,66.99 307.69,69.32 310.71,71.75 313.74,74.28 316.76,76.89 319.79,79.6 322.81,82.4 325.84,85.28 328.86,88.25 331.89,91.3 334.91,94.44 337.94,97.65 340.96,100.94 343.98,104.3 347.01,107.74 350.03,111.24 353.06,114.82 356.08,118.46 359.11,122.16 362.13,125.92 365.16,129.74 368.18,133.62 371.21,137.55 374.23,141.52 377.26,145.55 380.28,149.62 383.31,153.73 386.33,157.88 389.36,162.07 392.38,166.29 395.41,170.54 398.43,174.82 401.46,179.13 401.46,179.13" class="t1" style="stroke:none"/>
+<line x1="58" y1="179.13" x2="424" y2="179.13" class="sec dash"/>
+<polyline points="58,211.7 61.02,207.3 64.05,202.91 67.07,198.52 70.1,194.14 73.12,189.77 76.15,185.42 79.17,181.08 82.2,176.77 85.22,172.48 88.25,168.21 91.27,163.98 94.3,159.78 97.32,155.61 100.35,151.48 103.37,147.39 106.4,143.34 109.42,139.34 112.45,135.39 115.47,131.49 118.5,127.65 121.52,123.86 124.55,120.13 127.57,116.46 130.6,112.86 133.62,109.32 136.64,105.85 139.67,102.45 142.69,99.13 145.72,95.88 148.74,92.71 151.77,89.62 154.79,86.62 157.82,83.69 160.84,80.86 163.87,78.11 166.89,75.45 169.92,72.89 172.94,70.41 175.97,68.04 178.99,65.76 182.02,63.57 185.04,61.49 188.07,59.51 191.09,57.63 194.12,55.86 197.14,54.19 200.17,52.62 203.19,51.17 206.21,49.82 209.24,48.58 212.26,47.45 215.29,46.43 218.31,45.53 221.34,44.73 224.36,44.05 227.39,43.48 230.41,43.02 233.44,42.68 236.46,42.45 239.49,42.34 242.51,42.34 245.54,42.45 248.56,42.68 251.59,43.02 254.61,43.48 257.64,44.05 260.66,44.73 263.69,45.53 266.71,46.43 269.74,47.45 272.76,48.58 275.79,49.82 278.81,51.17 281.83,52.62 284.86,54.19 287.88,55.86 290.91,57.63 293.93,59.51 296.96,61.49 299.98,63.57 303.01,65.76 306.03,68.04 309.06,70.41 312.08,72.89 315.11,75.45 318.13,78.11 321.16,80.86 324.18,83.69 327.21,86.62 330.23,89.62 333.26,92.71 336.28,95.88 339.31,99.13 342.33,102.45 345.36,105.85 348.38,109.32 351.4,112.86 354.43,116.46 357.45,120.13 360.48,123.86 363.5,127.65 366.53,131.49 369.55,135.39 372.58,139.34 375.6,143.34 378.63,147.39 381.65,151.48 384.68,155.61 387.7,159.78 390.73,163.98 393.75,168.21 396.78,172.48 399.8,176.77 402.83,181.08 405.85,185.42 408.88,189.77 411.9,194.14 414.93,198.52 417.95,202.91 420.98,207.3 424,211.7" class="s1 thick"/>
+<line x1="295.59" y1="211.7" x2="295.59" y2="60.58" class="s2 thick"/>
+<circle cx="80.54" cy="179.13" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="401.46" cy="179.13" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="295.59" cy="60.58" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="211.7" x2="424" y2="211.7" class="zero thin"/>
+</g>
+<g transform="translate(0 380.79)">
+<rect x="6" y="39.72" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="52.57" class="s">加速面积 0.886 pu·rad</text>
+<rect x="6" y="65.59" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="78.44" class="s">制动面积 0.886 pu·rad</text>
+<line x1="232.38" y1="73.1" x2="265.76" y2="73.1" class="s1 thick"/>
+<text x="274.87" y="78.44" class="s">电磁功率</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="sec dash thick"/>
+<text x="48.48" y="104.31" class="s">机械功率</text>
+<text x="6" y="135.19" class="s secf">短路期间电磁功率为零。在 116.8°（0.171 s 后）切除</text>
+<text x="6" y="159.39" class="s secf">时，转子刚好在 168.9° 处停住。图中的面积用同一颜色</text>
+<text x="6" y="183.59" class="s secf">的浅色画出。</text>
+</g>
+</svg>

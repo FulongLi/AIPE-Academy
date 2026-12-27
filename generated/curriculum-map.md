@@ -10,10 +10,10 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
-| Power Systems | 15 | 1 | 20 | 0 | 4 | 10 |
+| Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
 | Electric Machines and Drives | 11 | 0 | 18 | 0 | 0 | 7 |
 | Renewable Energy | 11 | 1 | 24 | 0 | 0 | 3 |
-| **All** | 71 | 5 | 209 | 8 | 34 | 20 |
+| **All** | 71 | 5 | 219 | 8 | 34 | 15 |
 
 ## 1. Foundations
 
@@ -618,43 +618,42 @@ Requires: `ps.faults`.
 
 Requires: `ps.power-flow`, `pe.modelling`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The swing equation and the equal-area criterion: Find the critical clearing angle and time of one machine against a stiff grid.
-- Voltage stability: how much power a feeder can deliver: Draw the curve of voltage against delivered power and find its limit.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The swing equation and the equal-area criterion (`/academy/power-systems/swing-equation-and-equal-area-criterion/`, en) | lesson | draft | Write the swing equation of one machine against a stiff grid and say what each term stands for | `synchronous-generator-in-the-network`, `numerical-integration-of-circuit-equations` |
+| 摇摆方程与等面积定则 (`/academy/power-systems/swing-equation-and-equal-area-criterion-zh/`, zh-CN) | lesson | draft | 写出单机对无穷大电网的摇摆方程，并说出每一项代表什么 | `synchronous-generator-in-the-network-zh`, `numerical-integration-of-circuit-equations-zh` |
+| Voltage stability: how much power a feeder can deliver (`/academy/power-systems/voltage-stability-and-the-pv-curve/`, en) | lesson | draft | Derive the voltage at the end of a feeder as a function of the power delivered and draw the curve | `newton-raphson-power-flow`, `symmetrical-fault-currents` |
+| 电压稳定：一条馈线能输送多少功率 (`/academy/power-systems/voltage-stability-and-the-pv-curve-zh/`, zh-CN) | lesson | draft | 推导馈线末端电压与输送功率的关系，并画出这条曲线 | `newton-raphson-power-flow-zh`, `symmetrical-fault-currents-zh` |
 
 ### 3.10 Grid operation and control (`ps.grid-control`)
 
 Requires: `ps.stability`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Frequency control: inertia, droop and bringing the frequency back: Compute the first rate of change of frequency and the steady deviation after a load step, and say how units share it.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Frequency control: inertia, droop and bringing the frequency back (`/academy/power-systems/frequency-control-and-droop/`, en) | lesson | draft | Explain why frequency shows the balance of generation and load, and compute the first rate of change of frequency from the inertia | `swing-equation-and-equal-area-criterion`, `feedback-loop-gain-and-stability-margins` |
+| 频率控制：惯量、下垂与频率恢复 (`/academy/power-systems/frequency-control-and-droop-zh/`, zh-CN) | lesson | draft | 解释频率为什么反映发电与负载的平衡，并由惯量算出初始频率变化率 | `swing-equation-and-equal-area-criterion-zh`, `feedback-loop-gain-and-stability-margins-zh` |
 
 ### 3.11 Grid-connected converters (`ps.grid-converters`)
 
 Requires: `pe.control`, `ps.three-phase`.
 
-**0 of 4 lessons written** · 1 website articles · 4 planned
+**2 of 4 lessons written** · 1 website articles · 2 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | [The AC–DC Front End of an SST: Circuit, Modelling and Control](https://aipel.co.uk/resources/blog/sst-ac-dc-front-end/) | article | external | Derive the input-current plant of an active front end, regulate DC-link energy and balance cascaded H-bridge cells. | `three-phase-fundamentals` |
+| The grid-following converter and its PLL (`/academy/power-systems/grid-following-converter-and-pll/`, en) | lesson | draft | Explain how a phase-locked loop finds the grid angle by driving the q-axis voltage to zero, and tune it for a bandwidth | `dq-frame-and-current-loop`, `feedback-loop-gain-and-stability-margins` |
+| 跟网型变换器及其锁相环 (`/academy/power-systems/grid-following-converter-and-pll-zh/`, zh-CN) | lesson | draft | 解释锁相环如何通过把 q 轴电压调到零来找到电网相角，并按带宽整定它 | `dq-frame-and-current-loop-zh`, `feedback-loop-gain-and-stability-margins-zh` |
+| Grid codes, reactive support and fault ride-through (`/academy/power-systems/grid-codes-and-fault-ride-through/`, en) | lesson | draft | State the kinds of requirement a grid code makes and why each is made, without the numbers of any one code | `grid-following-converter-and-pll`, `symmetrical-fault-currents` |
+| 并网导则、无功支撑与故障穿越 (`/academy/power-systems/grid-codes-and-fault-ride-through-zh/`, zh-CN) | lesson | draft | 说出并网导则提出的各类要求以及提出每类要求的原因，不引用任何一部导则的数值 | `grid-following-converter-and-pll-zh`, `symmetrical-fault-currents-zh` |
 
-<details><summary>Planned, not written: 4</summary>
+<details><summary>Planned, not written: 2</summary>
 
-- The grid-following converter and its PLL: Explain how a PLL-synchronised current-controlled converter injects active and reactive power.
-- Grid codes, reactive support and fault ride-through: State what a grid code asks of a converter in normal operation and during faults.
 - Weak grids and the short-circuit ratio: Relate grid impedance and short-circuit ratio to the stability of a grid-following converter.
 - Grid-forming converters: droop and virtual inertia: Contrast grid-forming with grid-following control and explain droop and virtual inertia.
 

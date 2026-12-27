@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 165.21" width="720" height="270.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The PLL is a feedback loop that turns its axes until the q-axis voltage is zero</title>
+<desc id="figure-desc">A block diagram from left to right. The angle of the grid voltage enters a summing junction, from which the estimated angle is subtracted. The difference appears as the q-axis voltage divided by the nominal voltage, which is the sine of the difference. A PI controller with a proportional gain of 177.7 radians per second and an integral gain of 15791 radians per second squared turns it into a frequency correction, the nominal frequency is added, and an integrator turns the frequency into the estimated angle, which is fed back.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The PLL is a feedback loop that turns its axes until the q-axis voltage is zero</text>
+<text x="6" y="22.55" class="s secf">Block diagram of the phase-locked loop with the gains of the assumed design, a natural frequency of</text>
+<text x="6" y="33.18" class="s secf">20 Hz; angles in rad. Not a measurement</text>
+<g transform="translate(0 -4.75)">
+<line x1="4" y1="84" x2="30.87" y2="84" class="ink"/>
+<polygon points="35.15,84 30.87,82.2 30.87,85.8" class="inkf" style="stroke:none"/>
+<text x="17.74" y="80.33" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="47.37" y1="84" x2="74.24" y2="84" class="ink"/>
+<polygon points="78.51,84 74.24,82.2 74.24,85.8" class="inkf" style="stroke:none"/>
+<line x1="152.07" y1="84" x2="178.94" y2="84" class="ink"/>
+<polygon points="183.22,84 178.94,82.2 178.94,85.8" class="inkf" style="stroke:none"/>
+<line x1="256.78" y1="84" x2="283.65" y2="84" class="ink"/>
+<polygon points="287.93,84 283.65,82.2 283.65,85.8" class="inkf" style="stroke:none"/>
+<line x1="300.15" y1="84" x2="327.02" y2="84" class="ink"/>
+<polygon points="331.29,84 327.02,82.2 327.02,85.8" class="inkf" style="stroke:none"/>
+<line x1="404.85" y1="84" x2="431.72" y2="84" class="ink"/>
+<polygon points="436,84 431.72,82.2 431.72,85.8" class="inkf" style="stroke:none"/>
+<text x="418.59" y="80.33" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<circle cx="41.26" cy="84" r="6.11" class="ink white"/>
+<text x="32.7" y="91.7" class="s secf" text-anchor="end">+</text>
+<text x="44.31" y="97.08" class="s secf" text-anchor="start">−</text>
+<rect x="78.51" y="66.97" width="73.56" height="34.07" rx="3.06" class="neutral f"/>
+<text x="115.29" y="81.59" class="" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">V</tspan></text>
+<text x="115.29" y="91.49" class="s secf" text-anchor="middle">measured</text>
+<rect x="183.22" y="66.97" width="73.56" height="34.07" rx="3.06" class="accent f"/>
+<text x="220" y="81.59" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
+<text x="220" y="91.49" class="s secf" text-anchor="middle">PI → Δ<tspan font-style="italic">ω</tspan></text>
+<circle cx="294.04" cy="84" r="6.11" class="ink white"/>
+<text x="285.48" y="91.7" class="s secf" text-anchor="end">+</text>
+<text x="297.09" y="76.06" class="s secf" text-anchor="start">+</text>
+<rect x="331.29" y="66.97" width="73.56" height="34.07" rx="3.06" class="neutral f"/>
+<path d="M365.02 80.39 C365.26 81.73 367.04 81.86 367.4 79.53 L368.75 73.42 C369.11 71.1 370.89 71.22 371.13 72.57" class="ink"/>
+<text x="368.07" y="91.49" class="s secf" text-anchor="middle">to angle</text>
+<line x1="294.04" y1="57.19" x2="294.04" y2="73.61" class="ink"/>
+<polygon points="294.04,77.89 295.83,73.61 292.24,73.61" class="inkf" style="stroke:none"/>
+<text x="294.04" y="54.13" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="410.35" cy="84" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="410.35,84 410.35,112.03 41.26,112.03" class="ink"/>
+<line x1="41.26" y1="112.03" x2="41.26" y2="94.39" class="ink"/>
+<polygon points="41.26,90.11 39.46,94.39 43.05,94.39" class="inkf" style="stroke:none"/>
+<text x="225.81" y="121.57" class="s secf" text-anchor="middle">this angle places the dq axes</text>
+</g>
+<g transform="translate(0 123.41)">
+<text x="6" y="15.03" class="s secf">θg: angle of the grid voltage, which the converter does not make. θ: estimated angle. For a small error</text>
+<text x="6" y="25.67" class="s secf">vq/V = sin(θg − θ), with the nominal peak phase voltage V, is the error itself. Δω: frequency</text>
+<text x="6" y="36.3" class="s secf">correction. ω0: nominal frequency. Kp = 177.7 rad/s, Ki = 15791 rad/s² for a damping ratio of 0.707.</text>
+</g>
+</svg>

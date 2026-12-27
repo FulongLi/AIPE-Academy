@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps12-power-factor",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load-power-factor",
+    "kind": "range",
+    "label": {
+      "en": "Power factor seen by the feeder",
+      "zh-CN": "馈线看到的功率因数"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "ps12-power-factor.f01",
+      "number": -0.7499999999999998,
+      "value": {
+        "en": "0.80 lagging",
+        "zh-CN": "0.80 滞后"
+      },
+      "alt": {
+        "en": "Power factor 0.80 lagging: the nose of the curve lies at 181.4 kW and 0.500 pu; the apparent power there is 226.7 kVA, 25.0 % of the short-circuit power of the bus.",
+        "zh-CN": "功率因数 0.80 滞后：曲线的鼻点在 181.4 kW、0.500 pu；那里的视在功率为 226.7 kVA，占母线短路容量的 25.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest power",
+            "zh-CN": "最大功率"
+          },
+          "value": {
+            "en": "181.4 kW",
+            "zh-CN": "181.4 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage at the limit",
+            "zh-CN": "极限处的电压"
+          },
+          "value": {
+            "en": "0.500 pu",
+            "zh-CN": "0.500 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the short-circuit power",
+            "zh-CN": "占短路容量的份额"
+          },
+          "value": {
+            "en": "25.0 %",
+            "zh-CN": "25.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps12-power-factor.f02",
+      "number": -0.6197443384031023,
+      "value": {
+        "en": "0.85 lagging",
+        "zh-CN": "0.85 滞后"
+      },
+      "alt": {
+        "en": "Power factor 0.85 lagging: the nose of the curve lies at 192.9 kW and 0.500 pu; the apparent power there is 226.9 kVA, 25.0 % of the short-circuit power of the bus.",
+        "zh-CN": "功率因数 0.85 滞后：曲线的鼻点在 192.9 kW、0.500 pu；那里的视在功率为 226.9 kVA，占母线短路容量的 25.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest power",
+            "zh-CN": "最大功率"
+          },
+          "value": {
+            "en": "192.9 kW",
+            "zh-CN": "192.9 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage at the limit",
+            "zh-CN": "极限处的电压"
+          },
+          "value": {
+            "en": "0.500 pu",
+            "zh-CN": "0.500 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the short-circuit power",
+            "zh-CN": "占短路容量的份额"
+          },
+          "value": {
+            "en": "25.0 %",
+            "zh-CN": "25.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps12-power-factor",
+      "number": -0.48432210483785254,
+      "value": {
+        "en": "0.90 lagging",
+        "zh-CN": "0.90 滞后"
+      },
+      "alt": {
+        "en": "Power factor 0.90 lagging: the nose of the curve lies at 205.4 kW and 0.502 pu; the apparent power there is 228.2 kVA, 25.2 % of the short-circuit power of the bus.",
+        "zh-CN": "功率因数 0.90 滞后：曲线的鼻点在 205.4 kW、0.502 pu；那里的视在功率为 228.2 kVA，占母线短路容量的 25.2 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest power",
+            "zh-CN": "最大功率"
+          },
+          "value": {
+            "en": "205.4 kW",
+            "zh-CN": "205.4 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage at the limit",
+            "zh-CN": "极限处的电压"
+          },
+          "value": {
+            "en": "0.502 pu",
+            "zh-CN": "0.502 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the short-circuit power",
+            "zh-CN": "占短路容量的份额"
+          },
+          "value": {
+            "en": "25.2 %",
+            "zh-CN": "25.2 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps12-power-factor.f04",
+      "number": -0.3286841051788632,
+      "value": {
+        "en": "0.95 lagging",
+        "zh-CN": "0.95 滞后"
+      },
+      "alt": {
+        "en": "Power factor 0.95 lagging: the nose of the curve lies at 220.2 kW and 0.506 pu; the apparent power there is 231.8 kVA, 25.6 % of the short-circuit power of the bus.",
+        "zh-CN": "功率因数 0.95 滞后：曲线的鼻点在 220.2 kW、0.506 pu；那里的视在功率为 231.8 kVA，占母线短路容量的 25.6 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest power",
+            "zh-CN": "最大功率"
+          },
+          "value": {
+            "en": "220.2 kW",
+            "zh-CN": "220.2 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage at the limit",
+            "zh-CN": "极限处的电压"
+          },
+          "value": {
+            "en": "0.506 pu",
+            "zh-CN": "0.506 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the short-circuit power",
+            "zh-CN": "占短路容量的份额"
+          },
+          "value": {
+            "en": "25.6 %",
+            "zh-CN": "25.6 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps12-power-factor.f05",
+      "number": -0.20305866063400416,
+      "value": {
+        "en": "0.98 lagging",
+        "zh-CN": "0.98 滞后"
+      },
+      "alt": {
+        "en": "Power factor 0.98 lagging: the nose of the curve lies at 232.1 kW and 0.511 pu; the apparent power there is 236.8 kVA, 26.1 % of the short-circuit power of the bus.",
+        "zh-CN": "功率因数 0.98 滞后：曲线的鼻点在 232.1 kW、0.511 pu；那里的视在功率为 236.8 kVA，占母线短路容量的 26.1 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest power",
+            "zh-CN": "最大功率"
+          },
+          "value": {
+            "en": "232.1 kW",
+            "zh-CN": "232.1 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage at the limit",
+            "zh-CN": "极限处的电压"
+          },
+          "value": {
+            "en": "0.511 pu",
+            "zh-CN": "0.511 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the short-circuit power",
+            "zh-CN": "占短路容量的份额"
+          },
+          "value": {
+            "en": "26.1 %",
+            "zh-CN": "26.1 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps12-power-factor.f06",
+      "number": -0.0,
+      "value": {
+        "en": "1.00",
+        "zh-CN": "1.00"
+      },
+      "alt": {
+        "en": "Power factor 1.00: the nose of the curve lies at 249.7 kW and 0.525 pu; the apparent power there is 249.7 kVA, 27.5 % of the short-circuit power of the bus.",
+        "zh-CN": "功率因数 1.00：曲线的鼻点在 249.7 kW、0.525 pu；那里的视在功率为 249.7 kVA，占母线短路容量的 27.5 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest power",
+            "zh-CN": "最大功率"
+          },
+          "value": {
+            "en": "249.7 kW",
+            "zh-CN": "249.7 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage at the limit",
+            "zh-CN": "极限处的电压"
+          },
+          "value": {
+            "en": "0.525 pu",
+            "zh-CN": "0.525 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the short-circuit power",
+            "zh-CN": "占短路容量的份额"
+          },
+          "value": {
+            "en": "27.5 %",
+            "zh-CN": "27.5 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps12-power-factor.f07",
+      "number": 0.20305866063400416,
+      "value": {
+        "en": "0.98 leading",
+        "zh-CN": "0.98 超前"
+      },
+      "alt": {
+        "en": "Power factor 0.98 leading: the nose of the curve lies at 263.7 kW and 0.545 pu; the apparent power there is 269.1 kVA, 29.7 % of the short-circuit power of the bus.",
+        "zh-CN": "功率因数 0.98 超前：曲线的鼻点在 263.7 kW、0.545 pu；那里的视在功率为 269.1 kVA，占母线短路容量的 29.7 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest power",
+            "zh-CN": "最大功率"
+          },
+          "value": {
+            "en": "263.7 kW",
+            "zh-CN": "263.7 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage at the limit",
+            "zh-CN": "极限处的电压"
+          },
+          "value": {
+            "en": "0.545 pu",
+            "zh-CN": "0.545 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the short-circuit power",
+            "zh-CN": "占短路容量的份额"
+          },
+          "value": {
+            "en": "29.7 %",
+            "zh-CN": "29.7 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps12-power-factor.f08",
+      "number": 0.3286841051788632,
+      "value": {
+        "en": "0.95 leading",
+        "zh-CN": "0.95 超前"
+      },
+      "alt": {
+        "en": "Power factor 0.95 leading: the nose of the curve lies at 270.1 kW and 0.560 pu; the apparent power there is 284.3 kVA, 31.4 % of the short-circuit power of the bus.",
+        "zh-CN": "功率因数 0.95 超前：曲线的鼻点在 270.1 kW、0.560 pu；那里的视在功率为 284.3 kVA，占母线短路容量的 31.4 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest power",
+            "zh-CN": "最大功率"
+          },
+          "value": {
+            "en": "270.1 kW",
+            "zh-CN": "270.1 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage at the limit",
+            "zh-CN": "极限处的电压"
+          },
+          "value": {
+            "en": "0.560 pu",
+            "zh-CN": "0.560 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the short-circuit power",
+            "zh-CN": "占短路容量的份额"
+          },
+          "value": {
+            "en": "31.4 %",
+            "zh-CN": "31.4 %"
+          }
+        }
+      ]
+    }
+  ]
+}

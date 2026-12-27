@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 572.18" width="290" height="377.12" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Each power below the limit is delivered at two voltages; at the nose the two meet</title>
+<desc id="figure-desc">A curve shaped like a nose lying on its side. Its upper branch falls from 1 per unit at no load, slowly at first and then steeply; its lower branch rises from zero; the two meet at the nose, 205.4 kW at 0.502 pu. A dashed vertical line at 40 kW crosses the upper branch at 0.949 pu and the lower branch at 0.052 pu.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Each power below the limit is</text>
+<text x="6" y="51.28" class="t">delivered at two voltages; at the nose</text>
+<text x="6" y="76.92" class="t">the two meet</text>
+<text x="6" y="101.12" class="s secf">Voltage of bus 3 in per unit against the</text>
+<text x="6" y="125.32" class="s secf">active power delivered in kW, load at power</text>
+<text x="6" y="149.52" class="s secf">factor 0.9 lagging, source at 1 pu. A</text>
+<text x="6" y="173.72" class="s secf">calculation on assumed data, not a</text>
+<text x="6" y="197.92" class="s secf">measurement</text>
+<g transform="translate(0 212.94)">
+<line x1="58" y1="213.35" x2="424" y2="213.35" class="grid thin"/>
+<text x="48.9" y="219.19" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="167.9" x2="424" y2="167.9" class="grid thin"/>
+<text x="48.9" y="173.74" class="s secf num" text-anchor="end">0.25</text>
+<line x1="58" y1="122.44" x2="424" y2="122.44" class="grid thin"/>
+<text x="48.9" y="128.28" class="s secf num" text-anchor="end">0.50</text>
+<line x1="58" y1="76.99" x2="424" y2="76.99" class="grid thin"/>
+<text x="48.9" y="82.83" class="s secf num" text-anchor="end">0.75</text>
+<line x1="58" y1="31.53" x2="424" y2="31.53" class="grid thin"/>
+<text x="48.9" y="37.37" class="s secf num" text-anchor="end">1.00</text>
+<text x="58" y="234.21" class="s secf num" text-anchor="middle">0</text>
+<text x="119" y="234.21" class="s secf num" text-anchor="middle">40</text>
+<text x="180" y="234.21" class="s secf num" text-anchor="middle">80</text>
+<text x="241" y="234.21" class="s secf num" text-anchor="middle">120</text>
+<text x="302" y="234.21" class="s secf num" text-anchor="middle">160</text>
+<text x="363" y="234.21" class="s secf num" text-anchor="middle">200</text>
+<text x="434.01" y="234.21" class="s secf num" text-anchor="end">240</text>
+<line x1="119" y1="13.35" x2="119" y2="213.35" class="sec dash"/>
+<polyline points="58,31.53 66.2,32.72 74.4,33.93 82.58,35.15 90.75,36.38 98.89,37.63 107.01,38.9 115.09,40.18 123.13,41.47 131.13,42.78 139.08,44.1 146.97,45.43 154.81,46.78 162.57,48.14 170.27,49.51 177.88,50.9 185.42,52.29 192.87,53.7 200.22,55.13 207.48,56.56 214.64,58 221.68,59.46 228.62,60.93 235.44,62.4 242.14,63.89 248.71,65.39 255.15,66.9 261.45,68.42 267.62,69.94 273.64,71.48 279.52,73.02 285.24,74.58 290.81,76.14 296.21,77.71 301.46,79.29 306.54,80.87 311.44,82.46 316.18,84.06 320.73,85.67 325.11,87.28 329.3,88.9 333.31,90.52 337.13,92.15 340.76,93.79 344.19,95.43 347.43,97.07 350.47,98.72 353.3,100.38 355.94,102.04 358.37,103.7 360.6,105.36 362.62,107.03 364.43,108.7 366.03,110.37 367.42,112.05 368.59,113.73 369.56,115.41 370.31,117.09 370.84,118.77 371.17,120.45 371.27,122.13 371.17,123.81 370.84,125.5 370.31,127.18 369.56,128.86 368.59,130.54 367.42,132.22 366.03,133.9 364.43,135.58 362.62,137.25 360.6,138.92 358.37,140.59 355.94,142.26 353.3,143.92 350.47,145.58 347.43,147.24 344.19,148.89 340.76,150.54 337.13,152.18 333.31,153.82 329.3,155.45 325.11,157.08 320.73,158.7 316.18,160.31 311.44,161.92 306.54,163.52 301.46,165.12 296.21,166.7 290.81,168.29 285.24,169.86 279.52,171.42 273.64,172.98 267.62,174.53 261.45,176.07 255.15,177.6 248.71,179.12 242.14,180.63 235.44,182.13 228.62,183.62 221.68,185.1 214.64,186.57 207.48,188.03 200.22,189.48 192.87,190.91 185.42,192.34 177.88,193.75 170.27,195.15 162.57,196.54 154.81,197.92 146.97,199.28 139.08,200.63 131.13,201.96 123.13,203.29 115.09,204.6 107.01,205.89 98.89,207.17 90.75,208.44 82.58,209.69 74.4,210.92 66.2,212.15 58,213.35" class="s1 thick"/>
+<line x1="58" y1="213.35" x2="424" y2="213.35" class="zero thin"/>
+<circle cx="119" cy="40.8" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="119" cy="203.96" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="371.27" cy="122.13" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="131.14" y="28.66" class="s num" text-anchor="start">0.949 pu</text>
+<text x="131.14" y="177.26" class="s num" text-anchor="start">0.052 pu</text>
+<text x="356.1" y="116.29" class="s" text-anchor="end">nose</text>
+<text x="356.1" y="137.15" class="s num" text-anchor="end">205.4 kW, 0.502 pu</text>
+<text x="424" y="46.08" class="s secf" text-anchor="end">upper solutions</text>
+<text x="424" y="206.08" class="s secf" text-anchor="end">lower solutions</text>
+</g>
+<g transform="translate(0 462.1)">
+<text x="6" y="24.2" class="s secf">At 40 kW the upper solution carries 67.6 A,</text>
+<text x="6" y="48.4" class="s secf">the lower one 1242 A: the same power at</text>
+<text x="6" y="72.6" class="s secf">18 times the current, because the voltage is</text>
+<text x="6" y="96.8" class="s secf">that many times smaller.</text>
+</g>
+</svg>
