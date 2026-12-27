@@ -1256,7 +1256,7 @@
       }
     }
   ],
-  "lesson_count": 254,
+  "lesson_count": 262,
   "modules": [
     {
       "academic_references": [],
@@ -4001,14 +4001,17 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.machine-dq-models",
-      "lessons": [],
+      "lessons": [
+        "space-vectors-and-machine-dq-equations",
+        "space-vectors-and-machine-dq-equations-zh"
+      ],
       "related": [],
       "requires": [
         "md.pmsm",
         "md.induction-machines",
         "pe.inverters"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Space vectors, Clarke and Park transforms applied to machines, the dq voltage and torque equations of PMSM and induction machines.",
         "zh": "空间矢量、应用于电机的 Clarke 与 Park 变换、永磁同步电机与感应电机的 dq 电压方程与转矩方程。"
@@ -4023,7 +4026,14 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.foc",
-      "lessons": [],
+      "lessons": [
+        "field-oriented-control-of-induction-machines",
+        "field-oriented-control-of-induction-machines-zh",
+        "field-oriented-control-of-pmsm",
+        "field-oriented-control-of-pmsm-zh",
+        "mtpa-and-field-weakening",
+        "mtpa-and-field-weakening-zh"
+      ],
       "related": [
         "md.scalar-control"
       ],
@@ -4031,7 +4041,7 @@
         "md.machine-dq-models",
         "pe.control"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Rotor-flux orientation, decoupled current control, speed loop, MTPA and field weakening, position sensing and estimation.",
         "zh": "转子磁场定向、解耦电流控制、转速环、MTPA 与弱磁、位置检测与估计。"

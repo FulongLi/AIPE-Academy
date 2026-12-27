@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 177.92" width="720" height="291.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">转子磁链总是超前于转子：转子上没有任何标记能指出它的位置</title>
+<desc id="figure-desc">一幅随时间变化的曲线，时间从零到 2 s。转子磁链超前于转子的角度沿直线上升，在 0.70 s 内从零升到 360 度，然后回到零重新开始：一条锯齿线。注释说明：磁链以 50.00 Hz 旋转，转子按电角度以 48.58 Hz 旋转，两者之差就是 1.42 Hz 的转差频率。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">转子磁链总是超前于转子：转子上没有任何标记能指出它的位置</text>
+<text x="6" y="22.55" class="s secf">课程传动系统的感应电机，7.5 kW、400 V、50 Hz，额定点：转子磁链的角度减去转子电角度（度），横轴为时间（s）</text>
+<g transform="translate(0 22.18)">
+<line x1="46" y1="124" x2="418" y2="124" class="grid thin"/>
+<text x="42.33" y="126.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="96.5" x2="418" y2="96.5" class="grid thin"/>
+<text x="42.33" y="99.07" class="s secf num" text-anchor="end">90</text>
+<line x1="46" y1="69" x2="418" y2="69" class="grid thin"/>
+<text x="42.33" y="71.57" class="s secf num" text-anchor="end">180</text>
+<line x1="46" y1="41.5" x2="418" y2="41.5" class="grid thin"/>
+<text x="42.33" y="44.07" class="s secf num" text-anchor="end">270</text>
+<line x1="46" y1="14" x2="418" y2="14" class="grid thin"/>
+<text x="42.33" y="16.57" class="s secf num" text-anchor="end">360°</text>
+<line x1="46" y1="124" x2="418" y2="124" class="zero thin"/>
+<line x1="46" y1="14" x2="46" y2="124" class="grid thin"/>
+<line x1="139" y1="14" x2="139" y2="124" class="grid thin"/>
+<line x1="232" y1="14" x2="232" y2="124" class="grid thin"/>
+<line x1="325" y1="14" x2="325" y2="124" class="grid thin"/>
+<line x1="418" y1="14" x2="418" y2="124" class="grid thin"/>
+<text x="46" y="133.17" class="s secf num" text-anchor="middle">0</text>
+<text x="139" y="133.17" class="s secf num" text-anchor="middle">0.5</text>
+<text x="232" y="133.17" class="s secf num" text-anchor="middle">1</text>
+<text x="325" y="133.17" class="s secf num" text-anchor="middle">1.5</text>
+<text x="418" y="133.17" class="s secf num" text-anchor="middle">2 s</text>
+<polyline points="46,124 176.9,14" class="s4 thick"/>
+<line x1="176.9" y1="124" x2="176.9" y2="14" class="s4 thin dash"/>
+<polyline points="176.9,124 307.81,14" class="s4 thick"/>
+<line x1="307.81" y1="124" x2="307.81" y2="14" class="s4 thin dash"/>
+<polyline points="307.81,124 418,31.4" class="s4 thick"/>
+<circle cx="176.9" cy="14" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="181.79" y="22.8" class="s" text-anchor="start">一周：0.70 s</text>
+</g>
+<g transform="translate(0 161.79)">
+<text x="6" y="10.63" class="s secf">磁链：50.00 Hz。转子（电角度）：48.58 Hz。两者之差是转差频率 1.42 Hz：每 0.70 s 多转一周。</text>
+</g>
+</svg>

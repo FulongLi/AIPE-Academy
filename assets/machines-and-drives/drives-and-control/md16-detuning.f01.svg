@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 317.83" width="720" height="520.09" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A wrong rotor time constant turns the current away from where the controller believes it: flux and torque are no longer what was asked for</title>
+<desc id="figure-desc">Drawn for a controller that believes 50 % of the true rotor time constant and so commands a slip frequency of 2.84 Hz. In a plane of current whose axis to the right lies on the true rotor flux, a dashed arrow shows the current as the controller believes it to lie, 8.91 A along the flux and 17.82 A across it. A blue arrow of the same length shows where it really lies: 4.83 A along the flux and 19.33 A across it. Two bars give the torque produced, 58.8 % of the reference, and the rotor flux, 54.2 % of its reference; a full bar is 160 % and a mark stands at 100 %.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A wrong rotor time constant turns the current away from where the controller</text>
+<text x="6" y="23.83" class="t">believes it: flux and torque are no longer what was asked for</text>
+<text x="6" y="34.47" class="s secf">The induction machine of the course drive, 7.5 kW, 400 V, 50 Hz, with the references of the rated point:</text>
+<text x="6" y="45.1" class="s secf">the true current in the plane of the true rotor flux (peak, A), and flux and torque against their</text>
+<text x="6" y="55.73" class="s secf">references; no saturation</text>
+<g transform="translate(0 62.33)">
+<line x1="46" y1="180" x2="214" y2="180" class="grid thin"/>
+<text x="42.33" y="182.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="141.82" x2="214" y2="141.82" class="grid thin"/>
+<text x="42.33" y="144.38" class="s secf num" text-anchor="end">5</text>
+<line x1="46" y1="103.64" x2="214" y2="103.64" class="grid thin"/>
+<text x="42.33" y="106.2" class="s secf num" text-anchor="end">10</text>
+<line x1="46" y1="65.45" x2="214" y2="65.45" class="grid thin"/>
+<text x="42.33" y="68.02" class="s secf num" text-anchor="end">15</text>
+<line x1="46" y1="27.27" x2="214" y2="27.27" class="grid thin"/>
+<text x="42.33" y="29.84" class="s secf num" text-anchor="end">20 A</text>
+<line x1="46" y1="12" x2="46" y2="180" class="grid thin"/>
+<line x1="84.18" y1="12" x2="84.18" y2="180" class="grid thin"/>
+<line x1="122.36" y1="12" x2="122.36" y2="180" class="grid thin"/>
+<line x1="160.55" y1="12" x2="160.55" y2="180" class="grid thin"/>
+<line x1="198.73" y1="12" x2="198.73" y2="180" class="grid thin"/>
+<text x="46" y="189.17" class="s secf num" text-anchor="middle">0</text>
+<text x="84.18" y="189.17" class="s secf num" text-anchor="middle">5</text>
+<text x="122.36" y="189.17" class="s secf num" text-anchor="middle">10</text>
+<text x="160.55" y="189.17" class="s secf num" text-anchor="middle">15</text>
+<text x="198.73" y="189.17" class="s secf num" text-anchor="middle">20 A</text>
+<line x1="46" y1="12" x2="46" y2="180" class="zero thin"/>
+<line x1="46" y1="180" x2="209.72" y2="180" class="s4 thick"/>
+<polygon points="214,180 209.72,178.2 209.72,181.8" class="s4f" style="stroke:none"/>
+<line x1="46" y1="180" x2="112.15" y2="47.71" class="sec dash"/>
+<polygon points="114.06,43.89 110.54,46.91 113.76,48.52" class="secf" style="stroke:none"/>
+<line x1="46" y1="176.94" x2="82.91" y2="176.94" class="s3 thick"/>
+<line x1="82.91" y1="176.94" x2="82.91" y2="32.36" class="s2 thick"/>
+<line x1="46" y1="180" x2="81.87" y2="36.51" class="s1 thick"/>
+<polygon points="82.91,32.36 80.13,36.08 83.62,36.95" class="s1f" style="stroke:none"/>
+<text x="236" y="23.52" class="" text-anchor="start">Believed: 50 % of the true <tspan font-style="italic">τ</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="236" y="35.04" class="" text-anchor="start">Slip commanded: 2.84 Hz</text>
+<text x="236" y="46.56" class="" text-anchor="start">Flux current: 4.83 A</text>
+<text x="236" y="58.08" class="" text-anchor="start">Torque current: 19.33 A</text>
+<text x="236" y="69.6" class="s secf" text-anchor="start">The current lies 12.5° further from the flux</text>
+<text x="236" y="84.57" class="" text-anchor="start">Torque: 58.8 %</text>
+<rect x="236" y="88.03" width="196" height="8" rx="2" class="neutral f"/>
+<rect x="236" y="88.03" width="72.06" height="8" rx="2" class="s2f" style="stroke:none"/>
+<line x1="358.5" y1="86.2" x2="358.5" y2="97.86" class="ink"/>
+<text x="236" y="111.97" class="" text-anchor="start">Rotor flux: 54.2 %</text>
+<rect x="236" y="115.43" width="196" height="8" rx="2" class="neutral f"/>
+<rect x="236" y="115.43" width="66.44" height="8" rx="2" class="s4f" style="stroke:none"/>
+<line x1="358.5" y1="113.59" x2="358.5" y2="125.26" class="ink"/>
+</g>
+<g transform="translate(0 262.47)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">winding current</text>
+<line x1="98.71" y1="11.95" x2="112.16" y2="11.95" class="s3 thick"/>
+<text x="115.82" y="14.3" class="s">flux current</text>
+<line x1="179.1" y1="11.95" x2="192.55" y2="11.95" class="s2 thick"/>
+<text x="196.21" y="14.3" class="s">torque current</text>
+<line x1="267.71" y1="11.95" x2="281.15" y2="11.95" class="s4 thick"/>
+<text x="284.82" y="14.3" class="s">rotor flux axis</text>
+<line x1="6" y1="23.32" x2="19.44" y2="23.32" class="sec dash thick"/>
+<text x="23.11" y="25.67" class="s">as the controller believes</text>
+<text x="6" y="39.23" class="s secf">Bars: 160 % of the reference fills a bar; the mark is 100 %. No saturation in the model: real iron would</text>
+<text x="6" y="49.87" class="s secf">not follow a flux far above its rated value.</text>
+</g>
+</svg>

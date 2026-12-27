@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 914.21" width="290" height="602.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Indirect field orientation: two current references go to the current control, and the same two give the flux angle</title>
+<desc id="figure-desc">Two block diagrams, one above the other. The upper one has two lines. On its upper line the reference of the rotor flux enters a block that divides it by the magnetising inductance: the result is the reference of the flux current. On its lower line the speed reference enters the speed PI controller, which gives the reference of the torque current. Both references enter one tall block that spans both lines, the current control in the dq frame, which works with the angle theta. Two more blocks span both lines after it: the inverter and the machine. The machine gives the rotor angle on the upper line and the speed on the lower line; the speed returns below to the speed controller. The lower diagram is one line: the same two current references enter a highlighted block, the slip calculator, which gives the commanded slip frequency. An integrator turns it into the slip angle. A summing junction adds the rotor angle, which enters from above: the sum is theta, the angle of the rotor flux.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Indirect field orientation: two</text>
+<text x="6" y="51.28" class="t">current references go to the current</text>
+<text x="6" y="76.92" class="t">control, and the same two give the</text>
+<text x="6" y="102.57" class="t">flux angle</text>
+<text x="6" y="126.77" class="s secf">Two block diagrams of one drive; angles are</text>
+<text x="6" y="150.97" class="s secf">electrical. Above: where the two current</text>
+<text x="6" y="175.17" class="s secf">references come from and where they go.</text>
+<text x="6" y="199.37" class="s secf">Below: how the same references and the rotor</text>
+<text x="6" y="223.57" class="s secf">angle give the angle the current control</text>
+<text x="6" y="247.77" class="s secf">works with</text>
+<g transform="translate(0 262.79)">
+<text x="6" y="18.36" class="s secf" text-anchor="start">The references and the currents</text>
+<line x1="5.86" y1="72.75" x2="32.88" y2="72.75" class="ink"/>
+<polygon points="43.5,72.75 32.88,68.29 32.88,77.21" class="inkf" style="stroke:none"/>
+<text x="20.13" y="63.65" class="s" text-anchor="middle"><tspan font-style="italic">ψ</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="106.24" y1="72.75" x2="129.09" y2="72.75" class="ink"/>
+<polygon points="139.71,72.75 129.09,68.29 129.09,77.21" class="inkf" style="stroke:none"/>
+<text x="118.42" y="63.65" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="201.78" y1="72.75" x2="206.33" y2="72.75" class="ink"/>
+<polygon points="216.95,72.75 206.33,68.29 206.33,77.21" class="inkf" style="stroke:none"/>
+<line x1="304.06" y1="72.75" x2="308.61" y2="72.75" class="ink"/>
+<polygon points="319.23,72.75 308.61,68.29 308.61,77.21" class="inkf" style="stroke:none"/>
+<line x1="354.43" y1="72.75" x2="423.52" y2="72.75" class="ink"/>
+<polygon points="434.14,72.75 423.52,68.29 423.52,77.21" class="inkf" style="stroke:none"/>
+<text x="420.49" y="63.65" class="s" text-anchor="end"><tspan font-style="italic">θ</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<rect x="43.5" y="41.12" width="62.74" height="63.27" rx="7.59" class="neutral f"/>
+<text x="74.87" y="66.83" class="" text-anchor="middle">1/<tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="74.87" y="89.36" class="s secf" text-anchor="middle">flux</text>
+<rect x="139.71" y="41.12" width="62.07" height="172.06" rx="7.59" class="neutral f"/>
+<text x="170.74" y="121.22" class="" text-anchor="middle">2 × PI</text>
+<text x="170.74" y="143.75" class="s secf" text-anchor="middle">dq, <tspan font-style="italic">θ</tspan></text>
+<rect x="216.95" y="41.12" width="87.1" height="172.06" rx="7.59" class="neutral f"/>
+<polyline points="240.78,122.48 254.43,104.27 254.43,122.48 268.09,104.27 268.09,122.48 280.23,106.24" class="ink"/>
+<text x="260.5" y="143.75" class="s secf" text-anchor="middle">inverter</text>
+<rect x="319.23" y="41.12" width="35.2" height="172.06" rx="7.59" class="neutral f"/>
+<text x="336.83" y="132.99" class="" text-anchor="middle">IM</text>
+<line x1="5.86" y1="181.54" x2="32.88" y2="181.54" class="ink"/>
+<polygon points="43.5,181.54 32.88,177.08 32.88,186" class="inkf" style="stroke:none"/>
+<text x="20.13" y="172.43" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan>*</text>
+<line x1="106.24" y1="181.54" x2="129.09" y2="181.54" class="ink"/>
+<polygon points="139.71,181.54 129.09,177.08 129.09,186" class="inkf" style="stroke:none"/>
+<text x="118.42" y="172.43" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="201.78" y1="181.54" x2="206.33" y2="181.54" class="ink"/>
+<polygon points="216.95,181.54 206.33,177.08 206.33,186" class="inkf" style="stroke:none"/>
+<line x1="304.06" y1="181.54" x2="308.61" y2="181.54" class="ink"/>
+<polygon points="319.23,181.54 308.61,177.08 308.61,186" class="inkf" style="stroke:none"/>
+<line x1="354.43" y1="181.54" x2="423.52" y2="181.54" class="ink"/>
+<polygon points="434.14,181.54 423.52,177.08 423.52,186" class="inkf" style="stroke:none"/>
+<text x="420.49" y="172.43" class="s" text-anchor="end"><tspan font-style="italic">ω</tspan></text>
+<rect x="43.5" y="149.9" width="62.74" height="63.27" rx="7.59" class="neutral f"/>
+<text x="74.87" y="175.61" class="" text-anchor="middle">PI</text>
+<text x="74.87" y="198.14" class="s secf" text-anchor="middle">speed</text>
+<circle cx="368.08" cy="181.54" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="368.08,181.54 368.08,240.48 74.87,240.48" class="ink"/>
+<line x1="74.87" y1="240.48" x2="74.87" y2="223.79" class="ink"/>
+<polygon points="74.87,213.17 70.41,223.79 79.33,223.79" class="inkf" style="stroke:none"/>
+<text x="6" y="280.08" class="s secf" text-anchor="start">The angle</text>
+<line x1="21.63" y1="375.44" x2="82.56" y2="375.44" class="ink"/>
+<polygon points="93.18,375.44 82.56,370.98 82.56,379.9" class="inkf" style="stroke:none"/>
+<text x="52.85" y="366.34" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*</tspan>, <tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="220.63" y1="375.44" x2="256.03" y2="375.44" class="ink"/>
+<polygon points="266.65,375.44 256.03,370.98 256.03,379.9" class="inkf" style="stroke:none"/>
+<text x="239.09" y="366.34" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">sl</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="339.48" y1="375.44" x2="350.1" y2="375.44" class="ink"/>
+<polygon points="360.72,375.44 350.1,370.98 350.1,379.9" class="inkf" style="stroke:none"/>
+<line x1="384.99" y1="375.44" x2="407.75" y2="375.44" class="ink"/>
+<polygon points="418.37,375.44 407.75,370.98 407.75,379.9" class="inkf" style="stroke:none"/>
+<text x="397.13" y="366.34" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<rect x="93.18" y="343.81" width="127.45" height="63.27" rx="7.59" class="accent f"/>
+<text x="156.91" y="369.52" class="" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">*/(</tspan><tspan font-style="italic">τ</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">*</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*)</tspan></text>
+<text x="156.91" y="392.05" class="s secf" text-anchor="middle">slip</text>
+<rect x="266.65" y="343.81" width="72.83" height="63.27" rx="7.59" class="neutral f"/>
+<path d="M295.48 371.38 C296.08 374.72 300.48 375.02 301.39 369.25 L304.73 354.08 C305.64 348.32 310.04 348.62 310.65 351.96" class="ink"/>
+<text x="303.06" y="392.05" class="s secf" text-anchor="middle">angle</text>
+<circle cx="372.85" cy="375.44" r="12.14" class="ink white"/>
+<text x="354.65" y="392.97" class="s secf" text-anchor="end">+</text>
+<text x="380.44" y="358.75" class="s secf" text-anchor="start">+</text>
+<line x1="372.85" y1="319.53" x2="372.85" y2="352.68" class="ink"/>
+<polygon points="372.85,363.3 377.32,352.68 368.39,352.68" class="inkf" style="stroke:none"/>
+<text x="372.85" y="311.94" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 678.97)">
+<text x="6" y="24.2" class="s secf">The rotor angle comes from the position</text>
+<text x="6" y="48.4" class="s secf">sensor on the shaft. With the flux angle the</text>
+<text x="6" y="72.6" class="s secf">current control turns the measured phase</text>
+<text x="6" y="96.8" class="s secf">currents into dq and its voltages back into</text>
+<text x="6" y="121" class="s secf">phase voltages.</text>
+<text x="6" y="149.37" class="s secf">IM: the induction machine. The starred</text>
+<text x="6" y="173.57" class="s secf">quantities are references; the star on the</text>
+<text x="6" y="197.77" class="s secf">time constant marks the value the controller</text>
+<text x="6" y="221.97" class="s secf">believes.</text>
+</g>
+</svg>

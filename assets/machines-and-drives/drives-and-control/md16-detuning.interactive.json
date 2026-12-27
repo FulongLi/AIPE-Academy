@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "md16-detuning",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "time-constant-ratio",
+    "kind": "range",
+    "label": {
+      "en": "Rotor time constant in the controller",
+      "zh-CN": "控制器中的转子时间常数"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "md16-detuning.f01",
+      "number": 50.0,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "Believing 50 % of the true rotor time constant, the controller commands 2.84 Hz of slip. The current lies 4.83 A along the true rotor flux and 19.33 A across it: 58.8 % of the torque asked for, 54.2 % of the flux (no saturation).",
+        "zh-CN": "控制器认定的转子时间常数是真实值的 50 %，给出 2.84 Hz 的转差频率。电流沿真实转子磁链的分量为 4.83 A，垂直分量为 19.33 A：转矩为给定值的 58.8 %，磁链为给定值的 54.2 %（不计饱和）。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque produced",
+            "zh-CN": "实际转矩"
+          },
+          "value": {
+            "en": "58.8 %",
+            "zh-CN": "58.8 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor flux",
+            "zh-CN": "转子磁链"
+          },
+          "value": {
+            "en": "54.2 %",
+            "zh-CN": "54.2 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Slip commanded",
+            "zh-CN": "给定转差频率"
+          },
+          "value": {
+            "en": "2.84 Hz",
+            "zh-CN": "2.84 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md16-detuning.f02",
+      "number": 66.67,
+      "value": {
+        "en": "67 %",
+        "zh-CN": "67 %"
+      },
+      "alt": {
+        "en": "Believing 67 % of the true rotor time constant, the controller commands 2.13 Hz of slip. The current lies 6.30 A along the true rotor flux and 18.91 A across it: 75.0 % of the torque asked for, 70.7 % of the flux (no saturation).",
+        "zh-CN": "控制器认定的转子时间常数是真实值的 67 %，给出 2.13 Hz 的转差频率。电流沿真实转子磁链的分量为 6.30 A，垂直分量为 18.91 A：转矩为给定值的 75.0 %，磁链为给定值的 70.7 %（不计饱和）。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque produced",
+            "zh-CN": "实际转矩"
+          },
+          "value": {
+            "en": "75.0 %",
+            "zh-CN": "75.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor flux",
+            "zh-CN": "转子磁链"
+          },
+          "value": {
+            "en": "70.7 %",
+            "zh-CN": "70.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Slip commanded",
+            "zh-CN": "给定转差频率"
+          },
+          "value": {
+            "en": "2.13 Hz",
+            "zh-CN": "2.13 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md16-detuning.f03",
+      "number": 80.0,
+      "value": {
+        "en": "80 %",
+        "zh-CN": "80 %"
+      },
+      "alt": {
+        "en": "Believing 80 % of the true rotor time constant, the controller commands 1.78 Hz of slip. The current lies 7.40 A along the true rotor flux and 18.50 A across it: 86.2 % of the torque asked for, 83.0 % of the flux (no saturation).",
+        "zh-CN": "控制器认定的转子时间常数是真实值的 80 %，给出 1.78 Hz 的转差频率。电流沿真实转子磁链的分量为 7.40 A，垂直分量为 18.50 A：转矩为给定值的 86.2 %，磁链为给定值的 83.0 %（不计饱和）。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque produced",
+            "zh-CN": "实际转矩"
+          },
+          "value": {
+            "en": "86.2 %",
+            "zh-CN": "86.2 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor flux",
+            "zh-CN": "转子磁链"
+          },
+          "value": {
+            "en": "83.0 %",
+            "zh-CN": "83.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Slip commanded",
+            "zh-CN": "给定转差频率"
+          },
+          "value": {
+            "en": "1.78 Hz",
+            "zh-CN": "1.78 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md16-detuning",
+      "number": 100.0,
+      "value": {
+        "en": "100 %",
+        "zh-CN": "100 %"
+      },
+      "alt": {
+        "en": "Believing 100 % of the true rotor time constant, the controller commands 1.42 Hz of slip. The current lies 8.91 A along the true rotor flux and 17.82 A across it: 100.0 % of the torque asked for, 100.0 % of the flux (no saturation).",
+        "zh-CN": "控制器认定的转子时间常数是真实值的 100 %，给出 1.42 Hz 的转差频率。电流沿真实转子磁链的分量为 8.91 A，垂直分量为 17.82 A：转矩为给定值的 100.0 %，磁链为给定值的 100.0 %（不计饱和）。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque produced",
+            "zh-CN": "实际转矩"
+          },
+          "value": {
+            "en": "100.0 %",
+            "zh-CN": "100.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor flux",
+            "zh-CN": "转子磁链"
+          },
+          "value": {
+            "en": "100.0 %",
+            "zh-CN": "100.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Slip commanded",
+            "zh-CN": "给定转差频率"
+          },
+          "value": {
+            "en": "1.42 Hz",
+            "zh-CN": "1.42 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md16-detuning.f05",
+      "number": 125.0,
+      "value": {
+        "en": "125 %",
+        "zh-CN": "125 %"
+      },
+      "alt": {
+        "en": "Believing 125 % of the true rotor time constant, the controller commands 1.14 Hz of slip. The current lies 10.56 A along the true rotor flux and 16.90 A across it: 112.4 % of the torque asked for, 118.5 % of the flux (no saturation).",
+        "zh-CN": "控制器认定的转子时间常数是真实值的 125 %，给出 1.14 Hz 的转差频率。电流沿真实转子磁链的分量为 10.56 A，垂直分量为 16.90 A：转矩为给定值的 112.4 %，磁链为给定值的 118.5 %（不计饱和）。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque produced",
+            "zh-CN": "实际转矩"
+          },
+          "value": {
+            "en": "112.4 %",
+            "zh-CN": "112.4 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor flux",
+            "zh-CN": "转子磁链"
+          },
+          "value": {
+            "en": "118.5 %",
+            "zh-CN": "118.5 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Slip commanded",
+            "zh-CN": "给定转差频率"
+          },
+          "value": {
+            "en": "1.14 Hz",
+            "zh-CN": "1.14 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md16-detuning.f06",
+      "number": 150.0,
+      "value": {
+        "en": "150 %",
+        "zh-CN": "150 %"
+      },
+      "alt": {
+        "en": "Believing 150 % of the true rotor time constant, the controller commands 0.95 Hz of slip. The current lies 11.96 A along the true rotor flux and 15.94 A across it: 120.0 % of the torque asked for, 134.2 % of the flux (no saturation).",
+        "zh-CN": "控制器认定的转子时间常数是真实值的 150 %，给出 0.95 Hz 的转差频率。电流沿真实转子磁链的分量为 11.96 A，垂直分量为 15.94 A：转矩为给定值的 120.0 %，磁链为给定值的 134.2 %（不计饱和）。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque produced",
+            "zh-CN": "实际转矩"
+          },
+          "value": {
+            "en": "120.0 %",
+            "zh-CN": "120.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor flux",
+            "zh-CN": "转子磁链"
+          },
+          "value": {
+            "en": "134.2 %",
+            "zh-CN": "134.2 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Slip commanded",
+            "zh-CN": "给定转差频率"
+          },
+          "value": {
+            "en": "0.95 Hz",
+            "zh-CN": "0.95 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md16-detuning.f07",
+      "number": 200.0,
+      "value": {
+        "en": "200 %",
+        "zh-CN": "200 %"
+      },
+      "alt": {
+        "en": "Believing 200 % of the true rotor time constant, the controller commands 0.71 Hz of slip. The current lies 14.09 A along the true rotor flux and 14.09 A across it: 125.0 % of the torque asked for, 158.1 % of the flux (no saturation).",
+        "zh-CN": "控制器认定的转子时间常数是真实值的 200 %，给出 0.71 Hz 的转差频率。电流沿真实转子磁链的分量为 14.09 A，垂直分量为 14.09 A：转矩为给定值的 125.0 %，磁链为给定值的 158.1 %（不计饱和）。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque produced",
+            "zh-CN": "实际转矩"
+          },
+          "value": {
+            "en": "125.0 %",
+            "zh-CN": "125.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Rotor flux",
+            "zh-CN": "转子磁链"
+          },
+          "value": {
+            "en": "158.1 %",
+            "zh-CN": "158.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Slip commanded",
+            "zh-CN": "给定转差频率"
+          },
+          "value": {
+            "en": "0.71 Hz",
+            "zh-CN": "0.71 Hz"
+          }
+        }
+      ]
+    }
+  ]
+}

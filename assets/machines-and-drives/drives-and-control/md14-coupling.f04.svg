@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 323.71" width="720" height="529.71" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Without decoupling a step of torque disturbs the d-axis current, the more the faster the rotor turns</title>
+<desc id="figure-desc">Drawn for a speed of 1500 rpm. Lines of text give the voltage that the step of the q-axis current couples into the d axis, 25.1 V, the largest deviation of the d-axis current, +1.27 A, and the largest dip of the q-axis current below its reference after its first peak, 0.14 A. Above, the d-axis current against time: its reference is zero, and after the step it rises and then decays slowly. Below, the q-axis current, which steps from 4.0 A to 8.0 A, drawn as its rise above the value before the step, with its reference dashed.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Without decoupling a step of torque disturbs the d-axis current, the more the</text>
+<text x="6" y="23.83" class="t">faster the rotor turns</text>
+<text x="6" y="34.47" class="s secf">The two currents in A peak against time in ms when the torque reference steps up by 6 N m at time zero;</text>
+<text x="6" y="45.1" class="s secf">the speed is held; the back-EMF is still fed forward (simulation)</text>
+<g transform="translate(0 51.7)">
+<text x="6" y="11.52" class="" text-anchor="start">Speed: 1500 rpm</text>
+<text x="6" y="23.04" class="" text-anchor="start">Coupled into the d axis: 25.1 V</text>
+<text x="6" y="34.56" class="" text-anchor="start">Largest d-axis current: +1.27 A</text>
+<text x="6" y="46.08" class="" text-anchor="start">Largest dip of the q-axis current: 0.14 A</text>
+<line x1="46" y1="137.14" x2="418" y2="137.14" class="grid thin"/>
+<text x="42.33" y="139.71" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="113.14" x2="418" y2="113.14" class="grid thin"/>
+<text x="42.33" y="115.71" class="s secf num" text-anchor="end">1</text>
+<line x1="46" y1="89.14" x2="418" y2="89.14" class="grid thin"/>
+<text x="42.33" y="91.71" class="s secf num" text-anchor="end">2</text>
+<line x1="46" y1="65.14" x2="418" y2="65.14" class="grid thin"/>
+<text x="42.33" y="67.71" class="s secf num" text-anchor="end">3 A</text>
+<line x1="74.62" y1="65.14" x2="74.62" y2="149.14" class="grid thin"/>
+<line x1="160.46" y1="65.14" x2="160.46" y2="149.14" class="grid thin"/>
+<line x1="246.31" y1="65.14" x2="246.31" y2="149.14" class="grid thin"/>
+<line x1="332.15" y1="65.14" x2="332.15" y2="149.14" class="grid thin"/>
+<line x1="418" y1="65.14" x2="418" y2="149.14" class="grid thin"/>
+<line x1="46" y1="137.14" x2="418" y2="137.14" class="sec dash"/>
+<line x1="46" y1="244.57" x2="418" y2="244.57" class="grid thin"/>
+<text x="42.33" y="247.14" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="214.03" x2="418" y2="214.03" class="grid thin"/>
+<text x="42.33" y="216.6" class="s secf num" text-anchor="end">2</text>
+<line x1="46" y1="183.48" x2="418" y2="183.48" class="grid thin"/>
+<text x="42.33" y="186.05" class="s secf num" text-anchor="end">4 A</text>
+<line x1="74.62" y1="168.21" x2="74.62" y2="252.21" class="grid thin"/>
+<line x1="160.46" y1="168.21" x2="160.46" y2="252.21" class="grid thin"/>
+<line x1="246.31" y1="168.21" x2="246.31" y2="252.21" class="grid thin"/>
+<line x1="332.15" y1="168.21" x2="332.15" y2="252.21" class="grid thin"/>
+<line x1="418" y1="168.21" x2="418" y2="252.21" class="grid thin"/>
+<text x="74.62" y="261.38" class="s secf num" text-anchor="middle">0</text>
+<text x="160.46" y="261.38" class="s secf num" text-anchor="middle">3</text>
+<text x="246.31" y="261.38" class="s secf num" text-anchor="middle">6</text>
+<text x="332.15" y="261.38" class="s secf num" text-anchor="middle">9</text>
+<text x="418" y="261.38" class="s secf num" text-anchor="middle">12 ms</text>
+<polyline points="46,244.57 74.62,244.57 74.62,183.48 418,183.48" class="sec dash"/>
+<polyline points="46,137.14 74.62,137.14 77.48,137.14 80.31,135.57 83.17,130.88 86,124.11 88.87,117.27 91.7,111.88 94.56,108.5 97.39,106.92 100.25,106.58 103.09,106.91 105.95,107.49 108.78,108.07 111.64,108.54 114.48,108.9 117.34,109.18 120.17,109.4 123.03,109.6 125.87,109.8 128.73,110 131.56,110.2 134.42,110.4 137.25,110.61 140.12,110.81 142.95,111.02 145.81,111.22 148.64,111.42 151.5,111.62 154.34,111.82 157.2,112.01 160.03,112.21 162.89,112.4 165.73,112.59 168.59,112.78 171.42,112.97 174.28,113.16 177.12,113.34 179.98,113.53 182.81,113.71 185.67,113.89 188.5,114.07 191.37,114.25 194.2,114.43 197.06,114.6 199.89,114.78 202.76,114.95 205.59,115.12 208.45,115.3 211.28,115.46 214.14,115.63 216.98,115.8 219.84,115.97 222.67,116.13 225.53,116.29 228.37,116.45 231.23,116.61 234.06,116.77 236.92,116.93 239.75,117.09 242.62,117.25 245.45,117.4 248.31,117.55 251.14,117.71 254.01,117.86 256.84,118.01 259.7,118.15 262.53,118.3 265.39,118.45 268.23,118.59 271.09,118.74 273.92,118.88 276.78,119.02 279.62,119.16 282.48,119.3 285.31,119.44 288.17,119.58 291,119.72 293.87,119.85 296.7,119.99 299.56,120.12 302.39,120.25 305.26,120.39 308.09,120.52 310.95,120.65 313.78,120.77 316.64,120.9 319.48,121.03 322.34,121.15 325.17,121.28 328.03,121.4 330.87,121.53 333.73,121.65 336.56,121.77 339.42,121.89 342.26,122.01 345.12,122.13 347.95,122.24 350.81,122.36 353.64,122.48 356.51,122.59 359.34,122.7 362.2,122.82 365.03,122.93 367.89,123.04 370.73,123.15 373.59,123.26 376.42,123.37 379.28,123.48 382.12,123.58 384.98,123.69 387.81,123.79 390.67,123.9 393.51,124 396.37,124.1 399.2,124.21 402.06,124.31 404.89,124.41 407.76,124.51 410.59,124.61 413.45,124.71 416.28,124.8" class="s1 thick"/>
+<polyline points="46,244.57 74.62,244.57 77.48,244.57 80.31,225.35 83.17,206.19 86,193.24 88.87,186.47 91.7,183.93 94.56,183.63 97.39,184.18 100.25,184.85 103.09,185.34 105.95,185.6 108.78,185.69 111.64,185.69 114.48,185.64 117.34,185.58 120.17,185.53 123.03,185.49 125.87,185.46 128.73,185.43 131.56,185.4 134.42,185.38 137.25,185.36 140.12,185.33 142.95,185.31 145.81,185.28 148.64,185.26 151.5,185.23 154.34,185.21 157.2,185.19 160.03,185.16 162.89,185.14 165.73,185.12 168.59,185.1 171.42,185.07 174.28,185.05 177.12,185.03 179.98,185.01 182.81,184.99 185.67,184.96 188.5,184.94 191.37,184.92 194.2,184.9 197.06,184.88 199.89,184.86 202.76,184.84 205.59,184.82 208.45,184.8 211.28,184.78 214.14,184.76 216.98,184.74 219.84,184.72 222.67,184.71 225.53,184.69 228.37,184.67 231.23,184.65 234.06,184.63 236.92,184.61 239.75,184.6 242.62,184.58 245.45,184.56 248.31,184.55 251.14,184.53 254.01,184.51 256.84,184.5 259.7,184.48 262.53,184.46 265.39,184.45 268.23,184.43 271.09,184.41 273.92,184.4 276.78,184.38 279.62,184.37 282.48,184.35 285.31,184.34 288.17,184.32 291,184.31 293.87,184.29 296.7,184.28 299.56,184.27 302.39,184.25 305.26,184.24 308.09,184.22 310.95,184.21 313.78,184.2 316.64,184.18 319.48,184.17 322.34,184.16 325.17,184.15 328.03,184.13 330.87,184.12 333.73,184.11 336.56,184.09 339.42,184.08 342.26,184.07 345.12,184.06 347.95,184.05 350.81,184.04 353.64,184.02 356.51,184.01 359.34,184 362.2,183.99 365.03,183.98 367.89,183.97 370.73,183.96 373.59,183.95 376.42,183.94 379.28,183.92 382.12,183.91 384.98,183.9 387.81,183.89 390.67,183.88 393.51,183.87 396.37,183.86 399.2,183.85 402.06,183.84 404.89,183.84 407.76,183.83 410.59,183.82 413.45,183.81 416.28,183.8" class="s2 thick"/>
+<text x="6" y="58.54" class="s secf" text-anchor="start">d-axis current</text>
+<text x="6" y="161.61" class="s secf" text-anchor="start">q-axis current above its value before the step</text>
+</g>
+<g transform="translate(0 320.04)">
+
+</g>
+</svg>
