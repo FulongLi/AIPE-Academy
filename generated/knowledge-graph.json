@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 236,
+  "lesson_count": 242,
   "modules": [
     {
       "academic_references": [],
@@ -3638,13 +3638,16 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.synchronous-machines",
-      "lessons": [],
+      "lessons": [
+        "synchronous-machine-field-and-reluctance-torque",
+        "synchronous-machine-field-and-reluctance-torque-zh"
+      ],
       "related": [],
       "requires": [
         "md.rotating-fields",
         "ps.machines"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Round-rotor and salient-pole machines, the phasor diagram, power angle, excitation and reactive power.",
         "zh": "隐极与凸极电机、相量图、功角、励磁与无功功率。"
@@ -3659,12 +3662,15 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.pmsm",
-      "lessons": [],
+      "lessons": [
+        "pmsm-construction-flux-and-back-emf",
+        "pmsm-construction-flux-and-back-emf-zh"
+      ],
       "related": [],
       "requires": [
         "md.synchronous-machines"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Surface and interior magnet rotors, flux linkage and back-EMF, torque production, voltage and current limits, field weakening.",
         "zh": "表贴式与内置式转子、磁链与反电动势、转矩的产生、电压与电流极限、弱磁。"
@@ -3707,13 +3713,16 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.scalar-control",
-      "lessons": [],
+      "lessons": [
+        "volts-per-hertz-control",
+        "volts-per-hertz-control-zh"
+      ],
       "related": [],
       "requires": [
         "md.induction-machines",
         "pe.inverters"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Constant volts-per-hertz operation, slip compensation, limits of open-loop control.",
         "zh": "恒压频比运行、转差补偿、开环控制的局限。"

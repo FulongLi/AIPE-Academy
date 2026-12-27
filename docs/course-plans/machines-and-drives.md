@@ -392,3 +392,16 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | wound rotor; cage | 绕线转子；笼型转子 |
 | plugging (brake region) | 反接制动 |
 | Thévenin equivalent | 戴维南等效电路 |
+| boost (of the voltage at low frequency) | 低频电压补偿 |
+| friction and windage | 摩擦与通风损耗 |
+| constant-torque region; constant power | 恒转矩区；恒功率 |
+| open-loop control | 开环控制 |
+| load angle, power angle | 功角 |
+| torque of the excitation | 励磁转矩 |
+| round rotor | 隐极转子 |
+| field winding | 励磁绕组 |
+| out of step; pull into step | 失步；牵入同步 |
+| surface magnets; buried magnets | 表贴式永磁体；内置式永磁体 |
+| d axis; q axis | d 轴；q 轴 |
+| back-EMF constant | 反电动势常数 |
+| peak per phase; RMS per phase; line-to-line RMS | 每相峰值；每相有效值；线电压有效值 |

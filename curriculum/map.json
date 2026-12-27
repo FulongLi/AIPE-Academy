@@ -563,19 +563,22 @@
         {
           "id": "md.scalar-control",
           "lessons": [
-            "volts-per-hertz-control"
+            "volts-per-hertz-control",
+            "volts-per-hertz-control-zh"
           ]
         },
         {
           "id": "md.synchronous-machines",
           "lessons": [
-            "synchronous-machine-field-and-reluctance-torque"
+            "synchronous-machine-field-and-reluctance-torque",
+            "synchronous-machine-field-and-reluctance-torque-zh"
           ]
         },
         {
           "id": "md.pmsm",
           "lessons": [
-            "pmsm-construction-flux-and-back-emf"
+            "pmsm-construction-flux-and-back-emf",
+            "pmsm-construction-flux-and-back-emf-zh"
           ]
         },
         {
@@ -711,44 +714,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "volts-per-hertz-control",
-      "kind": "planned",
-      "title": "Volts-per-hertz control: changing the speed and keeping the flux",
-      "module": "md.scalar-control",
-      "language": "en",
-      "learning_objective": "Explain why voltage is scaled with frequency and what limits open-loop scalar control.",
-      "prerequisites": [
-        "induction-machine-torque-speed-and-starting",
-        "mechanical-load-and-four-quadrant-operation",
-        "third-harmonic-injection-and-svm"
-      ]
-    },
-    {
-      "slug": "synchronous-machine-field-and-reluctance-torque",
-      "kind": "planned",
-      "title": "The synchronous machine: a rotor locked to the field",
-      "module": "md.synchronous-machines",
-      "language": "en",
-      "learning_objective": "Explain where the EMF, the synchronous reactance and the two torques of a synchronous machine come from.",
-      "prerequisites": [
-        "windings-mmf-and-the-rotating-field",
-        "synchronous-generator-in-the-network"
-      ]
-    },
-    {
-      "slug": "pmsm-construction-flux-and-back-emf",
-      "kind": "planned",
-      "title": "The permanent-magnet machine: magnets, flux linkage and back-EMF",
-      "module": "md.pmsm",
-      "language": "en",
-      "learning_objective": "Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant.",
-      "prerequisites": [
-        "synchronous-machine-field-and-reluctance-torque",
-        "third-harmonic-injection-and-svm",
-        "dq-frame-and-current-loop"
-      ]
     },
     {
       "slug": "space-vectors-and-machine-dq-equations",
